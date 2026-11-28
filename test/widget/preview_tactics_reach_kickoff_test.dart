@@ -20,6 +20,7 @@ import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
     show kMatchViewModePrefsKey;
+import 'package:fnm/features/match/same_day_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -149,6 +150,24 @@ void main() {
     await tester.runAsync(
       () => screen.read(homeNextLineProvider(careerId).future),
     );
+    // And the match screen's Summary (on the Timeline as in Pitch mode): the
+    // day's other matches and the group as it stands. Working the other
+    // matches out is a long run of database reads; started under the fake
+    // clock it is still part-way through when the test ends, holding the
+    // database's lock, so closing the database waits on it for ever. Start
+    // (listen) as well as await them outside the fake clock: a provider first
+    // listened to under it runs its reads there, and they never finish.
+    final day = sameDayKey(real.fixture);
+    await tester.runAsync(() async {
+      final sameDay = screen.listen(sameDayResultsProvider(day), (_, _) {});
+      addTearDown(sameDay.close);
+      final group = screen.listen(groupBeforeProvider(day), (_, _) {});
+      addTearDown(group.close);
+      await Future.wait([
+        screen.read(sameDayResultsProvider(day).future),
+        screen.read(groupBeforeProvider(day).future),
+      ]);
+    });
 
     tester.view
       ..physicalSize = const Size(400, 900)
