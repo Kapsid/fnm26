@@ -22951,6 +22951,12 @@ abstract class AppLocalizations {
   /// **'Database imported'**
   String get editorImported;
 
+  /// Snackbar after a database file was imported that carried Classic Cups editor changes (squads, host stadiums); they now replace the Classic Cups edits on this device.
+  ///
+  /// In en, this message translates to:
+  /// **'Database imported, with its Classic Cups edits'**
+  String get editorImportedClassic;
+
   /// Action on the snackbar after a database file opened from another app was imported; opens that database in the editor.
   ///
   /// In en, this message translates to:

@@ -15494,6 +15494,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get editorImported => 'Bază de date importată';
 
   @override
+  String get editorImportedClassic =>
+      'Bază de date importată, cu modificările ei la Cupele clasice';
+
+  @override
   String get editorImportOpen => 'Deschideți';
 
   @override

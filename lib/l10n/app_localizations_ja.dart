@@ -14527,6 +14527,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get editorImported => 'データベースを読み込みました';
 
   @override
+  String get editorImportedClassic => 'データベースを読み込みました（クラシックカップの編集内容も含む）';
+
+  @override
   String get editorImportOpen => '開く';
 
   @override

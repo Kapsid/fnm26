@@ -127,8 +127,12 @@ class _EditorListScreenState extends ConsumerState<EditorListScreen> {
       }
       if (path == null || !mounted) return;
       final Result<int> result;
+      var classic = false;
       try {
-        result = await service.importFile(path);
+        result = await service.importFile(
+          path,
+          onClassic: () => classic = true,
+        );
       } on Object catch (e, st) {
         AppLog.error('editor-import', e, st);
         if (mounted) _say(l.editorImportNotAPack);
@@ -137,7 +141,7 @@ class _EditorListScreenState extends ConsumerState<EditorListScreen> {
       if (!mounted) return;
       _say(
         result.fold(
-          (_) => l.editorImported,
+          (_) => classic ? l.editorImportedClassic : l.editorImported,
           (f) => importRefusal(
             l,
             PackRejection.values.asNameMap()[f.code] ?? PackRejection.notAPack,

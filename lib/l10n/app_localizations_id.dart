@@ -14994,6 +14994,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get editorImported => 'Database diimpor';
 
   @override
+  String get editorImportedClassic =>
+      'Database diimpor, beserta perubahan Turnamen Klasik di dalamnya';
+
+  @override
   String get editorImportOpen => 'Buka';
 
   @override

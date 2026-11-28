@@ -15005,6 +15005,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get editorImported => 'डेटाबेस इम्पोर्ट हो गया';
 
   @override
+  String get editorImportedClassic =>
+      'डेटाबेस इम्पोर्ट हो गया, क्लासिक कप के बदलावों के साथ';
+
+  @override
   String get editorImportOpen => 'खोलें';
 
   @override

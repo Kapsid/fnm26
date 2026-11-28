@@ -3750,6 +3750,7 @@
   "editorEdited": "{date}に編集",
   "editorCreating": "デフォルトのワールドをコピー中…",
   "editorImported": "データベースを読み込みました",
+  "editorImportedClassic": "データベースを読み込みました（クラシックカップの編集内容も含む）",
   "editorImportOpen": "開く",
   "editorImportTooBig": "ファイルが大きすぎるため、データベースとして扱えません。",
   "editorImportNotAPack": "FNMのデータベースではありません。",

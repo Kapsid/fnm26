@@ -15189,6 +15189,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get editorImported => 'Banco de dados importado';
 
   @override
+  String get editorImportedClassic =>
+      'Banco de dados importado, com as alterações das Taças clássicas';
+
+  @override
   String get editorImportOpen => 'Abrir';
 
   @override

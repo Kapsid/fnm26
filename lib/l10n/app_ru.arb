@@ -3782,6 +3782,7 @@
   "editorEdited": "Изменено {date}",
   "editorCreating": "Копирование стандартного мира…",
   "editorImported": "База данных импортирована",
+  "editorImportedClassic": "База данных импортирована вместе с изменениями в Классических кубках",
   "editorImportOpen": "Открыть",
   "editorImportTooBig": "Этот файл слишком большой для базы данных.",
   "editorImportNotAPack": "Этот файл не является базой данных FNM.",

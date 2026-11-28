@@ -14948,6 +14948,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get editorImported => 'Đã nhập cơ sở dữ liệu';
 
   @override
+  String get editorImportedClassic =>
+      'Đã nhập cơ sở dữ liệu, kèm các chỉnh sửa Giải đấu kinh điển';
+
+  @override
   String get editorImportOpen => 'Mở';
 
   @override

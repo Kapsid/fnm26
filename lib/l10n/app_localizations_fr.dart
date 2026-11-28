@@ -15238,6 +15238,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get editorImported => 'Base de données importée';
 
   @override
+  String get editorImportedClassic =>
+      'Base de données importée, avec ses modifications des Coupes classiques';
+
+  @override
   String get editorImportOpen => 'Ouvrir';
 
   @override

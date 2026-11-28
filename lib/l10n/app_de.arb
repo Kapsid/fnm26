@@ -3750,6 +3750,7 @@
   "editorEdited": "Bearbeitet {date}",
   "editorCreating": "Standardwelt wird kopiert…",
   "editorImported": "Datenbank importiert",
+  "editorImportedClassic": "Datenbank importiert, mit ihren Änderungen an den Klassischen Turnieren",
   "editorImportOpen": "Öffnen",
   "editorImportTooBig": "Die Datei ist zu groß für eine Datenbank.",
   "editorImportNotAPack": "Die Datei ist keine FNM-Datenbank.",

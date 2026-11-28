@@ -415,7 +415,7 @@ void main() {
 
     test('a file from a newer format -> newerFormat, not badData', () async {
       final raw = _raw(_pack());
-      raw['format'] = kPackFormatVersion + 1;
+      raw['format'] = PackCodec.maxFileFormat + 1;
       expect(await reason(_file(raw)), PackRejection.newerFormat);
     });
 

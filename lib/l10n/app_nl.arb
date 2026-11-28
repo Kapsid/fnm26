@@ -3750,6 +3750,7 @@
   "editorEdited": "Bewerkt {date}",
   "editorCreating": "Standaardwereld kopiëren…",
   "editorImported": "Database geïmporteerd",
+  "editorImportedClassic": "Database geïmporteerd, met de wijzigingen in de Klassieke toernooien",
   "editorImportOpen": "Openen",
   "editorImportTooBig": "Dat bestand is te groot voor een database.",
   "editorImportNotAPack": "Dat bestand is geen FNM-database.",

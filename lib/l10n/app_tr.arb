@@ -3750,6 +3750,7 @@
   "editorEdited": "Düzenlendi: {date}",
   "editorCreating": "Varsayılan dünya kopyalanıyor…",
   "editorImported": "Veritabanı içe aktarıldı",
+  "editorImportedClassic": "Veritabanı, Klasik Turnuvalar düzenlemeleriyle birlikte içe aktarıldı",
   "editorImportOpen": "Aç",
   "editorImportTooBig": "Bu dosya veritabanı olamayacak kadar büyük.",
   "editorImportNotAPack": "Bu dosya bir FNM veritabanı değil.",

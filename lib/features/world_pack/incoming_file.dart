@@ -152,6 +152,7 @@ class _IncomingFileListenerState extends ConsumerState<IncomingFileListener> {
   Future<void> _open(String path, {required bool coldStart}) async {
     int? id;
     PackRejection? refused;
+    var classic = false;
     if (path == IncomingFileChannel.tooBig) {
       refused = PackRejection.tooBig;
     } else if (path == IncomingFileChannel.unreadable) {
@@ -162,7 +163,7 @@ class _IncomingFileListenerState extends ConsumerState<IncomingFileListener> {
         await ref.read(seedLoaderProvider).ensureSeeded();
         final result = await ref
             .read(worldPackServiceProvider)
-            .importFile(path);
+            .importFile(path, onClassic: () => classic = true);
         result.fold(
           (value) => id = value,
           (f) => refused =
@@ -188,13 +189,17 @@ class _IncomingFileListenerState extends ConsumerState<IncomingFileListener> {
     if (coldStart) {
       ScaffoldMessenger.maybeOf(
         context,
-      )?.showSnackBar(SnackBar(content: Text(l.editorImported)));
+      )?.showSnackBar(
+        SnackBar(
+          content: Text(classic ? l.editorImportedClassic : l.editorImported),
+        ),
+      );
       _goToPack(packId);
       return;
     }
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(
-        content: Text(l.editorImported),
+        content: Text(classic ? l.editorImportedClassic : l.editorImported),
         action: SnackBarAction(
           key: IncomingFileListener.openActionKey,
           label: l.editorImportOpen,

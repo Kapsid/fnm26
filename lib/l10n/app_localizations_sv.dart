@@ -15088,6 +15088,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get editorImported => 'Databasen importerad';
 
   @override
+  String get editorImportedClassic =>
+      'Databasen importerad, med dess ändringar i Klassiska turneringar';
+
+  @override
   String get editorImportOpen => 'Öppna';
 
   @override

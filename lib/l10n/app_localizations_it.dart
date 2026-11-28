@@ -15169,6 +15169,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get editorImported => 'Database importato';
 
   @override
+  String get editorImportedClassic =>
+      'Database importato, con le sue modifiche alle Coppe classiche';
+
+  @override
   String get editorImportOpen => 'Apri';
 
   @override

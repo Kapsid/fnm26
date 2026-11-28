@@ -21,9 +21,16 @@ class _FakeService implements WorldPackService {
   Result<int> answer;
   final List<String> imported = [];
 
+  /// Whether the file carries Classic Cups edits ([importFile] says so).
+  bool classic = false;
+
   @override
-  Future<Result<int>> importFile(String path) async {
+  Future<Result<int>> importFile(
+    String path, {
+    void Function()? onClassic,
+  }) async {
     imported.add(path);
+    if (classic && answer.isSuccess) onClassic?.call();
     return answer;
   }
 
@@ -156,6 +163,18 @@ void main() {
     expect(location(router), '${Routes.hub}?careerId=3');
     // The cached copy is gone once it is in.
     expect(File(path).existsSync(), isFalse);
+  });
+
+  testWidgets('a file with Classic Cups edits says they came in', (
+    tester,
+  ) async {
+    final service = _FakeService(const Result.success(7))..classic = true;
+    await pumpApp(tester, service);
+    await open(tester, cached('classic.fnmdb'));
+    expect(
+      find.text('Database imported, with its Classic Cups edits'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a warm open leaves an open modal sheet in place', (
@@ -333,7 +352,10 @@ class _ThrowingService extends _FakeService {
   _ThrowingService() : super(const Result.success(0));
 
   @override
-  Future<Result<int>> importFile(String path) async {
+  Future<Result<int>> importFile(
+    String path, {
+    void Function()? onClassic,
+  }) async {
     imported.add(path);
     throw const FileSystemException('gone');
   }

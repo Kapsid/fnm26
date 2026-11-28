@@ -15380,6 +15380,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get editorImported => 'Базу даних імпортовано';
 
   @override
+  String get editorImportedClassic =>
+      'Базу даних імпортовано разом зі змінами в Класичних турнірах';
+
+  @override
   String get editorImportOpen => 'Відкрити';
 
   @override

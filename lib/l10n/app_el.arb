@@ -3750,6 +3750,7 @@
   "editorEdited": "Αλλαγή: {date}",
   "editorCreating": "Αντιγραφή του προεπιλεγμένου κόσμου…",
   "editorImported": "Η βάση δεδομένων εισήχθη",
+  "editorImportedClassic": "Η βάση δεδομένων εισήχθη μαζί με τις αλλαγές στις Κλασικές διοργανώσεις",
   "editorImportOpen": "Άνοιγμα",
   "editorImportTooBig": "Το αρχείο είναι πολύ μεγάλο για βάση δεδομένων.",
   "editorImportNotAPack": "Το αρχείο δεν είναι βάση δεδομένων του FNM.",

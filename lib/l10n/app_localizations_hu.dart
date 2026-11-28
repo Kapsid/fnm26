@@ -15031,6 +15031,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get editorImported => 'Adatbázis importálva';
 
   @override
+  String get editorImportedClassic =>
+      'Adatbázis importálva a Klasszikus tornák módosításaival együtt';
+
+  @override
   String get editorImportOpen => 'Megnyitás';
 
   @override

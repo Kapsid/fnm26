@@ -15002,6 +15002,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get editorImported => 'Veritabanı içe aktarıldı';
 
   @override
+  String get editorImportedClassic =>
+      'Veritabanı, Klasik Turnuvalar düzenlemeleriyle birlikte içe aktarıldı';
+
+  @override
   String get editorImportOpen => 'Aç';
 
   @override

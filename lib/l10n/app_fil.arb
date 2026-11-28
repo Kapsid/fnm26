@@ -3750,6 +3750,7 @@
   "editorEdited": "Na-edit {date}",
   "editorCreating": "Kinokopya ang default na mundo…",
   "editorImported": "Na-import na ang database",
+  "editorImportedClassic": "Na-import na ang database, kasama ang mga binago nito sa Mga Klasikong Torneo",
   "editorImportOpen": "Buksan",
   "editorImportTooBig": "Masyadong malaki ang file para maging database.",
   "editorImportNotAPack": "Hindi FNM database ang file na iyan.",

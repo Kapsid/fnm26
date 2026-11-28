@@ -8,9 +8,11 @@ import 'dart:typed_data';
 import 'package:flutter/foundation.dart' show immutable;
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/util/off_ui.dart';
+import 'package:fnm/domain/services/classic/classic_edits.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/domain/services/world_pack/pack_gzip.dart';
 
+import 'pack_classic.dart';
 import 'pack_rules.dart';
 import 'trophy_normaliser.dart';
 import 'world_pack.dart';
@@ -24,12 +26,14 @@ sealed class PackDecode {
 }
 
 /// A file that passed every check. [trophies] are the normaliser's output,
-/// never the file's own bytes.
+/// never the file's own bytes. [classic] is the file's Classic Cups edits
+/// ([PackClassic]), null when it carries none.
 @immutable
 class PackDecoded extends PackDecode {
-  const PackDecoded(this.pack, this.trophies);
+  const PackDecoded(this.pack, this.trophies, {this.classic});
   final WorldPack pack;
   final Map<String, Uint8List> trophies;
+  final ClassicEdits? classic;
 }
 
 @immutable
@@ -69,7 +73,9 @@ class _CappedSink implements Sink<List<int>> {
   Uint8List take() => _out.takeBytes();
 }
 
-/// The `.fnmdb` file: a gzip of `{format, pack, trophies: {key: base64}}`.
+/// The `.fnmdb` file: a gzip of `{format, pack, trophies: {key: base64}}`,
+/// and, from file format [classicFormat], an optional `classic` (the
+/// Classic Cups editor's edits, [PackClassic]).
 ///
 /// It is data only. Reading one never executes anything: the size is capped,
 /// the unzip is streamed and aborted past [maxJsonBytes], the JSON is read
@@ -108,11 +114,29 @@ abstract final class PackCodec {
 
   static const _topKeys = {'format', 'pack', 'trophies'};
 
+  /// The file's own format when it carries a `classic` section: one past
+  /// [kPackFormatVersion], so a build from before it (which refuses a
+  /// top-level key it does not know) says the file is from a newer version
+  /// instead of calling it broken. The pack inside keeps its own
+  /// [WorldPack.formatVersion]; only the file's `format` says 11. A file
+  /// without the section is written exactly as before.
+  static const int classicFormat = 11;
+
+  /// The newest file `format` this build reads.
+  static const int maxFileFormat = classicFormat;
+
   /// [p] as a `.fnmdb` file, in the oldest format that holds it
   /// ([WorldPack.asWritten]): format 3, which a 1.1.x build without managers
   /// reads, unless it names managers (format 4), sets an industry or a
   /// handle (5) or adds a reporter or a stadium (6).
-  static Uint8List encode(WorldPack p, Map<String, Uint8List> trophies) {
+  ///
+  /// [classic], when given and not empty, rides along as the `classic`
+  /// section, and the file is format [classicFormat].
+  static Uint8List encode(
+    WorldPack p,
+    Map<String, Uint8List> trophies, {
+    ClassicEdits? classic,
+  }) {
     var written = p.asWritten;
     // A picture past the first nine (the regional cups'): a 1.1.2 build
     // refuses more than nine, so the file says it is format 9 and such a
@@ -120,12 +144,14 @@ abstract final class PackCodec {
     if (trophies.length > legacyMaxTrophies && written.formatVersion < 9) {
       written = written.copyWith(formatVersion: 9);
     }
+    final withClassic = classic != null && classic.toJson().isNotEmpty;
     final json = jsonEncode({
-      'format': written.formatVersion,
+      'format': withClassic ? classicFormat : written.formatVersion,
       'pack': written.toJson(),
       'trophies': {
         for (final e in trophies.entries) e.key: base64Encode(e.value),
       },
+      if (withClassic) 'classic': classic.toJson(),
     });
     return gzipBytes(utf8.encode(json));
   }
@@ -154,11 +180,22 @@ abstract final class PackCodec {
     }
     final format = top['format'];
     if (format is! int) return const PackRejected(PackRejection.notAPack);
-    if (format > kPackFormatVersion) {
+    if (format > maxFileFormat) {
       return const PackRejected(PackRejection.newerFormat);
     }
-    if (top.length != _topKeys.length || !top.keys.every(_topKeys.contains)) {
+    // `classic` only from [classicFormat] on, as an older build would see.
+    final hasClassic = top.containsKey('classic');
+    if (hasClassic && format < classicFormat) {
       return const PackRejected(PackRejection.badData);
+    }
+    if (top.length != _topKeys.length + (hasClassic ? 1 : 0) ||
+        !top.keys.every((k) => _topKeys.contains(k) || k == 'classic')) {
+      return const PackRejected(PackRejection.badData);
+    }
+    ClassicEdits? classic;
+    if (hasClassic) {
+      classic = PackClassic.read(top['classic']);
+      if (classic == null) return const PackRejected(PackRejection.badData);
     }
     final rawPack = top['pack'];
     final rawTrophies = top['trophies'];
@@ -216,6 +253,7 @@ abstract final class PackCodec {
     return PackDecoded(
       pack.copyWith(trophies: trophies.keys.toSet()),
       trophies,
+      classic: classic,
     );
   }
 
