@@ -231,11 +231,14 @@ class _StadiumMapState extends State<StadiumMap> {
                           stadiumPinRadius(p.capacity) * 2 + 8,
                         ),
                         label: p.city,
+                        // While placing, a city that may take a new ground
+                        // picks it; any other marker still opens its card,
+                        // never a tap that does nothing.
                         onTap: () {
-                          if (!widget.picking) {
-                            widget.onPin(p);
-                          } else if (candidates.contains(p.city)) {
+                          if (widget.picking && candidates.contains(p.city)) {
                             widget.onCandidate?.call(p.city);
+                          } else {
+                            widget.onPin(p);
                           }
                         },
                       ),
@@ -828,10 +831,10 @@ class _Inset extends StatelessWidget {
               at: fit.apply(geo.cities[p.city]!) + offsets[p.index]!,
               label: p.city,
               onTap: () {
-                if (!picking) {
-                  onPin(p);
-                } else if (candidates.contains(p.city)) {
+                if (picking && candidates.contains(p.city)) {
                   onCandidate?.call(p.city);
+                } else {
+                  onPin(p);
                 }
               },
             ),

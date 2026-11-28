@@ -24,7 +24,7 @@ import 'package:fnm/features/federation/host_bid_providers.dart';
 import 'package:fnm/features/federation/host_bid_screen.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/features/federation/national_stadium_providers.dart'
-    show nationalStadiumsViewProvider;
+    show freeFunds, nationalStadiumsViewProvider;
 import 'package:fnm/features/federation/national_stadiums_screen.dart';
 import 'package:fnm/features/federation/staff_card.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
@@ -185,7 +185,18 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
       await _confirmGrant(fresh, alloc, spend);
       return;
     }
-    if (spend > fresh.budget) return;
+    // Held to the free funds the sliders were held to, read from that fresh
+    // balance: a stadium work ordered from the page this screen opens has
+    // already come off it, so a split made before the work cannot be
+    // confirmed past what is left, and the wage bill is never spent either.
+    // Refused, the sliders read the money again and the button comes back.
+    if (spend > freeFunds(fresh)) {
+      container
+        ..invalidate(federationFundsProvider(careerId))
+        ..invalidate(nationalStadiumsViewProvider(careerId));
+      if (mounted) setState(() => _busy = false);
+      return;
+    }
     await repo.setInvestment(widget.careerId, fresh.cyclePointer, alloc);
     await repo.setBudget(widget.careerId, fresh.budget - spend);
     await comp.markDrawWatched(

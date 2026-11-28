@@ -26,7 +26,12 @@ final Map<int, List<String>> _cities = {
 
 /// [nationId]'s real national set, untouched, in an open window with money
 /// for any work.
-NationalStadiumsView _view(int nationId, {bool window = true}) {
+NationalStadiumsView _view(
+  int nationId, {
+  bool window = true,
+  int freeFunds = 90000000,
+  List<String>? cities,
+}) {
   final all = NationalStadiums.forNation(
     nationId: nationId,
     seed: seedStadiums(nationId, _cities),
@@ -37,9 +42,9 @@ NationalStadiumsView _view(int nationId, {bool window = true}) {
     nationId: nationId,
     cycle: 1,
     stadiums: NationalStadiums.nationalSet(all),
-    cities: _cities[nationId]!,
+    cities: cities ?? _cities[nationId]!,
     window: window,
-    freeFunds: 90000000,
+    freeFunds: freeFunds,
     income: 1200000,
     reputation: 0,
     resizedThisCycle: const {},
@@ -56,13 +61,20 @@ Future<void> _pump(
   Size size = _phone,
   Locale locale = const Locale('en'),
   bool window = true,
+  int freeFunds = 90000000,
+  List<String>? cities,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   tester.platformDispatcher.textScaleFactorTestValue = 1.4;
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  final v = _view(nationId, window: window);
+  final v = _view(
+    nationId,
+    window: window,
+    freeFunds: freeFunds,
+    cities: cities,
+  );
   await tester.pumpApp(
     const NationalStadiumsScreen(careerId: 1),
     locale: locale,
@@ -252,6 +264,65 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  group('a blocked upgrade says why on the marker\'s card', () {
+    Finder inSheet(Finder f) => find.descendant(
+      of: find.byKey(NationalStadiumsScreen.sheetKey),
+      matching: f,
+    );
+
+    for (final size in [_phone, _tablet]) {
+      testWidgets('short of funds: the button is off beside the free funds '
+          '($size)', (tester) async {
+        await _pump(tester, 45, size: size, freeFunds: 1000000);
+        await tester.tap(find.byKey(StadiumMap.pinKey(0)));
+        await tester.pumpAndSettle();
+        expect(find.byKey(NationalStadiumsScreen.sheetKey), findsOneWidget);
+        final up = find.byKey(NationalStadiumsScreen.upgradeKey(0));
+        expect(tester.widget<OutlinedButton>(up).onPressed, isNull);
+        expect(inSheet(find.text('Free funds: €1M')), findsOneWidget);
+      });
+
+      testWidgets('the window shut: the card says when works are ordered '
+          '($size)', (tester) async {
+        await _pump(tester, 45, size: size, window: false);
+        await tester.tap(find.byKey(StadiumMap.pinKey(0)));
+        await tester.pumpAndSettle();
+        final up = find.byKey(NationalStadiumsScreen.upgradeKey(0));
+        expect(tester.widget<OutlinedButton>(up).onPressed, isNull);
+        expect(
+          inSheet(
+            find.text(
+              'Works are ordered at the start of a cycle, before the budget '
+              'is set.',
+            ),
+          ),
+          findsOneWidget,
+        );
+      });
+    }
+
+    testWidgets('while placing a new ground, a marker no build can take '
+        'still opens its card', (tester) async {
+      final pinned = _view(45).stadiums.first.city;
+      await _pump(
+        tester,
+        45,
+        cities: [
+          for (final c in _cities[45]!)
+            if (c != pinned) c,
+        ],
+      );
+      await tester.tap(find.byKey(NationalStadiumsScreen.mapBuildKey));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(StadiumMap.pinKey(0)));
+      await tester.pumpAndSettle();
+      expect(find.byKey(NationalStadiumsScreen.sheetKey), findsOneWidget);
+      expect(find.byType(AlertDialog), findsNothing);
+      final up = find.byKey(NationalStadiumsScreen.upgradeKey(0));
+      expect(tester.widget<OutlinedButton>(up).onPressed, isNotNull);
+    });
   });
 
   testWidgets('Madeira sits in an inset, its ground tappable', (tester) async {
