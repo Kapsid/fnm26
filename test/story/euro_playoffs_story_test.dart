@@ -431,8 +431,9 @@ void main() {
       'a side through a four-team path takes its slot',
       // Three hosts, one of them out on a held place: three paths. (The
       // 20th European before the 1.1.3 secondary positions moved
-      // background elevens; the 18th since.)
-      () => entrantStory(27, 18, euro28: true, ties: false),
+      // background elevens; seed 27 and the 18th before every background
+      // XI kept to its lines; seed 70 and the 16th since.)
+      () => entrantStory(70, 16, euro28: true, ties: false),
       timeout: const Timeout(Duration(minutes: 30)),
     );
     test(
