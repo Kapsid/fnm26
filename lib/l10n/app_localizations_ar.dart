@@ -1398,6 +1398,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tacticsSheetSwap => 'تبديل';
 
   @override
+  String get tacticsSubBoxDetails => 'المركز والدور والتحرك';
+
+  @override
   String get tacticsSheetProfile => 'الملف';
 
   @override

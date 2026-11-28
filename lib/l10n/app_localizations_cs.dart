@@ -1400,6 +1400,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tacticsSheetSwap => 'Vyměnit';
 
   @override
+  String get tacticsSubBoxDetails => 'Pozice, role a pohyb';
+
+  @override
   String get tacticsSheetProfile => 'Profil';
 
   @override

@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "Di posisi ini",
   "tacticsSheetFitSemantics": "Kecocokan posisi: {dots} dari 5",
   "tacticsSheetSwap": "Tukar",
+  "tacticsSubBoxDetails": "Posisi, peran, dan pergerakan",
   "tacticsSheetProfile": "Profil",
   "tacticsSheetRecommended": "Disarankan",
   "tacticsSheetRunHint": "Ketuk arah untuk panahmu sendiri. Bagian tengah mengembalikan pergerakan peran.",

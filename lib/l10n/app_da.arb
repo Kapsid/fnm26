@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "På denne position",
   "tacticsSheetFitSemantics": "Egnethed til positionen: {dots} af 5",
   "tacticsSheetSwap": "Byt",
+  "tacticsSubBoxDetails": "Position, rolle og bevægelse",
   "tacticsSheetProfile": "Profil",
   "tacticsSheetRecommended": "Anbefalet",
   "tacticsSheetRunHint": "Tryk på en retning for din egen pil. Midten giver rollens løb tilbage.",

@@ -98,8 +98,20 @@ void main() {
       )
       .data!;
 
+  /// In a match a tap on a disc opens the substitution box; its top button
+  /// opens the man's sheet.
+  Future<void> openSheet(WidgetTester tester, int slot) async {
+    await tester.tap(disc(slot));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(InMatchTacticsKeys.subBoxDetails));
+    await tester.pumpAndSettle();
+  }
+
+  /// Closes the sheet, back onto the box, and then the box.
   Future<void> closeSheet(WidgetTester tester) async {
     Navigator.of(tester.element(find.byKey(SlotSheetKeys.sheet))).pop();
+    await tester.pumpAndSettle();
+    Navigator.of(tester.element(find.byKey(InMatchTacticsKeys.subBox))).pop();
     await tester.pumpAndSettle();
   }
 
@@ -113,8 +125,7 @@ void main() {
   ) async {
     final l = await open(tester);
     expect(badge(tester, 6), 'CM');
-    await tester.tap(disc(6));
-    await tester.pumpAndSettle();
+    await openSheet(tester, 6);
     expect(find.byKey(SlotSheetKeys.postRow), findsOneWidget);
     await tester.tap(find.byKey(SlotSheetKeys.post(PlayerPosition.dm)));
     await tester.pumpAndSettle();
@@ -144,10 +155,10 @@ void main() {
       ..physicalSize = const Size(320, 690);
     addTearDown(tester.view.reset);
     await open(tester, width: 320, height: 690, locale: const Locale('cs'));
+    // In a match the tap opens the substitution box: the picker itself.
     await tester.tap(disc(6));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(SlotSheetKeys.swap));
-    await tester.pumpAndSettle();
+    expect(find.byKey(InMatchTacticsKeys.subBox), findsOneWidget);
     final names = find.descendant(
       of: find.byType(ListTile),
       matching: find.byWidgetPredicate(
@@ -188,8 +199,7 @@ void main() {
       );
       // A switched slot (reset shown) and a slot over the limit (note shown).
       for (final slot in [6, 9]) {
-        await tester.tap(disc(slot));
-        await tester.pumpAndSettle();
+        await openSheet(tester, slot);
         expect(find.byKey(SlotSheetKeys.postRow), findsOneWidget);
         expect(tester.takeException(), isNull, reason: 'slot $slot');
         // The position row's own copy.
@@ -209,8 +219,7 @@ void main() {
     tester,
   ) async {
     await open(tester);
-    await tester.tap(disc(2)); // a centre-back
-    await tester.pumpAndSettle();
+    await openSheet(tester, 2); // a centre-back
     expect(find.byKey(SlotSheetKeys.sheet), findsOneWidget);
     expect(find.byKey(SlotSheetKeys.postRow), findsNothing);
     expect(find.byKey(SlotSheetKeys.post(PlayerPosition.cb)), findsNothing);
@@ -225,8 +234,7 @@ void main() {
         7: PlayerPosition.am,
       }),
     );
-    await tester.tap(disc(9)); // the striker
-    await tester.pumpAndSettle();
+    await openSheet(tester, 9); // the striker
     expect(find.byKey(SlotSheetKeys.postLimit), findsOneWidget);
     expect(find.text(l.tacticsSlotSwitchLimit), findsOneWidget);
     await tester.tap(find.byKey(SlotSheetKeys.post(PlayerPosition.am)));
@@ -235,8 +243,7 @@ void main() {
     await closeSheet(tester);
 
     // A switched slot's own place is always offered, and brings back room.
-    await tester.tap(disc(7));
-    await tester.pumpAndSettle();
+    await openSheet(tester, 7);
     await tester.tap(find.byKey(SlotSheetKeys.post(PlayerPosition.cm)));
     await tester.pumpAndSettle();
     expect(badge(tester, 7), 'CM');

@@ -11,6 +11,7 @@ import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player_role.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/services/match/card_status.dart';
+import 'package:fnm/features/tactics/in_match_tactics.dart';
 import 'package:fnm/features/tactics/pitch_plan.dart';
 import 'package:fnm/features/tactics/player_slot_sheet.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart';
@@ -169,7 +170,10 @@ void main() {
       // One more role and some runs through the men's sheets, and the
       // right-back pushed on.
       Future<void> inSheet(int slot, List<Key> keys) async {
+        // The substitution box first, his sheet from its top button.
         await tester.tap(find.byKey(ValueKey('pitchDisc$slot')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(InMatchTacticsKeys.subBoxDetails));
         await tester.pumpAndSettle();
         for (final k in keys) {
           await tester.ensureVisible(find.byKey(k));
@@ -178,6 +182,10 @@ void main() {
           await tester.pumpAndSettle();
         }
         Navigator.of(tester.element(find.byKey(SlotSheetKeys.sheet))).pop();
+        await tester.pumpAndSettle();
+        Navigator.of(
+          tester.element(find.byKey(InMatchTacticsKeys.subBox)),
+        ).pop();
         await tester.pumpAndSettle();
       }
 

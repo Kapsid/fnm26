@@ -1375,6 +1375,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get tacticsSheetSwap => 'Bytt';
 
   @override
+  String get tacticsSubBoxDetails => 'Posisjon, rolle og bevegelse';
+
+  @override
   String get tacticsSheetProfile => 'Profil';
 
   @override

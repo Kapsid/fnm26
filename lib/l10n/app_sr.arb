@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "На овој позицији",
   "tacticsSheetFitSemantics": "Погодност за позицију: {dots} од 5",
   "tacticsSheetSwap": "Замени",
+  "tacticsSubBoxDetails": "Позиција, улога и кретање",
   "tacticsSheetProfile": "Профил",
   "tacticsSheetRecommended": "Препоручено",
   "tacticsSheetRunHint": "Додирни смер за сопствену стрелицу. Средина враћа кретање улоге.",

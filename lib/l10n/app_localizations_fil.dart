@@ -1347,6 +1347,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get tacticsSheetSwap => 'Palitan';
 
   @override
+  String get tacticsSubBoxDetails => 'Posisyon, role at galaw';
+
+  @override
   String get tacticsSheetProfile => 'Profile';
 
   @override

@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "En esta posición",
   "tacticsSheetFitSemantics": "Encaje en la posición: {dots} de 5",
   "tacticsSheetSwap": "Cambiar",
+  "tacticsSubBoxDetails": "Posición, rol y movimiento",
   "tacticsSheetProfile": "Perfil",
   "tacticsSheetRecommended": "Recomendado",
   "tacticsSheetRunHint": "Toca una dirección para tu propia flecha. El centro recupera el desmarque del rol.",

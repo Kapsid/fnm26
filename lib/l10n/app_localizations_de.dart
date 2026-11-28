@@ -1398,6 +1398,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tacticsSheetSwap => 'Tauschen';
 
   @override
+  String get tacticsSubBoxDetails => 'Position, Rolle und Laufweg';
+
+  @override
   String get tacticsSheetProfile => 'Profil';
 
   @override

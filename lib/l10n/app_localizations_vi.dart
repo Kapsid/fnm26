@@ -1341,6 +1341,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tacticsSheetSwap => 'Đổi';
 
   @override
+  String get tacticsSubBoxDetails => 'Vị trí, vai trò và di chuyển';
+
+  @override
   String get tacticsSheetProfile => 'Hồ sơ';
 
   @override

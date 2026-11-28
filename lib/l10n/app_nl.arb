@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "Op deze positie",
   "tacticsSheetFitSemantics": "Geschiktheid voor de positie: {dots} van 5",
   "tacticsSheetSwap": "Wissel",
+  "tacticsSubBoxDetails": "Positie, rol en beweging",
   "tacticsSheetProfile": "Profiel",
   "tacticsSheetRecommended": "Aanbevolen",
   "tacticsSheetRunHint": "Tik op een richting voor je eigen pijl. Het midden zet de loopactie van de rol terug.",

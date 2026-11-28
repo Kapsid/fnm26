@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "Nesta posição",
   "tacticsSheetFitSemantics": "Adequação à posição: {dots} de 5",
   "tacticsSheetSwap": "Trocar",
+  "tacticsSubBoxDetails": "Posição, função e movimentação",
   "tacticsSheetProfile": "Perfil",
   "tacticsSheetRecommended": "Recomendada",
   "tacticsSheetRunHint": "Toque em uma direção para sua própria seta. O centro restaura o movimento da função.",

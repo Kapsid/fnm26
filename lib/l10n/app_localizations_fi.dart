@@ -1393,6 +1393,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tacticsSheetSwap => 'Vaihda';
 
   @override
+  String get tacticsSubBoxDetails => 'Pelipaikka, rooli ja liikkuminen';
+
+  @override
   String get tacticsSheetProfile => 'Profiili';
 
   @override

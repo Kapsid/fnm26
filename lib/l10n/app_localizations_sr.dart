@@ -1397,6 +1397,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String get tacticsSheetSwap => 'Замени';
 
   @override
+  String get tacticsSubBoxDetails => 'Позиција, улога и кретање';
+
+  @override
   String get tacticsSheetProfile => 'Профил';
 
   @override

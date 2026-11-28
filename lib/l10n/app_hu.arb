@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "Ezen a poszton",
   "tacticsSheetFitSemantics": "Alkalmasság a posztra: {dots}/5",
   "tacticsSheetSwap": "Csere",
+  "tacticsSubBoxDetails": "Poszt, szerep és mozgás",
   "tacticsSheetProfile": "Profil",
   "tacticsSheetRecommended": "Ajánlott",
   "tacticsSheetRunHint": "Koppints egy irányra a saját nyíladhoz. A közép visszaállítja a szerep mozgását.",

@@ -1377,6 +1377,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get tacticsSheetSwap => 'Byt';
 
   @override
+  String get tacticsSubBoxDetails => 'Position, roll och rörelse';
+
+  @override
   String get tacticsSheetProfile => 'Profil';
 
   @override

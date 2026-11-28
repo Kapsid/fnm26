@@ -1295,6 +1295,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tacticsSheetSwap => '入れ替え';
 
   @override
+  String get tacticsSubBoxDetails => 'ポジション・役割・動き';
+
+  @override
   String get tacticsSheetProfile => 'プロフィール';
 
   @override

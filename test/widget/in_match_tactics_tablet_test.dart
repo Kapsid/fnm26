@@ -22,16 +22,17 @@ void main() {
     });
   }
 
-  testWidgets('a slot picker closes on its own, the editor stays', (
+  testWidgets('a tap opens the substitution box, which closes on a pick', (
     tester,
   ) async {
     await openEditor(tester, size: kTabletSize, tabletLayout: true);
     await tester.tap(find.byKey(const ValueKey('pitchDisc10')));
     await tester.pumpAndSettle();
-    expect(find.byKey(SlotSheetKeys.sheet), findsOneWidget, reason: 'panel');
-    await tester.tap(find.byKey(SlotSheetKeys.swap));
-    await tester.pumpAndSettle();
-    expect(find.byType(Dialog), findsOneWidget, reason: 'picker is open');
+    // The box first, not the man's sheet.
+    expect(find.byType(Dialog), findsOneWidget, reason: 'box is open');
+    expect(find.byKey(InMatchTacticsKeys.subBox), findsOneWidget);
+    expect(find.byKey(InMatchTacticsKeys.subBoxDetails), findsOneWidget);
+    expect(find.byKey(SlotSheetKeys.sheet), findsNothing);
     await tester.tap(
       find.descendant(
         of: find.byType(Dialog),
@@ -39,17 +40,28 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(Dialog), findsNothing, reason: 'picker closed');
-    // The panel stays, on the man who came on.
-    expect(
-      find.descendant(
-        of: find.byKey(SlotSheetKeys.sheet),
-        matching: find.text('Bench12'),
-      ),
-      findsOneWidget,
-    );
+    expect(find.byType(Dialog), findsNothing, reason: 'box closed');
+    expect(find.byKey(SlotSheetKeys.sheet), findsNothing);
     expect(find.byKey(InMatchTacticsKeys.tabletLayout), findsOneWidget);
     expect(find.text(enL.tacticsSubsUsed(1, 5)), findsOneWidget);
+  });
+
+  testWidgets('the box opens his sheet as the side panel, without Swap', (
+    tester,
+  ) async {
+    await openEditor(tester, size: kTabletSize, tabletLayout: true);
+    await tester.tap(find.byKey(const ValueKey('pitchDisc10')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(InMatchTacticsKeys.subBoxDetails));
+    await tester.pumpAndSettle();
+    expect(find.byKey(SlotSheetKeys.sheet), findsOneWidget, reason: 'panel');
+    expect(find.byKey(SlotSheetKeys.swap), findsNothing);
+    // Closing the panel comes back to the box.
+    Navigator.of(tester.element(find.byKey(SlotSheetKeys.sheet))).pop();
+    await tester.pumpAndSettle();
+    expect(find.byKey(SlotSheetKeys.sheet), findsNothing);
+    expect(find.byKey(InMatchTacticsKeys.subBox), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('narrow window falls back to the phone editor', (tester) async {

@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "このポジションでの適性",
   "tacticsSheetFitSemantics": "ポジション適性：5段階中{dots}",
   "tacticsSheetSwap": "入れ替え",
+  "tacticsSubBoxDetails": "ポジション・役割・動き",
   "tacticsSheetProfile": "プロフィール",
   "tacticsSheetRecommended": "おすすめ",
   "tacticsSheetRunHint": "方向をタップすると独自の矢印になります。中央で役割の動きに戻ります。",

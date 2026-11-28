@@ -1344,6 +1344,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tacticsSheetSwap => 'Zamień';
 
   @override
+  String get tacticsSubBoxDetails => 'Pozycja, rola i ruch';
+
+  @override
   String get tacticsSheetProfile => 'Profil';
 
   @override

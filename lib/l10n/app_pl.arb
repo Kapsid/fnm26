@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "Na tej pozycji",
   "tacticsSheetFitSemantics": "Dopasowanie do pozycji: {dots} z 5",
   "tacticsSheetSwap": "Zamień",
+  "tacticsSubBoxDetails": "Pozycja, rola i ruch",
   "tacticsSheetProfile": "Profil",
   "tacticsSheetRecommended": "Polecana",
   "tacticsSheetRunHint": "Dotknij kierunku, by ustawić własną strzałkę. Środek przywraca ruch roli.",

@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "In questo ruolo",
   "tacticsSheetFitSemantics": "Adattamento al ruolo: {dots} su 5",
   "tacticsSheetSwap": "Cambia",
+  "tacticsSubBoxDetails": "Ruolo in campo, compito e movimento",
   "tacticsSheetProfile": "Profilo",
   "tacticsSheetRecommended": "Consigliato",
   "tacticsSheetRunHint": "Tocca una direzione per la tua freccia. Il centro ripristina il movimento del compito.",

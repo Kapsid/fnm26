@@ -10,6 +10,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player_role.dart';
 import 'package:fnm/domain/entities/tactics.dart';
+import 'package:fnm/features/tactics/in_match_tactics.dart';
 import 'package:fnm/features/tactics/pitch_plan.dart';
 import 'package:fnm/features/tactics/player_slot_sheet.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart';
@@ -169,11 +170,16 @@ void main() {
     // sheet replaces his wing-back run with his arrow, and the mark shows.
     final mark = find.byKey(const ValueKey('pitchFullBack4'));
     expect(mark, findsNothing);
+    // In a match: the substitution box, then his sheet from its top.
     await tester.tap(find.byKey(const ValueKey('pitchDisc4')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(InMatchTacticsKeys.subBoxDetails));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(SlotSheetKeys.run(MoveArrow.forward)));
     await tester.pumpAndSettle();
     Navigator.of(tester.element(find.byKey(SlotSheetKeys.sheet))).pop();
+    await tester.pumpAndSettle();
+    Navigator.of(tester.element(find.byKey(InMatchTacticsKeys.subBox))).pop();
     await tester.pumpAndSettle();
     expect(mark, findsOneWidget);
     expect(

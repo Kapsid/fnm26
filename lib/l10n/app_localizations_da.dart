@@ -1358,6 +1358,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get tacticsSheetSwap => 'Byt';
 
   @override
+  String get tacticsSubBoxDetails => 'Position, rolle og bevægelse';
+
+  @override
   String get tacticsSheetProfile => 'Profil';
 
   @override

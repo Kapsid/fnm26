@@ -1298,6 +1298,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tacticsSheetSwap => '교체';
 
   @override
+  String get tacticsSubBoxDetails => '포지션·역할·움직임';
+
+  @override
   String get tacticsSheetProfile => '프로필';
 
   @override

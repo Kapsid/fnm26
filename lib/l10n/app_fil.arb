@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "Sa posisyong ito",
   "tacticsSheetFitSemantics": "Bagay sa posisyon: {dots} sa 5",
   "tacticsSheetSwap": "Palitan",
+  "tacticsSubBoxDetails": "Posisyon, role at galaw",
   "tacticsSheetProfile": "Profile",
   "tacticsSheetRecommended": "Inirerekomenda",
   "tacticsSheetRunHint": "I-tap ang isang direksyon para sa sarili mong arrow. Ibinabalik ng gitna ang takbo ng role.",

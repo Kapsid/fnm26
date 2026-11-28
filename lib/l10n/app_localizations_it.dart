@@ -1386,6 +1386,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tacticsSheetSwap => 'Cambia';
 
   @override
+  String get tacticsSubBoxDetails => 'Ruolo in campo, compito e movimento';
+
+  @override
   String get tacticsSheetProfile => 'Profilo';
 
   @override

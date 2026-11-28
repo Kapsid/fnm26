@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "Ở vị trí này",
   "tacticsSheetFitSemantics": "Độ phù hợp với vị trí: {dots}/5",
   "tacticsSheetSwap": "Đổi",
+  "tacticsSubBoxDetails": "Vị trí, vai trò và di chuyển",
   "tacticsSheetProfile": "Hồ sơ",
   "tacticsSheetRecommended": "Đề xuất",
   "tacticsSheetRunHint": "Chạm vào một hướng để đặt mũi tên riêng. Ô giữa trả lại hướng chạy của vai trò.",

@@ -3,12 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player_role.dart';
 import 'package:fnm/domain/entities/tactics.dart';
+import 'package:fnm/features/tactics/in_match_tactics.dart';
 import 'package:fnm/features/tactics/pitch_plan.dart';
 import 'package:fnm/features/tactics/player_slot_sheet.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart';
 
 import '../helpers/expect_whole.dart';
 import '../helpers/in_match_editor.dart';
+import '../helpers/seeded_save.dart' show enL;
 
 /// The set runs drawn on the pitch, by slot.
 Map<int, PitchRun> _arrows(WidgetTester tester) {
@@ -20,13 +22,31 @@ Map<int, PitchRun> _arrows(WidgetTester tester) {
 }
 
 /// Roles and runs in the in-match editor, on its one pitch: a tap on a disc
-/// opens the man's sheet, where his place, role and run are set, and what
-/// is set comes back with the confirmed setup. 4-4-2: slot 5 is the left
-/// midfielder, slot 9 a striker.
+/// opens the substitution box, whose top button opens the man's sheet, where
+/// his place, role and run are set, and what is set comes back with the
+/// confirmed setup. 4-4-2: slot 5 is the left midfielder, slot 9 a striker.
 void main() {
+  /// Taps the disc in [slot]: the substitution box, then its details button.
+  Future<void> openSheet(WidgetTester tester, int slot) async {
+    await tester.tap(find.byKey(ValueKey('pitchDisc$slot')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(InMatchTacticsKeys.subBox), findsOneWidget);
+    expect(find.byKey(SlotSheetKeys.sheet), findsNothing);
+    await tester.tap(find.byKey(InMatchTacticsKeys.subBoxDetails));
+    await tester.pumpAndSettle();
+    expect(find.byKey(SlotSheetKeys.sheet), findsOneWidget);
+    // The box is the swap already: the sheet over it has no Swap of its own.
+    expect(find.byKey(SlotSheetKeys.swap), findsNothing);
+  }
+
+  /// Closes the sheet, back onto the box, and then the box.
   Future<void> close(WidgetTester tester) async {
     Navigator.of(tester.element(find.byKey(SlotSheetKeys.sheet))).pop();
     await tester.pumpAndSettle();
+    expect(find.byKey(InMatchTacticsKeys.subBox), findsOneWidget);
+    Navigator.of(tester.element(find.byKey(InMatchTacticsKeys.subBox))).pop();
+    await tester.pumpAndSettle();
+    expect(find.byKey(InMatchTacticsKeys.subBox), findsNothing);
   }
 
   Future<void> setRoleAndRun(WidgetTester tester) async {
@@ -34,8 +54,7 @@ void main() {
     // small info button.
     expect(find.byType(SegmentedButton<bool>), findsNothing);
     expect(find.byKey(PitchPlanKeys.legendButton), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('pitchDisc9')));
-    await tester.pumpAndSettle();
+    await openSheet(tester, 9);
     await tester.tap(find.byKey(SlotSheetKeys.role(PlayerRole.poacher)));
     await tester.pumpAndSettle();
     expectNothingCut(tester, 'the in-match sheet');
@@ -43,9 +62,10 @@ void main() {
     expect(find.byKey(PitchPlanKeys.tag(9)), findsOneWidget);
 
     // The left midfielder's sheet: his first run, on the compass.
-    await tester.tap(find.byKey(const ValueKey('pitchDisc5')));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byKey(SlotSheetKeys.run(MoveArrow.forward)));
+    await openSheet(tester, 5);
+    await tester.ensureVisible(
+      find.byKey(SlotSheetKeys.run(MoveArrow.forward)),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(SlotSheetKeys.run(MoveArrow.forward)));
     await tester.pumpAndSettle();
@@ -91,8 +111,7 @@ void main() {
       'place switched in the sheet comes back too', (tester) async {
     final outcome = await openEditor(tester, size: const Size(400, 2600));
     await setRoleAndRun(tester);
-    await tester.tap(find.byKey(const ValueKey('pitchDisc5')));
-    await tester.pumpAndSettle();
+    await openSheet(tester, 5);
     // Each run the place offers in turn: only one is ever drawn.
     for (final a in MoveArrowX.optionsFor(PlayerPosition.lm)) {
       await tester.tap(find.byKey(SlotSheetKeys.run(a)));
@@ -121,17 +140,47 @@ void main() {
     expect(outcome.result!.switches.bySlot[5], PlayerPosition.lw);
   });
 
-  testWidgets('Swap in the sheet brings a man on through the sub rules', (
+  testWidgets('a pick in the box brings a man on through the sub rules', (
     tester,
   ) async {
     final outcome = await openEditor(tester, size: const Size(400, 2600));
     await tester.tap(find.byKey(const ValueKey('pitchDisc9')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(SlotSheetKeys.swap));
+    final box = find.byKey(InMatchTacticsKeys.subBox);
+    expect(box, findsOneWidget);
+    await tester.tap(
+      find.descendant(of: box, matching: find.text('Bench12')),
+    );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Bench12').last);
+    // The box closes onto the editor, the change counted.
+    expect(find.byKey(InMatchTacticsKeys.subBox), findsNothing);
+    expect(find.byKey(SlotSheetKeys.sheet), findsNothing);
+    expect(find.text(enL.tacticsSubsUsed(1, 5)), findsOneWidget);
+    await tester.tap(find.text('APPLY'));
     await tester.pumpAndSettle();
-    // The sheet stays, on the man who came on.
+    expect(outcome.result!.lineup[9], 12);
+  });
+
+  testWidgets('a role set from the box sticks, and the box still subs him', (
+    tester,
+  ) async {
+    final outcome = await openEditor(tester, size: const Size(400, 2600));
+    await openSheet(tester, 9);
+    await tester.tap(find.byKey(SlotSheetKeys.role(PlayerRole.poacher)));
+    await tester.pumpAndSettle();
+    expect(find.byKey(PitchPlanKeys.tag(9)), findsOneWidget);
+    // Closing the sheet comes back to the box, and a pick there is a sub.
+    Navigator.of(tester.element(find.byKey(SlotSheetKeys.sheet))).pop();
+    await tester.pumpAndSettle();
+    final box = find.byKey(InMatchTacticsKeys.subBox);
+    expect(box, findsOneWidget);
+    await tester.tap(
+      find.descendant(of: box, matching: find.text('Bench12')),
+    );
+    await tester.pumpAndSettle();
+    expect(box, findsNothing);
+    // His sheet again, on the man who came on: the place keeps its role.
+    await openSheet(tester, 9);
     expect(
       find.descendant(
         of: find.byKey(SlotSheetKeys.sheet),
@@ -143,5 +192,6 @@ void main() {
     await tester.tap(find.text('APPLY'));
     await tester.pumpAndSettle();
     expect(outcome.result!.lineup[9], 12);
+    expect(outcome.result!.roles.bySlot[9], PlayerRole.poacher);
   });
 }

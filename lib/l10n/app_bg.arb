@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "На тази позиция",
   "tacticsSheetFitSemantics": "Пригодност за позицията: {dots} от 5",
   "tacticsSheetSwap": "Смени",
+  "tacticsSubBoxDetails": "Позиция, роля и движение",
   "tacticsSheetProfile": "Профил",
   "tacticsSheetRecommended": "Препоръчана",
   "tacticsSheetRunHint": "Докосни посока за своя стрелка. Центърът връща движението на ролята.",

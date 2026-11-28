@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "इस पोज़िशन पर",
   "tacticsSheetFitSemantics": "पोज़िशन के लिए फ़िट: 5 में से {dots}",
   "tacticsSheetSwap": "बदलें",
+  "tacticsSubBoxDetails": "पोज़िशन, भूमिका और मूवमेंट",
   "tacticsSheetProfile": "प्रोफ़ाइल",
   "tacticsSheetRecommended": "सुझाया गया",
   "tacticsSheetRunHint": "अपना तीर लगाने के लिए कोई दिशा टैप करें। बीच वाला बटन भूमिका का रन वापस लाता है।",

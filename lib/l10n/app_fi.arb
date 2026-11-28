@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "Tällä pelipaikalla",
   "tacticsSheetFitSemantics": "Sopivuus pelipaikalle: {dots}/5",
   "tacticsSheetSwap": "Vaihda",
+  "tacticsSubBoxDetails": "Pelipaikka, rooli ja liikkuminen",
   "tacticsSheetProfile": "Profiili",
   "tacticsSheetRecommended": "Suositeltu",
   "tacticsSheetRunHint": "Napauta suuntaa saadaksesi oman nuolen. Keskikohta palauttaa roolin juoksun.",

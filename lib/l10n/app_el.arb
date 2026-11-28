@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "Σε αυτή τη θέση",
   "tacticsSheetFitSemantics": "Καταλληλότητα για τη θέση: {dots} από 5",
   "tacticsSheetSwap": "Αλλαγή",
+  "tacticsSubBoxDetails": "Θέση, ρόλος και κίνηση",
   "tacticsSheetProfile": "Προφίλ",
   "tacticsSheetRecommended": "Προτείνεται",
   "tacticsSheetRunHint": "Πάτα μια κατεύθυνση για δικό σου βέλος. Το κέντρο επαναφέρει την κίνηση του ρόλου.",

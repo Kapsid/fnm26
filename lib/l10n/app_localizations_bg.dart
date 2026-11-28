@@ -1393,6 +1393,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get tacticsSheetSwap => 'Смени';
 
   @override
+  String get tacticsSubBoxDetails => 'Позиция, роля и движение';
+
+  @override
   String get tacticsSheetProfile => 'Профил';
 
   @override

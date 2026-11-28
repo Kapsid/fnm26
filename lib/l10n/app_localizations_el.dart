@@ -1385,6 +1385,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get tacticsSheetSwap => 'Αλλαγή';
 
   @override
+  String get tacticsSubBoxDetails => 'Θέση, ρόλος και κίνηση';
+
+  @override
   String get tacticsSheetProfile => 'Προφίλ';
 
   @override

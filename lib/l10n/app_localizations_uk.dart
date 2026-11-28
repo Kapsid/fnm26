@@ -1342,6 +1342,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tacticsSheetSwap => 'Замінити';
 
   @override
+  String get tacticsSubBoxDetails => 'Позиція, роль і рух';
+
+  @override
   String get tacticsSheetProfile => 'Профіль';
 
   @override

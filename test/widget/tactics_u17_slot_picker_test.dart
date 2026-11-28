@@ -7,6 +7,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/features/hub/hub_event.dart';
+import 'package:fnm/features/tactics/in_match_tactics.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/features/tactics/player_slot_sheet.dart';
@@ -84,6 +85,10 @@ void main() {
     // sheet, and Swap the men who could play there.
     await tester.tap(find.byKey(const ValueKey('pitchDisc5')));
     await settle(tester);
+    // Before a match the tap opens his sheet directly, not the substitution
+    // box the in-match editor opens.
+    expect(find.byKey(SlotSheetKeys.sheet), findsOneWidget);
+    expect(find.byKey(InMatchTacticsKeys.subBox), findsNothing);
     await tester.tap(find.byKey(SlotSheetKeys.swap));
     await settle(tester);
     // The sheet is a lazy list and he is a boy, so he sorts low: scroll to him.

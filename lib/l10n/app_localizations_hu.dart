@@ -1346,6 +1346,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tacticsSheetSwap => 'Csere';
 
   @override
+  String get tacticsSubBoxDetails => 'Poszt, szerep és mozgás';
+
+  @override
   String get tacticsSheetProfile => 'Profil';
 
   @override

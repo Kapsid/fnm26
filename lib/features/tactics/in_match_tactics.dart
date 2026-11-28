@@ -83,6 +83,12 @@ class InMatchTacticsResult {
 abstract final class InMatchTacticsKeys {
   static const Key tabletLayout = Key('inMatchTactics.tabletLayout');
   static const Key presetsButton = Key('inMatchTactics.presets');
+
+  /// The substitution box a tap on a man (or an empty place) opens.
+  static const Key subBox = Key('inMatchTactics.subBox');
+
+  /// The button at the top of [subBox] that opens the man's own sheet.
+  static const Key subBoxDetails = Key('inMatchTactics.subBox.details');
 }
 
 /// Opens the full in-match tactics editor (shape, XI, subs and instructions) as
@@ -310,23 +316,31 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
     });
   }
 
-  /// A tap on [slot]'s disc: his sheet when a man plays there (his place,
-  /// role and run, his duties, and Swap for a change), the men to fill it
-  /// when nobody does. A hole a red card left takes no one.
+  /// A tap on [slot]'s disc: the substitution box, the men who could play
+  /// there, whoever is in it now. In a match the question a tap starts from
+  /// is "who comes on?", so the box opens first; the man's own sheet (his
+  /// place, role, run and duties) is one button at the top of it. A hole a
+  /// red card left takes no one.
   Future<void> _openSlot(int slot) async {
     final l = AppLocalizations.of(context);
     if (_dead.contains(slot)) {
       _refuse(l.tacticsSlotLostToRedCard);
       return;
     }
-    final player = _byId[_lineup[slot]];
-    if (player == null) {
-      final picked = await _pickFor(slot, context);
-      if (picked != null && mounted) _setSlot(slot, picked);
-      return;
-    }
+    final picked = await _pickFor(slot, context);
+    if (picked != null && mounted) _setSlot(slot, picked);
+  }
+
+  /// [player]'s sheet for [slot], opened over [over] (the substitution box):
+  /// his place within the shape, role, run and duties, each applied at once.
+  ///
+  /// No Swap in it: the box it was opened from IS the swap, one close away,
+  /// and a second way into the same list from on top of it would stack the
+  /// box on itself.
+  Future<void> _openDetails(int slot, Player player, BuildContext over) {
+    final l = AppLocalizations.of(context);
     return showPlayerSlotSheet(
-      context,
+      over,
       tactic: _asTactic,
       slot: slot,
       player: player,
@@ -343,14 +357,6 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
       },
       onRole: (r) => _setRole(slot, r),
       onArrow: (a) => _setArrow(slot, a),
-      // Through the same rules as every other change: a refused one says
-      // why, and the sheet keeps the man who is still there.
-      onSwap: (sheetContext) async {
-        final picked = await _pickFor(slot, sheetContext);
-        if (picked == null || !mounted) return null;
-        _setSlot(slot, picked);
-        return _byId[_lineup[slot]];
-      },
       advanced: _dutyToggles(l, player),
     );
   }
@@ -400,9 +406,9 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
     ];
   }
 
-  /// What a tap and a hold do on the pitch in a match (his sheet and its
-  /// Swap; a sub dragged onto him), and the legend behind a small info
-  /// button.
+  /// What a tap and a hold do on the pitch in a match (the substitution box,
+  /// with his own sheet at its top; a sub dragged onto him), and the legend
+  /// behind a small info button.
   Widget _legend() => PitchHintRow(
     text: AppLocalizations.of(context).tacticsSubHint,
     padding: const EdgeInsetsDirectional.fromSTEB(
@@ -1690,9 +1696,35 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
     }
   }
 
-  /// The men who could play [slot], in tabs, opened over [over] (the editor,
-  /// or the slot's sheet): answers with the one picked, or null.
+  /// The substitution box for [slot]: the men who could play it, in tabs,
+  /// opened over [over]. Answers with the one picked, or null.
+  ///
+  /// With a man in the slot, a button at the top opens his sheet over the
+  /// box ([_openDetails]); closing that comes back here, with the lists
+  /// re-read for the place he now plays.
   Future<int?> _pickFor(int slot, BuildContext over) async {
+    final l = AppLocalizations.of(context);
+    final occupant = _byId[_lineup[slot]];
+    final picked = await showAdaptiveSheet<int>(
+      context: over,
+      backgroundColor: AppColors.surfaceContainer,
+      isScrollControlled: true,
+      builder: (sheetContext) => _SlotPickerSheet(
+        choices: () => _slotChoices(slot, l),
+        details: occupant != null
+            ? (
+                player: occupant,
+                open: (boxContext) => _openDetails(slot, occupant, boxContext),
+              )
+            : null,
+      ),
+    );
+    return mounted ? picked : null;
+  }
+
+  /// What the substitution box for [slot] lists, read from the editor as it
+  /// is now.
+  _SlotChoices _slotChoices(int slot, AppLocalizations l) {
     final position = _positions[slot];
     final isKeeperSlot = position.category == PositionCategory.goalkeeper;
     // A goalkeeping slot is keeper-only; any other slot can be filled by any
@@ -1707,7 +1739,6 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
             .toList()
           ..sort(PositionFit.bySlotFit(position));
     final onPitch = _onPitch;
-    final l = AppLocalizations.of(context);
 
     // TABS, the same three the squad list under the pitch carries, and for
     // the same reason. This sheet used to open every group at once in one
@@ -1748,22 +1779,16 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
     // line saying why. A manager a man short has to be able to field SOMEBODY.
     final noFit = suitableHere.isEmpty && availableHere.isNotEmpty;
 
-    final picked = await showAdaptiveSheet<int>(
-      context: over,
-      backgroundColor: AppColors.surfaceContainer,
-      isScrollControlled: true,
-      builder: (sheetContext) => _SlotPickerSheet(
-        title: pickPositionTitle(l, position),
-        suitable: noFit ? availableHere : suitableHere,
-        onPitch: onPitchHere,
-        other: otherHere,
-        onPitchCount: '${onPitch.length}/${_lineup.length}',
-        noFitNote: noFit ? l.tacticsNobodySuits : null,
-        row: (sheetContext, p) =>
-            _pickerRow(sheetContext, p, position, onPitch, l),
-      ),
+    return (
+      title: pickPositionTitle(l, position),
+      suitable: noFit ? availableHere : suitableHere,
+      onPitch: onPitchHere,
+      other: otherHere,
+      onPitchCount: '${onPitch.length}/${_lineup.length}',
+      noFitNote: noFit ? l.tacticsNobodySuits : null,
+      row: (sheetContext, p) =>
+          _pickerRow(sheetContext, p, position, onPitch, l),
     );
-    return mounted ? picked : null;
   }
 
   /// One candidate's row in the slot picker.
@@ -1880,27 +1905,28 @@ enum _SquadTab { suitable, other, onPitch }
 /// A modal that opened every group at once is what a manager saw during a
 /// live match and reported as having no tabs: this is the route he takes, and
 /// it was the one route the tabs had never reached.
-class _SlotPickerSheet extends StatefulWidget {
-  const _SlotPickerSheet({
-    required this.title,
-    required this.suitable,
-    required this.onPitch,
-    required this.other,
-    required this.onPitchCount,
-    required this.noFitNote,
-    required this.row,
-  });
-
-  final String title;
-  final List<Player> suitable;
-  final List<Player> onPitch;
-  final List<Player> other;
-  final String onPitchCount;
+typedef _SlotChoices = ({
+  String title,
+  List<Player> suitable,
+  List<Player> onPitch,
+  List<Player> other,
+  String onPitchCount,
 
   /// Set when nothing naturally fits and [suitable] is the whole bench.
-  final String? noFitNote;
+  String? noFitNote,
+  Widget Function(BuildContext, Player) row,
+});
 
-  final Widget Function(BuildContext, Player) row;
+class _SlotPickerSheet extends StatefulWidget {
+  const _SlotPickerSheet({required this.choices, this.details});
+
+  /// What the box lists, read on every build: the man's sheet opened from
+  /// it can move him to another place, and the lists follow the place.
+  final _SlotChoices Function() choices;
+
+  /// The man in the slot and how to open his own sheet over the box; null
+  /// for an empty place.
+  final ({Player player, Future<void> Function(BuildContext) open})? details;
 
   @override
   State<_SlotPickerSheet> createState() => _SlotPickerSheetState();
@@ -1909,15 +1935,24 @@ class _SlotPickerSheet extends StatefulWidget {
 class _SlotPickerSheetState extends State<_SlotPickerSheet> {
   _SquadTab _tab = _SquadTab.suitable;
 
+  Future<void> _openDetails() async {
+    await widget.details!.open(context);
+    // His place may have moved under the box: re-read what it lists.
+    if (mounted) setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final c = widget.choices();
+    final details = widget.details;
     final shown = switch (_tab) {
-      _SquadTab.suitable => widget.suitable,
-      _SquadTab.onPitch => widget.onPitch,
-      _SquadTab.other => widget.other,
+      _SquadTab.suitable => c.suitable,
+      _SquadTab.onPitch => c.onPitch,
+      _SquadTab.other => c.other,
     };
     return SafeArea(
+      key: InMatchTacticsKeys.subBox,
       top: false,
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
@@ -1925,8 +1960,14 @@ class _SlotPickerSheetState extends State<_SlotPickerSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // His own sheet, first thing in the box: in a match a tap on a
+            // man opens the change, and setting him up is one tap further.
+            if (details != null) ...[
+              _DetailsButton(player: details.player, onTap: _openDetails),
+              const SizedBox(height: AppSpacing.md),
+            ],
             Text(
-              widget.title,
+              c.title,
               style: AppTypography.labelMedium.copyWith(
                 color: AppColors.primary,
               ),
@@ -1936,18 +1977,18 @@ class _SlotPickerSheetState extends State<_SlotPickerSheet> {
               suitableLabel: l.tacticsTabSuitable,
               onPitchLabel: l.tacticsTabOnPitch,
               otherLabel: l.tacticsTabOtherPositions,
-              suitableCount: '${widget.suitable.length}',
-              onPitchCount: widget.onPitchCount,
-              otherCount: '${widget.other.length}',
+              suitableCount: '${c.suitable.length}',
+              onPitchCount: c.onPitchCount,
+              otherCount: '${c.other.length}',
               trailing: const SizedBox.shrink(),
               onSelected: (t) => setState(() => _tab = t),
             ),
             const SizedBox(height: AppSpacing.sm),
-            if (_tab == _SquadTab.suitable && widget.noFitNote != null)
+            if (_tab == _SquadTab.suitable && c.noFitNote != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.xs),
                 child: Text(
-                  widget.noFitNote!,
+                  c.noFitNote!,
                   style: AppTypography.labelSmall.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),
@@ -1970,10 +2011,78 @@ class _SlotPickerSheetState extends State<_SlotPickerSheet> {
                     )
                   : ListView(
                       shrinkWrap: true,
-                      children: [for (final p in shown) widget.row(context, p)],
+                      children: [for (final p in shown) c.row(context, p)],
                     ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The way from the substitution box to the man's own sheet: what it opens,
+/// and whose it is.
+class _DetailsButton extends StatelessWidget {
+  const _DetailsButton({required this.player, required this.onTap});
+
+  final Player player;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Material(
+      color: AppColors.surfaceContainerHigh,
+      shape: const RoundedRectangleBorder(
+        borderRadius: AppRadii.mdAll,
+        side: BorderSide(color: AppColors.outlineVariant),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        key: InMatchTacticsKeys.subBoxDetails,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppSpacing.md,
+            AppSpacing.sm,
+            AppSpacing.sm,
+            AppSpacing.sm,
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.tune_rounded, color: AppColors.primary),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      l.tacticsSubBoxDetails,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.labelLarge.copyWith(
+                        color: AppColors.primary,
+                      ),
+                    ),
+                    Text(
+                      player.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.labelSmall.copyWith(
+                        color: AppColors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: AppColors.onSurfaceVariant,
+              ),
+            ],
+          ),
         ),
       ),
     );

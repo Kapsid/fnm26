@@ -1360,6 +1360,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get tacticsSheetSwap => 'Schimbă';
 
   @override
+  String get tacticsSubBoxDetails => 'Post, rol și mișcare';
+
+  @override
   String get tacticsSheetProfile => 'Profil';
 
   @override

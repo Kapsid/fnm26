@@ -2448,6 +2448,12 @@ abstract class AppLocalizations {
   /// **'Swap'**
   String get tacticsSheetSwap;
 
+  /// In-match substitution box: button at the top that opens the tapped player's sheet (his position within the shape, role, movement and set-piece duties).
+  ///
+  /// In en, this message translates to:
+  /// **'Position, role & run'**
+  String get tacticsSubBoxDetails;
+
   /// Link in the player slot sheet to the player's full page.
   ///
   /// In en, this message translates to:

@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "Bu mevkide",
   "tacticsSheetFitSemantics": "Mevkiye uyum: 5 üzerinden {dots}",
   "tacticsSheetSwap": "Değiştir",
+  "tacticsSubBoxDetails": "Mevki, rol ve hareket",
   "tacticsSheetProfile": "Profil",
   "tacticsSheetRecommended": "Önerilen",
   "tacticsSheetRunHint": "Kendi okun için bir yöne dokun. Orta, rolün koşusunu geri getirir.",

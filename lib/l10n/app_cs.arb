@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "Na této pozici",
   "tacticsSheetFitSemantics": "Vhodnost pro pozici: {dots} z 5",
   "tacticsSheetSwap": "Vyměnit",
+  "tacticsSubBoxDetails": "Pozice, role a pohyb",
   "tacticsSheetProfile": "Profil",
   "tacticsSheetRecommended": "Doporučeno",
   "tacticsSheetRunHint": "Klepnutím na směr nastavíte vlastní šipku. Střed vrátí pohyb role.",

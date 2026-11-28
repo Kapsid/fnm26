@@ -477,6 +477,9 @@ void main() {
       await tester.tap(striker);
       await tester.pumpAndSettle();
       expect(find.byKey(SlotSheetKeys.sheet), findsOneWidget);
+      // Before the match the tap is his sheet, not the substitution box.
+      expect(find.byKey(InMatchTacticsKeys.subBox), findsNothing);
+      expect(find.byKey(SlotSheetKeys.swap), findsOneWidget);
       expect(find.byKey(SlotSheetKeys.profile), findsNothing);
       final role = PlayerRole.values.firstWhere(
         (r) =>

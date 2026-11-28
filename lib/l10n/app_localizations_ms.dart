@@ -1345,6 +1345,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get tacticsSheetSwap => 'Tukar';
 
   @override
+  String get tacticsSubBoxDetails => 'Posisi, peranan dan pergerakan';
+
+  @override
   String get tacticsSheetProfile => 'Profil';
 
   @override

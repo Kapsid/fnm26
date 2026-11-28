@@ -1397,6 +1397,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get tacticsSheetSwap => 'Zamijeni';
 
   @override
+  String get tacticsSubBoxDetails => 'Pozicija, uloga i kretanje';
+
+  @override
   String get tacticsSheetProfile => 'Profil';
 
   @override

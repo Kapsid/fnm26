@@ -1339,6 +1339,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tacticsSheetSwap => 'बदलें';
 
   @override
+  String get tacticsSubBoxDetails => 'पोज़िशन, भूमिका और मूवमेंट';
+
+  @override
   String get tacticsSheetProfile => 'प्रोफ़ाइल';
 
   @override

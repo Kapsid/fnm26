@@ -1328,6 +1328,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tacticsSheetSwap => 'สลับ';
 
   @override
+  String get tacticsSubBoxDetails => 'ตำแหน่ง บทบาท และการเคลื่อนที่';
+
+  @override
   String get tacticsSheetProfile => 'โปรไฟล์';
 
   @override

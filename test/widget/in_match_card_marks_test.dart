@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/services/match/card_status.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart';
 import 'package:fnm/shared/widgets/card_mark.dart';
-import 'package:fnm/features/tactics/player_slot_sheet.dart';
+import 'package:fnm/features/tactics/in_match_tactics.dart';
 
 import '../helpers/in_match_editor.dart';
 import '../helpers/seeded_save.dart';
@@ -80,11 +80,10 @@ void main() {
       // A central-midfield place, so the bench midfielders are its shortlist.
       await tester.tap(find.byKey(const ValueKey('pitchDisc6')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(SlotSheetKeys.swap));
-      await tester.pumpAndSettle();
-      // The picker, over the man's own sheet.
+      // In a match the tap opens the substitution box itself.
       final sheet = find.byType(BottomSheet).last;
-      expect(find.byType(BottomSheet), findsNWidgets(2));
+      expect(find.byType(BottomSheet), findsOneWidget);
+      expect(find.byKey(InMatchTacticsKeys.subBox), findsOneWidget);
       Finder inSheet(String name) => find.descendant(
         of: find
             .ancestor(

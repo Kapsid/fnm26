@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "На этой позиции",
   "tacticsSheetFitSemantics": "Подходит для позиции: {dots} из 5",
   "tacticsSheetSwap": "Заменить",
+  "tacticsSubBoxDetails": "Позиция, роль и движение",
   "tacticsSheetProfile": "Профиль",
   "tacticsSheetRecommended": "Рекомендуется",
   "tacticsSheetRunHint": "Нажми на направление, чтобы задать свою стрелку. Центр возвращает рывок роли.",

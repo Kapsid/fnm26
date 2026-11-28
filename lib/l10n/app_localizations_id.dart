@@ -1345,6 +1345,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get tacticsSheetSwap => 'Tukar';
 
   @override
+  String get tacticsSubBoxDetails => 'Posisi, peran, dan pergerakan';
+
+  @override
   String get tacticsSheetProfile => 'Profil';
 
   @override

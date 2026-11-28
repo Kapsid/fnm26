@@ -2028,6 +2028,10 @@
   "@tacticsSheetSwap": {
     "description": "Button in the player slot sheet that opens the list of players for this slot."
   },
+  "tacticsSubBoxDetails": "Position, role & run",
+  "@tacticsSubBoxDetails": {
+    "description": "In-match substitution box: button at the top that opens the tapped player's sheet (his position within the shape, role, movement and set-piece duties)."
+  },
   "tacticsSheetProfile": "Profile",
   "@tacticsSheetProfile": {
     "description": "Link in the player slot sheet to the player's full page."

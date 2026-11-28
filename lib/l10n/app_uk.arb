@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "На цій позиції",
   "tacticsSheetFitSemantics": "Придатність до позиції: {dots} з 5",
   "tacticsSheetSwap": "Замінити",
+  "tacticsSubBoxDetails": "Позиція, роль і рух",
   "tacticsSheetProfile": "Профіль",
   "tacticsSheetRecommended": "Рекомендовано",
   "tacticsSheetRunHint": "Торкнись напрямку для власної стрілки. Центр повертає рух ролі.",

@@ -4866,6 +4866,7 @@
   "tacticsSheetFitHere": "في هذا المركز",
   "tacticsSheetFitSemantics": "الملاءمة لهذا المركز: {dots} من 5",
   "tacticsSheetSwap": "تبديل",
+  "tacticsSubBoxDetails": "المركز والدور والتحرك",
   "tacticsSheetProfile": "الملف",
   "tacticsSheetRecommended": "مُوصى به",
   "tacticsSheetRunHint": "اضغط على اتجاه لتضع سهمك الخاص. الوسط يعيد انطلاقة الدور.",

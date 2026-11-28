@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "Auf dieser Position",
   "tacticsSheetFitSemantics": "Eignung für die Position: {dots} von 5",
   "tacticsSheetSwap": "Tauschen",
+  "tacticsSubBoxDetails": "Position, Rolle und Laufweg",
   "tacticsSheetProfile": "Profil",
   "tacticsSheetRecommended": "Empfohlen",
   "tacticsSheetRunHint": "Tippen Sie auf eine Richtung für einen eigenen Pfeil. Die Mitte stellt den Laufweg der Rolle wieder her.",

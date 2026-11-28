@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "ในตำแหน่งนี้",
   "tacticsSheetFitSemantics": "ความเหมาะกับตำแหน่ง: {dots} จาก 5",
   "tacticsSheetSwap": "สลับ",
+  "tacticsSubBoxDetails": "ตำแหน่ง บทบาท และการเคลื่อนที่",
   "tacticsSheetProfile": "โปรไฟล์",
   "tacticsSheetRecommended": "แนะนำ",
   "tacticsSheetRunHint": "แตะทิศทางเพื่อกำหนดลูกศรเอง ตรงกลางจะคืนการวิ่งตามบทบาท",

@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "À ce poste",
   "tacticsSheetFitSemantics": "Adéquation au poste : {dots} sur 5",
   "tacticsSheetSwap": "Remplacer",
+  "tacticsSubBoxDetails": "Poste, rôle et déplacement",
   "tacticsSheetProfile": "Profil",
   "tacticsSheetRecommended": "Recommandé",
   "tacticsSheetRunHint": "Touchez une direction pour votre propre flèche. Le centre rétablit la course du rôle.",

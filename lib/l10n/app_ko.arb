@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "이 포지션 적합도",
   "tacticsSheetFitSemantics": "포지션 적합도: 5점 중 {dots}점",
   "tacticsSheetSwap": "교체",
+  "tacticsSubBoxDetails": "포지션·역할·움직임",
   "tacticsSheetProfile": "프로필",
   "tacticsSheetRecommended": "추천",
   "tacticsSheetRunHint": "방향을 눌러 직접 화살표를 정하세요. 가운데는 역할의 움직임으로 되돌립니다.",

@@ -23,6 +23,7 @@ import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player_role.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/services/match/card_status.dart';
+import 'package:fnm/features/tactics/in_match_tactics.dart';
 import 'package:fnm/features/tactics/player_slot_sheet.dart';
 
 import '../helpers/classic_world.dart';
@@ -220,9 +221,17 @@ void main() {
       energyByPlayer: {for (var i = 1; i <= 11; i++) i: 100 - i * 4},
     );
     await _shot(tester, '13_in_match_lineup');
+    // In a match a tap opens the substitution box, his sheet one button up.
     await _tapDisc(tester, 10);
-    await _shot(tester, '14_in_match_sheet');
+    expect(find.byKey(InMatchTacticsKeys.subBox), findsOneWidget);
+    await _shot(tester, '14_in_match_sub_box');
+    await tester.tap(find.byKey(InMatchTacticsKeys.subBoxDetails));
+    await tester.pumpAndSettle();
+    expect(find.byKey(SlotSheetKeys.swap), findsNothing);
+    await _shot(tester, '14b_in_match_sheet');
     await _close(tester);
+    Navigator.of(tester.element(find.byKey(InMatchTacticsKeys.subBox))).pop();
+    await tester.pumpAndSettle();
   });
 
   testWidgets('Classic Cups: the same pitch and sheet, no profile link', (

@@ -382,6 +382,7 @@
   "tacticsSheetFitHere": "Na ovoj poziciji",
   "tacticsSheetFitSemantics": "Prikladnost za poziciju: {dots} od 5",
   "tacticsSheetSwap": "Zamijeni",
+  "tacticsSubBoxDetails": "Pozicija, uloga i kretanje",
   "tacticsSheetProfile": "Profil",
   "tacticsSheetRecommended": "Preporučeno",
   "tacticsSheetRunHint": "Dodirni smjer za vlastitu strelicu. Sredina vraća kretanje uloge.",
