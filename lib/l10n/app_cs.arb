@@ -3755,6 +3755,7 @@
   "editorEdited": "Upraveno {date}",
   "editorCreating": "Kopíruji výchozí svět…",
   "editorImported": "Databáze naimportována",
+  "editorImportedClassic": "Databáze naimportována i s úpravami Klasických pohárů",
   "editorImportTooBig": "Ten soubor je na databázi příliš velký.",
   "editorImportNotAPack": "Ten soubor není databáze FNM.",
   "editorImportNewer": "Ta databáze byla vytvořena v novější verzi hry. Aktualizujte hru a naimportujte ji znovu.",

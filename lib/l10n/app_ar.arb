@@ -3760,6 +3760,7 @@
   "editorEdited": "عُدّلت في {date}",
   "editorCreating": "جارٍ نسخ العالم الافتراضي…",
   "editorImported": "تم استيراد قاعدة البيانات",
+  "editorImportedClassic": "تم استيراد قاعدة البيانات مع تعديلات الكؤوس الكلاسيكية",
   "editorImportOpen": "فتح",
   "editorImportTooBig": "هذا الملف أكبر من أن يكون قاعدة بيانات.",
   "editorImportNotAPack": "هذا الملف ليس قاعدة بيانات FNM.",

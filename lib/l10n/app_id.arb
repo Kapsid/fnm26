@@ -3750,6 +3750,7 @@
   "editorEdited": "Diedit {date}",
   "editorCreating": "Menyalin dunia bawaan…",
   "editorImported": "Database diimpor",
+  "editorImportedClassic": "Database diimpor, beserta perubahan Turnamen Klasik di dalamnya",
   "editorImportOpen": "Buka",
   "editorImportTooBig": "File itu terlalu besar untuk sebuah database.",
   "editorImportNotAPack": "File itu bukan database FNM.",

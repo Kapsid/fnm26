@@ -15046,6 +15046,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get editorImported => 'Pangkalan data diimport';
 
   @override
+  String get editorImportedClassic =>
+      'Pangkalan data diimport, bersama perubahan Kejohanan Klasik di dalamnya';
+
+  @override
   String get editorImportOpen => 'Buka';
 
   @override

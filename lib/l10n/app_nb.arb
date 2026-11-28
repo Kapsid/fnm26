@@ -3750,6 +3750,7 @@
   "editorEdited": "Endret {date}",
   "editorCreating": "Kopierer standardverdenen…",
   "editorImported": "Databasen er importert",
+  "editorImportedClassic": "Databasen er importert, med endringene i Klassiske turneringer",
   "editorImportOpen": "Åpne",
   "editorImportTooBig": "Filen er for stor til å være en database.",
   "editorImportNotAPack": "Filen er ikke en FNM-database.",

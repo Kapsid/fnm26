@@ -15170,6 +15170,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get editorImported => 'Η βάση δεδομένων εισήχθη';
 
   @override
+  String get editorImportedClassic =>
+      'Η βάση δεδομένων εισήχθη μαζί με τις αλλαγές στις Κλασικές διοργανώσεις';
+
+  @override
   String get editorImportOpen => 'Άνοιγμα';
 
   @override

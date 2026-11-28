@@ -15455,6 +15455,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get editorImported => 'Databáze naimportována';
 
   @override
+  String get editorImportedClassic =>
+      'Databáze naimportována i s úpravami Klasických pohárů';
+
+  @override
   String get editorImportOpen => 'Otevřít';
 
   @override

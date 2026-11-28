@@ -3750,6 +3750,7 @@
   "editorEdited": "Змінено {date}",
   "editorCreating": "Копіюємо стандартний світ…",
   "editorImported": "Базу даних імпортовано",
+  "editorImportedClassic": "Базу даних імпортовано разом зі змінами в Класичних турнірах",
   "editorImportOpen": "Відкрити",
   "editorImportTooBig": "Файл завеликий для бази даних.",
   "editorImportNotAPack": "Цей файл не є базою даних FNM.",

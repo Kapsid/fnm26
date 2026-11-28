@@ -15219,6 +15219,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get editorImported => 'Datenbank importiert';
 
   @override
+  String get editorImportedClassic =>
+      'Datenbank importiert, mit ihren Änderungen an den Klassischen Turnieren';
+
+  @override
   String get editorImportOpen => 'Öffnen';
 
   @override

@@ -14809,6 +14809,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get editorImported => 'นำเข้าฐานข้อมูลแล้ว';
 
   @override
+  String get editorImportedClassic =>
+      'นำเข้าฐานข้อมูลแล้ว พร้อมการแก้ไขทัวร์นาเมนต์คลาสสิก';
+
+  @override
   String get editorImportOpen => 'เปิด';
 
   @override

@@ -3750,6 +3750,7 @@
   "editorEdited": "Sửa lúc {date}",
   "editorCreating": "Đang sao chép thế giới mặc định…",
   "editorImported": "Đã nhập cơ sở dữ liệu",
+  "editorImportedClassic": "Đã nhập cơ sở dữ liệu, kèm các chỉnh sửa Giải đấu kinh điển",
   "editorImportOpen": "Mở",
   "editorImportTooBig": "Tệp đó quá lớn để là một cơ sở dữ liệu.",
   "editorImportNotAPack": "Tệp đó không phải cơ sở dữ liệu FNM.",

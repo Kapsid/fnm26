@@ -256,6 +256,10 @@ class _WebEditorLocalizations extends AppLocalizationsEn {
   String get editorImported => 'Database opened';
 
   @override
+  String get editorImportedClassic =>
+      'Database opened, with its Classic Cups edits';
+
+  @override
   String get editorExportFailed => 'The database could not be downloaded.';
 }
 

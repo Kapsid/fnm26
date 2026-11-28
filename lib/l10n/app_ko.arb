@@ -3750,6 +3750,7 @@
   "editorEdited": "{date} 수정",
   "editorCreating": "기본 세계를 복사하는 중…",
   "editorImported": "데이터베이스를 가져왔습니다",
+  "editorImportedClassic": "데이터베이스를 가져왔습니다(클래식 컵 편집 내용 포함)",
   "editorImportOpen": "열기",
   "editorImportTooBig": "파일이 너무 커서 데이터베이스로 쓸 수 없습니다.",
   "editorImportNotAPack": "FNM 데이터베이스 파일이 아닙니다.",

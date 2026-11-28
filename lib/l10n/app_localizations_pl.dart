@@ -15237,6 +15237,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get editorImported => 'Baza zaimportowana';
 
   @override
+  String get editorImportedClassic =>
+      'Baza zaimportowana razem ze zmianami w Klasycznych turniejach';
+
+  @override
   String get editorImportOpen => 'Otwórz';
 
   @override

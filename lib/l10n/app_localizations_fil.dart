@@ -15099,6 +15099,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get editorImported => 'Na-import na ang database';
 
   @override
+  String get editorImportedClassic =>
+      'Na-import na ang database, kasama ang mga binago nito sa Mga Klasikong Torneo';
+
+  @override
   String get editorImportOpen => 'Buksan';
 
   @override

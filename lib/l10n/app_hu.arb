@@ -3750,6 +3750,7 @@
   "editorEdited": "Szerkesztve: {date}",
   "editorCreating": "Az alapvilág másolása…",
   "editorImported": "Adatbázis importálva",
+  "editorImportedClassic": "Adatbázis importálva a Klasszikus tornák módosításaival együtt",
   "editorImportOpen": "Megnyitás",
   "editorImportTooBig": "Ez a fájl túl nagy ahhoz, hogy adatbázis legyen.",
   "editorImportNotAPack": "Ez a fájl nem FNM-adatbázis.",

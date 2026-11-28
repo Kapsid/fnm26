@@ -3750,6 +3750,7 @@
   "editorEdited": "Modificato {date}",
   "editorCreating": "Copia del mondo predefinito…",
   "editorImported": "Database importato",
+  "editorImportedClassic": "Database importato, con le sue modifiche alle Coppe classiche",
   "editorImportOpen": "Apri",
   "editorImportTooBig": "Il file è troppo grande per essere un database.",
   "editorImportNotAPack": "Il file non è un database di FNM.",

@@ -15171,6 +15171,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get editorImported => 'Базата данни е импортирана';
 
   @override
+  String get editorImportedClassic =>
+      'Базата данни е импортирана заедно с промените в Класическите турнири';
+
+  @override
   String get editorImportOpen => 'Отвори';
 
   @override

@@ -3750,6 +3750,7 @@
   "editorEdited": "Editado em {date}",
   "editorCreating": "Copiando o mundo padrão…",
   "editorImported": "Banco de dados importado",
+  "editorImportedClassic": "Banco de dados importado, com as alterações das Taças clássicas",
   "editorImportOpen": "Abrir",
   "editorImportTooBig": "Esse arquivo é grande demais para ser um banco de dados.",
   "editorImportNotAPack": "Esse arquivo não é um banco de dados do FNM.",

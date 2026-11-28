@@ -3750,6 +3750,7 @@
   "editorEdited": "Editată {date}",
   "editorCreating": "Se copiază lumea implicită…",
   "editorImported": "Bază de date importată",
+  "editorImportedClassic": "Bază de date importată, cu modificările ei la Cupele clasice",
   "editorImportOpen": "Deschideți",
   "editorImportTooBig": "Fișierul este prea mare pentru a fi o bază de date.",
   "editorImportNotAPack": "Fișierul nu este o bază de date FNM.",

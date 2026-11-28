@@ -15339,6 +15339,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get editorImported => 'تم استيراد قاعدة البيانات';
 
   @override
+  String get editorImportedClassic =>
+      'تم استيراد قاعدة البيانات مع تعديلات الكؤوس الكلاسيكية';
+
+  @override
   String get editorImportOpen => 'فتح';
 
   @override

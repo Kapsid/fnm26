@@ -3750,6 +3750,7 @@
   "editorEdited": "Disunting {date}",
   "editorCreating": "Menyalin dunia lalai…",
   "editorImported": "Pangkalan data diimport",
+  "editorImportedClassic": "Pangkalan data diimport, bersama perubahan Kejohanan Klasik di dalamnya",
   "editorImportOpen": "Buka",
   "editorImportTooBig": "Fail itu terlalu besar untuk pangkalan data.",
   "editorImportNotAPack": "Fail itu bukan pangkalan data FNM.",

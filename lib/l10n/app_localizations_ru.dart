@@ -15297,6 +15297,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get editorImported => 'База данных импортирована';
 
   @override
+  String get editorImportedClassic =>
+      'База данных импортирована вместе с изменениями в Классических кубках';
+
+  @override
   String get editorImportOpen => 'Открыть';
 
   @override

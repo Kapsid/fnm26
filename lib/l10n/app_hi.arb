@@ -3750,6 +3750,7 @@
   "editorEdited": "बदला गया {date}",
   "editorCreating": "डिफ़ॉल्ट दुनिया कॉपी हो रही है…",
   "editorImported": "डेटाबेस इम्पोर्ट हो गया",
+  "editorImportedClassic": "डेटाबेस इम्पोर्ट हो गया, क्लासिक कप के बदलावों के साथ",
   "editorImportOpen": "खोलें",
   "editorImportTooBig": "वह फ़ाइल डेटाबेस होने के लिए बहुत बड़ी है।",
   "editorImportNotAPack": "वह फ़ाइल FNM डेटाबेस नहीं है।",

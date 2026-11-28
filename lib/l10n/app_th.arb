@@ -3750,6 +3750,7 @@
   "editorEdited": "แก้ไขเมื่อ {date}",
   "editorCreating": "กำลังคัดลอกโลกเริ่มต้น…",
   "editorImported": "นำเข้าฐานข้อมูลแล้ว",
+  "editorImportedClassic": "นำเข้าฐานข้อมูลแล้ว พร้อมการแก้ไขทัวร์นาเมนต์คลาสสิก",
   "editorImportOpen": "เปิด",
   "editorImportTooBig": "ไฟล์นั้นใหญ่เกินกว่าจะเป็นฐานข้อมูล",
   "editorImportNotAPack": "ไฟล์นั้นไม่ใช่ฐานข้อมูล FNM",

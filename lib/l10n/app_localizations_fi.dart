@@ -15163,6 +15163,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get editorImported => 'Tietokanta tuotu';
 
   @override
+  String get editorImportedClassic =>
+      'Tietokanta tuotu Klassikkoturnausten muutoksineen';
+
+  @override
   String get editorImportOpen => 'Avaa';
 
   @override

@@ -3750,6 +3750,7 @@
   "editorEdited": "Muokattu {date}",
   "editorCreating": "Kopioidaan oletusmaailmaa…",
   "editorImported": "Tietokanta tuotu",
+  "editorImportedClassic": "Tietokanta tuotu Klassikkoturnausten muutoksineen",
   "editorImportOpen": "Avaa",
   "editorImportTooBig": "Tiedosto on liian suuri ollakseen tietokanta.",
   "editorImportNotAPack": "Tiedosto ei ole FNM-tietokanta.",

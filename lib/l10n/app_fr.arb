@@ -3750,6 +3750,7 @@
   "editorEdited": "Modifiée le {date}",
   "editorCreating": "Copie du monde par défaut…",
   "editorImported": "Base de données importée",
+  "editorImportedClassic": "Base de données importée, avec ses modifications des Coupes classiques",
   "editorImportOpen": "Ouvrir",
   "editorImportTooBig": "Ce fichier est trop volumineux pour être une base de données.",
   "editorImportNotAPack": "Ce fichier n’est pas une base de données FNM.",

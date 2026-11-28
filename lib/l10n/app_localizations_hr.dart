@@ -15408,6 +15408,10 @@ class AppLocalizationsHr extends AppLocalizations {
   String get editorImported => 'Baza uvezena';
 
   @override
+  String get editorImportedClassic =>
+      'Baza uvezena, zajedno s izmjenama Klasičnih turnira';
+
+  @override
   String get editorImportOpen => 'Otvori';
 
   @override

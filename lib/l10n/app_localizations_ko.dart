@@ -14569,6 +14569,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get editorImported => '데이터베이스를 가져왔습니다';
 
   @override
+  String get editorImportedClassic => '데이터베이스를 가져왔습니다(클래식 컵 편집 내용 포함)';
+
+  @override
   String get editorImportOpen => '열기';
 
   @override

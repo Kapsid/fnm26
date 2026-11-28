@@ -3750,6 +3750,7 @@
   "editorEdited": "Uređeno {date}",
   "editorCreating": "Kopiram zadani svijet…",
   "editorImported": "Baza uvezena",
+  "editorImportedClassic": "Baza uvezena, zajedno s izmjenama Klasičnih turnira",
   "editorImportOpen": "Otvori",
   "editorImportTooBig": "Ta je datoteka prevelika da bi bila baza podataka.",
   "editorImportNotAPack": "Ta datoteka nije FNM baza podataka.",

@@ -15171,6 +15171,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get editorImported => 'Database geïmporteerd';
 
   @override
+  String get editorImportedClassic =>
+      'Database geïmporteerd, met de wijzigingen in de Klassieke toernooien';
+
+  @override
   String get editorImportOpen => 'Openen';
 
   @override

@@ -3750,6 +3750,7 @@
   "editorEdited": "Edytowano {date}",
   "editorCreating": "Kopiuję domyślny świat…",
   "editorImported": "Baza zaimportowana",
+  "editorImportedClassic": "Baza zaimportowana razem ze zmianami w Klasycznych turniejach",
   "editorImportOpen": "Otwórz",
   "editorImportTooBig": "Ten plik jest za duży jak na bazę danych.",
   "editorImportNotAPack": "Ten plik nie jest bazą danych FNM.",
