@@ -338,7 +338,17 @@ enum StadiumBlock {
 
 /// Reads [careerId]'s stadium state fresh, for the screen and (re-read) for
 /// every charge.
-Future<NationalStadiumsView?> _loadView(Ref ref, int careerId) async {
+///
+/// [withIncome] false leaves the income at zero and reads neither the
+/// supporters' mood nor the grant: the re-read inside a charge's transaction
+/// checks the rules only, and must not wait there on a provider another
+/// screen may be computing outside it (its queries would queue behind the
+/// very transaction waiting for them).
+Future<NationalStadiumsView?> _loadView(
+  Ref ref,
+  int careerId, {
+  bool withIncome = true,
+}) async {
   final career = await ref.read(careerRepositoryProvider).byId(careerId);
   if (career == null) return null;
   final comp = ref.read(competitionRepositoryProvider);
@@ -376,18 +386,20 @@ Future<NationalStadiumsView?> _loadView(Ref ref, int careerId) async {
     ],
     window: !await comp.hasWatchedDraw(careerId, cycle, budgetSetupKind),
     freeFunds: freeFunds(career),
-    income: FanMood.stadiumIncome(
-      estate: NationalStadiums.incomeOf(
-        NationalStadiums.openIn(set, cycle + 1),
-        nationId,
-      ),
-      mood: (await ref.read(fanMoodProvider(careerId).future)).band,
-      grant:
-          (await ref
-                  .read(federationServiceProvider)
-                  .incomeForCycle(careerId, cycle))
-              .grant,
-    ),
+    income: withIncome
+        ? FanMood.stadiumIncome(
+            estate: NationalStadiums.incomeOf(
+              NationalStadiums.openIn(set, cycle + 1),
+              nationId,
+            ),
+            mood: (await ref.read(fanMoodProvider(careerId).future)).band,
+            grant:
+                (await ref
+                        .read(federationServiceProvider)
+                        .incomeForCycle(careerId, cycle))
+                    .grant,
+          )
+        : 0,
     reputation: NationalStadiums.reputationFor(
       NationalStadiums.reputationPoints(works, cycle),
     ),
@@ -646,7 +658,7 @@ class NationalStadiumService {
       // The rules again, read inside the transaction: two orders started
       // together (two builds, or an order racing the budget confirm) each
       // passed them outside it, and only the first to commit may stand.
-      final again = await _loadView(_ref, careerId);
+      final again = await _loadView(_ref, careerId, withIncome: false);
       if (again == null || again.cycle != view.cycle || !allowed(again)) {
         return;
       }

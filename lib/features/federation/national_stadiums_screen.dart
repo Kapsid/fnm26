@@ -13,6 +13,8 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/profanity/profanity_filter.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/federation/federation_service.dart'
+    show federationFundsProvider, financeViewProvider;
 import 'package:fnm/features/federation/investment_editor.dart'
     show formatEuros;
 import 'package:fnm/features/federation/national_stadium_providers.dart';
@@ -110,7 +112,14 @@ class _NationalStadiumsScreenState
     setState(() => _busy = true);
     final container = ProviderScope.containerOf(context, listen: false);
     final messenger = ScaffoldMessenger.maybeOf(context);
-    final done = await work();
+    // A work that throws is a refusal, never a page left busy for good with
+    // every button off (the transaction rolls back: nothing was charged).
+    bool done;
+    try {
+      done = await work();
+    } on Object {
+      done = false;
+    }
     container.invalidate(hubDataProvider(widget.careerId));
     // Refused (the funds moved, the budget was set elsewhere, another work
     // got there first): say so rather than closing on nothing.
@@ -545,6 +554,8 @@ class _NationalStadiumsScreenState
               block: view.upgradeBlock(s),
               downsizeBlock: view.downsizeBlock(s),
               income: view.incomeOf(s),
+              freeFunds: view.freeFunds,
+              sayClosed: true,
               busy: _busy,
               onUpgrade: () {
                 Navigator.of(sheetContext).pop();
@@ -627,6 +638,7 @@ class _NationalStadiumsScreenState
             block: view.upgradeBlock(view.stadiums[i]),
             downsizeBlock: view.downsizeBlock(view.stadiums[i]),
             income: view.incomeOf(view.stadiums[i]),
+            freeFunds: view.freeFunds,
             busy: _busy,
             onUpgrade: () => _upgrade(l, view, i),
             onDownsize: () => _downsize(l, view, i),
@@ -788,10 +800,12 @@ class _StadiumCard extends StatelessWidget {
     required this.block,
     required this.downsizeBlock,
     required this.income,
+    required this.freeFunds,
     required this.busy,
     required this.onUpgrade,
     required this.onDownsize,
     required this.onRename,
+    this.sayClosed = false,
   });
 
   final int index;
@@ -802,6 +816,14 @@ class _StadiumCard extends StatelessWidget {
 
   /// What it earns at the next cycle start.
   final int income;
+
+  /// What the federation may spend on works now, said beside a price it
+  /// cannot meet.
+  final int freeFunds;
+
+  /// Whether a shut window is said on the card itself: in the map's sheet,
+  /// where no summary sits above it.
+  final bool sayClosed;
   final bool busy;
   final VoidCallback onUpgrade;
   final VoidCallback onDownsize;
@@ -819,8 +841,14 @@ class _StadiumCard extends StatelessWidget {
       ),
       StadiumBlock.topLevel => l.stadiumsTopLevel,
       StadiumBlock.doneThisCycle => l.stadiumsResizedThisCycle,
+      // The disabled button says why it is off: the window is shut, or the
+      // free funds beside its price fall short.
+      // (In the list the summary above every card already says it.)
+      StadiumBlock.closed when sayClosed => l.stadiumsClosed,
+      StadiumBlock.funds => l.hostBidFreeFunds(formatEuros(freeFunds)),
       _ => null,
     };
+    final warn = block == StadiumBlock.funds || block == StadiumBlock.closed;
     // Closed or short of funds: the button stays, disabled, so the price is
     // there to read.
     final offered =
@@ -920,7 +948,7 @@ class _StadiumCard extends StatelessWidget {
             Text(
               status,
               style: AppTypography.labelSmall.copyWith(
-                color: AppColors.onSurfaceVariant,
+                color: warn ? AppColors.warning : AppColors.onSurfaceVariant,
               ),
             ),
           ],
@@ -1163,6 +1191,18 @@ class NationalStadiumsEntry extends ConsumerWidget {
 
   final int careerId;
 
+  /// Opens the grounds and, on the way back, has the page underneath (the
+  /// budget screen at the cycle start) read the balance again: a work
+  /// ordered there came out of the very money it splits.
+  Future<void> _open(BuildContext context) async {
+    final container = ProviderScope.containerOf(context, listen: false);
+    await context.push('${Routes.stadiums}?careerId=$careerId');
+    container
+      ..invalidate(federationFundsProvider(careerId))
+      ..invalidate(financeViewProvider(careerId))
+      ..invalidate(nationalStadiumsViewProvider(careerId));
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
@@ -1180,8 +1220,7 @@ class NationalStadiumsEntry extends ConsumerWidget {
         child: InkWell(
           key: entryKey,
           borderRadius: AppRadii.baseAll,
-          onTap: () =>
-              unawaited(context.push('${Routes.stadiums}?careerId=$careerId')),
+          onTap: () => unawaited(_open(context)),
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.md),
             child: Row(
