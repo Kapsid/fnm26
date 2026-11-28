@@ -220,7 +220,7 @@ Future<void> showPlayerSlotSheet(
   }
   // A phone: a sheet that opens low enough to leave the front of the pitch
   // in view, and is pulled up for the rest.
-  return showModalBottomSheet<void>(
+  return showAdaptiveSheet<void>(
     context: context,
     backgroundColor: AppColors.surfaceContainerHigh,
     isScrollControlled: true,
