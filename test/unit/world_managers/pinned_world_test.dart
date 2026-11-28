@@ -52,7 +52,9 @@ void main() {
     // 1.1.3 secondary and learned positions on top of the community traits:
     // sides now field a man in a position he also plays (or has learned),
     // which moves some background elevens, so 64 scores of the first cycle
-    // move and the second cycle's draws follow.
+    // move and the second cycle's draws follow. Re-pinned again when every
+    // background XI took the manager's line-respecting pick (bestEleven no
+    // longer starts a striker at full-back): 992 of the 3782 rows move.
     for (var i = 0; i < 121; i++) {
       await d.step();
     }

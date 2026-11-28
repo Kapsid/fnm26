@@ -7,20 +7,27 @@ import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/tactics/position_fit.dart';
 
-/// Picks the strongest starting XI for [formation] from a [pool] of players.
+/// Picks the strongest starting XI for [formation] from a [pool] of players,
+/// keeping each man to his line: the one rule for every XI the game picks
+/// itself (the manager's default, his gap-fillers, and every other side's).
 ///
-/// Each slot (in order) takes the unused player who scores best for it: his
-/// overall, less a penalty for playing out of position. A natural fits free;
-/// another position in the same line (a centre-back at right-back) costs
-/// [sameLinePenalty]; another line costs [otherLinePenalty]; a keeper outfield
-/// or an outfielder in goal costs [keeperPenalty], so it only happens when no
-/// one else is left. Returns slot→playerId (length 11), with `null` only if
-/// the pool is exhausted.
+/// A slot takes the best of its own line, scoring his overall less a penalty
+/// for playing out of position: a natural fits free; another position in the
+/// same line (a centre-back at left-back) costs [sameLinePenalty]; one of his
+/// secondary (or learned) positions costs what it docks his rating there. A
+/// man from another line plays only once his own has nobody left (a
+/// midfielder before a forward at the back), and a keeper never plays outfield
+/// nor an outfielder in goal while anyone else is free. The eleven is chosen
+/// as a whole, for the best total within those lines; among equal totals the
+/// stronger man, then the lower id, keeps the shirt. Returns slot→playerId
+/// (length 11), with `null` only if the pool is exhausted.
 ///
-/// It used to take ANY natural before anyone else, whatever his rating, so a
-/// side whose one right-back was a 32-rated boy started him over an 80-rated
-/// centre-back on the bench, and strong nations lost points of strength in
-/// about a third of their background matches.
+/// It used to fill the slots one at a time from the back with a 15-point
+/// penalty for another line, so the left-back's slot took the best forward on
+/// the books (a 91 striker less 15 beat a 70-rated natural) before the forward
+/// slots were looked at: AI sides started their stars at full-back. Before
+/// that it took ANY natural before anyone else, whatever his rating, so a
+/// 32-rated boy at right-back started over an 80-rated centre-back.
 ///
 /// [slots] overrides the place each slot plays, for a tactic with places
 /// changed within the formation (`Tactic.positions`); null reads
@@ -30,88 +37,7 @@ List<int?> bestEleven(
   List<Player> pool, {
   List<PlayerPosition>? slots,
 }) {
-  final available = [...pool]..sort((a, b) => b.overall.compareTo(a.overall));
-  final used = <int>{};
-  final places = slots ?? formation.positions;
-  final picked = List<int?>.filled(11, null);
-
-  for (var i = 0; i < 11; i++) {
-    final wanted = i < places.length ? places[i] : formation.positions[i];
-    Player? pick;
-    var best = double.negativeInfinity;
-    for (final p in available) {
-      if (used.contains(p.id)) continue;
-      final score = p.overall - _misfit(wanted, p);
-      // Sorted by overall, so a tie keeps the stronger man.
-      if (score > best) {
-        best = score;
-        pick = p;
-      }
-    }
-    if (pick != null) {
-      picked[i] = pick.id;
-      used.add(pick.id);
-    }
-  }
-  return picked;
-}
-
-/// What playing a man away from his position costs, in rating points.
-const double sameLinePenalty = 4;
-const double otherLinePenalty = 15;
-const double keeperPenalty = 60;
-
-/// What [p] costs at [slot], in rating points, by those penalties. One of his secondary positions (`SecondaryPositions`) costs what it docks
-/// his rating there (a point or a few), never more than the slot would cost
-/// him without it.
-double _misfit(PlayerPosition slot, Player p) {
-  final own = p.position;
-  if (slot == own) return 0;
-  final base = _distanceMisfit(slot, own);
-  final second = _secondaryMisfit(slot, p);
-  return second != null && second < base ? second : base;
-}
-
-/// What [p] loses playing [slot] as one of his secondary positions (or one
-/// he has learned), in rating points, or null when it is neither.
-double? _secondaryMisfit(PlayerPosition slot, Player p) {
-  final f = PositionFit.boostAt(p, slot);
-  if (f == null) return null;
-  return p.overall * (1 - f);
-}
-
-double _distanceMisfit(PlayerPosition slot, PlayerPosition own) {
-  if (slot == own) return 0;
-  final keeperInvolved = slot == PlayerPosition.gk || own == PlayerPosition.gk;
-  if (keeperInvolved) return keeperPenalty;
-  return slot.category == own.category ? sameLinePenalty : otherLinePenalty;
-}
-
-/// The manager's own default XI: [bestEleven]'s pick, kept to each man's
-/// line. A slot takes the best of its own line (a centre-back may fill in
-/// at left-back), and a man from another line only once its own has nobody
-/// left (a midfielder before a forward at the back); a keeper never plays
-/// outfield nor an outfielder in goal while anyone else is free. The eleven
-/// is chosen as a whole, for the best total within those lines.
-///
-/// [bestEleven] filled the slots one at a time from the back, so the
-/// left-back's slot took the best forward on the books (85 less 15 beat a
-/// 68-rated natural) before the forward slots were looked at: the manager's
-/// best attackers were started at full-back and centre-back by default.
-/// Every other side's XI is still picked by [bestEleven], exactly as before;
-/// and the manager may still put anyone anywhere himself.
-List<int?> defaultEleven(
-  Formation formation,
-  List<Player> pool, {
-  List<PlayerPosition>? slots,
-}) {
-  // Best first, then by id: a tie keeps the stronger man, and the pick never
-  // depends on the order the pool came in.
-  final players = [...pool]
-    ..sort((a, b) {
-      final byOverall = b.overall.compareTo(a.overall);
-      return byOverall != 0 ? byOverall : a.id.compareTo(b.id);
-    });
+  final rated = _rated(pool);
   final places = slots ?? formation.positions;
   final wanted = [
     for (var i = 0; i < 11; i++)
@@ -119,21 +45,40 @@ List<int?> defaultEleven(
   ];
   final score = [
     for (final slot in wanted)
-      [for (final p in players) p.overall - _lineMisfit(slot, p)],
+      [for (final r in rated) r.overall - _lineMisfit(slot, r.p, r.overall)],
   ];
-  final columns = _bestAssignment(score, players.length);
-  return [
-    for (final c in columns) c == null ? null : players[c].id,
-  ];
+  final columns = _bestAssignment(score, rated.length);
+  return [for (final c in columns) c == null ? null : rated[c].p.id];
 }
+
+/// [pool] with each man's overall read once, best first, then by id: a tie
+/// keeps the stronger man, and the pick never depends on the order the pool
+/// came in.
+List<({Player p, int overall})> _rated(List<Player> pool) =>
+    [for (final p in pool) (p: p, overall: p.overall)]..sort((a, b) {
+      final byOverall = b.overall.compareTo(a.overall);
+      return byOverall != 0 ? byOverall : a.p.id.compareTo(b.p.id);
+    });
+
+/// What playing a man in another position of his own line costs, in rating
+/// points.
+const double sameLinePenalty = 4;
+
+/// The manager's own default XI: exactly [bestEleven]'s pick. The manager may
+/// still put anyone anywhere himself.
+List<int?> defaultEleven(
+  Formation formation,
+  List<Player> pool, {
+  List<PlayerPosition>? slots,
+}) => bestEleven(formation, pool, slots: slots);
 
 /// [lineup] with only its empty slots filled: every man already named keeps
 /// his slot, and each empty one takes the best of [pool] not already in the
-/// eleven, by [defaultEleven]'s rule (his own line first), chosen as a
+/// eleven, by [bestEleven]'s rule (his own line first), chosen as a
 /// whole over the empty slots. A slot stays null only when [pool] runs out.
 ///
 /// For repairs that vacate a few slots (a starter left out of the squad): a
-/// whole new [defaultEleven] there threw away every place the manager had
+/// whole new [bestEleven] there threw away every place the manager had
 /// chosen for the men who are still in it.
 List<int?> refillEleven(
   Formation formation,
@@ -151,42 +96,56 @@ List<int?> refillEleven(
   ];
   if (empty.isEmpty) return out;
   final named = out.whereType<int>().toSet();
-  final players =
-      [
-        for (final p in pool)
-          if (!named.contains(p.id)) p,
-      ]..sort((a, b) {
-        final byOverall = b.overall.compareTo(a.overall);
-        return byOverall != 0 ? byOverall : a.id.compareTo(b.id);
-      });
+  final players = _rated([
+    for (final p in pool)
+      if (!named.contains(p.id)) p,
+  ]);
   final score = [
     for (final i in empty)
       [
-        for (final p in players)
-          p.overall -
+        for (final r in players)
+          r.overall -
               _lineMisfit(
                 i < places.length ? places[i] : formation.positions[i],
-                p,
+                r.p,
+                r.overall,
               ),
       ],
   ];
   final columns = _bestAssignment(score, players.length);
   for (var r = 0; r < empty.length; r++) {
     final c = columns[r];
-    if (c != null) out[empty[r]] = players[c].id;
+    if (c != null) out[empty[r]] = players[c].p.id;
   }
   return out;
 }
 
-/// [defaultEleven]'s costs: more than any rating gap once a man leaves his
+/// [bestEleven]'s costs: more than any rating gap once a man leaves his
 /// line, so he only does when it is empty. One of his secondary positions
-/// counts as his own line: it costs what it docks his rating there.
-double _lineMisfit(PlayerPosition slot, Player p) {
+/// counts as his own line: it costs what it docks his rating ([overall])
+/// there. Any place but his own also costs a hair more ([_offPosition] a
+/// rating point), so of two picks equal on rating the one that moves fewer
+/// men wins, and then the one that moves the weaker: the spare centre-back
+/// covers at left-back, not the first-choice one with the spare beside him.
+double _lineMisfit(PlayerPosition slot, Player p, int overall) {
   final own = p.position;
   if (slot == own) return 0;
   final base = _lineDistance(slot, own);
-  final second = _secondaryMisfit(slot, p);
-  return second != null && second < base ? second : base;
+  final second = _secondaryMisfit(slot, p, overall);
+  return (second != null && second < base ? second : base) +
+      _offPosition * (1 + overall);
+}
+
+/// A tie-break, far below any rating gap: over an eleven it comes to about
+/// a two-thousandth of a point.
+const double _offPosition = 5e-7;
+
+/// What [p] loses playing [slot] as one of his secondary positions (or one
+/// he has learned), in rating points, or null when it is neither.
+double? _secondaryMisfit(PlayerPosition slot, Player p, int overall) {
+  final f = PositionFit.boostAt(p, slot);
+  if (f == null) return null;
+  return overall * (1 - f);
 }
 
 double _lineDistance(PlayerPosition slot, PlayerPosition own) {
@@ -209,11 +168,20 @@ int _line(PositionCategory c) => switch (c) {
 
 /// The column each row takes for the highest total [score] (rows × [cols]),
 /// each column used at most once; a row is null when there are fewer columns
-/// than rows. The Hungarian method on costs (the best score less each), over
-/// a square matrix padded with columns no row wants.
+/// than rows. Among equal totals the lower columns win (the columns come
+/// sorted best first, then by id, so the stronger man keeps the shirt), and
+/// among equal men the earlier row takes the lower column: a tie never
+/// depends on the order the method happens to search in.
+///
+/// The Hungarian method on costs (the best score less each), over the rows
+/// as they are and the columns padded only when there are fewer than rows:
+/// O(rows² × cols), so an XI from a hundred-man pool costs about as much as
+/// eleven passes over it. (A square matrix padded with empty rows cost
+/// O(cols³) for the same answer.)
 List<int?> _bestAssignment(List<List<double>> score, int cols) {
   final rows = score.length;
-  final n = rows > cols ? rows : cols;
+  if (rows == 0) return const [];
+  final m = rows > cols ? rows : cols;
   var top = 0.0;
   for (final r in score) {
     for (final v in r) {
@@ -221,27 +189,33 @@ List<int?> _bestAssignment(List<List<double>> score, int cols) {
     }
   }
   // A padding column costs more than any real one, so it is only ever taken
-  // when the pool has run out.
+  // when the pool has run out. The tie nudge grows with the column, and more
+  // steeply for an earlier row; over any eleven from a pool of 150 it sums
+  // to less than one step of [_offPosition], so it only ever decides what
+  // nothing else does.
   final pad = top + 1000;
+  const nudge = 1e-11;
   double cost(int r, int c) =>
-      r < rows && c < cols ? top - score[r][c] : (r < rows ? pad : 0);
+      c < cols ? top - score[r][c] + c * (2 * rows - r) * nudge : pad;
 
-  // 1-indexed potentials and matching (the classic O(n^3) form).
-  final u = List<double>.filled(n + 1, 0);
-  final v = List<double>.filled(n + 1, 0);
-  final match = List<int>.filled(n + 1, 0); // column -> row
-  final way = List<int>.filled(n + 1, 0);
-  for (var i = 1; i <= n; i++) {
+  // 1-indexed potentials and matching (the classic form, rows <= columns).
+  final u = List<double>.filled(rows + 1, 0);
+  final v = List<double>.filled(m + 1, 0);
+  final match = List<int>.filled(m + 1, 0); // column -> row
+  final way = List<int>.filled(m + 1, 0);
+  final minv = List<double>.filled(m + 1, double.infinity);
+  final used = List<bool>.filled(m + 1, false);
+  for (var i = 1; i <= rows; i++) {
     match[0] = i;
     var j0 = 0;
-    final minv = List<double>.filled(n + 1, double.infinity);
-    final used = List<bool>.filled(n + 1, false);
+    minv.fillRange(0, m + 1, double.infinity);
+    used.fillRange(0, m + 1, false);
     do {
       used[j0] = true;
       final i0 = match[j0];
       var delta = double.infinity;
       var j1 = 0;
-      for (var j = 1; j <= n; j++) {
+      for (var j = 1; j <= m; j++) {
         if (used[j]) continue;
         final cur = cost(i0 - 1, j - 1) - u[i0] - v[j];
         if (cur < minv[j]) {
@@ -253,7 +227,7 @@ List<int?> _bestAssignment(List<List<double>> score, int cols) {
           j1 = j;
         }
       }
-      for (var j = 0; j <= n; j++) {
+      for (var j = 0; j <= m; j++) {
         if (used[j]) {
           u[match[j]] += delta;
           v[j] -= delta;
@@ -270,9 +244,9 @@ List<int?> _bestAssignment(List<List<double>> score, int cols) {
     } while (j0 != 0);
   }
   final out = List<int?>.filled(rows, null);
-  for (var j = 1; j <= n; j++) {
+  for (var j = 1; j <= m; j++) {
     final r = match[j] - 1;
-    if (r >= 0 && r < rows && j - 1 < cols) out[r] = j - 1;
+    if (r >= 0 && j - 1 < cols) out[r] = j - 1;
   }
   return out;
 }

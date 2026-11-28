@@ -105,8 +105,11 @@ void main() {
       // decide moved), and in 1.1.3 for the secondary and learned positions
       // (some background elevens field a man where he also plays: 29 of the
       // 329 lines move, every round's date unchanged, 25 of them knockout
-      // ties with another side through).
-      expect(fnv(dump), '-5adcc6648157a5b');
+      // ties with another side through), and again when every background
+      // XI took the line-respecting pick (no star at full-back: 117 of the
+      // 329 lines move, 112 of them in who plays, as qualifying and the draw
+      // follow; every round's dates unchanged).
+      expect(fnv(dump), '3f08a5abccc53e2d');
     },
     timeout: const Timeout(Duration(minutes: 20)),
   );

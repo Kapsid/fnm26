@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
+import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 
 import '../../helpers/fixtures.dart';
@@ -330,10 +331,79 @@ void main() {
       );
     });
 
-    test('every other side is still picked exactly as before', () {
-      // bestEleven, unchanged: slot by slot from the back.
-      final xi = bestEleven(Formation.f433, squad);
-      expect(xi[1], 120, reason: 'the old pick took the striker at LB');
+    test('every other side is picked by the same rule', () {
+      // bestEleven used to fill slot by slot from the back and put the
+      // striker at left-back; it is now the same line-respecting pick.
+      expect(
+        bestEleven(Formation.f433, squad),
+        defaultEleven(Formation.f433, squad),
+      );
+      expect(bestEleven(Formation.f433, squad)[1], 101);
+    });
+  });
+
+  group('an AI side keeps its stars in their line', () {
+    Player p(int id, PlayerPosition pos, int rating) => player(
+      id: id,
+      nationId: 1,
+      position: pos,
+      attributes: flatAttributes(rating),
+    );
+    // A 91 striker and a natural 70 left-back: the old greedy pick scored
+    // the striker at LB as 91 - 15 = 76 and started him there.
+    final pool = [
+      p(1, PlayerPosition.gk, 72),
+      p(2, PlayerPosition.gk, 60),
+      p(3, PlayerPosition.lb, 70),
+      p(4, PlayerPosition.cb, 73),
+      p(5, PlayerPosition.cb, 71),
+      p(6, PlayerPosition.rb, 69),
+      p(7, PlayerPosition.dm, 74),
+      p(8, PlayerPosition.cm, 75),
+      p(9, PlayerPosition.cm, 72),
+      p(10, PlayerPosition.lw, 78),
+      p(11, PlayerPosition.rw, 77),
+      p(12, PlayerPosition.st, 91),
+      p(13, PlayerPosition.st, 68),
+      p(14, PlayerPosition.cm, 65),
+      p(15, PlayerPosition.cb, 62),
+    ];
+    final slots = Formation.f433.positions;
+    int slotOf(PlayerPosition pos) => slots.indexOf(pos);
+
+    test('the 91 striker plays up front, the natural left-back at LB', () {
+      final xi = bestEleven(Formation.f433, pool);
+      expect(xi[slotOf(PlayerPosition.st)], 12);
+      expect(xi[slotOf(PlayerPosition.lb)], 3);
+    });
+
+    test('with no left-back, LB is filled from the defence first', () {
+      final noLb = [
+        for (final q in pool)
+          if (q.position != PlayerPosition.lb) q,
+      ];
+      final xi = bestEleven(Formation.f433, noLb);
+      final byId = {for (final q in noLb) q.id: q};
+      final lb = byId[xi[slotOf(PlayerPosition.lb)]]!;
+      expect(lb.position.category, PositionCategory.defender);
+      expect(xi[slotOf(PlayerPosition.st)], 12);
+    });
+
+    test('ties go to the stronger man, then the lower id', () {
+      // Twin keepers for one shirt: the lower id starts.
+      final keepers = [...pool, p(41, PlayerPosition.gk, 72)];
+      expect(bestEleven(Formation.f433, keepers)[0], 1);
+      expect(bestEleven(Formation.f433, keepers.reversed.toList())[0], 1);
+      // Twin strikers both start (one at ST, one wide): the same XI,
+      // slot for slot, whatever order the pool came in.
+      final twins = [
+        for (final q in pool)
+          if (q.id != 13) q,
+        p(40, PlayerPosition.st, 91),
+      ];
+      final xi = bestEleven(Formation.f433, twins);
+      expect(xi, containsAll([12, 40]));
+      expect(bestEleven(Formation.f433, twins.reversed.toList()), xi);
     });
   });
 }

@@ -46,7 +46,10 @@ void main() {
     () async {
       final db = storyDb();
       var c = storyContainer(db);
-      final d = await StoryDriver.start(c, 7);
+      // Seed 8: a world where one of his XI drops out of a call-up within
+      // four matches (seed 7 until every background XI took the
+      // line-respecting pick and moved the knocks and bans).
+      final d = await StoryDriver.start(c, 8);
       final id = d.careerId;
       // Past the opening call-up, as a save someone is playing would be.
       while ((await d.nextEvent()).kind != HubEventKind.match) {

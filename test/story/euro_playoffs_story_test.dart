@@ -414,8 +414,9 @@ void main() {
   group('the Euro 2024 model (a cycle opened before the EURO 2028 shape)', () {
     test(
       'a side through a path takes its December slot',
-      // 94 before the 1.1.4 openness blend, 45 before the 1.1.4 goal lull.
-      () => entrantStory(104, 24, euro28: false),
+      // 94 before the 1.1.4 openness blend, 45 before the 1.1.4 goal lull,
+      // 104 before every background XI kept to its lines.
+      () => entrantStory(110, 24, euro28: false),
       timeout: const Timeout(Duration(minutes: 30)),
     );
     test(
@@ -437,8 +438,9 @@ void main() {
     test(
       'a side through a two-legged tie takes its slot',
       // Every host through directly: four ties. (21 before the 1.1.4
-      // openness blend.)
-      () => entrantStory(23, 24, euro28: true, ties: true),
+      // openness blend; seed 23 and the 24th European before every
+      // background XI kept to its lines.)
+      () => entrantStory(31, 18, euro28: true, ties: true),
       timeout: const Timeout(Duration(minutes: 30)),
     );
     test(

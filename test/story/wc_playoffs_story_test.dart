@@ -33,11 +33,11 @@ import 'driver.dart';
 ///   in the exact December slot its placeholder was drawn into. (Poland,
 ///   then Belgium, did until Africa's, Asia's and Oceania's own steps and
 ///   the balanced home and away draw moved the world.)
-/// * Northern Ireland (seed 59) wins its League C group in the second
+/// * Northern Ireland (seed 76) wins its League C group in the second
 ///   Nations Cup, misses qualifying and comes in through pot 4.
 /// * Curacao (seed 57), one of CONCACAF's two best runners-up, plays the
 ///   intercontinental play-off in the finals' host nation.
-/// * England (seed 31) qualifies directly, is locked in at the draw and
+/// * England (seed 32) qualifies directly, is locked in at the draw and
 ///   watches every path from the stands.
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -53,11 +53,13 @@ void main() {
   const curacaoSeed = 57;
   // Northern Ireland's: since the regional cups it misses pot 4 on seed 35
   // (seed 45 since the wonderkids no academy releases moved the world, 59
-  // since the 1.1.3 secondary positions moved background elevens).
-  const northernIrelandSeed = 59;
+  // since the 1.1.3 secondary positions moved background elevens, 76 since
+  // every background XI keeps to its lines).
+  const northernIrelandSeed = 76;
   // England's: on seed 35 it misses direct qualification since the 1.1.2
-  // engine tuning.
-  const englandSeed = 31;
+  // engine tuning (seed 32 since every background XI keeps to its lines;
+  // 31 was England's until then).
+  const englandSeed = 32;
   // Türkiye's: on seed 35 it no longer finishes runner-up since the
   // manager's default XI keeps to its lines (seed 41 since the 1.1.3
   // secondary positions moved background elevens).
