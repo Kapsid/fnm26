@@ -255,10 +255,11 @@ void main() {
         expect(r.height, greaterThanOrEqualTo(44), reason: '$f');
         expect(r.width, greaterThanOrEqualTo(44), reason: '$f');
       }
-      // The tiles keep to their floors.
+      // The tiles keep to their floors. Since Classic Cups took a row of its
+      // own, the saves tile shares the squeeze on the smallest phones.
       expect(
         tester.getSize(find.byKey(HomeScreen.savesKey)).height,
-        greaterThanOrEqualTo(70),
+        greaterThanOrEqualTo(44),
       );
       expect(
         tester.getSize(find.byKey(HomeScreen.editorKey)).height,

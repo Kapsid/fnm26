@@ -8,6 +8,7 @@ import 'package:fnm/features/tournaments/cup_detail_providers.dart';
 
 import '../helpers/competition_fixtures.dart';
 import '../helpers/seeded_save.dart';
+import '../helpers/start_edge.dart';
 
 /// The tester's report: Asia's qualifying screen on calendar2 painted every
 /// winner and runner-up orange, showed only the winners' ladder, and sent the
@@ -53,9 +54,9 @@ void main() {
         .firstWhere(
           (c) =>
               c.decoration is BoxDecoration &&
-              (c.decoration! as BoxDecoration).border is Border,
+              hasEdge((c.decoration! as BoxDecoration).border),
         );
-    return ((row.decoration! as BoxDecoration).border! as Border).left.color;
+    return startEdgeColor((row.decoration! as BoxDecoration).border)!;
   }
 
   testWidgets('Asia on calendar2: key, both ladders, the fourth round', (

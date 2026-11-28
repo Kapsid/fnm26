@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/features/messages/transfer_report.dart';
+import 'package:fnm/shared/widgets/directional_icons.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
 import '../helpers/expect_whole.dart';
@@ -152,7 +153,7 @@ void main() {
         // (`step: i % 3 - 1`), so a table that still tilted its arrow by the
         // step would show north-east and south-east here.
         expect(
-          find.byIcon(Icons.east_rounded).evaluate().length,
+          find.byIcon(DirectionalIcons.onward).evaluate().length,
           TransferTable.perPage,
         );
         expect(find.byIcon(Icons.north_east_rounded), findsNothing);

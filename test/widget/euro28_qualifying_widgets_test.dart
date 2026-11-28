@@ -14,6 +14,7 @@ import 'package:fnm/features/tournaments/euro_playoff_providers.dart';
 import '../helpers/competition_fixtures.dart';
 import '../helpers/pump_app.dart';
 import '../helpers/seeded_save.dart';
+import '../helpers/start_edge.dart';
 
 /// Europe's qualifying in the EURO 2028 shape (`Euro28`): the winners and
 /// the eight best runners-up green, the other runners-up yellow and on the
@@ -30,8 +31,7 @@ void main() {
               c.decoration is BoxDecoration &&
               (c.decoration! as BoxDecoration).border != null,
         );
-    final border = (row.decoration! as BoxDecoration).border! as Border;
-    return border.left.color;
+    return startEdgeColor((row.decoration! as BoxDecoration).border)!;
   }
 
   testWidgets('the qualifying tables: winners and the best eight runners-up '

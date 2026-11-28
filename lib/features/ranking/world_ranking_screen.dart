@@ -539,11 +539,14 @@ class RankRow extends StatelessWidget {
     const corner = Radius.circular(AppRadii.base);
     // One visible colour on every side drawn, so a rounded slice can carry a
     // border whose top or foot is simply absent.
-    final border = BorderDirectional(
+    // Both sides carry the same edge, so a plain Border is already
+    // direction-free; BorderDirectional fails the uniform-colour check a
+    // rounded border must pass.
+    final border = Border(
       top: first ? edge : BorderSide.none,
       bottom: last ? edge : BorderSide.none,
-      start: edge,
-      end: edge,
+      left: edge,
+      right: edge,
     );
     final radius = BorderRadius.vertical(
       top: first ? corner : Radius.zero,

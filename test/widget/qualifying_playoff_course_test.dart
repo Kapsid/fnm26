@@ -9,6 +9,7 @@ import 'package:fnm/l10n/app_localizations.dart';
 
 import '../helpers/competition_fixtures.dart';
 import '../helpers/seeded_save.dart';
+import '../helpers/start_edge.dart';
 
 /// Europe's qualifying, before its play-off paths are drawn: the card under
 /// the tables lists the sides the Nations Cup puts on course for them, says
@@ -73,8 +74,10 @@ void main() {
               c.decoration is BoxDecoration &&
               (c.decoration! as BoxDecoration).border != null,
         );
-    final border = (row.decoration! as BoxDecoration).border! as Border;
-    expect(border.left.color, isNot(AppColors.playoff));
+    expect(
+      startEdgeColor((row.decoration! as BoxDecoration).border),
+      isNot(AppColors.playoff),
+    );
   });
 
   // Yellow on the World Championship's tables is the best runners-up

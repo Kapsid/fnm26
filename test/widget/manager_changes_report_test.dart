@@ -16,6 +16,7 @@ import 'package:fnm/features/messages/message_providers.dart';
 import 'package:fnm/features/messages/message_sheet.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/l10n/app_localizations_en.dart';
+import 'package:fnm/shared/widgets/directional_icons.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -124,7 +125,7 @@ void main() {
         expectWhole(find.text(l.mgrChangesCount(15)), 'the count');
         expectWhole(find.text(l.transfersPageOf(1, 3)), 'the page count');
         expect(
-          find.byIcon(Icons.east_rounded).evaluate().length,
+          find.byIcon(DirectionalIcons.onward).evaluate().length,
           ManagerChangesTable.perPage,
         );
         expect(tester.takeException(), isNull);

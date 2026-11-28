@@ -11,6 +11,7 @@ import 'package:fnm/features/tournaments/cup_detail_providers.dart';
 
 import '../helpers/competition_fixtures.dart';
 import '../helpers/seeded_save.dart';
+import '../helpers/start_edge.dart';
 
 /// Two qualifying tables for [conf], [perGroup] real nations each.
 CupData _data(Confederation conf, int groups, int perGroup) {
@@ -48,16 +49,14 @@ int _greenRows(WidgetTester tester) =>
     tester.widgetList<Container>(find.byType(Container)).where((c) {
       final d = c.decoration;
       return d is BoxDecoration &&
-          d.border is Border &&
-          (d.border! as Border).left.color == AppColors.positive;
+          startEdgeColor(d.border) == AppColors.positive;
     }).length;
 
 int _yellowRows(WidgetTester tester) =>
     tester.widgetList<Container>(find.byType(Container)).where((c) {
       final d = c.decoration;
       return d is BoxDecoration &&
-          d.border is Border &&
-          (d.border! as Border).left.color == AppColors.playoff;
+          startEdgeColor(d.border) == AppColors.playoff;
     }).length;
 
 /// [data] with this edition's World Cup hosts set aside per confederation.

@@ -24,6 +24,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../helpers/classic_world.dart';
 import '../helpers/seeded_save.dart';
 import '../helpers/test_database.dart';
+import '../helpers/start_edge.dart';
 
 void main() {
   final world = loadClassicWorld();
@@ -97,7 +98,7 @@ void main() {
           )
           .first,
     );
-    return ((box.decoration! as BoxDecoration).border! as Border).left.color;
+    return startEdgeColor((box.decoration! as BoxDecoration).border)!;
   }
 
   testWidgets('2018: the top two of every group green, the rest unmarked, '

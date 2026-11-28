@@ -66,6 +66,8 @@ Future<void> _sweepFullScreen(WidgetTester tester, Size size) async {
     Routes.classicEdition: '?year=2018',
     Routes.classicRun: '?year=2018',
     Routes.classicMatch: '?year=2018',
+    Routes.classicPreMatch: '?year=2018',
+    Routes.classicTactics: '?year=2018',
     Routes.classicMedals: '',
     Routes.editorClassic: '?year=2006&nation=47',
     Routes.editor: '',
