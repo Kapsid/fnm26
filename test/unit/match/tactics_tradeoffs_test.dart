@@ -439,10 +439,13 @@ void main() {
         // 10378 (-1.0%) for the video referee (1.1.4): now and then a goal
         // is chalked off. Again at 10522 (+1.4%) for the lull after a goal
         // (1.1.4): goals are spaced out, and the rate given back between
-        // them leaves the total where it was.
+        // them leaves the total where it was. Again at 10520 (-0.02%) for
+        // own goals a quarter rarer: the score of a goal stays, but a goal
+        // credited back to its attacker may now be one the video referee
+        // chalks off (he never takes away an own goal).
         final n = _lab('neutral');
         final m = _mirror(n, n);
-        expect(m.total * 4000, closeTo(10522, 1e-6));
+        expect(m.total * 4000, closeTo(10520, 1e-6));
       },
     );
     // +0.092 on average (counter +0.127, highPress +0.020, possession +0.171,

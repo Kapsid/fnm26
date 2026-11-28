@@ -50,6 +50,7 @@ const pitchOutcomeClasses = [
   'goal line',
   'card shown to somebody',
   'corner off an attacker',
+  'own goal not in off',
 ];
 
 /// One match's picture read back, the way a viewer would judge it.
@@ -411,6 +412,27 @@ class PitchAudit {
       count(cutBefore ? 'key moment after a cut' : 'key moment continuous');
     }
     note('shot lands after window (s)', shot.t1 - w.end);
+    // An own goal: the shot comes to a man of theirs and goes in off him,
+    // the very next ball. That ball is the one judged in the net.
+    final gi = m.goalEventIndex;
+    if (m.outcome == ShotOutcome.goal &&
+        gi != null &&
+        s.result.events[gi].ownGoal) {
+      count('own goal');
+      final off = shot.toActor;
+      final i = s.ballPhases.indexOf(shot) + 1;
+      final next = i < s.ballPhases.length ? s.ballPhases[i] : null;
+      if (off == null ||
+          team(off) == m.teamNationId ||
+          next is! FlightPhase ||
+          next.resting ||
+          next.pass ||
+          next.fromActor != off) {
+        fail(shot.t0, 'own goal not in off a man of theirs');
+        return;
+      }
+      shot = next;
+    }
     final dir = dirOf(m.teamNationId, shot.t0);
     final fromD = depth(shot.from, dir);
     final toD = depth(shot.to, dir);

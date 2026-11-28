@@ -84,13 +84,20 @@ void main() {
           eligible++;
         }
         final rb = w.cues.where((c) => c.kind == PitchCueKind.rebound);
-        // The ball that goes in: the last one struck before the goal.
+        // The ball that goes in: the last one struck before the goal. An
+        // own goal goes in off a man of the conceding side (see
+        // `offside_own_goal_scan_test.dart`).
         final si = s.actorIndexOf(first.shooterId);
         final last = s.ballPhases
             .whereType<FlightPhase>()
             .where((p) => !p.resting && p.t1 <= goal.first.t + 1e-6)
             .lastOrNull;
-        if (last?.fromActor != si) {
+        final lastFrom = last?.fromActor;
+        final og = m.result.events[g].ownGoal;
+        if (og
+            ? lastFrom == null ||
+                  s.actorList[lastFrom].teamNationId == first.teamNationId
+            : lastFrom != si) {
           fails.add(
             'match $seed min ${first.minute}: last touch '
             '${last?.fromActor} not scorer $si',
@@ -211,7 +218,9 @@ void main() {
     // changed (see `penalty_rebound_test.dart`). Again for the video
     // referee (1.1.4): a goal now and then chalked off. And for the lull
     // after a goal (1.1.4): every chance rate moved. And for the 1.1.4
-    // openness blend: a lone bold side opens a game half as much.
-    expect(h, 657441104);
+    // openness blend: a lone bold side opens a game half as much. And for
+    // own goals a quarter rarer (after 1.1.4): a few goals credited to the
+    // attacker instead of a defender, the score untouched.
+    expect(h, 2879301432);
   });
 }

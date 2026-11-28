@@ -90,7 +90,14 @@ String? pitchLine(
           events[goal].ownGoal;
       final rebound = s.outcome == ShotOutcome.goal ? reboundFrom : null;
       final line = ownGoal
-          ? pick(_ownGoalVariants(l, name(events[goal].playerId), p))!
+          ? pick(
+              _ownGoalVariants(
+                l,
+                name(events[goal].playerId),
+                p,
+                keeper: events[goal].playerId == s.keeperId,
+              ),
+            )!
           : rebound != null
           ? pick(
               rebound == s.shooterId
@@ -365,11 +372,17 @@ _Card? _card(FoulMoment f, List<MatchEvent> events) {
 }
 
 /// An own goal's wordings: [d] is the defender it went in off (named as the
-/// goal event names him), [p] the attacker whose shot or ball it was.
-List<String> _ownGoalVariants(AppLocalizations l, String d, String p) => [
+/// goal event names him), [p] the attacker whose shot or ball it was. When
+/// [d] is the keeper himself, never the line about beating his own keeper.
+List<String> _ownGoalVariants(
+  AppLocalizations l,
+  String d,
+  String p, {
+  bool keeper = false,
+}) => [
   l.pitchComOwnGoal1(d),
   l.pitchComOwnGoal2(d, p),
-  l.pitchComOwnGoal3(d),
+  if (!keeper) l.pitchComOwnGoal3(d),
 ];
 
 /// A goal drawn as a rebound of a team-mate's shot: [p] the scorer who

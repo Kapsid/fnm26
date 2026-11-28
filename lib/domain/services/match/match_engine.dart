@@ -3495,10 +3495,13 @@ class MatchEngine {
   /// The share of goals from open play that go in off a defender (a shot
   /// deflected in) and of those from a delivery into the box (a cross or a
   /// corner turned in). With set pieces about a sixth of the goals, about one
-  /// goal in thirty is an own goal: one a match in every twelve or so, about
-  /// what international football sees.
-  static const double ownGoalFromShot = 0.025;
-  static const double ownGoalFromCross = 0.07;
+  /// goal in forty-five is an own goal: one a match in every fifteen or so.
+  /// In 1.1.4 it was one goal in thirty-five, a match in twelve, and the
+  /// owner found them too common ("OG should be a bit more rare"): a quarter
+  /// fewer now. Only the credit moves (see [ownGoalOr]): the goals a match
+  /// are exactly what they were, each one given back to its attacker.
+  static const double ownGoalFromShot = 0.019;
+  static const double ownGoalFromCross = 0.052;
 
   /// The share of open-play and set-piece goals the video referee checks,
   /// and the share of his checks that chalk the goal off: about one goal in

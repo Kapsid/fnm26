@@ -134,6 +134,19 @@ abstract class _DeadBallPlan extends _Plan {
         if (hb != null) positions[hb] = at + (goal - at).unit * 1.0;
       }
     }
+    // An own goal: its man goal-side of the one who meets it, the ball to
+    // come off him.
+    final og = shot?.ownGoalBy;
+    if (s != null &&
+        og != null &&
+        s.origin != ShotOrigin.directFreeKick &&
+        onPitch(now, og) &&
+        now.teams[og] == opp &&
+        !now.keepers.contains(og) &&
+        !positions.containsKey(og)) {
+      final at = marks[s.shooterId];
+      if (at != null) positions[og] = at + (goal - at).unit * 2.2;
+    }
     // Nobody of theirs nearer the ball than 9.15 m.
     for (final id in now.players.keys) {
       if (now.teams[id] != opp || now.walking.contains(id)) continue;
@@ -802,6 +815,8 @@ class _CornerPlan extends _DeadBallPlan {
     if (sh != null) {
       final c = sh.celebrate(id, now);
       if (c != null) return c;
+      final sm = shotMoment;
+      if (sm != null) sh.anchor ??= marks[sm.shooterId];
       final d = sh.drive(id, t, now);
       if (d != null) return d;
     }
@@ -1331,6 +1346,8 @@ class _FreeKickPlan extends _DeadBallPlan {
     if (sh != null) {
       final c = sh.celebrate(id, now);
       if (c != null) return c;
+      final sm = shotMoment;
+      if (sm != null) sh.anchor ??= marks[sm.shooterId];
       final d = sh.drive(id, t, now);
       if (d != null) return d;
     }
@@ -1626,6 +1643,8 @@ class _ThrowPlan extends _DeadBallPlan {
     if (sh != null) {
       final c = sh.celebrate(id, now);
       if (c != null) return c;
+      final sm = shotMoment;
+      if (sm != null) sh.anchor ??= marks[sm.shooterId];
       final d = sh.drive(id, t, now);
       if (d != null) return d;
     }

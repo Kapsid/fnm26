@@ -276,6 +276,26 @@ class _OffsidePlan extends _Plan {
   }
 
   final OffsideMoment m;
+
+  /// How far beyond the line (the second-last defender, or the ball when it
+  /// is further on) and beyond halfway he stands as the ball is played: a
+  /// margin the picture shows plainly. Through 1.1.4 a hair was enough
+  /// (0.3 m), and from the stand, level with the line, the flag looked
+  /// wrong ("clearly not offside").
+  static const double clearBeyond = 1.8;
+
+  /// Where he runs to: a stride beyond [clearBeyond], so he gets there.
+  static const double _runBeyond = 3.2;
+
+  /// Once the ball is played, the defenders short of him (between him and
+  /// halfway) step up from where each stands until the flag: a back line
+  /// dropping as the ball travels walked the line past him, and at the flag
+  /// he looked level or onside. Each from his own place, so the line keeps
+  /// its shape.
+  static const double _stepUp = 2.5;
+
+  static const double _halfway = PitchDims.length / 2;
+
   int? cutPasser;
   bool lateCut = false;
   bool played = false;
@@ -313,8 +333,10 @@ class _OffsidePlan extends _Plan {
     final pd = depthOf(pp);
     final line = math.max(offsideLine(now), depthOf(now.ball));
     var need = ballTo(now, passer);
-    final want = math.max(line + 2.8, 55.0);
-    if (pd <= math.max(line + 0.3, 52.8)) need += (want - pd).abs() / 6;
+    final want = math.max(line + _runBeyond, _halfway + _runBeyond);
+    if (pd <= math.max(line, _halfway) + clearBeyond) {
+      need += (want - pd).abs() / 6;
+    }
     need += now.players[passer]!.distanceTo(pp) / 20 + 0.6;
     return need > room - 0.3;
   }
@@ -413,8 +435,9 @@ class _OffsidePlan extends _Plan {
       final pp = now.players[pid];
       if (pp == null) return null;
       final beyond =
-          depthOf(pp) > PitchDims.length / 2 &&
-          depthOf(pp) > math.max(offsideLine(now), depthOf(now.ball)) + 0.3;
+          depthOf(pp) > _halfway + clearBeyond &&
+          depthOf(pp) >
+              math.max(offsideLine(now), depthOf(now.ball)) + clearBeyond;
       if (!beyond && t < end - 0.6) return null;
       if (!beyond) return null;
       played = true;
@@ -465,7 +488,10 @@ class _OffsidePlan extends _Plan {
       final line = math.max(offsideLine(now), depthOf(now.ball));
       final p = now.players[id]!;
       return (
-        target: at((line + 2.5).clamp(55.0, 101.0), latOf(p)),
+        target: at(
+          (line + _runBeyond).clamp(_halfway + _runBeyond, 101.0),
+          latOf(p),
+        ),
         maxSpeed: 7.5,
       );
     }
@@ -474,7 +500,29 @@ class _OffsidePlan extends _Plan {
       final p = now.players[pid]!;
       return (target: o + (now.players[id]! - p).unit * 1.5, maxSpeed: 6);
     }
-    if (played) return null;
+    if (played) {
+      // The ball on its way to him: the men short of him (between him and
+      // halfway) step up, as a line playing the trap does: a man
+      // told only to hold, still running back, drifted a stride or more
+      // toward him before the flag.
+      final o = offence;
+      final q = now.players[id];
+      if (o == null ||
+          q == null ||
+          now.teams[id] != opp ||
+          now.keepers.contains(id) ||
+          now.flight?.toId != pid) {
+        return null;
+      }
+      final od = depthOf(o);
+      final qd = depthOf(q);
+      // Only the men about the line; a man well short of it is left be.
+      if (qd >= od || qd < od - 10) return null;
+      return (
+        target: at(qd - _stepUp, latOf(q)),
+        maxSpeed: 5,
+      );
+    }
     // The defenders step up past him: the trap.
     if (now.teams[id] == opp) {
       final pp = now.players[pid];

@@ -233,21 +233,34 @@ abstract final class Declutter {
         // A ball lying still is nobody's to hold.
         if (!p.resting) {
           hold(fromActor, 1 - (t - p.t0) / _fade);
-          hold(toActor, 1 - (p.t1 - t) / _fade);
+          // A ball struck at a man (a save, a block, one back off the
+          // woodwork) is met where he stands: he takes hold as slowly as a
+          // beaten keeper, so a token well off his place eases home rather
+          // than jumping there as it arrives.
+          hold(toActor, 1 - (p.t1 - t) / (p.pass ? _fade : _keeperFade));
           // A shot that scores ends in the net, not with the keeper, but
           // he is beaten where he stands: held for its whole flight.
           hold(_beatenKeeper(s, p), 1);
+          // An own goal's man, through the shot into him and the ball on
+          // in off him.
+          hold(_ownGoalMan(s, p), 1);
         } else if (i > 0 && s.ballPhases[i - 1] is FlightPhase) {
           // And let go over the fifth of a second after it is in.
           final before = s.ballPhases[i - 1] as FlightPhase;
           hold(_beatenKeeper(s, before), 1 - (t - p.t0) / _fade);
+          hold(_ownGoalMan(s, before), 1 - (t - p.t0) / _fade);
         }
     }
+    // Never across a cut or a kick-off: the man on the ball after it (the
+    // one kicking off at the interval) is somewhere else before it.
+    bool beyondCut(double at) =>
+        s.cuts.any((c) => c > t + 1e-9 && c <= at + 1e-9) ||
+        s.resets.any((c) => c > t + 1e-9 && c <= at + 1e-9);
     // Whoever has the ball next, or strikes it (a dead ball's taker, a man
     // meeting a loose one), takes hold over the fifth of a second before.
     for (var j = i + 1; j < s.ballPhases.length; j++) {
       final next = s.ballPhases[j];
-      if (next.t0 > t + _fade) break;
+      if (next.t0 > t + _fade || beyondCut(next.t0)) break;
       final w = 1 - (next.t0 - t) / _fade;
       switch (next) {
         case CarryPhase(:final carrier):
@@ -261,9 +274,11 @@ abstract final class Declutter {
     // box): over [_keeperFade] before the strike, so his token eases home.
     for (var j = i + 1; j < s.ballPhases.length; j++) {
       final next = s.ballPhases[j];
-      if (next.t0 > t + _keeperFade) break;
+      if (next.t0 > t + _keeperFade || beyondCut(next.t0)) break;
       if (next is FlightPhase && !next.resting) {
         hold(_beatenKeeper(s, next), 1 - (next.t0 - t) / _keeperFade);
+        // So does the man an own goal goes in off, often in a crowd.
+        hold(_ownGoalMan(s, next), 1 - (next.t0 - t) / _keeperFade);
       }
     }
     return out;
@@ -274,16 +289,52 @@ abstract final class Declutter {
   /// shot is struck in, so the hold never flickers). Null for any other
   /// flight.
   static int? _beatenKeeper(PitchScript s, FlightPhase flight) {
-    if (flight.pass || flight.toActor != null) return null;
+    if (flight.pass) return null;
     final from = flight.fromActor;
     if (from == null) return null;
-    final shooter = s.actorList[from].playerId;
+    final by = s.actorList[from];
     final w = s.windowAt(flight.t0);
     if (w == null) return null;
+    final events = s.result.events;
     for (final m in w.moments) {
-      if (m is ShotMoment && m.outcome.inNet && m.shooterId == shooter) {
+      if (m is! ShotMoment || !m.outcome.inNet) continue;
+      final gi = m.goalEventIndex;
+      final own =
+          gi != null && gi >= 0 && gi < events.length && events[gi].ownGoal;
+      // An own goal: the shot into the man of theirs it goes in off, and
+      // that ball on in, both beat him.
+      final beats = own
+          ? (by.playerId == m.shooterId && flight.toActor != null) ||
+                (by.teamNationId != m.teamNationId && flight.toActor == null)
+          : by.playerId == m.shooterId && flight.toActor == null;
+      if (beats) {
         final k = m.keeperId;
         return k == null ? null : s.actorIndexOf(k);
+      }
+    }
+    return null;
+  }
+
+  /// The man of the conceding side an own goal goes in off, when [flight]
+  /// is its shot into him or the ball on in off him: the actor index.
+  static int? _ownGoalMan(PitchScript s, FlightPhase flight) {
+    if (flight.pass) return null;
+    final from = flight.fromActor;
+    if (from == null) return null;
+    final by = s.actorList[from];
+    final w = s.windowAt(flight.t0);
+    if (w == null) return null;
+    final events = s.result.events;
+    for (final m in w.moments) {
+      if (m is! ShotMoment || !m.outcome.inNet) continue;
+      final gi = m.goalEventIndex;
+      if (gi == null || gi < 0 || gi >= events.length) continue;
+      if (!events[gi].ownGoal) continue;
+      if (by.playerId == m.shooterId && flight.toActor != null) {
+        return flight.toActor;
+      }
+      if (by.teamNationId != m.teamNationId && flight.toActor == null) {
+        return from;
       }
     }
     return null;
@@ -323,6 +374,19 @@ abstract final class Declutter {
           // Blocked, or a header: the man and whoever marks him.
           final marked = m.outcome == ShotOutcome.blocked || m.header;
           if (marked && rivals && (a == shooterId || b == shooterId)) {
+            touch = true;
+          }
+          // An own goal: the man it goes in off, on the shooter or by his
+          // own keeper.
+          final gi = m.goalEventIndex;
+          final events = s.result.events;
+          if (gi != null &&
+              gi >= 0 &&
+              gi < events.length &&
+              events[gi].ownGoal &&
+              (a == events[gi].playerId || b == events[gi].playerId) &&
+              (pair(shooterId, events[gi].playerId) ||
+                  (keeperId != null && pair(keeperId, events[gi].playerId)))) {
             touch = true;
           }
         case FoulMoment(:final foulerId, :final fouledId):

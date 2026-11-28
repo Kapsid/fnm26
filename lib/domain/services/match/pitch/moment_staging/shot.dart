@@ -7,7 +7,17 @@ part of '../moment_staging.dart';
 /// A shot from the moment it is struck: where it goes for its outcome, what
 /// the keeper and a blocker do, and how its ending hands the ball on.
 class _Shot {
-  _Shot(this.p, this.m);
+  _Shot(this.p, this.m) {
+    final gi = m.goalEventIndex;
+    final events = p.c.events;
+    if (m.outcome == ShotOutcome.goal &&
+        gi != null &&
+        gi >= 0 &&
+        gi < events.length &&
+        events[gi].ownGoal) {
+      ownGoalBy = events[gi].playerId;
+    }
+  }
 
   final _Plan p;
   final ShotMoment m;
@@ -23,16 +33,95 @@ class _Shot {
   bool afterDone = false;
   double? landedAt;
 
+  /// An own goal's man (the goal event's defender, who turned it in), when
+  /// this shot is one. The attacker's shot comes off him and goes in: never
+  /// a clean strike straight into the net (1.1.4: "there is a shot, clear,
+  /// and it's marked as OG").
+  int? ownGoalBy;
+
+  /// The defender the shot has been struck into, on its way in off him:
+  /// [ownGoalBy], or the man of theirs in its path when he is not near.
+  int? deflector;
+
+  /// The ball off [deflector] and on into the net.
+  bool deflected = false;
+
+  /// How high the shot reaches [deflector]: where it leaves him from.
+  double deflectHeight = 0;
+
   /// In the net: a goal, or one the video referee chalks off afterwards.
   bool get goal => m.outcome.inNet;
 
   /// Struck, arrived, and the ball in the net or with somebody.
   bool settledNow(ScriptState now) =>
-      struck && now.flight == null && (goal || now.carrierId != null);
+      struck &&
+      now.flight == null &&
+      (deflector == null || deflected) &&
+      (goal || now.carrierId != null);
+
+  /// Where [ownGoalBy] waits for the shot before it is struck: goal-side of
+  /// the man who strikes it, a stride off him, as a marker stands. Null when
+  /// there is no own goal to stage or he is the keeper (who keeps goal).
+  Offset2? ownGoalSpot(ScriptState now) {
+    final og = ownGoalBy;
+    if (og == null || now.keepers.contains(og)) return null;
+    final sp = anchor ?? now.players[m.shooterId];
+    if (sp == null) return null;
+    return sp + (p.goal - sp).unit * 2.2;
+  }
+
+  /// Where the shot is to be struck from, when the plan knows it ahead (an
+  /// open-play chance's zone): [ownGoalSpot] waits there, not by a shooter
+  /// still on his way.
+  Offset2? anchor;
+
+  /// The man of theirs the shot from [b] comes off: [ownGoalBy] when he is
+  /// goal-side of it and near enough to be in its way (the keeper, when it
+  /// is his error, wherever he is); when he is not, the man of theirs in its
+  /// path, or else their keeper, who lets it squirm in. Never a man behind
+  /// the ball, and never a clean strike in. Null when none of theirs is on.
+  int? _deflectorFor(ScriptState now, Offset2 b) {
+    final og = ownGoalBy;
+    if (og != null && now.players[og] != null && now.teams[og] == p.opp) {
+      if (now.keepers.contains(og) || _inWay(now, b, og)) return og;
+      // Or right at the shooter's side, sliding in: it comes off his
+      // outstretched leg.
+      final rel = now.players[og]! - b;
+      final ahead = (p.goal - b).unit;
+      if (rel.length < 3.5 && rel.x * ahead.x + rel.y * ahead.y > -1.5) {
+        return og;
+      }
+    }
+    final in_ = pickBlocker(now, b);
+    if (in_ != null && _inWay(now, b, in_)) return in_;
+    return p.keeperOf(now, p.opp, m.keeperId);
+  }
+
+  /// Whether [id], of theirs, is goal-side of a ball at [b] and near enough
+  /// to be in a shot's way from there.
+  bool _inWay(ScriptState now, Offset2 b, int id) {
+    final q = now.players[id];
+    if (q == null || now.teams[id] != p.opp) return false;
+    final ahead = (p.goal - b).unit;
+    final rel = q - b;
+    return rel.x * ahead.x + rel.y * ahead.y > 0.6 && rel.length < 14;
+  }
+
+  /// Whether an own goal's man is where the shot can come off him (always,
+  /// when there is no own goal to stage, or it is the keeper's).
+  bool ownGoalSet(ScriptState now) {
+    final og = ownGoalBy;
+    if (og == null || !p.onPitch(now, og) || now.keepers.contains(og)) {
+      return true;
+    }
+    return _inWay(now, now.ball, og);
+  }
 
   /// How long its ending needs after the ball arrives, in screen seconds.
   double get tail => switch (m.outcome) {
-    ShotOutcome.goal || ShotOutcome.disallowed => 1.2,
+    // An own goal goes in off its man: a beat more.
+    ShotOutcome.goal ||
+    ShotOutcome.disallowed => ownGoalBy != null ? 1.55 : 1.2,
     ShotOutcome.saved => 0.2,
     ShotOutcome.wide => 0.7,
     ShotOutcome.woodwork => 0.8,
@@ -135,6 +224,35 @@ class _Shot {
 
     switch (m.outcome) {
       case ShotOutcome.goal || ShotOutcome.disallowed:
+        final og = ownGoalBy == null ? null : _deflectorFor(now, b);
+        if (og != null) {
+          // An own goal: struck into the defender, and in off him (see
+          // [after]). Room is kept for the ball to go on in.
+          deflector = og;
+          deflectHeight = math.min(fromHeight, 1.1);
+          final q = now.players[og]!;
+          final d = b.distanceTo(q);
+          final quickest = d / 34;
+          final rest = q.distanceTo(p.goal) / 16 + 0.1;
+          final latest = math.max(quickest, limit - rest - t);
+          if (kp != null && og != keeper) {
+            // He has set himself for the shot, and is wrong-footed by it.
+            keeperTo = p.at(
+              p.depthOf(kp),
+              (p.latOf(q) >= kLat ? -1.0 : 1.0) * 1.4,
+            );
+            keeperSpeed = 5;
+          }
+          return KickAction(
+            shot: true,
+            toPlayerId: og,
+            arriveAt: t + math.max(d / v, 0.12).clamp(quickest, latest),
+            peak: fromHeight > 1 ? 0 : 0.25,
+            fromHeight: fromHeight,
+            toHeight: deflectHeight,
+            byPlayerId: by,
+          );
+        }
         final sign = kLat > 0.4
             ? -1.0
             : kLat < -0.4
@@ -303,7 +421,20 @@ class _Shot {
 
   /// The keeper's (and the blocker's) moves once the shot is struck.
   PlayerDrive? drive(int id, double t, ScriptState now) {
-    if (!struck) return null;
+    if (!struck) {
+      // An own goal's man marks the one who will strike it, goal-side: the
+      // shot comes off him (not at a free kick, where he may be in the
+      // wall).
+      if (id != ownGoalBy || m.origin == ShotOrigin.directFreeKick) {
+        return null;
+      }
+      final spot = ownGoalSpot(now);
+      return spot == null ? null : (target: spot, maxSpeed: 8);
+    }
+    if (id == deflector) {
+      // Still as it comes to him, and rooted as it goes in off him.
+      return (target: now.players[id]!, maxSpeed: deflected ? 0.8 : 0);
+    }
     if (id == keeper && keeperTo != null && !afterDone) {
       if (now.carrierId == id) return (target: now.players[id]!, maxSpeed: 0);
       return (target: keeperTo!, maxSpeed: keeperSpeed);
@@ -314,9 +445,43 @@ class _Shot {
     return null;
   }
 
+  /// The ball off [deflector], who has it at his feet (or in his hands),
+  /// on into his own net, inside the post away from his keeper.
+  KickAction _inOffHim(double t, ScriptState now) {
+    final b = now.ball;
+    final k = p.keeperOf(now, p.opp, m.keeperId);
+    final kp = k == null || k == deflector ? null : now.players[k];
+    final kLat = kp == null ? 0.0 : p.latOf(kp);
+    final sign = kLat > 0.3
+        ? -1.0
+        : kLat < -0.3
+        ? 1.0
+        : (p.latOf(b) >= 0 ? 1.0 : -1.0);
+    final lane = sign * (1.2 + 1.6 * p.rng.nextDouble());
+    final bd = p.depthOf(b);
+    final c = p.at(_goalLine, lane);
+    final span = math.max(_goalLine - bd, 0.5);
+    final to = b + (c - b) * ((span + 0.9) / span);
+    final d = b.distanceTo(to);
+    final quickest = d / 34;
+    final latest = math.max(quickest, math.min(p.end, p.c.hardEnd) - 0.5 - t);
+    final h = deflectHeight;
+    return KickAction(
+      shot: true,
+      to: to,
+      arriveAt: t + (d / 16).clamp(quickest, latest),
+      peak: h > 1.2 ? 0 : 0.15,
+      fromHeight: math.min(h, 1.1),
+    );
+  }
+
   /// What the ball does once the shot has arrived.
   BallAction? after(double t, ScriptState now) {
     if (now.flight != null) return null;
+    if (deflector != null && !deflected && goal) {
+      deflected = true;
+      return _inOffHim(t, now);
+    }
     landedAt ??= t;
     switch (m.outcome) {
       case ShotOutcome.goal || ShotOutcome.disallowed:
@@ -454,6 +619,7 @@ class _OpenShotPlan extends _Plan {
   _OpenShotPlan(StagingContext c, this.m) : super(c, m.teamNationId) {
     shot = _Shot(this, m);
     zone = _strikePoint(this, m.zone);
+    shot.anchor = zone;
     final e = c.entry;
     final a = m.assistId;
     if (m.outcome.inNet &&
@@ -599,13 +765,27 @@ class _OpenShotPlan extends _Plan {
       final bp = b == null ? null : now.players[b];
       if (bp != null) need = math.max(need, bp.distanceTo(lane) / 7 + 0.5);
     }
+    // An own goal's man has to get goal-side of where it is struck.
+    final og = shot.ownGoalBy;
+    final ogSpot = shot.ownGoalSpot(now);
+    final op = og == null ? null : now.players[og];
+    if (op != null && ogSpot != null) {
+      need = math.max(
+        need,
+        op.distanceTo(ogSpot) / 7 +
+            0.5 +
+            zone.distanceTo(goal) / 24 +
+            shot.tail,
+      );
+    }
     return need > room + 0.2;
   }
 
   /// The latest the shot can still be worked and struck in its window.
   double get strikeBy {
     final flight = switch (m.outcome) {
-      ShotOutcome.goal || ShotOutcome.disallowed => 1.1,
+      ShotOutcome.goal ||
+      ShotOutcome.disallowed => shot.ownGoalBy != null ? 1.45 : 1.1,
       ShotOutcome.blocked => 0.3,
       ShotOutcome.saved => 0.7,
       _ => 0.9,
@@ -646,6 +826,7 @@ class _OpenShotPlan extends _Plan {
     if (cl != null && !extra.containsKey(cl)) extra[cl] = _closeSpot(zone);
     // The scorer up toward the zone, held onside by the cut itself.
     if (setUp) extra[m.shooterId] = at(depthOf(zone) - 1, latOf(zone));
+    _ownGoalMan(now, extra);
     return cutToPhase(
       now,
       holder,
@@ -780,7 +961,9 @@ class _OpenShotPlan extends _Plan {
         shot.blocker = _aheadOf(now) ?? shot.blocker;
         return null;
       }
-      if ((t >= earliest && near) || t >= deadline || late) {
+      if ((t >= earliest && near && shot.ownGoalSet(now)) ||
+          t >= deadline ||
+          late) {
         return shot.strike(t, now, by: by);
       }
       return null;
@@ -1233,6 +1416,21 @@ class _OpenShotPlan extends _Plan {
     };
   }
 
+  /// [extra] with an own goal's man put where the shot will come off him
+  /// (see [_Shot.ownGoalSpot]), unless the cut places him already.
+  Map<int, Offset2> _ownGoalMan(ScriptState now, Map<int, Offset2> extra) {
+    final og = shot.ownGoalBy;
+    final spot = shot.ownGoalSpot(now);
+    if (og != null &&
+        spot != null &&
+        !extra.containsKey(og) &&
+        onPitch(now, og) &&
+        now.teams[og] == opp) {
+      extra[og] = spot;
+    }
+    return extra;
+  }
+
   /// The cut to the chance about to be made by [route].
   CutAction _routeCut(double t, ScriptState now) {
     routeFrom = t;
@@ -1254,13 +1452,18 @@ class _OpenShotPlan extends _Plan {
           mid,
         );
         final b = beaten;
-        return cutToPhase(now, s, start, extra: {if (b != null) b: mid});
+        return cutToPhase(
+          now,
+          s,
+          start,
+          extra: _ownGoalMan(now, {if (b != null) b: mid}),
+        );
       case _Route.through:
         return cutToPhase(
           now,
           h!,
           _helperSpot(route),
-          extra: {s: at(math.max(zd - 10, 52.5), zl)},
+          extra: _ownGoalMan(now, {s: at(math.max(zd - 10, 52.5), zl)}),
           onside: {s},
         );
       case _Route.oneTwo:
@@ -1268,7 +1471,7 @@ class _OpenShotPlan extends _Plan {
           now,
           s,
           at(math.max(zd - 11, 52.5), zl * 0.8),
-          extra: {h!: _helperSpot(route)},
+          extra: _ownGoalMan(now, {h!: _helperSpot(route)}),
           onside: {h},
         );
       case _Route.cutBack:
@@ -1276,7 +1479,7 @@ class _OpenShotPlan extends _Plan {
           now,
           h!,
           _helperSpot(route),
-          extra: {s: zone},
+          extra: _ownGoalMan(now, {s: zone}),
           onside: {s},
         );
       case _Route.direct:
