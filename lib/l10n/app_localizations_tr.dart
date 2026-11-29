@@ -19271,7 +19271,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get classicMedalGrandSlam => 'Büyük slam';
 
   @override
-  String get classicMedalGrandSlamHow => 'Yedi turnuvanın hepsini kazan.';
+  String get classicMedalGrandSlamHow => 'Turnuvaların hepsini kazan.';
 
   @override
   String get classicMedalSevenFlags => 'Yedi bayrak';
@@ -19307,8 +19307,36 @@ class AppLocalizationsTr extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Sırbistan-Karadağ';
 
   @override
+  String get classicNationSovietUnion => 'Sovyetler Birliği';
+
+  @override
+  String get classicNationYugoslavia => 'Yugoslavya';
+
+  @override
+  String get classicNationWestGermany => 'Batı Almanya';
+
+  @override
+  String get classicFirstRound => 'İlk tur';
+
+  @override
+  String get classicSecondRound => 'İkinci tur';
+
+  @override
+  String get classicRuleTwoPoints => 'Galibiyete iki puan';
+
+  @override
+  String get classicRuleBestThirds => 'En iyi dört grup üçüncüsü de tur atlar';
+
+  @override
+  String get classicRuleSecondStage =>
+      'İkinci grup aşaması: dört grup birincisi yarı finale çıkar';
+
+  @override
+  String get classicRuleGoldenGoal => 'Uzatmada altın gol';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Tüm klasik turnuvalar: 2002, 2010 ve 2022 Dünya Şampiyonalarını da gerçek kuralarıyla yeniden oyna.';
+      'Tüm klasik turnuvalar: 1982, 1986, 1990, 2002, 2010 ve 2022 Dünya Şampiyonalarını da gerçek kuralarıyla yeniden oyna.';
 
   @override
   String get editorClassicBlurb =>

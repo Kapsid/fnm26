@@ -136,12 +136,15 @@ void main() {
           final router = c.read(routerProvider);
 
           // What a title may say: every edition's label, its hosts, the
-          // section's own name and the finals' header.
+          // section's own name and the finals' header. A lone host's label
+          // is a nation's name, which tables may shorten like any other
+          // (the USA hosted 1994), so only joint hosts count on their own.
           final titles = <String>{
             l.classicCupsTitle,
             for (final y in ClassicEdition.years) ...[
               classicEditionLabel(l, world, world.edition(y)),
-              classicHostLabel(l, world, world.edition(y)),
+              if (world.edition(y).hosts.length > 1)
+                classicHostLabel(l, world, world.edition(y)),
             ],
           };
 

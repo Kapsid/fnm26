@@ -19304,7 +19304,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get classicMedalGrandSlam => 'Grand slam';
 
   @override
-  String get classicMedalGrandSlamHow => 'Nyerd meg mind a hét kiírást.';
+  String get classicMedalGrandSlamHow => 'Nyerd meg az összes kiírást.';
 
   @override
   String get classicMedalSevenFlags => 'Hét zászló';
@@ -19339,8 +19339,36 @@ class AppLocalizationsHu extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Szerbia és Montenegró';
 
   @override
+  String get classicNationSovietUnion => 'Szovjetunió';
+
+  @override
+  String get classicNationYugoslavia => 'Jugoszlávia';
+
+  @override
+  String get classicNationWestGermany => 'Nyugat-Németország';
+
+  @override
+  String get classicFirstRound => 'Első csoportkör';
+
+  @override
+  String get classicSecondRound => 'Második csoportkör';
+
+  @override
+  String get classicRuleTwoPoints => 'Két pont jár a győzelemért';
+
+  @override
+  String get classicRuleBestThirds => 'A négy legjobb harmadik is továbbjut';
+
+  @override
+  String get classicRuleSecondStage =>
+      'Második csoportkör: a négy csoportgyőztes jut az elődöntőbe';
+
+  @override
+  String get classicRuleGoldenGoal => 'Aranygól a hosszabbításban';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Minden klasszikus torna: játszd újra a 2002-es, a 2010-es és a 2022-es világbajnokságot is, a valódi sorsolásokkal.';
+      'Minden klasszikus torna: játszd újra az 1982-es, az 1986-os, az 1990-es, a 2002-es, a 2010-es és a 2022-es világbajnokságot is, a valódi sorsolásokkal.';
 
   @override
   String get editorClassicBlurb =>

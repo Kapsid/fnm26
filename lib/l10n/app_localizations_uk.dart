@@ -19692,7 +19692,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get classicMedalGrandSlam => 'Великий шолом';
 
   @override
-  String get classicMedalGrandSlamHow => 'Виграй усі сім видань.';
+  String get classicMedalGrandSlamHow => 'Виграй усі видання.';
 
   @override
   String get classicMedalSevenFlags => 'Сім прапорів';
@@ -19728,8 +19728,37 @@ class AppLocalizationsUk extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Сербія і Чорногорія';
 
   @override
+  String get classicNationSovietUnion => 'Радянський Союз';
+
+  @override
+  String get classicNationYugoslavia => 'Югославія';
+
+  @override
+  String get classicNationWestGermany => 'Західна Німеччина';
+
+  @override
+  String get classicFirstRound => 'Перший етап';
+
+  @override
+  String get classicSecondRound => 'Другий етап';
+
+  @override
+  String get classicRuleTwoPoints => 'Два очки за перемогу';
+
+  @override
+  String get classicRuleBestThirds =>
+      'Проходять і чотири найкращі треті команди';
+
+  @override
+  String get classicRuleSecondStage =>
+      'Другий груповий етап: чотири переможці виходять у півфінал';
+
+  @override
+  String get classicRuleGoldenGoal => 'Золотий гол у додатковий час';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Усі класичні турніри: зіграй заново й чемпіонати світу 2002, 2010 і 2022 років зі справжніми жеребкуваннями.';
+      'Усі класичні турніри: зіграй заново й чемпіонати світу 1982, 1986, 1990, 2002, 2010 і 2022 років зі справжніми жеребкуваннями.';
 
   @override
   String get editorClassicBlurb =>

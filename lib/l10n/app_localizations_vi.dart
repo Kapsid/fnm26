@@ -19204,7 +19204,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get classicMedalGrandSlam => 'Grand slam';
 
   @override
-  String get classicMedalGrandSlamHow => 'Vô địch cả bảy kỳ giải.';
+  String get classicMedalGrandSlamHow => 'Vô địch tất cả các kỳ giải.';
 
   @override
   String get classicMedalSevenFlags => 'Bảy lá cờ';
@@ -19240,8 +19240,36 @@ class AppLocalizationsVi extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Serbia và Montenegro';
 
   @override
+  String get classicNationSovietUnion => 'Liên Xô';
+
+  @override
+  String get classicNationYugoslavia => 'Nam Tư';
+
+  @override
+  String get classicNationWestGermany => 'Tây Đức';
+
+  @override
+  String get classicFirstRound => 'Vòng một';
+
+  @override
+  String get classicSecondRound => 'Vòng hai';
+
+  @override
+  String get classicRuleTwoPoints => 'Thắng được hai điểm';
+
+  @override
+  String get classicRuleBestThirds => 'Bốn đội hạng ba tốt nhất cũng đi tiếp';
+
+  @override
+  String get classicRuleSecondStage =>
+      'Vòng bảng thứ hai: bốn đội nhất bảng vào bán kết';
+
+  @override
+  String get classicRuleGoldenGoal => 'Bàn thắng vàng trong hiệp phụ';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Mọi giải đấu kinh điển: chơi lại cả các Giải vô địch thế giới 2002, 2010 và 2022 với lễ bốc thăm thật.';
+      'Mọi giải đấu kinh điển: chơi lại cả các Giải vô địch thế giới 1982, 1986, 1990, 2002, 2010 và 2022 với lễ bốc thăm thật.';
 
   @override
   String get editorClassicBlurb =>

@@ -58,7 +58,7 @@ const _allOut = TacticPreset(
 );
 
 /// What the scoreboard read at the final whistle.
-typedef _Shown = ({int home, int away, String clock});
+typedef _Shown = ({int home, int away, String clock, int lastMinute});
 
 /// Plays the live match out on its clock, as the manager watches it: each
 /// interval continued, the taker sheet taken as offered, Continue at full
@@ -67,8 +67,14 @@ typedef _Shown = ({int home, int away, String clock});
 /// applies [_allOut].
 Future<_Shown> _playOut(WidgetTester tester, {int? changeAt}) async {
   var changed = false;
+  var lastMinute = 0;
   for (var i = 0; i < 4000; i++) {
     await tester.pump(const Duration(milliseconds: 300));
+    final screen = find.byType(MatchScreen);
+    if (screen.evaluate().isNotEmpty) {
+      final m = (tester.state(screen) as MatchScreenProbe).liveMinute;
+      if (m > lastMinute) lastMinute = m;
+    }
     if (find.text(enL.tacticsApply).evaluate().isNotEmpty) {
       // An injury pause: close the editor with nothing changed.
       await tester.tap(find.text(enL.tacticsApply));
@@ -126,7 +132,12 @@ Future<_Shown> _playOut(WidgetTester tester, {int? changeAt}) async {
             .evaluate()
             .isNotEmpty) {
       final sb = tester.widget<MatchScoreboard>(find.byType(MatchScoreboard));
-      final shown = (home: sb.homeScore, away: sb.awayScore, clock: sb.clock);
+      final shown = (
+        home: sb.homeScore,
+        away: sb.awayScore,
+        clock: sb.clock,
+        lastMinute: lastMinute,
+      );
       expect(changeAt == null || changed, isTrue, reason: 'the change made');
       await tester.tap(find.widgetWithText(PrimaryButton, enL.matchContinue));
       await settle(tester);
@@ -289,6 +300,73 @@ void main() {
     expect(find.byType(ClassicRunScreen), findsOneWidget);
   });
 
+  testWidgets('1982 to 1990 need Unlimited; 1994 and 1998 are free, by '
+      'their own rules and historic names', (tester) async {
+    final save = await seed(tester);
+    for (final y in [1982, 1986, 1990]) {
+      await pumpRoute(tester, save, '${Routes.classicEdition}?year=$y');
+      expect(
+        find.byKey(ClassicEditionScreen.lockedNoteKey),
+        findsOneWidget,
+        reason: '$y',
+      );
+    }
+    expect(find.text('West Germany'), findsWidgets);
+    expect(find.text('Soviet Union'), findsWidgets);
+    expect(find.text('Yugoslavia'), findsWidgets);
+    expect(find.text('Czechoslovakia'), findsWidgets);
+    expect(
+      find.text(
+        'Two points for a win · '
+        'The four best third-placed teams go through',
+      ),
+      findsOneWidget,
+    );
+    for (final y in [1994, 1998]) {
+      await pumpRoute(tester, save, '${Routes.classicEdition}?year=$y');
+      expect(
+        find.byKey(ClassicEditionScreen.lockedNoteKey),
+        findsNothing,
+        reason: '$y',
+      );
+    }
+    expect(find.text('Golden goal in extra time'), findsOneWidget);
+    await tap(tester, find.byKey(ClassicEditionScreen.nationKey(id('JAM'))));
+    await tester.tap(find.byKey(ClassicEditionScreen.startKey));
+    await settle(tester);
+    expect(find.byType(PaywallSheet), findsNothing);
+    expect(find.byType(ClassicRunScreen), findsOneWidget);
+  });
+
+  testWidgets('1982 shows its second round on the Groups tab', (
+    tester,
+  ) async {
+    final save = await seed(tester, premium: true);
+    final store = save.container.read(classicStoreProvider);
+    final ed = world.edition(1982);
+    final t = ClassicTournament(
+      edition: ed,
+      run: ClassicTournament.start(ed, id('ITA'), seed: 9),
+      squads: world.squads(1982),
+    );
+    // The first round played out, Italy's matches with the world's.
+    for (final f in [...t.run.fixtures]) {
+      t.record(f, t.play(f));
+    }
+    t.advanceRounds();
+    await tester.runAsync(() => store.saveRun(t.run));
+    await pumpRoute(tester, save, '${Routes.classicRun}?year=1982');
+    await tester.tap(find.byKey(ClassicRunScreen.groupsTabKey));
+    await settle(tester);
+    expect(find.text('Second round'), findsWidgets);
+    if (!t.run.finished) {
+      expect(
+        find.byKey(ClassicRunScreen.secondRowKey(id("ITA"))),
+        findsOneWidget,
+      );
+    }
+  });
+
   testWidgets('a free edition starts without Unlimited', (tester) async {
     final save = await seed(tester);
     await pumpRoute(tester, save, '${Routes.classicEdition}?year=2026');
@@ -322,8 +400,9 @@ void main() {
       find.byKey(ClassicMedalsScreen.overallMedalKey(OverallMedal.grandSlam)),
       findsOneWidget,
     );
-    // Two editions won of seven, two nations of seven.
-    expect(find.text('2/7'), findsNWidgets(2));
+    // Two editions won of twelve, two nations of seven.
+    expect(find.text('2/12'), findsOneWidget);
+    expect(find.text('2/7'), findsOneWidget);
     final list = find.byType(Scrollable).first;
     await tester.scrollUntilVisible(
       find.byKey(
@@ -576,6 +655,87 @@ void main() {
       expect(probe.mode, MatchViewMode.pitch);
       expect(find.byType(PitchMatchView), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('1998 on the Pitch view: a golden goal ends the match on its '
+        'minute, and the run files it', (tester) async {
+      var nextSeed = 300;
+      var salt = 0;
+      final (c, _) = await _noCareer(
+        tester,
+        classic(seed: () => nextSeed++, salt: () => salt),
+      );
+      final france = id('FRA');
+      late ClassicFixture tie;
+      late int golden;
+      await tester.runAsync(() async {
+        final play = c.read(classicPlayServiceProvider);
+        final store = c.read(classicStoreProvider);
+        ClassicTournament? at;
+        for (var attempt = 0; attempt < 20 && at == null; attempt++) {
+          await play.start(1998, france);
+          while (true) {
+            final run = (await store.run(1998))!;
+            if (run.finished) break;
+            final t = await play.tournament(run);
+            final f = t.nextMatch!;
+            if (!f.isGroup) {
+              at = t;
+              tie = f;
+              break;
+            }
+            await play.finishMatch(t, f, t.play(f));
+          }
+        }
+        expect(at, isNotNull, reason: 'France reach the knockouts');
+        final preview = classicMatchPreview(
+          t: at!,
+          f: tie,
+          nations: classicMatchNations(world, at, enL),
+        );
+        expect(preview.goldenGoal, isTrue);
+        // The first salt whose extra time a golden goal ends.
+        for (salt = 1; salt < 20000; salt++) {
+          final r = classicLivePlay(preview, salt: salt);
+          if (r.endedAt case final m?) {
+            golden = m;
+            break;
+          }
+        }
+        expect(salt, lessThan(20000), reason: 'a golden-goal salt');
+      });
+
+      await _open(tester, c, '${Routes.classicRun}?year=1998');
+      await tester.tap(find.byKey(ClassicRunScreen.playKey));
+      await settle(tester);
+      await tester.tap(find.byKey(MatchPreviewScreen.kickOffKey));
+      await settle(tester);
+      final probe = tester.state(find.byType(MatchScreen)) as MatchScreenProbe;
+      probe.switchMode();
+      await settle(tester);
+      expect(probe.mode, MatchViewMode.pitch);
+      // The picture's match ends at the golden goal: no minute after it.
+      final pb = probe.pitchMode.playback!;
+      expect(pb.result.lastMinute, golden);
+      expect(pb.pacer.matchAt(pb.pacer.total).minute, golden);
+      if (golden < 106) expect(pb.extraTimeHalf, isNull);
+      final shown = await _playOut(tester);
+      expect(shown.clock, enL.matchClockAfterExtraTime);
+      expect(shown.lastMinute, golden, reason: 'the clock stops on it');
+      expect((shown.home - shown.away).abs(), 1);
+      expect(find.byType(ClassicRunScreen), findsOneWidget);
+
+      final run = await tester.runAsync(
+        () => c.read(classicStoreProvider).run(1998),
+      );
+      final filed = run!.fixtures.singleWhere((f) => f.id == tie.id);
+      expect(filed.afterExtraTime, isTrue);
+      expect(filed.homePens, isNull);
+      expect((filed.homeScore, filed.awayScore), (shown.home, shown.away));
+      final last = run.goals
+          .where((g) => g.fixture == tie.id)
+          .fold<int>(0, (m, g) => g.minute > m ? g.minute : m);
+      expect(last, lessThanOrEqualTo(golden));
     });
 
     testWidgets('a knockout level after extra time goes to the shootout, and '

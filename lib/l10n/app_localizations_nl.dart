@@ -19458,7 +19458,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get classicMedalGrandSlam => 'Grand slam';
 
   @override
-  String get classicMedalGrandSlamHow => 'Win alle zeven edities.';
+  String get classicMedalGrandSlamHow => 'Win alle edities.';
 
   @override
   String get classicMedalSevenFlags => 'Zeven vlaggen';
@@ -19492,8 +19492,37 @@ class AppLocalizationsNl extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Servië en Montenegro';
 
   @override
+  String get classicNationSovietUnion => 'Sovjet-Unie';
+
+  @override
+  String get classicNationYugoslavia => 'Joegoslavië';
+
+  @override
+  String get classicNationWestGermany => 'West-Duitsland';
+
+  @override
+  String get classicFirstRound => 'Eerste ronde';
+
+  @override
+  String get classicSecondRound => 'Tweede ronde';
+
+  @override
+  String get classicRuleTwoPoints => 'Twee punten voor een overwinning';
+
+  @override
+  String get classicRuleBestThirds =>
+      'Ook de vier beste nummers drie gaan door';
+
+  @override
+  String get classicRuleSecondStage =>
+      'Een tweede groepsfase: de vier groepswinnaars halen de halve finale';
+
+  @override
+  String get classicRuleGoldenGoal => 'Golden goal in de verlenging';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Elk klassiek toernooi: speel ook de Wereldkampioenschappen van 2002, 2010 en 2022 opnieuw, met hun echte lotingen.';
+      'Elk klassiek toernooi: speel ook de Wereldkampioenschappen van 1982, 1986, 1990, 2002, 2010 en 2022 opnieuw, met hun echte lotingen.';
 
   @override
   String get editorClassicBlurb =>

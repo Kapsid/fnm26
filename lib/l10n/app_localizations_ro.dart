@@ -19787,7 +19787,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get classicMedalGrandSlam => 'Marele șlem';
 
   @override
-  String get classicMedalGrandSlamHow => 'Câștigă toate cele șapte ediții.';
+  String get classicMedalGrandSlamHow => 'Câștigă toate edițiile.';
 
   @override
   String get classicMedalSevenFlags => 'Șapte steaguri';
@@ -19823,8 +19823,37 @@ class AppLocalizationsRo extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Serbia și Muntenegru';
 
   @override
+  String get classicNationSovietUnion => 'Uniunea Sovietică';
+
+  @override
+  String get classicNationYugoslavia => 'Iugoslavia';
+
+  @override
+  String get classicNationWestGermany => 'Germania de Vest';
+
+  @override
+  String get classicFirstRound => 'Primul tur';
+
+  @override
+  String get classicSecondRound => 'Al doilea tur';
+
+  @override
+  String get classicRuleTwoPoints => 'Două puncte pentru victorie';
+
+  @override
+  String get classicRuleBestThirds =>
+      'Merg mai departe și cele mai bune patru clasate pe locul trei';
+
+  @override
+  String get classicRuleSecondStage =>
+      'O a doua fază a grupelor: cele patru câștigătoare ajung în semifinale';
+
+  @override
+  String get classicRuleGoldenGoal => 'Golul de aur în prelungiri';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Toate cupele clasice: rejoacă și Campionatele Mondiale din 2002, 2010 și 2022, cu tragerile lor la sorți reale.';
+      'Toate cupele clasice: rejoacă și Campionatele Mondiale din 1982, 1986, 1990, 2002, 2010 și 2022, cu tragerile lor la sorți reale.';
 
   @override
   String get editorClassicBlurb =>

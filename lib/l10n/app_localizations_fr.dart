@@ -19542,7 +19542,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classicMedalGrandSlam => 'Grand chelem';
 
   @override
-  String get classicMedalGrandSlamHow => 'Remportez les sept éditions.';
+  String get classicMedalGrandSlamHow => 'Remportez toutes les éditions.';
 
   @override
   String get classicMedalSevenFlags => 'Sept drapeaux';
@@ -19579,8 +19579,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Serbie-et-Monténégro';
 
   @override
+  String get classicNationSovietUnion => 'Union soviétique';
+
+  @override
+  String get classicNationYugoslavia => 'Yougoslavie';
+
+  @override
+  String get classicNationWestGermany => 'Allemagne de l\'Ouest';
+
+  @override
+  String get classicFirstRound => 'Premier tour';
+
+  @override
+  String get classicSecondRound => 'Deuxième tour';
+
+  @override
+  String get classicRuleTwoPoints => 'Deux points pour une victoire';
+
+  @override
+  String get classicRuleBestThirds =>
+      'Les quatre meilleurs troisièmes sont qualifiés';
+
+  @override
+  String get classicRuleSecondStage =>
+      'Une deuxième phase de groupes : ses quatre vainqueurs vont en demi-finale';
+
+  @override
+  String get classicRuleGoldenGoal => 'But en or en prolongation';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Toutes les coupes classiques : rejouez aussi les Championnats du monde 2002, 2010 et 2022, avec leurs vrais tirages.';
+      'Toutes les coupes classiques : rejouez aussi les Championnats du monde 1982, 1986, 1990, 2002, 2010 et 2022, avec leurs vrais tirages.';
 
   @override
   String get editorClassicBlurb =>

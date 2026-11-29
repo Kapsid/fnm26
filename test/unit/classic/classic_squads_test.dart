@@ -70,7 +70,7 @@ void main() {
     for (final y in world.years) {
       for (final t in world.edition(y).teams) {
         final s = world.squad(y, t.nationId);
-        expect(s, hasLength(y == 2026 ? 26 : 23));
+        expect(s, hasLength(y == 2026 ? 26 : (y >= 2002 ? 23 : 22)));
         int count(PositionCategory c) => s.where((p) => p.category == c).length;
         expect(count(PositionCategory.goalkeeper), 3);
         expect(count(PositionCategory.defender), greaterThanOrEqualTo(8));

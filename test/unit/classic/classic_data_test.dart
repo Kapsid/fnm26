@@ -20,8 +20,13 @@ void main() {
     for (final year in ClassicEdition.years) {
       test('$year: field, groups, nations, hosts, result', () {
         final e = world.edition(year);
-        expect(e.fieldSize, year == 2026 ? 48 : 32);
-        expect(e.groups.length, year == 2026 ? 12 : 8);
+        final size = year == 2026
+            ? 48
+            : year >= 1998
+            ? 32
+            : 24;
+        expect(e.fieldSize, size);
+        expect(e.groups.length, size ~/ 4);
         for (final g in e.groups.values) {
           expect(g, hasLength(4));
         }
@@ -121,7 +126,7 @@ void main() {
       }
     });
 
-    test('the pricing: four free editions, three with Unlimited', () {
+    test('the pricing: six free editions, six with Unlimited', () {
       expect(
         {for (final y in ClassicEdition.years) y: world.edition(y).free},
         {
@@ -132,6 +137,11 @@ void main() {
           2010: false,
           2006: true,
           2002: false,
+          1998: true,
+          1994: true,
+          1990: false,
+          1986: false,
+          1982: false,
         },
       );
     });

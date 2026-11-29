@@ -19381,7 +19381,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get classicMedalGrandSlam => 'Grand slam';
 
   @override
-  String get classicMedalGrandSlamHow => 'Ipanalo ang lahat ng pitong edisyon.';
+  String get classicMedalGrandSlamHow => 'Ipanalo ang lahat ng edisyon.';
 
   @override
   String get classicMedalSevenFlags => 'Pitong bandila';
@@ -19418,8 +19418,37 @@ class AppLocalizationsFil extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Serbia at Montenegro';
 
   @override
+  String get classicNationSovietUnion => 'Unyong Sobyet';
+
+  @override
+  String get classicNationYugoslavia => 'Yugoslavia';
+
+  @override
+  String get classicNationWestGermany => 'Kanlurang Alemanya';
+
+  @override
+  String get classicFirstRound => 'Unang yugto';
+
+  @override
+  String get classicSecondRound => 'Ikalawang yugto';
+
+  @override
+  String get classicRuleTwoPoints => 'Dalawang puntos sa panalo';
+
+  @override
+  String get classicRuleBestThirds =>
+      'Aabante rin ang apat na pinakamahusay na ikatlong puwesto';
+
+  @override
+  String get classicRuleSecondStage =>
+      'Ikalawang yugto ng grupo: aabante sa semifinal ang apat na nanalo';
+
+  @override
+  String get classicRuleGoldenGoal => 'Golden goal sa extra time';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Bawat klasikong torneo: laruin muli pati ang Kampeonato ng Mundo ng 2002, 2010 at 2022, kasama ang tunay nilang mga draw.';
+      'Bawat klasikong torneo: laruin muli pati ang Kampeonato ng Mundo ng 1982, 1986, 1990, 2002, 2010 at 2022, kasama ang tunay nilang mga draw.';
 
   @override
   String get editorClassicBlurb =>

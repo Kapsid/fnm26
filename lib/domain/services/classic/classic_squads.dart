@@ -23,8 +23,14 @@ abstract final class ClassicSquads {
   static const int idBase = 900000000;
 
   /// A classic player's id: the edition, the nation, his place in the squad.
+  /// The editions from 2000 take 900 to 926 million; those before take 932
+  /// to 948 million (1982 to 1998), clear of them and still under the
+  /// classic range's top.
   static int idFor(int year, int nationId, int index) =>
-      idBase + (year - 2000) * 1000000 + nationId * 1000 + index;
+      idBase +
+      (year >= 2000 ? year - 2000 : year - 1950) * 1000000 +
+      nationId * 1000 +
+      index;
 
   /// Whether [id] is a classic player's.
   static bool isClassicId(int id) => id >= idBase && id < 950000000;
@@ -61,6 +67,22 @@ abstract final class ClassicSquads {
     PlayerPosition.st,
   ];
 
+  /// The finals before 2002 named 22 a squad: the 23's bench a winger
+  /// short.
+  static const List<PlayerPosition> _bench22 = [
+    PlayerPosition.gk,
+    PlayerPosition.gk,
+    PlayerPosition.rb,
+    PlayerPosition.cb,
+    PlayerPosition.cb,
+    PlayerPosition.lb,
+    PlayerPosition.dm,
+    PlayerPosition.cm,
+    PlayerPosition.cm,
+    PlayerPosition.am,
+    PlayerPosition.st,
+  ];
+
   /// 2026 named 26 a squad: three more men, one a line.
   static const List<PlayerPosition> _extra26 = [
     PlayerPosition.cb,
@@ -68,8 +90,12 @@ abstract final class ClassicSquads {
     PlayerPosition.lw,
   ];
 
-  /// The squad size of [year]: 26 in 2026, 23 before.
-  static int sizeFor(int year) => year >= 2026 ? 26 : 23;
+  /// The squad size of [year]: 26 in 2026, 23 from 2002, 22 before.
+  static int sizeFor(int year) => year >= 2026
+      ? 26
+      : year >= 2002
+      ? 23
+      : 22;
 
   /// The fewest players an edited squad keeps: the call-up's floor, an XI
   /// and a bench to cover injuries and bans.
@@ -106,7 +132,7 @@ abstract final class ClassicSquads {
   /// The positions of a squad of [year], XI first.
   static List<PlayerPosition> positionsFor(int year) => [
     ..._starters,
-    ..._bench23,
+    if (sizeFor(year) == 22) ..._bench22 else ..._bench23,
     if (sizeFor(year) == 26) ..._extra26,
   ];
 

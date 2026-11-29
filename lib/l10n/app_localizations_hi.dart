@@ -19264,7 +19264,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get classicMedalGrandSlam => 'ग्रैंड स्लैम';
 
   @override
-  String get classicMedalGrandSlamHow => 'सभी सात संस्करण जीतें।';
+  String get classicMedalGrandSlamHow => 'सभी संस्करण जीतें।';
 
   @override
   String get classicMedalSevenFlags => 'सात झंडे';
@@ -19298,8 +19298,37 @@ class AppLocalizationsHi extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'सर्बिया और मोंटेनेग्रो';
 
   @override
+  String get classicNationSovietUnion => 'सोवियत संघ';
+
+  @override
+  String get classicNationYugoslavia => 'यूगोस्लाविया';
+
+  @override
+  String get classicNationWestGermany => 'पश्चिम जर्मनी';
+
+  @override
+  String get classicFirstRound => 'पहला दौर';
+
+  @override
+  String get classicSecondRound => 'दूसरा दौर';
+
+  @override
+  String get classicRuleTwoPoints => 'जीत पर दो अंक';
+
+  @override
+  String get classicRuleBestThirds =>
+      'तीसरे स्थान की चार सर्वश्रेष्ठ टीमें भी आगे जाती हैं';
+
+  @override
+  String get classicRuleSecondStage =>
+      'दूसरा ग्रुप चरण: इसके चार विजेता सेमीफ़ाइनल में पहुँचते हैं';
+
+  @override
+  String get classicRuleGoldenGoal => 'अतिरिक्त समय में गोल्डन गोल';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'हर क्लासिक कप: 2002, 2010 और 2022 की विश्व चैंपियनशिप भी उनके असली ड्रॉ के साथ फिर से खेलें।';
+      'हर क्लासिक कप: 1982, 1986, 1990, 2002, 2010 और 2022 की विश्व चैंपियनशिप भी उनके असली ड्रॉ के साथ फिर से खेलें।';
 
   @override
   String get editorClassicBlurb =>

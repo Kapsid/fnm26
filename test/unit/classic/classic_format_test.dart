@@ -41,15 +41,16 @@ void main() {
           };
           expect(pairs, hasLength(6));
         }
-        // Group A's first seed opens the tournament in the real city.
+        // The opening group's first seed opens the tournament in the real
+        // city (Group A's, but for 1982, 1990 and 1994).
         final opener = f.first;
-        expect(opener.home, e.groups['A']!.first);
+        expect(opener.home, e.groups[e.groupDayOrder.first]!.first);
         expect(opener.city, e.openingCity);
         expect(opener.date, e.opener);
         // The matchdays of a group are spaced as the real ones were.
         final a = [
           for (final x in f)
-            if (x.group == 'A') x.date,
+            if (x.group == e.groupNames.first) x.date,
         ];
         expect(a[2].difference(a[0]).inDays, e.calendar.gaps[0]);
         expect(a[4].difference(a[2]).inDays, e.calendar.gaps[1]);

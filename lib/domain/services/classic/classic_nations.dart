@@ -5,6 +5,7 @@
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/names/name_pool.dart';
+import 'package:fnm/domain/services/nation/dormant_nations.dart';
 
 /// Nations Classic Cups needs that the game's world does not carry.
 ///
@@ -26,8 +27,22 @@ abstract final class ClassicNations {
     primaryColor: '#D52B1E',
   );
 
+  /// Czechoslovakia played 1982 and 1990. The game already carries it as a
+  /// dormant nation (its campaign's), with its own flag, its name in every
+  /// language and its own name pool (`country_names.json`, "215"), so
+  /// Classic Cups plays it under that id rather than as Czechia.
+  ///
+  /// The Soviet Union, Yugoslavia and West Germany are not nations of their
+  /// own here: each plays as the nation that succeeded it (Russia, Serbia,
+  /// Germany: their pools, their medals) under its historic name, flag and
+  /// kit (an edition team's `display`; see `classicNationName`).
+  static const int czechoslovakiaId = DormantNations.czechoslovakiaId;
+
   /// Every classic-only nation, by id.
-  static const Map<int, Nation> extra = {russiaId: russia};
+  static const Map<int, Nation> extra = {
+    russiaId: russia,
+    czechoslovakiaId: DormantNations.czechoslovakia,
+  };
 
   /// The name pools of the classic-only nations: common Russian given names
   /// and surnames, paired by the squad generator and then passed through the

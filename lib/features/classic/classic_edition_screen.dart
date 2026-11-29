@@ -38,6 +38,10 @@ class ClassicEditionScreen extends ConsumerWidget {
   static const Key abandonKey = Key('classic.abandon');
   static const Key lockedNoteKey = Key('classic.lockedNote');
 
+  /// The line naming the edition's own rules (two points, best thirds, a
+  /// second group stage, the golden goal), where it has any.
+  static const Key rulesKey = Key('classic.rules');
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
@@ -100,7 +104,10 @@ class _EditionBody extends ConsumerWidget {
               for (final h in edition.hosts)
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
-                  child: ClassicFlag(classicCode(world, h), width: 30),
+                  child: ClassicFlag(
+                    classicCode(world, h, edition: edition),
+                    width: 30,
+                  ),
                 ),
               const SizedBox(width: AppSpacing.xs),
               Expanded(
@@ -117,12 +124,29 @@ class _EditionBody extends ConsumerWidget {
           Text(
             '${l.classicTeamsCount(edition.fieldSize)} · '
             '${l.classicRealChampion(
-              classicNationName(l, world, edition.result.champion),
+              classicNationName(
+                l,
+                world,
+                edition.result.champion,
+                edition: edition,
+              ),
             )}',
             style: AppTypography.bodySmall.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
           ),
+          // The era's rules where they differ from today's.
+          if (classicRuleLines(l, edition) case final rules
+              when rules.isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Text(
+              rules.join(' · '),
+              key: ClassicEditionScreen.rulesKey,
+              style: AppTypography.bodySmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+          ],
           if (!playable) ...[
             const SizedBox(height: AppSpacing.sm),
             AppCard(
@@ -199,7 +223,7 @@ class _RunCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final code = classicCode(world, run.nationId);
+    final code = classicCode(world, run.nationId, edition: edition);
     return AppCard(
       color: Theme.of(
         context,
@@ -325,7 +349,7 @@ class _GroupCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Row(
                   children: [
-                    ClassicFlag(classicCode(world, id)),
+                    ClassicFlag(classicCode(world, id, edition: edition)),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(
@@ -449,7 +473,10 @@ class _NationSheetState extends ConsumerState<_NationSheet> {
           children: [
             Row(
               children: [
-                ClassicFlag(classicCode(world, id), width: 44),
+                ClassicFlag(
+                  classicCode(world, id, edition: edition),
+                  width: 44,
+                ),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
@@ -492,7 +519,10 @@ class _NationSheetState extends ConsumerState<_NationSheet> {
                 for (final other in edition.groups[edition.groupOf(id)]!)
                   if (other != id)
                     Chip(
-                      avatar: ClassicFlag(classicCode(world, other), width: 18),
+                      avatar: ClassicFlag(
+                        classicCode(world, other, edition: edition),
+                        width: 18,
+                      ),
                       label: Text(
                         classicNationName(l, world, other, edition: edition),
                       ),

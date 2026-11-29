@@ -1102,7 +1102,10 @@ class _Builder {
     _scheduleChanges();
     for (final m in [
       46,
-      if (result.extraTime != null) ...[91, 106],
+      if (result.extraTime != null) ...[
+        91,
+        if (result.lastMinute >= 106) 106,
+      ],
     ]) {
       resets.add(_secs(pacer.screenAt(m, 0)));
     }
@@ -1677,7 +1680,10 @@ class _Builder {
     }
     final breakMinutes = {
       46,
-      if (result.extraTime != null) ...[91, 106],
+      if (result.extraTime != null) ...[
+        91,
+        if (result.lastMinute >= 106) 106,
+      ],
     };
     for (var idx = 0; idx < result.events.length; idx++) {
       final e = result.events[idx];

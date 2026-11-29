@@ -1,0 +1,380 @@
+{
+ "year": 1982,
+ "free": false,
+ "hosts": [
+  50
+ ],
+ "hostLabel": "spain",
+ "opener": "1982-06-13",
+ "calendar": {
+  "gaps": [
+   5,
+   5
+  ],
+  "knockouts": {
+   "G2": [
+    15,
+    22
+   ],
+   "SF": [
+    25,
+    25
+   ],
+   "3RD": [
+    27,
+    27
+   ],
+   "FINAL": [
+    28,
+    28
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 50,
+   "city": "Madrid",
+   "seats": 90000
+  },
+  {
+   "host": 50,
+   "city": "Barcelona",
+   "seats": 120000
+  },
+  {
+   "host": 50,
+   "city": "Seville",
+   "seats": 68000
+  },
+  {
+   "host": 50,
+   "city": "Valencia",
+   "seats": 49000
+  },
+  {
+   "host": 50,
+   "city": "Bilbao",
+   "seats": 46000
+  },
+  {
+   "host": 50,
+   "city": "Vigo",
+   "seats": 33000
+  },
+  {
+   "host": 50,
+   "city": "A Coruña",
+   "seats": 34000
+  },
+  {
+   "host": 50,
+   "city": "Gijón",
+   "seats": 45000
+  },
+  {
+   "host": 50,
+   "city": "Oviedo",
+   "seats": 23000
+  },
+  {
+   "host": 50,
+   "city": "Zaragoza",
+   "seats": 41000
+  },
+  {
+   "host": 50,
+   "city": "Málaga",
+   "seats": 45000
+  },
+  {
+   "host": 50,
+   "city": "Elche",
+   "seats": 53000
+  },
+  {
+   "host": 50,
+   "city": "Alicante",
+   "seats": 36000
+  },
+  {
+   "host": 50,
+   "city": "Valladolid",
+   "seats": 30000
+  }
+ ],
+ "openingCity": "Barcelona",
+ "finalCity": "Madrid",
+ "groups": {
+  "1": [
+   26,
+   40,
+   63,
+   107
+  ],
+  "2": [
+   20,
+   101,
+   59,
+   4
+  ],
+  "3": [
+   56,
+   7,
+   23,
+   81
+  ],
+  "4": [
+   14,
+   18,
+   215,
+   172
+  ],
+  "5": [
+   50,
+   86,
+   47,
+   38
+  ],
+  "6": [
+   58,
+   44,
+   46,
+   205
+  ]
+ },
+ "teams": [
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 84,
+   "star": 89,
+   "depth": 79,
+   "style": "defensive"
+  },
+  {
+   "nation": 40,
+   "code": "POL",
+   "overall": 81,
+   "star": 87,
+   "depth": 74,
+   "style": "counter"
+  },
+  {
+   "nation": 63,
+   "code": "PER",
+   "overall": 77,
+   "star": 82,
+   "depth": 70,
+   "style": "flair"
+  },
+  {
+   "nation": 107,
+   "code": "CMR",
+   "overall": 74,
+   "star": 79,
+   "depth": 67,
+   "style": "physical"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 85,
+   "star": 89,
+   "depth": 80,
+   "style": "direct",
+   "display": "westGermany"
+  },
+  {
+   "nation": 101,
+   "code": "ALG",
+   "overall": 75,
+   "star": 81,
+   "depth": 68,
+   "style": "counter"
+  },
+  {
+   "nation": 59,
+   "code": "CHI",
+   "overall": 75,
+   "star": 79,
+   "depth": 68,
+   "style": "balanced"
+  },
+  {
+   "nation": 4,
+   "code": "AUT",
+   "overall": 79,
+   "star": 83,
+   "depth": 72,
+   "style": "balanced"
+  },
+  {
+   "nation": 56,
+   "code": "ARG",
+   "overall": 85,
+   "star": 93,
+   "depth": 79,
+   "style": "flair"
+  },
+  {
+   "nation": 7,
+   "code": "BEL",
+   "overall": 80,
+   "star": 84,
+   "depth": 73,
+   "style": "defensive"
+  },
+  {
+   "nation": 23,
+   "code": "HUN",
+   "overall": 78,
+   "star": 82,
+   "depth": 71,
+   "style": "balanced"
+  },
+  {
+   "nation": 81,
+   "code": "SLV",
+   "overall": 68,
+   "star": 72,
+   "depth": 61,
+   "style": "defensive"
+  },
+  {
+   "nation": 14,
+   "code": "ENG",
+   "overall": 82,
+   "star": 86,
+   "depth": 76,
+   "style": "direct"
+  },
+  {
+   "nation": 18,
+   "code": "FRA",
+   "overall": 84,
+   "star": 89,
+   "depth": 78,
+   "style": "possession"
+  },
+  {
+   "nation": 215,
+   "code": "TCH",
+   "overall": 78,
+   "star": 82,
+   "depth": 71,
+   "style": "balanced"
+  },
+  {
+   "nation": 172,
+   "code": "KUW",
+   "overall": 70,
+   "star": 74,
+   "depth": 63,
+   "style": "balanced"
+  },
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 80,
+   "star": 83,
+   "depth": 74,
+   "style": "balanced"
+  },
+  {
+   "nation": 86,
+   "code": "HON",
+   "overall": 70,
+   "star": 74,
+   "depth": 63,
+   "style": "defensive"
+  },
+  {
+   "nation": 47,
+   "code": "SRB",
+   "overall": 79,
+   "star": 83,
+   "depth": 72,
+   "style": "possession",
+   "display": "yugoslavia",
+   "primary": "#1C3F94",
+   "secondary": "#FFFFFF"
+  },
+  {
+   "nation": 38,
+   "code": "NIR",
+   "overall": 75,
+   "star": 79,
+   "depth": 68,
+   "style": "direct"
+  },
+  {
+   "nation": 58,
+   "code": "BRA",
+   "overall": 88,
+   "star": 92,
+   "depth": 83,
+   "style": "flair"
+  },
+  {
+   "nation": 44,
+   "code": "RUS",
+   "overall": 81,
+   "star": 85,
+   "depth": 75,
+   "style": "possession",
+   "display": "sovietUnion"
+  },
+  {
+   "nation": 46,
+   "code": "SCO",
+   "overall": 79,
+   "star": 83,
+   "depth": 72,
+   "style": "direct"
+  },
+  {
+   "nation": 205,
+   "code": "NZL",
+   "overall": 68,
+   "star": 72,
+   "depth": 61,
+   "style": "physical"
+  }
+ ],
+ "result": {
+  "champion": 26,
+  "runnerUp": 20,
+  "third": 40,
+  "fourth": 18
+ },
+ "winPoints": 2,
+ "openingGroup": "3",
+ "secondRound": {
+  "A": [
+   "1:1",
+   "1:3",
+   "2:6"
+  ],
+  "B": [
+   "1:2",
+   "1:4",
+   "2:5"
+  ],
+  "C": [
+   "2:1",
+   "2:3",
+   "1:6"
+  ],
+  "D": [
+   "2:2",
+   "2:4",
+   "1:5"
+  ]
+ },
+ "secondRoundCities": {
+  "A": "Barcelona",
+  "B": "Madrid",
+  "C": "Barcelona",
+  "D": "Madrid"
+ }
+}

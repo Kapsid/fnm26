@@ -31,6 +31,7 @@ import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/federation/sponsors.dart' show Sponsor;
 import 'package:fnm/domain/services/match/attendance.dart';
+import 'package:fnm/domain/services/match/golden_goal.dart';
 import 'package:fnm/domain/services/match/card_status.dart';
 import 'package:fnm/domain/services/match/live_rating.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
@@ -642,7 +643,12 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   void _ensureKnockoutSetup(MatchPreview preview, MatchResult r) {
     final o = _knockoutOutcome(preview, r);
     _koOutcome = o;
-    _fullTimeMinute = o == null ? 90 : 120;
+    // A golden goal (Classic 1998) ends extra time on the minute it goes in.
+    _fullTimeMinute = o == null
+        ? 90
+        : r.extraTime == null
+        ? 120
+        : r.lastMinute;
   }
 
   /// Names the five takers before the shootout, then reveals it. Dismissing
@@ -1080,7 +1086,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       });
       return true;
     }
-    if (!_extraTimeHalfTaken && _minute >= 105) {
+    if (!_extraTimeHalfTaken && _minute >= 105 && _minute < _fullTimeMinute) {
       _extraTimeHalfTaken = true;
       _stopClock();
       _sound.interval();
@@ -1953,7 +1959,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// show the legs the side has left after 120).
   Map<int, int> _liveEnergy(MatchResult r) {
     if (_fullTime) return r.energyByPlayer;
-    final last = r.extraTime == null ? 90 : 120;
+    final last = r.lastMinute;
     final t = _minute.clamp(0, last) / last;
     return {
       for (final e in r.energyByPlayer.entries)
@@ -2146,7 +2152,14 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   ///
   /// A level knockout plays on through extra time in the engine, with the AI
   /// side's one extra-time change folded in, exactly as the preview did.
-  MatchResult _resim(MatchPreview preview) => playWithAiExtraTimeSub(
+  MatchResult _resim(MatchPreview preview) {
+    final r = _play(preview);
+    return preview.goldenGoal
+        ? GoldenGoal.apply(r, homeNationId: preview.homeTeam.nationId)
+        : r;
+  }
+
+  MatchResult _play(MatchPreview preview) => playWithAiExtraTimeSub(
     play: (subs) => _engine.play(
       home: preview.homeTeam,
       away: preview.awayTeam,
@@ -2804,6 +2817,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                 ourScore: kicked ? (home: homeScore, away: awayScore) : null,
                 minute: ft ? null : _minute,
                 fullTime: ft,
+                winPoints: ref.watch(liveTableWinPointsProvider),
               );
               // The group's marks as the hub's table draws them: the hub
               // reads them for the manager's current group, which is this

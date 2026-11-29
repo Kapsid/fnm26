@@ -1,0 +1,325 @@
+{
+ "year": 1994,
+ "free": true,
+ "hosts": [
+  99
+ ],
+ "hostLabel": "usa",
+ "opener": "1994-06-17",
+ "calendar": {
+  "gaps": [
+   6,
+   5
+  ],
+  "knockouts": {
+   "R16": [
+    15,
+    18
+   ],
+   "QF": [
+    22,
+    23
+   ],
+   "SF": [
+    26,
+    26
+   ],
+   "3RD": [
+    29,
+    29
+   ],
+   "FINAL": [
+    30,
+    30
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 99,
+   "city": "Pasadena",
+   "seats": 94000
+  },
+  {
+   "host": 99,
+   "city": "East Rutherford",
+   "seats": 76000
+  },
+  {
+   "host": 99,
+   "city": "Stanford",
+   "seats": 84000
+  },
+  {
+   "host": 99,
+   "city": "Pontiac",
+   "seats": 77000
+  },
+  {
+   "host": 99,
+   "city": "Chicago",
+   "seats": 63000
+  },
+  {
+   "host": 99,
+   "city": "Dallas",
+   "seats": 64000
+  },
+  {
+   "host": 99,
+   "city": "Foxborough",
+   "seats": 54000
+  },
+  {
+   "host": 99,
+   "city": "Orlando",
+   "seats": 61000
+  },
+  {
+   "host": 99,
+   "city": "Washington",
+   "seats": 53000
+  }
+ ],
+ "openingCity": "Chicago",
+ "finalCity": "Pasadena",
+ "groups": {
+  "A": [
+   99,
+   52,
+   60,
+   43
+  ],
+  "B": [
+   107,
+   51,
+   58,
+   44
+  ],
+  "C": [
+   20,
+   57,
+   50,
+   190
+  ],
+  "D": [
+   56,
+   22,
+   139,
+   9
+  ],
+  "E": [
+   26,
+   42,
+   39,
+   88
+  ],
+  "F": [
+   7,
+   135,
+   36,
+   188
+  ]
+ },
+ "teams": [
+  {
+   "nation": 99,
+   "code": "USA",
+   "overall": 75,
+   "star": 79,
+   "depth": 68,
+   "style": "physical"
+  },
+  {
+   "nation": 52,
+   "code": "SUI",
+   "overall": 77,
+   "star": 81,
+   "depth": 70,
+   "style": "balanced"
+  },
+  {
+   "nation": 60,
+   "code": "COL",
+   "overall": 81,
+   "star": 87,
+   "depth": 74,
+   "style": "possession"
+  },
+  {
+   "nation": 43,
+   "code": "ROU",
+   "overall": 81,
+   "star": 88,
+   "depth": 74,
+   "style": "counter"
+  },
+  {
+   "nation": 107,
+   "code": "CMR",
+   "overall": 74,
+   "star": 80,
+   "depth": 67,
+   "style": "physical"
+  },
+  {
+   "nation": 51,
+   "code": "SWE",
+   "overall": 81,
+   "star": 85,
+   "depth": 74,
+   "style": "direct"
+  },
+  {
+   "nation": 58,
+   "code": "BRA",
+   "overall": 87,
+   "star": 92,
+   "depth": 82,
+   "style": "flair"
+  },
+  {
+   "nation": 44,
+   "code": "RUS",
+   "overall": 78,
+   "star": 82,
+   "depth": 71,
+   "style": "balanced"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 85,
+   "star": 89,
+   "depth": 80,
+   "style": "direct"
+  },
+  {
+   "nation": 57,
+   "code": "BOL",
+   "overall": 72,
+   "star": 77,
+   "depth": 65,
+   "style": "balanced"
+  },
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 82,
+   "star": 86,
+   "depth": 76,
+   "style": "possession"
+  },
+  {
+   "nation": 190,
+   "code": "KOR",
+   "overall": 73,
+   "star": 77,
+   "depth": 66,
+   "style": "highPress"
+  },
+  {
+   "nation": 56,
+   "code": "ARG",
+   "overall": 85,
+   "star": 92,
+   "depth": 79,
+   "style": "flair"
+  },
+  {
+   "nation": 22,
+   "code": "GRE",
+   "overall": 71,
+   "star": 75,
+   "depth": 64,
+   "style": "defensive"
+  },
+  {
+   "nation": 139,
+   "code": "NGA",
+   "overall": 79,
+   "star": 85,
+   "depth": 72,
+   "style": "physical"
+  },
+  {
+   "nation": 9,
+   "code": "BUL",
+   "overall": 80,
+   "star": 88,
+   "depth": 73,
+   "style": "counter"
+  },
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 86,
+   "star": 92,
+   "depth": 81,
+   "style": "defensive"
+  },
+  {
+   "nation": 42,
+   "code": "IRL",
+   "overall": 78,
+   "star": 81,
+   "depth": 72,
+   "style": "direct"
+  },
+  {
+   "nation": 39,
+   "code": "NOR",
+   "overall": 78,
+   "star": 82,
+   "depth": 71,
+   "style": "direct"
+  },
+  {
+   "nation": 88,
+   "code": "MEX",
+   "overall": 77,
+   "star": 81,
+   "depth": 70,
+   "style": "balanced"
+  },
+  {
+   "nation": 7,
+   "code": "BEL",
+   "overall": 79,
+   "star": 83,
+   "depth": 72,
+   "style": "counter"
+  },
+  {
+   "nation": 135,
+   "code": "MAR",
+   "overall": 73,
+   "star": 78,
+   "depth": 66,
+   "style": "counter"
+  },
+  {
+   "nation": 36,
+   "code": "NED",
+   "overall": 85,
+   "star": 89,
+   "depth": 80,
+   "style": "possession"
+  },
+  {
+   "nation": 188,
+   "code": "KSA",
+   "overall": 71,
+   "star": 77,
+   "depth": 64,
+   "style": "counter"
+  }
+ ],
+ "result": {
+  "champion": 58,
+  "runnerUp": 26,
+  "third": 51,
+  "fourth": 9
+ },
+ "openingGroup": "C"
+}

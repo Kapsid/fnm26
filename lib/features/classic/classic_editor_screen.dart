@@ -224,7 +224,13 @@ class _Editions extends StatelessWidget {
                     ListTile(
                       key: ClassicEditorScreen.teamKey(y, t.nationId),
                       dense: true,
-                      leading: ClassicFlag(classicCode(world, t.nationId)),
+                      leading: ClassicFlag(
+                        classicCode(
+                          world,
+                          t.nationId,
+                          edition: world.edition(y),
+                        ),
+                      ),
                       title: Text(
                         classicNationName(
                           l,

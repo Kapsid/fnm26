@@ -18671,7 +18671,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get classicMedalGrandSlam => 'グランドスラム';
 
   @override
-  String get classicMedalGrandSlamHow => '7大会すべてを制覇する。';
+  String get classicMedalGrandSlamHow => 'すべての大会を制覇する。';
 
   @override
   String get classicMedalSevenFlags => '7つの国旗';
@@ -18704,8 +18704,35 @@ class AppLocalizationsJa extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'セルビア・モンテネグロ';
 
   @override
+  String get classicNationSovietUnion => 'ソビエト連邦';
+
+  @override
+  String get classicNationYugoslavia => 'ユーゴスラビア';
+
+  @override
+  String get classicNationWestGermany => '西ドイツ';
+
+  @override
+  String get classicFirstRound => '1次リーグ';
+
+  @override
+  String get classicSecondRound => '2次リーグ';
+
+  @override
+  String get classicRuleTwoPoints => '勝利は勝ち点2';
+
+  @override
+  String get classicRuleBestThirds => '各組3位の上位4チームも勝ち上がる';
+
+  @override
+  String get classicRuleSecondStage => '2次リーグ: 各組1位の4チームが準決勝へ';
+
+  @override
+  String get classicRuleGoldenGoal => '延長戦はゴールデンゴール方式';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'すべてのクラシックカップ: 2002年、2010年、2022年の世界選手権も実際の組み合わせで再現してプレイできます。';
+      'すべてのクラシックカップ: 1982年、1986年、1990年、2002年、2010年、2022年の世界選手権も実際の組み合わせで再現してプレイできます。';
 
   @override
   String get editorClassicBlurb => '過去のすべての世界選手権の代表: 実力、ユニフォーム、選手。';

@@ -1,0 +1,327 @@
+{
+ "year": 1986,
+ "free": false,
+ "hosts": [
+  88
+ ],
+ "hostLabel": "mexico",
+ "opener": "1986-05-31",
+ "calendar": {
+  "gaps": [
+   5,
+   4
+  ],
+  "knockouts": {
+   "R16": [
+    15,
+    18
+   ],
+   "QF": [
+    21,
+    22
+   ],
+   "SF": [
+    25,
+    25
+   ],
+   "3RD": [
+    28,
+    28
+   ],
+   "FINAL": [
+    29,
+    29
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 88,
+   "city": "Mexico City",
+   "seats": 114000
+  },
+  {
+   "host": 88,
+   "city": "Guadalajara",
+   "seats": 66000
+  },
+  {
+   "host": 88,
+   "city": "Monterrey",
+   "seats": 44000
+  },
+  {
+   "host": 88,
+   "city": "Puebla",
+   "seats": 46000
+  },
+  {
+   "host": 88,
+   "city": "Toluca",
+   "seats": 27000
+  },
+  {
+   "host": 88,
+   "city": "León",
+   "seats": 35000
+  },
+  {
+   "host": 88,
+   "city": "Irapuato",
+   "seats": 32000
+  },
+  {
+   "host": 88,
+   "city": "Querétaro",
+   "seats": 38000
+  },
+  {
+   "host": 88,
+   "city": "Nezahualcóyotl",
+   "seats": 35000
+  }
+ ],
+ "openingCity": "Mexico City",
+ "finalCity": "Mexico City",
+ "groups": {
+  "A": [
+   26,
+   9,
+   56,
+   190
+  ],
+  "B": [
+   88,
+   7,
+   62,
+   169
+  ],
+  "C": [
+   18,
+   74,
+   44,
+   23
+  ],
+  "D": [
+   58,
+   50,
+   101,
+   38
+  ],
+  "E": [
+   20,
+   64,
+   46,
+   13
+  ],
+  "F": [
+   40,
+   135,
+   41,
+   14
+  ]
+ },
+ "teams": [
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 83,
+   "star": 87,
+   "depth": 77,
+   "style": "defensive"
+  },
+  {
+   "nation": 9,
+   "code": "BUL",
+   "overall": 75,
+   "star": 79,
+   "depth": 68,
+   "style": "balanced"
+  },
+  {
+   "nation": 56,
+   "code": "ARG",
+   "overall": 86,
+   "star": 94,
+   "depth": 79,
+   "style": "flair"
+  },
+  {
+   "nation": 190,
+   "code": "KOR",
+   "overall": 72,
+   "star": 76,
+   "depth": 65,
+   "style": "highPress"
+  },
+  {
+   "nation": 88,
+   "code": "MEX",
+   "overall": 79,
+   "star": 83,
+   "depth": 72,
+   "style": "balanced"
+  },
+  {
+   "nation": 7,
+   "code": "BEL",
+   "overall": 80,
+   "star": 84,
+   "depth": 73,
+   "style": "counter"
+  },
+  {
+   "nation": 62,
+   "code": "PAR",
+   "overall": 76,
+   "star": 80,
+   "depth": 69,
+   "style": "defensive"
+  },
+  {
+   "nation": 169,
+   "code": "IRQ",
+   "overall": 70,
+   "star": 74,
+   "depth": 63,
+   "style": "balanced"
+  },
+  {
+   "nation": 18,
+   "code": "FRA",
+   "overall": 86,
+   "star": 91,
+   "depth": 80,
+   "style": "possession"
+  },
+  {
+   "nation": 74,
+   "code": "CAN",
+   "overall": 69,
+   "star": 73,
+   "depth": 62,
+   "style": "physical"
+  },
+  {
+   "nation": 44,
+   "code": "RUS",
+   "overall": 83,
+   "star": 87,
+   "depth": 77,
+   "style": "highPress",
+   "display": "sovietUnion"
+  },
+  {
+   "nation": 23,
+   "code": "HUN",
+   "overall": 77,
+   "star": 81,
+   "depth": 70,
+   "style": "balanced"
+  },
+  {
+   "nation": 58,
+   "code": "BRA",
+   "overall": 87,
+   "star": 91,
+   "depth": 82,
+   "style": "flair"
+  },
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 82,
+   "star": 86,
+   "depth": 76,
+   "style": "balanced"
+  },
+  {
+   "nation": 101,
+   "code": "ALG",
+   "overall": 74,
+   "star": 79,
+   "depth": 67,
+   "style": "counter"
+  },
+  {
+   "nation": 38,
+   "code": "NIR",
+   "overall": 74,
+   "star": 78,
+   "depth": 67,
+   "style": "direct"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 85,
+   "star": 88,
+   "depth": 80,
+   "style": "direct",
+   "display": "westGermany"
+  },
+  {
+   "nation": 64,
+   "code": "URU",
+   "overall": 80,
+   "star": 85,
+   "depth": 73,
+   "style": "defensive"
+  },
+  {
+   "nation": 46,
+   "code": "SCO",
+   "overall": 78,
+   "star": 82,
+   "depth": 71,
+   "style": "direct"
+  },
+  {
+   "nation": 13,
+   "code": "DEN",
+   "overall": 83,
+   "star": 88,
+   "depth": 76,
+   "style": "highPress"
+  },
+  {
+   "nation": 40,
+   "code": "POL",
+   "overall": 79,
+   "star": 84,
+   "depth": 72,
+   "style": "counter"
+  },
+  {
+   "nation": 135,
+   "code": "MAR",
+   "overall": 76,
+   "star": 81,
+   "depth": 69,
+   "style": "counter"
+  },
+  {
+   "nation": 41,
+   "code": "POR",
+   "overall": 78,
+   "star": 82,
+   "depth": 71,
+   "style": "balanced"
+  },
+  {
+   "nation": 14,
+   "code": "ENG",
+   "overall": 83,
+   "star": 88,
+   "depth": 77,
+   "style": "direct"
+  }
+ ],
+ "result": {
+  "champion": 56,
+  "runnerUp": 20,
+  "third": 18,
+  "fourth": 7
+ },
+ "winPoints": 2
+}

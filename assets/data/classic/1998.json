@@ -1,0 +1,409 @@
+{
+ "year": 1998,
+ "free": true,
+ "hosts": [
+  18
+ ],
+ "hostLabel": "france",
+ "opener": "1998-06-10",
+ "calendar": {
+  "gaps": [
+   6,
+   7
+  ],
+  "knockouts": {
+   "R16": [
+    17,
+    20
+   ],
+   "QF": [
+    23,
+    24
+   ],
+   "SF": [
+    27,
+    28
+   ],
+   "3RD": [
+    31,
+    31
+   ],
+   "FINAL": [
+    32,
+    32
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 18,
+   "city": "Saint-Denis",
+   "seats": 80000
+  },
+  {
+   "host": 18,
+   "city": "Marseille",
+   "seats": 60000
+  },
+  {
+   "host": 18,
+   "city": "Paris",
+   "seats": 48000
+  },
+  {
+   "host": 18,
+   "city": "Lyon",
+   "seats": 44000
+  },
+  {
+   "host": 18,
+   "city": "Lens",
+   "seats": 41000
+  },
+  {
+   "host": 18,
+   "city": "Nantes",
+   "seats": 39000
+  },
+  {
+   "host": 18,
+   "city": "Toulouse",
+   "seats": 37000
+  },
+  {
+   "host": 18,
+   "city": "Saint-Étienne",
+   "seats": 36000
+  },
+  {
+   "host": 18,
+   "city": "Bordeaux",
+   "seats": 35000
+  },
+  {
+   "host": 18,
+   "city": "Montpellier",
+   "seats": 35000
+  }
+ ],
+ "openingCity": "Saint-Denis",
+ "finalCity": "Saint-Denis",
+ "groups": {
+  "A": [
+   58,
+   46,
+   135,
+   39
+  ],
+  "B": [
+   26,
+   59,
+   107,
+   4
+  ],
+  "C": [
+   18,
+   146,
+   188,
+   13
+  ],
+  "D": [
+   50,
+   139,
+   62,
+   9
+  ],
+  "E": [
+   36,
+   7,
+   190,
+   88
+  ],
+  "F": [
+   20,
+   99,
+   47,
+   168
+  ],
+  "G": [
+   43,
+   60,
+   14,
+   151
+  ],
+  "H": [
+   56,
+   170,
+   87,
+   10
+  ]
+ },
+ "teams": [
+  {
+   "nation": 58,
+   "code": "BRA",
+   "overall": 89,
+   "star": 94,
+   "depth": 84,
+   "style": "flair"
+  },
+  {
+   "nation": 46,
+   "code": "SCO",
+   "overall": 75,
+   "star": 79,
+   "depth": 68,
+   "style": "direct"
+  },
+  {
+   "nation": 135,
+   "code": "MAR",
+   "overall": 76,
+   "star": 80,
+   "depth": 69,
+   "style": "counter"
+  },
+  {
+   "nation": 39,
+   "code": "NOR",
+   "overall": 79,
+   "star": 83,
+   "depth": 72,
+   "style": "direct"
+  },
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 86,
+   "star": 90,
+   "depth": 81,
+   "style": "defensive"
+  },
+  {
+   "nation": 59,
+   "code": "CHI",
+   "overall": 78,
+   "star": 85,
+   "depth": 71,
+   "style": "counter"
+  },
+  {
+   "nation": 107,
+   "code": "CMR",
+   "overall": 74,
+   "star": 79,
+   "depth": 67,
+   "style": "physical"
+  },
+  {
+   "nation": 4,
+   "code": "AUT",
+   "overall": 75,
+   "star": 79,
+   "depth": 68,
+   "style": "balanced"
+  },
+  {
+   "nation": 18,
+   "code": "FRA",
+   "overall": 87,
+   "star": 91,
+   "depth": 82,
+   "style": "possession"
+  },
+  {
+   "nation": 146,
+   "code": "RSA",
+   "overall": 73,
+   "star": 77,
+   "depth": 66,
+   "style": "physical"
+  },
+  {
+   "nation": 188,
+   "code": "KSA",
+   "overall": 70,
+   "star": 74,
+   "depth": 63,
+   "style": "counter"
+  },
+  {
+   "nation": 13,
+   "code": "DEN",
+   "overall": 81,
+   "star": 86,
+   "depth": 74,
+   "style": "balanced"
+  },
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 84,
+   "star": 88,
+   "depth": 78,
+   "style": "possession"
+  },
+  {
+   "nation": 139,
+   "code": "NGA",
+   "overall": 80,
+   "star": 85,
+   "depth": 73,
+   "style": "physical"
+  },
+  {
+   "nation": 62,
+   "code": "PAR",
+   "overall": 78,
+   "star": 84,
+   "depth": 71,
+   "style": "defensive"
+  },
+  {
+   "nation": 9,
+   "code": "BUL",
+   "overall": 75,
+   "star": 80,
+   "depth": 68,
+   "style": "balanced"
+  },
+  {
+   "nation": 36,
+   "code": "NED",
+   "overall": 87,
+   "star": 91,
+   "depth": 82,
+   "style": "possession"
+  },
+  {
+   "nation": 7,
+   "code": "BEL",
+   "overall": 78,
+   "star": 82,
+   "depth": 71,
+   "style": "balanced"
+  },
+  {
+   "nation": 190,
+   "code": "KOR",
+   "overall": 73,
+   "star": 77,
+   "depth": 66,
+   "style": "highPress"
+  },
+  {
+   "nation": 88,
+   "code": "MEX",
+   "overall": 78,
+   "star": 83,
+   "depth": 71,
+   "style": "balanced"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 83,
+   "star": 87,
+   "depth": 78,
+   "style": "direct"
+  },
+  {
+   "nation": 99,
+   "code": "USA",
+   "overall": 74,
+   "star": 78,
+   "depth": 67,
+   "style": "physical"
+  },
+  {
+   "nation": 47,
+   "code": "SRB",
+   "overall": 81,
+   "star": 86,
+   "depth": 74,
+   "style": "possession",
+   "display": "yugoslavia",
+   "primary": "#1C3F94",
+   "secondary": "#FFFFFF"
+  },
+  {
+   "nation": 168,
+   "code": "IRN",
+   "overall": 72,
+   "star": 77,
+   "depth": 65,
+   "style": "counter"
+  },
+  {
+   "nation": 43,
+   "code": "ROU",
+   "overall": 80,
+   "star": 86,
+   "depth": 73,
+   "style": "counter"
+  },
+  {
+   "nation": 60,
+   "code": "COL",
+   "overall": 78,
+   "star": 84,
+   "depth": 71,
+   "style": "possession"
+  },
+  {
+   "nation": 14,
+   "code": "ENG",
+   "overall": 85,
+   "star": 89,
+   "depth": 79,
+   "style": "direct"
+  },
+  {
+   "nation": 151,
+   "code": "TUN",
+   "overall": 72,
+   "star": 76,
+   "depth": 65,
+   "style": "defensive"
+  },
+  {
+   "nation": 56,
+   "code": "ARG",
+   "overall": 86,
+   "star": 91,
+   "depth": 80,
+   "style": "flair"
+  },
+  {
+   "nation": 170,
+   "code": "JPN",
+   "overall": 73,
+   "star": 77,
+   "depth": 66,
+   "style": "highPress"
+  },
+  {
+   "nation": 87,
+   "code": "JAM",
+   "overall": 70,
+   "star": 75,
+   "depth": 63,
+   "style": "physical"
+  },
+  {
+   "nation": 10,
+   "code": "CRO",
+   "overall": 83,
+   "star": 89,
+   "depth": 76,
+   "style": "possession"
+  }
+ ],
+ "result": {
+  "champion": 18,
+  "runnerUp": 58,
+  "third": 10,
+  "fourth": 36
+ },
+ "goldenGoal": true
+}

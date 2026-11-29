@@ -20,6 +20,7 @@ import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/match/ai_substitutions.dart';
 import 'package:fnm/domain/services/match/attendance.dart';
+import 'package:fnm/domain/services/match/golden_goal.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/same_day_results.dart';
 import 'package:fnm/domain/services/match/stadium/ground_character.dart';
@@ -103,6 +104,7 @@ Map<int, Nation> classicMatchNations(
       final kit = world.kitOf(t.edition.year, n.id);
       return n.copyWith(
         name: classicNationName(l, world, n.id, edition: t.edition),
+        code: classicCode(world, n.id, edition: t.edition),
         primaryColor: kit.primary,
         secondaryColor: kit.secondary,
       );
@@ -157,6 +159,7 @@ MatchPreview classicMatchPreview({
     venueHostId: host,
     bigMatch: knockout,
     ground: ground,
+    goldenGoal: knockout && t.edition.goldenGoal,
   );
   // The bare seed's match: what the screen plays at salt 0.
   const none = MatchResult(
@@ -173,8 +176,16 @@ MatchPreview classicMatchPreview({
 /// [preview]'s match as the live screen plays it before the manager changes
 /// anything, at [salt] on the seed: the career's live path (the AI side
 /// managed by the scoreline, its planned changes and extra-time change, the
-/// crowd, the conditions, extra time for a level knockout).
-MatchResult classicLivePlay(MatchPreview preview, {required int salt}) =>
+/// crowd, the conditions, extra time for a level knockout, cut at a golden
+/// goal where the edition had one).
+MatchResult classicLivePlay(MatchPreview preview, {required int salt}) {
+  final r = _livePlay(preview, salt: salt);
+  return preview.goldenGoal
+      ? GoldenGoal.apply(r, homeNationId: preview.homeTeam.nationId)
+      : r;
+}
+
+MatchResult _livePlay(MatchPreview preview, {required int salt}) =>
     playWithAiExtraTimeSub(
       play: (subs) => const MatchEngine().play(
         home: preview.homeTeam,
@@ -277,14 +288,18 @@ class ClassicSeasonService implements LiveMatchSeason {
     final mine = _run.fixtures.where((f) => f.id == ours.id).firstOrNull;
     final group = mine?.group;
     if (mine == null || group == null) return null;
-    final members = tournament.edition.groups[group] ?? const <int>[];
+    // A 1982 second-stage group is three teams: its own table all the same.
+    final members = tournament.membersOf(group, second: mine.isSecondGroup);
     if (members.length < 3) return null;
     final day = DateTime(ours.date.year, ours.date.month, ours.date.day);
     return (
       members: [...members]..sort(),
       before: [
         for (final f in _run.fixtures)
-          if (f.group == group && f.played && f.date.isBefore(day))
+          if (f.group == group &&
+              f.round == mine.round &&
+              f.played &&
+              f.date.isBefore(day))
             classicMatchFixture(f),
       ],
     );
@@ -302,16 +317,24 @@ LiveTableZones classicLiveZones(
   List<GroupStanding> now,
 ) {
   final edition = t.edition;
+  // A 1982 second-stage group sends its winner alone to the semi-finals.
+  if (f.isSecondGroup) {
+    return LiveTableZones(direct: 1, zone: finalsGroupZoneSpec);
+  }
   final tables = [
     for (final g in edition.groupNames)
       if (g == f.group)
         now
       else
-        ClassicFormat.table(edition, g, t.run.fixtures),
+        ClassicFormat.table(edition, g, t.run.fixtures, seed: t.run.seed),
   ];
   return LiveTableZones(
     direct: 2,
-    directNations: ClassicFormat.thirdsThrough(edition, tables),
+    directNations: ClassicFormat.thirdsThrough(
+      edition,
+      tables,
+      seed: t.run.seed,
+    ),
     zone: finalsGroupZoneSpec,
   );
 }
@@ -345,6 +368,10 @@ List<Override> classicMatchOverrides({
   // The score bar and header strip in the edition's colours, every round.
   matchScoreBugThemeProvider.overrideWithValue(
     ClassicScene.forYear(season.tournament.edition.year).scoreBug,
+  ),
+  // Two points a win up to 1990.
+  liveTableWinPointsProvider.overrideWithValue(
+    season.tournament.edition.winPoints,
   ),
   // A fresh draw each time the match is played, as in a career.
   matchAttemptSaltProvider.overrideWithValue(salt),

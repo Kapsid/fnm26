@@ -19678,7 +19678,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get classicMedalGrandSlam => 'الاكتساح الكبير';
 
   @override
-  String get classicMedalGrandSlamHow => 'افز بالنسخ السبع كلها.';
+  String get classicMedalGrandSlamHow => 'افز بكل النسخ.';
 
   @override
   String get classicMedalSevenFlags => 'سبعة أعلام';
@@ -19712,8 +19712,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'صربيا والجبل الأسود';
 
   @override
+  String get classicNationSovietUnion => 'الاتحاد السوفيتي';
+
+  @override
+  String get classicNationYugoslavia => 'يوغوسلافيا';
+
+  @override
+  String get classicNationWestGermany => 'ألمانيا الغربية';
+
+  @override
+  String get classicFirstRound => 'الدور الأول';
+
+  @override
+  String get classicSecondRound => 'الدور الثاني';
+
+  @override
+  String get classicRuleTwoPoints => 'نقطتان للفوز';
+
+  @override
+  String get classicRuleBestThirds =>
+      'تتأهل أيضًا أفضل أربعة منتخبات في المركز الثالث';
+
+  @override
+  String get classicRuleSecondStage =>
+      'دور مجموعات ثانٍ: يتأهل الفائزون الأربعة إلى نصف النهائي';
+
+  @override
+  String get classicRuleGoldenGoal => 'الهدف الذهبي في الوقت الإضافي';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'كل الكؤوس الكلاسيكية: أعد خوض بطولات العالم 2002 و2010 و2022 أيضًا، بقرعاتها الحقيقية.';
+      'كل الكؤوس الكلاسيكية: أعد خوض بطولات العالم 1982 و1986 و1990 و2002 و2010 و2022 أيضًا، بقرعاتها الحقيقية.';
 
   @override
   String get editorClassicBlurb =>

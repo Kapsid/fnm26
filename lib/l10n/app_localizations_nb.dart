@@ -19352,7 +19352,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get classicMedalGrandSlam => 'Grand slam';
 
   @override
-  String get classicMedalGrandSlamHow => 'Vinn alle sju utgavene.';
+  String get classicMedalGrandSlamHow => 'Vinn alle utgavene.';
 
   @override
   String get classicMedalSevenFlags => 'Sju flagg';
@@ -19386,8 +19386,36 @@ class AppLocalizationsNb extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Serbia og Montenegro';
 
   @override
+  String get classicNationSovietUnion => 'Sovjetunionen';
+
+  @override
+  String get classicNationYugoslavia => 'Jugoslavia';
+
+  @override
+  String get classicNationWestGermany => 'Vest-Tyskland';
+
+  @override
+  String get classicFirstRound => 'Første runde';
+
+  @override
+  String get classicSecondRound => 'Andre runde';
+
+  @override
+  String get classicRuleTwoPoints => 'To poeng for seier';
+
+  @override
+  String get classicRuleBestThirds => 'De fire beste treerne går også videre';
+
+  @override
+  String get classicRuleSecondStage =>
+      'Et andre gruppespill: de fire gruppevinnerne går til semifinalen';
+
+  @override
+  String get classicRuleGoldenGoal => 'Golden goal i ekstraomgangene';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Alle klassiske turneringer: spill også verdensmesterskapene i 2002, 2010 og 2022 på nytt, med de ekte trekningene.';
+      'Alle klassiske turneringer: spill også verdensmesterskapene i 1982, 1986, 1990, 2002, 2010 og 2022 på nytt, med de ekte trekningene.';
 
   @override
   String get editorClassicBlurb =>

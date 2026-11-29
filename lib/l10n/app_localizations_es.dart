@@ -19462,7 +19462,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get classicMedalGrandSlam => 'Gran slam';
 
   @override
-  String get classicMedalGrandSlamHow => 'Gana las siete ediciones.';
+  String get classicMedalGrandSlamHow => 'Gana todas las ediciones.';
 
   @override
   String get classicMedalSevenFlags => 'Siete banderas';
@@ -19499,8 +19499,37 @@ class AppLocalizationsEs extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Serbia y Montenegro';
 
   @override
+  String get classicNationSovietUnion => 'Unión Soviética';
+
+  @override
+  String get classicNationYugoslavia => 'Yugoslavia';
+
+  @override
+  String get classicNationWestGermany => 'Alemania Occidental';
+
+  @override
+  String get classicFirstRound => 'Primera fase';
+
+  @override
+  String get classicSecondRound => 'Segunda fase';
+
+  @override
+  String get classicRuleTwoPoints => 'Dos puntos por victoria';
+
+  @override
+  String get classicRuleBestThirds =>
+      'También pasan los cuatro mejores terceros';
+
+  @override
+  String get classicRuleSecondStage =>
+      'Una segunda fase de grupos: sus cuatro ganadores pasan a semifinales';
+
+  @override
+  String get classicRuleGoldenGoal => 'Gol de oro en la prórroga';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Todas las copas clásicas: revive también los Campeonatos del Mundo de 2002, 2010 y 2022, con sus sorteos reales.';
+      'Todas las copas clásicas: revive también los Campeonatos del Mundo de 1982, 1986, 1990, 2002, 2010 y 2022, con sus sorteos reales.';
 
   @override
   String get editorClassicBlurb =>

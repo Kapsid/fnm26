@@ -29,7 +29,8 @@ enum PitchSpeed {
 /// Pacing of one match on screen.
 ///
 /// Match time is a run of positions ("slots"): minutes 1-90, then 90+1 to
-/// 90+stoppage, then 91-120 when there is extra time. Half-time and other
+/// 90+stoppage, then 91-120 when there is extra time (91 to the golden
+/// goal's minute where one ended it). Half-time and other
 /// breaks take no screen time here; the screen pauses for them separately.
 ///
 /// A slot holding staged moments lasts exactly the sum of their lengths.
@@ -47,7 +48,8 @@ class PitchPacer {
             r.moments.every((m) => m.stoppage <= r.stoppage),
         'an added-time event past the minutes added',
       ) {
-    final extra = r.extraTime != null ? 30 : 0;
+    // Extra time runs to the 120th, or to a golden goal.
+    final extra = r.extraTime != null ? r.lastMinute - 90 : 0;
     final slotCount = 90 + _stoppage + extra;
     final staged = List<double>.filled(slotCount, 0);
     // Open play added to a slot after its moments (the goals' build-ups).

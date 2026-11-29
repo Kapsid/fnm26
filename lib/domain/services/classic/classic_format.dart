@@ -47,7 +47,8 @@ class ClassicFixture {
 
   final int id;
 
-  /// `G` for a group match, else a knockout round (`R32` … `FINAL`).
+  /// `G` for a group match, `G2` for one of a second group stage (1982),
+  /// else a knockout round (`R32` … `FINAL`).
   final String round;
   final DateTime date;
   final int home;
@@ -66,7 +67,14 @@ class ClassicFixture {
   int? awayPens;
 
   bool get played => homeScore != null && awayScore != null;
-  bool get isGroup => round == ClassicFormat.groupRound;
+
+  /// A group match of either group stage: no extra time, no shootout.
+  bool get isGroup =>
+      round == ClassicFormat.groupRound ||
+      round == ClassicFormat.secondGroupRound;
+
+  /// A match of the second group stage (1982).
+  bool get isSecondGroup => round == ClassicFormat.secondGroupRound;
   bool involves(int nationId) => home == nationId || away == nationId;
 
   /// The side that went through a knockout (null while unplayed or level in
@@ -136,9 +144,22 @@ class ClassicFixture {
 typedef ThirdSlot = ({String winnerOf, Set<String> from});
 
 /// The real finals formats: the group schedule, the tables and the
-/// knockout pairings of 2002 to 2026. Pure and deterministic.
+/// knockout pairings of 1982 to 2026. Pure and deterministic.
+///
+/// * 1982: 24 teams in six groups (1 to 6), the top two into a second group
+///   stage of four groups of three (A to D), whose winners play the
+///   semi-finals. Two points a win.
+/// * 1986 to 1994: 24 teams in six groups (A to F), the top two and the four
+///   best thirds into a round of 16. Two points a win, three from 1994.
+/// * 1998 to 2022: 32 teams in eight groups, the top two into a round of 16;
+///   1998 decides a level extra time by the golden goal.
+/// * 2026: 48 teams in twelve groups, the top two and the eight best thirds
+///   into a round of 32.
 abstract final class ClassicFormat {
   static const String groupRound = 'G';
+
+  /// A match of the 1982 second group stage.
+  static const String secondGroupRound = 'G2';
   static const String r32 = WorldCupFinals.r32;
   static const String r16 = WorldCupFinals.r16;
   static const String qf = WorldCupFinals.qf;
@@ -148,8 +169,11 @@ abstract final class ClassicFormat {
 
   /// The rounds after which single yellow cards are wiped at [edition], as
   /// its own regulations had it (two yellows across the tournament are a
-  /// one-match ban until then): after the group stage up to 2006, after the
-  /// quarter-finals from 2010, and after both in 2026's longer knockout.
+  /// one-match ban until then): after the group stage up to 2006 (in 1982,
+  /// after the first group stage: the second carried them on to the
+  /// semi-finals), after the quarter-finals from 2010, and after both in
+  /// 2026's longer knockout. The pre-2002 values are as recalled, not
+  /// checked against the regulations.
   static Set<String> yellowWipes(ClassicEdition edition) => edition.year <= 2006
       ? const {groupRound}
       : edition.year >= 2026
@@ -159,8 +183,7 @@ abstract final class ClassicFormat {
   /// The knockout rounds of [edition], in order.
   static List<String> knockoutRounds(ClassicEdition edition) => [
     if (edition.hasRoundOf32) r32,
-    r16,
-    qf,
+    if (!edition.hasSecondGroupStage) ...[r16, qf],
     sf,
     third,
     finalRound,
@@ -176,10 +199,11 @@ abstract final class ClassicFormat {
 
   /// Every group match of [edition], dated by the edition's own calendar
   /// (groups two a day, the real gaps between matchdays) and dealt across
-  /// the host cities; the opening match is in the real opening city.
+  /// the host cities; the opening match is in the real opening city (the
+  /// first match of the edition's opening group, which takes the first day).
   static List<ClassicFixture> groupFixtures(ClassicEdition edition) {
     final out = <ClassicFixture>[];
-    final names = edition.groupNames;
+    final names = edition.groupDayOrder;
     var id = 1;
     var cityTurn = 0;
     for (var md = 1; md <= 3; md++) {
@@ -255,22 +279,144 @@ abstract final class ClassicFormat {
         : venueFor(edition, f.home, f.away, f.id)];
   }
 
-  /// One group's table, by the game's own rules (points, then the
-  /// head-to-head between the teams level, then goal difference and goals).
+  /// One first-round group's table. From 2002 by the game's own rules
+  /// (points, then the head-to-head between the teams level, then goal
+  /// difference and goals); before, by the era's (see [eraTable]). [seed]
+  /// draws the era's lots (the run's seed).
   static List<GroupStanding> table(
     ClassicEdition edition,
     String group,
-    List<ClassicFixture> fixtures,
-  ) => GroupStanding.table(edition.groups[group]!, [
+    List<ClassicFixture> fixtures, {
+    int seed = 0,
+  }) => standings(edition, edition.groups[group]!, [
     for (final f in fixtures)
-      if (f.group == group) f.toFixture(),
-  ]);
+      if (f.group == group && f.round == groupRound) f,
+  ], seed: seed);
 
-  /// Every group's table, A first.
+  /// Every first-round group's table, A (or 1) first.
   static List<List<GroupStanding>> tables(
     ClassicEdition edition,
-    List<ClassicFixture> fixtures,
-  ) => [for (final g in edition.groupNames) table(edition, g, fixtures)];
+    List<ClassicFixture> fixtures, {
+    int seed = 0,
+  }) => [
+    for (final g in edition.groupNames) table(edition, g, fixtures, seed: seed),
+  ];
+
+  /// The table of [members] over [fixtures] (theirs only) by [edition]'s
+  /// rules.
+  static List<GroupStanding> standings(
+    ClassicEdition edition,
+    List<int> members,
+    List<ClassicFixture> fixtures, {
+    int seed = 0,
+  }) {
+    final fx = [for (final f in fixtures) f.toFixture()];
+    if (edition.year >= 2002) return GroupStanding.table(members, fx);
+    return eraTable(
+      edition,
+      GroupStanding.table(members, fx, winPoints: edition.winPoints),
+      fx,
+      seed: seed,
+    );
+  }
+
+  /// [rows] (a group's, any order) ordered by the rules of the finals
+  /// before 2002: points (two a win up to 1990), then goal difference, then
+  /// goals scored; from 1994 the teams still level by their own meetings
+  /// (points, goal difference, goals among them: Ireland went above Italy so
+  /// in 1994); and at last by drawing lots, here a draw fixed by [seed], the
+  /// year and the nation, so a run's tables never change between reads.
+  /// The order of the criteria is as recalled, not checked against each
+  /// edition's regulations.
+  static List<GroupStanding> eraTable(
+    ClassicEdition edition,
+    List<GroupStanding> rows,
+    List<Fixture> fixtures, {
+    int seed = 0,
+  }) {
+    int byScore(GroupStanding a, GroupStanding b) {
+      final p = b.points.compareTo(a.points);
+      if (p != 0) return p;
+      final gd = b.goalDifference.compareTo(a.goalDifference);
+      if (gd != 0) return gd;
+      return b.goalsFor.compareTo(a.goalsFor);
+    }
+
+    final out = [...rows]..sort(byScore);
+    var i = 0;
+    while (i < out.length) {
+      var j = i + 1;
+      while (j < out.length && byScore(out[i], out[j]) == 0) {
+        j++;
+      }
+      if (j - i > 1) {
+        final level = out.sublist(i, j);
+        final mini = edition.year >= 1994
+            ? _miniTable(level, fixtures, edition.winPoints)
+            : const <int, (int, int, int)>{};
+        level.sort((a, b) {
+          final ma = mini[a.nationId] ?? (0, 0, 0);
+          final mb = mini[b.nationId] ?? (0, 0, 0);
+          if (mb.$1 != ma.$1) return mb.$1.compareTo(ma.$1);
+          if (mb.$2 != ma.$2) return mb.$2.compareTo(ma.$2);
+          if (mb.$3 != ma.$3) return mb.$3.compareTo(ma.$3);
+          return lot(
+            seed,
+            edition.year,
+            a.nationId,
+          ).compareTo(lot(seed, edition.year, b.nationId));
+        });
+        out.setRange(i, j, level);
+      }
+      i = j;
+    }
+    return out;
+  }
+
+  /// Points, goal difference and goals of each of [level] in their matches
+  /// against one another.
+  static Map<int, (int, int, int)> _miniTable(
+    List<GroupStanding> level,
+    List<Fixture> fixtures,
+    int winPoints,
+  ) {
+    final ids = {for (final s in level) s.nationId};
+    final pts = {for (final id in ids) id: 0};
+    final gf = {for (final id in ids) id: 0};
+    final ga = {for (final id in ids) id: 0};
+    for (final f in fixtures) {
+      if (!f.hasResult) continue;
+      final h = f.homeNationId;
+      final a = f.awayNationId;
+      if (!ids.contains(h) || !ids.contains(a)) continue;
+      final hs = f.homeScore!;
+      final as = f.awayScore!;
+      gf[h] = gf[h]! + hs;
+      ga[h] = ga[h]! + as;
+      gf[a] = gf[a]! + as;
+      ga[a] = ga[a]! + hs;
+      if (hs > as) {
+        pts[h] = pts[h]! + winPoints;
+      } else if (hs < as) {
+        pts[a] = pts[a]! + winPoints;
+      } else {
+        pts[h] = pts[h]! + 1;
+        pts[a] = pts[a]! + 1;
+      }
+    }
+    return {
+      for (final id in ids) id: (pts[id]!, gf[id]! - ga[id]!, gf[id]!),
+    };
+  }
+
+  /// The drawing of lots between teams level on everything: a fixed number
+  /// per run ([seed]), edition and nation, the lowest drawn first.
+  static int lot(int seed, int year, int nationId) {
+    var h = (seed ^ (year * 0x45D9F3B) ^ (nationId * 0x27D4EB2D)) & 0x7FFFFFFF;
+    h = (((h >> 16) ^ h) * 0x45D9F3B) & 0x7FFFFFFF;
+    h = (((h >> 16) ^ h) * 0x45D9F3B) & 0x7FFFFFFF;
+    return (h >> 16) ^ h;
+  }
 
   /// The round of 16 of a 32-team finals from its eight tables (A to H), in
   /// bracket order: each consecutive pair of ties meets in a quarter-final.
@@ -278,15 +424,29 @@ abstract final class ClassicFormat {
   /// 2006 to 2022 used 1A-2B, 1C-2D, 1E-2F, 1G-2H in one half and 1B-2A,
   /// 1D-2C, 1F-2E, 1H-2G in the other, which is the game's own
   /// [WorldCupFinals.roundOf16]. 2002 crossed its groups differently
-  /// (1E-2B, 1G-2D, 1B-2E, 1D-2G / 1A-2F, 1C-2H, 1F-2A, 1H-2C).
+  /// (1E-2B, 1G-2D, 1B-2E, 1D-2G / 1A-2F, 1C-2H, 1F-2A, 1H-2C), and 1998
+  /// paired the usual ties into other quarter-finals (1A-2B, 1D-2C, 1E-2F,
+  /// 1H-2G / 1B-2A, 1C-2D, 1F-2E, 1G-2H: Brazil met Denmark, Italy France).
   static List<(int, int)> roundOf16(
     int year,
     List<List<GroupStanding>> tables,
   ) {
-    if (year != 2002) return WorldCupFinals.roundOf16(tables);
     int w(int g) => tables[g][0].nationId;
     int r(int g) => tables[g][1].nationId;
     const a = 0, b = 1, c = 2, d = 3, e = 4, f = 5, g = 6, h = 7;
+    if (year == 1998) {
+      return [
+        (w(a), r(b)),
+        (w(d), r(c)),
+        (w(e), r(f)),
+        (w(h), r(g)),
+        (w(b), r(a)),
+        (w(c), r(d)),
+        (w(f), r(e)),
+        (w(g), r(h)),
+      ];
+    }
+    if (year != 2002) return WorldCupFinals.roundOf16(tables);
     return [
       (w(e), r(b)),
       (w(g), r(d)),
@@ -358,14 +518,207 @@ abstract final class ClassicFormat {
 
   /// The third-placed teams through as things stand in [tables] (A first):
   /// the eight best of a 48-team group stage, ranked as [bestThirds] ranks
-  /// them, and once the groups are done the eight that go. None in a
-  /// 32-team finals, where only the top two go.
+  /// them, or the four best of a 24-team one ([bestThirdsOfSix]), and once
+  /// the groups are done the ones that go. None in a 32-team finals, where
+  /// only the top two go, nor in 1982's, where the top two go on to a second
+  /// group stage.
   static Set<int> thirdsThrough(
     ClassicEdition edition,
-    List<List<GroupStanding>> tables,
-  ) => edition.hasRoundOf32
+    List<List<GroupStanding>> tables, {
+    int seed = 0,
+  }) => edition.hasRoundOf32
       ? bestThirds(edition, tables).values.toSet()
+      : edition.hasBestThirds
+      ? bestThirdsOfSix(edition, tables, seed: seed).values.toSet()
       : const <int>{};
+
+  /// The third-placed teams of a 24-team group stage, best first: points,
+  /// goal difference, goals scored, then lots (see [lot]).
+  static List<GroupStanding> rankedThirds(
+    ClassicEdition edition,
+    List<List<GroupStanding>> tables, {
+    int seed = 0,
+  }) =>
+      [
+        for (final t in tables)
+          if (t.length > 2) t[2],
+      ]..sort((a, b) {
+        final c = CrossGroup.rank(a, b);
+        if (c != 0) return c;
+        return lot(
+          seed,
+          edition.year,
+          a.nationId,
+        ).compareTo(lot(seed, edition.year, b.nationId));
+      });
+
+  /// The four best third-placed teams of a 24-team group stage (1986 to
+  /// 1994), as group letter → nation id.
+  static Map<String, int> bestThirdsOfSix(
+    ClassicEdition edition,
+    List<List<GroupStanding>> tables, {
+    int seed = 0,
+  }) {
+    final names = edition.groupNames;
+    final groupOf = <int, String>{
+      for (var i = 0; i < tables.length; i++)
+        for (final s in tables[i]) s.nationId: names[i],
+    };
+    return {
+      for (final s in rankedThirds(edition, tables, seed: seed).take(4))
+        groupOf[s.nationId]!: s.nationId,
+    };
+  }
+
+  /// The groups whose thirds the winners of A, B, C and D meet in a 24-team
+  /// round of 16, for each set of four groups the thirds come from: the
+  /// regulations' table of 1986 to 1994. 1A always meets a third from C, D
+  /// or E, 1B one from A, C or D, 1C one from A, B or F, and 1D one from B,
+  /// E or F. ABEF (1986), BDEF (1990) and ADEF (1994) are the real draws;
+  /// the other twelve rows are recalled and fit the same rule, not checked
+  /// against the regulations.
+  static const Map<String, String> thirdPlanOfSix = {
+    'ABCD': 'CDAB',
+    'ABCE': 'CABE',
+    'ABCF': 'CABF',
+    'ABDE': 'DABE',
+    'ABDF': 'DABF',
+    'ABEF': 'EABF',
+    'ACDE': 'CDAE',
+    'ACDF': 'CDAF',
+    'ACEF': 'CAFE',
+    'ADEF': 'DAFE',
+    'BCDE': 'CDBE',
+    'BCDF': 'CDBF',
+    'BCEF': 'ECBF',
+    'BDEF': 'EDBF',
+    'CDEF': 'CDFE',
+  };
+
+  /// The round of 16 of a 24-team finals (1986 to 1994), in bracket order:
+  /// 1A, 1B, 1C and 1D against the four best thirds ([thirdPlanOfSix]),
+  /// 1E-2D, 1F-2E, 2A-2C and 2B-2F. 1986 and 1990 paired them into the
+  /// quarter-finals 1D/2A-2C, 1F/1B, 1A/2B-2F and 1C/1E, the first two
+  /// meeting in one semi-final; 1994 had 1D/2A-2C and 1C/1E in one half,
+  /// 1F/1B and 1A/2B-2F in the other.
+  static List<(int, int)> roundOf16OfSix(
+    ClassicEdition edition,
+    List<List<GroupStanding>> tables, {
+    int seed = 0,
+  }) {
+    final names = edition.groupNames;
+    int pos(String g, int p) => tables[names.indexOf(g)][p].nationId;
+    int w(String g) => pos(g, 0);
+    int r(String g) => pos(g, 1);
+    final thirds = bestThirdsOfSix(edition, tables, seed: seed);
+    final plan = thirdPlanOfSix[(thirds.keys.toList()..sort()).join()]!;
+    int t(int slot) => thirds[plan[slot]]!;
+    final ties = {
+      '1A': (w('A'), t(0)),
+      '1B': (w('B'), t(1)),
+      '1C': (w('C'), t(2)),
+      '1D': (w('D'), t(3)),
+      '1E': (w('E'), r('D')),
+      '1F': (w('F'), r('E')),
+      '2A': (r('A'), r('C')),
+      '2B': (r('B'), r('F')),
+    };
+    final order = edition.year >= 1994
+        ? const ['1D', '2A', '1C', '1E', '1F', '1B', '1A', '2B']
+        : const ['1D', '2A', '1F', '1B', '1A', '2B', '1C', '1E'];
+    return [for (final k in order) ties[k]!];
+  }
+
+  /// The second-stage groups of 1982 from the first-round [tables] (Group 1
+  /// first): each group's teams in its order of play.
+  static Map<String, List<int>> secondRoundGroups(
+    ClassicEdition edition,
+    List<List<GroupStanding>> tables,
+  ) {
+    final names = edition.groupNames;
+    return {
+      for (final g in edition.secondRoundNames)
+        g: [
+          for (final s in edition.secondRound![g]!)
+            tables[names.indexOf(s.group)][s.position - 1].nationId,
+        ],
+    };
+  }
+
+  /// One second-stage group's table, by the era's rules.
+  static List<GroupStanding> secondRoundTable(
+    ClassicEdition edition,
+    String group,
+    List<int> members,
+    List<ClassicFixture> fixtures, {
+    int seed = 0,
+  }) => standings(edition, members, [
+    for (final f in fixtures)
+      if (f.isSecondGroup && f.group == group) f,
+  ], seed: seed);
+
+  /// The pairing of a second-stage group's [matchday] (1 to 3) from its
+  /// [members] (in order) and its [played] matches: the first two open it,
+  /// the loser of that one (the first named, if it was drawn) meets the
+  /// third team next, and the other one meets the third team last, as in
+  /// 1982.
+  static (int, int) secondRoundPairing(
+    List<int> members,
+    int matchday,
+    List<ClassicFixture> played,
+  ) {
+    if (matchday == 1) return (members[0], members[1]);
+    final opener = played.firstWhere((f) => f.matchday == 1);
+    final hs = opener.homeScore!;
+    final as = opener.awayScore!;
+    final loser = hs > as ? opener.away : opener.home;
+    final other = loser == opener.home ? opener.away : opener.home;
+    return matchday == 2 ? (loser, members[2]) : (other, members[2]);
+  }
+
+  /// The day of a second-stage group's [matchday]: the round's window
+  /// (`G2` in the calendar) holds two day slots and the matchdays an equal
+  /// gap apart. Groups A and D took the first slot in 1982, B and C the
+  /// second.
+  static DateTime secondRoundDate(
+    ClassicEdition edition,
+    int groupIndex,
+    int matchday,
+  ) {
+    final (first, last) =
+        edition.calendar.knockouts[secondGroupRound] ?? (15, 22);
+    final gap = ((last - first - 1) ~/ 2).clamp(1, 30);
+    final slot = groupIndex == 1 || groupIndex == 2 ? 1 : 0;
+    final day = first + slot + (matchday - 1) * gap;
+    final o = edition.opener;
+    return DateTime(o.year, o.month, o.day + day);
+  }
+
+  /// The stadium of a second-stage group's match: the group's own city
+  /// while the stadiums still have it, else the dealing of every match.
+  static int secondRoundVenue(
+    ClassicEdition edition,
+    String group,
+    int home,
+    int away,
+    int turn,
+  ) {
+    final city = edition.secondRoundCities[group];
+    if (city != null) {
+      final i = edition.cities.indexWhere((c) => c.city == city);
+      if (i >= 0) return i;
+    }
+    return venueFor(edition, home, away, turn);
+  }
+
+  /// The semi-finals of 1982 from the second-stage tables (A first): the
+  /// winners of A and C, and of B and D.
+  static List<(int, int)> semiFinalsFromGroups(
+    List<List<GroupStanding>> second,
+  ) => [
+    (second[0][0].nationId, second[2][0].nationId),
+    (second[1][0].nationId, second[3][0].nationId),
+  ];
 
   /// The 2026 round of 32 (matches 73 to 88), in bracket order: each
   /// consecutive pair of ties meets in the official round-of-16 match, and
@@ -401,12 +754,17 @@ abstract final class ClassicFormat {
     ];
   }
 
-  /// The first knockout round of [edition] from its group tables.
+  /// The first knockout round of [edition] from its group tables (the
+  /// first round's; not for 1982, whose semi-finals follow a second group
+  /// stage, see [semiFinalsFromGroups]).
   static List<(int, int)> firstKnockout(
     ClassicEdition edition,
-    List<List<GroupStanding>> tables,
-  ) => edition.hasRoundOf32
+    List<List<GroupStanding>> tables, {
+    int seed = 0,
+  }) => edition.hasRoundOf32
       ? roundOf32(edition, tables)
+      : edition.hasBestThirds
+      ? roundOf16OfSix(edition, tables, seed: seed)
       : roundOf16(edition.year, tables);
 
   /// The next round's ties: consecutive winners meet, in bracket order.
@@ -430,6 +788,15 @@ abstract final class ClassicFormat {
       }
       if (f.date.isAfter(latest)) latest = f.date;
     }
+    if (edition.year < 2002) {
+      return _eraKnockoutDates(
+        edition,
+        round,
+        pairings,
+        last,
+        latest.add(const Duration(days: 1)),
+      );
+    }
     return TournamentCalendar.knockoutDates(
       opener: edition.opener,
       template: edition.calendar,
@@ -438,5 +805,55 @@ abstract final class ClassicFormat {
       lastPlayed: last,
       notBefore: latest.add(const Duration(days: 1)),
     );
+  }
+
+  /// The least rest between two matches of a team before 2002, in days:
+  /// 1982's semi-finalists played three days after the second stage, and the
+  /// third-place match came two days after the semi-finals.
+  static const int eraRest = 2;
+
+  /// [knockoutDates] before 2002: the round's ties dealt across its real
+  /// window as the game deals them, with the era's shorter rest ([eraRest])
+  /// as the floor.
+  static List<DateTime> _eraKnockoutDates(
+    ClassicEdition edition,
+    String round,
+    List<(int, int)> pairings,
+    Map<int, DateTime> lastPlayed,
+    DateTime notBefore,
+  ) {
+    final o = edition.opener;
+    int dayOf(DateTime d) => DateTime.utc(
+      d.year,
+      d.month,
+      d.day,
+    ).difference(DateTime.utc(o.year, o.month, o.day)).inDays;
+    final floor = dayOf(notBefore);
+    final earliest = [
+      for (final (home, away) in pairings)
+        [
+          floor,
+          for (final team in [home, away])
+            if (lastPlayed[team] case final d?) dayOf(d) + eraRest,
+        ].reduce((a, b) => a > b ? a : b),
+    ];
+    final order = [for (var i = 0; i < pairings.length; i++) i]
+      ..sort((a, b) {
+        final c = earliest[a].compareTo(earliest[b]);
+        return c != 0 ? c : a.compareTo(b);
+      });
+    final window = edition.calendar.knockouts[round];
+    final days = List<int>.filled(pairings.length, 0);
+    for (var r = 0; r < order.length; r++) {
+      final i = order[r];
+      var day = earliest[i];
+      if (window != null) {
+        final (first, last) = window;
+        final target = first + (r * (last - first + 1)) ~/ order.length;
+        if (target > day) day = target;
+      }
+      days[i] = day;
+    }
+    return [for (final d in days) DateTime(o.year, o.month, o.day + d)];
   }
 }

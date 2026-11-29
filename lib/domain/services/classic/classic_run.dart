@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
+import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/services/classic/classic_edition.dart';
@@ -14,6 +15,7 @@ import 'package:fnm/domain/services/classic/classic_format.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/match/ai_substitutions.dart';
 import 'package:fnm/domain/services/match/ai_tactics.dart';
+import 'package:fnm/domain/services/match/golden_goal.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/match_simulator.dart';
 import 'package:fnm/domain/services/nation/nation_identity.dart';
@@ -519,7 +521,7 @@ class ClassicTournament {
     ];
     final host = venueHostOf(f);
     final knockout = !f.isGroup;
-    final result = const MatchEngine().play(
+    final played = const MatchEngine().play(
       home: home.team,
       away: away.team,
       rng: rng,
@@ -529,6 +531,10 @@ class ClassicTournament {
       bigMatch: knockout,
       extraTimeIfLevel: knockout,
     );
+    // 1998: extra time ends with its first goal.
+    final result = knockout && edition.goldenGoal
+        ? GoldenGoal.apply(played, homeNationId: f.home)
+        : played;
     KnockoutOutcome? shootout;
     if (knockout) {
       final et = result.extraTime;
@@ -681,17 +687,61 @@ class ClassicTournament {
     }
   }
 
+  /// The first-round tables as they stand (Group A, or 1, first), by the
+  /// edition's rules and the run's lots.
+  List<List<GroupStanding>> tables() =>
+      ClassicFormat.tables(edition, run.fixtures, seed: run.seed);
+
+  /// The second-stage groups (1982) once the first round is complete, else
+  /// null (and always null for an edition without one).
+  Map<String, List<int>>? secondRoundGroups() {
+    if (!edition.hasSecondGroupStage) return null;
+    if (run.fixtures.any(
+      (f) => f.round == ClassicFormat.groupRound && !f.played,
+    )) {
+      return null;
+    }
+    return ClassicFormat.secondRoundGroups(edition, tables());
+  }
+
+  /// The second-stage tables as they stand (A first), or null before the
+  /// stage is drawn.
+  List<List<GroupStanding>>? secondRoundTables() {
+    final groups = secondRoundGroups();
+    if (groups == null) return null;
+    return [
+      for (final g in edition.secondRoundNames)
+        ClassicFormat.secondRoundTable(
+          edition,
+          g,
+          groups[g]!,
+          run.fixtures,
+          seed: run.seed,
+        ),
+    ];
+  }
+
+  /// The members of [group] (either stage), in draw order.
+  List<int> membersOf(String group, {bool second = false}) => second
+      ? (secondRoundGroups()?[group] ?? const [])
+      : (edition.groups[group] ?? const []);
+
   /// Draws the next knockout round whenever the one before is complete.
   void advanceRounds() {
     final rounds = ClassicFormat.knockoutRounds(edition);
     final groups = [
       for (final f in run.fixtures)
-        if (f.isGroup) f,
+        if (f.round == ClassicFormat.groupRound) f,
     ];
     if (groups.any((f) => !f.played)) return;
+    if (edition.hasSecondGroupStage && !_advanceSecondRound()) return;
     if (!run.fixtures.any((f) => f.round == rounds.first)) {
-      final tables = ClassicFormat.tables(edition, run.fixtures);
-      _addRound(rounds.first, ClassicFormat.firstKnockout(edition, tables));
+      _addRound(
+        rounds.first,
+        edition.hasSecondGroupStage
+            ? ClassicFormat.semiFinalsFromGroups(secondRoundTables()!)
+            : ClassicFormat.firstKnockout(edition, tables(), seed: run.seed),
+      );
       if (!run.finished && !_inRound(rounds.first, me)) {
         run.status = ClassicRunStatus.eliminated;
       }
@@ -722,6 +772,66 @@ class ClassicTournament {
         return;
       }
     }
+  }
+
+  /// Draws the 1982 second stage as it goes: the opening match of every
+  /// group once the first round is over, and each group's next match once
+  /// the one before it is played (its pairing hangs on that result, see
+  /// [ClassicFormat.secondRoundPairing]). True once every group's three
+  /// matches are played.
+  bool _advanceSecondRound() {
+    final groups = secondRoundGroups()!;
+    final names = edition.secondRoundNames;
+    final stage = [
+      for (final f in run.fixtures)
+        if (f.isSecondGroup) f,
+    ];
+    if (stage.isEmpty &&
+        !run.finished &&
+        !groups.values.any((g) => g.contains(me))) {
+      run.status = ClassicRunStatus.eliminated;
+    }
+    var complete = true;
+    for (final (gi, g) in names.indexed) {
+      final mine = [
+        for (final f in stage)
+          if (f.group == g) f,
+      ];
+      if (mine.any((f) => !f.played)) {
+        complete = false;
+        continue;
+      }
+      if (mine.length >= 3) continue;
+      complete = false;
+      final md = mine.length + 1;
+      final (home, away) = ClassicFormat.secondRoundPairing(
+        groups[g]!,
+        md,
+        mine,
+      );
+      final id = run.fixtures.fold<int>(0, (m, f) => math.max(m, f.id)) + 1;
+      final venue = ClassicFormat.secondRoundVenue(
+        edition,
+        g,
+        home,
+        away,
+        id * 3 + gi,
+      );
+      run.fixtures.add(
+        ClassicFixture(
+          id: id,
+          round: ClassicFormat.secondGroupRound,
+          group: g,
+          matchday: md,
+          date: ClassicFormat.secondRoundDate(edition, gi, md),
+          home: home,
+          away: away,
+          city: edition.cities[venue].city,
+          venue: venue,
+        ),
+      );
+    }
+    return complete;
   }
 
   bool _inRound(String round, int nationId) =>

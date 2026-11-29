@@ -233,7 +233,13 @@ class MatchPreview {
     this.atmosphereScale = 1.0,
     this.shootoutWeights,
     this.composureCap = 1.08,
+    this.goldenGoal = false,
   });
+
+  /// Extra time ends with its first goal (a Classic Cup of 1998): every
+  /// (re-)sim is cut at it (see `GoldenGoal.apply`) and the clock stops
+  /// there. False everywhere a career plays.
+  final bool goldenGoal;
 
   /// How much of a team talk's lift each side gets (the manager's side 0.7 in
   /// a `difficulty2` cycle, see `BigGameDifficulty.talkScale`; empty, every

@@ -103,8 +103,11 @@ class PitchPlayback {
       result.extraTime == null ? null : pacer.screenAt(91, 0);
 
   /// The whistle for the extra-time turnaround (the end of the 105th).
+  /// None when a golden goal ended extra time before it.
   Duration? get extraTimeHalf =>
-      result.extraTime == null ? null : pacer.screenAt(106, 0);
+      result.extraTime == null || result.lastMinute < 106
+      ? null
+      : pacer.screenAt(106, 0);
 
   /// The screen second at which `result.events[i]` shows.
   double revealAt(int i) => _reveal[i];
