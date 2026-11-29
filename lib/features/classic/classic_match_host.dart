@@ -39,7 +39,7 @@ import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
     show firstMatchViewAskProvider;
 import 'package:fnm/features/match/same_day_providers.dart';
 import 'package:fnm/features/match/score_bug_theme.dart'
-    show matchScoreBugThemeProvider;
+    show ScoreBugTheme, ScoreBugThemeKind, matchScoreBugThemeProvider;
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -365,9 +365,11 @@ List<Override> classicMatchOverrides({
   liveTableZonesProvider.overrideWithValue(
     (now) => classicLiveZones(season.tournament, season.fixture, now),
   ),
-  // The score bar and header strip in the edition's colours, every round.
+  // The score bar and header strip in the edition's colours, every round
+  // but the final (gold) and the third-place match (bronze), as at every
+  // finals.
   matchScoreBugThemeProvider.overrideWithValue(
-    ClassicScene.forYear(season.tournament.edition.year).scoreBug,
+    classicScoreBug(season.tournament.edition.year, season.fixture.round),
   ),
   // Two points a win up to 1990.
   liveTableWinPointsProvider.overrideWithValue(
@@ -528,3 +530,14 @@ class _ClassicMatchHostState extends ConsumerState<ClassicMatchHost> {
     );
   }
 }
+
+/// The score bar a Classic match in [round] of the [year] edition wears: the
+/// final's gold and the third-place match's bronze, else the edition's own.
+ScoreBugTheme classicScoreBug(int year, String round) =>
+    switch (ScoreBugTheme.kindFor(round, null)) {
+      final k?
+          when k == ScoreBugThemeKind.finalGold ||
+              k == ScoreBugThemeKind.bronze =>
+        ScoreBugTheme.all[k]!,
+      _ => ClassicScene.forYear(year).scoreBug,
+    };
