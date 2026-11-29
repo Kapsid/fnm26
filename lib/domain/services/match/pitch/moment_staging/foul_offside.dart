@@ -488,12 +488,21 @@ class _OffsidePlan extends _Plan {
     );
     final tk = taker;
     if (tk == null) return null;
-    // The ball is dead: he leaves it where it is and the taker comes for
-    // it. Knocked on to him, it went the way the attack had been going: a
-    // man flagged on the penalty mark just after his saved penalty (the
-    // keeper taking the free kick a stride ahead of him) was seen to strike
-    // it at goal from the mark again.
-    if (car != null) return KickAction(to: now.ball, arriveAt: t + 0.15);
+    // The ball is dead. He knocks it back to the taker, who stands short
+    // of him: the way the attack came, never on toward goal. A taker
+    // goalward of the ball (the keeper, a stride ahead of a man flagged on
+    // the penalty mark just after his saved penalty) had it struck at goal
+    // from the mark again; then he leaves it where it is and the taker
+    // comes for it. Left lying for every taker, the ball stood still for
+    // well over a second at each flag (5 s of the 2D match's dead time).
+    if (car != null) {
+      final back = depthOf(now.players[tk]!) < depthOf(now.ball) - 1;
+      if (back && t < end - 0.2) {
+        final d = now.players[tk]!.distanceTo(now.ball);
+        return KickAction(toPlayerId: tk, arriveAt: t + math.max(d / 12, 0.3));
+      }
+      return KickAction(to: now.ball, arriveAt: t + 0.15);
+    }
     if (now.players[tk]!.distanceTo(now.ball) > _takeFrom) return null;
     return KickAction(toPlayerId: tk, byPlayerId: tk, arriveAt: t + 0.15);
   }

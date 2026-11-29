@@ -58,6 +58,14 @@ _Dead _deadTime(PitchSpeed speed) {
     var run = 0.0;
     var from = 0.0;
     void close() {
+      // A stretch that runs on into a stop meant to be there (a keeper
+      // holding a save through the injury after it) counts only up to it.
+      for (var x = from + dt; x < from + run - 1e-9; x += dt) {
+        if (!counts(x + 0.05)) {
+          run = x - from;
+          break;
+        }
+      }
       if (run > 1 + 1e-9 && counts(from + 0.05)) {
         total += run;
         count++;
@@ -97,7 +105,8 @@ void main() {
     // Before (with the 1.1.4 lull fixes): 22.0 s a match, a stop 1.93 s
     // on average, the longest 7.5 s; now about 9.8 s, 1.81 s and 4.7 s
     // (what leads into or out of a card keeps its full length). The match
-    // is no longer for it.
+    // is no longer for it. After the pace change and the offside hand-over
+    // (the ball knocked back to the taker): 9.3 s, 1.77 s and 4.0 s.
     expect(d.perMatch, lessThan(10.5));
     expect(d.mean, lessThan(1.85));
     expect(d.max, lessThan(5));
@@ -109,7 +118,8 @@ void main() {
     // ignore: avoid_print
     print('fast dead time $d');
     // Before: 7.0 s a match, 1.90 s a stop, the longest 7.9 s (a
-    // substitute's walk); now about 5.3 s, 1.71 s and 3.6 s.
+    // substitute's walk); now about 5.3 s, 1.71 s and 3.6 s (4.2 s, 1.81 s
+    // and 3.3 s after the pace change).
     expect(d.perMatch, lessThan(5.5));
     expect(d.mean, lessThan(2));
     expect(d.max, lessThan(5));
