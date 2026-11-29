@@ -30,6 +30,7 @@ import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
+import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
@@ -519,6 +520,10 @@ class CareerService {
     // Its finals are staged in as many real grounds as the hosts offer
     // (see hostVenuesV2Kind).
     await comp.markDrawWatched(career.id, 0, hostVenuesV2Kind);
+    // Its grounds are named the current, varied way (see GroundNames.kind),
+    // and its first route shows them.
+    await comp.markDrawWatched(career.id, 0, GroundNames.kind);
+    _ref.read(activeWorldSyncProvider).noteGroundNames(career.id);
     await comp.markDrawWatched(career.id, 0, fluidWindowsKind);
     // Its finals are spaced like real ones (see TournamentCalendar).
     if (tournamentSpacing) {

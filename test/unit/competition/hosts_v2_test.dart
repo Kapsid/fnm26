@@ -338,7 +338,7 @@ void main() {
                   (g) => g.$1 == v.city && g.$2 == v.capacity,
                 );
                 final isPlanned =
-                    v.stadium == NationalStadiums.newStadiumName(v.city) &&
+                    v.stadium == NationalStadiums.newStadiumName(v.city, h) &&
                     planned.remove(v.capacity);
                 expect(isSeed || isPlanned, isTrue, reason: '$why: $v');
               }

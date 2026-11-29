@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
 import 'package:fnm/domain/services/competition/venues.dart';
@@ -182,6 +183,20 @@ String _venueKey(Venue v) => '${v.stadium}, ${v.city}|${v.capacity}';
 
 /// What the old build's manifest recorded, as today's code reads [careerId].
 Future<SaveManifest> computeManifest(ProviderContainer c, int careerId) async {
+  // The grounds named as the career's routes name them: a career from before
+  // the varied names keeps the old ones (see `ActiveWorldSync`).
+  final legacy = GroundNames.legacy;
+  GroundNames.legacy = !await c
+      .read(competitionRepositoryProvider)
+      .hasWatchedDraw(careerId, 0, GroundNames.kind);
+  try {
+    return await _computeManifest(c, careerId);
+  } finally {
+    GroundNames.legacy = legacy;
+  }
+}
+
+Future<SaveManifest> _computeManifest(ProviderContainer c, int careerId) async {
   final career = (await c.read(careerRepositoryProvider).byId(careerId))!;
   final nations = await c.read(nationRepositoryProvider).forCareer(careerId);
   final cities = await c.read(countryCitiesProvider.future);

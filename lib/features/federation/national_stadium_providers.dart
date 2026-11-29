@@ -548,7 +548,7 @@ class NationalStadiumService {
       city: city,
       seats: chosen,
     );
-    final given = _given(name, city);
+    final given = _given(name, city, view.nationId);
     return _charge(
       careerId,
       view,
@@ -585,7 +585,7 @@ class NationalStadiumService {
       await stadiumNames(comp, careerId),
       career.nationId,
     );
-    final generated = NationalStadiums.newStadiumName(city);
+    final generated = NationalStadiums.newStadiumName(city, career.nationId);
     final wanted = StadiumName.clean(name) ?? generated;
     if ((names[city] ?? generated) == wanted) return true;
     await _ref
@@ -605,9 +605,10 @@ class NationalStadiumService {
 
   /// [name] as stored for a new ground in [city], or null when it is blank
   /// or the generated name (nothing to store).
-  static String? _given(String? name, String city) {
+  static String? _given(String? name, String city, int nationId) {
     final clean = name == null ? null : StadiumName.clean(name);
-    return clean == null || clean == NationalStadiums.newStadiumName(city)
+    return clean == null ||
+            clean == NationalStadiums.newStadiumName(city, nationId)
         ? null
         : clean;
   }

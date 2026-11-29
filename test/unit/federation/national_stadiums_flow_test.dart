@@ -535,7 +535,7 @@ void main() {
 
         expect(await service.rename(w.careerId, city, '   '), isTrue);
         v = await _view(w);
-        expect(built().name, NationalStadiums.newStadiumName(city));
+        expect(built().name, NationalStadiums.newStadiumName(city, _nation.id));
 
         // A seed ground cannot be renamed.
         final seed = v.stadiums.first;
@@ -561,7 +561,7 @@ void main() {
         await service.build(
           w.careerId,
           city,
-          name: NationalStadiums.newStadiumName(city),
+          name: NationalStadiums.newStadiumName(city, _nation.id),
         ),
         isTrue,
       );
@@ -569,7 +569,7 @@ void main() {
       final v = await _view(w);
       expect(
         v.stadiums.singleWhere((s) => s.built).name,
-        NationalStadiums.newStadiumName(city),
+        NationalStadiums.newStadiumName(city, _nation.id),
       );
     });
 
@@ -600,7 +600,7 @@ void main() {
         expect(venue.stadium, 'Estadio Ñandú');
         expect(
           estates[_nation.id]!.map((g) => g.stadium),
-          isNot(contains(NationalStadiums.newStadiumName(city))),
+          isNot(contains(NationalStadiums.newStadiumName(city, _nation.id))),
         );
         // The bid's ground list reads the same estate.
         expect(

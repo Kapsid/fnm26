@@ -171,7 +171,7 @@ class _NationalStadiumsScreenState
       context: context,
       builder: (context) => _BuildStadiumDialog(
         city: city,
-        initial: NationalStadiums.newStadiumName(city),
+        initial: NationalStadiums.newStadiumName(city, view.nationId),
         min: NationalStadiums.minBuildSeats,
         max: view.maxAffordableSeats,
         start: view.defaultBuildSeats.clamp(

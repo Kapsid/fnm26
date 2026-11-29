@@ -36,6 +36,7 @@ import 'package:fnm/domain/repositories/tactic_familiarity_repository.dart';
 import 'package:fnm/domain/repositories/tactic_library_repository.dart';
 import 'package:fnm/domain/repositories/tactics_repository.dart';
 import 'package:fnm/domain/repositories/world_manager_repository.dart';
+import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 
 /// Data-layer dependency wiring.
@@ -89,7 +90,10 @@ final databaseReadyProvider = FutureProvider<void>((ref) async {
 final activeWorldProvider = StateProvider<ActiveWorld>((ref) {
   // A container thrown away (a test, a restart) must not leave its world
   // behind for the next one.
-  ref.onDispose(() => ActiveWorld.current = ActiveWorld.none);
+  ref.onDispose(() {
+    ActiveWorld.current = ActiveWorld.none;
+    GroundNames.legacy = false;
+  });
   return ActiveWorld.none;
 });
 

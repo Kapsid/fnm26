@@ -557,7 +557,7 @@ void main() {
       final open = NationalStadiums.openIn(all, 3);
       final built = open.singleWhere((s) => s.built);
       expect(built.capacity, NationalStadiums.newCapacity(12));
-      expect(built.name, NationalStadiums.newStadiumName('Brno'));
+      expect(built.name, NationalStadiums.newStadiumName('Brno', 12));
       for (var i = 1; i < open.length; i++) {
         expect(open[i].capacity, lessThanOrEqualTo(open[i - 1].capacity));
       }
@@ -637,7 +637,7 @@ void main() {
       final built = {for (final s in all.where((s) => s.built)) s.city: s};
       expect(built['Brno']!.name, 'Third');
       expect(built['Brno']!.venue.stadium, 'Third');
-      expect(built['Zlin']!.name, NationalStadiums.newStadiumName('Zlin'));
+      expect(built['Zlin']!.name, NationalStadiums.newStadiumName('Zlin', 12));
       final plain = NationalStadiums.forNation(
         nationId: 12,
         seed: seed,
@@ -650,8 +650,8 @@ void main() {
       expect(
         [for (final s in plain.where((s) => s.built)) s.name],
         [
-          NationalStadiums.newStadiumName('Brno'),
-          NationalStadiums.newStadiumName('Zlin'),
+          NationalStadiums.newStadiumName('Brno', 12),
+          NationalStadiums.newStadiumName('Zlin', 12),
         ],
       );
     });
