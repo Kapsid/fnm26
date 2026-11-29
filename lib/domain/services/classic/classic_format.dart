@@ -146,6 +146,16 @@ abstract final class ClassicFormat {
   static const String third = WorldCupFinals.third;
   static const String finalRound = WorldCupFinals.finalRound;
 
+  /// The rounds after which single yellow cards are wiped at [edition], as
+  /// its own regulations had it (two yellows across the tournament are a
+  /// one-match ban until then): after the group stage up to 2006, after the
+  /// quarter-finals from 2010, and after both in 2026's longer knockout.
+  static Set<String> yellowWipes(ClassicEdition edition) => edition.year <= 2006
+      ? const {groupRound}
+      : edition.year >= 2026
+      ? const {groupRound, qf}
+      : const {qf};
+
   /// The knockout rounds of [edition], in order.
   static List<String> knockoutRounds(ClassicEdition edition) => [
     if (edition.hasRoundOf32) r32,

@@ -178,6 +178,7 @@ void main() {
       namePoolsV3Kind,
       namePoolsV4Kind,
       namePoolsV5Kind,
+      namePoolsV6Kind,
     ]) {
       await comp.markDrawWatched(career.id, 0, k);
     }

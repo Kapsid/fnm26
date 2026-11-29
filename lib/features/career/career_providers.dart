@@ -24,7 +24,8 @@ import 'package:fnm/domain/repositories/player_repository.dart'
         namePoolsV2Kind,
         namePoolsV3Kind,
         namePoolsV4Kind,
-        namePoolsV5Kind;
+        namePoolsV5Kind,
+        namePoolsV6Kind;
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
@@ -504,6 +505,9 @@ class CareerService {
     // And from the 1.0.9 pools (see namePoolsV5Kind), before
     // briefRulesV2Kind for the same reason.
     await comp.markDrawWatched(career.id, 0, namePoolsV5Kind);
+    // And from Brazil's reworked extras (see namePoolsV6Kind), before
+    // briefRulesV2Kind for the same reason.
+    await comp.markDrawWatched(career.id, 0, namePoolsV6Kind);
     // Its clubs are drawn by strength over every country's league (see
     // clubStrengthKind), before briefRulesV2Kind for the same reason: the
     // repository settles a career's club rule on that mark.

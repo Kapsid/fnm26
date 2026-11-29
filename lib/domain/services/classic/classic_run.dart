@@ -250,7 +250,9 @@ class ClassicRun {
   final List<ClassicFixture> fixtures;
   final List<ClassicGoal> goals;
 
-  /// Single yellows standing per player (wiped after the quarter-finals).
+  /// Single yellows standing per player: a second one is a one-match ban.
+  /// Wiped after the stages the edition's rules name
+  /// ([ClassicFormat.yellowWipes]).
   final Map<int, int> yellows;
 
   /// Matches still to sit out, per player.
@@ -371,6 +373,35 @@ class ClassicTournament {
     // Each open slot takes the best fit for it among the men not picked.
     final fill = bestEleven(run.lineup.formation, rest, slots: slots);
     return [for (var i = 0; i < 11; i++) chosen[i] ?? fill[i]];
+  }
+
+  /// The manager's XI by slot as his tactics screen shows it: his own pick
+  /// (or, none made, the squad's best eleven) with any man who is banned or
+  /// injured kept in his place (flagged there, as a career's tactics flag
+  /// him), every open slot filled from the best fit among the men free to
+  /// play. The match itself fields [myLineup], where the absent men's places
+  /// are filled too.
+  List<int?> sheetLineup() {
+    final squad = squads[me] ?? const <Player>[];
+    final squadIds = {for (final p in squad) p.id};
+    // His pick; none made yet, the best eleven of the whole squad (the side
+    // the match fields while every man is free).
+    final xi = run.lineup.xi.isNotEmpty
+        ? run.lineup.xi
+        : bestEleven(run.lineup.formation, squad, slots: run.lineup.positions);
+    final absent = [
+      for (var i = 0; i < 11; i++)
+        if (i < xi.length &&
+            xi[i] != null &&
+            squadIds.contains(xi[i]) &&
+            !run.available(xi[i]!))
+          xi[i]
+        else
+          null,
+    ];
+    if (absent.every((id) => id == null)) return myLineup();
+    final playing = myLineup();
+    return [for (var i = 0; i < 11; i++) absent[i] ?? playing[i]];
   }
 
   /// [id] if he starts, else null (the engine's own pick).
@@ -578,8 +609,12 @@ class ClassicTournament {
           break;
       }
     }
-    if (f.round == ClassicFormat.qf) {
-      // Single yellows are wiped after the quarter-finals.
+    // Single yellows are wiped once a whole stage the edition's rules name
+    // is over (see [ClassicFormat.yellowWipes]): not after its first match,
+    // or a man on a yellow whose tie came later would be booked again in it
+    // and play the next round all the same.
+    if (ClassicFormat.yellowWipes(edition).contains(f.round) &&
+        run.fixtures.every((x) => x.round != f.round || x.played)) {
       run.yellows.clear();
     }
     if (f.involves(me)) _judge(f);

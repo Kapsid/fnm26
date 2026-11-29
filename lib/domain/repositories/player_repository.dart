@@ -46,6 +46,15 @@ const namePoolsV4Kind = 'namePools4';
 /// `guardedNamesPoolsV5ByNation`).
 const namePoolsV5Kind = 'namePools5';
 
+/// Marks a career created after Brazil's extra surnames were reworked, which
+/// reads Brazil's current extras: six of the seven Japanese surnames in them
+/// (one Brazilian in twenty drew one, a share far above the country's own)
+/// gave way to Portuguese ones, in the same places. For the same reason as
+/// [namePoolsV2Kind]: a career without this mark reads Brazil's extras as
+/// they stood (frozen in `frozen_name_pools.dart`), so nobody in it is
+/// renamed.
+const namePoolsV6Kind = 'namePools6';
+
 /// Marks a career created from 1.1.x on, whose players' clubs are drawn by
 /// strength: every country has a league of named clubs, each club has 1 to
 /// 5 stars, and a player is drawn toward the clubs of his level

@@ -64,7 +64,7 @@ typedef _NamePool = ({
 /// Names are derived on every read, so a career keeps the generation it was
 /// created on: [legacy] without `namePoolsV3Kind`, [v3] with it but without
 /// `namePoolsV4Kind`, [v4] with both but without `namePoolsV5Kind`, [v5]
-/// with all three.
+/// with all three but without `namePoolsV6Kind`, [v6] with all four.
 enum _PoolEra {
   /// Every pool cut to the lengths it first shipped with.
   legacy,
@@ -76,8 +76,13 @@ enum _PoolEra {
   /// The lists as 1.0.8 shipped them: Croatia's without Kovačić.
   v4,
 
-  /// The current lists.
-  v5;
+  /// The 1.0.9 lists: Croatia's with Kovačić, Central Asia's own first
+  /// names, Brazil's mononyms.
+  v5,
+
+  /// The current lists: Brazil's extra surnames without most of their
+  /// Japanese block.
+  v6;
 
   bool atLeast(_PoolEra other) => index >= other.index;
 }
@@ -164,6 +169,14 @@ class DriftPlayerRepository implements PlayerRepository {
   static const Map<int, ({List<String> firstMore, List<String> surMore})>
   _v4Extras = {
     196: (firstMore: turkmenistanFirstMoreV4, surMore: turkmenistanSurMoreV4),
+  };
+
+  /// The `country_names_more.json` extras a career without
+  /// [namePoolsV6Kind] reads in place of the file's: Brazil's as they stood
+  /// before six Japanese surnames gave way to Portuguese ones. Frozen.
+  static const Map<int, ({List<String> firstMore, List<String> surMore})>
+  _v5Extras = {
+    58: (firstMore: brazilFirstMoreV5, surMore: brazilSurMoreV5),
   };
 
   /// How many first names and surnames a nation's classic pool held before
@@ -1324,8 +1337,9 @@ class DriftPlayerRepository implements PlayerRepository {
   /// before [_PoolEra.v4], a nation in [_v3Pools] does too; before
   /// [_PoolEra.v3], a nation in [legacyPoolLengths] is also cut to the
   /// lengths it first shipped with.
-  Future<Map<int, _NamePool>> _pools({_PoolEra era = _PoolEra.v5}) async {
-    if (era != _PoolEra.v5) {
+  Future<Map<int, _NamePool>> _pools({_PoolEra era = _PoolEra.v6}) async {
+    // The classic lists are the same from v5 on (only extras changed since).
+    if (!era.atLeast(_PoolEra.v5)) {
       if (_olderNamePools[era] case final cached?) return cached;
       final v4 = _olderNamePools[_PoolEra.v4] ??= _frozen(
         await _pools(),
@@ -1390,8 +1404,9 @@ class DriftPlayerRepository implements PlayerRepository {
   /// classic names, with the late ones folded in.
   ///
   /// Before [_PoolEra.v4], a nation in [_v3Extras] reads its frozen extras;
-  /// before [_PoolEra.v5], one in [_v4Extras] does.
-  Future<Map<int, _NamePool>> _richPools({_PoolEra era = _PoolEra.v5}) async {
+  /// before [_PoolEra.v5], one in [_v4Extras] does; before [_PoolEra.v6],
+  /// one in [_v5Extras].
+  Future<Map<int, _NamePool>> _richPools({_PoolEra era = _PoolEra.v6}) async {
     if (_richNamePools[era] case final cached?) return cached;
     final base = await _pools(era: era);
     var more = const <String, Object?>{};
@@ -1411,6 +1426,11 @@ class DriftPlayerRepository implements PlayerRepository {
       if (!era.atLeast(_PoolEra.v5)) {
         if (_v4Extras[nationId] case final v4?) {
           return key == 'firstMore' ? v4.firstMore : v4.surMore;
+        }
+      }
+      if (!era.atLeast(_PoolEra.v6)) {
+        if (_v5Extras[nationId] case final v5?) {
+          return key == 'firstMore' ? v5.firstMore : v5.surMore;
         }
       }
       return (((more['$nationId'] as Map?)?[key] as List?) ?? const [])
@@ -1504,15 +1524,18 @@ class DriftPlayerRepository implements PlayerRepository {
                       namePoolsV3Kind,
                       namePoolsV4Kind,
                       namePoolsV5Kind,
+                      namePoolsV6Kind,
                       fullPoolsSettledKind,
                     ]),
               ))
             .map((r) => r.read(_db.drawsWatched.kind))
             .get();
-    if (kinds.contains(namePoolsV5Kind)) {
-      return _careerEras[careerId] = _PoolEra.v5;
+    if (kinds.contains(namePoolsV6Kind)) {
+      return _careerEras[careerId] = _PoolEra.v6;
     }
-    final era = kinds.contains(namePoolsV4Kind)
+    final era = kinds.contains(namePoolsV5Kind)
+        ? _PoolEra.v5
+        : kinds.contains(namePoolsV4Kind)
         ? _PoolEra.v4
         : kinds.contains(namePoolsV3Kind)
         ? _PoolEra.v3
@@ -1528,6 +1551,7 @@ class DriftPlayerRepository implements PlayerRepository {
       _v3Pools.containsKey(nationId) ||
       _v4Pools.containsKey(nationId) ||
       _v4Extras.containsKey(nationId) ||
+      _v5Extras.containsKey(nationId) ||
       guardedNamesPoolsV5ByNation.containsKey(nationId) ||
       mononymsByNation.containsKey(nationId) ||
       _v3Extras.containsKey(nationId) ||
@@ -1723,7 +1747,7 @@ class DriftPlayerRepository implements PlayerRepository {
     final era = !_poolEraMatters(nationId)
         ? _PoolEra.legacy
         : current
-        ? _PoolEra.v5
+        ? _PoolEra.v6
         : await _poolEra(careerId);
     final pool = (await (rich
         ? _richPools(era: era)

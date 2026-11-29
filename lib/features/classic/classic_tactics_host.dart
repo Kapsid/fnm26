@@ -51,9 +51,11 @@ class ClassicTacticsRepository implements TacticsRepository {
   @override
   Future<Tactic?> tacticForCareer(int careerId) async {
     _check(careerId);
-    // The XI as the match will field it: the manager's pick, any slot whose
-    // man is out filled from the best fit.
-    return _t.run.lineup.tactic(_t.myLineup());
+    // The manager's pick with a banned or injured man kept in his slot, so
+    // the screen flags him as a career's does (the disc's mark and the
+    // starters-out card); any other open slot filled from the best fit. The
+    // match fills his place too if the manager leaves it ([myLineup]).
+    return _t.run.lineup.tactic(_t.sheetLineup());
   }
 
   @override
