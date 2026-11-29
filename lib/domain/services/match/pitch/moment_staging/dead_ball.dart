@@ -23,16 +23,21 @@ abstract class _DeadBallPlan extends _Plan {
   /// The [n] of [atk] (sorted nearest goal first) who stay back as cover
   /// at a set piece, never one of [named]: a holding midfielder first, then
   /// a centre-back (the other goes up for it), the full-backs and the
-  /// midfield, the forwards last; the deepest first among equals.
+  /// midfield, the forwards last; the deepest first among equals. A man
+  /// due off soon after the moment ([StagingContext.dueOff]) only when
+  /// nobody else is left: the one cover a corner kept, he walked off from
+  /// halfway seconds after the kick and nobody was back.
   List<int> coverMen(List<int> atk, Set<int> named, int n) {
-    int rank(int id) => switch (slotOf(id)) {
-      PlayerPosition.dm => 0,
-      PlayerPosition.cb => 1,
-      PlayerPosition.lb || PlayerPosition.rb => 2,
-      PlayerPosition.cm || PlayerPosition.lm || PlayerPosition.rm => 3,
-      PlayerPosition.am => 4,
-      _ => 5,
-    };
+    int rank(int id) =>
+        (c.dueOff.contains(id) ? 10 : 0) +
+        switch (slotOf(id)) {
+          PlayerPosition.dm => 0,
+          PlayerPosition.cb => 1,
+          PlayerPosition.lb || PlayerPosition.rb => 2,
+          PlayerPosition.cm || PlayerPosition.lm || PlayerPosition.rm => 3,
+          PlayerPosition.am => 4,
+          _ => 5,
+        };
     final order = [
       for (var k = atk.length - 1; k >= 0; k--)
         if (!named.contains(atk[k])) atk[k],
