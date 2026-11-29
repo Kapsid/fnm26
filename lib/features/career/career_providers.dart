@@ -171,6 +171,26 @@ class CareerService {
     return c < 0 ? 0 : c;
   }
 
+  /// The cycle an honour of [competition] filed under [year] was won in: the
+  /// one whose World Championship is the next on or after it
+  /// ([cycleForYear]), except a regional cup played the December of a World
+  /// Championship year (a calendar2 cycle's first slot), which belongs to
+  /// the cycle that opened that September.
+  ///
+  /// Every "whose title is it?" reader maps an honour to the nation the
+  /// manager led through here. Each used to carry its own copy of the sum,
+  /// and they disagreed: one floored from the save's start and filed every
+  /// World Championship under the cycle after it, so a manager who changed
+  /// jobs at that rollover lost the title from his skill points; the rest
+  /// filed a December regional cup under the cycle before it.
+  static int honourCycle(String competition, int year) {
+    final c = cycleForYear(year);
+    if (RegionalCups.byName(competition) != null && year == worldCupYear(c)) {
+      return c + 1;
+    }
+    return c;
+  }
+
   /// The continental championships' year for a given cycle: two years before
   /// its World Cup (2028, 2032, …). The calendar builds them there, and every
   /// reader that names the edition asks here rather than redoing the sum.
@@ -1311,6 +1331,13 @@ class CareerService {
     // (stamped at a "tournament soon" post's date), which hid every friendly
     // before it from the badge. It is pulled back to the career's day here,
     // once, so it heals without the manager having to open Y first.
+    // A calendar2 save from before 1.1.5 filed its first Nations Cup under
+    // the league phase's year, which every honour reader takes for the real
+    // history: the title is moved to its final's year so it is credited.
+    await Calendar2.healFirstEditionHonourYears(
+      _ref.read(competitionRepositoryProvider),
+      id,
+    );
     final career = await repo.byId(id);
     if (career?.yReadAt case final at? when at.isAfter(career!.inGameDate)) {
       await repo.setYReadAt(id, career.inGameDate);

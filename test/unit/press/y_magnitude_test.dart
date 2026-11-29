@@ -239,6 +239,10 @@ void main() {
       expect(YFeed.stakesOf('FINAL'), YStakes.trophyFinal);
       expect(YFeed.stakesOf('CFINAL'), YStakes.trophyFinal);
       expect(YFeed.stakesOf('NFINAL'), YStakes.trophyFinal);
+      // The regional cups: a single final, and a two-legged one's second leg.
+      expect(YFeed.stakesOf('XGFINAL'), YStakes.trophyFinal);
+      expect(YFeed.stakesOf('XAFL2'), YStakes.trophyFinal);
+      expect(YFeed.stakesOf('XAFL1'), isNot(YStakes.trophyFinal));
       // The play-off final is for a place at the finals, not for a trophy.
       expect(YFeed.stakesOf('POFINAL'), YStakes.knockout);
       expect(YFeed.stakesOf('POSF'), YStakes.knockout);

@@ -61,13 +61,17 @@ class FederationService {
       if (_contFinalsRounds.contains(r)) contRounds.add(r);
     }
 
-    // Titles the nation won this cycle (never the pre-seeded history).
+    // Titles the nation won this cycle (never the pre-seeded history). Filed
+    // by [CareerService.honourCycle], as every trophy reader files them: a
+    // year window from the last World Championship's year paid that World
+    // Championship again in the cycle after it, and cycle 0's took the
+    // seeded 2026 editions for the manager's own.
     final honours = await comp.honours(careerId);
     final titlesWon = {
       for (final h in honours)
         if (h.championId == career.nationId &&
-            h.year >= startYear &&
-            h.year <= wcYear)
+            CareerService.isOwnHonourYear(h.year) &&
+            CareerService.honourCycle(h.competition, h.year) == cycle)
           h.competition,
     };
     final nations = {

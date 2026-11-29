@@ -124,13 +124,8 @@ challengesViewProvider = FutureProvider.autoDispose.family<List<ChallengeView>, 
   final honours = await comp.honours(careerId);
   final stints = await ref.watch(careerRepositoryProvider).stints(careerId);
 
-  // Which cycle an honour belongs to (mirrors the career summary): the cycle
-  // whose World Cup is the next one on or after the honour's year.
-  int cycleForYear(int year) {
-    final c = ((year - CareerService.worldCupYear(0)) / 4).ceil();
-    return c < 0 ? 0 : c;
-  }
-
+  // Which cycle an honour belongs to: [CareerService.honourCycle], as every
+  // other "whose title is it?" reader asks.
   // Only this career's own editions count — not the pre-seeded real history.
   final ownHonours = honours.where(
     (h) => CareerService.isOwnHonourYear(h.year),
@@ -149,7 +144,9 @@ challengesViewProvider = FutureProvider.autoDispose.family<List<ChallengeView>, 
   var clashTitles = 0;
 
   for (final h in ownHonours) {
-    final managed = stints[cycleForYear(h.year)] ?? career.nationId;
+    final managed =
+        stints[CareerService.honourCycle(h.competition, h.year)] ??
+        career.nationId;
     if (h.championId != managed) continue; // a title the manager actually won
     if (h.competition == 'World Championship') {
       wcWinNations.add(managed);

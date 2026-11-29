@@ -49,7 +49,7 @@ final AutoDisposeFutureProviderFamily<ManagerView?, int> managerViewProvider =
       var trophies = 0;
       for (final h in honours) {
         if (!CareerService.isOwnHonourYear(h.year)) continue;
-        final cycle = ((h.year - CareerService.cycleStart.year) / 4).floor();
+        final cycle = CareerService.honourCycle(h.competition, h.year);
         if (h.championId == (nationByCycle[cycle] ?? career.nationId)) {
           trophies++;
         }

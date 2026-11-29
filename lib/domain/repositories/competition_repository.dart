@@ -847,6 +847,15 @@ abstract interface class CompetitionRepository {
   /// Whether a [competition]/[year] honour is already recorded.
   Future<bool> hasHonour(int careerId, String competition, int year);
 
+  /// Re-files [competition]'s honour from [fromYear] under [toYear] (a save
+  /// heal: an edition filed under the wrong year).
+  Future<void> moveHonour({
+    required int careerId,
+    required String competition,
+    required int fromYear,
+    required int toYear,
+  });
+
   /// The roll of honour for the save, newest first.
   Future<List<Honour>> honours(int careerId);
 

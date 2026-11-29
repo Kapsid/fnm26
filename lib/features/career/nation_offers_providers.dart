@@ -299,13 +299,6 @@ rolloverVerdictProvider = FutureProvider.autoDispose.family<RolloverVerdict?, in
   );
 });
 
-/// Which cycle an honour belongs to (the cycle whose World Cup is the next one
-/// on or after the honour's year) — mirrors the challenge/summary mapping.
-int _cycleForYear(int year) {
-  final c = ((year - CareerService.worldCupYear(0)) / 4).ceil();
-  return c < 0 ? 0 : c;
-}
-
 /// The nation the manager led in [cycle] (their current nation if unrecorded).
 int _managedIn(Career career, Map<int, int> stints, int cycle) =>
     stints[cycle] ?? career.nationId;
@@ -317,7 +310,11 @@ int _reputation(Career career, Map<int, int> stints, List<Honour> honours) {
   var other = 0;
   for (final h in honours) {
     if (!CareerService.isOwnHonourYear(h.year)) continue;
-    final managed = _managedIn(career, stints, _cycleForYear(h.year));
+    final managed = _managedIn(
+      career,
+      stints,
+      CareerService.honourCycle(h.competition, h.year),
+    );
     if (h.championId != managed) continue;
     switch (h.competition) {
       case 'World Championship':
@@ -361,7 +358,11 @@ int _titlesAtNation(
   var titles = 0;
   for (final h in honours) {
     if (!CareerService.isOwnHonourYear(h.year)) continue;
-    final managed = _managedIn(career, stints, _cycleForYear(h.year));
+    final managed = _managedIn(
+      career,
+      stints,
+      CareerService.honourCycle(h.competition, h.year),
+    );
     if (managed == nationId && h.championId == nationId) titles++;
   }
   return titles;
