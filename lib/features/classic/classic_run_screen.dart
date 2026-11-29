@@ -26,6 +26,7 @@ import 'package:fnm/domain/services/competition/cross_group.dart';
 import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_widgets.dart';
+import 'package:fnm/features/classic/scenes/classic_scene_view.dart';
 import 'package:fnm/features/tactics/tactics_screen.dart' show playstyleLabel;
 import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/bracket_tree.dart';
@@ -97,9 +98,9 @@ class ClassicRunScreen extends ConsumerWidget {
         actions: [
           IconButton(
             tooltip: l.classicMedalsTitle,
-            icon: const Icon(
+            icon: Icon(
               Icons.military_tech_rounded,
-              color: AppColors.primary,
+              color: Theme.of(context).colorScheme.primary,
             ),
             onPressed: () => context.go('${Routes.classicMedals}?year=$year'),
           ),
@@ -129,46 +130,70 @@ class _RunBody extends StatelessWidget {
       run: run,
       squads: world.squads(edition.year),
     );
+    // The scene over the run (at night once it is over), drifting as the
+    // tabs' lists scroll; shorter on a short screen.
+    final sceneHeight = (MediaQuery.sizeOf(context).height * 0.12).clamp(
+      72.0,
+      120.0,
+    );
     return ClassicPage(
       child: DefaultTabController(
         length: 4,
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.marginMobile,
-                AppSpacing.sm,
-                AppSpacing.marginMobile,
-                0,
-              ),
-              child: run.finished
-                  ? _ResultCard(world: world, t: t)
-                  : _NextCard(world: world, t: t),
-            ),
-            TabBar(
-              isScrollable: true,
-              tabAlignment: TabAlignment.start,
-              tabs: [
-                Tab(
-                  key: ClassicRunScreen.groupsTabKey,
-                  text: l.classicTabGroups,
+        child: ClassicSceneParallax(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.marginMobile,
+                  AppSpacing.sm,
+                  AppSpacing.marginMobile,
+                  0,
                 ),
-                Tab(text: l.tourSharedBracket),
-                Tab(key: ClassicRunScreen.tacticsTabKey, text: l.matchTactics),
-                Tab(text: l.tourStatsTabScorers),
-              ],
-            ),
-            Expanded(
-              child: TabBarView(
-                children: [
-                  _GroupsTab(world: world, t: t),
-                  _BracketTab(world: world, t: t),
-                  _TacticsTab(world: world, t: t),
-                  _ScorersTab(world: world, t: t),
+                child: ClassicSceneHeader(
+                  year: edition.year,
+                  height: sceneHeight,
+                  night: run.finished,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.marginMobile,
+                  AppSpacing.sm,
+                  AppSpacing.marginMobile,
+                  0,
+                ),
+                child: run.finished
+                    ? _ResultCard(world: world, t: t)
+                    : _NextCard(world: world, t: t),
+              ),
+              TabBar(
+                isScrollable: true,
+                tabAlignment: TabAlignment.start,
+                tabs: [
+                  Tab(
+                    key: ClassicRunScreen.groupsTabKey,
+                    text: l.classicTabGroups,
+                  ),
+                  Tab(text: l.tourSharedBracket),
+                  Tab(
+                    key: ClassicRunScreen.tacticsTabKey,
+                    text: l.matchTactics,
+                  ),
+                  Tab(text: l.tourStatsTabScorers),
                 ],
               ),
-            ),
-          ],
+              Expanded(
+                child: TabBarView(
+                  children: [
+                    _GroupsTab(world: world, t: t),
+                    _BracketTab(world: world, t: t),
+                    _TacticsTab(world: world, t: t),
+                    _ScorersTab(world: world, t: t),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -207,7 +232,9 @@ class _NextCard extends ConsumerWidget {
         children: [
           Text(
             l.classicNextMatch,
-            style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
+            style: AppTypography.labelSmall.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+            ),
           ),
           const SizedBox(height: AppSpacing.xs),
           Row(
@@ -359,7 +386,9 @@ class _ResultCard extends ConsumerWidget {
           const SizedBox(height: AppSpacing.sm),
           Text(
             l.classicMedalsEarned,
-            style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
+            style: AppTypography.labelSmall.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+            ),
           ),
           const SizedBox(height: AppSpacing.xs),
           Row(
@@ -433,7 +462,7 @@ class _GroupsTab extends StatelessWidget {
                   Text(
                     l.tourCupGroupName(g),
                     style: AppTypography.labelMedium.copyWith(
-                      color: AppColors.primary,
+                      color: Theme.of(context).colorScheme.primary,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -670,7 +699,9 @@ class _BracketTab extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           Text(
             classicStageLabel(l, ClassicFormat.third),
-            style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
+            style: AppTypography.labelMedium.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+            ),
           ),
           _FixtureLine(world: world, t: t, f: third.single),
         ],
@@ -709,7 +740,10 @@ class _TacticsTab extends StatelessWidget {
           onTap: open,
           child: Row(
             children: [
-              const Icon(Icons.tune_rounded, color: AppColors.primary),
+              Icon(
+                Icons.tune_rounded,
+                color: Theme.of(context).colorScheme.primary,
+              ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
@@ -795,7 +829,7 @@ class _PlayerRow extends StatelessWidget {
           style: AppTypography.labelSmall.copyWith(
             color: slot.isEmpty
                 ? AppColors.onSurfaceVariant
-                : AppColors.primary,
+                : Theme.of(context).colorScheme.primary,
             fontWeight: FontWeight.w800,
           ),
         ),

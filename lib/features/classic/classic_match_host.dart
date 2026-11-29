@@ -26,6 +26,7 @@ import 'package:fnm/domain/services/match/stadium/ground_character.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
+import 'package:fnm/features/classic/scenes/classic_scene.dart';
 import 'package:fnm/features/federation/national_stadium_providers.dart'
     show groundWorksProvider;
 import 'package:fnm/features/hub/hub_providers.dart' show hubDataProvider;
@@ -36,6 +37,8 @@ import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
     show firstMatchViewAskProvider;
 import 'package:fnm/features/match/same_day_providers.dart';
+import 'package:fnm/features/match/score_bug_theme.dart'
+    show matchScoreBugThemeProvider;
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -338,6 +341,10 @@ List<Override> classicMatchOverrides({
   // The group's marks, the run's own (a career reads its hub's).
   liveTableZonesProvider.overrideWithValue(
     (now) => classicLiveZones(season.tournament, season.fixture, now),
+  ),
+  // The score bar and header strip in the edition's colours, every round.
+  matchScoreBugThemeProvider.overrideWithValue(
+    ClassicScene.forYear(season.tournament.edition.year).scoreBug,
   ),
   // A fresh draw each time the match is played, as in a career.
   matchAttemptSaltProvider.overrideWithValue(salt),

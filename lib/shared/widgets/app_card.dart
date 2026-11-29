@@ -3,7 +3,6 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
-import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 
 /// A "Pod": the primary organisational surface. A rounded container that sits
@@ -31,10 +30,13 @@ class AppCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The theme's surfaces (the app's own, or a Classic Cups edition's
+    // tint of them).
+    final scheme = Theme.of(context).colorScheme;
     final decoration = BoxDecoration(
-      color: color ?? AppColors.surfaceContainer,
+      color: color ?? scheme.surfaceContainer,
       borderRadius: AppRadii.baseAll,
-      border: border ?? Border.all(color: AppColors.outlineVariant),
+      border: border ?? Border.all(color: scheme.outlineVariant),
     );
 
     final content = Padding(padding: padding, child: child);

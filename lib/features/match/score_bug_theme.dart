@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 
@@ -44,6 +45,11 @@ enum ScoreBugThemeKind {
 
   /// Every Southeast Asian Championship match: a light, tropical green.
   southeastAsia,
+
+  /// Every Classic Cups match: its edition's own colours (`ClassicScene`
+  /// builds one per edition); [ScoreBugTheme.all] holds the neutral one, for
+  /// an edition with no scene of its own.
+  classicCup,
 }
 
 /// The colours of a tournament-dressed score bar. The silver bar is not one
@@ -219,6 +225,17 @@ class ScoreBugTheme {
       clockText: Color(0xFFA9F08F),
       accent: Color(0xFFA9F08F),
     ),
+    // A Classic Cups edition with no scene of its own: slate plates under a
+    // pale silver-blue score block.
+    ScoreBugThemeKind.classicCup: ScoreBugTheme(
+      kind: ScoreBugThemeKind.classicCup,
+      plates: [Color(0xFF323B47), Color(0xFF13171D)],
+      score: [Color(0xFFF2F4F6), Color(0xFFCFD7DF), Color(0xFFB8C4CF)],
+      scoreText: Color(0xFF1B2129),
+      clockText: Color(0xFFCCD6DE),
+      accent: Color(0xFFCCD6DE),
+      rim: Color(0xFF939DA6),
+    ),
   };
 
   /// The Continental Clash's round (a one-off between two continental
@@ -299,3 +316,9 @@ class ScoreBugTheme {
         null => null,
       };
 }
+
+/// The colours every round of the live match wears, over the finals' own
+/// ([ScoreBugTheme.forRound]): a Classic Cups match overrides it with its
+/// edition's. Null, as in a career: by round.
+final Provider<ScoreBugTheme?> matchScoreBugThemeProvider =
+    Provider<ScoreBugTheme?>((ref) => null);
