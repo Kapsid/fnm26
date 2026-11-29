@@ -13,6 +13,7 @@ abstract final class GoldenGoal {
   /// or nobody scored in it.
   static int? minuteOf(MatchResult r) {
     if (r.extraTime == null) return null;
+    if (r.endedAt case final m?) return m;
     int? first;
     for (final e in r.events) {
       if (e.type == MatchEventType.goal &&
@@ -84,6 +85,7 @@ abstract final class GoldenGoal {
         for (final c in r.instructionLog)
           if (c.minute <= m) c,
       ],
+      endedAt: m,
     );
   }
 }

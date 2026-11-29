@@ -36,7 +36,7 @@ typedef PlayerMatchLine = ({
 /// 120 when extra time was played, at 90 otherwise (added time is not
 /// counted, as a scoresheet does not count it).
 PlayerMatchLine playerMatchLine(MatchResult r, int playerId) {
-  final end = r.extraTime != null ? 120 : 90;
+  final end = r.lastMinute;
   var on = 0;
   var off = end;
   var goals = 0;

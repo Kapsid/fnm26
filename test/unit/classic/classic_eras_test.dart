@@ -75,7 +75,8 @@ void main() {
       expect(e(1994).winPoints, 3);
       expect(e(1998).winPoints, 3);
       expect(e(1998).goldenGoal, isTrue);
-      for (final y in [1982, 1986, 1990, 1994, 2002, 2022]) {
+      expect(e(2002).goldenGoal, isTrue);
+      for (final y in [1982, 1986, 1990, 1994, 2006, 2022]) {
         expect(e(y).goldenGoal, isFalse, reason: '$y');
       }
       expect(ClassicFormat.knockoutRounds(e(1982)), ['SF', '3RD', 'FINAL']);

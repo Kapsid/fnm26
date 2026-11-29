@@ -646,9 +646,9 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     // A golden goal (Classic 1998) ends extra time on the minute it goes in.
     _fullTimeMinute = o == null
         ? 90
-        : preview.goldenGoal
-        ? GoldenGoal.minuteOf(r) ?? 120
-        : 120;
+        : r.extraTime == null
+        ? 120
+        : r.lastMinute;
   }
 
   /// Names the five takers before the shootout, then reveals it. Dismissing
@@ -1959,7 +1959,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// show the legs the side has left after 120).
   Map<int, int> _liveEnergy(MatchResult r) {
     if (_fullTime) return r.energyByPlayer;
-    final last = r.extraTime == null ? 90 : 120;
+    final last = r.lastMinute;
     final t = _minute.clamp(0, last) / last;
     return {
       for (final e in r.energyByPlayer.entries)

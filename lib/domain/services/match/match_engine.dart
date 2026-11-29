@@ -464,7 +464,17 @@ class MatchResult {
     this.moments = const [],
     this.routineRestarts = const [],
     this.instructionLog = const [],
+    this.endedAt,
   });
+
+  /// The minute play stopped short of the 120th: a golden goal's (see
+  /// `GoldenGoal.apply`, a Classic Cup of 1998). Null for a match played
+  /// out, which is every match the engine itself plays.
+  final int? endedAt;
+
+  /// The last minute played: 90 (its stoppage aside), 120 after extra time,
+  /// or the golden goal's.
+  int get lastMinute => extraTime == null ? 90 : (endedAt ?? 120);
 
   /// The AI-managed sides' instruction drift, in order: each entry is a
   /// minute in which a side's instructions changed, and what they became.
