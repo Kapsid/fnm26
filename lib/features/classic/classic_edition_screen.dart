@@ -4,7 +4,6 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -17,8 +16,10 @@ import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_widgets.dart';
+import 'package:fnm/features/classic/scenes/classic_scene_view.dart';
 import 'package:fnm/features/paywall/paywall_sheet.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -49,9 +50,9 @@ class ClassicEditionScreen extends ConsumerWidget {
         actions: [
           IconButton(
             tooltip: l.classicMedalsTitle,
-            icon: const Icon(
+            icon: Icon(
               Icons.military_tech_rounded,
-              color: AppColors.primary,
+              color: Theme.of(context).colorScheme.primary,
             ),
             onPressed: () => context.go('${Routes.classicMedals}?year=$year'),
           ),
@@ -91,6 +92,9 @@ class _EditionBody extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.all(AppSpacing.marginMobile),
         children: [
+          // The edition's scene, lagging a little as the page scrolls.
+          ClassicSceneHeader(year: edition.year),
+          const SizedBox(height: AppSpacing.md),
           Row(
             children: [
               for (final h in edition.hosts)
@@ -146,7 +150,9 @@ class _EditionBody extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           Text(
             l.classicPickNation,
-            style: AppTypography.labelLarge.copyWith(color: AppColors.primary),
+            style: AppTypography.labelLarge.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+            ),
           ),
           const SizedBox(height: AppSpacing.sm),
           LayoutBuilder(
@@ -195,7 +201,9 @@ class _RunCard extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final code = classicCode(world, run.nationId);
     return AppCard(
-      color: AppColors.primaryContainer.withValues(alpha: 0.35),
+      color: Theme.of(
+        context,
+      ).colorScheme.primaryContainer.withValues(alpha: 0.35),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -253,7 +261,7 @@ Future<bool> _confirmAbandon(BuildContext context) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      backgroundColor: AppColors.surfaceContainer,
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
       title: Text(l.campaignAbandon),
       content: Text(l.classicAbandonConfirm),
       actions: [
@@ -300,7 +308,7 @@ class _GroupCard extends StatelessWidget {
           Text(
             l.tourCupGroupName(group),
             style: AppTypography.labelMedium.copyWith(
-              color: AppColors.primary,
+              color: Theme.of(context).colorScheme.primary,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -362,7 +370,7 @@ Future<void> showClassicNationSheet(
   required int nationId,
 }) => showAdaptiveSheet<void>(
   context: context,
-  backgroundColor: AppColors.surfaceContainer,
+  backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
   isScrollControlled: true,
   builder: (_) =>
       _NationSheet(world: world, edition: edition, nationId: nationId),

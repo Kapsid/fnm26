@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/classic/classic_medals.dart';
 import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_widgets.dart';
+import 'package:fnm/features/classic/scenes/classic_scene_view.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -108,88 +109,93 @@ class _EditionCard extends ConsumerWidget {
     final champion = edition.result.champion;
     return AppCard(
       onTap: () => context.go('${Routes.classicEdition}?year=${edition.year}'),
-      child: Row(
-        children: [
-          Column(
-            children: [
-              for (final h in edition.hosts)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 3),
-                  child: ClassicFlag(classicCode(world, h), width: 34),
-                ),
-            ],
-          ),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      // The edition's scene heads the card, edge to edge.
+      padding: EdgeInsets.zero,
+      child: ClassicSceneCardFrame(
+        year: edition.year,
+        child: Row(
+          children: [
+            Column(
               children: [
-                Row(
-                  children: [
+                for (final h in edition.hosts)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 3),
+                    child: ClassicFlag(classicCode(world, h), width: 34),
+                  ),
+              ],
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        '${edition.year}',
+                        style: AppTypography.headlineMedium.copyWith(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      if (!playable) const ClassicLockBadge(),
+                    ],
+                  ),
+                  Text(
+                    classicEditionLabel(l, world, edition),
+                    style: AppTypography.bodyMedium,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${l.classicTeamsCount(edition.fieldSize)} · '
+                    '${l.classicRealChampion(
+                      classicNationName(l, world, champion),
+                    )}',
+                    style: AppTypography.bodySmall.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                  if (run != null && !run.finished) ...[
+                    const SizedBox(height: 2),
                     Text(
-                      '${edition.year}',
-                      style: AppTypography.headlineMedium.copyWith(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
+                      l.classicRunWith(
+                        classicNationName(
+                          l,
+                          world,
+                          run.nationId,
+                          edition: edition,
+                        ),
+                      ),
+                      style: AppTypography.labelSmall.copyWith(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                    const SizedBox(width: AppSpacing.sm),
-                    if (!playable) const ClassicLockBadge(),
                   ],
-                ),
-                Text(
-                  classicEditionLabel(l, world, edition),
-                  style: AppTypography.bodyMedium,
+                ],
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Column(
+              children: [
+                ClassicMedalIcon(
+                  icon: Icons.military_tech_rounded,
+                  earned: earned > 0,
+                  locked: !playable,
+                  size: 18,
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${l.classicTeamsCount(edition.fieldSize)} · '
-                  '${l.classicRealChampion(
-                    classicNationName(l, world, champion),
-                  )}',
-                  style: AppTypography.bodySmall.copyWith(
+                  '$earned/${EditionMedal.values.length}',
+                  style: AppTypography.labelSmall.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),
                 ),
-                if (run != null && !run.finished) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    l.classicRunWith(
-                      classicNationName(
-                        l,
-                        world,
-                        run.nationId,
-                        edition: edition,
-                      ),
-                    ),
-                    style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
               ],
             ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Column(
-            children: [
-              ClassicMedalIcon(
-                icon: Icons.military_tech_rounded,
-                earned: earned > 0,
-                locked: !playable,
-                size: 18,
-              ),
-              const SizedBox(height: 2),
-              Text(
-                '$earned/${EditionMedal.values.length}',
-                style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

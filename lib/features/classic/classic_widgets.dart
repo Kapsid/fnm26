@@ -160,7 +160,7 @@ AppBar classicAppBar(
   List<Widget> actions = const [],
 }) => AppBar(
   leading: IconButton(
-    icon: const Icon(Icons.arrow_back, color: AppColors.primary),
+    icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary),
     onPressed: onBack,
   ),
   // An edition's name runs long ("World Championship 2026 · United States,
@@ -169,7 +169,9 @@ AppBar classicAppBar(
   title: ClassicFitTitle(
     title,
     maxHeight: kToolbarHeight - 8,
-    style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
+    style: AppTypography.labelMedium.copyWith(
+      color: Theme.of(context).colorScheme.primary,
+    ),
   ),
   centerTitle: true,
   actions: actions,

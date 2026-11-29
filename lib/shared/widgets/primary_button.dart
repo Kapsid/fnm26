@@ -49,7 +49,9 @@ class PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null && !isLoading;
-    final ink = onSilver ? AppColors.primaryFixed : AppColors.onPrimary;
+    // The theme's (the app's silver, or a Classic Cups edition's accent).
+    final scheme = Theme.of(context).colorScheme;
+    final ink = onSilver ? AppColors.primaryFixed : scheme.onPrimary;
     final radius = onSilver ? _silverRadius : AppRadii.mdAll;
 
     final child = isLoading
@@ -99,14 +101,11 @@ class PrimaryButton extends StatelessWidget {
                   )
                 : BoxDecoration(
                     borderRadius: AppRadii.mdAll,
-                    border: Border.all(color: AppColors.primaryFixed),
-                    gradient: const LinearGradient(
+                    border: Border.all(color: scheme.primaryFixed),
+                    gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [
-                        AppColors.primaryFixed,
-                        AppColors.primaryContainer,
-                      ],
+                      colors: [scheme.primaryFixed, scheme.primaryContainer],
                     ),
                   ),
             // The icon and the label are ONE group, centred together, and the

@@ -73,4 +73,18 @@ void main() {
     await pumpRoute(tester, save, Routes.classicMedals);
     await expectAppGolden('goldens/classic_medals_phone.png');
   });
+
+  // Two editions in their own colours: South Africa's dusk and Qatar's
+  // night (its medals on the night scene).
+  testWidgets('classic_edition_2010_phone', (tester) async {
+    final save = await seed(tester);
+    await pumpRoute(tester, save, '${Routes.classicEdition}?year=2010');
+    await expectAppGolden('goldens/classic_edition_2010_phone.png');
+  });
+
+  testWidgets('classic_medals_2022_phone', (tester) async {
+    final save = await seed(tester);
+    await pumpRoute(tester, save, '${Routes.classicMedals}?year=2022');
+    await expectAppGolden('goldens/classic_medals_2022_phone.png');
+  });
 }

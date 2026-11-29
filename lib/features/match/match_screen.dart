@@ -2518,10 +2518,12 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
             // At a tournament's finals the header strip (and on the phone's
             // 2D TV the score bug) wears its colours; elsewhere both stay
             // plain.
-            final finalsTheme = ScoreBugTheme.forRound(
-              preview.fixture.round,
-              preview.nations[preview.playerNationId]?.confederation,
-            );
+            final finalsTheme =
+                ref.watch(matchScoreBugThemeProvider) ??
+                ScoreBugTheme.forRound(
+                  preview.fixture.round,
+                  preview.nations[preview.playerNationId]?.confederation,
+                );
             final topBar = _TopBar(
               theme: finalsTheme,
               occasion: MatchStage.label(

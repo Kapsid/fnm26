@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/classic/classic_medals.dart';
 import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_widgets.dart';
+import 'package:fnm/features/classic/scenes/classic_scene_view.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -69,6 +70,7 @@ class ClassicMedalsScreen extends ConsumerWidget {
                 world: world,
                 edition: world.edition(y),
                 records: records,
+                tall: year != null,
               ),
           ],
         ),
@@ -88,16 +90,24 @@ class ClassicMedalsScreen extends ConsumerWidget {
 }
 
 class _Heading extends StatelessWidget {
-  const _Heading(this.text);
+  const _Heading(this.text, {this.onScene = false});
 
   final String text;
+
+  /// Set on a night scene: the accent where it reads (a dark theme's light
+  /// one), else white.
+  final bool onScene;
 
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: AppSpacing.sm),
     child: Text(
       text,
-      style: AppTypography.labelLarge.copyWith(color: AppColors.primary),
+      style: AppTypography.labelLarge.copyWith(
+        color: onScene && Theme.of(context).brightness != Brightness.dark
+            ? Colors.white
+            : Theme.of(context).colorScheme.primary,
+      ),
     ),
   );
 }
@@ -107,11 +117,15 @@ class _EditionMedals extends ConsumerWidget {
     required this.world,
     required this.edition,
     required this.records,
+    this.tall = false,
   });
 
   final ClassicWorld world;
   final ClassicEdition edition;
   final List<ClassicRecord> records;
+
+  /// The one edition on the page: its night scene shown taller.
+  final bool tall;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -128,17 +142,33 @@ class _EditionMedals extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(child: _Heading(classicEditionLabel(l, world, edition))),
-              if (locked) const ClassicLockBadge(),
-              const SizedBox(width: AppSpacing.sm),
-              Text(
-                l.classicMedalsProgress(earned, medals.length),
-                style: AppTypography.labelSmall,
-              ),
-            ],
+          // The edition's heading on its night scene.
+          ClassicSceneBanner(
+            year: edition.year,
+            height: tall ? 120 : 60,
+            child: Row(
+              children: [
+                Expanded(
+                  child: _Heading(
+                    classicEditionLabel(l, world, edition),
+                    onScene: true,
+                  ),
+                ),
+                if (locked) const ClassicLockBadge(),
+                const SizedBox(width: AppSpacing.sm),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: Text(
+                    l.classicMedalsProgress(earned, medals.length),
+                    style: AppTypography.labelSmall.copyWith(
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
+          const SizedBox(height: AppSpacing.xs),
           for (final m in EditionMedal.values)
             _MedalRow(
               key: ClassicMedalsScreen.editionMedalKey(edition.year, m),
