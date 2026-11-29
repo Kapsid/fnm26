@@ -827,11 +827,11 @@ class MatchEngine {
   /// Per-team, per-minute probability of a straight red. Deliberately well
   /// below the second-booking rate: violent conduct is the rare dismissal, a
   /// second caution the ordinary one.
-  static const double _straightRedPerMinute = 0.00015;
+  static const double _straightRedPerMinute = 0.00012;
 
   /// How often a foul by an already-booked player actually costs him the
   /// second card. The rest of the time the referee has a word instead.
-  static const double _secondBookingChance = 0.45;
+  static const double _secondBookingChance = 0.27;
 
   /// Per-team, per-minute probability of a player picking up a knock.
   static const double injuryPerMinute = 0.0016;
