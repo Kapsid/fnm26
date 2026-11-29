@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/career_bundle.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
+import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/world_pack/pack_codec.dart';
@@ -171,6 +172,12 @@ class CareerTransferService {
       db.careerWorlds,
     )..where((t) => t.careerId.equals(newId))).getSingleOrNull();
     if (world != null) _ref.read(activeWorldSyncProvider).noteWorld(newId);
+    // And names its grounds as it did where it came from (GroundNames.kind).
+    if (await _ref
+        .read(competitionRepositoryProvider)
+        .hasWatchedDraw(newId, 0, GroundNames.kind)) {
+      _ref.read(activeWorldSyncProvider).noteGroundNames(newId);
+    }
     _ref
       ..invalidate(savesProvider)
       ..invalidate(campaignRunsProvider);

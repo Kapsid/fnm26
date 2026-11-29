@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:math' as math;
 
+import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/competition/national_stadium_data.dart';
 import 'package:fnm/domain/services/competition/stadium_capacity.dart';
 import 'package:fnm/domain/services/competition/venues.dart';
@@ -600,11 +601,16 @@ abstract final class NationalStadiums {
     return stepped.clamp(minBuildSeats, maxBuildSeats);
   }
 
-  /// The name a new stadium in [city] takes: a proper name, stored and shown
-  /// as it stands like every generated venue name ("Estadio Kastel"), and
+  /// The name a new stadium in [city] of [nationId] takes: a proper name,
+  /// stored and shown as it stands like every generated venue name, and
   /// never one the static generator can produce, so it cannot read as a
-  /// second copy of the city's seed ground.
-  static String newStadiumName(String city) => '$city Arena Nova';
+  /// second copy of the city's seed ground: [GroundNames.newBuild] ("Nuevo
+  /// Estadio Kastel"), or "`<city>` Arena Nova" in a career from before
+  /// [GroundNames.kind] (and wherever the nation is not known).
+  static String newStadiumName(String city, [int? nationId]) =>
+      GroundNames.legacy || nationId == null
+      ? '$city Arena Nova'
+      : GroundNames.newBuild(nationId, city);
 
   /// Reputation points of [works]: one per enlargement level, [builtPoints]
   /// per stadium built, none for a downsizing.
@@ -789,7 +795,9 @@ abstract final class NationalStadiums {
         if (w.isBuild)
           shaped(
             city: w.stadium.city,
-            name: given[w.stadium.city] ?? newStadiumName(w.stadium.city),
+            name:
+                given[w.stadium.city] ??
+                newStadiumName(w.stadium.city, nationId),
             base: w.capacity > 0 ? w.capacity : newCapacity(nationId),
             built: true,
             opens: w.cycle + buildCycles,

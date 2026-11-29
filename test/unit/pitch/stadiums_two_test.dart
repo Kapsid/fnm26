@@ -249,7 +249,7 @@ void main() {
 
     test('a built ground is an Arena Nova: a modern closed bowl', () {
       const build = StadiumWork.build(nationId: 12, cycle: 2, city: 'Ostrava');
-      final w = of('Ostrava', NationalStadiums.newStadiumName('Ostrava'), [
+      final w = of('Ostrava', NationalStadiums.newStadiumName('Ostrava', 12), [
         build,
       ], 3);
       expect(w.built, isTrue);
@@ -257,7 +257,7 @@ void main() {
         'CZE',
         'Ostrava',
         12000,
-        stadium: NationalStadiums.newStadiumName('Ostrava'),
+        stadium: NationalStadiums.newStadiumName('Ostrava', 12),
         works: w,
       );
       expect(s.works, w);

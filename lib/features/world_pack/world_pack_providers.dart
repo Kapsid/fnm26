@@ -21,6 +21,7 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/repositories/nation_repository.dart';
 import 'package:fnm/domain/repositories/player_repository.dart';
 import 'package:fnm/domain/services/classic/classic_edits.dart';
+import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/domain/services/world_pack/pack_codec.dart';
@@ -143,14 +144,26 @@ int? careerIdOfStack(RouteMatchList stack) {
 /// middle of a build. A world that loads after the manager has already left
 /// its career is dropped.
 class ActiveWorldSync {
-  ActiveWorldSync(this._ref, {Future<Iterable<int>> Function()? listCareers})
-    : _listCareers = listCareers;
+  ActiveWorldSync(
+    this._ref, {
+    Future<Iterable<int>> Function()? listCareers,
+    Future<Iterable<int>> Function()? listNamedCareers,
+  }) : _listCareers = listCareers,
+       _listNamedCareers = listNamedCareers;
 
   final Ref _ref;
 
   /// Reads the ids of the careers on a custom world; the database when null.
   /// A test hands in one that fails.
   final Future<Iterable<int>> Function()? _listCareers;
+
+  /// Reads the ids of the careers that name their grounds the current way
+  /// ([GroundNames.kind]); the database when null.
+  final Future<Iterable<int>> Function()? _listNamedCareers;
+
+  /// Careers known to name their grounds the current way. Every other
+  /// career keeps the names it always had ([GroundNames.legacy]).
+  final Set<int> _namedNow = {};
 
   /// Whether the last [prime] failed: the first career entered or followed
   /// after it lists the worlds again, rather than taking every career for a
@@ -184,11 +197,34 @@ class ActiveWorldSync {
     try {
       final ids = await (_listCareers ?? _storedWorldCareers)();
       _withWorld.addAll(ids);
+      _namedNow.addAll(await (_listNamedCareers ?? _storedNamedCareers)());
       _primeFailed = false;
     } on Object catch (e, st) {
       _primeFailed = true;
       _report(e, st, 'listing the careers on a custom world');
     }
+    // The career already open (entered while the list was read) names its
+    // grounds by what the list says.
+    _nameGroundsOf(_careerId);
+  }
+
+  Future<Iterable<int>> _storedNamedCareers() async {
+    final db = _ref.read(appDatabaseProvider);
+    final t = db.drawsWatched;
+    final rows =
+        await (db.selectOnly(t)
+              ..addColumns([t.careerId])
+              ..where(t.kind.equals(GroundNames.kind)))
+            .get();
+    return rows.map((r) => r.read(t.careerId)!);
+  }
+
+  /// Sets [GroundNames.legacy] for the routes in career [careerId] (null:
+  /// on the menus, where the current names show): a career not known to
+  /// name its grounds the current way keeps the old names.
+  void _nameGroundsOf(int? careerId) {
+    GroundNames.legacy =
+        careerId != null && careerId >= 0 && !_namedNow.contains(careerId);
   }
 
   Future<Iterable<int>> _storedWorldCareers() async {
@@ -210,6 +246,14 @@ class ActiveWorldSync {
   /// one, or brought onto this device with one.
   void noteWorld(int careerId) => _withWorld.add(careerId);
 
+  /// Career [careerId] names its grounds the current way
+  /// ([GroundNames.kind]): it has just been created, or brought onto this
+  /// device with the marker.
+  void noteGroundNames(int careerId) {
+    _namedNow.add(careerId);
+    if (careerId == _careerId) _nameGroundsOf(careerId);
+  }
+
   /// Enters career [careerId]'s world; null [careerId] (a route outside any
   /// career) is left to [follow]. Returns the load to wait for, if any: a
   /// known world career's, or (while [prime] still runs) the list itself.
@@ -218,6 +262,7 @@ class ActiveWorldSync {
     if (careerId == _careerId) return _entering;
     _careerId = careerId;
     _retryPrime();
+    _nameGroundsOf(careerId);
     if (_priming == null && !_withWorld.contains(careerId)) {
       _entering = null;
       scheduleMicrotask(() => _switchTo(careerId));
@@ -235,6 +280,7 @@ class ActiveWorldSync {
     if (careerId == _careerId) return;
     _careerId = careerId;
     if (careerId != null) _retryPrime();
+    _nameGroundsOf(careerId);
     _entering = null;
     scheduleMicrotask(() => _switchTo(careerId));
   }

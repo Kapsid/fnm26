@@ -8,6 +8,7 @@ import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/host_stadium_rules.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
@@ -293,6 +294,11 @@ void main() {
         nationId: _czechia,
         stadiumHostRules: false,
       );
+      // The pre-feature run named its grounds the old way too: compare it
+      // as a career from before the varied names.
+      await c
+          .read(competitionRepositoryProvider)
+          .unmarkDrawWatched(d.careerId, 0, GroundNames.kind);
       final now = await computeManifest(c, d.careerId);
       expect(m.hosts, isNotEmpty);
       for (final k in m.hosts.keys) {

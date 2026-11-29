@@ -291,7 +291,7 @@ void main() {
       expect(field, findsOneWidget);
       expect(
         tester.widget<TextField>(field).controller!.text,
-        NationalStadiums.newStadiumName('Berlin'),
+        NationalStadiums.newStadiumName('Berlin', 20),
       );
       expect(find.text('Stadium name'), findsOneWidget);
       await tester.enterText(field, 'ราชมังคลา');

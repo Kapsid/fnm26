@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 
 import 'package:fnm/core/rng/seeded_rng.dart';
+import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/competition/host_cities.dart';
 import 'package:fnm/domain/services/competition/national_stadium_data.dart';
 import 'package:fnm/domain/services/competition/stadium_capacity.dart';
@@ -388,7 +389,7 @@ abstract final class VenueGenerator {
       for (var i = 0; i < planned.length && i < free.length; i++)
         (
           city: free[i],
-          stadium: NationalStadiums.newStadiumName(free[i]),
+          stadium: NationalStadiums.newStadiumName(free[i], hostId),
           capacity: planned[i],
         ),
     ];
@@ -531,11 +532,7 @@ abstract final class VenueGenerator {
         for (var i = 0; i < n; i++)
           (
             city: pool[i], // already ordered biggest-first
-            stadium: rng.chance(0.5)
-                ? '${_stadiumPrefixes[rng.nextInt(_stadiumPrefixes.length)]} '
-                      '${pool[i]}'
-                : '${pool[i]} '
-                      '${_stadiumSuffixes[rng.nextInt(_stadiumSuffixes.length)]}',
+            stadium: _drawn(hostId, pool[i], rng),
             // Capacity tapers from the biggest city down, with a little wobble.
             capacity:
                 _scaled(hostId, i, rng) ??
@@ -564,9 +561,7 @@ abstract final class VenueGenerator {
       final capacity =
           _scaled(hostId, i, rng) ??
           (28000 + ranked[i].pop * 6).clamp(32000, 85000);
-      final stadium = rng.chance(0.5)
-          ? '${_stadiumPrefixes[rng.nextInt(_stadiumPrefixes.length)]} $city'
-          : '$city ${_stadiumSuffixes[rng.nextInt(_stadiumSuffixes.length)]}';
+      final stadium = _drawn(hostId, city, rng);
       venues.add((city: city, stadium: stadium, capacity: capacity));
     }
     return venues;
@@ -622,9 +617,9 @@ abstract final class VenueGenerator {
     return out.sublist(0, n);
   }
 
-  /// The name of the [nth] ground (0 = the first) in [city] of [hostId]:
-  /// "Estadio Kastel" or "Kastel Nacional", fixed by the city. The grounds
-  /// of one city never share a name.
+  /// The name of the [nth] ground (0 = the first) in [city] of [hostId]
+  /// ([GroundNames.name], or the one-pattern name in a career from before
+  /// it), fixed by the city. The grounds of one city never share a name.
   ///
   /// A custom world's name for the city's first ground
   /// ([ActiveWorld.stadium]) replaces the generated one.
@@ -642,7 +637,26 @@ abstract final class VenueGenerator {
   static String gameGroundName(int hostId, String city) =>
       _gameGroundName(hostId, city, 0);
 
-  static String _gameGroundName(int hostId, String city, int nth) {
+  static String _gameGroundName(int hostId, String city, int nth) =>
+      GroundNames.legacy
+      ? _legacyGroundName(hostId, city, nth)
+      : GroundNames.name(hostId, city, nth);
+
+  /// The name of a ground in [city] of [hostId] whose list draws its names
+  /// and sizes from one [rng]: the old one-pattern draw ("Estadio Kastel",
+  /// "Kastel Nacional") in a career from before [GroundNames.kind], else
+  /// [GroundNames.name]. The draw is made either way, so every size drawn
+  /// after it stays as it was.
+  static String _drawn(int hostId, String city, SeededRng rng) {
+    final old = rng.chance(0.5)
+        ? '${_stadiumPrefixes[rng.nextInt(_stadiumPrefixes.length)]} $city'
+        : '$city ${_stadiumSuffixes[rng.nextInt(_stadiumSuffixes.length)]}';
+    return GroundNames.legacy ? old : GroundNames.name(hostId, city, 0);
+  }
+
+  /// The one-pattern name every career from before [GroundNames.kind]
+  /// reads: a prefix or suffix on the city, fixed by the city.
+  static String _legacyGroundName(int hostId, String city, int nth) {
     var h = hostId * 0x9E3779B1 ^ 0x5714CE5;
     for (final c in city.codeUnits) {
       h = (h * 31 + c) & 0x3FFFFFFF;
