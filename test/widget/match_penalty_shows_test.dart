@@ -201,7 +201,18 @@ void main() {
     final taker = _names[s.shooterId]!;
 
     await _pump(tester, _timeline(r));
-    expect(find.text('${_abbrev(taker)} (pen)'), findsOneWidget);
+    // One "(pen)" row per penalty he scored: since the pace change, the
+    // first match found (seed 14) has him score two, at 31' and 46'.
+    final scored = r.moments
+        .whereType<ShotMoment>()
+        .where(
+          (m) =>
+              m.origin == ShotOrigin.penalty &&
+              m.outcome == ShotOutcome.goal &&
+              m.shooterId == s.shooterId,
+        )
+        .length;
+    expect(find.text('${_abbrev(taker)} (pen)'), findsNWidgets(scored));
     // Shown once, as the goal: not a second time as a kick.
     expect(find.byKey(missedPenaltyMarkKey), findsNothing);
 
