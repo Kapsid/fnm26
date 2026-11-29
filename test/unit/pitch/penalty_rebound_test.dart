@@ -23,9 +23,9 @@ const int _matches = 1500;
 
 Duration _at(double t) => Duration(microseconds: (t * 1e6).round());
 
-/// The lab matches with a penalty that stayed live, and the counts behind
-/// the rates.
-final ({
+/// Over [matches] lab matches: those with a penalty that stayed live, and
+/// the counts behind the rates.
+({
   int penalties,
   int notScored,
   int followUps,
@@ -33,14 +33,14 @@ final ({
   int followGoals,
   List<int> live,
 })
-_scan = () {
+_scanOf(int matches) {
   var penalties = 0;
   var notScored = 0;
   var followUps = 0;
   var cleared = 0;
   var followGoals = 0;
   final live = <int>[];
-  for (var seed = 0; seed < _matches; seed++) {
+  for (var seed = 0; seed < matches; seed++) {
     final r = labMatch(seed).result;
     var any = false;
     for (final m in r.moments.whereType<ShotMoment>()) {
@@ -67,13 +67,22 @@ _scan = () {
     followGoals: followGoals,
     live: live,
   );
-}();
+}
+
+/// The lab matches with a penalty that stayed live, for the Pitch view.
+final _scan = _scanOf(_matches);
+
+/// The rates are read over more matches: 1500 hold only about 30 rebounds,
+/// so the share of them scored (about 0.38 by construction) swung by 0.09
+/// with the draws, and the 1.1.5 pace of the match reshuffled it to 6 in
+/// 30. Over 8000 its standard error is 0.035.
+const int _rateMatches = 8000;
 
 void main() {
   group('the engine', () {
     test('about one penalty in five that does not go in stays live, and '
         'about two in five of those end in a goal', () {
-      final s = _scan;
+      final s = _scanOf(_rateMatches);
       final rebounds = s.followUps + s.cleared;
       expect(s.penalties, greaterThan(300), reason: 'too few penalties');
       final share = rebounds / s.notScored;

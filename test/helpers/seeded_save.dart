@@ -129,13 +129,15 @@ const int seededManagerAge = 45;
 ///
 /// The manager is [seededManagerAge], as a career made today is. Pass
 /// [withoutManagerAge] for a save from before ages (no birth year, so the hub
-/// asks for one).
+/// asks for one). [salt] is the match attempt's salt (0: the fixture's own
+/// seed), for a test that needs its match to have something in it.
 Future<SeededSave> seedSave(
   WidgetTester tester, {
   FormFactor formFactor = FormFactor.phone,
   List<Override> overrides = const [],
   bool managerStyle = false,
   bool withoutManagerAge = false,
+  int salt = 0,
 }) async {
   // Matches on the Timeline, as before the Pitch view: no Pitch or
   // Timeline question before kick-off.
@@ -147,7 +149,7 @@ Future<SeededSave> seedSave(
     overrides: [
       appDatabaseProvider.overrideWithValue(db),
       premiumUnlockedProvider.overrideWith((ref) => true),
-      matchAttemptSaltProvider.overrideWithValue(() => 0),
+      matchAttemptSaltProvider.overrideWithValue(() => salt),
       seedSourceProvider.overrideWithValue(
         InMemorySeedSource(nationList: _nations, playerList: _players),
       ),

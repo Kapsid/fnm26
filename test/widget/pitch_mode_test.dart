@@ -536,7 +536,11 @@ void main() {
         );
       }
 
-      final salt = _salt(preview, twoInAMinute);
+      // Searched from 10000 since the 1.1.5 pace of the match: the first
+      // salts from 1 (and from 2000, 5000) now give pairs the 2D TV does
+      // not play past inside the test's minute of fake time (never got
+      // there); the Timeline passed on them.
+      final salt = _salt(preview, twoInAMinute, from: 10000);
       final cues = <String>[];
       MatchFeedback.debugOnCue = cues.add;
       addTearDown(() => MatchFeedback.debugOnCue = null);

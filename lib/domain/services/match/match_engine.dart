@@ -1415,6 +1415,9 @@ class MatchEngine {
     // The LULL after a goal (see [_lullAfterGoal]): how far both sides'
     // chance rates are held down this minute. 0 = open play as normal.
     var lull = 0.0;
+    // How far each side eases off after scoring (see [_easeAfterGoal]).
+    var homeEase = 0.0;
+    var awayEase = 0.0;
     var homeShots = 0;
     var awayShots = 0;
     var homeXg = 0.0;
@@ -1700,6 +1703,7 @@ class MatchEngine {
 
     void playMinute(int manageMinute, int stoppage) {
       final legs = manageMinute > 90 ? extraTimeChanceFactor : 1.0;
+      final pace = _paceAt(manageMinute, stoppage);
       momentSeq = 0;
       if (stoppage == 0) {
         for (final s in byMinute[manageMinute] ?? const <Substitution>[]) {
@@ -1783,6 +1787,8 @@ class MatchEngine {
       liveHome.decayMomentum();
       liveAway.decayMomentum();
       lull *= _lullFade;
+      homeEase *= _easeFade;
+      awayEase *= _easeFade;
 
       // Home advantage (+3 attack / +2 defence) goes to the side actually
       // playing at home — nobody at a neutral finals unless it's the host — plus
@@ -1822,8 +1828,18 @@ class MatchEngine {
       // every stream stays in step.
       bool scoredThisMinute() =>
           homeScore + awayScore > homeBefore + awayBefore;
-      double settle() =>
-          _lullGiveBack * (1 - (scoredThisMinute() ? _lullAfterGoal : lull));
+      //
+      // The match's PACE ([_paceAt]) rides on the same multiplier: a quiet,
+      // feeling-out opening and a build towards each break, strongest after
+      // 75'. Also a rate only, so the draws stay where they were.
+      //
+      // [ease] is the attacking side's own easing off after it scored (see
+      // [_easeAfterGoal]), again a rate only.
+      double settle(double ease) =>
+          pace *
+          _lullGiveBack *
+          (1 - (scoredThisMinute() ? _lullAfterGoal : lull)) *
+          (1 - ease);
 
       // Possession share: the side that keeps the ball more creates a little
       // more and lets the other have less — so a patient, passing side is
@@ -1886,7 +1902,7 @@ class MatchEngine {
             homeFlanks *
             homeThrows *
             _blowoutDamping(homeScore, awayScore) *
-            settle() *
+            settle(homeEase) *
             _scorelineOpenness(
               open,
               homeScore - awayScore,
@@ -1978,7 +1994,7 @@ class MatchEngine {
             awayFlanks *
             awayThrows *
             _blowoutDamping(awayScore, homeScore) *
-            settle() *
+            settle(awayEase) *
             _scorelineOpenness(
               open,
               awayScore - homeScore,
@@ -2068,7 +2084,7 @@ class MatchEngine {
             legs *
             weather.tempo *
             _blowoutDamping(homeScore, awayScore) *
-            settle(),
+            settle(homeEase),
         delivery: weather.delivery,
       );
       if (homeSp.shot) homeShots++;
@@ -2115,7 +2131,7 @@ class MatchEngine {
             legs *
             weather.tempo *
             _blowoutDamping(awayScore, homeScore) *
-            settle(),
+            settle(awayEase),
         delivery: weather.delivery,
       );
       if (awaySp.shot) awayShots++;
@@ -2166,7 +2182,7 @@ class MatchEngine {
               legs *
               weather.tempo *
               _blowoutDamping(homeScore, awayScore) *
-              settle(),
+              settle(homeEase),
           delivery: weather.delivery,
         );
         if (lt.shot) homeShots++;
@@ -2212,7 +2228,7 @@ class MatchEngine {
               legs *
               weather.tempo *
               _blowoutDamping(awayScore, homeScore) *
-              settle(),
+              settle(awayEase),
           delivery: weather.delivery,
         );
         if (lt.shot) awayShots++;
@@ -2257,6 +2273,8 @@ class MatchEngine {
         _swingMomentum(liveAway, liveHome, awayScore - awayBefore);
       }
       if (scoredThisMinute()) lull = _lullAfterGoal;
+      if (homeScore > homeBefore) homeEase = _easeAfterGoal;
+      if (awayScore > awayBefore) awayEase = _easeAfterGoal;
 
       recordTexture(
         minute: manageMinute,
@@ -2479,20 +2497,88 @@ class MatchEngine {
   /// momentum swing (below) added a little to that, but most of it was the
   /// missing pause. With the lull those are 10% and about one match in 700.
   /// [_lullGiveBack] spreads the goals the lull holds off over every
-  /// minute, so a match scores as many as it did.
+  /// minute, so a match scores as many as it did. 1.1 until 1.1.5, when it
+  /// took on the goals the scorer's breather ([_easeAfterGoal]) holds off
+  /// too: 1.135 keeps goals per match where they were.
   static const double _lullAfterGoal = 0.95;
+
+  /// How far the side that just SCORED eases off its own chance rates the
+  /// next minute, fading by [_easeFade] a minute after: a side a goal up
+  /// takes a breath, gets bodies behind the ball and lets the other have it
+  /// for a spell, rather than going straight for a second. Rates only.
+  ///
+  /// Added in 1.1.5 ("concede one, concede another within ten minutes"):
+  /// the conceders' reel ([_swingMomentum]) was trimmed too, but most of
+  /// the same side's quick second was plain base rate, so the scorer's own
+  /// breather is what brings it to football's figure.
+  static const double _easeAfterGoal = 0.65;
+  static const double _easeFade = 0.82;
+
+  /// How busy the match is at a minute of the ninety, as a multiplier on
+  /// every goal-making chance rate (open play, set pieces, long throws):
+  /// piecewise linear through [_paceKnots], then scaled so the ninety
+  /// minutes average exactly 1, so a match scores as many as it did and
+  /// only WHEN moves. Second-half stoppage plays at the 90th minute's pace;
+  /// extra time (91-120) keeps the flat 1.0 it always had: it is its own
+  /// calibrated period (see [extraTimeChanceFactor]).
+  ///
+  /// Until 1.1.5 the minute model was flat: 16-17% of goals came in every
+  /// fifteen minutes, 11% inside ten and more than a quarter of matches had
+  /// a goal by 10' ("goals in the first ten minutes at a staggering
+  /// frequency"). In football the first quarter hour is the quietest
+  /// (about 12-13% of goals, 8% by 10', a goal by 10' in about one match in
+  /// five) and goals rise through the match to about 22% in the last
+  /// fifteen minutes and stoppage. Pinned in `match_timing_test.dart`.
+  static double _paceAt(int minute, int stoppage) {
+    if (minute > 90) return 1.0;
+    return _paceByMinute[stoppage > 0 ? 90 : minute];
+  }
+
+  /// The shape of [_paceAt] before it is normalised: (minute, pace).
+  static const List<(int, double)> _paceKnots = [
+    (1, 0.58),
+    (10, 0.80),
+    (15, 0.90),
+    (25, 1.00),
+    (45, 1.10),
+    (46, 0.92),
+    (60, 1.00),
+    (75, 1.08),
+    (90, 1.30),
+  ];
+
+  /// [_paceKnots] read at every minute 1..90 (index 0 unused), scaled to
+  /// average exactly 1 over the ninety.
+  static final List<double> _paceByMinute = () {
+    double at(int m) {
+      for (var k = 1; k < _paceKnots.length; k++) {
+        final (m1, v1) = _paceKnots[k];
+        if (m <= m1) {
+          final (m0, v0) = _paceKnots[k - 1];
+          return v0 + (v1 - v0) * (m - m0) / (m1 - m0);
+        }
+      }
+      return _paceKnots.last.$2;
+    }
+
+    final raw = [for (var m = 0; m <= 90; m++) m == 0 ? 0.0 : at(m)];
+    final mean = raw.skip(1).reduce((a, b) => a + b) / 90;
+    return [for (final v in raw) v / mean];
+  }();
   static const double _lullFade = 0.75;
-  static const double _lullGiveBack = 1.1;
+  static const double _lullGiveBack = 1.135;
 
   /// Applies a momentum swing when [scoring] beats [conceding] for [n] goal(s)
   /// this minute: the scorers push on (attack up), the conceders reel (defence
   /// down). Clamped so momentum stays a nudge, not a runaway feedback loop.
+  /// The reel was -1.1 a goal until 1.1.5; at -0.6 a side that concedes is
+  /// rattled, not left open for an instant second (see [_easeAfterGoal]).
   void _swingMomentum(_Live scoring, _Live conceding, int n) {
     scoring.momentumAttack = (scoring.momentumAttack + 1.4 * n).clamp(
       -2.5,
       2.5,
     );
-    conceding.momentumDefence = (conceding.momentumDefence - 1.1 * n).clamp(
+    conceding.momentumDefence = (conceding.momentumDefence - 0.6 * n).clamp(
       -2.5,
       2.5,
     );

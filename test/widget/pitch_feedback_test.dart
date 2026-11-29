@@ -316,9 +316,11 @@ int _goalSalt(MatchPreview p, bool Function(int minute) minutes) =>
       return g.isNotEmpty && minutes(g.first.minute);
     });
 
-/// A level semi-final that goes to penalties: from salt 300 on, the first
-/// is one with a kick saved before the end (the sheet's own takers).
-int _shootoutSalt(MatchPreview p, {int from = 300}) => _salt(p, (r) {
+/// A level semi-final that goes to penalties: from salt 340 on, the first
+/// is one with a kick saved before the end (the sheet's own takers). From
+/// 300 until the 1.1.5 pace of the match; from 300 the first level ties
+/// now have no kick saved before the end.
+int _shootoutSalt(MatchPreview p, {int from = 340}) => _salt(p, (r) {
   final et = r.extraTime;
   return et != null &&
       et.homeScore == et.awayScore &&

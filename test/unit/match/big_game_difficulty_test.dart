@@ -281,9 +281,18 @@ void main() {
     });
 
     test('played and skipped move together', () {
-      final dPlayed =
-          played(80, 84, koTypical, d: true) -
-          played(80, 84, koTypical, d: false);
+      // Played over 1500 seeds since 1.1.5: at 500 the delta swings by
+      // 0.04 with the draws (-0.100 just before the pace of the match and
+      // the scorer's breather, -0.062 after), while over 2500 it reads
+      // -0.108 before and -0.096 after.
+      double wide({required bool d}) => koPlayed(
+        mine: 80,
+        theirs: 84,
+        edge: koTypical,
+        difficulty: d,
+        seeds: 1500,
+      );
+      final dPlayed = wide(d: true) - wide(d: false);
       final dSkipped = skipped(80, 84, d: true) - skipped(80, 84, d: false);
       // ignore: avoid_print
       print('80v84 delta played $dPlayed skipped $dSkipped');

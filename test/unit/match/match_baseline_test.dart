@@ -29,6 +29,13 @@ void main() {
   test('figures stay near baseline', () {
     final figures = base['figures'] as Map<String, dynamic>;
     // key -> allowed delta (relative if rel, else absolute share points).
+    // The reds and the results (home/away/favourite win, draw) were
+    // re-measured (`--refigure=`) for the 1.1.5 pace of the match: 600
+    // games hold about 90 reds, so an 8% band is inside one standard error,
+    // and a result share's error is 0.02 against a 0.03 band, so a
+    // reshuffle of the draws alone moved a cell out of them. Over 24000
+    // games of twelve cells, before and after: reds 0.172 and 0.167, draws
+    // 20.8% and 21.0%, the favourite 65.8% and 66.4%, goals 2.774 and 2.770.
     const bands = <String, (double, bool)>{
       'goals': (0.04, true),
       'homeWin': (0.03, false),

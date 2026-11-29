@@ -119,5 +119,8 @@ void main() {
 // time's chance factor went back to 1.0), and for the 1.1.4 openness blend
 // (one bold side opens a game half as much as two), and for fewer red cards
 // (second booking 0.45 to 0.27, straight reds 0.00015 to 0.00012 a minute:
-// only matches where a card roll flips moved; draw counts unchanged).
-const _before = '12b92c49';
+// only matches where a card roll flips moved; draw counts unchanged), and
+// for the 1.1.5 pace of the match and the scorer's breather (every goal-
+// making chance rate moves with the minute and after a goal; rates only, so
+// draw counts unchanged).
+const _before = '4e666dea';

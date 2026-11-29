@@ -248,7 +248,11 @@ void main() {
   });
 
   test('staged free kicks: 3-4.5 per match, attacking-third fouls only', () {
-    const n = 600;
+    // 2000 games since 1.1.5: 600 read 4.49 just before the pace of the
+    // match (whose late surge and the rate given back for the scorer's
+    // breather lift set pieces about 1.5%: 4.38 to 4.44 over 4000 games)
+    // and 4.55 after, a standard error from the bar either side of it.
+    const n = 2000;
     var staged = 0;
     for (var i = 0; i < n; i++) {
       final r = engine.play(

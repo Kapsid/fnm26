@@ -27,8 +27,13 @@ Future<SeededSave> _open(
   MatchViewMode? mode,
   Size size, {
   Locale locale = const Locale('en'),
+  int salt = 0,
 }) async {
-  final save = await seedSave(tester, formFactor: FormFactor.tablet);
+  final save = await seedSave(
+    tester,
+    formFactor: FormFactor.tablet,
+    salt: salt,
+  );
   // seedSave stores Timeline; a manager who never chose has nothing stored.
   if (mode == null) SharedPreferences.setMockInitialValues(<String, Object>{});
   await tester.runAsync(
@@ -150,11 +155,14 @@ void main() {
           '${size.width.toInt()}x${size.height.toInt()} ($lang)', (
         tester,
       ) async {
+        // Salt 1: since the 1.1.5 pace of the match the fixture's own seed
+        // plays a goalless first match, and this needs a goal.
         await _open(
           tester,
           MatchViewMode.pitch,
           size,
           locale: Locale(lang),
+          salt: 1,
         );
         await tester.tap(find.byIcon(Icons.pause_rounded));
         await tester.pump();

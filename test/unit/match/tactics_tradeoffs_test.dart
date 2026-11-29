@@ -293,8 +293,20 @@ void main() {
       // the same mentality conceded 1.257x but scored far more than it let
       // in, because its flat attacking gain was twice its defensive cost; the
       // second assertion is the one that would catch that coming back.
-      final allOut = _plan(const TacticalInstructions(mentality: 90));
-      final mirror = _plan(const TacticalInstructions(mentality: 50));
+      //
+      // Read over 8000 seeds since 1.1.5 (16000 games a plan): the ratio
+      // sits close to the bar, and 4000 games swing it by 2% either way.
+      // Over 16000 it read 1.155 just before the pace of the match and the
+      // scorer's breather (1.1.5) and 1.151 after (1.532 against 1.331,
+      // scoring 1.552); at 4000 the same engines read 1.166 and 1.141.
+      final allOut = _plan(
+        const TacticalInstructions(mentality: 90),
+        seeds: 8000,
+      );
+      final mirror = _plan(
+        const TacticalInstructions(mentality: 50),
+        seeds: 8000,
+      );
       expect(
         allOut.goalsAgainst,
         greaterThanOrEqualTo(mirror.goalsAgainst * 1.15),
@@ -447,10 +459,14 @@ void main() {
         // games go on against ten men, who concede more. Again at 10492
         // (+0.04%) for the video referee checking cards (2026-11-29): a
         // straight red he takes back or a booking he upgrades now and then
-        // changes a man down, and the match goes on from there.
+        // changes a man down, and the match goes on from there. Again at
+        // 10678 (+1.8%) for the 1.1.5 pace of the match and the scorer's
+        // breather: goals move in the minute, not in number (over 16000
+        // games this mirror reads 2.661 a game against 2.645 before, and a
+        // wider sample of pairs 2.770 against 2.774).
         final n = _lab('neutral');
         final m = _mirror(n, n);
-        expect(m.total * 4000, closeTo(10492, 1e-6));
+        expect(m.total * 4000, closeTo(10678, 1e-6));
       },
     );
     // +0.092 on average (counter +0.127, highPress +0.020, possession +0.171,

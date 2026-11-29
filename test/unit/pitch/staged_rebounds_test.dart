@@ -224,7 +224,9 @@ void main() {
     // red cards (second booking 0.45 to 0.27): only the matches where a
     // card roll flipped changed. And for the video referee checking cards
     // (2026-11-29): lab match 66 has a booking at 60 he upgrades to a red,
-    // and plays on from there a man down; the other 79 are the same.
-    expect(h, 3660381903);
+    // and plays on from there a man down; the other 79 are the same. And
+    // for the 1.1.5 pace of the match and the scorer's breather: every
+    // goal-making chance rate moves with the minute and after a goal.
+    expect(h, 982981882);
   });
 }

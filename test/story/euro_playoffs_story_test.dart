@@ -415,8 +415,9 @@ void main() {
     test(
       'a side through a path takes its December slot',
       // 94 before the 1.1.4 openness blend, 45 before the 1.1.4 goal lull,
-      // 104 before every background XI kept to its lines.
-      () => entrantStory(110, 24, euro28: false),
+      // 104 before every background XI kept to its lines, 110 before the
+      // 1.1.5 pace of the match.
+      () => entrantStory(113, 24, euro28: false),
       timeout: const Timeout(Duration(minutes: 30)),
     );
     test(
@@ -432,16 +433,18 @@ void main() {
       // Three hosts, one of them out on a held place: three paths. (The
       // 20th European before the 1.1.3 secondary positions moved
       // background elevens; seed 27 and the 18th before every background
-      // XI kept to its lines; seed 70 and the 16th since.)
-      () => entrantStory(70, 16, euro28: true, ties: false),
+      // XI kept to its lines; seed 70 and the 16th since, seed 127 since
+      // the 1.1.5 pace of the match.)
+      () => entrantStory(127, 16, euro28: true, ties: false),
       timeout: const Timeout(Duration(minutes: 30)),
     );
     test(
       'a side through a two-legged tie takes its slot',
       // Every host through directly: four ties. (21 before the 1.1.4
       // openness blend; seed 23 and the 24th European before every
-      // background XI kept to its lines.)
-      () => entrantStory(31, 18, euro28: true, ties: true),
+      // background XI kept to its lines; seed 31 before the 1.1.5 pace of
+      // the match.)
+      () => entrantStory(42, 18, euro28: true, ties: true),
       timeout: const Timeout(Duration(minutes: 30)),
     );
     test(

@@ -328,9 +328,21 @@ void main() {
           rescinded++;
           expect(e.type, MatchEventType.yellowCard);
           expect(ban?.banMatches ?? 0, 0);
-          expect(tally.reds, isNot(contains(e.playerId)));
-          // He plays on: a booking, unless he is booked again later.
-          expect(card, isNot(MatchCard.red));
+          // He plays on: a booking, unless he is booked again later (a
+          // second yellow, its own red: seed 4974 since the 1.1.5 pace
+          // curve has the rescinded man booked again at 86').
+          final bookedAgain = r.events.any(
+            (x) =>
+                x.playerId == e.playerId &&
+                x.type == MatchEventType.redCard &&
+                x.secondYellow &&
+                (x.minute > e.minute ||
+                    (x.minute == e.minute && x.stoppage > e.stoppage)),
+          );
+          if (!bookedAgain) {
+            expect(tally.reds, isNot(contains(e.playerId)));
+            expect(card, isNot(MatchCard.red));
+          }
         } else {
           upgraded++;
           expect(e.type, MatchEventType.redCard);
