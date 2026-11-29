@@ -62,8 +62,9 @@ class PitchPlayback {
 
   final PitchScript script;
 
-  /// The goals the video referee checks on the picture, in time order (see
-  /// `VarCheckShow`): the screen shows "VAR check" and the call over them.
+  /// The goals and cards the video referee checks on the picture, in time
+  /// order (see `VarCheckShow`): the screen shows "VAR check" and the call
+  /// over them.
   final List<VarCheckShow> varChecks;
   late final List<double> _reveal;
   late final List<_Cue> _lines;
@@ -159,9 +160,12 @@ class PitchPlayback {
       }
     }
     // A goal chalked off shows as the video referee gives the call; one
-    // he confirms stood from the moment it went in.
+    // he confirms stood from the moment it went in. A card he changes
+    // shows as the card it ends on goes up; a red he upholds, as it was
+    // shown.
     for (final v in checks) {
-      if (v.disallowed && valid(v.eventIndex)) out[v.eventIndex] = v.decisionAt;
+      final late = v.disallowed || (v.onCard && v.review.overturned);
+      if (late && valid(v.eventIndex)) out[v.eventIndex] = v.decisionAt;
     }
     // Never outside its own minute: the minute rule and the screen time
     // must agree on which minute an event belongs to. (The first instant of
@@ -440,7 +444,7 @@ class PitchPlayback {
             v.decisionAt,
             check: v,
             decided: true,
-            score: scoreAfter(v.eventIndex),
+            score: v.onCard ? null : scoreAfter(v.eventIndex),
           ),
         );
     }

@@ -16316,9 +16316,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'VARチェック';
-
-  @override
   String get pitchVarConfirmed => 'ゴール確定';
 
   @override
@@ -16357,6 +16354,81 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return '取り消し！VARがファウルを確認し、$playerのゴールは幻に。';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'ゴールを確認中';
+
+  @override
+  String get pitchVarCheckingOffside => 'オフサイドを確認中';
+
+  @override
+  String get pitchVarCheckingRed => 'レッドカードを確認中';
+
+  @override
+  String get pitchVarCheckingChallenge => 'レッドカードの可能性';
+
+  @override
+  String get pitchVarOnside => 'ゴール認定：オフサイドなし';
+
+  @override
+  String get pitchVarRedUpheld => 'レッドカード維持';
+
+  @override
+  String get pitchVarRedToYellow => 'レッド取り消し：イエロー';
+
+  @override
+  String get pitchVarYellowToRed => 'レッドカードに変更';
+
+  @override
+  String get pitchComVarRedCheck1 => 'お待ちください。VARがレッドカードを確認している。';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$playerが待つ中、VARがレッドカードを確認している。';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 => 'お待ちください。VARがあのタックルをもう一度確認したいようだ。';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return '$playerにイエローだけ？VARがもう一度確認している。';
+  }
+
+  @override
+  String get pitchComVarOnside1 => 'ゴール認定！VARはオフサイドなしと判断。';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return '旗は誤りだった：$playerはオフサイドではなく、ゴールは認められた。';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 => 'VARは主審の判定を支持。レッドカードのままだ。';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return '確認の結果、判定どおり：$playerは退場。';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 => '主審がモニターで確認し判定を変更：レッドではなくイエロー。';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return '$playerは救われた！レッドがイエローに変わる。';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 => '主審がモニターで確認し、レッドカードに変更！';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'VARが介入し$playerは退場：イエローがレッドに。';
   }
 
   @override

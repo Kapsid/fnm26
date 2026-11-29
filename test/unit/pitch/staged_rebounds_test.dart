@@ -222,7 +222,9 @@ void main() {
     // own goals a quarter rarer (after 1.1.4): a few goals credited to the
     // attacker instead of a defender, the score untouched. And for fewer
     // red cards (second booking 0.45 to 0.27): only the matches where a
-    // card roll flipped changed.
-    expect(h, 1080943108);
+    // card roll flipped changed. And for the video referee checking cards
+    // (2026-11-29): lab match 66 has a booking at 60 he upgrades to a red,
+    // and plays on from there a man down; the other 79 are the same.
+    expect(h, 3660381903);
   });
 }

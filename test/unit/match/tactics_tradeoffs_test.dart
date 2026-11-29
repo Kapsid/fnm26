@@ -444,10 +444,13 @@ void main() {
         // credited back to its attacker may now be one the video referee
         // chalks off (he never takes away an own goal). Again at 10488
         // (-0.3%) for fewer red cards (second booking 0.45 to 0.27): fewer
-        // games go on against ten men, who concede more.
+        // games go on against ten men, who concede more. Again at 10492
+        // (+0.04%) for the video referee checking cards (2026-11-29): a
+        // straight red he takes back or a booking he upgrades now and then
+        // changes a man down, and the match goes on from there.
         final n = _lab('neutral');
         final m = _mirror(n, n);
-        expect(m.total * 4000, closeTo(10488, 1e-6));
+        expect(m.total * 4000, closeTo(10492, 1e-6));
       },
     );
     // +0.092 on average (counter +0.127, highPress +0.020, possession +0.171,

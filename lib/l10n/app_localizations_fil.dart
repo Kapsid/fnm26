@@ -16951,9 +16951,6 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'VAR check';
-
-  @override
   String get pitchVarConfirmed => 'Kumpirmado ang goal';
 
   @override
@@ -16996,6 +16993,87 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'Hindi binilang! May foul ayon sa VAR, at nawalan ng goal si $player.';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'Sinusuri ang goal';
+
+  @override
+  String get pitchVarCheckingOffside => 'Sinusuri ang offside';
+
+  @override
+  String get pitchVarCheckingRed => 'Sinusuri ang pulang kard';
+
+  @override
+  String get pitchVarCheckingChallenge => 'Posibleng pulang kard';
+
+  @override
+  String get pitchVarOnside => 'Bilang ang goal: hindi offside';
+
+  @override
+  String get pitchVarRedUpheld => 'Pulang kard, kumpirmado';
+
+  @override
+  String get pitchVarRedToYellow => 'Binawi ang pula: dilaw';
+
+  @override
+  String get pitchVarYellowToRed => 'Ginawang pulang kard';
+
+  @override
+  String get pitchComVarRedCheck1 =>
+      'Sandali. Sinusuri ng VAR ang pulang kard.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return 'Naghihintay si $player habang sinusuri ng VAR ang kanyang pulang kard.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'Sandali. Gustong balikan ng VAR ang tackle na iyon.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return 'Dilaw lang para kay $player? Binabalikan ito ng VAR.';
+  }
+
+  @override
+  String get pitchComVarOnside1 =>
+      'Bilang ang goal! Walang offside ayon sa VAR.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'Mali ang bandila: hindi offside si $player at sa kanya ang goal.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 =>
+      'Sang-ayon ang VAR sa referee. Pula pa rin.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'Sinuri at kinumpirma: palabas na si $player.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'Tumingin ang referee sa screen at nagbago ng isip: dilaw, hindi pula.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return 'Nakaligtas si $player! Ginawang dilaw ang pula.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'Tumingin ang referee sa screen at ginawang pula ang dilaw!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'Pumasok ang VAR at pinalabas si $player: naging pula ang dilaw.';
   }
 
   @override

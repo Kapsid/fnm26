@@ -17356,9 +17356,6 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'Verificare VAR';
-
-  @override
   String get pitchVarConfirmed => 'Gol validat';
 
   @override
@@ -17399,6 +17396,86 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'Anulat! VAR vede un fault și $player rămâne fără gol.';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'Verificare gol';
+
+  @override
+  String get pitchVarCheckingOffside => 'Verificare ofsaid';
+
+  @override
+  String get pitchVarCheckingRed => 'Verificare cartonaș roșu';
+
+  @override
+  String get pitchVarCheckingChallenge => 'Posibil cartonaș roșu';
+
+  @override
+  String get pitchVarOnside => 'Gol validat: nu e ofsaid';
+
+  @override
+  String get pitchVarRedUpheld => 'Cartonașul roșu rămâne';
+
+  @override
+  String get pitchVarRedToYellow => 'Roșu anulat: galben';
+
+  @override
+  String get pitchVarYellowToRed => 'Galbenul devine roșu';
+
+  @override
+  String get pitchComVarRedCheck1 =>
+      'Stați puțin. VAR verifică cartonașul roșu.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$player așteaptă, VAR îi analizează cartonașul roșu.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'Stați puțin. VAR vrea să revadă intrarea.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return 'Doar galben pentru $player? VAR se uită din nou.';
+  }
+
+  @override
+  String get pitchComVarOnside1 => 'Golul e validat! VAR nu găsește ofsaid.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'Steagul a greșit: $player nu era în ofsaid și golul rămâne.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 =>
+      'VAR îi dă dreptate arbitrului. Roșul rămâne.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'Verificat și confirmat: $player părăsește terenul.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'Arbitrul merge la monitor și se răzgândește: galben, nu roșu.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return 'Noroc pentru $player! Roșul devine galben.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'Arbitrul merge la monitor și transformă galbenul în roșu!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'Intervine VAR și $player este eliminat: galbenul devine roșu.';
   }
 
   @override

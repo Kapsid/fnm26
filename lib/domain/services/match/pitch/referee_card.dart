@@ -47,15 +47,44 @@ class RefereeCardShow {
     this.foulAt = double.negativeInfinity,
     this.card = RefereeCard.red,
     this.holdFor = hold,
+    this.review,
+    this.reviewAt,
+    this.foul,
   });
 
+  /// The foul the card is shown for.
+  final FoulMoment? foul;
+
   /// The card he shows at [cardAt]: a red (a second booking's yellow goes
-  /// up first, see [yellowFirst]), or a booking's yellow.
+  /// up first, see [yellowFirst]), or a booking's yellow. For a card the
+  /// video referee checks, the one he showed before the check.
   final RefereeCard card;
 
-  /// How long that card is held up: [hold] for a red, [yellowHold] for a
-  /// booking.
+  /// How long the card he ends on is held up: [hold] for a red,
+  /// [yellowHold] for a booking.
   final double holdFor;
+
+  /// The video referee's check of this card, if he held one: [card] goes
+  /// up at [cardAt] for [reviewHold] and comes down, he holds the check
+  /// (a finger to his ear) for [checkFor], and at [reviewAt] shows the card
+  /// it ends on ([finalCard]: the same red for [VarReview.redUpheld]).
+  final VarReview? review;
+  final double? reviewAt;
+
+  /// The card he ends on.
+  RefereeCard get finalCard => switch (review) {
+    null => card,
+    final v => v.redFinal ? RefereeCard.red : RefereeCard.yellow,
+  };
+
+  /// How long the first card of a checked one is held up.
+  static const double reviewHold = 1.0;
+
+  /// How long the check is held between the two cards.
+  static const double checkFor = 1.8;
+
+  /// When the first card is down: the end of [card]'s hold.
+  double get firstDown => cardAt + (review == null ? holdFor : reviewHold);
 
   /// The man sent off.
   final int playerId;
@@ -124,10 +153,18 @@ class RefereeCardShow {
       cardAt - (yellowFirst ? yellowLead + 0.05 : lift + 0.05);
 
   /// When he is gone, when nothing cuts him short.
-  double get _gone => cardAt + holdFor + lift + runOut;
+  double get _gone => leave + runOut;
 
-  /// When the card is down and he moves off.
-  double get leave => cardAt + holdFor + lift;
+  /// When the card he ends on is down and he moves off.
+  double get leave => (reviewAt ?? cardAt) + holdFor + lift;
+
+  /// Where [cardAt]'s card is shown last, and the check of a checked one
+  /// begins: when the first card is down.
+  static double reviewFrom(double cardAt) => cardAt + reviewHold + lift;
+
+  /// When the card a check ends on goes up, for a card shown at [cardAt].
+  static double reviewAtFor(double cardAt) =>
+      reviewFrom(cardAt) + checkFor + lift;
 
   /// Every sending-off [script] stages, in time order. A red card the
   /// script does not stage (no card cue) shows no referee: the man simply
@@ -154,8 +191,14 @@ class RefereeCardShow {
       if (idx == null || idx < 0 || idx >= events.length) continue;
       final e = events[idx];
       final booking = e.type == MatchEventType.yellowCard;
+      // A card the video referee checked: the one shown first is the one
+      // the foul's cue carries, the one it ends on [booking]'s.
+      final review = e.varReview;
+      final checked = review != null && !review.onGoal;
+      // [of] is the sending-offs as they ended: a red taken back is not one.
       if (e.type != MatchEventType.redCard && !(yellows && booking)) continue;
-      final kind = booking ? PitchCueKind.yellowCard : PitchCueKind.redCard;
+      final firstRed = checked ? review.redFirst : !booking;
+      final kind = firstRed ? PitchCueKind.redCard : PitchCueKind.yellowCard;
       PitchCue? card;
       PitchCue? foul;
       for (final c in w.cues) {
@@ -171,6 +214,7 @@ class RefereeCardShow {
           e.secondYellow &&
           (foul == null || c - yellowLead >= foul.t + 0.05);
       final holdFor = booking ? yellowHold : hold;
+      final reviewAt = checked ? reviewAtFor(c) : null;
       final man = script.sample(_dur(c)).players[card.playerId];
       if (man == null) continue;
       var toMiddle = PitchDims.centre - man;
@@ -189,7 +233,7 @@ class RefereeCardShow {
         _arriveFor(c, yellow) - runIn,
         foul?.t ?? double.negativeInfinity,
       );
-      var until = c + holdFor + lift + runOut;
+      var until = (reviewAt ?? c) + holdFor + lift + runOut;
       for (final b in breaks) {
         if (b > start && b <= c) start = b;
         if (b > c && b < until) until = b;
@@ -204,8 +248,11 @@ class RefereeCardShow {
           start: start,
           until: until,
           foulAt: foul?.t ?? double.negativeInfinity,
-          card: booking ? RefereeCard.yellow : RefereeCard.red,
+          card: firstRed ? RefereeCard.red : RefereeCard.yellow,
           holdFor: holdFor,
+          review: checked ? review : null,
+          reviewAt: reviewAt,
+          foul: m,
         ),
       );
     }
@@ -216,8 +263,7 @@ class RefereeCardShow {
   /// The referee at screen second [t], or null when he is not on show.
   RefereeFrame? frameAt(double t) {
     if (t < start || t >= until) return null;
-    final down = cardAt + holdFor;
-    final leave = down + lift;
+    final leave = this.leave;
     Offset2 at;
     var alpha = 1.0;
     if (t < arrive) {
@@ -250,9 +296,16 @@ class RefereeCardShow {
     }
     // Up as the card is shown, never before the whistle.
     final cardUp = math.max(cardAt - lift, foulAt);
-    if (t >= cardUp && t < leave) {
+    final firstEnd = firstDown + lift;
+    if (t >= cardUp && t < firstEnd) {
       card = this.card;
-      raise = math.min(up(cardUp), downAt(leave));
+      raise = math.min(up(cardUp), downAt(firstEnd));
+    }
+    // A checked card: down for the check, then the card it ends on.
+    final again = reviewAt;
+    if (again != null && t >= again - lift && t < leave) {
+      card = finalCard;
+      raise = math.min(up(again - lift), downAt(leave));
     }
     return (at: at, alpha: alpha, card: card, raise: raise);
   }

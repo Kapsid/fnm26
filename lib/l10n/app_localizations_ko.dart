@@ -16362,9 +16362,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'VAR 판독';
-
-  @override
   String get pitchVarConfirmed => '골 인정';
 
   @override
@@ -16403,6 +16400,81 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return '취소! VAR이 반칙을 선언하며 $player 선수의 골이 무효가 됩니다.';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => '골 판독 중';
+
+  @override
+  String get pitchVarCheckingOffside => '오프사이드 판독 중';
+
+  @override
+  String get pitchVarCheckingRed => '레드카드 판독 중';
+
+  @override
+  String get pitchVarCheckingChallenge => '레드카드 가능성';
+
+  @override
+  String get pitchVarOnside => '골 인정: 오프사이드 아님';
+
+  @override
+  String get pitchVarRedUpheld => '레드카드 유지';
+
+  @override
+  String get pitchVarRedToYellow => '레드카드 취소: 옐로카드';
+
+  @override
+  String get pitchVarYellowToRed => '레드카드로 변경';
+
+  @override
+  String get pitchComVarRedCheck1 => '잠시만요. VAR이 레드카드를 확인하고 있습니다.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$player 선수가 기다리는 가운데 VAR이 레드카드를 확인하고 있습니다.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 => '잠시만요. VAR이 그 태클을 다시 보려고 합니다.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return '$player 선수에게 옐로카드만? VAR이 다시 확인하고 있습니다.';
+  }
+
+  @override
+  String get pitchComVarOnside1 => '골 인정! VAR은 오프사이드가 아니라고 판단합니다.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return '깃발이 틀렸습니다: $player 선수는 오프사이드가 아니었고 골이 인정됩니다.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 => 'VAR이 주심의 판정을 지지합니다. 레드카드 유지.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return '확인 결과 판정 유지: $player 선수 퇴장.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 => '주심이 모니터를 보고 판정을 바꿉니다: 레드가 아닌 옐로카드.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return '$player 선수가 살았습니다! 레드카드가 옐로카드로 바뀝니다.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 => '주심이 모니터를 보고 레드카드로 바꿉니다!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'VAR이 개입하고 $player 선수 퇴장: 옐로카드가 레드카드로 바뀝니다.';
   }
 
   @override

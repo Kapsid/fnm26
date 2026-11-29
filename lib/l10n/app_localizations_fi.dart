@@ -17009,9 +17009,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'VAR-tarkistus';
-
-  @override
   String get pitchVarConfirmed => 'Maali hyväksytty';
 
   @override
@@ -17052,6 +17049,86 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'Hylätty! VAR näkee rikkeen, ja $player menettää maalinsa.';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'Maalia tarkistetaan';
+
+  @override
+  String get pitchVarCheckingOffside => 'Paitsiota tarkistetaan';
+
+  @override
+  String get pitchVarCheckingRed => 'Punaista korttia tarkistetaan';
+
+  @override
+  String get pitchVarCheckingChallenge => 'Mahdollinen punainen kortti';
+
+  @override
+  String get pitchVarOnside => 'Maali hyväksytty: ei paitsiota';
+
+  @override
+  String get pitchVarRedUpheld => 'Punainen kortti pysyy';
+
+  @override
+  String get pitchVarRedToYellow => 'Punainen perutaan: keltainen';
+
+  @override
+  String get pitchVarYellowToRed => 'Keltainen muutettu punaiseksi';
+
+  @override
+  String get pitchComVarRedCheck1 => 'Hetkinen. VAR tarkistaa punaisen kortin.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$player odottaa, kun VAR katsoo hänen punaista korttiaan.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'Hetkinen. VAR haluaa nähdä taklauksen uudelleen.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return 'Vain keltainen, $player? VAR katsoo tilanteen uudelleen.';
+  }
+
+  @override
+  String get pitchComVarOnside1 =>
+      'Maali hyväksytään sittenkin! VAR ei löydä paitsiota.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'Lippu oli väärässä: $player ei ollut paitsiossa, ja maali pysyy.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 =>
+      'VAR antaa tuomarille tukensa. Punainen kortti pysyy.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'Tarkistettu ja vahvistettu: $player lähtee suihkuun.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'Tuomari käy ruudulla ja muuttaa päätöstään: keltainen, ei punainen.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return 'Helpotus, $player! Punainen muuttuu keltaiseksi.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'Tuomari käy ruudulla ja muuttaa keltaisen punaiseksi!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'VAR puuttuu peliin, ja $player ajetaan ulos: keltainen muuttuu punaiseksi.';
   }
 
   @override

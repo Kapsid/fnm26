@@ -25555,12 +25555,6 @@ abstract class AppLocalizations {
   /// **'{player} is caught offside.'**
   String pitchComOffside3(String player);
 
-  /// Pitch view overlay: the video referee is checking a goal that has just gone in.
-  ///
-  /// In en, this message translates to:
-  /// **'VAR check'**
-  String get pitchVarCheck;
-
   /// Pitch view overlay: the video referee's check is over and the goal stands.
   ///
   /// In en, this message translates to:
@@ -25626,6 +25620,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ruled out! VAR spots a foul and {player} is denied.'**
   String pitchComVarFoul2(String player);
+
+  /// Pitch view broadcast caption: the short tag naming the video referee (VAR), shown in the tag block of the caption; also marks a card the video referee changed in the match Timeline and TV strip ("Novák (VAR)"). Keep it as short as the local abbreviation.
+  ///
+  /// In en, this message translates to:
+  /// **'VAR'**
+  String get pitchVarTag;
+
+  /// Pitch view broadcast caption: the video referee is checking a goal that has just gone in.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking goal'**
+  String get pitchVarCheckingGoal;
+
+  /// Pitch view broadcast caption: the assistant referee flagged a goal offside and the video referee is checking it.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking offside'**
+  String get pitchVarCheckingOffside;
+
+  /// Pitch view broadcast caption: the video referee is checking a straight red card the referee has just shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking red card'**
+  String get pitchVarCheckingRed;
+
+  /// Pitch view broadcast caption: the referee showed a yellow card and the video referee is checking whether the foul was worth a red card.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking possible red card'**
+  String get pitchVarCheckingChallenge;
+
+  /// Pitch view broadcast caption: the video referee found the scorer onside, so the goal the assistant had flagged offside is given after all.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal restored: onside'**
+  String get pitchVarOnside;
+
+  /// Pitch view broadcast caption: the video referee checked the red card and it stands.
+  ///
+  /// In en, this message translates to:
+  /// **'Red card upheld'**
+  String get pitchVarRedUpheld;
+
+  /// Pitch view broadcast caption: after the video referee's check the red card is taken back and the player gets a yellow card instead.
+  ///
+  /// In en, this message translates to:
+  /// **'Red card overturned: yellow'**
+  String get pitchVarRedToYellow;
+
+  /// Pitch view broadcast caption: after the video referee's check the yellow card is upgraded to a straight red card.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgraded to red card'**
+  String get pitchVarYellowToRed;
+
+  /// Pitch view commentary line: the video referee (VAR) starts checking a straight red card. Variant 1 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold on. VAR is checking the red card.'**
+  String get pitchComVarRedCheck1;
+
+  /// Pitch view commentary line: the video referee (VAR) starts checking a straight red card. {player} is the man shown the red. Variant 2 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} waits as VAR looks at his red card.'**
+  String pitchComVarRedCheck2(String player);
+
+  /// Pitch view commentary line: the video referee (VAR) checks whether a foul just booked was worth a red card. Variant 1 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold on. VAR wants another look at that challenge.'**
+  String get pitchComVarYellowCheck1;
+
+  /// Pitch view commentary line: the video referee (VAR) checks whether a foul just booked was worth a red card. {player} is the man booked. Variant 2 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a yellow for {player}? VAR is taking another look.'**
+  String pitchComVarYellowCheck2(String player);
+
+  /// Pitch view commentary line: the goal was flagged offside, the VAR check finds the scorer onside and the goal stands. Variant 1 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal restored! VAR finds he was onside.'**
+  String get pitchComVarOnside1;
+
+  /// Pitch view commentary line: the goal was flagged offside, the VAR check finds the scorer onside and the goal stands. {player} is the scorer. Variant 2 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'The flag was wrong: {player} was onside and keeps his goal.'**
+  String pitchComVarOnside2(String player);
+
+  /// Pitch view commentary line: the VAR check of a red card is over and the red card stands. Variant 1 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'VAR backs the referee. It stays a red card.'**
+  String get pitchComVarRedUpheld1;
+
+  /// Pitch view commentary line: the VAR check of a red card is over and the red card stands. {player} is the man sent off. Variant 2 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked and upheld: {player} is off.'**
+  String pitchComVarRedUpheld2(String player);
+
+  /// Pitch view commentary line: after the VAR check the referee takes the red card back and shows a yellow instead. Variant 1 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'The referee goes to the screen and changes his mind: yellow, not red.'**
+  String get pitchComVarRedToYellow1;
+
+  /// Pitch view commentary line: after the VAR check the referee takes the red card back and shows a yellow instead. {player} is the man who stays on. Variant 2 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Reprieve for {player}! The red is taken back for a yellow.'**
+  String pitchComVarRedToYellow2(String player);
+
+  /// Pitch view commentary line: after the VAR check the referee upgrades a yellow card to a red card. Variant 1 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'The referee goes to the screen and upgrades it to a red card!'**
+  String get pitchComVarYellowToRed1;
+
+  /// Pitch view commentary line: after the VAR check the referee upgrades a yellow card to a red card. {player} is the man sent off. Variant 2 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'VAR steps in and {player} is sent off: the yellow becomes red.'**
+  String pitchComVarYellowToRed2(String player);
 
   /// Pitch view commentary line: a substitution. {player} comes on, {other} goes off. Variant 1 of 3.
   ///

@@ -16965,9 +16965,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'VAR check';
-
-  @override
   String get pitchVarConfirmed => 'Goal confirmed';
 
   @override
@@ -17008,6 +17005,85 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'Ruled out! VAR spots a foul and $player is denied.';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'Checking goal';
+
+  @override
+  String get pitchVarCheckingOffside => 'Checking offside';
+
+  @override
+  String get pitchVarCheckingRed => 'Checking red card';
+
+  @override
+  String get pitchVarCheckingChallenge => 'Checking possible red card';
+
+  @override
+  String get pitchVarOnside => 'Goal restored: onside';
+
+  @override
+  String get pitchVarRedUpheld => 'Red card upheld';
+
+  @override
+  String get pitchVarRedToYellow => 'Red card overturned: yellow';
+
+  @override
+  String get pitchVarYellowToRed => 'Upgraded to red card';
+
+  @override
+  String get pitchComVarRedCheck1 => 'Hold on. VAR is checking the red card.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$player waits as VAR looks at his red card.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'Hold on. VAR wants another look at that challenge.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return 'Only a yellow for $player? VAR is taking another look.';
+  }
+
+  @override
+  String get pitchComVarOnside1 => 'Goal restored! VAR finds he was onside.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'The flag was wrong: $player was onside and keeps his goal.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 =>
+      'VAR backs the referee. It stays a red card.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'Checked and upheld: $player is off.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'The referee goes to the screen and changes his mind: yellow, not red.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return 'Reprieve for $player! The red is taken back for a yellow.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'The referee goes to the screen and upgrades it to a red card!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'VAR steps in and $player is sent off: the yellow becomes red.';
   }
 
   @override

@@ -17019,9 +17019,6 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'Проверка с VAR';
-
-  @override
   String get pitchVarConfirmed => 'Голът е зачетен';
 
   @override
@@ -17061,6 +17058,86 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'Отменен! VAR видя нарушение и $player остава без гол.';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'Проверка на гола';
+
+  @override
+  String get pitchVarCheckingOffside => 'Проверка за засада';
+
+  @override
+  String get pitchVarCheckingRed => 'Проверка на червения картон';
+
+  @override
+  String get pitchVarCheckingChallenge => 'Възможен червен картон';
+
+  @override
+  String get pitchVarOnside => 'Голът е зачетен: няма засада';
+
+  @override
+  String get pitchVarRedUpheld => 'Червеният картон остава';
+
+  @override
+  String get pitchVarRedToYellow => 'Червеният е отменен: жълт';
+
+  @override
+  String get pitchVarYellowToRed => 'Жълтият става червен';
+
+  @override
+  String get pitchComVarRedCheck1 => 'Момент. VAR проверява червения картон.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$player чака, докато VAR преглежда червения му картон.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'Момент. VAR иска да види отново това влизане.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return 'Само жълт за $player? VAR гледа отново.';
+  }
+
+  @override
+  String get pitchComVarOnside1 =>
+      'Голът все пак е зачетен! VAR не откри засада.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'Флагът сгреши: $player не беше в засада и голът остава.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 =>
+      'VAR подкрепя съдията. Червеният картон остава.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'Проверено и потвърдено: $player напуска терена.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'Съдията отива до монитора и променя решението си: жълт, не червен.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return 'Облекчение за $player! Червеният става жълт.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'Съдията отива до монитора и превръща жълтия в червен картон!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'VAR се намесва и $player е изгонен: жълтият става червен.';
   }
 
   @override

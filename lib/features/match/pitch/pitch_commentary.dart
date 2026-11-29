@@ -222,10 +222,12 @@ String? pitchLine(
 }
 
 /// The commentary line for a video referee's check [v] at [stage]: the
-/// check itself as it starts, then the call (the goal stands, or it is
-/// chalked off for offside or a foul), with [score] (the score as it stands
-/// after the call, home first) when given. [events] is the match's own
-/// `MatchResult.events`; the man whose goal it is must be in [names]
+/// check itself as it starts, then the call (the goal stands, is restored
+/// after a flag, or is chalked off for offside or a foul; a red stands, is
+/// taken back for a yellow, or a yellow becomes a red), with [score] (the
+/// score as it stands after the call, home first) when given. [events] is
+/// the match's own `MatchResult.events`; the man whose goal or card it is
+/// must be in [names]
 /// (asserted in debug). The wording is variant
 /// `(seed ^ minute ^ stoppage ^ seq) % n`, like [pitchLine]'s.
 String pitchVarLine(
@@ -241,11 +243,21 @@ String pitchVarLine(
   final id = i >= 0 && i < events.length ? events[i].playerId : null;
   assert(id == null || names.containsKey(id), 'no name for player $id');
   final p = (id == null ? null : names[id]) ?? l.pitchComSomeone;
-  final m = v.shot;
+  final m = v.moment;
   String pick(List<String> ok) =>
       ok[(seed ^ m.seq ^ m.minute ^ m.stoppage) % ok.length];
   if (stage == VarStage.checking) {
-    return pick([l.pitchComVarCheck1, l.pitchComVarCheck2(p)]);
+    return pick(switch (v.review) {
+      VarReview.redUpheld || VarReview.redToYellow => [
+        l.pitchComVarRedCheck1,
+        l.pitchComVarRedCheck2(p),
+      ],
+      VarReview.yellowToRed => [
+        l.pitchComVarYellowCheck1,
+        l.pitchComVarYellowCheck2(p),
+      ],
+      _ => [l.pitchComVarCheck1, l.pitchComVarCheck2(p)],
+    });
   }
   final line = pick(switch (v.review) {
     VarReview.confirmed => [
@@ -254,6 +266,19 @@ String pitchVarLine(
     ],
     VarReview.offside => [l.pitchComVarOffside1, l.pitchComVarOffside2(p)],
     VarReview.foul => [l.pitchComVarFoul1, l.pitchComVarFoul2(p)],
+    VarReview.onside => [l.pitchComVarOnside1, l.pitchComVarOnside2(p)],
+    VarReview.redUpheld => [
+      l.pitchComVarRedUpheld1,
+      l.pitchComVarRedUpheld2(p),
+    ],
+    VarReview.redToYellow => [
+      l.pitchComVarRedToYellow1,
+      l.pitchComVarRedToYellow2(p),
+    ],
+    VarReview.yellowToRed => [
+      l.pitchComVarYellowToRed1,
+      l.pitchComVarYellowToRed2(p),
+    ],
   });
   if (score == null) return line;
   return l.pitchComGoalScore(line, score.home, score.away);
@@ -367,6 +392,10 @@ _Card? _card(FoulMoment f, List<MatchEvent> events) {
   if (i == null) return null;
   if (i < 0 || i >= events.length) return _Card.yellow;
   final e = events[i];
+  // A card the video referee then checks: the one the referee showed
+  // first, as the picture has it (the check's own lines give the call).
+  final v = e.varReview;
+  if (v != null && !v.onGoal) return v.redFirst ? _Card.red : _Card.yellow;
   if (e.type != MatchEventType.redCard) return _Card.yellow;
   return e.secondYellow ? _Card.secondYellow : _Card.red;
 }

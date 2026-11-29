@@ -17226,9 +17226,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'مراجعة الفيديو';
-
-  @override
   String get pitchVarConfirmed => 'الهدف مؤكد';
 
   @override
@@ -17270,6 +17267,86 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'أُلغي! حكم الفيديو يرصد خطأً و⁨$player⁩ يُحرم.';
+  }
+
+  @override
+  String get pitchVarTag => 'الفيديو';
+
+  @override
+  String get pitchVarCheckingGoal => 'مراجعة الهدف';
+
+  @override
+  String get pitchVarCheckingOffside => 'مراجعة التسلل';
+
+  @override
+  String get pitchVarCheckingRed => 'مراجعة البطاقة الحمراء';
+
+  @override
+  String get pitchVarCheckingChallenge => 'بطاقة حمراء محتملة';
+
+  @override
+  String get pitchVarOnside => 'الهدف صحيح: لا تسلل';
+
+  @override
+  String get pitchVarRedUpheld => 'البطاقة الحمراء قائمة';
+
+  @override
+  String get pitchVarRedToYellow => 'إلغاء الحمراء: صفراء';
+
+  @override
+  String get pitchVarYellowToRed => 'تحويل إلى بطاقة حمراء';
+
+  @override
+  String get pitchComVarRedCheck1 =>
+      'مهلًا. حكم الفيديو يراجع البطاقة الحمراء.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '⁨$player⁩ ينتظر بينما يراجع حكم الفيديو بطاقته الحمراء.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'مهلًا. حكم الفيديو يريد رؤية هذا التدخل مجددًا.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return 'صفراء فقط لـ⁨$player⁩؟ حكم الفيديو يعيد النظر.';
+  }
+
+  @override
+  String get pitchComVarOnside1 => 'الهدف صحيح! حكم الفيديو لا يجد تسللًا.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'الراية أخطأت: ⁨$player⁩ لم يكن متسللًا ويحتفظ بهدفه.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 =>
+      'حكم الفيديو يؤيد الحكم. البطاقة الحمراء قائمة.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'رُوجعت وتأكدت: ⁨$player⁩ يُطرد.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'الحكم يتوجه إلى الشاشة ويغير قراره: صفراء لا حمراء.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return 'نجاة لـ⁨$player⁩! الحمراء تتحول إلى صفراء.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'الحكم يتوجه إلى الشاشة ويحوّل الصفراء إلى حمراء!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'حكم الفيديو يتدخل و⁨$player⁩ يُطرد: الصفراء تصبح حمراء.';
   }
 
   @override

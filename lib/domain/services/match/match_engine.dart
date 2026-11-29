@@ -296,10 +296,45 @@ enum MatchEventType {
   disallowedGoal,
 }
 
-/// What the video referee (VAR) made of a goal he checked: it stands
-/// ([confirmed]), or it is chalked off for [offside] or a [foul] in the
-/// build-up (a [MatchEventType.disallowedGoal]).
-enum VarReview { confirmed, offside, foul }
+/// What the video referee (VAR) made of something he checked.
+///
+/// A goal: it stands ([confirmed]); it stands although the assistant's flag
+/// went up, the man onside after all ([onside], "goal restored"); or it is
+/// chalked off for [offside] or a [foul] in the build-up (a
+/// [MatchEventType.disallowedGoal]).
+///
+/// A card: a straight red he looked at and left alone ([redUpheld], the
+/// event a [MatchEventType.redCard]); a straight red he had the referee
+/// take back for a booking ([redToYellow], the event a
+/// [MatchEventType.yellowCard]: no sending-off, no ban); or a booking he
+/// had the referee upgrade to a straight red ([yellowToRed], the event a
+/// [MatchEventType.redCard]).
+enum VarReview {
+  confirmed,
+  offside,
+  foul,
+  onside,
+  redUpheld,
+  redToYellow,
+  yellowToRed;
+
+  /// A goal's check, not a card's.
+  bool get onGoal => index <= onside.index;
+
+  /// The goal is chalked off.
+  bool get chalkedOff => this == offside || this == foul;
+
+  /// The call on the pitch did not stand: a goal chalked off, a flag
+  /// overruled, a card changed.
+  bool get overturned => this != confirmed && this != redUpheld;
+
+  /// For a card's check, whether the referee showed a red before it (a red
+  /// he was asked to look at), not a yellow (a booking he upgraded).
+  bool get redFirst => this == redUpheld || this == redToYellow;
+
+  /// For a card's check, whether it ends on a red.
+  bool get redFinal => this == redUpheld || this == yellowToRed;
+}
 
 /// A timed match event.
 class MatchEvent {
@@ -370,9 +405,11 @@ class MatchEvent {
   final bool ownGoal;
 
   /// For a [MatchEventType.goal] the video referee checked,
-  /// [VarReview.confirmed]; for a [MatchEventType.disallowedGoal], why it was chalked
-  /// off. Null for every goal nobody checked and every other event. In
-  /// memory only: a stored result keeps its goals, never their checks.
+  /// [VarReview.confirmed] (or [VarReview.onside]: a flag he overruled);
+  /// for a [MatchEventType.disallowedGoal], why it was chalked off; for a
+  /// card he checked, what he made of it (see [VarReview]). Null for
+  /// everything nobody checked. In memory only: a stored result keeps its
+  /// goals and cards as they ended, never their checks.
   final VarReview? varReview;
 
   /// This goal as the video referee left it: checked and standing, or
@@ -380,9 +417,9 @@ class MatchEvent {
   MatchEvent reviewed(VarReview review) => MatchEvent(
     minute: minute,
     stoppage: stoppage,
-    type: review == VarReview.confirmed
-        ? MatchEventType.goal
-        : MatchEventType.disallowedGoal,
+    type: review.chalkedOff
+        ? MatchEventType.disallowedGoal
+        : MatchEventType.goal,
     teamNationId: teamNationId,
     playerId: playerId,
     playerName: playerName,
@@ -392,6 +429,19 @@ class MatchEvent {
     setPiece: setPiece,
     longThrow: longThrow,
     ownGoal: ownGoal,
+    varReview: review,
+  );
+
+  /// This card as the video referee left it ([review] a card's check):
+  /// a red, or for [VarReview.redToYellow] a booking. A card he changed is
+  /// a straight one either way, never a second booking.
+  MatchEvent cardReviewed(VarReview review) => MatchEvent(
+    minute: minute,
+    stoppage: stoppage,
+    type: review.redFinal ? MatchEventType.redCard : MatchEventType.yellowCard,
+    teamNationId: teamNationId,
+    playerId: playerId,
+    playerName: playerName,
     varReview: review,
   );
 }
@@ -905,10 +955,13 @@ class MatchEngine {
   /// margin (home less away): a second leg that leaves its tie level on
   /// aggregate (`TwoLegged.levelMargin`); 0 is [extraTimeIfLevel].
   /// [videoReferee] lets the video referee check goals (see
-  /// [MatchEventType.disallowedGoal]). Off, every goal stands unchecked and
-  /// the match is the one a seed gave before VAR: with it on, the only
-  /// difference is that a goal now and then is chalked off (and the match
-  /// plays on from the score as it then stands).
+  /// [MatchEventType.disallowedGoal]) and cards (see [VarReview]). Off,
+  /// every goal and card stands unchecked and the match is the one a seed
+  /// gave before VAR: with it on, the only difference is that a goal now
+  /// and then is chalked off, and a card now and then changed (a red taken
+  /// back for a yellow, a yellow upgraded to a red), and the match plays on
+  /// from there. The checks that change nothing (a goal confirmed or
+  /// restored after a flag, a red upheld) leave the match as it was.
   MatchResult play({
     required MatchTeam home,
     required MatchTeam away,
@@ -1017,6 +1070,13 @@ class MatchEngine {
     // advancing [rng], and drawn from only once a goal has gone in, so a
     // match with no goal chalked off plays exactly as before.
     final varRng = rng.fork(0x7A5E);
+    // The rest of what he does, on streams of their own so [varRng] draws
+    // exactly what it always drew: the late look at a goal and a flag he
+    // overrules ([varSideRng]), and the cards he checks ([varCardRng]). A
+    // goal he lets stand, and a card he leaves as it was, change nothing
+    // in the match; only a card he changes does (a man stays on, or goes).
+    final varSideRng = rng.fork(0x0B5D);
+    final varCardRng = videoReferee ? rng.fork(0xCA4D) : null;
     // Moments as they happen, each with the event it points at (a goal, a
     // card, a sub), whose index is settled after the final sort of [events].
     final momentLog = <({MatchMoment moment, MatchEvent? event})>[];
@@ -1123,12 +1183,28 @@ class MatchEngine {
     // offside or a foul in the build-up and the goal is chalked off (a
     // [MatchEventType.disallowedGoal]: the caller never counts it). Never
     // a penalty, and an own goal is only ever checked and confirmed. Every
-    // draw is on [varRng], three at most a goal.
+    // draw that can chalk a goal off is on [varRng], three at most a goal.
+    // On top of those he holds [varLateCheckShare] more for a look he
+    // always ends by confirming, and of every goal he confirms
+    // [varOnsideShare] had the assistant's flag up first ([VarReview.onside]:
+    // the goal restored). Those draws are on [varSideRng]: they never move
+    // a goal, a score or another call.
+    MatchEvent confirmed(MatchEvent goal) => goal.reviewed(
+      !goal.ownGoal && varSideRng.chance(varOnsideShare)
+          ? VarReview.onside
+          : VarReview.confirmed,
+    );
     MatchEvent varReview(MatchEvent goal) {
-      if (!videoReferee) return goal;
-      if (goal.penalty || !varRng.chance(varCheckShare)) return goal;
+      if (!videoReferee || goal.penalty) return goal;
+      // The same draw [varRng.chance] makes, read twice.
+      final roll = varRng.nextDouble();
+      if (roll >= varCheckShare) {
+        return roll < varCheckShare + varLateCheckShare
+            ? confirmed(goal)
+            : goal;
+      }
       if (goal.ownGoal || !varRng.chance(varDenyShare)) {
-        return goal.reviewed(VarReview.confirmed);
+        return confirmed(goal);
       }
       // A cross into a crowded box is a foul as often as an offside.
       final offside = varRng.chance(goal.setPiece ? 0.45 : 0.65);
@@ -1349,7 +1425,9 @@ class MatchEngine {
     // yellow on [_secondBookingChance] (the discipline roll's own odds), which
     // sends him off. Never a straight red: a foul that earns one (a last man
     // denying a goal) is rare enough that the play pass leaves it to the
-    // per-minute discipline roll, which already gives straight reds.
+    // per-minute discipline roll, which already gives straight reds. (The
+    // video referee may have the odd first booking upgraded to one: drawn
+    // on his own stream, [varCardRng].)
     MatchEvent? foulCard({
       required int minute,
       required int stoppage,
@@ -1359,14 +1437,19 @@ class MatchEngine {
     }) {
       if (!playRng.chance(share)) return null;
       if (!booked.contains(culprit.id)) {
-        booked.add(culprit.id);
-        return _card(
+        final yellow = _card(
           minute,
           def,
           culprit,
           MatchEventType.yellowCard,
           stoppage: stoppage,
         );
+        // Now and then the video referee has it upgraded: the caller sends
+        // him off as for any red.
+        final review = _cardCheck(varCardRng, red: false);
+        if (review != null) return yellow.cardReviewed(review);
+        booked.add(culprit.id);
+        return yellow;
       }
       if (!playRng.chance(_secondBookingChance)) return null;
       return _card(
@@ -2220,6 +2303,7 @@ class MatchEngine {
         booked,
         injuryFactorByNation[liveHome.nationId] ?? 1.0,
         stoppage: stoppage,
+        varCards: varCardRng,
       );
       cardFouls(homeFrom, liveHome, liveAway);
       final awayFrom = events.length;
@@ -2231,6 +2315,7 @@ class MatchEngine {
         booked,
         injuryFactorByNation[liveAway.nationId] ?? 1.0,
         stoppage: stoppage,
+        varCards: varCardRng,
       );
       cardFouls(awayFrom, liveAway, liveHome);
 
@@ -2575,6 +2660,7 @@ class MatchEngine {
     Set<int> booked,
     double injuryFactor, {
     int stoppage = 0,
+    SeededRng? varCards,
   }) {
     if (live.xi.isEmpty) return;
 
@@ -2606,29 +2692,47 @@ class MatchEngine {
           _leaveField(live, culprit.id);
         }
       } else {
-        booked.add(culprit.id);
-        events.add(
-          _card(
-            minute,
-            live,
-            culprit,
-            MatchEventType.yellowCard,
-            stoppage: stoppage,
-          ),
-        );
-      }
-    } else if (rng.chance(_straightRedPerMinute)) {
-      final culprit = _pickCulprit(live, rng);
-      events.add(
-        _card(
+        final yellow = _card(
           minute,
           live,
           culprit,
-          MatchEventType.redCard,
+          MatchEventType.yellowCard,
           stoppage: stoppage,
-        ),
+        );
+        // The rare booking the video referee has upgraded to a red.
+        final review = _cardCheck(varCards, red: false);
+        if (review != null) {
+          events.add(yellow.cardReviewed(review));
+          _leaveField(live, culprit.id);
+        } else {
+          booked.add(culprit.id);
+          events.add(yellow);
+        }
+      }
+    } else if (rng.chance(_straightRedPerMinute)) {
+      final culprit = _pickCulprit(live, rng);
+      var card = _card(
+        minute,
+        live,
+        culprit,
+        MatchEventType.redCard,
+        stoppage: stoppage,
       );
-      _leaveField(live, culprit.id);
+      // The video referee looks at a good share of straight reds and now
+      // and then has one taken back for a booking: the man plays on, and
+      // carries the yellow from here.
+      final review = _cardCheck(
+        varCards,
+        red: true,
+        booked: booked.contains(culprit.id),
+      );
+      if (review != null) card = card.cardReviewed(review);
+      events.add(card);
+      if (card.type == MatchEventType.redCard) {
+        _leaveField(live, culprit.id);
+      } else {
+        booked.add(culprit.id);
+      }
     }
 
     if (live.xi.isNotEmpty &&
@@ -3513,13 +3617,58 @@ class MatchEngine {
   static const double ownGoalFromShot = 0.019;
   static const double ownGoalFromCross = 0.052;
 
-  /// The share of open-play and set-piece goals the video referee checks,
-  /// and the share of his checks that chalk the goal off: about one goal in
-  /// five held for a look, one in seventy-five or so taken away, a goal
-  /// chalked off every thirty matches or so. Rare, so the goals a match
-  /// stay what international football sees: nothing compensates for them.
+  /// The share of open-play and set-piece goals the video referee checks
+  /// with a chance of chalking them off, and the share of those checks that
+  /// do: one goal in five held for that look, one in seventy-five or so
+  /// taken away, a goal chalked off every twenty-five to thirty matches.
+  /// Rare, so the goals a match stay what international football sees:
+  /// nothing compensates for them. (With [varLateCheckShare] he checks a
+  /// goal in four in all.)
   static const double varCheckShare = 0.2;
   static const double varDenyShare = 0.065;
+
+  /// The goals he holds for a look on top of [varCheckShare], always to
+  /// confirm them: a check a goal in four in all (0.52 a match before,
+  /// about 0.65 now). Drawn off the same roll as [varCheckShare], so the
+  /// goals he chalks off are exactly the ones he always did.
+  static const double varLateCheckShare = 0.06;
+
+  /// The share of the goals he confirms that the assistant had flagged
+  /// offside first: the flag goes up, he checks, and the goal is restored
+  /// (one match in sixteen or so).
+  static const double varOnsideShare = 0.1;
+
+  /// The share of straight reds he is seen to check, and of those the
+  /// share he has taken back for a booking: about one straight red in six
+  /// rescinded.
+  static const double varRedCheckShare = 0.55;
+  static const double varRedRescindShare = 0.3;
+
+  /// The share of first bookings he has upgraded to a straight red. Set so
+  /// the reds he adds are about the reds he takes back: a team's reds a
+  /// match stay where `_straightRedPerMinute` and `_secondBookingChance`
+  /// put them (about 0.08).
+  static const double varYellowUpgradeShare = 0.0012;
+
+  /// The video referee's look at a card just shown, on [rng] (his own
+  /// stream; null when there is no video referee): for a straight [red],
+  /// null (no check on show), [VarReview.redUpheld] or, for a man not
+  /// already [booked], [VarReview.redToYellow]; for a first booking, null
+  /// or (rarely) [VarReview.yellowToRed].
+  static VarReview? _cardCheck(
+    SeededRng? rng, {
+    required bool red,
+    bool booked = false,
+  }) {
+    if (rng == null) return null;
+    if (!red) {
+      return rng.chance(varYellowUpgradeShare) ? VarReview.yellowToRed : null;
+    }
+    if (!rng.chance(varRedCheckShare)) return null;
+    return !booked && rng.chance(varRedRescindShare)
+        ? VarReview.redToYellow
+        : VarReview.redUpheld;
+  }
 
   /// The man of [def] whose touch put the ball into his own net: mostly a
   /// centre-half or a full-back, now and then a midfielder tracking back,

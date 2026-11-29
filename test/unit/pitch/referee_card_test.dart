@@ -89,10 +89,18 @@ void main() {
   test('every staged red card gets one referee, on its own card cue', () {
     for (final (seed, s) in _reds) {
       final shows = RefereeCardShow.of(s);
+      // A card the video referee checks is cued as it was first shown: a
+      // red he takes back is a red cue but no sending-off, a booking he
+      // upgrades a yellow cue that is one.
       final cues = [
         for (final w in s.windows)
-          for (final c in w.cues)
-            if (c.kind == PitchCueKind.redCard) c,
+          if (w.moments.firstOrNull case final FoulMoment m)
+            for (final c in w.cues)
+              if (c.kind == PitchCueKind.yellowCard ||
+                  c.kind == PitchCueKind.redCard)
+                if (s.result.events[m.cardEventIndex!].type ==
+                    MatchEventType.redCard)
+                  c,
       ];
       expect(shows, hasLength(cues.length), reason: 'match $seed');
       for (final (i, show) in shows.indexed) {
@@ -107,6 +115,9 @@ void main() {
     for (final (seed, s) in _reds) {
       for (final show in RefereeCardShow.of(s)) {
         final why = 'match $seed, card at ${show.cardAt}';
+        // One the video referee checks has two cards and the check between
+        // (match_officials_test.dart has it).
+        if (show.review != null) continue;
         expect(show.frameAt(show.start - 0.01), isNull, reason: why);
         expect(show.frameAt(show.until), isNull, reason: why);
         // Not there yet at the start, faded in, running.
@@ -152,7 +163,10 @@ void main() {
       for (final show in RefereeCardShow.of(s)) {
         final w = s.windows.firstWhere(
           (w) => w.cues.any(
-            (c) => c.kind == PitchCueKind.redCard && c.t == show.cardAt,
+            (c) =>
+                (c.kind == PitchCueKind.redCard ||
+                    c.kind == PitchCueKind.yellowCard) &&
+                c.t == show.cardAt,
           ),
         );
         final foul = w.cues.firstWhere((c) => c.kind == PitchCueKind.foul).t;
@@ -205,11 +219,13 @@ void main() {
     for (final (seed, s) in _reds) {
       for (final show in RefereeCardShow.of(s)) {
         final walk = s.departures[show.playerId];
+        // After a check, the card it ends on is the one he walks under.
+        final up = show.reviewAt ?? show.cardAt;
         expect(walk, isNotNull, reason: 'match $seed');
-        expect(walk, greaterThan(show.cardAt), reason: 'match $seed');
+        expect(walk, greaterThan(up), reason: 'match $seed');
         expect(
           walk,
-          lessThan(show.cardAt + RefereeCardShow.hold),
+          lessThan(up + RefereeCardShow.hold),
           reason: 'match $seed',
         );
       }
