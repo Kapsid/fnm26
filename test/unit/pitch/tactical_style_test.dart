@@ -514,6 +514,15 @@ void main() {
       if (result.instructionLog.isEmpty) continue;
       final first = result.instructionLog.first.minute;
       if (first >= 89) continue;
+      // The drift waits for a quiet step (a staged moment plays out in the
+      // shape it began in), so a match with a moment in every minute of the
+      // window below cannot show it there: seed 1 (since the red-card cut)
+      // has shots and set pieces through 63'-66' and shows its 62' drift
+      // from 67'.
+      final window = {for (var m = first + 1; m < first + 4; m++) m};
+      if (window.every((m) => result.moments.any((x) => x.minute == m))) {
+        continue;
+      }
       checked++;
       final lineups = matchLineupsOf(home: home, away: away, result: result);
       final pacer = PitchPacer(result, PitchSpeed.mid);

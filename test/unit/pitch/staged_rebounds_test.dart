@@ -220,7 +220,9 @@ void main() {
     // after a goal (1.1.4): every chance rate moved. And for the 1.1.4
     // openness blend: a lone bold side opens a game half as much. And for
     // own goals a quarter rarer (after 1.1.4): a few goals credited to the
-    // attacker instead of a defender, the score untouched.
-    expect(h, 2879301432);
+    // attacker instead of a defender, the score untouched. And for fewer
+    // red cards (second booking 0.45 to 0.27): only the matches where a
+    // card roll flipped changed.
+    expect(h, 1080943108);
   });
 }

@@ -114,5 +114,7 @@ void main() {
 // Re-pinned for the 1.1.2 engine (free kicks, styles, open-play headers),
 // and for the lull after a goal (1.1.4: every chance rate moved, and extra
 // time's chance factor went back to 1.0), and for the 1.1.4 openness blend
-// (one bold side opens a game half as much as two).
-const _before = 'f3cf1002';
+// (one bold side opens a game half as much as two), and for fewer red cards
+// (second booking 0.45 to 0.27, straight reds 0.00015 to 0.00012 a minute:
+// only matches where a card roll flips moved; draw counts unchanged).
+const _before = '84438678';
