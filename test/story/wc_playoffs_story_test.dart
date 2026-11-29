@@ -28,7 +28,7 @@ import 'driver.dart';
 /// change to the world moves the sides below, re-find them: the first
 /// expectation of each story says which half broke).
 ///
-/// * Türkiye (seed 41) finishes second in its qualifying group, is drawn into a
+/// * Türkiye (seed 55) finishes second in its qualifying group, is drawn into a
 ///   European path, plays its semi-final and final in late March and lands
 ///   in the exact December slot its placeholder was drawn into. (Poland,
 ///   then Belgium, did until Africa's, Asia's and Oceania's own steps and
@@ -62,8 +62,9 @@ void main() {
   const englandSeed = 32;
   // Türkiye's: on seed 35 it no longer finishes runner-up since the
   // manager's default XI keeps to its lines (seed 41 since the 1.1.3
-  // secondary positions moved background elevens).
-  const turkiyeSeed = 41;
+  // secondary positions moved background elevens, 55 since fewer red
+  // cards: on 41 it lost its path final).
+  const turkiyeSeed = 55;
   final wcYear = CareerService.worldCupYear(0);
   final dates = Calendar2.wcPlayoffs(wcYear);
 
