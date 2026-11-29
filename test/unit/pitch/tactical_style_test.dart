@@ -379,9 +379,15 @@ void main() {
       '${patient.toStringAsFixed(2)} s (${(patientShare * 100).round()}%)',
     );
     expect(counterRate, greaterThanOrEqualTo(patientRate * 1.3));
-    expect(counter, lessThan(patient));
+    // The time to the final third is printed but not compared: it is a
+    // mean over the breaks that get there, and the patient side's are few
+    // (11 of 62 turnovers, SE 0.34 s), so the two means swapped order by
+    // seed luck (counter 3.38 s vs patient 3.22 s after the pace change,
+    // 3.62 vs 3.75 a commit later). The share there within 4 s counts every
+    // turnover: 32% vs 10%.
+    expect(counterShare, greaterThan(patientShare * 2));
     // A fixed floor: at least 15% of these breaks reach the final third
-    // within 4 s (the patient side manages 0%).
+    // within 4 s.
     expect(counterShare, greaterThanOrEqualTo(0.15));
   });
 
