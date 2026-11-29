@@ -58,13 +58,23 @@ import 'package:fnm/features/world_pack/world_pack_providers.dart'
 /// The manager's played matches, newest first, with both sides' world
 /// positions — the raw material both Y and the public's mood are built from.
 ///
-/// Ranks are the ones frozen at the start of the cycle each match was played
-/// in (see [seedRankByIdProvider]), the reading the board uses too. They used
-/// to be today's live ranking, which already holds the match's own result:
-/// Montenegro beat Sweden 6-2, climbed while Sweden dropped, and the same
-/// night was re-read as a win between nearer equals. Every older result was
-/// re-judged each time the ranking moved, too. A frozen baseline does
-/// neither.
+/// Ranks are the live world positions both sides held just before kick-off,
+/// kept on the fixture when its result was recorded
+/// ([Fixture.homeWorldRank]): the ranking screen's numbers on the night, so
+/// "they were N places above us" is the gap the manager could see. They
+/// used to be today's live ranking, which already holds the match's own
+/// result: Montenegro beat Sweden 6-2, climbed while Sweden dropped, and the
+/// same night was re-read as a win between nearer equals, every older result
+/// re-judged each time the ranking moved. Then they were the ranking frozen
+/// at the cycle's start, which neither moves nor holds the match, but can be
+/// dozens of places from the live table by the time a match is played: a
+/// side that had climbed to 20th was still quoted from its 62nd.
+///
+/// A match played before the positions were kept (an older save) falls
+/// back to that frozen baseline for its cycle (see [seedRankByIdProvider]).
+/// Today's live ranking would be nearer for the newest of them, but it holds
+/// that match's own result and everything since, and would bring back the
+/// re-judging above; the baseline at least never moves.
 typedef YJudged = ({
   String opponent,
   int nationRank,
@@ -132,12 +142,22 @@ final AutoDisposeFutureProviderFamily<List<YJudged>, int> yJudgedProvider =
         final opponentId = home ? f.awayNationId : f.homeNationId;
         final opponent = nations[opponentId];
         if (opponent == null) continue;
-        final ranks = await ranksOn(f.date);
-        int rankOf(int id) => ranks[id] ?? nations[id]?.ranking ?? total;
+        final int nationRank;
+        final int opponentRank;
+        if (f.homeWorldRank case final hr? when f.awayWorldRank != null) {
+          // As the ranking screen stood at kick-off.
+          nationRank = home ? hr : f.awayWorldRank!;
+          opponentRank = home ? f.awayWorldRank! : hr;
+        } else {
+          final ranks = await ranksOn(f.date);
+          int rankOf(int id) => ranks[id] ?? nations[id]?.ranking ?? total;
+          nationRank = rankOf(career.nationId);
+          opponentRank = rankOf(opponentId);
+        }
         out.add((
           opponent: opponent.name,
-          nationRank: rankOf(career.nationId),
-          opponentRank: rankOf(opponentId),
+          nationRank: nationRank,
+          opponentRank: opponentRank,
           // The level score a shootout was played from, not the stored one
           // that credits the winner an extra goal ([Fixture.shownHomeScore]):
           // the feed quotes this scoreline.

@@ -25,6 +25,12 @@ abstract class Fixture with _$Fixture {
     @Default(false) bool afterExtraTime,
     int? homePenalties,
     int? awayPenalties,
+
+    /// Both sides' live world positions just before kick-off (1 = top, the
+    /// ranking screen's numbering); null when not recorded (unplayed, or
+    /// played on a save from before they were kept).
+    int? homeWorldRank,
+    int? awayWorldRank,
   }) = _Fixture;
 
   const Fixture._();

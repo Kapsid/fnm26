@@ -74,6 +74,7 @@ import 'package:fnm/domain/services/player/discipline.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/press/playoff_draw_note.dart';
 import 'package:fnm/domain/services/ranking/elo.dart';
+import 'package:fnm/domain/services/ranking/world_position.dart';
 import 'package:fnm/domain/services/squad/friendly_rotation.dart';
 import 'package:fnm/domain/services/squad/nomination.dart';
 import 'package:fnm/domain/services/stats/spot_lines.dart';
@@ -1028,6 +1029,27 @@ class SeasonService implements LiveMatchSeason {
     _rankCareer = careerId;
   }
 
+  /// Both sides of [f]'s live world positions as they stand now, on the
+  /// in-memory points — read just before its result is recorded, so before
+  /// [_bumpRank] moves them. [world] is the career's whole world, the set the
+  /// ranking screen numbers. Null until [_ensureRank] has run.
+  ///
+  /// Kept on the fixture because nothing else remembers them: the points
+  /// table holds only today's values, and the cycle's frozen baseline can be
+  /// dozens of places from what the ranking screen showed on the night.
+  ({int home, int away})? _kickoffRanks(Fixture f, Iterable<Nation> world) {
+    final pts = _rankPoints;
+    if (pts == null) return null;
+    int at(int id) {
+      for (final n in world) {
+        if (n.id == id) return worldPositionOf(n, world, pts);
+      }
+      return world.length;
+    }
+
+    return (home: at(f.homeNationId), away: at(f.awayNationId));
+  }
+
   /// The World Cup finals rounds. Their results never move the ranking live —
   /// while the tournament is on the table sits still, and the whole run is
   /// settled in one heavier pass once the champion is known (see
@@ -1496,6 +1518,7 @@ class SeasonService implements LiveMatchSeason {
     for (final goals in play.goalBatches) {
       if (goals.isNotEmpty) await _comp.recordGoals(goals);
     }
+    final kickoff = _kickoffRanks(f, nations.values);
     await _comp.recordResult(
       fixtureId: f.id,
       homeScore: play.homeScore,
@@ -1503,6 +1526,8 @@ class SeasonService implements LiveMatchSeason {
       afterExtraTime: play.afterExtraTime,
       homePenalties: play.homePens,
       awayPenalties: play.awayPens,
+      homeWorldRank: kickoff?.home,
+      awayWorldRank: kickoff?.away,
     );
     _bumpRank(
       f,
@@ -3388,6 +3413,10 @@ class SeasonService implements LiveMatchSeason {
         as = ko.awayScore;
       }
     }
+    final kickoff = _kickoffRanks(
+      fixture,
+      (await _nationsById(careerId)).values,
+    );
     await _comp.recordResult(
       fixtureId: fixture.id,
       homeScore: hs,
@@ -3395,6 +3424,8 @@ class SeasonService implements LiveMatchSeason {
       afterExtraTime: aet,
       homePenalties: homePens,
       awayPenalties: awayPens,
+      homeWorldRank: kickoff?.home,
+      awayWorldRank: kickoff?.away,
     );
     _bumpRank(fixture, fixture.homeNationId, fixture.awayNationId, hs, as);
     // Persist the engine's actual scorers for the player's match. An own

@@ -698,6 +698,14 @@ class Fixtures extends Table {
   /// results can show "(pens 4-3)".
   IntColumn get homePenalties => integer().nullable()();
   IntColumn get awayPenalties => integer().nullable()();
+
+  /// Both sides' live world positions (1 = top, over the career's whole
+  /// world, as the ranking screen numbers them) just before kick-off: read
+  /// when the result is recorded, before the match's own result moves the
+  /// points. What the Y feed and the press quote a ranking gap from. Null
+  /// for a fixture not yet played, and for one played before schema 60.
+  IntColumn get homeWorldRank => integer().nullable()();
+  IntColumn get awayWorldRank => integer().nullable()();
 }
 
 /// A goal scored in a fixture, attributed to a player (for top-scorer charts).
