@@ -17,6 +17,7 @@ import '../../generated_migrations/schema_v55.dart' as v55;
 import '../../generated_migrations/schema_v56.dart' as v56;
 import '../../generated_migrations/schema_v57.dart' as v57;
 import '../../generated_migrations/schema_v58.dart' as v58;
+import '../../generated_migrations/schema_v59.dart' as v59;
 
 /// Guards the promise that a save survives a schema bump.
 ///
@@ -634,6 +635,40 @@ void main() {
       final r = await db.select(db.playerRatings).getSingle();
       expect((r.playerId, r.rating, r.goals), (77, 7.5, 2));
       expect(await db.select(db.positionStarts).get(), isEmpty);
+    },
+  );
+
+  test(
+    '59 -> 60 keeps every result, with no kick-off positions on it',
+    () async {
+      // 60 keeps both sides' world positions at kick-off on the fixture: a
+      // match played before reads as not recorded, and is judged on the
+      // cycle's frozen baseline as it always was.
+      expect(AppDatabase.currentSchemaVersion, greaterThanOrEqualTo(60));
+      final schema = await verifier.schemaAt(59);
+      final old = v59.DatabaseAtV59(schema.newConnection());
+      await old.customStatement('PRAGMA foreign_keys = OFF');
+      await old.customStatement(
+        'INSERT INTO fixtures (id, career_id, competition_id, matchday, date, '
+        'home_nation_id, away_nation_id, home_score, away_score, played) '
+        'VALUES (9, 1, 4, 1, 0, 35, 51, 6, 2, 1)',
+      );
+      await old.close();
+
+      final db = AppDatabase.forTesting(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 60);
+      final f = await db.select(db.fixtures).getSingle();
+      expect(
+        (f.homeNationId, f.homeScore, f.awayScore, f.played),
+        (
+          35,
+          6,
+          2,
+          true,
+        ),
+      );
+      expect((f.homeWorldRank, f.awayWorldRank), (null, null));
     },
   );
 

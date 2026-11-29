@@ -171,7 +171,15 @@ class PressDesk {
     // A match is called now or never: the desk would skip it as stale anyway.
     if (now.difference(latest.date).inDays > staleDays) return;
     final ranking = await _ref.read(worldRankingProvider(careerId).future);
-    int rankOf(int id) => ranking?.position[id] ?? 100;
+    // Each match is read on both sides' positions at its kick-off, kept on
+    // the fixture; today's live ranking already holds the match's own result
+    // (and every one since), so it is only the fallback for a match played
+    // before the positions were kept.
+    int rankOf(Fixture f, int id) =>
+        (id == f.homeNationId ? f.homeWorldRank : null) ??
+        (id == f.awayNationId ? f.awayWorldRank : null) ??
+        ranking?.position[id] ??
+        100;
     final played = [
       for (final f in recent)
         (
@@ -194,8 +202,9 @@ class PressDesk {
                     o.matchday > f.matchday,
               ),
           standing: Expectation.standing(
-            nationRank: rankOf(career.nationId),
+            nationRank: rankOf(f, career.nationId),
             opponentRank: rankOf(
+              f,
               f.homeNationId == career.nationId
                   ? f.awayNationId
                   : f.homeNationId,

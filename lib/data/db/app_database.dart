@@ -100,7 +100,7 @@ class AppDatabase extends _$AppDatabase {
   /// full set of upgrade paths from it — see `schema_migration_test.dart`.
   /// A hand-written list of paths is a step somebody forgets on the bump that
   /// matters.
-  static const int currentSchemaVersion = 59;
+  static const int currentSchemaVersion = 60;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -396,6 +396,14 @@ class AppDatabase extends _$AppDatabase {
         // somewhere new.
         from58To59: (m, schema) async {
           await m.createTable(schema.positionStarts);
+        },
+        // 59 -> 60: both sides' world positions at kick-off on every
+        // fixture, nullable. A match played before reads as not recorded,
+        // and the Y feed judges it on the cycle's frozen baseline as it
+        // always did.
+        from59To60: (m, schema) async {
+          await m.addColumn(schema.fixtures, schema.fixtures.homeWorldRank);
+          await m.addColumn(schema.fixtures, schema.fixtures.awayWorldRank);
         },
       )(m, from, to);
     },

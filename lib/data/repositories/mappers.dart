@@ -73,6 +73,8 @@ extension FixtureRowMapper on FixtureRow {
     afterExtraTime: afterExtraTime,
     homePenalties: homePenalties,
     awayPenalties: awayPenalties,
+    homeWorldRank: homeWorldRank,
+    awayWorldRank: awayWorldRank,
   );
 }
 

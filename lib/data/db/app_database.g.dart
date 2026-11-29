@@ -3742,6 +3742,28 @@ class $FixturesTable extends Fixtures
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _homeWorldRankMeta = const VerificationMeta(
+    'homeWorldRank',
+  );
+  @override
+  late final GeneratedColumn<int> homeWorldRank = GeneratedColumn<int>(
+    'home_world_rank',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _awayWorldRankMeta = const VerificationMeta(
+    'awayWorldRank',
+  );
+  @override
+  late final GeneratedColumn<int> awayWorldRank = GeneratedColumn<int>(
+    'away_world_rank',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -3759,6 +3781,8 @@ class $FixturesTable extends Fixtures
     afterExtraTime,
     homePenalties,
     awayPenalties,
+    homeWorldRank,
+    awayWorldRank,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3889,6 +3913,24 @@ class $FixturesTable extends Fixtures
         ),
       );
     }
+    if (data.containsKey('home_world_rank')) {
+      context.handle(
+        _homeWorldRankMeta,
+        homeWorldRank.isAcceptableOrUnknown(
+          data['home_world_rank']!,
+          _homeWorldRankMeta,
+        ),
+      );
+    }
+    if (data.containsKey('away_world_rank')) {
+      context.handle(
+        _awayWorldRankMeta,
+        awayWorldRank.isAcceptableOrUnknown(
+          data['away_world_rank']!,
+          _awayWorldRankMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -3958,6 +4000,14 @@ class $FixturesTable extends Fixtures
         DriftSqlType.int,
         data['${effectivePrefix}away_penalties'],
       ),
+      homeWorldRank: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}home_world_rank'],
+      ),
+      awayWorldRank: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}away_world_rank'],
+      ),
     );
   }
 
@@ -3991,6 +4041,14 @@ class FixtureRow extends DataClass implements Insertable<FixtureRow> {
   /// results can show "(pens 4-3)".
   final int? homePenalties;
   final int? awayPenalties;
+
+  /// Both sides' live world positions (1 = top, over the career's whole
+  /// world, as the ranking screen numbers them) just before kick-off: read
+  /// when the result is recorded, before the match's own result moves the
+  /// points. What the Y feed and the press quote a ranking gap from. Null
+  /// for a fixture not yet played, and for one played before schema 60.
+  final int? homeWorldRank;
+  final int? awayWorldRank;
   const FixtureRow({
     required this.id,
     required this.careerId,
@@ -4007,6 +4065,8 @@ class FixtureRow extends DataClass implements Insertable<FixtureRow> {
     required this.afterExtraTime,
     this.homePenalties,
     this.awayPenalties,
+    this.homeWorldRank,
+    this.awayWorldRank,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -4037,6 +4097,12 @@ class FixtureRow extends DataClass implements Insertable<FixtureRow> {
     }
     if (!nullToAbsent || awayPenalties != null) {
       map['away_penalties'] = Variable<int>(awayPenalties);
+    }
+    if (!nullToAbsent || homeWorldRank != null) {
+      map['home_world_rank'] = Variable<int>(homeWorldRank);
+    }
+    if (!nullToAbsent || awayWorldRank != null) {
+      map['away_world_rank'] = Variable<int>(awayWorldRank);
     }
     return map;
   }
@@ -4070,6 +4136,12 @@ class FixtureRow extends DataClass implements Insertable<FixtureRow> {
       awayPenalties: awayPenalties == null && nullToAbsent
           ? const Value.absent()
           : Value(awayPenalties),
+      homeWorldRank: homeWorldRank == null && nullToAbsent
+          ? const Value.absent()
+          : Value(homeWorldRank),
+      awayWorldRank: awayWorldRank == null && nullToAbsent
+          ? const Value.absent()
+          : Value(awayWorldRank),
     );
   }
 
@@ -4094,6 +4166,8 @@ class FixtureRow extends DataClass implements Insertable<FixtureRow> {
       afterExtraTime: serializer.fromJson<bool>(json['afterExtraTime']),
       homePenalties: serializer.fromJson<int?>(json['homePenalties']),
       awayPenalties: serializer.fromJson<int?>(json['awayPenalties']),
+      homeWorldRank: serializer.fromJson<int?>(json['homeWorldRank']),
+      awayWorldRank: serializer.fromJson<int?>(json['awayWorldRank']),
     );
   }
   @override
@@ -4115,6 +4189,8 @@ class FixtureRow extends DataClass implements Insertable<FixtureRow> {
       'afterExtraTime': serializer.toJson<bool>(afterExtraTime),
       'homePenalties': serializer.toJson<int?>(homePenalties),
       'awayPenalties': serializer.toJson<int?>(awayPenalties),
+      'homeWorldRank': serializer.toJson<int?>(homeWorldRank),
+      'awayWorldRank': serializer.toJson<int?>(awayWorldRank),
     };
   }
 
@@ -4134,6 +4210,8 @@ class FixtureRow extends DataClass implements Insertable<FixtureRow> {
     bool? afterExtraTime,
     Value<int?> homePenalties = const Value.absent(),
     Value<int?> awayPenalties = const Value.absent(),
+    Value<int?> homeWorldRank = const Value.absent(),
+    Value<int?> awayWorldRank = const Value.absent(),
   }) => FixtureRow(
     id: id ?? this.id,
     careerId: careerId ?? this.careerId,
@@ -4154,6 +4232,12 @@ class FixtureRow extends DataClass implements Insertable<FixtureRow> {
     awayPenalties: awayPenalties.present
         ? awayPenalties.value
         : this.awayPenalties,
+    homeWorldRank: homeWorldRank.present
+        ? homeWorldRank.value
+        : this.homeWorldRank,
+    awayWorldRank: awayWorldRank.present
+        ? awayWorldRank.value
+        : this.awayWorldRank,
   );
   FixtureRow copyWithCompanion(FixturesCompanion data) {
     return FixtureRow(
@@ -4184,6 +4268,12 @@ class FixtureRow extends DataClass implements Insertable<FixtureRow> {
       awayPenalties: data.awayPenalties.present
           ? data.awayPenalties.value
           : this.awayPenalties,
+      homeWorldRank: data.homeWorldRank.present
+          ? data.homeWorldRank.value
+          : this.homeWorldRank,
+      awayWorldRank: data.awayWorldRank.present
+          ? data.awayWorldRank.value
+          : this.awayWorldRank,
     );
   }
 
@@ -4204,7 +4294,9 @@ class FixtureRow extends DataClass implements Insertable<FixtureRow> {
           ..write('round: $round, ')
           ..write('afterExtraTime: $afterExtraTime, ')
           ..write('homePenalties: $homePenalties, ')
-          ..write('awayPenalties: $awayPenalties')
+          ..write('awayPenalties: $awayPenalties, ')
+          ..write('homeWorldRank: $homeWorldRank, ')
+          ..write('awayWorldRank: $awayWorldRank')
           ..write(')'))
         .toString();
   }
@@ -4226,6 +4318,8 @@ class FixtureRow extends DataClass implements Insertable<FixtureRow> {
     afterExtraTime,
     homePenalties,
     awayPenalties,
+    homeWorldRank,
+    awayWorldRank,
   );
   @override
   bool operator ==(Object other) =>
@@ -4245,7 +4339,9 @@ class FixtureRow extends DataClass implements Insertable<FixtureRow> {
           other.round == this.round &&
           other.afterExtraTime == this.afterExtraTime &&
           other.homePenalties == this.homePenalties &&
-          other.awayPenalties == this.awayPenalties);
+          other.awayPenalties == this.awayPenalties &&
+          other.homeWorldRank == this.homeWorldRank &&
+          other.awayWorldRank == this.awayWorldRank);
 }
 
 class FixturesCompanion extends UpdateCompanion<FixtureRow> {
@@ -4264,6 +4360,8 @@ class FixturesCompanion extends UpdateCompanion<FixtureRow> {
   final Value<bool> afterExtraTime;
   final Value<int?> homePenalties;
   final Value<int?> awayPenalties;
+  final Value<int?> homeWorldRank;
+  final Value<int?> awayWorldRank;
   const FixturesCompanion({
     this.id = const Value.absent(),
     this.careerId = const Value.absent(),
@@ -4280,6 +4378,8 @@ class FixturesCompanion extends UpdateCompanion<FixtureRow> {
     this.afterExtraTime = const Value.absent(),
     this.homePenalties = const Value.absent(),
     this.awayPenalties = const Value.absent(),
+    this.homeWorldRank = const Value.absent(),
+    this.awayWorldRank = const Value.absent(),
   });
   FixturesCompanion.insert({
     this.id = const Value.absent(),
@@ -4297,6 +4397,8 @@ class FixturesCompanion extends UpdateCompanion<FixtureRow> {
     this.afterExtraTime = const Value.absent(),
     this.homePenalties = const Value.absent(),
     this.awayPenalties = const Value.absent(),
+    this.homeWorldRank = const Value.absent(),
+    this.awayWorldRank = const Value.absent(),
   }) : careerId = Value(careerId),
        competitionId = Value(competitionId),
        matchday = Value(matchday),
@@ -4319,6 +4421,8 @@ class FixturesCompanion extends UpdateCompanion<FixtureRow> {
     Expression<bool>? afterExtraTime,
     Expression<int>? homePenalties,
     Expression<int>? awayPenalties,
+    Expression<int>? homeWorldRank,
+    Expression<int>? awayWorldRank,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -4336,6 +4440,8 @@ class FixturesCompanion extends UpdateCompanion<FixtureRow> {
       if (afterExtraTime != null) 'after_extra_time': afterExtraTime,
       if (homePenalties != null) 'home_penalties': homePenalties,
       if (awayPenalties != null) 'away_penalties': awayPenalties,
+      if (homeWorldRank != null) 'home_world_rank': homeWorldRank,
+      if (awayWorldRank != null) 'away_world_rank': awayWorldRank,
     });
   }
 
@@ -4355,6 +4461,8 @@ class FixturesCompanion extends UpdateCompanion<FixtureRow> {
     Value<bool>? afterExtraTime,
     Value<int?>? homePenalties,
     Value<int?>? awayPenalties,
+    Value<int?>? homeWorldRank,
+    Value<int?>? awayWorldRank,
   }) {
     return FixturesCompanion(
       id: id ?? this.id,
@@ -4372,6 +4480,8 @@ class FixturesCompanion extends UpdateCompanion<FixtureRow> {
       afterExtraTime: afterExtraTime ?? this.afterExtraTime,
       homePenalties: homePenalties ?? this.homePenalties,
       awayPenalties: awayPenalties ?? this.awayPenalties,
+      homeWorldRank: homeWorldRank ?? this.homeWorldRank,
+      awayWorldRank: awayWorldRank ?? this.awayWorldRank,
     );
   }
 
@@ -4423,6 +4533,12 @@ class FixturesCompanion extends UpdateCompanion<FixtureRow> {
     if (awayPenalties.present) {
       map['away_penalties'] = Variable<int>(awayPenalties.value);
     }
+    if (homeWorldRank.present) {
+      map['home_world_rank'] = Variable<int>(homeWorldRank.value);
+    }
+    if (awayWorldRank.present) {
+      map['away_world_rank'] = Variable<int>(awayWorldRank.value);
+    }
     return map;
   }
 
@@ -4443,7 +4559,9 @@ class FixturesCompanion extends UpdateCompanion<FixtureRow> {
           ..write('round: $round, ')
           ..write('afterExtraTime: $afterExtraTime, ')
           ..write('homePenalties: $homePenalties, ')
-          ..write('awayPenalties: $awayPenalties')
+          ..write('awayPenalties: $awayPenalties, ')
+          ..write('homeWorldRank: $homeWorldRank, ')
+          ..write('awayWorldRank: $awayWorldRank')
           ..write(')'))
         .toString();
   }
@@ -28267,6 +28385,8 @@ typedef $$FixturesTableCreateCompanionBuilder =
       Value<bool> afterExtraTime,
       Value<int?> homePenalties,
       Value<int?> awayPenalties,
+      Value<int?> homeWorldRank,
+      Value<int?> awayWorldRank,
     });
 typedef $$FixturesTableUpdateCompanionBuilder =
     FixturesCompanion Function({
@@ -28285,6 +28405,8 @@ typedef $$FixturesTableUpdateCompanionBuilder =
       Value<bool> afterExtraTime,
       Value<int?> homePenalties,
       Value<int?> awayPenalties,
+      Value<int?> homeWorldRank,
+      Value<int?> awayWorldRank,
     });
 
 final class $$FixturesTableReferences
@@ -28482,6 +28604,16 @@ class $$FixturesTableFilterComposer
 
   ColumnFilters<int> get awayPenalties => $composableBuilder(
     column: $table.awayPenalties,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get homeWorldRank => $composableBuilder(
+    column: $table.homeWorldRank,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get awayWorldRank => $composableBuilder(
+    column: $table.awayWorldRank,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -28724,6 +28856,16 @@ class $$FixturesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get homeWorldRank => $composableBuilder(
+    column: $table.homeWorldRank,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get awayWorldRank => $composableBuilder(
+    column: $table.awayWorldRank,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$CareersTableOrderingComposer get careerId {
     final $$CareersTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -28846,6 +28988,16 @@ class $$FixturesTableAnnotationComposer
 
   GeneratedColumn<int> get awayPenalties => $composableBuilder(
     column: $table.awayPenalties,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get homeWorldRank => $composableBuilder(
+    column: $table.homeWorldRank,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get awayWorldRank => $composableBuilder(
+    column: $table.awayWorldRank,
     builder: (column) => column,
   );
 
@@ -29070,6 +29222,8 @@ class $$FixturesTableTableManager
                 Value<bool> afterExtraTime = const Value.absent(),
                 Value<int?> homePenalties = const Value.absent(),
                 Value<int?> awayPenalties = const Value.absent(),
+                Value<int?> homeWorldRank = const Value.absent(),
+                Value<int?> awayWorldRank = const Value.absent(),
               }) => FixturesCompanion(
                 id: id,
                 careerId: careerId,
@@ -29086,6 +29240,8 @@ class $$FixturesTableTableManager
                 afterExtraTime: afterExtraTime,
                 homePenalties: homePenalties,
                 awayPenalties: awayPenalties,
+                homeWorldRank: homeWorldRank,
+                awayWorldRank: awayWorldRank,
               ),
           createCompanionCallback:
               ({
@@ -29104,6 +29260,8 @@ class $$FixturesTableTableManager
                 Value<bool> afterExtraTime = const Value.absent(),
                 Value<int?> homePenalties = const Value.absent(),
                 Value<int?> awayPenalties = const Value.absent(),
+                Value<int?> homeWorldRank = const Value.absent(),
+                Value<int?> awayWorldRank = const Value.absent(),
               }) => FixturesCompanion.insert(
                 id: id,
                 careerId: careerId,
@@ -29120,6 +29278,8 @@ class $$FixturesTableTableManager
                 afterExtraTime: afterExtraTime,
                 homePenalties: homePenalties,
                 awayPenalties: awayPenalties,
+                homeWorldRank: homeWorldRank,
+                awayWorldRank: awayWorldRank,
               ),
           withReferenceMapper: (p0) => p0
               .map(

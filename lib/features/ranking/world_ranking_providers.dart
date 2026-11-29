@@ -8,6 +8,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/seed_ranking_repository.dart';
 import 'package:fnm/domain/services/ranking/elo.dart';
+import 'package:fnm/domain/services/ranking/world_position.dart';
 
 /// World ranking data: nations ordered by their live points, each nation's
 /// current points and world position, and how far it has moved from where the
@@ -295,12 +296,7 @@ final AutoDisposeFutureProviderFamily<RankingData?, int> worldRankingProvider =
       );
 
       final ordered = [...nations]
-        ..sort((a, b) {
-          final byPoints = (points[b.id] ?? Elo.base).compareTo(
-            points[a.id] ?? Elo.base,
-          );
-          return byPoints != 0 ? byPoints : a.ranking.compareTo(b.ranking);
-        });
+        ..sort((a, b) => compareWorldRank(a, b, points));
 
       final position = <int, int>{};
       final movement = <int, int>{};

@@ -360,6 +360,8 @@ class DriftCompetitionRepository implements CompetitionRepository {
     bool afterExtraTime = false,
     int? homePenalties,
     int? awayPenalties,
+    int? homeWorldRank,
+    int? awayWorldRank,
   }) async {
     await (_db.update(
       _db.fixtures,
@@ -371,6 +373,10 @@ class DriftCompetitionRepository implements CompetitionRepository {
         afterExtraTime: Value(afterExtraTime),
         homePenalties: Value(homePenalties),
         awayPenalties: Value(awayPenalties),
+        // Kept as they were when not given: a result re-recorded without
+        // them never forgets the positions it was played from.
+        homeWorldRank: Value.absentIfNull(homeWorldRank),
+        awayWorldRank: Value.absentIfNull(awayWorldRank),
       ),
     );
   }

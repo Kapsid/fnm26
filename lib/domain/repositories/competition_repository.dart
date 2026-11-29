@@ -409,6 +409,9 @@ abstract interface class CompetitionRepository {
 
   /// Records a fixture result. For a level knockout, [afterExtraTime] marks an
   /// ET finish and [homePenalties]/[awayPenalties] carry the shootout score.
+  /// [homeWorldRank]/[awayWorldRank] are both sides' live world positions
+  /// just before kick-off (see `Fixture.homeWorldRank`); left as stored when
+  /// null.
   Future<void> recordResult({
     required int fixtureId,
     required int homeScore,
@@ -416,6 +419,8 @@ abstract interface class CompetitionRepository {
     bool afterExtraTime,
     int? homePenalties,
     int? awayPenalties,
+    int? homeWorldRank,
+    int? awayWorldRank,
   });
 
   /// Moves an unplayed fixture to a new [date] (e.g. splitting a legacy save's
