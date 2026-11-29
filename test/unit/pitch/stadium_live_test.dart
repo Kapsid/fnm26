@@ -2,10 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/services/federation/sponsors.dart';
 import 'package:fnm/domain/services/match/stadium/daylight.dart';
-import 'package:fnm/domain/services/match/stadium/ground_character.dart';
 import 'package:fnm/domain/services/match/stadium/ground_sponsors.dart';
 import 'package:fnm/domain/services/match/stadium/kick_off.dart';
-import 'package:fnm/domain/services/match/stadium/scoreboard.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/features/match/pitch/ground_live.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
@@ -37,50 +35,29 @@ PitchStadium _sponsored(PitchStadium s, {Sponsor? career}) => PitchStadium(
 void main() {
   setUpAll(loadShotFonts);
 
-  group('scoreboard', () {
-    test('the tier follows the ground size', () {
-      expect(ScoreboardTier.of(GroundScale.old), ScoreboardTier.manual);
-      expect(ScoreboardTier.of(GroundScale.compact), ScoreboardTier.digital);
-      expect(ScoreboardTier.of(GroundScale.big), ScoreboardTier.video);
-      expect(ScoreboardTier.forCapacity(5000), ScoreboardTier.manual);
-      expect(ScoreboardTier.forCapacity(12000), ScoreboardTier.digital);
-      expect(ScoreboardTier.forCapacity(60000), ScoreboardTier.video);
-      expect(ScoreboardTier.video.showsScorer, isTrue);
-      expect(ScoreboardTier.digital.showsScorer, isFalse);
-      expect(ScoreboardTier.manual.showsCodes, isFalse);
-    });
-
-    test('the board writes the header clock as a board does', () {
-      expect(shotBoard(clock: '37').boardClock, "37'");
-      expect(shotBoard(clock: '90+2').boardClock, "90+2'");
-      expect(shotBoard(clock: 'ET 95').boardClock, "95'");
-      expect(shotBoard(clock: 'FULL TIME').boardClock, 'FULL TIME');
-    });
-
+  group('ground live', () {
     test('a goal is marked only when the score goes up', () {
       final m = pitchMatch(seed: 5);
       final live = GroundLive(kits: pitchStadiumFor(m).kits)
-        ..setBoard(shotBoard(home: 1, away: 0), at: 10);
-      expect(live.goalAt, isNull, reason: 'the first board marks nothing');
+        ..setScore(shotScore(home: 1, away: 0), at: 10);
+      expect(live.goalAt, isNull, reason: 'the first score marks nothing');
       live
-        ..setBoard(shotBoard(home: 1, away: 0, clock: '12'), at: 20)
+        ..setScore(shotScore(home: 1, away: 0), at: 20)
         ..tick(20);
       expect(live.goalAt, isNull);
       live
-        ..setBoard(shotBoard(home: 1, away: 1, clock: '13'), at: 30)
+        ..setScore(shotScore(home: 1, away: 1), at: 30)
         ..tick(31);
       expect(live.goalAt, 30);
       expect(live.goalHome, isFalse);
-      expect(live.flashColours, isNotNull);
-      live.tick(30 + GroundLive.flashSeconds + 1);
-      expect(live.flashColours, isNull);
+      expect(live.sinceGoal, closeTo(1, 1e-9));
       live.dispose();
     });
 
     test('the painter repaints only when what it shows changes', () {
       final m = pitchMatch(seed: 5);
       final live = GroundLive(kits: pitchStadiumFor(m).kits)
-        ..setBoard(shotBoard(), at: 0);
+        ..setScore(shotScore(), at: 0);
       var repaints = 0;
       live.addListener(() => repaints++);
       for (var t = 0.0; t < 3.9; t += 1 / 60) {
@@ -90,12 +67,13 @@ void main() {
       live.dispose();
     });
 
-    testWidgets('each board paints, day and night', (tester) async {
+    testWidgets('every size of ground paints, day and night, with no '
+        'scoreboard of its own', (tester) async {
       final m = pitchMatch(seed: 5);
       for (final (name, capacity) in const [
-        ('board_manual', 5000),
-        ('board_digital', 14000),
-        ('board_video', 62000),
+        ('ground_old', 5000),
+        ('ground_compact', 14000),
+        ('ground_big', 62000),
       ]) {
         final stadium = pitchStadiumFor(
           m,
@@ -103,8 +81,8 @@ void main() {
           kickOff: const KickOffTime(20, 45),
         );
         final live = GroundLive(kits: stadium.kits)
-          ..setBoard(shotBoard(home: 1), at: 0)
-          ..setBoard(shotBoard(), at: 10)
+          ..setScore(shotScore(home: 1), at: 0)
+          ..setScore(shotScore(), at: 10)
           ..tick(12);
         await stadiumShot(tester, '${name}_day', stadium, live: live);
         await stadiumShot(
@@ -114,12 +92,7 @@ void main() {
           live: live,
           light: PitchLight.night,
         );
-        expect(live.anchors!.boards, isNotEmpty, reason: name);
-        expect(
-          live.anchors!.tier,
-          ScoreboardTier.forCapacity(capacity),
-          reason: name,
-        );
+        expect(live.anchors, isNotNull, reason: name);
         live.dispose();
       }
     });
@@ -165,7 +138,7 @@ void main() {
       }
     });
 
-    testWidgets('the boards carry them and the LEDs flash a goal', (
+    testWidgets('the boards carry them, through a goal too', (
       tester,
     ) async {
       final m = pitchMatch(seed: 5);
@@ -174,14 +147,14 @@ void main() {
         career: SponsorBrand.velocell,
       );
       final live = GroundLive(kits: stadium.kits, sponsors: stadium.sponsors)
-        ..setBoard(shotBoard(home: 1), at: 0)
+        ..setScore(shotScore(home: 1), at: 0)
         ..tick(3);
       await stadiumShot(tester, 'sponsors_led', stadium, live: live);
       live
-        ..setBoard(shotBoard(), at: 10)
+        ..setScore(shotScore(), at: 10)
         ..tick(11);
-      expect(live.flashColours, isNotNull);
-      await stadiumShot(tester, 'sponsors_led_goal_flash', stadium, live: live);
+      expect(live.goalAt, 10);
+      await stadiumShot(tester, 'sponsors_led_goal', stadium, live: live);
       expect(live.anchors!.led, isNotEmpty);
       live.dispose();
     });

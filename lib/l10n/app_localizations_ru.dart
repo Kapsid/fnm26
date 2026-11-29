@@ -7272,9 +7272,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get matchClockPenalties => 'ПЕНАЛЬТИ';
 
   @override
-  String get pitchScoreboardGoal => 'ГОЛ';
-
-  @override
   String get matchClockFullTimePenalties => 'МАТЧ ОКОНЧЕН · ПЕНАЛЬТИ';
 
   @override

@@ -7313,9 +7313,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get matchClockPenalties => 'ركلات الترجيح';
 
   @override
-  String get pitchScoreboardGoal => 'هدف';
-
-  @override
   String get matchClockFullTimePenalties => 'نهاية المباراة · ركلات الترجيح';
 
   @override

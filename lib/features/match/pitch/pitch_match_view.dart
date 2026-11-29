@@ -67,7 +67,7 @@ class PitchMatchView extends ConsumerStatefulWidget {
     this.names = const {},
     this.onReady,
     this.shootout,
-    this.board,
+    this.score,
     super.key,
   });
 
@@ -87,9 +87,9 @@ class PitchMatchView extends ConsumerStatefulWidget {
   /// goal and the kicks are drawn in place of the match's players.
   final ShootoutStageController? shootout;
 
-  /// What the ground's scoreboard shows: the score and the clock as the
-  /// match screen's header reads them (null draws the board blank).
-  final PitchScoreboard? board;
+  /// The score as the match screen's header reads it: the fans' moments
+  /// (a goal's celebration, a wave, the torches) follow it.
+  final PitchScore? score;
 
   /// How far in the camera sits: a touch wide of the pitch, so the near
   /// corners and both end stands keep clear of the frame's edges.
@@ -143,8 +143,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   final _showOpacity = ValueNotifier<double>(0);
   WeatherOverlay? _weather;
 
-  /// The ground's live parts: the scoreboard, the LED boards, the nets and
-  /// the fans' moments (see [GroundLive]).
+  /// The ground's live parts: the LED boards, the nets and the fans'
+  /// moments (see [GroundLive]).
   late final GroundLive _live = GroundLive(
     kits: widget.stadium.kits,
     sponsors: widget.stadium.sponsors,
@@ -186,7 +186,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     });
     _penalty = _penaltyFor(widget.script);
     _live
-      ..setBoard(widget.board, at: _seconds)
+      ..setScore(widget.score, at: _seconds)
       ..nets = NetRipples.of(widget.script);
     widget.clock.addListener(_onClock);
     _onClock();
@@ -222,8 +222,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       _penalty = _penaltyFor(widget.script);
       _penaltyPainter = null;
     }
-    if (old.board != widget.board) {
-      _live.setBoard(widget.board, at: _seconds);
+    if (old.score != widget.score) {
+      _live.setScore(widget.score, at: _seconds);
     }
     _live
       ..kits = widget.stadium.kits

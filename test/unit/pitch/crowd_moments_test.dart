@@ -58,22 +58,16 @@ void main() {
   });
 
   group('the crowd', () {
-    PitchScoreboard board(int home, int away) => PitchScoreboard(
-      homeCode: 'CZE',
-      awayCode: 'POR',
-      home: home,
-      away: away,
-      clock: '70',
-    );
+    PitchScore score(int home, int away) => (home: home, away: away);
 
     test('a wave when the home side is comfortably ahead', () {
       final m = pitchMatch(seed: 5);
       final live = GroundLive(kits: pitchStadiumFor(m).kits)
-        ..setBoard(board(1, 0), at: 0)
+        ..setScore(score(1, 0), at: 0)
         ..minute = 75
         ..tick(GroundLive.waveEvery * 2 + 3);
       expect(live.waveAt, isNull, reason: 'one goal is not comfortable');
-      live.setBoard(board(3, 0), at: 100);
+      live.setScore(score(3, 0), at: 100);
       live.tick(GroundLive.waveEvery * 2 + 3);
       expect(live.waveAt, isNotNull);
       // Not in the seconds after a goal, and only part of each minute.
@@ -87,7 +81,7 @@ void main() {
     test('torches at an evening match late in a home win, or a shootout', () {
       final m = pitchMatch(seed: 5);
       final live = GroundLive(kits: pitchStadiumFor(m).kits)
-        ..setBoard(board(1, 0), at: 0)
+        ..setScore(score(1, 0), at: 0)
         ..minute = 85;
       expect(live.torches, 0, reason: 'by day');
       live.flood = 1;
@@ -98,7 +92,7 @@ void main() {
       expect(live.torches, 1);
       live
         ..shootout = false
-        ..setBoard(board(0, 1), at: 10)
+        ..setScore(score(0, 1), at: 10)
         ..minute = 88;
       expect(live.torches, 0, reason: 'not in a defeat');
       live.dispose();
@@ -119,7 +113,7 @@ void main() {
       );
       final live = GroundLive(kits: base.kits)
         ..choreoFlag = fra
-        ..setBoard(board(0, 0), at: 0)
+        ..setScore(score(0, 0), at: 0)
         ..minute = 0
         ..tick(0);
       await stadiumShot(tester, 'choreo_card_mosaic', base, live: live);
@@ -129,11 +123,11 @@ void main() {
       await stadiumShot(tester, 'choreo_giant_flag', base, live: live);
       live
         ..minute = 50
-        ..setBoard(board(1, 0), at: 40)
+        ..setScore(score(1, 0), at: 40)
         ..tick(41.2);
       await stadiumShot(tester, 'crowd_goal_celebration', base, live: live);
       live
-        ..setBoard(board(3, 0), at: 60)
+        ..setScore(score(3, 0), at: 60)
         ..minute = 72
         ..tick(140 + 6);
       await stadiumShot(tester, 'crowd_mexican_wave', base, live: live);

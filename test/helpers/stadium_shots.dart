@@ -15,7 +15,7 @@ import 'package:fnm/features/match/pitch/stadium_painter.dart';
 /// without it the scenes are painted and thrown away (a smoke test).
 final String? stadiumShotsDir = Platform.environment['STADIUM_SHOTS'];
 
-/// The app's own faces, for the boards' letters in a screenshot.
+/// The app's own faces, for the LED boards' letters in a screenshot.
 Future<void> loadShotFonts() async {
   for (final (family, path) in const [
     ('Hanken Grotesk', 'assets/fonts/HankenGrotesk-Variable.ttf'),
@@ -76,17 +76,8 @@ Future<void> stadiumShot(
   picture.dispose();
 }
 
-/// A board at [home]-[away] in minute [clock], NOVOTNY the last scorer.
-PitchScoreboard shotBoard({int home = 2, int away = 1, String clock = '67'}) =>
-    PitchScoreboard(
-      homeCode: 'CZE',
-      awayCode: 'POR',
-      home: home,
-      away: away,
-      clock: clock,
-      scorer: 'NOVOTNY',
-      scorerHome: true,
-    );
+/// The score at [home]-[away], as the match screen hands it to the ground.
+PitchScore shotScore({int home = 2, int away = 1}) => (home: home, away: away);
 
 /// [s] with its look swapped for [spec].
 PitchStadium withSpec(PitchStadium s, StadiumSpec spec) => PitchStadium(

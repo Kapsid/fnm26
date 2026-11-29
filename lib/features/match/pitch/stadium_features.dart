@@ -670,130 +670,14 @@ extension _StadiumFeatures on StadiumPainter {
     }
   }
 
-  // --- Screens ---------------------------------------------------------------
-
-  /// Where the big screens stand: one over the far left corner, or a giant
-  /// one over each end of an American-football bowl. Each is (bottom left,
-  /// bottom right, top right, top left) on screen. Every big ground has
-  /// one (its video scoreboard, see `ScoreboardTier`); a smaller ground has
-  /// a board of its own instead.
-  List<List<Offset>> get _screenQuads {
-    if (spec.scale != GroundScale.big) return const [];
-    final top = _tier(spec.tiers - 1);
-    final y = -_farFront - top.o1 * StadiumPainter._farDepthScale - 1;
-    final z0 = _farRoofTop * StadiumPainter._standRise + 1.5;
-    List<Offset> quad(double x0, double x1, double h) => [
-      _p(x0, y, z0),
-      _p(x1, y, z0),
-      _p(x1, y, z0 + h),
-      _p(x0, y, z0 + h),
-    ];
-    const l = PitchDims.length;
-    if (_sig.kind == GroundKind.gridironBowl) {
-      return [quad(-12, 12, 10), quad(l - 12, l + 12, 10)];
-    }
-    return [quad(-4, 12, 7)];
-  }
-
-  /// The screens' frames and their pictures: abstract blocks of the ground
-  /// nation's colours, never a word or an emblem.
-  void _screens(Canvas canvas) {
-    final quads = _screenQuads;
-    if (quads.isEmpty) return;
-    final g =
-        spec.groundColours ?? (spec.homeColour, AppColors.surfaceContainerHigh);
-    for (final q in quads) {
-      final frame = StadiumPainter._poly(q);
-      canvas.drawPath(frame, Paint()..color = const Color(0xFF14171B));
-      // The legs.
-      final leg = Paint()
-        ..strokeWidth = 1.0
-        ..color = AppColors.outlineVariant;
-      for (final f in [0.2, 0.8]) {
-        final b = Offset.lerp(q[0], q[1], f)!;
-        canvas.drawLine(b, b.translate(0, (q[0].dy - q[3].dy) * 0.5), leg);
-      }
-      Offset at(double u, double v) => Offset.lerp(
-        Offset.lerp(q[0], q[1], u),
-        Offset.lerp(q[3], q[2], u),
-        v,
-      )!;
-      const m = 0.07;
-      final display = StadiumPainter._poly([
-        at(m, m),
-        at(1 - m, m),
-        at(1 - m, 1 - m),
-        at(m, 1 - m),
-      ]);
-      canvas
-        ..save()
-        ..clipPath(display)
-        ..drawPath(
-          display,
-          Paint()
-            ..shader = ui.Gradient.linear(at(0, 0.5), at(1, 0.5), [
-              Color.lerp(g.$1, Colors.black, 0.35)!,
-              Color.lerp(g.$2, Colors.black, 0.45)!,
-            ]),
-        );
-      for (final (v0, v1) in [(0.62, 0.7), (0.3, 0.36)]) {
-        canvas.drawPath(
-          StadiumPainter._poly([
-            at(0.12, v0),
-            at(0.88, v0),
-            at(0.88, v1),
-            at(0.12, v1),
-          ]),
-          Paint()..color = Colors.white.withValues(alpha: 0.16),
-        );
-      }
-      canvas.restore();
-    }
-  }
-
-  /// A compact ground's digital scoreboard: a black board on two posts
-  /// over the far left corner's bank. The live layer lights its figures.
-  void _digitalBoard(Canvas canvas) {
-    if (ScoreboardTier.of(spec.scale) != ScoreboardTier.digital) return;
-    final q = _digitalBoardQuad;
-    final post = Paint()
-      ..strokeWidth = math.max(0.8, _ppm(-_farFront) * 0.2)
-      ..color = AppColors.outlineVariant;
-    for (final f in [0.18, 0.82]) {
-      final b = Offset.lerp(q[0], q[1], f)!;
-      canvas.drawLine(b, b.translate(0, (q[0].dy - q[3].dy) * 0.9), post);
-    }
-    canvas
-      ..drawPath(
-        StadiumPainter._poly(q),
-        Paint()..color = const Color(0xFF0D0F11),
-      )
-      ..drawPath(
-        StadiumPainter._poly(q),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.8
-          ..color = const Color(0xFF4A5056),
-      );
-  }
-
-  /// The screens, and the windows behind an open end, light up at night.
-  void _screenGlow(Canvas canvas) {
+  /// The windows behind an open end light up at night.
+  void _windowGlow(Canvas canvas) {
     final f = look.flood;
     if (f < 0.05) return;
     final lit = Paint()
       ..color = const Color(0xFFF2D08A).withValues(alpha: 0.75 * f);
     for (final b in _openEndBlocks) {
       _windows(canvas, b, lit, lit: true);
-    }
-    for (final q in _screenQuads) {
-      final r = Rect.fromPoints(q[0], q[2]);
-      canvas.drawRect(
-        r.inflate(r.height * 0.3),
-        Paint()
-          ..color = const Color(0xFFBFD3E8).withValues(alpha: 0.13 * f)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, r.height * 0.4),
-      );
     }
   }
 
@@ -841,8 +725,8 @@ extension _StadiumFeatures on StadiumPainter {
   }
 
   /// An old ground's home end: no stand, a grass bank rising away from the
-  /// goal, a fence along its foot and the old manual scoreboard on it.
-  void _openEndBank(Canvas canvas, _Seg s, {bool scoreboard = true}) {
+  /// goal and a fence along its foot.
+  void _openEndBank(Canvas canvas, _Seg s) {
     canvas.drawPath(
       StadiumPainter._band(
         (t) => _standPoint(s, t, -0.5, 0),
@@ -872,7 +756,6 @@ extension _StadiumFeatures on StadiumPainter {
       canvas.drawCircle(c, math.max(0.8, _ppm(_segY(s, t, o)) * 0.32), fan);
     }
     _fence(canvas, s, 0.05, 1);
-    if (scoreboard) _scoreboard(canvas);
   }
 
   static Color _fanTone(Color kit, double roll) => roll < 0.55
@@ -913,47 +796,6 @@ extension _StadiumFeatures on StadiumPainter {
     for (var i = 0; i <= n; i++) {
       final u = i / n;
       canvas.drawLine(at(u, 0), at(u, top + 0.2), post);
-    }
-  }
-
-  /// The old manual scoreboard on the open end's bank: a dark green board
-  /// on two posts, its number plates blank white tiles (no figure, no
-  /// word).
-  void _scoreboard(Canvas canvas) {
-    final q = _manualBoardQuad;
-    Offset at(double u, double v) =>
-        Offset.lerp(Offset.lerp(q[0], q[1], u), Offset.lerp(q[3], q[2], u), v)!;
-    final post = Paint()
-      ..strokeWidth = math.max(0.8, _ppm(18) * 0.22)
-      ..color = const Color(0xFF3E3A34);
-    for (final u in [0.12, 0.88]) {
-      final b = at(u, 0);
-      canvas.drawLine(b, b.translate(0, (q[0].dy - q[3].dy) * 0.4), post);
-    }
-    final face = StadiumPainter._poly([at(0, 0), at(1, 0), at(1, 1), at(0, 1)]);
-    canvas
-      ..drawPath(face, Paint()..color = const Color(0xFF1E3A2A))
-      ..drawPath(
-        face,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.7
-          ..color = const Color(0xFFD9D4C4).withValues(alpha: 0.55),
-      );
-    final tile = Paint()
-      ..color = const Color(0xFFE8E4D8).withValues(alpha: 0.8);
-    for (final (v0, v1) in [(0.18, 0.42), (0.56, 0.8)]) {
-      for (final (u0, u1) in [(0.12, 0.3), (0.36, 0.54), (0.7, 0.88)]) {
-        canvas.drawPath(
-          StadiumPainter._poly([
-            at(u0, v0),
-            at(u1, v0),
-            at(u1, v1),
-            at(u0, v1),
-          ]),
-          tile,
-        );
-      }
     }
   }
 
