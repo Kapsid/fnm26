@@ -19433,7 +19433,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get classicMedalGrandSlam => 'Grand slam';
 
   @override
-  String get classicMedalGrandSlamHow => 'Voita kaikki seitsemän turnausta.';
+  String get classicMedalGrandSlamHow => 'Voita kaikki turnaukset.';
 
   @override
   String get classicMedalSevenFlags => 'Seitsemän lippua';
@@ -19469,8 +19469,36 @@ class AppLocalizationsFi extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Serbia ja Montenegro';
 
   @override
+  String get classicNationSovietUnion => 'Neuvostoliitto';
+
+  @override
+  String get classicNationYugoslavia => 'Jugoslavia';
+
+  @override
+  String get classicNationWestGermany => 'Länsi-Saksa';
+
+  @override
+  String get classicFirstRound => 'Ensimmäinen vaihe';
+
+  @override
+  String get classicSecondRound => 'Toinen vaihe';
+
+  @override
+  String get classicRuleTwoPoints => 'Kaksi pistettä voitosta';
+
+  @override
+  String get classicRuleBestThirds => 'Myös neljä parasta kolmosta jatkaa';
+
+  @override
+  String get classicRuleSecondStage =>
+      'Toinen alkulohkovaihe: sen neljä voittajaa pääsevät välieriin';
+
+  @override
+  String get classicRuleGoldenGoal => 'Kultainen maali jatkoajalla';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Kaikki klassikkoturnaukset: pelaa myös vuosien 2002, 2010 ja 2022 MM-kisat uudelleen todellisilla arvonnoilla.';
+      'Kaikki klassikkoturnaukset: pelaa myös vuosien 1982, 1986, 1990, 2002, 2010 ja 2022 MM-kisat uudelleen todellisilla arvonnoilla.';
 
   @override
   String get editorClassicBlurb =>

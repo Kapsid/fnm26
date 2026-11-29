@@ -51,6 +51,9 @@ class ClassicRunScreen extends ConsumerWidget {
   /// A group table's row for [nationId], on the Groups tab.
   static Key groupRowKey(int nationId) => Key('classic.groupRow.$nationId');
 
+  /// A 1982 second-stage table's row for [nationId], on the Groups tab.
+  static Key secondRowKey(int nationId) => Key('classic.secondRow.$nationId');
+
   /// The best third-placed teams' ladder under a 48-team group stage.
   static const Key bestThirdsKey = Key('classic.bestThirds');
 
@@ -199,7 +202,11 @@ class _NextCard extends ConsumerWidget {
     final venue = ClassicFormat.venueOf(edition, f);
     final ground = classicGroundName(venue);
     final stage = f.isGroup
-        ? '${l.tourCupGroupName(f.group!)} · ${l.classicMatchday(f.matchday)}'
+        ? [
+            if (f.isSecondGroup) l.classicSecondRound,
+            l.tourCupGroupName(f.group!),
+            l.classicMatchday(f.matchday),
+          ].join(' · ')
         : classicStageLabel(l, f.round);
     return AppCard(
       child: Column(
@@ -278,7 +285,7 @@ class _Side extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final name = classicNationName(l, world, nationId, edition: t.edition);
     final children = [
-      ClassicFlag(classicCode(world, nationId), width: 30),
+      ClassicFlag(classicCode(world, nationId, edition: t.edition), width: 30),
       const SizedBox(width: AppSpacing.sm),
       Flexible(
         child: Text(
@@ -398,20 +405,48 @@ class _GroupsTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final edition = t.edition;
+    final seed = t.run.seed;
     final mine = edition.groupOf(t.me);
     final order = [mine, ...edition.groupNames.where((g) => g != mine)];
     // Marked as a career's finals groups are: the top two and, in a 48-team
-    // stage, the best thirds as things stand, green ("through"); nothing for
-    // the rest.
-    final tables = ClassicFormat.tables(edition, t.run.fixtures);
+    // or a 24-team stage, the best thirds as things stand, green
+    // ("through"); nothing for the rest.
+    final tables = t.tables();
     final tableOf = {
       for (final (i, g) in edition.groupNames.indexed) g: tables[i],
     };
-    final thirdsThrough = ClassicFormat.thirdsThrough(edition, tables);
+    final thirdsThrough = ClassicFormat.thirdsThrough(
+      edition,
+      tables,
+      seed: seed,
+    );
     final thirds = edition.hasRoundOf32
         ? CrossGroup.tier(tables, 2)
+        : edition.hasBestThirds
+        ? ClassicFormat.rankedThirds(edition, tables, seed: seed)
         : const <GroupStanding>[];
+    // 1982's second stage, once drawn: its groups first (the manager's on
+    // top), each winner green, then the first round under its own heading.
+    final second = t.secondRoundTables();
+    final secondNames = edition.secondRoundNames;
+    final mySecond = second == null
+        ? null
+        : [
+            for (final (i, g) in secondNames.indexed)
+              if (second[i].any((s) => s.nationId == t.me)) g,
+          ].firstOrNull;
+    final secondOrder = [
+      ?mySecond,
+      ...secondNames.where((g) => g != mySecond),
+    ];
     String name(int id) => classicNationName(l, world, id, edition: edition);
+    Widget heading(String text) => Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+      child: Text(
+        text,
+        style: AppTypography.labelLarge.copyWith(fontWeight: FontWeight.w800),
+      ),
+    );
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.marginMobile),
       children: [
@@ -422,80 +457,123 @@ class _GroupsTab extends StatelessWidget {
             {AppColors.positive},
           ),
         ),
-        for (final g in order)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: AppCard(
-              padding: const EdgeInsets.all(AppSpacing.sm),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    l.tourCupGroupName(g),
-                    style: AppTypography.labelMedium.copyWith(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  for (final (i, s) in tableOf[g]!.indexed)
-                    _GroupRow(
-                      key: ClassicRunScreen.groupRowKey(s.nationId),
-                      place: i + 1,
-                      through: i < 2 || thirdsThrough.contains(s.nationId),
-                      child: Row(
-                        children: [
-                          ClassicFlag(
-                            classicCode(world, s.nationId),
-                            width: 22,
-                          ),
-                          const SizedBox(width: AppSpacing.sm),
-                          Expanded(
-                            child: Text(
-                              classicNationName(
-                                l,
-                                world,
-                                s.nationId,
-                                edition: edition,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTypography.bodySmall.copyWith(
-                                fontWeight: s.nationId == t.me
-                                    ? FontWeight.w800
-                                    : FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                          _cell('${s.played}'),
-                          _cell(
-                            BidiRun.ltr(
-                              context,
-                              '${s.goalDifference >= 0 ? '+' : ''}'
-                              '${s.goalDifference}',
-                            ),
-                          ),
-                          _cell('${s.points}', bold: true),
-                        ],
-                      ),
-                    ),
-                  const Divider(height: AppSpacing.md),
-                  for (final f in t.run.fixtures)
-                    if (f.group == g) _FixtureLine(world: world, t: t, f: f),
-                ],
-              ),
+        if (second != null) ...[
+          heading(l.classicSecondRound),
+          for (final g in secondOrder)
+            _groupCard(
+              context,
+              l,
+              group: g,
+              table: second[secondNames.indexOf(g)],
+              through: (i, _) => i == 0,
+              fixtures: [
+                for (final f in t.run.fixtures)
+                  if (f.isSecondGroup && f.group == g) f,
+              ],
+              rowKey: ClassicRunScreen.secondRowKey,
             ),
+          heading(l.classicFirstRound),
+        ],
+        for (final g in order)
+          _groupCard(
+            context,
+            l,
+            group: g,
+            table: tableOf[g]!,
+            through: (i, id) => i < 2 || thirdsThrough.contains(id),
+            fixtures: [
+              for (final f in t.run.fixtures)
+                if (f.round == ClassicFormat.groupRound && f.group == g) f,
+            ],
+            rowKey: ClassicRunScreen.groupRowKey,
           ),
-        // The career's ladder of the thirds, under a 48-team stage.
+        // The career's ladder of the thirds, under a 48-team or a 24-team
+        // stage.
         if (thirds.length > thirdsThrough.length && thirdsThrough.isNotEmpty)
           BestThirdsCard(
             key: ClassicRunScreen.bestThirdsKey,
             thirds: thirds,
             qualifyCount: thirdsThrough.length,
             playerNationId: t.me,
-            code: (id) => classicCode(world, id),
+            code: (id) => classicCode(world, id, edition: edition),
             name: name,
           ),
       ],
+    );
+  }
+
+  /// One group's card: its table, marked by [through] (place from 0, the
+  /// nation), and its matches.
+  Widget _groupCard(
+    BuildContext context,
+    AppLocalizations l, {
+    required String group,
+    required List<GroupStanding> table,
+    required bool Function(int place, int nationId) through,
+    required List<ClassicFixture> fixtures,
+    required Key Function(int nationId) rowKey,
+  }) {
+    final edition = t.edition;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: AppCard(
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l.tourCupGroupName(group),
+              style: AppTypography.labelMedium.copyWith(
+                color: AppColors.primary,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            for (final (i, s) in table.indexed)
+              _GroupRow(
+                key: rowKey(s.nationId),
+                place: i + 1,
+                through: through(i, s.nationId),
+                child: Row(
+                  children: [
+                    ClassicFlag(
+                      classicCode(world, s.nationId, edition: edition),
+                      width: 22,
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        classicNationName(
+                          l,
+                          world,
+                          s.nationId,
+                          edition: edition,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.bodySmall.copyWith(
+                          fontWeight: s.nationId == t.me
+                              ? FontWeight.w800
+                              : FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    _cell('${s.played}'),
+                    _cell(
+                      BidiRun.ltr(
+                        context,
+                        '${s.goalDifference >= 0 ? '+' : ''}'
+                        '${s.goalDifference}',
+                      ),
+                    ),
+                    _cell('${s.points}', bold: true),
+                  ],
+                ),
+              ),
+            const Divider(height: AppSpacing.md),
+            for (final f in fixtures) _FixtureLine(world: world, t: t, f: f),
+          ],
+        ),
+      ),
     );
   }
 
@@ -660,7 +738,7 @@ class _BracketTab extends StatelessWidget {
                 MatchStage.ladderLabel(l, r),
             ],
             playerNationId: t.me,
-            code: (id) => classicCode(world, id),
+            code: (id) => classicCode(world, id, edition: t.edition),
             name: (id) => classicNationName(l, world, id, edition: t.edition),
             slot: 64,
             labelHeight: 22,
@@ -838,7 +916,10 @@ class _ScorersTab extends StatelessWidget {
           ListTile(
             dense: true,
             contentPadding: EdgeInsets.zero,
-            leading: ClassicFlag(classicCode(world, s.nation), width: 24),
+            leading: ClassicFlag(
+              classicCode(world, s.nation, edition: t.edition),
+              width: 24,
+            ),
             title: Text(
               names[s.player] ?? '',
               style: AppTypography.bodyMedium.copyWith(

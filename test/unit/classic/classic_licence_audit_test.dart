@@ -74,7 +74,7 @@ void main() {
 
   test('the edition files carry no trademark and no person', () {
     final assets = files('assets/data/classic', '.json');
-    expect(assets, hasLength(7));
+    expect(assets, hasLength(12));
     for (final f in assets) {
       final text = f.readAsStringSync();
       final lower = text.toLowerCase();

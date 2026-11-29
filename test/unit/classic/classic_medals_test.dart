@@ -187,12 +187,13 @@ void main() {
       expect(m[OverallMedal.grandSlam]!.earned, isTrue);
       expect(m[OverallMedal.oneNation]!.earned, isTrue);
       expect(m[OverallMedal.sevenFlags], (progress: 1, target: 7));
+      final n = world.years.length;
       final mixed = overall([
-        ...brazil.take(6),
-        ClassicRecord(year: 2002, nationId: id('GER'), champion: true),
+        ...brazil.take(n - 1),
+        ClassicRecord(year: 1982, nationId: id('GER'), champion: true),
       ]);
       expect(mixed[OverallMedal.grandSlam]!.earned, isTrue);
-      expect(mixed[OverallMedal.oneNation], (progress: 6, target: 7));
+      expect(mixed[OverallMedal.oneNation], (progress: n - 1, target: n));
     });
 
     test('seven flags and every confederation', () {

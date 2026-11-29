@@ -31,6 +31,7 @@ abstract final class LiveGroupTable {
     required ({int home, int away})? ourScore,
     required int? minute,
     required bool fullTime,
+    int winPoints = 3,
   }) {
     final live = <Fixture>[...before];
     for (final s in sameDay) {
@@ -64,9 +65,9 @@ abstract final class LiveGroupTable {
         ),
       );
     }
-    final was = GroupStanding.table(members, before);
+    final was = GroupStanding.table(members, before, winPoints: winPoints);
     return (
-      now: GroupStanding.table(members, live),
+      now: GroupStanding.table(members, live, winPoints: winPoints),
       placeBefore: {for (final (i, s) in was.indexed) s.nationId: i},
     );
   }
@@ -238,6 +239,10 @@ class LiveGroupTableCard extends StatelessWidget {
 /// the hub's.
 final Provider<LiveTableZones? Function(List<GroupStanding> now)?>
 liveTableZonesProvider = Provider((ref) => null);
+
+/// What a win is worth in the live group table: three, as in a career,
+/// unless a Classic Cup of the two-point era says two.
+final Provider<int> liveTableWinPointsProvider = Provider((ref) => 3);
 
 /// The places of a group the normal table marks, for [LiveGroupTableCard].
 class LiveTableZones {

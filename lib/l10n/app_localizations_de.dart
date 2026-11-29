@@ -19512,7 +19512,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get classicMedalGrandSlam => 'Grand Slam';
 
   @override
-  String get classicMedalGrandSlamHow => 'Gewinne alle sieben Ausgaben.';
+  String get classicMedalGrandSlamHow => 'Gewinne alle Ausgaben.';
 
   @override
   String get classicMedalSevenFlags => 'Sieben Flaggen';
@@ -19548,8 +19548,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Serbien und Montenegro';
 
   @override
+  String get classicNationSovietUnion => 'Sowjetunion';
+
+  @override
+  String get classicNationYugoslavia => 'Jugoslawien';
+
+  @override
+  String get classicNationWestGermany => 'BR Deutschland';
+
+  @override
+  String get classicFirstRound => 'Vorrunde';
+
+  @override
+  String get classicSecondRound => 'Zwischenrunde';
+
+  @override
+  String get classicRuleTwoPoints => 'Zwei Punkte für einen Sieg';
+
+  @override
+  String get classicRuleBestThirds =>
+      'Auch die vier besten Gruppendritten kommen weiter';
+
+  @override
+  String get classicRuleSecondStage =>
+      'Eine zweite Gruppenphase: Ihre vier Sieger erreichen das Halbfinale';
+
+  @override
+  String get classicRuleGoldenGoal => 'Golden Goal in der Verlängerung';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Jedes klassische Turnier: Spiel auch die Weltmeisterschaften 2002, 2010 und 2022 nach, mit ihren echten Auslosungen.';
+      'Jedes klassische Turnier: Spiel auch die Weltmeisterschaften 1982, 1986, 1990, 2002, 2010 und 2022 nach, mit ihren echten Auslosungen.';
 
   @override
   String get editorClassicBlurb =>

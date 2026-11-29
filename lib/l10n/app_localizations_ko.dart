@@ -18721,7 +18721,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get classicMedalGrandSlam => '그랜드 슬램';
 
   @override
-  String get classicMedalGrandSlamHow => '일곱 대회를 모두 우승하세요.';
+  String get classicMedalGrandSlamHow => '모든 대회를 우승하세요.';
 
   @override
   String get classicMedalSevenFlags => '일곱 개의 국기';
@@ -18754,8 +18754,35 @@ class AppLocalizationsKo extends AppLocalizations {
   String get classicNationSerbiaMontenegro => '세르비아 몬테네그로';
 
   @override
+  String get classicNationSovietUnion => '소련';
+
+  @override
+  String get classicNationYugoslavia => '유고슬라비아';
+
+  @override
+  String get classicNationWestGermany => '서독';
+
+  @override
+  String get classicFirstRound => '1차 리그';
+
+  @override
+  String get classicSecondRound => '2차 리그';
+
+  @override
+  String get classicRuleTwoPoints => '승리 시 승점 2';
+
+  @override
+  String get classicRuleBestThirds => '3위 팀 중 상위 4팀도 진출';
+
+  @override
+  String get classicRuleSecondStage => '2차 조별 리그: 각 조 1위 4팀이 준결승 진출';
+
+  @override
+  String get classicRuleGoldenGoal => '연장전 골든골';
+
+  @override
   String get paywallBenefitClassicCups =>
-      '모든 클래식 컵: 2002년, 2010년, 2022년 세계 선수권도 실제 조 추첨 그대로 다시 플레이하세요.';
+      '모든 클래식 컵: 1982년, 1986년, 1990년, 2002년, 2010년, 2022년 세계 선수권도 실제 조 추첨 그대로 다시 플레이하세요.';
 
   @override
   String get editorClassicBlurb => '지난 모든 세계 선수권의 대표팀: 전력, 유니폼, 선수.';

@@ -1,0 +1,346 @@
+{
+ "year": 1990,
+ "free": false,
+ "hosts": [
+  26
+ ],
+ "hostLabel": "italy",
+ "opener": "1990-06-08",
+ "calendar": {
+  "gaps": [
+   6,
+   5
+  ],
+  "knockouts": {
+   "R16": [
+    15,
+    18
+   ],
+   "QF": [
+    22,
+    23
+   ],
+   "SF": [
+    25,
+    26
+   ],
+   "3RD": [
+    29,
+    29
+   ],
+   "FINAL": [
+    30,
+    30
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 26,
+   "city": "Rome",
+   "seats": 74000
+  },
+  {
+   "host": 26,
+   "city": "Milan",
+   "seats": 74000
+  },
+  {
+   "host": 26,
+   "city": "Naples",
+   "seats": 72000
+  },
+  {
+   "host": 26,
+   "city": "Turin",
+   "seats": 63000
+  },
+  {
+   "host": 26,
+   "city": "Bari",
+   "seats": 51000
+  },
+  {
+   "host": 26,
+   "city": "Palermo",
+   "seats": 37000
+  },
+  {
+   "host": 26,
+   "city": "Florence",
+   "seats": 41000
+  },
+  {
+   "host": 26,
+   "city": "Verona",
+   "seats": 36000
+  },
+  {
+   "host": 26,
+   "city": "Genoa",
+   "seats": 32000
+  },
+  {
+   "host": 26,
+   "city": "Bologna",
+   "seats": 36000
+  },
+  {
+   "host": 26,
+   "city": "Udine",
+   "seats": 38000
+  },
+  {
+   "host": 26,
+   "city": "Cagliari",
+   "seats": 35000
+  }
+ ],
+ "openingCity": "Milan",
+ "finalCity": "Rome",
+ "groups": {
+  "A": [
+   26,
+   4,
+   99,
+   215
+  ],
+  "B": [
+   56,
+   107,
+   44,
+   43
+  ],
+  "C": [
+   58,
+   51,
+   76,
+   46
+  ],
+  "D": [
+   197,
+   60,
+   20,
+   47
+  ],
+  "E": [
+   7,
+   190,
+   64,
+   50
+  ],
+  "F": [
+   14,
+   42,
+   36,
+   115
+  ]
+ },
+ "teams": [
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 87,
+   "star": 91,
+   "depth": 82,
+   "style": "defensive"
+  },
+  {
+   "nation": 4,
+   "code": "AUT",
+   "overall": 76,
+   "star": 80,
+   "depth": 69,
+   "style": "balanced"
+  },
+  {
+   "nation": 99,
+   "code": "USA",
+   "overall": 70,
+   "star": 74,
+   "depth": 63,
+   "style": "physical"
+  },
+  {
+   "nation": 215,
+   "code": "TCH",
+   "overall": 79,
+   "star": 83,
+   "depth": 72,
+   "style": "balanced"
+  },
+  {
+   "nation": 56,
+   "code": "ARG",
+   "overall": 84,
+   "star": 93,
+   "depth": 77,
+   "style": "flair"
+  },
+  {
+   "nation": 107,
+   "code": "CMR",
+   "overall": 77,
+   "star": 83,
+   "depth": 70,
+   "style": "physical"
+  },
+  {
+   "nation": 44,
+   "code": "RUS",
+   "overall": 80,
+   "star": 84,
+   "depth": 74,
+   "style": "possession",
+   "display": "sovietUnion"
+  },
+  {
+   "nation": 43,
+   "code": "ROU",
+   "overall": 79,
+   "star": 85,
+   "depth": 72,
+   "style": "counter"
+  },
+  {
+   "nation": 58,
+   "code": "BRA",
+   "overall": 85,
+   "star": 89,
+   "depth": 80,
+   "style": "flair"
+  },
+  {
+   "nation": 51,
+   "code": "SWE",
+   "overall": 79,
+   "star": 83,
+   "depth": 72,
+   "style": "direct"
+  },
+  {
+   "nation": 76,
+   "code": "CRC",
+   "overall": 72,
+   "star": 77,
+   "depth": 65,
+   "style": "counter"
+  },
+  {
+   "nation": 46,
+   "code": "SCO",
+   "overall": 77,
+   "star": 81,
+   "depth": 70,
+   "style": "direct"
+  },
+  {
+   "nation": 197,
+   "code": "UAE",
+   "overall": 67,
+   "star": 71,
+   "depth": 60,
+   "style": "balanced"
+  },
+  {
+   "nation": 60,
+   "code": "COL",
+   "overall": 79,
+   "star": 85,
+   "depth": 72,
+   "style": "possession"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 87,
+   "star": 91,
+   "depth": 82,
+   "style": "direct",
+   "display": "westGermany"
+  },
+  {
+   "nation": 47,
+   "code": "SRB",
+   "overall": 81,
+   "star": 87,
+   "depth": 74,
+   "style": "possession",
+   "display": "yugoslavia",
+   "primary": "#1C3F94",
+   "secondary": "#FFFFFF"
+  },
+  {
+   "nation": 7,
+   "code": "BEL",
+   "overall": 81,
+   "star": 85,
+   "depth": 74,
+   "style": "counter"
+  },
+  {
+   "nation": 190,
+   "code": "KOR",
+   "overall": 73,
+   "star": 77,
+   "depth": 66,
+   "style": "highPress"
+  },
+  {
+   "nation": 64,
+   "code": "URU",
+   "overall": 79,
+   "star": 84,
+   "depth": 72,
+   "style": "defensive"
+  },
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 81,
+   "star": 85,
+   "depth": 75,
+   "style": "balanced"
+  },
+  {
+   "nation": 14,
+   "code": "ENG",
+   "overall": 84,
+   "star": 88,
+   "depth": 78,
+   "style": "direct"
+  },
+  {
+   "nation": 42,
+   "code": "IRL",
+   "overall": 77,
+   "star": 80,
+   "depth": 71,
+   "style": "direct"
+  },
+  {
+   "nation": 36,
+   "code": "NED",
+   "overall": 85,
+   "star": 90,
+   "depth": 80,
+   "style": "possession"
+  },
+  {
+   "nation": 115,
+   "code": "EGY",
+   "overall": 73,
+   "star": 77,
+   "depth": 66,
+   "style": "defensive"
+  }
+ ],
+ "result": {
+  "champion": 20,
+  "runnerUp": 56,
+  "third": 26,
+  "fourth": 14
+ },
+ "winPoints": 2,
+ "openingGroup": "B"
+}

@@ -19325,7 +19325,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get classicMedalGrandSlam => 'Grand slam';
 
   @override
-  String get classicMedalGrandSlamHow => 'Menangi ketujuh-tujuh edisi.';
+  String get classicMedalGrandSlamHow => 'Menangi semua edisi.';
 
   @override
   String get classicMedalSevenFlags => 'Tujuh bendera';
@@ -19361,8 +19361,37 @@ class AppLocalizationsMs extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Serbia dan Montenegro';
 
   @override
+  String get classicNationSovietUnion => 'Kesatuan Soviet';
+
+  @override
+  String get classicNationYugoslavia => 'Yugoslavia';
+
+  @override
+  String get classicNationWestGermany => 'Jerman Barat';
+
+  @override
+  String get classicFirstRound => 'Pusingan pertama';
+
+  @override
+  String get classicSecondRound => 'Pusingan kedua';
+
+  @override
+  String get classicRuleTwoPoints => 'Dua mata untuk kemenangan';
+
+  @override
+  String get classicRuleBestThirds =>
+      'Empat pasukan tempat ketiga terbaik turut mara';
+
+  @override
+  String get classicRuleSecondStage =>
+      'Peringkat kumpulan kedua: empat juaranya mara ke separuh akhir';
+
+  @override
+  String get classicRuleGoldenGoal => 'Gol emas pada masa tambahan';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Setiap kejohanan klasik: main semula juga Kejohanan Dunia 2002, 2010 dan 2022, dengan cabutan undi sebenar.';
+      'Setiap kejohanan klasik: main semula juga Kejohanan Dunia 1982, 1986, 1990, 2002, 2010 dan 2022, dengan cabutan undi sebenar.';
 
   @override
   String get editorClassicBlurb =>

@@ -23,7 +23,7 @@ final Set<String> classicRealNameGuard = {
   for (final names in guardedNamesPoolsV5ByNation.values) ...names,
 };
 
-/// Everything Classic Cups reads: the seven editions (through the editor's
+/// Everything Classic Cups reads: the twelve editions (through the editor's
 /// overlay), the nations, the name pools, and the squads they generate.
 class ClassicWorld {
   ClassicWorld({
@@ -118,13 +118,20 @@ class ClassicWorld {
   Confederation? confederationOf(int nationId) =>
       nations[nationId]?.confederation;
 
-  /// The nation's kit at [year]: the editor's colours, else its own.
+  /// The nation's kit at [year]: the editor's colours, else the edition's
+  /// own for the team (Yugoslavia's blue), else the nation's.
   ({String primary, String secondary}) kitOf(int year, int nationId) {
     final e = edits.of(year, nationId);
+    final t = _base[year]?.teamOrNull(nationId);
     final n = nations[nationId];
     return (
-      primary: e?.primaryColor ?? n?.primaryColor ?? '#1E88E5',
-      secondary: e?.secondaryColor ?? n?.secondaryColor ?? '#FFFFFF',
+      primary:
+          e?.primaryColor ?? t?.primaryColor ?? n?.primaryColor ?? '#1E88E5',
+      secondary:
+          e?.secondaryColor ??
+          t?.secondaryColor ??
+          n?.secondaryColor ??
+          '#FFFFFF',
     );
   }
 

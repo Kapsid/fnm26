@@ -289,6 +289,73 @@ void main() {
     expect(find.byType(ClassicRunScreen), findsOneWidget);
   });
 
+  testWidgets('1982 to 1990 need Unlimited; 1994 and 1998 are free, by '
+      'their own rules and historic names', (tester) async {
+    final save = await seed(tester);
+    for (final y in [1982, 1986, 1990]) {
+      await pumpRoute(tester, save, '${Routes.classicEdition}?year=$y');
+      expect(
+        find.byKey(ClassicEditionScreen.lockedNoteKey),
+        findsOneWidget,
+        reason: '$y',
+      );
+    }
+    expect(find.text('West Germany'), findsWidgets);
+    expect(find.text('Soviet Union'), findsWidgets);
+    expect(find.text('Yugoslavia'), findsWidgets);
+    expect(find.text('Czechoslovakia'), findsWidgets);
+    expect(
+      find.text(
+        'Two points for a win · '
+        'The four best third-placed teams go through',
+      ),
+      findsOneWidget,
+    );
+    for (final y in [1994, 1998]) {
+      await pumpRoute(tester, save, '${Routes.classicEdition}?year=$y');
+      expect(
+        find.byKey(ClassicEditionScreen.lockedNoteKey),
+        findsNothing,
+        reason: '$y',
+      );
+    }
+    expect(find.text('Golden goal in extra time'), findsOneWidget);
+    await tap(tester, find.byKey(ClassicEditionScreen.nationKey(id('JAM'))));
+    await tester.tap(find.byKey(ClassicEditionScreen.startKey));
+    await settle(tester);
+    expect(find.byType(PaywallSheet), findsNothing);
+    expect(find.byType(ClassicRunScreen), findsOneWidget);
+  });
+
+  testWidgets('1982 shows its second round on the Groups tab', (
+    tester,
+  ) async {
+    final save = await seed(tester, premium: true);
+    final store = save.container.read(classicStoreProvider);
+    final ed = world.edition(1982);
+    final t = ClassicTournament(
+      edition: ed,
+      run: ClassicTournament.start(ed, id('ITA'), seed: 9),
+      squads: world.squads(1982),
+    );
+    // The first round played out, Italy's matches with the world's.
+    for (final f in [...t.run.fixtures]) {
+      t.record(f, t.play(f));
+    }
+    t.advanceRounds();
+    await tester.runAsync(() => store.saveRun(t.run));
+    await pumpRoute(tester, save, '${Routes.classicRun}?year=1982');
+    await tester.tap(find.byKey(ClassicRunScreen.groupsTabKey));
+    await settle(tester);
+    expect(find.text('Second round'), findsWidgets);
+    if (!t.run.finished) {
+      expect(
+        find.byKey(ClassicRunScreen.secondRowKey(id("ITA"))),
+        findsOneWidget,
+      );
+    }
+  });
+
   testWidgets('a free edition starts without Unlimited', (tester) async {
     final save = await seed(tester);
     await pumpRoute(tester, save, '${Routes.classicEdition}?year=2026');
@@ -322,8 +389,9 @@ void main() {
       find.byKey(ClassicMedalsScreen.overallMedalKey(OverallMedal.grandSlam)),
       findsOneWidget,
     );
-    // Two editions won of seven, two nations of seven.
-    expect(find.text('2/7'), findsNWidgets(2));
+    // Two editions won of twelve, two nations of seven.
+    expect(find.text('2/12'), findsOneWidget);
+    expect(find.text('2/7'), findsOneWidget);
     final list = find.byType(Scrollable).first;
     await tester.scrollUntilVisible(
       find.byKey(

@@ -20,9 +20,13 @@ typedef GroupMeeting = ({
 /// A computed standings row for one nation in a qualifying group. Derived from
 /// played fixtures rather than stored, so it can never drift out of sync.
 class GroupStanding {
-  GroupStanding(this.nationId);
+  GroupStanding(this.nationId, {this.winPoints = 3});
 
   final int nationId;
+
+  /// Points for a win: three, or two where the era's rules gave two (the
+  /// Classic Cups' finals before 1994). A draw is always one.
+  final int winPoints;
   int played = 0;
   int won = 0;
   int drawn = 0;
@@ -37,7 +41,7 @@ class GroupStanding {
   final Map<int, GroupMeeting> versus = {};
 
   int get goalDifference => goalsFor - goalsAgainst;
-  int get points => won * 3 + drawn;
+  int get points => won * winPoints + drawn;
 
   /// A copy of this row with every result against an opponent in [drop]
   /// removed — the record as it stands over the remaining fixtures only.
@@ -45,7 +49,7 @@ class GroupStanding {
   /// Returns a row identical to this one when nothing is dropped (or when the
   /// per-opponent breakdown is unavailable), so callers can apply it blindly.
   GroupStanding excluding(Set<int> drop) {
-    final out = GroupStanding(nationId)
+    final out = GroupStanding(nationId, winPoints: winPoints)
       ..played = played
       ..won = won
       ..drawn = drawn
@@ -95,11 +99,17 @@ class GroupStanding {
   /// "head to head for two, the score for three" — players read a three-way
   /// tie by its goal difference). Teams that never drew level on points are
   /// unaffected.
+  ///
+  /// [winPoints] is what a win is worth (three unless an era's rules say
+  /// two); the head-to-head counts it the same.
   static List<GroupStanding> table(
     List<int> members,
-    List<Fixture> fixtures,
-  ) {
-    final rows = {for (final id in members) id: GroupStanding(id)};
+    List<Fixture> fixtures, {
+    int winPoints = 3,
+  }) {
+    final rows = {
+      for (final id in members) id: GroupStanding(id, winPoints: winPoints),
+    };
 
     for (final f in fixtures) {
       if (!f.hasResult) continue;
@@ -160,6 +170,7 @@ class GroupStanding {
     List<GroupStanding> cluster,
     List<Fixture> fixtures,
   ) {
+    final win = cluster.isEmpty ? 3 : cluster.first.winPoints;
     final ids = {for (final s in cluster) s.nationId};
     final pts = {for (final s in cluster) s.nationId: 0};
     final gf = {for (final s in cluster) s.nationId: 0};
@@ -176,9 +187,9 @@ class GroupStanding {
       gf[f.awayNationId] = gf[f.awayNationId]! + as;
       ga[f.awayNationId] = ga[f.awayNationId]! + hs;
       if (hs > as) {
-        pts[f.homeNationId] = pts[f.homeNationId]! + 3;
+        pts[f.homeNationId] = pts[f.homeNationId]! + win;
       } else if (hs < as) {
-        pts[f.awayNationId] = pts[f.awayNationId]! + 3;
+        pts[f.awayNationId] = pts[f.awayNationId]! + win;
       } else {
         pts[f.homeNationId] = pts[f.homeNationId]! + 1;
         pts[f.awayNationId] = pts[f.awayNationId]! + 1;

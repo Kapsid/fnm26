@@ -19025,7 +19025,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get classicMedalGrandSlam => 'แกรนด์สแลม';
 
   @override
-  String get classicMedalGrandSlamHow => 'คว้าแชมป์ครบทั้งเจ็ดครั้ง';
+  String get classicMedalGrandSlamHow => 'คว้าแชมป์ให้ครบทุกครั้ง';
 
   @override
   String get classicMedalSevenFlags => 'เจ็ดธงชาติ';
@@ -19060,8 +19060,37 @@ class AppLocalizationsTh extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'เซอร์เบียและมอนเตเนโกร';
 
   @override
+  String get classicNationSovietUnion => 'สหภาพโซเวียต';
+
+  @override
+  String get classicNationYugoslavia => 'ยูโกสลาเวีย';
+
+  @override
+  String get classicNationWestGermany => 'เยอรมนีตะวันตก';
+
+  @override
+  String get classicFirstRound => 'รอบแรก';
+
+  @override
+  String get classicSecondRound => 'รอบสอง';
+
+  @override
+  String get classicRuleTwoPoints => 'ชนะได้ 2 คะแนน';
+
+  @override
+  String get classicRuleBestThirds =>
+      'ทีมอันดับสามที่ดีที่สุดสี่ทีมก็ผ่านเข้ารอบด้วย';
+
+  @override
+  String get classicRuleSecondStage =>
+      'รอบแบ่งกลุ่มรอบสอง: แชมป์กลุ่มทั้งสี่เข้ารอบรองชนะเลิศ';
+
+  @override
+  String get classicRuleGoldenGoal => 'โกลเดนโกลในช่วงต่อเวลา';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'ทัวร์นาเมนต์คลาสสิกทุกรายการ: เล่นชิงแชมป์โลกปี 2002, 2010 และ 2022 อีกครั้งด้วยผลจับสลากจริง';
+      'ทัวร์นาเมนต์คลาสสิกทุกรายการ: เล่นชิงแชมป์โลกปี 1982, 1986, 1990, 2002, 2010 และ 2022 อีกครั้งด้วยผลจับสลากจริง';
 
   @override
   String get editorClassicBlurb =>

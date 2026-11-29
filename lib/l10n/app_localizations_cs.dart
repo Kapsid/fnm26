@@ -19740,7 +19740,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get classicMedalGrandSlam => 'Grand slam';
 
   @override
-  String get classicMedalGrandSlamHow => 'Vyhrajte všech sedm ročníků.';
+  String get classicMedalGrandSlamHow => 'Vyhrajte všechny ročníky.';
 
   @override
   String get classicMedalSevenFlags => 'Sedm vlajek';
@@ -19776,8 +19776,37 @@ class AppLocalizationsCs extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Srbsko a Černá Hora';
 
   @override
+  String get classicNationSovietUnion => 'Sovětský svaz';
+
+  @override
+  String get classicNationYugoslavia => 'Jugoslávie';
+
+  @override
+  String get classicNationWestGermany => 'Západní Německo';
+
+  @override
+  String get classicFirstRound => 'První fáze';
+
+  @override
+  String get classicSecondRound => 'Druhá fáze';
+
+  @override
+  String get classicRuleTwoPoints => 'Dva body za výhru';
+
+  @override
+  String get classicRuleBestThirds =>
+      'Postupují i čtyři nejlepší týmy ze třetích míst';
+
+  @override
+  String get classicRuleSecondStage =>
+      'Druhá skupinová fáze: její čtyři vítězové jdou do semifinále';
+
+  @override
+  String get classicRuleGoldenGoal => 'Zlatý gól v prodloužení';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Všechny klasické poháry: zahrajte si znovu i mistrovství světa 2002, 2010 a 2022 se skutečnými losy.';
+      'Všechny klasické poháry: zahrajte si znovu i mistrovství světa 1982, 1986, 1990, 2002, 2010 a 2022 se skutečnými losy.';
 
   @override
   String get editorClassicBlurb =>

@@ -19554,7 +19554,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get classicMedalGrandSlam => 'Wielki szlem';
 
   @override
-  String get classicMedalGrandSlamHow => 'Wygraj wszystkie siedem edycji.';
+  String get classicMedalGrandSlamHow => 'Wygraj wszystkie edycje.';
 
   @override
   String get classicMedalSevenFlags => 'Siedem flag';
@@ -19591,8 +19591,37 @@ class AppLocalizationsPl extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Serbia i Czarnogóra';
 
   @override
+  String get classicNationSovietUnion => 'Związek Radziecki';
+
+  @override
+  String get classicNationYugoslavia => 'Jugosławia';
+
+  @override
+  String get classicNationWestGermany => 'Niemcy Zachodnie';
+
+  @override
+  String get classicFirstRound => 'Pierwsza runda';
+
+  @override
+  String get classicSecondRound => 'Druga runda';
+
+  @override
+  String get classicRuleTwoPoints => 'Dwa punkty za zwycięstwo';
+
+  @override
+  String get classicRuleBestThirds =>
+      'Awansują też cztery najlepsze drużyny z trzecich miejsc';
+
+  @override
+  String get classicRuleSecondStage =>
+      'Druga faza grupowa: jej czterech zwycięzców gra w półfinałach';
+
+  @override
+  String get classicRuleGoldenGoal => 'Złoty gol w dogrywce';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Wszystkie klasyczne turnieje: rozegraj na nowo także Mistrzostwa Świata 2002, 2010 i 2022, z prawdziwymi losowaniami.';
+      'Wszystkie klasyczne turnieje: rozegraj na nowo także Mistrzostwa Świata 1982, 1986, 1990, 2002, 2010 i 2022, z prawdziwymi losowaniami.';
 
   @override
   String get editorClassicBlurb =>

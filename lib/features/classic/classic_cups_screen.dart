@@ -115,7 +115,10 @@ class _EditionCard extends ConsumerWidget {
               for (final h in edition.hosts)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 3),
-                  child: ClassicFlag(classicCode(world, h), width: 34),
+                  child: ClassicFlag(
+                    classicCode(world, h, edition: edition),
+                    width: 34,
+                  ),
                 ),
             ],
           ),
@@ -145,7 +148,7 @@ class _EditionCard extends ConsumerWidget {
                 Text(
                   '${l.classicTeamsCount(edition.fieldSize)} · '
                   '${l.classicRealChampion(
-                    classicNationName(l, world, champion),
+                    classicNationName(l, world, champion, edition: edition),
                   )}',
                   style: AppTypography.bodySmall.copyWith(
                     color: AppColors.onSurfaceVariant,

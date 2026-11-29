@@ -19461,7 +19461,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get classicMedalGrandSlam => 'Γκραν σλαμ';
 
   @override
-  String get classicMedalGrandSlamHow => 'Κέρδισε και τις επτά διοργανώσεις.';
+  String get classicMedalGrandSlamHow => 'Κέρδισε όλες τις διοργανώσεις.';
 
   @override
   String get classicMedalSevenFlags => 'Επτά σημαίες';
@@ -19498,8 +19498,37 @@ class AppLocalizationsEl extends AppLocalizations {
   String get classicNationSerbiaMontenegro => 'Σερβία και Μαυροβούνιο';
 
   @override
+  String get classicNationSovietUnion => 'Σοβιετική Ένωση';
+
+  @override
+  String get classicNationYugoslavia => 'Γιουγκοσλαβία';
+
+  @override
+  String get classicNationWestGermany => 'Δυτική Γερμανία';
+
+  @override
+  String get classicFirstRound => 'Πρώτη φάση';
+
+  @override
+  String get classicSecondRound => 'Δεύτερη φάση';
+
+  @override
+  String get classicRuleTwoPoints => 'Δύο βαθμοί για τη νίκη';
+
+  @override
+  String get classicRuleBestThirds =>
+      'Προκρίνονται και οι τέσσερις καλύτεροι τρίτοι';
+
+  @override
+  String get classicRuleSecondStage =>
+      'Δεύτερη φάση ομίλων: οι τέσσερις νικητές της πάνε στους ημιτελικούς';
+
+  @override
+  String get classicRuleGoldenGoal => 'Χρυσό γκολ στην παράταση';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Όλες οι κλασικές διοργανώσεις: ξαναπαίξε και τα Παγκόσμια Πρωταθλήματα του 2002, του 2010 και του 2022, με τις πραγματικές κληρώσεις.';
+      'Όλες οι κλασικές διοργανώσεις: ξαναπαίξε και τα Παγκόσμια Πρωταθλήματα του 1982, του 1986, του 1990, του 2002, του 2010 και του 2022, με τις πραγματικές κληρώσεις.';
 
   @override
   String get editorClassicBlurb =>

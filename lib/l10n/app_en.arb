@@ -29876,7 +29876,7 @@
   "@classicMedalGrandSlam": {
     "description": "Medal name."
   },
-  "classicMedalGrandSlamHow": "Win all seven editions.",
+  "classicMedalGrandSlamHow": "Win every edition.",
   "@classicMedalGrandSlamHow": {
     "description": "How to earn the medal."
   },
@@ -29920,9 +29920,45 @@
   "@classicNationSerbiaMontenegro": {
     "description": "Name of the 2006 team, shown only in Classic Cups."
   },
-  "paywallBenefitClassicCups": "Every Classic Cup: replay the 2002, 2010 and 2022 World Championships too, with their real draws.",
+  "classicNationSovietUnion": "Soviet Union",
+  "@classicNationSovietUnion": {
+    "description": "Name of the Soviet Union team (1982 to 1990), shown only in Classic Cups."
+  },
+  "classicNationYugoslavia": "Yugoslavia",
+  "@classicNationYugoslavia": {
+    "description": "Name of the Yugoslavia team (1982, 1990, 1998), shown only in Classic Cups."
+  },
+  "classicNationWestGermany": "West Germany",
+  "@classicNationWestGermany": {
+    "description": "Name of the West Germany team (1982 to 1990), shown only in Classic Cups."
+  },
+  "classicFirstRound": "First round",
+  "@classicFirstRound": {
+    "description": "Heading over the first group stage of the 1982 Classic Cup, which was followed by a second group stage."
+  },
+  "classicSecondRound": "Second round",
+  "@classicSecondRound": {
+    "description": "The second group stage of the 1982 Classic Cup (four groups of three, winners to the semi-finals): a heading and a stage name."
+  },
+  "classicRuleTwoPoints": "Two points for a win",
+  "@classicRuleTwoPoints": {
+    "description": "A Classic Cup edition's rule, on its page: a win was worth two points (up to 1990)."
+  },
+  "classicRuleBestThirds": "The four best third-placed teams go through",
+  "@classicRuleBestThirds": {
+    "description": "A Classic Cup edition's rule, on its page (1986 to 1994): besides the top two of each group, the four best third-placed teams reach the round of 16."
+  },
+  "classicRuleSecondStage": "A second group stage: its four winners reach the semi-finals",
+  "@classicRuleSecondStage": {
+    "description": "A Classic Cup edition's rule, on its page (1982): the top two of each group play a second group stage, whose four group winners reach the semi-finals."
+  },
+  "classicRuleGoldenGoal": "Golden goal in extra time",
+  "@classicRuleGoldenGoal": {
+    "description": "A Classic Cup edition's rule, on its page (1998): the first goal in extra time ends the match."
+  },
+  "paywallBenefitClassicCups": "Every Classic Cup: replay the 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.",
   "@paywallBenefitClassicCups": {
-    "description": "Paywall benefit line: the three Classic Cups editions that need Unlimited."
+    "description": "Paywall benefit line: the Classic Cups editions that need Unlimited (1982, 1986, 1990, 2002, 2010, 2022)."
   },
   "editorClassicBlurb": "The teams of every past World Championship: strength, kit and players.",
   "@editorClassicBlurb": {

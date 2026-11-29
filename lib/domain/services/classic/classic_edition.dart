@@ -19,6 +19,8 @@ class ClassicTeam {
     this.style = NationStyle.balanced,
     this.pot,
     this.display,
+    this.primaryColor,
+    this.secondaryColor,
   });
 
   factory ClassicTeam.fromJson(Map<String, Object?> j) => ClassicTeam(
@@ -33,6 +35,8 @@ class ClassicTeam {
     ),
     pot: j['pot'] as int?,
     display: j['display'] as String?,
+    primaryColor: j['primary'] as String?,
+    secondaryColor: j['secondary'] as String?,
   );
 
   final int nationId;
@@ -53,8 +57,16 @@ class ClassicTeam {
   /// The draw pot, where the real draw used ranking pots (2018 on).
   final int? pot;
 
-  /// An edition-only name (`serbiaMontenegro`), or null for the nation's own.
+  /// An edition-only name (`serbiaMontenegro`, `sovietUnion`, `yugoslavia`,
+  /// `westGermany`), or null for the nation's own. A historic nation plays
+  /// as the nation that succeeded it (its pool, its medals), under its own
+  /// name and flag (see `classicNationName`, `classicCode`).
   final String? display;
+
+  /// The edition's own kit colours (Yugoslavia's blue), or null for the
+  /// nation's; the editor's colours still come first.
+  final String? primaryColor;
+  final String? secondaryColor;
 
   ClassicTeam copyWith({int? overall, int? star, int? depth}) => ClassicTeam(
     nationId: nationId,
@@ -65,8 +77,14 @@ class ClassicTeam {
     style: style,
     pot: pot,
     display: display,
+    primaryColor: primaryColor,
+    secondaryColor: secondaryColor,
   );
 }
+
+/// A place in a second group stage: the [position] (1-based) a team
+/// finished in first-round [group].
+typedef ClassicSlot = ({int position, String group});
 
 /// A host stadium: its host nation, city and size. The shipped data names
 /// no ground ([stadium] is null), so the ground's NAME is the game's own
@@ -98,6 +116,11 @@ class ClassicEdition {
     required this.groups,
     required this.teams,
     required this.result,
+    this.winPoints = 3,
+    this.goldenGoal = false,
+    this.openingGroup,
+    this.secondRound,
+    this.secondRoundCities = const {},
     int? openingVenue,
     int? finalVenue,
   }) : _openingVenue = openingVenue,
@@ -111,6 +134,15 @@ class ClassicEdition {
     final res = j['result']! as Map<String, Object?>;
     final groups = (j['groups']! as Map<String, Object?>).map(
       (k, v) => MapEntry(k, (v! as List).cast<int>()),
+    );
+    final second = (j['secondRound'] as Map<String, Object?>?)?.map(
+      (k, v) => MapEntry(k, [
+        for (final slot in (v! as List).cast<String>())
+          (
+            position: int.parse(slot.split(':').first),
+            group: slot.split(':').last,
+          ),
+      ]),
     );
     return ClassicEdition(
       year: j['year']! as int,
@@ -141,11 +173,30 @@ class ClassicEdition {
         third: res['third']! as int,
         fourth: res['fourth']! as int,
       ),
+      winPoints: (j['winPoints'] as int?) ?? 3,
+      goldenGoal: (j['goldenGoal'] as bool?) ?? false,
+      openingGroup: j['openingGroup'] as String?,
+      secondRound: second,
+      secondRoundCities:
+          (j['secondRoundCities'] as Map<String, Object?>?)?.cast() ?? const {},
     );
   }
 
-  /// The seven editions, newest first.
-  static const years = [2026, 2022, 2018, 2014, 2010, 2006, 2002];
+  /// The twelve editions, newest first.
+  static const years = [
+    2026,
+    2022,
+    2018,
+    2014,
+    2010,
+    2006,
+    2002,
+    1998,
+    1994,
+    1990,
+    1986,
+    1982,
+  ];
 
   /// The asset an edition is read from.
   static String assetFor(int year) => 'assets/data/classic/$year.json';
@@ -189,12 +240,53 @@ class ClassicEdition {
   final List<ClassicTeam> teams;
   final ClassicResult result;
 
+  /// Points for a win: three, or two up to 1990.
+  final int winPoints;
+
+  /// Extra time ends with its first goal (1998).
+  final bool goldenGoal;
+
+  /// The group whose first match opens the finals (and takes the first day
+  /// slot), when it is not the first group: Argentina-Belgium opened 1982
+  /// in Group 3, Argentina-Cameroon 1990 in Group B, Germany-Bolivia 1994
+  /// in Group C.
+  final String? openingGroup;
+
+  /// A second group stage (1982): each of its groups (A to D) by the
+  /// first-round places it is made of, in its order of play; its winners
+  /// meet in the semi-finals. Null where the knockout follows the groups.
+  final Map<String, List<ClassicSlot>>? secondRound;
+
+  /// The city each second-round group was played in (1982: Barcelona and
+  /// Madrid), where the shipped stadiums still have it.
+  final Map<String, String> secondRoundCities;
+
   int get fieldSize => teams.length;
 
   /// 48-team format with a round of 32.
   bool get hasRoundOf32 => groups.length == 12;
 
+  /// A second group stage between the groups and the semi-finals (1982).
+  bool get hasSecondGroupStage => secondRound != null;
+
+  /// 24 teams in six groups whose four best thirds join the top two in the
+  /// round of 16 (1986 to 1994).
+  bool get hasBestThirds => groups.length == 6 && !hasSecondGroupStage;
+
   List<String> get groupNames => groups.keys.toList()..sort();
+
+  /// The groups in their day order: [openingGroup] first, then the rest in
+  /// order.
+  List<String> get groupDayOrder {
+    final names = groupNames;
+    final first = openingGroup;
+    if (first == null || !names.contains(first)) return names;
+    return [first, ...names.where((g) => g != first)];
+  }
+
+  /// The second-round group names, A first (empty without one).
+  List<String> get secondRoundNames =>
+      (secondRound?.keys.toList() ?? <String>[])..sort();
 
   ClassicTeam team(int nationId) =>
       teams.firstWhere((t) => t.nationId == nationId);
@@ -218,23 +310,37 @@ class ClassicEdition {
     result.fourth,
   };
 
-  /// This edition with [teams] replaced (the editor's strength overlay).
-  ClassicEdition withTeams(List<ClassicTeam> teams) => ClassicEdition(
+  ClassicEdition _copy({
+    List<ClassicTeam>? teams,
+    List<ClassicCity>? cities,
+    String? openingCity,
+    String? finalCity,
+    int? openingVenue,
+    int? finalVenue,
+  }) => ClassicEdition(
     year: year,
     free: free,
     hosts: hosts,
     hostLabel: hostLabel,
     opener: opener,
     calendar: calendar,
-    cities: cities,
-    openingCity: openingCity,
-    finalCity: finalCity,
+    cities: cities ?? this.cities,
+    openingCity: openingCity ?? this.openingCity,
+    finalCity: finalCity ?? this.finalCity,
     groups: groups,
-    teams: teams,
+    teams: teams ?? this.teams,
     result: result,
-    openingVenue: _openingVenue,
-    finalVenue: _finalVenue,
+    winPoints: winPoints,
+    goldenGoal: goldenGoal,
+    openingGroup: openingGroup,
+    secondRound: secondRound,
+    secondRoundCities: secondRoundCities,
+    openingVenue: openingVenue ?? _openingVenue,
+    finalVenue: finalVenue ?? _finalVenue,
   );
+
+  /// This edition with [teams] replaced (the editor's strength overlay).
+  ClassicEdition withTeams(List<ClassicTeam> teams) => _copy(teams: teams);
 
   /// This edition played at [stadiums] (the editor's overlay), the opening
   /// match at [opening] and the final at [finalAt] (indices into it).
@@ -246,19 +352,10 @@ class ClassicEdition {
     if (stadiums.isEmpty) return this;
     final o = opening.clamp(0, stadiums.length - 1);
     final f = finalAt.clamp(0, stadiums.length - 1);
-    return ClassicEdition(
-      year: year,
-      free: free,
-      hosts: hosts,
-      hostLabel: hostLabel,
-      opener: opener,
-      calendar: calendar,
+    return _copy(
       cities: stadiums,
       openingCity: stadiums[o].city,
       finalCity: stadiums[f].city,
-      groups: groups,
-      teams: teams,
-      result: result,
       openingVenue: o,
       finalVenue: f,
     );

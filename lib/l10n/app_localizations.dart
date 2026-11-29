@@ -29332,7 +29332,7 @@ abstract class AppLocalizations {
   /// How to earn the medal.
   ///
   /// In en, this message translates to:
-  /// **'Win all seven editions.'**
+  /// **'Win every edition.'**
   String get classicMedalGrandSlamHow;
 
   /// Medal name.
@@ -29395,10 +29395,64 @@ abstract class AppLocalizations {
   /// **'Serbia and Montenegro'**
   String get classicNationSerbiaMontenegro;
 
-  /// Paywall benefit line: the three Classic Cups editions that need Unlimited.
+  /// Name of the Soviet Union team (1982 to 1990), shown only in Classic Cups.
   ///
   /// In en, this message translates to:
-  /// **'Every Classic Cup: replay the 2002, 2010 and 2022 World Championships too, with their real draws.'**
+  /// **'Soviet Union'**
+  String get classicNationSovietUnion;
+
+  /// Name of the Yugoslavia team (1982, 1990, 1998), shown only in Classic Cups.
+  ///
+  /// In en, this message translates to:
+  /// **'Yugoslavia'**
+  String get classicNationYugoslavia;
+
+  /// Name of the West Germany team (1982 to 1990), shown only in Classic Cups.
+  ///
+  /// In en, this message translates to:
+  /// **'West Germany'**
+  String get classicNationWestGermany;
+
+  /// Heading over the first group stage of the 1982 Classic Cup, which was followed by a second group stage.
+  ///
+  /// In en, this message translates to:
+  /// **'First round'**
+  String get classicFirstRound;
+
+  /// The second group stage of the 1982 Classic Cup (four groups of three, winners to the semi-finals): a heading and a stage name.
+  ///
+  /// In en, this message translates to:
+  /// **'Second round'**
+  String get classicSecondRound;
+
+  /// A Classic Cup edition's rule, on its page: a win was worth two points (up to 1990).
+  ///
+  /// In en, this message translates to:
+  /// **'Two points for a win'**
+  String get classicRuleTwoPoints;
+
+  /// A Classic Cup edition's rule, on its page (1986 to 1994): besides the top two of each group, the four best third-placed teams reach the round of 16.
+  ///
+  /// In en, this message translates to:
+  /// **'The four best third-placed teams go through'**
+  String get classicRuleBestThirds;
+
+  /// A Classic Cup edition's rule, on its page (1982): the top two of each group play a second group stage, whose four group winners reach the semi-finals.
+  ///
+  /// In en, this message translates to:
+  /// **'A second group stage: its four winners reach the semi-finals'**
+  String get classicRuleSecondStage;
+
+  /// A Classic Cup edition's rule, on its page (1998): the first goal in extra time ends the match.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden goal in extra time'**
+  String get classicRuleGoldenGoal;
+
+  /// Paywall benefit line: the Classic Cups editions that need Unlimited (1982, 1986, 1990, 2002, 2010, 2022).
+  ///
+  /// In en, this message translates to:
+  /// **'Every Classic Cup: replay the 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.'**
   String get paywallBenefitClassicCups;
 
   /// Editor section blurb for Classic Cups.
