@@ -345,6 +345,7 @@ class StagingContext {
     required this.homeDir,
     required this.departing,
     required this.seed,
+    this.dueOff = const {},
     this.homePossessionShare = 0.5,
     this.next,
     this.ahead = const [],
@@ -377,6 +378,11 @@ class StagingContext {
   /// Players walking off or due to: the story layer moves them, and a stager
   /// must leave them be.
   final Set<int> departing;
+
+  /// Players not in [departing] but due to go within ten seconds of the
+  /// window's end: still in play, but never given a job that outlasts the
+  /// moment (a set piece's cover, see `coverMen`).
+  final Set<int> dueOff;
 
   /// The seed for this window's own randomness (the match seed mixed with
   /// the moment's index), never an engine stream.
@@ -1347,6 +1353,13 @@ class _Builder {
       departing: {
         for (final a in agents)
           if (a.walkStart != null || _departsWithin(a, t, 10)) a.id,
+      },
+      dueOff: {
+        for (final a in agents)
+          if (a.walkStart == null &&
+              !_departsWithin(a, t, 10) &&
+              _departsWithin(a, t, 10 + math.max(0.0, w.end - t)))
+            a.id,
       },
       seed: (seed ^ ((index + 1) * 0x9E3779B1)) & 0xFFFFFFFF,
       homePossessionShare: _share(0),

@@ -203,11 +203,15 @@ class _FoulPlan extends _Plan {
 
   /// The card, shown a beat after the whistle; a red a beat later, once
   /// the referee has run to the man (see `RefereeCardShow`). None for a
-  /// penalty's foul that drew none.
+  /// penalty's foul that drew none. A card the video referee checks goes up
+  /// on the red's beat whatever its colour: the check's time
+  /// ([PitchPacer.cardVarExtra]) is laid out from it, and a yellow shown on
+  /// the booking's quicker beat had a red it ended on down before the man
+  /// set off at the window's end.
   void _card(double t) {
     if (m.cardEventIndex == null) return;
     cue(
-      math.max(t, math.min(t + (red ? 1.2 : 0.6), end - 0.15)),
+      math.max(t, math.min(t + (red || checked ? 1.2 : 0.6), end - 0.15)),
       red ? PitchCueKind.redCard : PitchCueKind.yellowCard,
       m.foulerId,
     );
@@ -471,7 +475,7 @@ class _OffsidePlan extends _Plan {
       flagged = true;
       cue(t, PitchCueKind.offsideFlag, pid);
     }
-    if (car == null || now.teams[car] == opp) return null;
+    if (car != null && now.teams[car] == opp) return null;
     // The defending side takes the free kick where he was.
     final o = offence ?? now.players[pid]!;
     taker ??= nearest(
@@ -484,10 +488,18 @@ class _OffsidePlan extends _Plan {
     );
     final tk = taker;
     if (tk == null) return null;
-    if (t < end - 0.5 && now.players[tk]!.distanceTo(o) > 3) return null;
-    final d = now.players[tk]!.distanceTo(now.ball);
-    return KickAction(toPlayerId: tk, arriveAt: t + math.max(d / 12, 0.2));
+    // The ball is dead: he leaves it where it is and the taker comes for
+    // it. Knocked on to him, it went the way the attack had been going: a
+    // man flagged on the penalty mark just after his saved penalty (the
+    // keeper taking the free kick a stride ahead of him) was seen to strike
+    // it at goal from the mark again.
+    if (car != null) return KickAction(to: now.ball, arriveAt: t + 0.15);
+    if (now.players[tk]!.distanceTo(now.ball) > _takeFrom) return null;
+    return KickAction(toPlayerId: tk, byPlayerId: tk, arriveAt: t + 0.15);
   }
+
+  /// How close the free kick's taker comes to the dead ball to take it.
+  static const double _takeFrom = 1.2;
 
   @override
   PlayerDrive? steer(int id, double t, ScriptState now) {
@@ -508,6 +520,11 @@ class _OffsidePlan extends _Plan {
       );
     }
     if (played && id == taker) {
+      if (now.carrierId == null && now.flight == null) {
+        // To the dead ball, to take the free kick.
+        final me = now.players[id]!;
+        return (target: now.ball + (me - now.ball).unit * 0.6, maxSpeed: 6);
+      }
       final o = offence ?? now.players[pid]!;
       final p = now.players[pid]!;
       return (target: o + (now.players[id]! - p).unit * 1.5, maxSpeed: 6);

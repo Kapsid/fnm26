@@ -124,6 +124,10 @@ class _Shot {
     return _inWay(now, now.ball, og);
   }
 
+  /// The least a shot wide lands before its window ends: the beat it lies
+  /// behind the line ([after]'s 0.25 s) and the start of its way back.
+  static const double _wideBack = 0.4;
+
   /// How long its ending needs after the ball arrives, in screen seconds.
   double get tail => switch (m.outcome) {
     // An own goal goes in off its man: a beat more.
@@ -203,8 +207,16 @@ class _Shot {
     // It arrives inside its window, whatever comes next: a goal half a
     // second before the cut to the kick-off, anything else before the
     // next moment (or an interval) may cut in. Faster if it has to, never
-    // above 34 m/s.
-    final limit = math.min(p.end, p.c.hardEnd) - (goal ? 0.5 : 0.05);
+    // above 34 m/s. One wide is in time for the ball to come back for the
+    // goal kick (see [after]): landing at the window's last instant, it lay
+    // its 2.5 m behind the line in open play until fetched.
+    final limit =
+        math.min(p.end, p.c.hardEnd) -
+        (goal
+            ? 0.5
+            : m.outcome == ShotOutcome.wide
+            ? _wideBack
+            : 0.05);
     double arr(double d, double vv, {double atLeast = 0}) {
       final quickest = d / 34;
       final want = math.max(d / vv, atLeast);
@@ -995,10 +1007,13 @@ class _OpenShotPlan extends _Plan {
       // the spot, or carried past it) is struck from there, not held to
       // the deadline while the picture waits; an own goal's man gets a
       // beat more to step into its way. (The celebration takes up the
-      // time it saves.)
+      // time it saves.) Nor is any shot whose ball lies where a cut left
+      // it: short of a spot beyond the line he keeps behind, he never
+      // reached it, and the picture stood still to the deadline (2.2 s by
+      // a six-yard box, the lead-up to the goal after it).
       final still = t - _stillSince;
       final waited =
-          m.outcome.inNet &&
+          (m.outcome.inNet || car == null) &&
           still >= _standLimit + (shot.ownGoalSet(now) ? 0 : 0.15);
       if ((t >= earliest && near && shot.ownGoalSet(now)) ||
           waited ||
@@ -1708,6 +1723,17 @@ class _OpenShotPlan extends _Plan {
         target: keepOnside(now, at(depthOf(p) + 2, latOf(p))),
         maxSpeed: 4,
       );
+    }
+    if (car == id &&
+        !delivered &&
+        now.teams[id] == side &&
+        !now.keepers.contains(id)) {
+      // A third man on the ball while the set-up man comes back onside
+      // for it: a few strides on toward goal in his own lane (clear of the
+      // shooter's way to the chance), never standing on it. Left to the
+      // shape he stood on it two seconds in the lead-up to a goal.
+      final p = now.players[id]!;
+      return (target: at(depthOf(p) + 3, latOf(p)), maxSpeed: 3);
     }
     return react(id, now);
   }

@@ -209,7 +209,13 @@ void main() {
     var short = 0;
     var long = 0;
     var switches = 0;
-    for (var seed = 0; seed < 20; seed++) {
+    // Sixty matches: over twenty the long-ball share swings with the draws
+    // more than the floor's margin. Measured over 200 (1.1.5 pace of the
+    // match): 13.7% long, 13.5% before it; twenty-match blocks 11.9-16.6%
+    // (10.2-15.5% before), and the pace change's reshuffle landed the old
+    // twenty on 11.8% (96 of 812), under the 12% floor with no change in
+    // how the build-up plays.
+    for (var seed = 0; seed < 60; seed++) {
       final m = labMatch(seed);
       final s = labScript(m, PitchSpeed.slow, seed: seed);
       for (final p in s.ballPhases) {
