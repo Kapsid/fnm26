@@ -65,8 +65,15 @@ class _Shot {
   Offset2? ownGoalSpot(ScriptState now) {
     final og = ownGoalBy;
     if (og == null || now.keepers.contains(og)) return null;
-    final sp = anchor ?? now.players[m.shooterId];
+    final here = now.players[m.shooterId];
+    var sp = anchor ?? here;
     if (sp == null) return null;
+    // A shooter carried on past it: goal-side of where he is now.
+    if (here != null &&
+        here.distanceTo(p.goal) < sp.distanceTo(p.goal) - 2 &&
+        now.carrierId == m.shooterId) {
+      sp = here;
+    }
     return sp + (p.goal - sp).unit * 2.2;
   }
 
@@ -796,6 +803,17 @@ class _OpenShotPlan extends _Plan {
   bool lateCut = false;
   bool onsideCut = false;
 
+  /// The ball as last read, when, and since when it has stood still: the
+  /// lead-up to a shot never leaves it lying, or a man standing on it,
+  /// for long.
+  Offset2? _lastBall;
+  double _lastBallAt = 0;
+  double _stillSince = 0;
+
+  /// The longest the ball stands still at the shooter's feet before he
+  /// strikes it (screen seconds).
+  static const double _standLimit = 0.4;
+
   /// The cut to the shot about to happen: the man who has the ball (the
   /// assister, for a goal he sets up) in the zone with it at his feet, the
   /// scorer onside ahead of him, a blocker on the shot's path.
@@ -839,6 +857,17 @@ class _OpenShotPlan extends _Plan {
   @override
   BallAction? ball(double t, ScriptState now) {
     if (shot.struck) return shot.after(t, now);
+    // The ball standing still (or barely creeping, a man easing up on
+    // it): slower than a walk since it was last read.
+    final last = _lastBall;
+    final dt = t - _lastBallAt;
+    final creeping =
+        last != null &&
+        now.flight == null &&
+        (dt <= 1e-9 || last.distanceTo(now.ball) / dt < 1.0);
+    if (!creeping) _stillSince = t;
+    _lastBall = now.ball;
+    _lastBallAt = t;
     final s = m.shooterId;
     final car = now.carrierId;
     // The ball at a man's feet, or lying at them after a cut.
@@ -961,7 +990,18 @@ class _OpenShotPlan extends _Plan {
         shot.blocker = _aheadOf(now) ?? shot.blocker;
         return null;
       }
+      // A goal is never stood over: a ball at the scorer's feet that has
+      // not moved for a beat (lying where a cut left it a stride short of
+      // the spot, or carried past it) is struck from there, not held to
+      // the deadline while the picture waits; an own goal's man gets a
+      // beat more to step into its way. (The celebration takes up the
+      // time it saves.)
+      final still = t - _stillSince;
+      final waited =
+          m.outcome.inNet &&
+          still >= _standLimit + (shot.ownGoalSet(now) ? 0 : 0.15);
       if ((t >= earliest && near && shot.ownGoalSet(now)) ||
+          waited ||
           t >= deadline ||
           late) {
         return shot.strike(t, now, by: by);
@@ -1568,7 +1608,12 @@ class _OpenShotPlan extends _Plan {
         final line = depthOf(p) >= 98 ? 99.5 : 96.5;
         return (target: at(line, latOf(p)), maxSpeed: 3.5);
       }
-      if (car == id) return (target: p, maxSpeed: 1.5);
+      if (car == id) {
+        // On the ball he waits for the run on the move, never standing
+        // on it: a few strides on toward goal (which brings the line his
+        // team-mate must keep behind up with the ball).
+        return (target: at(depthOf(p) + 3, latOf(p) * 0.9), maxSpeed: 3);
+      }
       // Stays for the return, onside.
       return (
         target: keepOnside(now, at(depthOf(p) + 1, latOf(p))),
@@ -1634,6 +1679,13 @@ class _OpenShotPlan extends _Plan {
       return (target: _closeSpot(car == s ? now.ball : zone), maxSpeed: 5);
     }
     if (id == assister || id == crosser) {
+      if (car == id && id == assister && !m.header) {
+        // The set-up man carries it on toward the chance until he can
+        // play it in (a pass's length from it), never standing on it.
+        final p = now.players[id]!;
+        final far = p.distanceTo(zone) > _assistReach - 2;
+        return (target: p + (zone - p).unit * 4, maxSpeed: far ? 5.5 : 3);
+      }
       if (car == id) return (target: now.players[id]!, maxSpeed: 1.5);
       if (f != null && f.toId == id) return null;
       if (id == crosser) {

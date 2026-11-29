@@ -41,25 +41,16 @@ class StandSlice {
 }
 
 /// Where the ground's live parts sit on screen, for one projection: the
-/// scoreboard, the LED boards along the far touchline, the slices of the
-/// stands and the stretch of the main stand a giant flag is passed over.
+/// LED boards along the far touchline, the slices of the stands and the
+/// stretch of the main stand a giant flag is passed over.
 /// Worked out once per bake by [StadiumPainter.anchors].
 class GroundAnchors {
   const GroundAnchors({
-    required this.tier,
-    required this.boards,
     required this.led,
     required this.slices,
     required this.mainFlag,
     required this.homeEnd,
   });
-
-  /// The scoreboard's kind, by the ground's size.
-  final ScoreboardTier tier;
-
-  /// The scoreboard's faces, each (bottom left, bottom right, top right,
-  /// top left): one, or a giant one over each end of a gridiron bowl.
-  final List<List<Offset>> boards;
 
   /// The LED boards along the far touchline, left to right, each a face
   /// (bottom left, bottom right, top right, top left).
@@ -78,28 +69,6 @@ class GroundAnchors {
 }
 
 extension _StadiumAnchors on StadiumPainter {
-  /// The digital board of a compact ground: on posts over the far left
-  /// corner's grass bank. (bottom left, bottom right, top right, top left).
-  List<Offset> get _digitalBoardQuad {
-    final y = -_farFront - 2.5;
-    return [_p(-15, y, 4.2), _p(-5, y, 4.2), _p(-5, y, 8.6), _p(-15, y, 8.6)];
-  }
-
-  /// The old ground's manual board on its open end's bank, turned to face
-  /// the main stand's camera (see `_StadiumFeatures._scoreboard`).
-  List<Offset> get _manualBoardQuad {
-    const y = 18.0, x0 = -18.0, x1 = -11.0, z0 = 4.2, z1 = 8.4;
-    return [_p(x0, y, z0), _p(x1, y, z0), _p(x1, y, z1), _p(x0, y, z1)];
-  }
-
-  List<List<Offset>> get _boardQuads => switch (ScoreboardTier.of(
-    spec.scale,
-  )) {
-    ScoreboardTier.manual => [_manualBoardQuad],
-    ScoreboardTier.digital => [_digitalBoardQuad],
-    ScoreboardTier.video => _screenQuads,
-  };
-
   /// The far touchline's boards, panel by panel.
   List<List<Offset>> get _ledPanels {
     const xs0 = -StadiumPainter._runOffEnd;

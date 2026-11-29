@@ -171,7 +171,7 @@ void main() {
         base.spec.withLook(setting: setting, horizon: horizon),
       );
       final live = GroundLive(kits: stadium.kits)
-        ..setBoard(shotBoard(), at: 0)
+        ..setScore(shotScore(), at: 0)
         ..tick(1);
       await stadiumShot(tester, name, stadium, live: live);
       await stadiumShot(
@@ -182,7 +182,6 @@ void main() {
         light: PitchLight.night,
       );
       expect(live.anchors!.slices, isNotEmpty, reason: name);
-      expect(live.anchors!.boards, isNotEmpty, reason: name);
       live.dispose();
     }
   });

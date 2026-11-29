@@ -21,7 +21,6 @@ import 'package:fnm/domain/services/match/stadium/ground_look.dart';
 import 'package:fnm/domain/services/match/stadium/ground_setting.dart';
 import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/domain/services/match/stadium/pitch_wear.dart';
-import 'package:fnm/domain/services/match/stadium/scoreboard.dart';
 import 'package:fnm/domain/services/match/stadium/stadium_signature.dart';
 import 'package:fnm/domain/services/match/stadium/stadium_spec.dart';
 import 'package:fnm/features/match/pitch/backdrop_painter.dart';
@@ -204,8 +203,6 @@ class StadiumPainter extends CustomPainter {
     _standRoofs(canvas);
     _scaffolding(canvas);
     _roofCrown(canvas);
-    _screens(canvas);
-    _digitalBoard(canvas);
     _snowOnRoofs(canvas);
     _boards(canvas, near: false);
     _grass(canvas);
@@ -242,17 +239,15 @@ class StadiumPainter extends CustomPainter {
     _lamps(canvas);
     _flags(canvas);
     _roofEdgeLight(canvas);
-    _screenGlow(canvas);
+    _windowGlow(canvas);
     _heatHaze(canvas, size, horizon);
     _nearShade(canvas, size);
     canvas.restore();
   }
 
-  /// Where the ground's live parts sit on screen: the scoreboard, the far
-  /// LED boards, the stands' slices (see [GroundAnchors]).
+  /// Where the ground's live parts sit on screen: the far LED boards, the
+  /// stands' slices (see [GroundAnchors]).
   GroundAnchors get anchors => GroundAnchors(
-    tier: ScoreboardTier.of(spec.scale),
-    boards: _boardQuads,
     led: _ledPanels,
     slices: _slices,
     mainFlag: _mainFlagQuad,
@@ -514,7 +509,7 @@ class StadiumPainter extends CustomPainter {
   );
 
   /// The tiers and their crowd, and a smaller ground's grass banks (and an
-  /// old ground's open end, its fences and its scoreboard).
+  /// old ground's open end and its fences).
   void _standTiers(Canvas canvas) {
     final seats = _seatTone(spec.homeColour);
     if (spec.scale != GroundScale.big ||
@@ -526,7 +521,7 @@ class StadiumPainter extends CustomPainter {
     }
     if (spec.setting == GroundSetting.smallIsland) {
       _openEndBank(canvas, _Seg.left);
-      _openEndBank(canvas, _Seg.right, scoreboard: false);
+      _openEndBank(canvas, _Seg.right);
     } else if (spec.scale == GroundScale.old &&
         spec.setting != GroundSetting.seaside) {
       _openEndBank(canvas, _Seg.left);
