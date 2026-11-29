@@ -17,9 +17,12 @@ class SquadPulse extends StatelessWidget {
   const SquadPulse({required this.rating, required this.morale, super.key});
 
   final int rating;
-  final int morale;
 
-  Color get _moraleColor => morale >= 60
+  /// The squad's morale, 0..100; null where none is kept (a Classic Cup
+  /// run), and its line is left out.
+  final int? morale;
+
+  Color _moraleColor(int morale) => morale >= 60
       ? AppColors.positive
       : morale >= 42
       ? AppColors.primary
@@ -36,16 +39,20 @@ class SquadPulse extends StatelessWidget {
         _line(l.hubAvgRating, Text('$rating', style: AppTypography.labelLarge)),
         const SizedBox(height: AppSpacing.xs),
         _bar(rating / 99, AppColors.primary),
-        const SizedBox(height: AppSpacing.sm),
-        _line(
-          l.hubMorale,
-          Text(
-            moraleLabel(l, morale),
-            style: AppTypography.labelLarge.copyWith(color: _moraleColor),
+        if (morale case final morale?) ...[
+          const SizedBox(height: AppSpacing.sm),
+          _line(
+            l.hubMorale,
+            Text(
+              moraleLabel(l, morale),
+              style: AppTypography.labelLarge.copyWith(
+                color: _moraleColor(morale),
+              ),
+            ),
           ),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        _bar(morale / 100, _moraleColor),
+          const SizedBox(height: AppSpacing.xs),
+          _bar(morale / 100, _moraleColor(morale)),
+        ],
       ],
     );
   }

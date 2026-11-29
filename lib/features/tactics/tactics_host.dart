@@ -16,7 +16,8 @@ class TacticsHost {
     this.playerPages = true,
     this.exitRoute,
     this.footer,
-  });
+    bool? squadTab,
+  }) : _squadTab = squadTab;
 
   /// A career's tactics screen.
   static const TacticsHost careerHost = TacticsHost();
@@ -37,6 +38,13 @@ class TacticsHost {
 
   /// Shown at the foot of the screen in place of the career's tab bar.
   final WidgetBuilder? footer;
+
+  final bool? _squadTab;
+
+  /// Whether the screen carries its Squad tab ([NationSquadTab]): a career's
+  /// always; another host's when it feeds `nationSquadProvider` its own
+  /// squad (a Classic Cup run's, from the run).
+  bool get squadTab => _squadTab ?? career;
 }
 
 /// The host of the tactics screen in scope; a career unless overridden.

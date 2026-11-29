@@ -22,6 +22,7 @@ import 'package:fnm/features/tactics/condition_providers.dart';
 import 'package:fnm/features/tactics/nation_squad_providers.dart';
 import 'package:fnm/features/tactics/squad_legend_sheet.dart';
 import 'package:fnm/features/tactics/squad_pulse.dart';
+import 'package:fnm/features/tactics/tactics_host.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -105,6 +106,7 @@ class _NationSquadTabState extends ConsumerState<NationSquadTab> {
     final outlooks =
         ref.watch(absenceOutlookProvider(widget.careerId)).valueOrNull ??
         const <int, AbsenceOutlook>{};
+    final host = ref.watch(tacticsHostProvider);
 
     return dataAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -119,7 +121,11 @@ class _NationSquadTabState extends ConsumerState<NationSquadTab> {
             const EdgeInsets.all(AppSpacing.marginMobile),
           ),
           children: [
-            _PoolSummary(data: data, careerId: widget.careerId),
+            _PoolSummary(
+              data: data,
+              careerId: widget.careerId,
+              career: host.career,
+            ),
             const SizedBox(height: AppSpacing.sm),
             // The controls used to be four stacked blocks — a search box, then
             // a row of slice chips, then a row of line chips, then a labelled
@@ -138,6 +144,10 @@ class _NationSquadTabState extends ConsumerState<NationSquadTab> {
                 const SizedBox(width: AppSpacing.xs),
                 _SortButton(
                   label: _sortLabel(l, _sort),
+                  sorts: [
+                    for (final s in _SquadSort.values)
+                      if (data.tracksCaps || s != _SquadSort.caps) s,
+                  ],
                   onSelected: (s) => setState(() => _sort = s),
                   labelFor: (s) => _sortLabel(l, s),
                 ),
@@ -149,11 +159,12 @@ class _NationSquadTabState extends ConsumerState<NationSquadTab> {
               child: Row(
                 children: [
                   for (final f in _SquadFilter.values)
-                    _Chip(
-                      label: _filterLabel(l, f),
-                      on: _filter == f,
-                      onTap: () => setState(() => _filter = f),
-                    ),
+                    if (data.tracksCaps || f != _SquadFilter.uncapped)
+                      _Chip(
+                        label: _filterLabel(l, f),
+                        on: _filter == f,
+                        onTap: () => setState(() => _filter = f),
+                      ),
                   const _ChipDivider(),
                   _Chip(
                     label: l.squadLineAll,
@@ -231,10 +242,14 @@ class _NationSquadTabState extends ConsumerState<NationSquadTab> {
                         row: r,
                         outlook: outlooks[r.player.id],
                         saveSeed: data.saveSeed,
-                        onOpen: () => context.push(
-                          '${Routes.player}?careerId=${widget.careerId}'
-                          '&playerId=${r.player.id}',
-                        ),
+                        caps: data.tracksCaps,
+                        // Generated players (a Classic Cup's) have no page.
+                        onOpen: !host.playerPages
+                            ? null
+                            : () => context.push(
+                                '${Routes.player}?careerId=${widget.careerId}'
+                                '&playerId=${r.player.id}',
+                              ),
                       ),
                   ],
                 ),
@@ -304,22 +319,33 @@ class _NationSquadTabState extends ConsumerState<NationSquadTab> {
 /// The shape of the pool: how big it is, how much of it is in the squad, how
 /// old it is, and who its landmark players are.
 class _PoolSummary extends ConsumerWidget {
-  const _PoolSummary({required this.data, required this.careerId});
+  const _PoolSummary({
+    required this.data,
+    required this.careerId,
+    required this.career,
+  });
 
   final NationSquadData data;
   final int careerId;
 
+  /// A career's pool, with its armband and morale; a Classic Cup run's has
+  /// neither.
+  final bool career;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final capped = data.mostCapped;
+    final capped = data.tracksCaps ? data.mostCapped : null;
     final scorer = data.topScorer;
-    final armband = ref.watch(armbandProvider(careerId)).valueOrNull;
+    final armband = career
+        ? ref.watch(armbandProvider(careerId)).valueOrNull
+        : null;
     final captain = armband?.leader;
     // A vice-captain standing in is said so, with both names.
     final leads = armbandStandIn(l, armband) ?? captain?.name;
-    final captainMorale =
-        ref.watch(captainMoraleProvider(careerId)).valueOrNull ?? 0;
+    final captainMorale = career
+        ? ref.watch(captainMoraleProvider(careerId)).valueOrNull ?? 0
+        : 0;
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -337,20 +363,24 @@ class _PoolSummary extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           SquadPulse(
             rating: data.averageRating,
-            morale: ref.watch(moraleProvider(careerId)).valueOrNull ?? 50,
+            morale: career
+                ? ref.watch(moraleProvider(careerId)).valueOrNull ?? 50
+                : null,
           ),
-          const Divider(height: AppSpacing.lg),
+          if (career || capped != null || scorer != null)
+            const Divider(height: AppSpacing.lg),
           // Who leads the side out, and what it is worth — the armband is
           // named on the call-up screen, so this is where its effect shows.
-          _Landmark(
-            icon: Icons.workspace_premium_outlined,
-            label: l.squadCaptain,
-            value: captain == null || leads == null
-                ? l.captainNone
-                : captainMorale > 0
-                ? '$leads · ${l.captainMoraleBoost(captainMorale)}'
-                : leads,
-          ),
+          if (career)
+            _Landmark(
+              icon: Icons.workspace_premium_outlined,
+              label: l.squadCaptain,
+              value: captain == null || leads == null
+                  ? l.captainNone
+                  : captainMorale > 0
+                  ? '$leads · ${l.captainMoraleBoost(captainMorale)}'
+                  : leads,
+            ),
           if (capped != null || scorer != null) ...[
             if (capped != null)
               _Landmark(
@@ -495,11 +525,15 @@ class _ChipDivider extends StatelessWidget {
 class _SortButton extends StatelessWidget {
   const _SortButton({
     required this.label,
+    required this.sorts,
     required this.onSelected,
     required this.labelFor,
   });
 
   final String label;
+
+  /// The orders offered (no caps where the pool keeps none).
+  final List<_SquadSort> sorts;
   final ValueChanged<_SquadSort> onSelected;
   final String Function(_SquadSort) labelFor;
 
@@ -508,7 +542,7 @@ class _SortButton extends StatelessWidget {
     onSelected: onSelected,
     position: PopupMenuPosition.under,
     itemBuilder: (_) => [
-      for (final s in _SquadSort.values)
+      for (final s in sorts)
         PopupMenuItem(
           value: s,
           height: 38,
@@ -552,13 +586,19 @@ class _PlayerRow extends StatelessWidget {
     required this.row,
     required this.outlook,
     required this.saveSeed,
+    required this.caps,
     required this.onOpen,
   });
 
   final NationSquadRow row;
   final AbsenceOutlook? outlook;
   final int saveSeed;
-  final VoidCallback onOpen;
+
+  /// Whether his caps are shown (a pool that keeps them).
+  final bool caps;
+
+  /// Opens his page; null where players have none.
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -690,8 +730,10 @@ class _PlayerRow extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             // The international record, which is the thing this screen exists
             // to show and the thing the old one never did.
-            _Tally(label: l.squadCapsShort, value: row.caps),
-            const SizedBox(width: AppSpacing.sm),
+            if (caps) ...[
+              _Tally(label: l.squadCapsShort, value: row.caps),
+              const SizedBox(width: AppSpacing.sm),
+            ],
             _Tally(label: l.squadGoalsShort, value: row.goals),
             const SizedBox(width: AppSpacing.sm),
             SizedBox(

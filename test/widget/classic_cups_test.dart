@@ -530,7 +530,6 @@ void main() {
       expect(find.byType(TacticsScreen), findsOneWidget);
       // None of a career's furniture.
       expect(find.byType(AppBottomNav), findsNothing);
-      expect(find.byType(NationSquadTab), findsNothing);
       expect(find.byTooltip(enL.tacticsTooltipCallUps), findsNothing);
 
       // A new shape.
@@ -628,6 +627,89 @@ void main() {
       expect(mine.arrows.bySlot[10], arrow);
       expect(mine.xi[9].id, picked.id);
       expect(mine.xi.map((p) => p.id), stored.lineup.xi);
+
+      final after = await tester.runAsync(() => _rows(db));
+      expect(after, before, reason: 'nothing written to the save database');
+      expect(after!['careers'], 0);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('the run\'s tactics carry the Squad tab: the edition squad '
+        'with the run\'s goals and the XI starred, no caps, no profile, no '
+        'career read or written', (tester) async {
+      final (c, db) = await _noCareer(
+        tester,
+        classic(seed: () => 7, salt: () => 3),
+      );
+      final spain = id('ESP');
+      final squad = world.squads(2014)[spain]!;
+      final best = [...squad]..sort((a, b) => b.overall.compareTo(a.overall));
+      final scorer = best.first;
+      late Map<String, int> before;
+      await tester.runAsync(() async {
+        final run = await c.read(classicPlayServiceProvider).start(2014, spain);
+        // Two goals of his in the run, and one of an opponent's that is not.
+        run.goals.addAll([
+          (
+            fixture: run.fixtures.first.id,
+            minute: 10,
+            player: scorer.id,
+            nation: spain,
+          ),
+          (
+            fixture: run.fixtures.first.id,
+            minute: 70,
+            player: scorer.id,
+            nation: spain,
+          ),
+          (
+            fixture: run.fixtures.first.id,
+            minute: 80,
+            player: scorer.id,
+            nation: spain + 1,
+          ),
+        ]);
+        await c.read(classicStoreProvider).saveRun(run);
+        before = await _rows(db);
+      });
+
+      await _open(tester, c, '${Routes.classicRun}?year=2014');
+      await tester.tap(find.byKey(ClassicRunScreen.tacticsKey));
+      await settle(tester);
+      expect(find.byType(TacticsScreen), findsOneWidget);
+      // The fourth tab, as a career's tactics carry it.
+      final tab = find.text(enL.tacticsSquad).last;
+      expect(tab, findsOneWidget);
+      await tester.tap(tab);
+      await settle(tester);
+      expect(find.byType(NationSquadTab), findsOneWidget);
+      // Its pool is read once the tab is first built.
+      await settle(tester);
+
+      // The whole edition squad is the pool, every man of it named.
+      expect(
+        find.text(enL.squadShowingOf(squad.length, squad.length)),
+        findsOneWidget,
+      );
+      // A run keeps goals, not caps: no caps column, filter or sort.
+      expect(find.text(enL.squadGoalsShort.toUpperCase()), findsWidgets);
+      expect(find.text(enL.squadCapsShort.toUpperCase()), findsNothing);
+      expect(find.text(enL.squadFilterUncapped), findsNothing);
+      // His two goals for Spain, his top-scorer line; no captain, no morale.
+      expect(find.text(enL.squadGoalsValue(scorer.name, 2)), findsOneWidget);
+      expect(find.text(enL.squadCaptain.toUpperCase()), findsNothing);
+      expect(find.text(enL.hubMorale), findsNothing);
+      // The XI starred, the rest ticked as in the cup's squad.
+      expect(find.byIcon(Icons.star_rounded), findsNWidgets(11));
+      expect(
+        find.byIcon(Icons.check_circle),
+        findsNWidgets(squad.length - 11),
+      );
+
+      // A tap on a man opens no page (Classic players have none).
+      await tester.tap(find.text(scorer.name).last);
+      await settle(tester);
+      expect(find.byType(NationSquadTab), findsOneWidget);
 
       final after = await tester.runAsync(() => _rows(db));
       expect(after, before, reason: 'nothing written to the save database');

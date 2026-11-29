@@ -163,7 +163,7 @@ class TacticsScreen extends ConsumerWidget {
     // A career's, or a mode that feeds the screen its own tactic (a Classic
     // Cup run), without the career's furniture.
     final host = ref.watch(tacticsHostProvider);
-    final tabs = host.career ? 4 : 3;
+    final tabs = host.squadTab ? 4 : 3;
     // The manager's kit colours, giving the squad on the pitch a real team
     // identity. Resolved via the career's nation; null until loaded.
     final career = host.career
@@ -217,7 +217,7 @@ class TacticsScreen extends ConsumerWidget {
               SegmentTab(l.tacticsTabLineup),
               SegmentTab(l.tacticsTabInstructions),
               SegmentTab(l.tacticsTabSetPieces),
-              if (host.career)
+              if (host.squadTab)
                 SegmentTab(l.tacticsSquad, key: TourKeys.squadTab),
             ],
           ),
@@ -470,7 +470,7 @@ class TacticsScreen extends ConsumerWidget {
                   //    their club, age, form and international record, filterable
                   //    and sortable. See [NationSquadTab] for why it is the pool
                   //    rather than the bench.
-                  if (host.career) NationSquadTab(careerId: careerId),
+                  if (host.squadTab) NationSquadTab(careerId: careerId),
                 ],
               ),
             );

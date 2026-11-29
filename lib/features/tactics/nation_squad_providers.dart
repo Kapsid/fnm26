@@ -41,6 +41,7 @@ class NationSquadData {
     required this.rows,
     required this.calledUp,
     required this.saveSeed,
+    this.tracksCaps = true,
   });
 
   /// Every player eligible for the nation, best-rated first.
@@ -51,6 +52,11 @@ class NationSquadData {
 
   /// The save seed, so derived traits read the same as everywhere else.
   final int saveSeed;
+
+  /// Whether [NationSquadRow.caps] is a record kept for this pool. A
+  /// career's is; a Classic Cup run keeps its goals but no appearances, so
+  /// its squad tab shows no caps column, sort, filter or landmark.
+  final bool tracksCaps;
 
   int get size => rows.length;
 

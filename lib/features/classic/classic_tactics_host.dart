@@ -23,6 +23,7 @@ import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
 import 'package:fnm/features/tactics/familiarity_providers.dart';
+import 'package:fnm/features/tactics/nation_squad_providers.dart';
 import 'package:fnm/features/tactics/player_roles_providers.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/features/tactics/tactic_library_providers.dart';
@@ -70,6 +71,39 @@ class ClassicTacticsRepository implements TacticsRepository {
 List<Player> _available(ClassicTournament t) =>
     [...t.availableOf(t.me)]..sort((a, b) => b.overall.compareTo(a.overall));
 
+/// The Squad tab's pool for a Classic run: the manager's edition squad,
+/// best first, every man of it named for the cup, his goals in this run, and
+/// the XI and absences as the tactics screen reads them ([data]).
+NationSquadData classicSquadData(ClassicTournament t, TacticData data) {
+  final squad = [...t.squads[t.me] ?? const <Player>[]]
+    ..sort((a, b) {
+      final byOverall = b.overall.compareTo(a.overall);
+      return byOverall != 0 ? byOverall : a.id.compareTo(b.id);
+    });
+  final goals = <int, int>{};
+  for (final g in t.run.goals) {
+    if (g.nation == t.me) goals[g.player] = (goals[g.player] ?? 0) + 1;
+  }
+  final starting = data.tactic.lineup.whereType<int>().toSet();
+  return NationSquadData(
+    rows: [
+      for (final p in squad)
+        (
+          player: p,
+          caps: 0,
+          goals: goals[p.id] ?? 0,
+          calledUp: true,
+          starting: starting.contains(p.id),
+          absence: data.absences[p.id],
+          condition: null,
+        ),
+    ],
+    calledUp: squad.length,
+    saveSeed: t.run.seed,
+    tracksCaps: false,
+  );
+}
+
 /// Every override that lets the career's tactics screen set a Classic run's
 /// tactic, in one place, as [classicMatchOverrides] does for its match: the
 /// tactic and its takers read from and written to the run, the run's squad
@@ -92,6 +126,7 @@ List<Override> classicTacticsOverrides({
         playerPages: false,
         exitRoute: exitRoute,
         footer: footer,
+        squadTab: true,
       ),
     ),
     // The tactic, and who may be picked for it.
@@ -127,6 +162,13 @@ List<Override> classicTacticsOverrides({
             if (!run.available(p.id)) p,
         ],
       );
+    }),
+    // The Squad tab: the edition's squad, all of it named for the cup, with
+    // the run's goals, starters and absences; no caps are kept in a run.
+    nationSquadProvider.overrideWith((ref, careerId) async {
+      final data = await ref.watch(tacticDataProvider(careerId).future);
+      if (data == null) return null;
+      return classicSquadData(t, data);
     }),
     // The takers, kept with the tactic in the run.
     setPieceTakersStoreProvider.overrideWith(
