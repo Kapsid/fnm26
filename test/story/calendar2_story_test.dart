@@ -52,13 +52,16 @@ void main() {
     expect(ncDraws.map((d) => d.year).toSet(), {2026, 2028});
     expect(await comp.hasWatchedDraw(id, 0, nationsCupDrawKind), isTrue);
 
-    // Both editions crowned, filed under their league phases' years.
+    // Both editions crowned: the first under its Finals Four's year (2027;
+    // under its league year, 2026, it read as the seeded history and was
+    // credited nowhere), the second under its league phase's.
     final cup = NationsCups.forConfederation(Confederation.europe)!.name;
     final years = [
       for (final h in await comp.honours(id))
         if (h.competition == cup) h.year,
     ];
-    expect(years, containsAll([2026, 2028]));
+    expect(years, containsAll([2027, 2028]));
+    expect(years, isNot(contains(2026)));
 
     // England's qualifying for the EURO in 2027, no June match while in
     // the Finals Four.

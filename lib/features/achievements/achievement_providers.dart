@@ -712,7 +712,7 @@ class AchievementService {
       if (last == null || f.date.isAfter(last)) last = f.date;
     }
     return last == null
-        ? CareerService.cycleForYear(h.year)
+        ? CareerService.honourCycle(h.competition, h.year)
         : CareerService.cycleAt(last);
   }
 

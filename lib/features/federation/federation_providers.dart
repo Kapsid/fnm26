@@ -115,10 +115,8 @@ intakeStandingByCycleProvider = FutureProvider.autoDispose
       }
       if (rankByCycle.isEmpty) return const {};
 
-      // What the side won in each cycle. A continental cup is played two years
-      // before its cycle's World Championship, so an honour belongs to the
-      // cycle whose World Championship is the next one on or after it — the
-      // same mapping the career summary's trophy cabinet uses.
+      // What the side won in each cycle ([CareerService.honourCycle], the
+      // mapping every trophy reader uses).
       final honours = await ref
           .watch(competitionRepositoryProvider)
           .honours(careerId);
@@ -127,10 +125,9 @@ intakeStandingByCycleProvider = FutureProvider.autoDispose
         // Never the decades of real history a fresh career is seeded with. A
         // 2026 edition predates the save, and the ceil below would file it
         // under cycle 0 — handing the intake a bonus for a tournament nobody
-        // played. The save's own cycle 0 is contested in 2028 and 2030.
+        // played. The save's own cycle 0 is contested from 2027 to 2030.
         if (!CareerService.isOwnHonourYear(h.year)) continue;
-        final c = ((h.year - CareerService.worldCupYear(0)) / 4).ceil();
-        final cycle = c < 0 ? 0 : c;
+        final cycle = CareerService.honourCycle(h.competition, h.year);
         // Only the nation the manager actually held that cycle; the roll of
         // honour covers the whole world, and a decade of pre-seeded history.
         if (h.championId != nationByCycle[cycle]) continue;

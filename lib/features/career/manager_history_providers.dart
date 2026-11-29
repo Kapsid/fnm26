@@ -303,14 +303,11 @@ managerHistoryProvider = FutureProvider.autoDispose.family<ManagerHistory?, int>
     final honours = await comp.honours(careerId);
     final trophyCounts = <String, int>{};
     final trophyWins = <ManagerTrophyWin>[];
-    int cycleForYear(int year) {
-      final c = ((year - CareerService.worldCupYear(0)) / 4).ceil();
-      return c < 0 ? 0 : c;
-    }
-
     for (final h in honours) {
       if (!CareerService.isOwnHonourYear(h.year)) continue;
-      final managed = stints[cycleForYear(h.year)] ?? career.nationId;
+      final managed =
+          stints[CareerService.honourCycle(h.competition, h.year)] ??
+          career.nationId;
       if (h.championId != managed) continue;
       final key = Trophies.keyForCompetitionName(h.competition);
       if (key != null) {

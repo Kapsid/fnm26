@@ -742,6 +742,9 @@ extension SeasonCycle on SeasonService {
   Future<void> _progressNationsLeague(int careerId) async {
     final career = await _careers.byId(careerId);
     if (career == null) return;
+    // A save that filed a first edition under its league year has it moved
+    // to its final's year before anything asks whether it is decided.
+    await Calendar2.healFirstEditionHonourYears(_comp, careerId);
     final cal2 = await isCalendar2(_comp, careerId, career.cyclePointer);
     final mine = await _managerConfederation(careerId);
     final order = [
@@ -760,7 +763,7 @@ extension SeasonCycle on SeasonService {
 
   /// Progresses one confederation's Nations Cup [edition] from its groups to
   /// its final, recording the honour under the cup's own name once it is
-  /// decided, filed under the year of its league phase.
+  /// decided, filed under [Calendar2.nationsCupHonourYear].
   Future<void> _progressNationsCupFor(
     int careerId,
     Confederation conf,

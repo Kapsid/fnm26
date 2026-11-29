@@ -4,6 +4,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/schedule_generator.dart';
 import 'package:fnm/domain/services/competition/window_plan.dart';
+import 'package:fnm/features/career/career_providers.dart';
 
 /// The calendar2 rhythm (release 1.1.2) as pure dates: what each event of a
 /// cycle whose World Championship is in 2030 is dated.
@@ -38,10 +39,19 @@ void main() {
         Calendar2.nationsCupLeagueYear(wc, europe, 0, calendar2: false),
         2028,
       );
+      // Edition 1 is filed under its Finals Four's year: under its league
+      // year (2026, the save's opening) every honour reader took it for the
+      // seeded real history.
       expect(
         Calendar2.nationsCupHonourYear(wc, europe, 0, calendar2: true),
-        2026,
+        2027,
       );
+      expect(CareerService.isOwnHonourYear(2027), isTrue);
+      expect(Calendar2.isLegacyFirstEditionYear(2026), isTrue);
+      expect(Calendar2.isLegacyFirstEditionYear(2030), isTrue);
+      for (final y in [2025, 2027, 2028, 2029, 2031, 2032]) {
+        expect(Calendar2.isLegacyFirstEditionYear(y), isFalse, reason: '$y');
+      }
       expect(
         Calendar2.nationsCupHonourYear(wc, europe, 1, calendar2: true),
         2028,

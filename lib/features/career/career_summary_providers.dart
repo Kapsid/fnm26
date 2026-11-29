@@ -187,15 +187,8 @@ careerSummaryProvider = FutureProvider.autoDispose.family<CareerSummary?, int>((
     }
   }
 
-  // Which cycle an honour belongs to: worldCupYear(c) = 2030 + 4c; an honour
-  // belongs to the cycle whose World Cup is the next one on or after it
-  // (continental cups sit two years before their cycle's World Cup).
+  // Which cycle an honour belongs to: [CareerService.honourCycle].
   final stints = await ref.watch(careerRepositoryProvider).stints(careerId);
-  int cycleForYear(int year) {
-    final c = ((year - CareerService.worldCupYear(0)) / 4).ceil();
-    return c < 0 ? 0 : c;
-  }
-
   // One run per tournament the manager's team could actually contest: the
   // World Cup and the continental cup of the nation they managed that cycle.
   // Other confederations' cups (and the background Nations Cup / Continental
@@ -217,7 +210,9 @@ careerSummaryProvider = FutureProvider.autoDispose.family<CareerSummary?, int>((
       );
   for (final h in honours) {
     final isWc = h.competition == 'World Championship';
-    final managedId = stints[cycleForYear(h.year)] ?? career.nationId;
+    final managedId =
+        stints[CareerService.honourCycle(h.competition, h.year)] ??
+        career.nationId;
     if (!isWc) {
       final conf = nations[managedId]?.confederation;
       final ownCup = conf == null
@@ -260,7 +255,9 @@ careerSummaryProvider = FutureProvider.autoDispose.family<CareerSummary?, int>((
   // — so a Nations Cup or a Continental Clash could be won and the cabinet
   // would not show it, while the career tab (which reads the honours) did.
   for (final h in honours) {
-    final managed = stints[cycleForYear(h.year)] ?? career.nationId;
+    final managed =
+        stints[CareerService.honourCycle(h.competition, h.year)] ??
+        career.nationId;
     if (h.championId == managed) {
       golds++;
     } else if (h.runnerUpId == managed) {
@@ -276,7 +273,9 @@ careerSummaryProvider = FutureProvider.autoDispose.family<CareerSummary?, int>((
   // (the runs above only track the current nation's own campaigns).
   final byCompetition = <String, List<TrophyWin>>{};
   for (final h in honours) {
-    final managedNation = stints[cycleForYear(h.year)] ?? career.nationId;
+    final managedNation =
+        stints[CareerService.honourCycle(h.competition, h.year)] ??
+        career.nationId;
     if (h.championId != managedNation) continue;
     (byCompetition[h.competition] ??= []).add((
       year: h.year,

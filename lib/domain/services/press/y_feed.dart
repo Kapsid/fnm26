@@ -892,6 +892,11 @@ abstract final class YFeed {
     if (round == 'AFFINAL' || round == 'OFINAL') return YStakes.knockout;
     if (round == 'AQ5L1' || round == 'AQ5L2') return YStakes.knockout;
     if (round.endsWith('FINAL')) return YStakes.trophyFinal;
+    // A two-legged regional final (`RegionalCups`, the Southeast Asian
+    // Championship's) lifts its trophy on the second leg: `X?FL2`.
+    if (round.startsWith('X') && round.endsWith('FL2')) {
+      return YStakes.trophyFinal;
+    }
     if (Rounds.isKnockout(round)) return YStakes.knockout;
     if (round == 'GROUP' || round == 'CGROUP') return YStakes.finals;
     return YStakes.qualifier;

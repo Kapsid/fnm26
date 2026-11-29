@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/nations_cups.dart';
 
 /// Whether [cycle] of [careerId] runs on the [Calendar2] rhythm (its marker
 /// is stamped at creation and at every rollover by 1.1.2 and later).
@@ -72,13 +73,73 @@ abstract final class Calendar2 {
       ? wcYear - 4
       : wcYear - 2;
 
-  /// The year an edition's honour is filed under: its league phase's year.
+  /// The year an edition's honour is filed under: its league phase's year,
+  /// except a calendar2 cycle's first European edition, filed under the year
+  /// of its Finals Four (W-3, the June after its league phase).
+  ///
+  /// That edition's league phase is played in the autumn a cycle opens, the
+  /// World Championship year W-4 — 2026 for a new save — and every "is this
+  /// honour mine?" reader (`CareerService.isOwnHonourYear`) reads a 2026 row
+  /// as the seeded real history. Filed under its league year, the first
+  /// Nations Cup a manager won was missing from his honours, cabinet,
+  /// achievements, board and inbox; a later cycle's W-4 named the cycle
+  /// before (its World Championship's), crediting the title to the nation he
+  /// led before the rollover. The final's year is how the real roll of
+  /// honour files the Nations League too (2025 for 2024-25). A save that
+  /// filed it under W-4 is moved on by [healFirstEditionHonourYears].
   static int nationsCupHonourYear(
     int wcYear,
     Confederation conf,
     int edition, {
     required bool calendar2,
-  }) => nationsCupLeagueYear(wcYear, conf, edition, calendar2: calendar2);
+  }) => calendar2 && twoEditions(conf) && edition == firstEdition
+      ? nationsCupLeagueYear(wcYear, conf, edition, calendar2: true) + 1
+      : nationsCupLeagueYear(wcYear, conf, edition, calendar2: calendar2);
+
+  /// The year a save opens (`CareerService.cycleStart`): cycle 0's World
+  /// Championship year minus four, and so every cycle's W-4 is four on.
+  static const int _saveOpensYear = 2026;
+
+  /// Whether a Europe Nations Cup honour filed under [year] is a calendar2
+  /// first edition a build before 1.1.5 filed under its league year (W-4).
+  /// Only that slot ever landed on a World Championship year: every other
+  /// edition is filed two years before one (W-2), the new first edition
+  /// three (W-3), and the real history ends in 2025.
+  static bool isLegacyFirstEditionYear(int year) =>
+      year >= _saveOpensYear && (year - _saveOpensYear) % 4 == 0;
+
+  /// Moves every Europe Nations Cup honour filed under a legacy first-edition
+  /// year ([isLegacyFirstEditionYear]) to its final's year, one on, so a
+  /// title won before the fix is credited like any other. Runs once per save
+  /// (stamped [honourYearHealKind] on cycle 0's watched events, so no schema
+  /// change): nothing this build files lands on a legacy year again. A row
+  /// whose final's year is already filed is left alone.
+  static Future<void> healFirstEditionHonourYears(
+    CompetitionRepository comp,
+    int careerId,
+  ) async {
+    if (await comp.hasWatchedDraw(careerId, 0, honourYearHealKind)) return;
+    const name = NationsCups.europe;
+    final filed = <int>{
+      for (final h in await comp.honours(careerId))
+        if (h.competition == name) h.year,
+    };
+    for (final year in filed) {
+      if (!isLegacyFirstEditionYear(year) || filed.contains(year + 1)) {
+        continue;
+      }
+      await comp.moveHonour(
+        careerId: careerId,
+        competition: name,
+        fromYear: year,
+        toYear: year + 1,
+      );
+    }
+    await comp.markDrawWatched(careerId, 0, honourYearHealKind);
+  }
+
+  /// The once-per-save marker of [healFirstEditionHonourYears].
+  static const String honourYearHealKind = 'ncHonourYear1';
 
   /// A two-edition cup's Finals Four in a calendar2 cycle: semi-finals on 4
   /// and 5 June and the final on 8 June, the June after the league phase.

@@ -286,7 +286,7 @@ void main() {
     final honours = await comp.honours(id);
     expect(
       honours.where((h) => h.competition == cupName).map((h) => h.year),
-      containsAll([2026, 2028]),
+      containsAll([2027, 2028]),
     );
 
     // The ladder moved after the first edition: its League B group winners
