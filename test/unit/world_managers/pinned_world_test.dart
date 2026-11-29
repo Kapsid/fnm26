@@ -55,6 +55,11 @@ void main() {
     // move and the second cycle's draws follow. Re-pinned again when every
     // background XI took the manager's line-respecting pick (bestEleven no
     // longer starts a striker at full-back): 992 of the 3782 rows move.
+    // Re-pinned for the match pace (a quiet opening, a late surge, a
+    // breather after scoring): 578 rows move, fixture 182 the first. 17 of
+    // them (fixture 199 the first) had already moved before it, at
+    // 4228f514; the world rank at kick-off on fixtures moves none (its
+    // commit plays byte for byte as its parent). Two runs play the same.
     for (var i = 0; i < 121; i++) {
       await d.step();
     }
