@@ -19,6 +19,15 @@ typedef InPlayPenalty = ({
 String varCallLabel(AppLocalizations l, MatchEvent e) =>
     e.varReview == VarReview.foul ? l.matchGoalVarFoul : l.matchGoalVarOffside;
 
+/// "VAR" for a card the video referee changed (a red taken back for a
+/// yellow, a yellow upgraded to a red), as the Timeline and the TV strip
+/// mark it; null for every other event.
+String? varCardNote(AppLocalizations l, MatchEvent e) {
+  final v = e.varReview;
+  if (v == null || v.onGoal || !v.overturned) return null;
+  return l.pitchVarTag;
+}
+
 /// The penalties in [r] the clock has reached. A scored one is reached with
 /// its goal ([eventReached]: a goal still on its way in on the 2D TV is
 /// held back with it); one that did not go in has no event, so it is
@@ -328,8 +337,12 @@ class _TimelineRow extends StatelessWidget {
       // A dismissal carries the name alone. The CARD says which one it was —
       // two overlapping cards for a second booking, one red for a straight
       // one — so naming it again in text said nothing the icon had not
-      // already said, and ran the row off the edge doing it.
-      _ => _abbrevName(event.playerName),
+      // already said, and ran the row off the edge doing it. A card the
+      // video referee changed says so, briefly.
+      _ => switch (varCardNote(AppLocalizations.of(context), event)) {
+        null => _abbrevName(event.playerName),
+        final note => '${_abbrevName(event.playerName)} ($note)',
+      },
     };
     return _entryOf(
       icon: icon,

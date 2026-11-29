@@ -16931,9 +16931,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'VAR-kontroll';
-
-  @override
   String get pitchVarConfirmed => 'Målet godkänt';
 
   @override
@@ -16975,6 +16972,87 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'Underkänt! VAR ser ett regelbrott och $player blir av med målet.';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'Mål kontrolleras';
+
+  @override
+  String get pitchVarCheckingOffside => 'Offside kontrolleras';
+
+  @override
+  String get pitchVarCheckingRed => 'Rött kort kontrolleras';
+
+  @override
+  String get pitchVarCheckingChallenge => 'Möjligt rött kort';
+
+  @override
+  String get pitchVarOnside => 'Målet godkänt: ingen offside';
+
+  @override
+  String get pitchVarRedUpheld => 'Rött kort står fast';
+
+  @override
+  String get pitchVarRedToYellow => 'Rött ändrat till gult';
+
+  @override
+  String get pitchVarYellowToRed => 'Uppgraderat till rött kort';
+
+  @override
+  String get pitchComVarRedCheck1 =>
+      'Vänta lite. VAR kontrollerar det röda kortet.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$player väntar medan VAR tittar på hans röda kort.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'Vänta lite. VAR vill se den tacklingen igen.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return 'Bara gult för $player? VAR tittar en gång till.';
+  }
+
+  @override
+  String get pitchComVarOnside1 =>
+      'Målet godkänns ändå! VAR hittar ingen offside.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'Flaggan hade fel: $player var inte offside och får behålla målet.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 =>
+      'VAR ger domaren rätt. Det blir rött kort.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'Kontrollerat och bekräftat: $player får gå av.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'Domaren går till skärmen och ändrar sig: gult, inte rött.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return 'Tur för $player! Det röda kortet blir gult.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'Domaren går till skärmen och ändrar gult till rött kort!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'VAR griper in och $player utvisas: det gula blir rött.';
   }
 
   @override

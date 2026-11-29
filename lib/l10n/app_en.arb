@@ -26165,10 +26165,6 @@
       }
     }
   },
-  "pitchVarCheck": "VAR check",
-  "@pitchVarCheck": {
-    "description": "Pitch view overlay: the video referee is checking a goal that has just gone in."
-  },
   "pitchVarConfirmed": "Goal confirmed",
   "@pitchVarConfirmed": {
     "description": "Pitch view overlay: the video referee's check is over and the goal stands."
@@ -26227,6 +26223,120 @@
   "pitchComVarFoul2": "Ruled out! VAR spots a foul and {player} is denied.",
   "@pitchComVarFoul2": {
     "description": "Pitch view commentary line: the VAR check chalks the goal off for a foul in the build-up. {player} is the man whose goal it would have been. Variant 2 of 2.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchVarTag": "VAR",
+  "@pitchVarTag": {
+    "description": "Pitch view broadcast caption: the short tag naming the video referee (VAR), shown in the tag block of the caption; also marks a card the video referee changed in the match Timeline and TV strip (\"Novák (VAR)\"). Keep it as short as the local abbreviation."
+  },
+  "pitchVarCheckingGoal": "Checking goal",
+  "@pitchVarCheckingGoal": {
+    "description": "Pitch view broadcast caption: the video referee is checking a goal that has just gone in."
+  },
+  "pitchVarCheckingOffside": "Checking offside",
+  "@pitchVarCheckingOffside": {
+    "description": "Pitch view broadcast caption: the assistant referee flagged a goal offside and the video referee is checking it."
+  },
+  "pitchVarCheckingRed": "Checking red card",
+  "@pitchVarCheckingRed": {
+    "description": "Pitch view broadcast caption: the video referee is checking a straight red card the referee has just shown."
+  },
+  "pitchVarCheckingChallenge": "Checking possible red card",
+  "@pitchVarCheckingChallenge": {
+    "description": "Pitch view broadcast caption: the referee showed a yellow card and the video referee is checking whether the foul was worth a red card."
+  },
+  "pitchVarOnside": "Goal restored: onside",
+  "@pitchVarOnside": {
+    "description": "Pitch view broadcast caption: the video referee found the scorer onside, so the goal the assistant had flagged offside is given after all."
+  },
+  "pitchVarRedUpheld": "Red card upheld",
+  "@pitchVarRedUpheld": {
+    "description": "Pitch view broadcast caption: the video referee checked the red card and it stands."
+  },
+  "pitchVarRedToYellow": "Red card overturned: yellow",
+  "@pitchVarRedToYellow": {
+    "description": "Pitch view broadcast caption: after the video referee's check the red card is taken back and the player gets a yellow card instead."
+  },
+  "pitchVarYellowToRed": "Upgraded to red card",
+  "@pitchVarYellowToRed": {
+    "description": "Pitch view broadcast caption: after the video referee's check the yellow card is upgraded to a straight red card."
+  },
+  "pitchComVarRedCheck1": "Hold on. VAR is checking the red card.",
+  "@pitchComVarRedCheck1": {
+    "description": "Pitch view commentary line: the video referee (VAR) starts checking a straight red card. Variant 1 of 2."
+  },
+  "pitchComVarRedCheck2": "{player} waits as VAR looks at his red card.",
+  "@pitchComVarRedCheck2": {
+    "description": "Pitch view commentary line: the video referee (VAR) starts checking a straight red card. {player} is the man shown the red. Variant 2 of 2.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchComVarYellowCheck1": "Hold on. VAR wants another look at that challenge.",
+  "@pitchComVarYellowCheck1": {
+    "description": "Pitch view commentary line: the video referee (VAR) checks whether a foul just booked was worth a red card. Variant 1 of 2."
+  },
+  "pitchComVarYellowCheck2": "Only a yellow for {player}? VAR is taking another look.",
+  "@pitchComVarYellowCheck2": {
+    "description": "Pitch view commentary line: the video referee (VAR) checks whether a foul just booked was worth a red card. {player} is the man booked. Variant 2 of 2.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchComVarOnside1": "Goal restored! VAR finds he was onside.",
+  "@pitchComVarOnside1": {
+    "description": "Pitch view commentary line: the goal was flagged offside, the VAR check finds the scorer onside and the goal stands. Variant 1 of 2."
+  },
+  "pitchComVarOnside2": "The flag was wrong: {player} was onside and keeps his goal.",
+  "@pitchComVarOnside2": {
+    "description": "Pitch view commentary line: the goal was flagged offside, the VAR check finds the scorer onside and the goal stands. {player} is the scorer. Variant 2 of 2.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchComVarRedUpheld1": "VAR backs the referee. It stays a red card.",
+  "@pitchComVarRedUpheld1": {
+    "description": "Pitch view commentary line: the VAR check of a red card is over and the red card stands. Variant 1 of 2."
+  },
+  "pitchComVarRedUpheld2": "Checked and upheld: {player} is off.",
+  "@pitchComVarRedUpheld2": {
+    "description": "Pitch view commentary line: the VAR check of a red card is over and the red card stands. {player} is the man sent off. Variant 2 of 2.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchComVarRedToYellow1": "The referee goes to the screen and changes his mind: yellow, not red.",
+  "@pitchComVarRedToYellow1": {
+    "description": "Pitch view commentary line: after the VAR check the referee takes the red card back and shows a yellow instead. Variant 1 of 2."
+  },
+  "pitchComVarRedToYellow2": "Reprieve for {player}! The red is taken back for a yellow.",
+  "@pitchComVarRedToYellow2": {
+    "description": "Pitch view commentary line: after the VAR check the referee takes the red card back and shows a yellow instead. {player} is the man who stays on. Variant 2 of 2.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchComVarYellowToRed1": "The referee goes to the screen and upgrades it to a red card!",
+  "@pitchComVarYellowToRed1": {
+    "description": "Pitch view commentary line: after the VAR check the referee upgrades a yellow card to a red card. Variant 1 of 2."
+  },
+  "pitchComVarYellowToRed2": "VAR steps in and {player} is sent off: the yellow becomes red.",
+  "@pitchComVarYellowToRed2": {
+    "description": "Pitch view commentary line: after the VAR check the referee upgrades a yellow card to a red card. {player} is the man sent off. Variant 2 of 2.",
     "placeholders": {
       "player": {
         "type": "String"

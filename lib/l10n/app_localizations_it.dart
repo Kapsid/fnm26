@@ -17020,9 +17020,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'Controllo VAR';
-
-  @override
   String get pitchVarConfirmed => 'Gol convalidato';
 
   @override
@@ -17065,6 +17062,87 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'Annullato! Il VAR vede un fallo e $player resta senza gol.';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'Controllo del gol';
+
+  @override
+  String get pitchVarCheckingOffside => 'Controllo fuorigioco';
+
+  @override
+  String get pitchVarCheckingRed => 'Controllo cartellino rosso';
+
+  @override
+  String get pitchVarCheckingChallenge => 'Possibile cartellino rosso';
+
+  @override
+  String get pitchVarOnside => 'Gol convalidato: niente fuorigioco';
+
+  @override
+  String get pitchVarRedUpheld => 'Rosso confermato';
+
+  @override
+  String get pitchVarRedToYellow => 'Rosso revocato: giallo';
+
+  @override
+  String get pitchVarYellowToRed => 'Giallo trasformato in rosso';
+
+  @override
+  String get pitchComVarRedCheck1 =>
+      'Un attimo. Il VAR controlla il cartellino rosso.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$player aspetta: il VAR rivede il suo rosso.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'Un attimo. Il VAR vuole rivedere quell\'intervento.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return 'Solo giallo per $player? Il VAR rivede l\'azione.';
+  }
+
+  @override
+  String get pitchComVarOnside1 =>
+      'Gol convalidato! Il VAR non trova fuorigioco.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'La bandierina sbagliava: $player era in gioco e si tiene il gol.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 =>
+      'Il VAR dà ragione all\'arbitro. Il rosso resta.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'Controllato e confermato: $player deve uscire.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'L\'arbitro va al monitor e cambia idea: giallo, non rosso.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return 'Sospiro di sollievo per $player! Il rosso diventa giallo.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'L\'arbitro va al monitor e trasforma il giallo in rosso!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'Interviene il VAR e $player è espulso: il giallo diventa rosso.';
   }
 
   @override

@@ -16628,9 +16628,6 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'ตรวจสอบ VAR';
-
-  @override
   String get pitchVarConfirmed => 'ยืนยันประตู';
 
   @override
@@ -16670,6 +16667,83 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'ยกเลิก! VAR ชี้ฟาวล์ $player เสียประตูไป';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'ตรวจสอบประตู';
+
+  @override
+  String get pitchVarCheckingOffside => 'ตรวจสอบล้ำหน้า';
+
+  @override
+  String get pitchVarCheckingRed => 'ตรวจสอบใบแดง';
+
+  @override
+  String get pitchVarCheckingChallenge => 'อาจเป็นใบแดง';
+
+  @override
+  String get pitchVarOnside => 'ให้ประตู: ไม่ล้ำหน้า';
+
+  @override
+  String get pitchVarRedUpheld => 'ยืนยันใบแดง';
+
+  @override
+  String get pitchVarRedToYellow => 'ยกเลิกใบแดง: ใบเหลือง';
+
+  @override
+  String get pitchVarYellowToRed => 'เปลี่ยนเป็นใบแดง';
+
+  @override
+  String get pitchComVarRedCheck1 => 'เดี๋ยวก่อน VAR กำลังตรวจสอบใบแดง';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$player รออยู่ ขณะที่ VAR ตรวจสอบใบแดงของเขา';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'เดี๋ยวก่อน VAR ขอดูจังหวะเข้าบอลนั้นอีกครั้ง';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return 'แค่ใบเหลืองสำหรับ $player? VAR กำลังดูอีกครั้ง';
+  }
+
+  @override
+  String get pitchComVarOnside1 => 'ให้ประตู! VAR ไม่พบการล้ำหน้า';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'ธงผิด: $player ไม่ได้ล้ำหน้าและได้ประตูไป';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 => 'VAR สนับสนุนผู้ตัดสิน ใบแดงยังคงอยู่';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'ตรวจสอบแล้วยืนยัน: $player ต้องออกจากสนาม';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'ผู้ตัดสินไปดูจอและเปลี่ยนคำตัดสิน: ใบเหลือง ไม่ใช่ใบแดง';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return '$player รอดไป! ใบแดงเปลี่ยนเป็นใบเหลือง';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 => 'ผู้ตัดสินไปดูจอและเปลี่ยนเป็นใบแดง!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'VAR เข้ามาแทรก $player ถูกไล่ออก: ใบเหลืองกลายเป็นใบแดง';
   }
 
   @override

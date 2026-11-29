@@ -16885,9 +16885,6 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'VAR-ellenőrzés';
-
-  @override
   String get pitchVarConfirmed => 'A gól érvényes';
 
   @override
@@ -16930,6 +16927,86 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'Érvénytelen! A VAR szabálytalanságot látott, $player gólja nem számít.';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'Gól ellenőrzése';
+
+  @override
+  String get pitchVarCheckingOffside => 'Les ellenőrzése';
+
+  @override
+  String get pitchVarCheckingRed => 'Piros lap ellenőrzése';
+
+  @override
+  String get pitchVarCheckingChallenge => 'Lehetséges piros lap';
+
+  @override
+  String get pitchVarOnside => 'A gól érvényes: nem volt les';
+
+  @override
+  String get pitchVarRedUpheld => 'A piros lap marad';
+
+  @override
+  String get pitchVarRedToYellow => 'Piros visszavonva: sárga';
+
+  @override
+  String get pitchVarYellowToRed => 'Sárga helyett piros lap';
+
+  @override
+  String get pitchComVarRedCheck1 => 'Várjunk. A VAR ellenőrzi a piros lapot.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$player vár, a VAR a piros lapját nézi.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'Várjunk. A VAR újra meg akarja nézni a szerelést.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return 'Csak sárga lap: $player? A VAR újra megnézi.';
+  }
+
+  @override
+  String get pitchComVarOnside1 =>
+      'Mégis érvényes a gól! A VAR nem talált lest.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'Tévedett a zászló: $player nem volt lesen, a gólja megmarad.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 =>
+      'A VAR a játékvezetőnek ad igazat. Marad a piros.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'Ellenőrizve és megerősítve: $player mehet zuhanyozni.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'A játékvezető megnézi a képernyőt, és módosít: sárga, nem piros.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return 'Megúszta, $player! A pirosból sárga lesz.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'A játékvezető megnézi a képernyőt, és pirosra módosítja a sárgát!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'Közbelép a VAR, $player kiállítva: a sárgából piros lesz.';
   }
 
   @override

@@ -952,7 +952,13 @@ class PitchAudit {
       }
       return;
     }
-    final red = s.result.events[idxCard].type == MatchEventType.redCard;
+    // The card the referee shows on the foul: for one the video referee
+    // then checks, the card before the check (the check shows the other).
+    final card = s.result.events[idxCard];
+    final review = card.varReview;
+    final red = review != null && !review.onGoal
+        ? review.redFirst
+        : card.type == MatchEventType.redCard;
     if (s.result.events[idxCard].playerId != m.foulerId) {
       fail(w.start, 'card shown to somebody other than the fouler');
     }

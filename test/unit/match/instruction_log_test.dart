@@ -79,7 +79,10 @@ void main() {
     // open-play shot zones were drawn for the shot's outcome (2026-11-12:
     // only the moments' display detail and the routine restarts drawn
     // after them on the detail stream moved; scores, events, xG, ratings
-    // and energy unchanged).
+    // and energy unchanged). Again when the video referee came to check
+    // cards (2026-11-29): seed 13 has a straight red at 55 he takes back
+    // for a yellow, the man plays on, and the three plays of it move from
+    // there; every other match is the same.
     final parts = StringBuffer();
     for (var i = 0; i < 40; i++) {
       parts
@@ -117,4 +120,4 @@ void main() {
 // (one bold side opens a game half as much as two), and for fewer red cards
 // (second booking 0.45 to 0.27, straight reds 0.00015 to 0.00012 a minute:
 // only matches where a card roll flips moved; draw counts unchanged).
-const _before = '84438678';
+const _before = '12b92c49';

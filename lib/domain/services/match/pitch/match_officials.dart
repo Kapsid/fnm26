@@ -50,11 +50,17 @@ enum VarStage {
 /// ([checkFrom], a finger to his ear) and gives the call ([decisionAt]),
 /// shown until the picture moves on to the restart ([until]): a kick-off
 /// for a goal that stands, the defending side's free kick for one chalked
-/// off.
+/// off. A goal the assistant flagged ([VarReview.onside]) has his flag up
+/// as it goes in, and the check restores it.
+///
+/// A card he checks the same way: the referee shows it ([goalAt] is then
+/// the card's cue), takes it down, holds the check with a finger to his
+/// ear, and gives the call by showing the card it ends on (see
+/// `RefereeCardShow.reviewAt`).
 class VarCheckShow {
   const VarCheckShow({
     required this.eventIndex,
-    required this.shot,
+    required this.moment,
     required this.review,
     required this.goalAt,
     required this.checkFrom,
@@ -63,14 +69,26 @@ class VarCheckShow {
     required this.goalX,
   });
 
-  /// The goal's event in `MatchResult.events`: a goal, or a disallowed goal.
+  /// The checked event in `MatchResult.events`: a goal, a disallowed goal,
+  /// or a card.
   final int eventIndex;
-  final ShotMoment shot;
 
-  /// The call: [VarReview.confirmed], or why it was chalked off.
+  /// The goal's shot, or the card's foul.
+  final MatchMoment moment;
+
+  /// The goal's shot; null for a card's check.
+  ShotMoment? get shot => switch (moment) {
+    final ShotMoment s => s,
+    _ => null,
+  };
+
+  /// The call (see [VarReview]).
   final VarReview review;
 
-  /// Screen seconds: the ball over the line...
+  /// A card's check, not a goal's.
+  bool get onCard => !review.onGoal;
+
+  /// Screen seconds: the ball over the line (or the card up)...
   final double goalAt;
 
   /// ...the check under way...
@@ -85,7 +103,8 @@ class VarCheckShow {
   /// The pitch x of the goal the ball went into (0 or the pitch's length).
   final double goalX;
 
-  bool get disallowed => review != VarReview.confirmed;
+  /// The goal is chalked off.
+  bool get disallowed => review.chalkedOff;
 
   /// How long after the goal the check begins: the first of the
   /// celebration.
@@ -134,7 +153,7 @@ class VarCheckShow {
         out.add(
           VarCheckShow(
             eventIndex: m.goalEventIndex!,
-            shot: m,
+            moment: m,
             review: review,
             goalAt: at,
             checkFrom: from,
@@ -144,6 +163,26 @@ class VarCheckShow {
           ),
         );
       }
+    }
+    // The cards he checks: timed off the referee's own show of the card.
+    for (final c in RefereeCardShow.allOf(script)) {
+      final review = c.review;
+      final at = c.reviewAt;
+      final m = c.foul;
+      final idx = m?.cardEventIndex;
+      if (review == null || at == null || m == null || idx == null) continue;
+      out.add(
+        VarCheckShow(
+          eventIndex: idx,
+          moment: m,
+          review: review,
+          goalAt: c.cardAt,
+          checkFrom: RefereeCardShow.reviewFrom(c.cardAt),
+          decisionAt: at,
+          until: at + callFor,
+          goalX: c.spot.x < PitchDims.length / 2 ? 0 : PitchDims.length,
+        ),
+      );
     }
     out.sort((a, b) => a.goalAt.compareTo(b.goalAt));
     return out;
@@ -180,6 +219,9 @@ class OffsideFlagShow {
   /// How long it stays up, at most: play has stopped by then.
   static const double hold = 2.2;
 
+  /// How long after a flagged goal goes in the flag is up.
+  static const double flagAfterGoal = 0.2;
+
   /// How far up the flag is at [t] (0 down, 1 held up).
   double raiseAt(double t) {
     if (t < at - lift || t >= until) return 0;
@@ -188,10 +230,33 @@ class OffsideFlagShow {
     return math.min(up, down);
   }
 
-  /// Every offside flag [script] shows, in time order.
-  static List<OffsideFlagShow> of(PitchScript script) {
+  /// Every offside flag [script] shows, in time order: each offside's, and
+  /// the flag up for a goal the video referee then restores
+  /// ([VarReview.onside], among [checks]: `VarCheckShow.of(script)` when
+  /// not given), raised over the scorer as the ball goes in and down by
+  /// the call.
+  static List<OffsideFlagShow> of(
+    PitchScript script, {
+    List<VarCheckShow>? checks,
+  }) {
     final out = <OffsideFlagShow>[];
     final breaks = [...script.cuts, ...script.resets]..sort();
+    for (final v in checks ?? VarCheckShow.of(script)) {
+      final shot = v.shot;
+      if (v.review != VarReview.onside || shot == null) continue;
+      final at = v.goalAt + flagAfterGoal;
+      final man = script.sample(_dur(at)).players[shot.shooterId];
+      if (man == null) continue;
+      out.add(
+        OffsideFlagShow(
+          playerId: shot.shooterId,
+          at: at,
+          until: math.min(at + hold, v.decisionAt),
+          lineX: man.x,
+          nearHalf: v.goalX < PitchDims.length / 2,
+        ),
+      );
+    }
     for (final w in script.windows) {
       for (final c in w.cues) {
         if (c.kind != PitchCueKind.offsideFlag) continue;
@@ -352,6 +417,8 @@ class MatchOfficials {
       signal = switch (v.stageAt(t)) {
         null => RefereeSignal.none,
         VarStage.checking => RefereeSignal.ear,
+        // A card's call is the card he shows, nothing more.
+        VarStage.decided when v.onCard => RefereeSignal.none,
         VarStage.decided =>
           v.disallowed ? RefereeSignal.armUp : RefereeSignal.toCentre,
       };
@@ -403,7 +470,7 @@ class _Builder {
     final arB = Float32List(n);
     final cards = RefereeCardShow.allOf(s);
     final checks = VarCheckShow.of(s);
-    final flags = OffsideFlagShow.of(s);
+    final flags = OffsideFlagShow.of(s, checks: checks);
     final cuts = [...s.cuts, ...s.resets]..sort();
     final teamOf = {for (final a in s.actorList) a.playerId: a.teamNationId};
     // Each card's window, from its start: he heads for the man as play is
@@ -522,7 +589,8 @@ class _Builder {
   static VarCheckShow? _checkAt(List<VarCheckShow> checks, double t) {
     for (final v in checks) {
       if (t < v.goalAt) break;
-      if (t < v.until) return v;
+      // A card's check is held where he showed the card.
+      if (t < v.until && !v.onCard) return v;
     }
     return null;
   }

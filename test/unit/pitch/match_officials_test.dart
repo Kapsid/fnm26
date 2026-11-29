@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
@@ -51,11 +53,36 @@ final List<(int, PitchScript)> _checked = () {
   for (var seed = 0; seed < 400 && (out.length < 8 || denied < 3); seed++) {
     final m = labMatch(seed);
     final ev = m.result.events;
-    final has = ev.any((e) => e.varReview != null);
+    final has = ev.any((e) => e.varReview?.onGoal ?? false);
     final no = ev.any((e) => e.type == MatchEventType.disallowedGoal);
     if (!has || (out.length >= 8 && !no)) continue;
     if (no) denied++;
     out.add((seed, labScript(m, PitchSpeed.values[seed % 3], seed: seed)));
+  }
+  return out;
+}();
+
+/// Lab matches with a goal the video referee restores after a flag.
+final List<(int, PitchScript)> _onside = () {
+  final out = <(int, PitchScript)>[];
+  for (var seed = 400; seed < 1200 && out.length < 3; seed++) {
+    final m = labMatch(seed);
+    if (!m.result.events.any((e) => e.varReview == VarReview.onside)) {
+      continue;
+    }
+    out.add((seed, labScript(m, PitchSpeed.values[seed % 4], seed: seed)));
+  }
+  return out;
+}();
+
+/// Lab matches with a card the video referee checks, staged.
+final List<(int, PitchScript)> _cardChecked = () {
+  final out = <(int, PitchScript)>[];
+  for (var seed = 0; seed < 4000 && out.length < 6; seed++) {
+    final m = labMatch(seed);
+    final ev = m.result.events;
+    if (!ev.any((e) => !(e.varReview?.onGoal ?? true))) continue;
+    out.add((seed, labScript(m, PitchSpeed.values[seed % 4], seed: seed)));
   }
   return out;
 }();
@@ -192,7 +219,7 @@ void main() {
       final o = MatchOfficials.of(s);
       final names = _names(s.result);
       expect(pb.varChecks, isNotEmpty, reason: 'match $seed');
-      for (final v in pb.varChecks) {
+      for (final v in pb.varChecks.where((v) => !v.onCard)) {
         final why = 'match $seed goal at ${v.goalAt}';
         final e = s.result.events[v.eventIndex];
         expect(e.varReview, v.review, reason: why);
@@ -218,7 +245,7 @@ void main() {
           expect(e.type, MatchEventType.disallowedGoal, reason: why);
           // Shown on the call, never as a goal.
           expect(pb.revealAt(v.eventIndex), closeTo(v.decisionAt, 1e-6));
-          expect(v.shot.outcome, ShotOutcome.disallowed, reason: why);
+          expect(v.shot!.outcome, ShotOutcome.disallowed, reason: why);
           final w = s.windows.firstWhere((w) => w.moments.contains(v.shot));
           // The ball went in...
           expect(
@@ -252,6 +279,128 @@ void main() {
       }
     }
     expect(denied, greaterThan(0));
+  });
+
+  test('a goal flagged offside that the video referee restores: the flag '
+      'goes up as it goes in, the check, then the goal stands', () {
+    var onside = 0;
+    for (final (seed, s) in [..._checked, ..._onside]) {
+      final pb = PitchPlayback(s);
+      final o = MatchOfficials.of(s);
+      final names = _names(s.result);
+      for (final v in pb.varChecks) {
+        if (v.review != VarReview.onside) continue;
+        onside++;
+        final why = 'match $seed goal at ${v.goalAt}';
+        final e = s.result.events[v.eventIndex];
+        expect(e.type, MatchEventType.goal, reason: why);
+        // The flag of the assistant on that half, up just after the goal.
+        final up = v.goalAt + OffsideFlagShow.flagAfterGoal + 0.2;
+        final f = o.frameAt(up);
+        final near = v.goalX < PitchDims.length / 2;
+        expect(near ? f.flagA : f.flagB, greaterThan(0.99), reason: why);
+        // Down by the call, which gives the goal: arm to the centre.
+        final call = o.frameAt((v.decisionAt + v.until) / 2);
+        expect(near ? call.flagA : call.flagB, 0, reason: why);
+        expect(call.signal, RefereeSignal.toCentre, reason: why);
+        // Counted from the moment it went in.
+        expect(pb.revealAt(v.eventIndex), lessThan(v.checkFrom), reason: why);
+        final line = pb.lineAt(_l, _at(v.decisionAt + 1e-3), names, seed)!;
+        expect(
+          line.contains(_l.pitchComVarOnside1) ||
+              line.contains(_l.pitchComVarOnside2('P${e.playerId}')),
+          isTrue,
+          reason: why,
+        );
+      }
+    }
+    expect(onside, greaterThan(0));
+  });
+
+  test('a card the video referee checks: the card, the check, the card it '
+      'ends on, and the man stays or goes as the engine has it', () {
+    expect(_cardChecked, isNotEmpty);
+    final seen = <VarReview>{};
+    for (final (seed, s) in _cardChecked) {
+      expect(PitchScriptValidator.validate(s), isEmpty, reason: 'match $seed');
+      final pb = PitchPlayback(s);
+      final o = MatchOfficials.of(s);
+      final names = _names(s.result);
+      final cards = pb.varChecks.where((v) => v.onCard).toList();
+      expect(cards, isNotEmpty, reason: 'match $seed');
+      for (final v in cards) {
+        final why = 'match $seed card at ${v.goalAt} (${v.review})';
+        seen.add(v.review);
+        final e = s.result.events[v.eventIndex];
+        expect(e.varReview, v.review, reason: why);
+        expect(
+          e.type,
+          v.review.redFinal
+              ? MatchEventType.redCard
+              : MatchEventType.yellowCard,
+          reason: why,
+        );
+        expect(e.secondYellow, isFalse, reason: why);
+        final show = o.cards.firstWhere((c) => c.cardAt == v.goalAt);
+        expect(show.reviewAt, v.decisionAt, reason: why);
+        final first = v.review.redFirst ? RefereeCard.red : RefereeCard.yellow;
+        final last = v.review.redFinal ? RefereeCard.red : RefereeCard.yellow;
+        // The first card up...
+        final a = o.frameAt(v.goalAt + RefereeCardShow.lift);
+        if (show.until > v.goalAt + RefereeCardShow.lift) {
+          expect(a.card, first, reason: why);
+        }
+        // ...down for the check, a finger to his ear...
+        final mid = (v.checkFrom + v.decisionAt) / 2;
+        if (show.until > mid) {
+          final m = o.frameAt(mid);
+          expect(m.card, isNull, reason: why);
+          expect(m.signal, RefereeSignal.ear, reason: why);
+        }
+        // ...and the card it ends on.
+        final z = v.decisionAt + RefereeCardShow.lift;
+        if (show.until > z) expect(o.frameAt(z).card, last, reason: why);
+        // Shown in the Timeline once the call is made when it changed.
+        if (v.review.overturned) {
+          expect(pb.revealAt(v.eventIndex), closeTo(v.decisionAt, 1e-6));
+        } else {
+          expect(pb.revealAt(v.eventIndex), lessThan(v.checkFrom));
+        }
+        // The commentary: the first card, the check, the call.
+        final lines = pb.linesUpTo(_l, _at(v.until - 1e-3), names, seed);
+        final p = 'P${e.playerId}';
+        final (check, calls) = switch (v.review) {
+          VarReview.redUpheld => (
+            [_l.pitchComVarRedCheck1, _l.pitchComVarRedCheck2(p)],
+            [_l.pitchComVarRedUpheld1, _l.pitchComVarRedUpheld2(p)],
+          ),
+          VarReview.redToYellow => (
+            [_l.pitchComVarRedCheck1, _l.pitchComVarRedCheck2(p)],
+            [_l.pitchComVarRedToYellow1, _l.pitchComVarRedToYellow2(p)],
+          ),
+          _ => (
+            [_l.pitchComVarYellowCheck1, _l.pitchComVarYellowCheck2(p)],
+            [_l.pitchComVarYellowToRed1, _l.pitchComVarYellowToRed2(p)],
+          ),
+        };
+        expect(lines.any(check.contains), isTrue, reason: why);
+        expect(lines.any(calls.contains), isTrue, reason: why);
+        // The man: on the pitch after a red taken back, gone after a red.
+        final w = s.windows.firstWhere((w) => w.moments.contains(v.moment));
+        // (Still there while the window plays: he walks once it is over.)
+        final during = s.sample(_at(v.decisionAt));
+        expect(during.players.containsKey(e.playerId), isTrue, reason: why);
+        if (v.review.redFinal) {
+          final end = s.sample(_at(s.totalSeconds - 1e-3));
+          expect(end.players.containsKey(e.playerId), isFalse, reason: why);
+        } else {
+          final after = s.sample(_at(math.min(w.end + 2, s.totalSeconds)));
+          expect(after.players.containsKey(e.playerId), isTrue, reason: why);
+        }
+      }
+    }
+    // ignore: avoid_print
+    print('card checks staged: ${_cardChecked.length} matches, $seen');
   });
 
   test('the same script, the same officials', () {

@@ -293,6 +293,20 @@ class PitchPacer {
     return events[g].varReview;
   }
 
+  /// The video referee's call on [f]'s card (see [MatchEvent.varReview]),
+  /// or null when it drew none or nobody checked it.
+  static VarReview? cardCheckOf(List<MatchEvent> events, FoulMoment f) {
+    final i = f.cardEventIndex;
+    if (i == null || i < 0 || i >= events.length) return null;
+    final v = events[i].varReview;
+    return v == null || v.onGoal ? null : v;
+  }
+
+  /// What a card the video referee checks adds to its foul: the first card
+  /// down, the check, and the card it ends on held up (see
+  /// `RefereeCardShow.reviewAt`).
+  static const double cardVarExtra = 3.5;
+
   /// An open-play goal's build-up: time for the attack to be played from
   /// wherever the ball is. Without it a third of open-play goals were
   /// reached by a cut straight to the shot (players saw the move skipped).
@@ -502,6 +516,7 @@ class PitchPacer {
         final idx = f.cardEventIndex;
         final penalty = _penaltyFouls.contains(f);
         if (idx == null) return penalty ? _penaltyFoul : 0;
+        if (cardCheckOf(_events, f) != null) return _card + cardVarExtra;
         final red =
             idx >= 0 &&
             idx < _events.length &&

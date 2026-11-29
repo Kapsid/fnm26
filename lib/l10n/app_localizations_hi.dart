@@ -16850,9 +16850,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'VAR जाँच';
-
-  @override
   String get pitchVarConfirmed => 'गोल की पुष्टि';
 
   @override
@@ -16893,6 +16890,84 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'रद्द! VAR ने फ़ाउल देखा, और $player का गोल नहीं गिना जाएगा।';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'गोल की जाँच';
+
+  @override
+  String get pitchVarCheckingOffside => 'ऑफ़साइड की जाँच';
+
+  @override
+  String get pitchVarCheckingRed => 'लाल कार्ड की जाँच';
+
+  @override
+  String get pitchVarCheckingChallenge => 'संभावित लाल कार्ड';
+
+  @override
+  String get pitchVarOnside => 'गोल मान्य: ऑफ़साइड नहीं';
+
+  @override
+  String get pitchVarRedUpheld => 'लाल कार्ड बरकरार';
+
+  @override
+  String get pitchVarRedToYellow => 'लाल कार्ड रद्द: पीला';
+
+  @override
+  String get pitchVarYellowToRed => 'पीला कार्ड लाल में बदला';
+
+  @override
+  String get pitchComVarRedCheck1 => 'रुकिए। VAR लाल कार्ड की जाँच कर रहा है।';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$player इंतज़ार कर रहे हैं, VAR उनका लाल कार्ड देख रहा है।';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'रुकिए। VAR उस टैकल को दोबारा देखना चाहता है।';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return '$player को सिर्फ़ पीला कार्ड? VAR दोबारा देख रहा है।';
+  }
+
+  @override
+  String get pitchComVarOnside1 => 'गोल मान्य! VAR को कोई ऑफ़साइड नहीं मिला।';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'झंडा गलत था: $player ऑफ़साइड नहीं थे और गोल उनका रहेगा।';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 => 'VAR रेफ़री के साथ है। लाल कार्ड बरकरार।';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'जाँच के बाद पुष्टि: $player बाहर।';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'रेफ़री स्क्रीन पर जाते हैं और फ़ैसला बदलते हैं: लाल नहीं, पीला।';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return '$player बच गए! लाल कार्ड पीले में बदला।';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'रेफ़री स्क्रीन पर जाते हैं और पीले को लाल कार्ड में बदल देते हैं!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'VAR का दख़ल, और $player बाहर: पीला कार्ड लाल हो गया।';
   }
 
   @override

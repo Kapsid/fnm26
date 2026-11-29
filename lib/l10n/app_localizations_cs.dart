@@ -17322,9 +17322,6 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'Kontrola VAR';
-
-  @override
   String get pitchVarConfirmed => 'Gól platí';
 
   @override
@@ -17364,6 +17361,85 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'Neuznáno! VAR odhalil faul a $player přichází o gól.';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'Kontrola gólu';
+
+  @override
+  String get pitchVarCheckingOffside => 'Kontrola ofsajdu';
+
+  @override
+  String get pitchVarCheckingRed => 'Kontrola červené karty';
+
+  @override
+  String get pitchVarCheckingChallenge => 'Kontrola možné červené';
+
+  @override
+  String get pitchVarOnside => 'Gól platí: nebyl ofsajd';
+
+  @override
+  String get pitchVarRedUpheld => 'Červená karta platí';
+
+  @override
+  String get pitchVarRedToYellow => 'Červená zrušena: žlutá';
+
+  @override
+  String get pitchVarYellowToRed => 'Změněno na červenou kartu';
+
+  @override
+  String get pitchComVarRedCheck1 => 'Moment. VAR kontroluje červenou kartu.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$player čeká, VAR si prohlíží jeho červenou kartu.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'Moment. VAR si ten zákrok chce prohlédnout znovu.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return '$player jen se žlutou? VAR se na to dívá znovu.';
+  }
+
+  @override
+  String get pitchComVarOnside1 => 'Gól platí! VAR zjistil, že ofsajd nebyl.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'Praporek se mýlil: $player ofsajd nebyl a gól mu zůstává.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 =>
+      'VAR dává rozhodčímu za pravdu. Červená karta platí.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'Zkontrolováno a potvrzeno: $player musí ze hřiště.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'Rozhodčí jde k monitoru a mění verdikt: žlutá, ne červená.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return '$player si oddechne! Červená se mění na žlutou.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'Rozhodčí jde k monitoru a mění žlutou na červenou kartu!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'VAR zasahuje a $player jde ze hřiště: ze žluté je červená.';
   }
 
   @override

@@ -16842,9 +16842,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'Pemeriksaan VAR';
-
-  @override
   String get pitchVarConfirmed => 'Gol disahkan';
 
   @override
@@ -16886,6 +16883,86 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'Dianulir! VAR melihat pelanggaran dan $player kehilangan golnya.';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'Memeriksa gol';
+
+  @override
+  String get pitchVarCheckingOffside => 'Memeriksa offside';
+
+  @override
+  String get pitchVarCheckingRed => 'Memeriksa kartu merah';
+
+  @override
+  String get pitchVarCheckingChallenge => 'Kemungkinan kartu merah';
+
+  @override
+  String get pitchVarOnside => 'Gol disahkan: tidak offside';
+
+  @override
+  String get pitchVarRedUpheld => 'Kartu merah tetap';
+
+  @override
+  String get pitchVarRedToYellow => 'Kartu merah dibatalkan: kuning';
+
+  @override
+  String get pitchVarYellowToRed => 'Kuning diganti merah';
+
+  @override
+  String get pitchComVarRedCheck1 =>
+      'Tunggu. VAR sedang memeriksa kartu merah itu.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$player menunggu, VAR sedang meninjau kartu merahnya.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'Tunggu. VAR ingin melihat lagi tekel itu.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return 'Hanya kartu kuning untuk $player? VAR melihatnya lagi.';
+  }
+
+  @override
+  String get pitchComVarOnside1 => 'Gol disahkan! VAR tidak menemukan offside.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'Bendera itu keliru: $player tidak offside dan golnya tetap sah.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 =>
+      'VAR mendukung wasit. Kartu merah tetap berlaku.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'Ditinjau dan dikonfirmasi: $player harus keluar.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'Wasit melihat layar dan mengubah keputusannya: kuning, bukan merah.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return 'Lega untuk $player! Kartu merah diganti kuning.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'Wasit melihat layar dan mengubahnya menjadi kartu merah!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'VAR turun tangan dan $player diusir: kuning menjadi merah.';
   }
 
   @override

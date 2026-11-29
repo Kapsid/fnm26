@@ -12,7 +12,10 @@ class _FoulPlan extends _Plan {
   _FoulPlan(StagingContext c, this.m) : super(c, m.teamNationId) {
     final idx = m.cardEventIndex;
     if (idx != null && idx >= 0 && idx < c.events.length) {
-      red = c.events[idx].type == MatchEventType.redCard;
+      // A card the video referee checks: the one shown before the check.
+      final review = PitchPacer.cardCheckOf(c.events, m);
+      checked = review != null;
+      red = review?.redFirst ?? c.events[idx].type == MatchEventType.redCard;
     }
     final n = c.next;
     final nm = n == null || n.moments.isEmpty ? null : n.moments.first;
@@ -28,7 +31,15 @@ class _FoulPlan extends _Plan {
         ? at(_boxEdge + 2.5, latOf(foulSpot(m.zone, dir, 0)).clamp(-8.0, 8.0))
         : foulSpot(m.zone, dir, _spotKey(m.minute, m.stoppage, side));
     foulBy = start + (0.3 * len).clamp(0.2, 1.0);
-    foulLatest = math.max(foulBy, start + room - math.max(0.9, 0.3 * len));
+    // A checked card's window holds the check after it: the foul early
+    // enough for it.
+    foulLatest = math.max(
+      foulBy,
+      start +
+          room -
+          math.max(0.9, 0.3 * len) -
+          (checked ? PitchPacer.cardVarExtra : 0),
+    );
     if (resumed) {
       // Done already only when the ball is loose by him, play stopped, or
       // his side has it back after the whistle; then the whistle and the
@@ -57,6 +68,7 @@ class _FoulPlan extends _Plan {
 
   final FoulMoment m;
   bool red = false;
+  bool checked = false;
   late final bool leaveBall;
   late final Offset2 spot;
   late final double foulBy;

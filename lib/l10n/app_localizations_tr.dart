@@ -16848,9 +16848,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'VAR kontrolü';
-
-  @override
   String get pitchVarConfirmed => 'Gol onaylandı';
 
   @override
@@ -16890,6 +16887,85 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'İptal! VAR faul gördü ve $player golden oluyor.';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'Gol inceleniyor';
+
+  @override
+  String get pitchVarCheckingOffside => 'Ofsayt inceleniyor';
+
+  @override
+  String get pitchVarCheckingRed => 'Kırmızı kart inceleniyor';
+
+  @override
+  String get pitchVarCheckingChallenge => 'Olası kırmızı kart';
+
+  @override
+  String get pitchVarOnside => 'Gol geçerli: ofsayt yok';
+
+  @override
+  String get pitchVarRedUpheld => 'Kırmızı kart geçerli';
+
+  @override
+  String get pitchVarRedToYellow => 'Kırmızı iptal: sarı kart';
+
+  @override
+  String get pitchVarYellowToRed => 'Sarı kart kırmızıya çevrildi';
+
+  @override
+  String get pitchComVarRedCheck1 => 'Bir dakika. VAR kırmızı kartı inceliyor.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$player bekliyor, VAR kırmızı kartını inceliyor.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'Bir dakika. VAR o müdahaleye bir kez daha bakmak istiyor.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return '$player için sadece sarı mı? VAR pozisyona yeniden bakıyor.';
+  }
+
+  @override
+  String get pitchComVarOnside1 => 'Gol geçerli! VAR ofsayt bulmadı.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'Bayrak yanılmıştı: $player ofsaytta değildi ve golü geçerli.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 =>
+      'VAR hakemi haklı buluyor. Kırmızı kart geçerli.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'İncelendi ve onaylandı: $player oyundan atılıyor.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'Hakem monitöre gidiyor ve kararını değiştiriyor: kırmızı değil, sarı.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return '$player için büyük şans! Kırmızı kart sarıya dönüyor.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'Hakem monitöre gidiyor ve sarıyı kırmızıya çeviriyor!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'VAR devreye giriyor ve $player oyundan atılıyor: sarı kart kırmızıya dönüyor.';
   }
 
   @override

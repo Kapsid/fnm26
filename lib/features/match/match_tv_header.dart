@@ -517,7 +517,7 @@ class _TvEventStrip extends StatelessWidget {
           body = who(initialledName(e.playerName), how: how);
         case MatchEventType.yellowCard:
           lead = mark(const CardMark(MatchCard.yellow, size: 16));
-          body = who(e.playerName);
+          body = who(e.playerName, how: varCardNote(l, e));
         case MatchEventType.redCard:
           lead = mark(
             CardMark(
@@ -525,7 +525,10 @@ class _TvEventStrip extends StatelessWidget {
               size: 16,
             ),
           );
-          body = who(initialledName(e.playerName));
+          body = who(
+            initialledName(e.playerName),
+            how: varCardNote(l, e),
+          );
         case MatchEventType.injury:
           lead = mark(
             const Icon(

@@ -16781,9 +16781,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'Kiểm tra VAR';
-
-  @override
   String get pitchVarConfirmed => 'Bàn thắng được công nhận';
 
   @override
@@ -16826,6 +16823,87 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'Bị hủy! VAR phát hiện phạm lỗi, $player mất bàn thắng.';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'Kiểm tra bàn thắng';
+
+  @override
+  String get pitchVarCheckingOffside => 'Kiểm tra việt vị';
+
+  @override
+  String get pitchVarCheckingRed => 'Kiểm tra thẻ đỏ';
+
+  @override
+  String get pitchVarCheckingChallenge => 'Có thể là thẻ đỏ';
+
+  @override
+  String get pitchVarOnside => 'Bàn thắng được công nhận: không việt vị';
+
+  @override
+  String get pitchVarRedUpheld => 'Giữ nguyên thẻ đỏ';
+
+  @override
+  String get pitchVarRedToYellow => 'Hủy thẻ đỏ: thẻ vàng';
+
+  @override
+  String get pitchVarYellowToRed => 'Nâng thành thẻ đỏ';
+
+  @override
+  String get pitchComVarRedCheck1 =>
+      'Khoan đã. VAR đang kiểm tra chiếc thẻ đỏ.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return '$player chờ đợi trong khi VAR xem lại thẻ đỏ của anh ấy.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'Khoan đã. VAR muốn xem lại pha vào bóng đó.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return 'Chỉ thẻ vàng cho $player? VAR đang xem lại.';
+  }
+
+  @override
+  String get pitchComVarOnside1 =>
+      'Bàn thắng được công nhận! VAR không thấy việt vị.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'Cờ đã sai: $player không việt vị và giữ được bàn thắng.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 =>
+      'VAR ủng hộ trọng tài. Thẻ đỏ được giữ nguyên.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'Đã kiểm tra và xác nhận: $player phải rời sân.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'Trọng tài ra xem màn hình và đổi ý: thẻ vàng, không phải thẻ đỏ.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return 'Thật may cho $player! Thẻ đỏ được đổi thành thẻ vàng.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'Trọng tài ra xem màn hình và nâng thành thẻ đỏ!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'VAR can thiệp và $player bị đuổi: thẻ vàng thành thẻ đỏ.';
   }
 
   @override

@@ -2,9 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/tactics.dart';
+import 'package:fnm/domain/services/match/card_status.dart';
 import 'package:fnm/domain/services/match/live_rating.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
+import 'package:fnm/domain/services/player/discipline.dart';
 
 import '../../helpers/fixtures.dart';
 
@@ -53,22 +55,45 @@ MatchResult _match(int seed, {bool video = true}) {
 const _n = 900;
 final List<MatchResult> _results = [for (var s = 0; s < _n; s++) _match(s)];
 
+/// A call that changes how the match goes on: a goal chalked off, or a card
+/// the video referee had changed (a man who stays on, or goes).
+bool _changesTheMatch(MatchEvent e) =>
+    e.type == MatchEventType.disallowedGoal ||
+    e.varReview == VarReview.redToYellow ||
+    e.varReview == VarReview.yellowToRed;
+
+/// More matches, for the cards he checks: a straight red is rare.
+const _cardN = 5000;
+final List<MatchResult> _many = [
+  ..._results,
+  for (var s = _n; s < _cardN; s++) _match(s),
+];
+
 int _goals(MatchResult r, int nation) => r.events
     .where((e) => e.type == MatchEventType.goal && e.teamNationId == nation)
     .length;
 
 void main() {
-  test('checks about one goal in five, chalks off a few of those', () {
+  test('checks about one goal in four, chalks off a few of those, restores '
+      'a few flagged ones', () {
     var goals = 0;
     var checked = 0;
     var denied = 0;
     var eligible = 0;
+    var onside = 0;
     for (final r in _results) {
       for (final e in r.events) {
         if (e.type == MatchEventType.goal) {
           goals++;
           if (!e.penalty) eligible++;
           if (e.varReview == VarReview.confirmed) checked++;
+          if (e.varReview == VarReview.onside) {
+            checked++;
+            onside++;
+            expect(e.ownGoal, isFalse);
+            expect(e.penalty, isFalse);
+          }
+          expect(e.varReview?.onGoal ?? true, isTrue);
         }
         if (e.type == MatchEventType.disallowedGoal) {
           denied++;
@@ -88,11 +113,18 @@ void main() {
       '$checked checks of $eligible goals '
       '(${(100 * checkRate).toStringAsFixed(1)}%), $denied chalked off '
       '(${(100 * denyRate).toStringAsFixed(1)}% of checks, '
-      '${(denied / _n).toStringAsFixed(3)} a match)',
+      '${(denied / _n).toStringAsFixed(3)} a match), $onside restored '
+      '(${(onside / _n).toStringAsFixed(3)} a match); '
+      '${(checked / _n).toStringAsFixed(2)} checks a match',
     );
-    expect(checkRate, inInclusiveRange(0.15, 0.25));
+    // 1.1.x: 0.52 goal checks a match (a fifth of the goals); now a
+    // quarter, about 0.65 a match.
+    expect(checkRate, inInclusiveRange(0.21, 0.30));
+    expect(checked / _n, inInclusiveRange(0.55, 0.8));
     expect(denyRate, inInclusiveRange(0.02, 0.12));
     expect(denied, greaterThan(0));
+    // A flag overruled now and then: about one match in sixteen.
+    expect(onside / _n, inInclusiveRange(0.03, 0.1));
     // Rare: the goals a match stay where international football has them.
     expect(denied / (goals + denied), lessThan(0.025));
     expect(goals / _n, inInclusiveRange(2.2, 3.2));
@@ -153,16 +185,14 @@ void main() {
     }
   });
 
-  test('with nothing chalked off the match is the one it was before VAR; '
-      'otherwise it is the same up to the goal chalked off', () {
+  test('with nothing chalked off and no card changed the match is the one '
+      'it was before VAR; otherwise it is the same up to that call', () {
     var unchanged = 0;
     var diverged = 0;
     for (var s = 0; s < _n; s++) {
       final now = _results[s];
       final before = _match(s, video: false);
-      final firstDenied = now.events.indexWhere(
-        (e) => e.type == MatchEventType.disallowedGoal,
-      );
+      final firstDenied = now.events.indexWhere(_changesTheMatch);
       if (firstDenied < 0) {
         unchanged++;
         expect(now.homeScore, before.homeScore, reason: 'match $s');
@@ -180,8 +210,8 @@ void main() {
         continue;
       }
       diverged++;
-      // Up to the call, the same match; the goal itself is the one that
-      // went in without VAR.
+      // Up to the call, the same match; the goal (or the card) itself is
+      // the one the referee gave without VAR.
       final d = now.events[firstDenied];
       for (var i = 0; i < firstDenied; i++) {
         final a = now.events[i];
@@ -190,10 +220,15 @@ void main() {
         expect(a.type, b.type, reason: 'match $s');
         expect(a.playerId, b.playerId, reason: 'match $s');
       }
+      final was = switch (d.varReview) {
+        VarReview.redToYellow => MatchEventType.redCard,
+        VarReview.yellowToRed => MatchEventType.yellowCard,
+        _ => MatchEventType.goal,
+      };
       expect(
         before.events.any(
           (e) =>
-              e.type == MatchEventType.goal &&
+              e.type == was &&
               e.minute == d.minute &&
               e.stoppage == d.stoppage &&
               e.playerId == d.playerId,
@@ -204,5 +239,145 @@ void main() {
     }
     expect(unchanged, greaterThan(_n * 0.9));
     expect(diverged, greaterThan(0));
+  });
+
+  test('cards: he checks some straight reds and rescinds a few, upgrades '
+      'the odd booking, and a team still sees about 0.08 reds a match', () {
+    var reds = 0;
+    var straight = 0;
+    var redsBefore = 0;
+    var checks = 0;
+    final calls = <VarReview, int>{};
+    for (var s = 0; s < _cardN; s++) {
+      final r = _many[s];
+      for (final e in r.events) {
+        final v = e.varReview;
+        if (e.type == MatchEventType.redCard) {
+          reds++;
+          if (!e.secondYellow) straight++;
+        }
+        if (v == null || v.onGoal) continue;
+        checks++;
+        calls.update(v, (n) => n + 1, ifAbsent: () => 1);
+        // The event is the card the check ended on, never a second booking.
+        expect(
+          e.type,
+          v.redFinal ? MatchEventType.redCard : MatchEventType.yellowCard,
+        );
+        expect(e.secondYellow, isFalse);
+      }
+      redsBefore += _match(
+        s,
+        video: false,
+      ).events.where((e) => e.type == MatchEventType.redCard).length;
+    }
+    final perTeam = reds / _cardN / 2;
+    final perTeamBefore = redsBefore / _cardN / 2;
+    final upheld = calls[VarReview.redUpheld] ?? 0;
+    final rescinded = calls[VarReview.redToYellow] ?? 0;
+    final upgraded = calls[VarReview.yellowToRed] ?? 0;
+    // ignore: avoid_print
+    print(
+      'VAR cards over $_cardN matches: $checks checks '
+      '(${(checks / _cardN).toStringAsFixed(4)} a match), $upheld upheld, '
+      '$rescinded rescinded, $upgraded upgraded; reds a team '
+      '${perTeam.toStringAsFixed(4)} (without VAR '
+      '${perTeamBefore.toStringAsFixed(4)}), straight ${straight / _cardN / 2}',
+    );
+    expect(upheld, greaterThan(0));
+    expect(rescinded, greaterThan(0));
+    expect(upgraded, greaterThan(0));
+    // Far more checks than changes, and all of it rare.
+    expect(upheld, greaterThan(rescinded));
+    expect(checks / _cardN, lessThan(0.05));
+    // The reds he takes back are about the reds he adds: the tuned rate
+    // stands.
+    expect(perTeam, inInclusiveRange(0.065, 0.095));
+    expect((perTeam - perTeamBefore).abs(), lessThan(0.006));
+    // VAR interventions of every kind: rare, about one match in ten.
+    var overturned = 0;
+    for (final r in _many) {
+      overturned += r.events
+          .where((e) => e.varReview?.overturned ?? false)
+          .length;
+    }
+    expect(overturned / _cardN, inInclusiveRange(0.05, 0.2));
+  });
+
+  test('a red taken back is a booking: no man down, no ban; a booking '
+      'upgraded is a straight red and its ban', () {
+    var rescinded = 0;
+    var upgraded = 0;
+    for (final r in _many) {
+      for (final e in r.events) {
+        final v = e.varReview;
+        if (v != VarReview.redToYellow && v != VarReview.yellowToRed) continue;
+        final card = cardStatusFor(
+          r.events,
+          nationId: e.teamNationId,
+          upToMinute: 200,
+        )[e.playerId];
+        final ban = Discipline.applyMatch(
+          before: const {},
+          events: [e],
+          nationId: e.teamNationId,
+          rng: SeededRng(7),
+        )[e.playerId];
+        final tally = MatchTally.of(r.events, r.moments);
+        if (v == VarReview.redToYellow) {
+          rescinded++;
+          expect(e.type, MatchEventType.yellowCard);
+          expect(ban?.banMatches ?? 0, 0);
+          expect(tally.reds, isNot(contains(e.playerId)));
+          // He plays on: a booking, unless he is booked again later.
+          expect(card, isNot(MatchCard.red));
+        } else {
+          upgraded++;
+          expect(e.type, MatchEventType.redCard);
+          expect(ban!.banMatches, greaterThanOrEqualTo(1));
+          expect(tally.reds, contains(e.playerId));
+          expect(card, MatchCard.red);
+          // Sent off: nothing more of his after the card.
+          final after = r.events.where(
+            (x) =>
+                x.playerId == e.playerId &&
+                x.type != MatchEventType.substitution &&
+                (x.minute > e.minute ||
+                    (x.minute == e.minute && x.stoppage > e.stoppage)),
+          );
+          expect(after, isEmpty);
+        }
+      }
+    }
+    expect(rescinded, greaterThan(0));
+    expect(upgraded, greaterThan(0));
+  });
+
+  test('a goal restored after the flag counts: score, scorer, tally', () {
+    var seen = 0;
+    for (final r in _results) {
+      final reg = r.events.where((e) => e.minute <= 90).toList();
+      if (!reg.any((e) => e.varReview == VarReview.onside)) continue;
+      seen++;
+      int count(int nation) => reg
+          .where(
+            (e) => e.type == MatchEventType.goal && e.teamNationId == nation,
+          )
+          .length;
+      expect(r.homeScore, count(1));
+      expect(r.awayScore, count(2));
+      final tally = MatchTally.of(r.events, r.moments);
+      for (final e in r.events) {
+        if (e.varReview != VarReview.onside) continue;
+        expect(tally.goals[e.playerId], greaterThan(0));
+        final shot = r.moments.whereType<ShotMoment>().firstWhere(
+          (s) =>
+              s.goalEventIndex != null &&
+              identical(r.events[s.goalEventIndex!], e),
+        );
+        expect(shot.outcome, ShotOutcome.goal);
+      }
+    }
+    expect(seen, greaterThan(0));
   });
 }

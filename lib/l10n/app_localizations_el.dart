@@ -17032,9 +17032,6 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get pitchVarCheck => 'Έλεγχος VAR';
-
-  @override
   String get pitchVarConfirmed => 'Το γκολ μετράει';
 
   @override
@@ -17077,6 +17074,87 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String pitchComVarFoul2(String player) {
     return 'Ακυρώθηκε! Το VAR βλέπει φάουλ και ο $player μένει χωρίς γκολ.';
+  }
+
+  @override
+  String get pitchVarTag => 'VAR';
+
+  @override
+  String get pitchVarCheckingGoal => 'Έλεγχος γκολ';
+
+  @override
+  String get pitchVarCheckingOffside => 'Έλεγχος οφσάιντ';
+
+  @override
+  String get pitchVarCheckingRed => 'Έλεγχος κόκκινης';
+
+  @override
+  String get pitchVarCheckingChallenge => 'Πιθανή κόκκινη κάρτα';
+
+  @override
+  String get pitchVarOnside => 'Το γκολ μετράει: όχι οφσάιντ';
+
+  @override
+  String get pitchVarRedUpheld => 'Η κόκκινη παραμένει';
+
+  @override
+  String get pitchVarRedToYellow => 'Ακυρώθηκε η κόκκινη: κίτρινη';
+
+  @override
+  String get pitchVarYellowToRed => 'Η κίτρινη έγινε κόκκινη';
+
+  @override
+  String get pitchComVarRedCheck1 =>
+      'Μια στιγμή. Το VAR ελέγχει την κόκκινη κάρτα.';
+
+  @override
+  String pitchComVarRedCheck2(String player) {
+    return 'Ο $player περιμένει, το VAR εξετάζει την κόκκινη κάρτα του.';
+  }
+
+  @override
+  String get pitchComVarYellowCheck1 =>
+      'Μια στιγμή. Το VAR θέλει να ξαναδεί αυτό το μαρκάρισμα.';
+
+  @override
+  String pitchComVarYellowCheck2(String player) {
+    return 'Μόνο κίτρινη για τον $player; Το VAR το ξαναβλέπει.';
+  }
+
+  @override
+  String get pitchComVarOnside1 =>
+      'Το γκολ μετράει! Το VAR δεν βρίσκει οφσάιντ.';
+
+  @override
+  String pitchComVarOnside2(String player) {
+    return 'Το σημαιάκι έκανε λάθος: ο $player δεν ήταν οφσάιντ και κρατά το γκολ του.';
+  }
+
+  @override
+  String get pitchComVarRedUpheld1 =>
+      'Το VAR δικαιώνει τον διαιτητή. Η κόκκινη μένει.';
+
+  @override
+  String pitchComVarRedUpheld2(String player) {
+    return 'Ελέγχθηκε και επιβεβαιώθηκε: ο $player αποβάλλεται.';
+  }
+
+  @override
+  String get pitchComVarRedToYellow1 =>
+      'Ο διαιτητής πηγαίνει στην οθόνη και αλλάζει απόφαση: κίτρινη, όχι κόκκινη.';
+
+  @override
+  String pitchComVarRedToYellow2(String player) {
+    return 'Ανακούφιση για τον $player! Η κόκκινη γίνεται κίτρινη.';
+  }
+
+  @override
+  String get pitchComVarYellowToRed1 =>
+      'Ο διαιτητής πηγαίνει στην οθόνη και κάνει την κίτρινη κόκκινη!';
+
+  @override
+  String pitchComVarYellowToRed2(String player) {
+    return 'Το VAR παρεμβαίνει και ο $player αποβάλλεται: η κίτρινη γίνεται κόκκινη.';
   }
 
   @override
