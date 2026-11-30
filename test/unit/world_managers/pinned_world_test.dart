@@ -60,6 +60,9 @@ void main() {
     // them (fixture 199 the first) had already moved before it, at
     // 4228f514; the world rank at kick-off on fixtures moves none (its
     // commit plays byte for byte as its parent). Two runs play the same.
+    // Re-pinned for the 1.1.4 Faroe Islands squad (raised to about
+    // Moldova's level): 212 rows move, fixture 183 the first, every move
+    // before fixture 1092 a Faroe match.
     // Since 1.1.4 a long step pauses a quarter in (stepStopBefore), which
     // adds steps without moving a single result: the walk now runs until as
     // many fixtures are played as the pinned world holds.

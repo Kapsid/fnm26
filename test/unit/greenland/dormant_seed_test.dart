@@ -110,11 +110,13 @@ void main() {
       };
       expect(
         _fingerprint(PoolGenerator.expand(_base, namesByNation: namesV4)),
-        '21527:5ddea999ee5ad37c',
+        // 1.1.4: the Faroe Islands' squad raised (`balance3` lab).
+        '21527:-5906a340cf803736',
       );
       expect(
         _fingerprint(PoolGenerator.expand(_base)),
-        '21527:2c421ebcdcb1596e',
+        // 1.1.4: the Faroe Islands' squad raised (`balance3` lab).
+        '21527:471b346b455bf8e0',
       );
     });
   });

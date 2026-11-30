@@ -434,8 +434,9 @@ void main() {
       // 20th European before the 1.1.3 secondary positions moved
       // background elevens; seed 27 and the 18th before every background
       // XI kept to its lines; seed 70 and the 16th since, seed 127 since
-      // the 1.1.5 pace of the match.)
-      () => entrantStory(127, 16, euro28: true, ties: false),
+      // the 1.1.5 pace of the match; seed 45 and the 22nd since the 1.1.4
+      // Faroe Islands squad.)
+      () => entrantStory(45, 22, euro28: true, ties: false),
       timeout: const Timeout(Duration(minutes: 30)),
     );
     test(
@@ -443,8 +444,8 @@ void main() {
       // Every host through directly: four ties. (21 before the 1.1.4
       // openness blend; seed 23 and the 24th European before every
       // background XI kept to its lines; seed 31 before the 1.1.5 pace of
-      // the match.)
-      () => entrantStory(42, 18, euro28: true, ties: true),
+      // the match; seed 42 before the 1.1.4 Faroe Islands squad.)
+      () => entrantStory(23, 18, euro28: true, ties: true),
       timeout: const Timeout(Duration(minutes: 30)),
     );
     test(

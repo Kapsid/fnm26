@@ -207,7 +207,6 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     with TickerProviderStateMixin
     implements MatchScreenProbe {
   static const _speeds = [1, 2, 3, 5];
-  static const _engine = MatchEngine();
 
   /// This attempt's salt on the fixture seed (see [matchAttemptSaltProvider]).
   /// Held by the screen, not the preview, so a rebuilt preview can never swap
@@ -2203,7 +2202,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   }
 
   MatchResult _play(MatchPreview preview) => playWithAiExtraTimeSub(
-    play: (subs) => _engine.play(
+    play: (subs) => MatchEngine(balance: preview.balance).play(
       home: preview.homeTeam,
       away: preview.awayTeam,
       rng: SeededRng.forFixture(_seed(preview), preview.fixture.id),

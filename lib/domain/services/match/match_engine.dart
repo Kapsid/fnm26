@@ -12,6 +12,7 @@ import 'package:fnm/domain/entities/player_attributes.dart';
 import 'package:fnm/domain/entities/player_role.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/services/match/live_rating.dart';
+import 'package:fnm/domain/services/match/match_balance.dart';
 import 'package:fnm/domain/services/match/match_conditions.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/match_simulator.dart';
@@ -879,7 +880,11 @@ const double kOpenBlend = 0.5;
 /// rest of the match. Same teams + same subs + same [SeededRng] → same match
 /// (replay-safe and testable).
 class MatchEngine {
-  const MatchEngine();
+  const MatchEngine({this.balance = MatchBalance.classic});
+
+  /// The dials of the 1.1.4 balance pass (see [MatchBalance]):
+  /// [MatchBalance.classic] plays every match exactly as before.
+  final MatchBalance balance;
 
   /// Per-team, per-minute booking probability (~1.3 yellows a team a game).
   static const double _yellowPerMinute = 0.015;
@@ -1449,12 +1454,18 @@ class MatchEngine {
         );
         // Now and then the video referee has it upgraded: the caller sends
         // him off as for any red.
-        final review = _cardCheck(varCardRng, red: false);
+        final review = _cardCheck(
+          varCardRng,
+          red: false,
+          redScale: balance.redScale,
+        );
         if (review != null) return yellow.cardReviewed(review);
         booked.add(culprit.id);
         return yellow;
       }
-      if (!playRng.chance(_secondBookingChance)) return null;
+      if (!playRng.chance(_secondBookingChance * balance.redScale)) {
+        return null;
+      }
       return _card(
         minute,
         def,
@@ -1897,6 +1908,12 @@ class MatchEngine {
         damping:
             legs *
             styleShape(liveHome.instructions).rate *
+            balance.chanceFactor(
+              own: liveHome.instructions,
+              opponent: liveAway.instructions,
+              attack: homeAttack,
+              oppDefence: awayDefence,
+            ) *
             weather.tempo *
             weather.longBallOn(liveHome.instructions.directness) *
             homeFlanks *
@@ -1989,6 +2006,12 @@ class MatchEngine {
         damping:
             legs *
             styleShape(liveAway.instructions).rate *
+            balance.chanceFactor(
+              own: liveAway.instructions,
+              opponent: liveHome.instructions,
+              attack: awayAttack,
+              oppDefence: homeDefence,
+            ) *
             weather.tempo *
             weather.longBallOn(liveAway.instructions.directness) *
             awayFlanks *
@@ -2762,7 +2785,7 @@ class MatchEngine {
         // shown him a card often settles for a word instead of ending his
         // match. Without that leniency the culprit bias above would send
         // someone off in every other game.
-        if (rng.chance(_secondBookingChance)) {
+        if (rng.chance(_secondBookingChance * balance.redScale)) {
           // A second booking — a one-match ban, flagged so discipline doesn't
           // treat it as a violent-conduct straight red.
           events.add(
@@ -2786,7 +2809,11 @@ class MatchEngine {
           stoppage: stoppage,
         );
         // The rare booking the video referee has upgraded to a red.
-        final review = _cardCheck(varCards, red: false);
+        final review = _cardCheck(
+          varCards,
+          red: false,
+          redScale: balance.redScale,
+        );
         if (review != null) {
           events.add(yellow.cardReviewed(review));
           _leaveField(live, culprit.id);
@@ -2795,7 +2822,7 @@ class MatchEngine {
           events.add(yellow);
         }
       }
-    } else if (rng.chance(_straightRedPerMinute)) {
+    } else if (rng.chance(_straightRedPerMinute * balance.redScale)) {
       final culprit = _pickCulprit(live, rng);
       var card = _card(
         minute,
@@ -3162,9 +3189,15 @@ class MatchEngine {
     // the gap (see there), so the extra amplification only had to be modest;
     // it is now sized so that comparable sides play tight games and the score
     // only runs away when the gulf is genuine.
-    final edge = pow(_ratio(attack, oppDefence), 1.2).toDouble();
+    final edge = pow(
+      _ratio(attack, oppDefence),
+      balance.chanceExponent,
+    ).toDouble();
     final rate =
-        (0.078 * edge * (0.85 + instr.tempo / 333) * (0.7 + 0.6 * controlShare))
+        (balance.chanceBase *
+                edge *
+                (0.85 + instr.tempo / 333) *
+                (0.7 + 0.6 * controlShare))
             .clamp(0.010, 0.280);
     // The damping is applied AFTER the clamp: a side four up is meant to fall
     // below the floor the rate normally sits on, not be held up by it.
@@ -3187,7 +3220,10 @@ class MatchEngine {
   /// taking more chances, not by converting each one at an absurd rate — this
   /// is what keeps scorelines realistic and makes >5-goal games rare.
   double _goalProbability(double attack, double oppDefence) =>
-      (0.145 * pow(_ratio(attack, oppDefence), 0.25)).clamp(0.03, 0.20);
+      (0.145 * pow(_ratio(attack, oppDefence), balance.finishExponent)).clamp(
+        0.03,
+        0.20,
+      );
 
   /// The attack-to-defence strength ratio, measured ABOVE a replacement
   /// baseline rather than from zero. This makes a rating gap tell more sharply
@@ -3745,10 +3781,13 @@ class MatchEngine {
     SeededRng? rng, {
     required bool red,
     bool booked = false,
+    double redScale = 1.0,
   }) {
     if (rng == null) return null;
     if (!red) {
-      return rng.chance(varYellowUpgradeShare) ? VarReview.yellowToRed : null;
+      return rng.chance(varYellowUpgradeShare * redScale)
+          ? VarReview.yellowToRed
+          : null;
     }
     if (!rng.chance(varRedCheckShare)) return null;
     return !booked && rng.chance(varRedRescindShare)
