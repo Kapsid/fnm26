@@ -15,6 +15,7 @@ import 'package:fnm/domain/entities/world_manager.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
+import 'package:fnm/domain/services/manager/staff_legend.dart';
 import 'package:fnm/domain/services/nation/nation_identity.dart';
 import 'package:fnm/domain/services/world_managers/manager_decisions.dart';
 import 'package:fnm/domain/services/world_managers/manager_entrants.dart';
@@ -24,6 +25,7 @@ import 'package:fnm/domain/services/world_managers/manager_relation.dart';
 import 'package:fnm/domain/services/world_managers/manager_seeder.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/federation/staff_legend_providers.dart';
 import 'package:fnm/features/federation/staff_providers.dart';
 import 'package:fnm/features/messages/manager_changes_report.dart';
 import 'package:fnm/features/settings/settings_providers.dart'
@@ -362,6 +364,11 @@ class WorldManagerService {
   ) async {
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     if (career == null) return (name: '', country: null);
+    // A legend on the staff ([StaffLegend]) is the player himself.
+    if (StaffLegend.isLegendId(candidateId)) {
+      final legend = await legendStaffName(_ref.read, careerId, candidateId);
+      if (legend != null) return (name: legend.name, country: legend.country);
+    }
     final pool = await staffNamePool(_ref.read, careerId);
     // A basic coach drawn under the home bias is named by that draw, as the
     // staff room named him.

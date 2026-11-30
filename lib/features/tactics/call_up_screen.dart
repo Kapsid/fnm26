@@ -23,6 +23,7 @@ import 'package:fnm/domain/services/squad/call_up_advice.dart';
 import 'package:fnm/domain/services/squad/condition.dart';
 import 'package:fnm/domain/services/squad/squad_selection.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/hub/draw_reveal.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/features/player/player_detail_screen.dart'
@@ -30,7 +31,6 @@ import 'package:fnm/features/player/player_detail_screen.dart'
 import 'package:fnm/features/squad/camp_scandal_providers.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/call_up_advice_sheet.dart';
-import 'package:fnm/features/hub/draw_reveal.dart';
 import 'package:fnm/features/tactics/call_up_match_tiles.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
 import 'package:fnm/features/tactics/familiarity_providers.dart';

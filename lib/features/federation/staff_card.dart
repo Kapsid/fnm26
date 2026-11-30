@@ -12,6 +12,7 @@ import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/features/federation/staff_effect.dart';
+import 'package:fnm/features/federation/staff_legend_providers.dart';
 import 'package:fnm/features/federation/staff_providers.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -67,6 +68,7 @@ class StaffCard extends ConsumerWidget {
     WidgetRef ref,
     StaffRole role,
     StaffRoom room,
+    StaffCandidate? legend,
   ) async {
     final l = AppLocalizations.of(context);
     final picked = await showAdaptiveSheet<int?>(
@@ -93,7 +95,12 @@ class StaffCard extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
-              for (final c in room.applicants[role] ?? const <StaffCandidate>[])
+              for (final c in [
+                ...?room.applicants[role],
+                // Now and then a retired legend of his own nation is one of
+                // the options (see [StaffLegend]).
+                if (legend != null && legend.role == role) legend,
+              ])
                 ListTile(
                   dense: true,
                   contentPadding: EdgeInsets.zero,
@@ -171,6 +178,10 @@ class StaffCard extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final room = ref.watch(staffRoomProvider(careerId)).valueOrNull;
     if (room == null) return const SizedBox.shrink();
+    // Only the budget setup offers anyone, so only it looks for a legend.
+    final legend = readOnly
+        ? null
+        : ref.watch(staffLegendOfferProvider(careerId)).valueOrNull;
 
     return AppCard(
       child: Column(
@@ -194,7 +205,9 @@ class StaffCard extends ConsumerWidget {
             ListTile(
               dense: true,
               contentPadding: EdgeInsets.zero,
-              onTap: readOnly ? null : () => _pick(context, ref, role, room),
+              onTap: readOnly
+                  ? null
+                  : () => _pick(context, ref, role, room, legend),
               title: WholeText(
                 roleName(l, role),
                 maxLines: 1,
