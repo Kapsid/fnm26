@@ -175,6 +175,9 @@ typedef PodiumEntry = ({
   String value,
   String unit,
   bool active,
+
+  /// A second small line under [unit] (the ratings podium's MOTM count).
+  String? note,
 });
 
 /// The top three of a leaderboard on a podium: the leader in the middle in
@@ -335,6 +338,17 @@ class _PodiumPlace extends StatelessWidget {
                   letterSpacing: 0.8,
                 ),
               ),
+              if (entry.note case final note?)
+                Text(
+                  note,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.labelSmall.copyWith(
+                    color: soft,
+                    fontSize: 9,
+                    letterSpacing: 0.8,
+                  ),
+                ),
               if (entry.active) ...[
                 const SizedBox(height: 4),
                 // On the silver box the badge's green needs a dark ground.
@@ -391,6 +405,7 @@ class _CountBoard extends StatelessWidget {
                 value: '${s.value}',
                 unit: unit,
                 active: view.active.contains(s.playerId),
+                note: null,
               ),
           ],
         ),
@@ -459,6 +474,7 @@ List<PodiumEntry> ratingPodium(AppLocalizations l, TeamStatsData view) => [
       value: r.meanRating.toStringAsFixed(2),
       unit: l.statsAppsShort(r.apps),
       active: view.active.contains(r.playerId),
+      note: r.motms > 0 ? l.statsMotmShort(r.motms) : null,
     ),
 ];
 

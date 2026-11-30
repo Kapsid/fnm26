@@ -47,6 +47,23 @@ void main() {
     }
   });
 
+  testWidgets('the ratings podium shows man-of-the-match awards too', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.tap(find.byKey(RecordTabs.tabKey(2)));
+    await tester.pumpAndSettle();
+    final leader = fakeTeamStats().ratings.first;
+    expect(leader.motms, greaterThan(0));
+    expect(
+      find.descendant(
+        of: find.byKey(RecordPodium.placeKey(1)),
+        matching: find.text('${leader.motms} MOTM'),
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('History holds the overall curve and the legacy screens', (
     tester,
   ) async {

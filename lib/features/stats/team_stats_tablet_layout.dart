@@ -234,6 +234,7 @@ class _BoardGrid extends StatelessWidget {
               value: '${s.value}',
               unit: valueLabel,
               active: view.active.contains(s.playerId),
+              note: null,
             ),
         ],
       ),
