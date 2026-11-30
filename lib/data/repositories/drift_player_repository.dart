@@ -1430,16 +1430,24 @@ class DriftPlayerRepository implements PlayerRepository {
   /// Before [_PoolEra.v4], a nation in [_v3Extras] reads its frozen extras;
   /// before [_PoolEra.v5], one in [_v4Extras] does; before [_PoolEra.v6],
   /// one in [_v5Extras]; before [_PoolEra.v7], one in [_v6Extras].
+  /// `country_names_more.json`, decoded, kept as a value (see [_worlds]):
+  /// the asset bundle remembers the *future* of its first load, and an older
+  /// name era read later (a pre-1.1.4 career's opponent) awaited that future
+  /// from another zone, which hung the match preview in the widget tests.
+  Map<String, Object?>? _moreNames;
+
   Future<Map<int, _NamePool>> _richPools({_PoolEra era = _PoolEra.v7}) async {
     if (_richNamePools[era] case final cached?) return cached;
     final base = await _pools(era: era);
-    var more = const <String, Object?>{};
-    try {
-      more =
-          jsonDecode(await rootBundle.loadString(_moreNamesAsset))
-              as Map<String, Object?>;
-    } on Object {
-      // No extras bundled (pure unit tests): the classic names alone.
+    var more = _moreNames ?? const <String, Object?>{};
+    if (_moreNames == null) {
+      try {
+        more = _moreNames =
+            jsonDecode(await rootBundle.loadString(_moreNamesAsset))
+                as Map<String, Object?>;
+      } on Object {
+        // No extras bundled (pure unit tests): the classic names alone.
+      }
     }
     List<String> extra(int nationId, String key) {
       if (!era.atLeast(_PoolEra.v4)) {
