@@ -3829,6 +3829,8 @@
   "editorCountPlayers": "{count, plural, one{{count} игрок} few{{count} игрока} many{{count} игроков} other{{count} игрока}}",
   "editorCountNations": "{count, plural, one{{count} сборная} few{{count} сборные} many{{count} сборных} other{{count} сборной}}",
   "editorCountChanged": "{count, plural, =0{Названия игры} one{{count} изменение} few{{count} изменения} many{{count} изменений} other{{count} изменения}}",
+  "editorAboutClassic": "Прошлые чемпионаты мира: команды и стадионы",
+  "editorCountClassic": "{count, plural, =0{Без изменений} one{{count} изменение} few{{count} изменения} many{{count} изменений} other{{count} изменения}}",
   "editorCountTrophies": "{count, plural, =0{Изображения игры} one{{count} своё изображение} few{{count} своих изображения} many{{count} своих изображений} other{{count} своего изображения}}",
   "editorCountToFix": "{count, plural, one{Исправить: {count}} few{Исправить: {count}} many{Исправить: {count}} other{Исправить: {count}}}",
   "editorIssuePlayersShort": "{count, plural, one{Нужен ещё {count} игрок} few{Нужно ещё {count} игрока} many{Нужно ещё {count} игроков} other{Нужно ещё {count} игрока}}",

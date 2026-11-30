@@ -3,14 +3,19 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/classic/classic_edition.dart';
 import 'package:fnm/domain/services/classic/classic_edits.dart';
 import 'package:fnm/domain/services/classic/classic_squads.dart';
+import 'package:fnm/domain/services/world_pack/world_pack.dart';
 import 'package:fnm/features/classic/classic_editor_screen.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
+import 'package:fnm/features/editor/editor_providers.dart';
+import 'package:fnm/features/editor/pack_home_screen.dart';
+import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:fnm/shared/widgets/primary_button.dart';
 
 import '../helpers/classic_world.dart';
@@ -21,17 +26,66 @@ void main() {
   int id(String code) =>
       world.nations.values.firstWhere((n) => n.code == code).id;
 
-  Future<SeededSave> seed(WidgetTester tester) => seedSave(
-    tester,
-    overrides: [classicBaseWorldProvider.overrideWith((ref) async => world)],
-  );
+  // The database whose Classic Cups section each test edits.
+  late int packId;
 
-  testWidgets('the editor home leads to the editions and a team', (
+  Future<SeededSave> seed(WidgetTester tester) async {
+    final save = await seedSave(
+      tester,
+      overrides: [classicBaseWorldProvider.overrideWith((ref) async => world)],
+    );
+    await tester.runAsync(() async {
+      packId = await save.container
+          .read(worldPackRepositoryProvider)
+          .insert(
+            const WorldPack(
+              uuid: 'uuid-classic',
+              name: 'Classic edits',
+              author: '',
+              formatVersion: kPackFormatVersion,
+              madeWithVersion: kPackGameVersion,
+            ),
+            const {},
+          );
+    });
+    save.container.invalidate(worldPacksProvider);
+    return save;
+  }
+
+  String at(String query) => '${Routes.editorClassic}?id=$packId&$query';
+
+  /// The database's Classic Cups edits: as its open editor holds them, or
+  /// as stored.
+  Future<ClassicEdits> stored(SeededSave save, WidgetTester tester) async {
+    final c = save.container;
+    if (c.exists(packEditorProvider(packId))) {
+      final open = c.read(packEditorProvider(packId)).valueOrNull;
+      if (open != null) return open.classic;
+    }
+    return (await tester.runAsync(
+      () => c.read(worldPackRepositoryProvider).load(packId),
+    ))!.classic;
+  }
+
+  /// Stores [edits] as the database's, before its editor opens.
+  Future<void> saveEdits(
+    SeededSave save,
+    WidgetTester tester,
+    ClassicEdits edits,
+  ) async {
+    await tester.runAsync(() async {
+      final repo = save.container.read(worldPackRepositoryProvider);
+      final pack = (await repo.load(packId))!;
+      await repo.save(packId, pack.copyWith(classic: edits));
+    });
+  }
+
+  testWidgets("the database's home leads to the editions and a team", (
     tester,
   ) async {
     final save = await seed(tester);
-    await pumpRoute(tester, save, Routes.editor);
-    final card = find.byKey(ClassicEditorRow.cardKey);
+    await pumpRoute(tester, save, editorPackLocation(packId));
+    final card = find.byKey(PackHomeScreen.sectionKey(EditorSection.classic));
     await tester.scrollUntilVisible(
       card,
       200,
@@ -68,7 +122,7 @@ void main() {
     await pumpRoute(
       tester,
       save,
-      '${Routes.editorClassic}?year=2002&nation=$brazil',
+      at('year=2002&nation=$brazil'),
     );
     final before = world.squad(2002, brazil);
     await tester.tap(find.byKey(ClassicEditorScreen.playerKey(0)));
@@ -89,10 +143,8 @@ void main() {
     );
     await settle(tester);
 
-    final edits = await tester.runAsync(
-      () => save.container.read(classicStoreProvider).edits(),
-    );
-    final edit = edits!.of(2002, brazil)!;
+    final edits = await stored(save, tester);
+    final edit = edits.of(2002, brazil)!;
     expect(edit.players[0]!.name, 'Anybody Atall');
     expect(edit.overall, 50);
     final played = world.withEdits(edits);
@@ -112,27 +164,10 @@ void main() {
     );
     await tester.tap(reset);
     await settle(tester);
-    final after = await tester.runAsync(
-      () => save.container.read(classicStoreProvider).edits(),
-    );
-    expect(after!.of(2002, brazil), isNull);
+    final after = await stored(save, tester);
+    expect(after.of(2002, brazil), isNull);
     expect(find.text(before.first.name), findsOneWidget);
   });
-
-  Future<ClassicEdits> stored(SeededSave save, WidgetTester tester) async =>
-      (await tester.runAsync(
-        () => save.container.read(classicStoreProvider).edits(),
-      ))!;
-
-  Future<void> saveEdits(
-    SeededSave save,
-    WidgetTester tester,
-    ClassicEdits edits,
-  ) async {
-    await tester.runAsync(
-      () => save.container.read(classicStoreProvider).saveEdits(edits),
-    );
-  }
 
   Future<void> scrollTo(WidgetTester tester, Finder f, {double by = 200}) =>
       tester.scrollUntilVisible(
@@ -164,7 +199,7 @@ void main() {
       await pumpRoute(
         tester,
         save,
-        '${Routes.editorClassic}?year=2002&nation=$brazil',
+        at('year=2002&nation=$brazil'),
       );
       expect(find.textContaining('23/23', findRichText: true), findsOneWidget);
       final add = find.byKey(ClassicEditorScreen.addPlayerKey);
@@ -250,7 +285,7 @@ void main() {
       await pumpRoute(
         tester,
         save,
-        '${Routes.editorClassic}?year=2002&nation=$brazil',
+        at('year=2002&nation=$brazil'),
       );
       expect(find.textContaining('16/23', findRichText: true), findsOneWidget);
       for (final i in [0, 1, 2]) {
@@ -289,12 +324,12 @@ void main() {
         pumpRoute(
           tester,
           save,
-          '${Routes.editorClassic}?year=$year&stadiums=1',
+          at('year=$year&stadiums=1'),
         );
 
     testWidgets("the editions lead to an edition's stadiums", (tester) async {
       final save = await seed(tester);
-      await pumpRoute(tester, save, Routes.editorClassic);
+      await pumpRoute(tester, save, classicEditorLocation(packId));
       await tester.tap(find.text('World Championship 2006 · Germany'));
       await settle(tester);
       await tapVisible(

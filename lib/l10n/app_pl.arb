@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, one{1 zawodnik} few{{count} zawodników} many{{count} zawodników} other{{count} zawodnika}}",
   "editorCountNations": "{count, plural, one{1 reprezentacja} few{{count} reprezentacje} many{{count} reprezentacji} other{{count} reprezentacji}}",
   "editorCountChanged": "{count, plural, =0{Nazwy z gry} one{1 zmiana} few{{count} zmiany} many{{count} zmian} other{{count} zmiany}}",
+  "editorAboutClassic": "Minione Mistrzostwa Świata: drużyny i stadiony",
+  "editorCountClassic": "{count, plural, =0{Bez zmian} one{1 zmiana} few{{count} zmiany} many{{count} zmian} other{{count} zmiany}}",
   "editorCountTrophies": "{count, plural, =0{Obrazki z gry} one{1 własny obrazek} few{{count} własne obrazki} many{{count} własnych obrazków} other{{count} własnego obrazka}}",
   "editorCountToFix": "{count, plural, one{1 do poprawy} few{{count} do poprawy} many{{count} do poprawy} other{{count} do poprawy}}",
   "editorIssuePlayersShort": "{count, plural, one{Brakuje 1 zawodnika} few{Brakuje {count} zawodników} many{Brakuje {count} zawodników} other{Brakuje {count} zawodnika}}",

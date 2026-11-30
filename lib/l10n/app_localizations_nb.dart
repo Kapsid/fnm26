@@ -15283,6 +15283,22 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic =>
+      'Tidligere verdensmesterskap: lag og stadioner';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count endringer',
+      one: '1 endring',
+      zero: 'Uendret',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, other{ผู้เล่น {count} คน}}",
   "editorCountNations": "{count, plural, other{{count} ชาติ}}",
   "editorCountChanged": "{count, plural, =0{ชื่อในเกม} other{เปลี่ยน {count} รายการ}}",
+  "editorAboutClassic": "ชิงแชมป์โลกครั้งก่อน ๆ: ทีมและสนาม",
+  "editorCountClassic": "{count, plural, =0{ไม่มีการแก้ไข} other{แก้ไข {count} รายการ}}",
   "editorCountTrophies": "{count, plural, =0{รูปในเกม} other{รูปของคุณ {count} รูป}}",
   "editorCountToFix": "{count, plural, other{ต้องแก้ {count}}}",
   "editorIssuePlayersShort": "{count, plural, other{ต้องการผู้เล่นเพิ่ม {count} คน}}",

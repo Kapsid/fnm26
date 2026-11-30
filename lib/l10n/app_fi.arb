@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, one{1 pelaaja} other{{count} pelaajaa}}",
   "editorCountNations": "{count, plural, one{1 maa} other{{count} maata}}",
   "editorCountChanged": "{count, plural, =0{Pelin nimet} one{1 muutos} other{{count} muutosta}}",
+  "editorAboutClassic": "Menneet MM-kisat: joukkueet ja stadionit",
+  "editorCountClassic": "{count, plural, =0{Ennallaan} one{1 muutos} other{{count} muutosta}}",
   "editorCountTrophies": "{count, plural, =0{Pelin kuvat} one{1 oma kuva} other{{count} omaa kuvaa}}",
   "editorCountToFix": "{count, plural, one{1 korjattava} other{{count} korjattavaa}}",
   "editorIssuePlayersShort": "{count, plural, one{Tarvitaan 1 pelaaja lisää} other{Tarvitaan {count} pelaajaa lisää}}",

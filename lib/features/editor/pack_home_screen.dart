@@ -636,6 +636,7 @@ class _PackView {
       EditorSection.managers ||
       EditorSection.sponsors => _nameCount(l, NameSection.of(s)!, pack),
       EditorSection.trophies => l.editorCountTrophies(pack.trophies.length),
+      EditorSection.classic => l.editorCountClassic(pack.classic.count),
       EditorSection.none => '',
     };
     final byLanguage = <String, int>{};

@@ -15436,6 +15436,24 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic =>
+      'Minione Mistrzostwa Świata: drużyny i stadiony';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zmiany',
+      many: '$count zmian',
+      few: '$count zmiany',
+      one: '1 zmiana',
+      zero: 'Bez zmian',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

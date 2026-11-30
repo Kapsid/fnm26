@@ -7,6 +7,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/data/classic/classic_world.dart';
 import 'package:fnm/domain/services/classic/classic_edition.dart';
 import 'package:fnm/domain/services/classic/classic_edits.dart';
@@ -14,6 +15,8 @@ import 'package:fnm/domain/services/classic/classic_format.dart';
 import 'package:fnm/domain/services/classic/classic_medals.dart';
 import 'package:fnm/domain/services/classic/classic_run.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
+import 'package:fnm/features/world_pack/world_choice.dart';
+import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Where Classic Cups keeps its state on the device: shared preferences, as
@@ -22,11 +25,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 abstract final class ClassicKeys {
   static String run(int year) => 'classic_run_v1:$year';
   static const records = 'classic_wins_v1';
-  static const edits = 'classic_edits_v1';
+
+  /// Where the Classic Cups edits lived on the device before they moved
+  /// into the databases ([WorldPack.classic]): never read again, and
+  /// dropped once ([ClassicStore.dropLegacyEdits]).
+  static const legacyEdits = 'classic_edits_v1';
 }
 
-/// Reads and writes the runs, the finished-run records and the editor's
-/// overlay.
+/// Reads and writes the runs and the finished-run records.
 class ClassicStore {
   const ClassicStore(this._ref);
 
@@ -81,24 +87,13 @@ class ClassicStore {
     _ref.invalidate(classicRecordsProvider);
   }
 
-  Future<ClassicEdits> edits() async {
-    final raw = (await _prefs).getString(ClassicKeys.edits);
-    if (raw == null) return const ClassicEdits();
-    try {
-      return ClassicEdits.fromJson(
-        (jsonDecode(raw) as Map).cast<String, Object?>(),
-      );
-    } on Object {
-      return const ClassicEdits();
+  /// Removes the edits a build before 1.1.4 kept on the device for every
+  /// Classic Cup: Classic Cups edits belong to a database now.
+  Future<void> dropLegacyEdits() async {
+    final prefs = await _prefs;
+    if (prefs.containsKey(ClassicKeys.legacyEdits)) {
+      await prefs.remove(ClassicKeys.legacyEdits);
     }
-  }
-
-  Future<void> saveEdits(ClassicEdits edits) async {
-    await (await _prefs).setString(
-      ClassicKeys.edits,
-      jsonEncode(edits.toJson()),
-    );
-    _ref.invalidate(classicEditsProvider);
   }
 }
 
@@ -141,20 +136,83 @@ final FutureProvider<ClassicWorld> classicBaseWorldProvider =
       );
     });
 
-/// The editor's overlay.
-final FutureProvider<ClassicEdits> classicEditsProvider =
-    FutureProvider<ClassicEdits>(
-      (ref) => ref.read(classicStoreProvider).edits(),
-    );
-
-/// The world Classic Cups plays: the bundled one through the editor's
-/// overlay.
+/// The game's own Classic Cups world, through no database's edits: what
+/// the lists of editions and medals show.
 final FutureProvider<ClassicWorld> classicWorldProvider =
     FutureProvider<ClassicWorld>((ref) async {
       final base = await ref.watch(classicBaseWorldProvider.future);
-      final edits = await ref.watch(classicEditsProvider.future);
-      return base.withEdits(edits);
+      // The device-wide edits of a build before 1.1.4 are gone for good.
+      await ref.read(classicStoreProvider).dropLegacyEdits();
+      return base;
     });
+
+/// Database [packId]'s Classic Cups edits ([WorldPack.classic]); none for
+/// the game's own world (null), or for a database that cannot be read.
+/// Follows every database write ([worldPacksProvider]).
+final AutoDisposeFutureProviderFamily<ClassicEdits, int?>
+classicPackEditsProvider = FutureProvider.autoDispose
+    .family<ClassicEdits, int?>((ref, packId) async {
+      ref.watch(worldPacksProvider);
+      if (packId == null) return const ClassicEdits();
+      try {
+        final pack = await ref.read(worldPackRepositoryProvider).load(packId);
+        return pack?.classic ?? const ClassicEdits();
+      } on Object catch (e, st) {
+        AppLog.error('classic-pack-edits', e, st);
+        return const ClassicEdits();
+      }
+    });
+
+/// The Classic Cups world database [packId] plays (null: the game's own).
+final AutoDisposeFutureProviderFamily<ClassicWorld, int?>
+classicPackWorldProvider = FutureProvider.autoDispose
+    .family<ClassicWorld, int?>((ref, packId) async {
+      final base = await ref.watch(classicWorldProvider.future);
+      final edits = await ref.watch(classicPackEditsProvider(packId).future);
+      return edits.isEmpty ? base : base.withEdits(edits);
+    });
+
+/// The world the run of [year] plays: the edits it was started with
+/// ([ClassicRun.edits]), whatever has become of their database since. The
+/// game's own world with no run.
+final AutoDisposeFutureProviderFamily<ClassicWorld, int>
+classicRunWorldProvider = FutureProvider.autoDispose.family<ClassicWorld, int>((
+  ref,
+  year,
+) async {
+  final base = await ref.watch(classicWorldProvider.future);
+  final run = await ref.watch(classicRunProvider(year).future);
+  final edits = run?.edits ?? const ClassicEdits();
+  return edits.isEmpty ? base : base.withEdits(edits);
+});
+
+/// The database the next Classic Cup is started on: a pack id, or null for
+/// the game's own world. Starts from the Settings default
+/// ([seedClassicWorld]); the chip on an edition changes it.
+final StateProvider<int?> classicWorldChoiceProvider = StateProvider<int?>(
+  (ref) => null,
+);
+
+/// Whether [classicWorldChoiceProvider] has been set, by the Settings
+/// default or by the chip.
+final StateProvider<bool> _classicWorldSetProvider = StateProvider<bool>(
+  (ref) => false,
+);
+
+/// Starts Classic Cups on database [id] (null: the game's own world).
+void chooseClassicWorld(ProviderContainer c, int? id) {
+  c.read(_classicWorldSetProvider.notifier).state = true;
+  c.read(classicWorldChoiceProvider.notifier).state = id;
+}
+
+/// Puts Classic Cups on the Settings default database, unless a world was
+/// already picked. A default that cannot be used is the game's own world.
+Future<void> seedClassicWorld(ProviderContainer c) async {
+  if (c.read(_classicWorldSetProvider)) return;
+  final id = await resolveDefaultWorld(c);
+  if (c.read(_classicWorldSetProvider)) return;
+  chooseClassicWorld(c, id);
+}
 
 /// The run in progress for one edition, if any.
 final FutureProviderFamily<ClassicRun?, int> classicRunProvider =
@@ -183,14 +241,32 @@ class ClassicPlayService {
 
   /// Starts a run of [year] with [nationId], replacing any run of that
   /// edition. Refused for an Unlimited edition without Unlimited.
-  Future<ClassicRun> start(int year, int nationId) async {
-    final world = await _ref.read(classicWorldProvider.future);
+  ///
+  /// The run plays database [packId]'s Classic Cups edits (null: the game's
+  /// own world), kept with it as they are now ([ClassicRun.edits]).
+  Future<ClassicRun> start(int year, int nationId, {int? packId}) async {
+    final world = await _ref.read(classicPackWorldProvider(packId).future);
     final edition = world.edition(year);
     if (!edition.free && !_ref.read(premiumUnlockedProvider)) {
       throw StateError('Classic Cup $year needs Unlimited.');
     }
+    String? worldName;
+    if (packId != null) {
+      try {
+        worldName =
+            (await _ref.read(worldPackRepositoryProvider).load(packId))?.name;
+      } on Object catch (e, st) {
+        AppLog.error('classic-world-name', e, st);
+      }
+    }
     final seed = _ref.read(classicSeedProvider)() ^ (nationId << 8);
-    final run = ClassicTournament.start(edition, nationId, seed: seed);
+    final run = ClassicTournament.start(
+      edition,
+      nationId,
+      seed: seed,
+      edits: world.edits,
+      worldName: worldName,
+    );
     final t = ClassicTournament(
       edition: edition,
       run: run,
@@ -202,7 +278,8 @@ class ClassicPlayService {
 
   /// The tournament for a stored [run].
   Future<ClassicTournament> tournament(ClassicRun run) async {
-    final world = await _ref.read(classicWorldProvider.future);
+    final base = await _ref.read(classicWorldProvider.future);
+    final world = run.edits.isEmpty ? base : base.withEdits(run.edits);
     return ClassicTournament(
       edition: world.edition(run.year),
       run: run,

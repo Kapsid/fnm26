@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, one{1 manlalaro} other{{count} manlalaro}}",
   "editorCountNations": "{count, plural, one{1 bansa} other{{count} bansa}}",
   "editorCountChanged": "{count, plural, =0{Pangalan ng laro} one{1 pagbabago} other{{count} pagbabago}}",
+  "editorAboutClassic": "Mga nakaraang Kampeonato ng Mundo: mga koponan at istadyum",
+  "editorCountClassic": "{count, plural, =0{Walang binago} one{1 pagbabago} other{{count} pagbabago}}",
   "editorCountTrophies": "{count, plural, =0{Larawan ng laro} one{1 sariling larawan} other{{count} sariling larawan}}",
   "editorCountToFix": "{count, plural, one{1 aayusin} other{{count} aayusin}}",
   "editorIssuePlayersShort": "{count, plural, one{Kailangan pa ng 1 manlalaro} other{Kailangan pa ng {count} manlalaro}}",

@@ -15579,6 +15579,24 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic =>
+      'Минулі чемпіонати світу: команди та стадіони';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count зміни',
+      many: '$count змін',
+      few: '$count зміни',
+      one: '$count зміна',
+      zero: 'Без змін',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

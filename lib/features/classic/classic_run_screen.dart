@@ -67,7 +67,8 @@ class ClassicRunScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final world = ref.watch(classicWorldProvider).valueOrNull;
+    // The world the run was started on (its database's edits as they were).
+    final world = ref.watch(classicRunWorldProvider(year)).valueOrNull;
     final run = ref.watch(classicRunProvider(year));
     final edition = world != null && world.years.contains(year)
         ? world.edition(year)

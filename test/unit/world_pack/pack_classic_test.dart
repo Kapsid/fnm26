@@ -15,7 +15,6 @@ import 'package:fnm/domain/services/classic/classic_edits.dart';
 import 'package:fnm/domain/services/world_pack/pack_classic.dart';
 import 'package:fnm/domain/services/world_pack/pack_codec.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
-import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -95,17 +94,21 @@ void main() {
   group('codec', () {
     test('a file with Classic edits round-trips them, format 11', () async {
       final edits = _edits();
-      final bytes = PackCodec.encode(_pack, const {}, classic: edits);
+      final bytes = PackCodec.encode(
+        _pack.copyWith(classic: edits),
+        const {},
+      );
       final top =
           jsonDecode(utf8.decode(gzip.decode(bytes))) as Map<String, Object?>;
       expect(top['format'], PackCodec.classicFormat);
-      // The pack inside is written as it always was.
-      expect(
-        (top['pack']! as Map<String, Object?>)['formatVersion'],
-        _pack.asWritten.formatVersion,
-      );
+      // The pack inside is written as it always was: its edits are the
+      // file's own section, never a key of the pack.
+      final inner = top['pack']! as Map<String, Object?>;
+      expect(inner['formatVersion'], _pack.asWritten.formatVersion);
+      expect(inner.containsKey('classic'), isFalse);
       final d = await _decode(bytes) as PackDecoded;
-      expect(d.pack, _pack);
+      expect(d.pack, _pack.copyWith(classic: edits));
+      expect(jsonEncode(d.pack.classic.toJson()), jsonEncode(edits.toJson()));
       expect(jsonEncode(d.classic!.toJson()), jsonEncode(edits.toJson()));
       final world = loadClassicWorld(edits: d.classic!);
       final nation = world.edition(2002).teams.first.nationId;
@@ -119,7 +122,10 @@ void main() {
     test('no edits, or empty ones, write the file exactly as before', () async {
       final plain = PackCodec.encode(_pack, const {});
       expect(
-        PackCodec.encode(_pack, const {}, classic: const ClassicEdits()),
+        PackCodec.encode(
+          _pack.copyWith(classic: const ClassicEdits()),
+          const {},
+        ),
         plain,
       );
       final top =
@@ -128,6 +134,7 @@ void main() {
       expect(top['format'], _pack.asWritten.formatVersion);
       final d = await _decode(plain) as PackDecoded;
       expect(d.classic, isNull);
+      expect(d.pack.classic.isEmpty, isTrue);
     });
 
     test('an older file, without the section, still imports', () async {
@@ -264,12 +271,61 @@ void main() {
     });
   });
 
+  group('in the stored database', () {
+    test('a pack keeps its Classic edits in its JSON, and only then', () {
+      final edits = _edits();
+      final json = _pack.copyWith(classic: edits).asWritten.toJson();
+      expect(json.containsKey('classic'), isTrue);
+      final back = WorldPack.fromJson(
+        WorldPack.migrate(jsonDecode(jsonEncode(json)) as Map<String, Object?>),
+      );
+      expect(jsonEncode(back.classic.toJson()), jsonEncode(edits.toJson()));
+      // A pack without any is stored byte for byte as before.
+      expect(_pack.asWritten.toJson().containsKey('classic'), isFalse);
+    });
+
+    test('an older stored pack reads with no Classic edits', () {
+      final json = _pack.asWritten.toJson();
+      final back = WorldPack.fromJson(WorldPack.migrate(json));
+      expect(back.classic.isEmpty, isTrue);
+    });
+
+    test('a stored section the editor could not have saved is refused', () {
+      final json = {
+        ..._pack.asWritten.toJson(),
+        'classic': {
+          '2002:1': {'overall': 500},
+        },
+      };
+      expect(
+        () => WorldPack.fromJson(WorldPack.migrate(json)),
+        throwsFormatException,
+      );
+    });
+
+    test('a merge brings their edits in where mine have none', () {
+      final world = loadClassicWorld();
+      final a = world.edition(2002).teams[0].nationId;
+      final b = world.edition(2002).teams[1].nationId;
+      final mine = const ClassicEdits().withTeam(
+        2002,
+        a,
+        const ClassicTeamEdit(overall: 61),
+      );
+      final theirs = const ClassicEdits()
+          .withTeam(2002, a, const ClassicTeamEdit(overall: 90))
+          .withTeam(2002, b, const ClassicTeamEdit(overall: 70));
+      final merged = mine.fillFrom(theirs);
+      expect(merged.of(2002, a)!.overall, 61, reason: 'mine kept');
+      expect(merged.of(2002, b)!.overall, 70, reason: 'theirs added');
+    });
+  });
+
   group('service', () {
     late Directory dir;
     late ProviderContainer c;
     late WorldPackRepository repo;
     late WorldPackService service;
-    late ClassicStore store;
 
     setUp(() async {
       SharedPreferences.setMockInitialValues(<String, Object>{});
@@ -282,27 +338,12 @@ void main() {
       await c.read(seedLoaderProvider).ensureSeeded();
       repo = c.read(worldPackRepositoryProvider);
       service = c.read(worldPackServiceProvider);
-      store = c.read(classicStoreProvider);
     });
 
-    test('an export carries the Classic edits; an import puts them in '
-        'place of the device\'s', () async {
-      await store.saveEdits(_edits());
-      final id = await repo.insert(_pack, const {});
+    test("an export carries the database's Classic edits; an import brings "
+        "them in as the new database's own", () async {
+      final id = await repo.insert(_pack.copyWith(classic: _edits()), const {});
       final file = await service.export(id, into: dir);
-
-      // Another device: Classic edits of its own, a different team's.
-      final world = loadClassicWorld();
-      final other = world.edition(2010).teams.first.nationId;
-      await store.saveEdits(
-        const ClassicEdits().withTeam(
-          2010,
-          other,
-          const ClassicTeamEdit(overall: 60),
-        ),
-      );
-      final before = await c.read(classicEditsProvider.future);
-      expect(before.of(2010, other), isNotNull);
 
       var told = false;
       final r = await service.importFile(
@@ -311,15 +352,21 @@ void main() {
       );
       expect(r.isSuccess, isTrue);
       expect(told, isTrue);
-      final now = await c.read(classicEditsProvider.future);
-      expect(jsonEncode(now.toJson()), jsonEncode(_edits().toJson()));
-      expect(now.of(2010, other), isNull, reason: 'replaced, not merged');
+      final copy = (await repo.load(r.fold((v) => v, (_) => -1)))!;
+      expect(
+        jsonEncode(copy.classic.toJson()),
+        jsonEncode(_edits().toJson()),
+      );
+      // The first database keeps its own.
+      expect(
+        jsonEncode((await repo.load(id))!.classic.toJson()),
+        jsonEncode(_edits().toJson()),
+      );
     });
 
-    test('a file without Classic edits leaves the device\'s alone', () async {
+    test('a database without Classic edits imports as one without', () async {
       final id = await repo.insert(_pack, const {});
       final file = await service.export(id, into: dir);
-      await store.saveEdits(_edits());
       var told = false;
       final r = await service.importFile(
         file.path,
@@ -327,14 +374,11 @@ void main() {
       );
       expect(r.isSuccess, isTrue);
       expect(told, isFalse);
-      expect(
-        jsonEncode((await store.edits()).toJson()),
-        jsonEncode(_edits().toJson()),
-      );
+      final copy = (await repo.load(r.fold((v) => v, (_) => -1)))!;
+      expect(copy.classic.isEmpty, isTrue);
     });
 
-    test('a refused file changes no Classic edit', () async {
-      await store.saveEdits(_edits());
+    test('a refused file adds no database', () async {
       final bad = File('${dir.path}/bad.fnmdb')
         ..writeAsBytesSync(
           _file(
@@ -347,10 +391,22 @@ void main() {
         );
       final r = await service.importFile(bad.path);
       expect(r.fold((_) => '', (f) => f.code), 'badData');
-      expect(
-        jsonEncode((await store.edits()).toJson()),
-        jsonEncode(_edits().toJson()),
-      );
+      expect(await repo.list(), isEmpty);
+    });
+
+    test("a career's copy of the world carries no Classic edits", () async {
+      final id = await repo.insert(_pack.copyWith(classic: _edits()), const {});
+      await repo.copyToCareer(id, 1);
+      final row =
+          await (c
+                  .read(appDatabaseProvider)
+                  .select(
+                    c.read(appDatabaseProvider).careerWorlds,
+                  )
+                ..where((t) => t.careerId.equals(1)))
+              .getSingle();
+      final json = jsonDecode(row.json) as Map<String, Object?>;
+      expect(json.containsKey('classic'), isFalse);
     });
   });
 }

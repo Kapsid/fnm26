@@ -15356,6 +15356,21 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic => 'Menneet MM-kisat: joukkueet ja stadionit';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count muutosta',
+      one: '1 muutos',
+      zero: 'Ennallaan',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

@@ -7,7 +7,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart' show setEquals;
+import 'package:flutter/foundation.dart' show kIsWeb, setEquals;
 import 'package:flutter/widgets.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -58,6 +58,11 @@ enum EditorSection {
   sponsors(Routes.editorSponsors),
   trophies(Routes.editorTrophies),
 
+  /// The database's Classic Cups edits ([WorldPack.classic]): what a
+  /// Classic Cup started on it plays. Not in the web editor, which has no
+  /// Classic Cups to play them in.
+  classic(Routes.editorClassic),
+
   /// What no section edits any more: a nation's name and code. A database
   /// made before the Nations section went keeps its renames (they still
   /// apply), and one that now breaks a rule is listed on the home with a
@@ -71,10 +76,11 @@ enum EditorSection {
   /// `&nation=`.
   final String route;
 
-  /// The sections the home lists, in order: all but [none].
+  /// The sections the home lists, in order: all but [none], and on the web
+  /// all but [classic].
   static List<EditorSection> get onHome => [
     for (final s in values)
-      if (s != none) s,
+      if (s != none && !(kIsWeb && s == classic)) s,
   ];
 
   /// Whether this section has a screen to open.
@@ -97,6 +103,7 @@ enum EditorSection {
     'managers' => managers,
     'sponsors' || 'addedSponsors' || 'sponsorIndustries' => sponsors,
     'trophies' => trophies,
+    'classic' => classic,
     'localized' when path.contains('.') => ofPath(
       path.substring(path.indexOf('.') + 1),
     ),

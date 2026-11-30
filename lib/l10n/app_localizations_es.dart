@@ -15377,6 +15377,22 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic =>
+      'Campeonatos del Mundo pasados: selecciones y estadios';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cambios',
+      one: '1 cambio',
+      zero: 'Sin cambios',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

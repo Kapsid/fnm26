@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, one{1 speler} other{{count} spelers}}",
   "editorCountNations": "{count, plural, one{1 land} other{{count} landen}}",
   "editorCountChanged": "{count, plural, =0{Namen van het spel} one{1 wijziging} other{{count} wijzigingen}}",
+  "editorAboutClassic": "Vorige Wereldkampioenschappen: teams en stadions",
+  "editorCountClassic": "{count, plural, =0{Ongewijzigd} one{1 wijziging} other{{count} wijzigingen}}",
   "editorCountTrophies": "{count, plural, =0{Afbeeldingen van het spel} one{1 eigen afbeelding} other{{count} eigen afbeeldingen}}",
   "editorCountToFix": "{count, plural, one{1 op te lossen} other{{count} op te lossen}}",
   "editorIssuePlayersShort": "{count, plural, one{Nog 1 speler nodig} other{Nog {count} spelers nodig}}",

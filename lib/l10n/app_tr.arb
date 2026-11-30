@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, one{1 oyuncu} other{{count} oyuncu}}",
   "editorCountNations": "{count, plural, one{1 ülke} other{{count} ülke}}",
   "editorCountChanged": "{count, plural, =0{Oyundaki adlar} one{1 değişiklik} other{{count} değişiklik}}",
+  "editorAboutClassic": "Geçmiş Dünya Şampiyonaları: takımlar ve stadyumlar",
+  "editorCountClassic": "{count, plural, =0{Değişiklik yok} one{1 değişiklik} other{{count} değişiklik}}",
   "editorCountTrophies": "{count, plural, =0{Oyunun resimleri} one{1 özel resim} other{{count} özel resim}}",
   "editorCountToFix": "{count, plural, one{1 düzeltme} other{{count} düzeltme}}",
   "editorIssuePlayersShort": "{count, plural, one{1 oyuncu daha gerekli} other{{count} oyuncu daha gerekli}}",

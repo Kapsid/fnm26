@@ -14751,6 +14751,20 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic => '지난 세계 선수권: 대표팀과 경기장';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '변경 $count건',
+      zero: '변경 없음',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

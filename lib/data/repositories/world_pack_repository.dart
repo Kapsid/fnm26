@@ -9,6 +9,7 @@ import 'package:drift/drift.dart';
 import 'package:fnm/core/util/off_ui.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/repositories/pack_history_repository.dart';
+import 'package:fnm/domain/services/classic/classic_edits.dart';
 import 'package:fnm/domain/services/profanity/profanity_filter.dart';
 import 'package:fnm/domain/services/world_pack/pack_profanity.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
@@ -276,7 +277,9 @@ class WorldPackRepository {
   /// Opens no transaction of its own: it is meant to run inside the one that
   /// creates the career, so a career never exists without its world.
   Future<void> copyToCareer(int packId, int careerId) async {
-    final pack = await load(packId);
+    // A career plays no Classic Cup: its copy carries none of the
+    // database's Classic Cups edits, so a career bundle reads as before.
+    final pack = (await load(packId))?.copyWith(classic: const ClassicEdits());
     if (pack == null) throw StateError('No world pack $packId');
     _cache.careers.remove(careerId);
     await _db

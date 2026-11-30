@@ -68,6 +68,7 @@ List<GoRoute> classicGoRoutes() {
     GoRoute(
       path: Routes.editorClassic,
       builder: (context, state) => ClassicEditorScreen(
+        packId: int.tryParse(state.uri.queryParameters['id'] ?? '') ?? 0,
         year: int.tryParse(state.uri.queryParameters['year'] ?? ''),
         nationId: int.tryParse(state.uri.queryParameters['nation'] ?? ''),
         stadiums: state.uri.queryParameters['stadiums'] == '1',

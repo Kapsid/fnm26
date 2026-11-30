@@ -937,6 +937,9 @@ abstract final class PackMerge {
       ),
       localized: localized,
       trophies: {...mine.trophies, ...trophies.keys},
+      // Their Classic Cups edits come in where mine have none for the same
+      // team or edition; mine are kept on every clash.
+      classic: mine.classic.fillFrom(plan.theirs.classic),
     );
     return (pack: pack, trophies: trophies);
   }

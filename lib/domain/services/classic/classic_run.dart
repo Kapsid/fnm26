@@ -11,6 +11,7 @@ import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/services/classic/classic_edition.dart';
+import 'package:fnm/domain/services/classic/classic_edits.dart';
 import 'package:fnm/domain/services/classic/classic_format.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/match/ai_substitutions.dart';
@@ -202,6 +203,8 @@ class ClassicRun {
     this.status = ClassicRunStatus.active,
     this.beatRealChampion = false,
     this.lost = false,
+    this.edits = const ClassicEdits(),
+    this.worldName,
   }) : goals = goals ?? [],
        yellows = yellows ?? {},
        suspended = suspended ?? {},
@@ -241,6 +244,15 @@ class ClassicRun {
       ),
       beatRealChampion: (j['beatChampion'] as bool?) ?? false,
       lost: (j['lost'] as bool?) ?? false,
+      // A run saved before Classic Cups lived in a database plays the
+      // game's own world.
+      edits: switch (j['edits']) {
+        final Map<Object?, Object?> m => ClassicEdits.fromJson(
+          m.cast<String, Object?>(),
+        ),
+        _ => const ClassicEdits(),
+      },
+      worldName: j['world'] as String?,
     );
   }
 
@@ -269,6 +281,15 @@ class ClassicRun {
   /// The manager lost a match (a shootout counts as a draw).
   bool lost;
 
+  /// The Classic Cups edits of the database the run was started on, as they
+  /// were then: the run plays them to its end, whatever becomes of the
+  /// database. None for the game's own world.
+  final ClassicEdits edits;
+
+  /// The name of the database the run was started on; null for the game's
+  /// own world.
+  final String? worldName;
+
   bool get finished => status != ClassicRunStatus.active;
 
   /// Whether [playerId] can play the next match.
@@ -295,6 +316,8 @@ class ClassicRun {
       'status': status.name,
       if (beatRealChampion) 'beatChampion': true,
       if (lost) 'lost': true,
+      if (!edits.isEmpty) 'edits': edits.toJson(),
+      'world': ?worldName,
     };
   }
 }
@@ -317,11 +340,15 @@ class ClassicTournament {
     ClassicEdition edition,
     int nationId, {
     required int seed,
+    ClassicEdits edits = const ClassicEdits(),
+    String? worldName,
   }) => ClassicRun(
     year: edition.year,
     nationId: nationId,
     seed: seed,
     fixtures: ClassicFormat.groupFixtures(edition),
+    edits: edits,
+    worldName: worldName,
   );
 
   final ClassicEdition edition;
