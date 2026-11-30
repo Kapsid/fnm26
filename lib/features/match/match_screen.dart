@@ -2853,6 +2853,9 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
             }
             final Widget summary = MatchSummaryTab(
               result: ft ? r : null,
+              // After extra time, the score after it (the bar's), not the
+              // ninety minutes': the scorers listed include extra time's.
+              score: (home: shownHome, away: shownAway),
               potm: motm == null
                   ? null
                   : PlayerOfMatchHeader(

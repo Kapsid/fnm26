@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/theme/app_theme.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
+import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/match/attendance.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
@@ -521,6 +522,80 @@ void main() {
         topOf(tester, MatchSummaryTab.scoreboardKey) <
             topOf(tester, MatchSummaryTab.potmKey),
         isTrue,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a knockout won in extra time: the card reads the AET score', (
+      tester,
+    ) async {
+      // Level 1-1 at ninety, the away side's winner in the 118th minute:
+      // the card must read 1 - 2 like the bar above it, not the ninety's
+      // 1 - 1 beside a scorers list that already has the winner.
+      const r = MatchResult(
+        homeScore: 1,
+        awayScore: 1,
+        extraTime: (homeScore: 1, awayScore: 2),
+        homeShots: 8,
+        awayShots: 11,
+        homePossession: 48,
+        events: [
+          MatchEvent(
+            minute: 23,
+            type: MatchEventType.goal,
+            teamNationId: _home,
+            playerId: 101,
+            playerName: 'Home Forward',
+          ),
+          MatchEvent(
+            minute: 90,
+            stoppage: 2,
+            type: MatchEventType.goal,
+            teamNationId: _away,
+            playerId: 201,
+            playerName: 'Away Striker',
+          ),
+          MatchEvent(
+            minute: 118,
+            type: MatchEventType.goal,
+            teamNationId: _away,
+            playerId: 202,
+            playerName: 'Away Winger',
+          ),
+        ],
+      );
+      const outcome = KnockoutOutcome(
+        homeScore: 1,
+        awayScore: 2,
+        afterExtraTime: true,
+        homeKicks: [],
+        awayKicks: [],
+      );
+      final (h, a) = fullTimeShownScore(r, outcome);
+      await _pump(
+        tester,
+        MatchSummaryTab(
+          result: r,
+          score: (home: h, away: a),
+          ground: _ground,
+          codeOf: (id) => 'C$id',
+          nameOf: (id) => 'Nation $id',
+          homeId: _home,
+          awayId: _away,
+        ),
+      );
+      expect(
+        tester
+            .widget<Text>(find.byKey(MatchSummaryTab.scoreboardScoreKey))
+            .data,
+        '1 - 2',
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(MatchSummaryTab.scoreboardKey),
+          matching: find.text("Away Winger 118'"),
+        ),
+        findsOneWidget,
       );
       expect(tester.takeException(), isNull);
     });

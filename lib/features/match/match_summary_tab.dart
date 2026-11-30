@@ -18,6 +18,7 @@ class MatchSummaryTab extends StatelessWidget {
   const MatchSummaryTab({
     required this.ground,
     this.result,
+    this.score,
     this.potm,
     this.groundNationName,
     this.kickOff,
@@ -57,6 +58,12 @@ class MatchSummaryTab extends StatelessWidget {
   /// The result, for the headline figures: given only at full time (the
   /// possession is a share of the whole match).
   final MatchResult? result;
+
+  /// The score the scoreboard card shows, when it is not [result]'s own: a
+  /// knockout level at ninety minutes reads its score after extra time (see
+  /// [fullTimeShownScore]), the same as the scoreboard bar above. Null: the
+  /// result's ninety-minute score.
+  final ({int home, int away})? score;
 
   /// The player of the match's header card: full time only, and only when
   /// the result names one (an old saved result does not).
@@ -226,7 +233,7 @@ class MatchSummaryTab extends StatelessWidget {
                   vertical: AppSpacing.xs,
                 ),
                 child: Text(
-                  '${r.homeScore} - ${r.awayScore}',
+                  '${score?.home ?? r.homeScore} - ${score?.away ?? r.awayScore}',
                   key: scoreboardScoreKey,
                   maxLines: 1,
                   softWrap: false,
