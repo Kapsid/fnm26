@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/core/rng/seeded_rng.dart';
+import 'package:fnm/domain/services/manager/staff_legend.dart';
 
 /// The people the manager hires around him.
 ///
@@ -201,8 +202,10 @@ abstract final class StaffMarket {
       id >= idBase && id < idBase + _cycleStride * 10000;
 
   /// The tier of the person with this [id], read straight back out of it.
-  static StaffTier tierOf(int id) =>
-      StaffTier.values[((id - idBase) ~/ _tierStride) % 10];
+  /// A legend's id ([StaffLegend]) carries its own tier.
+  static StaffTier tierOf(int id) => StaffLegend.isLegendId(id)
+      ? StaffLegend.tierOf(id)
+      : StaffTier.values[((id - idBase) ~/ _tierStride) % 10];
 
   /// The role the person with this [id] was hired for.
   static StaffRole roleOf(int id) =>
