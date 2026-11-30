@@ -292,6 +292,13 @@ void main() {
       order.indexOf(namePoolsV4Kind),
       lessThan(order.indexOf(briefRulesV2Kind)),
     );
+    // And the 1.1.4 pools (no real internationals, whole compound
+    // surnames), before the settling mark too.
+    expect(order, contains(namePoolsV7Kind));
+    expect(
+      order.indexOf(namePoolsV7Kind),
+      lessThan(order.indexOf(briefRulesV2Kind)),
+    );
   });
 }
 

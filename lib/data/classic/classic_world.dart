@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:fnm/data/seed/mononyms.dart';
 import 'package:fnm/data/seed/real_internationals.dart';
+import 'package:fnm/data/seed/real_internationals_v7.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
@@ -21,6 +22,7 @@ import 'package:fnm/domain/services/names/name_pool.dart';
 final Set<String> classicRealNameGuard = {
   ...realInternationalNames,
   for (final names in guardedNamesPoolsV5ByNation.values) ...names,
+  for (final names in guardedNamesPoolsV7ByNation.values) ...names,
 };
 
 /// Everything Classic Cups reads: the twelve editions (through the editor's
