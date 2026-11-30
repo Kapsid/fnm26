@@ -57,6 +57,7 @@ import 'package:fnm/features/match/full_time_tabs.dart';
 import 'package:fnm/features/match/ground_card.dart';
 import 'package:fnm/features/match/live_group_table.dart';
 import 'package:fnm/features/match/live_match_season.dart';
+import 'package:fnm/features/match/live_momentum.dart';
 import 'package:fnm/features/match/match_feedback.dart';
 import 'package:fnm/features/match/match_flow_charts.dart';
 import 'package:fnm/features/match/match_providers.dart';
@@ -1378,7 +1379,6 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         xi.isEmpty ? 60 : xi.fold<int>(0, (s, p) => s + p.overall) / xi.length;
     final baseline =
         50 + (avg(preview.homeTeam.xi) - avg(preview.awayTeam.xi)) * 1.1;
-    var m = baseline;
     // A gentle ebb and flow so the needle always breathes through a goalless
     // spell rather than freezing on the baseline. Deterministic on the minute
     // (two out-of-phase waves) so it's stable across rebuilds, and it leans
@@ -1393,37 +1393,26 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         7 * math.sin(_minute * 0.13 + 1.7) +
         5 * math.sin(_minute * 0.71 + homeId % 3) +
         6 * lean * math.sin(_minute * 0.11);
-    m += wobble;
-    // A goal is FELT after it goes in, not announced beforehand. There is still
-    // a lean into it — pressure does tell — but it is a hint the size of the
-    // ordinary ebb and flow, not a spike that pins the bar to its clamp.
-    const build = 3.0; // minutes of pressure rising before the goal
-    const fade = 18.0; // minutes it fades over afterwards
-    const prePeak = 6.0; // the most a coming goal shows in advance
-    const postPeak = 24.0; // the swing the goal itself produces
-    for (final e in _result?.events ?? const <MatchEvent>[]) {
-      if (e.type != MatchEventType.goal) continue;
-      final g = e.minute;
-      if (_minute < g - build || _minute > g + fade) continue;
-      final swing = _minute < g
-          ? (build - (g - _minute)) / build * prePeak
-          : (fade - (_minute - g)) / fade * postPeak; // peak → 0 after the goal
-      m += e.teamNationId == homeId ? swing : -swing;
-    }
-    // Fold in the engine's REAL momentum swing (the mechanic that actually
-    // shifted the play) so the needle reflects it, not just this cosmetic model.
-    // momentumByMinute is net home−away; homeId may be the away side on the
-    // pitch, so orient it to the home team of this bar.
     final real = _result?.momentumByMinute;
-    if (real != null && _minute > 0 && _minute < real.length) {
-      final net = real[_minute]; // + = engine's home side pressing
-      final forThisHome = homeId == preview.fixture.homeNationId ? net : -net;
-      m += forThisHome * 2.4;
-    }
-    // A wider band than the swing can reach on its own, so touching the end of
-    // the bar is a genuinely extreme spell rather than the routine sign that a
-    // goal is coming.
-    return m.clamp(4, 96);
+    final ownHome = homeId == preview.fixture.homeNationId;
+    return LiveMomentum.home(
+      baseline: baseline,
+      minute: _minute,
+      wobble: wobble,
+      goals: [
+        for (final e in _result?.events ?? const <MatchEvent>[])
+          if (e.type == MatchEventType.goal)
+            (
+              minute: e.minute,
+              home: e.teamNationId == homeId,
+              reached: _reached(e),
+            ),
+      ],
+      // The engine's REAL momentum (the mechanic that actually shifted the
+      // play), net home−away; homeId may be the away side on the pitch, so
+      // it is turned to this bar's home side.
+      real: real == null ? null : [for (final v in real) ownHome ? v : -v],
+    );
   }
 
   void _togglePlay() {
