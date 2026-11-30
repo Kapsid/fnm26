@@ -9177,6 +9177,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get staffLeaveVacant => 'Iwanang bakante ang posisyon';
 
   @override
+  String get staffLegendSticker => 'Alamat';
+
+  @override
   String get managerTierNone => 'Wala';
 
   @override

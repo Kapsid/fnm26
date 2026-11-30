@@ -9199,6 +9199,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get staffLeaveVacant => 'La stillingen stå tom';
 
   @override
+  String get staffLegendSticker => 'Legende';
+
+  @override
   String get managerTierNone => 'Ingen';
 
   @override

@@ -9371,6 +9371,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get staffLeaveVacant => 'Оставить должность пустой';
 
   @override
+  String get staffLegendSticker => 'Легенда';
+
+  @override
   String get managerTierNone => 'Нет';
 
   @override

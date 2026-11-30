@@ -9486,6 +9486,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get staffLeaveVacant => 'Nechat místo neobsazené';
 
   @override
+  String get staffLegendSticker => 'Legenda';
+
+  @override
   String get managerTierNone => 'Nikdo';
 
   @override

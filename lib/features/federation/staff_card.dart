@@ -9,6 +9,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
+import 'package:fnm/domain/services/manager/staff_legend.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/features/federation/staff_effect.dart';
@@ -109,10 +110,13 @@ class StaffCard extends ConsumerWidget {
                   // size: an applicant list is read to tell one man from
                   // another, and "J. Vondrackovsky" still does that where a
                   // name scaled to half its height does not.
-                  title: WholeText(
-                    c.name,
-                    maxLines: 1,
-                    shortText: initialledName(c.name),
+                  title: _WithLegendSticker(
+                    id: c.id,
+                    child: WholeText(
+                      c.name,
+                      maxLines: 1,
+                      shortText: initialledName(c.name),
+                    ),
                   ),
                   subtitle: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -224,19 +228,23 @@ class StaffCard extends ConsumerWidget {
                         color: AppColors.warning,
                       ),
                     ),
-                    final hired => WholeText(
-                      hired.name.isEmpty
-                          // Hired in an earlier cycle, so his name is no longer
-                          // in this cycle's applicant list — his standing is.
-                          ? tierName(l, hired.tier)
-                          : '${hired.name} · ${tierName(l, hired.tier)}',
-                      shortText: hired.name.isEmpty
-                          ? null
-                          : '${initialledName(hired.name)} · '
-                                '${tierName(l, hired.tier)}',
-                      maxLines: 1,
-                      style: AppTypography.labelSmall.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                    final hired => _WithLegendSticker(
+                      id: hired.id,
+                      child: WholeText(
+                        hired.name.isEmpty
+                            // Hired in an earlier cycle, so his name is no
+                            // longer in this cycle's applicant list: his
+                            // standing is.
+                            ? tierName(l, hired.tier)
+                            : '${hired.name} · ${tierName(l, hired.tier)}',
+                        shortText: hired.name.isEmpty
+                            ? null
+                            : '${initialledName(hired.name)} · '
+                                  '${tierName(l, hired.tier)}',
+                        maxLines: 1,
+                        style: AppTypography.labelSmall.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   },
@@ -304,6 +312,30 @@ class _RoleEffect extends StatelessWidget {
               WholeText(line, style: style, breakWords: false),
         ],
       ),
+    );
+  }
+}
+
+/// [child] (a staff member's name), with a "Legend" sticker after it when
+/// [id] is a legend's ([StaffLegend]): his one mark, nothing more.
+class _WithLegendSticker extends StatelessWidget {
+  const _WithLegendSticker({required this.id, required this.child});
+
+  final int id;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!StaffLegend.isLegendId(id)) return child;
+    return Row(
+      children: [
+        Flexible(child: child),
+        const SizedBox(width: AppSpacing.xs),
+        TacticalChip(
+          AppLocalizations.of(context).staffLegendSticker,
+          emphasized: true,
+        ),
+      ],
     );
   }
 }

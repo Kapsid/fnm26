@@ -9266,6 +9266,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get staffLeaveVacant => 'Jätä tehtävä tyhjäksi';
 
   @override
+  String get staffLegendSticker => 'Legenda';
+
+  @override
   String get managerTierNone => 'Ei ketään';
 
   @override

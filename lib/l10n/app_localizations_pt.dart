@@ -9276,6 +9276,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get staffLeaveVacant => 'Deixar o cargo vago';
 
   @override
+  String get staffLegendSticker => 'Lenda';
+
+  @override
   String get managerTierNone => 'Nenhum';
 
   @override

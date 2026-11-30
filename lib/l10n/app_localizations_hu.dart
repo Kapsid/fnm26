@@ -9143,6 +9143,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get staffLeaveVacant => 'Hagyd üresen a posztot';
 
   @override
+  String get staffLegendSticker => 'Legenda';
+
+  @override
   String get managerTierNone => 'Nincs';
 
   @override

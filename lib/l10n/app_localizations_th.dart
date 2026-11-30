@@ -9020,6 +9020,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get staffLeaveVacant => 'ปล่อยตำแหน่งว่างไว้';
 
   @override
+  String get staffLegendSticker => 'ตำนาน';
+
+  @override
   String get managerTierNone => 'ไม่มี';
 
   @override

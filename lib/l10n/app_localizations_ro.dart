@@ -9499,6 +9499,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get staffLeaveVacant => 'Lăsați postul liber';
 
   @override
+  String get staffLegendSticker => 'Legendă';
+
+  @override
   String get managerTierNone => 'Niciunul';
 
   @override

@@ -9143,6 +9143,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get staffLeaveVacant => 'Biarkan jawatan kosong';
 
   @override
+  String get staffLegendSticker => 'Legenda';
+
+  @override
   String get managerTierNone => 'Tiada';
 
   @override

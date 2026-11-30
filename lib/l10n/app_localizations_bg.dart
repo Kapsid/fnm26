@@ -9290,6 +9290,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get staffLeaveVacant => 'Остави поста празен';
 
   @override
+  String get staffLegendSticker => 'Легенда';
+
+  @override
   String get managerTierNone => 'Няма';
 
   @override

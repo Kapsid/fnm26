@@ -8896,6 +8896,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get staffLeaveVacant => '空席のままにする';
 
   @override
+  String get staffLegendSticker => 'レジェンド';
+
+  @override
   String get managerTierNone => 'なし';
 
   @override
