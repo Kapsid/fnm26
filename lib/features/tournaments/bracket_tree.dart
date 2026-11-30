@@ -51,36 +51,56 @@ class BracketTree extends StatelessWidget {
   static const double gap = 18;
   static const double championWidth = 96;
 
-  /// The ties of each ladder round, ordered so a tie sits between the two
-  /// that feed it: worked back from the deepest round with ties (each of
-  /// its sides found in the round before), leftovers in their stored
-  /// order. Rounds past the last drawn one get as many empty ties as the
-  /// round before halves to; rounds before the first drawn one are left
-  /// out.
+  /// The ties of each ladder round in tree order, so a tie sits between
+  /// the two that feed it.
+  ///
+  /// Each round is put in draw order first: fixture id order, the order
+  /// its ties were stored, which is the order the next round is paired in
+  /// (the winners of ties 2k and 2k+1 meet in tie k). The screens hand the
+  /// fixtures over by date, and a staggered knockout dates its ties out of
+  /// draw order. The tree is then worked FORWARD from the first round with
+  /// ties: that round keeps its draw order, and every later tie goes into
+  /// the slot its feeders point to. A tie's slot therefore never
+  /// moves once drawn, however the later rounds are dated or played. (It
+  /// used to be worked back from the deepest round, which was read in date
+  /// order, so the whole tree reshuffled each time a round was drawn.)
+  /// A tie whose feeders cannot be found takes the first free slot. Rounds
+  /// past the last drawn one get as many empty ties as the round before
+  /// halves to; rounds before the first drawn one are left out.
   static List<List<Fixture?>> order(List<List<Fixture>> rounds) {
     final first = rounds.indexWhere((r) => r.isNotEmpty);
     if (first < 0) return const [];
-    final cols = <List<Fixture?>>[
-      for (var k = first; k < rounds.length; k++) [...rounds[k]],
-    ];
-    final lastDrawn = cols.lastIndexWhere((c) => c.isNotEmpty);
-    for (var k = lastDrawn - 1; k >= 0; k--) {
-      final pool = [...cols[k].whereType<Fixture>()];
-      final ordered = <Fixture?>[];
-      for (final t in cols[k + 1]) {
-        if (t == null) continue;
-        for (final side in [t.homeNationId, t.awayNationId]) {
-          final i = pool.indexWhere(
-            (f) => f.homeNationId == side || f.awayNationId == side,
-          );
-          if (i >= 0) ordered.add(pool.removeAt(i));
+    List<Fixture> drawn(int k) =>
+        [...rounds[k]]..sort((a, b) => a.id.compareTo(b.id));
+    final cols = <List<Fixture?>>[drawn(first)];
+    for (var k = first + 1; k < rounds.length; k++) {
+      final prev = cols.last;
+      final ties = drawn(k);
+      final slots = List<Fixture?>.filled(
+        math.max(math.max(1, (prev.length + 1) ~/ 2), ties.length),
+        null,
+      );
+      int? feeder(int side) {
+        final i = prev.indexWhere(
+          (f) =>
+              f != null && (f.homeNationId == side || f.awayNationId == side),
+        );
+        return i < 0 ? null : i ~/ 2;
+      }
+
+      final unplaced = <Fixture>[];
+      for (final t in ties) {
+        final at = feeder(t.homeNationId) ?? feeder(t.awayNationId);
+        if (at != null && at < slots.length && slots[at] == null) {
+          slots[at] = t;
+        } else {
+          unplaced.add(t);
         }
       }
-      cols[k] = [...ordered, ...pool];
-    }
-    for (var k = lastDrawn + 1; k < cols.length; k++) {
-      final n = math.max(1, (cols[k - 1].length + 1) ~/ 2);
-      cols[k] = List<Fixture?>.filled(n, null);
+      for (final t in unplaced) {
+        slots[slots.indexOf(null)] = t;
+      }
+      cols.add(slots);
     }
     return cols;
   }
