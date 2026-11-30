@@ -15434,7 +15434,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get editorAboutClassic =>
-      'Championnats du monde passés : équipes et stades';
+      'Championnats du monde passés : équipes et stades';
 
   @override
   String editorCountClassic(int count) {
