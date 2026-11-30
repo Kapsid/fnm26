@@ -60,7 +60,21 @@ void main() {
     // them (fixture 199 the first) had already moved before it, at
     // 4228f514; the world rank at kick-off on fixtures moves none (its
     // commit plays byte for byte as its parent). Two runs play the same.
-    for (var i = 0; i < 121; i++) {
+    // Since 1.1.4 a long step pauses a quarter in (stepStopBefore), which
+    // adds steps without moving a single result: the walk now runs until as
+    // many fixtures are played as the pinned world holds.
+    final goldenRows = (jsonDecode(File(golden).readAsStringSync()) as List)
+        .cast<List<Object?>>();
+    final goldenPlayed = goldenRows.where((r) => r[4] != null).length;
+    Future<int> played() async => (await db
+            .customSelect(
+              'SELECT COUNT(*) AS n FROM fixtures '
+              'WHERE career_id = ? AND home_score IS NOT NULL',
+              variables: [Variable<int>(d.careerId)],
+            )
+            .getSingle())
+        .read<int>('n');
+    for (var i = 0; i < 400 && await played() < goldenPlayed; i++) {
       await d.step();
     }
     final rows = await db

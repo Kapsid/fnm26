@@ -265,6 +265,10 @@ class StoryDriver {
   /// slots it emptied).
   bool repickAtCallUp = true;
 
+  /// How many friendlies to book per friendlies event (labs set 0 to play a
+  /// manager who never arranges any).
+  int friendliesPerEvent = 2;
+
   static Future<StoryDriver> start(
     ProviderContainer c,
     int seed, {
@@ -567,7 +571,7 @@ class StoryDriver {
   Future<void> _friendlies() async {
     final plan = (await _read(friendliesPlanProvider(careerId)))!;
     final picks = <DateTime, int>{};
-    for (final w in plan.windows.take(2)) {
+    for (final w in plan.windows.take(friendliesPerEvent)) {
       var rival = rivalIds[_friendlyCursor++ % rivalIds.length];
       // A career run for one of the rivals never books itself.
       if (rival == plan.playerNationId) {

@@ -160,8 +160,8 @@ void main() {
   /// Quick-sims to the window's first match, as the hub's advance does. The
   /// clock here still sits at the start of the cycle, so a window past 1
   /// December is reached in steps: each stops on the day of a Player of the
-  /// Year vote (see voteStopBefore) and must leave an [unanswered] scandal
-  /// waiting for the manager.
+  /// Year vote or a long step's pause (see stepStopBefore) and must leave an
+  /// [unanswered] scandal waiting for the manager.
   Future<void> advanceToWindow({PendingScandal? unanswered}) async {
     final season = c.read(seasonServiceProvider);
     final comp = c.read(competitionRepositoryProvider);
@@ -169,16 +169,20 @@ void main() {
       careerId,
       nationId,
     )).firstWhere((f) => f.id == first.id).hasResult;
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 40; i++) {
       await season.advance(careerId);
       if (await firstPlayed()) return;
       final career = (await c.read(careerRepositoryProvider).byId(careerId))!;
-      expect(career.inGameDate.month, 12, reason: 'stopped short of the match');
+      expect(
+        career.inGameDate.isBefore(first.date),
+        isTrue,
+        reason: 'stopped short of the match',
+      );
       if (unanswered != null) {
         expect(
           await pending(),
           unanswered,
-          reason: 'the vote stop swallowed it',
+          reason: 'the stop swallowed it',
         );
       }
     }

@@ -284,7 +284,7 @@ void main() {
       var recorded = 0;
       var finals = false;
       var extraTime = false;
-      for (var step = 0; step < 20 && !(finals && extraTime); step++) {
+      for (var step = 0; step < 60 && !(finals && extraTime); step++) {
         await w.c.read(seasonServiceProvider).advance(career.id);
         var ours = 0;
         for (final f in await w.db.select(w.db.fixtures).get()) {

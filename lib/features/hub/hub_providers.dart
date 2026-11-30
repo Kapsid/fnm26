@@ -2676,6 +2676,10 @@ class SeasonService implements LiveMatchSeason {
     await _ref.read(sponsorServiceProvider).settleUnanswered(careerId);
     // And the year's individual trophies, once a year has actually finished.
     await _settleAwards(careerId);
+    // Where this step began: a step that walks the world matchday by
+    // matchday pauses once it has gone a quarter from here (see
+    // [stepStopBefore]).
+    final stepStart = (await _careers.byId(careerId))?.inGameDate;
     while (true) {
       final career = await _careers.byId(careerId);
       if (career == null) break;
@@ -2692,7 +2696,11 @@ class SeasonService implements LiveMatchSeason {
         // A regional cup's draw day the step would carry the clock over
         // stops it the same way, so the cup is drawn on its day however far
         // the clock was going (see [_regionalDrawStopBefore]).
-        final vote = voteStopBefore(career.inGameDate, target);
+        final vote = stepStopBefore(
+          career.inGameDate,
+          target,
+          from: stepStart,
+        );
         final draw = await _regionalDrawStopBefore(career, target);
         final stop = vote == null
             ? draw
@@ -3115,6 +3123,7 @@ class SeasonService implements LiveMatchSeason {
   /// clock; stepping re-reads the call-up day after every matchday, and the
   /// new match's own call-up comes first.
   Future<void> _walkToCallUp(int careerId) async {
+    final start = (await _careers.byId(careerId))?.inGameDate;
     for (var guard = 0; guard < 400; guard++) {
       final career = await _careers.byId(careerId);
       if (career == null) return;
@@ -3126,7 +3135,7 @@ class SeasonService implements LiveMatchSeason {
         DateTime(clock.year, clock.month, clock.day + 1),
       );
       var to = world == null || world.isAfter(stop) ? stop : world;
-      final vote = voteStopBefore(clock, to);
+      final vote = stepStopBefore(clock, to, from: start);
       if (vote != null) to = vote;
       await _careers.updateInGameDate(careerId, to);
       await _catchUp(

@@ -752,7 +752,7 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
   // is filed there and its ceremony is the next event, before the manager's
   // next match or tournament rather than in the middle of it.
   bool crossesVote(DateTime target) =>
-      voteStopBefore(hub.career.inGameDate, target) != null;
+      stepStopBefore(hub.career.inGameDate, target) != null;
   final advanceToVote = HubEvent(
     kind: HubEventKind.advance,
     label: l.hubEventAdvanceWorld,

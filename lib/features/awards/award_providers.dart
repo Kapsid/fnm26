@@ -93,6 +93,37 @@ DateTime? voteStopBefore(DateTime clock, DateTime target) {
   return clock.isBefore(day) && target.isAfter(day) ? day : null;
 }
 
+/// How far one step may carry the clock before it pauses (see
+/// [stepStopBefore]).
+const int kLongStepDays = 100;
+
+/// The day a step from [clock] towards [target] stops on: the year's vote
+/// ([voteStopBefore]) or, once the step reaches further than [kLongStepDays]
+/// from where it began ([from], else [clock]), the first of the month three
+/// months after that start, whichever comes first; null when neither. A step
+/// that walks the world one matchday at a time passes its own start as
+/// [from], so the hops add up to one pause, not none; a hop that lands past
+/// the pause day is the step's last (the stop is [target] itself).
+///
+/// A side with nothing on its calendar for most of two years (South America
+/// between the draw and its first Copa: no Nations Cup, qualifiers only
+/// after it) crossed a whole year of the world's football in one step. On a
+/// phone that sat on a spinner long enough to look stuck. A quarter at a time
+/// keeps every step short and shows the world moving.
+DateTime? stepStopBefore(DateTime clock, DateTime target, {DateTime? from}) {
+  final vote = voteStopBefore(clock, target);
+  final start = from ?? clock;
+  DateTime? pace;
+  if (target.difference(start).inDays > kLongStepDays) {
+    final day = DateTime(start.year, start.month + 3);
+    // A hop that has already passed the day ends the step where it lands.
+    if (target.isAfter(day)) pace = day.isAfter(clock) ? day : target;
+  }
+  if (vote == null) return pace;
+  if (pace == null) return vote;
+  return pace.isBefore(vote) ? pace : vote;
+}
+
 /// The year whose ceremony is waiting to be seen, the oldest first, or null.
 ///
 /// Every year of the career is asked, not just the latest two: a save that
