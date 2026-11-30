@@ -769,12 +769,24 @@ void main() {
 
   group('the red card', () {
     /// A match with a sending-off in open play, clear of goals and of
-    /// half-time.
+    /// half-time. The opponent's man: one of the manager's own stops play
+    /// and opens tactics (as does an injury of his own before it), which
+    /// would cover the banner this group watches.
     int redSalt(MatchPreview p) => _salt(p, (r) {
+      final own = p.playerIsHome ? p.homeTeam.nationId : p.awayTeam.nationId;
       final red = r.events.where((e) => e.type == MatchEventType.redCard);
-      if (red.isEmpty) return false;
+      if (red.isEmpty || red.first.teamNationId == own) return false;
       final m = red.first.minute;
       if (m < 5 || m > 80 || (m >= 42 && m <= 48)) return false;
+      if (r.events.any(
+        (e) =>
+            e.teamNationId == own &&
+            e.minute <= m &&
+            (e.type == MatchEventType.injury ||
+                e.type == MatchEventType.redCard),
+      )) {
+        return false;
+      }
       return !r.events.any(
         (e) => e.type == MatchEventType.goal && e.minute <= m + 3,
       );
