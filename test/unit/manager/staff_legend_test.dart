@@ -76,4 +76,99 @@ void main() {
     }
     expect(defRoles, {StaffRole.fitnessCoach, StaffRole.scout});
   });
+
+  group('who is eligible', () {
+    LegendCandidate who(
+      int id, {
+      int? lastCap = 2030,
+      bool retired = true,
+      PlayerPosition pos = PlayerPosition.cm,
+    }) => (
+      playerId: id,
+      position: pos,
+      lastCapYear: lastCap,
+      retired: retired,
+    );
+
+    test('a retired legend last capped in the past four years qualifies', () {
+      expect(
+        StaffLegend.eligible(hall: [who(1)], year: 2032),
+        [(playerId: 1, position: PlayerPosition.cm)],
+      );
+    });
+
+    test('a walkout or a player still playing is not retired', () {
+      expect(
+        StaffLegend.eligible(
+          hall: [who(1, retired: false)],
+          year: 2032,
+        ),
+        isEmpty,
+      );
+    });
+
+    test('last capped too long ago, or never, does not qualify', () {
+      expect(
+        StaffLegend.eligible(
+          hall: [who(1, lastCap: 2027), who(2, lastCap: null)],
+          year: 2032,
+        ),
+        isEmpty,
+      );
+      expect(
+        StaffLegend.eligible(
+          hall: [who(3, lastCap: 2028)],
+          year: 2032,
+        ),
+        hasLength(1),
+      );
+    });
+  });
+
+  group('a legend already on the staff', () {
+    const e = [(playerId: 7, position: PlayerPosition.cb)];
+    // A cycle with an offer for player 7.
+    final cycle = [
+      for (var c = 0; c < 200; c++)
+        if (StaffLegend.offer(saveSeed: 1, cycle: c, eligible: e) != null) c,
+    ].first;
+    final o = StaffLegend.offer(saveSeed: 1, cycle: cycle, eligible: e)!;
+    final other = StaffRole.values.firstWhere((r) => r != o.role);
+
+    test('is not offered for a second post', () {
+      expect(
+        StaffLegend.offerFor(
+          saveSeed: 1,
+          cycle: cycle,
+          eligible: e,
+          hired: {other: StaffLegend.encode(7, StaffTier.good)},
+        ),
+        isNull,
+      );
+    });
+
+    test('hired in the offered post, stays the offer (his tick)', () {
+      expect(
+        StaffLegend.offerFor(
+          saveSeed: 1,
+          cycle: cycle,
+          eligible: e,
+          hired: {o.role: o.id},
+        ),
+        o,
+      );
+    });
+
+    test('with nobody of his on the staff, the offer is the plain one', () {
+      expect(
+        StaffLegend.offerFor(
+          saveSeed: 1,
+          cycle: cycle,
+          eligible: e,
+          hired: {other: StaffMarket.idBase + 1},
+        ),
+        o,
+      );
+    });
+  });
 }

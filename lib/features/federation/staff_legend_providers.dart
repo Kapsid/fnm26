@@ -4,16 +4,15 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
-import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/manager/staff_legend.dart';
+import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/records/legends_providers.dart';
-import 'package:fnm/features/tactics/tactics_providers.dart';
 
 /// The hall-of-fame players of the manager's nation who may be offered as
-/// staff this cycle: last capped within the past four years and no longer
-/// in the nation's selectable pool (retired from international football).
+/// staff this cycle (see [StaffLegend.eligible]): retired from football or
+/// from international football, and last capped within the past four years.
 final AutoDisposeFutureProviderFamily<List<LegendEligible>, int>
 legendStaffEligibleProvider = FutureProvider.autoDispose
     .family<List<LegendEligible>, int>((ref, careerId) async {
@@ -21,15 +20,27 @@ legendStaffEligibleProvider = FutureProvider.autoDispose
       if (career == null) return const [];
       final legends = await ref.watch(legendsProvider(careerId).future);
       if (legends == null) return const [];
-      final squad = await ref.watch(squadDataProvider(careerId).future);
-      final inPool = {for (final p in squad?.pool ?? const <Player>[]) p.id};
-      final since = career.inGameDate.year - 4;
-      return [
-        for (final l in legends.hallOfFame)
-          if (!inPool.contains(l.playerId) &&
-              (legends.careers[l.playerId]?.to ?? 0) >= since)
-            (playerId: l.playerId, position: l.position),
-      ];
+      final aging = CareerService.agingYears(career);
+      final intl = await ref
+          .watch(playerRepositoryProvider)
+          .internationalRetirements(careerId);
+      return StaffLegend.eligible(
+        hall: [
+          for (final l in legends.hallOfFame)
+            (
+              playerId: l.playerId,
+              position: l.position,
+              lastCapYear: legends.careers[l.playerId]?.to,
+              retired: switch (legends.players[l.playerId]) {
+                final p? =>
+                  PlayerLifecycle.hasRetiredAt(p.id, p.age, aging) ||
+                      (intl[p.id]?.isRetiredAt(aging) ?? false),
+                null => false,
+              },
+            ),
+        ],
+        year: career.inGameDate.year,
+      );
     });
 
 /// This cycle's legend among the staff options, as an applicant of his role
@@ -40,10 +51,15 @@ staffLegendOfferProvider = FutureProvider.autoDispose
     .family<StaffCandidate?, int>((ref, careerId) async {
       final career = await ref.watch(careerRepositoryProvider).byId(careerId);
       if (career == null) return null;
-      final offer = StaffLegend.offer(
+      final offer = StaffLegend.offerFor(
         saveSeed: career.rngSeed,
         cycle: career.cyclePointer,
         eligible: await ref.watch(legendStaffEligibleProvider(careerId).future),
+        hired: {
+          StaffRole.assistant: career.staffAssistantId,
+          StaffRole.scout: career.staffScoutId,
+          StaffRole.fitnessCoach: career.staffFitnessCoachId,
+        },
       );
       if (offer == null) return null;
       final name = await legendStaffName(ref.read, careerId, offer.id);
