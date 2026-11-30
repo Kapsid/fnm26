@@ -23233,6 +23233,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Game names} one{1 change} other{{count} changes}}'**
   String editorCountChanged(int count);
 
+  /// One-line description of the Classic Cups section of a database.
+  ///
+  /// In en, this message translates to:
+  /// **'Past World Championships: teams and stadiums'**
+  String get editorAboutClassic;
+
+  /// How many Classic Cups teams and editions the database edits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Unchanged} one{1 change} other{{count} changes}}'**
+  String editorCountClassic(int count);
+
   /// How many trophy pictures the database replaces.
   ///
   /// In en, this message translates to:

@@ -15650,6 +15650,22 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic => 'Minulá mistrovství světa: týmy a stadiony';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count úprav',
+      few: '$count úpravy',
+      one: '1 úprava',
+      zero: 'Beze změn',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

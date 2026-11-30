@@ -360,6 +360,19 @@ class ClassicEdits {
 
   static String keyFor(int year, int nationId) => '$year:$nationId';
 
+  /// Whether nothing is edited.
+  bool get isEmpty => teams.isEmpty && venues.isEmpty;
+
+  /// How many teams and editions' stadium lists are edited.
+  int get count => teams.length + venues.length;
+
+  /// These edits with [other]'s added where these have none for the same
+  /// team or edition: these win every clash.
+  ClassicEdits fillFrom(ClassicEdits other) => ClassicEdits(
+    {...other.teams, ...teams},
+    {...other.venues, ...venues},
+  );
+
   ClassicTeamEdit? of(int year, int nationId) => teams[keyFor(year, nationId)];
 
   /// These edits with [edit] for one team (null drops that team's edits).

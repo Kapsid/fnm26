@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, one{{count} igrač} few{{count} igrača} other{{count} igrača}}",
   "editorCountNations": "{count, plural, one{{count} reprezentacija} few{{count} reprezentacije} other{{count} reprezentacija}}",
   "editorCountChanged": "{count, plural, =0{Nazivi iz igre} one{{count} promjena} few{{count} promjene} other{{count} promjena}}",
+  "editorAboutClassic": "Prošla svjetska prvenstva: momčadi i stadioni",
+  "editorCountClassic": "{count, plural, =0{Bez promjena} one{{count} promjena} few{{count} promjene} other{{count} promjena}}",
   "editorCountTrophies": "{count, plural, =0{Slike iz igre} one{{count} vlastita slika} few{{count} vlastite slike} other{{count} vlastitih slika}}",
   "editorCountToFix": "{count, plural, one{{count} za popravak} few{{count} za popravak} other{{count} za popravak}}",
   "editorIssuePlayersShort": "{count, plural, one{Nedostaje {count} igrač} few{Nedostaju {count} igrača} other{Nedostaje {count} igrača}}",

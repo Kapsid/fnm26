@@ -15364,6 +15364,22 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic =>
+      'Παλαιότερα Παγκόσμια Πρωταθλήματα: ομάδες και γήπεδα';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count αλλαγές',
+      one: '1 αλλαγή',
+      zero: 'Χωρίς αλλαγές',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

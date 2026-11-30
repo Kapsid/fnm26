@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, one{1 खिलाड़ी} other{{count} खिलाड़ी}}",
   "editorCountNations": "{count, plural, one{1 देश} other{{count} देश}}",
   "editorCountChanged": "{count, plural, =0{गेम के नाम} one{1 बदलाव} other{{count} बदलाव}}",
+  "editorAboutClassic": "पिछली विश्व चैंपियनशिप: टीमें और स्टेडियम",
+  "editorCountClassic": "{count, plural, =0{कोई बदलाव नहीं} one{1 बदलाव} other{{count} बदलाव}}",
   "editorCountTrophies": "{count, plural, =0{गेम की तस्वीरें} one{1 अपनी तस्वीर} other{{count} अपनी तस्वीरें}}",
   "editorCountToFix": "{count, plural, one{1 ठीक करना है} other{{count} ठीक करने हैं}}",
   "editorIssuePlayersShort": "{count, plural, one{1 और खिलाड़ी चाहिए} other{{count} और खिलाड़ी चाहिए}}",

@@ -15545,6 +15545,24 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic => 'بطولات العالم السابقة: المنتخبات والملاعب';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تعديل',
+      many: '$count تعديلًا',
+      few: '$count تعديلات',
+      two: 'تعديلان',
+      one: 'تعديل واحد',
+      zero: 'دون تغيير',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

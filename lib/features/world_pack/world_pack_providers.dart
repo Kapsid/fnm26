@@ -10,7 +10,6 @@ import 'dart:typed_data';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/result/result.dart';
 import 'package:fnm/core/util/off_ui.dart';
 import 'package:fnm/data/data_providers.dart';
@@ -20,7 +19,6 @@ import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/repositories/nation_repository.dart';
 import 'package:fnm/domain/repositories/player_repository.dart';
-import 'package:fnm/domain/services/classic/classic_edits.dart';
 import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
@@ -30,7 +28,6 @@ import 'package:fnm/domain/services/world_pack/pack_ranking.dart';
 import 'package:fnm/domain/services/world_pack/pack_rules.dart';
 import 'package:fnm/domain/services/world_pack/pack_status.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
-import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/editor/picked_file.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:go_router/go_router.dart';
@@ -366,10 +363,6 @@ final worldPackServiceProvider = Provider<WorldPackService>(
     onChanged: () => ref.invalidate(worldPacksProvider),
     // The default world in Settings never names a pack that is gone.
     onDeleted: (uuid) => ref.read(defaultWorldProvider.notifier).clearIf(uuid),
-    // The Classic Cups edits travel with every exported file and come in
-    // with an imported one ([PackCodec.encode], [importBytes]).
-    classicEdits: () => ref.read(classicStoreProvider).edits(),
-    saveClassicEdits: (e) => ref.read(classicStoreProvider).saveEdits(e),
   ),
 );
 
@@ -382,11 +375,7 @@ class WorldPackService {
     void Function()? onChanged,
     Future<void> Function(String uuid)? onDeleted,
     int maxFileBytes = PackCodec.maxFileBytes,
-    Future<ClassicEdits> Function()? classicEdits,
-    Future<void> Function(ClassicEdits edits)? saveClassicEdits,
   }) : _maxFileBytes = maxFileBytes,
-       _classicEdits = classicEdits,
-       _saveClassicEdits = saveClassicEdits,
        _players = players,
        _nations = nations,
        _packs = packs,
@@ -403,14 +392,6 @@ class WorldPackService {
 
   /// Told the uuid of each pack [delete] removes.
   final Future<void> Function(String uuid)? _onDeleted;
-
-  /// The Classic Cups editor's edits on this device, which [encodeForExport]
-  /// puts in every file; none without it.
-  final Future<ClassicEdits> Function()? _classicEdits;
-
-  /// Puts a file's Classic Cups edits in place of the device's
-  /// ([importBytes]); a file's are dropped without it.
-  final Future<void> Function(ClassicEdits edits)? _saveClassicEdits;
 
   static void _noop() {}
 
@@ -542,17 +523,12 @@ class WorldPackService {
   /// download). Throws [PackTooBigToShare] over the cap every device reads
   /// to.
   ///
-  /// The Classic Cups edits in use on this device go along (`PackClassic`):
-  /// they are the device's, not one database's, so every database's file
-  /// carries them. With none, the file is as it always was.
+  /// The database's own Classic Cups edits go along ([WorldPack.classic],
+  /// `PackClassic`). With none, the file is as it always was.
   Future<({String fileName, Uint8List bytes})> encodeForExport(int id) async {
     final pack = await _packs.load(id);
     if (pack == null) throw StateError('No world pack $id');
-    final bytes = PackCodec.encode(
-      pack,
-      await _packs.trophies(id),
-      classic: await _readClassic(),
-    );
+    final bytes = PackCodec.encode(pack, await _packs.trophies(id));
     if (bytes.length > _maxFileBytes) throw PackTooBigToShare(bytes.length);
     return (
       fileName: '${PackCodec.fileStem(pack.name)}.${PackCodec.extension}',
@@ -565,9 +541,8 @@ class WorldPackService {
   /// written unless every check passes. The failure's code is the
   /// [PackRejection] name.
   ///
-  /// A file with Classic Cups edits puts them in place of this device's
-  /// (Classic Cups plays them from then on) and calls [onClassic]; a file
-  /// without leaves the device's as they are.
+  /// A file with Classic Cups edits brings them in as the new database's
+  /// own ([WorldPack.classic]) and calls [onClassic].
   Future<Result<int>> importFile(
     String path, {
     void Function()? onClassic,
@@ -607,7 +582,7 @@ class WorldPackService {
     switch (decoded) {
       case PackRejected(:final reason):
         return Result.failure(Failure('Refused', code: reason.name));
-      case PackDecoded(:final pack, :final trophies, :final classic):
+      case PackDecoded(:final pack, :final trophies):
         final taken = {for (final e in await _packs.list()) e.name};
         var name = pack.name;
         for (var n = 2; taken.contains(name); n++) {
@@ -623,29 +598,8 @@ class WorldPackService {
           trophies,
         );
         _onChanged();
-        final save = _saveClassicEdits;
-        if (classic != null && save != null) {
-          try {
-            await save(classic);
-            onClassic?.call();
-          } on Object catch (e, st) {
-            // The database is in; only its Classic Cups edits are not.
-            AppLog.error('pack-import-classic', e, st);
-          }
-        }
+        if (!pack.classic.isEmpty) onClassic?.call();
         return Result.success(id);
-    }
-  }
-
-  /// The device's Classic Cups edits, or none when they cannot be read.
-  Future<ClassicEdits?> _readClassic() async {
-    final read = _classicEdits;
-    if (read == null) return null;
-    try {
-      return await read();
-    } on Object catch (e, st) {
-      AppLog.error('pack-export-classic', e, st);
-      return null;
     }
   }
 

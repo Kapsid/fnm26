@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, one{1 Spieler} other{{count} Spieler}}",
   "editorCountNations": "{count, plural, one{1 Nation} other{{count} Nationen}}",
   "editorCountChanged": "{count, plural, =0{Namen des Spiels} one{1 Änderung} other{{count} Änderungen}}",
+  "editorAboutClassic": "Frühere Weltmeisterschaften: Teams und Stadien",
+  "editorCountClassic": "{count, plural, =0{Unverändert} one{1 Änderung} other{{count} Änderungen}}",
   "editorCountTrophies": "{count, plural, =0{Bilder des Spiels} one{1 eigenes Bild} other{{count} eigene Bilder}}",
   "editorCountToFix": "{count, plural, one{1 zu beheben} other{{count} zu beheben}}",
   "editorIssuePlayersShort": "{count, plural, one{1 Spieler fehlt noch} other{{count} Spieler fehlen noch}}",

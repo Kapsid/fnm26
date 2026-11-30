@@ -331,7 +331,9 @@ abstract final class Routes {
   /// The Classic Cups medals; `?year=` for one edition's only.
   static const classicMedals = '/classic/medals';
 
-  /// The editor's Classic Cups section; `?year=&nation=` for one team.
+  /// A database's Classic Cups section (see `EditorSection.classic`).
+  /// Expects `?id=` (the pack); `&year=&nation=` for one team, or
+  /// `&year=&stadiums=1` for one edition's stadiums.
   static const editorClassic = '/editor/classic';
 
   /// The database editor: the custom databases (world packs) on this device.

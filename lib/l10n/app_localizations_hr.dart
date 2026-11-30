@@ -15604,6 +15604,23 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic =>
+      'Prošla svjetska prvenstva: momčadi i stadioni';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count promjena',
+      few: '$count promjene',
+      one: '$count promjena',
+      zero: 'Bez promjena',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

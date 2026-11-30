@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, one{1 spiller} other{{count} spillere}}",
   "editorCountNations": "{count, plural, one{1 landslag} other{{count} landslag}}",
   "editorCountChanged": "{count, plural, =0{Spillets navn} one{1 endring} other{{count} endringer}}",
+  "editorAboutClassic": "Tidligere verdensmesterskap: lag og stadioner",
+  "editorCountClassic": "{count, plural, =0{Uendret} one{1 endring} other{{count} endringer}}",
   "editorCountTrophies": "{count, plural, =0{Spillets bilder} one{1 eget bilde} other{{count} egne bilder}}",
   "editorCountToFix": "{count, plural, one{1 å fikse} other{{count} å fikse}}",
   "editorIssuePlayersShort": "{count, plural, one{1 spiller til trengs} other{{count} spillere til trengs}}",

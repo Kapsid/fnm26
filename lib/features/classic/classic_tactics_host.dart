@@ -322,7 +322,9 @@ class _ClassicTacticsHostState extends ConsumerState<ClassicTacticsHost> {
 
   Future<void> _load() async {
     _loading = true;
-    final world = await ref.read(classicWorldProvider.future);
+    final world = await ref.read(
+      classicRunWorldProvider(widget.year).future,
+    );
     final run = await ref.read(classicRunProvider(widget.year).future);
     if (!mounted) return;
     if (run == null || run.finished) {

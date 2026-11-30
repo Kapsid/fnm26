@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, one{1 παίκτης} other{{count} παίκτες}}",
   "editorCountNations": "{count, plural, one{1 χώρα} other{{count} χώρες}}",
   "editorCountChanged": "{count, plural, =0{Ονόματα παιχνιδιού} one{1 αλλαγή} other{{count} αλλαγές}}",
+  "editorAboutClassic": "Παλαιότερα Παγκόσμια Πρωταθλήματα: ομάδες και γήπεδα",
+  "editorCountClassic": "{count, plural, =0{Χωρίς αλλαγές} one{1 αλλαγή} other{{count} αλλαγές}}",
   "editorCountTrophies": "{count, plural, =0{Εικόνες παιχνιδιού} one{1 δική σου εικόνα} other{{count} δικές σου εικόνες}}",
   "editorCountToFix": "{count, plural, one{1 για διόρθωση} other{{count} για διόρθωση}}",
   "editorIssuePlayersShort": "{count, plural, one{Χρειάζεται 1 παίκτης ακόμα} other{Χρειάζονται {count} παίκτες ακόμα}}",

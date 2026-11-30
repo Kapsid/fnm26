@@ -15196,6 +15196,21 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic => 'पिछली विश्व चैंपियनशिप: टीमें और स्टेडियम';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बदलाव',
+      one: '1 बदलाव',
+      zero: 'कोई बदलाव नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

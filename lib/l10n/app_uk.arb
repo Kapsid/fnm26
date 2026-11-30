@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, one{{count} гравець} few{{count} гравці} many{{count} гравців} other{{count} гравця}}",
   "editorCountNations": "{count, plural, one{{count} збірна} few{{count} збірні} many{{count} збірних} other{{count} збірної}}",
   "editorCountChanged": "{count, plural, =0{Назви гри} one{{count} зміна} few{{count} зміни} many{{count} змін} other{{count} зміни}}",
+  "editorAboutClassic": "Минулі чемпіонати світу: команди та стадіони",
+  "editorCountClassic": "{count, plural, =0{Без змін} one{{count} зміна} few{{count} зміни} many{{count} змін} other{{count} зміни}}",
   "editorCountTrophies": "{count, plural, =0{Зображення гри} one{{count} власне зображення} few{{count} власні зображення} many{{count} власних зображень} other{{count} власного зображення}}",
   "editorCountToFix": "{count, plural, one{Виправити: {count}} few{Виправити: {count}} many{Виправити: {count}} other{Виправити: {count}}}",
   "editorIssuePlayersShort": "{count, plural, one{Потрібен ще {count} гравець} few{Потрібно ще {count} гравці} many{Потрібно ще {count} гравців} other{Потрібно ще {count} гравця}}",

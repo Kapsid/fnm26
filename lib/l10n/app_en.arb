@@ -23541,6 +23541,20 @@
       }
     }
   },
+  "editorAboutClassic": "Past World Championships: teams and stadiums",
+  "@editorAboutClassic": {
+    "description": "One-line description of the Classic Cups section of a database."
+  },
+  "editorCountClassic": "{count, plural, =0{Unchanged} one{1 change} other{{count} changes}}",
+  "@editorCountClassic": {
+    "description": "How many Classic Cups teams and editions the database edits.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
   "editorCountTrophies": "{count, plural, =0{Game pictures} one{1 custom picture} other{{count} custom pictures}}",
   "@editorCountTrophies": {
     "description": "How many trophy pictures the database replaces.",

@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, one{1 játékos} other{{count} játékos}}",
   "editorCountNations": "{count, plural, one{1 ország} other{{count} ország}}",
   "editorCountChanged": "{count, plural, =0{Játékbeli nevek} one{1 módosítás} other{{count} módosítás}}",
+  "editorAboutClassic": "Korábbi világbajnokságok: csapatok és stadionok",
+  "editorCountClassic": "{count, plural, =0{Változatlan} one{1 módosítás} other{{count} módosítás}}",
   "editorCountTrophies": "{count, plural, =0{Játékbeli képek} one{1 saját kép} other{{count} saját kép}}",
   "editorCountToFix": "{count, plural, one{1 javítandó} other{{count} javítandó}}",
   "editorIssuePlayersShort": "{count, plural, one{Még 1 játékos kell} other{Még {count} játékos kell}}",

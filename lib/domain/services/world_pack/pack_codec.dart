@@ -130,21 +130,20 @@ abstract final class PackCodec {
   /// reads, unless it names managers (format 4), sets an industry or a
   /// handle (5) or adds a reporter or a stadium (6).
   ///
-  /// [classic], when given and not empty, rides along as the `classic`
-  /// section, and the file is format [classicFormat].
-  static Uint8List encode(
-    WorldPack p,
-    Map<String, Uint8List> trophies, {
-    ClassicEdits? classic,
-  }) {
-    var written = p.asWritten;
+  /// The pack's Classic Cups edits ([WorldPack.classic]), when it has any,
+  /// ride along as the file's own `classic` section, never inside `pack`
+  /// (a build that reads format 11 knows no such key there), and the file
+  /// is format [classicFormat].
+  static Uint8List encode(WorldPack p, Map<String, Uint8List> trophies) {
+    final classic = p.classic;
+    var written = p.copyWith(classic: const ClassicEdits()).asWritten;
     // A picture past the first nine (the regional cups'): a 1.1.2 build
     // refuses more than nine, so the file says it is format 9 and such a
     // build asks for an update instead of calling it broken.
     if (trophies.length > legacyMaxTrophies && written.formatVersion < 9) {
       written = written.copyWith(formatVersion: 9);
     }
-    final withClassic = classic != null && classic.toJson().isNotEmpty;
+    final withClassic = !classic.isEmpty;
     final json = jsonEncode({
       'format': withClassic ? classicFormat : written.formatVersion,
       'pack': written.toJson(),
@@ -251,7 +250,11 @@ abstract final class PackCodec {
       trophies[e.key] = out.png;
     }
     return PackDecoded(
-      pack.copyWith(trophies: trophies.keys.toSet()),
+      pack.copyWith(
+        trophies: trophies.keys.toSet(),
+        // The file's section is the database's own Classic Cups edits.
+        classic: classic ?? pack.classic,
+      ),
       trophies,
       classic: classic,
     );

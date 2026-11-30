@@ -7,10 +7,12 @@ import 'package:flutter/foundation.dart' show immutable;
 
 import '../../entities/enums.dart';
 import '../../entities/player_attributes.dart';
+import '../classic/classic_edits.dart';
 import '../club/clubs.dart';
 import '../federation/sponsors.dart';
 import '../player/player_traits.dart';
 import '../press/y_feed.dart';
+import 'pack_classic.dart';
 
 /// Current on-disk format of a world pack. Format 2 (editor 2) adds
 /// [WorldPack.pools], the added clubs, sponsors and Y accounts,
@@ -649,6 +651,7 @@ class WorldPack {
     this.addedReporters = const [],
     this.addedStadiums = const [],
     this.rankings = const {},
+    this.classic = const ClassicEdits(),
   });
 
   final String uuid;
@@ -723,6 +726,13 @@ class WorldPack {
   /// (1 = top; format 7). A nation not in it takes the place the pack's
   /// squads give it (`PackRanking.startingRanks`).
   final Map<int, int> rankings;
+
+  /// The database's Classic Cups edits ([PackClassic]): what a Classic Cup
+  /// started on this database plays. Kept in the stored pack under
+  /// `classic` only when there are any. A `.fnmdb` file carries them as its
+  /// own top-level `classic` section instead (`PackCodec.encode`), never
+  /// inside the pack, and a career's copy of the world drops them.
+  final ClassicEdits classic;
 
   /// Whether the pack uses what only format 10 holds: a player's picked
   /// secondary positions.
@@ -832,6 +842,7 @@ class WorldPack {
     List<PackAddedReporter>? addedReporters,
     List<PackStadium>? addedStadiums,
     Map<int, int>? rankings,
+    ClassicEdits? classic,
   }) => WorldPack(
     uuid: uuid ?? this.uuid,
     name: name ?? this.name,
@@ -860,6 +871,7 @@ class WorldPack {
     addedReporters: addedReporters ?? this.addedReporters,
     addedStadiums: addedStadiums ?? this.addedStadiums,
     rankings: rankings ?? this.rankings,
+    classic: classic ?? this.classic,
   );
 
   Map<String, Object?> toJson() => {
@@ -932,6 +944,9 @@ class WorldPack {
     // Written from format 7 on: a format-6 reader knows no such key.
     if (formatVersion >= 7 || _needsFormat7 || _needsFormat8)
       'rankings': {for (final e in rankings.entries) '${e.key}': e.value},
+    // Only when there are any: a pack without Classic Cups edits is stored
+    // byte for byte as before.
+    if (!classic.isEmpty) 'classic': classic.toJson(),
   };
 
   static const _keys = {
@@ -962,6 +977,7 @@ class WorldPack {
     'addedReporters',
     'addedStadiums',
     'rankings',
+    'classic',
   };
 
   /// Strict reader: any wrong type or unknown key throws [FormatException].
@@ -1047,6 +1063,10 @@ class WorldPack {
         for (final e in _map(json['rankings'], 'rankings').entries)
           _intKey(e.key): _int(e.value, 'rankings'),
       },
+      classic: json.containsKey('classic')
+          ? PackClassic.read(json['classic']) ??
+                (throw const FormatException('classic: unreadable'))
+          : const ClassicEdits(),
     );
   }
 

@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, other{{count} cầu thủ}}",
   "editorCountNations": "{count, plural, other{{count} quốc gia}}",
   "editorCountChanged": "{count, plural, =0{Tên trong game} other{{count} thay đổi}}",
+  "editorAboutClassic": "Các Giải vô địch thế giới đã qua: đội tuyển và sân vận động",
+  "editorCountClassic": "{count, plural, =0{Chưa sửa} other{{count} chỉnh sửa}}",
   "editorCountTrophies": "{count, plural, =0{Hình trong game} other{{count} hình riêng}}",
   "editorCountToFix": "{count, plural, other{Cần sửa {count}}}",
   "editorIssuePlayersShort": "{count, plural, other{Cần thêm {count} cầu thủ}}",

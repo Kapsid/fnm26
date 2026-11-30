@@ -21,6 +21,7 @@ String sectionTitle(AppLocalizations l, EditorSection s) => switch (s) {
   EditorSection.managers => l.editorSectionManagers,
   EditorSection.sponsors => l.editorSectionSponsors,
   EditorSection.trophies => l.editorSectionTrophies,
+  EditorSection.classic => l.classicCupsTitle,
   // Only a nation's old rename lands here.
   EditorSection.none => l.editorSectionNations,
 };
@@ -37,6 +38,7 @@ String sectionAbout(AppLocalizations l, EditorSection s) => switch (s) {
   EditorSection.managers => l.editorAboutManagers,
   EditorSection.sponsors => l.editorAboutSponsors,
   EditorSection.trophies => l.editorAboutTrophies,
+  EditorSection.classic => l.editorAboutClassic,
   EditorSection.none => l.editorAboutNations,
 };
 
@@ -51,6 +53,7 @@ IconData sectionIcon(EditorSection s) => switch (s) {
   EditorSection.managers => Icons.sports_outlined,
   EditorSection.sponsors => Icons.handshake_outlined,
   EditorSection.trophies => Icons.image_outlined,
+  EditorSection.classic => Icons.history_rounded,
   EditorSection.none => Icons.flag_outlined,
 };
 

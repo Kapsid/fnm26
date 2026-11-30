@@ -15223,6 +15223,22 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic =>
+      'Korábbi világbajnokságok: csapatok és stadionok';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count módosítás',
+      one: '1 módosítás',
+      zero: 'Változatlan',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

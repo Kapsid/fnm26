@@ -15363,6 +15363,22 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic =>
+      'Минали световни първенства: отбори и стадиони';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count промени',
+      one: '1 промяна',
+      zero: 'Без промени',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

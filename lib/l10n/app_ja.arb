@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, other{{count}人}}",
   "editorCountNations": "{count, plural, other{{count}か国}}",
   "editorCountChanged": "{count, plural, =0{ゲームの名前} other{変更 {count}件}}",
+  "editorAboutClassic": "過去の世界選手権: 代表とスタジアム",
+  "editorCountClassic": "{count, plural, =0{変更なし} other{変更 {count}件}}",
   "editorCountTrophies": "{count, plural, =0{ゲームの画像} other{独自画像 {count}枚}}",
   "editorCountToFix": "{count, plural, other{要修正 {count}件}}",
   "editorIssuePlayersShort": "{count, plural, other{あと{count}人必要}}",

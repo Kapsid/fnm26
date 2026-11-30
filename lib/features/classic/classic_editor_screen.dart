@@ -27,65 +27,27 @@ import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-/// The editor's way into Classic Cups, on its home: a card under the
-/// databases. Not in the web editor, which has no game to play them in.
-class ClassicEditorRow extends ConsumerWidget {
-  const ClassicEditorRow({super.key});
-
-  static const Key cardKey = Key('editor.classic');
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    if (!ref.watch(editorHasHomeProvider)) return const SizedBox.shrink();
-    final l = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.xl),
-      child: AppCard(
-        key: cardKey,
-        onTap: () => context.go(Routes.editorClassic),
-        child: Row(
-          children: [
-            const Icon(Icons.history_rounded, color: AppColors.primary),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l.classicCupsTitle, style: AppTypography.bodyMedium),
-                  const SizedBox(height: 2),
-                  Text(
-                    l.editorClassicBlurb,
-                    style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.primary),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// The Classic Cups section of the editor: every edition's teams and host
-/// stadiums; one team's strength, kit and squad; one edition's stadiums.
-/// Edits are an overlay over the generated data, kept on the device; Reset
-/// drops a team's overlay (or its squad's, or an edition's stadiums').
+/// The Classic Cups section of database [packId]: every edition's teams
+/// and host stadiums; one team's strength, kit and squad; one edition's
+/// stadiums. Edits are an overlay over the generated data, kept in the
+/// database ([WorldPack.classic]) and saved, undone and versioned with the
+/// rest of it; Reset drops a team's overlay (or its squad's, or an
+/// edition's stadiums'). A Classic Cup started on the database plays them.
 ///
 /// Every edition is editable, the Unlimited ones too: the editor gates no
 /// content (a world pack's every section is open to all), and playing an
 /// Unlimited edition is still behind the paywall.
 class ClassicEditorScreen extends ConsumerWidget {
   const ClassicEditorScreen({
+    required this.packId,
     this.year,
     this.nationId,
     this.stadiums = false,
     super.key,
   });
 
+  /// The database whose Classic Cups edits these are.
+  final int packId;
   final int? year;
   final int? nationId;
 
@@ -121,19 +83,29 @@ class ClassicEditorScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final world = ref.watch(classicWorldProvider).valueOrNull;
+    final base = ref.watch(classicWorldProvider).valueOrNull;
+    final pack = ref.watch(packEditorProvider(packId));
+    final edits = pack.valueOrNull?.classic;
+    final world = base == null || edits == null ? null : base.withEdits(edits);
     final known = world != null && year != null && world.years.contains(year);
     final team = known && nationId != null;
     final venues = known && !team && stadiums;
     Widget body;
-    if (world == null) {
+    if (pack.hasError) {
+      body = AppErrorState(message: '${pack.error}');
+    } else if (world == null) {
       body = const Center(child: CircularProgressIndicator());
     } else if (team) {
-      body = _TeamEditor(world: world, year: year!, nationId: nationId!);
+      body = _TeamEditor(
+        packId: packId,
+        world: world,
+        year: year!,
+        nationId: nationId!,
+      );
     } else if (venues) {
-      body = _StadiumsEditor(world: world, year: year!);
+      body = _StadiumsEditor(packId: packId, world: world, year: year!);
     } else {
-      body = _Editions(world: world);
+      body = _Editions(packId: packId, world: world);
     }
     final title = team
         ? classicNationName(
@@ -150,7 +122,9 @@ class ClassicEditorScreen extends ConsumerWidget {
         context,
         title,
         onBack: () => context.go(
-          team || venues ? Routes.editorClassic : Routes.editor,
+          team || venues
+              ? classicEditorLocation(packId)
+              : editorPackLocation(packId),
         ),
       ),
       body: SafeArea(top: false, child: body),
@@ -158,14 +132,47 @@ class ClassicEditorScreen extends ConsumerWidget {
   }
 }
 
+/// Where database [packId]'s Classic Cups section opens: its editions, or
+/// one edition's [year] team [nationId] or, with [stadiums], its stadiums.
+String classicEditorLocation(
+  int packId, {
+  int? year,
+  int? nationId,
+  bool stadiums = false,
+}) => Uri(
+  path: Routes.editorClassic,
+  queryParameters: {
+    'id': '$packId',
+    if (year != null) 'year': '$year',
+    if (nationId != null) 'nation': '$nationId',
+    if (stadiums) 'stadiums': '1',
+  },
+).toString();
+
+/// Saves [edits] as database [packId]'s Classic Cups edits, through its
+/// editor (saved shortly after, undoable like any other edit). Updates
+/// passing one [group] are one undo step (a slider's drag).
+void _saveClassic(
+  WidgetRef ref,
+  int packId,
+  ClassicEdits edits, {
+  Object? group,
+}) => ref
+    .read(packEditorProvider(packId).notifier)
+    .update((p) => p.copyWith(classic: edits), group: group);
+
+/// The drag a strength slider is in: one undo step for the whole of it.
+Object? _drag;
+
 const Widget _editedMark = Padding(
   padding: EdgeInsetsDirectional.only(end: AppSpacing.xs),
   child: Icon(Icons.edit_rounded, size: 14, color: AppColors.primary),
 );
 
 class _Editions extends StatelessWidget {
-  const _Editions({required this.world});
+  const _Editions({required this.packId, required this.world});
 
+  final int packId;
   final ClassicWorld world;
 
   @override
@@ -210,7 +217,7 @@ class _Editions extends StatelessWidget {
                       ],
                     ),
                     onTap: () => context.go(
-                      '${Routes.editorClassic}?year=$y&stadiums=1',
+                      classicEditorLocation(packId, year: y, stadiums: true),
                     ),
                   ),
                   for (final t
@@ -248,7 +255,11 @@ class _Editions extends StatelessWidget {
                         ],
                       ),
                       onTap: () => context.go(
-                        '${Routes.editorClassic}?year=$y&nation=${t.nationId}',
+                        classicEditorLocation(
+                          packId,
+                          year: y,
+                          nationId: t.nationId,
+                        ),
                       ),
                     ),
                 ],
@@ -286,11 +297,13 @@ Widget _heading(String text) => Text(
 
 class _TeamEditor extends ConsumerWidget {
   const _TeamEditor({
+    required this.packId,
     required this.world,
     required this.year,
     required this.nationId,
   });
 
+  final int packId;
   final ClassicWorld world;
   final int year;
   final int nationId;
@@ -298,15 +311,20 @@ class _TeamEditor extends ConsumerWidget {
   ClassicTeamEdit get _edit =>
       world.edits.of(year, nationId) ?? const ClassicTeamEdit();
 
-  Future<void> _save(WidgetRef ref, ClassicTeamEdit? edit) => ref
-      .read(classicStoreProvider)
-      .saveEdits(
-        world.edits.withTeam(
-          year,
-          nationId,
-          edit == null || edit.isEmpty ? null : edit,
-        ),
-      );
+  Future<void> _save(
+    WidgetRef ref,
+    ClassicTeamEdit? edit, {
+    Object? group,
+  }) async => _saveClassic(
+    ref,
+    packId,
+    world.edits.withTeam(
+      year,
+      nationId,
+      edit == null || edit.isEmpty ? null : edit,
+    ),
+    group: group,
+  );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -337,7 +355,8 @@ class _TeamEditor extends ConsumerWidget {
             max: max.toDouble(),
             divisions: max - min,
             label: '$value',
-            onChanged: (v) => _save(ref, change(v.round())),
+            onChangeStart: (_) => _drag = Object(),
+            onChanged: (v) => _save(ref, change(v.round()), group: _drag),
           ),
         ),
         SizedBox(
@@ -779,8 +798,13 @@ class _PlayerSheetState extends State<_PlayerSheet> {
 /// One edition's host stadiums: each one's name, city and size, which of
 /// them stages the opening match and the final, more of them or fewer.
 class _StadiumsEditor extends ConsumerWidget {
-  const _StadiumsEditor({required this.world, required this.year});
+  const _StadiumsEditor({
+    required this.packId,
+    required this.world,
+    required this.year,
+  });
 
+  final int packId;
   final ClassicWorld world;
   final int year;
 
@@ -789,9 +813,8 @@ class _StadiumsEditor extends ConsumerWidget {
   ClassicVenuesEdit get _edit =>
       world.edits.venues[year] ?? ClassicVenuesEdit.of(_edition);
 
-  Future<void> _save(WidgetRef ref, ClassicVenuesEdit? edit) => ref
-      .read(classicStoreProvider)
-      .saveEdits(world.edits.withVenues(year, edit));
+  Future<void> _save(WidgetRef ref, ClassicVenuesEdit? edit) async =>
+      _saveClassic(ref, packId, world.edits.withVenues(year, edit));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

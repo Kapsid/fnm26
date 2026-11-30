@@ -14996,6 +14996,20 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic => 'ชิงแชมป์โลกครั้งก่อน ๆ: ทีมและสนาม';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'แก้ไข $count รายการ',
+      zero: 'ไม่มีการแก้ไข',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

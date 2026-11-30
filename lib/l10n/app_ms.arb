@@ -3793,6 +3793,8 @@
   "editorCountPlayers": "{count, plural, one{1 pemain} other{{count} pemain}}",
   "editorCountNations": "{count, plural, one{1 negara} other{{count} negara}}",
   "editorCountChanged": "{count, plural, =0{Nama permainan} one{1 perubahan} other{{count} perubahan}}",
+  "editorAboutClassic": "Kejohanan Dunia yang lalu: pasukan dan stadium",
+  "editorCountClassic": "{count, plural, =0{Tiada perubahan} one{1 perubahan} other{{count} perubahan}}",
   "editorCountTrophies": "{count, plural, =0{Gambar permainan} one{1 gambar sendiri} other{{count} gambar sendiri}}",
   "editorCountToFix": "{count, plural, one{1 perlu dibaiki} other{{count} perlu dibaiki}}",
   "editorIssuePlayersShort": "{count, plural, one{Perlu 1 pemain lagi} other{Perlu {count} pemain lagi}}",

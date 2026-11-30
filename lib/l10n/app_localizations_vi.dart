@@ -15135,6 +15135,21 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get editorAboutClassic =>
+      'Các Giải vô địch thế giới đã qua: đội tuyển và sân vận động';
+
+  @override
+  String editorCountClassic(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chỉnh sửa',
+      zero: 'Chưa sửa',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String editorCountTrophies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

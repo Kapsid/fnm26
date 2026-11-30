@@ -3797,6 +3797,8 @@
   "editorCountPlayers": "{count, plural, one{1 hráč} few{{count} hráči} other{{count} hráčů}}",
   "editorCountNations": "{count, plural, one{1 tým} few{{count} týmy} other{{count} týmů}}",
   "editorCountChanged": "{count, plural, =0{Názvy ze hry} one{1 změna} few{{count} změny} other{{count} změn}}",
+  "editorAboutClassic": "Minulá mistrovství světa: týmy a stadiony",
+  "editorCountClassic": "{count, plural, =0{Beze změn} one{1 úprava} few{{count} úpravy} other{{count} úprav}}",
   "editorCountTrophies": "{count, plural, =0{Obrázky ze hry} one{1 vlastní obrázek} few{{count} vlastní obrázky} other{{count} vlastních obrázků}}",
   "editorCountToFix": "{count, plural, one{1 k opravě} few{{count} k opravě} other{{count} k opravě}}",
   "editorIssuePlayersShort": "{count, plural, one{Chybí 1 hráč} few{Chybí {count} hráči} other{Chybí {count} hráčů}}",

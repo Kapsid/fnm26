@@ -3807,6 +3807,8 @@
   "editorCountPlayers": "{count, plural, zero{{count} لاعب} one{لاعب واحد} two{لاعبان} few{{count} لاعبين} many{{count} لاعبًا} other{{count} لاعب}}",
   "editorCountNations": "{count, plural, zero{{count} منتخب} one{منتخب واحد} two{منتخبان} few{{count} منتخبات} many{{count} منتخبًا} other{{count} منتخب}}",
   "editorCountChanged": "{count, plural, zero{أسماء اللعبة} one{تغيير واحد} two{تغييران} few{{count} تغييرات} many{{count} تغييرًا} other{{count} تغيير}}",
+  "editorAboutClassic": "بطولات العالم السابقة: المنتخبات والملاعب",
+  "editorCountClassic": "{count, plural, zero{دون تغيير} one{تعديل واحد} two{تعديلان} few{{count} تعديلات} many{{count} تعديلًا} other{{count} تعديل}}",
   "editorCountTrophies": "{count, plural, zero{صور اللعبة} one{صورة مخصصة واحدة} two{صورتان مخصصتان} few{{count} صور مخصصة} many{{count} صورة مخصصة} other{{count} صورة مخصصة}}",
   "editorCountToFix": "{count, plural, zero{لا شيء للإصلاح} one{واحد للإصلاح} two{اثنان للإصلاح} few{{count} للإصلاح} many{{count} للإصلاح} other{{count} للإصلاح}}",
   "editorIssuePlayersShort": "{count, plural, zero{لا حاجة إلى لاعبين إضافيين} one{يلزم لاعب إضافي واحد} two{يلزم لاعبان إضافيان} few{يلزم {count} لاعبين إضافيين} many{يلزم {count} لاعبًا إضافيًا} other{يلزم {count} لاعب إضافي}}",
