@@ -163,7 +163,7 @@ void main() {
     expect(same, lessThan(all.length ~/ 20));
 
     // Exactly what a career created now on seed kPackDrawSeed is given: the
-    // current (1.0.9) pools, not the oldest ones a career-less read gets.
+    // current (1.1.4) pools, not the oldest ones a career-less read gets.
     final career = await w.c
         .read(careerRepositoryProvider)
         .create(
@@ -179,6 +179,7 @@ void main() {
       namePoolsV4Kind,
       namePoolsV5Kind,
       namePoolsV6Kind,
+      namePoolsV7Kind,
     ]) {
       await comp.markDrawWatched(career.id, 0, k);
     }

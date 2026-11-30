@@ -9,7 +9,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_attributes.dart';
 import 'package:fnm/domain/repositories/player_repository.dart'
-    show clubSettledKind, clubStrengthKind;
+    show clubSettledKind, clubStrengthKind, namePoolsV7Kind;
 import 'package:fnm/domain/services/club/clubs.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/domain/services/federation/sponsors.dart';
@@ -197,9 +197,14 @@ void main() {
       // written before club strength and pins what those careers show.
       // Nor do they carry the 1.1.4 club rule's mark (clubSettledKind),
       // which a career from then is stamped with only once it is opened,
-      // from the season after the one it stands in.
+      // from the season after the one it stands in. Nor the 1.1.4 name
+      // pools' (namePoolsV7Kind): a 1.1.0 career reads the lists it had.
       await (db.delete(db.drawsWatched)..where(
-            (t) => t.kind.isIn(const [clubStrengthKind, clubSettledKind]),
+            (t) => t.kind.isIn(const [
+              clubStrengthKind,
+              clubSettledKind,
+              namePoolsV7Kind,
+            ]),
           ))
           .go();
       final old = greenlandContainer(db);

@@ -55,6 +55,18 @@ const namePoolsV5Kind = 'namePools5';
 /// renamed.
 const namePoolsV6Kind = 'namePools6';
 
+/// Marks a career created from 1.1.4 on, which reads the pools as 1.1.4
+/// ships them: given names and surnames that pointed at one real
+/// international (Neymar, Lionel, Erling, Çalhanoğlu) gave way to ordinary
+/// ones, Argentina's Italian surnames are whole again ("De Luca", not "De"
+/// and "Luca" apart, which named a Player of the Year "Paulo De"), and
+/// real full names the ordinary names can still spell are stepped over
+/// (`guardedNamesPoolsV7ByNation`). For the same reason as
+/// [namePoolsV2Kind]: a career without this mark reads the changed nations'
+/// lists as they stood (frozen in `frozen_name_pools_v6.dart`), so nobody in
+/// it is renamed.
+const namePoolsV7Kind = 'namePools7';
+
 /// Marks a career created from 1.1.x on, whose players' clubs are drawn by
 /// strength: every country has a league of named clubs, each club has 1 to
 /// 5 stars, and a player is drawn toward the clubs of his level

@@ -21,9 +21,11 @@ import 'package:fnm/data/repositories/mappers.dart';
 import 'package:fnm/data/repositories/world_pack_repository.dart';
 import 'package:fnm/data/seed/dormant_seed.dart';
 import 'package:fnm/data/seed/frozen_name_pools.dart';
+import 'package:fnm/data/seed/frozen_name_pools_v6.dart';
 import 'package:fnm/data/seed/mononyms.dart';
 import 'package:fnm/data/seed/pool_generator.dart';
 import 'package:fnm/data/seed/real_internationals.dart';
+import 'package:fnm/data/seed/real_internationals_v7.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/enums.dart'
     show Confederation, PlayerPosition, YouthLevel;
@@ -64,7 +66,8 @@ typedef _NamePool = ({
 /// Names are derived on every read, so a career keeps the generation it was
 /// created on: [legacy] without `namePoolsV3Kind`, [v3] with it but without
 /// `namePoolsV4Kind`, [v4] with both but without `namePoolsV5Kind`, [v5]
-/// with all three but without `namePoolsV6Kind`, [v6] with all four.
+/// with all three but without `namePoolsV6Kind`, [v6] with all four but
+/// without `namePoolsV7Kind`, [v7] with all five.
 enum _PoolEra {
   /// Every pool cut to the lengths it first shipped with.
   legacy,
@@ -80,9 +83,15 @@ enum _PoolEra {
   /// names, Brazil's mononyms.
   v5,
 
-  /// The current lists: Brazil's extra surnames without most of their
+  /// The 1.1.3 lists: Brazil's extra surnames without most of their
   /// Japanese block.
-  v6;
+  v6,
+
+  /// The current lists: given names and surnames that pointed at real
+  /// internationals replaced, Argentina's split compound surnames whole
+  /// again, and a guard against real full names
+  /// (`guardedNamesPoolsV7ByNation`).
+  v7;
 
   bool atLeast(_PoolEra other) => index >= other.index;
 }
@@ -178,6 +187,18 @@ class DriftPlayerRepository implements PlayerRepository {
   _v5Extras = {
     58: (firstMore: brazilFirstMoreV5, surMore: brazilSurMoreV5),
   };
+
+  /// Classic lists a career without [namePoolsV7Kind] reads in place of the
+  /// asset's: every nation's lists as they stood before names pointing at
+  /// real internationals were replaced. Frozen.
+  static const Map<int, ({List<String> first, List<String> sur})> _v6Pools =
+      namePoolsV6Classic;
+
+  /// The `country_names_more.json` extras a career without
+  /// [namePoolsV7Kind] reads in place of the file's: Argentina's, with its
+  /// Italian compound surnames split word by word ("De", "Luca"). Frozen.
+  static const Map<int, ({List<String> firstMore, List<String> surMore})>
+  _v6Extras = namePoolsV6Extras;
 
   /// How many first names and surnames a nation's classic pool held before
   /// names were appended to it. A career without [namePoolsV3Kind] reads
@@ -1333,18 +1354,21 @@ class DriftPlayerRepository implements PlayerRepository {
   /// Loads the per-nation name pools from the bundled asset (once). Falls back
   /// to an empty map when the asset isn't available (e.g. pure unit tests).
   ///
-  /// Before [_PoolEra.v5], a nation in [_v4Pools] reads its frozen lists;
-  /// before [_PoolEra.v4], a nation in [_v3Pools] does too; before
-  /// [_PoolEra.v3], a nation in [legacyPoolLengths] is also cut to the
-  /// lengths it first shipped with.
-  Future<Map<int, _NamePool>> _pools({_PoolEra era = _PoolEra.v6}) async {
-    // The classic lists are the same from v5 on (only extras changed since).
-    if (!era.atLeast(_PoolEra.v5)) {
+  /// Before [_PoolEra.v7], a nation in [_v6Pools] reads its frozen lists;
+  /// before [_PoolEra.v5], a nation in [_v4Pools] does too; before
+  /// [_PoolEra.v4], one in [_v3Pools]; before [_PoolEra.v3], a nation in
+  /// [legacyPoolLengths] is also cut to the lengths it first shipped with.
+  Future<Map<int, _NamePool>> _pools({_PoolEra era = _PoolEra.v7}) async {
+    if (!era.atLeast(_PoolEra.v7)) {
       if (_olderNamePools[era] case final cached?) return cached;
-      final v4 = _olderNamePools[_PoolEra.v4] ??= _frozen(
+      // The classic lists were the same from v5 to v6 (only extras changed
+      // in between).
+      final v6 = _olderNamePools[_PoolEra.v6] ??= _frozen(
         await _pools(),
-        _v4Pools,
+        _v6Pools,
       );
+      if (era.atLeast(_PoolEra.v5)) return _olderNamePools[era] = v6;
+      final v4 = _olderNamePools[_PoolEra.v4] ??= _frozen(v6, _v4Pools);
       if (era == _PoolEra.v4) return v4;
       final v3 = _olderNamePools[_PoolEra.v3] ??= _frozen(v4, _v3Pools);
       return _olderNamePools[era] = era == _PoolEra.legacy ? _legacy(v3) : v3;
@@ -1405,8 +1429,8 @@ class DriftPlayerRepository implements PlayerRepository {
   ///
   /// Before [_PoolEra.v4], a nation in [_v3Extras] reads its frozen extras;
   /// before [_PoolEra.v5], one in [_v4Extras] does; before [_PoolEra.v6],
-  /// one in [_v5Extras].
-  Future<Map<int, _NamePool>> _richPools({_PoolEra era = _PoolEra.v6}) async {
+  /// one in [_v5Extras]; before [_PoolEra.v7], one in [_v6Extras].
+  Future<Map<int, _NamePool>> _richPools({_PoolEra era = _PoolEra.v7}) async {
     if (_richNamePools[era] case final cached?) return cached;
     final base = await _pools(era: era);
     var more = const <String, Object?>{};
@@ -1431,6 +1455,11 @@ class DriftPlayerRepository implements PlayerRepository {
       if (!era.atLeast(_PoolEra.v6)) {
         if (_v5Extras[nationId] case final v5?) {
           return key == 'firstMore' ? v5.firstMore : v5.surMore;
+        }
+      }
+      if (!era.atLeast(_PoolEra.v7)) {
+        if (_v6Extras[nationId] case final v6?) {
+          return key == 'firstMore' ? v6.firstMore : v6.surMore;
         }
       }
       return (((more['$nationId'] as Map?)?[key] as List?) ?? const [])
@@ -1525,15 +1554,18 @@ class DriftPlayerRepository implements PlayerRepository {
                       namePoolsV4Kind,
                       namePoolsV5Kind,
                       namePoolsV6Kind,
+                      namePoolsV7Kind,
                       fullPoolsSettledKind,
                     ]),
               ))
             .map((r) => r.read(_db.drawsWatched.kind))
             .get();
-    if (kinds.contains(namePoolsV6Kind)) {
-      return _careerEras[careerId] = _PoolEra.v6;
+    if (kinds.contains(namePoolsV7Kind)) {
+      return _careerEras[careerId] = _PoolEra.v7;
     }
-    final era = kinds.contains(namePoolsV5Kind)
+    final era = kinds.contains(namePoolsV6Kind)
+        ? _PoolEra.v6
+        : kinds.contains(namePoolsV5Kind)
         ? _PoolEra.v5
         : kinds.contains(namePoolsV4Kind)
         ? _PoolEra.v4
@@ -1552,6 +1584,9 @@ class DriftPlayerRepository implements PlayerRepository {
       _v4Pools.containsKey(nationId) ||
       _v4Extras.containsKey(nationId) ||
       _v5Extras.containsKey(nationId) ||
+      _v6Pools.containsKey(nationId) ||
+      _v6Extras.containsKey(nationId) ||
+      guardedNamesPoolsV7ByNation.containsKey(nationId) ||
       guardedNamesPoolsV5ByNation.containsKey(nationId) ||
       mononymsByNation.containsKey(nationId) ||
       _v3Extras.containsKey(nationId) ||
@@ -1747,7 +1782,7 @@ class DriftPlayerRepository implements PlayerRepository {
     final era = !_poolEraMatters(nationId)
         ? _PoolEra.legacy
         : current
-        ? _PoolEra.v6
+        ? _PoolEra.v7
         : await _poolEra(careerId);
     final pool = (await (rich
         ? _richPools(era: era)
@@ -1811,6 +1846,12 @@ class DriftPlayerRepository implements PlayerRepository {
     final v5Guard = era.atLeast(_PoolEra.v5)
         ? guardedNamesPoolsV5ByNation[nationId]
         : null;
+    // From the 1.1.4 pools on, the real full names the ordinary names left
+    // in them can still spell (see guardedNamesPoolsV7ByNation), in the same
+    // way.
+    final v7Guard = era.atLeast(_PoolEra.v7)
+        ? guardedNamesPoolsV7ByNation[nationId]
+        : null;
     // A dormant nation made of others (Czechoslovakia, see
     // DormantNations.alsoReplaces) shares their name pools and plays beside
     // their real players, so it also steps over every name their stored
@@ -1825,6 +1866,7 @@ class DriftPlayerRepository implements PlayerRepository {
         fullGuard != null ||
         v4Guard != null ||
         v5Guard != null ||
+        v7Guard != null ||
         merged != null) {
       final raw = nameAt;
       bool guarded(String name) =>
@@ -1832,7 +1874,8 @@ class DriftPlayerRepository implements PlayerRepository {
           (guard?.contains(name) ?? false) ||
           (fullGuard?.contains(name) ?? false) ||
           (v4Guard?.contains(name) ?? false) ||
-          (v5Guard?.contains(name) ?? false);
+          (v5Guard?.contains(name) ?? false) ||
+          (v7Guard?.contains(name) ?? false);
       final allowed = _allowedCache[(nationId, saveSeed, rich, era)] ??= [
         for (var k = 0; k < length; k++)
           if (!guarded(raw(k))) k,

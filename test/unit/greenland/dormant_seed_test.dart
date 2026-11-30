@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/seed/dormant_seed.dart';
 import 'package:fnm/data/seed/frozen_name_pools.dart';
+import 'package:fnm/data/seed/frozen_name_pools_v6.dart';
 import 'package:fnm/data/seed/pool_generator.dart';
 import 'package:fnm/data/seed/seed_loader.dart';
 import 'package:fnm/data/seed/seed_source.dart';
@@ -93,8 +94,11 @@ void main() {
       // On the pools as 1.0.8 shipped them: Croatia's, Central Asia's and Chinese Taipei's lists
       // moved in 1.0.9,
       // and older careers read the frozen copy (frozen_name_pools.dart).
+      // And the 1.1.4 lists, which replaced names pointing at real
+      // internationals (frozen_name_pools_v6.dart).
       final namesV4 = {
         ..._names,
+        ...namePoolsV6Classic,
         10: (first: croatiaFirstNamesV4, sur: croatiaSurnamesV4),
         196: (first: turkmenistanFirstNamesV4, sur: turkmenistanSurnamesV4),
         173: (first: kyrgyzstanFirstNamesV4, sur: kyrgyzstanSurnamesV4),
