@@ -9067,6 +9067,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get staffLeaveVacant => 'Để trống vị trí';
 
   @override
+  String get staffLegendSticker => 'Huyền thoại';
+
+  @override
   String get managerTierNone => 'Không';
 
   @override

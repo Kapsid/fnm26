@@ -14185,6 +14185,12 @@ abstract class AppLocalizations {
   /// **'Leave the job empty'**
   String get staffLeaveVacant;
 
+  /// Sticker beside a staff option or hire who is a retired legend of the manager's own nation (a hall-of-fame player). One word.
+  ///
+  /// In en, this message translates to:
+  /// **'Legend'**
+  String get staffLegendSticker;
+
   /// Staff quality tier.
   ///
   /// In en, this message translates to:

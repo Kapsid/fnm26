@@ -6,7 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
+import 'package:fnm/domain/services/manager/staff_legend.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
+import 'package:fnm/features/federation/staff_legend_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 
 /// Who is in each of the three jobs, and who is applying for them this cycle.
@@ -72,6 +74,19 @@ final AutoDisposeFutureProviderFamily<StaffRoom?, int> staffRoomProvider =
         final id = ids[role];
         if (id == null) {
           hired[role] = null;
+          continue;
+        }
+        if (StaffLegend.isLegendId(id)) {
+          // A legend ([StaffLegend]): named from the player, in every cycle
+          // he stays, since no market ever lists him again.
+          final legend = await legendStaffName(ref.read, careerId, id);
+          hired[role] = (
+            id: id,
+            name: legend?.name ?? '',
+            country: legend?.country ?? home,
+            role: role,
+            tier: StaffLegend.tierOf(id),
+          );
           continue;
         }
         // He may still be among this cycle's applicants, in which case his name

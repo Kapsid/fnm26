@@ -9110,6 +9110,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get staffLeaveVacant => 'Görevi boş bırak';
 
   @override
+  String get staffLegendSticker => 'Efsane';
+
+  @override
   String get managerTierNone => 'Yok';
 
   @override

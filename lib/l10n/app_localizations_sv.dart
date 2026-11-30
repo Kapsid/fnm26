@@ -9195,6 +9195,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get staffLeaveVacant => 'Lämna posten tom';
 
   @override
+  String get staffLegendSticker => 'Legend';
+
+  @override
   String get managerTierNone => 'Ingen';
 
   @override

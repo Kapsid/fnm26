@@ -9312,6 +9312,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get staffLeaveVacant => 'Zostaw stanowisko wolne';
 
   @override
+  String get staffLegendSticker => 'Legenda';
+
+  @override
   String get managerTierNone => 'Brak';
 
   @override

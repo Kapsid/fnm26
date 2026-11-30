@@ -9407,6 +9407,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get staffLeaveVacant => 'Ostavi mjesto prazno';
 
   @override
+  String get staffLegendSticker => 'Legenda';
+
+  @override
   String get managerTierNone => 'Nema';
 
   @override

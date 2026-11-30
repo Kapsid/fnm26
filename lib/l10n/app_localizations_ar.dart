@@ -9434,6 +9434,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get staffLeaveVacant => 'اترك الوظيفة شاغرة';
 
   @override
+  String get staffLegendSticker => 'أسطورة';
+
+  @override
   String get managerTierNone => 'لا شيء';
 
   @override

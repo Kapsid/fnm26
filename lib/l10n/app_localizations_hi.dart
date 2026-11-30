@@ -9117,6 +9117,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get staffLeaveVacant => 'पद ख़ाली रखें';
 
   @override
+  String get staffLegendSticker => 'दिग्गज';
+
+  @override
   String get managerTierNone => 'कोई नहीं';
 
   @override

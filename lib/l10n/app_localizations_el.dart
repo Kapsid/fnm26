@@ -9253,6 +9253,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get staffLeaveVacant => 'Άφησε τη θέση κενή';
 
   @override
+  String get staffLegendSticker => 'Θρύλος';
+
+  @override
   String get managerTierNone => 'Κανένα';
 
   @override

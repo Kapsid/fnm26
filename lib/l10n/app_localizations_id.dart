@@ -9104,6 +9104,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get staffLeaveVacant => 'Biarkan posisi kosong';
 
   @override
+  String get staffLegendSticker => 'Legenda';
+
+  @override
   String get managerTierNone => 'Tidak ada';
 
   @override

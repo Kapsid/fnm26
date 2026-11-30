@@ -9244,6 +9244,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get staffLeaveVacant => 'Lascia il posto vacante';
 
   @override
+  String get staffLegendSticker => 'Leggenda';
+
+  @override
   String get managerTierNone => 'Nessuno';
 
   @override

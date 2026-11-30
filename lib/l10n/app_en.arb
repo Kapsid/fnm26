@@ -14476,6 +14476,10 @@
   "@staffLeaveVacant": {
     "description": "Option in the staff picker that hires nobody."
   },
+  "staffLegendSticker": "Legend",
+  "@staffLegendSticker": {
+    "description": "Sticker beside a staff option or hire who is a retired legend of the manager's own nation (a hall-of-fame player). One word."
+  },
   "managerTierNone": "None",
   "@managerTierNone": {
     "description": "Staff quality tier."

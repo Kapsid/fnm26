@@ -9427,6 +9427,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String get staffLeaveVacant => 'Остави место празно';
 
   @override
+  String get staffLegendSticker => 'Легенда';
+
+  @override
   String get managerTierNone => 'Нема';
 
   @override

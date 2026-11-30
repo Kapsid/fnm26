@@ -8912,6 +8912,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get staffLeaveVacant => '공석으로 두기';
 
   @override
+  String get staffLegendSticker => '레전드';
+
+  @override
   String get managerTierNone => '없음';
 
   @override

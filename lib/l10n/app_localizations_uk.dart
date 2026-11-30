@@ -9363,6 +9363,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get staffLeaveVacant => 'Залишити посаду вільною';
 
   @override
+  String get staffLegendSticker => 'Легенда';
+
+  @override
   String get managerTierNone => 'Немає';
 
   @override
