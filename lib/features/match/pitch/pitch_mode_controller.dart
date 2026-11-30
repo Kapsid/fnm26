@@ -309,15 +309,17 @@ class PitchModeController {
   /// The screen time of the first event that stops play ([stops]: a goal,
   /// an injury to one of the manager's own, not yet shown) that play has
   /// run past since the clock was last read, however long the frame was.
-  /// A [jump] is not play and stops nowhere.
+  /// A goal the video referee chalks off later stops it as the ball goes
+  /// in, as one he lets stand does (see `PitchPlayback.stopAt`). A [jump]
+  /// is not play and stops nowhere.
   Duration? dueStop(Duration t, bool Function(MatchEvent e) stops) {
     final pb = _playback;
     if (pb == null || t <= _lastT) return null;
     final events = pb.result.events;
     double? first;
     for (var i = 0; i < events.length; i++) {
-      if (!pb.shown(i, t) || !stops(events[i])) continue;
-      final at = pb.revealAt(i);
+      if (!pb.stopReached(i, t) || !stops(events[i])) continue;
+      final at = pb.stopAt(i);
       if (first == null || at < first) first = at;
     }
     if (first == null) return null;

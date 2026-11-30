@@ -203,7 +203,9 @@ class MatchSoundDirector {
   /// Whether [s] ends in an "ooh": the woodwork, a big save, a penalty not
   /// scored or a good chance put wide.
   static bool isNearMiss(ShotMoment s) {
-    if (s.outcome == ShotOutcome.goal) return false;
+    // One the video referee chalks off later went in: it is heard as a
+    // goal ([goal]) until his call.
+    if (s.outcome.inNet) return false;
     return s.outcome == ShotOutcome.woodwork ||
         s.isBigSave ||
         s.origin == ShotOrigin.penalty ||
@@ -236,7 +238,7 @@ class MatchSoundDirector {
   void timelineMoments(Iterable<MatchMoment> moments, {int speed = 1}) {
     for (final m in moments) {
       if (m is ShotMoment) {
-        if (m.outcome == ShotOutcome.goal || !isBigChance(m)) continue;
+        if (m.outcome.inNet || !isBigChance(m)) continue;
         _reaction(SoundCue.swell, 0.3 + 0.4 * _intensity);
         if (isNearMiss(m) && _oneShotsOn) {
           final level = 0.35 + 0.4 * _intensity;

@@ -480,7 +480,9 @@ void main() {
     }
   });
 
-  test('a goal chalked off goes in with the goal wording, never a score', () {
+  // Word for word the goal's, score and all: a line without the score
+  // would give the video referee's call away before he makes it.
+  test('a goal chalked off goes in with the goal wording and its score', () {
     for (final loc in _locales.entries) {
       final l = loc.value;
       for (final origin in [ShotOrigin.openPlay, ShotOrigin.corner]) {
@@ -492,6 +494,7 @@ void main() {
               _names,
               seed,
               events: _cards,
+              score: (home: 1, away: 0),
             ),
         };
         final off = {
