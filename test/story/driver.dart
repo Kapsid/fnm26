@@ -282,6 +282,10 @@ class StoryDriver {
     /// shape (`Euro28.kind`) from cycle 0. Off by default: the stories were
     /// found on the shape before it, and every rollover stamps it anyway.
     bool euro28 = false,
+
+    /// The 1.1.4 match balance (`MatchBalance.kind`) from cycle 0. Off by
+    /// default: the stories were found before it (its rollovers stamp it).
+    bool balance3 = false,
   }) async {
     await c.read(seedLoaderProvider).ensureSeeded();
     final career =
@@ -300,6 +304,7 @@ class StoryDriver {
                   euroQuali2: euroQuali2,
                   euro28: euro28,
                   difficulty2: difficulty2,
+                  balance3: balance3,
                 ))
             .valueOrNull!;
     return StoryDriver(c, career.id);
@@ -706,7 +711,7 @@ MatchResult _attemptFor(MatchPreview p, int salt) {
   if (salt == 0) return p.result;
   final opp = p.playerIsHome ? p.awayTeam : p.homeTeam;
   return playWithAiExtraTimeSub(
-    play: (subs) => const MatchEngine().play(
+    play: (subs) => MatchEngine(balance: p.balance).play(
       home: p.homeTeam,
       away: p.awayTeam,
       rng: SeededRng.forFixture(p.saveSeed ^ salt, p.fixture.id),

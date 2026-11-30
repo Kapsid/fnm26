@@ -58,6 +58,8 @@ void main() {
         // And its Euro qualifying in the format before EURO 2028, as the
         // Grudge keeps it.
         euro28: Campaigns.grudge.euro28,
+        // And its own matches on the 1.1.4 balance, as every new career's.
+        balance3: true,
       );
       // Less the general sponsor's stops: a campaign run has no sponsor (it
       // is played on the money it was set), and declining one changes

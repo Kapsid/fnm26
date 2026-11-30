@@ -48,6 +48,7 @@ import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/manager/manager_age.dart';
 import 'package:fnm/domain/services/manager/stints.dart';
 import 'package:fnm/domain/services/match/big_game_difficulty.dart';
+import 'package:fnm/domain/services/match/match_balance.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/domain/services/world_pack/pack_ranking.dart';
@@ -357,6 +358,12 @@ class CareerService {
     /// the mark as every save's do.
     bool difficulty2 = true,
 
+    /// Whether its first cycle plays the 1.1.4 match balance (see
+    /// `MatchBalance.kind`). Defaults to true. A test passes false to play a
+    /// first cycle as a save from before it does; its rollovers stamp the
+    /// mark as every save's do.
+    bool balance3 = true,
+
     /// Whether its world includes the nations every career created from
     /// 1.0.9 on has (`DormantNations.forNewCareers`: Belarus). Defaults to
     /// [countsTowardSlots]: an ordinary career, whichever way it was started,
@@ -576,6 +583,10 @@ class CareerService {
     // Its big games and its own talent's growth follow the 1.1.2 difficulty
     // (see BigGameDifficulty and GrowthDifficulty), with the manager's hand
     // in the first intake recorded as it stands (see stampYouthHand).
+    // Its own matches play the 1.1.4 balance (see MatchBalance).
+    if (balance3) {
+      await comp.markDrawWatched(career.id, 0, MatchBalance.kind);
+    }
     if (difficulty2) {
       await comp.markDrawWatched(career.id, 0, BigGameDifficulty.kind);
       await stampYouthHand(comp, career);

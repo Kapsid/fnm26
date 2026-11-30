@@ -24,6 +24,7 @@ import 'package:fnm/domain/services/match/ai_substitutions.dart';
 import 'package:fnm/domain/services/match/ai_tactics.dart';
 import 'package:fnm/domain/services/match/attendance.dart';
 import 'package:fnm/domain/services/match/big_game_difficulty.dart';
+import 'package:fnm/domain/services/match/match_balance.dart';
 import 'package:fnm/domain/services/match/match_conditions.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/mid_tier_difficulty.dart';
@@ -234,7 +235,13 @@ class MatchPreview {
     this.shootoutWeights,
     this.composureCap = 1.08,
     this.goldenGoal = false,
+    this.balance = MatchBalance.classic,
   });
+
+  /// The engine's balance for this match ([MatchBalance.v3] in a `balance3`
+  /// cycle): every (re-)sim plays on it, so a change on the live screen
+  /// replays the match the preview drew.
+  final MatchBalance balance;
 
   /// Extra time ends with its first goal (a Classic Cup of 1998): every
   /// (re-)sim is cut at it (see `GoldenGoal.apply`) and the clock stops
@@ -418,6 +425,9 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
   // A cycle on the 1.1.2 difficulty (see [BigGameDifficulty]); one without
   // the mark plays every match below exactly as before.
   final hard = await isDifficulty2(compRepo, careerId, career.cyclePointer);
+  final balance = MatchBalance.of(
+    balance3: await isBalance3(compRepo, careerId, career.cyclePointer),
+  );
   final finalsKnockout =
       hard && BigGameDifficulty.finalsKnockoutStage(fixture.round) != null;
   final conditionDeltas = {
@@ -762,7 +772,7 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
   // A knockout level at ninety plays on through extra time in the engine, so
   // the live screen shows the extra time the manager can still change.
   final result = playWithAiExtraTimeSub(
-    play: (subs) => const MatchEngine().play(
+    play: (subs) => MatchEngine(balance: balance).play(
       home: homeTeam,
       away: awayTeam,
       rng: SeededRng.forFixture(career.rngSeed, fixture.id),
@@ -819,6 +829,7 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
     atmosphereScale: atmosphereScale,
     shootoutWeights: shootoutWeights,
     composureCap: composureCap,
+    balance: balance,
   );
 });
 

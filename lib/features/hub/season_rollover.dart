@@ -337,6 +337,8 @@ extension SeasonRollover on SeasonService {
     // (see BigGameDifficulty), with the manager's hand in its intake
     // recorded as it stands when the cycle opens (see stampYouthHand).
     await _comp.markDrawWatched(careerId, nextCycle, BigGameDifficulty.kind);
+    // Its own matches play the 1.1.4 balance (see MatchBalance).
+    await _comp.markDrawWatched(careerId, nextCycle, MatchBalance.kind);
     final opened = await _careers.byId(careerId);
     if (opened != null) await stampYouthHand(_comp, opened);
     // Its national teams are run by world managers (see worldManagersKind).
