@@ -301,6 +301,10 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   final Set<int> _injuredIds = {};
   final Set<int> _injuriesPrompted = {};
 
+  /// The manager's players sent off this match whose red card has already
+  /// stopped play (see [_checkInjury]), so a resumed clock never stops again.
+  final Set<int> _redsPrompted = {};
+
   /// The set-piece takers as they stand RIGHT NOW, seeded from the team sheet
   /// and changeable from the in-match editor. Held here rather than read back
   /// off the provider each time so a change takes effect on the very next
@@ -1029,21 +1033,32 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     }
   }
 
-  /// Pauses and opens the squad if [e] is an injury to one of the manager's
-  /// own players not yet dealt with. Returns whether it did.
-  bool _checkInjury(MatchEvent e) {
-    if (_playerNationId == null) return false;
-    if (e.type != MatchEventType.injury ||
-        e.teamNationId != _playerNationId ||
-        _injuriesPrompted.contains(e.playerId)) {
+  /// Whether [e] is an injury to, or a red card for, one of the manager's
+  /// own players that has not yet stopped play.
+  bool _stopsForSquad(MatchEvent e) {
+    if (_playerNationId == null || e.teamNationId != _playerNationId) {
       return false;
     }
-    _injuriesPrompted.add(e.playerId);
+    return switch (e.type) {
+      MatchEventType.injury => !_injuriesPrompted.contains(e.playerId),
+      MatchEventType.redCard => !_redsPrompted.contains(e.playerId),
+      _ => false,
+    };
+  }
+
+  /// Pauses and opens the squad if [e] is an injury to, or a red card for,
+  /// one of the manager's own players not yet dealt with (in both views).
+  /// Returns whether it did.
+  bool _checkInjury(MatchEvent e) {
+    if (!_stopsForSquad(e)) return false;
+    final injury = e.type == MatchEventType.injury;
+    (injury ? _injuriesPrompted : _redsPrompted).add(e.playerId);
     _stopClock();
-    // No pop-up: pause and open the squad straight away, with the hurt
-    // player flagged on the pitch so the manager sees exactly who to replace.
+    // No pop-up: pause and open the squad straight away, with a hurt
+    // player flagged on the pitch so the manager sees exactly who to replace
+    // (a sent-off one is off it already).
     setState(() {
-      _injuredIds.add(e.playerId);
+      if (injury) _injuredIds.add(e.playerId);
       _playing = false;
     });
     final preview = _livePreview;
@@ -1618,7 +1633,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       clock.pause();
       _pc.jump(whistle - const Duration(microseconds: 1));
     } else {
-      // So does a goal or an injury to one of his own, which pause play
+      // So does a goal, or an injury or red card to one of his own, which pause play
       // as they show: on its own minute, never a frame into the next, however
       // long the frame.
       final stop = _pc.dueStop(
@@ -1628,9 +1643,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
             (e.type == MatchEventType.goal ||
                 (e.type == MatchEventType.disallowedGoal &&
                     !_goalsAnnounced.contains(_keyOf(e))) ||
-                (e.type == MatchEventType.injury &&
-                    e.teamNationId == _playerNationId &&
-                    !_injuriesPrompted.contains(e.playerId))),
+                _stopsForSquad(e)),
       );
       if (stop != null) _pc.jump(stop);
     }

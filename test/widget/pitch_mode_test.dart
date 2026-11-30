@@ -872,7 +872,14 @@ void main() {
       return goal >= 0 &&
           injury >= 0 &&
           r.events[goal].minute < r.events[injury].minute &&
-          r.events[injury].minute < 89;
+          r.events[injury].minute < 89 &&
+          // A red card of his own would stop play first.
+          !r.events.any(
+            (e) =>
+                e.type == MatchEventType.redCard &&
+                e.teamNationId == home &&
+                e.minute <= r.events[injury].minute,
+          );
     });
     await _pump(
       tester,
@@ -923,6 +930,51 @@ void main() {
     );
     expect(clock.playing, isFalse);
     expect(_seen(tester).clock, '${injury.minute}');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(enL.tacticsApply));
+    await tester.pump();
+    await tester.pump();
+    await _until(tester, () => _clock(tester).playing);
+  });
+
+  // The owner's 2026-11-30 ask: one of his own sent off stops play and
+  // opens the tactics, as an injury does.
+  testWidgets('a red card to one of his own stops play and opens tactics', (
+    tester,
+  ) async {
+    final preview = _preview();
+    final home = preview.homeTeam.nationId;
+    bool ownRed(MatchEvent e) =>
+        e.type == MatchEventType.redCard && e.teamNationId == home;
+    final salt = _salt(preview, (r) {
+      final ri = r.events.indexWhere(ownRed);
+      if (ri < 0 || r.events[ri].minute >= 89) return false;
+      final red = r.events[ri];
+      return !r.events.any(
+        (e) =>
+            e.teamNationId == home &&
+            e.type == MatchEventType.injury &&
+            e.minute <= red.minute,
+      );
+    });
+    await _pump(
+      tester,
+      preview: preview,
+      salt: salt,
+      prefs: {kMatchViewModePrefsKey: 'pitch'},
+    );
+    await _until(tester, () => _ready(tester) && _clock(tester).playing);
+    final r = _result(tester);
+    final pb = _pb(tester);
+    final ri = r.events.indexWhere(ownRed);
+    final red = r.events[ri];
+    await _seek(tester, _secs(pb.revealAt(ri) - 0.2));
+    await _until(
+      tester,
+      () => find.text(enL.tacticsApply).evaluate().isNotEmpty,
+    );
+    expect(_clock(tester).playing, isFalse);
+    expect(_seen(tester).clock, '${red.minute}');
     await tester.pumpAndSettle();
     await tester.tap(find.text(enL.tacticsApply));
     await tester.pump();
@@ -1066,6 +1118,15 @@ void main() {
         }
         if (r.events.any(
           (e) => e.type == MatchEventType.goal && (e.minute - m).abs() <= 3,
+        )) {
+          continue;
+        }
+        // A red card of the manager's own stops play for the tactics, which
+        // would cover what this checks.
+        if (r.events.any(
+          (e) =>
+              e.type == MatchEventType.redCard &&
+              e.teamNationId == p.homeTeam.nationId,
         )) {
           continue;
         }
@@ -1759,13 +1820,14 @@ Future<void> _playTimelineOut(WidgetTester tester) async {
   expect(_ftContinueLive(tester), isTrue, reason: 'never reached full time');
 }
 
-/// A salt whose match has no injury (which stops play for the squad) and
-/// no late goal (whose flash covers the screen at the whistle).
+/// A salt whose match has no injury or red card (which stop play for the
+/// squad) and no late goal (whose flash covers the screen at the whistle).
 int _cleanSalt(MatchPreview p) => _salt(
   p,
   (r) => !r.events.any(
     (e) =>
         e.type == MatchEventType.injury ||
+        e.type == MatchEventType.redCard ||
         (e.type == MatchEventType.goal && e.minute >= 80),
   ),
 );
@@ -1940,6 +2002,7 @@ void _themeTests() {
           !r.events.any(
             (e) =>
                 e.type == MatchEventType.injury ||
+                e.type == MatchEventType.redCard ||
                 (e.type == MatchEventType.goal && e.minute >= 80),
           ),
     );
