@@ -35,6 +35,10 @@ import 'package:fnm/l10n/app_localizations.dart';
 class PitchPlayback {
   PitchPlayback(this.script) : varChecks = VarCheckShow.of(script) {
     _reveal = _revealTimes(script, varChecks);
+    _ballIn = {
+      for (final v in varChecks)
+        if (v.disallowed) v.eventIndex: v.goalAt,
+    };
     _lines = _commentaryCues(script, varChecks);
     _crowd = _crowdCues(script, _lines);
   }
@@ -67,6 +71,7 @@ class PitchPlayback {
   /// over them.
   final List<VarCheckShow> varChecks;
   late final List<double> _reveal;
+  late final Map<int, double> _ballIn;
   late final List<_Cue> _lines;
   late final List<({double t, MatchMoment moment, bool build})> _crowd;
 
@@ -115,6 +120,30 @@ class PitchPlayback {
 
   /// Whether `result.events[i]` has shown by screen time [t].
   bool shown(int i, Duration t) => _reveal[i] <= _secs(t) + _slack;
+
+  /// For a goal the video referee goes on to chalk off (a
+  /// `MatchEventType.disallowedGoal`, which itself shows only with his
+  /// call), the screen second the ball goes in; null for every other event.
+  /// Until the call it is a goal like any other, to the eye and the hand:
+  /// it is flashed, felt and counted as one, so the check gives nothing
+  /// away before it is made.
+  double? ballInAt(int i) => _ballIn[i];
+
+  /// When `result.events[i]` stops play as a goal: as the ball goes in for
+  /// one the video referee chalks off later ([ballInAt]), as it shows
+  /// otherwise ([revealAt]).
+  double stopAt(int i) => _ballIn[i] ?? _reveal[i];
+
+  /// Whether play has reached [stopAt] for `result.events[i]` by screen
+  /// time [t].
+  bool stopReached(int i, Duration t) => stopAt(i) <= _secs(t) + _slack;
+
+  /// Whether `result.events[i]` is a goal still to be chalked off that has
+  /// gone in by screen time [t], its call not yet made (see [ballInAt]).
+  bool provisional(int i, Duration t) {
+    final at = _ballIn[i];
+    return at != null && at <= _secs(t) + _slack && !shown(i, t);
+  }
 
   /// Half a microsecond either way: a screen second read back off a
   /// [Duration] is rounded to the microsecond.
@@ -208,7 +237,7 @@ class PitchPlayback {
           if (m is ShotMoment) (t: w.start, moment: m, build: true),
       for (final c in lines)
         if (c.moment case final m? when !c.clearance)
-          if (!(m is ShotMoment && m.outcome == ShotOutcome.goal))
+          if (!(m is ShotMoment && m.outcome.inNet))
             (t: c.t, moment: m, build: false),
     ]..sort((x, y) => x.t.compareTo(y.t));
     return out;
@@ -319,12 +348,18 @@ class PitchPlayback {
     for (final w in s.windows) {
       inWindow.addAll(w.moments);
     }
-    ({int home, int away}) scoreAfter(int goalIndex) {
+
+    /// The score once `r.events[goalIndex]` is in. With [asGoal] that
+    /// goal counts even when the video referee chalks it off later: as it
+    /// goes in, nothing yet says he will.
+    ({int home, int away}) scoreAfter(int goalIndex, {bool asGoal = false}) {
       var home = 0;
       var away = 0;
       for (var i = 0; i <= goalIndex && i < r.events.length; i++) {
         final e = r.events[i];
-        if (e.type != MatchEventType.goal) continue;
+        if (e.type != MatchEventType.goal && !(asGoal && i == goalIndex)) {
+          continue;
+        }
         if (e.teamNationId == s.homeNationId) {
           home++;
         } else {
@@ -352,7 +387,8 @@ class PitchPlayback {
 
     _Cue shotCue(double t, ShotMoment m, [StagedWindow? w]) {
       final g = m.goalEventIndex;
-      final goal = m.outcome == ShotOutcome.goal;
+      // One the video referee chalks off later is a goal as it goes in.
+      final goal = m.outcome.inNet;
       int? rebound;
       if (goal && w != null) {
         for (final c in w.cues) {
@@ -362,7 +398,7 @@ class PitchPlayback {
       return _Cue(
         t,
         moment: m,
-        score: goal && g != null ? scoreAfter(g) : null,
+        score: goal && g != null ? scoreAfter(g, asGoal: true) : null,
         reboundFrom: rebound,
       );
     }
@@ -371,7 +407,7 @@ class PitchPlayback {
     /// scores, as it is struck otherwise (its own cue: the taker following
     /// up his own kick has struck twice), or (no cues) at [fallback].
     double followUpAt(StagedWindow w, ShotMoment m, double fallback) {
-      final scored = m.outcome == ShotOutcome.goal
+      final scored = m.outcome.inNet
           ? cue(w, PitchCueKind.goal, m.shooterId)
           : null;
       return scored ?? cue(w, PitchCueKind.followUp, m.shooterId) ?? fallback;

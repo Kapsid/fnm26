@@ -548,6 +548,111 @@ void main() {
     });
   });
 
+  group('the video referee gives nothing away', () {
+    /// The salt for a match whose first ball in the net (a goal or one the
+    /// video referee chalks off) is [wanted], before minute [before].
+    int varSalt(
+      MatchPreview p,
+      bool Function(MatchEvent e) wanted,
+      int before,
+    ) => _salt(p, (r) {
+      final first = r.events
+          .where(
+            (e) =>
+                e.type == MatchEventType.goal ||
+                e.type == MatchEventType.disallowedGoal,
+          )
+          .firstOrNull;
+      return first != null && first.minute < before && wanted(first);
+    });
+
+    bool chalkedOff(MatchEvent e) => e.type == MatchEventType.disallowedGoal;
+    bool checkedAndStands(MatchEvent e) =>
+        e.type == MatchEventType.goal && e.varReview != null;
+
+    int goalsOnTheBoard(WidgetTester tester) {
+      final b = tester.widget<MatchScoreboard>(
+        find.byType(MatchScoreboard).first,
+      );
+      return b.homeScore + b.awayScore;
+    }
+
+    testWidgets('2D TV: a goal chalked off is felt as it goes in, once, and '
+        'counts until the call', (tester) async {
+      final preview = _preview();
+      await _pump(
+        tester,
+        preview: preview,
+        salt: varSalt(preview, chalkedOff, 40),
+        prefs: {kMatchViewModePrefsKey: 'pitch'},
+      );
+      await _until(tester, () => _ready(tester) && _clock(tester).playing);
+      final r = _result(tester);
+      final gi = r.events.indexWhere(chalkedOff);
+      final pb = _pb(tester);
+      final ballIn = pb.ballInAt(gi);
+      expect(ballIn, isNotNull);
+      expect(ballIn, lessThan(pb.revealAt(gi)), reason: 'in before the call');
+      await _seek(tester, _secs(ballIn! - 0.3));
+      expect(_count(_buzz) + _count(_heavy) + _count(_alert), 0);
+      await _until(tester, () => _shout(tester));
+      await tester.pump(const Duration(milliseconds: 1));
+      await _expectGoalFelt(tester, 1);
+      expect(_cues, ['kickoff', 'goal']);
+      expect(goalsOnTheBoard(tester), 1, reason: 'a goal, to the eye');
+      // His call: the goal comes off the board, and nothing more is felt.
+      await _until(tester, () => !_shout(tester));
+      await _seek(tester, _secs(pb.revealAt(gi) + 0.05));
+      await tester.pump(const Duration(seconds: 2));
+      expect(goalsOnTheBoard(tester), 0);
+      expect((_count(_buzz), _count(_heavy), _count(_alert)), (1, 1, 1));
+    });
+
+    testWidgets('2D TV: a goal checked that stands is felt once, not again '
+        'at the call', (tester) async {
+      final preview = _preview();
+      await _pump(
+        tester,
+        preview: preview,
+        salt: varSalt(preview, checkedAndStands, 40),
+        prefs: {kMatchViewModePrefsKey: 'pitch'},
+      );
+      await _until(tester, () => _ready(tester) && _clock(tester).playing);
+      final r = _result(tester);
+      final gi = r.events.indexWhere(checkedAndStands);
+      final pb = _pb(tester);
+      final check = pb.varChecks.firstWhere((v) => v.eventIndex == gi);
+      await _seek(tester, _secs(pb.revealAt(gi) - 0.3));
+      await _until(tester, () => _shout(tester));
+      await tester.pump(const Duration(milliseconds: 1));
+      await _expectGoalFelt(tester, 1);
+      await _until(tester, () => !_shout(tester));
+      await _seek(tester, _secs(check.decisionAt + 0.05));
+      await tester.pump(const Duration(seconds: 2));
+      expect(goalsOnTheBoard(tester), 1);
+      expect((_count(_buzz), _count(_heavy), _count(_alert)), (1, 1, 1));
+    });
+
+    testWidgets('Timeline: a goal chalked off flashes and buzzes as a goal, '
+        'then comes off the board', (tester) async {
+      final preview = _preview();
+      await _pump(
+        tester,
+        preview: preview,
+        salt: varSalt(preview, chalkedOff, 15),
+        prefs: {kMatchViewModePrefsKey: 'timeline'},
+      );
+      await _until(tester, () => _shout(tester));
+      expect(goalsOnTheBoard(tester), 1, reason: 'a goal, to the eye');
+      await _expectGoalFelt(tester, 1);
+      await _until(tester, () => !_shout(tester));
+      await tester.pump(const Duration(milliseconds: 1));
+      expect(goalsOnTheBoard(tester), 0);
+      await tester.pump(const Duration(seconds: 1));
+      expect((_count(_buzz), _count(_heavy), _count(_alert)), (1, 1, 1));
+    });
+  });
+
   group('the shootout', () {
     testWidgets('2D TV: each kick is felt once as its result lands, a goal '
         'heavy, a miss light, the deciding kick as a goal', (tester) async {

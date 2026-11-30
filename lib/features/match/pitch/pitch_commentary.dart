@@ -81,14 +81,16 @@ String? pitchLine(
       final k = s.keeperId == null ? null : name(s.keeperId);
       final o = s.assistId == null ? null : name(s.assistId);
       // An own goal is told as one, naming the defender it went in off.
+      // One the video referee chalks off later is told as the goal it
+      // looks like until his call.
       final goal = s.goalEventIndex;
       final ownGoal =
-          s.outcome == ShotOutcome.goal &&
+          s.outcome.inNet &&
           goal != null &&
           goal >= 0 &&
           goal < events.length &&
           events[goal].ownGoal;
-      final rebound = s.outcome == ShotOutcome.goal ? reboundFrom : null;
+      final rebound = s.outcome.inNet ? reboundFrom : null;
       final line = ownGoal
           ? pick(
               _ownGoalVariants(
@@ -105,7 +107,7 @@ String? pitchLine(
                   : _reboundVariants(l, p, name(rebound)),
             )!
           : pick(_shotVariants(l, s, p, k, o))!;
-      if (s.outcome != ShotOutcome.goal || score == null) return line;
+      if (!s.outcome.inNet || score == null) return line;
       return l.pitchComGoalScore(line, score.home, score.away);
     case final SetPieceMoment sp:
       final p = name(sp.takerId);
