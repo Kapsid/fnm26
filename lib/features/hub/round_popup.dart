@@ -299,8 +299,13 @@ Future<void> showRoundPopup(
   int careerId, {
   String? route,
 }) async {
-  final popup = await ref.refresh(latestRoundPopupProvider(careerId).future);
-  final hub = await ref.read(hubDataProvider(careerId).future);
+  // Both reads before any await: the button that called this may be
+  // disposed while the popup loads, and its `ref` with it (Bad state:
+  // Cannot use "ref" after the widget was disposed, tester log 1.1.3).
+  final popupFuture = ref.refresh(latestRoundPopupProvider(careerId).future);
+  final hubFuture = ref.read(hubDataProvider(careerId).future);
+  final popup = await popupFuture;
+  final hub = await hubFuture;
   if (!context.mounted) return;
   if (popup == null || hub == null) {
     if (route != null) context.go(route);

@@ -246,9 +246,10 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
     }
     _guarded(context, () async {
       await ref.read(seasonServiceProvider).advance(careerId);
+      final names = ref.read(conferenceServiceProvider);
       final result = await readAssistantResult(
         ref.read(competitionRepositoryProvider),
-        ref.read(playerRepositoryProvider),
+        (ids) => names.namesFor(hub.career, ids),
         careerId: careerId,
         nationId: mine,
         fixtureId: next.id,
