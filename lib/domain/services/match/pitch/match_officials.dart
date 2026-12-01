@@ -116,6 +116,9 @@ class VarCheckShow {
   /// The least time the check itself is held.
   static const double minCheck = 1.2;
 
+  /// The most time the check itself is held.
+  static const double maxCheck = 2;
+
   /// The stage at screen second [t], or null outside the check.
   VarStage? stageAt(double t) {
     if (t < checkFrom || t >= until) return null;
@@ -146,9 +149,18 @@ class VarCheckShow {
               w.start,
               w.end - PitchPacer.varExtra - callFor - settle - minCheck,
             );
-        final from = at + settle;
+        // A goal late in its window has the first beat of the celebration
+        // cut short rather than the check and its call run on into the next
+        // moment.
+        final room = w.end - at - minCheck - callFor;
+        final from = at + room.clamp(0.2, settle);
         final until = math.max(w.end, from + minCheck + callFor);
-        final decision = math.max(from + minCheck, until - callFor);
+        // Never held past [maxCheck]: a long window shows the call longer
+        // instead of a check that drags (1.1.4 owner).
+        final decision = math.min(
+          from + maxCheck,
+          math.max(from + minCheck, until - callFor),
+        );
         final ball = script.ballAt(at).$1;
         out.add(
           VarCheckShow(

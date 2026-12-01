@@ -463,10 +463,12 @@ void main() {
         // 10678 (+1.8%) for the 1.1.5 pace of the match and the scorer's
         // breather: goals move in the minute, not in number (over 16000
         // games this mirror reads 2.661 a game against 2.645 before, and a
-        // wider sample of pairs 2.770 against 2.774).
+        // wider sample of pairs 2.770 against 2.774). Again at 10622
+        // (-0.5%) for the 1.1.4 video referee rates: more of his checks
+        // chalk a goal off (1.8% of goals against 1.3%).
         final n = _lab('neutral');
         final m = _mirror(n, n);
-        expect(m.total * 4000, closeTo(10678, 1e-6));
+        expect(m.total * 4000, closeTo(10622, 1e-6));
       },
     );
     // +0.092 on average (counter +0.127, highPress +0.020, possession +0.171,

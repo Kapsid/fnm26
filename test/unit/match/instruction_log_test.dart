@@ -122,5 +122,7 @@ void main() {
 // only matches where a card roll flips moved; draw counts unchanged), and
 // for the 1.1.5 pace of the match and the scorer's breather (every goal-
 // making chance rate moves with the minute and after a goal; rates only, so
-// draw counts unchanged).
-const _before = '4e666dea';
+// draw counts unchanged), and for the 1.1.4 video referee rates (fewer
+// checks, more of them chalking a goal off: only matches where a goal was
+// taken away moved).
+const _before = 'e2231642';
