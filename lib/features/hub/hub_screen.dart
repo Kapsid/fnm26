@@ -184,7 +184,12 @@ class _HubScreenState extends ConsumerState<HubScreen> {
       context.go('${Routes.nationsCup}?careerId=$careerId');
       return;
     }
-    final isWc = comp == 'World Cup Qualifiers' || comp == 'World Championship';
+    // By kind, not by name: the finals are stored as 'World Cup' and the
+    // qualifiers per continent ('Europe Qualifiers').
+    final kind = hub.group!.kind;
+    final isWc =
+        kind == CompetitionKind.worldCupQualifying ||
+        kind == CompetitionKind.worldCupFinals;
     context.go(
       isWc || conf == null
           ? '${Routes.cup}?careerId=$careerId'
