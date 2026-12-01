@@ -67,6 +67,10 @@ List<(Color?, String)> zoneLegendLines(
   ZoneSpec spec,
   Set<Color> painted, {
   String? note,
+
+  /// The hosts' held places: in [AppColors.hostPlace] when the tables paint
+  /// it, unmarked otherwise.
+  String? hostNote,
 }) {
   final zones =
       spec.kind == CompetitionKind.nationsLeague &&
@@ -100,6 +104,9 @@ List<(Color?, String)> zoneLegendLines(
       (AppColors.playoff, yellow),
     if (painted.contains(AppColors.error))
       (AppColors.error, l.ncLegendLastDown),
+    if (hostNote != null)
+      (painted.contains(AppColors.hostPlace) ? AppColors.hostPlace : null,
+          hostNote),
     if (note != null) (null, note),
   ];
 }

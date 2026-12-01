@@ -511,6 +511,16 @@ class _Groups extends StatelessWidget {
     final playoff = euro28
         ? GroupAdvancement.euro28PlayoffNations(tables, hosts: hostIds)
         : const <int>{};
+    // The hosts on a held place as things stand: blue and tagged, apart
+    // from the qualifiers' green, so a host who has not qualified never
+    // reads as one who has (owner, 1.1.4).
+    final held = euro28
+        ? Euro28.hostPlaces(
+            groups: tables,
+            hosts: hostIds,
+            direct: Euro28.direct(tables),
+          ).toSet()
+        : const <int>{};
 
     // The player's own group first, the rest in their drawn order.
     final ordered = [
@@ -532,7 +542,7 @@ class _Groups extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           for (var i = 0; i < g.standings.length; i++)
-            _row(i + 1, g.standings[i], ladder, playoff),
+            _row(i + 1, g.standings[i], ladder, playoff, held),
         ],
       ),
     );
@@ -549,8 +559,12 @@ class _Groups extends StatelessWidget {
               confederation: Confederation.europe,
               euro28: euro28,
             ),
-            {AppColors.positive, if (playoff.isNotEmpty) AppColors.playoff},
-            note: euro28 && hostIds.isNotEmpty
+            {
+              AppColors.positive,
+              if (playoff.isNotEmpty) AppColors.playoff,
+              if (held.isNotEmpty) AppColors.hostPlace,
+            },
+            hostNote: euro28 && hostIds.isNotEmpty
                 ? hostIds.length > Euro28.maxHostPlaces
                       ? l.euro28LegendHostsMany(hostNames())
                       : l.euro28LegendHosts(hostNames())
@@ -606,6 +620,7 @@ class _Groups extends StatelessWidget {
               // go to the play-offs.
               playoffNations: playoff,
               playoffDestination: euro28 ? l.euro28DestPlayoffs : null,
+              heldNations: held,
             ),
         const SizedBox(height: AppSpacing.xl),
       ],
@@ -617,11 +632,14 @@ class _Groups extends StatelessWidget {
     GroupStanding s,
     Set<int> ladder, [
     Set<int> playoff = const {},
+    Set<int> held = const {},
   ]) {
     final isPlayer = s.nationId == playerNationId;
     // Where each side is headed as things stand, nothing for "still in the
     // race" (owner, 1.1.2).
-    final accent = pos <= directCount || ladder.contains(s.nationId)
+    final accent = held.contains(s.nationId)
+        ? AppColors.hostPlace
+        : pos <= directCount || ladder.contains(s.nationId)
         ? AppColors.positive
         : playoff.contains(s.nationId)
         ? AppColors.playoff
@@ -670,6 +688,7 @@ class _Groups extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (held.contains(s.nationId)) const HostTag(),
                 ],
               ),
             ),

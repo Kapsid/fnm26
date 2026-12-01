@@ -52,6 +52,7 @@ class BestThirdsCard extends StatelessWidget {
     this.destination,
     this.playoffNations = const {},
     this.playoffDestination,
+    this.heldNations = const {},
     this.title,
     this.summary,
     this.adjustedForGroupSize = false,
@@ -81,6 +82,11 @@ class BestThirdsCard extends StatelessWidget {
 
   /// Where [playoffNations] go, already written for the sentence around it.
   final String? playoffDestination;
+
+  /// Hosts below the cut who take a held place (Europe's EURO 2028 shape):
+  /// blue and tagged, not left blank between the qualifiers and the
+  /// play-off sides, nor green as if they had qualified.
+  final Set<int> heldNations;
 
   /// The card heading — override for a runners-up ladder. Null names the
   /// third-placed ladder, which is what most of them are.
@@ -146,6 +152,8 @@ class BestThirdsCard extends StatelessWidget {
               i + 1,
               thirds[i],
               advancing: i < qualifyCount,
+              held:
+                  i >= qualifyCount && heldNations.contains(thirds[i].nationId),
               playoff:
                   i >= qualifyCount &&
                   playoffNations.contains(thirds[i].nationId),
@@ -160,9 +168,12 @@ class BestThirdsCard extends StatelessWidget {
     GroupStanding s, {
     required bool advancing,
     bool playoff = false,
+    bool held = false,
   }) {
     final isPlayer = s.nationId == playerNationId;
-    final accent = advancing
+    final accent = held
+        ? AppColors.hostPlace
+        : advancing
         ? AppColors.positive
         : playoff
         ? AppColors.playoff
@@ -210,6 +221,7 @@ class BestThirdsCard extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (held) const HostTag(),
                 ],
               ),
             ),
@@ -239,4 +251,28 @@ class BestThirdsCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A small "Host" tag after a nation's name: the host on a held place.
+class HostTag extends StatelessWidget {
+  const HostTag({super.key});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.only(start: AppSpacing.xs),
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.hostPlace),
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Text(
+        AppLocalizations.of(context).hubHost,
+        style: AppTypography.labelSmall.copyWith(
+          color: AppColors.hostPlace,
+          fontSize: 9,
+        ),
+      ),
+    ),
+  );
 }
