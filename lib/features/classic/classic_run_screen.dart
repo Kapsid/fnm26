@@ -133,7 +133,7 @@ class _RunBody extends StatelessWidget {
       edition: edition,
       run: run,
       squads: world.squads(edition.year),
-    );
+    ).onScreen;
     // The scene over the run (at night once it is over), drifting as the
     // tabs' lists scroll; shorter on a short screen.
     final sceneHeight = (MediaQuery.sizeOf(context).height * 0.12).clamp(
