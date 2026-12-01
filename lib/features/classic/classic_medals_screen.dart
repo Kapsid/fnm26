@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -16,8 +17,11 @@ import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_widgets.dart';
 import 'package:fnm/features/classic/scenes/classic_scene_view.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
+
+part 'classic_medals_tablet_layout.dart';
 
 /// Every medal: the medals across all editions, then each edition's own
 /// (only [year]'s when one is given), each with its progress count. An
@@ -32,8 +36,12 @@ class ClassicMedalsScreen extends ConsumerWidget {
   static Key overallMedalKey(OverallMedal m) =>
       Key('classicMedal.all.${m.name}');
 
+  /// The landscape tablet layout's root.
+  static const Key tabletLayoutKey = Key('classic.medals.tablet');
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (useTabletLayout(context, ref)) return _MedalsTabletLayout(year: year);
     final l = AppLocalizations.of(context);
     final world = ref.watch(classicWorldProvider).valueOrNull;
     final records = ref.watch(classicRecordsProvider).valueOrNull;
@@ -118,6 +126,7 @@ class _EditionMedals extends ConsumerWidget {
     required this.edition,
     required this.records,
     this.tall = false,
+    this.wide = false,
   });
 
   final ClassicWorld world;
@@ -126,6 +135,9 @@ class _EditionMedals extends ConsumerWidget {
 
   /// The one edition on the page: its night scene shown taller.
   final bool tall;
+
+  /// A landscape tablet's: the medals in as many columns as fit.
+  final bool wide;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -137,6 +149,9 @@ class _EditionMedals extends ConsumerWidget {
       world.confederationOf,
     );
     final earned = locked ? 0 : medals.values.where((m) => m.earned).length;
+    List<Widget> rows(List<Widget> medalRows) => wide
+        ? [ClassicTileWrap(minTileWidth: 300, children: medalRows)]
+        : medalRows;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Column(
@@ -169,17 +184,19 @@ class _EditionMedals extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.xs),
-          for (final m in EditionMedal.values)
-            _MedalRow(
-              key: ClassicMedalsScreen.editionMedalKey(edition.year, m),
-              words: editionMedalWords(
-                l,
-                m,
-                collectionTarget: ClassicMedals.collectionTarget(edition),
+          ...rows([
+            for (final m in EditionMedal.values)
+              _MedalRow(
+                key: ClassicMedalsScreen.editionMedalKey(edition.year, m),
+                words: editionMedalWords(
+                  l,
+                  m,
+                  collectionTarget: ClassicMedals.collectionTarget(edition),
+                ),
+                progress: medals[m]!,
+                locked: locked,
               ),
-              progress: medals[m]!,
-              locked: locked,
-            ),
+          ]),
         ],
       ),
     );
