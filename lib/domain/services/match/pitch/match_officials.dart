@@ -116,6 +116,9 @@ class VarCheckShow {
   /// The least time the check itself is held.
   static const double minCheck = 1.2;
 
+  /// The most time the check itself is held.
+  static const double maxCheck = 2;
+
   /// The stage at screen second [t], or null outside the check.
   VarStage? stageAt(double t) {
     if (t < checkFrom || t >= until) return null;
@@ -148,7 +151,12 @@ class VarCheckShow {
             );
         final from = at + settle;
         final until = math.max(w.end, from + minCheck + callFor);
-        final decision = math.max(from + minCheck, until - callFor);
+        // Never held past [maxCheck]: a long window shows the call longer
+        // instead of a check that drags (1.1.4 owner).
+        final decision = math.min(
+          from + maxCheck,
+          math.max(from + minCheck, until - callFor),
+        );
         final ball = script.ballAt(at).$1;
         out.add(
           VarCheckShow(

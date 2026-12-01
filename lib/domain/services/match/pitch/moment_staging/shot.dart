@@ -137,7 +137,7 @@ class _Shot {
   /// The check and its call after the celebration's first beat: the
   /// time `VarCheckShow` needs past the ball going in, less the tail a
   /// goal already has.
-  static const double _checkTail = 2.6;
+  static const double _checkTail = 1.3;
 
   /// How long its ending needs after the ball arrives, in screen seconds.
   double get tail => switch (m.outcome) {
