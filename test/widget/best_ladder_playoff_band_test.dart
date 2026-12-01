@@ -60,4 +60,33 @@ void main() {
     );
     expect(find.textContaining('The next'), findsNothing);
   });
+
+  // Owner 1.1.4: France, a host, ninth on Europe's runners-up ladder sat
+  // blank between the green eight and the yellow play-off sides. A host on
+  // a held place is green and tagged.
+  testWidgets('a host below the cut on a held place: green, tagged', (
+    tester,
+  ) async {
+    await tester.pumpApp(
+      Scaffold(
+        body: BestThirdsCard(
+          thirds: [row(1, 3), row(2, 2), row(3, 1)],
+          qualifyCount: 1,
+          playerNationId: 0,
+          code: (_) => 'ABC',
+          name: (id) => 'N$id',
+          playoffNations: const {3},
+          heldNations: const {2},
+        ),
+      ),
+    );
+    expect(find.byType(HostTag), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.ancestor(of: find.text('N2'), matching: find.byType(Row)).first,
+        matching: find.byType(HostTag),
+      ),
+      findsOneWidget,
+    );
+  });
 }

@@ -511,6 +511,16 @@ class _Groups extends StatelessWidget {
     final playoff = euro28
         ? GroupAdvancement.euro28PlayoffNations(tables, hosts: hostIds)
         : const <int>{};
+    // The hosts on a held place as things stand: green like the qualifiers,
+    // tagged so a third-placed host's green (or a host off the runners-up
+    // ladder's eight) reads as the held place it is (owner, 1.1.4).
+    final held = euro28
+        ? Euro28.hostPlaces(
+            groups: tables,
+            hosts: hostIds,
+            direct: Euro28.direct(tables),
+          ).toSet()
+        : const <int>{};
 
     // The player's own group first, the rest in their drawn order.
     final ordered = [
@@ -532,7 +542,7 @@ class _Groups extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           for (var i = 0; i < g.standings.length; i++)
-            _row(i + 1, g.standings[i], ladder, playoff),
+            _row(i + 1, g.standings[i], ladder, playoff, held),
         ],
       ),
     );
@@ -606,6 +616,7 @@ class _Groups extends StatelessWidget {
               // go to the play-offs.
               playoffNations: playoff,
               playoffDestination: euro28 ? l.euro28DestPlayoffs : null,
+              heldNations: held,
             ),
         const SizedBox(height: AppSpacing.xl),
       ],
@@ -617,6 +628,7 @@ class _Groups extends StatelessWidget {
     GroupStanding s,
     Set<int> ladder, [
     Set<int> playoff = const {},
+    Set<int> held = const {},
   ]) {
     final isPlayer = s.nationId == playerNationId;
     // Where each side is headed as things stand, nothing for "still in the
@@ -670,6 +682,7 @@ class _Groups extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (held.contains(s.nationId)) const HostTag(),
                 ],
               ),
             ),

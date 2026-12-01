@@ -7,6 +7,7 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
+import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/euro_playoff_draw_screen.dart';
 import 'package:fnm/features/tournaments/euro_playoff_providers.dart';
@@ -133,6 +134,18 @@ void main() {
       ),
     );
     expect(stripeOf(tester, name(host)), AppColors.positive);
+    // ...and tagged as the host, so its green does not read as a mistake.
+    expect(
+      find.descendant(
+        of: find.ancestor(
+          of: find.text(name(host)).first,
+          matching: find.byType(Row),
+        ).first,
+        matching: find.byType(HostTag),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byType(HostTag), findsOneWidget);
 
     // The runners-up ladder under the tables, the play-offs beneath it.
     expect(find.text(enL.tourContBestRunnersUp), findsOneWidget);
