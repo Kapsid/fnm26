@@ -19440,6 +19440,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classicMedalLocked => 'Needs Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Champion';
 
   @override
@@ -19554,7 +19557,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Every Classic Cup: replay the 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.';
+      'Every Classic Cup: replay the 1982, 1986, 1990, 2002 and 2010 World Championships too, with their real draws.';
 
   @override
   String get editorClassicBlurb =>

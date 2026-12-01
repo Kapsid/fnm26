@@ -19479,6 +19479,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get classicMedalLocked => 'Vaatii Unlimitedin';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Mestari';
 
   @override
@@ -19593,7 +19596,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Kaikki klassikkoturnaukset: pelaa myös vuosien 1982, 1986, 1990, 2002, 2010 ja 2022 MM-kisat uudelleen todellisilla arvonnoilla.';
+      'Kaikki klassikkoturnaukset: pelaa myös vuosien 1982, 1986, 1990, 2002 ja 2010 MM-kisat uudelleen todellisilla arvonnoilla.';
 
   @override
   String get editorClassicBlurb =>

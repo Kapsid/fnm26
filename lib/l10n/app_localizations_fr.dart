@@ -19589,6 +19589,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classicMedalLocked => 'Nécessite Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Champion';
 
   @override
@@ -19706,7 +19709,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Toutes les coupes classiques : rejouez aussi les Championnats du monde 1982, 1986, 1990, 2002, 2010 et 2022, avec leurs vrais tirages.';
+      'Toutes les coupes classiques : rejouez aussi les Championnats du monde 1982, 1986, 1990, 2002 et 2010, avec leurs vrais tirages.';
 
   @override
   String get editorClassicBlurb =>

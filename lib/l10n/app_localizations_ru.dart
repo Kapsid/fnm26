@@ -19674,6 +19674,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get classicMedalLocked => 'Нужен Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Чемпион';
 
   @override
@@ -19788,7 +19791,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Все классические кубки: переиграй также чемпионаты мира 1982, 1986, 1990, 2002, 2010 и 2022 годов с их настоящими жеребьёвками.';
+      'Все классические кубки: переиграй также чемпионаты мира 1982, 1986, 1990, 2002 и 2010 годов с их настоящими жеребьёвками.';
 
   @override
   String get editorClassicBlurb =>

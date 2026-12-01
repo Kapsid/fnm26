@@ -19558,6 +19558,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get classicMedalLocked => 'Erfordert Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Weltmeister';
 
   @override
@@ -19674,7 +19677,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Jedes klassische Turnier: Spiel auch die Weltmeisterschaften 1982, 1986, 1990, 2002, 2010 und 2022 nach, mit ihren echten Auslosungen.';
+      'Jedes klassische Turnier: Spiel auch die Weltmeisterschaften 1982, 1986, 1990, 2002 und 2010 nach, mit ihren echten Auslosungen.';
 
   @override
   String get editorClassicBlurb =>

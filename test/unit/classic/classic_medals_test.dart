@@ -336,14 +336,14 @@ void main() {
       final c = container(premium: false);
       addTearDown(c.dispose);
       final service = c.read(classicPlayServiceProvider);
-      for (final y in [2022, 2010, 2002]) {
+      for (final y in [2010, 2002, 1990]) {
         await expectLater(
           service.start(y, world.edition(y).teams.first.nationId),
           throwsStateError,
         );
         expect(await c.read(classicStoreProvider).run(y), isNull);
       }
-      for (final y in [2026, 2018, 2014, 2006]) {
+      for (final y in [2026, 2022, 2018, 2014, 2006]) {
         final run = await service.start(
           y,
           world.edition(y).teams.first.nationId,

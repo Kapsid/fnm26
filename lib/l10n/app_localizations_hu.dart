@@ -19351,6 +19351,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get classicMedalLocked => 'Unlimited szükséges';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Bajnok';
 
   @override
@@ -19464,7 +19467,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Minden klasszikus torna: játszd újra az 1982-es, az 1986-os, az 1990-es, a 2002-es, a 2010-es és a 2022-es világbajnokságot is, a valódi sorsolásokkal.';
+      'Minden klasszikus torna: játszd újra az 1982-es, az 1986-os, az 1990-es, a 2002-es és a 2010-es világbajnokságot is, a valódi sorsolásokkal.';
 
   @override
   String get editorClassicBlurb =>

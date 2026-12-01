@@ -29383,6 +29383,12 @@ abstract class AppLocalizations {
   /// **'Needs Unlimited'**
   String get classicMedalLocked;
 
+  /// The Unlimited product's name on Classic Cups: the badge on an edition that needs it (shown in capitals) and the button on a locked edition's page that opens the paywall.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get classicUnlimited;
+
   /// Medal name.
   ///
   /// In en, this message translates to:
@@ -29587,10 +29593,10 @@ abstract class AppLocalizations {
   /// **'Golden goal in extra time'**
   String get classicRuleGoldenGoal;
 
-  /// Paywall benefit line: the Classic Cups editions that need Unlimited (1982, 1986, 1990, 2002, 2010, 2022).
+  /// Paywall benefit line: the Classic Cups editions that need Unlimited (1982, 1986, 1990, 2002, 2010).
   ///
   /// In en, this message translates to:
-  /// **'Every Classic Cup: replay the 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.'**
+  /// **'Every Classic Cup: replay the 1982, 1986, 1990, 2002 and 2010 World Championships too, with their real draws.'**
   String get paywallBenefitClassicCups;
 
   /// Editor section blurb for Classic Cups.

@@ -19310,6 +19310,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get classicMedalLocked => 'Perlu Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Juara';
 
   @override
@@ -19424,7 +19427,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Setiap turnamen klasik: mainkan ulang juga Kejuaraan Dunia 1982, 1986, 1990, 2002, 2010, dan 2022, lengkap dengan undian aslinya.';
+      'Setiap turnamen klasik: mainkan ulang juga Kejuaraan Dunia 1982, 1986, 1990, 2002, dan 2010, lengkap dengan undian aslinya.';
 
   @override
   String get editorClassicBlurb =>

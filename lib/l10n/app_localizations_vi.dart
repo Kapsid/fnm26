@@ -19250,6 +19250,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get classicMedalLocked => 'Cần Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Nhà vô địch';
 
   @override
@@ -19365,7 +19368,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Mọi giải đấu kinh điển: chơi lại cả các Giải vô địch thế giới 1982, 1986, 1990, 2002, 2010 và 2022 với lễ bốc thăm thật.';
+      'Mọi giải đấu kinh điển: chơi lại cả các Giải vô địch thế giới 1982, 1986, 1990, 2002 và 2010 với lễ bốc thăm thật.';
 
   @override
   String get editorClassicBlurb =>

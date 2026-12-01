@@ -19506,6 +19506,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get classicMedalLocked => 'Vereist Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Kampioen';
 
   @override
@@ -19619,7 +19622,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Elk klassiek toernooi: speel ook de Wereldkampioenschappen van 1982, 1986, 1990, 2002, 2010 en 2022 opnieuw, met hun echte lotingen.';
+      'Elk klassiek toernooi: speel ook de Wereldkampioenschappen van 1982, 1986, 1990, 2002 en 2010 opnieuw, met hun echte lotingen.';
 
   @override
   String get editorClassicBlurb =>

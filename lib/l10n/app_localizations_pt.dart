@@ -19516,6 +19516,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get classicMedalLocked => 'Requer Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Campeão';
 
   @override
@@ -19631,7 +19634,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Todas as taças clássicas: reviva também os Campeonatos Mundiais de 1982, 1986, 1990, 2002, 2010 e 2022, com os sorteios reais.';
+      'Todas as taças clássicas: reviva também os Campeonatos Mundiais de 1982, 1986, 1990, 2002 e 2010, com os sorteios reais.';
 
   @override
   String get editorClassicBlurb =>

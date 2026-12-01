@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/screen_header.dart';
@@ -164,7 +165,8 @@ class ClassicStrengthMeter extends StatelessWidget {
   );
 }
 
-/// A badge for an edition that needs Unlimited.
+/// A badge for an edition that needs Unlimited: the product's name, in
+/// capitals.
 class ClassicLockBadge extends StatelessWidget {
   const ClassicLockBadge({super.key});
 
@@ -183,7 +185,7 @@ class ClassicLockBadge extends StatelessWidget {
           const Icon(Icons.lock_rounded, size: 12, color: AppColors.warning),
           const SizedBox(width: 4),
           Text(
-            l.campaignPro,
+            l.classicUnlimited.capsIn(l.localeName),
             style: AppTypography.labelSmall.copyWith(
               color: AppColors.warning,
               fontWeight: FontWeight.w800,

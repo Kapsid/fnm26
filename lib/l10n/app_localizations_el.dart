@@ -19508,6 +19508,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get classicMedalLocked => 'Απαιτεί Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Πρωταθλητής';
 
   @override
@@ -19625,7 +19628,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Όλες οι κλασικές διοργανώσεις: ξαναπαίξε και τα Παγκόσμια Πρωταθλήματα του 1982, του 1986, του 1990, του 2002, του 2010 και του 2022, με τις πραγματικές κληρώσεις.';
+      'Όλες οι κλασικές διοργανώσεις: ξαναπαίξε και τα Παγκόσμια Πρωταθλήματα του 1982, του 1986, του 1990, του 2002 και του 2010, με τις πραγματικές κληρώσεις.';
 
   @override
   String get editorClassicBlurb =>

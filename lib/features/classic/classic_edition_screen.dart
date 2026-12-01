@@ -47,6 +47,9 @@ class ClassicEditionScreen extends ConsumerStatefulWidget {
   static const Key abandonKey = Key('classic.abandon');
   static const Key lockedNoteKey = Key('classic.lockedNote');
 
+  /// On a locked edition: opens the paywall, where Unlimited is bought.
+  static const Key unlimitedKey = Key('classic.unlimited');
+
   /// The line naming the edition's own rules (two points, best thirds, a
   /// second group stage, the golden goal), where it has any.
   static const Key rulesKey = Key('classic.rules');
@@ -208,6 +211,16 @@ class _EditionBody extends ConsumerWidget {
               ),
             ],
           ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        FilledButton.icon(
+          key: ClassicEditionScreen.unlimitedKey,
+          style: FilledButton.styleFrom(
+            minimumSize: const Size.fromHeight(AppSpacing.minHitArea),
+          ),
+          onPressed: () => showPaywall(context),
+          icon: const Icon(Icons.lock_open_rounded),
+          label: Text(l.classicUnlimited),
         ),
       ],
       if (run != null && !run.finished) ...[

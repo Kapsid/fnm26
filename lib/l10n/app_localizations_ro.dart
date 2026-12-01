@@ -19835,6 +19835,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get classicMedalLocked => 'Necesită Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Campion';
 
   @override
@@ -19950,7 +19953,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Toate cupele clasice: rejoacă și Campionatele Mondiale din 1982, 1986, 1990, 2002, 2010 și 2022, cu tragerile lor la sorți reale.';
+      'Toate cupele clasice: rejoacă și Campionatele Mondiale din 1982, 1986, 1990, 2002 și 2010, cu tragerile lor la sorți reale.';
 
   @override
   String get editorClassicBlurb =>

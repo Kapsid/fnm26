@@ -19786,6 +19786,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get classicMedalLocked => 'Vyžaduje Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Mistr';
 
   @override
@@ -19901,7 +19904,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Všechny klasické poháry: zahrajte si znovu i mistrovství světa 1982, 1986, 1990, 2002, 2010 a 2022 se skutečnými losy.';
+      'Všechny klasické poháry: zahrajte si znovu i mistrovství světa 1982, 1986, 1990, 2002 a 2010 se skutečnými losy.';
 
   @override
   String get editorClassicBlurb =>
