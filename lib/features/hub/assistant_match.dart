@@ -9,7 +9,6 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
-import 'package:fnm/domain/repositories/player_repository.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/flag_disc.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -76,9 +75,13 @@ typedef AssistantResult = ({
 
 /// Reads the friendly [fixtureId] back once played, with its scorers
 /// (named, one entry a goal), or null when it has no result yet.
+///
+/// [namesOf] names the scorers within the career (aged to the career's
+/// date): a bare id lookup knows only the seeded world, so a newgen who
+/// scored came back as "?" (tester report, 1.1.3).
 Future<AssistantResult?> readAssistantResult(
   CompetitionRepository comp,
-  PlayerRepository players, {
+  Future<Map<int, String>> Function(Set<int> ids) namesOf, {
   required int careerId,
   required int nationId,
   required int fixtureId,
@@ -88,14 +91,16 @@ Future<AssistantResult?> readAssistantResult(
     nationId,
   )).where((f) => f.id == fixtureId).firstOrNull;
   if (fixture == null || !fixture.hasResult) return null;
-  final scorers = <({String name, int nationId})>[];
-  for (final line in await comp.ratingsForFixture(careerId, fixtureId)) {
-    if (line.goals <= 0) continue;
-    final p = await players.byId(line.playerId, careerId: careerId);
-    for (var g = 0; g < line.goals; g++) {
-      scorers.add((name: p?.name ?? '?', nationId: line.nationId));
-    }
-  }
+  final lines = [
+    for (final line in await comp.ratingsForFixture(careerId, fixtureId))
+      if (line.goals > 0) line,
+  ];
+  final names = await namesOf({for (final l in lines) l.playerId});
+  final scorers = <({String name, int nationId})>[
+    for (final line in lines)
+      for (var g = 0; g < line.goals; g++)
+        (name: names[line.playerId] ?? '?', nationId: line.nationId),
+  ];
   return (fixture: fixture, scorers: scorers);
 }
 
@@ -127,13 +132,21 @@ class AssistantResultDialog extends StatelessWidget {
         children: [
           FlagDisc(code(id), size: 32),
           const SizedBox(height: AppSpacing.xs),
-          Text(
-            name(id),
-            maxLines: 2,
-            textAlign: TextAlign.center,
-            overflow: TextOverflow.ellipsis,
-            style: nameStyle,
-          ),
+          // One word ("Netherlands") shrinks to fit rather than breaking
+          // mid-word; a name of several words may take two lines.
+          if (name(id).contains(' '))
+            Text(
+              name(id),
+              maxLines: 2,
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              style: nameStyle,
+            )
+          else
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(name(id), maxLines: 1, style: nameStyle),
+            ),
         ],
       ),
     );
