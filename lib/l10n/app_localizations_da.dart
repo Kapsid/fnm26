@@ -19405,6 +19405,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get classicMedalLocked => 'Kræver Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Mester';
 
   @override
@@ -19518,7 +19521,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Alle klassiske turneringer: spil også verdensmesterskaberne i 1982, 1986, 1990, 2002, 2010 og 2022 igen, med de rigtige lodtrækninger.';
+      'Alle klassiske turneringer: spil også verdensmesterskaberne i 1982, 1986, 1990, 2002 og 2010 igen, med de rigtige lodtrækninger.';
 
   @override
   String get editorClassicBlurb =>

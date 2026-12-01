@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -32,9 +33,12 @@ import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/bracket_tree.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+
+part 'classic_run_tablet_layout.dart';
 
 /// A run's home: the next match (or how the run ended), and tabs for the
 /// group tables, the bracket, the tactics and the scorers.
@@ -64,8 +68,12 @@ class ClassicRunScreen extends ConsumerWidget {
   /// The same, from the tactics tab.
   static const Key tacticsTabOpenKey = Key('classic.tab.tactics.open');
 
+  /// The landscape tablet layout's root.
+  static const Key tabletLayoutKey = Key('classic.run.tablet');
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final tablet = useTabletLayout(context, ref);
     final l = AppLocalizations.of(context);
     // The world the run was started on (its database's edits as they were).
     final world = ref.watch(classicRunWorldProvider(year)).valueOrNull;
@@ -92,7 +100,25 @@ class ClassicRunScreen extends ConsumerWidget {
         ),
       );
     } else {
-      body = _RunBody(world: world, edition: edition, run: run.value!);
+      body = tablet
+          ? _RunTabletBody(world: world, edition: edition, run: run.value!)
+          : _RunBody(world: world, edition: edition, run: run.value!);
+    }
+    if (tablet) {
+      return ClassicTabletPage(
+        scaffoldKey: tabletLayoutKey,
+        title: title,
+        onBack: () => context.go('${Routes.classicEdition}?year=$year'),
+        trailing: IconButton(
+          tooltip: l.classicMedalsTitle,
+          icon: Icon(
+            Icons.military_tech_rounded,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+          onPressed: () => context.go('${Routes.classicMedals}?year=$year'),
+        ),
+        child: body,
+      );
     }
     return Scaffold(
       appBar: classicAppBar(
@@ -426,10 +452,17 @@ class _ResultCard extends ConsumerWidget {
 }
 
 class _GroupsTab extends StatelessWidget {
-  const _GroupsTab({required this.world, required this.t});
+  const _GroupsTab({
+    required this.world,
+    required this.t,
+    this.wide = false,
+  });
 
   final ClassicWorld world;
   final ClassicTournament t;
+
+  /// A landscape tablet's: the group cards in as many columns as fit.
+  final bool wide;
 
   @override
   Widget build(BuildContext context) {
@@ -477,6 +510,9 @@ class _GroupsTab extends StatelessWidget {
         style: AppTypography.labelLarge.copyWith(fontWeight: FontWeight.w800),
       ),
     );
+    // On a tablet the cards stand side by side; on a phone one under another.
+    List<Widget> columns(List<Widget> cards) =>
+        wide ? [ClassicTileWrap(children: cards)] : cards;
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.marginMobile),
       children: [
@@ -489,34 +525,38 @@ class _GroupsTab extends StatelessWidget {
         ),
         if (second != null) ...[
           heading(l.classicSecondRound),
-          for (final g in secondOrder)
+          ...columns([
+            for (final g in secondOrder)
+              _groupCard(
+                context,
+                l,
+                group: g,
+                table: second[secondNames.indexOf(g)],
+                through: (i, _) => i == 0,
+                fixtures: [
+                  for (final f in t.run.fixtures)
+                    if (f.isSecondGroup && f.group == g) f,
+                ],
+                rowKey: ClassicRunScreen.secondRowKey,
+              ),
+          ]),
+          heading(l.classicFirstRound),
+        ],
+        ...columns([
+          for (final g in order)
             _groupCard(
               context,
               l,
               group: g,
-              table: second[secondNames.indexOf(g)],
-              through: (i, _) => i == 0,
+              table: tableOf[g]!,
+              through: (i, id) => i < 2 || thirdsThrough.contains(id),
               fixtures: [
                 for (final f in t.run.fixtures)
-                  if (f.isSecondGroup && f.group == g) f,
+                  if (f.round == ClassicFormat.groupRound && f.group == g) f,
               ],
-              rowKey: ClassicRunScreen.secondRowKey,
+              rowKey: ClassicRunScreen.groupRowKey,
             ),
-          heading(l.classicFirstRound),
-        ],
-        for (final g in order)
-          _groupCard(
-            context,
-            l,
-            group: g,
-            table: tableOf[g]!,
-            through: (i, id) => i < 2 || thirdsThrough.contains(id),
-            fixtures: [
-              for (final f in t.run.fixtures)
-                if (f.round == ClassicFormat.groupRound && f.group == g) f,
-            ],
-            rowKey: ClassicRunScreen.groupRowKey,
-          ),
+        ]),
         // The career's ladder of the thirds, under a 48-team or a 24-team
         // stage.
         if (thirds.length > thirdsThrough.length && thirdsThrough.isNotEmpty)
@@ -794,10 +834,17 @@ class _BracketTab extends StatelessWidget {
 /// only: the XI, the bench and the rest are set on the tactics screen, the
 /// one place for them, which every row and the button open.
 class _TacticsTab extends StatelessWidget {
-  const _TacticsTab({required this.world, required this.t});
+  const _TacticsTab({
+    required this.world,
+    required this.t,
+    this.padding = const EdgeInsets.all(AppSpacing.marginMobile),
+  });
 
   final ClassicWorld world;
   final ClassicTournament t;
+
+  /// Round the list: the phone's margins, or a tablet pane's.
+  final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) {
@@ -813,7 +860,7 @@ class _TacticsTab extends StatelessWidget {
         ? null
         : () => openClassicTactics(context, t.edition.year);
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.marginMobile),
+      padding: padding,
       children: [
         AppCard(
           onTap: open,

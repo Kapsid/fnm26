@@ -126,24 +126,27 @@ void main() {
       }
     });
 
-    test('the pricing: six free editions, six with Unlimited', () {
-      expect(
-        {for (final y in ClassicEdition.years) y: world.edition(y).free},
-        {
-          2026: true,
-          2022: false,
-          2018: true,
-          2014: true,
-          2010: false,
-          2006: true,
-          2002: false,
-          1998: true,
-          1994: true,
-          1990: false,
-          1986: false,
-          1982: false,
-        },
-      );
-    });
+    test(
+      'the pricing: seven free editions (Qatar 2022 among them), five with Unlimited',
+      () {
+        expect(
+          {for (final y in ClassicEdition.years) y: world.edition(y).free},
+          {
+            2026: true,
+            2022: true,
+            2018: true,
+            2014: true,
+            2010: false,
+            2006: true,
+            2002: false,
+            1998: true,
+            1994: true,
+            1990: false,
+            1986: false,
+            1982: false,
+          },
+        );
+      },
+    );
   });
 }

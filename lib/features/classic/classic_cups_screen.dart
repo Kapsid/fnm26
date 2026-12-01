@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -16,8 +17,11 @@ import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_widgets.dart';
 import 'package:fnm/features/classic/scenes/classic_scene_view.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
+
+part 'classic_cups_tablet_layout.dart';
 
 /// The Classic Cups home: the seven editions, newest first, each with its
 /// hosts, its field, the real champion, the medals earned and a lock where
@@ -29,8 +33,12 @@ class ClassicCupsScreen extends ConsumerWidget {
   static Key editionKey(int year) => Key('classic.edition.$year');
   static const Key medalsKey = Key('classic.medals');
 
+  /// The landscape tablet layout's root.
+  static const Key tabletLayoutKey = Key('classic.cups.tablet');
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (useTabletLayout(context, ref)) return const _CupsTabletLayout();
     final l = AppLocalizations.of(context);
     final world = ref.watch(classicWorldProvider);
     final records = ref.watch(classicRecordsProvider).valueOrNull ?? const [];

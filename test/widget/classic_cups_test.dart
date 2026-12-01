@@ -26,6 +26,7 @@ import 'package:fnm/features/classic/classic_match_host.dart';
 import 'package:fnm/features/classic/classic_medals_screen.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_run_screen.dart';
+import 'package:fnm/features/classic/classic_widgets.dart';
 import 'package:fnm/features/classic/classic_tactics_host.dart';
 import 'package:fnm/features/home/home_screen.dart';
 import 'package:fnm/features/match/match_preview_screen.dart';
@@ -277,7 +278,7 @@ void main() {
   testWidgets('a locked edition can be browsed; starting it opens the '
       'paywall', (tester) async {
     final save = await seed(tester);
-    await pumpRoute(tester, save, '${Routes.classicEdition}?year=2022');
+    await pumpRoute(tester, save, '${Routes.classicEdition}?year=2010');
     expect(find.byKey(ClassicEditionScreen.lockedNoteKey), findsOneWidget);
     expect(find.text('Group C'), findsOneWidget);
     await tap(tester, find.byKey(ClassicEditionScreen.nationKey(id('ARG'))));
@@ -285,19 +286,80 @@ void main() {
     await settle(tester);
     expect(find.byType(PaywallSheet), findsOneWidget);
     final run = await tester.runAsync(
-      () => save.container.read(classicStoreProvider).run(2022),
+      () => save.container.read(classicStoreProvider).run(2010),
     );
     expect(run, isNull);
   });
 
   testWidgets('with Unlimited the same edition starts', (tester) async {
     final save = await seed(tester, premium: true);
-    await pumpRoute(tester, save, '${Routes.classicEdition}?year=2022');
+    await pumpRoute(tester, save, '${Routes.classicEdition}?year=2010');
     expect(find.byKey(ClassicEditionScreen.lockedNoteKey), findsNothing);
     await tap(tester, find.byKey(ClassicEditionScreen.nationKey(id('ARG'))));
     await tester.tap(find.byKey(ClassicEditionScreen.startKey));
     await settle(tester);
     expect(find.byType(ClassicRunScreen), findsOneWidget);
+  });
+
+  testWidgets('Qatar 2022 is free: it starts without Unlimited', (
+    tester,
+  ) async {
+    final save = await seed(tester);
+    await pumpRoute(tester, save, Routes.classic);
+    expect(
+      find.descendant(
+        of: find.byKey(ClassicCupsScreen.editionKey(2022)),
+        matching: find.byType(ClassicLockBadge),
+      ),
+      findsNothing,
+    );
+    await pumpRoute(tester, save, '${Routes.classicEdition}?year=2022');
+    expect(find.byKey(ClassicEditionScreen.lockedNoteKey), findsNothing);
+    expect(find.byKey(ClassicEditionScreen.unlimitedKey), findsNothing);
+    await tap(tester, find.byKey(ClassicEditionScreen.nationKey(id('ARG'))));
+    await tester.tap(find.byKey(ClassicEditionScreen.startKey));
+    await settle(tester);
+    expect(find.byType(ClassicRunScreen), findsOneWidget);
+    final run = await tester.runAsync(
+      () => save.container.read(classicStoreProvider).run(2022),
+    );
+    expect(run!.nationId, id('ARG'));
+  });
+
+  testWidgets('every other locked edition wears an UNLIMITED badge', (
+    tester,
+  ) async {
+    final save = await seed(tester);
+    await pumpRoute(tester, save, Routes.classic);
+    for (final y in [2010, 2002, 1990, 1986, 1982]) {
+      final badge = find.descendant(
+        of: find.byKey(ClassicCupsScreen.editionKey(y)),
+        matching: find.text('UNLIMITED'),
+      );
+      await tester.scrollUntilVisible(
+        find.byKey(ClassicCupsScreen.editionKey(y)),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(badge, findsOneWidget, reason: '$y');
+    }
+    expect(find.text('PRO'), findsNothing);
+    expect(find.text('Pro'), findsNothing);
+  });
+
+  testWidgets("a locked edition's Unlimited button opens the paywall", (
+    tester,
+  ) async {
+    final save = await seed(tester);
+    await pumpRoute(tester, save, '${Routes.classicEdition}?year=1986');
+    await tap(tester, find.byKey(ClassicEditionScreen.unlimitedKey));
+    expect(find.byType(PaywallSheet), findsOneWidget);
+  });
+
+  testWidgets('with Unlimited no edition has the button', (tester) async {
+    final save = await seed(tester, premium: true);
+    await pumpRoute(tester, save, '${Routes.classicEdition}?year=1986');
+    expect(find.byKey(ClassicEditionScreen.unlimitedKey), findsNothing);
   });
 
   testWidgets('1982 to 1990 need Unlimited; 1994 and 1998 are free, by '
@@ -391,7 +453,8 @@ void main() {
         ),
       );
       await store.addRecord(
-        ClassicRecord(year: 2022, nationId: id('ARG'), champion: true),
+        // A locked edition's (a record kept from when Unlimited was owned).
+        ClassicRecord(year: 2010, nationId: id('ARG'), champion: true),
       );
     });
     await pumpRoute(tester, save, Routes.classicMedals);
@@ -424,8 +487,11 @@ void main() {
       ),
       findsOneWidget,
     );
+    // 2010, the first locked edition down the list.
     await tester.scrollUntilVisible(
-      find.text('Needs Unlimited').first,
+      find.byKey(
+        ClassicMedalsScreen.editionMedalKey(2010, EditionMedal.champion),
+      ),
       200,
       scrollable: list,
     );

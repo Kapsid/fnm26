@@ -19728,6 +19728,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get classicMedalLocked => 'يحتاج إلى الإصدار غير المحدود';
 
   @override
+  String get classicUnlimited => 'غير المحدود';
+
+  @override
   String get classicMedalChampion => 'البطل';
 
   @override
@@ -19840,7 +19843,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'كل الكؤوس الكلاسيكية: أعد خوض بطولات العالم 1982 و1986 و1990 و2002 و2010 و2022 أيضًا، بقرعاتها الحقيقية.';
+      'كل الكؤوس الكلاسيكية: أعد خوض بطولات العالم 1982 و1986 و1990 و2002 و2010 أيضًا، بقرعاتها الحقيقية.';
 
   @override
   String get editorClassicBlurb =>

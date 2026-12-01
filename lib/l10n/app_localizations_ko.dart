@@ -18765,6 +18765,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get classicMedalLocked => 'Unlimited 필요';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => '우승';
 
   @override
@@ -18871,7 +18874,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      '모든 클래식 컵: 1982년, 1986년, 1990년, 2002년, 2010년, 2022년 세계 선수권도 실제 조 추첨 그대로 다시 플레이하세요.';
+      '모든 클래식 컵: 1982년, 1986년, 1990년, 2002년, 2010년 세계 선수권도 실제 조 추첨 그대로 다시 플레이하세요.';
 
   @override
   String get editorClassicBlurb => '지난 모든 세계 선수권의 대표팀: 전력, 유니폼, 선수.';

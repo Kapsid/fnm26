@@ -29940,6 +29940,10 @@
     "description": "Section of medals across every edition."
   },
   "classicMedalLocked": "Needs Unlimited",
+  "classicUnlimited": "Unlimited",
+  "@classicUnlimited": {
+    "description": "The Unlimited product's name on Classic Cups: the badge on an edition that needs it (shown in capitals) and the button on a locked edition's page that opens the paywall."
+  },
   "@classicMedalLocked": {
     "description": "A medal of an edition that needs the premium unlock."
   },
@@ -30084,9 +30088,9 @@
   "@classicRuleGoldenGoal": {
     "description": "A Classic Cup edition's rule, on its page (1998): the first goal in extra time ends the match."
   },
-  "paywallBenefitClassicCups": "Every Classic Cup: replay the 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.",
+  "paywallBenefitClassicCups": "Every Classic Cup: replay the 1982, 1986, 1990, 2002 and 2010 World Championships too, with their real draws.",
   "@paywallBenefitClassicCups": {
-    "description": "Paywall benefit line: the Classic Cups editions that need Unlimited (1982, 1986, 1990, 2002, 2010, 2022)."
+    "description": "Paywall benefit line: the Classic Cups editions that need Unlimited (1982, 1986, 1990, 2002, 2010)."
   },
   "editorClassicBlurb": "The teams of every past World Championship: strength, kit and players.",
   "@editorClassicBlurb": {

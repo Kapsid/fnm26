@@ -19068,6 +19068,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get classicMedalLocked => 'ต้องมี Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'แชมป์';
 
   @override
@@ -19181,7 +19184,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'ทัวร์นาเมนต์คลาสสิกทุกรายการ: เล่นชิงแชมป์โลกปี 1982, 1986, 1990, 2002, 2010 และ 2022 อีกครั้งด้วยผลจับสลากจริง';
+      'ทัวร์นาเมนต์คลาสสิกทุกรายการ: เล่นชิงแชมป์โลกปี 1982, 1986, 1990, 2002 และ 2010 อีกครั้งด้วยผลจับสลากจริง';
 
   @override
   String get editorClassicBlurb =>

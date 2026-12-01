@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -26,6 +27,8 @@ import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'classic_edition_tablet_layout.dart';
+
 /// One edition: its hosts, the run in progress if there is one, and every
 /// group of the real draw. Each nation shows its strength then and a gold
 /// mark when it has already won this edition; a tap opens its sheet, where
@@ -44,6 +47,9 @@ class ClassicEditionScreen extends ConsumerStatefulWidget {
   static const Key abandonKey = Key('classic.abandon');
   static const Key lockedNoteKey = Key('classic.lockedNote');
 
+  /// On a locked edition: opens the paywall, where Unlimited is bought.
+  static const Key unlimitedKey = Key('classic.unlimited');
+
   /// The line naming the edition's own rules (two points, best thirds, a
   /// second group stage, the golden goal), where it has any.
   static const Key rulesKey = Key('classic.rules');
@@ -53,6 +59,9 @@ class ClassicEditionScreen extends ConsumerStatefulWidget {
 
   /// The line on the run card naming the database the run plays.
   static const Key runWorldKey = Key('classic.runWorld');
+
+  /// The landscape tablet layout's root.
+  static const Key tabletLayoutKey = Key('classic.edition.tablet');
 
   @override
   ConsumerState<ClassicEditionScreen> createState() =>
@@ -73,6 +82,7 @@ class _ClassicEditionScreenState extends ConsumerState<ClassicEditionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (useTabletLayout(context, ref)) return _EditionTabletLayout(year: year);
     final l = AppLocalizations.of(context);
     final world = ref.watch(
       classicPackWorldProvider(ref.watch(classicWorldChoiceProvider)),
@@ -108,10 +118,18 @@ class _ClassicEditionScreenState extends ConsumerState<ClassicEditionScreen> {
 }
 
 class _EditionBody extends ConsumerWidget {
-  const _EditionBody({required this.world, required this.edition});
+  const _EditionBody({
+    required this.world,
+    required this.edition,
+    this.wide = false,
+  });
 
   final ClassicWorld world;
   final ClassicEdition edition;
+
+  /// The landscape tablet's: the edition and the run on the left, the draw
+  /// over the rest of the width.
+  final bool wide;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -123,106 +141,158 @@ class _EditionBody extends ConsumerWidget {
       for (final r in records)
         if (r.year == edition.year && r.champion) r.nationId,
     };
-    return ClassicPage(
-      child: ListView(
-        padding: const EdgeInsets.all(AppSpacing.marginMobile),
+    final about = <Widget>[
+      // The edition's scene, lagging a little as the page scrolls.
+      ClassicSceneHeader(year: edition.year),
+      const SizedBox(height: AppSpacing.md),
+      Row(
         children: [
-          // The edition's scene, lagging a little as the page scrolls.
-          ClassicSceneHeader(year: edition.year),
-          const SizedBox(height: AppSpacing.md),
-          Row(
+          for (final h in edition.hosts)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
+              child: ClassicFlag(
+                classicCode(world, h, edition: edition),
+                width: 30,
+              ),
+            ),
+          const SizedBox(width: AppSpacing.xs),
+          Expanded(
+            child: Text(
+              classicEditionLabel(l, world, edition),
+              style: AppTypography.titleMedium.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+        ],
+      ),
+      const SizedBox(height: AppSpacing.xs),
+      Text(
+        '${l.classicTeamsCount(edition.fieldSize)} · '
+        '${l.classicRealChampion(
+          classicNationName(
+            l,
+            world,
+            edition.result.champion,
+            edition: edition,
+          ),
+        )}',
+        style: AppTypography.bodySmall.copyWith(
+          color: AppColors.onSurfaceVariant,
+        ),
+      ),
+      // The era's rules where they differ from today's.
+      if (classicRuleLines(l, edition) case final rules
+          when rules.isNotEmpty) ...[
+        const SizedBox(height: 2),
+        Text(
+          rules.join(' · '),
+          key: ClassicEditionScreen.rulesKey,
+          style: AppTypography.bodySmall.copyWith(
+            color: AppColors.onSurfaceVariant,
+          ),
+        ),
+      ],
+      if (!playable) ...[
+        const SizedBox(height: AppSpacing.sm),
+        AppCard(
+          key: ClassicEditionScreen.lockedNoteKey,
+          color: AppColors.warning.withValues(alpha: 0.08),
+          onTap: () => showPaywall(context),
+          child: Row(
             children: [
-              for (final h in edition.hosts)
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
-                  child: ClassicFlag(
-                    classicCode(world, h, edition: edition),
-                    width: 30,
-                  ),
-                ),
-              const SizedBox(width: AppSpacing.xs),
+              const Icon(Icons.lock_rounded, color: AppColors.warning),
+              const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  classicEditionLabel(l, world, edition),
-                  style: AppTypography.titleMedium.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
+                  l.classicLockedNote,
+                  style: AppTypography.bodySmall,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            '${l.classicTeamsCount(edition.fieldSize)} · '
-            '${l.classicRealChampion(
-              classicNationName(
-                l,
-                world,
-                edition.result.champion,
-                edition: edition,
-              ),
-            )}',
-            style: AppTypography.bodySmall.copyWith(
-              color: AppColors.onSurfaceVariant,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        FilledButton.icon(
+          key: ClassicEditionScreen.unlimitedKey,
+          style: FilledButton.styleFrom(
+            minimumSize: const Size.fromHeight(AppSpacing.minHitArea),
+          ),
+          onPressed: () => showPaywall(context),
+          icon: const Icon(Icons.lock_open_rounded),
+          label: Text(l.classicUnlimited),
+        ),
+      ],
+      if (run != null && !run.finished) ...[
+        const SizedBox(height: AppSpacing.sm),
+        _RunCard(world: world, edition: edition, run: run),
+      ],
+    ];
+    final pick = <Widget>[
+      // The database a new run is started on: its Classic Cups edits are
+      // the teams below.
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: WorldPickerChip(
+          key: ClassicEditionScreen.worldKey,
+          worldId: ref.watch(classicWorldChoiceProvider),
+          onChosen: (id) => chooseClassicWorld(
+            ProviderScope.containerOf(context, listen: false),
+            id,
+          ),
+        ),
+      ),
+      const SizedBox(height: AppSpacing.sm),
+      Text(
+        l.classicPickNation,
+        style: AppTypography.labelLarge.copyWith(
+          color: Theme.of(context).colorScheme.primary,
+        ),
+      ),
+    ];
+    final groups = [
+      for (final g in edition.groupNames)
+        _GroupCard(
+          world: world,
+          edition: edition,
+          group: g,
+          wonWith: wonWith,
+          run: run,
+        ),
+    ];
+    if (wide) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            width: _EditionTabletLayout.infoWidth,
+            child: ListView(children: about),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: ListView(
+              children: [
+                ...pick,
+                const SizedBox(height: AppSpacing.sm),
+                ClassicTileWrap(
+                  minTileWidth: 240,
+                  maxColumns: 4,
+                  runSpacing: AppSpacing.sm,
+                  children: groups,
+                ),
+              ],
             ),
           ),
-          // The era's rules where they differ from today's.
-          if (classicRuleLines(l, edition) case final rules
-              when rules.isNotEmpty) ...[
-            const SizedBox(height: 2),
-            Text(
-              rules.join(' · '),
-              key: ClassicEditionScreen.rulesKey,
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
-            ),
-          ],
-          if (!playable) ...[
-            const SizedBox(height: AppSpacing.sm),
-            AppCard(
-              key: ClassicEditionScreen.lockedNoteKey,
-              color: AppColors.warning.withValues(alpha: 0.08),
-              onTap: () => showPaywall(context),
-              child: Row(
-                children: [
-                  const Icon(Icons.lock_rounded, color: AppColors.warning),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      l.classicLockedNote,
-                      style: AppTypography.bodySmall,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-          if (run != null && !run.finished) ...[
-            const SizedBox(height: AppSpacing.sm),
-            _RunCard(world: world, edition: edition, run: run),
-          ],
+        ],
+      );
+    }
+    return ClassicPage(
+      child: ListView(
+        padding: const EdgeInsets.all(AppSpacing.marginMobile),
+        children: [
+          ...about,
           const SizedBox(height: AppSpacing.md),
-          // The database a new run is started on: its Classic Cups edits
-          // are the teams below.
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: WorldPickerChip(
-              key: ClassicEditionScreen.worldKey,
-              worldId: ref.watch(classicWorldChoiceProvider),
-              onChosen: (id) => chooseClassicWorld(
-                ProviderScope.containerOf(context, listen: false),
-                id,
-              ),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            l.classicPickNation,
-            style: AppTypography.labelLarge.copyWith(
-              color: Theme.of(context).colorScheme.primary,
-            ),
-          ),
+          ...pick,
           const SizedBox(height: AppSpacing.sm),
           LayoutBuilder(
             builder: (context, box) {
@@ -233,17 +303,7 @@ class _EditionBody extends ConsumerWidget {
                 spacing: AppSpacing.sm,
                 runSpacing: AppSpacing.sm,
                 children: [
-                  for (final g in edition.groupNames)
-                    SizedBox(
-                      width: w,
-                      child: _GroupCard(
-                        world: world,
-                        edition: edition,
-                        group: g,
-                        wonWith: wonWith,
-                        run: run,
-                      ),
-                    ),
+                  for (final card in groups) SizedBox(width: w, child: card),
                 ],
               );
             },

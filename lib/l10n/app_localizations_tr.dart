@@ -19317,6 +19317,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get classicMedalLocked => 'Unlimited gerekir';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Şampiyon';
 
   @override
@@ -19431,7 +19434,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Tüm klasik turnuvalar: 1982, 1986, 1990, 2002, 2010 ve 2022 Dünya Şampiyonalarını da gerçek kuralarıyla yeniden oyna.';
+      'Tüm klasik turnuvalar: 1982, 1986, 1990, 2002 ve 2010 Dünya Şampiyonalarını da gerçek kuralarıyla yeniden oyna.';
 
   @override
   String get editorClassicBlurb =>

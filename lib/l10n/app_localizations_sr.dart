@@ -19764,6 +19764,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String get classicMedalLocked => 'Потребан Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Шампион';
 
   @override
@@ -19879,7 +19882,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Сви класични турнири: поново одиграј и светска првенства 1982, 1986, 1990, 2002, 2010. и 2022, са правим жребовима.';
+      'Сви класични турнири: поново одиграј и светска првенства 1982, 1986, 1990, 2002. и 2010, са правим жребовима.';
 
   @override
   String get editorClassicBlurb =>

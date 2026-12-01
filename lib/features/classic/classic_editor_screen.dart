@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -22,10 +23,12 @@ import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_widgets.dart';
 import 'package:fnm/features/editor/editor_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:fnm/shared/tablet/adaptive_sheet.dart';
+import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+
+part 'classic_editor_tablet_layout.dart';
 
 /// The Classic Cups section of database [packId]: every edition's teams
 /// and host stadiums; one team's strength, kit and squad; one edition's
@@ -57,6 +60,9 @@ class ClassicEditorScreen extends ConsumerWidget {
   static Key teamKey(int year, int nationId) =>
       Key('classicEditor.team.$year.$nationId');
   static Key stadiumsKey(int year) => Key('classicEditor.stadiums.$year');
+
+  /// An edition in the tablet layout's list.
+  static Key editionKey(int year) => Key('classicEditor.edition.$year');
   static Key playerKey(int index) => Key('classicEditor.player.$index');
   static Key removePlayerKey(int index) =>
       Key('classicEditor.removePlayer.$index');
@@ -80,8 +86,12 @@ class ClassicEditorScreen extends ConsumerWidget {
   static const Key capacityFieldKey = Key('classicEditor.capacity');
   static const Key saveStadiumKey = Key('classicEditor.saveStadium');
 
+  /// The landscape tablet layout's root.
+  static const Key tabletLayoutKey = Key('classicEditor.tablet');
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final tablet = useTabletLayout(context, ref);
     final l = AppLocalizations.of(context);
     final base = ref.watch(classicWorldProvider).valueOrNull;
     final pack = ref.watch(packEditorProvider(packId));
@@ -101,11 +111,19 @@ class ClassicEditorScreen extends ConsumerWidget {
         world: world,
         year: year!,
         nationId: nationId!,
+        wide: tablet,
       );
     } else if (venues) {
-      body = _StadiumsEditor(packId: packId, world: world, year: year!);
+      body = _StadiumsEditor(
+        packId: packId,
+        world: world,
+        year: year!,
+        wide: tablet,
+      );
     } else {
-      body = _Editions(packId: packId, world: world);
+      body = tablet
+          ? _EditionsTablet(packId: packId, world: world, year: year)
+          : _Editions(packId: packId, world: world);
     }
     final title = team
         ? classicNationName(
@@ -117,6 +135,19 @@ class ClassicEditorScreen extends ConsumerWidget {
         : venues
         ? '${l.editorClassicStadiums} · $year'
         : l.classicCupsTitle;
+    void back() => context.go(
+      team || venues
+          ? classicEditorLocation(packId)
+          : editorPackLocation(packId),
+    );
+    if (tablet) {
+      return ClassicTabletPage(
+        scaffoldKey: tabletLayoutKey,
+        title: title,
+        onBack: back,
+        child: body,
+      );
+    }
     return Scaffold(
       appBar: classicAppBar(
         context,
@@ -301,12 +332,17 @@ class _TeamEditor extends ConsumerWidget {
     required this.world,
     required this.year,
     required this.nationId,
+    this.wide = false,
   });
 
   final int packId;
   final ClassicWorld world;
   final int year;
   final int nationId;
+
+  /// A landscape tablet's: the strength and kit in a pane on the left, the
+  /// squad in one on the right.
+  final bool wide;
 
   ClassicTeamEdit get _edit =>
       world.edits.of(year, nationId) ?? const ClassicTeamEdit();
@@ -365,136 +401,141 @@ class _TeamEditor extends ConsumerWidget {
         ),
       ],
     );
-    final header = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Expanded(child: _heading(l.nationsStrength)),
-            TextButton.icon(
-              key: ClassicEditorScreen.resetKey,
-              onPressed: world.edits.of(year, nationId) == null
-                  ? null
-                  : () => _save(ref, null),
-              icon: const Icon(Icons.restart_alt_rounded),
-              label: Text(l.editorClassicReset),
-            ),
-          ],
-        ),
-        slider(
-          l.teamOverall,
-          team.overall,
-          key: ClassicEditorScreen.overallKey,
-          (v) => _edit.copyWith(
-            overall: v,
-            star: v > team.star ? v : team.star,
-            depth: v <= team.depth ? v - 1 : team.depth,
+    final strengthAndKit = <Widget>[
+      Row(
+        children: [
+          Expanded(child: _heading(l.nationsStrength)),
+          TextButton.icon(
+            key: ClassicEditorScreen.resetKey,
+            onPressed: world.edits.of(year, nationId) == null
+                ? null
+                : () => _save(ref, null),
+            icon: const Icon(Icons.restart_alt_rounded),
+            label: Text(l.editorClassicReset),
           ),
+        ],
+      ),
+      slider(
+        l.teamOverall,
+        team.overall,
+        key: ClassicEditorScreen.overallKey,
+        (v) => _edit.copyWith(
+          overall: v,
+          star: v > team.star ? v : team.star,
+          depth: v <= team.depth ? v - 1 : team.depth,
         ),
-        slider(
-          l.editorClassicStar,
-          team.star,
-          max: 99,
-          (v) => _edit.copyWith(star: v < team.overall ? team.overall : v),
-        ),
-        slider(
-          l.editorClassicDepth,
-          team.depth,
-          min: 40,
-          (v) =>
-              _edit.copyWith(depth: v >= team.overall ? team.overall - 1 : v),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _heading(l.editorClassicKit),
-        const SizedBox(height: AppSpacing.xs),
-        for (final (label, current, primary) in [
-          (l.editorClassicPrimary, kit.primary, true),
-          (l.editorClassicSecondary, kit.secondary, false),
-        ])
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 110,
-                  child: Text(label, style: AppTypography.bodySmall),
-                ),
-                Expanded(
-                  child: Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      for (final c in _kitPalette)
-                        GestureDetector(
-                          onTap: () => _save(
-                            ref,
-                            primary
-                                ? _edit.copyWith(primaryColor: c)
-                                : _edit.copyWith(secondaryColor: c),
-                          ),
-                          child: Container(
-                            width: 24,
-                            height: 24,
-                            decoration: BoxDecoration(
-                              color: _hex(c),
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: current.toUpperCase() == c
-                                    ? AppColors.primary
-                                    : AppColors.outlineVariant,
-                                width: current.toUpperCase() == c ? 3 : 1,
-                              ),
+      ),
+      slider(
+        l.editorClassicStar,
+        team.star,
+        max: 99,
+        (v) => _edit.copyWith(star: v < team.overall ? team.overall : v),
+      ),
+      slider(
+        l.editorClassicDepth,
+        team.depth,
+        min: 40,
+        (v) => _edit.copyWith(depth: v >= team.overall ? team.overall - 1 : v),
+      ),
+      const SizedBox(height: AppSpacing.md),
+      _heading(l.editorClassicKit),
+      const SizedBox(height: AppSpacing.xs),
+      for (final (label, current, primary) in [
+        (l.editorClassicPrimary, kit.primary, true),
+        (l.editorClassicSecondary, kit.secondary, false),
+      ])
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 110,
+                child: Text(label, style: AppTypography.bodySmall),
+              ),
+              Expanded(
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final c in _kitPalette)
+                      GestureDetector(
+                        onTap: () => _save(
+                          ref,
+                          primary
+                              ? _edit.copyWith(primaryColor: c)
+                              : _edit.copyWith(secondaryColor: c),
+                        ),
+                        child: Container(
+                          width: 24,
+                          height: 24,
+                          decoration: BoxDecoration(
+                            color: _hex(c),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: current.toUpperCase() == c
+                                  ? AppColors.primary
+                                  : AppColors.outlineVariant,
+                              width: current.toUpperCase() == c ? 3 : 1,
                             ),
                           ),
                         ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        const SizedBox(height: AppSpacing.md),
-        Row(
-          children: [
-            Expanded(
-              child: Text.rich(
-                TextSpan(
-                  text: l.navSquad,
-                  children: [
-                    TextSpan(
-                      text: '  ${squad.length}/$max',
-                      style: AppTypography.labelSmall.copyWith(
-                        color: AppColors.onSurfaceVariant,
                       ),
-                    ),
                   ],
                 ),
-                key: ClassicEditorScreen.squadCountKey,
-                style: AppTypography.labelLarge.copyWith(
-                  color: AppColors.primary,
-                ),
+              ),
+            ],
+          ),
+        ),
+    ];
+    final squadHeading = <Widget>[
+      Row(
+        children: [
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                text: l.navSquad,
+                children: [
+                  TextSpan(
+                    text: '  ${squad.length}/$max',
+                    style: AppTypography.labelSmall.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+              key: ClassicEditorScreen.squadCountKey,
+              style: AppTypography.labelLarge.copyWith(
+                color: AppColors.primary,
               ),
             ),
-            TextButton.icon(
-              key: ClassicEditorScreen.squadResetKey,
-              onPressed: _edit.changesSquad
-                  ? () => _save(ref, _edit.withoutSquad())
-                  : null,
-              icon: const Icon(Icons.restart_alt_rounded),
-              label: Text(l.editorClassicResetSquad),
-            ),
-          ],
-        ),
-        Text(
-          l.editorClassicSquadRule(
-            ClassicSquads.minSize,
-            max,
-            ClassicSquads.minKeepers,
           ),
-          style: AppTypography.labelSmall.copyWith(
-            color: AppColors.onSurfaceVariant,
+          TextButton.icon(
+            key: ClassicEditorScreen.squadResetKey,
+            onPressed: _edit.changesSquad
+                ? () => _save(ref, _edit.withoutSquad())
+                : null,
+            icon: const Icon(Icons.restart_alt_rounded),
+            label: Text(l.editorClassicResetSquad),
           ),
+        ],
+      ),
+      Text(
+        l.editorClassicSquadRule(
+          ClassicSquads.minSize,
+          max,
+          ClassicSquads.minKeepers,
         ),
+        style: AppTypography.labelSmall.copyWith(
+          color: AppColors.onSurfaceVariant,
+        ),
+      ),
+    ];
+    final header = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ...strengthAndKit,
+        const SizedBox(height: AppSpacing.md),
+        ...squadHeading,
       ],
     );
     final footer = Padding(
@@ -511,72 +552,82 @@ class _TeamEditor extends ConsumerWidget {
         ),
       ),
     );
-    return ClassicPage(
-      child: ReorderableListView.builder(
-        padding: const EdgeInsets.all(AppSpacing.marginMobile),
-        buildDefaultDragHandles: false,
-        header: header,
-        footer: footer,
-        itemCount: squad.length,
-        onReorderItem: (from, to) async {
-          final order = [...slots];
-          final slot = order.removeAt(from);
-          order.insert(to, slot);
-          await _save(ref, _edit.copyWith(order: order));
-        },
-        itemBuilder: (context, i) {
-          final p = squad[i];
-          final slot = slots[i];
-          return ListTile(
-            key: ClassicEditorScreen.playerKey(i),
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            leading: SizedBox(
-              width: 36,
-              child: Text(
-                p.position.name.toUpperCase(),
-                style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w800,
-                ),
+    final squadList = ReorderableListView.builder(
+      padding: const EdgeInsets.all(AppSpacing.marginMobile),
+      buildDefaultDragHandles: false,
+      header: wide
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: squadHeading,
+            )
+          : header,
+      footer: footer,
+      itemCount: squad.length,
+      onReorderItem: (from, to) async {
+        final order = [...slots];
+        final slot = order.removeAt(from);
+        order.insert(to, slot);
+        await _save(ref, _edit.copyWith(order: order));
+      },
+      itemBuilder: (context, i) {
+        final p = squad[i];
+        final slot = slots[i];
+        return ListTile(
+          key: ClassicEditorScreen.playerKey(i),
+          dense: true,
+          contentPadding: EdgeInsets.zero,
+          leading: SizedBox(
+            width: 36,
+            child: Text(
+              p.position.name.toUpperCase(),
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.primary,
+                fontWeight: FontWeight.w800,
               ),
             ),
-            title: Text(p.name, style: AppTypography.bodyMedium),
-            subtitle: Text(
-              l.editorPlayerAgeShort(p.age),
-              style: AppTypography.labelSmall,
-            ),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (_edit.players.containsKey(slot)) _editedMark,
-                Text('${p.overall}', style: AppTypography.labelLarge),
-                IconButton(
-                  key: ClassicEditorScreen.removePlayerKey(i),
-                  tooltip: l.editorClassicRemovePlayer,
-                  visualDensity: VisualDensity.compact,
-                  icon: const Icon(Icons.remove_circle_outline_rounded),
-                  onPressed: ClassicSquads.canRemove(squad, p)
-                      ? () => _remove(ref, slots, slot)
-                      : null,
-                ),
-                ReorderableDragStartListener(
-                  index: i,
-                  child: const Padding(
-                    padding: EdgeInsets.all(AppSpacing.xs),
-                    child: Icon(
-                      Icons.drag_handle_rounded,
-                      color: AppColors.onSurfaceVariant,
-                    ),
+          ),
+          title: Text(p.name, style: AppTypography.bodyMedium),
+          subtitle: Text(
+            l.editorPlayerAgeShort(p.age),
+            style: AppTypography.labelSmall,
+          ),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (_edit.players.containsKey(slot)) _editedMark,
+              Text('${p.overall}', style: AppTypography.labelLarge),
+              IconButton(
+                key: ClassicEditorScreen.removePlayerKey(i),
+                tooltip: l.editorClassicRemovePlayer,
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(Icons.remove_circle_outline_rounded),
+                onPressed: ClassicSquads.canRemove(squad, p)
+                    ? () => _remove(ref, slots, slot)
+                    : null,
+              ),
+              ReorderableDragStartListener(
+                index: i,
+                child: const Padding(
+                  padding: EdgeInsets.all(AppSpacing.xs),
+                  child: Icon(
+                    Icons.drag_handle_rounded,
+                    color: AppColors.onSurfaceVariant,
                   ),
                 ),
-              ],
-            ),
-            onTap: () => _editPlayer(context, ref, squad, slot, p),
-          );
-        },
-      ),
+              ),
+            ],
+          ),
+          onTap: () => _editPlayer(context, ref, squad, slot, p),
+        );
+      },
     );
+    if (wide) {
+      return _TeamEditorTablet(
+        strengthAndKit: strengthAndKit,
+        squad: squadList,
+      );
+    }
+    return ClassicPage(child: squadList);
   }
 
   Future<void> _remove(WidgetRef ref, List<int> slots, int slot) => _save(
@@ -802,11 +853,16 @@ class _StadiumsEditor extends ConsumerWidget {
     required this.packId,
     required this.world,
     required this.year,
+    this.wide = false,
   });
 
   final int packId;
   final ClassicWorld world;
   final int year;
+
+  /// A landscape tablet's: the opening and final venues in a pane on the
+  /// left, the stadiums in one on the right.
+  final bool wide;
 
   ClassicEdition get _edition => world.edition(year);
 
@@ -843,101 +899,108 @@ class _StadiumsEditor extends ConsumerWidget {
             if (v != null) on(v);
           },
         );
+    final venues = <Widget>[
+      Row(
+        children: [
+          Expanded(child: _heading(l.editorClassicStadiums)),
+          TextButton.icon(
+            key: ClassicEditorScreen.stadiumsResetKey,
+            onPressed: world.edits.venues.containsKey(year)
+                ? () => _save(ref, null)
+                : null,
+            icon: const Icon(Icons.restart_alt_rounded),
+            label: Text(l.editorClassicResetStadiums),
+          ),
+        ],
+      ),
+      const SizedBox(height: AppSpacing.xs),
+      KeyedSubtree(
+        key: ClassicEditorScreen.openingKey,
+        child: picker(
+          l.editorClassicOpeningVenue,
+          edit.opening,
+          (v) => _save(ref, edit.copyWith(opening: v)),
+        ),
+      ),
+      KeyedSubtree(
+        key: ClassicEditorScreen.finalKey,
+        child: picker(
+          l.editorClassicFinalVenue,
+          edit.finalAt,
+          (v) => _save(ref, edit.copyWith(finalAt: v)),
+        ),
+      ),
+    ];
+    final grounds = <Widget>[
+      for (final (i, s) in edit.stadiums.indexed)
+        ListTile(
+          key: ClassicEditorScreen.stadiumKey(i),
+          dense: true,
+          contentPadding: EdgeInsets.zero,
+          leading: multiHost
+              ? ClassicFlag(classicCode(world, s.host))
+              : const Icon(Icons.stadium_rounded, color: AppColors.primary),
+          title: Text(
+            classicGroundName(s),
+            style: AppTypography.bodyMedium,
+          ),
+          subtitle: Text(
+            l.tourSharedVenueSeats(s.city, seats.format(s.seats)),
+            style: AppTypography.labelSmall,
+          ),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (i == edit.opening)
+                Tooltip(
+                  message: l.editorClassicOpeningVenue,
+                  child: const Icon(
+                    Icons.flag_circle_rounded,
+                    size: 18,
+                    color: AppColors.primary,
+                  ),
+                ),
+              if (i == edit.finalAt)
+                Tooltip(
+                  message: l.editorClassicFinalVenue,
+                  child: const Icon(
+                    Icons.emoji_events_rounded,
+                    size: 18,
+                    color: AppColors.primary,
+                  ),
+                ),
+              IconButton(
+                key: ClassicEditorScreen.removeStadiumKey(i),
+                tooltip: l.editorClassicRemoveStadium,
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(Icons.remove_circle_outline_rounded),
+                onPressed: edit.stadiums.length > 1
+                    ? () => _save(ref, edit.without(i))
+                    : null,
+              ),
+            ],
+          ),
+          onTap: () => _editStadium(context, ref, i, s),
+        ),
+      const SizedBox(height: AppSpacing.sm),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: OutlinedButton.icon(
+          key: ClassicEditorScreen.addStadiumKey,
+          onPressed: () => _editStadium(context, ref, null, null),
+          icon: const Icon(Icons.add_rounded),
+          label: Text(l.editorClassicAddStadium),
+        ),
+      ),
+    ];
+    if (wide) return _StadiumsEditorTablet(venues: venues, grounds: grounds);
     return ClassicPage(
       child: ListView(
         padding: const EdgeInsets.all(AppSpacing.marginMobile),
         children: [
-          Row(
-            children: [
-              Expanded(child: _heading(l.editorClassicStadiums)),
-              TextButton.icon(
-                key: ClassicEditorScreen.stadiumsResetKey,
-                onPressed: world.edits.venues.containsKey(year)
-                    ? () => _save(ref, null)
-                    : null,
-                icon: const Icon(Icons.restart_alt_rounded),
-                label: Text(l.editorClassicResetStadiums),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          KeyedSubtree(
-            key: ClassicEditorScreen.openingKey,
-            child: picker(
-              l.editorClassicOpeningVenue,
-              edit.opening,
-              (v) => _save(ref, edit.copyWith(opening: v)),
-            ),
-          ),
-          KeyedSubtree(
-            key: ClassicEditorScreen.finalKey,
-            child: picker(
-              l.editorClassicFinalVenue,
-              edit.finalAt,
-              (v) => _save(ref, edit.copyWith(finalAt: v)),
-            ),
-          ),
+          ...venues,
           const SizedBox(height: AppSpacing.md),
-          for (final (i, s) in edit.stadiums.indexed)
-            ListTile(
-              key: ClassicEditorScreen.stadiumKey(i),
-              dense: true,
-              contentPadding: EdgeInsets.zero,
-              leading: multiHost
-                  ? ClassicFlag(classicCode(world, s.host))
-                  : const Icon(Icons.stadium_rounded, color: AppColors.primary),
-              title: Text(
-                classicGroundName(s),
-                style: AppTypography.bodyMedium,
-              ),
-              subtitle: Text(
-                l.tourSharedVenueSeats(s.city, seats.format(s.seats)),
-                style: AppTypography.labelSmall,
-              ),
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (i == edit.opening)
-                    Tooltip(
-                      message: l.editorClassicOpeningVenue,
-                      child: const Icon(
-                        Icons.flag_circle_rounded,
-                        size: 18,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  if (i == edit.finalAt)
-                    Tooltip(
-                      message: l.editorClassicFinalVenue,
-                      child: const Icon(
-                        Icons.emoji_events_rounded,
-                        size: 18,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  IconButton(
-                    key: ClassicEditorScreen.removeStadiumKey(i),
-                    tooltip: l.editorClassicRemoveStadium,
-                    visualDensity: VisualDensity.compact,
-                    icon: const Icon(Icons.remove_circle_outline_rounded),
-                    onPressed: edit.stadiums.length > 1
-                        ? () => _save(ref, edit.without(i))
-                        : null,
-                  ),
-                ],
-              ),
-              onTap: () => _editStadium(context, ref, i, s),
-            ),
-          const SizedBox(height: AppSpacing.sm),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: OutlinedButton.icon(
-              key: ClassicEditorScreen.addStadiumKey,
-              onPressed: () => _editStadium(context, ref, null, null),
-              icon: const Icon(Icons.add_rounded),
-              label: Text(l.editorClassicAddStadium),
-            ),
-          ),
+          ...grounds,
         ],
       ),
     );

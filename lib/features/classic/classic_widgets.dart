@@ -6,8 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/tablet/screen_header.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
 /// The widest a Classic Cups page grows: a tablet shows it centred.
@@ -26,6 +28,85 @@ class ClassicPage extends StatelessWidget {
       constraints: const BoxConstraints(maxWidth: classicMaxWidth),
       child: child,
     ),
+  );
+}
+
+/// A Classic Cups page on a landscape tablet: the tablet heading (a back
+/// arrow, the title in the edition's accent, an action on the right) over
+/// [child], which takes the rest of the screen and lays itself out in panes.
+class ClassicTabletPage extends StatelessWidget {
+  const ClassicTabletPage({
+    required this.scaffoldKey,
+    required this.title,
+    required this.onBack,
+    required this.child,
+    this.trailing,
+    super.key,
+  });
+
+  /// The layout's key, which tests look for.
+  final Key scaffoldKey;
+  final String title;
+  final VoidCallback onBack;
+  final Widget child;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    key: scaffoldKey,
+    body: SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TabletScreenHeader(
+              title: title,
+              onBack: onBack,
+              trailing: trailing,
+              accent: Theme.of(context).colorScheme.primary,
+            ),
+            Expanded(child: child),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// [children] in as many equal columns as fit [minTileWidth] (at most
+/// [maxColumns]), row by row, [gap] apart across; each child brings its own
+/// space below. For cards of differing heights, in a scrolling list.
+class ClassicTileWrap extends StatelessWidget {
+  const ClassicTileWrap({
+    required this.children,
+    this.minTileWidth = 280,
+    this.maxColumns = 3,
+    this.gap = AppSpacing.sm,
+    this.runSpacing = 0,
+    super.key,
+  });
+
+  final List<Widget> children;
+  final double minTileWidth;
+  final int maxColumns;
+  final double gap;
+  final double runSpacing;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final fit = ((box.maxWidth + gap) / (minTileWidth + gap)).floor();
+      final columns = fit.clamp(1, maxColumns);
+      final w = (box.maxWidth - gap * (columns - 1)) / columns;
+      return Wrap(
+        spacing: gap,
+        runSpacing: runSpacing,
+        children: [
+          for (final c in children) SizedBox(width: w, child: c),
+        ],
+      );
+    },
   );
 }
 
@@ -84,7 +165,8 @@ class ClassicStrengthMeter extends StatelessWidget {
   );
 }
 
-/// A badge for an edition that needs Unlimited.
+/// A badge for an edition that needs Unlimited: the product's name, in
+/// capitals.
 class ClassicLockBadge extends StatelessWidget {
   const ClassicLockBadge({super.key});
 
@@ -103,7 +185,7 @@ class ClassicLockBadge extends StatelessWidget {
           const Icon(Icons.lock_rounded, size: 12, color: AppColors.warning),
           const SizedBox(width: 4),
           Text(
-            l.campaignPro,
+            l.classicUnlimited.capsIn(l.localeName),
             style: AppTypography.labelSmall.copyWith(
               color: AppColors.warning,
               fontWeight: FontWeight.w800,

@@ -19497,6 +19497,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get classicMedalLocked => 'Richiede Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Campione';
 
   @override
@@ -19612,7 +19615,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Tutte le coppe classiche: rivivi anche i Campionati del mondo 1982, 1986, 1990, 2002, 2010 e 2022, con i loro veri sorteggi.';
+      'Tutte le coppe classiche: rivivi anche i Campionati del mondo 1982, 1986, 1990, 2002 e 2010, con i loro veri sorteggi.';
 
   @override
   String get editorClassicBlurb =>

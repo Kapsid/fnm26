@@ -19309,6 +19309,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get classicMedalLocked => 'Unlimited ज़रूरी';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'चैंपियन';
 
   @override
@@ -19421,7 +19424,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'हर क्लासिक कप: 1982, 1986, 1990, 2002, 2010 और 2022 की विश्व चैंपियनशिप भी उनके असली ड्रॉ के साथ फिर से खेलें।';
+      'हर क्लासिक कप: 1982, 1986, 1990, 2002 और 2010 की विश्व चैंपियनशिप भी उनके असली ड्रॉ के साथ फिर से खेलें।';
 
   @override
   String get editorClassicBlurb =>

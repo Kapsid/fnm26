@@ -18716,6 +18716,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get classicMedalLocked => 'Unlimitedが必要';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => '優勝';
 
   @override
@@ -18821,7 +18824,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'すべてのクラシックカップ: 1982年、1986年、1990年、2002年、2010年、2022年の世界選手権も実際の組み合わせで再現してプレイできます。';
+      'すべてのクラシックカップ: 1982年、1986年、1990年、2002年、2010年の世界選手権も実際の組み合わせで再現してプレイできます。';
 
   @override
   String get editorClassicBlurb => '過去のすべての世界選手権の代表: 実力、ユニフォーム、選手。';

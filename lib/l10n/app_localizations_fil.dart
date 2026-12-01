@@ -19428,6 +19428,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get classicMedalLocked => 'Kailangan ng Unlimited';
 
   @override
+  String get classicUnlimited => 'Unlimited';
+
+  @override
   String get classicMedalChampion => 'Kampeon';
 
   @override
@@ -19545,7 +19548,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Bawat klasikong torneo: laruin muli pati ang Kampeonato ng Mundo ng 1982, 1986, 1990, 2002, 2010 at 2022, kasama ang tunay nilang mga draw.';
+      'Bawat klasikong torneo: laruin muli pati ang Kampeonato ng Mundo ng 1982, 1986, 1990, 2002 at 2010, kasama ang tunay nilang mga draw.';
 
   @override
   String get editorClassicBlurb =>
