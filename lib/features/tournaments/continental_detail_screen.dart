@@ -511,9 +511,9 @@ class _Groups extends StatelessWidget {
     final playoff = euro28
         ? GroupAdvancement.euro28PlayoffNations(tables, hosts: hostIds)
         : const <int>{};
-    // The hosts on a held place as things stand: green like the qualifiers,
-    // tagged so a third-placed host's green (or a host off the runners-up
-    // ladder's eight) reads as the held place it is (owner, 1.1.4).
+    // The hosts on a held place as things stand: blue and tagged, apart
+    // from the qualifiers' green, so a host who has not qualified never
+    // reads as one who has (owner, 1.1.4).
     final held = euro28
         ? Euro28.hostPlaces(
             groups: tables,
@@ -559,8 +559,12 @@ class _Groups extends StatelessWidget {
               confederation: Confederation.europe,
               euro28: euro28,
             ),
-            {AppColors.positive, if (playoff.isNotEmpty) AppColors.playoff},
-            note: euro28 && hostIds.isNotEmpty
+            {
+              AppColors.positive,
+              if (playoff.isNotEmpty) AppColors.playoff,
+              if (held.isNotEmpty) AppColors.hostPlace,
+            },
+            hostNote: euro28 && hostIds.isNotEmpty
                 ? hostIds.length > Euro28.maxHostPlaces
                       ? l.euro28LegendHostsMany(hostNames())
                       : l.euro28LegendHosts(hostNames())
@@ -633,7 +637,9 @@ class _Groups extends StatelessWidget {
     final isPlayer = s.nationId == playerNationId;
     // Where each side is headed as things stand, nothing for "still in the
     // race" (owner, 1.1.2).
-    final accent = pos <= directCount || ladder.contains(s.nationId)
+    final accent = held.contains(s.nationId)
+        ? AppColors.hostPlace
+        : pos <= directCount || ladder.contains(s.nationId)
         ? AppColors.positive
         : playoff.contains(s.nationId)
         ? AppColors.playoff

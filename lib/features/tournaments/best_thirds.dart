@@ -84,8 +84,8 @@ class BestThirdsCard extends StatelessWidget {
   final String? playoffDestination;
 
   /// Hosts below the cut who take a held place (Europe's EURO 2028 shape):
-  /// green and tagged, not left blank between the qualifiers and the
-  /// play-off sides.
+  /// blue and tagged, not left blank between the qualifiers and the
+  /// play-off sides, nor green as if they had qualified.
   final Set<int> heldNations;
 
   /// The card heading — override for a runners-up ladder. Null names the
@@ -151,8 +151,7 @@ class BestThirdsCard extends StatelessWidget {
             _thirdRow(
               i + 1,
               thirds[i],
-              advancing:
-                  i < qualifyCount || heldNations.contains(thirds[i].nationId),
+              advancing: i < qualifyCount,
               held:
                   i >= qualifyCount && heldNations.contains(thirds[i].nationId),
               playoff:
@@ -172,7 +171,9 @@ class BestThirdsCard extends StatelessWidget {
     bool held = false,
   }) {
     final isPlayer = s.nationId == playerNationId;
-    final accent = advancing
+    final accent = held
+        ? AppColors.hostPlace
+        : advancing
         ? AppColors.positive
         : playoff
         ? AppColors.playoff
@@ -262,13 +263,13 @@ class HostTag extends StatelessWidget {
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.positive),
+        border: Border.all(color: AppColors.hostPlace),
         borderRadius: BorderRadius.circular(4),
       ),
       child: Text(
         AppLocalizations.of(context).hubHost,
         style: AppTypography.labelSmall.copyWith(
-          color: AppColors.positive,
+          color: AppColors.hostPlace,
           fontSize: 9,
         ),
       ),

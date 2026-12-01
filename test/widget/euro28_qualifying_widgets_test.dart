@@ -126,14 +126,15 @@ void main() {
           g.name,
     ];
     expect(yellow, hasLength(4));
-    // A third is plain; the host fourth is green on its held place.
+    // A third is plain; the host fourth is blue on its held place, apart
+    // from the qualifiers (owner 1.1.4).
     expect(
       stripeOf(tester, name(groups[1].standings[2].nationId)),
       isNot(
         anyOf(AppColors.positive, AppColors.playoff),
       ),
     );
-    expect(stripeOf(tester, name(host)), AppColors.positive);
+    expect(stripeOf(tester, name(host)), AppColors.hostPlace);
     // ...and tagged as the host, so its green does not read as a mistake.
     expect(
       find.descendant(

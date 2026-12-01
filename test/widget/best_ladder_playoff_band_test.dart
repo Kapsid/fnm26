@@ -63,8 +63,8 @@ void main() {
 
   // Owner 1.1.4: France, a host, ninth on Europe's runners-up ladder sat
   // blank between the green eight and the yellow play-off sides. A host on
-  // a held place is green and tagged.
-  testWidgets('a host below the cut on a held place: green, tagged', (
+  // a held place is blue and tagged.
+  testWidgets('a host below the cut on a held place: blue, tagged', (
     tester,
   ) async {
     await tester.pumpApp(

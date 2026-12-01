@@ -87,6 +87,10 @@ abstract final class AppColors {
   /// qualifying). A clear yellow, apart from the orange [warning] amber.
   static const playoff = Color(0xFFF2DC4A);
 
+  /// A host on a place held for it (Europe's EURO 2028 shape): in the
+  /// finals without having qualified, so neither green nor yellow.
+  static const hostPlace = Color(0xFF6FA8FF);
+
   // --- Rating / performance marks (match & player ratings) -----------------
   // One scale, used app-wide. Previously these three hexes were copy-pasted
   // into every screen that drew a rating pill; read [ratingColor] instead.
