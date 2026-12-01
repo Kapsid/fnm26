@@ -3741,19 +3741,19 @@ class MatchEngine {
 
   /// The share of open-play and set-piece goals the video referee checks
   /// with a chance of chalking them off, and the share of those checks that
-  /// do: one goal in five held for that look, one in seventy-five or so
-  /// taken away, a goal chalked off every twenty-five to thirty matches.
-  /// Rare, so the goals a match stay what international football sees:
-  /// nothing compensates for them. (With [varLateCheckShare] he checks a
-  /// goal in four in all.)
-  static const double varCheckShare = 0.2;
-  static const double varDenyShare = 0.065;
+  /// do: one goal in seven held for that look, one in fifty-five or so
+  /// taken away. Fewer checks, more of them biting (owner 1.1.4: a check
+  /// a bit rarer, a goal chalked off a bit less rare; it was a goal in
+  /// five checked, one in seventy-five taken away). Nothing compensates
+  /// for a goal taken away. (With [varLateCheckShare] he checks about a
+  /// goal in six in all.)
+  static const double varCheckShare = 0.14;
+  static const double varDenyShare = 0.13;
 
   /// The goals he holds for a look on top of [varCheckShare], always to
-  /// confirm them: a check a goal in four in all (0.52 a match before,
-  /// about 0.65 now). Drawn off the same roll as [varCheckShare], so the
-  /// goals he chalks off are exactly the ones he always did.
-  static const double varLateCheckShare = 0.06;
+  /// confirm them: a check about a goal in six in all. Drawn off the same
+  /// roll as [varCheckShare], so it never moves a goal.
+  static const double varLateCheckShare = 0.03;
 
   /// The share of the goals he confirms that the assistant had flagged
   /// offside first: the flag goes up, he checks, and the goal is restored

@@ -226,7 +226,9 @@ void main() {
     // (2026-11-29): lab match 66 has a booking at 60 he upgrades to a red,
     // and plays on from there a man down; the other 79 are the same. And
     // for the 1.1.5 pace of the match and the scorer's breather: every
-    // goal-making chance rate moves with the minute and after a goal.
-    expect(h, 982981882);
+    // goal-making chance rate moves with the minute and after a goal. And
+    // for the 1.1.4 video referee rates: fewer checks, more of them chalking
+    // a goal off.
+    expect(h, 2089540414);
   });
 }

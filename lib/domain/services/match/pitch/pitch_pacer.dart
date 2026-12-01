@@ -275,7 +275,7 @@ class PitchPacer {
   /// referee's finger to his ear while the check runs, then his call.
   /// Kept short (1.1.4 owner: "the check is too long"): about a second and
   /// a half of the finger to the ear, then the call.
-  static const double varExtra = 1.8;
+  static const double varExtra = 2.8;
 
   /// The time a shot that ends in the net adds to its moment: the
   /// celebration, and the check when the video referee holds one (a goal

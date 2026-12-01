@@ -295,7 +295,7 @@ void main() {
     // or put wide (40). A defender now chases most chances in the box.
     final n = {'goal': 0, 'miss': 0};
     final away = {'goal': 0, 'miss': 0};
-    for (var seed = 0; seed < 60; seed++) {
+    for (var seed = 0; seed < 150; seed++) {
       final m = labMatch(seed);
       final s = labScript(m, PitchSpeed.mid, seed: seed);
       for (final w in s.windows) {

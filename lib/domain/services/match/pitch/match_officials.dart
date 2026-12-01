@@ -149,7 +149,11 @@ class VarCheckShow {
               w.start,
               w.end - PitchPacer.varExtra - callFor - settle - minCheck,
             );
-        final from = at + settle;
+        // A goal late in its window has the first beat of the celebration
+        // cut short rather than the check and its call run on into the next
+        // moment.
+        final room = w.end - at - minCheck - callFor;
+        final from = at + room.clamp(0.2, settle);
         final until = math.max(w.end, from + minCheck + callFor);
         // Never held past [maxCheck]: a long window shows the call longer
         // instead of a check that drags (1.1.4 owner).

@@ -74,7 +74,7 @@ int _goals(MatchResult r, int nation) => r.events
     .length;
 
 void main() {
-  test('checks about one goal in four, chalks off a few of those, restores '
+  test('checks about one goal in six, chalks off a few of those, restores '
       'a few flagged ones', () {
     var goals = 0;
     var checked = 0;
@@ -117,11 +117,11 @@ void main() {
       '(${(onside / _n).toStringAsFixed(3)} a match); '
       '${(checked / _n).toStringAsFixed(2)} checks a match',
     );
-    // 1.1.x: 0.52 goal checks a match (a fifth of the goals); now a
-    // quarter, about 0.65 a match.
-    expect(checkRate, inInclusiveRange(0.21, 0.30));
-    expect(checked / _n, inInclusiveRange(0.55, 0.8));
-    expect(denyRate, inInclusiveRange(0.02, 0.12));
+    // 1.1.4 (owner): a check a bit rarer, about a goal in six (it was a
+    // quarter, 0.65 a match), and more of them chalk the goal off.
+    expect(checkRate, inInclusiveRange(0.12, 0.2));
+    expect(checked / _n, inInclusiveRange(0.3, 0.55));
+    expect(denyRate, inInclusiveRange(0.06, 0.18));
     expect(denied, greaterThan(0));
     // A flag overruled now and then: about one match in sixteen.
     expect(onside / _n, inInclusiveRange(0.03, 0.1));

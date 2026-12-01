@@ -137,7 +137,7 @@ class _Shot {
   /// The check and its call after the celebration's first beat: the
   /// time `VarCheckShow` needs past the ball going in, less the tail a
   /// goal already has.
-  static const double _checkTail = 1.3;
+  static const double _checkTail = 2.6;
 
   /// How long its ending needs after the ball arrives, in screen seconds.
   double get tail => switch (m.outcome) {
@@ -817,10 +817,19 @@ class _OpenShotPlan extends _Plan {
       ShotOutcome.goal ||
       ShotOutcome.disallowed => shot.ownGoalBy != null ? 1.45 : 1.1,
       ShotOutcome.blocked => 0.3,
-      ShotOutcome.saved => 0.7,
+      // From distance the ball takes longer to reach him: struck at a
+      // flat 0.7 s it arrived with the window over, the keeper short of it.
+      ShotOutcome.saved => math.max(0.7, zone.distanceTo(goal) / 21 + 0.15),
       _ => 0.9,
     };
-    return end - flight - (assister != null && !delivered ? 0.55 : 0);
+    // A goal the video referee checks needs its check after it, inside the
+    // window: struck at the plain deadline it went in with the next moment
+    // already under way, the call given away by the restart.
+    final check = shot.checked ? _Shot._checkTail : 0.0;
+    return end -
+        flight -
+        check -
+        (assister != null && !delivered ? 0.55 : 0);
   }
 
   bool lateCut = false;
@@ -1725,6 +1734,21 @@ class _OpenShotPlan extends _Plan {
         if (m.outcome == ShotOutcome.blocked && bp != null) {
           final me = now.players[s]!;
           return (target: bp + (me - bp).unit * 2.0, maxSpeed: 4.5);
+        }
+        // A man goal-side of him, backing off: he carries it at that
+        // man's pace, not past him (else every marked run ends level and
+        // reads clean through, 1.1.4).
+        final mk = marker;
+        final mp = mk == null ? null : now.players[mk];
+        final me = now.players[s]!;
+        // A goal only, and never one the video referee checks: his check
+        // needs the window's time after the ball is in.
+        if (m.outcome.inNet &&
+            !shot.checked &&
+            mp != null &&
+            depthOf(mp) > depthOf(me) &&
+            mp.distanceTo(me) < 6) {
+          return (target: _strikeFrom(now), maxSpeed: 4.6);
         }
         return (target: _strikeFrom(now), maxSpeed: 6.5);
       }
