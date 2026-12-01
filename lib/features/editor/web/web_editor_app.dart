@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/features/classic/classic_editor_screen.dart';
 import 'package:fnm/core/config/ui_language.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart' show Routes;
@@ -110,6 +111,17 @@ GoRouter webEditorRouter() {
         path: Routes.editorTrophies,
         builder: (context, state) =>
             TrophySectionScreen(packId: idOf(state, 'id')),
+      ),
+      // The Classic Cups section: without it the section's card led back to
+      // the list (every path outside the editor's redirects there).
+      GoRoute(
+        path: Routes.editorClassic,
+        builder: (context, state) => ClassicEditorScreen(
+          packId: idOf(state, 'id'),
+          year: int.tryParse(state.uri.queryParameters['year'] ?? ''),
+          nationId: int.tryParse(state.uri.queryParameters['nation'] ?? ''),
+          stadiums: state.uri.queryParameters['stadiums'] == '1',
+        ),
       ),
     ],
   );
