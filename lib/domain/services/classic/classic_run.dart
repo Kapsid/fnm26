@@ -369,6 +369,48 @@ class ClassicTournament {
     return mine.isEmpty ? null : mine.first;
   }
 
+  /// The run as the manager sees it between matches: the other games of
+  /// his next match day are played already (the match screen shows them
+  /// live beside his own), but kick off with his, so their scores and
+  /// goals stay hidden until his match is played. Otherwise he would
+  /// always start knowing them: a group's last round, a rival tie.
+  ClassicTournament get onScreen {
+    final next = nextMatch;
+    if (next == null) return this;
+    bool sameDay(DateTime d) =>
+        d.year == next.date.year &&
+        d.month == next.date.month &&
+        d.day == next.date.day;
+    final hidden = {
+      for (final f in run.fixtures)
+        if (f.played && !f.involves(me) && sameDay(f.date)) f.id,
+    };
+    if (hidden.isEmpty) return this;
+    final j = run.toJson();
+    j['fixtures'] = [
+      for (final f in run.fixtures)
+        if (hidden.contains(f.id))
+          {...f.toJson()}
+            ..remove('hs')
+            ..remove('as')
+            ..remove('et')
+            ..remove('hp')
+            ..remove('ap')
+        else
+          f.toJson(),
+    ];
+    j['goals'] = [
+      for (final g in run.goals)
+        if (!hidden.contains(g.fixture))
+          [g.fixture, g.minute, g.player, g.nation],
+    ];
+    return ClassicTournament(
+      edition: edition,
+      run: ClassicRun.fromJson(j),
+      squads: squads,
+    );
+  }
+
   /// The players of [nationId] free to play its next match.
   List<Player> availableOf(int nationId) => [
     for (final p in squads[nationId] ?? const <Player>[])

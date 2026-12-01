@@ -438,7 +438,16 @@ class PitchPacer {
       s.outcome.inNet ||
       s.origin == ShotOrigin.penalty ||
       s.outcome == ShotOutcome.woodwork ||
-      s.isBigSave;
+      s.isBigSave ||
+      _bigMiss(s);
+
+  /// A good chance in open play put wide: shown at a goal's length, so it
+  /// can be made as a goal is (a run in behind, a man taken on) and a
+  /// breakaway is not always a goal (1.1.4 feedback).
+  static bool _bigMiss(ShotMoment s) =>
+      s.outcome == ShotOutcome.wide &&
+      s.origin == ShotOrigin.openPlay &&
+      s.xg >= ShotMoment.bigSaveXg;
 
   static double _tier(
     double base,

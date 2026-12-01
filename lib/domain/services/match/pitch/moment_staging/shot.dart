@@ -128,11 +128,22 @@ class _Shot {
   /// behind the line ([after]'s 0.25 s) and the start of its way back.
   static const double _wideBack = 0.4;
 
+  /// A goal the video referee checks: the ball must go in with the check
+  /// and the call still to come inside the window (see `VarCheckShow`),
+  /// or the picture moved on to the kick-off, or to the free kick that
+  /// gives his call away, before he had even begun.
+  late final bool checked = PitchPacer.varCheckOf(p.c.events, m) != null;
+
+  /// The check and its call after the celebration's first beat: the
+  /// time `VarCheckShow` needs past the ball going in, less the tail a
+  /// goal already has.
+  static const double _checkTail = 2.6;
+
   /// How long its ending needs after the ball arrives, in screen seconds.
   double get tail => switch (m.outcome) {
     // An own goal goes in off its man: a beat more.
-    ShotOutcome.goal ||
-    ShotOutcome.disallowed => ownGoalBy != null ? 1.55 : 1.2,
+    ShotOutcome.goal || ShotOutcome.disallowed =>
+      (ownGoalBy != null ? 1.55 : 1.2) + (checked ? _checkTail : 0),
     ShotOutcome.saved => 0.2,
     ShotOutcome.wide => 0.7,
     ShotOutcome.woodwork => 0.8,
@@ -854,6 +865,11 @@ class _OpenShotPlan extends _Plan {
     // The man stepping out to a shot from distance, in front of it.
     final cl = closer;
     if (cl != null && !extra.containsKey(cl)) extra[cl] = _closeSpot(zone);
+    // The man on the shooter, goal-side of where the cut puts him.
+    final mk = marker;
+    if (mk != null && !extra.containsKey(mk)) {
+      extra[mk] = _markSpot(spot);
+    }
     // The scorer up toward the zone, held onside by the cut itself.
     if (setUp) extra[m.shooterId] = at(depthOf(zone) - 1, latOf(zone));
     _ownGoalMan(now, extra);
@@ -1204,9 +1220,51 @@ class _OpenShotPlan extends _Plan {
   /// the spot in front of a shot from outside the box.
   void _pickCloser(ScriptState now) {
     if (resumed || m.header || m.outcome == ShotOutcome.blocked) return;
-    if (depthOf(zone) >= _goalLine - 16.5) return;
+    if (depthOf(zone) >= _goalLine - 16.5) {
+      _pickMarker(now);
+      return;
+    }
     final defs = available(now, opp).where((o) => !now.keepers.contains(o));
     closer = nearest(now, defs, _closeSpot(zone));
+  }
+
+  /// The defender who chases a shooter in the box and stays goal-side of
+  /// him to the strike, a stride off its line: most chances are finished
+  /// with a man on him, not clean through. Without him half the goals on
+  /// the picture were breakaways (1.1.4 feedback). Null for the share that
+  /// is clean through ([_cleanThroughGoal], [_cleanThroughMiss]), and for
+  /// any other shot.
+  int? marker;
+
+  /// The share of chances in the box with nobody but the keeper to beat:
+  /// a goal now and then, a chance he misses or the keeper saves more
+  /// often (a one-on-one is no sure thing).
+  static const double _cleanThroughGoal = 0.12;
+  static const double _cleanThroughMiss = 0.45;
+
+  void _pickMarker(ScriptState now) {
+    final clean = m.outcome.inNet ? _cleanThroughGoal : _cleanThroughMiss;
+    if (_unit(c.seed, 107) < clean) return;
+    final sp = now.players[m.shooterId];
+    final defs = available(
+      now,
+      opp,
+      except: {?shot.blocker, ?shot.ownGoalBy},
+    ).where((o) => !now.keepers.contains(o));
+    // A man already goal-side of him, or level: one left behind has the
+    // whole run to make up, past him facing the ball.
+    final ahead = sp == null
+        ? defs
+        : defs.where((o) => depthOf(now.players[o]!) > depthOf(sp) - 1.5);
+    marker = nearest(now, ahead, sp ?? zone);
+  }
+
+  /// Where [marker] goes: goal-side of the shooter at [from], a stride off
+  /// the line to goal so the shot goes past him.
+  Offset2 _markSpot(Offset2 from) {
+    final ahead = (goal - from).unit;
+    final side = _unit(c.seed, 109) < 0.5 ? 1.0 : -1.0;
+    return from + ahead * 3.3 + Offset2(-ahead.y, ahead.x) * (1.8 * side);
   }
 
   /// Where [closer] stands against a shot from [from]: five metres in
@@ -1339,16 +1397,20 @@ class _OpenShotPlan extends _Plan {
     double weight(_Route r) => switch (r) {
       // A chance made is better to watch than one simply taken: the plain
       // finish keeps a share, the made ones more of it than they had.
-      _Route.through => 1.0 + 3 * math.max(0, direct) + 1.5 * breaks + high,
-      _Route.oneTwo => 0.7 + 2.5 * math.max(0, -direct) + tempo,
-      _Route.cutBack => 0.8 + 2 * i.width / 100 + 1.5 * deep,
-      _Route.carry => 1.3 + 1.5 * deep,
-      _Route.direct => 1.0,
+      // Runs in behind and solo runs are kept for the sides that play
+      // that way: at their old weights most goals were breakaways
+      // (1.1.4 feedback).
+      _Route.through =>
+        0.6 + 2 * math.max(0, direct) + 0.9 * breaks + 0.5 * high,
+      _Route.oneTwo => 0.8 + 2.5 * math.max(0, -direct) + tempo,
+      _Route.cutBack => 0.9 + 2 * i.width / 100 + 1.5 * deep,
+      _Route.carry => 0.8 + 1.0 * deep,
+      _Route.direct => 1.2,
     };
     return (
-      through: (0.42 + 0.45 * math.max(0, direct) + 0.2 * breaks).clamp(
+      through: (0.3 + 0.4 * math.max(0, direct) + 0.15 * breaks).clamp(
         0.0,
-        0.9,
+        0.8,
       ),
       oneTwo: (0.2 + 0.35 * math.max(0, -direct) + 0.15 * tempo).clamp(
         0.0,
@@ -1356,7 +1418,7 @@ class _OpenShotPlan extends _Plan {
       ),
       // Taking a man on: likelier against a deep block, where there is no
       // space to pass into.
-      takeOn: (0.35 + 0.25 * deep).clamp(0.0, 0.6),
+      takeOn: (0.28 + 0.22 * deep).clamp(0.0, 0.5),
       // Pulling it back from the byline: a wide side's chance, likelier
       // against a deep block packed in front of goal.
       cutBack: (0.35 + 0.35 * i.width / 100 + 0.2 * deep).clamp(0.0, 0.8),
@@ -1688,6 +1750,30 @@ class _OpenShotPlan extends _Plan {
         target: me == null ? bp : bp + (me - bp).unit * 1.5,
         maxSpeed: 2.5,
       );
+    }
+    if (id == marker) {
+      final sp = now.players[s];
+      if (sp != null) {
+        // Behind him, he sprints to get goal-side (aiming past the spot,
+        // or he would ease off as he nears it); then he holds it, backing
+        // off no faster than a man facing the ball can.
+        final from = car == s ? now.ball : sp;
+        final spot = _markSpot(from);
+        final me = now.players[id]!;
+        final behind = depthOf(me) < depthOf(from) + 1;
+        // Close to the ball he faces it, and is never quicker than a man
+        // can move that way: from behind he gets past wide of the ball.
+        final near = me.distanceTo(now.ball) < 3.8;
+        if (behind) {
+          final ahead = (goal - from).unit;
+          final out = latOf(me) >= latOf(from) ? 1.0 : -1.0;
+          final wide = from + ahead * 5 + Offset2(-ahead.y, ahead.x) * 4.2;
+          final other = from + ahead * 5 - Offset2(-ahead.y, ahead.x) * 4.2;
+          final pass = (latOf(wide) - latOf(from)) * out >= 0 ? wide : other;
+          return (target: pass, maxSpeed: near ? 5.2 : 8.6);
+        }
+        return (target: spot, maxSpeed: near ? 4.6 : 5.2);
+      }
     }
     if (id == closer) {
       // He faces the ball as he steps across: never a backwards sprint.
