@@ -14,6 +14,44 @@ Duration _at(double t) => Duration(microseconds: (t * 1e6).round());
 
 /// How an open-play chance was made, read off the picture: the ball the
 /// shooter had before he struck it.
+/// Whether the shooter of [m] was clean through when he struck it: no
+/// outfield defender goal-side of him, the ball his for at least 10 m.
+bool _breakaway(PitchScript s, StagedWindow w, ShotMoment m) {
+  final si = s.actorIndexOf(m.shooterId);
+  if (si == null) return false;
+  final dir = attackDir(
+    home: m.teamNationId == s.homeNationId,
+    minute: s.pacer.matchAt(_at(w.start + 1e-4)).minute,
+  );
+  double depth(Offset2 p) => xToDepth(p.x, dir);
+  FlightPhase? strike;
+  FlightPhase? toHim;
+  for (final p in s.ballPhases) {
+    if (p is! FlightPhase || p.resting) continue;
+    if (p.t0 < w.start - 4 || p.t0 > w.end + 1) continue;
+    final to = p.toActor;
+    final theirs = to == null || s.actorList[to].teamNationId != m.teamNationId;
+    if (p.t0 >= w.start - 1e-9 && p.fromActor == si && !p.pass && theirs) {
+      strike = p;
+      break;
+    }
+    if (to == si) toHim = p;
+  }
+  if (strike == null) return false;
+  final got = toHim?.to ?? s.sample(_at(w.start + 1e-5)).ball;
+  if (depth(strike.from) - depth(got) < 10) return false;
+  final f = s.sample(_at(strike.t0));
+  final me = f.players[m.shooterId];
+  if (me == null) return false;
+  for (final e in f.players.entries) {
+    final i = s.actorIndexOf(e.key);
+    if (i == null || s.actorList[i].teamNationId == m.teamNationId) continue;
+    if (f.keepers.contains(e.key)) continue;
+    if (depth(e.value) > depth(me) + 1) return false;
+  }
+  return true;
+}
+
 String _route(PitchScript s, StagedWindow w, ShotMoment m) {
   final si = s.actorIndexOf(m.shooterId);
   final dir = attackDir(
@@ -249,5 +287,33 @@ void main() {
     for (var k = 0; k < a.ballPhases.length; k++) {
       expect(b.ballPhases[k].t0, a.ballPhases[k].t0);
     }
+  });
+
+  test('a breakaway is not always a goal, nor most goals breakaways', () {
+    // Clean through (see [_breakaway]): at 1.1.4 nearly half the goals on
+    // the picture were (45 of 95 here), more than the runs that were saved
+    // or put wide (40). A defender now chases most chances in the box.
+    final n = {'goal': 0, 'miss': 0};
+    final away = {'goal': 0, 'miss': 0};
+    for (var seed = 0; seed < 60; seed++) {
+      final m = labMatch(seed);
+      final s = labScript(m, PitchSpeed.mid, seed: seed);
+      for (final w in s.windows) {
+        final first = w.moments.firstOrNull;
+        if (first is! ShotMoment ||
+            first.origin != ShotOrigin.openPlay ||
+            first.header ||
+            first.outcome == ShotOutcome.blocked) {
+          continue;
+        }
+        final end = first.outcome == ShotOutcome.goal ? 'goal' : 'miss';
+        n[end] = n[end]! + 1;
+        if (_breakaway(s, w, first)) away[end] = away[end]! + 1;
+      }
+    }
+    // ignore: avoid_print
+    print('breakaways $away of $n');
+    expect(away['goal']! / n['goal']!, lessThan(0.35), reason: '$away $n');
+    expect(away['miss']!, greaterThanOrEqualTo(away['goal']!), reason: '$away');
   });
 }
