@@ -10,21 +10,43 @@ import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/repositories/tactics_repository.dart';
 
 /// Drift-backed [TacticsRepository].
+///
+/// Bound to one side (schema 61, youth teams): [team] 0, the default, is the
+/// manager's senior side and reads and writes exactly the rows and marks it
+/// always did; a youth team id (`TeamId.stateKey`) keeps that side's tactic
+/// in rows of its own and its marks under [teamMarkPrefix].
 class DriftTacticsRepository implements TacticsRepository {
-  DriftTacticsRepository(this._db);
+  DriftTacticsRepository(this._db, {this.team = 0});
 
   final AppDatabase _db;
 
+  /// The side this repository reads and writes: 0 for the senior side.
+  final int team;
+
+  /// What a side's tactic marks start with: nothing for the senior side, so
+  /// its marks are literally what they were before 1.2.0; `t10044.` for a
+  /// youth side. A `LIKE 'slotRole.%'` cannot match `t10044.slotRole.9.x`, so
+  /// a youth write never shows up in a senior read.
+  static String teamMarkPrefix(int team) => team == 0 ? '' : 't$team.';
+
+  String get _m => teamMarkPrefix(team);
+
   @override
   Future<Tactic?> tacticForCareer(int careerId) async {
-    final row = await (_db.select(
-      _db.tactics,
-    )..where((t) => t.careerId.equals(careerId))).getSingleOrNull();
+    final row =
+        await (_db.select(
+              _db.tactics,
+            )..where(
+              (t) => t.careerId.equals(careerId) & t.teamId.equals(team),
+            ))
+            .getSingleOrNull();
     if (row == null) return null;
 
     final slotRows =
         await (_db.select(_db.lineupSlots)
-              ..where((t) => t.careerId.equals(careerId))
+              ..where(
+                (t) => t.careerId.equals(careerId) & t.teamId.equals(team),
+              )
               ..orderBy([(t) => OrderingTerm(expression: t.slot)]))
             .get();
     final lineup = List<int?>.filled(11, null);
@@ -54,8 +76,12 @@ class DriftTacticsRepository implements TacticsRepository {
       fullBacks: await _fullBacks(careerId),
       switches: (await _switches(careerId)).validFor(row.formation),
       throwInStyle: await _throwInStyle(careerId),
-      roles: SlotRoles.fromJson(await _slotMarks(careerId, roleMarkPrefix)),
-      arrows: SlotArrows.fromJson(await _slotMarks(careerId, arrowMarkPrefix)),
+      roles: SlotRoles.fromJson(
+        await _slotMarks(careerId, '$_m$roleMarkPrefix'),
+      ),
+      arrows: SlotArrows.fromJson(
+        await _slotMarks(careerId, '$_m$arrowMarkPrefix'),
+      ),
     );
   }
 
@@ -116,13 +142,13 @@ class DriftTacticsRepository implements TacticsRepository {
               ..where(
                 _db.drawsWatched.careerId.equals(careerId) &
                     _db.drawsWatched.cycle.equals(0) &
-                    _db.drawsWatched.kind.like('$throwInStyleMarkPrefix%'),
+                    _db.drawsWatched.kind.like('$_m$throwInStyleMarkPrefix%'),
               ))
             .map((r) => r.read(_db.drawsWatched.kind))
             .get();
     for (final kind in kinds.whereType<String>()) {
       final style = ThrowInStyleX.parse(
-        kind.substring(throwInStyleMarkPrefix.length),
+        kind.substring(_m.length + throwInStyleMarkPrefix.length),
       );
       if (style != ThrowInStyle.neutral) return style;
     }
@@ -143,12 +169,14 @@ class DriftTacticsRepository implements TacticsRepository {
               ..where(
                 _db.drawsWatched.careerId.equals(careerId) &
                     _db.drawsWatched.cycle.equals(0) &
-                    _db.drawsWatched.kind.like('$throwInTakerMarkPrefix%'),
+                    _db.drawsWatched.kind.like('$_m$throwInTakerMarkPrefix%'),
               ))
             .map((r) => r.read(_db.drawsWatched.kind))
             .get();
     for (final kind in kinds.whereType<String>()) {
-      final id = int.tryParse(kind.substring(throwInTakerMarkPrefix.length));
+      final id = int.tryParse(
+        kind.substring(_m.length + throwInTakerMarkPrefix.length),
+      );
       if (id != null) return id;
     }
     return null;
@@ -162,7 +190,7 @@ class DriftTacticsRepository implements TacticsRepository {
               (t) =>
                   t.careerId.equals(careerId) &
                   t.cycle.equals(0) &
-                  t.kind.like('$throwInTakerMarkPrefix%'),
+                  t.kind.like('$_m$throwInTakerMarkPrefix%'),
             ))
             .go();
         if (playerId == null) return;
@@ -172,7 +200,7 @@ class DriftTacticsRepository implements TacticsRepository {
               DrawsWatchedCompanion.insert(
                 careerId: careerId,
                 cycle: 0,
-                kind: '$throwInTakerMarkPrefix$playerId',
+                kind: '$_m$throwInTakerMarkPrefix$playerId',
               ),
             );
       });
@@ -196,13 +224,15 @@ class DriftTacticsRepository implements TacticsRepository {
               ..where(
                 _db.drawsWatched.careerId.equals(careerId) &
                     _db.drawsWatched.cycle.equals(0) &
-                    _db.drawsWatched.kind.like('$switchMarkPrefix%'),
+                    _db.drawsWatched.kind.like('$_m$switchMarkPrefix%'),
               ))
             .map((r) => r.read(_db.drawsWatched.kind))
             .get();
     final bySlot = <String, String>{};
     for (final kind in kinds.whereType<String>()) {
-      final parts = kind.substring(switchMarkPrefix.length).split('.');
+      final parts = kind
+          .substring(_m.length + switchMarkPrefix.length)
+          .split('.');
       if (parts.length == 2) bySlot[parts[0]] = parts[1];
     }
     return SlotSwitches.fromJson(bySlot);
@@ -227,13 +257,13 @@ class DriftTacticsRepository implements TacticsRepository {
               ..where(
                 _db.drawsWatched.careerId.equals(careerId) &
                     _db.drawsWatched.cycle.equals(0) &
-                    _db.drawsWatched.kind.like('$fullBackMarkPrefix%'),
+                    _db.drawsWatched.kind.like('$_m$fullBackMarkPrefix%'),
               ))
             .map((r) => r.read(_db.drawsWatched.kind))
             .get();
     FullBackPush read(FullBackSide side) {
       for (final push in [FullBackPush.up, FullBackPush.down]) {
-        if (kinds.contains(fullBackMark(side, push))) return push;
+        if (kinds.contains('$_m${fullBackMark(side, push)}')) return push;
       }
       return FullBackPush.neutral;
     }
@@ -253,6 +283,7 @@ class DriftTacticsRepository implements TacticsRepository {
           .insertOnConflictUpdate(
             TacticsCompanion.insert(
               careerId: careerId,
+              teamId: Value(team),
               formation: tactic.formation,
               playstyle: Value(tactic.playstyle),
               mentality: Value(i.mentality),
@@ -263,15 +294,17 @@ class DriftTacticsRepository implements TacticsRepository {
               directness: Value(i.directness),
             ),
           );
-      await (_db.delete(
-        _db.lineupSlots,
-      )..where((t) => t.careerId.equals(careerId))).go();
+      await (_db.delete(_db.lineupSlots)..where(
+            (t) => t.careerId.equals(careerId) & t.teamId.equals(team),
+          ))
+          .go();
       await _db.batch((b) {
         for (var slot = 0; slot < tactic.lineup.length; slot++) {
           b.insert(
             _db.lineupSlots,
             LineupSlotsCompanion.insert(
               careerId: careerId,
+              teamId: Value(team),
               slot: slot,
               playerId: Value(tactic.lineup[slot]),
             ),
@@ -282,21 +315,21 @@ class DriftTacticsRepository implements TacticsRepository {
             (t) =>
                 t.careerId.equals(careerId) &
                 t.cycle.equals(0) &
-                t.kind.like('$fullBackMarkPrefix%'),
+                t.kind.like('$_m$fullBackMarkPrefix%'),
           ))
           .go();
       await (_db.delete(_db.drawsWatched)..where(
             (t) =>
                 t.careerId.equals(careerId) &
                 t.cycle.equals(0) &
-                t.kind.like('$switchMarkPrefix%'),
+                t.kind.like('$_m$switchMarkPrefix%'),
           ))
           .go();
       await (_db.delete(_db.drawsWatched)..where(
             (t) =>
                 t.careerId.equals(careerId) &
                 t.cycle.equals(0) &
-                t.kind.like('$throwInStyleMarkPrefix%'),
+                t.kind.like('$_m$throwInStyleMarkPrefix%'),
           ))
           .go();
       for (final prefix in const [roleMarkPrefix, arrowMarkPrefix]) {
@@ -304,7 +337,7 @@ class DriftTacticsRepository implements TacticsRepository {
               (t) =>
                   t.careerId.equals(careerId) &
                   t.cycle.equals(0) &
-                  t.kind.like('$prefix%'),
+                  t.kind.like('$_m$prefix%'),
             ))
             .go();
       }
@@ -318,7 +351,7 @@ class DriftTacticsRepository implements TacticsRepository {
               DrawsWatchedCompanion.insert(
                 careerId: careerId,
                 cycle: 0,
-                kind: roleMark(e.key, e.value),
+                kind: '$_m${roleMark(e.key, e.value)}',
               ),
             );
       }
@@ -329,7 +362,7 @@ class DriftTacticsRepository implements TacticsRepository {
               DrawsWatchedCompanion.insert(
                 careerId: careerId,
                 cycle: 0,
-                kind: arrowMark(e.key, e.value),
+                kind: '$_m${arrowMark(e.key, e.value)}',
               ),
             );
       }
@@ -340,7 +373,7 @@ class DriftTacticsRepository implements TacticsRepository {
               DrawsWatchedCompanion.insert(
                 careerId: careerId,
                 cycle: 0,
-                kind: throwInStyleMark(tactic.throwInStyle),
+                kind: '$_m${throwInStyleMark(tactic.throwInStyle)}',
               ),
             );
       }
@@ -354,7 +387,7 @@ class DriftTacticsRepository implements TacticsRepository {
               DrawsWatchedCompanion.insert(
                 careerId: careerId,
                 cycle: 0,
-                kind: switchMark(e.key, e.value),
+                kind: '$_m${switchMark(e.key, e.value)}',
               ),
             );
       }
@@ -367,7 +400,7 @@ class DriftTacticsRepository implements TacticsRepository {
               DrawsWatchedCompanion.insert(
                 careerId: careerId,
                 cycle: 0,
-                kind: fullBackMark(side, push),
+                kind: '$_m${fullBackMark(side, push)}',
               ),
             );
       }

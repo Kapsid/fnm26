@@ -11,7 +11,6 @@ import 'package:fnm/data/repositories/drift_absence_repository.dart';
 import 'package:fnm/data/repositories/drift_squad_repository.dart';
 import 'package:fnm/data/repositories/drift_tactic_familiarity_repository.dart';
 import 'package:fnm/data/repositories/drift_tactics_repository.dart';
-import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player_role.dart';
 import 'package:fnm/domain/entities/tactics.dart';
@@ -140,7 +139,11 @@ void main() {
       final rows = await db
           .customSelect('SELECT DISTINCT team_id FROM $table')
           .get();
-      expect([for (final r in rows) r.read<int>('team_id')], [0], reason: table);
+      expect(
+        [for (final r in rows) r.read<int>('team_id')],
+        [0],
+        reason: table,
+      );
     }
 
     final career = await db.select(db.careers).getSingle();

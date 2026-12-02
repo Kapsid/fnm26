@@ -8,16 +8,21 @@ import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/repositories/tactic_familiarity_repository.dart';
 import 'package:fnm/domain/services/tactics/team_chemistry.dart';
 
+///
+/// Bound to one side (schema 61): [team] 0, the default, is the senior side.
 class DriftTacticFamiliarityRepository implements TacticFamiliarityRepository {
-  DriftTacticFamiliarityRepository(this._db);
+  DriftTacticFamiliarityRepository(this._db, {this.team = 0});
 
   final AppDatabase _db;
+
+  /// The side this repository reads and writes: 0 for the senior side.
+  final int team;
 
   @override
   Future<Map<Formation, ShapeDrilling>> forCareer(int careerId) async {
     final rows = await (_db.select(
       _db.tacticFamiliarities,
-    )..where((t) => t.careerId.equals(careerId))).get();
+    )..where((t) => t.careerId.equals(careerId) & t.teamId.equals(team))).get();
     return {
       for (final r in rows)
         r.formation: (
@@ -46,6 +51,7 @@ class DriftTacticFamiliarityRepository implements TacticFamiliarityRepository {
             .insertOnConflictUpdate(
               TacticFamiliaritiesCompanion.insert(
                 careerId: careerId,
+                teamId: Value(team),
                 formation: e.key,
                 familiarity: Value(e.value.familiarity),
                 predictability: Value(e.value.predictability),
@@ -60,6 +66,6 @@ class DriftTacticFamiliarityRepository implements TacticFamiliarityRepository {
   Future<void> reset(int careerId) async {
     await (_db.delete(
       _db.tacticFamiliarities,
-    )..where((t) => t.careerId.equals(careerId))).go();
+    )..where((t) => t.careerId.equals(careerId) & t.teamId.equals(team))).go();
   }
 }
