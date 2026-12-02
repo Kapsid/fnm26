@@ -1098,6 +1098,46 @@ tested:
 - **Engine.** `MatchTeam.nationId` holds the team id; kit, flag and name
   resolve `TeamId.nationOf`; nothing else in the engine reads the id.
 
+## Stage 1 as built (2026-12-02)
+
+Where the build differs from the sections above, and why.
+
+- **Repositories are bound to a team at construction**
+  (`DriftTacticsRepository(db, team: 10044)`, likewise squad, familiarity
+  and absences) instead of a `team` parameter on every interface method.
+  The interfaces (and every test fake of them) are unchanged, and a youth
+  scope overrides the repository providers with team-bound instances, the
+  pattern `classicTacticsOverrides` uses.
+- **Youth notification choices are cycle-0 marks** (`youthFollowOff`,
+  `youthPopupsOn`), not careers columns: non-null careers columns broke
+  every migration test that reads `careers` at an intermediate version.
+- **The UI follows the owner's mockups (2026-12-02)**: a youth hub with
+  Overview | U-21 | U-19 | Pyramid | Watching (`/youth-hub`), a team page
+  per side (coach card with Change, instructions: play like the senior
+  side with the senior system and the familiarity note, philosophy,
+  priority players, "release for the senior side: always"; the squad), a
+  pool screen (`/youth-pool`, count in amber, banner, Suggested / All /
+  Moving up filters, Release / Undo per row, confirm disabled while over the
+  cap) and the youth setup step (`/youth-setup`, progress dots, coaches with
+  a style line and gold stars, "I'll run it myself", two switches, Back /
+  Continue). Next matches, form and competitions show empty states until
+  stage 2.
+- **Entry points while the flag is on**: an icon on today's youth screen
+  opens the hub, and the Federation screen has a youth teams card. `/youth`
+  itself is NOT yet replaced by the hub and the budget confirm does NOT yet
+  go to the setup step: both would change existing widget tests and goldens
+  (the youth tabs, the budget flow) that must stay unedited in stage 1.
+  Stage 2 makes both one-line switches and updates those tests deliberately.
+- **No hub card for an over-cap pool yet**; the nudge is the inbox item
+  (filed from the inbox sync, once per side and aging year) and the amber
+  warning in the youth hub. A hub card changes the hub's tests and goldens.
+- **The first review of a save is a silent academy trim** to the maxima, so
+  an upgraded or new save does not open on a nudge.
+- **Not built in stage 1**: the team switcher and the youth-scoped tactics
+  and call-up screens (plan Tasks 13 and 14), the `youthSetup` hub event and
+  the tour step, and the competition-name strings with their licence audit
+  (no screen names an edition yet).
+
 ## Open questions: answered
 
 The first draft's questions 1-8 are answered above ("Owner answers"):

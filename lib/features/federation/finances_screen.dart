@@ -19,6 +19,7 @@ import 'package:fnm/features/federation/hosting_card.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/features/federation/national_stadium_providers.dart';
 import 'package:fnm/features/federation/sponsor_card.dart';
+import 'package:fnm/features/federation/youth_teams_card.dart';
 import 'package:fnm/features/y/fan_mood_text.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -126,6 +127,8 @@ class _FinancesScreenState extends ConsumerState<FinancesScreen> {
                     HostingCard(careerId: widget.careerId),
                     // This cycle's general sponsor. Pads its own bottom.
                     SponsorCard(careerId: widget.careerId),
+                    // The youth teams (1.2.0, behind their flag).
+                    YouthTeamsCard(careerId: widget.careerId),
                     _heading(l.federationProjectedAtSeasonEnd),
                     AppCard(child: _IncomeRows(income: view.projectedIncome)),
                     // The next cycle's allocation is NOT editable here.

@@ -216,6 +216,22 @@ abstract final class YouthCoachMarket {
     ];
   }
 
+  /// How many coaching styles [styleOf] draws from.
+  static const int styleCount = 4;
+
+  /// The one-line style a coach is known for (an index the UI names): a
+  /// flavour line on the short list, read from his id alone.
+  static int styleOf(int id) =>
+      SeededRng(id * 0x45D9F3B ^ 0x51F1E).nextInt(styleCount);
+
+  /// The gold stars a coach of [tier] shows on the list and his badge.
+  static int starsOf(StaffTier tier) => switch (tier) {
+    StaffTier.none => 0,
+    StaffTier.basic => 2,
+    StaffTier.good => 3,
+    StaffTier.elite => 5,
+  };
+
   static String _nameFrom(List<String> pool, SeededRng rng) {
     final first = pool[rng.nextInt(pool.length)].trim().split(' ').first;
     final lastSource = pool[rng.nextInt(pool.length)].trim().split(' ');

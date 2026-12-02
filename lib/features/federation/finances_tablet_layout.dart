@@ -79,6 +79,7 @@ class _FinancesTabletLayout extends ConsumerWidget {
                             const SizedBox(height: AppSpacing.md),
                             HostingCard(careerId: careerId),
                             SponsorCard(careerId: careerId),
+                            YouthTeamsCard(careerId: careerId),
                             FanMoodLine(careerId: careerId),
                             const SizedBox(height: AppSpacing.md),
                             // The next cycle's allocation is not editable

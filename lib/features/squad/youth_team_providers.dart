@@ -17,6 +17,7 @@ import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/domain/services/squad/youth_squad_selection.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
+import 'package:fnm/features/federation/staff_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 
 /// The two youth levels, U-21 first (the order squads are picked in).
@@ -228,3 +229,36 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
   }
   return out;
 });
+
+/// The short list of coaches each youth post offers this cycle, U-21 first.
+final AutoDisposeFutureProviderFamily<
+  Map<TeamLevel, List<YouthCoachCandidate>>,
+  int
+>
+youthCoachListProvider = FutureProvider.autoDispose
+    .family<Map<TeamLevel, List<YouthCoachCandidate>>, int>((
+      ref,
+      careerId,
+    ) async {
+      final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+      if (career == null) return const {};
+      final namePool = await staffNamePool(ref.watch, careerId);
+      final nations = await ref
+          .watch(nationRepositoryProvider)
+          .forCareer(careerId);
+      final home = nations
+          .where((n) => n.id == career.nationId)
+          .firstOrNull
+          ?.code
+          .toLowerCase();
+      return {
+        for (final level in youthLevels)
+          level: YouthCoachMarket.forPost(
+            saveSeed: career.rngSeed,
+            cycle: career.cyclePointer,
+            post: level,
+            namePool: namePool,
+            home: home,
+          ),
+      };
+    });

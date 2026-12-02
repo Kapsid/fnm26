@@ -10,6 +10,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/features/achievements/achievements_screen.dart';
 import 'package:fnm/features/achievements/challenges_screen.dart';
 import 'package:fnm/features/awards/awards_ceremony_screen.dart';
@@ -34,6 +35,7 @@ import 'package:fnm/features/editor/players/player_edit_screen.dart';
 import 'package:fnm/features/editor/players/squad_screen.dart';
 import 'package:fnm/features/editor/trophy_section_screen.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
+import 'package:fnm/features/federation/youth_setup_screen.dart';
 import 'package:fnm/features/federation/finances_screen.dart';
 import 'package:fnm/features/federation/host_bid_screen.dart';
 import 'package:fnm/features/federation/national_stadiums_screen.dart';
@@ -68,6 +70,7 @@ import 'package:fnm/features/shell/tablet_shell.dart';
 import 'package:fnm/features/squad/camp_scandal_screen.dart';
 import 'package:fnm/features/squad/injury_cover_screen.dart';
 import 'package:fnm/features/squad/training_camp_screen.dart';
+import 'package:fnm/features/squad/youth_pool_screen.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/stats/team_stats_screen.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart';
@@ -236,6 +239,18 @@ abstract final class Routes {
   /// The youth pyramid, U-13 to U-21, and the manager's own shortlist of the
   /// boys he is following. Expects `?careerId=`.
   static const youth = '/youth';
+
+  /// The youth hub of 1.2.0 (behind `kYouthTeams`): the U-21 and U-19 sides
+  /// beside the pyramid. Expects `?careerId=`.
+  static const youthHub = '/youth-hub';
+
+  /// Who runs the youth teams. Expects `?careerId=`; `&onboarding=1` is the
+  /// career-start step.
+  static const youthSetup = '/youth-setup';
+
+  /// A youth side's pool, to release players from. Expects `?careerId=` and
+  /// `&team=u21|u19`.
+  static const youthPool = '/youth-pool';
 
   /// The social feed.
   static const y = '/y';
@@ -759,6 +774,31 @@ final routerProvider = Provider<GoRouter>((ref) {
             0;
         return YouthScreen(careerId: id);
       },
+    ),
+    GoRoute(
+      path: Routes.youthHub,
+      builder: (context, state) => YouthHubScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+      ),
+    ),
+    GoRoute(
+      path: Routes.youthSetup,
+      builder: (context, state) => YouthSetupScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        onboarding: state.uri.queryParameters['onboarding'] == '1',
+      ),
+    ),
+    GoRoute(
+      path: Routes.youthPool,
+      builder: (context, state) => YouthPoolScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        level: state.uri.queryParameters['team'] == 'u21'
+            ? TeamLevel.u21
+            : TeamLevel.u19,
+      ),
     ),
     GoRoute(
       path: Routes.y,
