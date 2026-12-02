@@ -153,7 +153,7 @@ abstract final class YouthCalendar {
           DateTime(year, 6, 17),
         ],
         YouthCompKind.u19 => [
-          DateTime(year, 7, 1),
+          DateTime(year, 7),
           DateTime(year, 7, 3),
           DateTime(year, 7, 5),
         ],

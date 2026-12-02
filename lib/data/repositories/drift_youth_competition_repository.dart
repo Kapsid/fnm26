@@ -37,8 +37,7 @@ class DriftYouthCompetitionRepository implements YouthCompetitionRepository {
   }
 
   List<YouthMatch> _all(List<YouthFixtureRow> rows) => [
-    for (final r in rows)
-      if (_toMatch(r) case final m?) m,
+    for (final r in rows) ?_toMatch(r),
   ];
 
   @override
@@ -84,7 +83,7 @@ class DriftYouthCompetitionRepository implements YouthCompetitionRepository {
   }) async {
     final q = _db.select(_db.youthFixtures)
       ..where((t) {
-        Expression<bool> e = t.careerId.equals(careerId);
+        var e = t.careerId.equals(careerId);
         if (cycle != null) e = e & t.cycle.equals(cycle);
         if (edition != null) e = e & t.edition.equals(edition.key);
         return e;
@@ -140,9 +139,9 @@ class DriftYouthCompetitionRepository implements YouthCompetitionRepository {
     int fixtureId, {
     required int homeScore,
     required int awayScore,
+    required String playedBy,
     int? homePens,
     int? awayPens,
-    required String playedBy,
     String? report,
   }) =>
       (_db.update(

@@ -4,8 +4,8 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/config/feature_flags.dart';
-import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
+import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_absence_repository.dart';
@@ -16,15 +16,22 @@ import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
+import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_competition_repository.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
+import 'package:fnm/domain/services/player/player_lifecycle.dart';
+import 'package:fnm/domain/services/player/youth_depth.dart';
+import 'package:fnm/domain/services/squad/youth_eligibility.dart';
+import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
+import 'package:fnm/domain/services/tactics/youth_tactic_resolver.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/domain/services/youth/youth_match_sim.dart';
+import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
@@ -265,6 +272,92 @@ class YouthSeasonService {
       report: report,
     );
     await _progress(career, await _world(careerId));
+  }
+
+  /// The two sides of [fixtureId] as the normal match screen plays them when
+  /// the manager takes it over: his side's squad (less its own banned and
+  /// injured) in its resolved tactic ("play like the senior side" or its
+  /// own), the opponent's eligible boys in their best XI. Each
+  /// [MatchTeam.nationId] is the youth TEAM id (`TeamId.nationOf` names the
+  /// nation for kit and flag). Null when the match is not his or is played.
+  /// The screen records the result with [recordPlayed].
+  Future<YouthMatchSetup?> matchSetup(int careerId, int fixtureId) async {
+    final career = await _ref.read(careerRepositoryProvider).byId(careerId);
+    final f = await _repo.byId(fixtureId);
+    if (career == null || f == null || f.played) return null;
+    final mine = _mineOf(career, f);
+    if (mine == null) return null;
+    final setup = await _ref
+        .read(youthTeamRepositoryProvider)
+        .setup(careerId, mine);
+    final side = await _managerSide(career, mine, f, false);
+    final db = _ref.read(appDatabaseProvider);
+    final senior = await _ref
+        .read(tacticsRepositoryProvider)
+        .tacticForCareer(careerId);
+    final own = await DriftTacticsRepository(
+      db,
+      team: mine,
+    ).tacticForCareer(careerId);
+    final formation = await _formation(careerId, mine, setup);
+    final tactic = senior == null
+        ? null
+        : YouthTacticResolver.resolve(
+            senior: senior,
+            own: own,
+            source: setup.tacticSource,
+            youthLineup: [for (final p in side.xi) p.id],
+          );
+    final opponentTeam = f.home == mine ? f.away : f.home;
+    final opponentXi = await _opponentXi(career, opponentTeam, f);
+    final his = MatchTeam(
+      nationId: mine,
+      xi: side.xi,
+      instructions: tactic?.instructions ?? const TacticalInstructions(),
+      formation: tactic?.formation ?? formation,
+    );
+    final them = MatchTeam(
+      nationId: opponentTeam,
+      xi: opponentXi,
+      instructions: const TacticalInstructions(),
+    );
+    return (
+      fixture: f,
+      home: f.home == mine ? his : them,
+      away: f.home == mine ? them : his,
+      neutral: f.stage != YouthStage.qualifying,
+      knockout: YouthStage.isKnockout(f.stage),
+      rngSeed: YouthMatchSim.rngFor(career.rngSeed, f.id).state,
+    );
+  }
+
+  Future<List<Player>> _opponentXi(
+    Career career,
+    int teamId,
+    YouthMatch f,
+  ) async {
+    final nationId = TeamId.nationOf(teamId);
+    final years = CareerService.agingYears(career);
+    final players = await _ref
+        .read(playerRepositoryProvider)
+        .youthByNation(
+          nationId,
+          agingYears: years,
+          saveSeed: career.rngSeed,
+          careerId: career.id,
+          depthFrom: YouthDepth.depthFrom(true),
+          minAge: YouthPools.minAge,
+          maxAge: PlayerLifecycle.depthMaxAge,
+        );
+    final level = TeamId.levelOf(teamId);
+    final eligible = [
+      for (final p in players)
+        if (YouthEligibility.isEligible(p, TeamLevel.u19, years) ||
+            (level == TeamLevel.u21 &&
+                YouthEligibility.isEligible(p, TeamLevel.u21, years)))
+          p,
+    ];
+    return _eleven(Formation.f433, eligible);
   }
 
   /// The reports the manager has not seen, oldest first: none unless he
@@ -772,9 +865,12 @@ class YouthSeasonService {
           body: MsgJoin([
             MsgText(MsgKey.msgYouthReportBody, [
               MsgText(youthCompetitionMsgKey(f.edition.kind)),
-              scorers.isEmpty ? const MsgText(MsgKey.youthReportNone) : scorers,
+              if (scorers.isEmpty)
+                const MsgText(MsgKey.youthReportNone)
+              else
+                scorers,
               name(r.bestPlayerId),
-              hurt.isEmpty ? const MsgText(MsgKey.youthReportNone) : hurt,
+              if (hurt.isEmpty) const MsgText(MsgKey.youthReportNone) else hurt,
             ]),
             ' ',
             switch (r.recommendation) {
@@ -827,9 +923,9 @@ class YouthSeasonService {
               : setup.coachTier)
         : YouthCoaching.eyeTier(runBy: YouthRunBy.manager);
     final bonus = YouthCoaching.ratingBonus(eye);
-    List<Player> squad = const [];
-    List<Player> eligible = const [];
-    Set<int> seniorSquad = const {};
+    var squad = const <Player>[];
+    var eligible = const <Player>[];
+    var seniorSquad = const <int>{};
     int? seniorBar;
     try {
       final squads = await _read(youthSquadsProvider(career.id).future);
@@ -934,6 +1030,19 @@ class _Side {
     bonus: bonus,
   );
 }
+
+/// A youth match as the match screen plays it (see
+/// [YouthSeasonService.matchSetup]).
+typedef YouthMatchSetup = ({
+  YouthMatch fixture,
+  MatchTeam home,
+  MatchTeam away,
+  bool neutral,
+  bool knockout,
+
+  /// The match's own youth stream, never a senior one.
+  int rngSeed,
+});
 
 /// The copy key naming [kind].
 MsgKey youthCompetitionMsgKey(YouthCompKind kind) => switch (kind) {

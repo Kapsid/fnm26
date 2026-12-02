@@ -51,6 +51,7 @@ class _GatedCareers extends CareerService {
     bool euro28 = true,
     bool regionalCal2 = true,
     bool difficulty2 = true,
+    bool youthCompetitions = true,
   }) async {
     await gate?.future;
     if (throwOnce) {
@@ -76,6 +77,7 @@ class _GatedCareers extends CareerService {
       euro28: euro28,
       regionalCal2: regionalCal2,
       difficulty2: difficulty2,
+      youthCompetitions: youthCompetitions,
     );
   }
 }

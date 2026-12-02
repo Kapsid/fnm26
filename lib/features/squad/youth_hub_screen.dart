@@ -259,14 +259,7 @@ class _YouthOverview extends ConsumerWidget {
                 ),
               ),
         _HubHeading(l.youthNextMatchesTitle),
-        AppCard(
-          child: Text(
-            l.youthNextMatchesEmpty,
-            style: AppTypography.bodyMedium.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
-          ),
-        ),
+        YouthNextMatchesCard(careerId: careerId),
         _HubHeading(l.youthKnockingTitle),
         AppCard(
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
@@ -305,14 +298,7 @@ class _YouthOverview extends ConsumerWidget {
           ),
         ),
         _HubHeading(l.youthCompetitionsTitle),
-        AppCard(
-          child: Text(
-            l.youthCompetitionsEmpty,
-            style: AppTypography.bodyMedium.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
-          ),
-        ),
+        YouthCompetitionsCard(careerId: careerId),
       ],
     );
   }

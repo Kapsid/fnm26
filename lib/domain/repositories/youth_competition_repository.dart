@@ -58,9 +58,9 @@ abstract interface class YouthCompetitionRepository {
     int fixtureId, {
     required int homeScore,
     required int awayScore,
+    required String playedBy,
     int? homePens,
     int? awayPens,
-    required String playedBy,
     String? report,
   });
 
