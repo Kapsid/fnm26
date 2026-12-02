@@ -4581,7 +4581,7 @@ class $TacticsTable extends Tactics with TableInfo<$TacticsTable, TacticRow> {
     aliasedName,
     false,
     type: DriftSqlType.int,
-    requiredDuringInsert: false,
+    requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
       'REFERENCES careers (id) ON DELETE CASCADE',
     ),
@@ -4673,6 +4673,16 @@ class $TacticsTable extends Tactics with TableInfo<$TacticsTable, TacticRow> {
     requiredDuringInsert: false,
     defaultValue: const Constant(50),
   );
+  static const VerificationMeta _teamIdMeta = const VerificationMeta('teamId');
+  @override
+  late final GeneratedColumn<int> teamId = GeneratedColumn<int>(
+    'team_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     careerId,
@@ -4684,6 +4694,7 @@ class $TacticsTable extends Tactics with TableInfo<$TacticsTable, TacticRow> {
     width,
     defensiveLine,
     directness,
+    teamId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -4702,6 +4713,8 @@ class $TacticsTable extends Tactics with TableInfo<$TacticsTable, TacticRow> {
         _careerIdMeta,
         careerId.isAcceptableOrUnknown(data['career_id']!, _careerIdMeta),
       );
+    } else if (isInserting) {
+      context.missing(_careerIdMeta);
     }
     if (data.containsKey('mentality')) {
       context.handle(
@@ -4742,11 +4755,17 @@ class $TacticsTable extends Tactics with TableInfo<$TacticsTable, TacticRow> {
         directness.isAcceptableOrUnknown(data['directness']!, _directnessMeta),
       );
     }
+    if (data.containsKey('team_id')) {
+      context.handle(
+        _teamIdMeta,
+        teamId.isAcceptableOrUnknown(data['team_id']!, _teamIdMeta),
+      );
+    }
     return context;
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {careerId};
+  Set<GeneratedColumn> get $primaryKey => {careerId, teamId};
   @override
   TacticRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -4791,6 +4810,10 @@ class $TacticsTable extends Tactics with TableInfo<$TacticsTable, TacticRow> {
         DriftSqlType.int,
         data['${effectivePrefix}directness'],
       )!,
+      teamId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}team_id'],
+      )!,
     );
   }
 
@@ -4818,6 +4841,11 @@ class TacticRow extends DataClass implements Insertable<TacticRow> {
   final int width;
   final int defensiveLine;
   final int directness;
+
+  /// The side this row belongs to (schema 61, youth teams): 0 for the
+  /// manager's senior side, which every row before 61 was and still is; a
+  /// youth team id (`TeamId.stateKey`) for the U-21 or U-19.
+  final int teamId;
   const TacticRow({
     required this.careerId,
     required this.formation,
@@ -4828,6 +4856,7 @@ class TacticRow extends DataClass implements Insertable<TacticRow> {
     required this.width,
     required this.defensiveLine,
     required this.directness,
+    required this.teamId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -4849,6 +4878,7 @@ class TacticRow extends DataClass implements Insertable<TacticRow> {
     map['width'] = Variable<int>(width);
     map['defensive_line'] = Variable<int>(defensiveLine);
     map['directness'] = Variable<int>(directness);
+    map['team_id'] = Variable<int>(teamId);
     return map;
   }
 
@@ -4863,6 +4893,7 @@ class TacticRow extends DataClass implements Insertable<TacticRow> {
       width: Value(width),
       defensiveLine: Value(defensiveLine),
       directness: Value(directness),
+      teamId: Value(teamId),
     );
   }
 
@@ -4885,6 +4916,7 @@ class TacticRow extends DataClass implements Insertable<TacticRow> {
       width: serializer.fromJson<int>(json['width']),
       defensiveLine: serializer.fromJson<int>(json['defensiveLine']),
       directness: serializer.fromJson<int>(json['directness']),
+      teamId: serializer.fromJson<int>(json['teamId']),
     );
   }
   @override
@@ -4904,6 +4936,7 @@ class TacticRow extends DataClass implements Insertable<TacticRow> {
       'width': serializer.toJson<int>(width),
       'defensiveLine': serializer.toJson<int>(defensiveLine),
       'directness': serializer.toJson<int>(directness),
+      'teamId': serializer.toJson<int>(teamId),
     };
   }
 
@@ -4917,6 +4950,7 @@ class TacticRow extends DataClass implements Insertable<TacticRow> {
     int? width,
     int? defensiveLine,
     int? directness,
+    int? teamId,
   }) => TacticRow(
     careerId: careerId ?? this.careerId,
     formation: formation ?? this.formation,
@@ -4927,6 +4961,7 @@ class TacticRow extends DataClass implements Insertable<TacticRow> {
     width: width ?? this.width,
     defensiveLine: defensiveLine ?? this.defensiveLine,
     directness: directness ?? this.directness,
+    teamId: teamId ?? this.teamId,
   );
   TacticRow copyWithCompanion(TacticsCompanion data) {
     return TacticRow(
@@ -4943,6 +4978,7 @@ class TacticRow extends DataClass implements Insertable<TacticRow> {
       directness: data.directness.present
           ? data.directness.value
           : this.directness,
+      teamId: data.teamId.present ? data.teamId.value : this.teamId,
     );
   }
 
@@ -4957,7 +4993,8 @@ class TacticRow extends DataClass implements Insertable<TacticRow> {
           ..write('tempo: $tempo, ')
           ..write('width: $width, ')
           ..write('defensiveLine: $defensiveLine, ')
-          ..write('directness: $directness')
+          ..write('directness: $directness, ')
+          ..write('teamId: $teamId')
           ..write(')'))
         .toString();
   }
@@ -4973,6 +5010,7 @@ class TacticRow extends DataClass implements Insertable<TacticRow> {
     width,
     defensiveLine,
     directness,
+    teamId,
   );
   @override
   bool operator ==(Object other) =>
@@ -4986,7 +5024,8 @@ class TacticRow extends DataClass implements Insertable<TacticRow> {
           other.tempo == this.tempo &&
           other.width == this.width &&
           other.defensiveLine == this.defensiveLine &&
-          other.directness == this.directness);
+          other.directness == this.directness &&
+          other.teamId == this.teamId);
 }
 
 class TacticsCompanion extends UpdateCompanion<TacticRow> {
@@ -4999,6 +5038,8 @@ class TacticsCompanion extends UpdateCompanion<TacticRow> {
   final Value<int> width;
   final Value<int> defensiveLine;
   final Value<int> directness;
+  final Value<int> teamId;
+  final Value<int> rowid;
   const TacticsCompanion({
     this.careerId = const Value.absent(),
     this.formation = const Value.absent(),
@@ -5009,9 +5050,11 @@ class TacticsCompanion extends UpdateCompanion<TacticRow> {
     this.width = const Value.absent(),
     this.defensiveLine = const Value.absent(),
     this.directness = const Value.absent(),
+    this.teamId = const Value.absent(),
+    this.rowid = const Value.absent(),
   });
   TacticsCompanion.insert({
-    this.careerId = const Value.absent(),
+    required int careerId,
     required Formation formation,
     this.playstyle = const Value.absent(),
     this.mentality = const Value.absent(),
@@ -5020,7 +5063,10 @@ class TacticsCompanion extends UpdateCompanion<TacticRow> {
     this.width = const Value.absent(),
     this.defensiveLine = const Value.absent(),
     this.directness = const Value.absent(),
-  }) : formation = Value(formation);
+    this.teamId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : careerId = Value(careerId),
+       formation = Value(formation);
   static Insertable<TacticRow> custom({
     Expression<int>? careerId,
     Expression<String>? formation,
@@ -5031,6 +5077,8 @@ class TacticsCompanion extends UpdateCompanion<TacticRow> {
     Expression<int>? width,
     Expression<int>? defensiveLine,
     Expression<int>? directness,
+    Expression<int>? teamId,
+    Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (careerId != null) 'career_id': careerId,
@@ -5042,6 +5090,8 @@ class TacticsCompanion extends UpdateCompanion<TacticRow> {
       if (width != null) 'width': width,
       if (defensiveLine != null) 'defensive_line': defensiveLine,
       if (directness != null) 'directness': directness,
+      if (teamId != null) 'team_id': teamId,
+      if (rowid != null) 'rowid': rowid,
     });
   }
 
@@ -5055,6 +5105,8 @@ class TacticsCompanion extends UpdateCompanion<TacticRow> {
     Value<int>? width,
     Value<int>? defensiveLine,
     Value<int>? directness,
+    Value<int>? teamId,
+    Value<int>? rowid,
   }) {
     return TacticsCompanion(
       careerId: careerId ?? this.careerId,
@@ -5066,6 +5118,8 @@ class TacticsCompanion extends UpdateCompanion<TacticRow> {
       width: width ?? this.width,
       defensiveLine: defensiveLine ?? this.defensiveLine,
       directness: directness ?? this.directness,
+      teamId: teamId ?? this.teamId,
+      rowid: rowid ?? this.rowid,
     );
   }
 
@@ -5103,6 +5157,12 @@ class TacticsCompanion extends UpdateCompanion<TacticRow> {
     if (directness.present) {
       map['directness'] = Variable<int>(directness.value);
     }
+    if (teamId.present) {
+      map['team_id'] = Variable<int>(teamId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
     return map;
   }
 
@@ -5117,7 +5177,9 @@ class TacticsCompanion extends UpdateCompanion<TacticRow> {
           ..write('tempo: $tempo, ')
           ..write('width: $width, ')
           ..write('defensiveLine: $defensiveLine, ')
-          ..write('directness: $directness')
+          ..write('directness: $directness, ')
+          ..write('teamId: $teamId, ')
+          ..write('rowid: $rowid')
           ..write(')'))
         .toString();
   }
@@ -5163,8 +5225,18 @@ class $LineupSlotsTable extends LineupSlots
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _teamIdMeta = const VerificationMeta('teamId');
   @override
-  List<GeneratedColumn> get $columns => [careerId, slot, playerId];
+  late final GeneratedColumn<int> teamId = GeneratedColumn<int>(
+    'team_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [careerId, slot, playerId, teamId];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -5199,11 +5271,17 @@ class $LineupSlotsTable extends LineupSlots
         playerId.isAcceptableOrUnknown(data['player_id']!, _playerIdMeta),
       );
     }
+    if (data.containsKey('team_id')) {
+      context.handle(
+        _teamIdMeta,
+        teamId.isAcceptableOrUnknown(data['team_id']!, _teamIdMeta),
+      );
+    }
     return context;
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {careerId, slot};
+  Set<GeneratedColumn> get $primaryKey => {careerId, teamId, slot};
   @override
   LineupSlotRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -5220,6 +5298,10 @@ class $LineupSlotsTable extends LineupSlots
         DriftSqlType.int,
         data['${effectivePrefix}player_id'],
       ),
+      teamId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}team_id'],
+      )!,
     );
   }
 
@@ -5233,10 +5315,16 @@ class LineupSlotRow extends DataClass implements Insertable<LineupSlotRow> {
   final int careerId;
   final int slot;
   final int? playerId;
+
+  /// The side this row belongs to (schema 61, youth teams): 0 for the
+  /// manager's senior side, which every row before 61 was and still is; a
+  /// youth team id (`TeamId.stateKey`) for the U-21 or U-19.
+  final int teamId;
   const LineupSlotRow({
     required this.careerId,
     required this.slot,
     this.playerId,
+    required this.teamId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -5246,6 +5334,7 @@ class LineupSlotRow extends DataClass implements Insertable<LineupSlotRow> {
     if (!nullToAbsent || playerId != null) {
       map['player_id'] = Variable<int>(playerId);
     }
+    map['team_id'] = Variable<int>(teamId);
     return map;
   }
 
@@ -5256,6 +5345,7 @@ class LineupSlotRow extends DataClass implements Insertable<LineupSlotRow> {
       playerId: playerId == null && nullToAbsent
           ? const Value.absent()
           : Value(playerId),
+      teamId: Value(teamId),
     );
   }
 
@@ -5268,6 +5358,7 @@ class LineupSlotRow extends DataClass implements Insertable<LineupSlotRow> {
       careerId: serializer.fromJson<int>(json['careerId']),
       slot: serializer.fromJson<int>(json['slot']),
       playerId: serializer.fromJson<int?>(json['playerId']),
+      teamId: serializer.fromJson<int>(json['teamId']),
     );
   }
   @override
@@ -5277,6 +5368,7 @@ class LineupSlotRow extends DataClass implements Insertable<LineupSlotRow> {
       'careerId': serializer.toJson<int>(careerId),
       'slot': serializer.toJson<int>(slot),
       'playerId': serializer.toJson<int?>(playerId),
+      'teamId': serializer.toJson<int>(teamId),
     };
   }
 
@@ -5284,16 +5376,19 @@ class LineupSlotRow extends DataClass implements Insertable<LineupSlotRow> {
     int? careerId,
     int? slot,
     Value<int?> playerId = const Value.absent(),
+    int? teamId,
   }) => LineupSlotRow(
     careerId: careerId ?? this.careerId,
     slot: slot ?? this.slot,
     playerId: playerId.present ? playerId.value : this.playerId,
+    teamId: teamId ?? this.teamId,
   );
   LineupSlotRow copyWithCompanion(LineupSlotsCompanion data) {
     return LineupSlotRow(
       careerId: data.careerId.present ? data.careerId.value : this.careerId,
       slot: data.slot.present ? data.slot.value : this.slot,
       playerId: data.playerId.present ? data.playerId.value : this.playerId,
+      teamId: data.teamId.present ? data.teamId.value : this.teamId,
     );
   }
 
@@ -5302,37 +5397,42 @@ class LineupSlotRow extends DataClass implements Insertable<LineupSlotRow> {
     return (StringBuffer('LineupSlotRow(')
           ..write('careerId: $careerId, ')
           ..write('slot: $slot, ')
-          ..write('playerId: $playerId')
+          ..write('playerId: $playerId, ')
+          ..write('teamId: $teamId')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(careerId, slot, playerId);
+  int get hashCode => Object.hash(careerId, slot, playerId, teamId);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is LineupSlotRow &&
           other.careerId == this.careerId &&
           other.slot == this.slot &&
-          other.playerId == this.playerId);
+          other.playerId == this.playerId &&
+          other.teamId == this.teamId);
 }
 
 class LineupSlotsCompanion extends UpdateCompanion<LineupSlotRow> {
   final Value<int> careerId;
   final Value<int> slot;
   final Value<int?> playerId;
+  final Value<int> teamId;
   final Value<int> rowid;
   const LineupSlotsCompanion({
     this.careerId = const Value.absent(),
     this.slot = const Value.absent(),
     this.playerId = const Value.absent(),
+    this.teamId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   LineupSlotsCompanion.insert({
     required int careerId,
     required int slot,
     this.playerId = const Value.absent(),
+    this.teamId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : careerId = Value(careerId),
        slot = Value(slot);
@@ -5340,12 +5440,14 @@ class LineupSlotsCompanion extends UpdateCompanion<LineupSlotRow> {
     Expression<int>? careerId,
     Expression<int>? slot,
     Expression<int>? playerId,
+    Expression<int>? teamId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (careerId != null) 'career_id': careerId,
       if (slot != null) 'slot': slot,
       if (playerId != null) 'player_id': playerId,
+      if (teamId != null) 'team_id': teamId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -5354,12 +5456,14 @@ class LineupSlotsCompanion extends UpdateCompanion<LineupSlotRow> {
     Value<int>? careerId,
     Value<int>? slot,
     Value<int?>? playerId,
+    Value<int>? teamId,
     Value<int>? rowid,
   }) {
     return LineupSlotsCompanion(
       careerId: careerId ?? this.careerId,
       slot: slot ?? this.slot,
       playerId: playerId ?? this.playerId,
+      teamId: teamId ?? this.teamId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -5376,6 +5480,9 @@ class LineupSlotsCompanion extends UpdateCompanion<LineupSlotRow> {
     if (playerId.present) {
       map['player_id'] = Variable<int>(playerId.value);
     }
+    if (teamId.present) {
+      map['team_id'] = Variable<int>(teamId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -5388,6 +5495,7 @@ class LineupSlotsCompanion extends UpdateCompanion<LineupSlotRow> {
           ..write('careerId: $careerId, ')
           ..write('slot: $slot, ')
           ..write('playerId: $playerId, ')
+          ..write('teamId: $teamId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -5424,8 +5532,18 @@ class $CallUpsTable extends CallUps with TableInfo<$CallUpsTable, CallUpRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _teamIdMeta = const VerificationMeta('teamId');
   @override
-  List<GeneratedColumn> get $columns => [careerId, playerId];
+  late final GeneratedColumn<int> teamId = GeneratedColumn<int>(
+    'team_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [careerId, playerId, teamId];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -5454,11 +5572,17 @@ class $CallUpsTable extends CallUps with TableInfo<$CallUpsTable, CallUpRow> {
     } else if (isInserting) {
       context.missing(_playerIdMeta);
     }
+    if (data.containsKey('team_id')) {
+      context.handle(
+        _teamIdMeta,
+        teamId.isAcceptableOrUnknown(data['team_id']!, _teamIdMeta),
+      );
+    }
     return context;
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {careerId, playerId};
+  Set<GeneratedColumn> get $primaryKey => {careerId, teamId, playerId};
   @override
   CallUpRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -5470,6 +5594,10 @@ class $CallUpsTable extends CallUps with TableInfo<$CallUpsTable, CallUpRow> {
       playerId: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}player_id'],
+      )!,
+      teamId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}team_id'],
       )!,
     );
   }
@@ -5483,12 +5611,22 @@ class $CallUpsTable extends CallUps with TableInfo<$CallUpsTable, CallUpRow> {
 class CallUpRow extends DataClass implements Insertable<CallUpRow> {
   final int careerId;
   final int playerId;
-  const CallUpRow({required this.careerId, required this.playerId});
+
+  /// The side this row belongs to (schema 61, youth teams): 0 for the
+  /// manager's senior side, which every row before 61 was and still is; a
+  /// youth team id (`TeamId.stateKey`) for the U-21 or U-19.
+  final int teamId;
+  const CallUpRow({
+    required this.careerId,
+    required this.playerId,
+    required this.teamId,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['career_id'] = Variable<int>(careerId);
     map['player_id'] = Variable<int>(playerId);
+    map['team_id'] = Variable<int>(teamId);
     return map;
   }
 
@@ -5496,6 +5634,7 @@ class CallUpRow extends DataClass implements Insertable<CallUpRow> {
     return CallUpsCompanion(
       careerId: Value(careerId),
       playerId: Value(playerId),
+      teamId: Value(teamId),
     );
   }
 
@@ -5507,6 +5646,7 @@ class CallUpRow extends DataClass implements Insertable<CallUpRow> {
     return CallUpRow(
       careerId: serializer.fromJson<int>(json['careerId']),
       playerId: serializer.fromJson<int>(json['playerId']),
+      teamId: serializer.fromJson<int>(json['teamId']),
     );
   }
   @override
@@ -5515,17 +5655,20 @@ class CallUpRow extends DataClass implements Insertable<CallUpRow> {
     return <String, dynamic>{
       'careerId': serializer.toJson<int>(careerId),
       'playerId': serializer.toJson<int>(playerId),
+      'teamId': serializer.toJson<int>(teamId),
     };
   }
 
-  CallUpRow copyWith({int? careerId, int? playerId}) => CallUpRow(
+  CallUpRow copyWith({int? careerId, int? playerId, int? teamId}) => CallUpRow(
     careerId: careerId ?? this.careerId,
     playerId: playerId ?? this.playerId,
+    teamId: teamId ?? this.teamId,
   );
   CallUpRow copyWithCompanion(CallUpsCompanion data) {
     return CallUpRow(
       careerId: data.careerId.present ? data.careerId.value : this.careerId,
       playerId: data.playerId.present ? data.playerId.value : this.playerId,
+      teamId: data.teamId.present ? data.teamId.value : this.teamId,
     );
   }
 
@@ -5533,44 +5676,51 @@ class CallUpRow extends DataClass implements Insertable<CallUpRow> {
   String toString() {
     return (StringBuffer('CallUpRow(')
           ..write('careerId: $careerId, ')
-          ..write('playerId: $playerId')
+          ..write('playerId: $playerId, ')
+          ..write('teamId: $teamId')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(careerId, playerId);
+  int get hashCode => Object.hash(careerId, playerId, teamId);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is CallUpRow &&
           other.careerId == this.careerId &&
-          other.playerId == this.playerId);
+          other.playerId == this.playerId &&
+          other.teamId == this.teamId);
 }
 
 class CallUpsCompanion extends UpdateCompanion<CallUpRow> {
   final Value<int> careerId;
   final Value<int> playerId;
+  final Value<int> teamId;
   final Value<int> rowid;
   const CallUpsCompanion({
     this.careerId = const Value.absent(),
     this.playerId = const Value.absent(),
+    this.teamId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   CallUpsCompanion.insert({
     required int careerId,
     required int playerId,
+    this.teamId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : careerId = Value(careerId),
        playerId = Value(playerId);
   static Insertable<CallUpRow> custom({
     Expression<int>? careerId,
     Expression<int>? playerId,
+    Expression<int>? teamId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (careerId != null) 'career_id': careerId,
       if (playerId != null) 'player_id': playerId,
+      if (teamId != null) 'team_id': teamId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -5578,11 +5728,13 @@ class CallUpsCompanion extends UpdateCompanion<CallUpRow> {
   CallUpsCompanion copyWith({
     Value<int>? careerId,
     Value<int>? playerId,
+    Value<int>? teamId,
     Value<int>? rowid,
   }) {
     return CallUpsCompanion(
       careerId: careerId ?? this.careerId,
       playerId: playerId ?? this.playerId,
+      teamId: teamId ?? this.teamId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -5596,6 +5748,9 @@ class CallUpsCompanion extends UpdateCompanion<CallUpRow> {
     if (playerId.present) {
       map['player_id'] = Variable<int>(playerId.value);
     }
+    if (teamId.present) {
+      map['team_id'] = Variable<int>(teamId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -5607,6 +5762,7 @@ class CallUpsCompanion extends UpdateCompanion<CallUpRow> {
     return (StringBuffer('CallUpsCompanion(')
           ..write('careerId: $careerId, ')
           ..write('playerId: $playerId, ')
+          ..write('teamId: $teamId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -5655,8 +5811,18 @@ class $CallUpDraftsTable extends CallUpDrafts
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _teamIdMeta = const VerificationMeta('teamId');
   @override
-  List<GeneratedColumn> get $columns => [careerId, draftKey, playerId];
+  late final GeneratedColumn<int> teamId = GeneratedColumn<int>(
+    'team_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [careerId, draftKey, playerId, teamId];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -5693,11 +5859,22 @@ class $CallUpDraftsTable extends CallUpDrafts
     } else if (isInserting) {
       context.missing(_playerIdMeta);
     }
+    if (data.containsKey('team_id')) {
+      context.handle(
+        _teamIdMeta,
+        teamId.isAcceptableOrUnknown(data['team_id']!, _teamIdMeta),
+      );
+    }
     return context;
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {careerId, draftKey, playerId};
+  Set<GeneratedColumn> get $primaryKey => {
+    careerId,
+    teamId,
+    draftKey,
+    playerId,
+  };
   @override
   CallUpDraftRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -5714,6 +5891,10 @@ class $CallUpDraftsTable extends CallUpDrafts
         DriftSqlType.int,
         data['${effectivePrefix}player_id'],
       )!,
+      teamId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}team_id'],
+      )!,
     );
   }
 
@@ -5727,10 +5908,16 @@ class CallUpDraftRow extends DataClass implements Insertable<CallUpDraftRow> {
   final int careerId;
   final String draftKey;
   final int playerId;
+
+  /// The side this row belongs to (schema 61, youth teams): 0 for the
+  /// manager's senior side, which every row before 61 was and still is; a
+  /// youth team id (`TeamId.stateKey`) for the U-21 or U-19.
+  final int teamId;
   const CallUpDraftRow({
     required this.careerId,
     required this.draftKey,
     required this.playerId,
+    required this.teamId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -5738,6 +5925,7 @@ class CallUpDraftRow extends DataClass implements Insertable<CallUpDraftRow> {
     map['career_id'] = Variable<int>(careerId);
     map['draft_key'] = Variable<String>(draftKey);
     map['player_id'] = Variable<int>(playerId);
+    map['team_id'] = Variable<int>(teamId);
     return map;
   }
 
@@ -5746,6 +5934,7 @@ class CallUpDraftRow extends DataClass implements Insertable<CallUpDraftRow> {
       careerId: Value(careerId),
       draftKey: Value(draftKey),
       playerId: Value(playerId),
+      teamId: Value(teamId),
     );
   }
 
@@ -5758,6 +5947,7 @@ class CallUpDraftRow extends DataClass implements Insertable<CallUpDraftRow> {
       careerId: serializer.fromJson<int>(json['careerId']),
       draftKey: serializer.fromJson<String>(json['draftKey']),
       playerId: serializer.fromJson<int>(json['playerId']),
+      teamId: serializer.fromJson<int>(json['teamId']),
     );
   }
   @override
@@ -5767,20 +5957,27 @@ class CallUpDraftRow extends DataClass implements Insertable<CallUpDraftRow> {
       'careerId': serializer.toJson<int>(careerId),
       'draftKey': serializer.toJson<String>(draftKey),
       'playerId': serializer.toJson<int>(playerId),
+      'teamId': serializer.toJson<int>(teamId),
     };
   }
 
-  CallUpDraftRow copyWith({int? careerId, String? draftKey, int? playerId}) =>
-      CallUpDraftRow(
-        careerId: careerId ?? this.careerId,
-        draftKey: draftKey ?? this.draftKey,
-        playerId: playerId ?? this.playerId,
-      );
+  CallUpDraftRow copyWith({
+    int? careerId,
+    String? draftKey,
+    int? playerId,
+    int? teamId,
+  }) => CallUpDraftRow(
+    careerId: careerId ?? this.careerId,
+    draftKey: draftKey ?? this.draftKey,
+    playerId: playerId ?? this.playerId,
+    teamId: teamId ?? this.teamId,
+  );
   CallUpDraftRow copyWithCompanion(CallUpDraftsCompanion data) {
     return CallUpDraftRow(
       careerId: data.careerId.present ? data.careerId.value : this.careerId,
       draftKey: data.draftKey.present ? data.draftKey.value : this.draftKey,
       playerId: data.playerId.present ? data.playerId.value : this.playerId,
+      teamId: data.teamId.present ? data.teamId.value : this.teamId,
     );
   }
 
@@ -5789,37 +5986,42 @@ class CallUpDraftRow extends DataClass implements Insertable<CallUpDraftRow> {
     return (StringBuffer('CallUpDraftRow(')
           ..write('careerId: $careerId, ')
           ..write('draftKey: $draftKey, ')
-          ..write('playerId: $playerId')
+          ..write('playerId: $playerId, ')
+          ..write('teamId: $teamId')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(careerId, draftKey, playerId);
+  int get hashCode => Object.hash(careerId, draftKey, playerId, teamId);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is CallUpDraftRow &&
           other.careerId == this.careerId &&
           other.draftKey == this.draftKey &&
-          other.playerId == this.playerId);
+          other.playerId == this.playerId &&
+          other.teamId == this.teamId);
 }
 
 class CallUpDraftsCompanion extends UpdateCompanion<CallUpDraftRow> {
   final Value<int> careerId;
   final Value<String> draftKey;
   final Value<int> playerId;
+  final Value<int> teamId;
   final Value<int> rowid;
   const CallUpDraftsCompanion({
     this.careerId = const Value.absent(),
     this.draftKey = const Value.absent(),
     this.playerId = const Value.absent(),
+    this.teamId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   CallUpDraftsCompanion.insert({
     required int careerId,
     required String draftKey,
     required int playerId,
+    this.teamId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : careerId = Value(careerId),
        draftKey = Value(draftKey),
@@ -5828,12 +6030,14 @@ class CallUpDraftsCompanion extends UpdateCompanion<CallUpDraftRow> {
     Expression<int>? careerId,
     Expression<String>? draftKey,
     Expression<int>? playerId,
+    Expression<int>? teamId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (careerId != null) 'career_id': careerId,
       if (draftKey != null) 'draft_key': draftKey,
       if (playerId != null) 'player_id': playerId,
+      if (teamId != null) 'team_id': teamId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -5842,12 +6046,14 @@ class CallUpDraftsCompanion extends UpdateCompanion<CallUpDraftRow> {
     Value<int>? careerId,
     Value<String>? draftKey,
     Value<int>? playerId,
+    Value<int>? teamId,
     Value<int>? rowid,
   }) {
     return CallUpDraftsCompanion(
       careerId: careerId ?? this.careerId,
       draftKey: draftKey ?? this.draftKey,
       playerId: playerId ?? this.playerId,
+      teamId: teamId ?? this.teamId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -5864,6 +6070,9 @@ class CallUpDraftsCompanion extends UpdateCompanion<CallUpDraftRow> {
     if (playerId.present) {
       map['player_id'] = Variable<int>(playerId.value);
     }
+    if (teamId.present) {
+      map['team_id'] = Variable<int>(teamId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -5876,6 +6085,7 @@ class CallUpDraftsCompanion extends UpdateCompanion<CallUpDraftRow> {
           ..write('careerId: $careerId, ')
           ..write('draftKey: $draftKey, ')
           ..write('playerId: $playerId, ')
+          ..write('teamId: $teamId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -8432,6 +8642,16 @@ class $PlayerAbsencesTable extends PlayerAbsences
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _teamIdMeta = const VerificationMeta('teamId');
+  @override
+  late final GeneratedColumn<int> teamId = GeneratedColumn<int>(
+    'team_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     careerId,
@@ -8439,6 +8659,7 @@ class $PlayerAbsencesTable extends PlayerAbsences
     yellows,
     banMatches,
     injuryMatches,
+    teamId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -8489,11 +8710,17 @@ class $PlayerAbsencesTable extends PlayerAbsences
         ),
       );
     }
+    if (data.containsKey('team_id')) {
+      context.handle(
+        _teamIdMeta,
+        teamId.isAcceptableOrUnknown(data['team_id']!, _teamIdMeta),
+      );
+    }
     return context;
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {careerId, playerId};
+  Set<GeneratedColumn> get $primaryKey => {careerId, teamId, playerId};
   @override
   PlayerAbsenceRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -8518,6 +8745,10 @@ class $PlayerAbsencesTable extends PlayerAbsences
         DriftSqlType.int,
         data['${effectivePrefix}injury_matches'],
       )!,
+      teamId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}team_id'],
+      )!,
     );
   }
 
@@ -8540,12 +8771,20 @@ class PlayerAbsenceRow extends DataClass
 
   /// Matches the player is still sidelined by injury.
   final int injuryMatches;
+
+  /// The side whose competitions the yellows and the ban belong to (schema
+  /// 61): bans are per team (owner, 2026-12-02), so a youth red card never
+  /// rules a player out of the senior side, nor the reverse. Injuries are
+  /// per player and live on the team 0 row, whichever side he was hurt for.
+  /// Every row before 61 is a senior row, team 0.
+  final int teamId;
   const PlayerAbsenceRow({
     required this.careerId,
     required this.playerId,
     required this.yellows,
     required this.banMatches,
     required this.injuryMatches,
+    required this.teamId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -8555,6 +8794,7 @@ class PlayerAbsenceRow extends DataClass
     map['yellows'] = Variable<int>(yellows);
     map['ban_matches'] = Variable<int>(banMatches);
     map['injury_matches'] = Variable<int>(injuryMatches);
+    map['team_id'] = Variable<int>(teamId);
     return map;
   }
 
@@ -8565,6 +8805,7 @@ class PlayerAbsenceRow extends DataClass
       yellows: Value(yellows),
       banMatches: Value(banMatches),
       injuryMatches: Value(injuryMatches),
+      teamId: Value(teamId),
     );
   }
 
@@ -8579,6 +8820,7 @@ class PlayerAbsenceRow extends DataClass
       yellows: serializer.fromJson<int>(json['yellows']),
       banMatches: serializer.fromJson<int>(json['banMatches']),
       injuryMatches: serializer.fromJson<int>(json['injuryMatches']),
+      teamId: serializer.fromJson<int>(json['teamId']),
     );
   }
   @override
@@ -8590,6 +8832,7 @@ class PlayerAbsenceRow extends DataClass
       'yellows': serializer.toJson<int>(yellows),
       'banMatches': serializer.toJson<int>(banMatches),
       'injuryMatches': serializer.toJson<int>(injuryMatches),
+      'teamId': serializer.toJson<int>(teamId),
     };
   }
 
@@ -8599,12 +8842,14 @@ class PlayerAbsenceRow extends DataClass
     int? yellows,
     int? banMatches,
     int? injuryMatches,
+    int? teamId,
   }) => PlayerAbsenceRow(
     careerId: careerId ?? this.careerId,
     playerId: playerId ?? this.playerId,
     yellows: yellows ?? this.yellows,
     banMatches: banMatches ?? this.banMatches,
     injuryMatches: injuryMatches ?? this.injuryMatches,
+    teamId: teamId ?? this.teamId,
   );
   PlayerAbsenceRow copyWithCompanion(PlayerAbsencesCompanion data) {
     return PlayerAbsenceRow(
@@ -8617,6 +8862,7 @@ class PlayerAbsenceRow extends DataClass
       injuryMatches: data.injuryMatches.present
           ? data.injuryMatches.value
           : this.injuryMatches,
+      teamId: data.teamId.present ? data.teamId.value : this.teamId,
     );
   }
 
@@ -8627,14 +8873,21 @@ class PlayerAbsenceRow extends DataClass
           ..write('playerId: $playerId, ')
           ..write('yellows: $yellows, ')
           ..write('banMatches: $banMatches, ')
-          ..write('injuryMatches: $injuryMatches')
+          ..write('injuryMatches: $injuryMatches, ')
+          ..write('teamId: $teamId')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(careerId, playerId, yellows, banMatches, injuryMatches);
+  int get hashCode => Object.hash(
+    careerId,
+    playerId,
+    yellows,
+    banMatches,
+    injuryMatches,
+    teamId,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -8643,7 +8896,8 @@ class PlayerAbsenceRow extends DataClass
           other.playerId == this.playerId &&
           other.yellows == this.yellows &&
           other.banMatches == this.banMatches &&
-          other.injuryMatches == this.injuryMatches);
+          other.injuryMatches == this.injuryMatches &&
+          other.teamId == this.teamId);
 }
 
 class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
@@ -8652,6 +8906,7 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
   final Value<int> yellows;
   final Value<int> banMatches;
   final Value<int> injuryMatches;
+  final Value<int> teamId;
   final Value<int> rowid;
   const PlayerAbsencesCompanion({
     this.careerId = const Value.absent(),
@@ -8659,6 +8914,7 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
     this.yellows = const Value.absent(),
     this.banMatches = const Value.absent(),
     this.injuryMatches = const Value.absent(),
+    this.teamId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   PlayerAbsencesCompanion.insert({
@@ -8667,6 +8923,7 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
     this.yellows = const Value.absent(),
     this.banMatches = const Value.absent(),
     this.injuryMatches = const Value.absent(),
+    this.teamId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : careerId = Value(careerId),
        playerId = Value(playerId);
@@ -8676,6 +8933,7 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
     Expression<int>? yellows,
     Expression<int>? banMatches,
     Expression<int>? injuryMatches,
+    Expression<int>? teamId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -8684,6 +8942,7 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
       if (yellows != null) 'yellows': yellows,
       if (banMatches != null) 'ban_matches': banMatches,
       if (injuryMatches != null) 'injury_matches': injuryMatches,
+      if (teamId != null) 'team_id': teamId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -8694,6 +8953,7 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
     Value<int>? yellows,
     Value<int>? banMatches,
     Value<int>? injuryMatches,
+    Value<int>? teamId,
     Value<int>? rowid,
   }) {
     return PlayerAbsencesCompanion(
@@ -8702,6 +8962,7 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
       yellows: yellows ?? this.yellows,
       banMatches: banMatches ?? this.banMatches,
       injuryMatches: injuryMatches ?? this.injuryMatches,
+      teamId: teamId ?? this.teamId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -8724,6 +8985,9 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
     if (injuryMatches.present) {
       map['injury_matches'] = Variable<int>(injuryMatches.value);
     }
+    if (teamId.present) {
+      map['team_id'] = Variable<int>(teamId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -8738,6 +9002,7 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
           ..write('yellows: $yellows, ')
           ..write('banMatches: $banMatches, ')
           ..write('injuryMatches: $injuryMatches, ')
+          ..write('teamId: $teamId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -14233,6 +14498,16 @@ class $TacticFamiliaritiesTable extends TacticFamiliarities
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _teamIdMeta = const VerificationMeta('teamId');
+  @override
+  late final GeneratedColumn<int> teamId = GeneratedColumn<int>(
+    'team_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     careerId,
@@ -14240,6 +14515,7 @@ class $TacticFamiliaritiesTable extends TacticFamiliarities
     familiarity,
     predictability,
     lastPlanKey,
+    teamId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -14288,11 +14564,17 @@ class $TacticFamiliaritiesTable extends TacticFamiliarities
         ),
       );
     }
+    if (data.containsKey('team_id')) {
+      context.handle(
+        _teamIdMeta,
+        teamId.isAcceptableOrUnknown(data['team_id']!, _teamIdMeta),
+      );
+    }
     return context;
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {careerId, formation};
+  Set<GeneratedColumn> get $primaryKey => {careerId, teamId, formation};
   @override
   TacticFamiliarityRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -14318,6 +14600,10 @@ class $TacticFamiliaritiesTable extends TacticFamiliarities
       lastPlanKey: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}last_plan_key'],
+      )!,
+      teamId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}team_id'],
       )!,
     );
   }
@@ -14352,12 +14638,18 @@ class TacticFamiliarityRow extends DataClass
   /// told from the same plan again. 0 = not his most recent shape (or never
   /// fielded). See `TeamChemistry.afterMatch`.
   final int lastPlanKey;
+
+  /// The side this row belongs to (schema 61, youth teams): 0 for the
+  /// manager's senior side, which every row before 61 was and still is; a
+  /// youth team id (`TeamId.stateKey`) for the U-21 or U-19.
+  final int teamId;
   const TacticFamiliarityRow({
     required this.careerId,
     required this.formation,
     required this.familiarity,
     required this.predictability,
     required this.lastPlanKey,
+    required this.teamId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -14371,6 +14663,7 @@ class TacticFamiliarityRow extends DataClass
     map['familiarity'] = Variable<double>(familiarity);
     map['predictability'] = Variable<double>(predictability);
     map['last_plan_key'] = Variable<int>(lastPlanKey);
+    map['team_id'] = Variable<int>(teamId);
     return map;
   }
 
@@ -14381,6 +14674,7 @@ class TacticFamiliarityRow extends DataClass
       familiarity: Value(familiarity),
       predictability: Value(predictability),
       lastPlanKey: Value(lastPlanKey),
+      teamId: Value(teamId),
     );
   }
 
@@ -14397,6 +14691,7 @@ class TacticFamiliarityRow extends DataClass
       familiarity: serializer.fromJson<double>(json['familiarity']),
       predictability: serializer.fromJson<double>(json['predictability']),
       lastPlanKey: serializer.fromJson<int>(json['lastPlanKey']),
+      teamId: serializer.fromJson<int>(json['teamId']),
     );
   }
   @override
@@ -14410,6 +14705,7 @@ class TacticFamiliarityRow extends DataClass
       'familiarity': serializer.toJson<double>(familiarity),
       'predictability': serializer.toJson<double>(predictability),
       'lastPlanKey': serializer.toJson<int>(lastPlanKey),
+      'teamId': serializer.toJson<int>(teamId),
     };
   }
 
@@ -14419,12 +14715,14 @@ class TacticFamiliarityRow extends DataClass
     double? familiarity,
     double? predictability,
     int? lastPlanKey,
+    int? teamId,
   }) => TacticFamiliarityRow(
     careerId: careerId ?? this.careerId,
     formation: formation ?? this.formation,
     familiarity: familiarity ?? this.familiarity,
     predictability: predictability ?? this.predictability,
     lastPlanKey: lastPlanKey ?? this.lastPlanKey,
+    teamId: teamId ?? this.teamId,
   );
   TacticFamiliarityRow copyWithCompanion(TacticFamiliaritiesCompanion data) {
     return TacticFamiliarityRow(
@@ -14439,6 +14737,7 @@ class TacticFamiliarityRow extends DataClass
       lastPlanKey: data.lastPlanKey.present
           ? data.lastPlanKey.value
           : this.lastPlanKey,
+      teamId: data.teamId.present ? data.teamId.value : this.teamId,
     );
   }
 
@@ -14449,7 +14748,8 @@ class TacticFamiliarityRow extends DataClass
           ..write('formation: $formation, ')
           ..write('familiarity: $familiarity, ')
           ..write('predictability: $predictability, ')
-          ..write('lastPlanKey: $lastPlanKey')
+          ..write('lastPlanKey: $lastPlanKey, ')
+          ..write('teamId: $teamId')
           ..write(')'))
         .toString();
   }
@@ -14461,6 +14761,7 @@ class TacticFamiliarityRow extends DataClass
     familiarity,
     predictability,
     lastPlanKey,
+    teamId,
   );
   @override
   bool operator ==(Object other) =>
@@ -14470,7 +14771,8 @@ class TacticFamiliarityRow extends DataClass
           other.formation == this.formation &&
           other.familiarity == this.familiarity &&
           other.predictability == this.predictability &&
-          other.lastPlanKey == this.lastPlanKey);
+          other.lastPlanKey == this.lastPlanKey &&
+          other.teamId == this.teamId);
 }
 
 class TacticFamiliaritiesCompanion
@@ -14480,6 +14782,7 @@ class TacticFamiliaritiesCompanion
   final Value<double> familiarity;
   final Value<double> predictability;
   final Value<int> lastPlanKey;
+  final Value<int> teamId;
   final Value<int> rowid;
   const TacticFamiliaritiesCompanion({
     this.careerId = const Value.absent(),
@@ -14487,6 +14790,7 @@ class TacticFamiliaritiesCompanion
     this.familiarity = const Value.absent(),
     this.predictability = const Value.absent(),
     this.lastPlanKey = const Value.absent(),
+    this.teamId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TacticFamiliaritiesCompanion.insert({
@@ -14495,6 +14799,7 @@ class TacticFamiliaritiesCompanion
     this.familiarity = const Value.absent(),
     this.predictability = const Value.absent(),
     this.lastPlanKey = const Value.absent(),
+    this.teamId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : careerId = Value(careerId),
        formation = Value(formation);
@@ -14504,6 +14809,7 @@ class TacticFamiliaritiesCompanion
     Expression<double>? familiarity,
     Expression<double>? predictability,
     Expression<int>? lastPlanKey,
+    Expression<int>? teamId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -14512,6 +14818,7 @@ class TacticFamiliaritiesCompanion
       if (familiarity != null) 'familiarity': familiarity,
       if (predictability != null) 'predictability': predictability,
       if (lastPlanKey != null) 'last_plan_key': lastPlanKey,
+      if (teamId != null) 'team_id': teamId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -14522,6 +14829,7 @@ class TacticFamiliaritiesCompanion
     Value<double>? familiarity,
     Value<double>? predictability,
     Value<int>? lastPlanKey,
+    Value<int>? teamId,
     Value<int>? rowid,
   }) {
     return TacticFamiliaritiesCompanion(
@@ -14530,6 +14838,7 @@ class TacticFamiliaritiesCompanion
       familiarity: familiarity ?? this.familiarity,
       predictability: predictability ?? this.predictability,
       lastPlanKey: lastPlanKey ?? this.lastPlanKey,
+      teamId: teamId ?? this.teamId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -14554,6 +14863,9 @@ class TacticFamiliaritiesCompanion
     if (lastPlanKey.present) {
       map['last_plan_key'] = Variable<int>(lastPlanKey.value);
     }
+    if (teamId.present) {
+      map['team_id'] = Variable<int>(teamId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -14568,6 +14880,7 @@ class TacticFamiliaritiesCompanion
           ..write('familiarity: $familiarity, ')
           ..write('predictability: $predictability, ')
           ..write('lastPlanKey: $lastPlanKey, ')
+          ..write('teamId: $teamId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -21459,6 +21772,1093 @@ class PositionStartsCompanion extends UpdateCompanion<PositionStartRow> {
   }
 }
 
+class $YouthTeamsTable extends YouthTeams
+    with TableInfo<$YouthTeamsTable, YouthTeamRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $YouthTeamsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _careerIdMeta = const VerificationMeta(
+    'careerId',
+  );
+  @override
+  late final GeneratedColumn<int> careerId = GeneratedColumn<int>(
+    'career_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES careers (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _teamIdMeta = const VerificationMeta('teamId');
+  @override
+  late final GeneratedColumn<int> teamId = GeneratedColumn<int>(
+    'team_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<YouthRunBy, String> runBy =
+      GeneratedColumn<String>(
+        'run_by',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('manager'),
+      ).withConverter<YouthRunBy>($YouthTeamsTable.$converterrunBy);
+  static const VerificationMeta _coachIdMeta = const VerificationMeta(
+    'coachId',
+  );
+  @override
+  late final GeneratedColumn<int> coachId = GeneratedColumn<int>(
+    'coach_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _coachTierMeta = const VerificationMeta(
+    'coachTier',
+  );
+  @override
+  late final GeneratedColumn<int> coachTier = GeneratedColumn<int>(
+    'coach_tier',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _coachNameMeta = const VerificationMeta(
+    'coachName',
+  );
+  @override
+  late final GeneratedColumn<String> coachName = GeneratedColumn<String>(
+    'coach_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _coachCountryMeta = const VerificationMeta(
+    'coachCountry',
+  );
+  @override
+  late final GeneratedColumn<String> coachCountry = GeneratedColumn<String>(
+    'coach_country',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _coachHiredCycleMeta = const VerificationMeta(
+    'coachHiredCycle',
+  );
+  @override
+  late final GeneratedColumn<int> coachHiredCycle = GeneratedColumn<int>(
+    'coach_hired_cycle',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _assistantPlaysMeta = const VerificationMeta(
+    'assistantPlays',
+  );
+  @override
+  late final GeneratedColumn<bool> assistantPlays = GeneratedColumn<bool>(
+    'assistant_plays',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("assistant_plays" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<YouthTacticSource, String>
+  tacticSource = GeneratedColumn<String>(
+    'tactic_source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('senior'),
+  ).withConverter<YouthTacticSource>($YouthTeamsTable.$convertertacticSource);
+  @override
+  late final GeneratedColumnWithTypeConverter<YouthPhilosophy, String>
+  philosophy = GeneratedColumn<String>(
+    'philosophy',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('balanced'),
+  ).withConverter<YouthPhilosophy>($YouthTeamsTable.$converterphilosophy);
+  @override
+  List<GeneratedColumn> get $columns => [
+    careerId,
+    teamId,
+    runBy,
+    coachId,
+    coachTier,
+    coachName,
+    coachCountry,
+    coachHiredCycle,
+    assistantPlays,
+    tacticSource,
+    philosophy,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'youth_teams';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<YouthTeamRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('career_id')) {
+      context.handle(
+        _careerIdMeta,
+        careerId.isAcceptableOrUnknown(data['career_id']!, _careerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_careerIdMeta);
+    }
+    if (data.containsKey('team_id')) {
+      context.handle(
+        _teamIdMeta,
+        teamId.isAcceptableOrUnknown(data['team_id']!, _teamIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_teamIdMeta);
+    }
+    if (data.containsKey('coach_id')) {
+      context.handle(
+        _coachIdMeta,
+        coachId.isAcceptableOrUnknown(data['coach_id']!, _coachIdMeta),
+      );
+    }
+    if (data.containsKey('coach_tier')) {
+      context.handle(
+        _coachTierMeta,
+        coachTier.isAcceptableOrUnknown(data['coach_tier']!, _coachTierMeta),
+      );
+    }
+    if (data.containsKey('coach_name')) {
+      context.handle(
+        _coachNameMeta,
+        coachName.isAcceptableOrUnknown(data['coach_name']!, _coachNameMeta),
+      );
+    }
+    if (data.containsKey('coach_country')) {
+      context.handle(
+        _coachCountryMeta,
+        coachCountry.isAcceptableOrUnknown(
+          data['coach_country']!,
+          _coachCountryMeta,
+        ),
+      );
+    }
+    if (data.containsKey('coach_hired_cycle')) {
+      context.handle(
+        _coachHiredCycleMeta,
+        coachHiredCycle.isAcceptableOrUnknown(
+          data['coach_hired_cycle']!,
+          _coachHiredCycleMeta,
+        ),
+      );
+    }
+    if (data.containsKey('assistant_plays')) {
+      context.handle(
+        _assistantPlaysMeta,
+        assistantPlays.isAcceptableOrUnknown(
+          data['assistant_plays']!,
+          _assistantPlaysMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {careerId, teamId};
+  @override
+  YouthTeamRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return YouthTeamRow(
+      careerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}career_id'],
+      )!,
+      teamId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}team_id'],
+      )!,
+      runBy: $YouthTeamsTable.$converterrunBy.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}run_by'],
+        )!,
+      ),
+      coachId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}coach_id'],
+      ),
+      coachTier: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}coach_tier'],
+      )!,
+      coachName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}coach_name'],
+      ),
+      coachCountry: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}coach_country'],
+      ),
+      coachHiredCycle: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}coach_hired_cycle'],
+      ),
+      assistantPlays: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}assistant_plays'],
+      )!,
+      tacticSource: $YouthTeamsTable.$convertertacticSource.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}tactic_source'],
+        )!,
+      ),
+      philosophy: $YouthTeamsTable.$converterphilosophy.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}philosophy'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $YouthTeamsTable createAlias(String alias) {
+    return $YouthTeamsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<YouthRunBy, String, String> $converterrunBy =
+      const EnumNameConverter<YouthRunBy>(YouthRunBy.values);
+  static JsonTypeConverter2<YouthTacticSource, String, String>
+  $convertertacticSource = const EnumNameConverter<YouthTacticSource>(
+    YouthTacticSource.values,
+  );
+  static JsonTypeConverter2<YouthPhilosophy, String, String>
+  $converterphilosophy = const EnumNameConverter<YouthPhilosophy>(
+    YouthPhilosophy.values,
+  );
+}
+
+class YouthTeamRow extends DataClass implements Insertable<YouthTeamRow> {
+  final int careerId;
+
+  /// The youth team id (`TeamId.of(nation, TeamLevel.u21 | u19)`).
+  final int teamId;
+
+  /// coach | manager. Appointing a coach sets coach.
+  final YouthRunBy runBy;
+
+  /// The appointed coach's `YouthCoachMarket` id.
+  final int? coachId;
+
+  /// The coach's `StaffTier` index (0 = none).
+  final int coachTier;
+
+  /// The coach's name and flag code, stored: the list he came from refreshes
+  /// every cycle.
+  final String? coachName;
+  final String? coachCountry;
+
+  /// The cycle the coach was appointed in.
+  final int? coachHiredCycle;
+
+  /// Manager-run only: the assistant plays the matches the manager skips.
+  final bool assistantPlays;
+
+  /// senior (a live link to the senior tactic) | own.
+  final YouthTacticSource tacticSource;
+
+  /// results | balanced | development.
+  final YouthPhilosophy philosophy;
+  const YouthTeamRow({
+    required this.careerId,
+    required this.teamId,
+    required this.runBy,
+    this.coachId,
+    required this.coachTier,
+    this.coachName,
+    this.coachCountry,
+    this.coachHiredCycle,
+    required this.assistantPlays,
+    required this.tacticSource,
+    required this.philosophy,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['career_id'] = Variable<int>(careerId);
+    map['team_id'] = Variable<int>(teamId);
+    {
+      map['run_by'] = Variable<String>(
+        $YouthTeamsTable.$converterrunBy.toSql(runBy),
+      );
+    }
+    if (!nullToAbsent || coachId != null) {
+      map['coach_id'] = Variable<int>(coachId);
+    }
+    map['coach_tier'] = Variable<int>(coachTier);
+    if (!nullToAbsent || coachName != null) {
+      map['coach_name'] = Variable<String>(coachName);
+    }
+    if (!nullToAbsent || coachCountry != null) {
+      map['coach_country'] = Variable<String>(coachCountry);
+    }
+    if (!nullToAbsent || coachHiredCycle != null) {
+      map['coach_hired_cycle'] = Variable<int>(coachHiredCycle);
+    }
+    map['assistant_plays'] = Variable<bool>(assistantPlays);
+    {
+      map['tactic_source'] = Variable<String>(
+        $YouthTeamsTable.$convertertacticSource.toSql(tacticSource),
+      );
+    }
+    {
+      map['philosophy'] = Variable<String>(
+        $YouthTeamsTable.$converterphilosophy.toSql(philosophy),
+      );
+    }
+    return map;
+  }
+
+  YouthTeamsCompanion toCompanion(bool nullToAbsent) {
+    return YouthTeamsCompanion(
+      careerId: Value(careerId),
+      teamId: Value(teamId),
+      runBy: Value(runBy),
+      coachId: coachId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(coachId),
+      coachTier: Value(coachTier),
+      coachName: coachName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(coachName),
+      coachCountry: coachCountry == null && nullToAbsent
+          ? const Value.absent()
+          : Value(coachCountry),
+      coachHiredCycle: coachHiredCycle == null && nullToAbsent
+          ? const Value.absent()
+          : Value(coachHiredCycle),
+      assistantPlays: Value(assistantPlays),
+      tacticSource: Value(tacticSource),
+      philosophy: Value(philosophy),
+    );
+  }
+
+  factory YouthTeamRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return YouthTeamRow(
+      careerId: serializer.fromJson<int>(json['careerId']),
+      teamId: serializer.fromJson<int>(json['teamId']),
+      runBy: $YouthTeamsTable.$converterrunBy.fromJson(
+        serializer.fromJson<String>(json['runBy']),
+      ),
+      coachId: serializer.fromJson<int?>(json['coachId']),
+      coachTier: serializer.fromJson<int>(json['coachTier']),
+      coachName: serializer.fromJson<String?>(json['coachName']),
+      coachCountry: serializer.fromJson<String?>(json['coachCountry']),
+      coachHiredCycle: serializer.fromJson<int?>(json['coachHiredCycle']),
+      assistantPlays: serializer.fromJson<bool>(json['assistantPlays']),
+      tacticSource: $YouthTeamsTable.$convertertacticSource.fromJson(
+        serializer.fromJson<String>(json['tacticSource']),
+      ),
+      philosophy: $YouthTeamsTable.$converterphilosophy.fromJson(
+        serializer.fromJson<String>(json['philosophy']),
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'careerId': serializer.toJson<int>(careerId),
+      'teamId': serializer.toJson<int>(teamId),
+      'runBy': serializer.toJson<String>(
+        $YouthTeamsTable.$converterrunBy.toJson(runBy),
+      ),
+      'coachId': serializer.toJson<int?>(coachId),
+      'coachTier': serializer.toJson<int>(coachTier),
+      'coachName': serializer.toJson<String?>(coachName),
+      'coachCountry': serializer.toJson<String?>(coachCountry),
+      'coachHiredCycle': serializer.toJson<int?>(coachHiredCycle),
+      'assistantPlays': serializer.toJson<bool>(assistantPlays),
+      'tacticSource': serializer.toJson<String>(
+        $YouthTeamsTable.$convertertacticSource.toJson(tacticSource),
+      ),
+      'philosophy': serializer.toJson<String>(
+        $YouthTeamsTable.$converterphilosophy.toJson(philosophy),
+      ),
+    };
+  }
+
+  YouthTeamRow copyWith({
+    int? careerId,
+    int? teamId,
+    YouthRunBy? runBy,
+    Value<int?> coachId = const Value.absent(),
+    int? coachTier,
+    Value<String?> coachName = const Value.absent(),
+    Value<String?> coachCountry = const Value.absent(),
+    Value<int?> coachHiredCycle = const Value.absent(),
+    bool? assistantPlays,
+    YouthTacticSource? tacticSource,
+    YouthPhilosophy? philosophy,
+  }) => YouthTeamRow(
+    careerId: careerId ?? this.careerId,
+    teamId: teamId ?? this.teamId,
+    runBy: runBy ?? this.runBy,
+    coachId: coachId.present ? coachId.value : this.coachId,
+    coachTier: coachTier ?? this.coachTier,
+    coachName: coachName.present ? coachName.value : this.coachName,
+    coachCountry: coachCountry.present ? coachCountry.value : this.coachCountry,
+    coachHiredCycle: coachHiredCycle.present
+        ? coachHiredCycle.value
+        : this.coachHiredCycle,
+    assistantPlays: assistantPlays ?? this.assistantPlays,
+    tacticSource: tacticSource ?? this.tacticSource,
+    philosophy: philosophy ?? this.philosophy,
+  );
+  YouthTeamRow copyWithCompanion(YouthTeamsCompanion data) {
+    return YouthTeamRow(
+      careerId: data.careerId.present ? data.careerId.value : this.careerId,
+      teamId: data.teamId.present ? data.teamId.value : this.teamId,
+      runBy: data.runBy.present ? data.runBy.value : this.runBy,
+      coachId: data.coachId.present ? data.coachId.value : this.coachId,
+      coachTier: data.coachTier.present ? data.coachTier.value : this.coachTier,
+      coachName: data.coachName.present ? data.coachName.value : this.coachName,
+      coachCountry: data.coachCountry.present
+          ? data.coachCountry.value
+          : this.coachCountry,
+      coachHiredCycle: data.coachHiredCycle.present
+          ? data.coachHiredCycle.value
+          : this.coachHiredCycle,
+      assistantPlays: data.assistantPlays.present
+          ? data.assistantPlays.value
+          : this.assistantPlays,
+      tacticSource: data.tacticSource.present
+          ? data.tacticSource.value
+          : this.tacticSource,
+      philosophy: data.philosophy.present
+          ? data.philosophy.value
+          : this.philosophy,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('YouthTeamRow(')
+          ..write('careerId: $careerId, ')
+          ..write('teamId: $teamId, ')
+          ..write('runBy: $runBy, ')
+          ..write('coachId: $coachId, ')
+          ..write('coachTier: $coachTier, ')
+          ..write('coachName: $coachName, ')
+          ..write('coachCountry: $coachCountry, ')
+          ..write('coachHiredCycle: $coachHiredCycle, ')
+          ..write('assistantPlays: $assistantPlays, ')
+          ..write('tacticSource: $tacticSource, ')
+          ..write('philosophy: $philosophy')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    careerId,
+    teamId,
+    runBy,
+    coachId,
+    coachTier,
+    coachName,
+    coachCountry,
+    coachHiredCycle,
+    assistantPlays,
+    tacticSource,
+    philosophy,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is YouthTeamRow &&
+          other.careerId == this.careerId &&
+          other.teamId == this.teamId &&
+          other.runBy == this.runBy &&
+          other.coachId == this.coachId &&
+          other.coachTier == this.coachTier &&
+          other.coachName == this.coachName &&
+          other.coachCountry == this.coachCountry &&
+          other.coachHiredCycle == this.coachHiredCycle &&
+          other.assistantPlays == this.assistantPlays &&
+          other.tacticSource == this.tacticSource &&
+          other.philosophy == this.philosophy);
+}
+
+class YouthTeamsCompanion extends UpdateCompanion<YouthTeamRow> {
+  final Value<int> careerId;
+  final Value<int> teamId;
+  final Value<YouthRunBy> runBy;
+  final Value<int?> coachId;
+  final Value<int> coachTier;
+  final Value<String?> coachName;
+  final Value<String?> coachCountry;
+  final Value<int?> coachHiredCycle;
+  final Value<bool> assistantPlays;
+  final Value<YouthTacticSource> tacticSource;
+  final Value<YouthPhilosophy> philosophy;
+  final Value<int> rowid;
+  const YouthTeamsCompanion({
+    this.careerId = const Value.absent(),
+    this.teamId = const Value.absent(),
+    this.runBy = const Value.absent(),
+    this.coachId = const Value.absent(),
+    this.coachTier = const Value.absent(),
+    this.coachName = const Value.absent(),
+    this.coachCountry = const Value.absent(),
+    this.coachHiredCycle = const Value.absent(),
+    this.assistantPlays = const Value.absent(),
+    this.tacticSource = const Value.absent(),
+    this.philosophy = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  YouthTeamsCompanion.insert({
+    required int careerId,
+    required int teamId,
+    this.runBy = const Value.absent(),
+    this.coachId = const Value.absent(),
+    this.coachTier = const Value.absent(),
+    this.coachName = const Value.absent(),
+    this.coachCountry = const Value.absent(),
+    this.coachHiredCycle = const Value.absent(),
+    this.assistantPlays = const Value.absent(),
+    this.tacticSource = const Value.absent(),
+    this.philosophy = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : careerId = Value(careerId),
+       teamId = Value(teamId);
+  static Insertable<YouthTeamRow> custom({
+    Expression<int>? careerId,
+    Expression<int>? teamId,
+    Expression<String>? runBy,
+    Expression<int>? coachId,
+    Expression<int>? coachTier,
+    Expression<String>? coachName,
+    Expression<String>? coachCountry,
+    Expression<int>? coachHiredCycle,
+    Expression<bool>? assistantPlays,
+    Expression<String>? tacticSource,
+    Expression<String>? philosophy,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (careerId != null) 'career_id': careerId,
+      if (teamId != null) 'team_id': teamId,
+      if (runBy != null) 'run_by': runBy,
+      if (coachId != null) 'coach_id': coachId,
+      if (coachTier != null) 'coach_tier': coachTier,
+      if (coachName != null) 'coach_name': coachName,
+      if (coachCountry != null) 'coach_country': coachCountry,
+      if (coachHiredCycle != null) 'coach_hired_cycle': coachHiredCycle,
+      if (assistantPlays != null) 'assistant_plays': assistantPlays,
+      if (tacticSource != null) 'tactic_source': tacticSource,
+      if (philosophy != null) 'philosophy': philosophy,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  YouthTeamsCompanion copyWith({
+    Value<int>? careerId,
+    Value<int>? teamId,
+    Value<YouthRunBy>? runBy,
+    Value<int?>? coachId,
+    Value<int>? coachTier,
+    Value<String?>? coachName,
+    Value<String?>? coachCountry,
+    Value<int?>? coachHiredCycle,
+    Value<bool>? assistantPlays,
+    Value<YouthTacticSource>? tacticSource,
+    Value<YouthPhilosophy>? philosophy,
+    Value<int>? rowid,
+  }) {
+    return YouthTeamsCompanion(
+      careerId: careerId ?? this.careerId,
+      teamId: teamId ?? this.teamId,
+      runBy: runBy ?? this.runBy,
+      coachId: coachId ?? this.coachId,
+      coachTier: coachTier ?? this.coachTier,
+      coachName: coachName ?? this.coachName,
+      coachCountry: coachCountry ?? this.coachCountry,
+      coachHiredCycle: coachHiredCycle ?? this.coachHiredCycle,
+      assistantPlays: assistantPlays ?? this.assistantPlays,
+      tacticSource: tacticSource ?? this.tacticSource,
+      philosophy: philosophy ?? this.philosophy,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (careerId.present) {
+      map['career_id'] = Variable<int>(careerId.value);
+    }
+    if (teamId.present) {
+      map['team_id'] = Variable<int>(teamId.value);
+    }
+    if (runBy.present) {
+      map['run_by'] = Variable<String>(
+        $YouthTeamsTable.$converterrunBy.toSql(runBy.value),
+      );
+    }
+    if (coachId.present) {
+      map['coach_id'] = Variable<int>(coachId.value);
+    }
+    if (coachTier.present) {
+      map['coach_tier'] = Variable<int>(coachTier.value);
+    }
+    if (coachName.present) {
+      map['coach_name'] = Variable<String>(coachName.value);
+    }
+    if (coachCountry.present) {
+      map['coach_country'] = Variable<String>(coachCountry.value);
+    }
+    if (coachHiredCycle.present) {
+      map['coach_hired_cycle'] = Variable<int>(coachHiredCycle.value);
+    }
+    if (assistantPlays.present) {
+      map['assistant_plays'] = Variable<bool>(assistantPlays.value);
+    }
+    if (tacticSource.present) {
+      map['tactic_source'] = Variable<String>(
+        $YouthTeamsTable.$convertertacticSource.toSql(tacticSource.value),
+      );
+    }
+    if (philosophy.present) {
+      map['philosophy'] = Variable<String>(
+        $YouthTeamsTable.$converterphilosophy.toSql(philosophy.value),
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('YouthTeamsCompanion(')
+          ..write('careerId: $careerId, ')
+          ..write('teamId: $teamId, ')
+          ..write('runBy: $runBy, ')
+          ..write('coachId: $coachId, ')
+          ..write('coachTier: $coachTier, ')
+          ..write('coachName: $coachName, ')
+          ..write('coachCountry: $coachCountry, ')
+          ..write('coachHiredCycle: $coachHiredCycle, ')
+          ..write('assistantPlays: $assistantPlays, ')
+          ..write('tacticSource: $tacticSource, ')
+          ..write('philosophy: $philosophy, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $YouthPlayerMarksTable extends YouthPlayerMarks
+    with TableInfo<$YouthPlayerMarksTable, YouthPlayerMarkRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $YouthPlayerMarksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _careerIdMeta = const VerificationMeta(
+    'careerId',
+  );
+  @override
+  late final GeneratedColumn<int> careerId = GeneratedColumn<int>(
+    'career_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES careers (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _teamIdMeta = const VerificationMeta('teamId');
+  @override
+  late final GeneratedColumn<int> teamId = GeneratedColumn<int>(
+    'team_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _playerIdMeta = const VerificationMeta(
+    'playerId',
+  );
+  @override
+  late final GeneratedColumn<int> playerId = GeneratedColumn<int>(
+    'player_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('priority'),
+  );
+  static const VerificationMeta _agingYearMeta = const VerificationMeta(
+    'agingYear',
+  );
+  @override
+  late final GeneratedColumn<int> agingYear = GeneratedColumn<int>(
+    'aging_year',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    careerId,
+    teamId,
+    playerId,
+    kind,
+    agingYear,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'youth_player_marks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<YouthPlayerMarkRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('career_id')) {
+      context.handle(
+        _careerIdMeta,
+        careerId.isAcceptableOrUnknown(data['career_id']!, _careerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_careerIdMeta);
+    }
+    if (data.containsKey('team_id')) {
+      context.handle(
+        _teamIdMeta,
+        teamId.isAcceptableOrUnknown(data['team_id']!, _teamIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_teamIdMeta);
+    }
+    if (data.containsKey('player_id')) {
+      context.handle(
+        _playerIdMeta,
+        playerId.isAcceptableOrUnknown(data['player_id']!, _playerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_playerIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    }
+    if (data.containsKey('aging_year')) {
+      context.handle(
+        _agingYearMeta,
+        agingYear.isAcceptableOrUnknown(data['aging_year']!, _agingYearMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {careerId, teamId, playerId};
+  @override
+  YouthPlayerMarkRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return YouthPlayerMarkRow(
+      careerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}career_id'],
+      )!,
+      teamId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}team_id'],
+      )!,
+      playerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}player_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      agingYear: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}aging_year'],
+      )!,
+    );
+  }
+
+  @override
+  $YouthPlayerMarksTable createAlias(String alias) {
+    return $YouthPlayerMarksTable(attachedDatabase, alias);
+  }
+}
+
+class YouthPlayerMarkRow extends DataClass
+    implements Insertable<YouthPlayerMarkRow> {
+  final int careerId;
+  final int teamId;
+  final int playerId;
+  final String kind;
+
+  /// The aging year the mark was set.
+  final int agingYear;
+  const YouthPlayerMarkRow({
+    required this.careerId,
+    required this.teamId,
+    required this.playerId,
+    required this.kind,
+    required this.agingYear,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['career_id'] = Variable<int>(careerId);
+    map['team_id'] = Variable<int>(teamId);
+    map['player_id'] = Variable<int>(playerId);
+    map['kind'] = Variable<String>(kind);
+    map['aging_year'] = Variable<int>(agingYear);
+    return map;
+  }
+
+  YouthPlayerMarksCompanion toCompanion(bool nullToAbsent) {
+    return YouthPlayerMarksCompanion(
+      careerId: Value(careerId),
+      teamId: Value(teamId),
+      playerId: Value(playerId),
+      kind: Value(kind),
+      agingYear: Value(agingYear),
+    );
+  }
+
+  factory YouthPlayerMarkRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return YouthPlayerMarkRow(
+      careerId: serializer.fromJson<int>(json['careerId']),
+      teamId: serializer.fromJson<int>(json['teamId']),
+      playerId: serializer.fromJson<int>(json['playerId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      agingYear: serializer.fromJson<int>(json['agingYear']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'careerId': serializer.toJson<int>(careerId),
+      'teamId': serializer.toJson<int>(teamId),
+      'playerId': serializer.toJson<int>(playerId),
+      'kind': serializer.toJson<String>(kind),
+      'agingYear': serializer.toJson<int>(agingYear),
+    };
+  }
+
+  YouthPlayerMarkRow copyWith({
+    int? careerId,
+    int? teamId,
+    int? playerId,
+    String? kind,
+    int? agingYear,
+  }) => YouthPlayerMarkRow(
+    careerId: careerId ?? this.careerId,
+    teamId: teamId ?? this.teamId,
+    playerId: playerId ?? this.playerId,
+    kind: kind ?? this.kind,
+    agingYear: agingYear ?? this.agingYear,
+  );
+  YouthPlayerMarkRow copyWithCompanion(YouthPlayerMarksCompanion data) {
+    return YouthPlayerMarkRow(
+      careerId: data.careerId.present ? data.careerId.value : this.careerId,
+      teamId: data.teamId.present ? data.teamId.value : this.teamId,
+      playerId: data.playerId.present ? data.playerId.value : this.playerId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      agingYear: data.agingYear.present ? data.agingYear.value : this.agingYear,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('YouthPlayerMarkRow(')
+          ..write('careerId: $careerId, ')
+          ..write('teamId: $teamId, ')
+          ..write('playerId: $playerId, ')
+          ..write('kind: $kind, ')
+          ..write('agingYear: $agingYear')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(careerId, teamId, playerId, kind, agingYear);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is YouthPlayerMarkRow &&
+          other.careerId == this.careerId &&
+          other.teamId == this.teamId &&
+          other.playerId == this.playerId &&
+          other.kind == this.kind &&
+          other.agingYear == this.agingYear);
+}
+
+class YouthPlayerMarksCompanion extends UpdateCompanion<YouthPlayerMarkRow> {
+  final Value<int> careerId;
+  final Value<int> teamId;
+  final Value<int> playerId;
+  final Value<String> kind;
+  final Value<int> agingYear;
+  final Value<int> rowid;
+  const YouthPlayerMarksCompanion({
+    this.careerId = const Value.absent(),
+    this.teamId = const Value.absent(),
+    this.playerId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.agingYear = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  YouthPlayerMarksCompanion.insert({
+    required int careerId,
+    required int teamId,
+    required int playerId,
+    this.kind = const Value.absent(),
+    this.agingYear = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : careerId = Value(careerId),
+       teamId = Value(teamId),
+       playerId = Value(playerId);
+  static Insertable<YouthPlayerMarkRow> custom({
+    Expression<int>? careerId,
+    Expression<int>? teamId,
+    Expression<int>? playerId,
+    Expression<String>? kind,
+    Expression<int>? agingYear,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (careerId != null) 'career_id': careerId,
+      if (teamId != null) 'team_id': teamId,
+      if (playerId != null) 'player_id': playerId,
+      if (kind != null) 'kind': kind,
+      if (agingYear != null) 'aging_year': agingYear,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  YouthPlayerMarksCompanion copyWith({
+    Value<int>? careerId,
+    Value<int>? teamId,
+    Value<int>? playerId,
+    Value<String>? kind,
+    Value<int>? agingYear,
+    Value<int>? rowid,
+  }) {
+    return YouthPlayerMarksCompanion(
+      careerId: careerId ?? this.careerId,
+      teamId: teamId ?? this.teamId,
+      playerId: playerId ?? this.playerId,
+      kind: kind ?? this.kind,
+      agingYear: agingYear ?? this.agingYear,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (careerId.present) {
+      map['career_id'] = Variable<int>(careerId.value);
+    }
+    if (teamId.present) {
+      map['team_id'] = Variable<int>(teamId.value);
+    }
+    if (playerId.present) {
+      map['player_id'] = Variable<int>(playerId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (agingYear.present) {
+      map['aging_year'] = Variable<int>(agingYear.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('YouthPlayerMarksCompanion(')
+          ..write('careerId: $careerId, ')
+          ..write('teamId: $teamId, ')
+          ..write('playerId: $playerId, ')
+          ..write('kind: $kind, ')
+          ..write('agingYear: $agingYear, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -21527,6 +22927,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $PackVersionImagesTable(this);
   late final $DrawSlotsTable drawSlots = $DrawSlotsTable(this);
   late final $PositionStartsTable positionStarts = $PositionStartsTable(this);
+  late final $YouthTeamsTable youthTeams = $YouthTeamsTable(this);
+  late final $YouthPlayerMarksTable youthPlayerMarks = $YouthPlayerMarksTable(
+    this,
+  );
   late final Index managerSpellsNation = Index(
     'manager_spells_nation',
     'CREATE INDEX manager_spells_nation ON manager_spells (career_id, nation_id)',
@@ -21583,6 +22987,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     packVersionImages,
     drawSlots,
     positionStarts,
+    youthTeams,
+    youthPlayerMarks,
     managerSpellsNation,
   ];
   @override
@@ -21887,6 +23293,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('position_starts', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'careers',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('youth_teams', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'careers',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('youth_player_marks', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -23516,6 +24936,44 @@ final class $$CareersTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$YouthTeamsTable, List<YouthTeamRow>>
+  _youthTeamsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.youthTeams,
+    aliasName: 'careers__id__youth_teams__career_id',
+  );
+
+  $$YouthTeamsTableProcessedTableManager get youthTeamsRefs {
+    final manager = $$YouthTeamsTableTableManager(
+      $_db,
+      $_db.youthTeams,
+    ).filter((f) => f.careerId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_youthTeamsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$YouthPlayerMarksTable, List<YouthPlayerMarkRow>>
+  _youthPlayerMarksRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.youthPlayerMarks,
+    aliasName: 'careers__id__youth_player_marks__career_id',
+  );
+
+  $$YouthPlayerMarksTableProcessedTableManager get youthPlayerMarksRefs {
+    final manager = $$YouthPlayerMarksTableTableManager(
+      $_db,
+      $_db.youthPlayerMarks,
+    ).filter((f) => f.careerId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _youthPlayerMarksRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$CareersTableFilterComposer
@@ -24593,6 +26051,56 @@ class $$CareersTableFilterComposer
           }) => $$PositionStartsTableFilterComposer(
             $db: $db,
             $table: $db.positionStarts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> youthTeamsRefs(
+    Expression<bool> Function($$YouthTeamsTableFilterComposer f) f,
+  ) {
+    final $$YouthTeamsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.youthTeams,
+      getReferencedColumn: (t) => t.careerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$YouthTeamsTableFilterComposer(
+            $db: $db,
+            $table: $db.youthTeams,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> youthPlayerMarksRefs(
+    Expression<bool> Function($$YouthPlayerMarksTableFilterComposer f) f,
+  ) {
+    final $$YouthPlayerMarksTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.youthPlayerMarks,
+      getReferencedColumn: (t) => t.careerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$YouthPlayerMarksTableFilterComposer(
+            $db: $db,
+            $table: $db.youthPlayerMarks,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -25838,6 +27346,56 @@ class $$CareersTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> youthTeamsRefs<T extends Object>(
+    Expression<T> Function($$YouthTeamsTableAnnotationComposer a) f,
+  ) {
+    final $$YouthTeamsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.youthTeams,
+      getReferencedColumn: (t) => t.careerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$YouthTeamsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.youthTeams,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> youthPlayerMarksRefs<T extends Object>(
+    Expression<T> Function($$YouthPlayerMarksTableAnnotationComposer a) f,
+  ) {
+    final $$YouthPlayerMarksTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.youthPlayerMarks,
+      getReferencedColumn: (t) => t.careerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$YouthPlayerMarksTableAnnotationComposer(
+            $db: $db,
+            $table: $db.youthPlayerMarks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CareersTableTableManager
@@ -25892,6 +27450,8 @@ class $$CareersTableTableManager
             bool managerTiesRefs,
             bool drawSlotsRefs,
             bool positionStartsRefs,
+            bool youthTeamsRefs,
+            bool youthPlayerMarksRefs,
           })
         > {
   $$CareersTableTableManager(_$AppDatabase db, $CareersTable table)
@@ -26065,6 +27625,8 @@ class $$CareersTableTableManager
                 managerTiesRefs = false,
                 drawSlotsRefs = false,
                 positionStartsRefs = false,
+                youthTeamsRefs = false,
+                youthPlayerMarksRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -26106,6 +27668,8 @@ class $$CareersTableTableManager
                     if (managerTiesRefs) db.managerTies,
                     if (drawSlotsRefs) db.drawSlots,
                     if (positionStartsRefs) db.positionStarts,
+                    if (youthTeamsRefs) db.youthTeams,
+                    if (youthPlayerMarksRefs) db.youthPlayerMarks,
                   ],
                   addJoins:
                       <
@@ -26918,6 +28482,48 @@ class $$CareersTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (youthTeamsRefs)
+                        await $_getPrefetchedData<
+                          CareerRow,
+                          $CareersTable,
+                          YouthTeamRow
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CareersTableReferences
+                              ._youthTeamsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CareersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).youthTeamsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.careerId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (youthPlayerMarksRefs)
+                        await $_getPrefetchedData<
+                          CareerRow,
+                          $CareersTable,
+                          YouthPlayerMarkRow
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CareersTableReferences
+                              ._youthPlayerMarksRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CareersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).youthPlayerMarksRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.careerId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -26977,6 +28583,8 @@ typedef $$CareersTableProcessedTableManager =
         bool managerTiesRefs,
         bool drawSlotsRefs,
         bool positionStartsRefs,
+        bool youthTeamsRefs,
+        bool youthPlayerMarksRefs,
       })
     >;
 typedef $$CompetitionsTableCreateCompanionBuilder =
@@ -29483,7 +31091,7 @@ typedef $$FixturesTableProcessedTableManager =
     >;
 typedef $$TacticsTableCreateCompanionBuilder =
     TacticsCompanion Function({
-      Value<int> careerId,
+      required int careerId,
       required Formation formation,
       Value<Playstyle> playstyle,
       Value<int> mentality,
@@ -29492,6 +31100,8 @@ typedef $$TacticsTableCreateCompanionBuilder =
       Value<int> width,
       Value<int> defensiveLine,
       Value<int> directness,
+      Value<int> teamId,
+      Value<int> rowid,
     });
 typedef $$TacticsTableUpdateCompanionBuilder =
     TacticsCompanion Function({
@@ -29504,6 +31114,8 @@ typedef $$TacticsTableUpdateCompanionBuilder =
       Value<int> width,
       Value<int> defensiveLine,
       Value<int> directness,
+      Value<int> teamId,
+      Value<int> rowid,
     });
 
 final class $$TacticsTableReferences
@@ -29576,6 +31188,11 @@ class $$TacticsTableFilterComposer
 
   ColumnFilters<int> get directness => $composableBuilder(
     column: $table.directness,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get teamId => $composableBuilder(
+    column: $table.teamId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -29652,6 +31269,11 @@ class $$TacticsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get teamId => $composableBuilder(
+    column: $table.teamId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$CareersTableOrderingComposer get careerId {
     final $$CareersTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -29712,6 +31334,9 @@ class $$TacticsTableAnnotationComposer
     column: $table.directness,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get teamId =>
+      $composableBuilder(column: $table.teamId, builder: (column) => column);
 
   $$CareersTableAnnotationComposer get careerId {
     final $$CareersTableAnnotationComposer composer = $composerBuilder(
@@ -29774,6 +31399,8 @@ class $$TacticsTableTableManager
                 Value<int> width = const Value.absent(),
                 Value<int> defensiveLine = const Value.absent(),
                 Value<int> directness = const Value.absent(),
+                Value<int> teamId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
               }) => TacticsCompanion(
                 careerId: careerId,
                 formation: formation,
@@ -29784,10 +31411,12 @@ class $$TacticsTableTableManager
                 width: width,
                 defensiveLine: defensiveLine,
                 directness: directness,
+                teamId: teamId,
+                rowid: rowid,
               ),
           createCompanionCallback:
               ({
-                Value<int> careerId = const Value.absent(),
+                required int careerId,
                 required Formation formation,
                 Value<Playstyle> playstyle = const Value.absent(),
                 Value<int> mentality = const Value.absent(),
@@ -29796,6 +31425,8 @@ class $$TacticsTableTableManager
                 Value<int> width = const Value.absent(),
                 Value<int> defensiveLine = const Value.absent(),
                 Value<int> directness = const Value.absent(),
+                Value<int> teamId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
               }) => TacticsCompanion.insert(
                 careerId: careerId,
                 formation: formation,
@@ -29806,6 +31437,8 @@ class $$TacticsTableTableManager
                 width: width,
                 defensiveLine: defensiveLine,
                 directness: directness,
+                teamId: teamId,
+                rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -29879,6 +31512,7 @@ typedef $$LineupSlotsTableCreateCompanionBuilder =
       required int careerId,
       required int slot,
       Value<int?> playerId,
+      Value<int> teamId,
       Value<int> rowid,
     });
 typedef $$LineupSlotsTableUpdateCompanionBuilder =
@@ -29886,6 +31520,7 @@ typedef $$LineupSlotsTableUpdateCompanionBuilder =
       Value<int> careerId,
       Value<int> slot,
       Value<int?> playerId,
+      Value<int> teamId,
       Value<int> rowid,
     });
 
@@ -29927,6 +31562,11 @@ class $$LineupSlotsTableFilterComposer
 
   ColumnFilters<int> get playerId => $composableBuilder(
     column: $table.playerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get teamId => $composableBuilder(
+    column: $table.teamId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -29973,6 +31613,11 @@ class $$LineupSlotsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get teamId => $composableBuilder(
+    column: $table.teamId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$CareersTableOrderingComposer get careerId {
     final $$CareersTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -30011,6 +31656,9 @@ class $$LineupSlotsTableAnnotationComposer
 
   GeneratedColumn<int> get playerId =>
       $composableBuilder(column: $table.playerId, builder: (column) => column);
+
+  GeneratedColumn<int> get teamId =>
+      $composableBuilder(column: $table.teamId, builder: (column) => column);
 
   $$CareersTableAnnotationComposer get careerId {
     final $$CareersTableAnnotationComposer composer = $composerBuilder(
@@ -30067,11 +31715,13 @@ class $$LineupSlotsTableTableManager
                 Value<int> careerId = const Value.absent(),
                 Value<int> slot = const Value.absent(),
                 Value<int?> playerId = const Value.absent(),
+                Value<int> teamId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => LineupSlotsCompanion(
                 careerId: careerId,
                 slot: slot,
                 playerId: playerId,
+                teamId: teamId,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -30079,11 +31729,13 @@ class $$LineupSlotsTableTableManager
                 required int careerId,
                 required int slot,
                 Value<int?> playerId = const Value.absent(),
+                Value<int> teamId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => LineupSlotsCompanion.insert(
                 careerId: careerId,
                 slot: slot,
                 playerId: playerId,
+                teamId: teamId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -30157,12 +31809,14 @@ typedef $$CallUpsTableCreateCompanionBuilder =
     CallUpsCompanion Function({
       required int careerId,
       required int playerId,
+      Value<int> teamId,
       Value<int> rowid,
     });
 typedef $$CallUpsTableUpdateCompanionBuilder =
     CallUpsCompanion Function({
       Value<int> careerId,
       Value<int> playerId,
+      Value<int> teamId,
       Value<int> rowid,
     });
 
@@ -30199,6 +31853,11 @@ class $$CallUpsTableFilterComposer
   });
   ColumnFilters<int> get playerId => $composableBuilder(
     column: $table.playerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get teamId => $composableBuilder(
+    column: $table.teamId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -30240,6 +31899,11 @@ class $$CallUpsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get teamId => $composableBuilder(
+    column: $table.teamId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$CareersTableOrderingComposer get careerId {
     final $$CareersTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -30275,6 +31939,9 @@ class $$CallUpsTableAnnotationComposer
   });
   GeneratedColumn<int> get playerId =>
       $composableBuilder(column: $table.playerId, builder: (column) => column);
+
+  GeneratedColumn<int> get teamId =>
+      $composableBuilder(column: $table.teamId, builder: (column) => column);
 
   $$CareersTableAnnotationComposer get careerId {
     final $$CareersTableAnnotationComposer composer = $composerBuilder(
@@ -30330,20 +31997,24 @@ class $$CallUpsTableTableManager
               ({
                 Value<int> careerId = const Value.absent(),
                 Value<int> playerId = const Value.absent(),
+                Value<int> teamId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CallUpsCompanion(
                 careerId: careerId,
                 playerId: playerId,
+                teamId: teamId,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
                 required int careerId,
                 required int playerId,
+                Value<int> teamId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CallUpsCompanion.insert(
                 careerId: careerId,
                 playerId: playerId,
+                teamId: teamId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -30418,6 +32089,7 @@ typedef $$CallUpDraftsTableCreateCompanionBuilder =
       required int careerId,
       required String draftKey,
       required int playerId,
+      Value<int> teamId,
       Value<int> rowid,
     });
 typedef $$CallUpDraftsTableUpdateCompanionBuilder =
@@ -30425,6 +32097,7 @@ typedef $$CallUpDraftsTableUpdateCompanionBuilder =
       Value<int> careerId,
       Value<String> draftKey,
       Value<int> playerId,
+      Value<int> teamId,
       Value<int> rowid,
     });
 
@@ -30466,6 +32139,11 @@ class $$CallUpDraftsTableFilterComposer
 
   ColumnFilters<int> get playerId => $composableBuilder(
     column: $table.playerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get teamId => $composableBuilder(
+    column: $table.teamId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -30512,6 +32190,11 @@ class $$CallUpDraftsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get teamId => $composableBuilder(
+    column: $table.teamId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$CareersTableOrderingComposer get careerId {
     final $$CareersTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -30550,6 +32233,9 @@ class $$CallUpDraftsTableAnnotationComposer
 
   GeneratedColumn<int> get playerId =>
       $composableBuilder(column: $table.playerId, builder: (column) => column);
+
+  GeneratedColumn<int> get teamId =>
+      $composableBuilder(column: $table.teamId, builder: (column) => column);
 
   $$CareersTableAnnotationComposer get careerId {
     final $$CareersTableAnnotationComposer composer = $composerBuilder(
@@ -30606,11 +32292,13 @@ class $$CallUpDraftsTableTableManager
                 Value<int> careerId = const Value.absent(),
                 Value<String> draftKey = const Value.absent(),
                 Value<int> playerId = const Value.absent(),
+                Value<int> teamId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CallUpDraftsCompanion(
                 careerId: careerId,
                 draftKey: draftKey,
                 playerId: playerId,
+                teamId: teamId,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -30618,11 +32306,13 @@ class $$CallUpDraftsTableTableManager
                 required int careerId,
                 required String draftKey,
                 required int playerId,
+                Value<int> teamId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CallUpDraftsCompanion.insert(
                 careerId: careerId,
                 draftKey: draftKey,
                 playerId: playerId,
+                teamId: teamId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -32812,6 +34502,7 @@ typedef $$PlayerAbsencesTableCreateCompanionBuilder =
       Value<int> yellows,
       Value<int> banMatches,
       Value<int> injuryMatches,
+      Value<int> teamId,
       Value<int> rowid,
     });
 typedef $$PlayerAbsencesTableUpdateCompanionBuilder =
@@ -32821,6 +34512,7 @@ typedef $$PlayerAbsencesTableUpdateCompanionBuilder =
       Value<int> yellows,
       Value<int> banMatches,
       Value<int> injuryMatches,
+      Value<int> teamId,
       Value<int> rowid,
     });
 
@@ -32880,6 +34572,11 @@ class $$PlayerAbsencesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get teamId => $composableBuilder(
+    column: $table.teamId,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$CareersTableFilterComposer get careerId {
     final $$CareersTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -32933,6 +34630,11 @@ class $$PlayerAbsencesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get teamId => $composableBuilder(
+    column: $table.teamId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$CareersTableOrderingComposer get careerId {
     final $$CareersTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -32981,6 +34683,9 @@ class $$PlayerAbsencesTableAnnotationComposer
     column: $table.injuryMatches,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get teamId =>
+      $composableBuilder(column: $table.teamId, builder: (column) => column);
 
   $$CareersTableAnnotationComposer get careerId {
     final $$CareersTableAnnotationComposer composer = $composerBuilder(
@@ -33041,6 +34746,7 @@ class $$PlayerAbsencesTableTableManager
                 Value<int> yellows = const Value.absent(),
                 Value<int> banMatches = const Value.absent(),
                 Value<int> injuryMatches = const Value.absent(),
+                Value<int> teamId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PlayerAbsencesCompanion(
                 careerId: careerId,
@@ -33048,6 +34754,7 @@ class $$PlayerAbsencesTableTableManager
                 yellows: yellows,
                 banMatches: banMatches,
                 injuryMatches: injuryMatches,
+                teamId: teamId,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -33057,6 +34764,7 @@ class $$PlayerAbsencesTableTableManager
                 Value<int> yellows = const Value.absent(),
                 Value<int> banMatches = const Value.absent(),
                 Value<int> injuryMatches = const Value.absent(),
+                Value<int> teamId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PlayerAbsencesCompanion.insert(
                 careerId: careerId,
@@ -33064,6 +34772,7 @@ class $$PlayerAbsencesTableTableManager
                 yellows: yellows,
                 banMatches: banMatches,
                 injuryMatches: injuryMatches,
+                teamId: teamId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -37782,6 +39491,7 @@ typedef $$TacticFamiliaritiesTableCreateCompanionBuilder =
       Value<double> familiarity,
       Value<double> predictability,
       Value<int> lastPlanKey,
+      Value<int> teamId,
       Value<int> rowid,
     });
 typedef $$TacticFamiliaritiesTableUpdateCompanionBuilder =
@@ -37791,6 +39501,7 @@ typedef $$TacticFamiliaritiesTableUpdateCompanionBuilder =
       Value<double> familiarity,
       Value<double> predictability,
       Value<int> lastPlanKey,
+      Value<int> teamId,
       Value<int> rowid,
     });
 
@@ -37855,6 +39566,11 @@ class $$TacticFamiliaritiesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get teamId => $composableBuilder(
+    column: $table.teamId,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$CareersTableFilterComposer get careerId {
     final $$CareersTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -37908,6 +39624,11 @@ class $$TacticFamiliaritiesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get teamId => $composableBuilder(
+    column: $table.teamId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$CareersTableOrderingComposer get careerId {
     final $$CareersTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -37958,6 +39679,9 @@ class $$TacticFamiliaritiesTableAnnotationComposer
     column: $table.lastPlanKey,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get teamId =>
+      $composableBuilder(column: $table.teamId, builder: (column) => column);
 
   $$CareersTableAnnotationComposer get careerId {
     final $$CareersTableAnnotationComposer composer = $composerBuilder(
@@ -38024,6 +39748,7 @@ class $$TacticFamiliaritiesTableTableManager
                 Value<double> familiarity = const Value.absent(),
                 Value<double> predictability = const Value.absent(),
                 Value<int> lastPlanKey = const Value.absent(),
+                Value<int> teamId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TacticFamiliaritiesCompanion(
                 careerId: careerId,
@@ -38031,6 +39756,7 @@ class $$TacticFamiliaritiesTableTableManager
                 familiarity: familiarity,
                 predictability: predictability,
                 lastPlanKey: lastPlanKey,
+                teamId: teamId,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -38040,6 +39766,7 @@ class $$TacticFamiliaritiesTableTableManager
                 Value<double> familiarity = const Value.absent(),
                 Value<double> predictability = const Value.absent(),
                 Value<int> lastPlanKey = const Value.absent(),
+                Value<int> teamId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TacticFamiliaritiesCompanion.insert(
                 careerId: careerId,
@@ -38047,6 +39774,7 @@ class $$TacticFamiliaritiesTableTableManager
                 familiarity: familiarity,
                 predictability: predictability,
                 lastPlanKey: lastPlanKey,
+                teamId: teamId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -43744,6 +45472,782 @@ typedef $$PositionStartsTableProcessedTableManager =
       PositionStartRow,
       PrefetchHooks Function({bool careerId})
     >;
+typedef $$YouthTeamsTableCreateCompanionBuilder =
+    YouthTeamsCompanion Function({
+      required int careerId,
+      required int teamId,
+      Value<YouthRunBy> runBy,
+      Value<int?> coachId,
+      Value<int> coachTier,
+      Value<String?> coachName,
+      Value<String?> coachCountry,
+      Value<int?> coachHiredCycle,
+      Value<bool> assistantPlays,
+      Value<YouthTacticSource> tacticSource,
+      Value<YouthPhilosophy> philosophy,
+      Value<int> rowid,
+    });
+typedef $$YouthTeamsTableUpdateCompanionBuilder =
+    YouthTeamsCompanion Function({
+      Value<int> careerId,
+      Value<int> teamId,
+      Value<YouthRunBy> runBy,
+      Value<int?> coachId,
+      Value<int> coachTier,
+      Value<String?> coachName,
+      Value<String?> coachCountry,
+      Value<int?> coachHiredCycle,
+      Value<bool> assistantPlays,
+      Value<YouthTacticSource> tacticSource,
+      Value<YouthPhilosophy> philosophy,
+      Value<int> rowid,
+    });
+
+final class $$YouthTeamsTableReferences
+    extends BaseReferences<_$AppDatabase, $YouthTeamsTable, YouthTeamRow> {
+  $$YouthTeamsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $CareersTable _careerIdTable(_$AppDatabase db) =>
+      db.careers.createAlias('youth_teams__career_id__careers__id');
+
+  $$CareersTableProcessedTableManager get careerId {
+    final $_column = $_itemColumn<int>('career_id')!;
+
+    final manager = $$CareersTableTableManager(
+      $_db,
+      $_db.careers,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_careerIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$YouthTeamsTableFilterComposer
+    extends Composer<_$AppDatabase, $YouthTeamsTable> {
+  $$YouthTeamsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get teamId => $composableBuilder(
+    column: $table.teamId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<YouthRunBy, YouthRunBy, String> get runBy =>
+      $composableBuilder(
+        column: $table.runBy,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get coachId => $composableBuilder(
+    column: $table.coachId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get coachTier => $composableBuilder(
+    column: $table.coachTier,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get coachName => $composableBuilder(
+    column: $table.coachName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get coachCountry => $composableBuilder(
+    column: $table.coachCountry,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get coachHiredCycle => $composableBuilder(
+    column: $table.coachHiredCycle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get assistantPlays => $composableBuilder(
+    column: $table.assistantPlays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<YouthTacticSource, YouthTacticSource, String>
+  get tacticSource => $composableBuilder(
+    column: $table.tacticSource,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<YouthPhilosophy, YouthPhilosophy, String>
+  get philosophy => $composableBuilder(
+    column: $table.philosophy,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  $$CareersTableFilterComposer get careerId {
+    final $$CareersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableFilterComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$YouthTeamsTableOrderingComposer
+    extends Composer<_$AppDatabase, $YouthTeamsTable> {
+  $$YouthTeamsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get teamId => $composableBuilder(
+    column: $table.teamId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get runBy => $composableBuilder(
+    column: $table.runBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get coachId => $composableBuilder(
+    column: $table.coachId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get coachTier => $composableBuilder(
+    column: $table.coachTier,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get coachName => $composableBuilder(
+    column: $table.coachName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get coachCountry => $composableBuilder(
+    column: $table.coachCountry,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get coachHiredCycle => $composableBuilder(
+    column: $table.coachHiredCycle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get assistantPlays => $composableBuilder(
+    column: $table.assistantPlays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tacticSource => $composableBuilder(
+    column: $table.tacticSource,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get philosophy => $composableBuilder(
+    column: $table.philosophy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CareersTableOrderingComposer get careerId {
+    final $$CareersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableOrderingComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$YouthTeamsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $YouthTeamsTable> {
+  $$YouthTeamsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get teamId =>
+      $composableBuilder(column: $table.teamId, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<YouthRunBy, String> get runBy =>
+      $composableBuilder(column: $table.runBy, builder: (column) => column);
+
+  GeneratedColumn<int> get coachId =>
+      $composableBuilder(column: $table.coachId, builder: (column) => column);
+
+  GeneratedColumn<int> get coachTier =>
+      $composableBuilder(column: $table.coachTier, builder: (column) => column);
+
+  GeneratedColumn<String> get coachName =>
+      $composableBuilder(column: $table.coachName, builder: (column) => column);
+
+  GeneratedColumn<String> get coachCountry => $composableBuilder(
+    column: $table.coachCountry,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get coachHiredCycle => $composableBuilder(
+    column: $table.coachHiredCycle,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get assistantPlays => $composableBuilder(
+    column: $table.assistantPlays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<YouthTacticSource, String>
+  get tacticSource => $composableBuilder(
+    column: $table.tacticSource,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<YouthPhilosophy, String> get philosophy =>
+      $composableBuilder(
+        column: $table.philosophy,
+        builder: (column) => column,
+      );
+
+  $$CareersTableAnnotationComposer get careerId {
+    final $$CareersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$YouthTeamsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $YouthTeamsTable,
+          YouthTeamRow,
+          $$YouthTeamsTableFilterComposer,
+          $$YouthTeamsTableOrderingComposer,
+          $$YouthTeamsTableAnnotationComposer,
+          $$YouthTeamsTableCreateCompanionBuilder,
+          $$YouthTeamsTableUpdateCompanionBuilder,
+          (YouthTeamRow, $$YouthTeamsTableReferences),
+          YouthTeamRow,
+          PrefetchHooks Function({bool careerId})
+        > {
+  $$YouthTeamsTableTableManager(_$AppDatabase db, $YouthTeamsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$YouthTeamsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$YouthTeamsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$YouthTeamsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> careerId = const Value.absent(),
+                Value<int> teamId = const Value.absent(),
+                Value<YouthRunBy> runBy = const Value.absent(),
+                Value<int?> coachId = const Value.absent(),
+                Value<int> coachTier = const Value.absent(),
+                Value<String?> coachName = const Value.absent(),
+                Value<String?> coachCountry = const Value.absent(),
+                Value<int?> coachHiredCycle = const Value.absent(),
+                Value<bool> assistantPlays = const Value.absent(),
+                Value<YouthTacticSource> tacticSource = const Value.absent(),
+                Value<YouthPhilosophy> philosophy = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => YouthTeamsCompanion(
+                careerId: careerId,
+                teamId: teamId,
+                runBy: runBy,
+                coachId: coachId,
+                coachTier: coachTier,
+                coachName: coachName,
+                coachCountry: coachCountry,
+                coachHiredCycle: coachHiredCycle,
+                assistantPlays: assistantPlays,
+                tacticSource: tacticSource,
+                philosophy: philosophy,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int careerId,
+                required int teamId,
+                Value<YouthRunBy> runBy = const Value.absent(),
+                Value<int?> coachId = const Value.absent(),
+                Value<int> coachTier = const Value.absent(),
+                Value<String?> coachName = const Value.absent(),
+                Value<String?> coachCountry = const Value.absent(),
+                Value<int?> coachHiredCycle = const Value.absent(),
+                Value<bool> assistantPlays = const Value.absent(),
+                Value<YouthTacticSource> tacticSource = const Value.absent(),
+                Value<YouthPhilosophy> philosophy = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => YouthTeamsCompanion.insert(
+                careerId: careerId,
+                teamId: teamId,
+                runBy: runBy,
+                coachId: coachId,
+                coachTier: coachTier,
+                coachName: coachName,
+                coachCountry: coachCountry,
+                coachHiredCycle: coachHiredCycle,
+                assistantPlays: assistantPlays,
+                tacticSource: tacticSource,
+                philosophy: philosophy,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$YouthTeamsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({careerId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (careerId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.careerId,
+                                referencedTable: $$YouthTeamsTableReferences
+                                    ._careerIdTable(db),
+                                referencedColumn: $$YouthTeamsTableReferences
+                                    ._careerIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$YouthTeamsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $YouthTeamsTable,
+      YouthTeamRow,
+      $$YouthTeamsTableFilterComposer,
+      $$YouthTeamsTableOrderingComposer,
+      $$YouthTeamsTableAnnotationComposer,
+      $$YouthTeamsTableCreateCompanionBuilder,
+      $$YouthTeamsTableUpdateCompanionBuilder,
+      (YouthTeamRow, $$YouthTeamsTableReferences),
+      YouthTeamRow,
+      PrefetchHooks Function({bool careerId})
+    >;
+typedef $$YouthPlayerMarksTableCreateCompanionBuilder =
+    YouthPlayerMarksCompanion Function({
+      required int careerId,
+      required int teamId,
+      required int playerId,
+      Value<String> kind,
+      Value<int> agingYear,
+      Value<int> rowid,
+    });
+typedef $$YouthPlayerMarksTableUpdateCompanionBuilder =
+    YouthPlayerMarksCompanion Function({
+      Value<int> careerId,
+      Value<int> teamId,
+      Value<int> playerId,
+      Value<String> kind,
+      Value<int> agingYear,
+      Value<int> rowid,
+    });
+
+final class $$YouthPlayerMarksTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $YouthPlayerMarksTable,
+          YouthPlayerMarkRow
+        > {
+  $$YouthPlayerMarksTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $CareersTable _careerIdTable(_$AppDatabase db) =>
+      db.careers.createAlias('youth_player_marks__career_id__careers__id');
+
+  $$CareersTableProcessedTableManager get careerId {
+    final $_column = $_itemColumn<int>('career_id')!;
+
+    final manager = $$CareersTableTableManager(
+      $_db,
+      $_db.careers,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_careerIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$YouthPlayerMarksTableFilterComposer
+    extends Composer<_$AppDatabase, $YouthPlayerMarksTable> {
+  $$YouthPlayerMarksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get teamId => $composableBuilder(
+    column: $table.teamId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get playerId => $composableBuilder(
+    column: $table.playerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get agingYear => $composableBuilder(
+    column: $table.agingYear,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CareersTableFilterComposer get careerId {
+    final $$CareersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableFilterComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$YouthPlayerMarksTableOrderingComposer
+    extends Composer<_$AppDatabase, $YouthPlayerMarksTable> {
+  $$YouthPlayerMarksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get teamId => $composableBuilder(
+    column: $table.teamId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get playerId => $composableBuilder(
+    column: $table.playerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get agingYear => $composableBuilder(
+    column: $table.agingYear,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CareersTableOrderingComposer get careerId {
+    final $$CareersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableOrderingComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$YouthPlayerMarksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $YouthPlayerMarksTable> {
+  $$YouthPlayerMarksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get teamId =>
+      $composableBuilder(column: $table.teamId, builder: (column) => column);
+
+  GeneratedColumn<int> get playerId =>
+      $composableBuilder(column: $table.playerId, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<int> get agingYear =>
+      $composableBuilder(column: $table.agingYear, builder: (column) => column);
+
+  $$CareersTableAnnotationComposer get careerId {
+    final $$CareersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$YouthPlayerMarksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $YouthPlayerMarksTable,
+          YouthPlayerMarkRow,
+          $$YouthPlayerMarksTableFilterComposer,
+          $$YouthPlayerMarksTableOrderingComposer,
+          $$YouthPlayerMarksTableAnnotationComposer,
+          $$YouthPlayerMarksTableCreateCompanionBuilder,
+          $$YouthPlayerMarksTableUpdateCompanionBuilder,
+          (YouthPlayerMarkRow, $$YouthPlayerMarksTableReferences),
+          YouthPlayerMarkRow,
+          PrefetchHooks Function({bool careerId})
+        > {
+  $$YouthPlayerMarksTableTableManager(
+    _$AppDatabase db,
+    $YouthPlayerMarksTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$YouthPlayerMarksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$YouthPlayerMarksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$YouthPlayerMarksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> careerId = const Value.absent(),
+                Value<int> teamId = const Value.absent(),
+                Value<int> playerId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int> agingYear = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => YouthPlayerMarksCompanion(
+                careerId: careerId,
+                teamId: teamId,
+                playerId: playerId,
+                kind: kind,
+                agingYear: agingYear,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int careerId,
+                required int teamId,
+                required int playerId,
+                Value<String> kind = const Value.absent(),
+                Value<int> agingYear = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => YouthPlayerMarksCompanion.insert(
+                careerId: careerId,
+                teamId: teamId,
+                playerId: playerId,
+                kind: kind,
+                agingYear: agingYear,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$YouthPlayerMarksTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({careerId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (careerId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.careerId,
+                                referencedTable:
+                                    $$YouthPlayerMarksTableReferences
+                                        ._careerIdTable(db),
+                                referencedColumn:
+                                    $$YouthPlayerMarksTableReferences
+                                        ._careerIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$YouthPlayerMarksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $YouthPlayerMarksTable,
+      YouthPlayerMarkRow,
+      $$YouthPlayerMarksTableFilterComposer,
+      $$YouthPlayerMarksTableOrderingComposer,
+      $$YouthPlayerMarksTableAnnotationComposer,
+      $$YouthPlayerMarksTableCreateCompanionBuilder,
+      $$YouthPlayerMarksTableUpdateCompanionBuilder,
+      (YouthPlayerMarkRow, $$YouthPlayerMarksTableReferences),
+      YouthPlayerMarkRow,
+      PrefetchHooks Function({bool careerId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -43842,4 +46346,8 @@ class $AppDatabaseManager {
       $$DrawSlotsTableTableManager(_db, _db.drawSlots);
   $$PositionStartsTableTableManager get positionStarts =>
       $$PositionStartsTableTableManager(_db, _db.positionStarts);
+  $$YouthTeamsTableTableManager get youthTeams =>
+      $$YouthTeamsTableTableManager(_db, _db.youthTeams);
+  $$YouthPlayerMarksTableTableManager get youthPlayerMarks =>
+      $$YouthPlayerMarksTableTableManager(_db, _db.youthPlayerMarks);
 }

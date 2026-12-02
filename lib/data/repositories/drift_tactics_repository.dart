@@ -252,7 +252,7 @@ class DriftTacticsRepository implements TacticsRepository {
           .into(_db.tactics)
           .insertOnConflictUpdate(
             TacticsCompanion.insert(
-              careerId: Value(careerId),
+              careerId: careerId,
               formation: tactic.formation,
               playstyle: Value(tactic.playstyle),
               mentality: Value(i.mentality),

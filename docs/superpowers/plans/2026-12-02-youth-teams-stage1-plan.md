@@ -150,12 +150,12 @@ once, so no marker is stored.
 ### Task 6: Schema 61
 
 **Files:**
-- Modify: `lib/data/db/tables.dart` (`team_id` on `Tactics`, `LineupSlots`, `CallUps`, `CallUpDrafts`, `TacticFamiliarities`, `PlayerAbsences` with the new primary keys; new `YouthTeams` (with `coachName`, `coachCountry`), `YouthPlayerMarks` (kind priority | released, `agingYear`); `Careers.youthFollowResults`, `Careers.youthPopups`), `lib/data/db/app_database.dart` (`currentSchemaVersion = 61`, `from60To61`, tables list)
+- Modify: `lib/data/db/tables.dart` (`team_id` on `Tactics`, `LineupSlots`, `CallUps`, `CallUpDrafts`, `TacticFamiliarities`, `PlayerAbsences` with the new primary keys; new `YouthTeams` (with `coachName`, `coachCountry`), `YouthPlayerMarks` (kind priority | released, `agingYear`); the youth notification choices are cycle-0 marks, not careers columns), `lib/data/db/app_database.dart` (`currentSchemaVersion = 61`, `from60To61`, tables list)
 - Generate: `drift_schemas/drift_schema_v61.json`, `lib/data/db/schema_versions.dart`, `test/generated_migrations/schema_v61.dart`, `app_database.g.dart`
 - Test: `test/story/schema_migration_test.dart` (extend), `test/unit/data/youth_schema_61_test.dart`, `test/unit/data/career_bundle_test.dart` (extend if it lists tables)
 
-- [ ] **Step 1: Write the failing data test** (`youth_schema_61_test.dart`): open a v60 database from `schema_v60.dart`, insert a career, a tactic row, 11 lineup slots, 3 call-ups, a draft, 2 familiarities, 2 absences and `slotRole.`/`fullBack.` marks; migrate to 61; assert every row is present with `team_id = 0` and identical values, and the careers columns read `true`/`false`.
-- [ ] **Step 2: Change the tables and bump the version**, then run the procedure in `app_database.dart:133-151` (dump, steps, generate). Fill `from60To61` with `m.alterTable(TableMigration(...))` per table (new column, transformer `Constant(0)`), `createTable` for the two new tables and `addColumn` for the two careers columns.
+- [ ] **Step 1: Write the failing data test** (`youth_schema_61_test.dart`): open a v60 database from `schema_v60.dart`, insert a career, a tactic row, 11 lineup slots, 3 call-ups, a draft, 2 familiarities, 2 absences and `slotRole.`/`fullBack.` marks; migrate to 61; assert every row is present with `team_id = 0` and identical values, and `careers` unchanged.
+- [ ] **Step 2: Change the tables and bump the version**, then run the procedure in `app_database.dart:133-151` (dump, steps, generate). Fill `from60To61` with `m.alterTable(TableMigration(...))` per table (new column, transformer `Constant(0)`), `createTable` for the two new tables.
 - [ ] **Step 3: Fix compile errors** in the three repositories by passing team 0 explicitly where a companion is built (`TacticsCompanion`, `LineupSlotsCompanion`, ...). No behaviour change.
 - [ ] **Step 4: Run** `flutter test test/story/schema_migration_test.dart test/unit/data`. Expected: PASS for every managed start version; bundle test lists `youth_teams` and `youth_priorities`.
 - [ ] **Step 5: Run the full suite** `flutter test`. Expected: PASS with no expected value edited.

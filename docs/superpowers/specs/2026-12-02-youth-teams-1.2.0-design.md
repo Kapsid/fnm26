@@ -307,8 +307,6 @@ from60To61: (m, schema) async {
   }
   await m.createTable(schema.youthTeams);
   await m.createTable(schema.youthPlayerMarks);
-  await m.addColumn(schema.careers, schema.careers.youthFollowResults);
-  await m.addColumn(schema.careers, schema.careers.youthPopups);
 },
 ```
 
@@ -356,13 +354,12 @@ class YouthPlayerMarks extends Table {
 }
 ```
 
-**Careers, two new columns** (the owner's notification choices; per career
-because they travel with the save and its bundle, unlike app settings):
-
-```dart
-BoolColumn get youthFollowResults => boolean().withDefault(const Constant(true))();
-BoolColumn get youthPopups => boolean().withDefault(const Constant(false))();
-```
+**The two notification choices are cycle-0 marks, not careers columns**
+(`youthFollowOff`, `youthPopupsOn` in `draws_watched`; no mark reads as the
+default, follow on and popups off). The first draft added two careers
+columns; that broke every migration test that reads `careers` at an
+intermediate version (a non-null column absent there), and marks travel in
+backups and bundles just the same, as the tactic's marks already do.
 
 Both new tables carry `career_id`, so `CareerBundle.tablesOf` picks them up with
 no change (`career_bundle.dart:166-180`); both are listed in the bundle test.
@@ -1005,7 +1002,7 @@ Data:
   start version (the test derives paths from `currentSchemaVersion`), plus a
   **data test**: a v60 database with a tactic, a lineup, call-ups, a draft,
   familiarities and slot marks reads back identically through the repositories
-  at team 0 after migration; new careers columns default true/false.
+  at team 0 after migration; `careers` is unchanged.
 - `career_bundle_test`: `youth_teams` and `youth_priorities` export and import
   with the career id renumbered.
 - Repository tests: writing a youth tactic, call-ups, familiarity and slot

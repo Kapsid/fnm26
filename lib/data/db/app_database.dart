@@ -18,6 +18,7 @@ import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
+import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 
 part 'app_database.g.dart';
@@ -80,6 +81,8 @@ const int _newgenIdBase = 1000000000;
     PackVersionImages,
     DrawSlots,
     PositionStarts,
+    YouthTeams,
+    YouthPlayerMarks,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -100,7 +103,7 @@ class AppDatabase extends _$AppDatabase {
   /// full set of upgrade paths from it — see `schema_migration_test.dart`.
   /// A hand-written list of paths is a step somebody forgets on the bump that
   /// matters.
-  static const int currentSchemaVersion = 60;
+  static const int currentSchemaVersion = 61;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -404,6 +407,35 @@ class AppDatabase extends _$AppDatabase {
         from59To60: (m, schema) async {
           await m.addColumn(schema.fixtures, schema.fixtures.homeWorldRank);
           await m.addColumn(schema.fixtures, schema.fixtures.awayWorldRank);
+        },
+        // 60 -> 61: youth teams (1.2.0). Manager state is per team: five
+        // tables gain `team_id` in their primary key, and player_absences
+        // too, as bans are per team (injuries stay per player, on team 0).
+        // Every existing row becomes team 0, the senior side, which is what
+        // it always meant; `alterTable` rebuilds each table with the new key
+        // and copies every row across. Two new empty tables (who runs each
+        // youth side; priority and released players) are additive. The
+        // youth notification choices are cycle-0 marks, not careers columns,
+        // so `careers` keeps its shape.
+        from60To61: (m, schema) async {
+          for (final (table, teamId) in [
+            (schema.tactics, schema.tactics.teamId),
+            (schema.lineupSlots, schema.lineupSlots.teamId),
+            (schema.callUps, schema.callUps.teamId),
+            (schema.callUpDrafts, schema.callUpDrafts.teamId),
+            (schema.tacticFamiliarities, schema.tacticFamiliarities.teamId),
+            (schema.playerAbsences, schema.playerAbsences.teamId),
+          ]) {
+            await m.alterTable(
+              TableMigration(
+                table,
+                newColumns: [teamId],
+                columnTransformer: {teamId: const Constant(0)},
+              ),
+            );
+          }
+          await m.createTable(schema.youthTeams);
+          await m.createTable(schema.youthPlayerMarks);
         },
       )(m, from, to);
     },
