@@ -13,6 +13,7 @@ import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/features/federation/youth_teams_card.dart';
+import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 
 import '../helpers/seeded_save.dart';
@@ -58,6 +59,10 @@ void main() {
     final sub = c.listen(youthPoolsProvider(id).future, (_, _) {});
     addTearDown(sub.close);
     await tester.runAsync(() async {
+      // The save's first review (the academy's silent trim to the maximum)
+      // runs from the inbox sync; run it now so it cannot race the screen.
+      await c.read(youthPoolServiceProvider).review(id);
+      c.invalidate(youthPoolsProvider(id));
       final pools = (await sub.read())!;
       pool = YouthPools.weakestFirst(pools.split.u19);
     });

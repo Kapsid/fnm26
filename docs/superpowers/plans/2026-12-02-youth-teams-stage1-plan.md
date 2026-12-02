@@ -15,7 +15,7 @@ wages, severance or funds checks: Tasks 5, 9, 15, 16 lose their money parts);
 bans are per team (`player_absences.team_id` in Task 6, team-scoped absence
 repository in Task 7); upgraded saves' youth competitions start next cycle
 (stage 2); naturalised players are eligible (Task 12); stage 1 UI behind
-`kYouthTeams` (new Task 0); the pool model with maxima U-19 40 / U-21 30,
+`kYouthTeams` (new Task 0); the pool model with maxima of 23 for both pools (first U-19 40 / U-21 30),
 coach cuts and manager releases (new Tasks 10a and 17a; Task 2's depth
 release rule and Task 3's gate change); squads 23 / 20.
 
@@ -246,7 +246,7 @@ No wages: `federation_service.dart` and `host_bid_providers.dart` are not touche
 - Test: `test/unit/squad/youth_pools_test.dart`
 
 **Interfaces:**
-- Produces: `YouthPools.maxPool(TeamLevel)` (U-19 40, U-21 30); `YouthPools.split(List<Player> pool, int agingYears, {Set<int> released}) -> ({List<Player> u21, List<Player> u19})` (U-19: eligible for U-19, age >= 15; U-21: eligible for U-21 and not U-19); `YouthPools.overBy(level, pools)`; `YouthPools.coachCut({required List<Player> pool, required int max, required StaffTier eye, required Set<int> keep, required int seed}) -> List<int>` (ids released, worst first; ranking `overall + 6 * (potential - 1)` plus the eye's noise); `YouthPools.weakestFirst(List<Player>)` for the release sheet.
+- Produces: `YouthPools.maxPool(TeamLevel)` (23 for both; first 40 and 30); `YouthPools.split(List<Player> pool, int agingYears, {Set<int> released}) -> ({List<Player> u21, List<Player> u19})` (U-19: eligible for U-19, age >= 15; U-21: eligible for U-21 and not U-19); `YouthPools.overBy(level, pools)`; `YouthPools.coachCut({required List<Player> pool, required int max, required StaffTier eye, required Set<int> keep, required int seed}) -> List<int>` (ids released, worst first; ranking `overall + 6 * (potential - 1)` plus the eye's noise); `YouthPools.weakestFirst(List<Player>)` for the release sheet.
 - Consumes: `YouthEligibility` (Task 4), `PlayerLifecycle.developmentPotential`.
 
 - [ ] **Step 1: Write the failing tests:** split by eligibility at aging 0 and 1 (a birth year moves up); released ids in neither pool; a coach cut leaves exactly `max`, never cuts a `keep` id, cuts mostly the weakest (elite eye: exactly the weakest), deterministic per seed; under the cap nothing is cut.

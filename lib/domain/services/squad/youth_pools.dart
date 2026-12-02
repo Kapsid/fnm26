@@ -17,8 +17,8 @@ typedef YouthPoolSplit = ({List<Player> u21, List<Player> u19});
 ///
 /// | Pool | Who | Maximum |
 /// |---|---|---|
-/// | U-19 | eligible for the current U-19 edition, aged 15 or more | 40 |
-/// | U-21 | eligible for the U-21 edition, no longer the U-19 | 30 |
+/// | U-19 | eligible for the current U-19 edition, aged 15 or more | 23 |
+/// | U-21 | eligible for the U-21 edition, no longer the U-19 | 23 |
 ///
 /// Both minus the players released from the nation's youth pools. Aging
 /// moves a birth year from the U-19 pool to the U-21 pool and out of youth
@@ -32,8 +32,7 @@ abstract final class YouthPools {
 
   /// The most players [level]'s pool holds.
   static int maxPool(TeamLevel level) => switch (level) {
-    TeamLevel.u19 => 40,
-    TeamLevel.u21 => 30,
+    TeamLevel.u19 || TeamLevel.u21 => 23,
     TeamLevel.senior => throw ArgumentError.value(level, 'level'),
   };
 

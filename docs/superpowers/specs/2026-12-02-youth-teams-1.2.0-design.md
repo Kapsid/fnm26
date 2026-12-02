@@ -106,8 +106,9 @@ answers below are binding; the sections they touch have been rewritten.
    off. The migration and the domain code ship regardless; with the flag off
    nothing a player can see changes.
 6. **Pool model** (replaces "depth boys are all released by 19"):
-   - each youth side has a **maximum pool**: **U-19 pool 40 players, U-21
-     pool 30** (section 4, "Youth pools and their caps");
+   - each youth side has a **maximum pool**: **23 players for both the U-19
+     and the U-21 pool** (section 4, "Youth pools and their caps"; was 40 and
+     30 in the first answer, lowered by the owner on 2026-12-02);
    - each year, as players age, the better older ones move up from the U-19
      pool to the U-21 pool (and from the U-21 pool to the senior pool as
      today); the worse ones are released;
@@ -652,17 +653,16 @@ A nation's youth players sit in two pools:
 
 | Pool | Who | Maximum |
 |---|---|---|
-| U-19 pool | eligible for the current U-19 edition (born on or after its cut year), aged 15 or more | **40** |
-| U-21 pool | eligible for the current U-21 edition but no longer for the U-19 | **30** |
+| U-19 pool | eligible for the current U-19 edition (born on or after its cut year), aged 15 or more | **23** |
+| U-21 pool | eligible for the current U-21 edition but no longer for the U-19 | **23** |
 
 Both minus the players released from the nation's youth pools
 (`youth_player_marks`, kind `released`). Under 15 is the pyramid, which has
-no cap. Why these numbers: a U-19 squad is 20 and needs about two players per
-place to choose from once the senior side has taken its share; five birth
-years of a core intake already give about 28, so 40 leaves room for the
-twelve best depth boys. The U-21 pool covers three birth years with the
-U-19 pool beneath it to call on, so 30 is enough for a squad of 23 with
-senior priority. Both are constants (`YouthPools.maxPool`), not structure.
+no cap. Why 23 for both (owner, 2026-12-02, replacing 40 and 30): a pool
+is a squad's worth of players and a few to spare, so the manager knows every
+name in it and a cut is a real decision. A U-19 squad is 20 and a U-21 squad
+23, and the U-21 calls on the U-19 pool beneath it, so 23 in each is enough.
+Both are constants (`YouthPools.maxPool`), not structure.
 
 **Moving up and out.** Aging moves a whole birth year from the U-19 pool to
 the U-21 pool (it stops being U-19 eligible) and from the U-21 pool out of
@@ -681,7 +681,7 @@ released" is the result.
   are never cut. The releases are stored and one inbox item names them
   (`youthCoachCut`). Deterministic for `(career seed, team, aging year)`.
 - **Manager-run side**: nothing is cut for him. While the pool is over, the
-  hub shows a card ("U-19 pool: 46 of 40, release 6") and one inbox item per
+  hub shows a card ("U-19 pool: 29 of 23, release 6") and one inbox item per
   team and aging year says so (`youthPoolOver`). The youth screen's Teams
   view has a **Release players** sheet listing the pool weakest first, with
   multi-select and a count of how many must go. Releasing is final.
@@ -1153,8 +1153,11 @@ answer 4, 7 by answer 5, squad sizes of 8 by answer 7.
    cycles. Is that enough, or should coaches differ in something besides
    quality (style, a philosophy they insist on, a preference for young
    players)?
-2. **Depth players at 23.** Stage 1 lets a depth player who survives the
-   U-21 pool leave the game at 23. Should the manager's OWN nation be able
-   to keep one in the senior pool (stage 3)? It would change senior matches,
-   so it cannot be stage 1's.
-3. **Pool maxima** 40 (U-19) and 30 (U-21): confirm.
+2. ~~Depth players at 23~~: answered (owner, 2026-12-02). Depth boys who
+   survive the youth pools to an older age **should later be able to join
+   the senior pool**, not leave the game at 23. That changes senior matches,
+   so it is stage 3 work: stage 1 and 2 keep today's rule (a depth player
+   leaves at 23), and stage 3 designs how one crosses into the senior pool
+   (the manager's own nation at least) without moving the core intake or
+   the senior pool fingerprint for saves that never use it.
+3. ~~Pool maxima~~: answered, 23 for both (owner, 2026-12-02).

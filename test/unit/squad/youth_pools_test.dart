@@ -39,9 +39,9 @@ void main() {
   });
 
   test('maxima and how far over', () {
-    expect(YouthPools.maxPool(TeamLevel.u19), 40);
-    expect(YouthPools.maxPool(TeamLevel.u21), 30);
-    final pool = [for (var i = 0; i < 45; i++) p(i, 16)];
+    expect(YouthPools.maxPool(TeamLevel.u19), 23);
+    expect(YouthPools.maxPool(TeamLevel.u21), 23);
+    final pool = [for (var i = 0; i < 28; i++) p(i, 16)];
     final s = YouthPools.split(pool, 0);
     expect(YouthPools.overBy(TeamLevel.u19, s), 5);
     expect(YouthPools.overBy(TeamLevel.u21, s), 0);
