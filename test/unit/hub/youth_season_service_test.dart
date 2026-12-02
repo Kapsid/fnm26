@@ -270,6 +270,25 @@ void main() {
   test('taken over: the match screen plays it, the result is his', () async {
     final s = await _save();
     final team = TeamId.of(s.career.nationId, TeamLevel.u21);
+    // A senior squad of grown men, so the U-21 has its own pool to pick
+    // from: left to the default, the senior side takes this nation's best
+    // youngsters, and the U-21 may borrow only four from the U-19 pool
+    // (youth_squad_selection_test), too few to field an XI here.
+    final seniors =
+        (await s.c
+                .read(playerRepositoryProvider)
+                .byNation(
+                  s.career.nationId,
+                  agingYears: CareerService.agingYears(s.career),
+                  saveSeed: s.career.rngSeed,
+                  careerId: s.career.id,
+                ))
+            .where((p) => p.age >= 23)
+            .toList()
+          ..sort((a, b) => b.overall.compareTo(a.overall));
+    await s.c.read(squadRepositoryProvider).setCallUps(s.career.id, {
+      for (final p in seniors.take(23)) p.id,
+    });
     final youth = s.c.read(youthSeasonServiceProvider);
     final repo = s.c.read(youthCompetitionRepositoryProvider);
     await youth.catchUp(s.career.id, DateTime(2026, 7, 2));
