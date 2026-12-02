@@ -35,12 +35,11 @@ abstract final class YouthEligibility {
 
   /// The finals year of [level]'s edition current in [seasonYear]: U-21
   /// finals in odd years, U-19 every year.
-  static int nextFinalsYear(TeamLevel level, int seasonYear) =>
-      switch (level) {
-        TeamLevel.u21 => seasonYear.isOdd ? seasonYear : seasonYear + 1,
-        TeamLevel.u19 => seasonYear,
-        TeamLevel.senior => throw ArgumentError.value(level, 'level'),
-      };
+  static int nextFinalsYear(TeamLevel level, int seasonYear) => switch (level) {
+    TeamLevel.u21 => seasonYear.isOdd ? seasonYear : seasonYear + 1,
+    TeamLevel.u19 => seasonYear,
+    TeamLevel.senior => throw ArgumentError.value(level, 'level'),
+  };
 
   /// The earliest birth year [level]'s edition with finals in [finalsYear]
   /// accepts.

@@ -60,37 +60,43 @@ void main() {
     expect(YouthDepth.depthFrom(false), isNull);
   });
 
-  test('the youth pyramid gains depth boys; its core boys are unchanged', () async {
-    Future<List<Player>> read(int? depthFrom) => repo.youthByNation(
-      nationId,
-      agingYears: 3,
-      saveSeed: 4242,
-      careerId: careerId,
-      depthFrom: depthFrom,
-    );
-    final plain = await read(null);
-    final deep = await read(YouthDepth.depthFrom(true));
-    expect(plain.any((p) => PlayerLifecycle.isDepthId(p.id)), isFalse);
-    final depth = [
-      for (final p in deep)
-        if (PlayerLifecycle.isDepthId(p.id)) p,
-    ];
-    final ages = {for (final p in depth) p.age};
-    for (var age = 11; age <= 20; age++) {
-      expect(ages, contains(age));
-    }
-    final byId = {for (final p in plain) p.id: p};
-    final core = [
-      for (final p in deep)
-        if (!PlayerLifecycle.isDepthId(p.id)) p,
-    ];
-    expect(core.length, plain.length);
-    for (final p in core) {
-      expect(byId[p.id], p);
-    }
-    // Every depth boy has a name of his own.
-    expect({for (final p in depth) p.name}.length, greaterThan(depth.length - 3));
-  });
+  test(
+    'the youth pyramid gains depth boys; its core boys are unchanged',
+    () async {
+      Future<List<Player>> read(int? depthFrom) => repo.youthByNation(
+        nationId,
+        agingYears: 3,
+        saveSeed: 4242,
+        careerId: careerId,
+        depthFrom: depthFrom,
+      );
+      final plain = await read(null);
+      final deep = await read(YouthDepth.depthFrom(true));
+      expect(plain.any((p) => PlayerLifecycle.isDepthId(p.id)), isFalse);
+      final depth = [
+        for (final p in deep)
+          if (PlayerLifecycle.isDepthId(p.id)) p,
+      ];
+      final ages = {for (final p in depth) p.age};
+      for (var age = 11; age <= 20; age++) {
+        expect(ages, contains(age));
+      }
+      final byId = {for (final p in plain) p.id: p};
+      final core = [
+        for (final p in deep)
+          if (!PlayerLifecycle.isDepthId(p.id)) p,
+      ];
+      expect(core.length, plain.length);
+      for (final p in core) {
+        expect(byId[p.id], p);
+      }
+      // Every depth boy has a name of his own.
+      expect(
+        {for (final p in depth) p.name}.length,
+        greaterThan(depth.length - 3),
+      );
+    },
+  );
 
   test('a wider band reads the depth players up to 23', () async {
     // Eight years in, the first backfilled depth intake is 25: gone at 23.

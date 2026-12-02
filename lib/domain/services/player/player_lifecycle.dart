@@ -800,9 +800,10 @@ abstract final class PlayerLifecycle {
       final depth = isDepthId(id);
       final bonus = youthBonusByCycle[cycleOfIntake(intakeYear)] ?? 0.0;
       final boys = intakes[(nationId, intakeYear, depth)] ??= {
-        for (final g in depth
-            ? _depthIntake(seeded, nationId, intakeYear, youthBonus: bonus)
-            : _intake(seeded, nationId, intakeYear, youthBonus: bonus))
+        for (final g
+            in depth
+                ? _depthIntake(seeded, nationId, intakeYear, youthBonus: bonus)
+                : _intake(seeded, nationId, intakeYear, youthBonus: bonus))
           g.id: g,
       };
       final g = boys[id];

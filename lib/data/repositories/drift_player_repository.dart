@@ -28,7 +28,7 @@ import 'package:fnm/data/seed/real_internationals.dart';
 import 'package:fnm/data/seed/real_internationals_v7.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/enums.dart'
-    show Confederation, PlayerPosition, YouthLevel;
+    show Confederation, PlayerPosition;
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_attributes.dart';
 import 'package:fnm/domain/repositories/career_repository.dart'
