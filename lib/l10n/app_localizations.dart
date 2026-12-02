@@ -29838,6 +29838,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One of their starters has a history of knocks.'**
   String get matchScoutTraitInjuryProne;
+
+  /// Short label of the national under-21 side.
+  ///
+  /// In en, this message translates to:
+  /// **'U-21'**
+  String get teamU21Label;
+
+  /// Short label of the national under-19 side.
+  ///
+  /// In en, this message translates to:
+  /// **'U-19'**
+  String get teamU19Label;
+
+  /// Title of the youth teams screen and its card on the Federation screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Youth teams'**
+  String get youthTeamsTitle;
+
+  /// Youth team card: the manager runs this side himself.
+  ///
+  /// In en, this message translates to:
+  /// **'You run this side'**
+  String get youthTeamRunByYou;
+
+  /// Youth team card: who is young enough for the current edition.
+  ///
+  /// In en, this message translates to:
+  /// **'Born {year} or later'**
+  String youthTeamEligibility(String year);
+
+  /// Youth team card: the squad preview heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Squad'**
+  String get youthTeamSquad;
+
+  /// Youth squad: fewer than sixteen were eligible.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough eligible players: filled from the age group below'**
+  String get youthTeamShortSquad;
+
+  /// Youth squad: a player the senior side has called up.
+  ///
+  /// In en, this message translates to:
+  /// **'Released to the senior side'**
+  String get youthTeamReleasedToSenior;
+
+  /// Youth setup switch: the side plays the senior tactic.
+  ///
+  /// In en, this message translates to:
+  /// **'Play like the senior side'**
+  String get youthTacticFollowSenior;
+
+  /// Youth setup: heading of the philosophy choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Philosophy'**
+  String get youthPhilosophyTitle;
+
+  /// Youth philosophy: pick the best now.
+  ///
+  /// In en, this message translates to:
+  /// **'Results first'**
+  String get youthPhilosophyResults;
+
+  /// Youth philosophy: a little weight to youth.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get youthPhilosophyBalanced;
+
+  /// Youth philosophy: favour the youngest players.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring the youngest through'**
+  String get youthPhilosophyDevelopment;
+
+  /// Youth setup page: the one-line explainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Appoint a coach for each side, or run it yourself. You can change this at any time.'**
+  String get youthSetupIntro;
+
+  /// Youth setup: the manager runs the side himself.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll run it myself'**
+  String get youthSetupRunMyself;
+
+  /// Youth setup switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow youth results'**
+  String get youthSetupFollow;
+
+  /// Youth setup switch subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Youth results appear in your schedule and results'**
+  String get youthSetupFollowSub;
+
+  /// Youth setup switch: youth popups and inbox items.
+  ///
+  /// In en, this message translates to:
+  /// **'Pop-ups and messages'**
+  String get youthSetupPopups;
+
+  /// Youth setup switch subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A short report after every youth match'**
+  String get youthSetupPopupsSub;
+
+  /// Youth team card: players in the pool and its maximum.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool {count} / {max}'**
+  String youthPoolCount(int count, int max);
+
+  /// Release sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Release from the {team} pool'**
+  String youthPoolReleaseTitle(String team);
+
+  /// Release sheet confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Release {count}'**
+  String youthPoolReleaseConfirm(int count);
+
+  /// Inbox title: a manager-run youth pool is over its maximum.
+  ///
+  /// In en, this message translates to:
+  /// **'{team}: too many players in the pool'**
+  String msgYouthPoolOverTitle(String team);
+
+  /// Inbox body: a manager-run youth pool is over its maximum.
+  ///
+  /// In en, this message translates to:
+  /// **'The {team} pool has {count} players and room for {max}. Release the ones you do not need from the youth teams screen.'**
+  String msgYouthPoolOverBody(String team, int count, int max);
+
+  /// Inbox title: the youth coach released players to keep the pool at its maximum.
+  ///
+  /// In en, this message translates to:
+  /// **'{coach} trims the {team} pool'**
+  String msgYouthCoachCutTitle(String coach, String team);
+
+  /// Inbox body: who the youth coach released.
+  ///
+  /// In en, this message translates to:
+  /// **'To keep the pool at {max}, {coach} has released: {names}.'**
+  String msgYouthCoachCutBody(int max, String coach, String names);
+
+  /// Title of the youth setup page.
+  ///
+  /// In en, this message translates to:
+  /// **'Who runs the youth teams?'**
+  String get youthSetupStepTitle;
+
+  /// Youth setup page: go back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get youthSetupBack;
+
+  /// Youth setup page: save and go on.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get youthSetupContinue;
+
+  /// A youth coach's style, a short line on the list of coaches.
+  ///
+  /// In en, this message translates to:
+  /// **'Builds from the back'**
+  String get youthCoachStyle0;
+
+  /// A youth coach's style, a short line on the list of coaches.
+  ///
+  /// In en, this message translates to:
+  /// **'Presses high and hard'**
+  String get youthCoachStyle1;
+
+  /// A youth coach's style, a short line on the list of coaches.
+  ///
+  /// In en, this message translates to:
+  /// **'Gives the youngest a chance'**
+  String get youthCoachStyle2;
+
+  /// A youth coach's style, a short line on the list of coaches.
+  ///
+  /// In en, this message translates to:
+  /// **'Organised and hard to beat'**
+  String get youthCoachStyle3;
+
+  /// Title of the youth hub screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Youth hub'**
+  String get youthHubTitle;
+
+  /// Youth hub tab: overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get youthTabOverview;
+
+  /// Youth hub tab: the academy pyramid by age.
+  ///
+  /// In en, this message translates to:
+  /// **'Pyramid'**
+  String get youthTabPyramid;
+
+  /// Badge on a youth team card: run by a coach.
+  ///
+  /// In en, this message translates to:
+  /// **'COACH'**
+  String get youthBadgeCoach;
+
+  /// Badge on a youth team card: the manager runs it.
+  ///
+  /// In en, this message translates to:
+  /// **'I RUN IT'**
+  String get youthBadgeMine;
+
+  /// Youth team card: no results to show yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches yet'**
+  String get youthNoForm;
+
+  /// Youth hub warning row: a pool over its maximum.
+  ///
+  /// In en, this message translates to:
+  /// **'{team} pool is {count} over the cap. Tap to release players'**
+  String youthPoolOverWarning(String team, int count);
+
+  /// Youth hub heading: the coming fixtures of every side.
+  ///
+  /// In en, this message translates to:
+  /// **'Next matches'**
+  String get youthNextMatchesTitle;
+
+  /// Youth hub: no youth fixtures yet.
+  ///
+  /// In en, this message translates to:
+  /// **'The youth championships start soon: their matches will appear here.'**
+  String get youthNextMatchesEmpty;
+
+  /// Youth hub heading: the best prospects close to the senior side.
+  ///
+  /// In en, this message translates to:
+  /// **'Knocking on the senior door'**
+  String get youthKnockingTitle;
+
+  /// Youth hub: rating points a prospect gained this year.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} this year'**
+  String youthYearGain(int count);
+
+  /// Youth hub heading: the youth championships.
+  ///
+  /// In en, this message translates to:
+  /// **'Competitions'**
+  String get youthCompetitionsTitle;
+
+  /// Youth hub: no youth competition yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No youth championship under way yet.'**
+  String get youthCompetitionsEmpty;
+
+  /// Youth team page: change who runs the side.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get youthCoachChange;
+
+  /// Youth team page heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your instructions to the coach'**
+  String get youthInstructionsTitle;
+
+  /// Youth team page: the senior formation the youth side follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Senior side: {system}'**
+  String youthSeniorSystem(String system);
+
+  /// Youth team page: why playing like the senior side helps.
+  ///
+  /// In en, this message translates to:
+  /// **'Players carry their feel for the system up to the senior side.'**
+  String get youthFamiliarityNote;
+
+  /// Youth team page: the players the manager wants in the squad.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority players'**
+  String get youthPriorityTitle;
+
+  /// Youth team page: add a priority player.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get youthPriorityAdd;
+
+  /// Youth team page: senior call-ups always come first (fixed).
+  ///
+  /// In en, this message translates to:
+  /// **'Release for the senior side: always'**
+  String get youthReleaseForSenior;
+
+  /// Pool screen banner.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re {count} over the cap. Release players to get back within it.'**
+  String youthPoolOverBanner(int count);
+
+  /// Pool screen filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested to release'**
+  String get youthFilterSuggested;
+
+  /// Pool screen filter.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get youthFilterAll;
+
+  /// Pool screen filter: the U-19 players too old for it next year.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving up to U-21'**
+  String get youthFilterMovingUp;
+
+  /// Pool screen row button: mark a player to release.
+  ///
+  /// In en, this message translates to:
+  /// **'Release'**
+  String get youthRelease;
+
+  /// Pool screen row button: keep a player marked for release.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get youthUndo;
+
+  /// Pool screen button while still over the cap.
+  ///
+  /// In en, this message translates to:
+  /// **'Release {count} more'**
+  String youthReleaseMore(int count);
+
+  /// Pool screen row info line.
+  ///
+  /// In en, this message translates to:
+  /// **'Age {age}'**
+  String youthRowAge(int age);
 }
 
 class _AppLocalizationsDelegate

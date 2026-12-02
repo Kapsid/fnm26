@@ -19969,4 +19969,219 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'أحد لاعبيهم الأساسيين يتعرض للإصابة كثيرًا.';
+
+  @override
+  String get teamU21Label => 'تحت 21';
+
+  @override
+  String get teamU19Label => 'تحت 19';
+
+  @override
+  String get youthTeamsTitle => 'منتخبات الشباب';
+
+  @override
+  String get youthTeamRunByYou => 'أنت تدير هذا المنتخب';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'مواليد $year فما بعد';
+  }
+
+  @override
+  String get youthTeamSquad => 'التشكيلة';
+
+  @override
+  String get youthTeamShortSquad =>
+      'لا يكفي اللاعبون المؤهلون: أُكمل العدد من الفئة الأصغر';
+
+  @override
+  String get youthTeamReleasedToSenior => 'استُدعي إلى المنتخب الأول';
+
+  @override
+  String get youthTacticFollowSenior => 'العب بأسلوب المنتخب الأول';
+
+  @override
+  String get youthPhilosophyTitle => 'الفلسفة';
+
+  @override
+  String get youthPhilosophyResults => 'النتائج أولاً';
+
+  @override
+  String get youthPhilosophyBalanced => 'متوازن';
+
+  @override
+  String get youthPhilosophyDevelopment => 'منح الفرصة للأصغر سناً';
+
+  @override
+  String get youthSetupIntro =>
+      'عيّن مدرباً لكل منتخب أو أدره بنفسك. يمكنك تغيير ذلك في أي وقت.';
+
+  @override
+  String get youthSetupRunMyself => 'سأديره بنفسي';
+
+  @override
+  String get youthSetupFollow => 'متابعة نتائج الشباب';
+
+  @override
+  String get youthSetupFollowSub => 'تظهر نتائج الشباب في جدولك ونتائجك';
+
+  @override
+  String get youthSetupPopups => 'النوافذ والرسائل';
+
+  @override
+  String get youthSetupPopupsSub => 'تقرير قصير بعد كل مباراة للشباب';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'المجموعة $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'استغناء من مجموعة $team';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return 'استغناء عن $count';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: عدد كبير جداً في المجموعة';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return 'في مجموعة $team $count لاعباً والحد $max. استغنِ عمّن لا تحتاجهم من شاشة منتخبات الشباب.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach يقلّص مجموعة $team';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'للإبقاء على المجموعة عند $max، استغنى $coach عن: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'من يدير منتخبات الشباب؟';
+
+  @override
+  String get youthSetupBack => 'رجوع';
+
+  @override
+  String get youthSetupContinue => 'متابعة';
+
+  @override
+  String get youthCoachStyle0 => 'يبني اللعب من الخلف';
+
+  @override
+  String get youthCoachStyle1 => 'يضغط عالياً وبقوة';
+
+  @override
+  String get youthCoachStyle2 => 'يمنح الأصغر سناً فرصة';
+
+  @override
+  String get youthCoachStyle3 => 'منظم ويصعب هزيمته';
+
+  @override
+  String get youthHubTitle => 'مركز الشباب';
+
+  @override
+  String get youthTabOverview => 'نظرة عامة';
+
+  @override
+  String get youthTabPyramid => 'الهرم';
+
+  @override
+  String get youthBadgeCoach => 'المدرب';
+
+  @override
+  String get youthBadgeMine => 'أنا أديره';
+
+  @override
+  String get youthNoForm => 'لا مباريات بعد';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return 'مجموعة $team تتجاوز الحد بـ $count. اضغط للاستغناء عن لاعبين';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'المباريات القادمة';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'بطولات الشباب تبدأ قريباً، وستظهر مبارياتها هنا.';
+
+  @override
+  String get youthKnockingTitle => 'يطرقون باب المنتخب الأول';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count هذا العام';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'البطولات';
+
+  @override
+  String get youthCompetitionsEmpty => 'لا توجد بطولة شباب جارية بعد.';
+
+  @override
+  String get youthCoachChange => 'تغيير';
+
+  @override
+  String get youthInstructionsTitle => 'تعليماتك للمدرب';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'المنتخب الأول: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'يحمل اللاعبون فهمهم للنظام معهم إلى المنتخب الأول.';
+
+  @override
+  String get youthPriorityTitle => 'لاعبون ذوو أولوية';
+
+  @override
+  String get youthPriorityAdd => 'إضافة';
+
+  @override
+  String get youthReleaseForSenior => 'التخلي للمنتخب الأول: دائماً';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'تتجاوز الحد بـ $count. استغنِ عن لاعبين للعودة ضمنه.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'مقترح للاستغناء';
+
+  @override
+  String get youthFilterAll => 'الكل';
+
+  @override
+  String get youthFilterMovingUp => 'ينتقلون إلى تحت 21';
+
+  @override
+  String get youthRelease => 'استغناء';
+
+  @override
+  String get youthUndo => 'تراجع';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'استغنِ عن $count آخرين';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'العمر $age';
+  }
 }

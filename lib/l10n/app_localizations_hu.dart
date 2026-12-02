@@ -19597,4 +19597,222 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get matchScoutTraitInjuryProne => 'Az egyik kezdőjük gyakran sérült.';
+
+  @override
+  String get teamU21Label => 'U21';
+
+  @override
+  String get teamU19Label => 'U19';
+
+  @override
+  String get youthTeamsTitle => 'Utánpótlás-válogatottak';
+
+  @override
+  String get youthTeamRunByYou => 'Ezt a csapatot ön vezeti';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return '$year-ben vagy később születettek';
+  }
+
+  @override
+  String get youthTeamSquad => 'Keret';
+
+  @override
+  String get youthTeamShortSquad =>
+      'Kevés a játékjogosult: a fiatalabb korosztályból kiegészítve';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Átadva a felnőtt csapatnak';
+
+  @override
+  String get youthTacticFollowSenior => 'Úgy játsszon, mint a felnőtt csapat';
+
+  @override
+  String get youthPhilosophyTitle => 'Filozófia';
+
+  @override
+  String get youthPhilosophyResults => 'Az eredmény az első';
+
+  @override
+  String get youthPhilosophyBalanced => 'Kiegyensúlyozott';
+
+  @override
+  String get youthPhilosophyDevelopment => 'A legfiatalabbaknak esély';
+
+  @override
+  String get youthSetupIntro =>
+      'Nevezzen ki edzőt mindkét csapathoz, vagy irányítsa maga. Bármikor módosíthatja.';
+
+  @override
+  String get youthSetupRunMyself => 'Magam irányítom';
+
+  @override
+  String get youthSetupFollow => 'Utánpótlás-eredmények követése';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Az utánpótlás eredményei megjelennek a programban és az eredményeknél';
+
+  @override
+  String get youthSetupPopups => 'Felugró ablakok és üzenetek';
+
+  @override
+  String get youthSetupPopupsSub =>
+      'Rövid jelentés minden utánpótlásmeccs után';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Keret $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Elengedés a(z) $team keretből';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return '$count elengedése';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: túl sok játékos a keretben';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return 'A(z) $team keretben $count játékos van, a hely $max főre elég. A feleslegeseket engedje el az utánpótlás-válogatottak képernyőjén.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach szűkíti a(z) $team keretet';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'Hogy a keret $max fős maradjon, $coach elengedte: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle =>
+      'Ki irányítsa az utánpótlás-válogatottakat?';
+
+  @override
+  String get youthSetupBack => 'Vissza';
+
+  @override
+  String get youthSetupContinue => 'Tovább';
+
+  @override
+  String get youthCoachStyle0 => 'Hátulról építkezik';
+
+  @override
+  String get youthCoachStyle1 => 'Magasan és keményen letámad';
+
+  @override
+  String get youthCoachStyle2 => 'Esélyt ad a legfiatalabbaknak';
+
+  @override
+  String get youthCoachStyle3 => 'Szervezett, nehéz legyőzni';
+
+  @override
+  String get youthHubTitle => 'Utánpótlásközpont';
+
+  @override
+  String get youthTabOverview => 'Áttekintés';
+
+  @override
+  String get youthTabPyramid => 'Piramis';
+
+  @override
+  String get youthBadgeCoach => 'EDZŐ';
+
+  @override
+  String get youthBadgeMine => 'ÉN IRÁNYÍTOM';
+
+  @override
+  String get youthNoForm => 'Még nincs meccs';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return 'A(z) $team keret $count fővel a határ felett van. Koppintson a játékosok elengedéséhez';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Következő meccsek';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Hamarosan indulnak az utánpótlás-bajnokságok: a meccsek itt jelennek meg.';
+
+  @override
+  String get youthKnockingTitle => 'Kopogtatnak a felnőtt csapat ajtaján';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count idén';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Sorozatok';
+
+  @override
+  String get youthCompetitionsEmpty => 'Még nem zajlik utánpótlás-bajnokság.';
+
+  @override
+  String get youthCoachChange => 'Csere';
+
+  @override
+  String get youthInstructionsTitle => 'Az ön utasításai az edzőnek';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'Felnőtt csapat: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'A játékosok a rendszer ismeretét magukkal viszik a felnőtt csapatba.';
+
+  @override
+  String get youthPriorityTitle => 'Kiemelt játékosok';
+
+  @override
+  String get youthPriorityAdd => 'Hozzáadás';
+
+  @override
+  String get youthReleaseForSenior => 'Átadás a felnőtt csapatnak: mindig';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return '$count fővel a határ felett van. Engedjen el játékosokat, hogy visszakerüljön alá.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Elengedésre javasolt';
+
+  @override
+  String get youthFilterAll => 'Mind';
+
+  @override
+  String get youthFilterMovingUp => 'Az U21-be lépnek';
+
+  @override
+  String get youthRelease => 'Elenged';
+
+  @override
+  String get youthUndo => 'Visszavonás';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Még $count főt engedjen el';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Kor: $age';
+  }
 }

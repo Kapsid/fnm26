@@ -19839,4 +19839,222 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'L’un de leurs titulaires est souvent blessé.';
+
+  @override
+  String get teamU21Label => 'Espoirs';
+
+  @override
+  String get teamU19Label => 'U19';
+
+  @override
+  String get youthTeamsTitle => 'Équipes de jeunes';
+
+  @override
+  String get youthTeamRunByYou => 'Vous dirigez cette équipe';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'Nés en $year ou après';
+  }
+
+  @override
+  String get youthTeamSquad => 'Effectif';
+
+  @override
+  String get youthTeamShortSquad =>
+      'Pas assez de joueurs éligibles : complété avec la catégorie inférieure';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Libéré pour l\'équipe A';
+
+  @override
+  String get youthTacticFollowSenior => 'Jouer comme l\'équipe A';
+
+  @override
+  String get youthPhilosophyTitle => 'Philosophie';
+
+  @override
+  String get youthPhilosophyResults => 'Le résultat d\'abord';
+
+  @override
+  String get youthPhilosophyBalanced => 'Équilibré';
+
+  @override
+  String get youthPhilosophyDevelopment => 'Lancer les plus jeunes';
+
+  @override
+  String get youthSetupIntro =>
+      'Nommez un sélectionneur pour chaque équipe ou dirigez-la vous-même. Vous pouvez changer cela à tout moment.';
+
+  @override
+  String get youthSetupRunMyself => 'Je m\'en occupe moi-même';
+
+  @override
+  String get youthSetupFollow => 'Suivre les résultats des jeunes';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Les résultats des jeunes apparaissent dans votre calendrier et vos résultats';
+
+  @override
+  String get youthSetupPopups => 'Fenêtres et messages';
+
+  @override
+  String get youthSetupPopupsSub =>
+      'Un court rapport après chaque match des jeunes';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Groupe $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Libérer du groupe $team';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return 'Libérer $count';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team : trop de joueurs dans le groupe';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return 'Le groupe $team compte $count joueurs pour $max places. Libérez ceux dont vous n\'avez pas besoin depuis l\'écran des équipes de jeunes.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach réduit le groupe $team';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'Pour garder le groupe à $max, $coach a libéré : $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'Qui dirige les équipes de jeunes ?';
+
+  @override
+  String get youthSetupBack => 'Retour';
+
+  @override
+  String get youthSetupContinue => 'Continuer';
+
+  @override
+  String get youthCoachStyle0 => 'Relance de derrière';
+
+  @override
+  String get youthCoachStyle1 => 'Presse haut et fort';
+
+  @override
+  String get youthCoachStyle2 => 'Fait confiance aux plus jeunes';
+
+  @override
+  String get youthCoachStyle3 => 'Organisé et difficile à battre';
+
+  @override
+  String get youthHubTitle => 'Espace jeunes';
+
+  @override
+  String get youthTabOverview => 'Vue d\'ensemble';
+
+  @override
+  String get youthTabPyramid => 'Pyramide';
+
+  @override
+  String get youthBadgeCoach => 'SÉLECTIONNEUR';
+
+  @override
+  String get youthBadgeMine => 'JE M\'EN OCCUPE';
+
+  @override
+  String get youthNoForm => 'Aucun match pour le moment';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return 'Le groupe $team dépasse la limite de $count. Touchez pour libérer des joueurs';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Prochains matchs';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Les championnats de jeunes commencent bientôt : leurs matchs apparaîtront ici.';
+
+  @override
+  String get youthKnockingTitle => 'Frappent à la porte de l\'équipe A';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count cette année';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Compétitions';
+
+  @override
+  String get youthCompetitionsEmpty =>
+      'Aucun championnat de jeunes n\'est encore en cours.';
+
+  @override
+  String get youthCoachChange => 'Changer';
+
+  @override
+  String get youthInstructionsTitle => 'Vos consignes au sélectionneur';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'Équipe A : $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'Les joueurs emportent leur maîtrise du système en équipe A.';
+
+  @override
+  String get youthPriorityTitle => 'Joueurs prioritaires';
+
+  @override
+  String get youthPriorityAdd => 'Ajouter';
+
+  @override
+  String get youthReleaseForSenior => 'Libérer pour l\'équipe A : toujours';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'Vous dépassez la limite de $count. Libérez des joueurs pour y revenir.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Proposés à la libération';
+
+  @override
+  String get youthFilterAll => 'Tous';
+
+  @override
+  String get youthFilterMovingUp => 'Montent chez les Espoirs';
+
+  @override
+  String get youthRelease => 'Libérer';
+
+  @override
+  String get youthUndo => 'Annuler';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Libérez-en encore $count';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Âge $age';
+  }
 }

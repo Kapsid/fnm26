@@ -3,6 +3,8 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
+import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/core/util/text_variety.dart';
 import 'package:fnm/data/data_providers.dart';
@@ -28,6 +30,7 @@ import 'package:fnm/features/messages/youth_star_news.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/squad/captain_providers.dart';
+import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_watch_providers.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart';
 import 'package:fnm/features/tournaments/host_draw_providers.dart';
@@ -85,6 +88,16 @@ class MessageService {
   Future<void> sync(int careerId) async {
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     if (career == null) return;
+    // The youth pools' yearly review (1.2.0, behind its flag): a coach cuts
+    // his pool back to its maximum, a manager running a side is told to.
+    // Never allowed to break the inbox.
+    if (_ref.read(youthTeamsEnabledProvider)) {
+      try {
+        await _ref.read(youthPoolServiceProvider).review(careerId);
+      } on Object catch (e, st) {
+        AppLog.error('youth pool review', e, st);
+      }
+    }
     final comp = _ref.read(competitionRepositoryProvider);
     // The news is STORED AS MEANING and written when it is read, so the inbox
     // is in the manager's language whatever language the news happened in — see

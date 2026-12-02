@@ -18943,4 +18943,215 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get matchScoutTraitInjuryProne => '先発の一人はケガがちです。';
+
+  @override
+  String get teamU21Label => 'U-21';
+
+  @override
+  String get teamU19Label => 'U-19';
+
+  @override
+  String get youthTeamsTitle => 'ユース代表';
+
+  @override
+  String get youthTeamRunByYou => 'このチームはあなたが率いる';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return '$year年以降生まれ';
+  }
+
+  @override
+  String get youthTeamSquad => 'メンバー';
+
+  @override
+  String get youthTeamShortSquad => '対象選手が足りず、下の年代から補充';
+
+  @override
+  String get youthTeamReleasedToSenior => 'A代表に招集';
+
+  @override
+  String get youthTacticFollowSenior => 'A代表と同じ戦い方をする';
+
+  @override
+  String get youthPhilosophyTitle => '方針';
+
+  @override
+  String get youthPhilosophyResults => '結果重視';
+
+  @override
+  String get youthPhilosophyBalanced => 'バランス型';
+
+  @override
+  String get youthPhilosophyDevelopment => '最年少を育てる';
+
+  @override
+  String get youthSetupIntro => '各チームに監督を任命するか、自分で率いてください。いつでも変更できます。';
+
+  @override
+  String get youthSetupRunMyself => '自分で率いる';
+
+  @override
+  String get youthSetupFollow => 'ユースの結果を追う';
+
+  @override
+  String get youthSetupFollowSub => 'ユースの結果が日程と結果に表示される';
+
+  @override
+  String get youthSetupPopups => '通知とメッセージ';
+
+  @override
+  String get youthSetupPopupsSub => 'ユースの試合ごとに短い報告';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'プール $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return '$teamプールから外す';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return '$count人を外す';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: プールの選手が多すぎる';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return '$teamプールは$count人で、枠は$max人です。不要な選手はユース代表の画面から外してください。';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coachが$teamプールを整理';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'プールを$max人に保つため、$coachは次の選手を外した: $names。';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'ユース代表を誰が率いる?';
+
+  @override
+  String get youthSetupBack => '戻る';
+
+  @override
+  String get youthSetupContinue => '続ける';
+
+  @override
+  String get youthCoachStyle0 => '後方から組み立てる';
+
+  @override
+  String get youthCoachStyle1 => '高い位置から激しくプレス';
+
+  @override
+  String get youthCoachStyle2 => '若手に機会を与える';
+
+  @override
+  String get youthCoachStyle3 => '組織的で負けにくい';
+
+  @override
+  String get youthHubTitle => 'ユースハブ';
+
+  @override
+  String get youthTabOverview => '概要';
+
+  @override
+  String get youthTabPyramid => 'ピラミッド';
+
+  @override
+  String get youthBadgeCoach => '監督';
+
+  @override
+  String get youthBadgeMine => '自分で指揮';
+
+  @override
+  String get youthNoForm => 'まだ試合なし';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return '$teamプールが上限を$count人超過。タップして選手を外す';
+  }
+
+  @override
+  String get youthNextMatchesTitle => '次の試合';
+
+  @override
+  String get youthNextMatchesEmpty => 'ユースの選手権がまもなく始まります。試合はここに表示されます。';
+
+  @override
+  String get youthKnockingTitle => 'A代表の扉を叩く';
+
+  @override
+  String youthYearGain(int count) {
+    return '今年+$count';
+  }
+
+  @override
+  String get youthCompetitionsTitle => '大会';
+
+  @override
+  String get youthCompetitionsEmpty => '開催中のユース選手権はまだありません。';
+
+  @override
+  String get youthCoachChange => '変更';
+
+  @override
+  String get youthInstructionsTitle => '監督への指示';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'A代表: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote => '選手はシステムへの慣れをA代表に持ち込める。';
+
+  @override
+  String get youthPriorityTitle => '優先選手';
+
+  @override
+  String get youthPriorityAdd => '追加';
+
+  @override
+  String get youthReleaseForSenior => 'A代表への招集優先: 常に';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return '上限を$count人超えています。選手を外して上限内に戻してください。';
+  }
+
+  @override
+  String get youthFilterSuggested => '放出候補';
+
+  @override
+  String get youthFilterAll => 'すべて';
+
+  @override
+  String get youthFilterMovingUp => 'U-21へ昇格';
+
+  @override
+  String get youthRelease => '外す';
+
+  @override
+  String get youthUndo => '元に戻す';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'あと$count人外す';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return '$age歳';
+  }
 }

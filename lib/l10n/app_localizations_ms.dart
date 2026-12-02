@@ -19621,4 +19621,222 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'Salah seorang pemain kesebelasan utama mereka kerap cedera.';
+
+  @override
+  String get teamU21Label => 'B-21';
+
+  @override
+  String get teamU19Label => 'B-19';
+
+  @override
+  String get youthTeamsTitle => 'Pasukan remaja';
+
+  @override
+  String get youthTeamRunByYou => 'Anda mengendalikan pasukan ini';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'Lahir $year atau selepasnya';
+  }
+
+  @override
+  String get youthTeamSquad => 'Skuad';
+
+  @override
+  String get youthTeamShortSquad =>
+      'Pemain layak tidak cukup: dicukupkan daripada kumpulan umur bawah';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Dilepaskan ke pasukan senior';
+
+  @override
+  String get youthTacticFollowSenior => 'Bermain seperti pasukan senior';
+
+  @override
+  String get youthPhilosophyTitle => 'Falsafah';
+
+  @override
+  String get youthPhilosophyResults => 'Keputusan dahulu';
+
+  @override
+  String get youthPhilosophyBalanced => 'Seimbang';
+
+  @override
+  String get youthPhilosophyDevelopment => 'Beri peluang yang termuda';
+
+  @override
+  String get youthSetupIntro =>
+      'Lantik jurulatih untuk setiap pasukan, atau kendalikan sendiri. Anda boleh mengubahnya bila-bila masa.';
+
+  @override
+  String get youthSetupRunMyself => 'Saya kendalikan sendiri';
+
+  @override
+  String get youthSetupFollow => 'Ikuti keputusan remaja';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Keputusan remaja dipaparkan dalam jadual dan keputusan anda';
+
+  @override
+  String get youthSetupPopups => 'Pop timbul dan mesej';
+
+  @override
+  String get youthSetupPopupsSub =>
+      'Laporan ringkas selepas setiap perlawanan remaja';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Kumpulan $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Lepaskan dari kumpulan $team';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return 'Lepaskan $count';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: terlalu ramai pemain dalam kumpulan';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return 'Kumpulan $team ada $count pemain dan ruang untuk $max. Lepaskan yang anda tidak perlukan dari skrin pasukan remaja.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach mengecilkan kumpulan $team';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'Bagi mengekalkan kumpulan pada $max, $coach telah melepaskan: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'Siapa mengendalikan pasukan remaja?';
+
+  @override
+  String get youthSetupBack => 'Kembali';
+
+  @override
+  String get youthSetupContinue => 'Teruskan';
+
+  @override
+  String get youthCoachStyle0 => 'Membina dari belakang';
+
+  @override
+  String get youthCoachStyle1 => 'Menekan tinggi dan keras';
+
+  @override
+  String get youthCoachStyle2 => 'Memberi peluang kepada yang termuda';
+
+  @override
+  String get youthCoachStyle3 => 'Tersusun dan sukar ditewaskan';
+
+  @override
+  String get youthHubTitle => 'Hab remaja';
+
+  @override
+  String get youthTabOverview => 'Gambaran';
+
+  @override
+  String get youthTabPyramid => 'Piramid';
+
+  @override
+  String get youthBadgeCoach => 'JURULATIH';
+
+  @override
+  String get youthBadgeMine => 'SAYA KENDALIKAN';
+
+  @override
+  String get youthNoForm => 'Belum ada perlawanan';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return 'Kumpulan $team melebihi had sebanyak $count. Ketik untuk melepaskan pemain';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Perlawanan seterusnya';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Kejohanan remaja bermula tidak lama lagi: perlawanannya akan dipaparkan di sini.';
+
+  @override
+  String get youthKnockingTitle => 'Mengetuk pintu pasukan senior';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count tahun ini';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Pertandingan';
+
+  @override
+  String get youthCompetitionsEmpty =>
+      'Belum ada kejohanan remaja yang berlangsung.';
+
+  @override
+  String get youthCoachChange => 'Tukar';
+
+  @override
+  String get youthInstructionsTitle => 'Arahan anda kepada jurulatih';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'Pasukan senior: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'Pemain membawa kefahaman sistem ke pasukan senior.';
+
+  @override
+  String get youthPriorityTitle => 'Pemain keutamaan';
+
+  @override
+  String get youthPriorityAdd => 'Tambah';
+
+  @override
+  String get youthReleaseForSenior => 'Lepaskan untuk pasukan senior: sentiasa';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'Anda melebihi had sebanyak $count. Lepaskan pemain untuk kembali dalam had.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Dicadang dilepaskan';
+
+  @override
+  String get youthFilterAll => 'Semua';
+
+  @override
+  String get youthFilterMovingUp => 'Naik ke B-21';
+
+  @override
+  String get youthRelease => 'Lepas';
+
+  @override
+  String get youthUndo => 'Buat asal';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Lepaskan $count lagi';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Umur $age';
+  }
 }

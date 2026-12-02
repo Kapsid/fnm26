@@ -20081,4 +20081,222 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'Unul dintre titularii lor se accidentează des.';
+
+  @override
+  String get teamU21Label => 'U21';
+
+  @override
+  String get teamU19Label => 'U19';
+
+  @override
+  String get youthTeamsTitle => 'Echipele de tineret';
+
+  @override
+  String get youthTeamRunByYou => 'Conduci tu această echipă';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'Născuți în $year sau mai târziu';
+  }
+
+  @override
+  String get youthTeamSquad => 'Lot';
+
+  @override
+  String get youthTeamShortSquad =>
+      'Prea puțini jucători eligibili: completat din grupa de vârstă de dedesubt';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Cedat echipei mari';
+
+  @override
+  String get youthTacticFollowSenior => 'Să joace precum echipa mare';
+
+  @override
+  String get youthPhilosophyTitle => 'Filozofie';
+
+  @override
+  String get youthPhilosophyResults => 'Întâi rezultatele';
+
+  @override
+  String get youthPhilosophyBalanced => 'Echilibrat';
+
+  @override
+  String get youthPhilosophyDevelopment => 'Șansă celor mai tineri';
+
+  @override
+  String get youthSetupIntro =>
+      'Numește un antrenor pentru fiecare echipă sau condu-o chiar tu. Poți schimba oricând.';
+
+  @override
+  String get youthSetupRunMyself => 'O conduc chiar eu';
+
+  @override
+  String get youthSetupFollow => 'Urmărește rezultatele tinerilor';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Rezultatele tinerilor apar în program și la rezultate';
+
+  @override
+  String get youthSetupPopups => 'Notificări și mesaje';
+
+  @override
+  String get youthSetupPopupsSub =>
+      'Un scurt raport după fiecare meci de tineret';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Lot lărgit $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Eliberează din lotul $team';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return 'Eliberează $count';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: prea mulți jucători în lot';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return 'Lotul $team are $count jucători și loc pentru $max. Eliberează-i pe cei de care nu ai nevoie din ecranul echipelor de tineret.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach reduce lotul $team';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'Ca lotul să rămână la $max, $coach i-a eliberat pe: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'Cine conduce echipele de tineret?';
+
+  @override
+  String get youthSetupBack => 'Înapoi';
+
+  @override
+  String get youthSetupContinue => 'Continuă';
+
+  @override
+  String get youthCoachStyle0 => 'Construiește din spate';
+
+  @override
+  String get youthCoachStyle1 => 'Presează sus și dur';
+
+  @override
+  String get youthCoachStyle2 => 'Le dă o șansă celor mai tineri';
+
+  @override
+  String get youthCoachStyle3 => 'Organizat și greu de învins';
+
+  @override
+  String get youthHubTitle => 'Centrul de tineret';
+
+  @override
+  String get youthTabOverview => 'Prezentare';
+
+  @override
+  String get youthTabPyramid => 'Piramida';
+
+  @override
+  String get youthBadgeCoach => 'ANTRENOR';
+
+  @override
+  String get youthBadgeMine => 'O CONDUC EU';
+
+  @override
+  String get youthNoForm => 'Încă niciun meci';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return 'Lotul $team depășește limita cu $count. Atinge pentru a elibera jucători';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Meciurile următoare';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Campionatele de tineret încep curând: meciurile vor apărea aici.';
+
+  @override
+  String get youthKnockingTitle => 'Bat la ușa echipei mari';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count anul acesta';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Competiții';
+
+  @override
+  String get youthCompetitionsEmpty =>
+      'Încă nu se desfășoară niciun campionat de tineret.';
+
+  @override
+  String get youthCoachChange => 'Schimbă';
+
+  @override
+  String get youthInstructionsTitle => 'Instrucțiunile tale pentru antrenor';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'Echipa mare: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'Jucătorii duc cu ei înțelegerea sistemului la echipa mare.';
+
+  @override
+  String get youthPriorityTitle => 'Jucători prioritari';
+
+  @override
+  String get youthPriorityAdd => 'Adaugă';
+
+  @override
+  String get youthReleaseForSenior => 'Cedare către echipa mare: mereu';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'Depășești limita cu $count. Eliberează jucători ca să revii sub ea.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Sugerați pentru eliberare';
+
+  @override
+  String get youthFilterAll => 'Toți';
+
+  @override
+  String get youthFilterMovingUp => 'Urcă la U21';
+
+  @override
+  String get youthRelease => 'Eliberează';
+
+  @override
+  String get youthUndo => 'Anulează';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Mai eliberează $count';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Vârsta $age';
+  }
 }

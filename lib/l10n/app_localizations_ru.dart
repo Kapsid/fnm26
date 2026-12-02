@@ -19917,4 +19917,221 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'Один из их игроков основы часто травмируется.';
+
+  @override
+  String get teamU21Label => 'U-21';
+
+  @override
+  String get teamU19Label => 'U-19';
+
+  @override
+  String get youthTeamsTitle => 'Молодёжные сборные';
+
+  @override
+  String get youthTeamRunByYou => 'Эту команду ведёте вы';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'Родившиеся в $year году и позже';
+  }
+
+  @override
+  String get youthTeamSquad => 'Состав';
+
+  @override
+  String get youthTeamShortSquad =>
+      'Не хватает подходящих игроков: добрали из младшего возраста';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Отдан в первую сборную';
+
+  @override
+  String get youthTacticFollowSenior => 'Играть как первая сборная';
+
+  @override
+  String get youthPhilosophyTitle => 'Философия';
+
+  @override
+  String get youthPhilosophyResults => 'Сначала результат';
+
+  @override
+  String get youthPhilosophyBalanced => 'Сбалансированно';
+
+  @override
+  String get youthPhilosophyDevelopment => 'Дать шанс самым молодым';
+
+  @override
+  String get youthSetupIntro =>
+      'Назначьте тренера в каждую команду или ведите её сами. Это можно изменить в любой момент.';
+
+  @override
+  String get youthSetupRunMyself => 'Поведу сам';
+
+  @override
+  String get youthSetupFollow => 'Следить за молодёжными результатами';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Молодёжные результаты появятся в расписании и результатах';
+
+  @override
+  String get youthSetupPopups => 'Уведомления и сообщения';
+
+  @override
+  String get youthSetupPopupsSub =>
+      'Краткий отчёт после каждого молодёжного матча';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Резерв $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Отпустить из резерва $team';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return 'Отпустить ($count)';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: слишком много игроков в резерве';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return 'В резерве $team $count игроков, а мест $max. Отпустите лишних на экране молодёжных сборных.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach сокращает резерв $team';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'Чтобы в резерве осталось $max, $coach отпустил: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'Кто будет вести молодёжные сборные?';
+
+  @override
+  String get youthSetupBack => 'Назад';
+
+  @override
+  String get youthSetupContinue => 'Продолжить';
+
+  @override
+  String get youthCoachStyle0 => 'Строит игру сзади';
+
+  @override
+  String get youthCoachStyle1 => 'Прессингует высоко и жёстко';
+
+  @override
+  String get youthCoachStyle2 => 'Даёт шанс самым молодым';
+
+  @override
+  String get youthCoachStyle3 => 'Организован и неудобен соперникам';
+
+  @override
+  String get youthHubTitle => 'Молодёжный центр';
+
+  @override
+  String get youthTabOverview => 'Обзор';
+
+  @override
+  String get youthTabPyramid => 'Пирамида';
+
+  @override
+  String get youthBadgeCoach => 'ТРЕНЕР';
+
+  @override
+  String get youthBadgeMine => 'ВЕДУ САМ';
+
+  @override
+  String get youthNoForm => 'Матчей пока нет';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return 'Резерв $team превышает лимит на $count. Нажмите, чтобы отпустить игроков';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Ближайшие матчи';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Молодёжные чемпионаты скоро начнутся: матчи появятся здесь.';
+
+  @override
+  String get youthKnockingTitle => 'Стучатся в первую сборную';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count за год';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Турниры';
+
+  @override
+  String get youthCompetitionsEmpty => 'Молодёжных чемпионатов пока нет.';
+
+  @override
+  String get youthCoachChange => 'Сменить';
+
+  @override
+  String get youthInstructionsTitle => 'Ваши указания тренеру';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'Первая сборная: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'Игроки переносят понимание системы в первую сборную.';
+
+  @override
+  String get youthPriorityTitle => 'Приоритетные игроки';
+
+  @override
+  String get youthPriorityAdd => 'Добавить';
+
+  @override
+  String get youthReleaseForSenior => 'Отдавать в первую сборную: всегда';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'Вы превышаете лимит на $count. Отпустите игроков, чтобы вернуться в него.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Кандидаты на уход';
+
+  @override
+  String get youthFilterAll => 'Все';
+
+  @override
+  String get youthFilterMovingUp => 'Переходят в U-21';
+
+  @override
+  String get youthRelease => 'Отпустить';
+
+  @override
+  String get youthUndo => 'Отменить';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Отпустите ещё $count';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Возраст $age';
+  }
 }

@@ -19752,4 +19752,220 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'Een van hun basisspelers is vaak geblesseerd.';
+
+  @override
+  String get teamU21Label => 'Jong';
+
+  @override
+  String get teamU19Label => 'Onder 19';
+
+  @override
+  String get youthTeamsTitle => 'Jeugdteams';
+
+  @override
+  String get youthTeamRunByYou => 'Je leidt dit team zelf';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'Geboren in $year of later';
+  }
+
+  @override
+  String get youthTeamSquad => 'Selectie';
+
+  @override
+  String get youthTeamShortSquad =>
+      'Te weinig speelgerechtigde spelers: aangevuld uit de jongere lichting';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Afgestaan aan het eerste elftal';
+
+  @override
+  String get youthTacticFollowSenior => 'Spelen zoals het eerste elftal';
+
+  @override
+  String get youthPhilosophyTitle => 'Filosofie';
+
+  @override
+  String get youthPhilosophyResults => 'Resultaat eerst';
+
+  @override
+  String get youthPhilosophyBalanced => 'Evenwichtig';
+
+  @override
+  String get youthPhilosophyDevelopment => 'De jongsten doorlaten';
+
+  @override
+  String get youthSetupIntro =>
+      'Stel voor elk team een trainer aan, of leid het zelf. Je kunt dit altijd wijzigen.';
+
+  @override
+  String get youthSetupRunMyself => 'Ik doe het zelf';
+
+  @override
+  String get youthSetupFollow => 'Jeugduitslagen volgen';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Jeugduitslagen verschijnen in je programma en uitslagen';
+
+  @override
+  String get youthSetupPopups => 'Meldingen en berichten';
+
+  @override
+  String get youthSetupPopupsSub => 'Een kort verslag na elke jeugdwedstrijd';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Groep $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Laten gaan uit de groep $team';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return '$count laten gaan';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: te veel spelers in de groep';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return 'De groep $team telt $count spelers en heeft plek voor $max. Laat wie je niet nodig hebt gaan via het scherm met jeugdteams.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach dunt de groep $team uit';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'Om de groep op $max te houden, heeft $coach laten gaan: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'Wie leidt de jeugdteams?';
+
+  @override
+  String get youthSetupBack => 'Terug';
+
+  @override
+  String get youthSetupContinue => 'Doorgaan';
+
+  @override
+  String get youthCoachStyle0 => 'Bouwt op van achteruit';
+
+  @override
+  String get youthCoachStyle1 => 'Zet hoog en fel druk';
+
+  @override
+  String get youthCoachStyle2 => 'Geeft de jongsten een kans';
+
+  @override
+  String get youthCoachStyle3 => 'Georganiseerd en moeilijk te verslaan';
+
+  @override
+  String get youthHubTitle => 'Jeugdcentrum';
+
+  @override
+  String get youthTabOverview => 'Overzicht';
+
+  @override
+  String get youthTabPyramid => 'Piramide';
+
+  @override
+  String get youthBadgeCoach => 'TRAINER';
+
+  @override
+  String get youthBadgeMine => 'IK LEID';
+
+  @override
+  String get youthNoForm => 'Nog geen wedstrijden';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return 'De groep $team zit $count boven de limiet. Tik om spelers te laten gaan';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Volgende wedstrijden';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'De jeugdkampioenschappen beginnen binnenkort: de wedstrijden verschijnen hier.';
+
+  @override
+  String get youthKnockingTitle => 'Kloppen aan bij het eerste elftal';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count dit jaar';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Competities';
+
+  @override
+  String get youthCompetitionsEmpty => 'Er loopt nog geen jeugdkampioenschap.';
+
+  @override
+  String get youthCoachChange => 'Wijzigen';
+
+  @override
+  String get youthInstructionsTitle => 'Jouw instructies aan de trainer';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'Eerste elftal: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'Spelers nemen hun gevoel voor het systeem mee naar het eerste elftal.';
+
+  @override
+  String get youthPriorityTitle => 'Voorkeursspelers';
+
+  @override
+  String get youthPriorityAdd => 'Toevoegen';
+
+  @override
+  String get youthReleaseForSenior => 'Afstaan aan het eerste elftal: altijd';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'Je zit $count boven de limiet. Laat spelers gaan om er weer onder te komen.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Voorgesteld om te laten gaan';
+
+  @override
+  String get youthFilterAll => 'Alle';
+
+  @override
+  String get youthFilterMovingUp => 'Naar Jong';
+
+  @override
+  String get youthRelease => 'Laten gaan';
+
+  @override
+  String get youthUndo => 'Ongedaan maken';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Nog $count laten gaan';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Leeftijd $age';
+  }
 }

@@ -19310,4 +19310,219 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get matchScoutTraitInjuryProne => 'ตัวจริงคนหนึ่งของพวกเขาเจ็บบ่อย';
+
+  @override
+  String get teamU21Label => 'U-21';
+
+  @override
+  String get teamU19Label => 'U-19';
+
+  @override
+  String get youthTeamsTitle => 'ทีมเยาวชน';
+
+  @override
+  String get youthTeamRunByYou => 'คุณคุมทีมนี้เอง';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'เกิดปี $year ขึ้นไป';
+  }
+
+  @override
+  String get youthTeamSquad => 'ทีมชุดนี้';
+
+  @override
+  String get youthTeamShortSquad =>
+      'ผู้เล่นที่มีสิทธิ์ไม่พอ: เติมจากรุ่นอายุที่เล็กกว่า';
+
+  @override
+  String get youthTeamReleasedToSenior => 'ปล่อยให้ทีมชุดใหญ่';
+
+  @override
+  String get youthTacticFollowSenior => 'เล่นแบบทีมชุดใหญ่';
+
+  @override
+  String get youthPhilosophyTitle => 'แนวทาง';
+
+  @override
+  String get youthPhilosophyResults => 'ผลการแข่งขันมาก่อน';
+
+  @override
+  String get youthPhilosophyBalanced => 'สมดุล';
+
+  @override
+  String get youthPhilosophyDevelopment => 'ปั้นเด็กที่อายุน้อยที่สุด';
+
+  @override
+  String get youthSetupIntro =>
+      'แต่งตั้งโค้ชให้แต่ละทีม หรือคุมเอง เปลี่ยนได้ทุกเมื่อ';
+
+  @override
+  String get youthSetupRunMyself => 'ฉันคุมเอง';
+
+  @override
+  String get youthSetupFollow => 'ติดตามผลทีมเยาวชน';
+
+  @override
+  String get youthSetupFollowSub => 'ผลทีมเยาวชนจะแสดงในตารางและผลการแข่งขัน';
+
+  @override
+  String get youthSetupPopups => 'ป๊อปอัปและข้อความ';
+
+  @override
+  String get youthSetupPopupsSub => 'รายงานสั้นๆ หลังทุกเกมของทีมเยาวชน';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'กลุ่มผู้เล่น $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'ปล่อยออกจากกลุ่ม $team';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return 'ปล่อย $count คน';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: ผู้เล่นในกลุ่มมากเกินไป';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return 'กลุ่ม $team มีผู้เล่น $count คน แต่มีที่ $max คน ปล่อยคนที่ไม่ต้องการได้จากหน้าทีมเยาวชน';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach ตัดกลุ่ม $team';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'เพื่อให้กลุ่มเหลือ $max คน $coach ได้ปล่อย: $names';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'ใครจะคุมทีมเยาวชน?';
+
+  @override
+  String get youthSetupBack => 'ย้อนกลับ';
+
+  @override
+  String get youthSetupContinue => 'ต่อไป';
+
+  @override
+  String get youthCoachStyle0 => 'เน้นเซ็ตบอลจากแนวหลัง';
+
+  @override
+  String get youthCoachStyle1 => 'เพรสซิ่งสูงและดุดัน';
+
+  @override
+  String get youthCoachStyle2 => 'ให้โอกาสเด็กอายุน้อยที่สุด';
+
+  @override
+  String get youthCoachStyle3 => 'เป็นระบบและเอาชนะยาก';
+
+  @override
+  String get youthHubTitle => 'ศูนย์เยาวชน';
+
+  @override
+  String get youthTabOverview => 'ภาพรวม';
+
+  @override
+  String get youthTabPyramid => 'พีระมิด';
+
+  @override
+  String get youthBadgeCoach => 'โค้ช';
+
+  @override
+  String get youthBadgeMine => 'คุมเอง';
+
+  @override
+  String get youthNoForm => 'ยังไม่มีเกม';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return 'กลุ่ม $team เกินขีดจำกัด $count คน แตะเพื่อปล่อยผู้เล่น';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'นัดถัดไป';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'ชิงแชมป์เยาวชนจะเริ่มเร็วๆ นี้ เกมจะแสดงที่นี่';
+
+  @override
+  String get youthKnockingTitle => 'จ่อขึ้นทีมชุดใหญ่';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count ปีนี้';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'รายการแข่งขัน';
+
+  @override
+  String get youthCompetitionsEmpty => 'ยังไม่มีรายการชิงแชมป์เยาวชน';
+
+  @override
+  String get youthCoachChange => 'เปลี่ยน';
+
+  @override
+  String get youthInstructionsTitle => 'คำสั่งของคุณถึงโค้ช';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'ทีมชุดใหญ่: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'ผู้เล่นจะคุ้นเคยระบบติดตัวขึ้นไปถึงทีมชุดใหญ่';
+
+  @override
+  String get youthPriorityTitle => 'ผู้เล่นตัวเลือกหลัก';
+
+  @override
+  String get youthPriorityAdd => 'เพิ่ม';
+
+  @override
+  String get youthReleaseForSenior => 'ปล่อยให้ทีมชุดใหญ่: เสมอ';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'คุณเกินขีดจำกัด $count คน ปล่อยผู้เล่นเพื่อกลับเข้าเกณฑ์';
+  }
+
+  @override
+  String get youthFilterSuggested => 'แนะนำให้ปล่อย';
+
+  @override
+  String get youthFilterAll => 'ทั้งหมด';
+
+  @override
+  String get youthFilterMovingUp => 'ขึ้นไป U-21';
+
+  @override
+  String get youthRelease => 'ปล่อย';
+
+  @override
+  String get youthUndo => 'เลิกทำ';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'ปล่อยอีก $count คน';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'อายุ $age';
+  }
 }

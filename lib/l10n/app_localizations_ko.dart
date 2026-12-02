@@ -18994,4 +18994,215 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get matchScoutTraitInjuryProne => '선발 중 한 명은 부상이 잦습니다.';
+
+  @override
+  String get teamU21Label => 'U-21';
+
+  @override
+  String get teamU19Label => 'U-19';
+
+  @override
+  String get youthTeamsTitle => '연령별 대표팀';
+
+  @override
+  String get youthTeamRunByYou => '이 팀은 직접 이끕니다';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return '$year년 이후 출생';
+  }
+
+  @override
+  String get youthTeamSquad => '선수단';
+
+  @override
+  String get youthTeamShortSquad => '대상 선수가 부족해 아래 연령대에서 채웠습니다';
+
+  @override
+  String get youthTeamReleasedToSenior => '성인 대표팀에 차출';
+
+  @override
+  String get youthTacticFollowSenior => '성인 대표팀처럼 경기하기';
+
+  @override
+  String get youthPhilosophyTitle => '철학';
+
+  @override
+  String get youthPhilosophyResults => '성적 우선';
+
+  @override
+  String get youthPhilosophyBalanced => '균형';
+
+  @override
+  String get youthPhilosophyDevelopment => '어린 선수 우선 기용';
+
+  @override
+  String get youthSetupIntro => '팀마다 감독을 선임하거나 직접 이끄세요. 언제든 바꿀 수 있습니다.';
+
+  @override
+  String get youthSetupRunMyself => '직접 맡겠습니다';
+
+  @override
+  String get youthSetupFollow => '연령별 결과 보기';
+
+  @override
+  String get youthSetupFollowSub => '연령별 결과가 일정과 결과에 표시됩니다';
+
+  @override
+  String get youthSetupPopups => '팝업과 메시지';
+
+  @override
+  String get youthSetupPopupsSub => '연령별 경기마다 짧은 보고';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return '풀 $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return '$team 풀에서 방출';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return '$count명 방출';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: 풀 인원 초과';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return '$team 풀에 $count명이 있고 정원은 $max명입니다. 필요 없는 선수는 연령별 대표팀 화면에서 방출하세요.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach 감독, $team 풀 정리';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return '풀을 $max명으로 유지하려고 $coach 감독이 방출한 선수: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => '연령별 대표팀은 누가 이끌까요?';
+
+  @override
+  String get youthSetupBack => '뒤로';
+
+  @override
+  String get youthSetupContinue => '계속';
+
+  @override
+  String get youthCoachStyle0 => '후방 빌드업 중시';
+
+  @override
+  String get youthCoachStyle1 => '높고 강한 압박';
+
+  @override
+  String get youthCoachStyle2 => '어린 선수에게 기회를 줌';
+
+  @override
+  String get youthCoachStyle3 => '조직적이고 지지 않는 축구';
+
+  @override
+  String get youthHubTitle => '유스 허브';
+
+  @override
+  String get youthTabOverview => '개요';
+
+  @override
+  String get youthTabPyramid => '피라미드';
+
+  @override
+  String get youthBadgeCoach => '감독';
+
+  @override
+  String get youthBadgeMine => '직접 지휘';
+
+  @override
+  String get youthNoForm => '아직 경기 없음';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return '$team 풀이 정원보다 $count명 많습니다. 눌러서 선수를 방출하세요';
+  }
+
+  @override
+  String get youthNextMatchesTitle => '다음 경기';
+
+  @override
+  String get youthNextMatchesEmpty => '연령별 대회가 곧 시작됩니다. 경기는 여기에 표시됩니다.';
+
+  @override
+  String get youthKnockingTitle => '성인 대표팀 문을 두드리는 선수들';
+
+  @override
+  String youthYearGain(int count) {
+    return '올해 +$count';
+  }
+
+  @override
+  String get youthCompetitionsTitle => '대회';
+
+  @override
+  String get youthCompetitionsEmpty => '진행 중인 연령별 대회가 아직 없습니다.';
+
+  @override
+  String get youthCoachChange => '변경';
+
+  @override
+  String get youthInstructionsTitle => '감독에게 내리는 지시';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return '성인 대표팀: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote => '선수들이 전술 이해도를 성인 대표팀까지 가져갑니다.';
+
+  @override
+  String get youthPriorityTitle => '우선 선수';
+
+  @override
+  String get youthPriorityAdd => '추가';
+
+  @override
+  String get youthReleaseForSenior => '성인 대표팀 차출: 항상 허용';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return '정원보다 $count명 많습니다. 선수를 방출해 정원 안으로 맞추세요.';
+  }
+
+  @override
+  String get youthFilterSuggested => '방출 추천';
+
+  @override
+  String get youthFilterAll => '전체';
+
+  @override
+  String get youthFilterMovingUp => 'U-21로 올라감';
+
+  @override
+  String get youthRelease => '방출';
+
+  @override
+  String get youthUndo => '취소';
+
+  @override
+  String youthReleaseMore(int count) {
+    return '$count명 더 방출';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return '$age세';
+  }
 }

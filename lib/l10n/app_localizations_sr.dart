@@ -20006,4 +20006,221 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'Један од њихових првотимаца је често повређен.';
+
+  @override
+  String get teamU21Label => 'У-21';
+
+  @override
+  String get teamU19Label => 'У-19';
+
+  @override
+  String get youthTeamsTitle => 'Млађе селекције';
+
+  @override
+  String get youthTeamRunByYou => 'Ову екипу водите ви';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'Рођени $year. или касније';
+  }
+
+  @override
+  String get youthTeamSquad => 'Састав';
+
+  @override
+  String get youthTeamShortSquad =>
+      'Премало играча: попуњено из млађег годишта';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Уступљен А селекцији';
+
+  @override
+  String get youthTacticFollowSenior => 'Играти као А селекција';
+
+  @override
+  String get youthPhilosophyTitle => 'Филозофија';
+
+  @override
+  String get youthPhilosophyResults => 'Прво резултати';
+
+  @override
+  String get youthPhilosophyBalanced => 'Уравнотежено';
+
+  @override
+  String get youthPhilosophyDevelopment => 'Шанса за најмлађе';
+
+  @override
+  String get youthSetupIntro =>
+      'Именујте селектора за сваку екипу или је водите сами. То можете да промените у било ком тренутку.';
+
+  @override
+  String get youthSetupRunMyself => 'Водићу сам';
+
+  @override
+  String get youthSetupFollow => 'Прати резултате млађих';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Резултати млађих појављују се у распореду и резултатима';
+
+  @override
+  String get youthSetupPopups => 'Обавештења и поруке';
+
+  @override
+  String get youthSetupPopupsSub =>
+      'Кратак извештај после сваке утакмице млађих';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Група $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Пусти из групе $team';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return 'Пусти $count';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: превише играча у групи';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return 'Група $team има $count играча, а места за $max. Пустите оне који вам нису потребни на екрану млађих селекција.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach смањује групу $team';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'Да би група остала на $max, $coach је пустио: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'Ко води млађе селекције?';
+
+  @override
+  String get youthSetupBack => 'Назад';
+
+  @override
+  String get youthSetupContinue => 'Настави';
+
+  @override
+  String get youthCoachStyle0 => 'Гради игру од позади';
+
+  @override
+  String get youthCoachStyle1 => 'Пресинг високо и снажно';
+
+  @override
+  String get youthCoachStyle2 => 'Даје шансу најмлађима';
+
+  @override
+  String get youthCoachStyle3 => 'Организован и тешко га је победити';
+
+  @override
+  String get youthHubTitle => 'Центар млађих';
+
+  @override
+  String get youthTabOverview => 'Преглед';
+
+  @override
+  String get youthTabPyramid => 'Пирамида';
+
+  @override
+  String get youthBadgeCoach => 'СЕЛЕКТОР';
+
+  @override
+  String get youthBadgeMine => 'ВОДИМ ЈА';
+
+  @override
+  String get youthNoForm => 'Још нема утакмица';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return 'Група $team је $count преко ограничења. Додирните да пустите играче';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Следеће утакмице';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Првенства млађих ускоро почињу: утакмице ће се појавити овде.';
+
+  @override
+  String get youthKnockingTitle => 'Куцају на врата А селекције';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count ове године';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Такмичења';
+
+  @override
+  String get youthCompetitionsEmpty => 'Још нема првенства млађих у току.';
+
+  @override
+  String get youthCoachChange => 'Промени';
+
+  @override
+  String get youthInstructionsTitle => 'Ваша упутства селектору';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'А селекција: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'Играчи пренесу осећај за систем у А селекцију.';
+
+  @override
+  String get youthPriorityTitle => 'Приоритетни играчи';
+
+  @override
+  String get youthPriorityAdd => 'Додај';
+
+  @override
+  String get youthReleaseForSenior => 'Уступање А селекцији: увек';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'Преко ограничења сте за $count. Пустите играче да се вратите у њега.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Предлог за пуштање';
+
+  @override
+  String get youthFilterAll => 'Сви';
+
+  @override
+  String get youthFilterMovingUp => 'Прелазе у У-21';
+
+  @override
+  String get youthRelease => 'Пусти';
+
+  @override
+  String get youthUndo => 'Поништи';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Пустите још $count';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Узраст $age';
+  }
 }

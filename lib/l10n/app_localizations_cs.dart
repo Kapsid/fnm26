@@ -20030,4 +20030,221 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'Jeden z jejich hráčů v základu bývá často zraněný.';
+
+  @override
+  String get teamU21Label => 'U21';
+
+  @override
+  String get teamU19Label => 'U19';
+
+  @override
+  String get youthTeamsTitle => 'Mládežnické týmy';
+
+  @override
+  String get youthTeamRunByYou => 'Tento tým vedete vy';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'Ročník $year a mladší';
+  }
+
+  @override
+  String get youthTeamSquad => 'Kádr';
+
+  @override
+  String get youthTeamShortSquad =>
+      'Málo hráčů ve věku: doplněno z mladšího ročníku';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Uvolněn do A-týmu';
+
+  @override
+  String get youthTacticFollowSenior => 'Hrát jako A-tým';
+
+  @override
+  String get youthPhilosophyTitle => 'Filozofie';
+
+  @override
+  String get youthPhilosophyResults => 'Výsledky na prvním místě';
+
+  @override
+  String get youthPhilosophyBalanced => 'Vyváženě';
+
+  @override
+  String get youthPhilosophyDevelopment => 'Dát šanci nejmladším';
+
+  @override
+  String get youthSetupIntro =>
+      'Každému týmu jmenujte trenéra, nebo ho veďte sami. Změnit to můžete kdykoli.';
+
+  @override
+  String get youthSetupRunMyself => 'Povedu ho sám';
+
+  @override
+  String get youthSetupFollow => 'Sledovat výsledky mládeže';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Výsledky mládeže se objeví v programu a výsledcích';
+
+  @override
+  String get youthSetupPopups => 'Oznámení a zprávy';
+
+  @override
+  String get youthSetupPopupsSub => 'Krátká zpráva po každém zápase mládeže';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Širší kádr $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Propustit ze širšího kádru $team';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return 'Propustit ($count)';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: příliš mnoho hráčů v širším kádru';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return 'Širší kádr $team má $count hráčů a místo pro $max. Ty, které nepotřebujete, propusťte na obrazovce mládežnických týmů.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach protřídil širší kádr $team';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'Aby širší kádr zůstal na $max, $coach propustil: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'Kdo povede mládežnické týmy?';
+
+  @override
+  String get youthSetupBack => 'Zpět';
+
+  @override
+  String get youthSetupContinue => 'Pokračovat';
+
+  @override
+  String get youthCoachStyle0 => 'Rozehrává zezadu';
+
+  @override
+  String get youthCoachStyle1 => 'Napadá vysoko a tvrdě';
+
+  @override
+  String get youthCoachStyle2 => 'Dává šanci nejmladším';
+
+  @override
+  String get youthCoachStyle3 => 'Organizovaný a těžko k poražení';
+
+  @override
+  String get youthHubTitle => 'Mládež';
+
+  @override
+  String get youthTabOverview => 'Přehled';
+
+  @override
+  String get youthTabPyramid => 'Pyramida';
+
+  @override
+  String get youthBadgeCoach => 'TRENÉR';
+
+  @override
+  String get youthBadgeMine => 'VEDU JÁ';
+
+  @override
+  String get youthNoForm => 'Zatím bez zápasů';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return 'Širší kádr $team je o $count nad limitem. Klepnutím propusťte hráče';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Nejbližší zápasy';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Mládežnická mistrovství brzy začnou: jejich zápasy se objeví tady.';
+
+  @override
+  String get youthKnockingTitle => 'Klepou na dveře A-týmu';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count letos';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Soutěže';
+
+  @override
+  String get youthCompetitionsEmpty =>
+      'Zatím neprobíhá žádné mládežnické mistrovství.';
+
+  @override
+  String get youthCoachChange => 'Změnit';
+
+  @override
+  String get youthInstructionsTitle => 'Vaše pokyny trenérovi';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'A-tým: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'Hráči si sehranost se systémem přinesou do A-týmu.';
+
+  @override
+  String get youthPriorityTitle => 'Prioritní hráči';
+
+  @override
+  String get youthPriorityAdd => 'Přidat';
+
+  @override
+  String get youthReleaseForSenior => 'Uvolnit pro A-tým: vždy';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'Jste o $count nad limitem. Propusťte hráče, abyste se do něj vešli.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Doporučení k propuštění';
+
+  @override
+  String get youthFilterAll => 'Všichni';
+
+  @override
+  String get youthFilterMovingUp => 'Postupují do U21';
+
+  @override
+  String get youthRelease => 'Propustit';
+
+  @override
+  String get youthUndo => 'Zpět';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Propusťte ještě $count';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Věk $age';
+  }
 }

@@ -19555,4 +19555,220 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'उनका एक शुरुआती खिलाड़ी अक्सर चोटिल रहता है।';
+
+  @override
+  String get teamU21Label => 'अंडर-21';
+
+  @override
+  String get teamU19Label => 'अंडर-19';
+
+  @override
+  String get youthTeamsTitle => 'युवा टीमें';
+
+  @override
+  String get youthTeamRunByYou => 'यह टीम आप चलाते हैं';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return '$year या उसके बाद जन्मे';
+  }
+
+  @override
+  String get youthTeamSquad => 'दल';
+
+  @override
+  String get youthTeamShortSquad =>
+      'योग्य खिलाड़ी कम हैं: छोटे आयु वर्ग से पूरा किया गया';
+
+  @override
+  String get youthTeamReleasedToSenior => 'सीनियर टीम को दिया गया';
+
+  @override
+  String get youthTacticFollowSenior => 'सीनियर टीम की तरह खेलें';
+
+  @override
+  String get youthPhilosophyTitle => 'सोच';
+
+  @override
+  String get youthPhilosophyResults => 'पहले नतीजे';
+
+  @override
+  String get youthPhilosophyBalanced => 'संतुलित';
+
+  @override
+  String get youthPhilosophyDevelopment => 'सबसे युवाओं को मौका';
+
+  @override
+  String get youthSetupIntro =>
+      'हर टीम के लिए कोच नियुक्त करें या खुद चलाएं। आप इसे कभी भी बदल सकते हैं।';
+
+  @override
+  String get youthSetupRunMyself => 'मैं खुद संभालूंगा';
+
+  @override
+  String get youthSetupFollow => 'युवा नतीजों पर नज़र';
+
+  @override
+  String get youthSetupFollowSub =>
+      'युवा नतीजे आपके शेड्यूल और नतीजों में दिखते हैं';
+
+  @override
+  String get youthSetupPopups => 'पॉप-अप और संदेश';
+
+  @override
+  String get youthSetupPopupsSub => 'हर युवा मैच के बाद छोटी रिपोर्ट';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'पूल $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return '$team पूल से हटाएं';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return '$count हटाएं';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: पूल में बहुत खिलाड़ी';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return '$team पूल में $count खिलाड़ी हैं और जगह $max की है। जिनकी ज़रूरत नहीं, उन्हें युवा टीमों की स्क्रीन से हटाएं।';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach ने $team पूल छोटा किया';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'पूल को $max पर रखने के लिए $coach ने इन्हें हटाया: $names।';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'युवा टीमें कौन चलाएगा?';
+
+  @override
+  String get youthSetupBack => 'वापस';
+
+  @override
+  String get youthSetupContinue => 'आगे बढ़ें';
+
+  @override
+  String get youthCoachStyle0 => 'पीछे से खेल बनाते हैं';
+
+  @override
+  String get youthCoachStyle1 => 'ऊंचा और कड़ा दबाव';
+
+  @override
+  String get youthCoachStyle2 => 'सबसे युवाओं को मौका देते हैं';
+
+  @override
+  String get youthCoachStyle3 => 'संगठित और हराना मुश्किल';
+
+  @override
+  String get youthHubTitle => 'युवा केंद्र';
+
+  @override
+  String get youthTabOverview => 'अवलोकन';
+
+  @override
+  String get youthTabPyramid => 'पिरामिड';
+
+  @override
+  String get youthBadgeCoach => 'कोच';
+
+  @override
+  String get youthBadgeMine => 'मैं चलाता हूं';
+
+  @override
+  String get youthNoForm => 'अभी कोई मैच नहीं';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return '$team पूल सीमा से $count ज़्यादा है। खिलाड़ी हटाने के लिए टैप करें';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'अगले मैच';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'युवा चैंपियनशिप जल्द शुरू होंगी: उनके मैच यहां दिखेंगे।';
+
+  @override
+  String get youthKnockingTitle => 'सीनियर टीम के दरवाज़े पर दस्तक';
+
+  @override
+  String youthYearGain(int count) {
+    return 'इस साल +$count';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'प्रतियोगिताएं';
+
+  @override
+  String get youthCompetitionsEmpty => 'अभी कोई युवा चैंपियनशिप नहीं चल रही।';
+
+  @override
+  String get youthCoachChange => 'बदलें';
+
+  @override
+  String get youthInstructionsTitle => 'कोच के लिए आपके निर्देश';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'सीनियर टीम: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'खिलाड़ी सिस्टम की समझ सीनियर टीम तक ले जाते हैं।';
+
+  @override
+  String get youthPriorityTitle => 'प्राथमिकता वाले खिलाड़ी';
+
+  @override
+  String get youthPriorityAdd => 'जोड़ें';
+
+  @override
+  String get youthReleaseForSenior => 'सीनियर टीम के लिए छोड़ना: हमेशा';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'आप सीमा से $count ऊपर हैं। सीमा में लौटने के लिए खिलाड़ी हटाएं।';
+  }
+
+  @override
+  String get youthFilterSuggested => 'हटाने का सुझाव';
+
+  @override
+  String get youthFilterAll => 'सभी';
+
+  @override
+  String get youthFilterMovingUp => 'अंडर-21 में जा रहे';
+
+  @override
+  String get youthRelease => 'हटाएं';
+
+  @override
+  String get youthUndo => 'वापस लें';
+
+  @override
+  String youthReleaseMore(int count) {
+    return '$count और हटाएं';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'उम्र $age';
+  }
 }

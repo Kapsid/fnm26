@@ -30271,5 +30271,340 @@
   "matchScoutTraitInjuryProne": "One of their starters has a history of knocks.",
   "@matchScoutTraitInjuryProne": {
     "description": "Scout report line: one of their starting players is often injured."
+  },
+  "teamU21Label": "U-21",
+  "@teamU21Label": {
+    "description": "Short label of the national under-21 side."
+  },
+  "teamU19Label": "U-19",
+  "@teamU19Label": {
+    "description": "Short label of the national under-19 side."
+  },
+  "youthTeamsTitle": "Youth teams",
+  "@youthTeamsTitle": {
+    "description": "Title of the youth teams screen and its card on the Federation screen."
+  },
+  "youthTeamRunByYou": "You run this side",
+  "@youthTeamRunByYou": {
+    "description": "Youth team card: the manager runs this side himself."
+  },
+  "youthTeamEligibility": "Born {year} or later",
+  "@youthTeamEligibility": {
+    "description": "Youth team card: who is young enough for the current edition.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "youthTeamSquad": "Squad",
+  "@youthTeamSquad": {
+    "description": "Youth team card: the squad preview heading."
+  },
+  "youthTeamShortSquad": "Not enough eligible players: filled from the age group below",
+  "@youthTeamShortSquad": {
+    "description": "Youth squad: fewer than sixteen were eligible."
+  },
+  "youthTeamReleasedToSenior": "Released to the senior side",
+  "@youthTeamReleasedToSenior": {
+    "description": "Youth squad: a player the senior side has called up."
+  },
+  "youthTacticFollowSenior": "Play like the senior side",
+  "@youthTacticFollowSenior": {
+    "description": "Youth setup switch: the side plays the senior tactic."
+  },
+  "youthPhilosophyTitle": "Philosophy",
+  "@youthPhilosophyTitle": {
+    "description": "Youth setup: heading of the philosophy choice."
+  },
+  "youthPhilosophyResults": "Results first",
+  "@youthPhilosophyResults": {
+    "description": "Youth philosophy: pick the best now."
+  },
+  "youthPhilosophyBalanced": "Balanced",
+  "@youthPhilosophyBalanced": {
+    "description": "Youth philosophy: a little weight to youth."
+  },
+  "youthPhilosophyDevelopment": "Bring the youngest through",
+  "@youthPhilosophyDevelopment": {
+    "description": "Youth philosophy: favour the youngest players."
+  },
+  "youthSetupIntro": "Appoint a coach for each side, or run it yourself. You can change this at any time.",
+  "@youthSetupIntro": {
+    "description": "Youth setup page: the one-line explainer."
+  },
+  "youthSetupRunMyself": "I'll run it myself",
+  "@youthSetupRunMyself": {
+    "description": "Youth setup: the manager runs the side himself."
+  },
+  "youthSetupFollow": "Follow youth results",
+  "@youthSetupFollow": {
+    "description": "Youth setup switch."
+  },
+  "youthSetupFollowSub": "Youth results appear in your schedule and results",
+  "@youthSetupFollowSub": {
+    "description": "Youth setup switch subtitle."
+  },
+  "youthSetupPopups": "Pop-ups and messages",
+  "@youthSetupPopups": {
+    "description": "Youth setup switch: youth popups and inbox items."
+  },
+  "youthSetupPopupsSub": "A short report after every youth match",
+  "@youthSetupPopupsSub": {
+    "description": "Youth setup switch subtitle."
+  },
+  "youthPoolCount": "Pool {count} / {max}",
+  "@youthPoolCount": {
+    "description": "Youth team card: players in the pool and its maximum.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "youthPoolReleaseTitle": "Release from the {team} pool",
+  "@youthPoolReleaseTitle": {
+    "description": "Release sheet title.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "youthPoolReleaseConfirm": "Release {count}",
+  "@youthPoolReleaseConfirm": {
+    "description": "Release sheet confirm button.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "msgYouthPoolOverTitle": "{team}: too many players in the pool",
+  "@msgYouthPoolOverTitle": {
+    "description": "Inbox title: a manager-run youth pool is over its maximum.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "msgYouthPoolOverBody": "The {team} pool has {count} players and room for {max}. Release the ones you do not need from the youth teams screen.",
+  "@msgYouthPoolOverBody": {
+    "description": "Inbox body: a manager-run youth pool is over its maximum.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "msgYouthCoachCutTitle": "{coach} trims the {team} pool",
+  "@msgYouthCoachCutTitle": {
+    "description": "Inbox title: the youth coach released players to keep the pool at its maximum.",
+    "placeholders": {
+      "coach": {
+        "type": "String"
+      },
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "msgYouthCoachCutBody": "To keep the pool at {max}, {coach} has released: {names}.",
+  "@msgYouthCoachCutBody": {
+    "description": "Inbox body: who the youth coach released.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      },
+      "coach": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "youthSetupStepTitle": "Who runs the youth teams?",
+  "@youthSetupStepTitle": {
+    "description": "Title of the youth setup page."
+  },
+  "youthSetupBack": "Back",
+  "@youthSetupBack": {
+    "description": "Youth setup page: go back."
+  },
+  "youthSetupContinue": "Continue",
+  "@youthSetupContinue": {
+    "description": "Youth setup page: save and go on."
+  },
+  "youthCoachStyle0": "Builds from the back",
+  "@youthCoachStyle0": {
+    "description": "A youth coach's style, a short line on the list of coaches."
+  },
+  "youthCoachStyle1": "Presses high and hard",
+  "@youthCoachStyle1": {
+    "description": "A youth coach's style, a short line on the list of coaches."
+  },
+  "youthCoachStyle2": "Gives the youngest a chance",
+  "@youthCoachStyle2": {
+    "description": "A youth coach's style, a short line on the list of coaches."
+  },
+  "youthCoachStyle3": "Organised and hard to beat",
+  "@youthCoachStyle3": {
+    "description": "A youth coach's style, a short line on the list of coaches."
+  },
+  "youthHubTitle": "Youth hub",
+  "@youthHubTitle": {
+    "description": "Title of the youth hub screen."
+  },
+  "youthTabOverview": "Overview",
+  "@youthTabOverview": {
+    "description": "Youth hub tab: overview."
+  },
+  "youthTabPyramid": "Pyramid",
+  "@youthTabPyramid": {
+    "description": "Youth hub tab: the academy pyramid by age."
+  },
+  "youthBadgeCoach": "COACH",
+  "@youthBadgeCoach": {
+    "description": "Badge on a youth team card: run by a coach."
+  },
+  "youthBadgeMine": "I RUN IT",
+  "@youthBadgeMine": {
+    "description": "Badge on a youth team card: the manager runs it."
+  },
+  "youthNoForm": "No matches yet",
+  "@youthNoForm": {
+    "description": "Youth team card: no results to show yet."
+  },
+  "youthPoolOverWarning": "{team} pool is {count} over the cap. Tap to release players",
+  "@youthPoolOverWarning": {
+    "description": "Youth hub warning row: a pool over its maximum.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthNextMatchesTitle": "Next matches",
+  "@youthNextMatchesTitle": {
+    "description": "Youth hub heading: the coming fixtures of every side."
+  },
+  "youthNextMatchesEmpty": "The youth championships start soon: their matches will appear here.",
+  "@youthNextMatchesEmpty": {
+    "description": "Youth hub: no youth fixtures yet."
+  },
+  "youthKnockingTitle": "Knocking on the senior door",
+  "@youthKnockingTitle": {
+    "description": "Youth hub heading: the best prospects close to the senior side."
+  },
+  "youthYearGain": "+{count} this year",
+  "@youthYearGain": {
+    "description": "Youth hub: rating points a prospect gained this year.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthCompetitionsTitle": "Competitions",
+  "@youthCompetitionsTitle": {
+    "description": "Youth hub heading: the youth championships."
+  },
+  "youthCompetitionsEmpty": "No youth championship under way yet.",
+  "@youthCompetitionsEmpty": {
+    "description": "Youth hub: no youth competition yet."
+  },
+  "youthCoachChange": "Change",
+  "@youthCoachChange": {
+    "description": "Youth team page: change who runs the side."
+  },
+  "youthInstructionsTitle": "Your instructions to the coach",
+  "@youthInstructionsTitle": {
+    "description": "Youth team page heading."
+  },
+  "youthSeniorSystem": "Senior side: {system}",
+  "@youthSeniorSystem": {
+    "description": "Youth team page: the senior formation the youth side follows.",
+    "placeholders": {
+      "system": {
+        "type": "String"
+      }
+    }
+  },
+  "youthFamiliarityNote": "Players carry their feel for the system up to the senior side.",
+  "@youthFamiliarityNote": {
+    "description": "Youth team page: why playing like the senior side helps."
+  },
+  "youthPriorityTitle": "Priority players",
+  "@youthPriorityTitle": {
+    "description": "Youth team page: the players the manager wants in the squad."
+  },
+  "youthPriorityAdd": "Add",
+  "@youthPriorityAdd": {
+    "description": "Youth team page: add a priority player."
+  },
+  "youthReleaseForSenior": "Release for the senior side: always",
+  "@youthReleaseForSenior": {
+    "description": "Youth team page: senior call-ups always come first (fixed)."
+  },
+  "youthPoolOverBanner": "You're {count} over the cap. Release players to get back within it.",
+  "@youthPoolOverBanner": {
+    "description": "Pool screen banner.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthFilterSuggested": "Suggested to release",
+  "@youthFilterSuggested": {
+    "description": "Pool screen filter."
+  },
+  "youthFilterAll": "All",
+  "@youthFilterAll": {
+    "description": "Pool screen filter."
+  },
+  "youthFilterMovingUp": "Moving up to U-21",
+  "@youthFilterMovingUp": {
+    "description": "Pool screen filter: the U-19 players too old for it next year."
+  },
+  "youthRelease": "Release",
+  "@youthRelease": {
+    "description": "Pool screen row button: mark a player to release."
+  },
+  "youthUndo": "Undo",
+  "@youthUndo": {
+    "description": "Pool screen row button: keep a player marked for release."
+  },
+  "youthReleaseMore": "Release {count} more",
+  "@youthReleaseMore": {
+    "description": "Pool screen button while still over the cap.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthRowAge": "Age {age}",
+  "@youthRowAge": {
+    "description": "Pool screen row info line.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
   }
 }

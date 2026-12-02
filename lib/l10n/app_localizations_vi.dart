@@ -19499,4 +19499,221 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'Một cầu thủ đá chính của họ hay dính chấn thương.';
+
+  @override
+  String get teamU21Label => 'U21';
+
+  @override
+  String get teamU19Label => 'U19';
+
+  @override
+  String get youthTeamsTitle => 'Các đội trẻ';
+
+  @override
+  String get youthTeamRunByYou => 'Bạn tự dẫn dắt đội này';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'Sinh từ năm $year trở về sau';
+  }
+
+  @override
+  String get youthTeamSquad => 'Đội hình';
+
+  @override
+  String get youthTeamShortSquad =>
+      'Không đủ cầu thủ hợp lệ: bổ sung từ lứa dưới';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Nhường cho đội tuyển quốc gia';
+
+  @override
+  String get youthTacticFollowSenior => 'Chơi như đội tuyển quốc gia';
+
+  @override
+  String get youthPhilosophyTitle => 'Triết lý';
+
+  @override
+  String get youthPhilosophyResults => 'Kết quả là trên hết';
+
+  @override
+  String get youthPhilosophyBalanced => 'Cân bằng';
+
+  @override
+  String get youthPhilosophyDevelopment => 'Ưu tiên lứa trẻ nhất';
+
+  @override
+  String get youthSetupIntro =>
+      'Bổ nhiệm HLV cho từng đội, hoặc tự dẫn dắt. Bạn có thể đổi bất cứ lúc nào.';
+
+  @override
+  String get youthSetupRunMyself => 'Tôi sẽ tự dẫn dắt';
+
+  @override
+  String get youthSetupFollow => 'Theo dõi kết quả đội trẻ';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Kết quả đội trẻ hiện trong lịch và kết quả';
+
+  @override
+  String get youthSetupPopups => 'Thông báo và tin nhắn';
+
+  @override
+  String get youthSetupPopupsSub => 'Báo cáo ngắn sau mỗi trận đội trẻ';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Nhóm $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Loại khỏi nhóm $team';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return 'Loại $count';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: quá nhiều cầu thủ trong nhóm';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return 'Nhóm $team có $count cầu thủ trong khi chỉ có chỗ cho $max. Hãy loại những người không cần ở màn hình các đội trẻ.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach rút gọn nhóm $team';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'Để giữ nhóm ở mức $max, $coach đã loại: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'Ai dẫn dắt các đội trẻ?';
+
+  @override
+  String get youthSetupBack => 'Quay lại';
+
+  @override
+  String get youthSetupContinue => 'Tiếp tục';
+
+  @override
+  String get youthCoachStyle0 => 'Triển khai bóng từ phần sân nhà';
+
+  @override
+  String get youthCoachStyle1 => 'Pressing tầm cao, quyết liệt';
+
+  @override
+  String get youthCoachStyle2 => 'Trao cơ hội cho lứa trẻ nhất';
+
+  @override
+  String get youthCoachStyle3 => 'Kỷ luật và khó bị đánh bại';
+
+  @override
+  String get youthHubTitle => 'Trung tâm trẻ';
+
+  @override
+  String get youthTabOverview => 'Tổng quan';
+
+  @override
+  String get youthTabPyramid => 'Kim tự tháp';
+
+  @override
+  String get youthBadgeCoach => 'HLV';
+
+  @override
+  String get youthBadgeMine => 'TÔI DẪN DẮT';
+
+  @override
+  String get youthNoForm => 'Chưa có trận nào';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return 'Nhóm $team vượt giới hạn $count. Chạm để loại cầu thủ';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Các trận sắp tới';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Các giải trẻ sắp khởi tranh: trận đấu sẽ hiện ở đây.';
+
+  @override
+  String get youthKnockingTitle => 'Gõ cửa đội tuyển quốc gia';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count năm nay';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Giải đấu';
+
+  @override
+  String get youthCompetitionsEmpty => 'Chưa có giải trẻ nào diễn ra.';
+
+  @override
+  String get youthCoachChange => 'Thay đổi';
+
+  @override
+  String get youthInstructionsTitle => 'Chỉ đạo của bạn cho HLV';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'Đội tuyển quốc gia: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'Cầu thủ mang sự quen thuộc với hệ thống lên đội tuyển quốc gia.';
+
+  @override
+  String get youthPriorityTitle => 'Cầu thủ ưu tiên';
+
+  @override
+  String get youthPriorityAdd => 'Thêm';
+
+  @override
+  String get youthReleaseForSenior =>
+      'Nhường cho đội tuyển quốc gia: luôn luôn';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'Bạn vượt giới hạn $count. Hãy loại cầu thủ để về trong giới hạn.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Đề xuất loại';
+
+  @override
+  String get youthFilterAll => 'Tất cả';
+
+  @override
+  String get youthFilterMovingUp => 'Lên U21';
+
+  @override
+  String get youthRelease => 'Loại';
+
+  @override
+  String get youthUndo => 'Hoàn tác';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Loại thêm $count';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Tuổi $age';
+  }
 }

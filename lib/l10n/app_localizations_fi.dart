@@ -19727,4 +19727,222 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'Yksi heidän avauskokoonpanonsa pelaajista on usein loukkaantunut.';
+
+  @override
+  String get teamU21Label => 'U21';
+
+  @override
+  String get teamU19Label => 'U19';
+
+  @override
+  String get youthTeamsTitle => 'Nuorisomaajoukkueet';
+
+  @override
+  String get youthTeamRunByYou => 'Johdat joukkuetta itse';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'Syntyneet $year tai myöhemmin';
+  }
+
+  @override
+  String get youthTeamSquad => 'Ryhmä';
+
+  @override
+  String get youthTeamShortSquad =>
+      'Liian vähän kelpoisia pelaajia: täydennetty nuoremmista';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Annettu A-maajoukkueelle';
+
+  @override
+  String get youthTacticFollowSenior => 'Pelaa kuin A-maajoukkue';
+
+  @override
+  String get youthPhilosophyTitle => 'Linja';
+
+  @override
+  String get youthPhilosophyResults => 'Tulos edellä';
+
+  @override
+  String get youthPhilosophyBalanced => 'Tasapainoinen';
+
+  @override
+  String get youthPhilosophyDevelopment => 'Nuorimmat mukaan';
+
+  @override
+  String get youthSetupIntro =>
+      'Nimitä kullekin joukkueelle valmentaja tai johda itse. Voit muuttaa tätä milloin tahansa.';
+
+  @override
+  String get youthSetupRunMyself => 'Hoidan sen itse';
+
+  @override
+  String get youthSetupFollow => 'Seuraa nuorten tuloksia';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Nuorten tulokset näkyvät ohjelmassa ja tuloksissa';
+
+  @override
+  String get youthSetupPopups => 'Ilmoitukset ja viestit';
+
+  @override
+  String get youthSetupPopupsSub =>
+      'Lyhyt raportti jokaisen nuorten ottelun jälkeen';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Ryhmä $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Vapauta $team-ryhmästä';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return 'Vapauta $count';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: liian monta pelaajaa ryhmässä';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return '$team-ryhmässä on $count pelaajaa ja tilaa $max. Vapauta tarpeettomat nuorisomaajoukkueiden näkymästä.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach karsii $team-ryhmää';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'Pitääkseen ryhmän $max pelaajassa $coach vapautti: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'Kuka johtaa nuorisomaajoukkueita?';
+
+  @override
+  String get youthSetupBack => 'Takaisin';
+
+  @override
+  String get youthSetupContinue => 'Jatka';
+
+  @override
+  String get youthCoachStyle0 => 'Rakentaa takaa';
+
+  @override
+  String get youthCoachStyle1 => 'Prässää korkealta ja kovaa';
+
+  @override
+  String get youthCoachStyle2 => 'Antaa nuorimmille mahdollisuuden';
+
+  @override
+  String get youthCoachStyle3 => 'Järjestelmällinen ja vaikea voittaa';
+
+  @override
+  String get youthHubTitle => 'Nuorisokeskus';
+
+  @override
+  String get youthTabOverview => 'Yleiskuva';
+
+  @override
+  String get youthTabPyramid => 'Pyramidi';
+
+  @override
+  String get youthBadgeCoach => 'VALMENTAJA';
+
+  @override
+  String get youthBadgeMine => 'JOHDAN ITSE';
+
+  @override
+  String get youthNoForm => 'Ei vielä otteluita';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return '$team-ryhmä on $count yli rajan. Napauta vapauttaaksesi pelaajia';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Seuraavat ottelut';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Nuorten mestaruuskilpailut alkavat pian: ottelut näkyvät täällä.';
+
+  @override
+  String get youthKnockingTitle => 'Kolkuttelevat A-maajoukkueen ovelle';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count tänä vuonna';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Kilpailut';
+
+  @override
+  String get youthCompetitionsEmpty =>
+      'Nuorten mestaruuskilpailuja ei ole vielä käynnissä.';
+
+  @override
+  String get youthCoachChange => 'Vaihda';
+
+  @override
+  String get youthInstructionsTitle => 'Ohjeesi valmentajalle';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'A-maajoukkue: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'Pelaajat vievät järjestelmän tuntemuksen mukanaan A-maajoukkueeseen.';
+
+  @override
+  String get youthPriorityTitle => 'Etusijapelaajat';
+
+  @override
+  String get youthPriorityAdd => 'Lisää';
+
+  @override
+  String get youthReleaseForSenior => 'Luovutus A-maajoukkueelle: aina';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'Olet $count yli rajan. Vapauta pelaajia päästäksesi sen alle.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Ehdotetut vapautettavat';
+
+  @override
+  String get youthFilterAll => 'Kaikki';
+
+  @override
+  String get youthFilterMovingUp => 'Siirtyvät U21-ryhmään';
+
+  @override
+  String get youthRelease => 'Vapauta';
+
+  @override
+  String get youthUndo => 'Kumoa';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Vapauta vielä $count';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Ikä $age';
+  }
 }

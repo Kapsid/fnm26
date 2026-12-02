@@ -19646,4 +19646,220 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'En av deras startspelare är ofta skadad.';
+
+  @override
+  String get teamU21Label => 'U21';
+
+  @override
+  String get teamU19Label => 'U19';
+
+  @override
+  String get youthTeamsTitle => 'Ungdomslandslag';
+
+  @override
+  String get youthTeamRunByYou => 'Du leder laget själv';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'Födda $year eller senare';
+  }
+
+  @override
+  String get youthTeamSquad => 'Trupp';
+
+  @override
+  String get youthTeamShortSquad =>
+      'För få spelare i rätt ålder: fyllt på från årgången under';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Släppt till A-landslaget';
+
+  @override
+  String get youthTacticFollowSenior => 'Spela som A-landslaget';
+
+  @override
+  String get youthPhilosophyTitle => 'Filosofi';
+
+  @override
+  String get youthPhilosophyResults => 'Resultat först';
+
+  @override
+  String get youthPhilosophyBalanced => 'Balanserat';
+
+  @override
+  String get youthPhilosophyDevelopment => 'Släpp fram de yngsta';
+
+  @override
+  String get youthSetupIntro =>
+      'Utse en tränare för varje lag eller led det själv. Du kan ändra det när som helst.';
+
+  @override
+  String get youthSetupRunMyself => 'Jag leder det själv';
+
+  @override
+  String get youthSetupFollow => 'Följ ungdomsresultat';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Ungdomsresultat visas i schemat och resultaten';
+
+  @override
+  String get youthSetupPopups => 'Notiser och meddelanden';
+
+  @override
+  String get youthSetupPopupsSub => 'En kort rapport efter varje ungdomsmatch';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Trupp $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Släpp från $team-truppen';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return 'Släpp $count';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: för många spelare i truppen';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return '$team-truppen har $count spelare och plats för $max. Släpp dem du inte behöver från skärmen för ungdomslandslagen.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return '$coach bantar $team-truppen';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'För att hålla truppen på $max har $coach släppt: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'Vem leder ungdomslandslagen?';
+
+  @override
+  String get youthSetupBack => 'Tillbaka';
+
+  @override
+  String get youthSetupContinue => 'Fortsätt';
+
+  @override
+  String get youthCoachStyle0 => 'Bygger upp bakifrån';
+
+  @override
+  String get youthCoachStyle1 => 'Pressar högt och hårt';
+
+  @override
+  String get youthCoachStyle2 => 'Ger de yngsta en chans';
+
+  @override
+  String get youthCoachStyle3 => 'Organiserad och svår att slå';
+
+  @override
+  String get youthHubTitle => 'Ungdomsnav';
+
+  @override
+  String get youthTabOverview => 'Översikt';
+
+  @override
+  String get youthTabPyramid => 'Pyramid';
+
+  @override
+  String get youthBadgeCoach => 'TRÄNARE';
+
+  @override
+  String get youthBadgeMine => 'JAG LEDER';
+
+  @override
+  String get youthNoForm => 'Inga matcher än';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return '$team-truppen är $count över gränsen. Tryck för att släppa spelare';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Nästa matcher';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Ungdomsmästerskapen börjar snart: matcherna visas här.';
+
+  @override
+  String get youthKnockingTitle => 'Knackar på A-landslagets dörr';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count i år';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Turneringar';
+
+  @override
+  String get youthCompetitionsEmpty => 'Inget ungdomsmästerskap pågår ännu.';
+
+  @override
+  String get youthCoachChange => 'Byt';
+
+  @override
+  String get youthInstructionsTitle => 'Dina instruktioner till tränaren';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'A-landslaget: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'Spelarna tar med sig känslan för systemet upp till A-landslaget.';
+
+  @override
+  String get youthPriorityTitle => 'Prioriterade spelare';
+
+  @override
+  String get youthPriorityAdd => 'Lägg till';
+
+  @override
+  String get youthReleaseForSenior => 'Släpp till A-landslaget: alltid';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'Du är $count över gränsen. Släpp spelare för att komma under den.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Föreslagna att släppa';
+
+  @override
+  String get youthFilterAll => 'Alla';
+
+  @override
+  String get youthFilterMovingUp => 'Flyttas upp till U21';
+
+  @override
+  String get youthRelease => 'Släpp';
+
+  @override
+  String get youthUndo => 'Ångra';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Släpp $count till';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Ålder $age';
+  }
 }

@@ -19759,4 +19759,220 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'Ένας από τους βασικούς τους τραυματίζεται συχνά.';
+
+  @override
+  String get teamU21Label => 'Κ-21';
+
+  @override
+  String get teamU19Label => 'Κ-19';
+
+  @override
+  String get youthTeamsTitle => 'Μικρές εθνικές';
+
+  @override
+  String get youthTeamRunByYou => 'Την ομάδα την κουμαντάρετε εσείς';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'Γεννημένοι το $year ή αργότερα';
+  }
+
+  @override
+  String get youthTeamSquad => 'Ρόστερ';
+
+  @override
+  String get youthTeamShortSquad =>
+      'Λίγοι διαθέσιμοι παίκτες: συμπληρώθηκε από τη μικρότερη ηλικία';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Δόθηκε στην πρώτη ομάδα';
+
+  @override
+  String get youthTacticFollowSenior => 'Να παίζει όπως η πρώτη ομάδα';
+
+  @override
+  String get youthPhilosophyTitle => 'Φιλοσοφία';
+
+  @override
+  String get youthPhilosophyResults => 'Πρώτα το αποτέλεσμα';
+
+  @override
+  String get youthPhilosophyBalanced => 'Ισορροπημένα';
+
+  @override
+  String get youthPhilosophyDevelopment => 'Ευκαιρίες στους μικρότερους';
+
+  @override
+  String get youthSetupIntro =>
+      'Ορίστε προπονητή για κάθε ομάδα ή αναλάβετέ την εσείς. Μπορείτε να το αλλάξετε όποτε θέλετε.';
+
+  @override
+  String get youthSetupRunMyself => 'Θα το αναλάβω εγώ';
+
+  @override
+  String get youthSetupFollow => 'Παρακολούθηση αποτελεσμάτων';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Τα αποτελέσματα εμφανίζονται στο πρόγραμμα και στα αποτελέσματα';
+
+  @override
+  String get youthSetupPopups => 'Αναδυόμενα και μηνύματα';
+
+  @override
+  String get youthSetupPopupsSub => 'Σύντομη αναφορά μετά από κάθε αγώνα';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Ομάδα $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Αποδέσμευση από την ομάδα $team';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return 'Αποδέσμευση $count';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: πάρα πολλοί παίκτες στην ομάδα';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return 'Η ομάδα $team έχει $count παίκτες και χώρο για $max. Αποδεσμεύστε όσους δεν χρειάζεστε από την οθόνη των μικρών εθνικών.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String coach, String team) {
+    return 'Ο $coach κάνει περικοπές στην ομάδα $team';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String coach, String names) {
+    return 'Για να μείνει η ομάδα στους $max, ο $coach αποδέσμευσε: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'Ποιος κουμαντάρει τις μικρές εθνικές;';
+
+  @override
+  String get youthSetupBack => 'Πίσω';
+
+  @override
+  String get youthSetupContinue => 'Συνέχεια';
+
+  @override
+  String get youthCoachStyle0 => 'Χτίζει από πίσω';
+
+  @override
+  String get youthCoachStyle1 => 'Πιέζει ψηλά και σκληρά';
+
+  @override
+  String get youthCoachStyle2 => 'Δίνει ευκαιρίες στους μικρότερους';
+
+  @override
+  String get youthCoachStyle3 => 'Οργανωμένος και δύσκολος αντίπαλος';
+
+  @override
+  String get youthHubTitle => 'Κέντρο νέων';
+
+  @override
+  String get youthTabOverview => 'Επισκόπηση';
+
+  @override
+  String get youthTabPyramid => 'Πυραμίδα';
+
+  @override
+  String get youthBadgeCoach => 'ΠΡΟΠΟΝΗΤΗΣ';
+
+  @override
+  String get youthBadgeMine => 'ΤΟ ΚΟΥΜΑΝΤΑΡΩ';
+
+  @override
+  String get youthNoForm => 'Κανένας αγώνας ακόμη';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return 'Η ομάδα $team είναι $count πάνω από το όριο. Πατήστε για αποδέσμευση παικτών';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Επόμενοι αγώνες';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Τα πρωταθλήματα νέων αρχίζουν σύντομα: οι αγώνες θα εμφανιστούν εδώ.';
+
+  @override
+  String get youthKnockingTitle => 'Χτυπούν την πόρτα της πρώτης ομάδας';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count φέτος';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Διοργανώσεις';
+
+  @override
+  String get youthCompetitionsEmpty => 'Δεν διεξάγεται ακόμη πρωτάθλημα νέων.';
+
+  @override
+  String get youthCoachChange => 'Αλλαγή';
+
+  @override
+  String get youthInstructionsTitle => 'Οι οδηγίες σας στον προπονητή';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'Πρώτη ομάδα: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'Οι παίκτες μεταφέρουν την εξοικείωση με το σύστημα στην πρώτη ομάδα.';
+
+  @override
+  String get youthPriorityTitle => 'Παίκτες προτεραιότητας';
+
+  @override
+  String get youthPriorityAdd => 'Προσθήκη';
+
+  @override
+  String get youthReleaseForSenior => 'Παραχώρηση στην πρώτη ομάδα: πάντα';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'Είστε $count πάνω από το όριο. Αποδεσμεύστε παίκτες για να επιστρέψετε σε αυτό.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Προτείνονται για αποδέσμευση';
+
+  @override
+  String get youthFilterAll => 'Όλοι';
+
+  @override
+  String get youthFilterMovingUp => 'Ανεβαίνουν στην Κ-21';
+
+  @override
+  String get youthRelease => 'Αποδέσμευση';
+
+  @override
+  String get youthUndo => 'Αναίρεση';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Αποδεσμεύστε άλλους $count';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Ηλικία $age';
+  }
 }
