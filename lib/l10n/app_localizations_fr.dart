@@ -20069,7 +20069,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String msgYouthReportTitle(String team, String score, String opponent) {
-    return '$team : $score contre $opponent';
+    return '$team : $score contre $opponent';
   }
 
   @override
@@ -20079,7 +20079,7 @@ class AppLocalizationsFr extends AppLocalizations {
     String best,
     String injuries,
   ) {
-    return '$competition. Buts : $scorers. Meilleur joueur : $best. Blessures : $injuries.';
+    return '$competition. Buts : $scorers. Meilleur joueur : $best. Blessures : $injuries.';
   }
 
   @override
@@ -20087,20 +20087,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String youthRecPromote(String name) {
-    return 'Conseil : $name est prêt pour la sélection A.';
+    return 'Conseil : $name est prêt pour la sélection A.';
   }
 
   @override
   String youthRecRest(String name) {
-    return 'Conseil : laissez $name se reposer après son coup.';
+    return 'Conseil : laissez $name se reposer après son coup.';
   }
 
   @override
   String get youthRecRethink =>
-      'Conseil : après cette défaite, le plan mérite d’être revu.';
+      'Conseil : après cette défaite, le plan mérite d’être revu.';
 
   @override
-  String get youthRecKeepGoing => 'Conseil : rien à changer, on continue.';
+  String get youthRecKeepGoing => 'Conseil : rien à changer, on continue.';
 
   @override
   String get youthTakeOverMatch => 'Prendre le match en main';
