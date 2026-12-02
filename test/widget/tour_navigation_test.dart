@@ -37,6 +37,7 @@ void main() {
         page(Routes.callUps),
         page(Routes.careers),
         page(Routes.tournaments),
+        page(Routes.youthSetup),
       ],
     );
     addTearDown(router.dispose);

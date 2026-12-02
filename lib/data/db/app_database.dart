@@ -436,6 +436,13 @@ class AppDatabase extends _$AppDatabase {
           }
           await m.createTable(schema.youthTeams);
           await m.createTable(schema.youthPlayerMarks);
+          // Every save from before 1.2.0 owes the youth setup: the hub
+          // offers it once (`youthSetupDue`, a cycle-0 mark). A new career
+          // gets the mark from its budget confirm instead.
+          await m.database.customStatement(
+            "INSERT OR IGNORE INTO draws_watched (career_id, cycle, kind) "
+            "SELECT id, 0, 'youthSetupDue' FROM careers",
+          );
         },
       )(m, from, to);
     },

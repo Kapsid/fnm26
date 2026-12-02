@@ -12,15 +12,13 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/features/federation/staff_card.dart';
+import 'package:fnm/features/federation/youth_setup_marks.dart';
+import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
-
-/// The cycle-0 mark a career carries once the youth setup has been
-/// confirmed.
-const String youthSetupKind = 'youthSetup';
 
 /// Who runs the youth teams: per side, the federation's coach (unnamed, his
 /// quality following the Youth Academy, owner 2026-12-02) or "I'll run it
@@ -94,7 +92,7 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
               ),
             ),
           ],
-          for (final t in teams) ...[
+          for (final (i, t) in teams.indexed) ...[
             const SizedBox(height: AppSpacing.md),
             Text(
               t.level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label,
@@ -104,6 +102,8 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
             ),
             const SizedBox(height: AppSpacing.sm),
             AppCard(
+              // The tour lights the first side's choice.
+              key: i == 0 ? TourKeys.youthSetup : null,
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
               child: RadioGroup<YouthRunBy>(
                 groupValue: _choice[t.level],

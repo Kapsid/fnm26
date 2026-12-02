@@ -67,6 +67,11 @@ class _HubTabletLayout extends ConsumerWidget {
                   careerId: careerId,
                   gapBelow: AppSpacing.md,
                 ),
+                // A youth pool the manager runs, over its maximum (1.2.0).
+                YouthPoolOverHubCard(
+                  careerId: careerId,
+                  gapBelow: AppSpacing.md,
+                ),
                 // Every tile must report an intrinsic height: no lists, no
                 // LayoutBuilder, no WholeText (see DashboardGrid).
                 DashboardGrid(

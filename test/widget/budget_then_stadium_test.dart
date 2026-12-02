@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
@@ -44,7 +45,13 @@ void main() {
       (
         tester,
       ) async {
-        final save = await seedSave(tester, formFactor: formFactor);
+        // The budget's own way on to the hub: with youth teams on, a new
+        // career goes to the youth setup first (budget_confirm_phone_test).
+        final save = await seedSave(
+          tester,
+          formFactor: formFactor,
+          overrides: [youthTeamsEnabledProvider.overrideWithValue(false)],
+        );
         final size = formFactor == FormFactor.tablet ? kTabletSize : _tall;
         await pumpRoute(
           tester,

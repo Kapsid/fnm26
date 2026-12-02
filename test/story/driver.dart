@@ -37,6 +37,7 @@ import 'package:fnm/features/career/nation_offers_providers.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart';
+import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/friendlies/friendlies_providers.dart';
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
@@ -403,6 +404,11 @@ class StoryDriver {
         } else {
           await _budget();
         }
+      case HubEventKind.youthSetup:
+        // Taken and the defaults kept: the stories were found before it.
+        await c
+            .read(competitionRepositoryProvider)
+            .markDrawWatched(careerId, 0, youthSetupOfferedKind);
       case HubEventKind.sponsor:
         await c.read(sponsorServiceProvider).decline(careerId);
       case HubEventKind.naturalization:
@@ -502,9 +508,13 @@ class StoryDriver {
       formation: formation,
       max: 23,
     );
-    final xi = (await c.read(tacticsRepositoryProvider).tacticForCareer(
-      careerId,
-    ))?.lineup;
+    final xi =
+        (await c
+                .read(tacticsRepositoryProvider)
+                .tacticForCareer(
+                  careerId,
+                ))
+            ?.lineup;
     await c.read(squadServiceProvider).setCallUps(careerId, picked);
     // The call-up now refills only the slots of the starters it left out.
     // The stories were found when it re-picked the whole default eleven

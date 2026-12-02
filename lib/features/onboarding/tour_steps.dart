@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/widgets.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -57,6 +58,15 @@ final List<TourStep> kTourSteps = [
     body: _staffBody,
     target: TourKeys.budgetStaff,
   ),
+  // Who runs the youth teams, the page the budget leads on to (1.2.0, while
+  // youth teams are on).
+  if (kYouthTeams)
+    (
+      route: Routes.youthSetup,
+      title: _youthTitle,
+      body: _youthBody,
+      target: TourKeys.youthSetup,
+    ),
   (
     route: Routes.tactics,
     title: _tacticsTitle,
@@ -116,3 +126,5 @@ String _staffTitle(AppLocalizations l) => l.tourStaffTitle;
 String _staffBody(AppLocalizations l) => l.tourStaffBody;
 String _playstyleTitle(AppLocalizations l) => l.tourPlaystyleTitle;
 String _playstyleBody(AppLocalizations l) => l.tourPlaystyleBody;
+String _youthTitle(AppLocalizations l) => l.youthTeamsTitle;
+String _youthBody(AppLocalizations l) => l.tourYouthBody;

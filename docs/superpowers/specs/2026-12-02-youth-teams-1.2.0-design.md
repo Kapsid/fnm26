@@ -1130,30 +1130,63 @@ Where the build differs from the sections above, and why.
   every migration test that reads `careers` at an intermediate version.
 - **The UI follows the owner's mockups (2026-12-02)**: a youth hub with
   Overview | U-21 | U-19 | Pyramid | Watching (`/youth-hub`), a team page
-  per side (coach card with Change, instructions: play like the senior
-  side with the senior system and the familiarity note, philosophy,
-  priority players, "release for the senior side: always"; the squad), a
-  pool screen (`/youth-pool`, count in amber, banner, Suggested / All /
-  Moving up filters, Release / Undo per row, confirm disabled while over the
-  cap) and the youth setup step (`/youth-setup`, progress dots, coaches with
-  a style line and gold stars, "I'll run it myself", two switches, Back /
-  Continue). Next matches, form and competitions show empty states until
-  stage 2.
-- **Entry points while the flag is on**: an icon on today's youth screen
-  opens the hub, and the Federation screen has a youth teams card. `/youth`
-  itself is NOT yet replaced by the hub and the budget confirm does NOT yet
-  go to the setup step: both would change existing widget tests and goldens
-  (the youth tabs, the budget flow) that must stay unedited in stage 1.
-  Stage 2 makes both one-line switches and updates those tests deliberately.
-- **No hub card for an over-cap pool yet**; the nudge is the inbox item
-  (filed from the inbox sync, once per side and aging year) and the amber
-  warning in the youth hub. A hub card changes the hub's tests and goldens.
+  per side, a pool screen (`/youth-pool`, count in amber, banner, Suggested /
+  All / Moving up filters, Release / Undo per row, confirm disabled while
+  over the cap) and the youth setup step (`/youth-setup`, progress dots,
+  Back / Continue). Next matches, form and competitions show empty states
+  until stage 2. *Updated by the second round of owner answers*: no coach
+  names, stars, style lines, list or Change button. The setup step offers
+  per side "Coach" (the federation's coach picks the squad and plays the
+  matches) or "I'll run it myself", with one line of the coach's quality
+  (`youthCoachQuality`, from the Youth Academy level); the team page carries
+  the same two-way choice as a segmented control, the coach's quality when
+  he runs it, and Tactics / Call-ups buttons for the side; the hub cards and
+  the Federation card show only who runs each side.
+- **Entry points while the flag is on** (stage 2 UI wiring, done):
+  `/youth` opens the youth hub (`YouthRouteScreen`; the pyramid screen with
+  the flag off); a new career's budget confirm (cycle 0, no `youthSetup`
+  mark) goes on to `/youth-setup?onboarding=1` and marks the setup owed
+  (`youthSetupDue`); the Federation screen has a youth teams card.
+- **The `youthSetup` hub event** (done) is offered right after the budget to
+  a save that owes the choice (`youthSetupDue`) and has neither confirmed it
+  (`youthSetup`) nor taken the event (`youthSetupOffered`, marked when the
+  event is taken, like the skills prompt). The schema 61 migration marks
+  every existing career owed, so an upgraded save is offered it once; a
+  career created without the budget screen (tests, stories) never owes it.
+  The tour gains one step on the setup page after the staff step.
+- **Over-cap hub card** (done): `YouthPoolOverHubCard` under the event
+  button (phone) / the age question (tablet), one amber card per
+  manager-run side over its maximum once that aging year's review has run;
+  it opens the pool screen. A coach-run side is cut by its coach.
+- **Youth tactics and call-ups** (plan Tasks 13 and 14, done): the
+  career's tactics and call-up screens take `team=u21|u19`
+  (`YouthTeamRoute`) and run in a `ProviderScope` of the side's own
+  (`youthTeamOverrides`, the Classic pattern): tactic, call-ups, bans,
+  familiarity, roles, takers and presets bound to the side's team id; the
+  pool is the side's eligible players (the senior side's named squad left
+  out), the squad maximum the side's (23 / 20); no senior nomination window;
+  the armband and the Squad tab hidden. The youth pools and squads are read
+  from the app's container, never through the scope. A side the coach runs,
+  or one that plays like the senior side, is shown read-only (every write
+  dropped) with a banner and its way out ("I'll run it myself" / "Use our
+  own tactic", which copies the senior plan). A Senior / U-21 / U-19
+  `TeamSwitcher` sits in the tactics and call-up app bars (and the tablet
+  layouts) while the flag is on.
+- The inbox item (filed from the inbox sync, once per side and aging year)
+  and the amber warning in the youth hub stay beside the hub card.
 - **The first review of a save is a silent academy trim** to the maxima, so
   an upgraded or new save does not open on a nudge.
-- **Not built in stage 1**: the team switcher and the youth-scoped tactics
-  and call-up screens (plan Tasks 13 and 14), the `youthSetup` hub event and
-  the tour step, and the competition-name strings with their licence audit
-  (no screen names an edition yet).
+- **Still not built**: the competition-name strings with their licence
+  audit (no screen names an edition yet), the `youthTeamsIntro` inbox
+  message for an upgraded save, and tablet layouts for `/youth-hub`,
+  `/youth-setup` and `/youth-pool` (phone-framed on a tablet).
+- **Pools of 23 and the squads (open question)**: with both pools at 23,
+  the U-21 (which picks first and calls on the U-19 pool) can take most of
+  the U-19 pool on a save whose senior side has claimed the U-21 pool,
+  leaving the U-19 squad short or empty in the same window; the U-21 itself
+  can fall a place or two short of 23. Stage 2 should decide whether the two
+  squads may share players across different windows, or the U-21's call on
+  the U-19 pool is limited.
 
 ## Open questions: answered
 

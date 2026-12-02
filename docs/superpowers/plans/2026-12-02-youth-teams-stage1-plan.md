@@ -26,10 +26,14 @@ Done and committed: Tasks 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10a, 11, 12,
 the hub event), 17 and 17a (as the owner's mockups: a youth hub at
 `/youth-hub`, team pages, the pool screen; inbox nudge, no hub card), 18
 (every new key in 31 languages, `copy/strings.csv` re-exported).
-Not done: Tasks 13 and 14 (youth-scoped tactics and call-up screens, team
-switcher), the `youthSetup` hub event and tour step of Task 15, the
-competition-name strings and their licence audit of Task 18, the perf probe
-of Task 19. See the spec's "Stage 1 as built".
+Second session (2026-12-02, owner's second round): coaches unnamed (Coach
+or I run it myself, quality from the Youth Academy level), pools of 23 for
+both sides; Tasks 13 and 14 done (`youthTeamOverrides`, `YouthTeamRoute`,
+`TeamSwitcher`); `/youth` opens the hub, the budget confirm goes on to the
+setup step, the `youthSetup` hub event and tour step, the over-cap hub card
+(all behind the flag). Not done: the competition-name strings and their
+licence audit of Task 18, the perf probe of Task 19, tablet layouts for the
+youth hub, setup and pool screens. See the spec's "Stage 1 as built".
 
 ## Global Constraints
 
