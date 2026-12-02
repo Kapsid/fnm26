@@ -19,6 +19,18 @@ repository in Task 7); upgraded saves' youth competitions start next cycle
 coach cuts and manager releases (new Tasks 10a and 17a; Task 2's depth
 release rule and Task 3's gate change); squads 23 / 20.
 
+## Status (2026-12-02, end of the first implementation session)
+
+Done and committed: Tasks 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10a, 11, 12,
+15 and 16 (setup page and Federation card, without the budget redirect and
+the hub event), 17 and 17a (as the owner's mockups: a youth hub at
+`/youth-hub`, team pages, the pool screen; inbox nudge, no hub card), 18
+(every new key in 31 languages, `copy/strings.csv` re-exported).
+Not done: Tasks 13 and 14 (youth-scoped tactics and call-up screens, team
+switcher), the `youthSetup` hub event and tour step of Task 15, the
+competition-name strings and their licence audit of Task 18, the perf probe
+of Task 19. See the spec's "Stage 1 as built".
+
 ## Global Constraints
 
 - **No senior match may change.** Story tests, fingerprint tests and old-save tests pass unmodified. Never edit an existing expected value to make a task pass; stop and report instead.

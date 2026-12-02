@@ -9,9 +9,9 @@ import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
-import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/domain/services/squad/squad_selection.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
+import 'package:fnm/domain/services/tactics/best_eleven.dart';
 
 /// A youth side's squad for a window.
 typedef YouthSquadPick = ({

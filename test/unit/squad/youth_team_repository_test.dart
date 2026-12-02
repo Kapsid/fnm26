@@ -66,9 +66,10 @@ void main() {
     await repo.setPriority(careerId, u21, 7, priority: true, agingYear: 0);
     await repo.setPriority(careerId, u19, 8, priority: true, agingYear: 0);
     expect(
-      (await repo.marks(careerId, kind: YouthMarkKind.priority))
-          .map((m) => m.playerId)
-          .toSet(),
+      (await repo.marks(
+        careerId,
+        kind: YouthMarkKind.priority,
+      )).map((m) => m.playerId).toSet(),
       {7, 8},
     );
     await repo.release(careerId, u19, [8, 9], agingYear: 2);
@@ -78,9 +79,10 @@ void main() {
     // A released player cannot be made a priority again.
     await repo.setPriority(careerId, u21, 9, priority: true, agingYear: 2);
     expect(
-      (await repo.marks(careerId, kind: YouthMarkKind.priority))
-          .map((m) => m.playerId)
-          .toSet(),
+      (await repo.marks(
+        careerId,
+        kind: YouthMarkKind.priority,
+      )).map((m) => m.playerId).toSet(),
       {7},
     );
     await repo.setPriority(careerId, u21, 7, priority: false, agingYear: 2);
@@ -94,7 +96,7 @@ void main() {
     expect(await repo.prefs(careerId), (follow: true, popups: true));
   });
 
-  test('a change of nation forgets that nation\'s youth state only', () async {
+  test("a change of nation forgets that nation's youth state only", () async {
     final other = TeamId.of(45, TeamLevel.u21);
     await repo.save(careerId, u21, YouthTeamSetup.defaults.appoint(coach, 0));
     await repo.save(careerId, other, YouthTeamSetup.defaults.appoint(coach, 0));
@@ -116,15 +118,19 @@ void main() {
     expect(await repo.setup(careerId, u21), YouthTeamSetup.defaults);
     expect((await repo.setup(careerId, other)).hasCoach, isTrue);
     expect(await repo.marks(careerId), isEmpty);
-    expect(await DriftSquadRepository(db, team: u21).callUps(careerId), isEmpty);
+    expect(
+      await DriftSquadRepository(db, team: u21).callUps(careerId),
+      isEmpty,
+    );
     expect(await DriftSquadRepository(db).callUps(careerId), {3});
     expect(
       await DriftTacticsRepository(db, team: u21).tacticForCareer(careerId),
       isNull,
     );
     expect(
-      (await DriftTacticsRepository(db).tacticForCareer(careerId))!
-          .throwInStyle,
+      (await DriftTacticsRepository(
+        db,
+      ).tacticForCareer(careerId))!.throwInStyle,
       ThrowInStyle.defensive,
     );
   });

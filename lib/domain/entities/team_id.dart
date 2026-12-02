@@ -10,7 +10,7 @@ enum TeamLevel { senior, u21, u19 }
 /// Team ids: a nation's senior side is its nation id, its youth sides live in
 /// reserved ranges above every nation id the game can load.
 ///
-/// ```
+/// ```text
 /// senior  nationId          1..9999
 /// U-21    10000 + nationId  10001..19999
 /// U-19    20000 + nationId  20001..29999

@@ -18,7 +18,7 @@ typedef YouthPoolSplit = ({List<Player> u21, List<Player> u19});
 /// | Pool | Who | Maximum |
 /// |---|---|---|
 /// | U-19 | eligible for the current U-19 edition, aged 15 or more | 40 |
-/// | U-21 | eligible for the current U-21 edition, no longer for the U-19 | 30 |
+/// | U-21 | eligible for the U-21 edition, no longer the U-19 | 30 |
 ///
 /// Both minus the players released from the nation's youth pools. Aging
 /// moves a birth year from the U-19 pool to the U-21 pool and out of youth
