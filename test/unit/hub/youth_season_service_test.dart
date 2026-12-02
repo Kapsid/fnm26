@@ -9,6 +9,7 @@ import 'package:drift/drift.dart' show Variable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/config/feature_flags.dart';
+import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/seed/seed_source.dart';
@@ -19,11 +20,14 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
+import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
+import 'package:fnm/domain/services/youth/youth_match_sim.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
+import 'package:fnm/features/squad/youth_competition_providers.dart';
 
 import '../../helpers/test_database.dart';
 
@@ -262,4 +266,54 @@ void main() {
     expect(await repo.hasCycle(s.career.id, 1), isTrue);
     expect(await repo.hasCycle(s.career.id, 0), isFalse);
   }, timeout: const Timeout(Duration(minutes: 4)));
+
+  test('taken over: the match screen plays it, the result is his', () async {
+    final s = await _save();
+    final team = TeamId.of(s.career.nationId, TeamLevel.u21);
+    final youth = s.c.read(youthSeasonServiceProvider);
+    final repo = s.c.read(youthCompetitionRepositoryProvider);
+    await youth.catchUp(s.career.id, DateTime(2026, 7, 2));
+    final first = (await repo.fixturesForTeam(s.career.id, team)).first;
+    await youth.setTakeOver(first.id, takeOver: true);
+    await _advanceUntil(
+      s,
+      (c) async => await youth.pendingManagerMatch(c.id) != null,
+      max: 40,
+    );
+    final setup = await youth.matchSetup(s.career.id, first.id);
+    expect(setup, isNotNull);
+    expect(setup!.home.xi, hasLength(11));
+    expect(setup.away.xi, hasLength(11));
+    expect({setup.home.nationId, setup.away.nationId}, contains(team));
+    final result = const MatchEngine().play(
+      home: setup.home,
+      away: setup.away,
+      rng: SeededRng(setup.rngSeed),
+      neutralVenue: setup.neutral,
+    );
+    await youth.recordPlayed(s.career.id, first.id, result: result);
+    final after = (await repo.byId(first.id))!;
+    expect(after.playedBy, YouthPlayedBy.manager);
+    expect(
+      (after.homeScore, after.awayScore),
+      (
+        result.homeScore,
+        result.awayScore,
+      ),
+    );
+    final report = YouthMatchReport.fromJson(after.report!);
+    expect(
+      report.scorers.length,
+      lessThanOrEqualTo(
+        team == first.home ? result.homeScore : result.awayScore,
+      ),
+    );
+    // The hub's view of his side now shows the edition and his group.
+    final view = await s.c.read(
+      youthCompetitionsViewProvider(s.career.id).future,
+    );
+    final u21 = view!.sides.firstWhere((x) => x.teamId == team);
+    expect(u21.edition, isNotNull);
+    expect(u21.table, isNotEmpty);
+  }, timeout: const Timeout(Duration(minutes: 3)));
 }
