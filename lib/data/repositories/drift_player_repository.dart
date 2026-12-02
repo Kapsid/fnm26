@@ -131,6 +131,14 @@ class DriftPlayerRepository implements PlayerRepository {
   /// per [_PoolEra].
   final Map<_PoolEra, Map<int, _NamePool>> _richNamePools = {};
 
+  /// The extras asset, decoded, read once: every [_PoolEra] builds from the
+  /// same file. Kept as the VALUE, never the loading future: rootBundle keeps
+  /// the future of a load made in the real zone, and a second era's pools
+  /// built later in a widget test's fake-async zone (the opponent's names in
+  /// the match preview) awaited it there and never resumed, so the preview
+  /// never finished (match_preview_world_cache_test, the match widget tests).
+  Map<String, Object?>? _moreNames;
+
   /// Classic lists a career without [namePoolsV4Kind] reads in place of the
   /// asset's: the nation's pools as they stood before names in them were
   /// replaced (appending is handled by [legacyPoolLengths]). Frozen.
@@ -1459,13 +1467,16 @@ class DriftPlayerRepository implements PlayerRepository {
   Future<Map<int, _NamePool>> _richPools({_PoolEra era = _PoolEra.v7}) async {
     if (_richNamePools[era] case final cached?) return cached;
     final base = await _pools(era: era);
-    var more = const <String, Object?>{};
-    try {
-      more =
-          jsonDecode(await rootBundle.loadString(_moreNamesAsset))
-              as Map<String, Object?>;
-    } on Object {
-      // No extras bundled (pure unit tests): the classic names alone.
+    var more = _moreNames ?? const <String, Object?>{};
+    if (_moreNames == null) {
+      try {
+        more = _moreNames =
+            jsonDecode(await rootBundle.loadString(_moreNamesAsset))
+                as Map<String, Object?>;
+      } on Object {
+        // No extras bundled (pure unit tests): the classic names alone.
+        _moreNames = const {};
+      }
     }
     List<String> extra(int nationId, String key) {
       if (!era.atLeast(_PoolEra.v4)) {
