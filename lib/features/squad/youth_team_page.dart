@@ -19,6 +19,7 @@ import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -325,27 +326,25 @@ class YouthTeamPage extends ConsumerWidget {
   }
 
   Future<Player?> _pickPlayer(BuildContext context, List<Player> pool) =>
-      showModalBottomSheet<Player>(
+      showAdaptiveSheet<Player>(
         context: context,
         isScrollControlled: true,
-        builder: (context) => SafeArea(
-          child: DraggableScrollableSheet(
-            expand: false,
-            builder: (context, controller) => ListView(
-              controller: controller,
-              children: [
-                for (final p in pool)
-                  ListTile(
-                    leading: SizedBox(
-                      width: 38,
-                      child: TacticalChip(p.position.label),
-                    ),
-                    title: Text(p.name),
-                    trailing: Text('${p.overall}'),
-                    onTap: () => Navigator.of(context).pop(p),
+        useSafeArea: true,
+        builder: (sheetContext) => SizedBox(
+          height: MediaQuery.sizeOf(sheetContext).height * 0.7,
+          child: ListView(
+            children: [
+              for (final p in pool)
+                ListTile(
+                  leading: SizedBox(
+                    width: 38,
+                    child: TacticalChip(p.position.label),
                   ),
-              ],
-            ),
+                  title: Text(p.name),
+                  trailing: Text('${p.overall}'),
+                  onTap: () => Navigator.of(sheetContext).pop(p),
+                ),
+            ],
           ),
         ),
       );
