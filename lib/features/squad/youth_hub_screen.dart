@@ -15,10 +15,15 @@ part of 'youth_screen.dart';
 class YouthHubScreen extends ConsumerWidget {
   const YouthHubScreen({required this.careerId, super.key});
 
+  static const Key tabletLayoutKey = Key('youthHub.tabletLayout');
+
   final int careerId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (TabletShellScope.isActive(context)) {
+      return _YouthHubTabletLayout(careerId: careerId);
+    }
     final l = AppLocalizations.of(context);
     final pyramid = ref.watch(youthPyramidProvider(careerId));
     return DefaultTabController(

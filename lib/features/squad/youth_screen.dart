@@ -31,6 +31,7 @@ import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 part 'youth_hub_screen.dart';
+part 'youth_hub_tablet_layout.dart';
 part 'youth_tablet_layout.dart';
 
 /// What `/youth` opens: the youth hub (1.2.0) while youth teams are on, the

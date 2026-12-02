@@ -17,6 +17,7 @@ import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -33,6 +34,8 @@ class YouthSetupScreen extends ConsumerStatefulWidget {
     this.onboarding = false,
     super.key,
   });
+
+  static const Key tabletLayoutKey = Key('youthSetup.tabletLayout');
 
   final int careerId;
   final bool onboarding;
@@ -63,6 +66,118 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
     for (final t in teams) {
       _choice.putIfAbsent(t.level, () => t.setup.runBy);
     }
+    final intro = [
+      Text(l.youthSetupStepTitle, style: AppTypography.headlineMedium),
+      const SizedBox(height: AppSpacing.xs),
+      Text(
+        l.youthSetupIntro,
+        style: AppTypography.bodyMedium.copyWith(
+          color: AppColors.onSurfaceVariant,
+        ),
+      ),
+      if (tier != null) ...[
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          l.youthCoachQuality(tierName(l, tier)),
+          key: const Key('youthSetup.quality'),
+          style: AppTypography.bodySmall.copyWith(
+            color: AppColors.onSurfaceVariant,
+          ),
+        ),
+      ],
+    ];
+    final sides = [
+      for (final (i, t) in teams.indexed) _side(l, t, first: i == 0),
+    ];
+    final notifications = AppCard(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      child: Column(
+        children: [
+          SwitchListTile(
+            key: const Key('youthSetup.follow'),
+            value: follow,
+            onChanged: (v) => setState(() => _follow = v),
+            title: Text(l.youthSetupFollow),
+            subtitle: Text(l.youthSetupFollowSub),
+          ),
+          SwitchListTile(
+            key: const Key('youthSetup.popups'),
+            value: popups,
+            onChanged: (v) => setState(() => _popups = v),
+            title: Text(l.youthSetupPopups),
+            subtitle: Text(l.youthSetupPopupsSub),
+          ),
+        ],
+      ),
+    );
+    final back = OutlinedButton(
+      onPressed: _busy ? null : _back,
+      style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+      child: Text(l.youthSetupBack),
+    );
+    final confirm = PrimaryButton(
+      key: const Key('youthSetup.continue'),
+      label: l.youthSetupContinue,
+      isLoading: _busy,
+      onPressed: _busy
+          ? null
+          : () => _confirm(teams, follow: follow, popups: popups),
+    );
+    if (TabletShellScope.isActive(context)) {
+      // The tablet: the intro over the two sides side by side, the
+      // notifications under them and the buttons at the foot, right-aligned
+      // as a form's are.
+      return TabletPage(
+        scaffoldKey: YouthSetupScreen.tabletLayoutKey,
+        title: l.youthSetupStepTitle,
+        onBack: widget.onboarding ? null : _back,
+        trailing: widget.onboarding
+            ? const _ProgressDots(count: 3, current: 2)
+            : null,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: PanelBox(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // The heading carries the title.
+                      ...intro.skip(2),
+                      const SizedBox(height: AppSpacing.md),
+                      IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (final (i, side) in sides.indexed) ...[
+                              if (i > 0) const SizedBox(width: AppSpacing.md),
+                              Expanded(child: side),
+                            ],
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      notifications,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Row(
+              children: [
+                const Spacer(),
+                SizedBox(width: 200, child: back),
+                const SizedBox(width: AppSpacing.sm),
+                SizedBox(width: 240, child: confirm),
+              ],
+            ),
+          ],
+        ),
+      );
+    }
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: !widget.onboarding,
@@ -74,82 +189,13 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.marginMobile),
         children: [
-          Text(l.youthSetupStepTitle, style: AppTypography.headlineMedium),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            l.youthSetupIntro,
-            style: AppTypography.bodyMedium.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
-          ),
-          if (tier != null) ...[
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              l.youthCoachQuality(tierName(l, tier)),
-              key: const Key('youthSetup.quality'),
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
-            ),
-          ],
-          for (final (i, t) in teams.indexed) ...[
+          ...intro,
+          for (final side in sides) ...[
             const SizedBox(height: AppSpacing.md),
-            Text(
-              t.level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label,
-              style: AppTypography.labelSmall.copyWith(
-                color: AppColors.primary,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            AppCard(
-              // The tour lights the first side's choice.
-              key: i == 0 ? TourKeys.youthSetup : null,
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-              child: RadioGroup<YouthRunBy>(
-                groupValue: _choice[t.level],
-                onChanged: (v) {
-                  if (v != null) setState(() => _choice[t.level] = v);
-                },
-                child: Column(
-                  children: [
-                    RadioListTile<YouthRunBy>(
-                      key: Key('youthSetup.coach.${t.level.name}'),
-                      value: YouthRunBy.coach,
-                      title: Text(l.youthSetupCoach),
-                      subtitle: Text(l.youthSetupCoachSub),
-                    ),
-                    RadioListTile<YouthRunBy>(
-                      key: Key('youthSetup.self.${t.level.name}'),
-                      value: YouthRunBy.manager,
-                      title: Text(l.youthSetupRunMyself),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            side,
           ],
           const SizedBox(height: AppSpacing.md),
-          AppCard(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-            child: Column(
-              children: [
-                SwitchListTile(
-                  key: const Key('youthSetup.follow'),
-                  value: follow,
-                  onChanged: (v) => setState(() => _follow = v),
-                  title: Text(l.youthSetupFollow),
-                  subtitle: Text(l.youthSetupFollowSub),
-                ),
-                SwitchListTile(
-                  key: const Key('youthSetup.popups'),
-                  value: popups,
-                  onChanged: (v) => setState(() => _popups = v),
-                  title: Text(l.youthSetupPopups),
-                  subtitle: Text(l.youthSetupPopupsSub),
-                ),
-              ],
-            ),
-          ),
+          notifications,
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -158,32 +204,54 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
           padding: const EdgeInsets.all(AppSpacing.marginMobile),
           child: Row(
             children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: _busy ? null : _back,
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(48),
-                  ),
-                  child: Text(l.youthSetupBack),
-                ),
-              ),
+              Expanded(child: back),
               const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: PrimaryButton(
-                  key: const Key('youthSetup.continue'),
-                  label: l.youthSetupContinue,
-                  isLoading: _busy,
-                  onPressed: _busy
-                      ? null
-                      : () => _confirm(teams, follow: follow, popups: popups),
-                ),
-              ),
+              Expanded(child: confirm),
             ],
           ),
         ),
       ),
     );
   }
+
+  /// One side's choice: its label over the coach / run it myself card.
+  Widget _side(AppLocalizations l, YouthTeam t, {required bool first}) =>
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            t.level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label,
+            style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          AppCard(
+            // The tour lights the first side's choice.
+            key: first ? TourKeys.youthSetup : null,
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+            child: RadioGroup<YouthRunBy>(
+              groupValue: _choice[t.level],
+              onChanged: (v) {
+                if (v != null) setState(() => _choice[t.level] = v);
+              },
+              child: Column(
+                children: [
+                  RadioListTile<YouthRunBy>(
+                    key: Key('youthSetup.coach.${t.level.name}'),
+                    value: YouthRunBy.coach,
+                    title: Text(l.youthSetupCoach),
+                    subtitle: Text(l.youthSetupCoachSub),
+                  ),
+                  RadioListTile<YouthRunBy>(
+                    key: Key('youthSetup.self.${t.level.name}'),
+                    value: YouthRunBy.manager,
+                    title: Text(l.youthSetupRunMyself),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      );
 
   void _back() {
     if (context.canPop()) {
