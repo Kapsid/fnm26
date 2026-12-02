@@ -465,7 +465,9 @@ class AppDatabase extends _$AppDatabase {
     // just created holds no career, so a new save or a test's database is
     // untouched; a new career is marked by its budget confirm as before.
     beforeOpen: (details) async {
-      if (details.wasCreated) return;
+      // Not below 61 either (a migration test stopping on an older schema
+      // has no youth_teams).
+      if (details.wasCreated || details.versionNow < 61) return;
       await customStatement(youthSetupOwedRepair);
     },
   );
