@@ -148,6 +148,7 @@ abstract final class PlayerLifecycle {
   /// generational talent leave his academy. Read live, so in a running save
   /// such a boy is back in the pyramid if he is still of academy age.
   static int? releasedAgeFor(int playerId) {
+    if (isDepthId(playerId)) return depthReleaseAgeFor(playerId);
     if (developmentPotential(playerId) >= wonderkidCeiling) return null;
     return randomReleaseAgeFor(playerId);
   }
@@ -181,12 +182,56 @@ abstract final class PlayerLifecycle {
   static int nationIdOf(int id) => (id - _idBase) ~/ _nationStride;
 
   /// A stable per-nation sequence number for a newgen [id] across all intake
-  /// years and slots, so every generated player gets a distinct name.
+  /// years and slots, so every generated player gets a distinct name. A depth
+  /// boy's sequence starts at [_depthSequenceBase], clear of every core one.
   static int newgenSequence(int id) {
     final within = (id - _idBase) % _nationStride;
     final bornYearIndex = within ~/ _cycleStride;
     final slot = within % _cycleStride;
+    if (slot >= depthSlotBase) {
+      return _depthSequenceBase +
+          bornYearIndex * depthPerYear +
+          (slot - depthSlotBase);
+    }
     return bornYearIndex * intakePerYear + slot;
+  }
+
+  // --- The depth intake (1.2.0, youth teams) --------------------------------
+  //
+  // Seven more boys a year, on their own random stream, for the U-19 and U-21
+  // sides. They are NEVER in the senior pool: [poolAt] adds them only when a
+  // youth caller passes `depthFrom`, so every existing caller (the world
+  // simulation, AI squads, rankings, the manager's call-ups) builds exactly
+  // the pool it always did. The core intake, its ids, names, positions and
+  // release rule are untouched.
+
+  /// Depth boys a nation takes in each year, beside the [intakePerYear] core.
+  static const int depthPerYear = 7;
+
+  /// The first slot of a depth boy's id; core slots are 0..6.
+  static const int depthSlotBase = 500;
+
+  /// No depth boy is drawn above this potential: at most four stars, never a
+  /// wonderkid, so a pool cut can never let a generational talent go.
+  static const double depthPotentialCap = 1.30;
+
+  /// The oldest a depth player is: past it, no U-21 edition can pick him, and
+  /// as he never joins the senior pool he leaves the game.
+  static const int depthMaxAge = 23;
+
+  static const int _depthSequenceBase = 1000000;
+
+  /// Whether [id] is a depth boy (see [depthPerYear]).
+  static bool isDepthId(int id) =>
+      isNewgenId(id) && (id - _idBase) % _cycleStride >= depthSlotBase;
+
+  /// The age the academy lets depth boy [id] go, or null if he reaches the
+  /// youth sides' pools at fifteen (where the pools' maxima decide). Two in
+  /// seven go, at 12, 13 or 14; its own hash window.
+  static int? depthReleaseAgeFor(int id) {
+    final h = _mix(id ^ 0xDE97A5);
+    if (h % 7 >= 2) return null;
+    return 12 + (h ~/ 7) % 3;
   }
 
   /// A nation's pool as it stands [agingYears] years into the save: seeded
@@ -222,6 +267,81 @@ abstract final class PlayerLifecycle {
     /// simulation passes the save's seed like every other save-bound caller.
     /// ZERO means no club effect at all (no save yet: the nation pick).
     int clubSeed = 0,
+
+    /// The first intake year whose depth boys are included (see
+    /// [depthPoolAt]); null, the default, includes none and builds exactly
+    /// the pool every caller before 1.2.0 built.
+    int? depthFrom,
+  }) {
+    final core = _corePoolAt(
+      seeded,
+      nationId,
+      agingYears,
+      minAge: minAge,
+      youthBonusByCycle: youthBonusByCycle,
+      careerStartsByPlayer: careerStartsByPlayer,
+      clubSeed: clubSeed,
+    );
+    if (depthFrom == null) return core;
+    return [
+      ...core,
+      ...depthPoolAt(
+        seeded,
+        nationId,
+        agingYears,
+        depthFrom: depthFrom,
+        minAge: minAge,
+        youthBonusByCycle: youthBonusByCycle,
+        careerStartsByPlayer: careerStartsByPlayer,
+        clubSeed: clubSeed,
+      ),
+    ];
+  }
+
+  /// The depth boys alone (see [depthPerYear]) of [nationId] at [agingYears]:
+  /// every depth intake from [depthFrom] on whose boys are still between
+  /// [minAge] and [depthMaxAge] and not let go by the academy
+  /// ([depthReleaseAgeFor]). The youth pools' maxima are applied by the
+  /// caller, which knows who has been released from them.
+  static List<Player> depthPoolAt(
+    List<Player> seeded,
+    int nationId,
+    int agingYears, {
+    required int depthFrom,
+    int minAge = intakeAge,
+    Map<int, double> youthBonusByCycle = const {},
+    Map<int, int> careerStartsByPlayer = const {},
+    int clubSeed = 0,
+  }) {
+    final out = <Player>[];
+    final first = max(depthFrom, agingYears - (depthMaxAge - intakeAge));
+    for (var year = first; year <= agingYears; year++) {
+      final bonus = youthBonusByCycle[cycleOfIntake(year)] ?? 0.0;
+      for (final g in _depthIntake(seeded, nationId, year, youthBonus: bonus)) {
+        final aged = PlayerAging.agedYears(g, agingYears - year);
+        if (aged.age < minAge || aged.age > depthMaxAge) continue;
+        if (isReleasedBy(aged.id, aged.age)) continue;
+        out.add(
+          withCareerDev(
+            aged,
+            careerStartsByPlayer[aged.id] ?? 0,
+            markedStarts: markedStartsOf(careerStartsByPlayer, aged.id),
+            minutesFactor: minutesFactorFor(aged, agingYears, clubSeed),
+          ),
+        );
+      }
+    }
+    return out;
+  }
+
+  static List<Player> _corePoolAt(
+    List<Player> seeded,
+    int nationId,
+    int agingYears, {
+    required int minAge,
+    required Map<int, double> youthBonusByCycle,
+    required Map<int, int> careerStartsByPlayer,
+    required int clubSeed,
   }) {
     // Retirement comes in a post-tournament WAVE — see [retireAgingAt] — which
     // keeps a 37-year-old in the pool through the current cup and drops the
@@ -277,6 +397,9 @@ abstract final class PlayerLifecycle {
   /// A nation's whole youth pyramid — ages 11 to 20 — for one nation, on
   /// demand. The Youth screen is the only caller; the hot path never builds
   /// this.
+  ///
+  /// [depthFrom] adds the depth boys (see [depthPoolAt]); null shows the
+  /// pyramid as it was before 1.2.0.
   static List<Player> youthPoolAt(
     List<Player> seeded,
     int nationId,
@@ -284,6 +407,7 @@ abstract final class PlayerLifecycle {
     Map<int, double> youthBonusByCycle = const {},
     Map<int, int> careerStartsByPlayer = const {},
     int clubSeed = 0,
+    int? depthFrom,
   }) => poolAt(
     seeded,
     nationId,
@@ -292,6 +416,7 @@ abstract final class PlayerLifecycle {
     careerStartsByPlayer: careerStartsByPlayer,
     minAge: intakeAge,
     clubSeed: clubSeed,
+    depthFrom: depthFrom,
   ).where((p) => p.age <= YouthLevel.u21.maxAge).toList();
 
   /// The club-minutes weight on [aged]'s development in this save year: how
@@ -432,7 +557,9 @@ abstract final class PlayerLifecycle {
     final a = (h & 0x3ff) / 1024.0;
     final b = ((h >> 10) & 0x3ff) / 1024.0;
     final r = (a + b) / 2;
-    return 0.35 + r * 1.4; // 0.35 … 1.75, clustered near ~1.05
+    final base = 0.35 + r * 1.4; // 0.35 … 1.75, clustered near ~1.05
+    // A depth boy is a squad player for the youth sides, never a wonderkid.
+    return isDepthId(id) ? min(base, depthPotentialCap) : base;
   }
 
   /// A player's hidden development potential, [age] years in.
@@ -491,6 +618,7 @@ abstract final class PlayerLifecycle {
   /// Its own bit window again, so blooming late is independent of the ceiling
   /// itself, of when a career ends, and of who is released.
   static bool bloomsLate(int playerId) {
+    if (isDepthId(playerId)) return false;
     final base = basePotential(playerId);
     if (base < lateBloomFloor || base >= lateBloomCeiling) return false;
     return (_mix(playerId ^ 0x1A7EB100) >> 3) % 100 < lateBloomPercent;
@@ -616,7 +744,10 @@ abstract final class PlayerLifecycle {
     if (intakeYear < -backfillYears || intakeYear > agingYears) return null;
     final nationId = rem ~/ _nationStride;
     final bonus = youthBonusByCycle[cycleOfIntake(intakeYear)] ?? 0.0;
-    for (final g in _intake(seeded, nationId, intakeYear, youthBonus: bonus)) {
+    final intake = isDepthId(id)
+        ? _depthIntake(seeded, nationId, intakeYear, youthBonus: bonus)
+        : _intake(seeded, nationId, intakeYear, youthBonus: bonus);
+    for (final g in intake) {
       if (g.id != id) continue;
       final aged = PlayerAging.agedYears(g, agingYears - intakeYear);
       return withCareerDev(
@@ -653,7 +784,7 @@ abstract final class PlayerLifecycle {
       markedStarts: markedStartsOf(careerStartsByPlayer, aged.id),
       minutesFactor: minutesFactorFor(aged, season, clubSeed),
     );
-    final intakes = <(int, int), Map<int, Player>>{};
+    final intakes = <(int, int, bool), Map<int, Player>>{};
     for (final p in seeded) {
       if (seasonById[p.id] case final season?) {
         out[p.id] = developed(PlayerAging.agedYears(p, season), season);
@@ -666,13 +797,12 @@ abstract final class PlayerLifecycle {
           (rem % _nationStride) ~/ _cycleStride - _bornYearOffset;
       if (intakeYear < -backfillYears || intakeYear > season) continue;
       final nationId = rem ~/ _nationStride;
-      final boys = intakes[(nationId, intakeYear)] ??= {
-        for (final g in _intake(
-          seeded,
-          nationId,
-          intakeYear,
-          youthBonus: youthBonusByCycle[cycleOfIntake(intakeYear)] ?? 0.0,
-        ))
+      final depth = isDepthId(id);
+      final bonus = youthBonusByCycle[cycleOfIntake(intakeYear)] ?? 0.0;
+      final boys = intakes[(nationId, intakeYear, depth)] ??= {
+        for (final g in depth
+            ? _depthIntake(seeded, nationId, intakeYear, youthBonus: bonus)
+            : _intake(seeded, nationId, intakeYear, youthBonus: bonus))
           g.id: g,
       };
       final g = boys[id];
@@ -757,6 +887,58 @@ abstract final class PlayerLifecycle {
       );
     }
     return out;
+  }
+
+  /// The depth boys a nation takes in at [intakeYear] (see [depthPerYear]):
+  /// the core intake's recipe on a stream of their own, drawn a little
+  /// weaker (squad players, not the generation's stars), with ids in slots
+  /// [depthSlotBase] and up. Nothing here touches the core stream.
+  static List<Player> _depthIntake(
+    List<Player> seeded,
+    int nationId,
+    int intakeYear, {
+    double youthBonus = 0,
+  }) {
+    if (seeded.isEmpty) return const [];
+    final rng = SeededRng(
+      (nationId * 0x9E3779B1) ^ (intakeYear * 0x85EBCA77) ^ 0x0DE97A55,
+    );
+    final firsts = [for (final p in seeded) _firstName(p.name)];
+    final lasts = [for (final p in seeded) _lastName(p.name)];
+    final clubs = [for (final p in seeded) p.club];
+    final ranked = [...seeded]..sort((a, b) => b.overall.compareTo(a.overall));
+    final avg = _averageAttributes(ranked.take(30).toList());
+    final positions = DepthChart.forNation(
+      nationId: nationId,
+      count: depthPerYear,
+      salt: intakeYear + 0x40000,
+    );
+    final bornYearIndex = intakeYear + _bornYearOffset;
+    return [
+      for (var i = 0; i < depthPerYear; i++)
+        () {
+          final talent = (0.50 + rng.nextDouble() * 0.30 + youthBonus).clamp(
+            0.40,
+            1.05,
+          );
+          return Player(
+            id:
+                _idBase +
+                nationId * _nationStride +
+                bornYearIndex * _cycleStride +
+                depthSlotBase +
+                i,
+            nationId: nationId,
+            name:
+                '${firsts[rng.nextInt(firsts.length)]} '
+                '${lasts[rng.nextInt(lasts.length)]}',
+            age: intakeAge,
+            position: positions[i],
+            attributes: _asChild(_scale(avg, talent, rng)),
+            club: clubs[rng.nextInt(clubs.length)],
+          );
+        }(),
+    ];
   }
 
   /// What a seventeen-year-old's attributes looked like when he was eleven.

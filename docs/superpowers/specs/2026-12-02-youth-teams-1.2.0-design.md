@@ -593,7 +593,7 @@ Instead:
 | Talent | `0.50 + r * 0.30` (core: `0.56 + r * 0.38`, :733-736) then the same `_asChild` | squad players, not the generation's stars |
 | Potential | `min(basePotential, 1.30)`; never `bloomsLate` | at most four stars: no depth boy is a wonderkid, so no wonderkid is ever cut |
 | Pyramid release | two in seven, at 12..14, from `_mix(id ^ 0xDE97A5)` | the academy's own attrition below the youth sides; from 15 the pools and their caps decide (owner answer 6) |
-| Leaves the game | when released from a pool, or at 23 (past every U-21 cut) | stage 1 never lets a depth boy into the senior pool; see "Owner decisions still open" |
+| Leaves the game | when released from a pool, or past `depthMaxAge = 23` (past every U-21 cut) | stage 1 never lets a depth boy into the senior pool; see "Owner decisions still open" |
 | Naming sequence | `1000000 + bornYearIndex * 7 + (slot - 500)` | never collides with a core sequence (`drift_player_repository.dart:1760,1938`) |
 | Academy bonus | the same `youthBonusByCycle` as the core | investment shows across the whole intake |
 
@@ -604,10 +604,10 @@ released at 12-14, so 5 reach 15):
 | Age | Core (today) | Depth (new) | Total |
 |---|---|---|---|
 | 11 | 7.0 | 7.0 | 14.0 |
-| 12 | 6.7 | 6.5 | 13.2 |
-| 13 | 6.5 | 6.0 | 12.5 |
-| 14 | 6.2 | 5.5 | 11.7 |
-| 15..22 | 5.9, then 5.6 | 5.0 until cut | |
+| 12 | 6.7 | 6.3 | 13.0 |
+| 13 | 6.5 | 5.7 | 12.2 |
+| 14 | 6.2 | 5.0 | 11.2 |
+| 15..23 | 5.9, then 5.6 | 5.0 until cut | |
 
 Before the caps, the U-19 pool (15-19) would hold about 28 core + 25 depth
 = 53 and the U-21 pool (20-22) about 17 + 15 = 32. The caps (40 and 30) cut
