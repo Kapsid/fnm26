@@ -1110,7 +1110,9 @@ tested:
 - **Coach report.** After each coach- or assistant-played match: a short
   message (result, scorers, one line on a standout and one on a concern),
   filed only when `youthPopups` is on; results shown only when
-  `youthFollowResults` is on.
+  `youthFollowResults` is on. The coach is the federation's and unnamed
+  (second round, answer 1): the report is "the coach's", in the inbox and as
+  a sheet over the hub (`YouthReportPopup`).
 - **Filters.** Every "must filter" line of section 1 becomes a test.
 - **Engine.** `MatchTeam.nationId` holds the team id; kit, flag and name
   resolve `TeamId.nationOf`; nothing else in the engine reads the id.
@@ -1176,8 +1178,13 @@ Where the build differs from the sections above, and why.
   and the amber warning in the youth hub stay beside the hub card.
 - **The first review of a save is a silent academy trim** to the maxima, so
   an upgraded or new save does not open on a nudge.
-- **Still not built**: the competition-name strings with their licence
-  audit (no screen names an edition yet), the `youthTeamsIntro` inbox
+- **Youth matches on the hub** (stage 2 wiring, done): the match waiting
+  for the manager is a hub card (take it over on the live match screen at
+  `/youth-match`, or let the assistant play it); the coach's reports pop up
+  as sheets when he asked for pop-ups; the team cards carry a W / D / L form
+  line. A card rather than a forced hub event: the advance plays a passed
+  youth match by his assistant, so nothing is ever blocked on it.
+- **Still not built**: the `youthTeamsIntro` inbox
   message for an upgraded save, and tablet layouts for `/youth-hub`,
   `/youth-setup` and `/youth-pool` (phone-framed on a tablet).
 - **Pools of 23 and the squads (open question)**: with both pools at 23,

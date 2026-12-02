@@ -189,6 +189,9 @@ class _YouthOverview extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final pools = ref.watch(youthPoolsProvider(careerId)).valueOrNull;
+    final comps = ref
+        .watch(youthCompetitionsViewProvider(careerId))
+        .valueOrNull;
     final teams =
         ref.watch(youthTeamsProvider(careerId)).valueOrNull ??
         const <YouthTeam>[];
@@ -205,6 +208,12 @@ class _YouthOverview extends ConsumerWidget {
           poolSize: pools == null
               ? null
               : YouthPools.of(pools.split, t.level).length,
+          recent:
+              comps?.sides
+                  .where((c) => c.teamId == t.teamId)
+                  .firstOrNull
+                  ?.recent ??
+              const [],
         ),
     ];
     return ListView(
@@ -258,6 +267,8 @@ class _YouthOverview extends ConsumerWidget {
                   ),
                 ),
               ),
+        // A match waiting for him: take it over or let the assistant play.
+        YouthPendingMatchCard(careerId: careerId, gapAbove: true),
         _HubHeading(l.youthNextMatchesTitle),
         YouthNextMatchesCard(careerId: careerId),
         _HubHeading(l.youthKnockingTitle),
@@ -310,11 +321,15 @@ class _TeamCard extends StatelessWidget {
     required this.careerId,
     required this.team,
     required this.poolSize,
+    this.recent = const [],
   });
 
   final int careerId;
   final YouthTeam team;
   final int? poolSize;
+
+  /// Its played matches, latest first (the form line).
+  final List<YouthMatch> recent;
 
   @override
   Widget build(BuildContext context) {
@@ -335,12 +350,19 @@ class _TeamCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           YouthBadge(s.hasCoach ? l.youthBadgeCoach : l.youthBadgeMine),
           const SizedBox(height: AppSpacing.sm),
-          Text(
-            l.youthNoForm,
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.onSurfaceVariant,
+          if (recent.isEmpty)
+            Text(
+              l.youthNoForm,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            )
+          else
+            YouthFormLine(
+              key: Key('youthHub.form.${team.level.name}'),
+              recent: recent,
+              teamId: team.teamId,
             ),
-          ),
           const SizedBox(height: AppSpacing.xs),
           if (poolSize != null)
             Text(

@@ -92,8 +92,15 @@ Done: Tasks 0-9 as above. Built as:
 - Copy: 12 keys in 31 languages (competition names, the report, the
   recommendation, "Take over the match", "Let the assistant play it").
 
-Not done (UI layer, owned by the youth UI helper): the hub event / pop-up
-that shows `youthPendingMatchProvider` and `youthUnseenReportsProvider`; the
-match screen route that plays `YouthSeasonService.matchSetup` and calls
-`recordPlayed` (the engine sides and seed are ready, and a test plays one);
-the team cards' form line (`recent` in the view). The perf probe's youth case.
+UI layer, done in the youth UI branch: a hub card for
+`youthPendingMatchProvider` (`YouthPendingMatchCard`: "Take over the match"
+opens `/youth-match`, "Let the assistant play it" quick-sims it), also on the
+youth hub's overview; the coach's report as an adaptive sheet over the hub
+for each of `youthUnseenReportsProvider` (`YouthReportPopup`, marked seen on
+close); `/youth-match` (`YouthMatchHost`) plays `matchSetup` on the real
+`MatchScreen` under `youthMatchOverrides` (nations keyed by the youth team
+ids, `YouthLiveSeason.playPlayerMatch` calling `recordPlayed`, full time to
+the youth hub, no senior achievements, the side's own takers); the team
+cards' form line (`YouthFormLine` from `recent`); a coming match of a side
+the manager runs can be taken over from the youth hub's next matches. Not
+done: The perf probe's youth case.

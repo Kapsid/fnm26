@@ -11,7 +11,9 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
+import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/squad/youth_competition_providers.dart';
+import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:flutter/material.dart';
@@ -70,6 +72,13 @@ class YouthNextMatchesCard extends ConsumerWidget {
       );
     }
     final ml = MaterialLocalizations.of(context);
+    // The sides the manager runs himself.
+    final manual = {
+      for (final t
+          in ref.watch(youthTeamsProvider(careerId)).valueOrNull ??
+              const <YouthTeam>[])
+        if (!t.setup.hasCoach) t.teamId,
+    };
     return AppCard(
       key: const Key('youthHub.nextMatches'),
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
@@ -77,12 +86,28 @@ class YouthNextMatchesCard extends ConsumerWidget {
         children: [
           for (final r in rows)
             _MatchRow(
+              key: Key('youthHub.next.${r.match.id}'),
               label: _side(l, r.side.teamId),
               match: r.match,
               mine: r.side.teamId,
               nations: view.nations,
               trailing: ml.formatShortMonthDay(r.match.date),
               subtitle: youthStageLabel(l, r.match),
+              // A side he runs: he may take a coming match over (it then
+              // waits for him on its day).
+              onTap: manual.contains(r.side.teamId) && !r.match.takeOver
+                  ? () async {
+                      await ref
+                          .read(youthSeasonServiceProvider)
+                          .setTakeOver(r.match.id, takeOver: true);
+                      ref
+                        ..invalidate(youthCompetitionsViewProvider(careerId))
+                        ..invalidate(youthPendingMatchProvider(careerId));
+                    }
+                  : null,
+              actionLabel: manual.contains(r.side.teamId)
+                  ? (r.match.takeOver ? null : l.youthTakeOverMatch)
+                  : null,
             ),
         ],
       ),
@@ -176,7 +201,14 @@ class _MatchRow extends StatelessWidget {
     required this.nations,
     required this.trailing,
     required this.subtitle,
+    this.onTap,
+    this.actionLabel,
+    super.key,
   });
+
+  /// Takes the match over (a side the manager runs), with [actionLabel].
+  final VoidCallback? onTap;
+  final String? actionLabel;
 
   final String label;
   final YouthMatch match;
@@ -202,12 +234,21 @@ class _MatchRow extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
       ),
       subtitle: Text(
-        subtitle,
-        maxLines: 1,
+        [
+          subtitle,
+          if (match.takeOver)
+            '\u2713 ${AppLocalizations.of(context).youthTakeOverMatch}'
+          else if (actionLabel != null)
+            actionLabel!,
+        ].join(' · '),
+        maxLines: 2,
         overflow: TextOverflow.ellipsis,
-        style: AppTypography.labelSmall,
+        style: AppTypography.labelSmall.copyWith(
+          color: match.takeOver ? AppColors.positive : null,
+        ),
       ),
       trailing: Text(trailing, style: AppTypography.labelMedium),
+      onTap: onTap,
     );
   }
 }

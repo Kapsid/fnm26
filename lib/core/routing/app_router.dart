@@ -70,6 +70,7 @@ import 'package:fnm/features/shell/tablet_shell.dart';
 import 'package:fnm/features/squad/camp_scandal_screen.dart';
 import 'package:fnm/features/squad/injury_cover_screen.dart';
 import 'package:fnm/features/squad/training_camp_screen.dart';
+import 'package:fnm/features/squad/youth_match_host.dart';
 import 'package:fnm/features/squad/youth_pool_screen.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/squad/youth_team_overrides.dart';
@@ -254,6 +255,10 @@ abstract final class Routes {
   /// `&team=u21|u19`.
   static const youthPool = '/youth-pool';
 
+  /// A youth match the manager takes over, on the live match screen.
+  /// Expects `?careerId=` and `&fixtureId=` (a youth fixture).
+  static const youthMatch = '/youth-match';
+
   /// The social feed.
   static const y = '/y';
 
@@ -423,6 +428,7 @@ abstract final class Routes {
     startFromBottom,
     newGame,
     match,
+    youthMatch,
     hostDraw,
     qualifyingDraw,
     finalsDraw,
@@ -646,6 +652,15 @@ final routerProvider = Provider<GoRouter>((ref) {
             0;
         return MatchScreen(careerId: id);
       },
+    ),
+    GoRoute(
+      path: Routes.youthMatch,
+      builder: (context, state) => YouthMatchHost(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        fixtureId:
+            int.tryParse(state.uri.queryParameters['fixtureId'] ?? '') ?? 0,
+      ),
     ),
     GoRoute(
       path: Routes.roundResults,
