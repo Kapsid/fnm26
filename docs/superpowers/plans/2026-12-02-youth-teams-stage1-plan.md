@@ -10,6 +10,15 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-02-youth-teams-1.2.0-design.md`
 
+**Owner answers (2026-12-02), applied to this plan:** coaches are free (no
+wages, severance or funds checks: Tasks 5, 9, 15, 16 lose their money parts);
+bans are per team (`player_absences.team_id` in Task 6, team-scoped absence
+repository in Task 7); upgraded saves' youth competitions start next cycle
+(stage 2); naturalised players are eligible (Task 12); stage 1 UI behind
+`kYouthTeams` (new Task 0); the pool model with maxima U-19 40 / U-21 30,
+coach cuts and manager releases (new Tasks 10a and 17a; Task 2's depth
+release rule and Task 3's gate change); squads 23 / 20.
+
 ## Global Constraints
 
 - **No senior match may change.** Story tests, fingerprint tests and old-save tests pass unmodified. Never edit an existing expected value to make a task pass; stop and report instead.
@@ -19,7 +28,8 @@
 - No trademarks in data, copy, comments or tests: "Continental U-21 Championship", "Continental U-19 Championship", "World U-20 Championship".
 - Youth is not an Unlimited feature: no new entitlement checks; the existing free-cycle gate applies.
 - Copy: every key in all 31 ARBs, no em dashes, `copy/strings.csv` re-exported.
-- Open questions 1-8 in the spec are answered before Task 6. Where an answer changes a number (prices, squad sizes, gate), change the constant, not the structure.
+- Open questions 1-8 in the spec are answered (spec, "Owner answers"). Where an answer changes a number (squad sizes, pool maxima), change the constant, not the structure.
+- Every user-facing stage 1 surface reads `youthTeamsEnabledProvider` (Task 0). With it off, the budget confirm, hub, inbox, Federation screen and youth screen are exactly as before.
 
 ## Review Focus
 
@@ -27,9 +37,23 @@
 - A v60 save with a tactic, lineup, call-ups, a draft, familiarities and slot marks reads back identically after migrating to 61 (Task 6).
 - Writing any youth state never changes a senior read (Tasks 7 and 8).
 - A youth-scoped screen never touches the senior tactics repository (Task 13).
-- An upgraded save: depth starts with the next intake; one inbox item; one offered `youthSetup` event; defaults cost nothing (Tasks 3 and 15).
+- An upgraded save: depth backfilled at once (flag on), existing players unchanged; one inbox item; one offered `youthSetup` event (Tasks 3 and 15).
+- A coach cut keeps the pool at its maximum and never cuts a priority player; a manager-run side is never cut for him (Task 10a).
 
 ---
+
+### Task 0: The `kYouthTeams` feature flag
+
+**Files:**
+- Create: `lib/core/config/feature_flags.dart`
+- Test: `test/unit/core/feature_flags_test.dart`
+
+**Interfaces:**
+- Produces: `const bool kYouthTeams = !kReleaseMode;` and `final youthTeamsEnabledProvider = Provider<bool>((ref) => kYouthTeams);` (a test overrides it to `false`).
+
+- [ ] **Step 1:** Test: the provider reads `true` under `flutter test`; an override to `false` is honoured.
+- [ ] **Step 2:** Implement with a doc saying what turning it on in release takes (stage 2 landing).
+- [ ] **Step 3: Commit** `Youth teams: a flag that keeps stage 1 out of release builds`.
 
 ### Task 1: `TeamId` and `TeamLevel`
 
@@ -58,38 +82,40 @@
 - Test: `test/unit/domain/player_lifecycle_depth_test.dart`, `test/unit/domain/senior_pool_fingerprint_test.dart`
 
 **Interfaces:**
-- Produces: `PlayerLifecycle.depthPerYear = 7`, `depthSlotBase = 500`, `depthPotentialCap = 1.30`, `isDepthId(int)`, `depthReleaseAgeFor(int)` (13..19); `poolAt(..., {int? depthFrom})`, `youthPoolAt(..., {int? depthFrom})`; `newgenById` and `playersAt` resolve depth ids; `newgenSequence` gives depth ids `1000000 + bornYearIndex * 7 + (slot - 500)`; `developmentPotential` caps depth ids at 1.30 and `bloomsLate` is false for them.
+- Produces: `PlayerLifecycle.depthPerYear = 7`, `depthSlotBase = 500`, `depthPotentialCap = 1.30`, `depthMaxAge = 22`, `isDepthId(int)`, `depthReleaseAgeFor(int)` (two in seven at 12..14, else null: from 15 the pools decide); `poolAt(..., {int? depthFrom})`, `youthPoolAt(..., {int? depthFrom})`; `newgenById` and `playersAt` resolve depth ids; `newgenSequence` gives depth ids `1000000 + bornYearIndex * 7 + (slot - 500)`; `developmentPotential` caps depth ids at 1.30 and `bloomsLate` is false for them.
 
 - [ ] **Step 1: Capture the senior fingerprint on the UNCHANGED code.** Write `senior_pool_fingerprint_test.dart`: for nations 1, 37, 50, 104, 205 (load seeded players as `test/unit/domain/player_lifecycle_test.dart` does) at aging years 0, 6, 20, 60 and `minAge` 11, 15, 17, hash `(id, age, position, physical, technical, stamina, name, club)` of every player sorted by id. Run it, paste the printed hashes into the test as expected constants, run again: PASS. Commit this test alone: `Senior pool fingerprint before the depth intake`.
 - [ ] **Step 2: Write the failing depth tests:**
-  - `poolAt(..., depthFrom: -6)` at `minAge 11`: per-age counts over 200 nations within ±10% of the spec's table (age 11 = 14.0 ... age 18 = 6.6, 19 = 5.6);
-  - no depth id in any pool at `minAge >= 19`; none with `developmentPotential > 1.30`; none `bloomsLate`;
+  - `poolAt(..., depthFrom: -6)` at `minAge 11`: depth counts per age over 200 nations within ±10% of the spec's table (11 = 7.0, 15..22 = 5.0);
+  - no depth id older than `depthMaxAge`; none with `developmentPotential > 1.30`; none `bloomsLate`;
   - `poolAt(..., minAge: 17)` with no `depthFrom` equals the fingerprint (Step 1 test still passes);
   - `depthFrom: 5`: no depth boy whose intake year is below 5;
   - `newgenById` returns each depth boy of a pool with identical attributes; `playersAt` likewise;
   - `newgenSequence` is injective over core and depth ids of 100 intake years;
   - two calls give identical pools (determinism).
 - [ ] **Step 3: Run** both files. Expected: depth tests FAIL, fingerprint PASS.
-- [ ] **Step 4: Implement:** a private `_depthIntake(seeded, nationId, intakeYear, {youthBonus})` with seed `(nationId * 0x9E3779B1) ^ (intakeYear * 0x85EBCA77) ^ 0x0DE97A55`, `DepthChart.forNation(count: 7, salt: intakeYear + 0x40000)`, talent `0.50 + r * 0.30` (+ bonus, same clamp), `_asChild`, ids with slot `500 + i`. In `poolAt`, when `depthFrom != null`, loop depth intakes over `max(depthFrom, agingYears - 8) .. agingYears`, skipping `aged.age < minAge`, released (`age >= depthReleaseAgeFor`), and the same `withCareerDev`. Do not touch the core loop, `_intake` or `releasedAgeFor`.
+- [ ] **Step 4: Implement:** a private `_depthIntake(seeded, nationId, intakeYear, {youthBonus})` with seed `(nationId * 0x9E3779B1) ^ (intakeYear * 0x85EBCA77) ^ 0x0DE97A55`, `DepthChart.forNation(count: 7, salt: intakeYear + 0x40000)`, talent `0.50 + r * 0.30` (+ bonus, same clamp), `_asChild`, ids with slot `500 + i`. In `poolAt`, when `depthFrom != null`, loop depth intakes over `max(depthFrom, agingYears - 11) .. agingYears`, skipping `aged.age < minAge`, `aged.age > depthMaxAge`, released (`age >= depthReleaseAgeFor`), and the same `withCareerDev`. Do not touch the core loop, `_intake` or `releasedAgeFor`.
 - [ ] **Step 5: Run** both files and `flutter test test/unit/domain test/unit/squad`. Expected: PASS.
-- [ ] **Step 6: Commit** `Pyramid: a depth intake of seven more boys a year, gone by nineteen`.
+- [ ] **Step 6: Commit** `Pyramid: a depth intake of seven more boys a year for the youth sides`.
 
-### Task 3: The depth gate per save
+### Task 3: Depth in the youth reads (flag-gated, backfilled)
+
+Owner answer 6 replaces the per-save gate: upgraded saves are backfilled at
+once, so no marker is stored.
 
 **Files:**
-- Create: `lib/domain/services/player/youth_depth.dart` (marker name and parsing)
-- Modify: `lib/features/career/career_providers.dart` (stamp at creation, beside the markers at :560-590), `lib/data/repositories/drift_player_repository.dart` (`youthByNation` reads and caches `depthFrom`), the hub load path that runs before any youth read (where other one-time upgrade stamps run; `hubDataProvider`)
-- Test: `test/unit/squad/youth_depth_gate_test.dart`
+- Create: `lib/domain/services/player/youth_depth.dart`
+- Modify: `lib/domain/repositories/player_repository.dart`, `lib/data/repositories/drift_player_repository.dart` (`youthByNation({int? depthFrom})` passes it to `youthPoolAt`; `byNation` never does; `byIds`/`byId` resolve depth ids through `newgenById`), `lib/features/squad/youth_providers.dart` (the pyramid passes `YouthDepth.depthFrom(enabled)`).
+- Test: `test/unit/squad/youth_depth_test.dart`
 
 **Interfaces:**
-- Produces: `YouthDepth.markerPrefix = 'youthDepthFrom:'`; `Future<int?> YouthDepth.fromOf(CompetitionRepository, int careerId)` (reads cycle-0 marks with `watchedKindsWithPrefix`, `drift_competition_repository.dart:2071`); `Future<void> YouthDepth.ensureStamped(CompetitionRepository, Career)` (writes `-backfillYears` for a career created with the marker path, `agingYears + 1` otherwise, once).
-- Consumes: `PlayerLifecycle.poolAt(depthFrom:)` (Task 2).
+- Produces: `YouthDepth.depthFrom(bool enabled)` (`-PlayerLifecycle.backfillYears` or null).
 
-- [ ] **Step 1: Write the failing tests:** a new career has `youthDepthFrom:-6` and its pyramid shows depth boys at every age 11-18; a career whose marker is deleted (simulating v60) gets `A + 1` after `ensureStamped`, and calling it twice leaves one marker; with no marker, `youthByNation` returns no depth id; `byNation` (senior and `minAge 15`) never returns a depth id with or without the marker.
+- [ ] **Step 1: Write the failing tests:** `depthFrom(true) == -6`, `depthFrom(false) == null`; with depth the youth pool has depth boys at 11..22 and the core boys are identical to the pool without depth; `byNation` (senior and `minAge 15`) never returns a depth id.
 - [ ] **Step 2: Run.** Expected: FAIL.
-- [ ] **Step 3: Implement** the helper, the creation stamp and `ensureStamped` on hub load; `youthByNation` passes `depthFrom` to `youthPoolAt`.
-- [ ] **Step 4: Run** the test, `test/unit/squad`, `test/unit/messages/intake_report_test.dart`, `test/unit/campaign`. Expected: PASS; if the intake report or a campaign test counts boys, update its expectation **only** for depth boys and say so in the commit message.
-- [ ] **Step 5: Commit** `Pyramid: depth comes with a save's next intake, never from nowhere`.
+- [ ] **Step 3: Implement.** The inbox's intake and pyramid news keep reading without depth (their counts do not change).
+- [ ] **Step 4: Run** the test, `test/unit/squad`, `test/unit/messages`, `test/widget/youth*`. Expected: PASS with no expected value edited.
+- [ ] **Step 5: Commit** `Pyramid: the depth boys in the youth reads, all saves at once`.
 
 ### Task 4: Youth eligibility by birth year
 
@@ -113,22 +139,22 @@
 - Test: `test/unit/manager/youth_coaching_test.dart`
 
 **Interfaces:**
-- Produces: `enum YouthRunBy { coach, manager }`, `enum YouthTacticSource { senior, own }`, `enum YouthPhilosophy { results, balanced, development }`; `YouthCoachMarket.idBase = 600000000`, `forPost({saveSeed, cycle, TeamLevel post, namePool, home})` (three `StaffCandidate`s: basic, good, elite), `tierOf`, `postOf`, `cycleOf`; `YouthCoaching.wagePerCycle(TeamLevel, StaffTier)` (spec table), `severance(TeamLevel, StaffTier)` (half), `eyeTier({YouthRunBy, StaffTier coach, StaffTier assistant})` (assistant one step down; `null` = caretaker), `ratingBonus(...)` (caretaker -2, basic 0, good +1, elite +2, manager 0), `devMultiplier(...)` (1.0 everywhere); `YouthTeamSetup` value class with `defaults`.
+- Produces: `enum YouthRunBy { coach, manager }`, `enum YouthTacticSource { senior, own }`, `enum YouthPhilosophy { results, balanced, development }`; `YouthCoachMarket.idBase = 600000000`, `candidatesPerPost = 4`, `forPost({saveSeed, cycle, TeamLevel post, namePool, home})` (four `StaffCandidate`s of drawn tiers, at least one good or elite), `tierOf`, `postOf`, `cycleOf`; `YouthCoaching.eyeTier({YouthRunBy, StaffTier coach, StaffTier assistant})` (assistant one step down; `null` = caretaker), `ratingBonus(...)` (caretaker -2, basic 0, good +1, elite +2, manager 0), `devMultiplier(...)` (1.0 everywhere); `YouthTeamSetup` value class with `defaults`. No wages, no severance (owner answer 1).
 
-- [ ] **Step 1: Write the failing tests:** market deterministic for seed/cycle, three tiers, ids decode; wages and severance per the table; eye tier mapping incl. none to caretaker; `devMultiplier` is 1.0 for all; `YouthTeamSetup.defaults` is manager-run, assistant plays, senior source, balanced.
+- [ ] **Step 1: Write the failing tests:** market deterministic for seed/cycle, four candidates, at least one good-or-better, tiers vary across cycles, ids decode; eye tier mapping incl. none to caretaker; `devMultiplier` is 1.0 for all; `YouthTeamSetup.defaults` is manager-run, assistant plays, senior source, balanced.
 - [ ] **Step 2: Run.** Expected: FAIL.
 - [ ] **Step 3: Implement**, reusing `StaffMarket`'s name drawing (extract a shared private helper only if it can be done without changing `StaffMarket`'s output; its test must stay green).
 - [ ] **Step 4: Run** this test and `flutter test test/unit/manager`. Expected: PASS.
-- [ ] **Step 5: Commit** `Youth coaches: the market, the wages and what each is worth`.
+- [ ] **Step 5: Commit** `Youth coaches: a short list, free to appoint, and what each is worth`.
 
 ### Task 6: Schema 61
 
 **Files:**
-- Modify: `lib/data/db/tables.dart` (`team_id` on `Tactics`, `LineupSlots`, `CallUps`, `CallUpDrafts`, `TacticFamiliarities` with the new primary keys; new `YouthTeams`, `YouthPriorities`; `Careers.youthFollowResults`, `Careers.youthPopups`), `lib/data/db/app_database.dart` (`currentSchemaVersion = 61`, `from60To61`, tables list)
+- Modify: `lib/data/db/tables.dart` (`team_id` on `Tactics`, `LineupSlots`, `CallUps`, `CallUpDrafts`, `TacticFamiliarities`, `PlayerAbsences` with the new primary keys; new `YouthTeams` (with `coachName`, `coachCountry`), `YouthPlayerMarks` (kind priority | released, `agingYear`); `Careers.youthFollowResults`, `Careers.youthPopups`), `lib/data/db/app_database.dart` (`currentSchemaVersion = 61`, `from60To61`, tables list)
 - Generate: `drift_schemas/drift_schema_v61.json`, `lib/data/db/schema_versions.dart`, `test/generated_migrations/schema_v61.dart`, `app_database.g.dart`
-- Test: `test/story/schema_migration_test.dart` (extend), `test/unit/data/youth_schema_61_test.dart`, `test/unit/data/career_bundle_test.dart` (extend)
+- Test: `test/story/schema_migration_test.dart` (extend), `test/unit/data/youth_schema_61_test.dart`, `test/unit/data/career_bundle_test.dart` (extend if it lists tables)
 
-- [ ] **Step 1: Write the failing data test** (`youth_schema_61_test.dart`): open a v60 database from `schema_v60.dart`, insert a career, a tactic row, 11 lineup slots, 3 call-ups, a draft, 2 familiarities and `slotRole.`/`fullBack.` marks; migrate to 61; assert every row is present with `team_id = 0` and identical values, and the careers columns read `true`/`false`.
+- [ ] **Step 1: Write the failing data test** (`youth_schema_61_test.dart`): open a v60 database from `schema_v60.dart`, insert a career, a tactic row, 11 lineup slots, 3 call-ups, a draft, 2 familiarities, 2 absences and `slotRole.`/`fullBack.` marks; migrate to 61; assert every row is present with `team_id = 0` and identical values, and the careers columns read `true`/`false`.
 - [ ] **Step 2: Change the tables and bump the version**, then run the procedure in `app_database.dart:133-151` (dump, steps, generate). Fill `from60To61` with `m.alterTable(TableMigration(...))` per table (new column, transformer `Constant(0)`), `createTable` for the two new tables and `addColumn` for the two careers columns.
 - [ ] **Step 3: Fix compile errors** in the three repositories by passing team 0 explicitly where a companion is built (`TacticsCompanion`, `LineupSlotsCompanion`, ...). No behaviour change.
 - [ ] **Step 4: Run** `flutter test test/story/schema_migration_test.dart test/unit/data`. Expected: PASS for every managed start version; bundle test lists `youth_teams` and `youth_priorities`.
@@ -138,13 +164,13 @@
 ### Task 7: Team-scoped repositories and tactic marks
 
 **Files:**
-- Modify: `lib/domain/repositories/tactics_repository.dart`, `lib/data/repositories/drift_tactics_repository.dart`, `lib/domain/repositories/squad_repository.dart`, `lib/data/repositories/drift_squad_repository.dart`, the familiarity repository pair, `lib/features/classic/classic_tactics_host.dart` (accepts and ignores `team`)
+- Modify: `lib/domain/repositories/tactics_repository.dart`, `lib/data/repositories/drift_tactics_repository.dart`, `lib/domain/repositories/squad_repository.dart`, `lib/data/repositories/drift_squad_repository.dart`, the familiarity repository pair, the absence repository pair (owner answer 2: `forCareer`/`replace` take `team`, `replace` deletes only that team's rows), `lib/features/classic/classic_tactics_host.dart` (accepts and ignores `team`)
 - Test: `test/unit/data/team_scoped_state_test.dart`
 
 **Interfaces:**
 - Produces: `tacticForCareer(int careerId, {int team = 0})`, `saveTactic(int careerId, Tactic, {int team = 0})`, `throwInTaker`/`setThrowInTaker` with `team`; `callUps`, `setCallUps`, `clearCallUps`, `callUpDraft`, `saveCallUpDraft`, `clearCallUpDraft` with `team`; familiarity `forCareer`/`recordMatch`/`reset` with `team`. Marks: `DriftTacticsRepository.teamMarkPrefix(int team)` = `''` for 0, `'t$team.'` otherwise, prepended to every mark prefix.
 
-- [ ] **Step 1: Write the failing tests:** save a senior tactic; save a different U-21 tactic (team 10044) with other roles, arrows, switches, full-backs, throw-in style and taker; read senior: identical to what was saved; read U-21: its own; same for call-ups, drafts, familiarity; `clearCallUps(careerId)` (team 0) leaves U-21 call-ups.
+- [ ] **Step 1: Write the failing tests:** save a senior tactic; save a different U-21 tactic (team 10044) with other roles, arrows, switches, full-backs, throw-in style and taker; read senior: identical to what was saved; read U-21: its own; same for call-ups, drafts, familiarity; `clearCallUps(careerId)` (team 0) leaves U-21 call-ups; a U-21 absence row survives a senior `replace` and is not in the senior `forCareer`.
 - [ ] **Step 2: Run.** Expected: FAIL.
 - [ ] **Step 3: Implement** the `team` parameters and the mark prefix; every existing call site keeps calling without `team`.
 - [ ] **Step 4: Run** this test, `test/unit/tactics`, `test/unit/data`, `test/unit/classic`. Expected: PASS.
@@ -166,22 +192,24 @@
 - [ ] **Step 4: Run** this test and `test/unit/tactic_preset_store_test.dart`, `test/unit/tactics`. Expected: PASS.
 - [ ] **Step 5: Commit** `Manager state: roles, takers and presets per team, senior keys unchanged`.
 
-### Task 9: Youth team setups: repository, providers, wages
+### Task 9: Youth team setups: repository and providers
 
 **Files:**
 - Create: `lib/data/repositories/drift_youth_team_repository.dart`, `lib/domain/repositories/youth_team_repository.dart`, `lib/features/squad/youth_team_providers.dart`
-- Modify: `lib/data/data_providers.dart` (provider), `lib/features/federation/federation_service.dart` (wages at :242-249 include youth coaches), `lib/features/federation/host_bid_providers.dart` (`rolloverMoney` :526 includes them), `lib/features/hub/season_rollover.dart` (on a change of nation: delete the old nation's youth rows, youth call-ups/tactics/marks, beside `clearCallUps` at :660)
-- Test: `test/unit/federation/youth_coach_wages_test.dart`, `test/unit/squad/youth_team_repository_test.dart`
+- Modify: `lib/data/data_providers.dart` (provider), `lib/features/hub/season_rollover.dart` (on a change of nation: delete the old nation's youth rows, youth call-ups/tactics/marks, beside `clearCallUps` at :660)
+- Test: `test/unit/squad/youth_team_repository_test.dart`
+
+No wages: `federation_service.dart` and `host_bid_providers.dart` are not touched (owner answer 1).
 
 **Interfaces:**
-- Produces: `YouthTeamRepository.setup(careerId, teamId) -> YouthTeamSetup` (defaults when no row), `save(careerId, teamId, YouthTeamSetup)`, `hire(careerId, teamId, coachId)`, `fire(careerId, teamId)` (returns severance), `priorities`/`setPriority`; `CareerRepository.setYouthPrefs(careerId, {follow, popups})`; `youthTeamsProvider(careerId)` (both sides' setups for the manager's nation); `youthWagesProvider(careerId)`.
+- Produces: `YouthTeamRepository.setup(careerId, teamId) -> YouthTeamSetup` (defaults when no row), `save(careerId, teamId, YouthTeamSetup)`, `appoint(careerId, teamId, StaffCandidate, cycle)`, `releaseCoach(careerId, teamId)`, `marks(careerId, {kind})`, `setPriority`, `release(careerId, teamId, ids, agingYear)`, `deleteForNation(careerId, nationId)`; `youthPrefs`/`setYouthPrefs(careerId, {follow, popups})`; `youthTeamsProvider(careerId)` (both sides' setups for the manager's nation).
 - Consumes: `YouthCoaching` (Task 5), schema 61 (Task 6), `TeamId` (Task 1).
 
-- [ ] **Step 1: Write the failing tests:** no row reads `YouthTeamSetup.defaults`; hire sets `runBy = coach`, tier and cycle; fire returns half the wage, resets to manager-run, and the balance drops by it; free funds and `rolloverMoney` drop by both coaches' wages; a save with no youth rows has the same free funds and rollover money as before (old-save invariance); changing nation deletes the old nation's youth rows only.
+- [ ] **Step 1: Write the failing tests:** no row reads `YouthTeamSetup.defaults`; appoint sets `runBy = coach`, tier, name and cycle; releasing the coach resets to manager-run; priorities and releases round-trip; changing nation deletes the old nation's youth rows only.
 - [ ] **Step 2: Run.** Expected: FAIL.
 - [ ] **Step 3: Implement.**
 - [ ] **Step 4: Run** these and `test/unit/federation`, `test/unit/hub`. Expected: PASS.
-- [ ] **Step 5: Commit** `Youth teams: who runs them, what they cost, and a clean slate on a new job`.
+- [ ] **Step 5: Commit** `Youth teams: who runs them, and a clean slate on a new job`.
 
 ### Task 10: Youth squad selection
 
@@ -198,6 +226,22 @@
 - [ ] **Step 3: Implement** (pure).
 - [ ] **Step 4: Run** this and `test/unit/squad`. Expected: PASS.
 - [ ] **Step 5: Commit** `Youth teams: the coach picks his squad, the senior side first`.
+
+### Task 10a: Youth pools, their maxima and the cut
+
+**Files:**
+- Create: `lib/domain/services/squad/youth_pools.dart`
+- Test: `test/unit/squad/youth_pools_test.dart`
+
+**Interfaces:**
+- Produces: `YouthPools.maxPool(TeamLevel)` (U-19 40, U-21 30); `YouthPools.split(List<Player> pool, int agingYears, {Set<int> released}) -> ({List<Player> u21, List<Player> u19})` (U-19: eligible for U-19, age >= 15; U-21: eligible for U-21 and not U-19); `YouthPools.overBy(level, pools)`; `YouthPools.coachCut({required List<Player> pool, required int max, required StaffTier eye, required Set<int> keep, required int seed}) -> List<int>` (ids released, worst first; ranking `overall + 6 * (potential - 1)` plus the eye's noise); `YouthPools.weakestFirst(List<Player>)` for the release sheet.
+- Consumes: `YouthEligibility` (Task 4), `PlayerLifecycle.developmentPotential`.
+
+- [ ] **Step 1: Write the failing tests:** split by eligibility at aging 0 and 1 (a birth year moves up); released ids in neither pool; a coach cut leaves exactly `max`, never cuts a `keep` id, cuts mostly the weakest (elite eye: exactly the weakest), deterministic per seed; under the cap nothing is cut.
+- [ ] **Step 2: Run.** Expected: FAIL.
+- [ ] **Step 3: Implement** (pure).
+- [ ] **Step 4: Run.** Expected: PASS.
+- [ ] **Step 5: Commit** `Youth teams: pools with a maximum, and a coach who keeps them there`.
 
 ### Task 11: Tactic source resolver
 
@@ -221,7 +265,7 @@
 - Test: `test/unit/squad/youth_squad_providers_test.dart`
 
 **Interfaces:**
-- Produces: `youthPoolProvider((careerId, teamId))` (`byNation(minAge: 15)` + depth via `youthByNation`, eligibility-filtered, naturalised-away and walk-outs removed); `youthSquadProvider((careerId, teamId))` (`YouthSquadPick` for a coach-run side; the manager's youth call-ups, or the no-noise default, for a manager-run side; with released-to-senior ids); `youthTacticProvider((careerId, teamId))` (resolved).
+- Produces: `youthPoolsProvider(careerId)` (`byNation(minAge: 15)` + depth via `youthByNation`, naturalised-in included (owner answer 4), naturalised-away and walk-outs removed, released removed, split by `YouthPools.split`); `youthPoolProvider((careerId, teamId))` (the side's pickable players); `youthSquadProvider((careerId, teamId))` (`YouthSquadPick` for a coach-run side; the manager's youth call-ups, or the no-noise default, for a manager-run side; with released-to-senior ids); `youthTacticProvider((careerId, teamId))` (resolved).
 - Consumes: Tasks 3, 4, 7, 9, 10, 11; `squadDataProvider` (senior named call-ups), `currentFormationProvider`.
 
 - [ ] **Step 1: Write the failing tests** with a real in-memory career: U-21 and U-19 squads never share a player; no senior call-up is in either; a late senior call-up drops him from the U-21 squad and a coach-run side backfills; a manager-run side with no youth call-ups gets the default; the senior `squadDataProvider` output is byte-identical with and without youth rows.
@@ -267,14 +311,14 @@
 - Test: `test/widget/youth_setup_screen_test.dart`, `test/unit/hub/youth_setup_event_test.dart`
 
 **Interfaces:**
-- Consumes: `YouthTeamRepository` (Task 9), `YouthCoachMarket` (Task 5), `federationFundsProvider`.
+- Consumes: `YouthTeamRepository` (Task 9), `YouthCoachMarket` (Task 5), `youthTeamsEnabledProvider` (Task 0). No funds (owner answer 1).
 - Produces: `youthSetupKind = 'youthSetup'`.
 
 - [ ] **Step 1: Write the failing tests:**
-  - new career: budget confirm lands on the youth setup page; defaults preselected; an elite coach costing more than free funds is disabled with "Not enough free funds this cycle"; confirm writes both setups, both prefs and the marker, then the hub;
+  - new career: budget confirm lands on the youth setup page; defaults preselected; confirm writes both setups, both prefs and the marker, then the hub; with the flag off the budget confirm goes to the hub as before;
   - backing out of the page: the hub's next event is `youthSetup`;
   - upgraded save (marker absent, created before 1.2.0): the hub offers `youthSetup` once, then not again; one `youthTeamsIntro` message, not two;
-  - edit mode: hire updates free funds; fire shows the severance and takes it from the balance;
+  - edit mode: appoint a coach from the list of four; release him back to "I'll run it myself";
   - phone, tablet and `ar` render without overflow.
 - [ ] **Step 2: Run.** Expected: FAIL.
 - [ ] **Step 3: Implement.**
@@ -288,7 +332,7 @@
 - Modify: `lib/features/federation/finances_screen.dart` (after `SponsorCard`, :128) and `finances_tablet_layout.dart`
 - Test: `test/widget/youth_teams_card_test.dart`
 
-- [ ] **Step 1: Write the failing tests:** the card shows each side's runner (coach and tier, or "You run this side") and the youth wage total; tapping opens the youth setup page in edit mode.
+- [ ] **Step 1: Write the failing tests:** the card shows each side's runner (coach and tier, or "You run this side"); tapping opens the youth setup page in edit mode; no card with the flag off.
 - [ ] **Step 2: Run.** Expected: FAIL.
 - [ ] **Step 3: Implement.**
 - [ ] **Step 4: Run.** Expected: PASS.
@@ -305,6 +349,19 @@
 - [ ] **Step 3: Implement.**
 - [ ] **Step 4: Run** this and the existing youth widget tests. Expected: PASS.
 - [ ] **Step 5: Commit** `Youth hub: the teams beside the pyramid`.
+
+### Task 17a: Release UI, the coach's cuts and the nudges
+
+**Files:**
+- Create: `lib/features/squad/youth_release_sheet.dart`, `lib/features/squad/youth_pool_service.dart` (the hub-load pass)
+- Modify: `lib/features/squad/youth_screen.dart` (pool count and "Release players" on each team card), the hub load path (runs `YouthPoolService.review` once per load: coach cuts for coach-run sides, the over-maximum inbox item for manager-run sides), `lib/features/hub/hub_screen.dart` or its cards (an over-maximum card while a manager-run pool is over), `lib/features/messages/message_providers.dart` or the message filer (`youthCoachCut`, `youthPoolOver`, keyed by team and aging year so each is filed once)
+- Test: `test/unit/squad/youth_pool_service_test.dart`, `test/widget/youth_release_sheet_test.dart`
+
+- [ ] **Step 1: Write the failing tests:** a coach-run side over the maximum is cut to it on review and one `youthCoachCut` message names the released; a second review does nothing; a manager-run side over the maximum is not cut, gets one `youthPoolOver` message per aging year and a hub card; the release sheet lists weakest first, requires at least the overflow, and releasing clears the card; with the flag off the review does nothing.
+- [ ] **Step 2: Run.** Expected: FAIL.
+- [ ] **Step 3: Implement.**
+- [ ] **Step 4: Run** this and the youth widget tests. Expected: PASS.
+- [ ] **Step 5: Commit** `Youth teams: release players, or let the coach do it`.
 
 ### Task 18: Copy in 31 languages
 
@@ -328,4 +385,4 @@
 
 ## Task order and independence
 
-1 → 2 → 3 is the pyramid track; 4, 5 are pure and can run in parallel after 1; 6 → 7 → 8 is the storage track (6 needs the open questions answered); 9 needs 5 and 6; 10 needs 4; 11 is independent; 12 needs 3, 7, 9, 10, 11; 13 → 14 need 12; 15 → 16 need 9; 17 needs 12 and 14; 18 after all copy is known; 19 last.
+0 first; 1 → 2 → 3 is the pyramid track; 4, 5 are pure and can run in parallel after 1; 6 → 7 → 8 is the storage track; 9 needs 5 and 6; 10 and 10a need 4; 11 is independent; 12 needs 3, 7, 9, 10, 10a, 11; 13 → 14 need 12; 15 → 16 need 9; 17 needs 12 and 14; 17a needs 17; 18 after all copy is known (in practice strings are added task by task in English and translated in 18); 19 last.

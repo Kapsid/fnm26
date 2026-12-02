@@ -1,8 +1,10 @@
 # Youth teams (release 1.2.0), stage 1: identity, state, squads, coaches
 
 **Date:** 2026-12-02
-**Status:** draft for the owner's review. Stage 1 of four; the open
-questions at the end need answers before the plan's Task 6 (migration) starts.
+**Status:** approved with the owner's answers of 2026-12-02 (see "Owner
+answers" below; they override anything later in this document that still
+reads otherwise). Stage 1 of four. Stages 1 and 2 ship together in 1.2.0;
+stage 1's user-facing UI sits behind the `kYouthTeams` flag until then.
 **Plan:** `docs/superpowers/plans/2026-12-02-youth-teams-stage1-plan.md`
 **Builds on:** `2026-08-05-youth-pyramid-design.md` (the pyramid this
 replaces as "development only").
@@ -62,7 +64,8 @@ youth match and changes no senior match.**
 - A new **youth setup** page right after the budget setup at career start
   (per team: hire from a short list or "I'll run it myself"; "Follow youth
   results" on/off; "Youth popups/notifications" on/off), changeable later from
-  the Federation screen, hire and fire mid-career within budget and contract.
+  the Federation screen, appoint and release a coach at any time, at no
+  cost (owner answer 1).
 - Existing saves get a sensible default and a one-time prompt plus inbox item.
 - No trademarks: "Continental U-21 Championship", "Continental U-19
   Championship", "World U-20 Championship".
@@ -72,6 +75,51 @@ youth match and changes no senior match.**
 - Stages: 2 = competitions, calendar, match play, delegation, take-over;
   3 = development detail and tracking; 4 = board, honours, achievements,
   Y/press, stories, poaching.
+
+## Owner answers (2026-12-02)
+
+The eight open questions of the first draft were answered on 2026-12-02. The
+answers below are binding; the sections they touch have been rewritten.
+
+1. **Coaches cost nothing.** A youth coach is appointed, not hired: the
+   manager picks one from a short list of fictional coaches of varied quality,
+   or chooses "I'll run it myself". There are no wages, no severance, no
+   budget line and no free-funds check anywhere (section 5). The first
+   draft's "budget fully spent leaves nothing for coaches" concern is gone,
+   and with it any change to `rolloverMoney` or the funds view.
+2. **Bans are competition-specific.** A ban (and the yellow cards toward one)
+   picked up for a youth side does not rule the player out of the senior side,
+   and the reverse. Injuries stay per player. `player_absences` gains a
+   `team_id` column in schema 61 so stage 2 can store youth discipline beside
+   the senior rows without another migration; senior rows are team 0 and
+   read exactly as today (section 2).
+3. **Upgraded saves:** the youth competitions start in the NEXT cycle after
+   the upgrade, never mid-cycle (stage 2 outline).
+4. **Naturalised players are eligible** for the youth sides when their birth
+   year fits (section 3).
+5. **Stages 1 and 2 ship together.** Stage 1's user-facing UI (setup page,
+   team switcher, the youth hub's Teams view and release UI, the Federation
+   card, the hub event and inbox items, depth boys in the pyramid) is behind
+   `kYouthTeams` (`lib/core/config/feature_flags.dart`): `!kReleaseMode`, so
+   on in tests, debug and profile, off in release builds until stage 2 lands.
+   Screens read it through `youthTeamsEnabledProvider` so a test can turn it
+   off. The migration and the domain code ship regardless; with the flag off
+   nothing a player can see changes.
+6. **Pool model** (replaces "depth boys are all released by 19"):
+   - each youth side has a **maximum pool**: **U-19 pool 40 players, U-21
+     pool 30** (section 4, "Youth pools and their caps");
+   - each year, as players age, the better older ones move up from the U-19
+     pool to the U-21 pool (and from the U-21 pool to the senior pool as
+     today); the worse ones are released;
+   - when a pool is over its maximum, somebody cuts it: a **coach** does it
+     himself, by quality and potential with a coach-quality noise, and the
+     manager is told (inbox); a **manager-run** side waits for the manager,
+     who releases players from the youth screen's release UI, nudged by an
+     inbox item and a hub card for as long as the pool is over;
+   - **upgraded saves get the bigger pyramid at once** (backfilled the way a
+     new career is). Old saves' existing players do not vanish or change:
+     the core intake, every stored id and the senior pool are untouched.
+7. **Squad sizes** as proposed: 23 for the U-21, 20 for the U-19.
 
 ## Stage 1 goals
 
@@ -83,11 +131,12 @@ youth match and changes no senior match.**
    squad and XI, the manager's directions, one player in two squads.
 4. A bigger pyramid at the lower ages (about 14 boys a year at 11) with the
    U-21 band and the senior pool byte-identical to today.
-5. Youth coaches as staff: data, hiring, cost, quality effects (placeholders
+5. Youth coaches: data, appointing (free), quality effects (placeholders
    where the effect lands in a later stage).
-6. UI: youth setup page (onboarding + Federation), team switcher on squad,
-   tactics and call-ups, the youth hub evolved from `YouthScreen`. Phone,
-   tablet, RTL, all 31 languages.
+6. Youth pools with a maximum size, cut by the coach or by the manager.
+7. UI (behind `kYouthTeams`): youth setup page (onboarding + Federation),
+   team switcher on squad, tactics and call-ups, the youth hub evolved from
+   `YouthScreen` with a release UI. Phone, tablet, RTL, all 31 languages.
 
 ## Non-goals (stage 1)
 
@@ -245,17 +294,19 @@ extend `test/story/schema_migration_test.dart`.
 | `call_ups` | same | (career_id, player_id) | (career_id, team_id, player_id) |
 | `call_up_drafts` | same | (career_id, draft_key, player_id) | (career_id, team_id, draft_key, player_id) |
 | `tactic_familiarities` | same | (career_id, formation) | (career_id, team_id, formation) |
+| `player_absences` | same | (career_id, player_id) | (career_id, team_id, player_id) |
 
 ```dart
 from60To61: (m, schema) async {
   for (final t in [schema.tactics, schema.lineupSlots, schema.callUps,
-                   schema.callUpDrafts, schema.tacticFamiliarities]) {
+                   schema.callUpDrafts, schema.tacticFamiliarities,
+                   schema.playerAbsences]) {
     await m.alterTable(TableMigration(t,
         newColumns: [t.teamId],
         columnTransformer: {t.teamId: const Constant(0)}));
   }
   await m.createTable(schema.youthTeams);
-  await m.createTable(schema.youthPriorities);
+  await m.createTable(schema.youthPlayerMarks);
   await m.addColumn(schema.careers, schema.careers.youthFollowResults);
   await m.addColumn(schema.careers, schema.careers.youthPopups);
 },
@@ -271,10 +322,12 @@ from60To61: (m, schema) async {
 class YouthTeams extends Table {
   IntColumn get careerId => integer().references(Careers, #id, onDelete: KeyAction.cascade)();
   IntColumn get teamId => integer()();                  // 10000+n / 20000+n
-  /// coach | manager. Hiring decides it: a coach id means coach.
+  /// coach | manager. Appointing decides it: a coach id means coach.
   TextColumn get runBy => textEnum<YouthRunBy>().withDefault(const Constant('manager'))();
   IntColumn get coachId => integer().nullable()();      // YouthCoachMarket id
   IntColumn get coachTier => integer().withDefault(const Constant(0))(); // StaffTier index
+  TextColumn get coachName => text().nullable()();      // stored: the list refreshes
+  TextColumn get coachCountry => text().nullable()();   // flag code
   IntColumn get coachHiredCycle => integer().nullable()();
   /// Manager-run only: the assistant plays the matches he skips.
   BoolColumn get assistantPlays => boolean().withDefault(const Constant(true))();
@@ -285,14 +338,20 @@ class YouthTeams extends Table {
   @override Set<Column> get primaryKey => {careerId, teamId};
 }
 
-/// A player the manager has flagged for a youth side. `kind` is text so
-/// stage 3 can add 'release' and 'promote' without a migration.
-@DataClassName('YouthPriorityRow')
-class YouthPriorities extends Table {
+/// A player marked for a youth side: 'priority' (the manager wants him in)
+/// or 'released' (cut from the youth pools by the coach or the manager,
+/// owner answer 6). `kind` is text so stage 3 can add 'promote' without a
+/// migration. A released player is out of BOTH youth pools of his nation;
+/// for a core-intake player that is all it means (he stays in the senior
+/// pool, which is untouched), a depth boy leaves the game.
+@DataClassName('YouthPlayerMarkRow')
+class YouthPlayerMarks extends Table {
   IntColumn get careerId => integer().references(Careers, #id, onDelete: KeyAction.cascade)();
   IntColumn get teamId => integer()();
   IntColumn get playerId => integer()();
   TextColumn get kind => text().withDefault(const Constant('priority'))();
+  /// The aging year the mark was set (the release letter's date).
+  IntColumn get agingYear => integer().withDefault(const Constant(0))();
   @override Set<Column> get primaryKey => {careerId, teamId, playerId};
 }
 ```
@@ -305,13 +364,24 @@ BoolColumn get youthFollowResults => boolean().withDefault(const Constant(true))
 BoolColumn get youthPopups => boolean().withDefault(const Constant(false))();
 ```
 
-Both tables carry `career_id`, so `CareerBundle.tablesOf` picks them up with
+Both new tables carry `career_id`, so `CareerBundle.tablesOf` picks them up with
 no change (`career_bundle.dart:166-180`); both are listed in the bundle test.
 
-**`player_absences` is unchanged.** An injury or ban belongs to the player
-whichever side he picked it up for (owner decision). Consequence, stated so
-nobody is surprised in stage 2: a red card for the U-21 can cost him the next
-senior match. See open question 4.
+**`player_absences` gains `team_id`** (owner answer 2). Discipline is per
+team: the yellows and the ban of row `(career, team, player)` belong to that
+side's competitions only. Injuries are per player: they live on the team 0
+row whichever side the player was hurt playing for, and every side reads them.
+So:
+
+- senior read: the team 0 rows, exactly today's rows and meaning;
+- youth read (stage 2): yellows and bans from the youth team's rows, the
+  injury from the player's team 0 row;
+- a youth injury (stage 2) is written to the team 0 row, a youth booking or
+  red card to the youth team's row.
+
+`AbsenceRepository.forCareer(careerId, {team = 0})` and
+`replace(careerId, absences, {team = 0})` (which now deletes only that team's
+rows) carry this; every existing caller passes nothing.
 
 ### Repository changes
 
@@ -373,7 +443,8 @@ the same key.
    first. A U-19 priority player is the exception: the U-21 coach passes over
    him unless he is also a U-21 priority player. A manager-run side's explicit
    pick beats a coach-run side's automatic one.
-5. **Absences** apply to every side (section above).
+5. **Absences**: an injury rules a player out of every side; a ban only the
+   side whose competition gave it (owner answer 2).
 
 ---
 
@@ -411,12 +482,15 @@ Note the label clash: the pyramid's U-21 tab (`YouthLevel.u21`, ages 19-20,
 22-year-olds too. The UI names the team "U-21 team" and the band "U-21" as
 today; the eligibility line on the team page says "Born 2004 or later".
 
-**Pool.** A youth side picks from the nation's pool at `minAge = 15`
-(`PlayerLifecycle.callUpMinAge`, `player_lifecycle.dart:113`) with the depth
-intake (section 4) included, filtered by eligibility, minus naturalised-away
-players (`withoutNaturalizedAway`), minus walk-outs, minus the senior squad
-for the window. Naturalised-in players are eligible if born late enough
-(open question 6).
+**Pool.** A youth side picks from its nation's youth pools (section 4,
+"Youth pools and their caps"): the U-21 from the U-21 pool and the U-19 pool,
+the U-19 from the U-19 pool. The pools are the nation's players at
+`minAge = 15` (`PlayerLifecycle.callUpMinAge`, `player_lifecycle.dart:113`)
+with the depth intake (section 4) included, filtered by eligibility, minus
+naturalised-away players (`withoutNaturalizedAway`), minus walk-outs, minus
+released players; the squad pick then removes the senior squad for the
+window. Naturalised-in players are eligible when their birth year fits (owner
+answer 4).
 
 ### Squad sizes
 
@@ -508,7 +582,7 @@ Instead:
   same `DepthChart.forNation(count: 7, salt: intakeYear)`, same release rule,
   same ids. The senior pool is built from these only.
 - **Depth intake** (slots 500-506): seven more boys a year from their own
-  stream, for youth football. Ids `1e9 + nation*1e6 + bornYearIndex*1000 +
+  stream, for youth football. Depth boys are never in the senior pool. Ids `1e9 + nation*1e6 + bornYearIndex*1000 +
   500 + i` (inside the newgen space, so `isNewgenId` and `nationIdOf` still
   work; `isDepthId(id) => isNewgenId(id) && (id - 1e9) % 1000 >= 500`).
 
@@ -517,39 +591,29 @@ Instead:
 | RNG seed | `(nationId * 0x9E3779B1) ^ (intakeYear * 0x85EBCA77) ^ 0x0DE97A55` | independent of the core stream |
 | Positions | `DepthChart.forNation(count: 7, salt: intakeYear + 0x40000)` | the nation's shape, its own draw |
 | Talent | `0.50 + r * 0.30` (core: `0.56 + r * 0.38`, :733-736) then the same `_asChild` | squad players, not the generation's stars |
-| Potential | `min(basePotential, 1.30)`; never `bloomsLate` | at most four stars: no depth boy is a wonderkid, so none is ever a wonderkid released |
-| Release age | uniform over 13..19 from `(_mix(id ^ 0xDE97A5) >> 4) % 7 + 13` | every depth boy is gone by 19 |
+| Potential | `min(basePotential, 1.30)`; never `bloomsLate` | at most four stars: no depth boy is a wonderkid, so no wonderkid is ever cut |
+| Pyramid release | two in seven, at 12..14, from `_mix(id ^ 0xDE97A5)` | the academy's own attrition below the youth sides; from 15 the pools and their caps decide (owner answer 6) |
+| Leaves the game | when released from a pool, or at 23 (past every U-21 cut) | stage 1 never lets a depth boy into the senior pool; see "Owner decisions still open" |
 | Naming sequence | `1000000 + bornYearIndex * 7 + (slot - 500)` | never collides with a core sequence (`drift_player_repository.dart:1760,1938`) |
 | Academy bonus | the same `youthBonusByCycle` as the core | investment shows across the whole intake |
 
-**Expected players per nation by age** (core: 21% released at 12-16 with
-wonderkids spared, ~5.6 reach 17; depth: one in seven leaves at each of
-13..19):
+**Expected players per nation by age, before any pool cut** (core: 21%
+released at 12-16 with wonderkids spared, ~5.6 reach 17; depth: two in seven
+released at 12-14, so 5 reach 15):
 
 | Age | Core (today) | Depth (new) | Total |
 |---|---|---|---|
-| 11 | 7.0 | 7 | 14.0 |
-| 12 | 6.7 | 7 | 13.7 |
-| 13 | 6.5 | 6 | 12.5 |
-| 14 | 6.2 | 5 | 11.2 |
-| 15 | 5.9 | 4 | 9.9 |
-| 16 | 5.6 | 3 | 8.6 |
-| 17 | 5.6 | 2 | 7.6 |
-| 18 | 5.6 | 1 | 6.6 |
-| 19 | 5.6 | 0 | 5.6 |
-| 20 | 5.6 | 0 | 5.6 |
+| 11 | 7.0 | 7.0 | 14.0 |
+| 12 | 6.7 | 6.5 | 13.2 |
+| 13 | 6.5 | 6.0 | 12.5 |
+| 14 | 6.2 | 5.5 | 11.7 |
+| 15..22 | 5.9, then 5.6 | 5.0 until cut | |
 
-| Band | Today | 1.2.0 |
-|---|---|---|
-| U-13 (11-12) | 13.7 | 27.7 |
-| U-15 (13-14) | 12.7 | 23.7 |
-| U-17 (15-16) | 11.5 | 18.5 |
-| U-19 (17-18) | 11.2 | 14.2 |
-| U-21 (19-20) | 11.2 | **11.2 (identical)** |
-| Senior pool (17+) | unchanged | **unchanged (depth excluded)** |
-
-The funnel is 14 in, 5.6 out at 19 (60% released), against 21% today; all
-of the extra release falls on the depth intake.
+Before the caps, the U-19 pool (15-19) would hold about 28 core + 25 depth
+= 53 and the U-21 pool (20-22) about 17 + 15 = 32. The caps (40 and 30) cut
+about a dozen players a year in all, mostly depth boys, because the cut is by
+quality and potential and the depth intake is drawn weaker. The senior pool
+is unchanged; the depth boys show in the pyramid only with the flag on.
 
 ### Where depth boys appear
 
@@ -559,42 +623,79 @@ of the extra release falls on the depth intake.
   call-up pool (`squadDataProvider`, `tactics_providers.dart:250-297`), passes
   nothing and is unchanged.
 - `youthPoolAt` (:280-295) and `PlayerRepository.youthByNation`
-  (`drift_player_repository.dart:483-530`) pass the save's `depthFrom`: the
-  youth hub, the inbox's intake and pyramid news
-  (`message_providers.dart:763,901,988`), and the youth squad pool.
+  (`drift_player_repository.dart:483-530`) take `depthFrom`: the youth hub
+  and the youth pools pass `YouthDepth.depthFrom` (`-backfillYears` with the
+  flag on, `null` with it off).
 - `newgenById` and `playersAt` (:597-686) resolve depth ids (a depth boy has
   a player page and, from stage 2, youth appearances).
-- Depth boys never enter the senior pool in stage 1. Whether the manager can
-  keep one beyond 19 ("promote") is a stage-3 direction (open question 1).
+- Depth boys never enter the senior pool in stage 1. Whether a depth player
+  who survives the U-21 pool may join the manager's own senior pool at 23 is
+  a stage-3 decision (it would change senior matches, so it cannot be stage
+  1's).
+- The inbox's intake and pyramid news keep reading the core intake only, so
+  their copy and counts are unchanged.
 
-### Existing saves: the depth gate
+### Existing saves: backfilled at once (owner answer 6)
 
-The pyramid promises "nothing is ever created mid-career"
-(`2026-08-05-youth-pyramid-design.md`). A depth boy of an intake year before
-the upgrade would appear at 12-18 from nowhere. So depth intakes are gated by
-the save:
-
-- A cycle-0 `draws_watched` marker `youthDepthFrom:<intakeYear>`.
-  - **New career**: written at creation beside the other world markers
-    (`career_providers.dart:560-590`) with `-backfillYears` (`-6`), so a new
-    save opens on the full pyramid.
-  - **Upgraded save**: written once, the first time the save is opened on
-    1.2.0 (the hub's load path, before any youth read), with `A + 1` where
-    `A = CareerService.agingYears(career)`. The first depth boys arrive with
-    the next December intake, at 11.
-  - No marker reads as "no depth" (`depthFrom == null`), so a race between the
-    stamp and a read can only under-show, never invent.
-- `depthFrom` is read once per career and cached in the player repository
-  beside its other per-career world reads.
-
-Consequence for an upgraded save: its U-19 side has no depth boys for up to
-six years and picks from the core intake (~22 eligible at 15-18), which is
-enough for a squad of 20 but thin after senior priority. Open question 2
-offers the alternative (backfill depth on upgrade, accepting boys "appearing").
+The first draft gated depth to intakes after the upgrade. The owner chose
+the backfill: an upgraded save gets the bigger pyramid at once, exactly as a
+new career does (`depthFrom = -backfillYears`), so its U-19 side is full from
+the first youth window. No marker is stored: `YouthDepth.depthFrom` is
+`-backfillYears` whenever the flag is on and `null` (no depth) when it is
+off, so a release build before stage 2 shows exactly today's pyramid.
 
 **Old saves' existing players do not vanish or change**: the core intake is
 untouched, so every stored newgen id (call-ups, appearances, ratings, goals,
-honours) resolves to the same man with the same attributes.
+honours) resolves to the same man with the same attributes. The depth boys
+are new ids in a slot range (500+) no save has ever stored.
+
+### Youth pools and their caps (owner answer 6)
+
+A nation's youth players sit in two pools:
+
+| Pool | Who | Maximum |
+|---|---|---|
+| U-19 pool | eligible for the current U-19 edition (born on or after its cut year), aged 15 or more | **40** |
+| U-21 pool | eligible for the current U-21 edition but no longer for the U-19 | **30** |
+
+Both minus the players released from the nation's youth pools
+(`youth_player_marks`, kind `released`). Under 15 is the pyramid, which has
+no cap. Why these numbers: a U-19 squad is 20 and needs about two players per
+place to choose from once the senior side has taken its share; five birth
+years of a core intake already give about 28, so 40 leaves room for the
+twelve best depth boys. The U-21 pool covers three birth years with the
+U-19 pool beneath it to call on, so 30 is enough for a squad of 23 with
+senior priority. Both are constants (`YouthPools.maxPool`), not structure.
+
+**Moving up and out.** Aging moves a whole birth year from the U-19 pool to
+the U-21 pool (it stops being U-19 eligible) and from the U-21 pool out of
+youth football (the core players among them are in the senior pool as
+today; depth players leave). The intake reaching 15 joins the U-19 pool. So
+the pools grow once a year, at the December aging step; whoever runs the side
+then cuts back to the maximum, and "the better ones move up, the worse are
+released" is the result.
+
+**Who cuts.**
+
+- **Coach-run side**: the coach cuts at the next hub load after the pool goes
+  over: he ranks the pool by `overall + 6 x (potential - 1)` plus his eye's
+  noise (`CallUpAdvice` noise for his tier: elite exact, good about 1.5,
+  basic about 4), keeps the maximum and releases the rest. Priority players
+  are never cut. The releases are stored and one inbox item names them
+  (`youthCoachCut`). Deterministic for `(career seed, team, aging year)`.
+- **Manager-run side**: nothing is cut for him. While the pool is over, the
+  hub shows a card ("U-19 pool: 46 of 40, release 6") and one inbox item per
+  team and aging year says so (`youthPoolOver`). The youth screen's Teams
+  view has a **Release players** sheet listing the pool weakest first, with
+  multi-select and a count of how many must go. Releasing is final.
+- **Other nations** (stage 2, they have no stored state): the same coach cut
+  applied statelessly on read (an elite eye, seeded by nation, team and aging
+  year), so their pools are always at the maximum.
+
+A release is final and applies to both youth pools of the nation (a player
+cut from the U-19 pool is not in the U-21 pool a year later). A core-intake
+player released from the youth pools is still in the senior pool: the
+senior side is never touched by a youth decision.
 
 ### Determinism, cache and cost
 
@@ -605,8 +706,8 @@ honours) resolves to the same man with the same attributes.
   depth. Stage 2's youth pools use a separate cache keyed `(career, team,
   years, windowKey)`.
 - Generating a depth intake costs what a core intake costs. Only intake
-  years whose boys are still under 19 can contribute, so `poolAt` loops
-  depth intakes over `max(depthFrom, A - 8) .. A` only: at most nine intakes
+  years whose boys are still under 23 can contribute, so `poolAt` loops
+  depth intakes over `max(depthFrom, A - 11) .. A` only: at most twelve intakes
   per nation per build, flat however long the save runs (the core loop, by
   contrast, walks every year since `-6`, :257). Stage 1 builds depth pools
   only for the manager's nation (youth hub, inbox, youth squads). Stage 2
@@ -619,14 +720,22 @@ honours) resolves to the same man with the same attributes.
 
 ### Data
 
-- `YouthRunBy { coach, manager }` per team (`YouthTeams.runBy`). Hiring sets
-  `coach`; "I'll run it myself" sets `manager`; firing returns to `manager`.
-- `YouthCoachMarket` mirrors `StaffMarket` (`staff.dart:171-307`): three
-  applicants per post per cycle (basic, good, elite), named from the same
-  name pools, deterministic from save seed and cycle. Ids in their own space:
+- `YouthRunBy { coach, manager }` per team (`YouthTeams.runBy`). Appointing
+  sets `coach`; "I'll run it myself" sets `manager`; releasing the coach
+  returns to `manager`.
+- `YouthCoachMarket` mirrors `StaffMarket` (`staff.dart:171-307`): a short
+  list of **four** fictional coaches per post per cycle, named from the same
+  name pools, deterministic from save seed and cycle. Their quality varies
+  and is drawn, not laid out basic/good/elite: each slot is elite 15%, good
+  35%, basic 50%, with at least one good-or-better coach on every list. As
+  nobody costs anything, the tier is the whole difference, so the list is
+  deliberately not always topped by an elite man; it refreshes each cycle.
+  Ids in their own space:
   `600_000_000 + cycle * 10000 + post * 1000 + tier * 100 + slot`
   (post 0 = U-21, 1 = U-19). This space is unused (checked against every
-  `idBase`) and is only ever stored in `youth_teams.coach_id`.
+  `idBase`) and is only ever stored in `youth_teams.coach_id`, beside the
+  coach's name and flag code (stored, because the list he came from
+  refreshes).
 - A separate enum and market, **not** new `StaffRole` values: `StaffRole.values`
   is iterated by the senior staff room, its card and the wage bill
   (`staff_providers.dart:53,73`, `staff_card.dart:208`, `staff.dart:49`), and
@@ -634,32 +743,12 @@ honours) resolves to the same man with the same attributes.
   Adding values there would put youth coaches into the budget screen's staff
   list and change the senior staff room.
 
-### Cost and contract
+### No cost (owner answer 1)
 
-| Tier | U-21 coach per cycle | U-19 coach per cycle |
-|---|---|---|
-| basic | 300,000 | 200,000 |
-| good | 800,000 | 500,000 |
-| elite | 1,600,000 | 1,000,000 |
-
-Priced against the senior staff table (400k / 1.2M / 2.8M,
-`staff.dart:39-44`) and `FederationFinance.centralGrant` 12M
-(`federation_finance.dart:55`): both elite youth coaches together cost less
-than one elite senior assistant.
-
-- Wages are a standing cost charged at the rollover like staff: added to
-  `rolloverMoney` (`host_bid_providers.dart:526-545`) and to the funds view's
-  wage line (`federation_service.dart:242-249`), so free funds already allow
-  for them everywhere the budget is shown.
-- **Contract**: to the end of the cycle, renewed automatically at each
-  rollover; the post's applicants refresh every cycle as staff do.
-- **Hire mid-career**: allowed when free funds cover one cycle's wage
-  (the free-funds guard the budget confirm uses, `budget_setup_screen.dart:193`).
-- **Fire mid-career**: severance of half a cycle's wage, taken from the
-  balance at once; the cycle's wage is then not charged at the rollover.
-  Disabled with an explanation when the balance cannot cover it.
-- Changing nation ends both contracts at no cost (they were the old
-  federation's).
+Youth coaches cost nothing: no wage, no severance, no line in the budget,
+the funds view or `rolloverMoney`. A coach stays until the manager releases
+him or changes nation (the coach was the federation's). The manager can
+appoint, change or release at any time from the youth setup page.
 
 ### Quality effects
 
@@ -704,8 +793,12 @@ Stage 1 stores and edits them; stage 2 reads them.
 
 **`YouthTeamSetup.defaults`** (what no row means): `runBy = manager`,
 `assistantPlays = true`, `tacticSource = senior`, `philosophy = balanced`, no
-priority players. Follow on, popups off. This is free, costs no decision to
-keep, and puts nothing new in the manager's way.
+priority players. Follow on, popups off. This costs no decision to keep and
+puts nothing new in the manager's way.
+
+**Everything in this subsection is behind `kYouthTeams`**: with the flag off
+the budget confirm goes to the hub as today, no `youthSetup` event, no inbox
+item, no Federation card.
 
 **New career.** The budget setup's confirm (`budget_setup_screen.dart:229-231`)
 goes to `/youth-setup?careerId=..&onboarding=1` instead of the hub when the
@@ -716,8 +809,8 @@ The hub's event list puts a `youthSetup` event right after the budget
 out is brought back to it once, not trapped. The tour (`tour_steps.dart:48-58`)
 gains one step on this page after the staff step.
 
-**Existing save.** On first open on 1.2.0: the `youthDepthFrom` marker
-(section 4) and one inbox message (`youthTeamsIntro`, filed once by message
+**Existing save.** On first open on 1.2.0 (flag on): the backfilled depth
+intake (section 4) and one inbox message (`youthTeamsIntro`, filed once by message
 key) explaining the new teams and that the assistant is playing their
 matches until told otherwise. The same `youthSetup` hub event is offered once
 and marked seen the moment it is offered, the pattern the manager-skills
@@ -727,8 +820,8 @@ screen.
 
 **Later.** A "Youth teams" card on the Federation screen
 (`finances_screen.dart`, beside `HostingCard` and `SponsorCard`, :126-128)
-shows who runs each side and their wages and opens the same page in edit
-mode, where the manager hires, fires and toggles the two preferences. The
+shows who runs each side and opens the same page in edit mode, where the
+manager appoints, releases and toggles the two preferences. The
 app-wide Settings screen has no career, so the toggles live with the save;
 the youth hub's menu links to the same page.
 
@@ -781,6 +874,11 @@ Today: `AppSegmentedTabBar` with Watching + five level tabs
 - **Pyramid**: the existing tabs unchanged (Watching, U-13 ... U-21), now with
   the depth boys, each row able to "Add as priority" for the side he is
   eligible for.
+- **Pool and release** (owner answer 6): each team card shows "Pool 46 / 40"
+  and, for a manager-run side over its maximum, a warning line and a
+  "Release players" button opening a sheet (weakest first, multi-select,
+  "Release N" confirm). A coach-run side's card shows the coach's latest cuts
+  instead.
 
 Tablet: the existing `TabletPage` + `TabletTabBar` layout
 (`youth_tablet_layout.dart:42,75`) with Teams as the first tab group: the two
@@ -824,20 +922,31 @@ run once under `ar`.
 | `youthPriorityTitle` | Priority players |
 | `youthSetupTitle` | Your youth teams |
 | `youthSetupIntro` | Choose who runs your U-21 and U-19 sides. You can change this later on the Federation screen. |
-| `youthSetupHire` | Hire a coach |
+| `youthSetupHire` | Appoint a coach |
 | `youthSetupRunMyself` | I'll run it myself |
 | `youthSetupAssistantPlays` | Let my assistant play the matches I skip |
 | `youthSetupFollow` | Follow youth results |
 | `youthSetupFollowSub` | Youth results appear in your schedule and results |
 | `youthSetupPopups` | Youth popups and inbox |
 | `youthSetupPopupsSub` | A short report after every youth match |
-| `youthSetupCostPerCycle` | {amount} a cycle |
-| `youthSetupCantAfford` | Not enough free funds this cycle |
 | `youthSetupConfirm` | Confirm |
 | `youthCoachFire` | Release the coach |
-| `youthCoachFireCost` | Severance: {amount} |
-| `youthCoachFireConfirm` | Release {coach}? He is owed {amount}. |
+| `youthCoachFireConfirm` | Release {coach}? You will run the side yourself until you appoint someone. |
+| `youthPoolCount` | Pool {count} / {max} |
+| `youthPoolOver` | {count} over the maximum: release players |
+| `youthPoolRelease` | Release players |
+| `youthPoolReleaseTitle` | Release from the {team} pool |
+| `youthPoolReleaseMust` | Choose at least {count} |
+| `youthPoolReleaseConfirm` | Release {count} |
+| `youthPoolReleased` | Released |
+| `hubYouthPoolOverTitle` | {team} pool is over the maximum |
+| `hubYouthPoolOverSub` | {count} too many: release players from the youth screen |
+| `msgYouthPoolOverTitle` | {team}: too many players in the pool |
+| `msgYouthPoolOverBody` | The {team} pool has {count} players and room for {max}. Release the ones you do not need from the youth screen. |
+| `msgYouthCoachCutTitle` | {coach} trims the {team} pool |
+| `msgYouthCoachCutBody` | To keep the pool at {max}, {coach} has released: {names}. |
 | `youthTeamsCardTitle` | Youth teams |
+| `youthCoachTierBasic` / `Good` / `Elite` | Promising / Experienced / Top-class |
 | `hubEventYouthSetup` | Set up your youth teams |
 | `hubEventYouthSetupSub` | U-21 and U-19: who runs them |
 | `msgYouthTeamsIntroTitle` | Your nation now fields youth teams |
@@ -869,7 +978,7 @@ Unit:
   - `poolAt` with `depthFrom: null` equals `poolAt` before the change for
     `minAge` 11, 15 and 17;
   - depth counts per age within ±10% of the table above over 200 nations;
-  - every depth boy gone by 19; none at four-star-plus potential above 1.30;
+  - no depth boy at 23 or older; none with potential above 1.30;
     none `bloomsLate`; none in any pool at `minAge 17` without `depthFrom`;
   - `newgenById` and `playersAt` resolve depth ids; `newgenSequence` never
     collides between core and depth;
@@ -882,8 +991,11 @@ Unit:
   short-squad fill from the band below; deterministic for a seed.
 - `youth_tactic_resolver_test`: live link follows a senior change; copy on
   switch to own; switching back keeps the youth rows.
-- `youth_coaching_test`: market of three per post per cycle, deterministic;
-  ids decode post/tier/cycle; wages per tier; severance; quality table.
+- `youth_coaching_test`: market of four per post per cycle, deterministic,
+  at least one good-or-better; ids decode post/tier/cycle; quality table.
+- `youth_pools_test`: pool membership by eligibility; caps; a coach cut
+  keeps the maximum, never a priority player, prefers the better players,
+  deterministic; a manager-run side is never cut.
 - `team_pref_key_test`: senior keys identical to today's literal strings; a
   youth key never equals a senior key.
 
@@ -898,16 +1010,16 @@ Data:
   with the career id renumbered.
 - Repository tests: writing a youth tactic, call-ups, familiarity and slot
   marks never changes a senior read, and the reverse.
-- `youth_depth_gate_test`: a new career stamps `-6`; an upgraded career
-  stamps `A + 1` once and never again; no marker means no depth.
+- `youth_depth_test`: `YouthDepth.depthFrom` is `-6` with the flag on and
+  null off; `byNation` never returns a depth id.
 - Inbox intake report (`test/unit/messages/intake_report_test.dart`) and the
   youth tests (`test/unit/squad/youth_*_test.dart`) updated for depth boys.
 
 Widget:
 
 - youth setup page: onboarding flow from the budget confirm to the hub;
-  defaults preselected; an unaffordable coach disabled; edit mode from the
-  Federation card; hire and fire update free funds.
+  defaults preselected; edit mode from the Federation card; appoint and
+  release; with the flag off the budget confirm goes straight to the hub.
 - team switcher: senior screen has no override; U-21 tactics screen edits do
   not touch the senior tactic; linked banner shown for `senior` source.
 - youth hub: Teams and Pyramid segments; phone, tablet, and `ar` (RTL).
@@ -944,8 +1056,8 @@ tested:
 | Riverpod overrides leak: a provider not overridden reads the senior one inside the youth scope | `youthTeamOverrides` | the Classic override list is the template; a widget test fails if a youth-scoped screen ever calls the senior `TacticsRepository` (a throwing fake bound to team 0 in that scope) |
 | Depth gate stamped after a youth read | hub load path | no marker reads as no depth; the stamp is idempotent |
 | Simulation cost in stage 2 | youth pools for ~55 nations per window | depth loop bounded to nine intakes; separate cache; perf probe added in stage 2 |
-| Budget: youth page comes after the allocation, so a manager who allocated everything cannot hire | onboarding | the page shows free funds and disables what he cannot afford; the budget page gets a one-line hint that youth coaches are hired next from what is left (open question 3) |
-| Old saves' U-19 sides thin for six years | depth gate | acceptable by design; open question 2 |
+| Stage 1 UI seen in a release build before stage 2 | every new screen and hub event | `kYouthTeams` is `!kReleaseMode`; a widget test turns the provider off and checks the budget confirm, the hub and the youth screen are as before |
+| A cut removes a player who mattered | coach cut | core players stay senior regardless; priority players are never cut; the inbox names everyone cut |
 | Name pools: 7 more names a year per nation | namer | depth sequences are separate; pools already wrap (`names(index % names.length)`) |
 
 ---
@@ -967,8 +1079,10 @@ tested:
   F-1, finals in June of odd years; U-19 qualifying in autumn and spring,
   finals each July; World U-20 in May-June of odd years. A Calendar2-style
   cycle marker (`youth1`) gates the new calendar so a save's cycle in
-  progress keeps its schedule; youth competitions start at the next rollover
-  (or the next season for the annual U-19, open question 5).
+  progress keeps its schedule; in an upgraded save every youth competition,
+  the annual U-19 included, starts in the NEXT cycle (owner answer 3).
+- **Discipline.** Youth bookings and bans go to the youth team's
+  `player_absences` rows; injuries to the team 0 row (owner answer 2).
 - **Match play and delegation.** Coach-run and assistant-played matches run
   through the background path (`_playBackground`) with the youth pool, the
   coach's squad and XI, and `ratingBonus` from `YouthCoaching`; a manager-run
@@ -987,28 +1101,23 @@ tested:
 - **Engine.** `MatchTeam.nationId` holds the team id; kit, flag and name
   resolve `TeamId.nationOf`; nothing else in the engine reads the id.
 
-## Open questions for the owner
+## Open questions: answered
 
-1. **Depth boys at 19.** Stage 1 releases every depth boy by 19 so the senior
-   pool cannot change. Should the manager be able to keep one ("promote", a
-   stored decision for his own nation only, stage 3), or should depth boys
-   stay strictly youth football?
-2. **Old saves' depth.** Gate depth to intakes after the upgrade (designed:
-   honest, no boy appears from nowhere, thin U-19 for up to six years), or
-   backfill depth on upgrade (full U-19 at once, but 40-odd boys aged 11-18
-   appear overnight)?
-3. **Budget order.** Keep the youth page after the budget allocation (as
-   asked; a fully allocated budget leaves nothing for coaches), or show youth
-   coach hiring inside the budget page's staff section and keep the youth page
-   for run-by and notification choices only?
-4. **Bans across teams.** Absences stay per player (as asked), so a U-21 red
-   card can rule a player out of the next senior match. Keep, or make bans
-   competition-family-specific in stage 2 (injuries stay shared)?
-5. **First youth competitions in an upgraded save.** Start at the next
-   rollover (clean, consistent with Calendar2), or the next season?
-6. **Naturalised players** in youth sides: eligible if young enough
-   (realistic, rare), or never?
-7. **Stage 1 visibility.** Ship stage 1's UI (setup page, switcher, Teams tab)
-   only when stage 2's matches land in the same 1.2.0 build, or behind a flag
-   until then? The depth intake and migration are safe to ship either way.
-8. **Coach prices** (table in section 5) and **squad sizes** (23 / 20): confirm.
+The first draft's questions 1-8 are answered above ("Owner answers"):
+1 (depth boys at 19) and 2 (old saves' depth) by answer 6, 3 (budget order)
+and the coach prices of 8 by answer 1, 4 by answer 2, 5 by answer 3, 6 by
+answer 4, 7 by answer 5, squad sizes of 8 by answer 7.
+
+## Owner decisions still open
+
+1. **Free coaches and the obvious pick.** With no price, the best coach on
+   the list is always the right choice. The list's tiers are drawn (not
+   always an elite man on it), which keeps the choice alive only across
+   cycles. Is that enough, or should coaches differ in something besides
+   quality (style, a philosophy they insist on, a preference for young
+   players)?
+2. **Depth players at 23.** Stage 1 lets a depth player who survives the
+   U-21 pool leave the game at 23. Should the manager's OWN nation be able
+   to keep one in the senior pool (stage 3)? It would change senior matches,
+   so it cannot be stage 1's.
+3. **Pool maxima** 40 (U-19) and 30 (U-21): confirm.
