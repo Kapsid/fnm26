@@ -132,9 +132,12 @@ void main() {
     final id = save.careerId;
     final c = save.container;
     late bool over;
-    final pools = c.listen(youthPoolsProvider(id).future, (_, _) {});
-    addTearDown(pools.close);
     await tester.runAsync(() async {
+      // Listened here, in the real zone, like everything this block reads:
+      // a provider first built in the test's fake-async zone waits there for
+      // a pump that never comes while `runAsync` runs.
+      final pools = c.listen(youthPoolsProvider(id).future, (_, _) {});
+      addTearDown(pools.close);
       // This year's review has run (the academy's silent first trim), and
       // then a birth year arrives: the pool is over again, the manager's to
       // cut. Stand-in for the next aging step: mark the review and lift the

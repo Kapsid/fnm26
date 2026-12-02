@@ -97,6 +97,14 @@ class MessageService {
       } on Object catch (e, st) {
         AppLog.error('youth pool review', e, st);
       }
+      // The review reads the youth pools through autoDispose providers
+      // (the senior squad and all under it), which Riverpod lets go on a
+      // later turn of the event loop. One turn here lets them go before the
+      // sync carries on: left pending past the sync they outlived it into
+      // the next read of the same providers, and in the widget tests (a new
+      // save's first sync runs in the real zone) the match preview, built
+      // next in fake async, never finished.
+      await Future<void>.delayed(Duration.zero);
     }
     final comp = _ref.read(competitionRepositoryProvider);
     // The news is STORED AS MEANING and written when it is read, so the inbox

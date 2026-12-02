@@ -60,9 +60,12 @@ void main() {
     final c = save.container;
     final id = save.careerId;
     late List<Player> pool;
-    final sub = c.listen(youthPoolsProvider(id).future, (_, _) {});
-    addTearDown(sub.close);
     await tester.runAsync(() async {
+      // Listened here, in the real zone, like everything this block reads:
+      // a provider first built in the test's fake-async zone waits there for
+      // a pump that never comes while `runAsync` runs.
+      final sub = c.listen(youthPoolsProvider(id).future, (_, _) {});
+      addTearDown(sub.close);
       // The save's first review (the academy's silent trim to the maximum)
       // runs from the inbox sync; run it now so it cannot race the screen.
       await c.read(youthPoolServiceProvider).review(id);
