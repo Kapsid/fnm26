@@ -90,6 +90,7 @@ typedef _Run = ({
 /// FNV-1a over a canonical dump of the senior tables after one cycle.
 Future<_Run> seniorCycleFingerprint({
   Future<void> Function(ProviderContainer, int careerId, int nationId)? before,
+  Future<void> Function(ProviderContainer, int careerId, int nationId)? after,
 }) async {
   final nations =
       (jsonDecode(File('assets/data/nations.json').readAsStringSync())
@@ -141,6 +142,7 @@ Future<_Run> seniorCycleFingerprint({
       'stopped on ${hub!.career.inGameDate}, '
       'champion ${hub.championNationId}',
     );
+    await after?.call(container, career.id, career.nationId);
     final youth = await container
         .read(youthCompetitionRepositoryProvider)
         .fixtures(career.id);
