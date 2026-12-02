@@ -18986,10 +18986,36 @@ class AppLocalizationsJa extends AppLocalizations {
   String get youthPhilosophyDevelopment => '最年少を育てる';
 
   @override
-  String get youthSetupIntro => '各チームに監督を任命するか、自分で率いてください。いつでも変更できます。';
+  String get youthSetupIntro => '各チームを協会の監督に任せるか、自分で率いてください。いつでも変更できます。';
 
   @override
   String get youthSetupRunMyself => '自分で率いる';
+
+  @override
+  String get youthSetupCoach => '監督';
+
+  @override
+  String get youthSetupCoachSub => '協会の監督がメンバーを選び、試合を指揮する';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return '監督の質: $tier(ユースアカデミーのレベルによる)';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'このチームは協会の監督が率いる';
+
+  @override
+  String get youthCoachReadOnly => 'このチームは協会の監督が率いる。戦術と招集を変えるには自分で率いてください。';
+
+  @override
+  String get teamSeniorLabel => 'A代表';
+
+  @override
+  String get hubEventYouthSetupSub => 'U-21とU-19を誰が率いるか選ぶ';
+
+  @override
+  String get tourYouthBody => '各ユース代表を協会の監督に任せるか、自分で率いてください。いつでも変更できます。';
 
   @override
   String get youthSetupFollow => 'ユースの結果を追う';
@@ -19029,13 +19055,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coachが$teamプールを整理';
+  String msgYouthCoachCutTitle(String team) {
+    return '監督が$teamプールを整理';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'プールを$max人に保つため、$coachは次の選手を外した: $names。';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'プールを$max人に保つため、監督は次の選手を外した: $names。';
   }
 
   @override
@@ -19046,18 +19072,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get youthSetupContinue => '続ける';
-
-  @override
-  String get youthCoachStyle0 => '後方から組み立てる';
-
-  @override
-  String get youthCoachStyle1 => '高い位置から激しくプレス';
-
-  @override
-  String get youthCoachStyle2 => '若手に機会を与える';
-
-  @override
-  String get youthCoachStyle3 => '組織的で負けにくい';
 
   @override
   String get youthHubTitle => 'ユースハブ';
@@ -19101,9 +19115,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get youthCompetitionsEmpty => '開催中のユース選手権はまだありません。';
-
-  @override
-  String get youthCoachChange => '変更';
 
   @override
   String get youthInstructionsTitle => '監督への指示';

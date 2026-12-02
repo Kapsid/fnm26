@@ -10,7 +10,6 @@ import 'package:fnm/data/repositories/drift_tactic_familiarity_repository.dart';
 import 'package:fnm/data/repositories/drift_tactics_repository.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
-import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 
 /// Drift-backed [YouthTeamRepository].
@@ -35,11 +34,6 @@ class DriftYouthTeamRepository implements YouthTeamRepository {
     if (row == null) return YouthTeamSetup.defaults;
     return YouthTeamSetup(
       runBy: row.runBy,
-      coachId: row.coachId,
-      coachTier: StaffTier.values[row.coachTier.clamp(0, 3)],
-      coachName: row.coachName,
-      coachCountry: row.coachCountry,
-      coachHiredCycle: row.coachHiredCycle,
       assistantPlays: row.assistantPlays,
       tacticSource: row.tacticSource,
       philosophy: row.philosophy,
@@ -54,11 +48,15 @@ class DriftYouthTeamRepository implements YouthTeamRepository {
           careerId: careerId,
           teamId: teamId,
           runBy: Value(setup.runBy),
-          coachId: Value(setup.coachId),
-          coachTier: Value(setup.coachTier.index),
-          coachName: Value(setup.coachName),
-          coachCountry: Value(setup.coachCountry),
-          coachHiredCycle: Value(setup.coachHiredCycle),
+          // The coach columns of schema 61 (an id, tier, name and flag from
+          // the short list the owner dropped on 2026-12-02) stay empty: the
+          // coach is the federation's, unnamed, his quality read from the
+          // Youth Academy. Kept, not dropped, so schema 61 needs no rework.
+          coachId: const Value(null),
+          coachTier: const Value(0),
+          coachName: const Value(null),
+          coachCountry: const Value(null),
+          coachHiredCycle: const Value(null),
           assistantPlays: Value(setup.assistantPlays),
           tacticSource: Value(setup.tacticSource),
           philosophy: Value(setup.philosophy),

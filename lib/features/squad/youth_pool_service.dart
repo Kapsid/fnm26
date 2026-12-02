@@ -44,7 +44,7 @@ class YouthPoolService {
   }
 
   /// Reviews both of [careerId]'s youth sides, once per aging year each.
-  /// [force] reviews a side again (a coach just appointed). Callers that show
+  /// [force] reviews a side again (just handed to the coach). Callers that show
   /// the pools refresh them afterwards from their own ref.
   Future<void> review(int careerId, {bool force = false}) async {
     final comp = _ref.read(competitionRepositoryProvider);
@@ -55,6 +55,7 @@ class YouthPoolService {
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     if (career == null) return;
     final l = _ref.read(appLocalizationsProvider);
+    final coachTier = await _read(youthCoachTierProvider(careerId).future);
     for (final team in teams) {
       final kind = reviewKind(team.teamId, pools.agingYears);
       if (!force && await comp.hasWatchedDraw(careerId, 0, kind)) continue;
@@ -73,7 +74,7 @@ class YouthPoolService {
           max: max,
           // The academy's own first trim reads straight; a coach with his
           // own eye.
-          eye: team.setup.hasCoach ? team.setup.coachTier : StaffTier.elite,
+          eye: team.setup.hasCoach ? coachTier : StaffTier.elite,
           seed: career.rngSeed ^ team.teamId ^ (pools.agingYears * 0x9E37),
           keep: keep,
         );
@@ -90,13 +91,9 @@ class YouthPoolService {
           careerId: careerId,
           dedupKey: 'youthCut:${team.teamId}:${pools.agingYears}',
           category: 'youth',
-          title: MsgText(MsgKey.msgYouthCoachCutTitle, [
-            team.setup.coachName ?? '',
-            label,
-          ]),
+          title: MsgText(MsgKey.msgYouthCoachCutTitle, [label]),
           body: MsgText(MsgKey.msgYouthCoachCutBody, [
             max,
-            team.setup.coachName ?? '',
             [for (final id in cut) byId[id]?.name ?? '$id'].join(', '),
           ]),
           year: YouthEligibility.seasonYear(pools.agingYears),

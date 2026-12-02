@@ -348,16 +348,6 @@ class _TeamCard extends StatelessWidget {
           Text(_teamLabel(l, team.level), style: AppTypography.titleMedium),
           const SizedBox(height: AppSpacing.xs),
           YouthBadge(s.hasCoach ? l.youthBadgeCoach : l.youthBadgeMine),
-          if (s.hasCoach) ...[
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              s.coachName ?? '',
-              style: AppTypography.bodySmall,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            YouthStars(YouthCoachMarket.starsOf(s.coachTier)),
-          ],
           const SizedBox(height: AppSpacing.sm),
           Text(
             l.youthNoForm,

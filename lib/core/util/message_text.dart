@@ -810,8 +810,8 @@ String renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.mgrChangesTitle => l.mgrChangesTitle,
     MsgKey.msgYouthPoolOverTitle => l.msgYouthPoolOverTitle(s(0)),
     MsgKey.msgYouthPoolOverBody => l.msgYouthPoolOverBody(s(0), n(1), n(2)),
-    MsgKey.msgYouthCoachCutTitle => l.msgYouthCoachCutTitle(s(0), s(1)),
-    MsgKey.msgYouthCoachCutBody => l.msgYouthCoachCutBody(n(0), s(1), s(2)),
+    MsgKey.msgYouthCoachCutTitle => l.msgYouthCoachCutTitle(s(0)),
+    MsgKey.msgYouthCoachCutBody => l.msgYouthCoachCutBody(n(0), s(1)),
   };
 }
 

@@ -20126,10 +20126,40 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Numește un antrenor pentru fiecare echipă sau condu-o chiar tu. Poți schimba oricând.';
+      'Lasă antrenorul federației să conducă fiecare echipă sau condu-o chiar tu. Poți schimba oricând.';
 
   @override
   String get youthSetupRunMyself => 'O conduc chiar eu';
+
+  @override
+  String get youthSetupCoach => 'Antrenor';
+
+  @override
+  String get youthSetupCoachSub =>
+      'Antrenorul federației alege lotul și conduce meciurile';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Nivelul antrenorului: $tier, după nivelul Academiei de juniori';
+  }
+
+  @override
+  String get youthTeamRunByCoach =>
+      'Antrenorul federației conduce această echipă';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Antrenorul federației conduce această echipă. Condu-o chiar tu ca să-i schimbi tactica și convocările.';
+
+  @override
+  String get teamSeniorLabel => 'Seniori';
+
+  @override
+  String get hubEventYouthSetupSub => 'Alege cine conduce U21 și U19';
+
+  @override
+  String get tourYouthBody =>
+      'Lasă antrenorul federației să conducă fiecare echipă de tineret sau condu-o chiar tu. Poți schimba oricând.';
 
   @override
   String get youthSetupFollow => 'Urmărește rezultatele tinerilor';
@@ -20171,13 +20201,13 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach reduce lotul $team';
+  String msgYouthCoachCutTitle(String team) {
+    return 'Antrenorul reduce lotul $team';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Ca lotul să rămână la $max, $coach i-a eliberat pe: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Ca lotul să rămână la $max, antrenorul i-a eliberat pe: $names.';
   }
 
   @override
@@ -20188,18 +20218,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Continuă';
-
-  @override
-  String get youthCoachStyle0 => 'Construiește din spate';
-
-  @override
-  String get youthCoachStyle1 => 'Presează sus și dur';
-
-  @override
-  String get youthCoachStyle2 => 'Le dă o șansă celor mai tineri';
-
-  @override
-  String get youthCoachStyle3 => 'Organizat și greu de învins';
 
   @override
   String get youthHubTitle => 'Centrul de tineret';
@@ -20245,9 +20263,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get youthCompetitionsEmpty =>
       'Încă nu se desfășoară niciun campionat de tineret.';
-
-  @override
-  String get youthCoachChange => 'Schimbă';
 
   @override
   String get youthInstructionsTitle => 'Instrucțiunile tale pentru antrenor';

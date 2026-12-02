@@ -20029,10 +20029,39 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Imenujte izbornika za svaku momčad ili je vodite sami. To možete promijeniti bilo kada.';
+      'Prepustite svaku momčad izborniku saveza ili je vodite sami. To možete promijeniti bilo kada.';
 
   @override
   String get youthSetupRunMyself => 'Vodit ću sam';
+
+  @override
+  String get youthSetupCoach => 'Izbornik';
+
+  @override
+  String get youthSetupCoachSub =>
+      'Izbornik saveza bira momčad i vodi utakmice';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Kvaliteta izbornika: $tier, prema razini Akademije mladih';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'Ovu momčad vodi izbornik saveza';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Ovu momčad vodi izbornik saveza. Vodite je sami da biste mijenjali taktiku i pozive.';
+
+  @override
+  String get teamSeniorLabel => 'A-momčad';
+
+  @override
+  String get hubEventYouthSetupSub => 'Odaberite tko vodi U-21 i U-19';
+
+  @override
+  String get tourYouthBody =>
+      'Prepustite svaku mladu reprezentaciju izborniku saveza ili je vodite sami. To možete promijeniti bilo kada.';
 
   @override
   String get youthSetupFollow => 'Prati rezultate mladih';
@@ -20074,13 +20103,13 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach smanjuje skupinu $team';
+  String msgYouthCoachCutTitle(String team) {
+    return 'Izbornik smanjuje skupinu $team';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Kako bi skupina ostala na $max, $coach je otpustio: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Kako bi skupina ostala na $max, izbornik je otpustio: $names.';
   }
 
   @override
@@ -20091,18 +20120,6 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Nastavi';
-
-  @override
-  String get youthCoachStyle0 => 'Gradi igru odostraga';
-
-  @override
-  String get youthCoachStyle1 => 'Visoki i čvrsti presing';
-
-  @override
-  String get youthCoachStyle2 => 'Daje priliku najmlađima';
-
-  @override
-  String get youthCoachStyle3 => 'Organiziran i teško ga je pobijediti';
 
   @override
   String get youthHubTitle => 'Središte mladih';
@@ -20147,9 +20164,6 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get youthCompetitionsEmpty => 'Još nema prvenstva mladih u tijeku.';
-
-  @override
-  String get youthCoachChange => 'Promijeni';
 
   @override
   String get youthInstructionsTitle => 'Vaše upute izborniku';

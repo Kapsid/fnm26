@@ -19600,10 +19600,40 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'हर टीम के लिए कोच नियुक्त करें या खुद चलाएं। आप इसे कभी भी बदल सकते हैं।';
+      'हर टीम फेडरेशन के कोच को सौंपें या खुद चलाएं। आप इसे कभी भी बदल सकते हैं।';
 
   @override
   String get youthSetupRunMyself => 'मैं खुद संभालूंगा';
+
+  @override
+  String get youthSetupCoach => 'कोच';
+
+  @override
+  String get youthSetupCoachSub =>
+      'फेडरेशन का कोच टीम चुनता है और मैच खेलता है';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'कोच का स्तर: $tier, यूथ एकेडमी के स्तर के अनुसार';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'यह टीम फेडरेशन का कोच चलाता है';
+
+  @override
+  String get youthCoachReadOnly =>
+      'यह टीम फेडरेशन का कोच चलाता है। इसकी रणनीति और चयन बदलने के लिए इसे खुद चलाएं।';
+
+  @override
+  String get teamSeniorLabel => 'सीनियर';
+
+  @override
+  String get hubEventYouthSetupSub =>
+      'चुनें कि अंडर-21 और अंडर-19 टीमें कौन चलाएगा';
+
+  @override
+  String get tourYouthBody =>
+      'हर युवा टीम फेडरेशन के कोच को सौंपें या खुद चलाएं। आप इसे कभी भी बदल सकते हैं।';
 
   @override
   String get youthSetupFollow => 'युवा नतीजों पर नज़र';
@@ -19644,13 +19674,13 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach ने $team पूल छोटा किया';
+  String msgYouthCoachCutTitle(String team) {
+    return 'कोच ने $team पूल छोटा किया';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'पूल को $max पर रखने के लिए $coach ने इन्हें हटाया: $names।';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'पूल को $max पर रखने के लिए कोच ने इन्हें हटाया: $names।';
   }
 
   @override
@@ -19661,18 +19691,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'आगे बढ़ें';
-
-  @override
-  String get youthCoachStyle0 => 'पीछे से खेल बनाते हैं';
-
-  @override
-  String get youthCoachStyle1 => 'ऊंचा और कड़ा दबाव';
-
-  @override
-  String get youthCoachStyle2 => 'सबसे युवाओं को मौका देते हैं';
-
-  @override
-  String get youthCoachStyle3 => 'संगठित और हराना मुश्किल';
 
   @override
   String get youthHubTitle => 'युवा केंद्र';
@@ -19717,9 +19735,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get youthCompetitionsEmpty => 'अभी कोई युवा चैंपियनशिप नहीं चल रही।';
-
-  @override
-  String get youthCoachChange => 'बदलें';
 
   @override
   String get youthInstructionsTitle => 'कोच के लिए आपके निर्देश';

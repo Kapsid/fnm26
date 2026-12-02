@@ -7,7 +7,6 @@ import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_squad_repository.dart';
 import 'package:fnm/domain/entities/team_id.dart';
-import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
@@ -83,13 +82,7 @@ void main() {
       await repo.save(
         id,
         u21Team,
-        YouthTeamSetup.defaults.appoint((
-          id: YouthCoachMarket.idBase + 1,
-          name: 'A Coach',
-          country: 'eng',
-          post: TeamLevel.u21,
-          tier: StaffTier.elite,
-        ), 0),
+        YouthTeamSetup.defaults.copyWith(runBy: YouthRunBy.coach),
       );
       final star = squads[0].players.first.id;
       final named = {

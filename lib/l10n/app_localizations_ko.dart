@@ -19037,10 +19037,36 @@ class AppLocalizationsKo extends AppLocalizations {
   String get youthPhilosophyDevelopment => '어린 선수 우선 기용';
 
   @override
-  String get youthSetupIntro => '팀마다 감독을 선임하거나 직접 이끄세요. 언제든 바꿀 수 있습니다.';
+  String get youthSetupIntro => '팀마다 협회 감독에게 맡기거나 직접 이끄세요. 언제든 바꿀 수 있습니다.';
 
   @override
   String get youthSetupRunMyself => '직접 맡겠습니다';
+
+  @override
+  String get youthSetupCoach => '감독';
+
+  @override
+  String get youthSetupCoachSub => '협회 감독이 명단을 정하고 경기를 치릅니다';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return '감독 수준: $tier, 유소년 아카데미 레벨에 따름';
+  }
+
+  @override
+  String get youthTeamRunByCoach => '이 팀은 협회 감독이 이끕니다';
+
+  @override
+  String get youthCoachReadOnly => '이 팀은 협회 감독이 이끕니다. 전술과 소집을 바꾸려면 직접 이끄세요.';
+
+  @override
+  String get teamSeniorLabel => 'A대표';
+
+  @override
+  String get hubEventYouthSetupSub => 'U-21과 U-19를 누가 이끌지 정하세요';
+
+  @override
+  String get tourYouthBody => '연령별 대표팀마다 협회 감독에게 맡기거나 직접 이끄세요. 언제든 바꿀 수 있습니다.';
 
   @override
   String get youthSetupFollow => '연령별 결과 보기';
@@ -19080,13 +19106,13 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach 감독, $team 풀 정리';
+  String msgYouthCoachCutTitle(String team) {
+    return '감독, $team 풀 정리';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return '풀을 $max명으로 유지하려고 $coach 감독이 방출한 선수: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return '풀을 $max명으로 유지하려고 감독이 방출한 선수: $names.';
   }
 
   @override
@@ -19097,18 +19123,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get youthSetupContinue => '계속';
-
-  @override
-  String get youthCoachStyle0 => '후방 빌드업 중시';
-
-  @override
-  String get youthCoachStyle1 => '높고 강한 압박';
-
-  @override
-  String get youthCoachStyle2 => '어린 선수에게 기회를 줌';
-
-  @override
-  String get youthCoachStyle3 => '조직적이고 지지 않는 축구';
 
   @override
   String get youthHubTitle => '유스 허브';
@@ -19152,9 +19166,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get youthCompetitionsEmpty => '진행 중인 연령별 대회가 아직 없습니다.';
-
-  @override
-  String get youthCoachChange => '변경';
 
   @override
   String get youthInstructionsTitle => '감독에게 내리는 지시';

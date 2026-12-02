@@ -9,6 +9,7 @@ import 'package:fnm/data/repositories/drift_squad_repository.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
+import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
@@ -17,7 +18,7 @@ import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/domain/services/squad/youth_squad_selection.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
-import 'package:fnm/features/federation/staff_providers.dart';
+import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 
 /// The two youth levels, U-21 first (the order squads are picked in).
@@ -169,6 +170,7 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
     absences: squad.absences,
   );
   final db = ref.watch(appDatabaseProvider);
+  final coachTier = await ref.watch(youthCoachTierProvider(careerId).future);
   final claimed = {...senior};
   final out = <YouthSquad>[];
   for (final team in teams) {
@@ -205,7 +207,7 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
         philosophy: team.setup.philosophy,
         // A coach reads with his own eye; the manager's default is the
         // straight read, no noise.
-        eye: team.setup.hasCoach ? team.setup.coachTier : StaffTier.elite,
+        eye: team.setup.hasCoach ? coachTier : StaffTier.elite,
         formation: formation,
         absences: squad.absences,
         seed: career.rngSeed ^ team.teamId ^ pools.agingYears,
@@ -230,35 +232,15 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
   return out;
 });
 
-/// The short list of coaches each youth post offers this cycle, U-21 first.
-final AutoDisposeFutureProviderFamily<
-  Map<TeamLevel, List<YouthCoachCandidate>>,
-  int
->
-youthCoachListProvider = FutureProvider.autoDispose
-    .family<Map<TeamLevel, List<YouthCoachCandidate>>, int>((
-      ref,
-      careerId,
-    ) async {
-      final career = await ref.watch(careerRepositoryProvider).byId(careerId);
-      if (career == null) return const {};
-      final namePool = await staffNamePool(ref.watch, careerId);
-      final nations = await ref
-          .watch(nationRepositoryProvider)
-          .forCareer(careerId);
-      final home = nations
-          .where((n) => n.id == career.nationId)
-          .firstOrNull
-          ?.code
-          .toLowerCase();
-      return {
-        for (final level in youthLevels)
-          level: YouthCoachMarket.forPost(
-            saveSeed: career.rngSeed,
-            cycle: career.cyclePointer,
-            post: level,
-            namePool: namePool,
-            home: home,
-          ),
-      };
+/// How good the federation's youth coach is: read from the Youth Academy
+/// building's level ([YouthCoaching.coachTier]). Both sides share him.
+final AutoDisposeFutureProviderFamily<StaffTier, int> youthCoachTierProvider =
+    FutureProvider.autoDispose.family<StaffTier, int>((ref, careerId) async {
+      final buildings = await ref.watch(
+        federationBuildingsProvider(careerId).future,
+      );
+      final academy = buildings
+          .where((b) => b.department == Department.youth)
+          .firstOrNull;
+      return YouthCoaching.coachTier(academy?.level ?? 0);
     });

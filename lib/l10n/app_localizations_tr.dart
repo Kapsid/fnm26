@@ -19607,10 +19607,41 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Her takıma bir teknik direktör atayın ya da kendiniz yönetin. Bunu istediğiniz zaman değiştirebilirsiniz.';
+      'Her takımı federasyonun teknik direktörüne bırakın ya da kendiniz yönetin. Bunu istediğiniz zaman değiştirebilirsiniz.';
 
   @override
   String get youthSetupRunMyself => 'Kendim yöneteceğim';
+
+  @override
+  String get youthSetupCoach => 'Teknik direktör';
+
+  @override
+  String get youthSetupCoachSub =>
+      'Federasyonun teknik direktörü kadroyu seçer ve maçları yönetir';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Teknik direktörün seviyesi: $tier, Gençlik Akademisi seviyesine göre';
+  }
+
+  @override
+  String get youthTeamRunByCoach =>
+      'Bu takımı federasyonun teknik direktörü yönetiyor';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Bu takımı federasyonun teknik direktörü yönetiyor. Taktiğini ve kadrosunu değiştirmek için kendiniz yönetin.';
+
+  @override
+  String get teamSeniorLabel => 'A Milli';
+
+  @override
+  String get hubEventYouthSetupSub =>
+      'U21 ve U19 takımlarını kimin yöneteceğini seçin';
+
+  @override
+  String get tourYouthBody =>
+      'Her genç milli takımı federasyonun teknik direktörüne bırakın ya da kendiniz yönetin. Bunu istediğiniz zaman değiştirebilirsiniz.';
 
   @override
   String get youthSetupFollow => 'Genç takım sonuçlarını takip et';
@@ -19652,13 +19683,13 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach, $team havuzunu daraltıyor';
+  String msgYouthCoachCutTitle(String team) {
+    return 'Teknik direktör $team havuzunu daraltıyor';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Havuzu $max kişide tutmak için $coach şu oyuncuları bıraktı: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Havuzu $max kişide tutmak için teknik direktör şu oyuncuları bıraktı: $names.';
   }
 
   @override
@@ -19669,18 +19700,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Devam';
-
-  @override
-  String get youthCoachStyle0 => 'Oyunu geriden kurar';
-
-  @override
-  String get youthCoachStyle1 => 'Önde ve sert pres yapar';
-
-  @override
-  String get youthCoachStyle2 => 'En gençlere şans verir';
-
-  @override
-  String get youthCoachStyle3 => 'Disiplinli ve yenmesi zor';
 
   @override
   String get youthHubTitle => 'Gençlik merkezi';
@@ -19726,9 +19745,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get youthCompetitionsEmpty =>
       'Henüz süren bir gençler şampiyonası yok.';
-
-  @override
-  String get youthCoachChange => 'Değiştir';
 
   @override
   String get youthInstructionsTitle => 'Teknik direktöre talimatlarınız';

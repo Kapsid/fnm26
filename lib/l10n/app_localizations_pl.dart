@@ -19894,10 +19894,39 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Wyznacz trenera dla każdego zespołu albo prowadź go sam. Możesz to zmienić w każdej chwili.';
+      'Powierz każdy zespół trenerowi związku albo prowadź go sam. Możesz to zmienić w każdej chwili.';
 
   @override
   String get youthSetupRunMyself => 'Poprowadzę sam';
+
+  @override
+  String get youthSetupCoach => 'Trener';
+
+  @override
+  String get youthSetupCoachSub =>
+      'Trener związku wybiera kadrę i prowadzi mecze';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Poziom trenera: $tier, zależnie od poziomu akademii';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'Ten zespół prowadzi trener związku';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Ten zespół prowadzi trener związku. Prowadź go sam, aby zmieniać taktykę i powołania.';
+
+  @override
+  String get teamSeniorLabel => 'Seniorzy';
+
+  @override
+  String get hubEventYouthSetupSub => 'Wybierz, kto poprowadzi U-21 i U-19';
+
+  @override
+  String get tourYouthBody =>
+      'Powierz każdą reprezentację młodzieżową trenerowi związku albo prowadź ją sam. Możesz to zmienić w każdej chwili.';
 
   @override
   String get youthSetupFollow => 'Śledź wyniki młodzieżówek';
@@ -19939,13 +19968,13 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach odchudza pulę $team';
+  String msgYouthCoachCutTitle(String team) {
+    return 'Trener odchudza pulę $team';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Aby pula liczyła $max, $coach zwolnił: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Aby pula liczyła $max, trener zwolnił: $names.';
   }
 
   @override
@@ -19956,18 +19985,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Dalej';
-
-  @override
-  String get youthCoachStyle0 => 'Buduje od tyłu';
-
-  @override
-  String get youthCoachStyle1 => 'Pressuje wysoko i mocno';
-
-  @override
-  String get youthCoachStyle2 => 'Daje szansę najmłodszym';
-
-  @override
-  String get youthCoachStyle3 => 'Zorganizowany i trudny do pokonania';
 
   @override
   String get youthHubTitle => 'Centrum młodzieży';
@@ -20013,9 +20030,6 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get youthCompetitionsEmpty =>
       'Nie trwają jeszcze żadne mistrzostwa młodzieżowe.';
-
-  @override
-  String get youthCoachChange => 'Zmień';
 
   @override
   String get youthInstructionsTitle => 'Twoje wskazówki dla trenera';

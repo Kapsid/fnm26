@@ -19544,10 +19544,39 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Bổ nhiệm HLV cho từng đội, hoặc tự dẫn dắt. Bạn có thể đổi bất cứ lúc nào.';
+      'Giao từng đội cho HLV của liên đoàn, hoặc tự dẫn dắt. Bạn có thể đổi bất cứ lúc nào.';
 
   @override
   String get youthSetupRunMyself => 'Tôi sẽ tự dẫn dắt';
+
+  @override
+  String get youthSetupCoach => 'HLV';
+
+  @override
+  String get youthSetupCoachSub =>
+      'HLV của liên đoàn chọn đội hình và chỉ đạo các trận đấu';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Chất lượng HLV: $tier, theo cấp Học viện trẻ';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'HLV của liên đoàn dẫn dắt đội này';
+
+  @override
+  String get youthCoachReadOnly =>
+      'HLV của liên đoàn dẫn dắt đội này. Hãy tự dẫn dắt để thay đổi chiến thuật và danh sách triệu tập.';
+
+  @override
+  String get teamSeniorLabel => 'Đội tuyển';
+
+  @override
+  String get hubEventYouthSetupSub => 'Chọn người dẫn dắt U21 và U19';
+
+  @override
+  String get tourYouthBody =>
+      'Giao từng đội trẻ cho HLV của liên đoàn, hoặc tự dẫn dắt. Bạn có thể đổi bất cứ lúc nào.';
 
   @override
   String get youthSetupFollow => 'Theo dõi kết quả đội trẻ';
@@ -19588,13 +19617,13 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach rút gọn nhóm $team';
+  String msgYouthCoachCutTitle(String team) {
+    return 'HLV rút gọn nhóm $team';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Để giữ nhóm ở mức $max, $coach đã loại: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Để giữ nhóm ở mức $max, HLV đã loại: $names.';
   }
 
   @override
@@ -19605,18 +19634,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Tiếp tục';
-
-  @override
-  String get youthCoachStyle0 => 'Triển khai bóng từ phần sân nhà';
-
-  @override
-  String get youthCoachStyle1 => 'Pressing tầm cao, quyết liệt';
-
-  @override
-  String get youthCoachStyle2 => 'Trao cơ hội cho lứa trẻ nhất';
-
-  @override
-  String get youthCoachStyle3 => 'Kỷ luật và khó bị đánh bại';
 
   @override
   String get youthHubTitle => 'Trung tâm trẻ';
@@ -19661,9 +19678,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get youthCompetitionsEmpty => 'Chưa có giải trẻ nào diễn ra.';
-
-  @override
-  String get youthCoachChange => 'Thay đổi';
 
   @override
   String get youthInstructionsTitle => 'Chỉ đạo của bạn cho HLV';

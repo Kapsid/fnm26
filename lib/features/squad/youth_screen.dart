@@ -13,7 +13,6 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
-import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart';

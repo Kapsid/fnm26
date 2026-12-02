@@ -19797,10 +19797,39 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Stel voor elk team een trainer aan, of leid het zelf. Je kunt dit altijd wijzigen.';
+      'Laat elk team leiden door de bondscoach of leid het zelf. Je kunt dit altijd wijzigen.';
 
   @override
   String get youthSetupRunMyself => 'Ik doe het zelf';
+
+  @override
+  String get youthSetupCoach => 'Trainer';
+
+  @override
+  String get youthSetupCoachSub =>
+      'De trainer van de bond kiest de selectie en speelt de wedstrijden';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Niveau van de trainer: $tier, naar het niveau van de jeugdacademie';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'De trainer van de bond leidt dit team';
+
+  @override
+  String get youthCoachReadOnly =>
+      'De trainer van de bond leidt dit team. Leid het zelf om tactiek en selecties te wijzigen.';
+
+  @override
+  String get teamSeniorLabel => 'Senioren';
+
+  @override
+  String get hubEventYouthSetupSub => 'Kies wie Jong en Onder 19 leidt';
+
+  @override
+  String get tourYouthBody =>
+      'Laat elk jeugdteam leiden door de trainer van de bond of leid het zelf. Je kunt dit altijd wijzigen.';
 
   @override
   String get youthSetupFollow => 'Jeugduitslagen volgen';
@@ -19841,13 +19870,13 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach dunt de groep $team uit';
+  String msgYouthCoachCutTitle(String team) {
+    return 'De trainer dunt de groep $team uit';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Om de groep op $max te houden, heeft $coach laten gaan: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Om de groep op $max te houden, heeft de trainer laten gaan: $names.';
   }
 
   @override
@@ -19858,18 +19887,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Doorgaan';
-
-  @override
-  String get youthCoachStyle0 => 'Bouwt op van achteruit';
-
-  @override
-  String get youthCoachStyle1 => 'Zet hoog en fel druk';
-
-  @override
-  String get youthCoachStyle2 => 'Geeft de jongsten een kans';
-
-  @override
-  String get youthCoachStyle3 => 'Georganiseerd en moeilijk te verslaan';
 
   @override
   String get youthHubTitle => 'Jeugdcentrum';
@@ -19914,9 +19931,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get youthCompetitionsEmpty => 'Er loopt nog geen jeugdkampioenschap.';
-
-  @override
-  String get youthCoachChange => 'Wijzigen';
 
   @override
   String get youthInstructionsTitle => 'Jouw instructies aan de trainer';

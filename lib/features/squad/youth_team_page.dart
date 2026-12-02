@@ -15,6 +15,8 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
+import 'package:fnm/features/federation/staff_card.dart';
+import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
@@ -23,16 +25,8 @@ import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
-/// The words for coach style [index] (`YouthCoachMarket.styleOf`).
-String youthCoachStyle(AppLocalizations l, int index) => switch (index) {
-  0 => l.youthCoachStyle0,
-  1 => l.youthCoachStyle1,
-  2 => l.youthCoachStyle2,
-  _ => l.youthCoachStyle3,
-};
-
-/// One youth side's page: who runs it, the manager's instructions, and the
-/// squad for the window. The next match and the group table arrive with the
+/// One youth side's page: who runs it (the federation's coach, or the
+/// manager), the manager's instructions, and the squad for the window. The next match and the group table arrive with the
 /// youth competitions (stage 2).
 class YouthTeamPage extends ConsumerWidget {
   const YouthTeamPage({required this.careerId, required this.level, super.key});
@@ -49,6 +43,7 @@ class YouthTeamPage extends ConsumerWidget {
     final squads = ref.watch(youthSquadsProvider(careerId)).valueOrNull;
     final squad = squads?.where((s) => s.level == level).firstOrNull;
     final formation = ref.watch(currentFormationProvider(careerId)).valueOrNull;
+    final coachTier = ref.watch(youthCoachTierProvider(careerId)).valueOrNull;
     if (team == null || pools == null) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -80,37 +75,60 @@ class YouthTeamPage extends ConsumerWidget {
       children: [
         AppCard(
           key: Key('youthTeam.coach.${level.name}'),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    YouthBadge(
-                      s.hasCoach ? l.youthBadgeCoach : l.youthBadgeMine,
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      s.hasCoach ? s.coachName ?? '' : l.youthTeamRunByYou,
-                      style: AppTypography.titleMedium,
-                    ),
-                    if (s.hasCoach) ...[
-                      YouthStars(YouthCoachMarket.starsOf(s.coachTier)),
-                      Text(
-                        youthCoachStyle(
-                          l,
-                          YouthCoachMarket.styleOf(s.coachId!),
-                        ),
-                        style: muted,
-                      ),
-                    ],
-                  ],
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: YouthBadge(
+                  s.hasCoach ? l.youthBadgeCoach : l.youthBadgeMine,
                 ),
               ),
-              TextButton(
-                onPressed: () =>
-                    context.push('${Routes.youthSetup}?careerId=$careerId'),
-                child: Text(l.youthCoachChange),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                s.hasCoach ? l.youthTeamRunByCoach : l.youthTeamRunByYou,
+                style: AppTypography.titleMedium,
+              ),
+              if (s.hasCoach && coachTier != null)
+                Text(
+                  l.youthCoachQuality(tierName(l, coachTier)),
+                  style: muted,
+                ),
+              const SizedBox(height: AppSpacing.sm),
+              SegmentedButton<YouthRunBy>(
+                key: Key('youthTeam.runBy.${level.name}'),
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(
+                    value: YouthRunBy.coach,
+                    label: Text(
+                      l.youthSetupCoach,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  ButtonSegment(
+                    value: YouthRunBy.manager,
+                    label: Text(
+                      l.youthSetupRunMyself,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+                selected: {s.runBy},
+                onSelectionChanged: (v) async {
+                  await save(s.copyWith(runBy: v.first));
+                  if (v.first != YouthRunBy.coach) return;
+                  // Handed to the coach with the pool over its maximum: he
+                  // trims it now.
+                  await ref
+                      .read(youthPoolServiceProvider)
+                      .review(careerId, force: true);
+                  ref
+                    ..invalidate(youthPoolsProvider(careerId))
+                    ..invalidate(youthSquadsProvider(careerId));
+                },
               ),
             ],
           ),

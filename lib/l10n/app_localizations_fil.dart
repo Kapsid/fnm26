@@ -19724,10 +19724,41 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Magtalaga ng coach sa bawat team, o ikaw na ang humawak. Mababago mo ito anumang oras.';
+      'Hayaang ang coach ng federation ang humawak sa bawat team, o ikaw na ang humawak. Mababago mo ito anumang oras.';
 
   @override
   String get youthSetupRunMyself => 'Ako na ang hahawak';
+
+  @override
+  String get youthSetupCoach => 'Coach';
+
+  @override
+  String get youthSetupCoachSub =>
+      'Ang coach ng federation ang pipili ng squad at maglalaro ng mga laban';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Galing ng coach: $tier, batay sa level ng Youth Academy';
+  }
+
+  @override
+  String get youthTeamRunByCoach =>
+      'Ang coach ng federation ang humahawak sa team na ito';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Ang coach ng federation ang humahawak sa team na ito. Ikaw na ang humawak para baguhin ang taktika at call-ups.';
+
+  @override
+  String get teamSeniorLabel => 'Senior';
+
+  @override
+  String get hubEventYouthSetupSub =>
+      'Piliin kung sino ang hahawak sa U-21 at U-19';
+
+  @override
+  String get tourYouthBody =>
+      'Hayaang ang coach ng federation ang humawak sa bawat youth team, o ikaw na ang humawak. Mababago mo ito anumang oras.';
 
   @override
   String get youthSetupFollow => 'Sundan ang resulta ng youth';
@@ -19769,13 +19800,13 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return 'Binawasan ni $coach ang $team pool';
+  String msgYouthCoachCutTitle(String team) {
+    return 'Binawasan ng coach ang $team pool';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Para manatili sa $max ang pool, pinakawalan ni $coach sina: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Para manatili sa $max ang pool, pinakawalan ng coach sina: $names.';
   }
 
   @override
@@ -19786,18 +19817,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Magpatuloy';
-
-  @override
-  String get youthCoachStyle0 => 'Nagbubuo mula sa likod';
-
-  @override
-  String get youthCoachStyle1 => 'Mataas at matinding pressing';
-
-  @override
-  String get youthCoachStyle2 => 'Binibigyan ng pagkakataon ang pinakabata';
-
-  @override
-  String get youthCoachStyle3 => 'Organisado at mahirap talunin';
 
   @override
   String get youthHubTitle => 'Youth hub';
@@ -19843,9 +19862,6 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get youthCompetitionsEmpty =>
       'Wala pang youth championship na tumatakbo.';
-
-  @override
-  String get youthCoachChange => 'Palitan';
 
   @override
   String get youthInstructionsTitle => 'Ang mga utos mo sa coach';

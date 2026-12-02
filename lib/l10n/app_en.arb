@@ -30329,13 +30329,50 @@
   "@youthPhilosophyDevelopment": {
     "description": "Youth philosophy: favour the youngest players."
   },
-  "youthSetupIntro": "Appoint a coach for each side, or run it yourself. You can change this at any time.",
+  "youthSetupIntro": "Let the federation's coach run each side, or run it yourself. You can change this at any time.",
   "@youthSetupIntro": {
-    "description": "Youth setup page: the one-line explainer."
+    "description": "Youth setup page: the one-line explainer. The coach is the federation's, unnamed; there is no list to pick from."
   },
   "youthSetupRunMyself": "I'll run it myself",
   "@youthSetupRunMyself": {
     "description": "Youth setup: the manager runs the side himself."
+  },
+  "youthSetupCoach": "Coach",
+  "@youthSetupCoach": {
+    "description": "Youth setup: the federation's (unnamed) coach runs the side."
+  },
+  "youthSetupCoachSub": "The federation's coach picks the squad and plays the matches",
+  "@youthSetupCoachSub": {
+    "description": "Youth setup: what the coach option means."
+  },
+  "youthCoachQuality": "Coach quality: {tier}, from your Youth Academy level",
+  "@youthCoachQuality": {
+    "description": "Youth team page: how good the federation's youth coach is. tier is Basic, Good or Elite.",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "youthTeamRunByCoach": "The federation's coach runs this side",
+  "@youthTeamRunByCoach": {
+    "description": "Youth team card: the federation's coach runs this side."
+  },
+  "youthCoachReadOnly": "The federation's coach runs this side. Run it yourself to change its tactics and call-ups.",
+  "@youthCoachReadOnly": {
+    "description": "Tactics and call-up screens of a youth side the coach runs: they are read-only."
+  },
+  "teamSeniorLabel": "Senior",
+  "@teamSeniorLabel": {
+    "description": "Team switcher segment: the senior national side (beside U-21 and U-19). Short."
+  },
+  "hubEventYouthSetupSub": "Choose who runs the U-21 and U-19 sides",
+  "@hubEventYouthSetupSub": {
+    "description": "Hub event subtitle: choose who runs the two youth sides."
+  },
+  "tourYouthBody": "Let the federation's coach run each youth side, or run it yourself. You can change it at any time.",
+  "@tourYouthBody": {
+    "description": "Guided tour step on the youth setup page."
   },
   "youthSetupFollow": "Follow youth results",
   "@youthSetupFollow": {
@@ -30407,27 +30444,21 @@
       }
     }
   },
-  "msgYouthCoachCutTitle": "{coach} trims the {team} pool",
+  "msgYouthCoachCutTitle": "The coach trims the {team} pool",
   "@msgYouthCoachCutTitle": {
     "description": "Inbox title: the youth coach released players to keep the pool at its maximum.",
     "placeholders": {
-      "coach": {
-        "type": "String"
-      },
       "team": {
         "type": "String"
       }
     }
   },
-  "msgYouthCoachCutBody": "To keep the pool at {max}, {coach} has released: {names}.",
+  "msgYouthCoachCutBody": "To keep the pool at {max}, the coach has released: {names}.",
   "@msgYouthCoachCutBody": {
     "description": "Inbox body: who the youth coach released.",
     "placeholders": {
       "max": {
         "type": "int"
-      },
-      "coach": {
-        "type": "String"
       },
       "names": {
         "type": "String"
@@ -30445,22 +30476,6 @@
   "youthSetupContinue": "Continue",
   "@youthSetupContinue": {
     "description": "Youth setup page: save and go on."
-  },
-  "youthCoachStyle0": "Builds from the back",
-  "@youthCoachStyle0": {
-    "description": "A youth coach's style, a short line on the list of coaches."
-  },
-  "youthCoachStyle1": "Presses high and hard",
-  "@youthCoachStyle1": {
-    "description": "A youth coach's style, a short line on the list of coaches."
-  },
-  "youthCoachStyle2": "Gives the youngest a chance",
-  "@youthCoachStyle2": {
-    "description": "A youth coach's style, a short line on the list of coaches."
-  },
-  "youthCoachStyle3": "Organised and hard to beat",
-  "@youthCoachStyle3": {
-    "description": "A youth coach's style, a short line on the list of coaches."
   },
   "youthHubTitle": "Youth hub",
   "@youthHubTitle": {
@@ -30526,10 +30541,6 @@
   "youthCompetitionsEmpty": "No youth championship under way yet.",
   "@youthCompetitionsEmpty": {
     "description": "Youth hub: no youth competition yet."
-  },
-  "youthCoachChange": "Change",
-  "@youthCoachChange": {
-    "description": "Youth team page: change who runs the side."
   },
   "youthInstructionsTitle": "Your instructions to the coach",
   "@youthInstructionsTitle": {

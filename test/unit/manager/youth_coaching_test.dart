@@ -3,62 +3,35 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 
 void main() {
-  const pool = {
-    'nor': ['Ola Hansen', 'Per Berg', 'Kari Lund', 'Nils Dahl'],
-    'ger': ['Hans Weber', 'Uwe Krause', 'Jens Vogel'],
-    'bra': ['Joao Silva', 'Paulo Costa'],
-  };
-
-  List<YouthCoachCandidate> list(int seed, int cycle, TeamLevel post) =>
-      YouthCoachMarket.forPost(
-        saveSeed: seed,
-        cycle: cycle,
-        post: post,
-        namePool: pool,
-        home: 'nor',
+  test(
+    'the coach follows the Youth Academy: 1-3 basic, 4-6 good, 7+ elite',
+    () {
+      expect(
+        [
+          for (var level = 1; level <= 10; level++)
+            YouthCoaching.coachTier(level),
+        ],
+        [
+          StaffTier.basic,
+          StaffTier.basic,
+          StaffTier.basic,
+          StaffTier.good,
+          StaffTier.good,
+          StaffTier.good,
+          StaffTier.elite,
+          StaffTier.elite,
+          StaffTier.elite,
+          StaffTier.elite,
+        ],
       );
-
-  test('four coaches per post, deterministic, ids decode', () {
-    for (final post in [TeamLevel.u21, TeamLevel.u19]) {
-      for (var cycle = 0; cycle < 6; cycle++) {
-        final a = list(77, cycle, post);
-        expect(a, list(77, cycle, post));
-        expect(a, hasLength(YouthCoachMarket.candidatesPerPost));
-        expect({for (final c in a) c.id}, hasLength(4));
-        expect(a.any((c) => c.tier != StaffTier.basic), isTrue);
-        for (final c in a) {
-          expect(YouthCoachMarket.isCandidateId(c.id), isTrue);
-          expect(YouthCoachMarket.tierOf(c.id), c.tier);
-          expect(YouthCoachMarket.postOf(c.id), post);
-          expect(YouthCoachMarket.cycleOf(c.id), cycle);
-          expect(c.tier, isNot(StaffTier.none));
-          expect(pool.keys, contains(c.country));
-        }
-      }
-    }
-  });
-
-  test('quality varies: the list is not always topped by an elite man', () {
-    final tops = <StaffTier>{};
-    final elites = <int>[];
-    for (var seed = 0; seed < 60; seed++) {
-      final l = list(seed, 0, TeamLevel.u21);
-      tops.add(l.first.tier);
-      elites.add(l.where((c) => c.tier == StaffTier.elite).length);
-    }
-    expect(tops, containsAll([StaffTier.good, StaffTier.elite]));
-    expect(elites.where((e) => e == 0), isNotEmpty);
-  });
-
-  test('the posts and cycles draw different lists', () {
-    expect(list(5, 0, TeamLevel.u21), isNot(list(5, 0, TeamLevel.u19)));
-    expect(list(5, 0, TeamLevel.u21), isNot(list(5, 1, TeamLevel.u21)));
-  });
+      // A save with no academy at all still has a (basic) coach.
+      expect(YouthCoaching.coachTier(0), StaffTier.basic);
+    },
+  );
 
   test('the eye: the coach, or the assistant one step down, or caretaker', () {
     expect(
@@ -112,18 +85,16 @@ void main() {
     expect(d.hasCoach, isFalse);
   });
 
-  test('appoint and release a coach', () {
-    final c = list(9, 2, TeamLevel.u19).first;
-    final s = YouthTeamSetup.defaults
-        .copyWith(philosophy: YouthPhilosophy.development)
-        .appoint(c, 2);
+  test('the coach takes over and hands back, the directions kept', () {
+    final s = YouthTeamSetup.defaults.copyWith(
+      runBy: YouthRunBy.coach,
+      philosophy: YouthPhilosophy.development,
+    );
     expect(s.hasCoach, isTrue);
-    expect(s.coachName, c.name);
-    expect(s.coachTier, c.tier);
-    expect(s.coachHiredCycle, 2);
-    final back = s.withoutCoach();
-    expect(back.runBy, YouthRunBy.manager);
-    expect(back.coachId, isNull);
+    final back = s.copyWith(runBy: YouthRunBy.manager);
+    expect(back.hasCoach, isFalse);
     expect(back.philosophy, YouthPhilosophy.development);
+    expect(back, isNot(s));
+    expect(back.copyWith(runBy: YouthRunBy.coach), s);
   });
 }

@@ -19772,10 +19772,40 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Nimitä kullekin joukkueelle valmentaja tai johda itse. Voit muuttaa tätä milloin tahansa.';
+      'Anna liiton valmentajan johtaa kumpaakin joukkuetta tai johda itse. Voit muuttaa tätä milloin tahansa.';
 
   @override
   String get youthSetupRunMyself => 'Hoidan sen itse';
+
+  @override
+  String get youthSetupCoach => 'Valmentaja';
+
+  @override
+  String get youthSetupCoachSub =>
+      'Liiton valmentaja valitsee joukkueen ja pelaa ottelut';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Valmentajan taso: $tier, nuorisoakatemian tason mukaan';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'Liiton valmentaja johtaa tätä joukkuetta';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Liiton valmentaja johtaa tätä joukkuetta. Johda sitä itse muuttaaksesi taktiikkaa ja valintoja.';
+
+  @override
+  String get teamSeniorLabel => 'A-maajoukkue';
+
+  @override
+  String get hubEventYouthSetupSub =>
+      'Valitse, kuka johtaa U21- ja U19-joukkueita';
+
+  @override
+  String get tourYouthBody =>
+      'Anna liiton valmentajan johtaa kutakin nuorisomaajoukkuetta tai johda itse. Voit muuttaa tätä milloin tahansa.';
 
   @override
   String get youthSetupFollow => 'Seuraa nuorten tuloksia';
@@ -19817,13 +19847,13 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach karsii $team-ryhmää';
+  String msgYouthCoachCutTitle(String team) {
+    return 'Valmentaja karsii $team-ryhmää';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Pitääkseen ryhmän $max pelaajassa $coach vapautti: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Pitääkseen ryhmän $max pelaajassa valmentaja vapautti: $names.';
   }
 
   @override
@@ -19834,18 +19864,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Jatka';
-
-  @override
-  String get youthCoachStyle0 => 'Rakentaa takaa';
-
-  @override
-  String get youthCoachStyle1 => 'Prässää korkealta ja kovaa';
-
-  @override
-  String get youthCoachStyle2 => 'Antaa nuorimmille mahdollisuuden';
-
-  @override
-  String get youthCoachStyle3 => 'Järjestelmällinen ja vaikea voittaa';
 
   @override
   String get youthHubTitle => 'Nuorisokeskus';
@@ -19891,9 +19909,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get youthCompetitionsEmpty =>
       'Nuorten mestaruuskilpailuja ei ole vielä käynnissä.';
-
-  @override
-  String get youthCoachChange => 'Vaihda';
 
   @override
   String get youthInstructionsTitle => 'Ohjeesi valmentajalle';

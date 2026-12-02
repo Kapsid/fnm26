@@ -10,8 +10,6 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/team_id.dart';
-import 'package:fnm/domain/services/manager/youth_coaching.dart';
-import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -67,17 +65,13 @@ class YouthTeamsCard extends ConsumerWidget {
                         Expanded(
                           child: Text(
                             t.setup.hasCoach
-                                ? t.setup.coachName ?? ''
+                                ? l.youthTeamRunByCoach
                                 : l.youthTeamRunByYou,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTypography.bodyMedium,
                           ),
                         ),
-                        if (t.setup.hasCoach)
-                          YouthStars(
-                            YouthCoachMarket.starsOf(t.setup.coachTier),
-                          ),
                       ],
                     ),
                   ),

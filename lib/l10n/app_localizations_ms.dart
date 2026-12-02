@@ -19666,10 +19666,41 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Lantik jurulatih untuk setiap pasukan, atau kendalikan sendiri. Anda boleh mengubahnya bila-bila masa.';
+      'Serahkan setiap pasukan kepada jurulatih persekutuan, atau kendalikan sendiri. Anda boleh mengubahnya bila-bila masa.';
 
   @override
   String get youthSetupRunMyself => 'Saya kendalikan sendiri';
+
+  @override
+  String get youthSetupCoach => 'Jurulatih';
+
+  @override
+  String get youthSetupCoachSub =>
+      'Jurulatih persekutuan memilih skuad dan mengendalikan perlawanan';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Kualiti jurulatih: $tier, mengikut tahap Akademi Belia';
+  }
+
+  @override
+  String get youthTeamRunByCoach =>
+      'Jurulatih persekutuan mengendalikan pasukan ini';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Jurulatih persekutuan mengendalikan pasukan ini. Kendalikan sendiri untuk mengubah taktik dan panggilannya.';
+
+  @override
+  String get teamSeniorLabel => 'Senior';
+
+  @override
+  String get hubEventYouthSetupSub =>
+      'Pilih siapa yang mengendalikan B-21 dan B-19';
+
+  @override
+  String get tourYouthBody =>
+      'Serahkan setiap pasukan remaja kepada jurulatih persekutuan, atau kendalikan sendiri. Anda boleh mengubahnya bila-bila masa.';
 
   @override
   String get youthSetupFollow => 'Ikuti keputusan remaja';
@@ -19711,13 +19742,13 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach mengecilkan kumpulan $team';
+  String msgYouthCoachCutTitle(String team) {
+    return 'Jurulatih mengecilkan kumpulan $team';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Bagi mengekalkan kumpulan pada $max, $coach telah melepaskan: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Bagi mengekalkan kumpulan pada $max, jurulatih telah melepaskan: $names.';
   }
 
   @override
@@ -19728,18 +19759,6 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Teruskan';
-
-  @override
-  String get youthCoachStyle0 => 'Membina dari belakang';
-
-  @override
-  String get youthCoachStyle1 => 'Menekan tinggi dan keras';
-
-  @override
-  String get youthCoachStyle2 => 'Memberi peluang kepada yang termuda';
-
-  @override
-  String get youthCoachStyle3 => 'Tersusun dan sukar ditewaskan';
 
   @override
   String get youthHubTitle => 'Hab remaja';
@@ -19785,9 +19804,6 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get youthCompetitionsEmpty =>
       'Belum ada kejohanan remaja yang berlangsung.';
-
-  @override
-  String get youthCoachChange => 'Tukar';
 
   @override
   String get youthInstructionsTitle => 'Arahan anda kepada jurulatih';

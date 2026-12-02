@@ -19604,10 +19604,40 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Tunjuk pelatih untuk tiap tim, atau pimpin sendiri. Anda bisa mengubahnya kapan saja.';
+      'Serahkan tiap tim kepada pelatih federasi, atau pimpin sendiri. Anda bisa mengubahnya kapan saja.';
 
   @override
   String get youthSetupRunMyself => 'Saya pimpin sendiri';
+
+  @override
+  String get youthSetupCoach => 'Pelatih';
+
+  @override
+  String get youthSetupCoachSub =>
+      'Pelatih federasi memilih skuad dan memainkan pertandingan';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Kualitas pelatih: $tier, sesuai level Akademi Muda';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'Pelatih federasi memimpin tim ini';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Pelatih federasi memimpin tim ini. Pimpin sendiri untuk mengubah taktik dan pemanggilannya.';
+
+  @override
+  String get teamSeniorLabel => 'Senior';
+
+  @override
+  String get hubEventYouthSetupSub =>
+      'Pilih siapa yang memimpin tim U-21 dan U-19';
+
+  @override
+  String get tourYouthBody =>
+      'Serahkan tiap tim muda kepada pelatih federasi, atau pimpin sendiri. Anda bisa mengubahnya kapan saja.';
 
   @override
   String get youthSetupFollow => 'Ikuti hasil tim muda';
@@ -19649,13 +19679,13 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach memangkas kelompok $team';
+  String msgYouthCoachCutTitle(String team) {
+    return 'Pelatih memangkas kelompok $team';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Agar kelompok tetap $max orang, $coach melepas: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Agar kelompok tetap $max orang, pelatih melepas: $names.';
   }
 
   @override
@@ -19666,18 +19696,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Lanjut';
-
-  @override
-  String get youthCoachStyle0 => 'Membangun dari belakang';
-
-  @override
-  String get youthCoachStyle1 => 'Menekan tinggi dan keras';
-
-  @override
-  String get youthCoachStyle2 => 'Memberi kesempatan yang termuda';
-
-  @override
-  String get youthCoachStyle3 => 'Rapi dan sulit dikalahkan';
 
   @override
   String get youthHubTitle => 'Pusat tim muda';
@@ -19723,9 +19741,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get youthCompetitionsEmpty =>
       'Belum ada kejuaraan tim muda yang berjalan.';
-
-  @override
-  String get youthCoachChange => 'Ganti';
 
   @override
   String get youthInstructionsTitle => 'Instruksi Anda untuk pelatih';

@@ -11,9 +11,8 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
+import 'package:fnm/features/federation/staff_card.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
-import 'package:fnm/features/squad/youth_screen.dart';
-import 'package:fnm/features/squad/youth_team_page.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -23,8 +22,8 @@ import 'package:go_router/go_router.dart';
 /// confirmed.
 const String youthSetupKind = 'youthSetup';
 
-/// Who runs the youth teams: per side, a short list of fictional coaches of
-/// varied quality (free to appoint, owner 2026-12-02) or "I'll run it
+/// Who runs the youth teams: per side, the federation's coach (unnamed, his
+/// quality following the Youth Academy, owner 2026-12-02) or "I'll run it
 /// myself", and the two notification switches.
 ///
 /// [onboarding] shows the career-start step (progress dots; Continue goes on
@@ -45,9 +44,9 @@ class YouthSetupScreen extends ConsumerStatefulWidget {
 }
 
 class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
-  /// The chosen coach per side; null is "I'll run it myself". Absent until
-  /// the stored choice is read.
-  final Map<TeamLevel, YouthCoachCandidate?> _choice = {};
+  /// Who runs each side, as chosen here. Absent until the stored choice is
+  /// read.
+  final Map<TeamLevel, YouthRunBy> _choice = {};
   bool? _follow;
   bool? _popups;
   bool _busy = false;
@@ -56,26 +55,15 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final teams = ref.watch(youthTeamsProvider(widget.careerId)).valueOrNull;
-    final lists = ref
-        .watch(youthCoachListProvider(widget.careerId))
-        .valueOrNull;
+    final tier = ref.watch(youthCoachTierProvider(widget.careerId)).valueOrNull;
     final prefs = ref.watch(youthPrefsProvider(widget.careerId)).valueOrNull;
-    if (teams == null || lists == null || prefs == null) {
+    if (teams == null || prefs == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     final follow = _follow ?? prefs.follow;
     final popups = _popups ?? prefs.popups;
-    YouthCoachCandidate? stored(YouthTeam t) => t.setup.hasCoach
-        ? (
-            id: t.setup.coachId!,
-            name: t.setup.coachName ?? '',
-            country: t.setup.coachCountry ?? '',
-            post: t.level,
-            tier: t.setup.coachTier,
-          )
-        : null;
     for (final t in teams) {
-      _choice.putIfAbsent(t.level, () => stored(t));
+      _choice.putIfAbsent(t.level, () => t.setup.runBy);
     }
     return Scaffold(
       appBar: AppBar(
@@ -96,6 +84,16 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
               color: AppColors.onSurfaceVariant,
             ),
           ),
+          if (tier != null) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              l.youthCoachQuality(tierName(l, tier)),
+              key: const Key('youthSetup.quality'),
+              style: AppTypography.bodySmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+          ],
           for (final t in teams) ...[
             const SizedBox(height: AppSpacing.md),
             Text(
@@ -107,48 +105,22 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
             const SizedBox(height: AppSpacing.sm),
             AppCard(
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-              child: RadioGroup<int>(
-                groupValue: _choice[t.level]?.id ?? 0,
-                onChanged: (id) => setState(() {
-                  final all = [
-                    ?stored(t),
-                    ...?lists[t.level],
-                  ];
-                  _choice[t.level] = all.where((c) => c.id == id).firstOrNull;
-                }),
+              child: RadioGroup<YouthRunBy>(
+                groupValue: _choice[t.level],
+                onChanged: (v) {
+                  if (v != null) setState(() => _choice[t.level] = v);
+                },
                 child: Column(
                   children: [
-                    for (final c in [
-                      if (stored(t) case final s?
-                          when !(lists[t.level] ?? const []).any(
-                            (c) => c.id == s.id,
-                          ))
-                        s,
-                      ...?lists[t.level],
-                    ])
-                      RadioListTile<int>(
-                        key: Key('youthSetup.coach.${c.id}'),
-                        value: c.id,
-                        title: Row(
-                          children: [
-                            Flexible(
-                              child: Text(
-                                c.name,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            const SizedBox(width: AppSpacing.sm),
-                            YouthStars(YouthCoachMarket.starsOf(c.tier)),
-                          ],
-                        ),
-                        subtitle: Text(
-                          youthCoachStyle(l, YouthCoachMarket.styleOf(c.id)),
-                        ),
-                      ),
-                    RadioListTile<int>(
+                    RadioListTile<YouthRunBy>(
+                      key: Key('youthSetup.coach.${t.level.name}'),
+                      value: YouthRunBy.coach,
+                      title: Text(l.youthSetupCoach),
+                      subtitle: Text(l.youthSetupCoachSub),
+                    ),
+                    RadioListTile<YouthRunBy>(
                       key: Key('youthSetup.self.${t.level.name}'),
-                      value: 0,
+                      value: YouthRunBy.manager,
                       title: Text(l.youthSetupRunMyself),
                     ),
                   ],
@@ -228,17 +200,12 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
   }) async {
     setState(() => _busy = true);
     final repo = ref.read(youthTeamRepositoryProvider);
-    final career = await ref
-        .read(careerRepositoryProvider)
-        .byId(widget.careerId);
     for (final t in teams) {
-      final c = _choice[t.level];
-      final next = c == null
-          ? t.setup.withoutCoach()
-          : c.id == t.setup.coachId
-          ? t.setup
-          : t.setup.appoint(c, career?.cyclePointer ?? 0);
-      await repo.save(widget.careerId, t.teamId, next);
+      await repo.save(
+        widget.careerId,
+        t.teamId,
+        t.setup.copyWith(runBy: _choice[t.level] ?? t.setup.runBy),
+      );
     }
     await repo.setPrefs(widget.careerId, follow: follow, popups: popups);
     await ref
@@ -248,7 +215,8 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
       ..invalidate(youthTeamsProvider(widget.careerId))
       ..invalidate(youthPrefsProvider(widget.careerId))
       ..invalidate(youthSquadsProvider(widget.careerId));
-    // A coach just appointed to a pool over its maximum trims it now.
+    // A side just handed to the coach with its pool over the maximum is
+    // trimmed now.
     await ref
         .read(youthPoolServiceProvider)
         .review(widget.careerId, force: true);

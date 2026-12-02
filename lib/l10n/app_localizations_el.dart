@@ -19804,10 +19804,41 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Ορίστε προπονητή για κάθε ομάδα ή αναλάβετέ την εσείς. Μπορείτε να το αλλάξετε όποτε θέλετε.';
+      'Αφήστε τον προπονητή της ομοσπονδίας να κουμαντάρει κάθε ομάδα ή αναλάβετέ την εσείς. Μπορείτε να το αλλάξετε όποτε θέλετε.';
 
   @override
   String get youthSetupRunMyself => 'Θα το αναλάβω εγώ';
+
+  @override
+  String get youthSetupCoach => 'Προπονητής';
+
+  @override
+  String get youthSetupCoachSub =>
+      'Ο προπονητής της ομοσπονδίας επιλέγει την αποστολή και δίνει τους αγώνες';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Επίπεδο προπονητή: $tier, ανάλογα με το επίπεδο της Ακαδημίας Νέων';
+  }
+
+  @override
+  String get youthTeamRunByCoach =>
+      'Την ομάδα την κουμαντάρει ο προπονητής της ομοσπονδίας';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Την ομάδα την κουμαντάρει ο προπονητής της ομοσπονδίας. Αναλάβετέ την εσείς για να αλλάξετε τακτική και κλήσεις.';
+
+  @override
+  String get teamSeniorLabel => 'Ανδρών';
+
+  @override
+  String get hubEventYouthSetupSub =>
+      'Επιλέξτε ποιος κουμαντάρει την Κ-21 και την Κ-19';
+
+  @override
+  String get tourYouthBody =>
+      'Αφήστε τον προπονητή της ομοσπονδίας να κουμαντάρει κάθε μικρή εθνική ή αναλάβετέ την εσείς. Μπορείτε να το αλλάξετε όποτε θέλετε.';
 
   @override
   String get youthSetupFollow => 'Παρακολούθηση αποτελεσμάτων';
@@ -19848,13 +19879,13 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return 'Ο $coach κάνει περικοπές στην ομάδα $team';
+  String msgYouthCoachCutTitle(String team) {
+    return 'Ο προπονητής κάνει περικοπές στην ομάδα $team';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Για να μείνει η ομάδα στους $max, ο $coach αποδέσμευσε: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Για να μείνει η ομάδα στους $max, ο προπονητής αποδέσμευσε: $names.';
   }
 
   @override
@@ -19865,18 +19896,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Συνέχεια';
-
-  @override
-  String get youthCoachStyle0 => 'Χτίζει από πίσω';
-
-  @override
-  String get youthCoachStyle1 => 'Πιέζει ψηλά και σκληρά';
-
-  @override
-  String get youthCoachStyle2 => 'Δίνει ευκαιρίες στους μικρότερους';
-
-  @override
-  String get youthCoachStyle3 => 'Οργανωμένος και δύσκολος αντίπαλος';
 
   @override
   String get youthHubTitle => 'Κέντρο νέων';
@@ -19921,9 +19940,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get youthCompetitionsEmpty => 'Δεν διεξάγεται ακόμη πρωτάθλημα νέων.';
-
-  @override
-  String get youthCoachChange => 'Αλλαγή';
 
   @override
   String get youthInstructionsTitle => 'Οι οδηγίες σας στον προπονητή';

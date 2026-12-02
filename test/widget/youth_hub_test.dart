@@ -11,6 +11,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
+import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/features/federation/youth_teams_card.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
@@ -21,7 +22,10 @@ import '../helpers/seeded_save.dart';
 /// The youth hub, the pool screen, the youth setup page and the Federation
 /// card (1.2.0 stage 1, behind `kYouthTeams`).
 void main() {
-  Future<void> open(WidgetTester tester, SeededSave save, String route, {
+  Future<void> open(
+    WidgetTester tester,
+    SeededSave save,
+    String route, {
     Size size = kPhoneSize,
     Locale locale = const Locale('en'),
   }) => pumpRoute(tester, save, route, size: size, locale: locale);
@@ -110,22 +114,22 @@ void main() {
     );
   });
 
-  testWidgets('setup: appoint a coach, then the hub shows him', (
+  testWidgets('setup: hand the U-21 to the coach, keep the U-19', (
     tester,
   ) async {
     final save = await seedSave(tester);
     final id = save.careerId;
     await open(tester, save, '${Routes.youthSetup}?careerId=$id');
     expect(find.text(enL.youthSetupStepTitle), findsOneWidget);
+    // Per side: the coach, or "I'll run it myself". No names, no list.
+    expect(find.text(enL.youthSetupCoach), findsNWidgets(2));
     expect(find.text(enL.youthSetupRunMyself), findsNWidgets(2));
-    late int coachId;
-    await tester.runAsync(() async {
-      final lists = await save.container.read(
-        youthCoachListProvider(id).future,
-      );
-      coachId = lists[TeamLevel.u21]!.first.id;
-    });
-    await tester.tap(find.byKey(Key('youthSetup.coach.$coachId')));
+    // His quality is the Youth Academy's (a new save's academy is level 1).
+    expect(
+      find.text(enL.youthCoachQuality(enL.managerTierBasic)),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const Key('youthSetup.coach.u21')));
     await tester.pump();
     await tester.ensureVisible(find.byKey(const Key('youthSetup.continue')));
     await tester.tap(find.byKey(const Key('youthSetup.continue')));
@@ -133,8 +137,32 @@ void main() {
     await tester.runAsync(() async {
       save.container.invalidate(youthTeamsProvider(id));
       final teams = await save.container.read(youthTeamsProvider(id).future);
-      expect(teams.first.setup.coachId, coachId);
+      expect(teams.first.setup.runBy, YouthRunBy.coach);
       expect(teams.last.setup.hasCoach, isFalse);
+    });
+  });
+
+  testWidgets('the team page: hand the side to the coach and take it back', (
+    tester,
+  ) async {
+    final save = await seedSave(tester);
+    final id = save.careerId;
+    await open(tester, save, '${Routes.youthHub}?careerId=$id');
+    await tester.tap(find.text(enL.teamU19Label).first);
+    await settle(tester);
+    expect(find.text(enL.youthTeamRunByYou), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+        of: find.byKey(const Key('youthTeam.runBy.u19')),
+        matching: find.text(enL.youthSetupCoach),
+      ),
+    );
+    await settle(tester);
+    expect(find.text(enL.youthTeamRunByCoach), findsOneWidget);
+    await tester.runAsync(() async {
+      final teams = await save.container.read(youthTeamsProvider(id).future);
+      expect(teams.last.setup.runBy, YouthRunBy.coach);
+      expect(teams.first.setup.runBy, YouthRunBy.manager);
     });
   });
 

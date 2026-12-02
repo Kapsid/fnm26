@@ -19355,10 +19355,38 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'แต่งตั้งโค้ชให้แต่ละทีม หรือคุมเอง เปลี่ยนได้ทุกเมื่อ';
+      'ให้โค้ชของสมาคมคุมแต่ละทีม หรือคุมเอง เปลี่ยนได้ทุกเมื่อ';
 
   @override
   String get youthSetupRunMyself => 'ฉันคุมเอง';
+
+  @override
+  String get youthSetupCoach => 'โค้ช';
+
+  @override
+  String get youthSetupCoachSub => 'โค้ชของสมาคมเลือกทีมและคุมการแข่งขัน';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'ระดับโค้ช: $tier ตามระดับอะคาเดมีเยาวชน';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'โค้ชของสมาคมคุมทีมนี้';
+
+  @override
+  String get youthCoachReadOnly =>
+      'โค้ชของสมาคมคุมทีมนี้ คุมเองหากต้องการเปลี่ยนแท็กติกและการเรียกตัว';
+
+  @override
+  String get teamSeniorLabel => 'ทีมชุดใหญ่';
+
+  @override
+  String get hubEventYouthSetupSub => 'เลือกว่าใครจะคุมทีม U-21 และ U-19';
+
+  @override
+  String get tourYouthBody =>
+      'ให้โค้ชของสมาคมคุมแต่ละทีมเยาวชน หรือคุมเอง เปลี่ยนได้ทุกเมื่อ';
 
   @override
   String get youthSetupFollow => 'ติดตามผลทีมเยาวชน';
@@ -19398,13 +19426,13 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach ตัดกลุ่ม $team';
+  String msgYouthCoachCutTitle(String team) {
+    return 'โค้ชตัดกลุ่ม $team';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'เพื่อให้กลุ่มเหลือ $max คน $coach ได้ปล่อย: $names';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'เพื่อให้กลุ่มเหลือ $max คน โค้ชได้ปล่อย: $names';
   }
 
   @override
@@ -19415,18 +19443,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'ต่อไป';
-
-  @override
-  String get youthCoachStyle0 => 'เน้นเซ็ตบอลจากแนวหลัง';
-
-  @override
-  String get youthCoachStyle1 => 'เพรสซิ่งสูงและดุดัน';
-
-  @override
-  String get youthCoachStyle2 => 'ให้โอกาสเด็กอายุน้อยที่สุด';
-
-  @override
-  String get youthCoachStyle3 => 'เป็นระบบและเอาชนะยาก';
 
   @override
   String get youthHubTitle => 'ศูนย์เยาวชน';
@@ -19471,9 +19487,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get youthCompetitionsEmpty => 'ยังไม่มีรายการชิงแชมป์เยาวชน';
-
-  @override
-  String get youthCoachChange => 'เปลี่ยน';
 
   @override
   String get youthInstructionsTitle => 'คำสั่งของคุณถึงโค้ช';

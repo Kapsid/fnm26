@@ -19804,10 +19804,41 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Nombra un seleccionador para cada equipo o dirígelo tú. Puedes cambiarlo cuando quieras.';
+      'Deja que el seleccionador de la federación dirija cada equipo o dirígelo tú. Puedes cambiarlo cuando quieras.';
 
   @override
   String get youthSetupRunMyself => 'Lo dirigiré yo';
+
+  @override
+  String get youthSetupCoach => 'Seleccionador';
+
+  @override
+  String get youthSetupCoachSub =>
+      'El seleccionador de la federación elige la convocatoria y juega los partidos';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Nivel del seleccionador: $tier, según el nivel de la cantera';
+  }
+
+  @override
+  String get youthTeamRunByCoach =>
+      'El seleccionador de la federación dirige este equipo';
+
+  @override
+  String get youthCoachReadOnly =>
+      'El seleccionador de la federación dirige este equipo. Dirígelo tú para cambiar su táctica y sus convocatorias.';
+
+  @override
+  String get teamSeniorLabel => 'Absoluta';
+
+  @override
+  String get hubEventYouthSetupSub =>
+      'Elige quién dirige la sub-21 y la sub-19';
+
+  @override
+  String get tourYouthBody =>
+      'Deja que el seleccionador de la federación dirija cada selección juvenil o dirígela tú. Puedes cambiarlo cuando quieras.';
 
   @override
   String get youthSetupFollow => 'Seguir los resultados juveniles';
@@ -19849,13 +19880,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach recorta el grupo $team';
+  String msgYouthCoachCutTitle(String team) {
+    return 'El seleccionador recorta el grupo $team';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Para dejar el grupo en $max, $coach ha liberado a: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Para dejar el grupo en $max, el seleccionador ha liberado a: $names.';
   }
 
   @override
@@ -19866,18 +19897,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Continuar';
-
-  @override
-  String get youthCoachStyle0 => 'Construye desde atrás';
-
-  @override
-  String get youthCoachStyle1 => 'Presiona arriba y fuerte';
-
-  @override
-  String get youthCoachStyle2 => 'Da oportunidades a los más jóvenes';
-
-  @override
-  String get youthCoachStyle3 => 'Ordenado y difícil de batir';
 
   @override
   String get youthHubTitle => 'Centro juvenil';
@@ -19923,9 +19942,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get youthCompetitionsEmpty =>
       'Todavía no hay ningún campeonato juvenil en marcha.';
-
-  @override
-  String get youthCoachChange => 'Cambiar';
 
   @override
   String get youthInstructionsTitle => 'Tus instrucciones al seleccionador';

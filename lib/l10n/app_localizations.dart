@@ -29917,10 +29917,10 @@ abstract class AppLocalizations {
   /// **'Bring the youngest through'**
   String get youthPhilosophyDevelopment;
 
-  /// Youth setup page: the one-line explainer.
+  /// Youth setup page: the one-line explainer. The coach is the federation's, unnamed; there is no list to pick from.
   ///
   /// In en, this message translates to:
-  /// **'Appoint a coach for each side, or run it yourself. You can change this at any time.'**
+  /// **'Let the federation\'s coach run each side, or run it yourself. You can change this at any time.'**
   String get youthSetupIntro;
 
   /// Youth setup: the manager runs the side himself.
@@ -29928,6 +29928,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I\'ll run it myself'**
   String get youthSetupRunMyself;
+
+  /// Youth setup: the federation's (unnamed) coach runs the side.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach'**
+  String get youthSetupCoach;
+
+  /// Youth setup: what the coach option means.
+  ///
+  /// In en, this message translates to:
+  /// **'The federation\'s coach picks the squad and plays the matches'**
+  String get youthSetupCoachSub;
+
+  /// Youth team page: how good the federation's youth coach is. tier is Basic, Good or Elite.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach quality: {tier}, from your Youth Academy level'**
+  String youthCoachQuality(String tier);
+
+  /// Youth team card: the federation's coach runs this side.
+  ///
+  /// In en, this message translates to:
+  /// **'The federation\'s coach runs this side'**
+  String get youthTeamRunByCoach;
+
+  /// Tactics and call-up screens of a youth side the coach runs: they are read-only.
+  ///
+  /// In en, this message translates to:
+  /// **'The federation\'s coach runs this side. Run it yourself to change its tactics and call-ups.'**
+  String get youthCoachReadOnly;
+
+  /// Team switcher segment: the senior national side (beside U-21 and U-19). Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Senior'**
+  String get teamSeniorLabel;
+
+  /// Hub event subtitle: choose who runs the two youth sides.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who runs the U-21 and U-19 sides'**
+  String get hubEventYouthSetupSub;
+
+  /// Guided tour step on the youth setup page.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the federation\'s coach run each youth side, or run it yourself. You can change it at any time.'**
+  String get tourYouthBody;
 
   /// Youth setup switch.
   ///
@@ -29986,14 +30034,14 @@ abstract class AppLocalizations {
   /// Inbox title: the youth coach released players to keep the pool at its maximum.
   ///
   /// In en, this message translates to:
-  /// **'{coach} trims the {team} pool'**
-  String msgYouthCoachCutTitle(String coach, String team);
+  /// **'The coach trims the {team} pool'**
+  String msgYouthCoachCutTitle(String team);
 
   /// Inbox body: who the youth coach released.
   ///
   /// In en, this message translates to:
-  /// **'To keep the pool at {max}, {coach} has released: {names}.'**
-  String msgYouthCoachCutBody(int max, String coach, String names);
+  /// **'To keep the pool at {max}, the coach has released: {names}.'**
+  String msgYouthCoachCutBody(int max, String names);
 
   /// Title of the youth setup page.
   ///
@@ -30012,30 +30060,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get youthSetupContinue;
-
-  /// A youth coach's style, a short line on the list of coaches.
-  ///
-  /// In en, this message translates to:
-  /// **'Builds from the back'**
-  String get youthCoachStyle0;
-
-  /// A youth coach's style, a short line on the list of coaches.
-  ///
-  /// In en, this message translates to:
-  /// **'Presses high and hard'**
-  String get youthCoachStyle1;
-
-  /// A youth coach's style, a short line on the list of coaches.
-  ///
-  /// In en, this message translates to:
-  /// **'Gives the youngest a chance'**
-  String get youthCoachStyle2;
-
-  /// A youth coach's style, a short line on the list of coaches.
-  ///
-  /// In en, this message translates to:
-  /// **'Organised and hard to beat'**
-  String get youthCoachStyle3;
 
   /// Title of the youth hub screen.
   ///
@@ -30114,12 +30138,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No youth championship under way yet.'**
   String get youthCompetitionsEmpty;
-
-  /// Youth team page: change who runs the side.
-  ///
-  /// In en, this message translates to:
-  /// **'Change'**
-  String get youthCoachChange;
 
   /// Youth team page heading.
   ///

@@ -19686,10 +19686,39 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Utnevn en trener for hvert lag, eller styr det selv. Du kan endre det når som helst.';
+      'La forbundets trener styre hvert lag, eller styr det selv. Du kan endre det når som helst.';
 
   @override
   String get youthSetupRunMyself => 'Jeg styrer det selv';
+
+  @override
+  String get youthSetupCoach => 'Trener';
+
+  @override
+  String get youthSetupCoachSub =>
+      'Forbundets trener tar ut troppen og spiller kampene';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Trenerens nivå: $tier, etter ungdomsakademiets nivå';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'Forbundets trener styrer dette laget';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Forbundets trener styrer dette laget. Styr det selv for å endre taktikk og uttak.';
+
+  @override
+  String get teamSeniorLabel => 'A-landslaget';
+
+  @override
+  String get hubEventYouthSetupSub => 'Velg hvem som styrer U21 og U19';
+
+  @override
+  String get tourYouthBody =>
+      'La forbundets trener styre hvert ungdomslandslag, eller styr det selv. Du kan endre det når som helst.';
 
   @override
   String get youthSetupFollow => 'Følg ungdomsresultater';
@@ -19730,13 +19759,13 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach skjærer ned $team-troppen';
+  String msgYouthCoachCutTitle(String team) {
+    return 'Treneren skjærer ned $team-troppen';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'For å holde troppen på $max har $coach sluppet: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'For å holde troppen på $max har treneren sluppet: $names.';
   }
 
   @override
@@ -19747,18 +19776,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Fortsett';
-
-  @override
-  String get youthCoachStyle0 => 'Bygger opp bakfra';
-
-  @override
-  String get youthCoachStyle1 => 'Presser høyt og hardt';
-
-  @override
-  String get youthCoachStyle2 => 'Gir de yngste en sjanse';
-
-  @override
-  String get youthCoachStyle3 => 'Organisert og vanskelig å slå';
 
   @override
   String get youthHubTitle => 'Ungdomssenter';
@@ -19803,9 +19820,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get youthCompetitionsEmpty => 'Ingen ungdomsmesterskap pågår ennå.';
-
-  @override
-  String get youthCoachChange => 'Bytt';
 
   @override
   String get youthInstructionsTitle => 'Dine instrukser til treneren';

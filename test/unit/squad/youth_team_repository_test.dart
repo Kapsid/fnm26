@@ -12,7 +12,6 @@ import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
-import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 
 import '../../helpers/test_database.dart';
@@ -36,28 +35,20 @@ void main() {
   });
   tearDown(() => db.close());
 
-  const coach = (
-    id: 600000123,
-    name: 'Ola Berg',
-    country: 'nor',
-    post: TeamLevel.u21,
-    tier: StaffTier.good,
-  );
+  final coach = YouthTeamSetup.defaults.copyWith(runBy: YouthRunBy.coach);
 
   test('no row reads as the defaults', () async {
     expect(await repo.setup(careerId, u21), YouthTeamSetup.defaults);
     expect(await repo.prefs(careerId), (follow: true, popups: false));
   });
 
-  test('appoint, store, release the coach', () async {
-    final hired = YouthTeamSetup.defaults.appoint(coach, 0);
+  test('hand the side to the coach, store it, take it back', () async {
+    final hired = coach.copyWith(philosophy: YouthPhilosophy.results);
     await repo.save(careerId, u21, hired);
     final read = await repo.setup(careerId, u21);
     expect(read, hired);
     expect(read.runBy, YouthRunBy.coach);
-    expect(read.coachName, 'Ola Berg');
-    expect(read.coachTier, StaffTier.good);
-    await repo.save(careerId, u21, read.withoutCoach());
+    await repo.save(careerId, u21, read.copyWith(runBy: YouthRunBy.manager));
     expect((await repo.setup(careerId, u21)).runBy, YouthRunBy.manager);
     expect(await repo.setup(careerId, u19), YouthTeamSetup.defaults);
   });
@@ -98,8 +89,8 @@ void main() {
 
   test("a change of nation forgets that nation's youth state only", () async {
     final other = TeamId.of(45, TeamLevel.u21);
-    await repo.save(careerId, u21, YouthTeamSetup.defaults.appoint(coach, 0));
-    await repo.save(careerId, other, YouthTeamSetup.defaults.appoint(coach, 0));
+    await repo.save(careerId, u21, coach);
+    await repo.save(careerId, other, coach);
     await repo.release(careerId, u19, [5], agingYear: 0);
     await DriftSquadRepository(db, team: u21).setCallUps(careerId, {1, 2});
     await DriftSquadRepository(db).setCallUps(careerId, {3});

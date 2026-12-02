@@ -20075,10 +20075,38 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Každému týmu jmenujte trenéra, nebo ho veďte sami. Změnit to můžete kdykoli.';
+      'Každý tým může vést trenér svazu, nebo ho veďte sami. Změnit to můžete kdykoli.';
 
   @override
   String get youthSetupRunMyself => 'Povedu ho sám';
+
+  @override
+  String get youthSetupCoach => 'Trenér';
+
+  @override
+  String get youthSetupCoachSub => 'Trenér svazu vybírá kádr a odehraje zápasy';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Kvalita trenéra: $tier, podle úrovně mládežnické akademie';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'Tento tým vede trenér svazu';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Tento tým vede trenér svazu. Chcete-li měnit jeho taktiku a nominaci, veďte ho sami.';
+
+  @override
+  String get teamSeniorLabel => 'A-tým';
+
+  @override
+  String get hubEventYouthSetupSub => 'Zvolte, kdo povede týmy U21 a U19';
+
+  @override
+  String get tourYouthBody =>
+      'Každý mládežnický tým může vést trenér svazu, nebo ho veďte sami. Změnit to můžete kdykoli.';
 
   @override
   String get youthSetupFollow => 'Sledovat výsledky mládeže';
@@ -20119,13 +20147,13 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach protřídil širší kádr $team';
+  String msgYouthCoachCutTitle(String team) {
+    return 'Trenér protřídil širší kádr $team';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Aby širší kádr zůstal na $max, $coach propustil: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Aby širší kádr zůstal na $max, trenér propustil: $names.';
   }
 
   @override
@@ -20136,18 +20164,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Pokračovat';
-
-  @override
-  String get youthCoachStyle0 => 'Rozehrává zezadu';
-
-  @override
-  String get youthCoachStyle1 => 'Napadá vysoko a tvrdě';
-
-  @override
-  String get youthCoachStyle2 => 'Dává šanci nejmladším';
-
-  @override
-  String get youthCoachStyle3 => 'Organizovaný a těžko k poražení';
 
   @override
   String get youthHubTitle => 'Mládež';
@@ -20193,9 +20209,6 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get youthCompetitionsEmpty =>
       'Zatím neprobíhá žádné mládežnické mistrovství.';
-
-  @override
-  String get youthCoachChange => 'Změnit';
 
   @override
   String get youthInstructionsTitle => 'Vaše pokyny trenérovi';

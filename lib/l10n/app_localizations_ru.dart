@@ -19962,10 +19962,39 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Назначьте тренера в каждую команду или ведите её сами. Это можно изменить в любой момент.';
+      'Доверьте каждую команду тренеру федерации или ведите её сами. Это можно изменить в любой момент.';
 
   @override
   String get youthSetupRunMyself => 'Поведу сам';
+
+  @override
+  String get youthSetupCoach => 'Тренер';
+
+  @override
+  String get youthSetupCoachSub =>
+      'Тренер федерации выбирает состав и проводит матчи';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Уровень тренера: $tier, по уровню молодёжной академии';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'Эту команду ведёт тренер федерации';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Эту команду ведёт тренер федерации. Ведите её сами, чтобы менять тактику и вызовы.';
+
+  @override
+  String get teamSeniorLabel => 'Основная';
+
+  @override
+  String get hubEventYouthSetupSub => 'Выберите, кто ведёт U-21 и U-19';
+
+  @override
+  String get tourYouthBody =>
+      'Доверьте каждую молодёжную сборную тренеру федерации или ведите её сами. Это можно изменить в любой момент.';
 
   @override
   String get youthSetupFollow => 'Следить за молодёжными результатами';
@@ -20007,13 +20036,13 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach сокращает резерв $team';
+  String msgYouthCoachCutTitle(String team) {
+    return 'Тренер сокращает резерв $team';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Чтобы в резерве осталось $max, $coach отпустил: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Чтобы в резерве осталось $max, тренер отпустил: $names.';
   }
 
   @override
@@ -20024,18 +20053,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Продолжить';
-
-  @override
-  String get youthCoachStyle0 => 'Строит игру сзади';
-
-  @override
-  String get youthCoachStyle1 => 'Прессингует высоко и жёстко';
-
-  @override
-  String get youthCoachStyle2 => 'Даёт шанс самым молодым';
-
-  @override
-  String get youthCoachStyle3 => 'Организован и неудобен соперникам';
 
   @override
   String get youthHubTitle => 'Молодёжный центр';
@@ -20080,9 +20097,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get youthCompetitionsEmpty => 'Молодёжных чемпионатов пока нет.';
-
-  @override
-  String get youthCoachChange => 'Сменить';
 
   @override
   String get youthInstructionsTitle => 'Ваши указания тренеру';

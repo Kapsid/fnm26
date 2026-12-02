@@ -19642,10 +19642,40 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get youthSetupIntro =>
-      'Nevezzen ki edzőt mindkét csapathoz, vagy irányítsa maga. Bármikor módosíthatja.';
+      'Bízza mindkét csapatot a szövetség edzőjére, vagy irányítsa maga. Bármikor módosíthatja.';
 
   @override
   String get youthSetupRunMyself => 'Magam irányítom';
+
+  @override
+  String get youthSetupCoach => 'Edző';
+
+  @override
+  String get youthSetupCoachSub =>
+      'A szövetség edzője választja ki a keretet és vezeti a meccseket';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Az edző szintje: $tier, az utánpótlás-akadémia szintje szerint';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'Ezt a csapatot a szövetség edzője vezeti';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Ezt a csapatot a szövetség edzője vezeti. Irányítsa maga, ha a taktikáján és a keretén változtatna.';
+
+  @override
+  String get teamSeniorLabel => 'Felnőtt';
+
+  @override
+  String get hubEventYouthSetupSub =>
+      'Döntse el, ki irányítja az U21-et és az U19-et';
+
+  @override
+  String get tourYouthBody =>
+      'Bízza az utánpótlás-válogatottakat a szövetség edzőjére, vagy irányítsa őket maga. Bármikor módosíthatja.';
 
   @override
   String get youthSetupFollow => 'Utánpótlás-eredmények követése';
@@ -19687,13 +19717,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String msgYouthCoachCutTitle(String coach, String team) {
-    return '$coach szűkíti a(z) $team keretet';
+  String msgYouthCoachCutTitle(String team) {
+    return 'Az edző szűkíti a(z) $team keretet';
   }
 
   @override
-  String msgYouthCoachCutBody(int max, String coach, String names) {
-    return 'Hogy a keret $max fős maradjon, $coach elengedte: $names.';
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Hogy a keret $max fős maradjon, az edző elengedte: $names.';
   }
 
   @override
@@ -19705,18 +19735,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get youthSetupContinue => 'Tovább';
-
-  @override
-  String get youthCoachStyle0 => 'Hátulról építkezik';
-
-  @override
-  String get youthCoachStyle1 => 'Magasan és keményen letámad';
-
-  @override
-  String get youthCoachStyle2 => 'Esélyt ad a legfiatalabbaknak';
-
-  @override
-  String get youthCoachStyle3 => 'Szervezett, nehéz legyőzni';
 
   @override
   String get youthHubTitle => 'Utánpótlásközpont';
@@ -19761,9 +19779,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get youthCompetitionsEmpty => 'Még nem zajlik utánpótlás-bajnokság.';
-
-  @override
-  String get youthCoachChange => 'Csere';
 
   @override
   String get youthInstructionsTitle => 'Az ön utasításai az edzőnek';

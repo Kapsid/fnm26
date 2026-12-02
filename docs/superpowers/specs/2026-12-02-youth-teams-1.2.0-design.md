@@ -81,12 +81,11 @@ youth match and changes no senior match.**
 The eight open questions of the first draft were answered on 2026-12-02. The
 answers below are binding; the sections they touch have been rewritten.
 
-1. **Coaches cost nothing.** A youth coach is appointed, not hired: the
-   manager picks one from a short list of fictional coaches of varied quality,
-   or chooses "I'll run it myself". There are no wages, no severance, no
-   budget line and no free-funds check anywhere (section 5). The first
-   draft's "budget fully spent leaves nothing for coaches" concern is gone,
-   and with it any change to `rolloverMoney` or the funds view.
+1. **Coaches cost nothing.** There are no wages, no severance, no budget line
+   and no free-funds check anywhere (section 5). The first draft's "budget
+   fully spent leaves nothing for coaches" concern is gone, and with it any
+   change to `rolloverMoney` or the funds view. *Superseded in part by the
+   second round below: there is no short list either.*
 2. **Bans are competition-specific.** A ban (and the yellow cards toward one)
    picked up for a youth side does not rule the player out of the senior side,
    and the reverse. Injuries stay per player. `player_absences` gains a
@@ -121,6 +120,35 @@ answers below are binding; the sections they touch have been rewritten.
      new career is). Old saves' existing players do not vanish or change:
      the core intake, every stored id and the senior pool are untouched.
 7. **Squad sizes** as proposed: 23 for the U-21, 20 for the U-19.
+
+## Owner answers, second round (2026-12-02)
+
+These override everything earlier or later in this document that still
+reads otherwise.
+
+1. **No named coaches, no short list.** Per side the choice is simply
+   **Coach** (the federation's coach runs it) or **I run it myself**. No
+   coach names, no stars, no list of four, no "Change" button: the team page
+   carries the two-way choice itself, and the setup step offers the same two
+   options per side. `YouthCoachMarket` and its candidate ids are gone.
+   **Coach quality** is derived from the **Youth Academy building level**
+   (`FederationBuildings.levelFor` of the academy's maintained investment,
+   the level the Federation screen already shows, 1 to 10):
+   levels 1-3 a basic coach, 4-6 a good one, 7+ an elite one
+   (`YouthCoaching.coachTier`). Chosen over the cycle's raw academy slider
+   because the building reflects sustained investment (a one-cycle splurge
+   does not buy an elite coach, and neglect lets him slip), and because the
+   manager already builds it with his budget, so the coach needs no choice
+   of his own. The tier feeds the same places the appointed coach's tier
+   did: the squad eye and the pool cut (stage 1), the match rating bonus
+   (stage 2). Schema 61's coach columns (`coach_id`, `coach_tier`,
+   `coach_name`, `coach_country`, `coach_hired_cycle`) stay, always empty,
+   so the schema needs no rework.
+2. **Pool caps: 23 for both** the U-19 and the U-21 pool (were 40 and 30).
+3. **Depth boys can later join the senior pool.** A depth boy who survives
+   the youth pools to an older age should be able to join the senior pool
+   instead of leaving the game at 23. Stage 3 work (it changes senior
+   matches); stages 1 and 2 keep the current rule.
 
 ## Stage 1 goals
 
@@ -717,43 +745,32 @@ senior side is never touched by a youth decision.
 
 ### Data
 
-- `YouthRunBy { coach, manager }` per team (`YouthTeams.runBy`). Appointing
-  sets `coach`; "I'll run it myself" sets `manager`; releasing the coach
-  returns to `manager`.
-- `YouthCoachMarket` mirrors `StaffMarket` (`staff.dart:171-307`): a short
-  list of **four** fictional coaches per post per cycle, named from the same
-  name pools, deterministic from save seed and cycle. Their quality varies
-  and is drawn, not laid out basic/good/elite: each slot is elite 15%, good
-  35%, basic 50%, with at least one good-or-better coach on every list. As
-  nobody costs anything, the tier is the whole difference, so the list is
-  deliberately not always topped by an elite man; it refreshes each cycle.
-  Ids in their own space:
-  `600_000_000 + cycle * 10000 + post * 1000 + tier * 100 + slot`
-  (post 0 = U-21, 1 = U-19). This space is unused (checked against every
-  `idBase`) and is only ever stored in `youth_teams.coach_id`, beside the
-  coach's name and flag code (stored, because the list he came from
-  refreshes).
-- A separate enum and market, **not** new `StaffRole` values: `StaffRole.values`
-  is iterated by the senior staff room, its card and the wage bill
-  (`staff_providers.dart:53,73`, `staff_card.dart:208`, `staff.dart:49`), and
-  `StaffMarket.roleOf` indexes `StaffRole.values` from the id (:211-212).
-  Adding values there would put youth coaches into the budget screen's staff
-  list and change the senior staff room.
+- `YouthRunBy { coach, manager }` per team (`YouthTeams.runBy`). **Coach**
+  means the federation's coach, unnamed (second round, answer 1); **manager**
+  is "I run it myself". Switching is free and immediate, from the setup page
+  or the team page.
+- The coach's quality is not stored: `youthCoachTierProvider(careerId)`
+  reads the Youth Academy building level and maps it with
+  `YouthCoaching.coachTier` (1-3 basic, 4-6 good, 7+ elite). Both sides share
+  him.
+- No `StaffRole` values are added: `StaffRole.values` is iterated by the
+  senior staff room, its card and the wage bill, and adding values there
+  would put youth coaches into the budget screen's staff list.
 
 ### No cost (owner answer 1)
 
 Youth coaches cost nothing: no wage, no severance, no line in the budget,
-the funds view or `rolloverMoney`. A coach stays until the manager releases
-him or changes nation (the coach was the federation's). The manager can
-appoint, change or release at any time from the youth setup page.
+the funds view or `rolloverMoney`. The coach runs a side until the manager
+takes it over; a change of nation forgets the choice (it was the
+federation's).
 
 ### Quality effects
 
 | Who runs the side | Squad eye (stage 1) | Match rating bonus (stage 2) | Development (stage 3) |
 |---|---|---|---|
-| Elite coach | `CallUpAdvice` elite (exact) | +2 | placeholder 1.0 |
-| Good coach | `CallUpAdvice` good (±1.5) | +1 | placeholder 1.0 |
-| Basic coach | `CallUpAdvice` basic (±4, bad days) | 0 | placeholder 1.0 |
+| Coach, academy 7+ (elite) | `CallUpAdvice` elite (exact) | +2 | placeholder 1.0 |
+| Coach, academy 4-6 (good) | `CallUpAdvice` good (±1.5) | +1 | placeholder 1.0 |
+| Coach, academy 1-3 (basic) | `CallUpAdvice` basic (±4, bad days) | 0 | placeholder 1.0 |
 | Manager, playing | his own picks | 0 (his tactics, his subs) | placeholder 1.0 |
 | Manager, assistant plays | senior assistant's tier one step down; caretaker if none | caretaker -2, else as that tier | placeholder 1.0 |
 
@@ -1147,12 +1164,9 @@ answer 4, 7 by answer 5, squad sizes of 8 by answer 7.
 
 ## Owner decisions still open
 
-1. **Free coaches and the obvious pick.** With no price, the best coach on
-   the list is always the right choice. The list's tiers are drawn (not
-   always an elite man on it), which keeps the choice alive only across
-   cycles. Is that enough, or should coaches differ in something besides
-   quality (style, a philosophy they insist on, a preference for young
-   players)?
+1. ~~Free coaches and the obvious pick~~: answered (second round,
+   answer 1). There is no list to pick from; the federation's coach's
+   quality follows the Youth Academy building.
 2. ~~Depth players at 23~~: answered (owner, 2026-12-02). Depth boys who
    survive the youth pools to an older age **should later be able to join
    the senior pool**, not leave the game at 23. That changes senior matches,
