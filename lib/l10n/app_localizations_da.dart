@@ -19730,6 +19730,9 @@ class AppLocalizationsDa extends AppLocalizations {
       'Lad forbundets træner styre hvert ungdomshold, eller styr det selv. Du kan ændre det når som helst.';
 
   @override
+  String get youthUseOwnTactic => 'Brug vores egen taktik';
+
+  @override
   String get youthSetupFollow => 'Følg ungdomsresultater';
 
   @override

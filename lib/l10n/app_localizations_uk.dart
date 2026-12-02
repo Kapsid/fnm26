@@ -20065,6 +20065,9 @@ class AppLocalizationsUk extends AppLocalizations {
       'Довірте кожну молодіжну збірну тренеру федерації або ведіть її самі. Це можна змінити будь-коли.';
 
   @override
+  String get youthUseOwnTactic => 'Власна тактика';
+
+  @override
   String get youthSetupFollow => 'Стежити за молодіжними результатами';
 
   @override

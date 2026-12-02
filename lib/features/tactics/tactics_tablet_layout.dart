@@ -68,6 +68,27 @@ class _TacticsTabletLayout extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      // Senior / U-21 / U-19, and why a youth side cannot be
+                      // changed here when it cannot.
+                      if (teamSwitcherFor(
+                            context,
+                            ref,
+                            careerId: careerId,
+                            callUps: false,
+                          )
+                          case final switcher?)
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            bottom: AppSpacing.sm,
+                          ),
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: switcher,
+                          ),
+                        ),
+                      if (ref.watch(tacticsHostProvider).readOnlyBanner
+                          case final banner?)
+                        banner(context),
                       Row(
                         children: [
                           // Pushed from the match preview: the way back to it.

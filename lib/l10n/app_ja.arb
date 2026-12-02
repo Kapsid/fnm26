@@ -4953,6 +4953,7 @@
   "teamSeniorLabel": "A代表",
   "hubEventYouthSetupSub": "U-21とU-19を誰が率いるか選ぶ",
   "tourYouthBody": "各ユース代表を協会の監督に任せるか、自分で率いてください。いつでも変更できます。",
+  "youthUseOwnTactic": "独自の戦術にする",
   "youthSetupFollow": "ユースの結果を追う",
   "youthSetupFollowSub": "ユースの結果が日程と結果に表示される",
   "youthSetupPopups": "通知とメッセージ",

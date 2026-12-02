@@ -37,6 +37,7 @@ import 'package:fnm/features/tactics/familiarity_providers.dart';
 import 'package:fnm/features/tactics/nomination_providers.dart';
 import 'package:fnm/features/tactics/player_form_look.dart';
 import 'package:fnm/features/tactics/tactic_preset_providers.dart';
+import 'package:fnm/features/tactics/tactics_host.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -81,6 +82,18 @@ class CallUpScreen extends ConsumerStatefulWidget {
 
 class _CallUpScreenState extends ConsumerState<CallUpScreen> {
   Set<int>? _selected;
+
+  /// The most this squad may name: the senior side's maximum, or a youth
+  /// side's squad size.
+  int get _maxSquad => ref.read(tacticsHostProvider).maxSquad ?? kMaxSquadSize;
+
+  /// Where the squad starts: nobody, for the manager to name; the side's
+  /// squad as it stands on a screen that only shows it (a youth side the
+  /// federation's coach runs).
+  Set<int> _startingSquad(SquadData data) =>
+      ref.read(tacticsHostProvider).readOnly
+      ? {...data.callUps}
+      : _initialSquad(data.pool, data.callUps);
 
   /// The key this screen's draft is stored under, resolved once the nomination
   /// window is known.
@@ -174,10 +187,7 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
     return (
       count: count,
       fit: fit,
-      ok:
-          count >= kMinSquadSize &&
-          count <= kMaxSquadSize &&
-          fit >= kMinFitPlayers,
+      ok: count >= kMinSquadSize && count <= _maxSquad && fit >= kMinFitPlayers,
     );
   }
 
@@ -198,11 +208,11 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
         ..showSnackBar(SnackBar(content: Text(l.tacticsOutForWholeCamp)));
       return;
     }
-    if (on && selected.length >= kMaxSquadSize) {
+    if (on && selected.length >= _maxSquad) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          SnackBar(content: Text(l.tacticsSquadFullMax(kMaxSquadSize))),
+          SnackBar(content: Text(l.tacticsSquadFullMax(_maxSquad))),
         );
       return;
     }
@@ -226,7 +236,7 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
               absences: data.absences,
               coverage: coverage,
               formation: formation,
-              max: kMaxSquadSize,
+              max: _maxSquad,
             ),
           );
       });
@@ -241,7 +251,7 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
           previous: data.callUps,
           absences: data.absences,
           coverage: coverage,
-          max: kMaxSquadSize,
+          max: _maxSquad,
         ),
       );
   });
@@ -307,7 +317,7 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
       otherShapes: shapes.others,
       seed: career.rngSeed ^ (day * 0x9E3779B1),
       min: kMinSquadSize,
-      max: kMaxSquadSize,
+      max: _maxSquad,
       condition: read,
       opponentsStronger: stronger,
     );
@@ -434,7 +444,11 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
   /// Back to the hub when this was a timeline event, else back to tactics.
   String get _exitRoute => widget.eventKind != null
       ? '${Routes.hub}?careerId=${widget.careerId}'
-      : '${Routes.tactics}?careerId=${widget.careerId}';
+      : teamRoute(
+          Routes.tactics,
+          widget.careerId,
+          ref.read(tacticsHostProvider).team,
+        );
 
   Future<void> _confirm(Set<int> selected) async {
     // Captured before the awaits: the refresh below must happen even when
@@ -545,10 +559,10 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
               Center(child: Text(l.tacticsCouldNotLoadSquad(e.toString()))),
           data: (data) {
             if (data == null) return Center(child: Text(l.tacticsNoSquad));
-            return _CallUpTabletLayout(
+            final layout = _CallUpTabletLayout(
               state: this,
               data: data,
-              selected: _selected ??= _initialSquad(data.pool, data.callUps),
+              selected: _selected ??= _startingSquad(data),
               window: window,
               locked: locked,
               coverage: coverage,
@@ -558,6 +572,36 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
                       .watch(squadConditionProvider(widget.careerId))
                       .valueOrNull ??
                   const <int, PlayerCondition>{},
+            );
+            // Senior / U-21 / U-19, and why a youth side's squad cannot be
+            // changed here when it cannot.
+            final switcher = teamSwitcherFor(
+              context,
+              ref,
+              careerId: widget.careerId,
+              callUps: true,
+            );
+            final banner = ref.watch(tacticsHostProvider).readOnlyBanner;
+            if (switcher == null && banner == null) return layout;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (switcher != null)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      AppSpacing.md,
+                      AppSpacing.md,
+                      AppSpacing.md,
+                      0,
+                    ),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: switcher,
+                    ),
+                  ),
+                ?banner?.call(context),
+                Expanded(child: layout),
+              ],
             );
           },
         ),
@@ -575,6 +619,12 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
           style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
         ),
         centerTitle: true,
+        bottom: teamSwitcherBar(
+          context,
+          ref,
+          careerId: widget.careerId,
+          callUps: true,
+        ),
         actions: [
           // "Who's coming through?" is a question asked while picking a squad,
           // so the watchlist hangs off the call-up screen.
@@ -598,7 +648,7 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
           final outlooks =
               ref.watch(absenceOutlookProvider(widget.careerId)).valueOrNull ??
               const <int, AbsenceOutlook>{};
-          final selected = _selected ??= _initialSquad(data.pool, data.callUps);
+          final selected = _selected ??= _startingSquad(data);
           final status = _squadStatus(selected, data, coverage);
           final count = status.count;
           final fit = status.fit;
@@ -610,6 +660,10 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
             key: TourKeys.callUpCount,
             mainAxisSize: MainAxisSize.min,
             children: [
+              // A youth side the coach runs: why it only shows his squad.
+              if (ref.watch(tacticsHostProvider).readOnlyBanner
+                  case final banner?)
+                banner(context),
               if (window != null && window.matches.isNotEmpty)
                 _CoverageBanner(
                   window: window,
@@ -629,7 +683,7 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
                 child: Row(
                   children: [
                     Text(
-                      l.tacticsSquadCount(count, kMaxSquadSize),
+                      l.tacticsSquadCount(count, _maxSquad),
                       maxLines: 1,
                       softWrap: false,
                       style: AppTypography.labelMedium.copyWith(
@@ -642,10 +696,10 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
                         // Once the size is right, the remaining constraint
                         // worth stating is how many of them can actually play.
                         count >= kMinSquadSize &&
-                                count <= kMaxSquadSize &&
+                                count <= _maxSquad &&
                                 fit < kMinFitPlayers
                             ? l.tacticsNeedFitPlayers(kMinFitPlayers, fit)
-                            : l.tacticsMinMax(kMinSquadSize, kMaxSquadSize),
+                            : l.tacticsMinMax(kMinSquadSize, _maxSquad),
                         textAlign: TextAlign.end,
                         maxLines: 1,
                         softWrap: false,
@@ -663,7 +717,7 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
               // The squad starts empty, so offer the three answers a manager
               // actually wants in one compact row: the best available, the
               // last lot again, or his assistant's squad with reasons.
-              if (!locked)
+              if (!locked && !ref.watch(tacticsHostProvider).readOnly)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
                     AppSpacing.marginMobile,

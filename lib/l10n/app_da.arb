@@ -4953,6 +4953,7 @@
   "teamSeniorLabel": "A-landshold",
   "hubEventYouthSetupSub": "Vælg hvem der styrer U-21 og U-19",
   "tourYouthBody": "Lad forbundets træner styre hvert ungdomshold, eller styr det selv. Du kan ændre det når som helst.",
+  "youthUseOwnTactic": "Brug vores egen taktik",
   "youthSetupFollow": "Følg ungdomsresultater",
   "youthSetupFollowSub": "Ungdomsresultater vises i programmet og resultaterne",
   "youthSetupPopups": "Pop-ups og beskeder",

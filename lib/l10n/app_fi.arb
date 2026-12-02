@@ -4953,6 +4953,7 @@
   "teamSeniorLabel": "A-maajoukkue",
   "hubEventYouthSetupSub": "Valitse, kuka johtaa U21- ja U19-joukkueita",
   "tourYouthBody": "Anna liiton valmentajan johtaa kutakin nuorisomaajoukkuetta tai johda itse. Voit muuttaa tätä milloin tahansa.",
+  "youthUseOwnTactic": "Käytä omaa taktiikkaa",
   "youthSetupFollow": "Seuraa nuorten tuloksia",
   "youthSetupFollowSub": "Nuorten tulokset näkyvät ohjelmassa ja tuloksissa",
   "youthSetupPopups": "Ilmoitukset ja viestit",

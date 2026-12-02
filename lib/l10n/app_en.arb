@@ -30374,6 +30374,10 @@
   "@tourYouthBody": {
     "description": "Guided tour step on the youth setup page."
   },
+  "youthUseOwnTactic": "Use our own tactic",
+  "@youthUseOwnTactic": {
+    "description": "Button on a youth side's tactics screen while it plays like the senior side: give it a tactic of its own (a copy of the senior one to start from)."
+  },
   "youthSetupFollow": "Follow youth results",
   "@youthSetupFollow": {
     "description": "Youth setup switch."

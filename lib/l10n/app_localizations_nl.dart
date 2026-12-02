@@ -19832,6 +19832,9 @@ class AppLocalizationsNl extends AppLocalizations {
       'Laat elk jeugdteam leiden door de trainer van de bond of leid het zelf. Je kunt dit altijd wijzigen.';
 
   @override
+  String get youthUseOwnTactic => 'Eigen tactiek gebruiken';
+
+  @override
   String get youthSetupFollow => 'Jeugduitslagen volgen';
 
   @override

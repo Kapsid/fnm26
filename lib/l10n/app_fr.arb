@@ -4953,6 +4953,7 @@
   "teamSeniorLabel": "Équipe A",
   "hubEventYouthSetupSub": "Choisissez qui dirige les Espoirs et les U19",
   "tourYouthBody": "Confiez chaque équipe de jeunes au sélectionneur de la fédération ou dirigez-la vous-même. Vous pouvez changer cela à tout moment.",
+  "youthUseOwnTactic": "Utiliser notre propre tactique",
   "youthSetupFollow": "Suivre les résultats des jeunes",
   "youthSetupFollowSub": "Les résultats des jeunes apparaissent dans votre calendrier et vos résultats",
   "youthSetupPopups": "Fenêtres et messages",

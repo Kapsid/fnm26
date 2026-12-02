@@ -20085,6 +20085,9 @@ class AppLocalizationsSr extends AppLocalizations {
       'Препустите сваку млађу селекцију селектору савеза или је водите сами. То можете да промените у било ком тренутку.';
 
   @override
+  String get youthUseOwnTactic => 'Сопствена тактика';
+
+  @override
   String get youthSetupFollow => 'Прати резултате млађих';
 
   @override

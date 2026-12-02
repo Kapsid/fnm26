@@ -29,6 +29,20 @@ import 'package:go_router/go_router.dart';
 part 'youth_hub_screen.dart';
 part 'youth_tablet_layout.dart';
 
+/// What `/youth` opens: the youth hub (1.2.0) while youth teams are on, the
+/// pyramid screen it grew from while they are behind their flag.
+class YouthRouteScreen extends ConsumerWidget {
+  const YouthRouteScreen({required this.careerId, super.key});
+
+  final int careerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      ref.watch(youthTeamsEnabledProvider)
+      ? YouthHubScreen(careerId: careerId)
+      : YouthScreen(careerId: careerId);
+}
+
 /// The nation's youth pyramid: five levels, from the eleven-year-olds who have
 /// just come in to the twenty-year-olds about to be seniors, with the manager's
 /// own shortlist in front of them.

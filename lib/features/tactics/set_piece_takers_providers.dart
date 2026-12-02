@@ -239,18 +239,24 @@ final AutoDisposeFutureProviderFamily<int?, int> throwInTakerProvider =
 
 /// Names and clears a save's throw-in taker.
 class ThrowInTakerStore {
-  const ThrowInTakerStore(this._ref);
+  const ThrowInTakerStore(this._ref, {this.team = 0});
 
   final Ref _ref;
 
+  /// The side whose taker this is: 0 the senior side, else a youth team id
+  /// (its marks kept apart, see [DriftTacticsRepository.teamMarkPrefix]).
+  final int team;
+
   Future<int?> load(int careerId) => DriftTacticsRepository(
     _ref.read(appDatabaseProvider),
+    team: team,
   ).throwInTaker(careerId);
 
   /// Names [playerId]; null hands the throws back to the automatic pick.
   Future<void> set(int careerId, int? playerId) async {
     await DriftTacticsRepository(
       _ref.read(appDatabaseProvider),
+      team: team,
     ).setThrowInTaker(careerId, playerId);
     _ref.invalidate(throwInTakerProvider(careerId));
   }

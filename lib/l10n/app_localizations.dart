@@ -29977,6 +29977,12 @@ abstract class AppLocalizations {
   /// **'Let the federation\'s coach run each youth side, or run it yourself. You can change it at any time.'**
   String get tourYouthBody;
 
+  /// Button on a youth side's tactics screen while it plays like the senior side: give it a tactic of its own (a copy of the senior one to start from).
+  ///
+  /// In en, this message translates to:
+  /// **'Use our own tactic'**
+  String get youthUseOwnTactic;
+
   /// Youth setup switch.
   ///
   /// In en, this message translates to:

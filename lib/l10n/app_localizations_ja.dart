@@ -19018,6 +19018,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tourYouthBody => '各ユース代表を協会の監督に任せるか、自分で率いてください。いつでも変更できます。';
 
   @override
+  String get youthUseOwnTactic => '独自の戦術にする';
+
+  @override
   String get youthSetupFollow => 'ユースの結果を追う';
 
   @override

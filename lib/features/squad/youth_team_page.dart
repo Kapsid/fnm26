@@ -130,6 +130,42 @@ class YouthTeamPage extends ConsumerWidget {
                     ..invalidate(youthSquadsProvider(careerId));
                 },
               ),
+              const SizedBox(height: AppSpacing.sm),
+              // The side's own tactics and call-ups: the manager's to change
+              // when he runs it, the coach's to look at when he does not.
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      key: Key('youthTeam.tactics.${level.name}'),
+                      onPressed: () => context.push(
+                        teamRoute(Routes.tactics, careerId, level),
+                      ),
+                      icon: const Icon(Icons.sports_soccer_rounded, size: 18),
+                      label: Text(
+                        l.sideTactics,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      key: Key('youthTeam.callUps.${level.name}'),
+                      onPressed: () => context.push(
+                        teamRoute(Routes.callUps, careerId, level),
+                      ),
+                      icon: const Icon(Icons.how_to_reg_rounded, size: 18),
+                      label: Text(
+                        l.sideCallUps,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),

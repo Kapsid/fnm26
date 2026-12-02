@@ -19808,6 +19808,9 @@ class AppLocalizationsBg extends AppLocalizations {
       'Оставете треньора на федерацията да води всеки младежки отбор или го водете сами. Може да промените това по всяко време.';
 
   @override
+  String get youthUseOwnTactic => 'Собствена тактика';
+
+  @override
   String get youthSetupFollow => 'Следи младежките резултати';
 
   @override

@@ -4,11 +4,21 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
+import 'package:fnm/core/routing/app_router.dart';
+import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/shared/widgets/team_switcher.dart';
+import 'package:go_router/go_router.dart';
 
 /// Who the tactics screen is set up for: a career (its tab bar, call-ups,
 /// youth, the nation's squad tab, the armband and player pages), or another
 /// mode that feeds it its own tactic through provider overrides (a Classic
 /// Cup run), which has none of those.
+///
+/// A career's youth side (1.2.0) is a career host with [team] set: the
+/// screens are fed that side's tactic and squad through
+/// `youthTeamOverrides`, and the senior side's armband and Squad tab are
+/// not shown.
 class TacticsHost {
   const TacticsHost({
     this.career = true,
@@ -16,6 +26,10 @@ class TacticsHost {
     this.playerPages = true,
     this.exitRoute,
     this.footer,
+    this.team = TeamLevel.senior,
+    this.readOnly = false,
+    this.readOnlyBanner,
+    this.maxSquad,
     bool? squadTab,
   }) : _squadTab = squadTab;
 
@@ -39,15 +53,92 @@ class TacticsHost {
   /// Shown at the foot of the screen in place of the career's tab bar.
   final WidgetBuilder? footer;
 
+  /// Which of the career's sides the screens are for.
+  final TeamLevel team;
+
+  /// Whether the screens only show the side: a youth side the federation's
+  /// coach runs, or one that plays like the senior side. Every write is
+  /// dropped by the overrides; the screens say why with [readOnlyBanner].
+  final bool readOnly;
+
+  /// Shown above a [readOnly] screen's content: why it cannot be changed,
+  /// and the way to change that.
+  final WidgetBuilder? readOnlyBanner;
+
+  /// The most players a squad may name (null: the senior side's maximum).
+  final int? maxSquad;
+
   final bool? _squadTab;
 
   /// Whether the screen carries its Squad tab ([NationSquadTab]): a career's
-  /// always; another host's when it feeds `nationSquadProvider` its own
-  /// squad (a Classic Cup run's, from the run).
-  bool get squadTab => _squadTab ?? career;
+  /// senior side's always; another host's when it feeds `nationSquadProvider`
+  /// its own squad (a Classic Cup run's, from the run).
+  bool get squadTab => _squadTab ?? (career && team == TeamLevel.senior);
+
+  /// Whether the armband is shown: a career's senior side's only (its
+  /// captaincy and morale live in the save).
+  bool get armband => career && team == TeamLevel.senior;
 }
 
 /// The host of the tactics screen in scope; a career unless overridden.
 final Provider<TacticsHost> tacticsHostProvider = Provider(
   (ref) => TacticsHost.careerHost,
 );
+
+/// [below] (the screen's own app-bar bottom, if any) under the Senior / U-21
+/// / U-19 switcher (plan Task 14), on a career's tactics and call-up screens
+/// while youth teams are on; [below] alone otherwise. Picking a side goes to
+/// the same screen for it.
+PreferredSizeWidget? teamSwitcherBar(
+  BuildContext context,
+  WidgetRef ref, {
+  required int careerId,
+  required bool callUps,
+  PreferredSizeWidget? below,
+}) {
+  final switcher = teamSwitcherFor(
+    context,
+    ref,
+    careerId: careerId,
+    callUps: callUps,
+  );
+  if (switcher == null) return below;
+  const switcherHeight = 40.0;
+  return PreferredSize(
+    preferredSize: Size.fromHeight(
+      switcherHeight + (below?.preferredSize.height ?? 0),
+    ),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          height: switcherHeight,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: Align(child: switcher),
+          ),
+        ),
+        ?below,
+      ],
+    ),
+  );
+}
+
+/// The Senior / U-21 / U-19 switcher for a career's tactics or call-up
+/// screen while youth teams are on; null otherwise (another host, or the
+/// flag off). Picking a side goes to the same screen for it.
+Widget? teamSwitcherFor(
+  BuildContext context,
+  WidgetRef ref, {
+  required int careerId,
+  required bool callUps,
+}) {
+  final host = ref.watch(tacticsHostProvider);
+  if (!host.career || !ref.watch(youthTeamsEnabledProvider)) return null;
+  return TeamSwitcher(
+    selected: host.team,
+    onSelected: (team) => context.go(
+      teamRoute(callUps ? Routes.callUps : Routes.tactics, careerId, team),
+    ),
+  );
+}

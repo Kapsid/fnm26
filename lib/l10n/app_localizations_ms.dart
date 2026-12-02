@@ -19703,6 +19703,9 @@ class AppLocalizationsMs extends AppLocalizations {
       'Serahkan setiap pasukan remaja kepada jurulatih persekutuan, atau kendalikan sendiri. Anda boleh mengubahnya bila-bila masa.';
 
   @override
+  String get youthUseOwnTactic => 'Guna taktik sendiri';
+
+  @override
   String get youthSetupFollow => 'Ikuti keputusan remaja';
 
   @override

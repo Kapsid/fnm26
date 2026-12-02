@@ -20049,6 +20049,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'دع مدرب الاتحاد يدير كل منتخب شباب أو أدره بنفسك. يمكنك تغيير ذلك في أي وقت.';
 
   @override
+  String get youthUseOwnTactic => 'استخدم خطتنا الخاصة';
+
+  @override
   String get youthSetupFollow => 'متابعة نتائج الشباب';
 
   @override

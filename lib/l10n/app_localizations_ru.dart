@@ -19997,6 +19997,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Доверьте каждую молодёжную сборную тренеру федерации или ведите её сами. Это можно изменить в любой момент.';
 
   @override
+  String get youthUseOwnTactic => 'Своя тактика';
+
+  @override
   String get youthSetupFollow => 'Следить за молодёжными результатами';
 
   @override

@@ -19644,6 +19644,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Her genç milli takımı federasyonun teknik direktörüne bırakın ya da kendiniz yönetin. Bunu istediğiniz zaman değiştirebilirsiniz.';
 
   @override
+  String get youthUseOwnTactic => 'Kendi taktiğimizi kullan';
+
+  @override
   String get youthSetupFollow => 'Genç takım sonuçlarını takip et';
 
   @override

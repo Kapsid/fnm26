@@ -20109,6 +20109,9 @@ class AppLocalizationsCs extends AppLocalizations {
       'Každý mládežnický tým může vést trenér svazu, nebo ho veďte sami. Změnit to můžete kdykoli.';
 
   @override
+  String get youthUseOwnTactic => 'Vlastní taktika';
+
+  @override
   String get youthSetupFollow => 'Sledovat výsledky mládeže';
 
   @override

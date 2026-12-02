@@ -20162,6 +20162,9 @@ class AppLocalizationsRo extends AppLocalizations {
       'Lasă antrenorul federației să conducă fiecare echipă de tineret sau condu-o chiar tu. Poți schimba oricând.';
 
   @override
+  String get youthUseOwnTactic => 'Folosește tactica noastră';
+
+  @override
   String get youthSetupFollow => 'Urmărește rezultatele tinerilor';
 
   @override

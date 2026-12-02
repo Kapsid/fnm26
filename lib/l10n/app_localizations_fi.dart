@@ -19808,6 +19808,9 @@ class AppLocalizationsFi extends AppLocalizations {
       'Anna liiton valmentajan johtaa kutakin nuorisomaajoukkuetta tai johda itse. Voit muuttaa tätä milloin tahansa.';
 
   @override
+  String get youthUseOwnTactic => 'Käytä omaa taktiikkaa';
+
+  @override
   String get youthSetupFollow => 'Seuraa nuorten tuloksia';
 
   @override

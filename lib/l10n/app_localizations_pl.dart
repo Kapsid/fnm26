@@ -19929,6 +19929,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'Powierz każdą reprezentację młodzieżową trenerowi związku albo prowadź ją sam. Możesz to zmienić w każdej chwili.';
 
   @override
+  String get youthUseOwnTactic => 'Własna taktyka';
+
+  @override
   String get youthSetupFollow => 'Śledź wyniki młodzieżówek';
 
   @override

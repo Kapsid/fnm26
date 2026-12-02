@@ -19721,6 +19721,9 @@ class AppLocalizationsNb extends AppLocalizations {
       'La forbundets trener styre hvert ungdomslandslag, eller styr det selv. Du kan endre det når som helst.';
 
   @override
+  String get youthUseOwnTactic => 'Bruk vår egen taktikk';
+
+  @override
   String get youthSetupFollow => 'Følg ungdomsresultater';
 
   @override

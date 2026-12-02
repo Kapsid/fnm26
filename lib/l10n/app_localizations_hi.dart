@@ -19636,6 +19636,9 @@ class AppLocalizationsHi extends AppLocalizations {
       'हर युवा टीम फेडरेशन के कोच को सौंपें या खुद चलाएं। आप इसे कभी भी बदल सकते हैं।';
 
   @override
+  String get youthUseOwnTactic => 'अपनी रणनीति अपनाएं';
+
+  @override
   String get youthSetupFollow => 'युवा नतीजों पर नज़र';
 
   @override

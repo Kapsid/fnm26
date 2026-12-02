@@ -19765,6 +19765,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Let the federation\'s coach run each youth side, or run it yourself. You can change it at any time.';
 
   @override
+  String get youthUseOwnTactic => 'Use our own tactic';
+
+  @override
   String get youthSetupFollow => 'Follow youth results';
 
   @override

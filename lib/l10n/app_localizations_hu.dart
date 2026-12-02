@@ -19678,6 +19678,9 @@ class AppLocalizationsHu extends AppLocalizations {
       'Bízza az utánpótlás-válogatottakat a szövetség edzőjére, vagy irányítsa őket maga. Bármikor módosíthatja.';
 
   @override
+  String get youthUseOwnTactic => 'Saját taktika';
+
+  @override
   String get youthSetupFollow => 'Utánpótlás-eredmények követése';
 
   @override

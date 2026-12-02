@@ -19761,6 +19761,9 @@ class AppLocalizationsFil extends AppLocalizations {
       'Hayaang ang coach ng federation ang humawak sa bawat youth team, o ikaw na ang humawak. Mababago mo ito anumang oras.';
 
   @override
+  String get youthUseOwnTactic => 'Gamitin ang sariling taktika';
+
+  @override
   String get youthSetupFollow => 'Sundan ang resulta ng youth';
 
   @override

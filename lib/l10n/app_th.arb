@@ -4953,6 +4953,7 @@
   "teamSeniorLabel": "ทีมชุดใหญ่",
   "hubEventYouthSetupSub": "เลือกว่าใครจะคุมทีม U-21 และ U-19",
   "tourYouthBody": "ให้โค้ชของสมาคมคุมแต่ละทีมเยาวชน หรือคุมเอง เปลี่ยนได้ทุกเมื่อ",
+  "youthUseOwnTactic": "ใช้แท็กติกของเราเอง",
   "youthSetupFollow": "ติดตามผลทีมเยาวชน",
   "youthSetupFollowSub": "ผลทีมเยาวชนจะแสดงในตารางและผลการแข่งขัน",
   "youthSetupPopups": "ป๊อปอัปและข้อความ",

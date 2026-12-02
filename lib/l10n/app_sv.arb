@@ -4953,6 +4953,7 @@
   "teamSeniorLabel": "A-landslaget",
   "hubEventYouthSetupSub": "Välj vem som leder U21 och U19",
   "tourYouthBody": "Låt förbundets tränare leda varje ungdomslandslag eller led det själv. Du kan ändra det när som helst.",
+  "youthUseOwnTactic": "Använd egen taktik",
   "youthSetupFollow": "Följ ungdomsresultat",
   "youthSetupFollowSub": "Ungdomsresultat visas i schemat och resultaten",
   "youthSetupPopups": "Notiser och meddelanden",

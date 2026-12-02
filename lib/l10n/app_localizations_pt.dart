@@ -19843,6 +19843,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Deixe o selecionador da federação orientar cada seleção jovem ou oriente-a você. Pode mudar isto a qualquer momento.';
 
   @override
+  String get youthUseOwnTactic => 'Usar tática própria';
+
+  @override
   String get youthSetupFollow => 'Seguir os resultados jovens';
 
   @override

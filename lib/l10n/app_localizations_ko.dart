@@ -19069,6 +19069,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tourYouthBody => '연령별 대표팀마다 협회 감독에게 맡기거나 직접 이끄세요. 언제든 바꿀 수 있습니다.';
 
   @override
+  String get youthUseOwnTactic => '자체 전술 사용';
+
+  @override
   String get youthSetupFollow => '연령별 결과 보기';
 
   @override

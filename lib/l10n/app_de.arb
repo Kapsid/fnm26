@@ -4953,6 +4953,7 @@
   "teamSeniorLabel": "A-Team",
   "hubEventYouthSetupSub": "Legen Sie fest, wer U21 und U19 führt",
   "tourYouthBody": "Lassen Sie jedes Junioren-Team vom Verbandstrainer führen oder führen Sie es selbst. Sie können das jederzeit ändern.",
+  "youthUseOwnTactic": "Eigene Taktik verwenden",
   "youthSetupFollow": "Juniorenergebnisse verfolgen",
   "youthSetupFollowSub": "Juniorenergebnisse erscheinen im Spielplan und in den Ergebnissen",
   "youthSetupPopups": "Hinweise und Nachrichten",

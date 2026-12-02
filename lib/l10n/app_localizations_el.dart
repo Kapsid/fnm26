@@ -19841,6 +19841,9 @@ class AppLocalizationsEl extends AppLocalizations {
       'Αφήστε τον προπονητή της ομοσπονδίας να κουμαντάρει κάθε μικρή εθνική ή αναλάβετέ την εσείς. Μπορείτε να το αλλάξετε όποτε θέλετε.';
 
   @override
+  String get youthUseOwnTactic => 'Δική μας τακτική';
+
+  @override
   String get youthSetupFollow => 'Παρακολούθηση αποτελεσμάτων';
 
   @override

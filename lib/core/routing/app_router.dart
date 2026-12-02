@@ -72,6 +72,7 @@ import 'package:fnm/features/squad/injury_cover_screen.dart';
 import 'package:fnm/features/squad/training_camp_screen.dart';
 import 'package:fnm/features/squad/youth_pool_screen.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
+import 'package:fnm/features/squad/youth_team_overrides.dart';
 import 'package:fnm/features/stats/team_stats_screen.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart';
 import 'package:fnm/features/tactics/tactics_screen.dart';
@@ -94,6 +95,7 @@ import 'package:fnm/features/world_managers/manager_detail_screen.dart';
 import 'package:fnm/features/world_managers/managers_screen.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:fnm/features/y/y_screen.dart';
+import 'package:fnm/shared/widgets/team_switcher.dart';
 import 'package:go_router/go_router.dart';
 
 /// Named route paths, centralised so navigation call-sites never hard-code
@@ -590,7 +592,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         // which both live on the second one; landing on the lineup instead
         // left the manager to find the thing they had just been told about.
         final tab = int.tryParse(state.uri.queryParameters['tab'] ?? '') ?? 0;
-        return TacticsScreen(careerId: id, initialTab: tab);
+        // `?team=u21` / `u19`: a youth side's tactics (1.2.0, behind its
+        // flag), in a scope of their own; the senior screen otherwise.
+        return YouthTeamRoute(
+          careerId: id,
+          level: teamLevelFromQuery(state.uri.queryParameters[teamQueryParam]),
+          callUps: false,
+          senior: TacticsScreen(careerId: id, initialTab: tab),
+        );
       },
     ),
     GoRoute(
@@ -601,12 +610,17 @@ final routerProvider = Provider<GoRouter>((ref) {
               state.uri.queryParameters['careerId'] ?? '',
             ) ??
             0;
-        return CallUpScreen(
+        return YouthTeamRoute(
           careerId: id,
-          // When launched as a timeline event, these mark the call-up done.
-          eventKind: state.uri.queryParameters['event'],
-          eventCycle: int.tryParse(
-            state.uri.queryParameters['cycle'] ?? '',
+          level: teamLevelFromQuery(state.uri.queryParameters[teamQueryParam]),
+          callUps: true,
+          senior: CallUpScreen(
+            careerId: id,
+            // When launched as a timeline event, these mark the call-up done.
+            eventKind: state.uri.queryParameters['event'],
+            eventCycle: int.tryParse(
+              state.uri.queryParameters['cycle'] ?? '',
+            ),
           ),
         );
       },
@@ -772,7 +786,9 @@ final routerProvider = Provider<GoRouter>((ref) {
               state.uri.queryParameters['careerId'] ?? '',
             ) ??
             0;
-        return YouthScreen(careerId: id);
+        // The youth hub once youth teams are out from behind their flag;
+        // the pyramid screen it grew from until then.
+        return YouthRouteScreen(careerId: id);
       },
     ),
     GoRoute(

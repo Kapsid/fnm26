@@ -4953,6 +4953,7 @@
   "teamSeniorLabel": "A대표",
   "hubEventYouthSetupSub": "U-21과 U-19를 누가 이끌지 정하세요",
   "tourYouthBody": "연령별 대표팀마다 협회 감독에게 맡기거나 직접 이끄세요. 언제든 바꿀 수 있습니다.",
+  "youthUseOwnTactic": "자체 전술 사용",
   "youthSetupFollow": "연령별 결과 보기",
   "youthSetupFollowSub": "연령별 결과가 일정과 결과에 표시됩니다",
   "youthSetupPopups": "팝업과 메시지",

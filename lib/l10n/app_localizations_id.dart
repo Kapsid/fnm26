@@ -19640,6 +19640,9 @@ class AppLocalizationsId extends AppLocalizations {
       'Serahkan tiap tim muda kepada pelatih federasi, atau pimpin sendiri. Anda bisa mengubahnya kapan saja.';
 
   @override
+  String get youthUseOwnTactic => 'Pakai taktik sendiri';
+
+  @override
   String get youthSetupFollow => 'Ikuti hasil tim muda';
 
   @override

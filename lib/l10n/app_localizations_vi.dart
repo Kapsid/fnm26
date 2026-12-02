@@ -19579,6 +19579,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Giao từng đội trẻ cho HLV của liên đoàn, hoặc tự dẫn dắt. Bạn có thể đổi bất cứ lúc nào.';
 
   @override
+  String get youthUseOwnTactic => 'Dùng chiến thuật riêng';
+
+  @override
   String get youthSetupFollow => 'Theo dõi kết quả đội trẻ';
 
   @override

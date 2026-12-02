@@ -19389,6 +19389,9 @@ class AppLocalizationsTh extends AppLocalizations {
       'ให้โค้ชของสมาคมคุมแต่ละทีมเยาวชน หรือคุมเอง เปลี่ยนได้ทุกเมื่อ';
 
   @override
+  String get youthUseOwnTactic => 'ใช้แท็กติกของเราเอง';
+
+  @override
   String get youthSetupFollow => 'ติดตามผลทีมเยาวชน';
 
   @override

@@ -19887,6 +19887,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Lassen Sie jedes Junioren-Team vom Verbandstrainer führen oder führen Sie es selbst. Sie können das jederzeit ändern.';
 
   @override
+  String get youthUseOwnTactic => 'Eigene Taktik verwenden';
+
+  @override
   String get youthSetupFollow => 'Juniorenergebnisse verfolgen';
 
   @override

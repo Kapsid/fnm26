@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/domain/entities/enums.dart';
@@ -12,8 +13,14 @@ import 'package:fnm/shared/tablet/tablet.dart';
 
 import '../helpers/seeded_save.dart';
 
+/// The pyramid screen, which `/youth` opens while youth teams are behind
+/// their flag (with them on it opens the youth hub, `youth_hub_test`).
 Future<SeededSave> _open(WidgetTester tester, Size size) async {
-  final save = await seedSave(tester, formFactor: FormFactor.tablet);
+  final save = await seedSave(
+    tester,
+    formFactor: FormFactor.tablet,
+    overrides: [youthTeamsEnabledProvider.overrideWithValue(false)],
+  );
   await pumpRoute(
     tester,
     save,

@@ -20064,6 +20064,9 @@ class AppLocalizationsHr extends AppLocalizations {
       'Prepustite svaku mladu reprezentaciju izborniku saveza ili je vodite sami. To možete promijeniti bilo kada.';
 
   @override
+  String get youthUseOwnTactic => 'Vlastita taktika';
+
+  @override
   String get youthSetupFollow => 'Prati rezultate mladih';
 
   @override
