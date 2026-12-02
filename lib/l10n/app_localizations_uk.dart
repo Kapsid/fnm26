@@ -20202,4 +20202,54 @@ class AppLocalizationsUk extends AppLocalizations {
   String youthRowAge(int age) {
     return 'Вік $age';
   }
+
+  @override
+  String get compYouthU21 => 'Континентальний чемпіонат U-21';
+
+  @override
+  String get compYouthU19 => 'Континентальний чемпіонат U-19';
+
+  @override
+  String get compWorldU20 => 'Чемпіонат світу U-20';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score проти $opponent';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. Голи: $scorers. Найкращий гравець: $best. Травми: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'немає';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'Порада: $name готовий до національної збірної.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'Порада: дайте $name відпочити після удару.';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'Порада: після цієї поразки план варто переглянути.';
+
+  @override
+  String get youthRecKeepGoing => 'Порада: без змін, продовжуємо.';
+
+  @override
+  String get youthTakeOverMatch => 'Взяти матч на себе';
+
+  @override
+  String get youthLetAssistantPlay => 'Нехай зіграє помічник';
 }

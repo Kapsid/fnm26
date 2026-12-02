@@ -4990,5 +4990,17 @@
   "youthRelease": "Släpp",
   "youthUndo": "Ångra",
   "youthReleaseMore": "Släpp {count} till",
-  "youthRowAge": "Ålder {age}"
+  "youthRowAge": "Ålder {age}",
+  "compYouthU21": "Kontinentala U21-mästerskapet",
+  "compYouthU19": "Kontinentala U19-mästerskapet",
+  "compWorldU20": "U20-världsmästerskapet",
+  "msgYouthReportTitle": "{team}: {score} mot {opponent}",
+  "msgYouthReportBody": "{competition}. Mål: {scorers}. Bäste spelare: {best}. Skador: {injuries}.",
+  "youthReportNone": "inga",
+  "youthRecPromote": "Rekommendation: {name} är redo för A-landslaget.",
+  "youthRecRest": "Rekommendation: låt {name} vila efter smällen.",
+  "youthRecRethink": "Rekommendation: efter den förlusten behöver planen ses över.",
+  "youthRecKeepGoing": "Rekommendation: inga ändringar, fortsätt så.",
+  "youthTakeOverMatch": "Ta över matchen",
+  "youthLetAssistantPlay": "Låt assistenten spela den"
 }

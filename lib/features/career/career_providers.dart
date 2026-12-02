@@ -58,6 +58,7 @@ import 'package:fnm/features/federation/youth_hand.dart';
 import 'package:fnm/features/hub/hub_event.dart' show worldCupQualDrawKind;
 import 'package:fnm/features/hub/objective_providers.dart'
     show briefRulesV2Kind, briefRulesV3Kind, briefRulesV4Kind;
+import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/tournaments/city_providers.dart'
     show hostVenuesV2Kind;
 import 'package:fnm/features/world_managers/world_manager_markers.dart';
@@ -332,6 +333,11 @@ class CareerService {
     /// save's do.
     bool calendar2 = true,
 
+    /// Whether its first cycle plays the youth championships (1.2.0, see
+    /// `YouthCalendar.kind`), when the youth teams are on. Defaults to true;
+    /// its rollovers stamp the mark as every save's do.
+    bool youthCompetitions = true,
+
     /// Whether its first cycle, on the 1.1.2 calendar, runs Europe's World
     /// Championship qualifying in the real UEFA shape
     /// (`UefaWcPlayoffs.kind2`). Defaults to true; a test passes false to
@@ -560,6 +566,11 @@ class CareerService {
     // Its calendar is the four-year rhythm of Calendar2 (see calendar2Kind),
     // read by the calendar built below.
     if (calendar2) await comp.markDrawWatched(career.id, 0, calendar2Kind);
+    // And its youth championships from the first cycle (1.2.0, while the
+    // youth teams are on; see `YouthCalendar.kind`).
+    if (youthCompetitions) {
+      await _ref.read(youthSeasonServiceProvider).stamp(career.id, 0);
+    }
     // And Europe's World Championship qualifying in the real UEFA shape.
     if (calendar2 && euroQuali2) {
       await comp.markDrawWatched(career.id, 0, UefaWcPlayoffs.kind2);

@@ -19205,4 +19205,53 @@ class AppLocalizationsKo extends AppLocalizations {
   String youthRowAge(int age) {
     return '$age세';
   }
+
+  @override
+  String get compYouthU21 => '대륙 U-21 선수권';
+
+  @override
+  String get compYouthU19 => '대륙 U-19 선수권';
+
+  @override
+  String get compWorldU20 => 'U-20 세계 선수권';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $opponent전 $score';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. 득점: $scorers. 최우수 선수: $best. 부상: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => '없음';
+
+  @override
+  String youthRecPromote(String name) {
+    return '제안: $name 선수는 성인 대표팀에 갈 준비가 됐습니다.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return '제안: 부상당한 $name 선수를 쉬게 하세요.';
+  }
+
+  @override
+  String get youthRecRethink => '제안: 이번 패배 후 계획을 다시 살펴봐야 합니다.';
+
+  @override
+  String get youthRecKeepGoing => '제안: 변화 없이 이대로 가세요.';
+
+  @override
+  String get youthTakeOverMatch => '직접 지휘하기';
+
+  @override
+  String get youthLetAssistantPlay => '코치에게 맡기기';
 }

@@ -20184,4 +20184,53 @@ class AppLocalizationsAr extends AppLocalizations {
   String youthRowAge(int age) {
     return 'العمر $age';
   }
+
+  @override
+  String get compYouthU21 => 'البطولة القارية تحت 21 سنة';
+
+  @override
+  String get compYouthU19 => 'البطولة القارية تحت 19 سنة';
+
+  @override
+  String get compWorldU20 => 'بطولة العالم تحت 20 سنة';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score أمام $opponent';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. الأهداف: $scorers. أفضل لاعب: $best. الإصابات: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'لا أحد';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'توصية: $name جاهز للمنتخب الأول.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'توصية: أرِح $name بعد إصابته.';
+  }
+
+  @override
+  String get youthRecRethink => 'توصية: بعد هذه الهزيمة يجب مراجعة الخطة.';
+
+  @override
+  String get youthRecKeepGoing => 'توصية: لا تغييرات، واصلوا.';
+
+  @override
+  String get youthTakeOverMatch => 'تولَّ المباراة بنفسك';
+
+  @override
+  String get youthLetAssistantPlay => 'دع المساعد يدير المباراة';
 }

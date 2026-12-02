@@ -4990,5 +4990,17 @@
   "youthRelease": "Vapauta",
   "youthUndo": "Kumoa",
   "youthReleaseMore": "Vapauta vielä {count}",
-  "youthRowAge": "Ikä {age}"
+  "youthRowAge": "Ikä {age}",
+  "compYouthU21": "Mantereen U21-mestaruus",
+  "compYouthU19": "Mantereen U19-mestaruus",
+  "compWorldU20": "U20-maailmanmestaruus",
+  "msgYouthReportTitle": "{team}: {score} vastaan {opponent}",
+  "msgYouthReportBody": "{competition}. Maalit: {scorers}. Paras pelaaja: {best}. Loukkaantumiset: {injuries}.",
+  "youthReportNone": "ei ketään",
+  "youthRecPromote": "Suositus: {name} on valmis A-maajoukkueeseen.",
+  "youthRecRest": "Suositus: anna {name} levätä tällin jälkeen.",
+  "youthRecRethink": "Suositus: tappion jälkeen suunnitelma kaipaa uutta katsetta.",
+  "youthRecKeepGoing": "Suositus: ei muutoksia, samaan malliin.",
+  "youthTakeOverMatch": "Ota ottelu hoitaaksesi",
+  "youthLetAssistantPlay": "Anna avustajan pelata se"
 }

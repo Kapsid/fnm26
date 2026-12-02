@@ -19154,4 +19154,53 @@ class AppLocalizationsJa extends AppLocalizations {
   String youthRowAge(int age) {
     return '$age歳';
   }
+
+  @override
+  String get compYouthU21 => '大陸U-21選手権';
+
+  @override
+  String get compYouthU19 => '大陸U-19選手権';
+
+  @override
+  String get compWorldU20 => 'U-20世界選手権';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $opponent戦 $score';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition。得点: $scorers。最優秀選手: $best。負傷: $injuries。';
+  }
+
+  @override
+  String get youthReportNone => 'なし';
+
+  @override
+  String youthRecPromote(String name) {
+    return '提言: $nameはA代表に呼ぶ準備ができています。';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return '提言: 負傷した$nameを休ませてください。';
+  }
+
+  @override
+  String get youthRecRethink => '提言: この敗戦を受けてプランを見直すべきです。';
+
+  @override
+  String get youthRecKeepGoing => '提言: 変更なし、この調子で。';
+
+  @override
+  String get youthTakeOverMatch => '自分で指揮する';
+
+  @override
+  String get youthLetAssistantPlay => 'アシスタントに任せる';
 }

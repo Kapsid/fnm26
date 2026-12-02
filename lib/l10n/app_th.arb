@@ -4990,5 +4990,17 @@
   "youthRelease": "ปล่อย",
   "youthUndo": "เลิกทำ",
   "youthReleaseMore": "ปล่อยอีก {count} คน",
-  "youthRowAge": "อายุ {age}"
+  "youthRowAge": "อายุ {age}",
+  "compYouthU21": "ชิงแชมป์ทวีป U-21",
+  "compYouthU19": "ชิงแชมป์ทวีป U-19",
+  "compWorldU20": "ชิงแชมป์โลก U-20",
+  "msgYouthReportTitle": "{team}: {score} พบ {opponent}",
+  "msgYouthReportBody": "{competition} ประตู: {scorers} ผู้เล่นยอดเยี่ยม: {best} บาดเจ็บ: {injuries}",
+  "youthReportNone": "ไม่มี",
+  "youthRecPromote": "คำแนะนำ: {name} พร้อมสำหรับทีมชาติชุดใหญ่แล้ว",
+  "youthRecRest": "คำแนะนำ: ให้ {name} พักหลังบาดเจ็บ",
+  "youthRecRethink": "คำแนะนำ: หลังความพ่ายแพ้นี้ต้องทบทวนแผนใหม่",
+  "youthRecKeepGoing": "คำแนะนำ: ไม่ต้องเปลี่ยน เดินหน้าต่อ",
+  "youthTakeOverMatch": "คุมเกมเอง",
+  "youthLetAssistantPlay": "ให้ผู้ช่วยคุมเกม"
 }

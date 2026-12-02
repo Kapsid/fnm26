@@ -4990,5 +4990,17 @@
   "youthRelease": "Otpusti",
   "youthUndo": "Poništi",
   "youthReleaseMore": "Otpustite još {count}",
-  "youthRowAge": "Dob {age}"
+  "youthRowAge": "Dob {age}",
+  "compYouthU21": "Kontinentalno prvenstvo do 21 godine",
+  "compYouthU19": "Kontinentalno prvenstvo do 19 godina",
+  "compWorldU20": "Svjetsko prvenstvo do 20 godina",
+  "msgYouthReportTitle": "{team}: {score} protiv {opponent}",
+  "msgYouthReportBody": "{competition}. Golovi: {scorers}. Najbolji igrač: {best}. Ozljede: {injuries}.",
+  "youthReportNone": "nitko",
+  "youthRecPromote": "Preporuka: {name} je spreman za seniorsku momčad.",
+  "youthRecRest": "Preporuka: neka {name} odmori nakon udarca.",
+  "youthRecRethink": "Preporuka: nakon tog poraza plan treba ponovno pogledati.",
+  "youthRecKeepGoing": "Preporuka: bez promjena, samo naprijed.",
+  "youthTakeOverMatch": "Preuzmi utakmicu",
+  "youthLetAssistantPlay": "Neka igra pomoćnik"
 }

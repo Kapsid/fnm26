@@ -72,7 +72,8 @@ abstract final class YouthMatchSim {
     double avg(List<Player> ps) => ps.isEmpty
         ? 0
         : ps.map((p) => p.overall).reduce((a, b) => a + b) / ps.length;
-    final gap = bestXi.isEmpty ? 0.0 : avg(xi) - avg(bestXi);
+    // Capped: a side stripped by the senior call-ups is weaker, not gone.
+    final gap = bestXi.isEmpty ? 0.0 : (avg(xi) - avg(bestXi)).clamp(-8.0, 3.0);
     final missing = 11 - xi.length;
     return (base + 0.75 * gap - 3 * missing + bonus).round().clamp(25, 90);
   }

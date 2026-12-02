@@ -4990,5 +4990,17 @@
   "youthRelease": "Zwolnij",
   "youthUndo": "Cofnij",
   "youthReleaseMore": "Zwolnij jeszcze {count}",
-  "youthRowAge": "Wiek {age}"
+  "youthRowAge": "Wiek {age}",
+  "compYouthU21": "Mistrzostwa kontynentu U-21",
+  "compYouthU19": "Mistrzostwa kontynentu U-19",
+  "compWorldU20": "Mistrzostwa świata U-20",
+  "msgYouthReportTitle": "{team}: {score} z {opponent}",
+  "msgYouthReportBody": "{competition}. Gole: {scorers}. Najlepszy zawodnik: {best}. Kontuzje: {injuries}.",
+  "youthReportNone": "brak",
+  "youthRecPromote": "Rekomendacja: {name} jest gotowy do pierwszej reprezentacji.",
+  "youthRecRest": "Rekomendacja: daj odpocząć {name} po urazie.",
+  "youthRecRethink": "Rekomendacja: po tej porażce plan wymaga przemyślenia.",
+  "youthRecKeepGoing": "Rekomendacja: bez zmian, tak trzymać.",
+  "youthTakeOverMatch": "Przejmij mecz",
+  "youthLetAssistantPlay": "Niech zagra asystent"
 }

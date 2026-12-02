@@ -20134,4 +20134,54 @@ class AppLocalizationsRu extends AppLocalizations {
   String youthRowAge(int age) {
     return 'Возраст $age';
   }
+
+  @override
+  String get compYouthU21 => 'Континентальный чемпионат U-21';
+
+  @override
+  String get compYouthU19 => 'Континентальный чемпионат U-19';
+
+  @override
+  String get compWorldU20 => 'Чемпионат мира U-20';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score против $opponent';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. Голы: $scorers. Лучший игрок: $best. Травмы: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'нет';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'Совет: $name готов к национальной сборной.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'Совет: дайте $name отдохнуть после удара.';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'Совет: после этого поражения план стоит пересмотреть.';
+
+  @override
+  String get youthRecKeepGoing => 'Совет: без изменений, продолжаем.';
+
+  @override
+  String get youthTakeOverMatch => 'Взять матч на себя';
+
+  @override
+  String get youthLetAssistantPlay => 'Пусть сыграет помощник';
 }

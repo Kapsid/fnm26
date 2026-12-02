@@ -30204,6 +30204,83 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Age {age}'**
   String youthRowAge(int age);
+
+  /// Name of the continental under-21 championship (no trademarks).
+  ///
+  /// In en, this message translates to:
+  /// **'Continental U-21 Championship'**
+  String get compYouthU21;
+
+  /// Name of the continental under-19 championship (no trademarks).
+  ///
+  /// In en, this message translates to:
+  /// **'Continental U-19 Championship'**
+  String get compYouthU19;
+
+  /// Name of the world under-20 championship (no trademarks).
+  ///
+  /// In en, this message translates to:
+  /// **'World U-20 Championship'**
+  String get compWorldU20;
+
+  /// Inbox title of a youth coach's match report, e.g. 'U-21: 2-1 against Spain'.
+  ///
+  /// In en, this message translates to:
+  /// **'{team}: {score} against {opponent}'**
+  String msgYouthReportTitle(String team, String score, String opponent);
+
+  /// Youth coach's match report: competition, scorers, best player, injuries.
+  ///
+  /// In en, this message translates to:
+  /// **'{competition}. Goals: {scorers}. Best player: {best}. Injuries: {injuries}.'**
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  );
+
+  /// Youth match report: nobody (no scorers, no injuries).
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get youthReportNone;
+
+  /// Youth coach's recommendation: a player is ready for the senior squad.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendation: {name} is ready for the senior squad.'**
+  String youthRecPromote(String name);
+
+  /// Youth coach's recommendation: rest an injured player.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendation: rest {name} after his knock.'**
+  String youthRecRest(String name);
+
+  /// Youth coach's recommendation after a heavy defeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendation: the plan needs another look after that defeat.'**
+  String get youthRecRethink;
+
+  /// Youth coach's recommendation: nothing to change.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendation: no changes, keep going.'**
+  String get youthRecKeepGoing;
+
+  /// Button: the manager plays a youth match himself instead of the coach.
+  ///
+  /// In en, this message translates to:
+  /// **'Take over the match'**
+  String get youthTakeOverMatch;
+
+  /// Button: the quick-sim fallback for a youth match the manager runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the assistant play it'**
+  String get youthLetAssistantPlay;
 }
 
 class _AppLocalizationsDelegate

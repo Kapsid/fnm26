@@ -19525,4 +19525,53 @@ class AppLocalizationsTh extends AppLocalizations {
   String youthRowAge(int age) {
     return 'อายุ $age';
   }
+
+  @override
+  String get compYouthU21 => 'ชิงแชมป์ทวีป U-21';
+
+  @override
+  String get compYouthU19 => 'ชิงแชมป์ทวีป U-19';
+
+  @override
+  String get compWorldU20 => 'ชิงแชมป์โลก U-20';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score พบ $opponent';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition ประตู: $scorers ผู้เล่นยอดเยี่ยม: $best บาดเจ็บ: $injuries';
+  }
+
+  @override
+  String get youthReportNone => 'ไม่มี';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'คำแนะนำ: $name พร้อมสำหรับทีมชาติชุดใหญ่แล้ว';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'คำแนะนำ: ให้ $name พักหลังบาดเจ็บ';
+  }
+
+  @override
+  String get youthRecRethink => 'คำแนะนำ: หลังความพ่ายแพ้นี้ต้องทบทวนแผนใหม่';
+
+  @override
+  String get youthRecKeepGoing => 'คำแนะนำ: ไม่ต้องเปลี่ยน เดินหน้าต่อ';
+
+  @override
+  String get youthTakeOverMatch => 'คุมเกมเอง';
+
+  @override
+  String get youthLetAssistantPlay => 'ให้ผู้ช่วยคุมเกม';
 }

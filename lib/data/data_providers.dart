@@ -20,6 +20,7 @@ import 'package:fnm/data/repositories/drift_tactic_familiarity_repository.dart';
 import 'package:fnm/data/repositories/drift_tactic_library_repository.dart';
 import 'package:fnm/data/repositories/drift_tactics_repository.dart';
 import 'package:fnm/data/repositories/drift_world_manager_repository.dart';
+import 'package:fnm/data/repositories/drift_youth_competition_repository.dart';
 import 'package:fnm/data/repositories/drift_youth_team_repository.dart';
 import 'package:fnm/data/seed/seed_loader.dart';
 import 'package:fnm/data/seed/seed_source.dart';
@@ -37,6 +38,7 @@ import 'package:fnm/domain/repositories/tactic_familiarity_repository.dart';
 import 'package:fnm/domain/repositories/tactic_library_repository.dart';
 import 'package:fnm/domain/repositories/tactics_repository.dart';
 import 'package:fnm/domain/repositories/world_manager_repository.dart';
+import 'package:fnm/domain/repositories/youth_competition_repository.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
 import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
@@ -175,6 +177,11 @@ final absenceRepositoryProvider = Provider<AbsenceRepository>(
 /// notification choices (schema 61, youth teams).
 final youthTeamRepositoryProvider = Provider<YouthTeamRepository>(
   (ref) => DriftYouthTeamRepository(ref.watch(appDatabaseProvider)),
+);
+
+/// The youth championships' fixtures, records and honours (schema 62).
+final youthCompetitionRepositoryProvider = Provider<YouthCompetitionRepository>(
+  (ref) => DriftYouthCompetitionRepository(ref.watch(appDatabaseProvider)),
 );
 
 final rankingRepositoryProvider = Provider<RankingRepository>(

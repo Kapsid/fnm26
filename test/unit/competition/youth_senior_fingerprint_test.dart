@@ -14,6 +14,9 @@ import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/manager/staff.dart';
+import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
@@ -34,17 +37,60 @@ void main() {
   test(
     'a seeded cycle plays the same senior football with youth competitions',
     () async {
-      final fp = await seniorCycleFingerprint();
+      final run = await seniorCycleFingerprint();
       // ignore: avoid_print
-      print('senior fingerprint: $fp');
-      expect(fp, kSeniorCycleFingerprint);
+      print('senior fingerprint: ${run.fingerprint}');
+      expect(run.fingerprint, kSeniorCycleFingerprint);
+      // ...and the youth championships were played beside it: every
+      // continental edition and both World U-20s crowned.
+      expect(run.youthPlayed, greaterThan(1000));
+      expect(run.youthUnplayed, 0);
+      expect(run.youthHonours, 2 * 6 + 4 * 6 + 2);
+    },
+    timeout: const Timeout(Duration(minutes: 10)),
+  );
+
+  test(
+    'coaches, reports and pop-ups change no senior match either',
+    () async {
+      final run = await seniorCycleFingerprint(
+        before: (container, careerId, nationId) async {
+          final repo = container.read(youthTeamRepositoryProvider);
+          for (final level in [TeamLevel.u21, TeamLevel.u19]) {
+            await repo.save(
+              careerId,
+              TeamId.of(nationId, level),
+              const YouthTeamSetup(
+                runBy: YouthRunBy.coach,
+                coachId: 600000001,
+                coachTier: StaffTier.elite,
+              ),
+            );
+          }
+          await repo.setPrefs(careerId, popups: true);
+        },
+      );
+      expect(run.fingerprint, kSeniorCycleFingerprint);
+      expect(run.reports, greaterThan(20));
+      expect(run.youthMessages, run.reports);
     },
     timeout: const Timeout(Duration(minutes: 10)),
   );
 }
 
+typedef _Run = ({
+  String fingerprint,
+  int youthPlayed,
+  int youthUnplayed,
+  int youthHonours,
+  int reports,
+  int youthMessages,
+});
+
 /// FNV-1a over a canonical dump of the senior tables after one cycle.
-Future<String> seniorCycleFingerprint() async {
+Future<_Run> seniorCycleFingerprint({
+  Future<void> Function(ProviderContainer, int careerId, int nationId)? before,
+}) async {
   final nations =
       (jsonDecode(File('assets/data/nations.json').readAsStringSync())
               as List<dynamic>)
@@ -70,10 +116,16 @@ Future<String> seniorCycleFingerprint() async {
     final player = nations
         .where((n) => n.confederation == Confederation.europe)
         .reduce((a, b) => a.ranking <= b.ranking ? a : b);
-    final career = (await container
-            .read(careerServiceProvider)
-            .create(nationId: player.id, managerName: 'A', rngSeed: 20261202))
-        .valueOrNull!;
+    final career =
+        (await container
+                .read(careerServiceProvider)
+                .create(
+                  nationId: player.id,
+                  managerName: 'A',
+                  rngSeed: 20261202,
+                ))
+            .valueOrNull!;
+    await before?.call(container, career.id, career.nationId);
     final season = container.read(seasonServiceProvider);
     var lastDate = DateTime(1900);
     for (var i = 0; i < 600; i++) {
@@ -85,9 +137,28 @@ Future<String> seniorCycleFingerprint() async {
     }
     final hub = await container.read(hubDataProvider(career.id).future);
     // ignore: avoid_print
-    print('stopped on ${hub!.career.inGameDate}, '
-        'champion ${hub.championNationId}');
-    return await _dump(db, career.id);
+    print(
+      'stopped on ${hub!.career.inGameDate}, '
+      'champion ${hub.championNationId}',
+    );
+    final youth = await container
+        .read(youthCompetitionRepositoryProvider)
+        .fixtures(career.id);
+    final keys = await container
+        .read(competitionRepositoryProvider)
+        .messageKeys(career.id);
+    return (
+      fingerprint: await _dump(db, career.id),
+      youthPlayed: youth.where((f) => f.played).length,
+      youthUnplayed: youth.where((f) => !f.played).length,
+      youthHonours:
+          (await container
+                  .read(youthCompetitionRepositoryProvider)
+                  .honours(career.id))
+              .length,
+      reports: youth.where((f) => f.report != null).length,
+      youthMessages: keys.where((k) => k.startsWith('youthReport:')).length,
+    );
   } finally {
     container.dispose();
     await db.close();
@@ -106,9 +177,10 @@ Future<String> _dump(AppDatabase db, int careerId) async {
   }
 
   Future<void> table(String sql) async {
-    for (final r in await db
-        .customSelect(sql, variables: [Variable.withInt(careerId)])
-        .get()) {
+    for (final r
+        in await db
+            .customSelect(sql, variables: [Variable.withInt(careerId)])
+            .get()) {
       feed(r.data.values.join('|'));
     }
   }

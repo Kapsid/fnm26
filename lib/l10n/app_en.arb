@@ -30606,5 +30606,88 @@
         "type": "int"
       }
     }
+  },
+  "compYouthU21": "Continental U-21 Championship",
+  "@compYouthU21": {
+    "description": "Name of the continental under-21 championship (no trademarks)."
+  },
+  "compYouthU19": "Continental U-19 Championship",
+  "@compYouthU19": {
+    "description": "Name of the continental under-19 championship (no trademarks)."
+  },
+  "compWorldU20": "World U-20 Championship",
+  "@compWorldU20": {
+    "description": "Name of the world under-20 championship (no trademarks)."
+  },
+  "msgYouthReportTitle": "{team}: {score} against {opponent}",
+  "@msgYouthReportTitle": {
+    "description": "Inbox title of a youth coach's match report, e.g. 'U-21: 2-1 against Spain'.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      },
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "msgYouthReportBody": "{competition}. Goals: {scorers}. Best player: {best}. Injuries: {injuries}.",
+  "@msgYouthReportBody": {
+    "description": "Youth coach's match report: competition, scorers, best player, injuries.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "scorers": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      },
+      "injuries": {
+        "type": "String"
+      }
+    }
+  },
+  "youthReportNone": "none",
+  "@youthReportNone": {
+    "description": "Youth match report: nobody (no scorers, no injuries)."
+  },
+  "youthRecPromote": "Recommendation: {name} is ready for the senior squad.",
+  "@youthRecPromote": {
+    "description": "Youth coach's recommendation: a player is ready for the senior squad.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youthRecRest": "Recommendation: rest {name} after his knock.",
+  "@youthRecRest": {
+    "description": "Youth coach's recommendation: rest an injured player.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youthRecRethink": "Recommendation: the plan needs another look after that defeat.",
+  "@youthRecRethink": {
+    "description": "Youth coach's recommendation after a heavy defeat."
+  },
+  "youthRecKeepGoing": "Recommendation: no changes, keep going.",
+  "@youthRecKeepGoing": {
+    "description": "Youth coach's recommendation: nothing to change."
+  },
+  "youthTakeOverMatch": "Take over the match",
+  "@youthTakeOverMatch": {
+    "description": "Button: the manager plays a youth match himself instead of the coach."
+  },
+  "youthLetAssistantPlay": "Let the assistant play it",
+  "@youthLetAssistantPlay": {
+    "description": "Button: the quick-sim fallback for a youth match the manager runs."
   }
 }

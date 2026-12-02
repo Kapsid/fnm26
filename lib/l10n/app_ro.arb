@@ -4990,5 +4990,17 @@
   "youthRelease": "Eliberează",
   "youthUndo": "Anulează",
   "youthReleaseMore": "Mai eliberează {count}",
-  "youthRowAge": "Vârsta {age}"
+  "youthRowAge": "Vârsta {age}",
+  "compYouthU21": "Campionatul continental U-21",
+  "compYouthU19": "Campionatul continental U-19",
+  "compWorldU20": "Campionatul mondial U-20",
+  "msgYouthReportTitle": "{team}: {score} cu {opponent}",
+  "msgYouthReportBody": "{competition}. Goluri: {scorers}. Cel mai bun jucător: {best}. Accidentări: {injuries}.",
+  "youthReportNone": "niciunul",
+  "youthRecPromote": "Recomandare: {name} este pregătit pentru echipa mare.",
+  "youthRecRest": "Recomandare: lasă-l pe {name} să se odihnească după lovitură.",
+  "youthRecRethink": "Recomandare: după această înfrângere, planul trebuie revăzut.",
+  "youthRecKeepGoing": "Recomandare: fără schimbări, mergem mai departe.",
+  "youthTakeOverMatch": "Preia meciul",
+  "youthLetAssistantPlay": "Lasă-l pe secund să-l joace"
 }

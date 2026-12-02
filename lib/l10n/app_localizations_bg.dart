@@ -19944,4 +19944,54 @@ class AppLocalizationsBg extends AppLocalizations {
   String youthRowAge(int age) {
     return 'Възраст $age';
   }
+
+  @override
+  String get compYouthU21 => 'Континентално първенство до 21 г.';
+
+  @override
+  String get compYouthU19 => 'Континентално първенство до 19 г.';
+
+  @override
+  String get compWorldU20 => 'Световно първенство до 20 г.';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score срещу $opponent';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. Голове: $scorers. Най-добър играч: $best. Контузии: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'няма';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'Препоръка: $name е готов за мъжкия национален отбор.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'Препоръка: оставете $name да почине след удара.';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'Препоръка: след тази загуба планът трябва да се преразгледа.';
+
+  @override
+  String get youthRecKeepGoing => 'Препоръка: без промени, продължаваме така.';
+
+  @override
+  String get youthTakeOverMatch => 'Поеми мача';
+
+  @override
+  String get youthLetAssistantPlay => 'Остави помощника да го изиграе';
 }

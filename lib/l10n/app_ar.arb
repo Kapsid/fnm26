@@ -4990,5 +4990,17 @@
   "youthRelease": "استغناء",
   "youthUndo": "تراجع",
   "youthReleaseMore": "استغنِ عن {count} آخرين",
-  "youthRowAge": "العمر {age}"
+  "youthRowAge": "العمر {age}",
+  "compYouthU21": "البطولة القارية تحت 21 سنة",
+  "compYouthU19": "البطولة القارية تحت 19 سنة",
+  "compWorldU20": "بطولة العالم تحت 20 سنة",
+  "msgYouthReportTitle": "{team}: {score} أمام {opponent}",
+  "msgYouthReportBody": "{competition}. الأهداف: {scorers}. أفضل لاعب: {best}. الإصابات: {injuries}.",
+  "youthReportNone": "لا أحد",
+  "youthRecPromote": "توصية: {name} جاهز للمنتخب الأول.",
+  "youthRecRest": "توصية: أرِح {name} بعد إصابته.",
+  "youthRecRethink": "توصية: بعد هذه الهزيمة يجب مراجعة الخطة.",
+  "youthRecKeepGoing": "توصية: لا تغييرات، واصلوا.",
+  "youthTakeOverMatch": "تولَّ المباراة بنفسك",
+  "youthLetAssistantPlay": "دع المساعد يدير المباراة"
 }

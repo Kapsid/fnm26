@@ -4990,5 +4990,17 @@
   "youthRelease": "Propustit",
   "youthUndo": "Zpět",
   "youthReleaseMore": "Propusťte ještě {count}",
-  "youthRowAge": "Věk {age}"
+  "youthRowAge": "Věk {age}",
+  "compYouthU21": "Kontinentální mistrovství do 21 let",
+  "compYouthU19": "Kontinentální mistrovství do 19 let",
+  "compWorldU20": "Mistrovství světa do 20 let",
+  "msgYouthReportTitle": "{team}: {score} proti {opponent}",
+  "msgYouthReportBody": "{competition}. Góly: {scorers}. Nejlepší hráč: {best}. Zranění: {injuries}.",
+  "youthReportNone": "nikdo",
+  "youthRecPromote": "Doporučení: {name} je připraven na seniorský tým.",
+  "youthRecRest": "Doporučení: nechte {name} po zranění odpočinout.",
+  "youthRecRethink": "Doporučení: po té porážce je třeba plán přehodnotit.",
+  "youthRecKeepGoing": "Doporučení: nic neměnit, pokračovat.",
+  "youthTakeOverMatch": "Převzít zápas",
+  "youthLetAssistantPlay": "Ať to odehraje asistent"
 }

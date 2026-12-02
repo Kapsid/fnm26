@@ -4990,5 +4990,17 @@
   "youthRelease": "हटाएं",
   "youthUndo": "वापस लें",
   "youthReleaseMore": "{count} और हटाएं",
-  "youthRowAge": "उम्र {age}"
+  "youthRowAge": "उम्र {age}",
+  "compYouthU21": "महाद्वीपीय U-21 चैंपियनशिप",
+  "compYouthU19": "महाद्वीपीय U-19 चैंपियनशिप",
+  "compWorldU20": "विश्व U-20 चैंपियनशिप",
+  "msgYouthReportTitle": "{team}: {opponent} के ख़िलाफ़ {score}",
+  "msgYouthReportBody": "{competition}। गोल: {scorers}। सर्वश्रेष्ठ खिलाड़ी: {best}। चोटें: {injuries}।",
+  "youthReportNone": "कोई नहीं",
+  "youthRecPromote": "सुझाव: {name} सीनियर टीम के लिए तैयार है।",
+  "youthRecRest": "सुझाव: चोट के बाद {name} को आराम दें।",
+  "youthRecRethink": "सुझाव: इस हार के बाद योजना पर फिर से नज़र डालनी होगी।",
+  "youthRecKeepGoing": "सुझाव: कोई बदलाव नहीं, ऐसे ही चलते रहें।",
+  "youthTakeOverMatch": "मैच ख़ुद संभालें",
+  "youthLetAssistantPlay": "सहायक को खेलने दें"
 }
