@@ -37,24 +37,36 @@ void main() {
       expect(squads.map((s) => s.level), [TeamLevel.u21, TeamLevel.u19]);
       final u21 = {for (final p in squads[0].players) p.id};
       final u19 = {for (final p in squads[1].players) p.id};
-      // Pools of 23 (owner, 2026-12-02) can leave the shape rule a place or
-      // two short of a full 23 once the senior side has taken its share.
-      expect(
-        u21.length,
-        inInclusiveRange(
-          YouthSquadSelection.minSquad,
-          YouthSquadSelection.squadSize(TeamLevel.u21),
-        ),
-      );
-      // With pools of 23 (owner, 2026-12-02) the U-21, which picks first
-      // and calls on the U-19 pool, can leave the U-19 nobody on a save
-      // whose U-21 pool the senior side has emptied (this seed's case). An
-      // open question for the owner; the rule tested here is that no player
-      // is in two squads.
       final pp = (await c.read(youthPoolsProvider(id).future))!;
+      final formation = await c.read(currentFormationProvider(id).future);
+      final seniorTaken = YouthSquadSelection.seniorClaims(
+        namedSenior: const {},
+        seniorPool: [
+          for (final p in before!.pool)
+            if (p.age >= PlayerLifecycle.seniorMinAge) p,
+        ],
+        formation: formation,
+        absences: before.absences,
+      );
+      final u19Pool = {for (final p in pp.split.u19) p.id};
+      final u21Own = {
+        for (final p in pp.split.u21)
+          if (!seniorTaken.contains(p.id)) p.id,
+      };
+      // The U-21 borrows at most four from the U-19 pool and always leaves
+      // the U-19 a squad of its own: a player plays for one side a window.
       expect(
-        u21.length + u19.length,
-        lessThanOrEqualTo(pp.split.u21.length + pp.split.u19.length),
+        u21.intersection(u19Pool).length,
+        lessThanOrEqualTo(YouthSquadSelection.maxBorrow),
+      );
+      expect(u19.length, greaterThanOrEqualTo(YouthSquadSelection.lowerFloor));
+      // The U-21 is full, or holds every man of its own pool the senior side
+      // left it (filled up wherever they play).
+      expect(
+        u21.length == YouthSquadSelection.squadSize(TeamLevel.u21) ||
+            u21.containsAll(u21Own),
+        isTrue,
+        reason: 'U-21 ${u21.length}, own pool left $u21Own',
       );
       expect(u21.intersection(u19), isEmpty);
       final pools = (await c.read(youthPoolsProvider(id).future))!;
@@ -72,11 +84,11 @@ void main() {
       // The senior read is what it was.
       c.invalidate(squadDataProvider(id));
       final after = await c.read(squadDataProvider(id).future);
-      expect(after!.pool, before!.pool);
+      expect(after!.pool, before.pool);
       expect(after.callUps, before.callUps);
 
       // A late senior call-up: he leaves the U-21, which (coach-run)
-      // backfills.
+      // backfills to full size.
       final repo = c.read(youthTeamRepositoryProvider);
       final u21Team = TeamId.of(save.nationId, TeamLevel.u21);
       await repo.save(
@@ -106,12 +118,18 @@ void main() {
       final u21Again = {for (final p in again[0].players) p.id};
       expect(u21Again, isNot(contains(star)));
       expect(u21Again.intersection(named), isEmpty);
-      // Backfilled: more than the players he kept. (With pools of 23 the
-      // senior side's 23 can leave fewer than a full squad to call on.)
-      expect(u21Again.length, greaterThan(u21.difference(named).length));
+      // Backfilled: everyone he kept is still there, and the side is full or
+      // holds every man of its own pool the senior side left it.
+      expect(u21Again.containsAll(u21.difference(named)), isTrue);
+      expect(u21Again.length, lessThanOrEqualTo(23));
+      final own = {
+        for (final p in pp.split.u21)
+          if (!named.contains(p.id)) p.id,
+      };
       expect(
-        u21Again.length,
-        lessThanOrEqualTo(YouthSquadSelection.squadSize(TeamLevel.u21)),
+        u21Again.length == YouthSquadSelection.squadSize(TeamLevel.u21) ||
+            u21Again.containsAll(own),
+        isTrue,
       );
     });
   });

@@ -468,7 +468,13 @@ the same key.
 4. **U-21 before U-19.** A player eligible for both is considered by the U-21
    first. A U-19 priority player is the exception: the U-21 coach passes over
    him unless he is also a U-21 priority player. A manager-run side's explicit
-   pick beats a coach-run side's automatic one.
+   pick beats a coach-run side's automatic one. The U-21 picks from its own
+   pool and takes **at most four** from the U-19 pool (`maxBorrow`), each
+   clearly better (3 points, as read) than the U-21 man of his line he
+   displaces, or filling a place its own pool cannot; it never leaves the
+   U-19 pool fewer than 18 for its own squad (`lowerFloor`). A side its pool
+   leaves short of its size under the shape rule is filled with the best
+   left wherever they play (owner, 2026-12-02).
 5. **Absences**: an injury rules a player out of every side; a ban only the
    side whose competition gave it (owner answer 2).
 

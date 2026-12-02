@@ -156,4 +156,95 @@ void main() {
     expect(r.ids, hasLength(YouthSquadSelection.minSquad));
     expect(pick().shortFilled, isFalse);
   });
+
+  group('the U-21 and the U-19 pool', () {
+    // A U-21 pool of [own] men rated [ownRating] and a U-19 pool of 23,
+    // every position, rated [lowerRating].
+    List<Player> band(int base, int n, int age, int rating) => [
+      for (var i = 0; i < n; i++)
+        player(
+          id: base + i,
+          nationId: 1,
+          age: age,
+          position: positions[i % positions.length],
+          attributes: flatAttributes(rating),
+        ),
+    ];
+
+    YouthSquadPick u21(List<Player> own, List<Player> lower) =>
+        YouthSquadSelection.pick(
+          level: TeamLevel.u21,
+          eligible: own,
+          lowerPool: lower,
+          claimed: const {},
+          priority: const {},
+          philosophy: YouthPhilosophy.results,
+          eye: StaffTier.elite,
+          formation: Formation.f433,
+          absences: const {},
+          seed: 1,
+        );
+
+    test('takes at most four from the U-19, only clearly better ones', () {
+      final own = band(1000, 23, 21, 60);
+      final lower = [...band(2000, 19, 18, 50), ...band(3000, 4, 18, 75)];
+      final r = u21(own, lower);
+      expect(r.ids, hasLength(23));
+      final taken = r.ids.where((id) => id >= 2000).toSet();
+      expect(taken, hasLength(lessThanOrEqualTo(4)));
+      expect(taken.every((id) => id >= 3000), isTrue);
+      // A U-19 man barely better than the U-21's stays with the U-19.
+      final close = u21(own, band(2000, 23, 18, 61));
+      expect(close.ids.where((id) => id >= 2000), isEmpty);
+      // Never more than four, however good the U-19.
+      final strong = u21(own, band(2000, 23, 18, 80));
+      expect(
+        strong.ids.where((id) => id >= 2000),
+        hasLength(YouthSquadSelection.maxBorrow),
+      );
+    });
+
+    test('never drains the U-19 below a squad of its own', () {
+      // A U-21 pool the senior side has emptied but for three men.
+      final own = band(1000, 3, 21, 60);
+      final lower = band(2000, 21, 18, 70);
+      final r = u21(own, lower);
+      final taken = r.ids.where((id) => id >= 2000).length;
+      expect(
+        lower.length - taken,
+        greaterThanOrEqualTo(YouthSquadSelection.lowerFloor),
+      );
+      expect(r.ids, containsAll(own.map((p) => p.id)));
+      final u19 = pick(level: TeamLevel.u19, eligible: lower, claimed: r.ids);
+      expect(
+        u19.ids.length,
+        greaterThanOrEqualTo(YouthSquadSelection.lowerFloor),
+      );
+      expect(u19.ids.intersection(r.ids), isEmpty);
+    });
+
+    test('a short U-21 fills to 23 whatever the positions', () {
+      // 18 outfield men and five keepers: the shape rule takes only three
+      // keepers, which left the squad two short.
+      final own = [
+        ...band(
+          1000,
+          22,
+          21,
+          60,
+        ).where((p) => p.position != PlayerPosition.gk).take(18),
+        for (var i = 0; i < 5; i++)
+          player(
+            id: 1500 + i,
+            nationId: 1,
+            age: 21,
+            position: PlayerPosition.gk,
+            attributes: flatAttributes(55),
+          ),
+      ];
+      expect(own, hasLength(23));
+      final r = u21(own, const []);
+      expect(r.ids, hasLength(23));
+    });
+  });
 }

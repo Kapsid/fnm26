@@ -74,13 +74,35 @@ abstract final class YouthSquadSelection {
     };
   }
 
+  /// The most players the U-21 takes from the U-19 pool in a window
+  /// (owner, 2026-12-02): only clearly better ones, so the U-19 keeps its
+  /// side.
+  static const int maxBorrow = 4;
+
+  /// The fewest the U-19 pool must keep for its own squad once the U-21 has
+  /// borrowed: the U-21 never leaves the U-19 short of this.
+  static const int lowerFloor = 18;
+
+  /// How much better (in the picker's reading) a U-19 player must be than
+  /// the U-21 man he displaces for the U-21 to take him.
+  static const double clearlyBetter = 3;
+
   /// The squad for [level].
   ///
-  /// [eligible] is the side's pool; [claimed] the players already taken (the
-  /// senior squad, and for the U-19 the U-21's pick); [priority] the
-  /// manager's priority players, named first when eligible and fit (a
-  /// claimed one is still claimed). [eye] is the picker's tier (null: the
-  /// caretaker). [fallbackBand] completes a squad short of [minSquad].
+  /// [eligible] is the side's own pool; [lowerPool] the pool below it the
+  /// side may borrow from (the U-21 from the U-19 pool): at most [maxBorrow]
+  /// of them, each [clearlyBetter] than the man he displaces or filling a
+  /// place the own pool cannot, and never so many that fewer than
+  /// [lowerFloor] of the lower pool are left for its own side. [claimed] the
+  /// players already taken (the senior squad, and for the U-19 the U-21's
+  /// pick); [priority] the manager's priority players, named first when
+  /// eligible and fit (a claimed one is still claimed). [eye] is the
+  /// picker's tier (null: the caretaker). [fallbackBand] completes a squad
+  /// short of [minSquad].
+  ///
+  /// A squad the shape rule leaves short of its size (too few of a line in
+  /// the pool) is filled up with the best left wherever they play, keepers
+  /// included.
   static YouthSquadPick pick({
     required TeamLevel level,
     required List<Player> eligible,
@@ -91,21 +113,28 @@ abstract final class YouthSquadSelection {
     required Formation formation,
     required Map<int, PlayerAbsence> absences,
     required int seed,
+    List<Player> lowerPool = const [],
     List<Player> fallbackBand = const [],
   }) {
     final size = squadSize(level);
+    bool usable(Player p) =>
+        !claimed.contains(p.id) &&
+        SquadSelection.usableInPeriod(absences[p.id], 1);
     final fit = [
       for (final p in eligible)
-        if (!claimed.contains(p.id) &&
-            SquadSelection.usableInPeriod(absences[p.id], 1))
-          p,
+        if (usable(p)) p,
     ];
-    final oldest = fit.isEmpty
+    final lowerFit = [
+      for (final p in lowerPool)
+        if (usable(p)) p,
+    ];
+    final all = [...fit, ...lowerFit];
+    final oldest = all.isEmpty
         ? 0
-        : fit.map((p) => p.age).reduce((a, b) => a > b ? a : b);
+        : all.map((p) => p.age).reduce((a, b) => a > b ? a : b);
     final amp = YouthPools.eyeNoise(eye);
     final read = {
-      for (final p in fit)
+      for (final p in all)
         p.id:
             p.overall +
             _noise(seed, p.id, amp) +
@@ -117,19 +146,66 @@ abstract final class YouthSquadSelection {
     }
 
     final ranked = [...fit]..sort(byRead);
+    final lowerRanked = [...lowerFit]..sort(byRead);
+    final lowerIds = {for (final p in lowerFit) p.id};
     final picked = <int>{
-      for (final p in ranked)
+      for (final p in [...ranked, ...lowerRanked]..sort(byRead))
         if (priority.contains(p.id)) p.id,
     }.take(size).toSet();
     _fill(picked, ranked, formation, size);
+    // What the lower pool can spare: never more than [maxBorrow] (a priority
+    // player of the lower pool counts), never below its own side's floor.
+    int borrowed() => picked.where(lowerIds.contains).length;
+    int spare() {
+      final keep = lowerFit.length - lowerFloor;
+      final cap = keep < maxBorrow ? keep : maxBorrow;
+      return cap - borrowed();
+    }
+
+    if (lowerRanked.isNotEmpty) {
+      final byId = {for (final p in all) p.id: p};
+      // Clearly better: he displaces the weakest non-priority man of his
+      // own line, so the squad keeps its shape.
+      for (final p in lowerRanked) {
+        if (spare() <= 0) break;
+        if (picked.contains(p.id)) continue;
+        final line = p.position.category;
+        final rivals = [
+          for (final id in picked)
+            if (!priority.contains(id) &&
+                !lowerIds.contains(id) &&
+                byId[id]!.position.category == line)
+              byId[id]!,
+        ]..sort(byRead);
+        if (rivals.isEmpty) continue;
+        final weakest = rivals.last;
+        if (read[p.id]! < read[weakest.id]! + clearlyBetter) continue;
+        picked
+          ..remove(weakest.id)
+          ..add(p.id);
+      }
+    }
+    // Short of the size: the own pool's best left wherever they play, then
+    // what the lower pool can spare.
+    for (final p in ranked) {
+      if (picked.length >= size) break;
+      picked.add(p.id);
+    }
+    for (final p in lowerRanked) {
+      if (picked.length >= size || spare() <= 0) break;
+      picked.add(p.id);
+    }
     var shortFilled = false;
+    // Still short of the minimum: the lower pool down to its floor.
+    for (final p in lowerRanked) {
+      if (picked.length >= minSquad) break;
+      if (lowerFit.length - borrowed() <= lowerFloor) break;
+      if (picked.add(p.id)) shortFilled = true;
+    }
     if (picked.length < minSquad && fallbackBand.isNotEmpty) {
       final extra = [
         for (final p in fallbackBand)
-          if (!claimed.contains(p.id) &&
-              !picked.contains(p.id) &&
-              SquadSelection.usableInPeriod(absences[p.id], 1))
-            p,
+          if (!picked.contains(p.id) && usable(p)) p,
       ]..sort((a, b) => b.overall.compareTo(a.overall));
       for (final p in extra) {
         if (picked.length >= minSquad) break;

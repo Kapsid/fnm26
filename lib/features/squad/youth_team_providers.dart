@@ -199,9 +199,13 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
           if (!claimed.contains(id) && known.contains(id)) id,
       };
     } else {
+      // The U-21 picks from its own pool and borrows from the U-19 pool
+      // only within YouthSquadSelection.maxBorrow, leaving the U-19 its own
+      // squad (a player plays for one youth side a window).
       final pick = YouthSquadSelection.pick(
         level: level,
-        eligible: eligible,
+        eligible: level == TeamLevel.u21 ? pools.split.u21 : pools.split.u19,
+        lowerPool: level == TeamLevel.u21 ? pools.split.u19 : const [],
         claimed: {...claimed, ...otherPriority},
         priority: priority,
         philosophy: team.setup.philosophy,
