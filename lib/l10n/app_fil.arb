@@ -4994,5 +4994,17 @@
   "youthRelease": "Pakawalan",
   "youthUndo": "I-undo",
   "youthReleaseMore": "Magpakawala pa ng {count}",
-  "youthRowAge": "Edad {age}"
+  "youthRowAge": "Edad {age}",
+  "compYouthU21": "Kontinental na Kampeonato U-21",
+  "compYouthU19": "Kontinental na Kampeonato U-19",
+  "compWorldU20": "Pandaigdigang Kampeonato U-20",
+  "msgYouthReportTitle": "{team}: {score} laban sa {opponent}",
+  "msgYouthReportBody": "{competition}. Mga gol: {scorers}. Pinakamahusay na manlalaro: {best}. Mga pinsala: {injuries}.",
+  "youthReportNone": "wala",
+  "youthRecPromote": "Rekomendasyon: handa na si {name} para sa senior squad.",
+  "youthRecRest": "Rekomendasyon: pagpahingahin si {name} matapos ang tama.",
+  "youthRecRethink": "Rekomendasyon: kailangang suriin muli ang plano matapos ang talong iyon.",
+  "youthRecKeepGoing": "Rekomendasyon: walang babaguhin, ituloy lang.",
+  "youthTakeOverMatch": "Hawakan ang laban",
+  "youthLetAssistantPlay": "Hayaang ang assistant ang maglaro"
 }

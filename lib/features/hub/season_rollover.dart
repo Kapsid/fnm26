@@ -86,6 +86,12 @@ extension SeasonRollover on SeasonService {
     //
     // The national stadiums' income is that of the nation managed through
     // the cycle just finished, read before any move.
+    // The youth championships of the cycle just finished are played out
+    // (whatever is left; the manager's own matches by his coach or
+    // assistant), on their own tables, before anything moves.
+    await _ref
+        .read(youthSeasonServiceProvider)
+        .closeCycle(careerId, career.cyclePointer);
     final money = await rolloverMoney(_ref, career);
     var budget = money.balance;
     final stadiumIncome = money.stadiumIncome;
@@ -323,6 +329,10 @@ extension SeasonRollover on SeasonService {
     // Its calendar is the 1.1.2 rhythm (see calendar2Kind), marked before
     // the calendar below is built from it.
     await _comp.markDrawWatched(careerId, nextCycle, calendar2Kind);
+    // And its youth championships (1.2.0, while the youth teams are on): a
+    // save upgraded mid-cycle starts them here, never in the cycle under
+    // way (owner answer 3).
+    await _ref.read(youthSeasonServiceProvider).stamp(careerId, nextCycle);
     // And Europe's World Championship qualifying in the real UEFA shape
     // (1.1.2): from the next cycle on, never the one under way.
     await _comp.markDrawWatched(careerId, nextCycle, UefaWcPlayoffs.kind2);

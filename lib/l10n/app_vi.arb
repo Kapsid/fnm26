@@ -4994,5 +4994,17 @@
   "youthRelease": "Loại",
   "youthUndo": "Hoàn tác",
   "youthReleaseMore": "Loại thêm {count}",
-  "youthRowAge": "Tuổi {age}"
+  "youthRowAge": "Tuổi {age}",
+  "compYouthU21": "Giải vô địch U-21 châu lục",
+  "compYouthU19": "Giải vô địch U-19 châu lục",
+  "compWorldU20": "Giải vô địch thế giới U-20",
+  "msgYouthReportTitle": "{team}: {score} trước {opponent}",
+  "msgYouthReportBody": "{competition}. Bàn thắng: {scorers}. Cầu thủ xuất sắc: {best}. Chấn thương: {injuries}.",
+  "youthReportNone": "không có",
+  "youthRecPromote": "Đề xuất: {name} đã sẵn sàng cho đội tuyển quốc gia.",
+  "youthRecRest": "Đề xuất: cho {name} nghỉ sau va chạm.",
+  "youthRecRethink": "Đề xuất: sau thất bại này cần xem lại kế hoạch.",
+  "youthRecKeepGoing": "Đề xuất: không thay đổi, cứ thế tiếp tục.",
+  "youthTakeOverMatch": "Tự chỉ đạo trận đấu",
+  "youthLetAssistantPlay": "Để trợ lý chỉ đạo"
 }

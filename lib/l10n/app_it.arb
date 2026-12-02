@@ -4994,5 +4994,17 @@
   "youthRelease": "Libera",
   "youthUndo": "Annulla",
   "youthReleaseMore": "Liberane altri {count}",
-  "youthRowAge": "Età {age}"
+  "youthRowAge": "Età {age}",
+  "compYouthU21": "Campionato continentale U-21",
+  "compYouthU19": "Campionato continentale U-19",
+  "compWorldU20": "Campionato mondiale U-20",
+  "msgYouthReportTitle": "{team}: {score} contro {opponent}",
+  "msgYouthReportBody": "{competition}. Gol: {scorers}. Migliore in campo: {best}. Infortuni: {injuries}.",
+  "youthReportNone": "nessuno",
+  "youthRecPromote": "Consiglio: {name} è pronto per la nazionale maggiore.",
+  "youthRecRest": "Consiglio: fai riposare {name} dopo la botta.",
+  "youthRecRethink": "Consiglio: dopo questa sconfitta il piano va rivisto.",
+  "youthRecKeepGoing": "Consiglio: nessun cambio, avanti così.",
+  "youthTakeOverMatch": "Prendi in mano la partita",
+  "youthLetAssistantPlay": "Lascia giocare il vice"
 }

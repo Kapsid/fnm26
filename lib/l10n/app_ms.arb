@@ -4994,5 +4994,17 @@
   "youthRelease": "Lepas",
   "youthUndo": "Buat asal",
   "youthReleaseMore": "Lepaskan {count} lagi",
-  "youthRowAge": "Umur {age}"
+  "youthRowAge": "Umur {age}",
+  "compYouthU21": "Kejohanan Benua B-21",
+  "compYouthU19": "Kejohanan Benua B-19",
+  "compWorldU20": "Kejohanan Dunia B-20",
+  "msgYouthReportTitle": "{team}: {score} menentang {opponent}",
+  "msgYouthReportBody": "{competition}. Gol: {scorers}. Pemain terbaik: {best}. Kecederaan: {injuries}.",
+  "youthReportNone": "tiada",
+  "youthRecPromote": "Cadangan: {name} sudah bersedia untuk skuad senior.",
+  "youthRecRest": "Cadangan: rehatkan {name} selepas hentakan itu.",
+  "youthRecRethink": "Cadangan: selepas kekalahan itu, rancangan perlu dilihat semula.",
+  "youthRecKeepGoing": "Cadangan: tiada perubahan, teruskan.",
+  "youthTakeOverMatch": "Ambil alih perlawanan",
+  "youthLetAssistantPlay": "Biar penolong yang bermain"
 }

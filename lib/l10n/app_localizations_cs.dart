@@ -20263,4 +20263,54 @@ class AppLocalizationsCs extends AppLocalizations {
   String youthRowAge(int age) {
     return 'Věk $age';
   }
+
+  @override
+  String get compYouthU21 => 'Kontinentální mistrovství do 21 let';
+
+  @override
+  String get compYouthU19 => 'Kontinentální mistrovství do 19 let';
+
+  @override
+  String get compWorldU20 => 'Mistrovství světa do 20 let';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score proti $opponent';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. Góly: $scorers. Nejlepší hráč: $best. Zranění: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'nikdo';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'Doporučení: $name je připraven na seniorský tým.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'Doporučení: nechte $name po zranění odpočinout.';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'Doporučení: po té porážce je třeba plán přehodnotit.';
+
+  @override
+  String get youthRecKeepGoing => 'Doporučení: nic neměnit, pokračovat.';
+
+  @override
+  String get youthTakeOverMatch => 'Převzít zápas';
+
+  @override
+  String get youthLetAssistantPlay => 'Ať to odehraje asistent';
 }

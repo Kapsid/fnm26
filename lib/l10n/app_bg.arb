@@ -4994,5 +4994,17 @@
   "youthRelease": "Освободи",
   "youthUndo": "Отмени",
   "youthReleaseMore": "Освободете още {count}",
-  "youthRowAge": "Възраст {age}"
+  "youthRowAge": "Възраст {age}",
+  "compYouthU21": "Континентално първенство до 21 г.",
+  "compYouthU19": "Континентално първенство до 19 г.",
+  "compWorldU20": "Световно първенство до 20 г.",
+  "msgYouthReportTitle": "{team}: {score} срещу {opponent}",
+  "msgYouthReportBody": "{competition}. Голове: {scorers}. Най-добър играч: {best}. Контузии: {injuries}.",
+  "youthReportNone": "няма",
+  "youthRecPromote": "Препоръка: {name} е готов за мъжкия национален отбор.",
+  "youthRecRest": "Препоръка: оставете {name} да почине след удара.",
+  "youthRecRethink": "Препоръка: след тази загуба планът трябва да се преразгледа.",
+  "youthRecKeepGoing": "Препоръка: без промени, продължаваме така.",
+  "youthTakeOverMatch": "Поеми мача",
+  "youthLetAssistantPlay": "Остави помощника да го изиграе"
 }

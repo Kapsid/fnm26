@@ -4994,5 +4994,17 @@
   "youthRelease": "Dispensar",
   "youthUndo": "Desfazer",
   "youthReleaseMore": "Dispense mais {count}",
-  "youthRowAge": "Idade {age}"
+  "youthRowAge": "Idade {age}",
+  "compYouthU21": "Campeonato Continental Sub-21",
+  "compYouthU19": "Campeonato Continental Sub-19",
+  "compWorldU20": "Campeonato Mundial Sub-20",
+  "msgYouthReportTitle": "{team}: {score} contra {opponent}",
+  "msgYouthReportBody": "{competition}. Gols: {scorers}. Melhor jogador: {best}. Lesões: {injuries}.",
+  "youthReportNone": "nenhum",
+  "youthRecPromote": "Recomendação: {name} está pronto para a seleção principal.",
+  "youthRecRest": "Recomendação: poupe {name} depois da pancada.",
+  "youthRecRethink": "Recomendação: depois dessa derrota, o plano precisa ser revisto.",
+  "youthRecKeepGoing": "Recomendação: nada a mudar, siga assim.",
+  "youthTakeOverMatch": "Assumir a partida",
+  "youthLetAssistantPlay": "Deixar o auxiliar jogar"
 }

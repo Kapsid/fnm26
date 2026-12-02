@@ -4994,5 +4994,17 @@
   "youthRelease": "Αποδέσμευση",
   "youthUndo": "Αναίρεση",
   "youthReleaseMore": "Αποδεσμεύστε άλλους {count}",
-  "youthRowAge": "Ηλικία {age}"
+  "youthRowAge": "Ηλικία {age}",
+  "compYouthU21": "Ηπειρωτικό Πρωτάθλημα U-21",
+  "compYouthU19": "Ηπειρωτικό Πρωτάθλημα U-19",
+  "compWorldU20": "Παγκόσμιο Πρωτάθλημα U-20",
+  "msgYouthReportTitle": "{team}: {score} με {opponent}",
+  "msgYouthReportBody": "{competition}. Γκολ: {scorers}. Καλύτερος παίκτης: {best}. Τραυματισμοί: {injuries}.",
+  "youthReportNone": "κανένας",
+  "youthRecPromote": "Πρόταση: ο {name} είναι έτοιμος για την Εθνική ανδρών.",
+  "youthRecRest": "Πρόταση: ξεκούραση για τον {name} μετά το χτύπημα.",
+  "youthRecRethink": "Πρόταση: μετά από αυτή την ήττα το πλάνο θέλει ξανά κοίταγμα.",
+  "youthRecKeepGoing": "Πρόταση: καμία αλλαγή, συνεχίζουμε.",
+  "youthTakeOverMatch": "Ανάληψη του αγώνα",
+  "youthLetAssistantPlay": "Να τον παίξει ο βοηθός"
 }

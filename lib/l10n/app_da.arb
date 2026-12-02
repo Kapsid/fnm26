@@ -4994,5 +4994,17 @@
   "youthRelease": "Afgiv",
   "youthUndo": "Fortryd",
   "youthReleaseMore": "Afgiv {count} mere",
-  "youthRowAge": "Alder {age}"
+  "youthRowAge": "Alder {age}",
+  "compYouthU21": "Kontinentalt U21-mesterskab",
+  "compYouthU19": "Kontinentalt U19-mesterskab",
+  "compWorldU20": "U20-verdensmesterskabet",
+  "msgYouthReportTitle": "{team}: {score} mod {opponent}",
+  "msgYouthReportBody": "{competition}. Mål: {scorers}. Bedste spiller: {best}. Skader: {injuries}.",
+  "youthReportNone": "ingen",
+  "youthRecPromote": "Anbefaling: {name} er klar til A-landsholdet.",
+  "youthRecRest": "Anbefaling: lad {name} hvile efter smældet.",
+  "youthRecRethink": "Anbefaling: efter det nederlag skal planen ses efter i sømmene.",
+  "youthRecKeepGoing": "Anbefaling: ingen ændringer, fortsæt sådan.",
+  "youthTakeOverMatch": "Overtag kampen",
+  "youthLetAssistantPlay": "Lad assistenten spille den"
 }

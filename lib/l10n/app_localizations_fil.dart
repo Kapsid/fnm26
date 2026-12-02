@@ -19916,4 +19916,55 @@ class AppLocalizationsFil extends AppLocalizations {
   String youthRowAge(int age) {
     return 'Edad $age';
   }
+
+  @override
+  String get compYouthU21 => 'Kontinental na Kampeonato U-21';
+
+  @override
+  String get compYouthU19 => 'Kontinental na Kampeonato U-19';
+
+  @override
+  String get compWorldU20 => 'Pandaigdigang Kampeonato U-20';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score laban sa $opponent';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. Mga gol: $scorers. Pinakamahusay na manlalaro: $best. Mga pinsala: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'wala';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'Rekomendasyon: handa na si $name para sa senior squad.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'Rekomendasyon: pagpahingahin si $name matapos ang tama.';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'Rekomendasyon: kailangang suriin muli ang plano matapos ang talong iyon.';
+
+  @override
+  String get youthRecKeepGoing =>
+      'Rekomendasyon: walang babaguhin, ituloy lang.';
+
+  @override
+  String get youthTakeOverMatch => 'Hawakan ang laban';
+
+  @override
+  String get youthLetAssistantPlay => 'Hayaang ang assistant ang maglaro';
 }

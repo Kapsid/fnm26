@@ -4994,5 +4994,17 @@
   "youthRelease": "Bırak",
   "youthUndo": "Geri al",
   "youthReleaseMore": "{count} oyuncu daha bırakın",
-  "youthRowAge": "Yaş {age}"
+  "youthRowAge": "Yaş {age}",
+  "compYouthU21": "Kıta U-21 Şampiyonası",
+  "compYouthU19": "Kıta U-19 Şampiyonası",
+  "compWorldU20": "Dünya U-20 Şampiyonası",
+  "msgYouthReportTitle": "{team}: {opponent} karşısında {score}",
+  "msgYouthReportBody": "{competition}. Goller: {scorers}. En iyi oyuncu: {best}. Sakatlıklar: {injuries}.",
+  "youthReportNone": "yok",
+  "youthRecPromote": "Öneri: {name} A takıma hazır.",
+  "youthRecRest": "Öneri: {name} darbeden sonra dinlensin.",
+  "youthRecRethink": "Öneri: bu yenilgiden sonra plan yeniden gözden geçirilmeli.",
+  "youthRecKeepGoing": "Öneri: değişiklik yok, böyle devam.",
+  "youthTakeOverMatch": "Maçı devral",
+  "youthLetAssistantPlay": "Yardımcı oynatsın"
 }

@@ -4994,5 +4994,17 @@
   "youthRelease": "Отпустить",
   "youthUndo": "Отменить",
   "youthReleaseMore": "Отпустите ещё {count}",
-  "youthRowAge": "Возраст {age}"
+  "youthRowAge": "Возраст {age}",
+  "compYouthU21": "Континентальный чемпионат U-21",
+  "compYouthU19": "Континентальный чемпионат U-19",
+  "compWorldU20": "Чемпионат мира U-20",
+  "msgYouthReportTitle": "{team}: {score} против {opponent}",
+  "msgYouthReportBody": "{competition}. Голы: {scorers}. Лучший игрок: {best}. Травмы: {injuries}.",
+  "youthReportNone": "нет",
+  "youthRecPromote": "Совет: {name} готов к национальной сборной.",
+  "youthRecRest": "Совет: дайте {name} отдохнуть после удара.",
+  "youthRecRethink": "Совет: после этого поражения план стоит пересмотреть.",
+  "youthRecKeepGoing": "Совет: без изменений, продолжаем.",
+  "youthTakeOverMatch": "Взять матч на себя",
+  "youthLetAssistantPlay": "Пусть сыграет помощник"
 }

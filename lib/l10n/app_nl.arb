@@ -4994,5 +4994,17 @@
   "youthRelease": "Laten gaan",
   "youthUndo": "Ongedaan maken",
   "youthReleaseMore": "Nog {count} laten gaan",
-  "youthRowAge": "Leeftijd {age}"
+  "youthRowAge": "Leeftijd {age}",
+  "compYouthU21": "Continentaal kampioenschap onder 21",
+  "compYouthU19": "Continentaal kampioenschap onder 19",
+  "compWorldU20": "Wereldkampioenschap onder 20",
+  "msgYouthReportTitle": "{team}: {score} tegen {opponent}",
+  "msgYouthReportBody": "{competition}. Doelpunten: {scorers}. Beste speler: {best}. Blessures: {injuries}.",
+  "youthReportNone": "geen",
+  "youthRecPromote": "Advies: {name} is klaar voor de A-selectie.",
+  "youthRecRest": "Advies: laat {name} rusten na zijn tik.",
+  "youthRecRethink": "Advies: na deze nederlaag moet het plan opnieuw bekeken worden.",
+  "youthRecKeepGoing": "Advies: niets veranderen, zo doorgaan.",
+  "youthTakeOverMatch": "De wedstrijd overnemen",
+  "youthLetAssistantPlay": "Laat de assistent spelen"
 }

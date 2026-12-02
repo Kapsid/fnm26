@@ -4994,5 +4994,17 @@
   "youthRelease": "外す",
   "youthUndo": "元に戻す",
   "youthReleaseMore": "あと{count}人外す",
-  "youthRowAge": "{age}歳"
+  "youthRowAge": "{age}歳",
+  "compYouthU21": "大陸U-21選手権",
+  "compYouthU19": "大陸U-19選手権",
+  "compWorldU20": "U-20世界選手権",
+  "msgYouthReportTitle": "{team}: {opponent}戦 {score}",
+  "msgYouthReportBody": "{competition}。得点: {scorers}。最優秀選手: {best}。負傷: {injuries}。",
+  "youthReportNone": "なし",
+  "youthRecPromote": "提言: {name}はA代表に呼ぶ準備ができています。",
+  "youthRecRest": "提言: 負傷した{name}を休ませてください。",
+  "youthRecRethink": "提言: この敗戦を受けてプランを見直すべきです。",
+  "youthRecKeepGoing": "提言: 変更なし、この調子で。",
+  "youthTakeOverMatch": "自分で指揮する",
+  "youthLetAssistantPlay": "アシスタントに任せる"
 }

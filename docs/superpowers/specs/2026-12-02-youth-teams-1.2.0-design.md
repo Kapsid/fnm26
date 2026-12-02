@@ -1188,6 +1188,39 @@ Where the build differs from the sections above, and why.
   squads may share players across different windows, or the U-21's call on
   the U-19 pool is limited.
 
+## Stage 2 core as built (2026-12-02)
+
+- **Own tables** (schema 62: `youth_fixtures`, `youth_player_stats`,
+  `youth_honours`), not the senior `fixtures`: a youth row there takes an
+  autoincrement id, and every background match is seeded by its fixture id,
+  so every later senior result would move. The section 1 "must filter" list
+  is therefore empty by construction.
+- **Pinned**: `youth_senior_fingerprint_test.dart` folds a seeded cycle's
+  senior fixtures, goals, incidents, team-0 absences, caps, ratings and
+  honours into one value recorded before stage 2; identical with the youth
+  championships on, and with coaches, reports and pop-ups on.
+- **Formats**: every confederation plays qualifying groups of four (some of
+  three) drawn by strength pots, U-21 home and away (Sep-Nov F-1, Mar F),
+  U-19 once (Nov F-1, Mar F); winners then the best runners-up per game fill
+  the finals (U-21: Europe and Asia 16, Oceania 4, others 8; U-19: Oceania 4,
+  others 8), groups of four, top two to the knockout, penalties at a level
+  tie. World U-20 (16) in Sep-Oct of the odd years from that July's U-19
+  finals (Europe 5, South America 3, Africa 3, North America 2, Asia 2,
+  Oceania 1). The outline's "only the manager's confederation plays
+  qualifying" was dropped: every nation plays, quick-simmed.
+- **Strength**: a world youth side is its nation's anchor less a youth gap
+  (U-21 8, U-19 12) plus a generation swing (+-5, per nation, level and
+  year). The manager's side moves off that by its fielded XI against the
+  best its pool allows (capped -8/+3) and the coach's bonus.
+- **Injuries in a youth match** stay on the youth side's absence row (they
+  keep him out of youth matches only). The owner's "injuries per player"
+  would put them on the senior row and change senior selection, which the
+  HARD RULE forbids. Owner call.
+- **Clock**: a coach-run side's matches and a manager-run side's with the
+  assistant on (the default) are played in the catch-up; a manager-run side
+  with the assistant off, or a match taken over, stops the advance on its
+  day; advancing again lets the assistant (or coach) play it.
+
 ## Open questions: answered
 
 The first draft's questions 1-8 are answered above ("Owner answers"):

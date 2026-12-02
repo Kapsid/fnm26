@@ -19994,4 +19994,54 @@ class AppLocalizationsEl extends AppLocalizations {
   String youthRowAge(int age) {
     return 'Ηλικία $age';
   }
+
+  @override
+  String get compYouthU21 => 'Ηπειρωτικό Πρωτάθλημα U-21';
+
+  @override
+  String get compYouthU19 => 'Ηπειρωτικό Πρωτάθλημα U-19';
+
+  @override
+  String get compWorldU20 => 'Παγκόσμιο Πρωτάθλημα U-20';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score με $opponent';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. Γκολ: $scorers. Καλύτερος παίκτης: $best. Τραυματισμοί: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'κανένας';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'Πρόταση: ο $name είναι έτοιμος για την Εθνική ανδρών.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'Πρόταση: ξεκούραση για τον $name μετά το χτύπημα.';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'Πρόταση: μετά από αυτή την ήττα το πλάνο θέλει ξανά κοίταγμα.';
+
+  @override
+  String get youthRecKeepGoing => 'Πρόταση: καμία αλλαγή, συνεχίζουμε.';
+
+  @override
+  String get youthTakeOverMatch => 'Ανάληψη του αγώνα';
+
+  @override
+  String get youthLetAssistantPlay => 'Να τον παίξει ο βοηθός';
 }

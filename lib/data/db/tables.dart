@@ -1241,3 +1241,89 @@ class YouthPlayerMarks extends Table {
   @override
   Set<Column> get primaryKey => {careerId, teamId, playerId};
 }
+
+/// A match of a youth championship (schema 62): the Continental U-21 and
+/// U-19 Championships and the World U-20 Championship, qualifying and finals,
+/// every nation's youth sides.
+///
+/// A table of its own rather than rows in `fixtures`: a youth row there would
+/// take an autoincrement id, and every background senior match is seeded by
+/// its fixture's id, so the senior results of every later fixture would move
+/// (the youth teams' HARD RULE is that no senior match changes). It also keeps
+/// every reader of `fixtures` (rankings, records, honours, the feed) senior.
+@DataClassName('YouthFixtureRow')
+class YouthFixtures extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+
+  /// The cycle the edition belongs to.
+  IntColumn get cycle => integer()();
+
+  /// The edition's key (`YouthEdition.key`), e.g. `u21:europe:2027`.
+  TextColumn get edition => text()();
+
+  /// `Q` qualifying group, `G` finals group, `QF`, `SF`, `F`.
+  TextColumn get stage => text()();
+
+  /// The group's letter; null for a knockout tie.
+  TextColumn get groupName => text().nullable()();
+
+  /// The round within the group; the bracket slot (1-based) in a knockout.
+  IntColumn get matchday => integer()();
+  DateTimeColumn get date => dateTime()();
+
+  /// Youth team ids (`TeamId.of(nation, level)`).
+  IntColumn get homeTeamId => integer()();
+  IntColumn get awayTeamId => integer()();
+  IntColumn get homeScore => integer().nullable()();
+  IntColumn get awayScore => integer().nullable()();
+  IntColumn get homePenalties => integer().nullable()();
+  IntColumn get awayPenalties => integer().nullable()();
+
+  /// sim | coach | assistant | manager (`YouthPlayedBy`); null unplayed.
+  TextColumn get playedBy => text().nullable()();
+
+  /// The manager asked to play this one himself.
+  BoolColumn get takeOver => boolean().withDefault(const Constant(false))();
+
+  /// The coach's report (`YouthMatchReport` as JSON), the manager's sides.
+  TextColumn get report => text().nullable()();
+
+  /// Whether the report has been seen (its pop-up shown or dismissed).
+  BoolColumn get reportSeen => boolean().withDefault(const Constant(false))();
+}
+
+/// A player's record for a youth side (schema 62): appearances, goals and
+/// cards by team, so a U-21 cap is never a senior cap.
+@DataClassName('YouthPlayerStatRow')
+class YouthPlayerStats extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+  IntColumn get teamId => integer()();
+  IntColumn get playerId => integer()();
+  IntColumn get apps => integer().withDefault(const Constant(0))();
+  IntColumn get goals => integer().withDefault(const Constant(0))();
+  IntColumn get yellows => integer().withDefault(const Constant(0))();
+  IntColumn get reds => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {careerId, teamId, playerId};
+}
+
+/// The roll of honour of the youth championships (schema 62), apart from the
+/// senior `honours` that thirty screens read.
+@DataClassName('YouthHonourRow')
+class YouthHonours extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+
+  /// The competition without its year (`YouthEdition.competitionKey`).
+  TextColumn get competition => text()();
+  IntColumn get year => integer()();
+  IntColumn get championId => integer()();
+  IntColumn get runnerUpId => integer()();
+
+  @override
+  Set<Column> get primaryKey => {careerId, competition, year};
+}

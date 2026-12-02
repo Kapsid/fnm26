@@ -19733,4 +19733,54 @@ class AppLocalizationsVi extends AppLocalizations {
   String youthRowAge(int age) {
     return 'Tuổi $age';
   }
+
+  @override
+  String get compYouthU21 => 'Giải vô địch U-21 châu lục';
+
+  @override
+  String get compYouthU19 => 'Giải vô địch U-19 châu lục';
+
+  @override
+  String get compWorldU20 => 'Giải vô địch thế giới U-20';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score trước $opponent';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. Bàn thắng: $scorers. Cầu thủ xuất sắc: $best. Chấn thương: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'không có';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'Đề xuất: $name đã sẵn sàng cho đội tuyển quốc gia.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'Đề xuất: cho $name nghỉ sau va chạm.';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'Đề xuất: sau thất bại này cần xem lại kế hoạch.';
+
+  @override
+  String get youthRecKeepGoing => 'Đề xuất: không thay đổi, cứ thế tiếp tục.';
+
+  @override
+  String get youthTakeOverMatch => 'Tự chỉ đạo trận đấu';
+
+  @override
+  String get youthLetAssistantPlay => 'Để trợ lý chỉ đạo';
 }

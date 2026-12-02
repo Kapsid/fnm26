@@ -4994,5 +4994,17 @@
   "youthRelease": "Lepas",
   "youthUndo": "Urungkan",
   "youthReleaseMore": "Lepas {count} lagi",
-  "youthRowAge": "Usia {age}"
+  "youthRowAge": "Usia {age}",
+  "compYouthU21": "Kejuaraan Kontinental U-21",
+  "compYouthU19": "Kejuaraan Kontinental U-19",
+  "compWorldU20": "Kejuaraan Dunia U-20",
+  "msgYouthReportTitle": "{team}: {score} melawan {opponent}",
+  "msgYouthReportBody": "{competition}. Gol: {scorers}. Pemain terbaik: {best}. Cedera: {injuries}.",
+  "youthReportNone": "tidak ada",
+  "youthRecPromote": "Saran: {name} siap untuk tim senior.",
+  "youthRecRest": "Saran: istirahatkan {name} setelah benturan itu.",
+  "youthRecRethink": "Saran: setelah kekalahan itu, rencana perlu ditinjau ulang.",
+  "youthRecKeepGoing": "Saran: tidak ada perubahan, lanjutkan.",
+  "youthTakeOverMatch": "Ambil alih pertandingan",
+  "youthLetAssistantPlay": "Biarkan asisten yang main"
 }

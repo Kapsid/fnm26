@@ -4994,5 +4994,17 @@
   "youthRelease": "Elenged",
   "youthUndo": "Visszavonás",
   "youthReleaseMore": "Még {count} főt engedjen el",
-  "youthRowAge": "Kor: {age}"
+  "youthRowAge": "Kor: {age}",
+  "compYouthU21": "Kontinentális U21-es bajnokság",
+  "compYouthU19": "Kontinentális U19-es bajnokság",
+  "compWorldU20": "U20-as világbajnokság",
+  "msgYouthReportTitle": "{team}: {score} a(z) {opponent} ellen",
+  "msgYouthReportBody": "{competition}. Gólok: {scorers}. Legjobb játékos: {best}. Sérülések: {injuries}.",
+  "youthReportNone": "nincs",
+  "youthRecPromote": "Javaslat: {name} készen áll a felnőtt keretre.",
+  "youthRecRest": "Javaslat: pihentesd {name} játékost az ütés után.",
+  "youthRecRethink": "Javaslat: a vereség után át kell gondolni a tervet.",
+  "youthRecKeepGoing": "Javaslat: nincs változtatás, így tovább.",
+  "youthTakeOverMatch": "A meccs átvétele",
+  "youthLetAssistantPlay": "Játssza le a segítő"
 }

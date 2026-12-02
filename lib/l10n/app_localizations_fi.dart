@@ -19963,4 +19963,54 @@ class AppLocalizationsFi extends AppLocalizations {
   String youthRowAge(int age) {
     return 'Ikä $age';
   }
+
+  @override
+  String get compYouthU21 => 'Mantereen U21-mestaruus';
+
+  @override
+  String get compYouthU19 => 'Mantereen U19-mestaruus';
+
+  @override
+  String get compWorldU20 => 'U20-maailmanmestaruus';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score vastaan $opponent';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. Maalit: $scorers. Paras pelaaja: $best. Loukkaantumiset: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'ei ketään';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'Suositus: $name on valmis A-maajoukkueeseen.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'Suositus: anna $name levätä tällin jälkeen.';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'Suositus: tappion jälkeen suunnitelma kaipaa uutta katsetta.';
+
+  @override
+  String get youthRecKeepGoing => 'Suositus: ei muutoksia, samaan malliin.';
+
+  @override
+  String get youthTakeOverMatch => 'Ota ottelu hoitaaksesi';
+
+  @override
+  String get youthLetAssistantPlay => 'Anna avustajan pelata se';
 }

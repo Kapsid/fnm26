@@ -19833,4 +19833,54 @@ class AppLocalizationsHu extends AppLocalizations {
   String youthRowAge(int age) {
     return 'Kor: $age';
   }
+
+  @override
+  String get compYouthU21 => 'Kontinentális U21-es bajnokság';
+
+  @override
+  String get compYouthU19 => 'Kontinentális U19-es bajnokság';
+
+  @override
+  String get compWorldU20 => 'U20-as világbajnokság';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score a(z) $opponent ellen';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. Gólok: $scorers. Legjobb játékos: $best. Sérülések: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'nincs';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'Javaslat: $name készen áll a felnőtt keretre.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'Javaslat: pihentesd $name játékost az ütés után.';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'Javaslat: a vereség után át kell gondolni a tervet.';
+
+  @override
+  String get youthRecKeepGoing => 'Javaslat: nincs változtatás, így tovább.';
+
+  @override
+  String get youthTakeOverMatch => 'A meccs átvétele';
+
+  @override
+  String get youthLetAssistantPlay => 'Játssza le a segítő';
 }

@@ -113,6 +113,7 @@ import 'package:fnm/features/hub/hub_event.dart'
         nextEventProvider,
         worldCupQualDrawKind;
 import 'package:fnm/features/hub/objective_providers.dart';
+import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
 import 'package:fnm/features/match/live_match_season.dart' show LiveMatchSeason;
 import 'package:fnm/features/match/match_ground.dart';
@@ -2621,6 +2622,10 @@ class SeasonService implements LiveMatchSeason {
         );
         if (remaining.isEmpty) break;
       }
+      // The youth championships due by the same day (1.2.0 stage 2), AFTER
+      // every senior match: their own tables, their own random streams, so
+      // no senior result depends on them (youth_senior_fingerprint_test).
+      await _ref.read(youthSeasonServiceProvider).catchUp(careerId, upTo);
     });
   }
 
@@ -2694,11 +2699,22 @@ class SeasonService implements LiveMatchSeason {
         // the clock was going (see [_regionalDrawStopBefore]).
         final vote = voteStopBefore(career.inGameDate, target);
         final draw = await _regionalDrawStopBefore(career, target);
-        final stop = vote == null
+        var stop = vote == null
             ? draw
             : draw == null || vote.isBefore(draw)
             ? vote
             : draw;
+        // A youth match the manager plays himself (he runs the side with
+        // the assistant off, or asked to take it over) stops the clock on
+        // its day, as a vote does. Never for a coach-run side, nor by
+        // default, so a save that leaves the youth teams alone steps as
+        // it always did.
+        final youth = await _ref
+            .read(youthSeasonServiceProvider)
+            .nextManagerStop(career, target);
+        if (youth != null && (stop == null || youth.date.isBefore(stop))) {
+          stop = youth.date;
+        }
         if (stop == null) return false;
         await _careers.updateInGameDate(careerId, stop);
         await _catchUp(

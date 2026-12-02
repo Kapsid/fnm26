@@ -83,6 +83,9 @@ const int _newgenIdBase = 1000000000;
     PositionStarts,
     YouthTeams,
     YouthPlayerMarks,
+    YouthFixtures,
+    YouthPlayerStats,
+    YouthHonours,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -103,7 +106,7 @@ class AppDatabase extends _$AppDatabase {
   /// full set of upgrade paths from it — see `schema_migration_test.dart`.
   /// A hand-written list of paths is a step somebody forgets on the bump that
   /// matters.
-  static const int currentSchemaVersion = 61;
+  static const int currentSchemaVersion = 62;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -443,6 +446,15 @@ class AppDatabase extends _$AppDatabase {
             "INSERT OR IGNORE INTO draws_watched (career_id, cycle, kind) "
             "SELECT id, 0, 'youthSetupDue' FROM careers",
           );
+        },
+        // 61 → 62 (youth teams stage 2): the youth championships' fixtures,
+        // the players' records by youth side and the youth roll of honour,
+        // in tables of their own (see `YouthFixtures` for why not in
+        // `fixtures`). Nothing existing changes.
+        from61To62: (m, schema) async {
+          await m.createTable(schema.youthFixtures);
+          await m.createTable(schema.youthPlayerStats);
+          await m.createTable(schema.youthHonours);
         },
       )(m, from, to);
     },

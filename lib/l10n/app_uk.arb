@@ -4994,5 +4994,17 @@
   "youthRelease": "Відпустити",
   "youthUndo": "Скасувати",
   "youthReleaseMore": "Відпустіть ще {count}",
-  "youthRowAge": "Вік {age}"
+  "youthRowAge": "Вік {age}",
+  "compYouthU21": "Континентальний чемпіонат U-21",
+  "compYouthU19": "Континентальний чемпіонат U-19",
+  "compWorldU20": "Чемпіонат світу U-20",
+  "msgYouthReportTitle": "{team}: {score} проти {opponent}",
+  "msgYouthReportBody": "{competition}. Голи: {scorers}. Найкращий гравець: {best}. Травми: {injuries}.",
+  "youthReportNone": "немає",
+  "youthRecPromote": "Порада: {name} готовий до національної збірної.",
+  "youthRecRest": "Порада: дайте {name} відпочити після удару.",
+  "youthRecRethink": "Порада: після цієї поразки план варто переглянути.",
+  "youthRecKeepGoing": "Порада: без змін, продовжуємо.",
+  "youthTakeOverMatch": "Взяти матч на себе",
+  "youthLetAssistantPlay": "Нехай зіграє помічник"
 }

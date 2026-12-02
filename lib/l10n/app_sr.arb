@@ -4994,5 +4994,17 @@
   "youthRelease": "Пусти",
   "youthUndo": "Поништи",
   "youthReleaseMore": "Пустите још {count}",
-  "youthRowAge": "Узраст {age}"
+  "youthRowAge": "Узраст {age}",
+  "compYouthU21": "Континентално првенство до 21 године",
+  "compYouthU19": "Континентално првенство до 19 година",
+  "compWorldU20": "Светско првенство до 20 година",
+  "msgYouthReportTitle": "{team}: {score} против {opponent}",
+  "msgYouthReportBody": "{competition}. Голови: {scorers}. Најбољи играч: {best}. Повреде: {injuries}.",
+  "youthReportNone": "нико",
+  "youthRecPromote": "Препорука: {name} је спреман за сениорски тим.",
+  "youthRecRest": "Препорука: нека се {name} одмори после ударца.",
+  "youthRecRethink": "Препорука: после тог пораза план треба поново погледати.",
+  "youthRecKeepGoing": "Препорука: без промена, само напред.",
+  "youthTakeOverMatch": "Преузми утакмицу",
+  "youthLetAssistantPlay": "Нека игра помоћник"
 }

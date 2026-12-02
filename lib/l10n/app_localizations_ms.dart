@@ -19858,4 +19858,54 @@ class AppLocalizationsMs extends AppLocalizations {
   String youthRowAge(int age) {
     return 'Umur $age';
   }
+
+  @override
+  String get compYouthU21 => 'Kejohanan Benua B-21';
+
+  @override
+  String get compYouthU19 => 'Kejohanan Benua B-19';
+
+  @override
+  String get compWorldU20 => 'Kejohanan Dunia B-20';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score menentang $opponent';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. Gol: $scorers. Pemain terbaik: $best. Kecederaan: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'tiada';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'Cadangan: $name sudah bersedia untuk skuad senior.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'Cadangan: rehatkan $name selepas hentakan itu.';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'Cadangan: selepas kekalahan itu, rancangan perlu dilihat semula.';
+
+  @override
+  String get youthRecKeepGoing => 'Cadangan: tiada perubahan, teruskan.';
+
+  @override
+  String get youthTakeOverMatch => 'Ambil alih perlawanan';
+
+  @override
+  String get youthLetAssistantPlay => 'Biar penolong yang bermain';
 }
