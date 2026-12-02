@@ -458,5 +458,25 @@ class AppDatabase extends _$AppDatabase {
         },
       )(m, from, to);
     },
+    // Every open: a save whose youth setup has never been done (no
+    // `youthSetup` mark, no youth_teams row) owes it, however it reached
+    // schema 61 — the migration marks the saves it upgrades, but a save
+    // already at 61 or 62 (a development build) never ran it. A database
+    // just created holds no career, so a new save or a test's database is
+    // untouched; a new career is marked by its budget confirm as before.
+    beforeOpen: (details) async {
+      if (details.wasCreated) return;
+      await customStatement(youthSetupOwedRepair);
+    },
   );
 }
+
+/// Marks `youthSetupDue` (cycle 0) on every career whose youth setup has
+/// never been done: neither the `youthSetup` mark nor a youth_teams row.
+/// Idempotent (see [AppDatabase.migration]'s `beforeOpen`).
+const String youthSetupOwedRepair =
+    "INSERT OR IGNORE INTO draws_watched (career_id, cycle, kind) "
+    "SELECT c.id, 0, 'youthSetupDue' FROM careers c "
+    "WHERE NOT EXISTS (SELECT 1 FROM draws_watched d "
+    "WHERE d.career_id = c.id AND d.cycle = 0 AND d.kind = 'youthSetup') "
+    "AND NOT EXISTS (SELECT 1 FROM youth_teams y WHERE y.career_id = c.id)";
