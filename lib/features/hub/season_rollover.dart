@@ -666,6 +666,12 @@ extension SeasonRollover on SeasonService {
     await clearYouthMarks(careerId);
     _ref.invalidate(youthMarksProvider(careerId));
 
+    // Nor do the old nation's youth sides: their coaches, marked players,
+    // squads and tactics were that federation's (youth teams, 1.2.0).
+    await _ref
+        .read(youthTeamRepositoryProvider)
+        .deleteForNation(careerId, career.nationId);
+
     // An offer to naturalise was made to the old federation: it lapses with
     // the job rather than turning into a player for the new one. (Accepted
     // players stay where they switched to; see `naturalizedPlayersFor`.)
