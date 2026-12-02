@@ -151,6 +151,12 @@ abstract interface class PlayerRepository {
 
   /// The nation's youth pyramid (ages 11–20), for the Youth screen. Never used
   /// by the simulation.
+  ///
+  /// [depthFrom] adds the depth boys of 1.2.0's youth teams
+  /// (`PlayerLifecycle.depthPoolAt`; `YouthDepth.depthFrom` gives the value);
+  /// null, the default, is the pyramid as it was. [minAge] and [maxAge] widen
+  /// or narrow the band (the youth teams' pools read 15 to
+  /// `PlayerLifecycle.depthMaxAge`).
   Future<List<Player>> youthByNation(
     int nationId, {
     int agingYears,
@@ -158,6 +164,9 @@ abstract interface class PlayerRepository {
     int? careerId,
     Map<int, double> youthBonusByCycle,
     Map<int, int> careerStartsByPlayer,
+    int? depthFrom,
+    int minAge,
+    int maxAge,
   });
 
   /// Counts [starts] in [careerId]: each man started in a position other

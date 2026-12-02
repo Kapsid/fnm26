@@ -487,6 +487,9 @@ class DriftPlayerRepository implements PlayerRepository {
     int? careerId,
     Map<int, double> youthBonusByCycle = const {},
     Map<int, int> careerStartsByPlayer = const {},
+    int? depthFrom,
+    int minAge = PlayerLifecycle.intakeAge,
+    int maxAge = 20, // YouthLevel.u21.maxAge (a default must be const)
   }) async {
     final world = await _worldFor(careerId);
     if (!WorldZone.runs(world?.zone)) {
@@ -499,6 +502,9 @@ class DriftPlayerRepository implements PlayerRepository {
           careerId: careerId,
           youthBonusByCycle: youthBonusByCycle,
           careerStartsByPlayer: careerStartsByPlayer,
+          depthFrom: depthFrom,
+          minAge: minAge,
+          maxAge: maxAge,
         ),
       );
     }
@@ -515,25 +521,45 @@ class DriftPlayerRepository implements PlayerRepository {
           agingYears,
           youthBonusByCycle: youthBonusByCycle,
           careerStartsByPlayer: careerStartsByPlayer,
-          minAge: PlayerLifecycle.intakeAge,
+          minAge: minAge,
           clubSeed: saveSeed,
         ))
-          if (p.age <= YouthLevel.u21.maxAge) p,
+          if (p.age <= maxAge) p,
       ];
     } else {
-      pool = PlayerLifecycle.youthPoolAt(
-        seeded,
-        nationId,
-        agingYears,
-        youthBonusByCycle: youthBonusByCycle,
-        careerStartsByPlayer: careerStartsByPlayer,
-        // The save seed weights development by club minutes, but only for a
-        // player with career starts (withCareerDev leaves one with none as he
-        // is), so a save's day one carries the seed-free ratings. Save-bound
-        // callers pass it, the world simulation included; zero means no club
-        // effect.
-        clubSeed: saveSeed,
-      );
+      pool = [
+        for (final p in PlayerLifecycle.poolAt(
+          seeded,
+          nationId,
+          agingYears,
+          youthBonusByCycle: youthBonusByCycle,
+          careerStartsByPlayer: careerStartsByPlayer,
+          minAge: minAge,
+          // The save seed weights development by club minutes, but only for
+          // a player with career starts (withCareerDev leaves one with none
+          // as he is), so a save's day one carries the seed-free ratings.
+          // Save-bound callers pass it, the world simulation included; zero
+          // means no club effect.
+          clubSeed: saveSeed,
+        ))
+          if (p.age <= maxAge) p,
+      ];
+    }
+    // The depth boys of 1.2.0's youth teams (never in the senior pool).
+    if (depthFrom != null) {
+      pool.addAll([
+        for (final p in PlayerLifecycle.depthPoolAt(
+          seeded,
+          nationId,
+          agingYears,
+          depthFrom: depthFrom,
+          minAge: minAge,
+          youthBonusByCycle: youthBonusByCycle,
+          careerStartsByPlayer: careerStartsByPlayer,
+          clubSeed: saveSeed,
+        ))
+          if (p.age <= maxAge) p,
+      ]);
     }
     pool.sort((a, b) => b.overall.compareTo(a.overall));
     final name = await _namerFor(nationId, seeded, saveSeed, careerId);

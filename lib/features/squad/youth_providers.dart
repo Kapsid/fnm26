@@ -3,11 +3,13 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
+import 'package:fnm/domain/services/player/youth_depth.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
@@ -46,6 +48,8 @@ youthPyramidProvider = FutureProvider.autoDispose.family<YouthPyramid, int>((
   // A custom world's players are read by their edited potential.
   final world = await ref.watch(careerWorldZoneProvider(careerId).future);
 
+  // The depth boys of 1.2.0's youth teams, while the feature is on.
+  final depthFrom = YouthDepth.depthFrom(ref.watch(youthTeamsEnabledProvider));
   Future<List<Player>> pyramidAt(int at) => repo.youthByNation(
     career.nationId,
     agingYears: at,
@@ -53,6 +57,7 @@ youthPyramidProvider = FutureProvider.autoDispose.family<YouthPyramid, int>((
     careerId: career.id,
     youthBonusByCycle: youth,
     careerStartsByPlayer: starts,
+    depthFrom: depthFrom,
   );
 
   final now = await pyramidAt(years);
