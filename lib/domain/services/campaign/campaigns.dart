@@ -500,6 +500,30 @@ abstract final class Campaigns {
     rngSeed: 217,
   );
 
+  /// Antarctica XI: the research stations' staff, a nation the world does
+  /// not have, join Oceania (an addition, not a replacement: no Pacific
+  /// island loses its football for them, and the confederation's 11 become
+  /// 12, still two qualifying groups of six). They start at the very bottom
+  /// of the ranking (210th) with a squad of meteorologists, mechanics and
+  /// cooks, American Samoa's slots at 0.90 (see `antarcticaAttributeFactor`):
+  /// the weakest side in Oceania. No end, Pro, hard. Every point counts: the
+  /// stars are a first point, a first win and a first place in Oceania's
+  /// final round (its play-off final for the World Championship place, the
+  /// intercontinental play-off, or the finals themselves), the highest
+  /// reached; the third settles the run. Seed 218 keeps Antarctica from
+  /// hosting the World Championship in the first 25 cycles
+  /// (campaign_seeds_test.dart).
+  static const antarctica = CampaignDef(
+    id: 'antarctica',
+    nationId: 218, // DormantNations.antarcticaId
+    dormantNationId: 218,
+    goal: CampaignGoal.pointThenWinThenFinalRound,
+    cycles: CampaignDef.unlimitedCycles,
+    needsPro: true,
+    difficulty: CampaignDifficulty.hard,
+    rngSeed: 218,
+  );
+
   /// Home Soil: Sweden, an average side by design (its real squad, ranked
   /// 36th), handed the World Championship of its one cycle with Denmark and
   /// Norway as co-hosts. No Nordic ground reaches the World Championship's
@@ -570,6 +594,7 @@ abstract final class Campaigns {
     czechoslovakia,
     texas,
     vatican,
+    antarctica,
   ];
 
   static CampaignDef? byId(String id) {

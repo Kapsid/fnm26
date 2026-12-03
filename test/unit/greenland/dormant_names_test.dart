@@ -217,6 +217,7 @@ void main() {
       'TCH': 'centralEurope',
       'TEX': 'northAmericaMainland',
       'VAT': 'italyMalta',
+      'ATA': 'antarctica',
     };
     // Every one a minnow but Czechoslovakia, the 1976 European champions,
     // and Texas, a tier above.
@@ -278,5 +279,13 @@ void main() {
       'Città del Vaticano',
     );
     expect(NationNames.display('VAT', 'Vatican City', 'en'), 'Vatican City');
+    expect(NationNames.display('ATA', 'Antarctica', 'cs'), 'Antarktida');
+    expect(
+      NationNames.displayDative('ATA', 'Antarctica', 'cs'),
+      'Antarktidě',
+    );
+    expect(NationNames.display('ATA', 'Antarctica', 'fi'), 'Etelämanner');
+    expect(NationNames.display('ATA', 'Antarctica', 'ja'), '南極');
+    expect(NationNames.display('ATA', 'Antarctica', 'en'), 'Antarctica');
   });
 }

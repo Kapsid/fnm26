@@ -36,6 +36,7 @@ final Set<int> _newDormant = {
   DormantNations.czechoslovakiaId,
   DormantNations.texasId,
   DormantNations.vaticanId,
+  DormantNations.antarcticaId,
 };
 
 void main() {

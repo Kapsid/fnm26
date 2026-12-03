@@ -4779,4 +4779,29 @@ const Map<int, (String, List<String>, List<String>)> groundNameSeeds = {
       'Bonifacio',
     ],
   ), // VAT
+  218: (
+    'gb',
+    [
+      'Brekke',
+      'Solheim',
+      'Haugland',
+      'Tveit',
+      'Myklebust',
+      'Fjeldstad',
+      'Lindqvist',
+      'Holmgren',
+      'Kjærgaard',
+      'Virtanen',
+    ],
+    [
+      'Eirik',
+      'Sindre',
+      'Håvard',
+      'Torstein',
+      'Vegard',
+      'Audun',
+      'Ståle',
+      'Oskar',
+    ],
+  ), // ATA
 };

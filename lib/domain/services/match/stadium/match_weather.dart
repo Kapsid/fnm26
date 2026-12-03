@@ -68,6 +68,10 @@ enum WeatherKind {
 /// in the Gulf, storms in the tropics' wet season, fog and frost on northern
 /// winter evenings. The same match always gets the same weather.
 abstract final class MatchWeather {
+  /// The ice: Antarctica's stations (a dormant nation), where it snows in
+  /// any month and never rains.
+  static const Set<String> polar = {'ATA'};
+
   /// The wet maritime north: Britain, Ireland, the Low Countries and the
   /// Nordic coast.
   static const Set<String> wetNorth = {
@@ -270,6 +274,17 @@ abstract final class MatchWeather {
       if (band(0.08)) return WeatherKind.dustStorm;
       if (band(0.06)) return WeatherKind.haze;
       if (band(0.03)) return WeatherKind.rain;
+      return WeatherKind.clear;
+    }
+    if (polar.contains(c)) {
+      // The ice: snow or frost most days, a katabatic gale off the ice
+      // sheet, fog off the sea; never rain. Its winter (the northern
+      // summer, [m] is shifted) is the worst of it.
+      final dark = m >= 5 && m <= 9;
+      if (band(dark ? 0.45 : 0.3)) return WeatherKind.snow;
+      if (band(0.18)) return WeatherKind.windy;
+      if (band(0.08)) return WeatherKind.fog;
+      if (band(evening || dark ? 0.3 : 0.15)) return WeatherKind.frostyNight;
       return WeatherKind.clear;
     }
 

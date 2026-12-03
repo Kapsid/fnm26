@@ -219,5 +219,6 @@ const Map<String, String> nationNamesDa = <String, String>{
   'TCH': 'Tjekkoslovakiet',
   'TEX': 'Texas',
   'VAT': 'Vatikanstaten',
+  'ATA': 'Antarktis',
   'ZIM': 'Zimbabwe',
 };

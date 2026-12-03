@@ -63,14 +63,16 @@ void main() {
     expect(find.text('4 cycles'), findsOneWidget);
     expect(find.text('5 cycles'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('The Three Legs'), 200);
-    expect(find.text('THE LONG HAUL · 4'), findsOneWidget);
+    expect(find.text('THE LONG HAUL · 5'), findsOneWidget);
     expect(find.text('A Greenland Century'), findsOneWidget);
     expect(find.text('Zanzibar Rising'), findsOneWidget);
     expect(find.text('25 cycles'), findsNWidgets(3));
     // Fifty cycles, the longest run.
     await tester.scrollUntilVisible(find.text('Hail Mary'), 200);
     expect(find.text('50 cycles'), findsOneWidget);
-    expect(find.text('No end'), findsNothing);
+    // Antarctica XI, the one run with no end, last.
+    await tester.scrollUntilVisible(find.text('Antarctica XI'), 200);
+    expect(find.text('No end'), findsOneWidget);
     expect(find.byKey(CampaignTile.starsKey), findsNothing);
     expect(find.byKey(CampaignTile.inProgressKey), findsNothing);
   });

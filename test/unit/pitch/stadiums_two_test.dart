@@ -13,6 +13,7 @@ import 'package:fnm/domain/services/match/stadium/ground_character.dart';
 import 'package:fnm/domain/services/match/stadium/landmarks.dart';
 import 'package:fnm/domain/services/match/stadium/stadium_signature.dart';
 import 'package:fnm/domain/services/match/stadium/stadium_spec.dart';
+import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/features/match/pitch/landmark_paths.dart';
 
 /// Stadiums 2.0 (release 1.2): the city geography table, the small-ground
@@ -30,9 +31,7 @@ void main() {
             .cast<Map<String, Object?>>())
       n['id']! as int: n['code']! as String,
     // The dormant nations, not in the bundled data.
-    6: 'BLR',
-    212: 'GRL',
-    213: 'ZAN',
+    for (final n in DormantNations.all) n.id: n.code,
   };
 
   group('city geography', () {
