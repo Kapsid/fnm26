@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Preporuka: nakon tog poraza plan treba ponovno pogledati.",
   "youthRecKeepGoing": "Preporuka: bez promjena, samo naprijed.",
   "youthTakeOverMatch": "Preuzmi utakmicu",
-  "youthLetAssistantPlay": "Neka igra pomoćnik"
+  "youthLetAssistantPlay": "Neka igra pomoćnik",
+  "youthInjuryTitle": "{name} ({team}) ozlijeđen",
+  "youthInjuryBody": "{name} ({team}) je ozlijeđen i izostaje {matches, plural, one{{matches} utakmicu} few{{matches} utakmice} other{{matches} utakmica}}. Izostaje i iz A-momčadi.",
+  "absenceInjuredWith": "Ozlijeđen ({team})"
 }

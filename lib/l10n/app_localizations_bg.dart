@@ -20011,4 +20011,25 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Остави помощника да го изиграе';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) е контузен';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches мача',
+      one: '1 мач',
+    );
+    return '$name ($team) се контузи и ще пропусне $_temp0. Отсъства и от мъжкия отбор.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Контузен ($team)';
+  }
 }

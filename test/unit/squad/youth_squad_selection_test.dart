@@ -205,22 +205,60 @@ void main() {
     });
 
     test('never drains the U-19 below a squad of its own', () {
-      // A U-21 pool the senior side has emptied but for three men.
+      // A U-21 pool the senior side has emptied but for three men: short of
+      // 16 even after borrowing, so the U-19 keeps 16 (not 18) and the U-21
+      // takes the rest, still short.
       final own = band(1000, 3, 21, 60);
       final lower = band(2000, 21, 18, 70);
       final r = u21(own, lower);
       final taken = r.ids.where((id) => id >= 2000).length;
-      expect(
-        lower.length - taken,
-        greaterThanOrEqualTo(YouthSquadSelection.lowerFloor),
-      );
+      expect(lower.length - taken, YouthSquadSelection.shortFloor);
+      expect(r.shortFilled, isTrue);
       expect(r.ids, containsAll(own.map((p) => p.id)));
       final u19 = pick(level: TeamLevel.u19, eligible: lower, claimed: r.ids);
       expect(
         u19.ids.length,
-        greaterThanOrEqualTo(YouthSquadSelection.lowerFloor),
+        greaterThanOrEqualTo(YouthSquadSelection.minSquad),
       );
       expect(u19.ids.intersection(r.ids), isEmpty);
+    });
+
+    test('a U-21 short of 16 fills to 16 from the U-19, best first', () {
+      // Ten of its own: four borrowed makes 14, so the U-21 takes two more
+      // (past maxBorrow), the best of the U-19 pool, and the U-19 keeps 16
+      // or more.
+      final own = band(1000, 10, 21, 60);
+      final lower = [
+        for (var i = 0; i < 24; i++)
+          player(
+            id: 2000 + i,
+            nationId: 1,
+            age: 18,
+            position: positions[i % positions.length],
+            attributes: flatAttributes(40 + i),
+          ),
+      ];
+      final r = u21(own, lower);
+      expect(r.ids, hasLength(YouthSquadSelection.minSquad));
+      expect(r.shortFilled, isTrue);
+      final taken = r.ids.where((id) => id >= 2000).toList()..sort();
+      expect(taken.length, greaterThan(YouthSquadSelection.maxBorrow));
+      expect(
+        lower.length - taken.length,
+        greaterThanOrEqualTo(YouthSquadSelection.shortFloor),
+      );
+      // The best of the U-19 pool (the highest ids are the best rated).
+      expect(taken, [for (var i = 24 - taken.length; i < 24; i++) 2000 + i]);
+      final u19 = pick(level: TeamLevel.u19, eligible: lower, claimed: r.ids);
+      expect(
+        u19.ids.length,
+        greaterThanOrEqualTo(YouthSquadSelection.minSquad),
+      );
+      // A U-21 that reaches 16 within the four borrowed takes no more, and
+      // leaves the U-19 its 18.
+      final enough = u21(band(1000, 12, 21, 60), lower);
+      expect(enough.ids.where((id) => id >= 2000).length, lessThanOrEqualTo(4));
+      expect(enough.shortFilled, isFalse);
     });
 
     test('a short U-21 fills to 23 whatever the positions', () {

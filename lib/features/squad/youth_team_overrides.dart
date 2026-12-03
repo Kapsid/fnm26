@@ -61,32 +61,35 @@ Future<T> _get<T>(
 }
 
 /// A youth side's absences: its own bans and cards (bans are per team,
-/// schema 61) and the player's injuries, which are his wherever he plays
-/// and are kept on the senior rows.
+/// schema 61) and the player's injuries, which are his wherever he plays:
+/// the senior side's, his own side's and, as youth injuries carry over
+/// (owner, 2026-12-03), the other youth side's, which name their side
+/// ([PlayerAbsence.injuryTeam]).
 Future<Map<int, PlayerAbsence>> _youthAbsences(
   Ref ref,
   int careerId,
   int teamId,
 ) async {
   final db = ref.read(appDatabaseProvider);
-  final senior = await DriftAbsenceRepository(db).forCareer(careerId);
-  final own = await DriftAbsenceRepository(
-    db,
-    team: teamId,
-  ).forCareer(careerId);
-  final out = <int, PlayerAbsence>{};
-  for (final id in {...senior.keys, ...own.keys}) {
-    final injury = senior[id]?.injuryMatches ?? 0;
-    final mine = own[id];
-    final a = PlayerAbsence(
-      playerId: id,
-      yellows: mine?.yellows ?? 0,
-      banMatches: mine?.banMatches ?? 0,
-      injuryMatches: injury,
-    );
-    if (a.yellows > 0 || !a.isAvailable) out[id] = a;
+  final repo = DriftAbsenceRepository(db, team: teamId);
+  final Map<int, PlayerAbsence> all;
+  if (ref.read(youthInjuriesCarryOverProvider)) {
+    all = await repo.withInjuriesElsewhere(careerId);
+  } else {
+    final senior = await DriftAbsenceRepository(db).forCareer(careerId);
+    all = withCarriedInjuries(await repo.forCareer(careerId), {
+      for (final a in senior.values)
+        if (a.injuryMatches > 0)
+          a.playerId: PlayerAbsence(
+            playerId: a.playerId,
+            injuryMatches: a.injuryMatches,
+          ),
+    });
   }
-  return out;
+  return {
+    for (final a in all.values)
+      if (a.yellows > 0 || !a.isAvailable) a.playerId: a,
+  };
 }
 
 /// Who a youth side can name: the U-21 its own pool and the U-19's beneath

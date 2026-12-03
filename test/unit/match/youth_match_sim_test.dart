@@ -7,8 +7,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/rng/seeded_rng.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/entities/player_attributes.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/youth/youth_match_sim.dart';
 
@@ -107,7 +109,7 @@ void main() {
       scored: 3,
       conceded: 1,
       rng: SeededRng(3),
-      seniorBar: 0,
+      promoteBars: {for (final c in PositionCategory.values) c: 0},
     );
     expect(r.scorers, hasLength(3));
     expect(xi.map((p) => p.id), containsAll(r.scorers));
@@ -131,5 +133,49 @@ void main() {
         YouthRecommendation.rest,
       ),
     );
+  });
+
+  test('call him up: within two of the 23rd-best of his line, or better '
+      "than the squad's weakest of his line", () {
+    Player man(int id, PlayerPosition pos, int rating) => Player(
+      id: id,
+      nationId: 1,
+      name: 'P$id',
+      age: 26,
+      position: pos,
+      attributes: PlayerAttributes(
+        physical: rating,
+        technical: rating,
+        stamina: rating,
+      ),
+    );
+    // 23 seniors: 3 keepers at 70, 8 defenders 80..73, 12 forwards at 85.
+    final pool = [
+      for (var i = 0; i < 3; i++) man(i, PlayerPosition.gk, 70),
+      for (var i = 0; i < 8; i++) man(10 + i, PlayerPosition.cb, 80 - i),
+      for (var i = 0; i < 12; i++) man(30 + i, PlayerPosition.st, 85),
+      // Outside the best 23: a weak defender, named in the squad below.
+      man(50, PlayerPosition.cb, 60),
+    ];
+    final weakestTop = man(17, PlayerPosition.cb, 73).overall;
+    final bars = YouthMatchSim.promoteBarsFor(
+      seniorPool: pool,
+      seniorSquad: {for (final p in pool.take(23)) p.id},
+    );
+    expect(bars[PositionCategory.defender], weakestTop - 2);
+    expect(
+      bars[PositionCategory.goalkeeper],
+      man(0, PlayerPosition.gk, 70).overall - 2,
+    );
+    // The weak defender named: a youth defender better than him is put
+    // forward, whatever the best 23 say.
+    final named = YouthMatchSim.promoteBarsFor(
+      seniorPool: pool,
+      seniorSquad: {for (final p in pool) p.id},
+    );
+    final weak = man(50, PlayerPosition.cb, 60).overall;
+    expect(named[PositionCategory.defender], weak + 1);
+    // No midfielder anywhere: no bar for the line.
+    expect(bars[PositionCategory.midfielder], isNull);
   });
 }

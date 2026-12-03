@@ -20313,4 +20313,26 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Ať to odehraje asistent';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) je zraněný';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches zápasů',
+      few: '$matches zápasy',
+      one: '1 zápas',
+    );
+    return '$name ($team) se zranil a chybí $_temp0. Chybí i A-týmu.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Zraněn ($team)';
+  }
 }

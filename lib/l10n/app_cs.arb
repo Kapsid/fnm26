@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Doporučení: po té porážce je třeba plán přehodnotit.",
   "youthRecKeepGoing": "Doporučení: nic neměnit, pokračovat.",
   "youthTakeOverMatch": "Převzít zápas",
-  "youthLetAssistantPlay": "Ať to odehraje asistent"
+  "youthLetAssistantPlay": "Ať to odehraje asistent",
+  "youthInjuryTitle": "{name} ({team}) je zraněný",
+  "youthInjuryBody": "{name} ({team}) se zranil a chybí {matches, plural, one{1 zápas} few{{matches} zápasy} other{{matches} zápasů}}. Chybí i A-týmu.",
+  "absenceInjuredWith": "Zraněn ({team})"
 }

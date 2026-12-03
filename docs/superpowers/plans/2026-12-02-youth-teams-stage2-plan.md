@@ -28,6 +28,10 @@ fingerprint of a seeded cycle's senior tables, recorded before any change.
 - **Youth injuries do not touch the senior side** in stage 2 (they rule the
   player out of youth matches only, on the youth team's absence row): a team-0
   injury would change senior selection and break the HARD RULE. Owner call.
+  *Superseded 2026-12-03 (owner): youth injuries carry over to every side,
+  stored on the youth row and read across; the HARD RULE now allows a senior
+  change through a youth injury only (see the spec's "Stage 2 core as
+  built").*
 - **Clock:** youth fixtures are played at the end of every senior catch-up
   (`SeasonService._catchUp`), after the senior work, on `youthSeed` streams.
   The advance only stops for a youth match when the manager plays it himself

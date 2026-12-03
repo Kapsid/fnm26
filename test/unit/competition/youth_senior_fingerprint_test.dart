@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:drift/drift.dart' show Variable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/seed/seed_source.dart';
@@ -17,26 +18,55 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
+import 'package:fnm/domain/services/youth/youth_match_sim.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 
 import '../../helpers/test_database.dart';
 
-/// The youth teams' HARD RULE (1.2.0 stage 2): no senior match may change.
+/// The youth teams' HARD RULE (1.2.0 stage 2), as amended by the owner on
+/// 2026-12-03: no senior match may change, EXCEPT through a youth injury.
 ///
 /// A seeded career with the real nations and players is played through a
 /// whole cycle to its champion, and every senior result, goal, incident,
-/// absence and honour is folded into one fingerprint. The value below was
-/// recorded BEFORE any youth competition existed; the youth fixtures, their
-/// matches and their reports run on their own tables and their own random
-/// streams, so it must never move.
+/// absence and honour is folded into one fingerprint.
+///
+/// [kSeniorCycleFingerprint] was recorded BEFORE any youth competition
+/// existed. The youth fixtures, their matches and their reports run on their
+/// own tables and their own random streams, so with youth injuries kept to
+/// the youth sides ([youthInjuriesCarryOverProvider] off) it must never
+/// move, coaches, reports and pop-ups included.
+///
+/// [kSeniorCycleFingerprintWithYouthInjuries] is the same cycle with youth
+/// injuries carrying over (the game as shipped): a man hurt with the U-21 or
+/// the U-19 sits out the senior side's matches too until it heals, so the
+/// manager's quick-simmed senior side can differ, and with it every result
+/// that follows. The youth draws are still on the youth streams; only who is
+/// fit for the senior side changes, so that value moves only when the youth
+/// football itself (or the senior game) does, and is re-pinned deliberately.
 const String kSeniorCycleFingerprint = '102076_3570d9c5ecc592e7';
+
+/// The cycle with youth injuries carrying over (see
+/// [kSeniorCycleFingerprint]).
+///
+/// Re-pinned 2026-12-03 to the SAME value as [kSeniorCycleFingerprint], and
+/// that is expected rather than a sign the carry-over is dead (the hub test
+/// `a youth injury keeps him out of the senior side and heals with it`
+/// shows a carried knock taking a man out of a senior match). In this cycle
+/// the manager's sides take 5 knocks, each of one or two matches, healed by
+/// every match his nation plays at any level; and a youth side never picks
+/// a man the senior side has claimed (its best 23 here, nobody being named),
+/// so the knocks land on the 24th man and below, who start no senior match
+/// and sit on no senior bench before they heal.
+const String kSeniorCycleFingerprintWithYouthInjuries =
+    '102076_3570d9c5ecc592e7';
 
 void main() {
   test(
-    'a seeded cycle plays the same senior football with youth competitions',
+    'with youth injuries kept to the youth sides, a seeded cycle plays the '
+    'same senior football with youth competitions',
     () async {
-      final run = await seniorCycleFingerprint();
+      final run = await seniorCycleFingerprint(carry: false);
       // ignore: avoid_print
       print('senior fingerprint: ${run.fingerprint}');
       expect(run.fingerprint, kSeniorCycleFingerprint);
@@ -53,6 +83,7 @@ void main() {
     'coaches, reports and pop-ups change no senior match either',
     () async {
       final run = await seniorCycleFingerprint(
+        carry: false,
         before: (container, careerId, nationId) async {
           final repo = container.read(youthTeamRepositoryProvider);
           for (final level in [TeamLevel.u21, TeamLevel.u19]) {
@@ -71,6 +102,24 @@ void main() {
     },
     timeout: const Timeout(Duration(minutes: 10)),
   );
+
+  test(
+    'youth injuries carry over: the one way youth football reaches a senior '
+    'match',
+    () async {
+      final run = await seniorCycleFingerprint();
+      // ignore: avoid_print
+      print(
+        'senior fingerprint with youth injuries: ${run.fingerprint}, '
+        'youth injuries ${run.youthInjuries}',
+      );
+      expect(run.youthInjuries, greaterThan(0));
+      expect(run.fingerprint, kSeniorCycleFingerprintWithYouthInjuries);
+      expect(run.youthUnplayed, 0);
+      expect(run.youthHonours, 2 * 6 + 4 * 6 + 2);
+    },
+    timeout: const Timeout(Duration(minutes: 10)),
+  );
 }
 
 typedef _Run = ({
@@ -80,10 +129,12 @@ typedef _Run = ({
   int youthHonours,
   int reports,
   int youthMessages,
+  int youthInjuries,
 });
 
 /// FNV-1a over a canonical dump of the senior tables after one cycle.
 Future<_Run> seniorCycleFingerprint({
+  bool carry = true,
   Future<void> Function(ProviderContainer, int careerId, int nationId)? before,
   Future<void> Function(ProviderContainer, int careerId, int nationId)? after,
 }) async {
@@ -102,6 +153,7 @@ Future<_Run> seniorCycleFingerprint({
     overrides: [
       appDatabaseProvider.overrideWithValue(db),
       premiumUnlockedProvider.overrideWith((ref) => true),
+      youthInjuriesCarryOverProvider.overrideWithValue(carry),
       seedSourceProvider.overrideWithValue(
         InMemorySeedSource(nationList: nations, playerList: players),
       ),
@@ -155,6 +207,10 @@ Future<_Run> seniorCycleFingerprint({
               .length,
       reports: youth.where((f) => f.report != null).length,
       youthMessages: keys.where((k) => k.startsWith('youthReport:')).length,
+      youthInjuries: youth.where((f) {
+        final r = f.report;
+        return r != null && YouthMatchReport.fromJson(r).injuries.isNotEmpty;
+      }).length,
     );
   } finally {
     container.dispose();

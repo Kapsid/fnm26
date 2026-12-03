@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Consiglio: dopo questa sconfitta il piano va rivisto.",
   "youthRecKeepGoing": "Consiglio: nessun cambio, avanti così.",
   "youthTakeOverMatch": "Prendi in mano la partita",
-  "youthLetAssistantPlay": "Lascia giocare il vice"
+  "youthLetAssistantPlay": "Lascia giocare il vice",
+  "youthInjuryTitle": "{name} ({team}) infortunato",
+  "youthInjuryBody": "{name} ({team}) ha preso una botta e starà fuori per {matches, plural, one{1 partita} other{{matches} partite}}. Salterà anche la Nazionale A.",
+  "absenceInjuredWith": "Infortunato ({team})"
 }

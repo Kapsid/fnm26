@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Saran: setelah kekalahan itu, rencana perlu ditinjau ulang.",
   "youthRecKeepGoing": "Saran: tidak ada perubahan, lanjutkan.",
   "youthTakeOverMatch": "Ambil alih pertandingan",
-  "youthLetAssistantPlay": "Biarkan asisten yang main"
+  "youthLetAssistantPlay": "Biarkan asisten yang main",
+  "youthInjuryTitle": "{name} ({team}) cedera",
+  "youthInjuryBody": "{name} ({team}) mengalami cedera dan absen {matches, plural, other{{matches} laga}}. Ia juga absen di tim senior.",
+  "absenceInjuredWith": "Cedera ({team})"
 }

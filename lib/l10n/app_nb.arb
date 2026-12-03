@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Anbefaling: etter det tapet må planen ses på igjen.",
   "youthRecKeepGoing": "Anbefaling: ingen endringer, fortsett slik.",
   "youthTakeOverMatch": "Ta over kampen",
-  "youthLetAssistantPlay": "La assistenten spille den"
+  "youthLetAssistantPlay": "La assistenten spille den",
+  "youthInjuryTitle": "{name} ({team}) skadet",
+  "youthInjuryBody": "{name} ({team}) fikk en smell og er ute i {matches, plural, one{1 kamp} other{{matches} kamper}}. Han er også ute for A-landslaget.",
+  "absenceInjuredWith": "Skadet ({team})"
 }

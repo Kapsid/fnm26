@@ -3,8 +3,11 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/repositories/drift_absence_repository.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/squad/absence_outlook.dart';
 import 'package:fnm/domain/services/squad/squad_selection.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -17,9 +20,11 @@ absenceOutlookProvider = FutureProvider.autoDispose
     .family<Map<int, AbsenceOutlook>, int>((ref, careerId) async {
       final career = await ref.watch(careerRepositoryProvider).byId(careerId);
       if (career == null) return const {};
-      final absences = await ref
-          .watch(absenceRepositoryProvider)
-          .forCareer(careerId);
+      final absences = await absencesWithCarried(
+        ref.watch(absenceRepositoryProvider),
+        careerId,
+        carry: ref.watch(youthInjuriesCarryOverProvider),
+      );
       if (absences.isEmpty) return const {};
       final fixtures = await ref
           .watch(competitionRepositoryProvider)
@@ -49,7 +54,7 @@ absenceOutlookProvider = FutureProvider.autoDispose
 /// three weeks" is both untrue and unactionable. Only a knock, which heals on a
 /// calendar, is worth putting in weeks.
 String absenceLabel(AppLocalizations l, AbsenceOutlook o) {
-  final what = o.injured ? l.absenceInjured : l.absenceSuspended;
+  final what = o.injured ? _injured(l, o.injuryTeam) : l.absenceSuspended;
   final how = o.injured && o.weeks > 0
       ? l.absenceWeeks(o.weeks)
       : l.absenceGames(o.matches);
@@ -68,6 +73,19 @@ String absenceLabel(AppLocalizations l, AbsenceOutlook o) {
 /// available, so a badge can never outlive the absence it describes.
 String? absenceShortLabel(AppLocalizations l, PlayerAbsence? a) {
   if (a == null || a.isAvailable) return null;
-  final what = a.injuryMatches > 0 ? l.absenceInjured : l.absenceSuspended;
+  final what = a.injuryMatches > 0
+      ? _injured(l, a.injuryTeam)
+      : l.absenceSuspended;
   return '$what · ${l.absenceGames(SquadSelection.matchesMissed(a))}';
+}
+
+/// "Injured", or "Injured with U-21" for a knock picked up with a youth side
+/// that keeps him out of this one too ([PlayerAbsence.injuryTeam]).
+String _injured(AppLocalizations l, int injuryTeam) {
+  if (injuryTeam == 0 || !TeamId.isYouth(injuryTeam)) return l.absenceInjured;
+  return l.absenceInjuredWith(
+    TeamId.levelOf(injuryTeam) == TeamLevel.u21
+        ? l.teamU21Label
+        : l.teamU19Label,
+  );
 }
