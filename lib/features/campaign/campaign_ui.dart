@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -75,6 +77,28 @@ CampaignWords campaignWords(AppLocalizations l, CampaignDef def) =>
           l.campaignStars1HomeSoil,
           l.campaignStars2HomeSoil,
           l.campaignStars3HomeSoil,
+        ],
+      ),
+      'fallenGiant' => (
+        title: l.campaignFallenGiantTitle,
+        twist: l.campaignFallenGiantTwist,
+        intro: l.campaignFallenGiantIntro,
+        goal: l.campaignFallenGiantGoal,
+        stars: [
+          l.campaignStars1FallenGiant,
+          l.campaignStars2FallenGiant,
+          l.campaignStars3FallenGiant,
+        ],
+      ),
+      'antarctica' => (
+        title: l.campaignAntarcticaTitle,
+        twist: l.campaignAntarcticaTwist,
+        intro: l.campaignAntarcticaIntro,
+        goal: l.campaignAntarcticaGoal,
+        stars: [
+          l.campaignStars1Antarctica,
+          l.campaignStars2Antarctica,
+          l.campaignStars3Antarctica,
         ],
       ),
       'greenland' => (
@@ -155,6 +179,60 @@ CampaignWords campaignWords(AppLocalizations l, CampaignDef def) =>
         ],
       ),
     };
+
+/// The rule [def] plays under that its story alone does not carry, said in
+/// full on its brief: the Fallen Giant's age cap. Null for every other
+/// campaign.
+String? campaignRuleText(AppLocalizations l, CampaignDef def) =>
+    switch (def.selectionUnderAge) {
+      final age? => l.campaignRuleUnderAge(age),
+      null => null,
+    };
+
+/// The board's and the press's word on a settled run of [def], under its
+/// stamp: [stars] above 0 is the success line. Null for a campaign with
+/// none (every one but the Fallen Giant and Antarctica XI).
+String? campaignVerdictLine(AppLocalizations l, CampaignDef def, int stars) =>
+    switch (def.id) {
+      'fallenGiant' =>
+        stars > 0
+            ? l.campaignVerdictFallenGiantWon
+            : l.campaignVerdictFallenGiantLost,
+      'antarctica' =>
+        stars > 0
+            ? l.campaignVerdictAntarcticaWon
+            : l.campaignVerdictAntarcticaLost,
+      _ => null,
+    };
+
+/// A campaign's rule (see [campaignRuleText]) as its brief shows it: an
+/// outlined note between the story and the goal, so it is read before the
+/// run starts.
+class CampaignRuleNote extends StatelessWidget {
+  const CampaignRuleNote({required this.text, super.key});
+
+  static const Key noteKey = Key('campaign.rule');
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    key: noteKey,
+    padding: const EdgeInsets.all(AppSpacing.sm),
+    decoration: BoxDecoration(
+      border: Border.all(color: AppColors.warning),
+      borderRadius: BorderRadius.circular(AppRadii.base),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(Icons.gavel_rounded, size: 18, color: AppColors.warning),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(child: Text(text, style: AppTypography.bodyMedium)),
+      ],
+    ),
+  );
+}
 
 /// How long [def] lasts, as its badge says it: "4 cycles", or "No end" for
 /// a run without one (see [CampaignDef.unlimited]).

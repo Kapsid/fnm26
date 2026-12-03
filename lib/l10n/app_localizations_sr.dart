@@ -13274,6 +13274,99 @@ class AppLocalizationsSr extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Стигни до полуфинала';
 
   @override
+  String get campaignFallenGiantTitle => 'Пали див';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Шпанија од 40. места, само са играчима до 22 године, кроз два циклуса';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Скандал у савезу срушио је стару гарду: сви искусни играчи су суспендовани, а земља која је некада владала светом креће са 40. места ранг-листе. Управа је дрес предала младима. Два циклуса смеш да бираш само играче млађе од 22 године, а штампа већ говори о великој обнови. Одведи их на Светско првенство, затим у полуфинале и, ако су момци спремни, до титуле.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Освоји Светско првенство у року од два циклуса';
+
+  @override
+  String get campaignStars1FallenGiant => 'Квалификуј се за Светско првенство';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Стигни до полуфинала Светског првенства';
+
+  @override
+  String get campaignStars3FallenGiant => 'Освоји Светско првенство';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Правило: бирати се смеју само играчи млађи од $age година, било да бираш ти или неко уместо тебе. Играч испада у сезони у којој напуни $age.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Само до $age година: стара гарда је суспендована и нико са $age или више година не може бити позван.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Управа то зове обновом века, а штампа је престала да пита за скандал.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Обнова није завршена. Управа ти захваљује на стрпљењу, а млади којима си веровао то неће заборавити.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Антарктик XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Антарктик улази у Океанију са тимом особља истраживачких станица, без краја';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Најновији члан Океаније нема градове, клубове ни фудбалску историју. Тим чине научници, инжењери, кувари и пилоти истраживачких станица, а домаће утакмице игра на залеђеним теренима на крају света. Сваки бод је успех. Одведи их што даље можеш: први бод, прва победа и једног дана завршна рунда квалификација Океаније.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Освоји први бод за Антарктик';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Освоји први бод у такмичарској утакмици';
+
+  @override
+  String get campaignStars2Antarctica => 'Добиј прву такмичарску утакмицу';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Стигни до завршне рунде квалификација Океаније за Светско првенство';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Станице су то чуле преко радија. Негде на леду један кувар још слави.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Овај пут је победио лед. Станице су ипак поносне на тебе.';
+
+  @override
+  String get campaignFirstGoal => 'Први такмичарски гол';
+
+  @override
+  String get campaignFirstPoint => 'Први бод';
+
+  @override
+  String get campaignFirstWin => 'Прва победа';
+
+  @override
+  String get campaignFirstFinalRound => 'Завршна рунда Океаније';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Следеће: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Један циклус';
 
   @override
@@ -19861,8 +19954,45 @@ class AppLocalizationsSr extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Златни гол у продужецима';
 
   @override
+  String get classicNationEastGermany => 'Источна Немачка';
+
+  @override
+  String get classicNationZaire => 'Заир';
+
+  @override
+  String get classicNationDutchEastIndies => 'Холандска Источна Индија';
+
+  @override
+  String get classicFinalRound => 'Завршна група';
+
+  @override
+  String get classicReplay => 'Поновљена утакмица';
+
+  @override
+  String get classicRuleKnockout => 'Систем на испадање од првог кола';
+
+  @override
+  String get classicRuleReplays =>
+      'Нерешена утакмица после продужетака се понавља';
+
+  @override
+  String get classicRuleSeeded =>
+      'По два носиоца у групи играју само са неносиоцима';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Без финала: о титули одлучује завршна група од четири тима';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Друга групна фаза: њена два победника играју финале';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Без утакмице за треће место';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Сви класични турнири: поново одиграј и светска првенства 1982, 1986, 1990, 2002, 2010. и 2022, са правим жребовима.';
+      'Сви класични турнири: поново одиграј и светска првенства 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010. и 2022, са правим жребовима.';
 
   @override
   String get editorClassicBlurb =>
@@ -20289,6 +20419,34 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Нека игра помоћник';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) повређен';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches утакмица',
+      few: '$matches утакмице',
+      one: '$matches утакмицу',
+    );
+    return '$name ($team) је повређен и одсуствује $_temp0. Одсуствује и из А тима.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Повређен ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Класичан приказ';
+
+  @override
+  String get pitchViewImmersive => 'Имерзивни приказ';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

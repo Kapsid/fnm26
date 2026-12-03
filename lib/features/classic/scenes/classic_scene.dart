@@ -10,6 +10,7 @@ import 'package:fnm/features/classic/scenes/scene_art.dart';
 import 'package:fnm/features/classic/scenes/scene_kit.dart';
 import 'package:fnm/features/classic/scenes/scenes_early.dart';
 import 'package:fnm/features/classic/scenes/scenes_modern.dart';
+import 'package:fnm/features/classic/scenes/scenes_vintage.dart';
 import 'package:fnm/features/match/score_bug_theme.dart';
 
 /// A Classic Cups edition's atmosphere: its painted scene (by day, and at
@@ -66,6 +67,149 @@ class ClassicScene {
   );
 
   static const Map<int, ClassicScene> _scenes = {
+    1930: ClassicScene._(
+      year: 1930,
+      art: Montevideo1930(),
+      palette: [
+        Color(0xFF1F5F6A),
+        Color(0xFFE8C98A),
+        Color(0xFFF2B07A),
+        Color(0xFFB8924A),
+      ],
+      bugDark: Color(0xFF1F3F46),
+      bugMid: Color(0xFFD9B26A),
+      bugLight: Color(0xFFF6ECD6),
+    ),
+    1934: ClassicScene._(
+      year: 1934,
+      art: Italy1934(),
+      palette: [
+        Color(0xFF4F8FC0),
+        Color(0xFFD8B860),
+        Color(0xFFB8583A),
+        Color(0xFF2F4A2E),
+      ],
+      bugDark: Color(0xFF4A2A1E),
+      bugMid: Color(0xFFD8B860),
+      bugLight: Color(0xFFF7EED8),
+    ),
+    1938: ClassicScene._(
+      year: 1938,
+      art: France1938(),
+      palette: [
+        Color(0xFF3A4A72),
+        Color(0xFF8A8AB0),
+        Color(0xFFE8B8A0),
+        Color(0xFF5E6478),
+      ],
+      bugDark: Color(0xFF2A3252),
+      bugMid: Color(0xFFE8B8A0),
+      bugLight: Color(0xFFF6EEE8),
+    ),
+    1950: ClassicScene._(
+      year: 1950,
+      art: Rio1950(),
+      palette: [
+        Color(0xFF2A8AC8),
+        Color(0xFFF2E2B8),
+        Color(0xFF2F7A42),
+        Color(0xFF7A7F7A),
+      ],
+      bugDark: Color(0xFF1E5A3A),
+      bugMid: Color(0xFFF2D25A),
+      bugLight: Color(0xFFFAF6E6),
+    ),
+    1954: ClassicScene._(
+      year: 1954,
+      art: Swiss1954(),
+      palette: [
+        Color(0xFF2E6EB8),
+        Color(0xFFF6F8FC),
+        Color(0xFF6FA24E),
+        Color(0xFF7A4A2A),
+      ],
+      bugDark: Color(0xFF7A1E1E),
+      bugMid: Color(0xFFE8EEF4),
+      bugLight: Color(0xFFFFFFFF),
+    ),
+    1958: ClassicScene._(
+      year: 1958,
+      art: Sweden1958(),
+      palette: [
+        Color(0xFF4A78A8),
+        Color(0xFFF4DCB0),
+        Color(0xFFA0362A),
+        Color(0xFF3E5A4E),
+      ],
+      bugDark: Color(0xFF1E3E6A),
+      bugMid: Color(0xFFF2C84A),
+      bugLight: Color(0xFFFBF4DC),
+    ),
+    1962: ClassicScene._(
+      year: 1962,
+      art: Chile1962(),
+      palette: [
+        Color(0xFF2A62A8),
+        Color(0xFFF4F6FA),
+        Color(0xFFA88A62),
+        Color(0xFF8A4A3A),
+      ],
+      bugDark: Color(0xFF5A2A26),
+      bugMid: Color(0xFFC8D4E8),
+      bugLight: Color(0xFFF6F8FA),
+    ),
+    1966: ClassicScene._(
+      year: 1966,
+      art: England1966(),
+      palette: [
+        Color(0xFF5A86B4),
+        Color(0xFF8AB06A),
+        Color(0xFFA0503A),
+        Color(0xFF4A4A52),
+      ],
+      bugDark: Color(0xFF1E2A4A),
+      bugMid: Color(0xFFE8A08A),
+      bugLight: Color(0xFFF4F2EC),
+    ),
+    1970: ClassicScene._(
+      year: 1970,
+      art: Mexico1970(),
+      palette: [
+        Color(0xFFE85A2A),
+        Color(0xFFF4A23A),
+        Color(0xFFB8825A),
+        Color(0xFF3E6A3A),
+      ],
+      bugDark: Color(0xFF5A2414),
+      bugMid: Color(0xFFF4A23A),
+      bugLight: Color(0xFFFFF2C8),
+    ),
+    1974: ClassicScene._(
+      year: 1974,
+      art: WestGermany1974(),
+      palette: [
+        Color(0xFF2E7A9A),
+        Color(0xFFF2A23A),
+        Color(0xFFB04A2A),
+        Color(0xFF6A7A2E),
+      ],
+      bugDark: Color(0xFF4A2A1A),
+      bugMid: Color(0xFFF2A23A),
+      bugLight: Color(0xFFF6EED6),
+    ),
+    1978: ClassicScene._(
+      year: 1978,
+      art: Argentina1978(),
+      palette: [
+        Color(0xFF5AA0D8),
+        Color(0xFFA8D2F0),
+        Color(0xFF9AAE5A),
+        Color(0xFF4A3426),
+      ],
+      bugDark: Color(0xFF1E4A7A),
+      bugMid: Color(0xFFA8D2F0),
+      bugLight: Color(0xFFFAFAF4),
+    ),
     1982: ClassicScene._(
       year: 1982,
       art: Spain1982(),

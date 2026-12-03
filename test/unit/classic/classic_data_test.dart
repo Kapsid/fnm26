@@ -20,17 +20,23 @@ void main() {
     for (final year in ClassicEdition.years) {
       test('$year: field, groups, nations, hosts, result', () {
         final e = world.edition(year);
+        // The editions before 1982 (their own formats) are checked in
+        // classic_vintage_test.
         final size = year == 2026
             ? 48
             : year >= 1998
             ? 32
-            : 24;
-        expect(e.fieldSize, size);
-        expect(e.groups.length, size ~/ 4);
-        for (final g in e.groups.values) {
-          expect(g, hasLength(4));
+            : year >= 1982
+            ? 24
+            : null;
+        if (size != null) {
+          expect(e.fieldSize, size);
+          expect(e.groups.length, size ~/ 4);
+          for (final g in e.groups.values) {
+            expect(g, hasLength(4));
+          }
         }
-        final drawn = [for (final g in e.groups.values) ...g];
+        final drawn = [for (final g in e.draw.values) ...g];
         expect(drawn.toSet(), hasLength(e.fieldSize), reason: 'no repeats');
         expect(drawn.toSet(), {for (final t in e.teams) t.nationId});
         for (final n in drawn) {
@@ -40,8 +46,9 @@ void main() {
           expect(drawn, contains(h), reason: 'host $h plays');
           expect(e.cities.any((c) => c.host == h), isTrue);
         }
-        // Every host was drawn first in its group, as at every real finals.
-        for (final h in e.hosts) {
+        // Every host was drawn first in its group, as at every finals
+        // since 1982.
+        for (final h in year >= 1982 ? e.hosts : const <int>[]) {
           expect(e.groups.values.any((g) => g.first == h), isTrue);
         }
         for (final n in e.semiFinalists) {
@@ -126,7 +133,7 @@ void main() {
       }
     });
 
-    test('the pricing: six free editions, six with Unlimited', () {
+    test('the pricing: thirteen free editions, ten with Unlimited', () {
       expect(
         {for (final y in ClassicEdition.years) y: world.edition(y).free},
         {
@@ -142,6 +149,17 @@ void main() {
           1990: false,
           1986: false,
           1982: false,
+          1978: true,
+          1974: true,
+          1970: false,
+          1966: true,
+          1962: false,
+          1958: false,
+          1954: true,
+          1950: true,
+          1938: true,
+          1934: true,
+          1930: false,
         },
       );
     });

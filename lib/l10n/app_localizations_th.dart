@@ -12684,6 +12684,96 @@ class AppLocalizationsTh extends AppLocalizations {
   String get campaignStars3HomeSoil => 'เข้ารอบรองชนะเลิศ';
 
   @override
+  String get campaignFallenGiantTitle => 'ยักษ์ที่ล้ม';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'สเปน เริ่มจากอันดับ 40 ใช้ได้เฉพาะผู้เล่นอายุไม่ถึง 22 ปี เป็นเวลาสองรอบ';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'เรื่องอื้อฉาวในสมาคมโค่นคนรุ่นเก่าลง ผู้เล่นรุ่นใหญ่ทุกคนถูกแบน และประเทศที่เคยครองโลกต้องเริ่มต้นที่อันดับ 40 ของการจัดอันดับ บอร์ดมอบเสื้อทีมชาติให้คนรุ่นใหม่ ตลอดสองรอบคุณเลือกได้เฉพาะผู้เล่นอายุไม่ถึง 22 ปี และสื่อเรียกมันแล้วว่าการสร้างทีมใหม่ครั้งใหญ่ พาพวกเขาไปชิงแชมป์โลก แล้วไปถึงรอบรองชนะเลิศ และถ้าเด็ก ๆ พร้อม ก็ไปถึงแชมป์';
+
+  @override
+  String get campaignFallenGiantGoal => 'คว้าแชมป์ชิงแชมป์โลกภายในสองรอบ';
+
+  @override
+  String get campaignStars1FallenGiant => 'ผ่านเข้ารอบชิงแชมป์โลก';
+
+  @override
+  String get campaignStars2FallenGiant => 'เข้ารอบรองชนะเลิศชิงแชมป์โลก';
+
+  @override
+  String get campaignStars3FallenGiant => 'คว้าแชมป์ชิงแชมป์โลก';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'กติกา: เลือกได้เฉพาะผู้เล่นอายุไม่ถึง $age ปี ไม่ว่าคุณจะเลือกเองหรือใครเลือกแทน ผู้เล่นจะหลุดออกในฤดูกาลที่อายุครบ $age ปี';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'เฉพาะอายุไม่ถึง $age ปี: คนรุ่นเก่าถูกแบน และเรียกตัวผู้เล่นอายุ $age ปีขึ้นไปไม่ได้';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'บอร์ดเรียกมันว่าการสร้างทีมใหม่แห่งศตวรรษ และสื่อเลิกถามถึงเรื่องอื้อฉาวแล้ว';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'การสร้างทีมใหม่ยังไม่จบ บอร์ดขอบคุณสำหรับความอดทน และเด็ก ๆ ที่คุณไว้ใจจะไม่ลืมสิ่งนี้';
+
+  @override
+  String get campaignAntarcticaTitle => 'แอนตาร์กติกา XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'แอนตาร์กติกาเข้าร่วมโอเชียเนียด้วยทีมจากเจ้าหน้าที่สถานีวิจัย ไม่มีที่สิ้นสุด';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'สมาชิกใหม่ล่าสุดของโอเชียเนียไม่มีเมือง ไม่มีสโมสร และไม่มีประวัติศาสตร์ฟุตบอล ทีมของพวกเขาคือนักวิทยาศาสตร์ วิศวกร พ่อครัว และนักบินของสถานีวิจัย และลงเล่นเกมเหย้าบนสนามน้ำแข็งที่ปลายสุดของโลก ทุกแต้มคือความสำเร็จ พาพวกเขาไปให้ไกลที่สุด: แต้มแรก ชัยชนะแรก และสักวันหนึ่งรอบสุดท้ายของรอบคัดเลือกโอเชียเนีย';
+
+  @override
+  String get campaignAntarcticaGoal => 'พาแอนตาร์กติกาคว้าแต้มแรก';
+
+  @override
+  String get campaignStars1Antarctica => 'คว้าแต้มแรกในเกมอย่างเป็นทางการ';
+
+  @override
+  String get campaignStars2Antarctica => 'ชนะเกมอย่างเป็นทางการนัดแรก';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'ไปถึงรอบสุดท้ายของรอบคัดเลือกชิงแชมป์โลกโซนโอเชียเนีย';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'สถานีต่าง ๆ ได้ยินข่าวทางวิทยุ ที่ไหนสักแห่งบนน้ำแข็ง พ่อครัวคนหนึ่งยังฉลองอยู่';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'ครั้งนี้น้ำแข็งเป็นฝ่ายชนะ แต่สถานีต่าง ๆ ก็ยังภูมิใจในตัวคุณ';
+
+  @override
+  String get campaignFirstGoal => 'ประตูแรกในเกมอย่างเป็นทางการ';
+
+  @override
+  String get campaignFirstPoint => 'แต้มแรก';
+
+  @override
+  String get campaignFirstWin => 'ชัยชนะแรก';
+
+  @override
+  String get campaignFirstFinalRound => 'รอบสุดท้ายโอเชียเนีย';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'ถัดไป: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'หนึ่งรอบ';
 
   @override
@@ -19166,8 +19256,44 @@ class AppLocalizationsTh extends AppLocalizations {
   String get classicRuleGoldenGoal => 'โกลเดนโกลในช่วงต่อเวลา';
 
   @override
+  String get classicNationEastGermany => 'เยอรมนีตะวันออก';
+
+  @override
+  String get classicNationZaire => 'ซาอีร์';
+
+  @override
+  String get classicNationDutchEastIndies => 'หมู่เกาะอินเดียตะวันออกของดัตช์';
+
+  @override
+  String get classicFinalRound => 'รอบสุดท้าย';
+
+  @override
+  String get classicReplay => 'นัดแข่งใหม่';
+
+  @override
+  String get classicRuleKnockout => 'แพ้คัดออกตั้งแต่รอบแรก';
+
+  @override
+  String get classicRuleReplays => 'เสมอหลังต่อเวลาพิเศษต้องแข่งใหม่';
+
+  @override
+  String get classicRuleSeeded =>
+      'ทีมวางสองทีมต่อกลุ่ม พบเฉพาะทีมที่ไม่ใช่ทีมวาง';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'ไม่มีนัดชิง: กลุ่มสุดท้ายสี่ทีมตัดสินแชมป์';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'รอบแบ่งกลุ่มรอบสอง: แชมป์กลุ่มทั้งสองพบกันในนัดชิง';
+
+  @override
+  String get classicRuleNoThirdPlace => 'ไม่มีนัดชิงอันดับสาม';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'ทัวร์นาเมนต์คลาสสิกทุกรายการ: เล่นชิงแชมป์โลกปี 1982, 1986, 1990, 2002, 2010 และ 2022 อีกครั้งด้วยผลจับสลากจริง';
+      'ทัวร์นาเมนต์คลาสสิกทุกรายการ: เล่นชิงแชมป์โลกปี 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 และ 2022 อีกครั้งด้วยผลจับสลากจริง';
 
   @override
   String get editorClassicBlurb =>
@@ -19590,6 +19716,32 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'ให้ผู้ช่วยคุมเกม';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) บาดเจ็บ';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches นัด',
+    );
+    return '$name ($team) ได้รับบาดเจ็บและต้องพัก $_temp0 และต้องพักจากทีมชุดใหญ่ด้วย';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'บาดเจ็บ ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'มุมมองคลาสสิก';
+
+  @override
+  String get pitchViewImmersive => 'มุมมองแบบสมจริง';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

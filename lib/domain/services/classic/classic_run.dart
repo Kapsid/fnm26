@@ -536,7 +536,9 @@ class ClassicTournament {
         ? GoldenGoal.apply(played, homeNationId: f.home)
         : played;
     KnockoutOutcome? shootout;
-    if (knockout) {
+    // 1934 and 1938 replay a tie level after extra time; a replay still
+    // level goes to penalties.
+    if (knockout && !(edition.replays && !f.replay)) {
       final et = result.extraTime;
       final hs = et?.homeScore ?? result.homeScore;
       final as = et?.awayScore ?? result.awayScore;
@@ -632,6 +634,8 @@ class ClassicTournament {
     final shootout = f.homePens != null;
     if (!shootout && mine < theirs) run.lost = true;
     if (f.isGroup) return;
+    // Level after extra time where the tie is replayed: nothing settled.
+    if (f.winner == null) return;
     final opponent = f.home == me ? f.away : f.home;
     final won = f.winner == me;
     if (won &&
@@ -647,8 +651,10 @@ class ClassicTournament {
       case ClassicFormat.third:
         run.status = ClassicRunStatus.eliminated;
       case ClassicFormat.sf:
-        // A beaten semi-finalist still plays for third place.
-        break;
+        // A beaten semi-finalist still plays for third place (none in
+        // 1930).
+        if (!won && !edition.thirdPlace)
+          run.status = ClassicRunStatus.eliminated;
       default:
         if (!won) run.status = ClassicRunStatus.eliminated;
     }
@@ -735,14 +741,35 @@ class ClassicTournament {
     ];
     if (groups.any((f) => !f.played)) return;
     if (edition.hasSecondGroupStage && !_advanceSecondRound()) return;
+    if (edition.hasFinalGroup) {
+      _settleFinalGroup();
+      return;
+    }
+    _addReplays();
+    if (rounds.isEmpty) return;
     if (!run.fixtures.any((f) => f.round == rounds.first)) {
+      if (edition.secondStageToFinal) {
+        final ties = ClassicFormat.finalsFromGroups(secondRoundTables()!);
+        if (edition.thirdPlace) {
+          _addRound(ClassicFormat.third, [ties.thirdTie]);
+        }
+        _addRound(ClassicFormat.finalRound, [ties.finalTie]);
+        if (!run.finished &&
+            !_inRound(ClassicFormat.finalRound, me) &&
+            !_inRound(ClassicFormat.third, me)) {
+          run.status = ClassicRunStatus.eliminated;
+        }
+        return;
+      }
       _addRound(
         rounds.first,
-        edition.hasSecondGroupStage
+        edition.isKnockoutOnly
+            ? ClassicFormat.bracketTies(edition)
+            : edition.hasSecondGroupStage
             ? ClassicFormat.semiFinalsFromGroups(secondRoundTables()!)
             : ClassicFormat.firstKnockout(edition, tables(), seed: run.seed),
       );
-      if (!run.finished && !_inRound(rounds.first, me)) {
+      if (!run.finished && !_inRound(rounds.first, me) && !_hasBye(me)) {
         run.status = ClassicRunStatus.eliminated;
       }
       return;
@@ -750,35 +777,131 @@ class ClassicTournament {
     for (var i = 0; i + 1 < rounds.length; i++) {
       final round = rounds[i];
       if (round == ClassicFormat.third) continue;
-      final ties = _round(round);
-      if (ties.isEmpty || ties.any((f) => !f.played)) return;
+      final winners = _winnersOf(round);
+      if (winners == null) return;
       final next = rounds[i + 1];
       if (round == ClassicFormat.sf) {
         if (_round(ClassicFormat.finalRound).isEmpty) {
-          _addRound(ClassicFormat.third, [
-            (ties[0].loser!, ties[1].loser!),
-          ]);
-          _addRound(ClassicFormat.finalRound, [
-            (ties[0].winner!, ties[1].winner!),
-          ]);
+          final ties = deciders(round);
+          if (edition.thirdPlace) {
+            _addRound(ClassicFormat.third, [
+              (ties[0].loser!, ties[1].loser!),
+            ]);
+          }
+          _addRound(ClassicFormat.finalRound, [(winners[0], winners[1])]);
         }
         return;
       }
       if (_round(next).isEmpty) {
-        _addRound(
-          next,
-          ClassicFormat.pairWinners([for (final t in ties) t.winner!]),
-        );
+        _addRound(next, ClassicFormat.pairWinners(winners));
         return;
       }
     }
   }
 
-  /// Draws the 1982 second stage as it goes: the opening match of every
-  /// group once the first round is over, and each group's next match once
-  /// the one before it is played (its pairing hangs on that result, see
-  /// [ClassicFormat.secondRoundPairing]). True once every group's three
-  /// matches are played.
+  /// Whether [nationId] goes through the first round of a straight
+  /// knockout on a bye (Sweden, 1938).
+  bool _hasBye(int nationId) {
+    final b = edition.bracket;
+    if (b == null) return false;
+    for (var tie = 0; tie * 2 + 1 < b.length; tie++) {
+      if (ClassicFormat.byeAt(edition, tie) == nationId) return true;
+    }
+    return false;
+  }
+
+  /// The ties of knockout [round] as drawn (a replay never counts as a tie
+  /// of its own), each by the match that settled it or will: its replay
+  /// where it has one. In the round's bracket order.
+  List<ClassicFixture> deciders(String round) {
+    final all = _round(round);
+    return [
+      for (final f in all)
+        if (!f.replay)
+          all.lastWhere(
+            (r) => r.replay && {r.home, r.away}.containsAll({f.home, f.away}),
+            orElse: () => f,
+          ),
+    ];
+  }
+
+  /// The winners of knockout [round] in bracket order (a first-round bye's
+  /// team in its tie's place), or null while a tie is unsettled.
+  List<int>? _winnersOf(String round) {
+    final ties = deciders(round);
+    if (ties.isEmpty || ties.any((f) => f.winner == null)) return null;
+    final first = ClassicFormat.knockoutRounds(edition).first;
+    if (!edition.isKnockoutOnly || round != first) {
+      return [for (final t in ties) t.winner!];
+    }
+    final out = <int>[];
+    var k = 0;
+    for (var tie = 0; tie < ClassicFormat.firstRoundTies(edition); tie++) {
+      out.add(ClassicFormat.byeAt(edition, tie) ?? ties[k++].winner!);
+    }
+    return out;
+  }
+
+  /// Adds the replay of every knockout tie left level after extra time
+  /// where the edition replays them (1934, 1938): the next day, at the
+  /// same ground.
+  void _addReplays() {
+    if (!edition.replays) return;
+    for (final f in [...run.fixtures]) {
+      if (f.isGroup || f.replay || !f.played || f.winner != null) continue;
+      final has = run.fixtures.any(
+        (r) =>
+            r.replay &&
+            r.round == f.round &&
+            {r.home, r.away}.containsAll({f.home, f.away}),
+      );
+      if (has) continue;
+      final id = run.fixtures.fold<int>(0, (m, x) => math.max(m, x.id)) + 1;
+      run.fixtures.add(
+        ClassicFixture(
+          id: id,
+          round: f.round,
+          date: ClassicFormat.replayDate(f),
+          home: f.home,
+          away: f.away,
+          matchday: f.matchday,
+          city: f.city,
+          venue: f.venue,
+          replay: true,
+        ),
+      );
+    }
+  }
+
+  /// Ends the run of a manager in 1950's final group once it is played:
+  /// its winner is the champion, and finishing above the real champion
+  /// rewrites history.
+  void _settleFinalGroup() {
+    final table = secondRoundTables()?.first;
+    if (table == null || run.finished) return;
+    if (!table.any((s) => s.nationId == me)) return;
+    final stage = [
+      for (final f in run.fixtures)
+        if (f.isSecondGroup) f,
+    ];
+    final size = table.length;
+    if (stage.length < ClassicFormat.secondRoundMatches(size) ||
+        stage.any((f) => !f.played)) {
+      return;
+    }
+    final order = [for (final s in table) s.nationId];
+    final real = order.indexOf(edition.result.champion);
+    if (real >= 0 && order.indexOf(me) < real) run.beatRealChampion = true;
+    run.status = order.first == me
+        ? ClassicRunStatus.champion
+        : ClassicRunStatus.eliminated;
+  }
+
+  /// Draws a second stage as it goes: the opening matchday of every group
+  /// once the first round is over, and each group's next matchday once the
+  /// one before it is played (in 1982's groups of three its pairing hangs
+  /// on that result, see [ClassicFormat.secondRoundPairing]). True once
+  /// every group's matches are played.
   bool _advanceSecondRound() {
     final groups = secondRoundGroups()!;
     final names = edition.secondRoundNames;
@@ -793,6 +916,7 @@ class ClassicTournament {
     }
     var complete = true;
     for (final (gi, g) in names.indexed) {
+      final members = groups[g]!;
       final mine = [
         for (final f in stage)
           if (f.group == g) f,
@@ -801,35 +925,38 @@ class ClassicTournament {
         complete = false;
         continue;
       }
-      if (mine.length >= 3) continue;
+      if (mine.length >= ClassicFormat.secondRoundMatches(members.length)) {
+        continue;
+      }
       complete = false;
-      final md = mine.length + 1;
-      final (home, away) = ClassicFormat.secondRoundPairing(
-        groups[g]!,
+      final md = mine.isEmpty ? 1 : mine.last.matchday + 1;
+      for (final (home, away) in ClassicFormat.secondRoundPairings(
+        members,
         md,
         mine,
-      );
-      final id = run.fixtures.fold<int>(0, (m, f) => math.max(m, f.id)) + 1;
-      final venue = ClassicFormat.secondRoundVenue(
-        edition,
-        g,
-        home,
-        away,
-        id * 3 + gi,
-      );
-      run.fixtures.add(
-        ClassicFixture(
-          id: id,
-          round: ClassicFormat.secondGroupRound,
-          group: g,
-          matchday: md,
-          date: ClassicFormat.secondRoundDate(edition, gi, md),
-          home: home,
-          away: away,
-          city: edition.cities[venue].city,
-          venue: venue,
-        ),
-      );
+      )) {
+        final id = run.fixtures.fold<int>(0, (m, f) => math.max(m, f.id)) + 1;
+        final venue = ClassicFormat.secondRoundVenue(
+          edition,
+          g,
+          home,
+          away,
+          id * 3 + gi,
+        );
+        run.fixtures.add(
+          ClassicFixture(
+            id: id,
+            round: ClassicFormat.secondGroupRound,
+            group: g,
+            matchday: md,
+            date: ClassicFormat.secondRoundDate(edition, gi, md),
+            home: home,
+            away: away,
+            city: edition.cities[venue].city,
+            venue: venue,
+          ),
+        );
+      }
     }
     return complete;
   }
@@ -892,17 +1019,33 @@ class ClassicTournament {
     return table.any((s) => s.goals == top && s.nation == me);
   }
 
-  /// The champion, once the final is played.
+  /// The champion, once the final is played (or, in 1950, the final
+  /// group).
   int? get champion {
-    for (final f in run.fixtures) {
-      if (f.round == ClassicFormat.finalRound && f.played) return f.winner;
+    if (edition.hasFinalGroup) {
+      if (!_finalGroupDone) return null;
+      return secondRoundTables()!.first.first.nationId;
+    }
+    for (final f in deciders(ClassicFormat.finalRound)) {
+      if (f.played) return f.winner;
     }
     return null;
+  }
+
+  bool get _finalGroupDone {
+    final members = secondRoundGroups()?.values.first;
+    if (members == null) return false;
+    final stage = [
+      for (final f in run.fixtures)
+        if (f.isSecondGroup) f,
+    ];
+    return stage.length >= ClassicFormat.secondRoundMatches(members.length) &&
+        stage.every((f) => f.played);
   }
 
   /// Whether every match of the tournament has been played.
   bool get complete =>
       run.fixtures.isNotEmpty &&
       run.fixtures.every((f) => f.played) &&
-      _round(ClassicFormat.finalRound).isNotEmpty;
+      (edition.hasFinalGroup ? _finalGroupDone : champion != null);
 }

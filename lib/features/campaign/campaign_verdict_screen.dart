@@ -41,14 +41,16 @@ typedef CampaignRunNumbers = ({
 /// Young Finns counts both championships' finals, continental and world (the
 /// World Championship's rounds carry no prefix). Greenland, Zanzibar and
 /// Vatican City count every competitive match, qualifying included: anything
-/// but a friendly.
+/// but a friendly; so do the Fallen Giant's rebuild and Antarctica XI.
 /// Finish
 /// the Legacy counts the three titles it is after: both championships' finals
 /// and the whole Nations Cup, groups and Finals Four. Home Soil counts the
 /// World Championship its nation hosts.
 bool campaignRunCounts(CampaignGoal goal, String? round) {
   if (goal == CampaignGoal.qualifyBothThenTitle ||
-      goal == CampaignGoal.qualifyBothThenWorldTitle) {
+      goal == CampaignGoal.qualifyBothThenWorldTitle ||
+      goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
+      goal == CampaignGoal.pointThenWinThenFinalRound) {
     return round != 'FRIENDLY';
   }
   if (round == null) return false;
@@ -148,6 +150,7 @@ class CampaignVerdictScreen extends ConsumerStatefulWidget {
   static const Key headlineKey = Key('campaignVerdict.headline');
   static const Key cannotContinueKey = Key('campaignVerdict.cannotContinue');
   static const Key meetingsKey = Key('campaignVerdict.meetings');
+  static const Key lineKey = Key('campaignVerdict.line');
 
   @override
   ConsumerState<CampaignVerdictScreen> createState() =>
@@ -211,6 +214,17 @@ class _CampaignVerdictScreenState extends ConsumerState<CampaignVerdictScreen> {
           ),
           const SizedBox(height: AppSpacing.lg),
           CampaignStamp(best: progress.stars, size: 150),
+          // The board's and the press's word on it, for a run that has one.
+          if (campaignVerdictLine(l, progress.def, progress.stars)
+              case final line?) ...[
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              line,
+              key: CampaignVerdictScreen.lineKey,
+              style: AppTypography.bodyMedium,
+              textAlign: TextAlign.center,
+            ),
+          ],
           // No Move to saves for this scenario: say why the run just ends.
           if (!progress.def.canContinue) ...[
             const SizedBox(height: AppSpacing.md),

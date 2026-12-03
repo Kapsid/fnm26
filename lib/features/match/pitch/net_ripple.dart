@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'dart:ui' show PointMode;
 
@@ -61,31 +62,43 @@ class NetHit {
 }
 
 /// The nets the picture's ball strikes, read off its flights, and the nets
-/// drawn moving: bulged out where the ball struck, rippling back and
-/// settling within [duration]. Everything follows from the script, so a
-/// match always moves its nets the same way.
+/// drawn moving: bulged out where the ball struck, a damped wave running
+/// back through the mesh and settling within [duration]. Everything
+/// follows from the script, so a match always moves its nets the same way.
+///
+/// A shot off the post or the bar never reaches a net (the woodwork's
+/// flight stops short of the line, or crosses it over the bar), so it
+/// ripples nothing.
 abstract final class NetRipples {
   /// How long a net moves after it is struck, in seconds.
-  static const double duration = 2.2;
+  static const double duration = 1.1;
+
+  /// The wave: how fast it swings (radians a second) and dies away.
+  static const double _swing = 9, _decay = 4;
 
   /// How far wide of a post a shot may cross the line and still brush the
   /// side netting.
   static const double sideReach = 1;
 
   /// Every net [script]'s ball strikes, in time order.
-  static List<NetHit> of(PitchScript script) {
+  static List<NetHit> of(PitchScript script) =>
+      ofPhases(script.ballPhases, [...script.cuts, ...script.resets]);
+
+  /// Every net the ball's [phases] strike, in time order; each ripple
+  /// stops at the first of [cuts] after it.
+  static List<NetHit> ofPhases(List<BallPhase> phases, List<double> cuts) {
     const l = PitchDims.length, mid = PitchDims.width / 2;
     const half = PitchDims.goalHalfWidth, bar = PitchDims.crossbarHeight;
-    final cuts = [...script.cuts, ...script.resets]..sort();
+    final sorted = [...cuts]..sort();
     double cutAfter(double t) {
-      for (final c in cuts) {
+      for (final c in sorted) {
         if (c > t + 1e-6) return c;
       }
       return double.infinity;
     }
 
     final out = <NetHit>[];
-    for (final p in script.ballPhases) {
+    for (final p in phases) {
       if (p is! FlightPhase || p.resting || p.pass) continue;
       final a = p.from, b = p.to;
       final left = b.x < 0 && a.x >= 0;
@@ -138,13 +151,66 @@ abstract final class NetRipples {
     return found;
   }
 
+  static final double _peakTau = math.atan(_swing / _decay) / _swing;
+  static final double _peak =
+      math.sin(_swing * _peakTau) * math.exp(-_decay * _peakTau);
+
   /// How far out the net stands at [tau] seconds after the strike, as a
-  /// share of its amplitude: out fast, back past its rest, then settling.
+  /// share of its amplitude: out to 1 within an eighth of a second, back
+  /// past its rest, a last small swing, and still at [duration].
   static double envelope(double tau) {
-    if (tau < 0 || tau >= duration) return 0;
-    final rise = 1 - math.exp(-28 * tau);
-    return rise * math.exp(-2.4 * tau) * math.cos(4.5 * tau);
+    if (tau <= 0 || tau >= duration) return 0;
+    final wave = math.sin(_swing * tau) * math.exp(-_decay * tau) / _peak;
+    // Eased to nothing over the last fifth, so it never stops with a jerk.
+    final tail = ((duration - tau) / (duration * 0.2)).clamp(0.0, 1.0);
+    return wave * (tail * tail * (3 - 2 * tail));
   }
+
+  /// The ball settling in the net at screen second [t]: carried back with
+  /// the bulge where it struck, then two small dying hops, in metres
+  /// (along the pitch, outward from the goal line; and up). Zero when no
+  /// back netting moves.
+  static (double, double) ballSettle(List<NetHit> hits, double t) {
+    final h = activeAt(hits, t);
+    if (h == null || h.side) return (0, 0);
+    final tau = t - h.t;
+    final out = h.amplitude * 0.55 * envelope(tau) * (h.left ? -1 : 1);
+    final hop =
+        0.14 * math.sin(math.pi * tau / 0.32).abs() * math.exp(-4 * tau);
+    return (out, hop);
+  }
+
+  /// The part of the frame [projection] draws a moving net of [style] in,
+  /// at the [left] goal or the right: the goal, its depth, the furthest it
+  /// bulges and a margin. The view draws the nets in layers of this size
+  /// alone.
+  static Rect regionOf(
+    PitchProjection projection,
+    GoalStyle style, {
+    required bool left,
+  }) {
+    const w = PitchDims.width, half = PitchDims.goalHalfWidth;
+    const bar = PitchDims.crossbarHeight;
+    final profile = StadiumPainter.profileOf(style);
+    final depth = profile.map((p) => p.$1).reduce(math.max) + 1.2;
+    final x0 = left ? 0.0 : PitchDims.length;
+    final x1 = x0 + (left ? -depth : depth);
+    var r = Rect.zero;
+    var first = true;
+    for (final x in [x0 + (left ? 0.5 : -0.5), x1]) {
+      for (final y in [w / 2 - half - 1.2, w / 2 + half + 1.2]) {
+        for (final z in [0.0, bar + 0.4]) {
+          final p = projection.toScreenOpen(x, y, z);
+          final pr = Rect.fromLTWH(p.dx, p.dy, 0, 0);
+          r = first ? pr : r.expandToInclude(pr);
+          first = false;
+        }
+      }
+    }
+    return r.inflate(4);
+  }
+
+  static final NetMesh _shared = NetMesh();
 
   /// Draws [hit]'s net, moved as it is at screen second [t].
   static void paint(
@@ -153,16 +219,46 @@ abstract final class NetRipples {
     GoalStyle style,
     NetHit hit,
     double t,
-  ) {
-    final e = envelope(t - hit.t);
-    if (e.abs() < 0.01) return;
-    final amp = hit.amplitude * e;
-    const w = PitchDims.width, half = PitchDims.goalHalfWidth;
-    const yf = w / 2 - half, yn = w / 2 + half;
+  ) => _shared.paint(canvas, projection, style, hit, t);
+}
+
+/// Draws a moving net, reusing its buffers, paints and path from frame to
+/// frame: a struck net allocates nothing per frame.
+class NetMesh {
+  static const int _cols = 12, _rows = 8, _sideCols = 6, _sideRows = 6;
+
+  final Paint _mesh = Paint()
+    ..style = PaintingStyle.stroke
+    ..color = const Color(0xFFFFFFFF).withValues(alpha: 0.42);
+  final Paint _sheet = Paint()
+    ..color = const Color(0xFFFFFFFF).withValues(alpha: 0.06);
+  final Path _face = Path();
+  final Float32List _line = Float32List(2 * (_cols + 1));
+  final Float32List _column = Float32List(2 * (_rows + 1));
+  late final Float32List _sideColumn = Float32List.sublistView(
+    _column,
+    0,
+    2 * (_sideRows + 1),
+  );
+  late final Float32List _sideLine = Float32List.sublistView(
+    _line,
+    0,
+    2 * (_sideCols + 1),
+  );
+
+  /// The goal's profile sampled for the mesh, per style: (depth, height)
+  /// at each of the back netting's rows, and the side panel's top at each
+  /// of its columns.
+  GoalStyle? _style;
+  final Float64List _rowD = Float64List(_rows + 1);
+  final Float64List _rowZ = Float64List(_rows + 1);
+  final Float64List _sideTop = Float64List(_sideCols + 1);
+  double _depth = 0;
+
+  void _sample(GoalStyle style) {
+    if (_style == style) return;
+    _style = style;
     final profile = StadiumPainter.profileOf(style);
-    final dir = hit.left ? -1.0 : 1.0;
-    final x0 = hit.left ? 0.0 : PitchDims.length;
-    // The profile's points by their share of its length.
     final lengths = <double>[0];
     for (var i = 1; i < profile.length; i++) {
       final (da, za) = profile[i - 1];
@@ -185,18 +281,45 @@ abstract final class NetRipples {
       return profile.last;
     }
 
-    final mesh = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = math.max(0.6, projection.pxPerMetreAt(w / 2) * 0.05)
-      ..color = const Color(0xFFFFFFFF).withValues(alpha: 0.42);
-    final sheet = Paint()
-      ..color = const Color(0xFFFFFFFF).withValues(alpha: 0.06);
+    for (var j = 0; j <= _rows; j++) {
+      final (d, z) = along(j / _rows);
+      _rowD[j] = d;
+      _rowZ[j] = z;
+    }
+    final (dl, _) = profile.last;
+    _depth = math.max(dl, profile.map((p) => p.$1).reduce(math.max));
+    for (var i = 0; i <= _sideCols; i++) {
+      final d = _depth * i / _sideCols;
+      // The top of the side panel follows the profile.
+      final (_, top) = along(_depth <= 0 ? 0 : d / _depth);
+      _sideTop[i] = top;
+    }
+  }
+
+  void paint(
+    Canvas canvas,
+    PitchProjection projection,
+    GoalStyle style,
+    NetHit hit,
+    double t,
+  ) {
+    final e = NetRipples.envelope(t - hit.t);
+    if (e.abs() < 0.01) return;
+    _sample(style);
+    final amp = hit.amplitude * e;
+    const w = PitchDims.width, half = PitchDims.goalHalfWidth;
+    const yf = w / 2 - half, yn = w / 2 + half;
+    final dir = hit.left ? -1.0 : 1.0;
+    final x0 = hit.left ? 0.0 : PitchDims.length;
+    _mesh.strokeWidth = math.max(0.6, projection.pxPerMetreAt(w / 2) * 0.05);
 
     if (!hit.side) {
       // The back netting: pushed back where the ball struck, the bulge
       // spreading a metre or so round it, nothing at the frame.
-      Offset point(double y, double s) {
-        final (d, z) = along(s);
+      Offset point(int i, int j) {
+        final y = yf + (yn - yf) * i / _cols;
+        final s = j / _rows;
+        final d = _rowD[j], z = _rowZ[j];
         final dy = (y - hit.y) / 1.5, dz = (z - hit.z) / 1.0;
         final frame =
             math.sin(math.pi * (y - yf) / (yn - yf)).abs() *
@@ -205,25 +328,46 @@ abstract final class NetRipples {
         return projection.toScreenOpen(x0 + dir * (d + push), y, z);
       }
 
-      const cols = 12, rows = 8;
-      final face = <Offset>[
-        for (var i = 0; i <= cols; i++) point(yf + (yn - yf) * i / cols, 0),
-        for (var j = 1; j <= rows; j++) point(yn, j / rows),
-        for (var i = cols - 1; i >= 0; i--) point(yf + (yn - yf) * i / cols, 1),
-        for (var j = rows - 1; j > 0; j--) point(yf, j / rows),
-      ];
-      canvas.drawPath(Path()..addPolygon(face, true), sheet);
-      for (var i = 0; i <= cols; i++) {
-        final y = yf + (yn - yf) * i / cols;
-        canvas.drawPoints(PointMode.polygon, [
-          for (var j = 0; j <= rows; j++) point(y, j / rows),
-        ], mesh);
+      _face.reset();
+      var started = false;
+      void to(Offset o) {
+        if (started) {
+          _face.lineTo(o.dx, o.dy);
+        } else {
+          _face.moveTo(o.dx, o.dy);
+          started = true;
+        }
       }
-      for (var j = 1; j < rows; j++) {
-        canvas.drawPoints(PointMode.polygon, [
-          for (var i = 0; i <= cols; i++)
-            point(yf + (yn - yf) * i / cols, j / rows),
-        ], mesh);
+
+      for (var i = 0; i <= _cols; i++) {
+        to(point(i, 0));
+      }
+      for (var j = 1; j <= _rows; j++) {
+        to(point(_cols, j));
+      }
+      for (var i = _cols - 1; i >= 0; i--) {
+        to(point(i, _rows));
+      }
+      for (var j = _rows - 1; j > 0; j--) {
+        to(point(0, j));
+      }
+      _face.close();
+      canvas.drawPath(_face, _sheet);
+      for (var i = 0; i <= _cols; i++) {
+        for (var j = 0; j <= _rows; j++) {
+          final o = point(i, j);
+          _column[2 * j] = o.dx;
+          _column[2 * j + 1] = o.dy;
+        }
+        canvas.drawRawPoints(PointMode.polygon, _column, _mesh);
+      }
+      for (var j = 1; j < _rows; j++) {
+        for (var i = 0; i <= _cols; i++) {
+          final o = point(i, j);
+          _line[2 * i] = o.dx;
+          _line[2 * i + 1] = o.dy;
+        }
+        canvas.drawRawPoints(PointMode.polygon, _line, _mesh);
       }
       return;
     }
@@ -231,30 +375,34 @@ abstract final class NetRipples {
     // The side netting, struck from outside: pushed in toward the goal.
     final y0 = hit.y;
     final inward = y0 < w / 2 ? 1.0 : -1.0;
-    final (dl, _) = profile.last;
-    final depth = math.max(dl, profile.map((p) => p.$1).reduce(math.max));
-    Offset point(double d, double h) {
-      // The top of the side panel follows the profile.
-      final (_, top) = along(depth <= 0 ? 0 : d / depth);
-      final z = math.min(h, top);
+    final depth = _depth;
+    const bar = PitchDims.crossbarHeight;
+    Offset point(int i, int j) {
+      final d = depth * i / _sideCols;
+      final z = math.min(bar * j / _sideRows, _sideTop[i]);
       final dd = (d - depth * 0.35) / 0.9, dz = (z - hit.z) / 0.8;
       final frame = math.sin(math.pi * math.max(d, 0.02) / depth).abs();
       final push = amp * math.exp(-(dd * dd + dz * dz)) * frame;
       return projection.toScreenOpen(x0 + dir * d, y0 + inward * push, z);
     }
 
-    const cols = 6, rows = 6;
-    const bar = PitchDims.crossbarHeight;
-    for (var i = 1; i < cols; i++) {
-      final d = depth * i / cols;
-      canvas.drawPoints(PointMode.polygon, [
-        for (var j = 0; j <= rows; j++) point(d, bar * j / rows),
-      ], mesh);
+    final column = _sideColumn;
+    for (var i = 1; i < _sideCols; i++) {
+      for (var j = 0; j <= _sideRows; j++) {
+        final o = point(i, j);
+        column[2 * j] = o.dx;
+        column[2 * j + 1] = o.dy;
+      }
+      canvas.drawRawPoints(PointMode.polygon, column, _mesh);
     }
-    for (var j = 1; j < rows; j++) {
-      canvas.drawPoints(PointMode.polygon, [
-        for (var i = 0; i <= cols; i++) point(depth * i / cols, bar * j / rows),
-      ], mesh);
+    final line = _sideLine;
+    for (var j = 1; j < _sideRows; j++) {
+      for (var i = 0; i <= _sideCols; i++) {
+        final o = point(i, j);
+        line[2 * i] = o.dx;
+        line[2 * i + 1] = o.dy;
+      }
+      canvas.drawRawPoints(PointMode.polygon, line, _mesh);
     }
   }
 }

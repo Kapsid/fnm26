@@ -12934,6 +12934,98 @@ class AppLocalizationsDa extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Nå semifinalen';
 
   @override
+  String get campaignFallenGiantTitle => 'Den faldne kæmpe';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spanien, fra 40.-pladsen, kun med U22-spillere, i to cyklusser';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'En skandale i forbundet har væltet den gamle garde: alle de erfarne spillere er udelukket, og landet, der engang herskede over verden, starter som nummer 40 på ranglisten. Bestyrelsen har givet trøjen til de unge. I to cyklusser må du kun udtage spillere under 22, og pressen taler allerede om den store genopbygning. Før dem til et VM, så til semifinalen og, hvis drengene er klar, til titlen.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Vind Verdensmesterskabet inden for to cyklusser';
+
+  @override
+  String get campaignStars1FallenGiant => 'Kvalificér dig til et VM';
+
+  @override
+  String get campaignStars2FallenGiant => 'Nå en VM-semifinale';
+
+  @override
+  String get campaignStars3FallenGiant => 'Vind Verdensmesterskabet';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Regel: kun spillere under $age må udtages, af dig eller af hvem der end vælger for dig. En spiller falder ud i den sæson, han fylder $age.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Kun U$age: den gamle garde er udelukket, og ingen på $age eller derover kan udtages.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Bestyrelsen kalder det århundredets genopbygning, og pressen er holdt op med at spørge til skandalen.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Genopbygningen er ikke færdig. Bestyrelsen takker for din tålmodighed, og de unge, du stolede på, vil ikke glemme det.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarktis XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarktis bliver medlem af Oceanien med en trup af personale fra forskningsstationerne, uden ende';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Oceaniens nyeste medlem har ingen byer, ingen klubber og ingen fodboldhistorie. Truppen er forskerne, teknikerne, kokkene og piloterne fra forskningsstationerne, og hjemmekampene spilles på frosne baner ved verdens ende. Hvert point er en succes. Før dem så langt, de kan nå: et første point, en første sejr og en dag finalerunden i Oceaniens kvalifikation.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Skaf Antarktis dets første point';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Hent et første point i en officiel kamp';
+
+  @override
+  String get campaignStars2Antarctica => 'Vind en første officiel kamp';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Nå finalerunden i Oceaniens VM-kvalifikation';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Stationerne hørte det over radioen. Et sted ude på isen fejrer en kok det stadig.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Denne gang vandt isen. Stationerne er stolte af dig alligevel.';
+
+  @override
+  String get campaignFirstGoal => 'Første officielle mål';
+
+  @override
+  String get campaignFirstPoint => 'Første point';
+
+  @override
+  String get campaignFirstWin => 'Første sejr';
+
+  @override
+  String get campaignFirstFinalRound => 'Oceaniens finalerunde';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Næste: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Én cyklus';
 
   @override
@@ -19501,8 +19593,45 @@ class AppLocalizationsDa extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Golden goal i forlængelsen';
 
   @override
+  String get classicNationEastGermany => 'Østtyskland';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Hollandsk Ostindien';
+
+  @override
+  String get classicFinalRound => 'Finalerunde';
+
+  @override
+  String get classicReplay => 'Omkamp';
+
+  @override
+  String get classicRuleKnockout => 'Ren knockout fra første runde';
+
+  @override
+  String get classicRuleReplays =>
+      'Uafgjort efter forlænget spilletid spilles om';
+
+  @override
+  String get classicRuleSeeded =>
+      'To seedede hold i hver gruppe, som kun møder de useedede';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Ingen finale: en finalegruppe på fire afgør titlen';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Endnu en gruppefase: de to vindere mødes i finalen';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Ingen kamp om tredjepladsen';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Alle klassiske turneringer: spil også verdensmesterskaberne i 1982, 1986, 1990, 2002, 2010 og 2022 igen, med de rigtige lodtrækninger.';
+      'Alle klassiske turneringer: spil også verdensmesterskaberne i 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 og 2022 igen, med de rigtige lodtrækninger.';
 
   @override
   String get editorClassicBlurb =>
@@ -19934,6 +20063,33 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Lad assistenten spille den';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) skadet';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches kampe',
+      one: '1 kamp',
+    );
+    return '$name ($team) fik en skade og er ude i $_temp0. Han mangler også på A-landsholdet.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Skadet ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Klassisk visning';
+
+  @override
+  String get pitchViewImmersive => 'Indlevende visning';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

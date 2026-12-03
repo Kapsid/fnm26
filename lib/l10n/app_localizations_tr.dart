@@ -12843,6 +12843,99 @@ class AppLocalizationsTr extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Yarı finale çık';
 
   @override
+  String get campaignFallenGiantTitle => 'Düşen Dev';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'İspanya, 40. sıradan, yalnızca 22 yaş altıyla, iki dönem';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Federasyondaki bir skandal eski kuşağı devirdi: tüm deneyimli oyuncular cezalı ve bir zamanlar dünyaya hükmeden ülke sıralamada 40. sıradan başlıyor. Yönetim formayı gençlere teslim etti. İki dönem boyunca yalnızca 22 yaşından küçük oyuncuları seçebilirsin ve basın şimdiden büyük yeniden yapılanmadan söz ediyor. Onları bir Dünya Şampiyonası\'na, sonra yarı finale ve gençler hazırsa şampiyonluğa taşı.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'İki dönem içinde Dünya Şampiyonası\'nı kazan';
+
+  @override
+  String get campaignStars1FallenGiant =>
+      'Bir Dünya Şampiyonası\'na katılma hakkı kazan';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Bir Dünya Şampiyonası\'nda yarı finale çık';
+
+  @override
+  String get campaignStars3FallenGiant => 'Dünya Şampiyonası\'nı kazan';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Kural: yalnızca $age yaşından küçük oyuncular seçilebilir; seçimi sen de yapsan, senin yerine başkası da yapsa. Bir oyuncu $age yaşına girdiği sezon kadro dışı kalır.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Yalnızca $age yaş altı: eski kuşak cezalı ve $age yaş ve üstü kimse davet edilemez.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Yönetim buna yüzyılın yeniden yapılanması diyor ve basın artık skandalı sormuyor.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Yeniden yapılanma bitmedi. Yönetim sabrın için teşekkür ediyor; güvendiğin gençler bunu unutmayacak.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarktika XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarktika, araştırma istasyonu personelinden bir kadroyla Okyanusya\'ya katılıyor, sonu yok';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Okyanusya\'nın en yeni üyesinin ne şehirleri ne kulüpleri ne de futbol geçmişi var. Kadrosu araştırma istasyonlarının bilim insanları, mühendisleri, aşçıları ve pilotları; iç saha maçlarını dünyanın ucunda donmuş sahalarda oynuyor. Her puan bir başarı. Onları gidebilecekleri en uzak yere götür: ilk puan, ilk galibiyet ve bir gün Okyanusya elemelerinin final turu.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Antarktika\'ya ilk puanını kazandır';
+
+  @override
+  String get campaignStars1Antarctica => 'Resmi bir maçta ilk puanı al';
+
+  @override
+  String get campaignStars2Antarctica => 'İlk resmi maçı kazan';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Okyanusya\'nın Dünya Şampiyonası elemelerinde final turuna çık';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'İstasyonlar haberi telsizden duydu. Buzun bir yerinde bir aşçı hâlâ kutluyor.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Bu sefer buz kazandı. İstasyonlar yine de seninle gurur duyuyor.';
+
+  @override
+  String get campaignFirstGoal => 'İlk resmi gol';
+
+  @override
+  String get campaignFirstPoint => 'İlk puan';
+
+  @override
+  String get campaignFirstWin => 'İlk galibiyet';
+
+  @override
+  String get campaignFirstFinalRound => 'Okyanusya final turu';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Sıradaki: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Tek dönem';
 
   @override
@@ -19414,8 +19507,45 @@ class AppLocalizationsTr extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Uzatmada altın gol';
 
   @override
+  String get classicNationEastGermany => 'Doğu Almanya';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Hollanda Doğu Hint Adaları';
+
+  @override
+  String get classicFinalRound => 'Final grubu';
+
+  @override
+  String get classicReplay => 'Tekrar maçı';
+
+  @override
+  String get classicRuleKnockout => 'İlk turdan itibaren eleme usulü';
+
+  @override
+  String get classicRuleReplays =>
+      'Uzatmalardan sonra berabere biten maç tekrarlanır';
+
+  @override
+  String get classicRuleSeeded =>
+      'Her grupta iki seri başı, yalnızca seri başı olmayanlarla oynar';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Final yok: dört takımlı final grubu şampiyonu belirler';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'İkinci grup aşaması: iki galibi finalde karşılaşır';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Üçüncülük maçı yok';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Tüm klasik turnuvalar: 1982, 1986, 1990, 2002, 2010 ve 2022 Dünya Şampiyonalarını da gerçek kuralarıyla yeniden oyna.';
+      'Tüm klasik turnuvalar: 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 ve 2022 Dünya Şampiyonalarını da gerçek kuralarıyla yeniden oyna.';
 
   @override
   String get editorClassicBlurb =>
@@ -19849,6 +19979,33 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Yardımcı oynatsın';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) sakatlandı';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches maç',
+      one: '1 maç',
+    );
+    return '$name ($team) sakatlandı ve $_temp0 forma giyemeyecek. A Milli Takım\'da da forma giyemeyecek.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Sakat ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Klasik görünüm';
+
+  @override
+  String get pitchViewImmersive => 'Sürükleyici görünüm';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

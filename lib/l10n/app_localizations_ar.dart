@@ -13168,6 +13168,96 @@ class AppLocalizationsAr extends AppLocalizations {
   String get campaignStars3HomeSoil => 'بلوغ نصف النهائي';
 
   @override
+  String get campaignFallenGiantTitle => 'العملاق الساقط';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'إسبانيا، من المركز الأربعين، بلاعبين دون 22 عامًا فقط، لدورتين';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'أطاحت فضيحة في الاتحاد بالحرس القديم: كل اللاعبين المخضرمين موقوفون، والبلد الذي حكم العالم يومًا يبدأ في المركز الأربعين في التصنيف. سلّم المجلس القميص إلى الشباب. لمدة دورتين لا يمكنك اختيار إلا لاعبين دون 22 عامًا، والصحافة تتحدث بالفعل عن إعادة البناء الكبرى. قدهم إلى بطولة العالم، ثم إلى نصف النهائي، وإن كان الشباب مستعدين، إلى اللقب.';
+
+  @override
+  String get campaignFallenGiantGoal => 'الفوز ببطولة العالم خلال دورتين';
+
+  @override
+  String get campaignStars1FallenGiant => 'التأهل إلى بطولة العالم';
+
+  @override
+  String get campaignStars2FallenGiant => 'بلوغ نصف نهائي بطولة العالم';
+
+  @override
+  String get campaignStars3FallenGiant => 'الفوز ببطولة العالم';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'القاعدة: لا يُختار إلا اللاعبون دون $age عامًا، سواء اخترت أنت أو أي أحد يختار عنك. يخرج اللاعب في الموسم الذي يبلغ فيه $age عامًا.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'دون $age عامًا فقط: الحرس القديم موقوف، ولا يمكن استدعاء أي لاعب يبلغ $age عامًا أو أكثر.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'يسمّيها المجلس إعادة بناء القرن، وتوقفت الصحافة عن السؤال عن الفضيحة.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'لم تكتمل إعادة البناء. يشكرك المجلس على صبرك، ولن ينسى الشباب الذين وثقت بهم ذلك.';
+
+  @override
+  String get campaignAntarcticaTitle => 'أنتاركتيكا XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'أنتاركتيكا تنضم إلى أوقيانوسيا بفريق من طواقم محطات الأبحاث، بلا نهاية';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'أحدث أعضاء أوقيانوسيا بلا مدن ولا أندية ولا تاريخ كروي. فريقه هم علماء محطات الأبحاث ومهندسوها وطهاتها وطياروها، ويلعب مبارياته على أرضه في ملاعب متجمدة في أقصى الأرض. كل نقطة نجاح. قدهم إلى أبعد ما يستطيعون: أول نقطة، أول فوز، ويومًا ما الدور النهائي من تصفيات أوقيانوسيا.';
+
+  @override
+  String get campaignAntarcticaGoal => 'أول نقطة لأنتاركتيكا';
+
+  @override
+  String get campaignStars1Antarctica => 'أول نقطة في مباراة رسمية';
+
+  @override
+  String get campaignStars2Antarctica => 'أول فوز في مباراة رسمية';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'بلوغ الدور النهائي من تصفيات أوقيانوسيا لبطولة العالم';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'سمعت المحطات الخبر عبر اللاسلكي. في مكان ما على الجليد، ما زال طاهٍ يحتفل.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'فاز الجليد هذه المرة. المحطات فخورة بك رغم ذلك.';
+
+  @override
+  String get campaignFirstGoal => 'أول هدف رسمي';
+
+  @override
+  String get campaignFirstPoint => 'أول نقطة';
+
+  @override
+  String get campaignFirstWin => 'أول فوز';
+
+  @override
+  String get campaignFirstFinalRound => 'الدور النهائي لأوقيانوسيا';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'التالي: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'دورة واحدة';
 
   @override
@@ -19821,8 +19911,45 @@ class AppLocalizationsAr extends AppLocalizations {
   String get classicRuleGoldenGoal => 'الهدف الذهبي في الوقت الإضافي';
 
   @override
+  String get classicNationEastGermany => 'ألمانيا الشرقية';
+
+  @override
+  String get classicNationZaire => 'زائير';
+
+  @override
+  String get classicNationDutchEastIndies => 'جزر الهند الشرقية الهولندية';
+
+  @override
+  String get classicFinalRound => 'الدور النهائي';
+
+  @override
+  String get classicReplay => 'مباراة معادة';
+
+  @override
+  String get classicRuleKnockout => 'خروج المغلوب من الدور الأول';
+
+  @override
+  String get classicRuleReplays =>
+      'تُعاد المباراة إذا انتهى الوقت الإضافي بالتعادل';
+
+  @override
+  String get classicRuleSeeded =>
+      'فريقان مصنفان في كل مجموعة يلعبان مع غير المصنفين فقط';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'لا مباراة نهائية: مجموعة نهائية من أربعة فرق تحسم اللقب';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'دور مجموعات ثانٍ: يلتقي الفائزان في النهائي';
+
+  @override
+  String get classicRuleNoThirdPlace => 'لا مباراة على المركز الثالث';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'كل الكؤوس الكلاسيكية: أعد خوض بطولات العالم 1982 و1986 و1990 و2002 و2010 و2022 أيضًا، بقرعاتها الحقيقية.';
+      'كل الكؤوس الكلاسيكية: أعد خوض بطولات العالم 1930 و1958 و1962 و1970 و1982 و1986 و1990 و2002 و2010 و2022 أيضًا، بقرعاتها الحقيقية.';
 
   @override
   String get editorClassicBlurb =>
@@ -20250,6 +20377,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'دع المساعد يدير المباراة';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return 'إصابة ⁨$name⁩ (⁨$team⁩)';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches مباراة',
+      many: '$matches مباراة',
+      few: '$matches مباريات',
+      two: 'مباراتين',
+      one: 'مباراة واحدة',
+      zero: '$matches مباراة',
+    );
+    return 'تعرّض ⁨$name⁩ (⁨$team⁩) لإصابة وسيغيب $_temp0. ويغيب عن المنتخب الأول أيضًا.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'مصاب (⁨$team⁩)';
+  }
+
+  @override
+  String get pitchViewClassic => 'العرض الكلاسيكي';
+
+  @override
+  String get pitchViewImmersive => 'العرض الغامر';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

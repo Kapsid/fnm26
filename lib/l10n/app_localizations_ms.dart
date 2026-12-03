@@ -12887,6 +12887,99 @@ class AppLocalizationsMs extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Mara ke separuh akhir';
 
   @override
+  String get campaignFallenGiantTitle => 'Gergasi yang Tumbang';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Sepanyol, dari tangga ke-40, hanya pemain bawah 22 tahun, selama dua kitaran';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Skandal di persekutuan telah menjatuhkan barisan lama: semua pemain senior digantung, dan negara yang pernah menguasai dunia bermula di tangga ke-40 ranking. Lembaga menyerahkan jersi kepada orang muda. Selama dua kitaran anda hanya boleh memilih pemain bawah 22 tahun, dan akhbar sudah menggelarnya pembinaan semula besar-besaran. Bawa mereka ke Kejohanan Dunia, kemudian ke separuh akhir dan, jika budak-budak itu sudah bersedia, ke kejuaraan.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Menangi Kejohanan Dunia dalam dua kitaran';
+
+  @override
+  String get campaignStars1FallenGiant => 'Layak ke Kejohanan Dunia';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Mara ke separuh akhir Kejohanan Dunia';
+
+  @override
+  String get campaignStars3FallenGiant => 'Menangi Kejohanan Dunia';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Peraturan: hanya pemain bawah $age tahun boleh dipilih, oleh anda atau sesiapa yang memilih bagi pihak anda. Pemain tersingkir pada musim dia berumur $age tahun.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Bawah $age tahun sahaja: barisan lama digantung, dan tiada sesiapa berumur $age tahun ke atas boleh dipanggil.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Lembaga menggelarnya pembinaan semula abad ini, dan akhbar sudah berhenti bertanya tentang skandal itu.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Pembinaan semula belum selesai. Lembaga berterima kasih atas kesabaran anda, dan pemain muda yang anda percayai tidak akan melupakannya.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antartika XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antartika menyertai Oceania dengan skuad kakitangan stesen penyelidikan, tanpa penghujung';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Ahli terbaharu Oceania tiada bandar, tiada kelab dan tiada sejarah bola sepak. Skuadnya ialah saintis, jurutera, tukang masak dan juruterbang stesen penyelidikan, dan perlawanan di laman sendiri dimainkan di padang beku di hujung dunia. Setiap mata adalah kejayaan. Bawa mereka sejauh mungkin: mata pertama, kemenangan pertama dan suatu hari pusingan akhir kelayakan Oceania.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Raih mata pertama Antartika';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Raih mata pertama dalam perlawanan rasmi';
+
+  @override
+  String get campaignStars2Antarctica => 'Menangi perlawanan rasmi pertama';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Mara ke pusingan akhir kelayakan Kejohanan Dunia zon Oceania';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Stesen-stesen mendengarnya melalui radio. Di suatu tempat di atas ais, seorang tukang masak masih meraikannya.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Kali ini ais yang menang. Stesen-stesen tetap berbangga dengan anda.';
+
+  @override
+  String get campaignFirstGoal => 'Gol rasmi pertama';
+
+  @override
+  String get campaignFirstPoint => 'Mata pertama';
+
+  @override
+  String get campaignFirstWin => 'Kemenangan pertama';
+
+  @override
+  String get campaignFirstFinalRound => 'Pusingan akhir Oceania';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Seterusnya: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Satu kitaran';
 
   @override
@@ -19470,8 +19563,45 @@ class AppLocalizationsMs extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Gol emas pada masa tambahan';
 
   @override
+  String get classicNationEastGermany => 'Jerman Timur';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Hindia Timur Belanda';
+
+  @override
+  String get classicFinalRound => 'Pusingan akhir';
+
+  @override
+  String get classicReplay => 'Perlawanan ulangan';
+
+  @override
+  String get classicRuleKnockout => 'Kalah mati sejak pusingan pertama';
+
+  @override
+  String get classicRuleReplays =>
+      'Perlawanan yang seri selepas masa tambahan diulang';
+
+  @override
+  String get classicRuleSeeded =>
+      'Dua pilihan per kumpulan, yang hanya menentang pasukan bukan pilihan';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Tiada final: kumpulan akhir empat pasukan menentukan juara';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Peringkat kumpulan kedua: dua pemenangnya bertemu di final';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Tiada perlawanan tempat ketiga';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Setiap kejohanan klasik: main semula juga Kejohanan Dunia 1982, 1986, 1990, 2002, 2010 dan 2022, dengan cabutan undi sebenar.';
+      'Setiap kejohanan klasik: main semula juga Kejohanan Dunia 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 dan 2022, dengan cabutan undi sebenar.';
 
   @override
   String get editorClassicBlurb =>
@@ -19908,6 +20038,32 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Biar penolong yang bermain';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) cedera';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches perlawanan',
+    );
+    return '$name ($team) mengalami kecederaan dan tidak dapat bermain untuk $_temp0. Dia juga tidak dapat bermain untuk pasukan senior.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Cedera ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Paparan klasik';
+
+  @override
+  String get pitchViewImmersive => 'Paparan imersif';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

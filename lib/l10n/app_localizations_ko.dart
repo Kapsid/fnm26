@@ -12489,6 +12489,93 @@ class AppLocalizationsKo extends AppLocalizations {
   String get campaignStars3HomeSoil => '4강 진출';
 
   @override
+  String get campaignFallenGiantTitle => '쓰러진 거인';
+
+  @override
+  String get campaignFallenGiantTwist => '스페인, 세계 40위에서, 22세 미만만으로, 두 주기 동안';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      '협회의 스캔들이 구세대를 무너뜨렸다. 베테랑 선수는 모두 징계를 받았고, 한때 세계를 지배했던 나라는 랭킹 40위에서 다시 시작한다. 이사회는 대표팀 유니폼을 젊은 선수들에게 맡겼다. 두 주기 동안 22세 미만 선수만 뽑을 수 있고, 언론은 벌써 이를 대재건이라 부른다. 그들을 세계 선수권으로, 이어 준결승으로, 그리고 젊은 선수들이 준비된다면 우승으로 이끌어라.';
+
+  @override
+  String get campaignFallenGiantGoal => '두 주기 안에 세계 선수권 우승';
+
+  @override
+  String get campaignStars1FallenGiant => '세계 선수권 본선 진출';
+
+  @override
+  String get campaignStars2FallenGiant => '세계 선수권 4강 진출';
+
+  @override
+  String get campaignStars3FallenGiant => '세계 선수권 우승';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return '규칙: $age세 미만 선수만 선발할 수 있다. 감독이 직접 뽑든 다른 누가 대신 뽑든 마찬가지다. 선수는 $age세가 되는 시즌에 제외된다.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return '$age세 미만만: 구세대는 징계 중이며, $age세 이상인 선수는 소집할 수 없다.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      '이사회는 이를 세기의 재건이라 부르고, 언론은 더 이상 스캔들에 대해 묻지 않는다.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      '재건은 끝나지 않았다. 이사회는 당신의 인내에 감사하며, 당신이 믿었던 젊은 선수들도 이를 잊지 않을 것이다.';
+
+  @override
+  String get campaignAntarcticaTitle => '남극 XI';
+
+  @override
+  String get campaignAntarcticaTwist => '남극이 연구 기지 직원들로 꾸린 팀으로 오세아니아에 가입, 끝 없음';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      '오세아니아의 최신 회원국에는 도시도, 클럽도, 축구 역사도 없다. 선수단은 연구 기지의 과학자, 기술자, 요리사, 조종사들이며, 홈 경기는 세상 끝의 얼어붙은 경기장에서 열린다. 승점 하나하나가 성공이다. 갈 수 있는 데까지 데려가라: 첫 승점, 첫 승리, 그리고 언젠가 오세아니아 예선 최종 라운드까지.';
+
+  @override
+  String get campaignAntarcticaGoal => '남극에 첫 승점 안기기';
+
+  @override
+  String get campaignStars1Antarctica => '공식 경기 첫 승점';
+
+  @override
+  String get campaignStars2Antarctica => '공식 경기 첫 승리';
+
+  @override
+  String get campaignStars3Antarctica => '세계 선수권 오세아니아 예선 최종 라운드 진출';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      '기지들은 무전으로 소식을 들었다. 얼음 위 어딘가에서 요리사가 아직도 축하하고 있다.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      '이번에는 얼음이 이겼다. 그래도 기지들은 당신이 자랑스럽다.';
+
+  @override
+  String get campaignFirstGoal => '공식 경기 첫 골';
+
+  @override
+  String get campaignFirstPoint => '첫 승점';
+
+  @override
+  String get campaignFirstWin => '첫 승리';
+
+  @override
+  String get campaignFirstFinalRound => '오세아니아 최종 라운드';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return '다음: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => '한 주기';
 
   @override
@@ -18856,8 +18943,41 @@ class AppLocalizationsKo extends AppLocalizations {
   String get classicRuleGoldenGoal => '연장전 골든골';
 
   @override
+  String get classicNationEastGermany => '동독';
+
+  @override
+  String get classicNationZaire => '자이르';
+
+  @override
+  String get classicNationDutchEastIndies => '네덜란드령 동인도';
+
+  @override
+  String get classicFinalRound => '결승 리그';
+
+  @override
+  String get classicReplay => '재경기';
+
+  @override
+  String get classicRuleKnockout => '1라운드부터 토너먼트';
+
+  @override
+  String get classicRuleReplays => '연장전 후에도 비기면 재경기';
+
+  @override
+  String get classicRuleSeeded => '조마다 시드 두 팀이 비시드 팀과만 경기';
+
+  @override
+  String get classicRuleFinalGroup => '결승전 없음: 네 팀의 결승 리그로 우승 결정';
+
+  @override
+  String get classicRuleSecondStageFinal => '2차 조별리그: 두 조 1위가 결승에서 맞대결';
+
+  @override
+  String get classicRuleNoThirdPlace => '3위 결정전 없음';
+
+  @override
   String get paywallBenefitClassicCups =>
-      '모든 클래식 컵: 1982년, 1986년, 1990년, 2002년, 2010년, 2022년 세계 선수권도 실제 조 추첨 그대로 다시 플레이하세요.';
+      '모든 클래식 컵: 1930년, 1958년, 1962년, 1970년, 1982년, 1986년, 1990년, 2002년, 2010년, 2022년 세계 선수권도 실제 조 추첨 그대로 다시 플레이하세요.';
 
   @override
   String get editorClassicBlurb => '지난 모든 세계 선수권의 대표팀: 전력, 유니폼, 선수.';
@@ -19268,6 +19388,32 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => '코치에게 맡기기';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) 부상';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches경기',
+    );
+    return '$name ($team) 선수가 부상을 당해 $_temp0 결장합니다. A대표팀에도 결장합니다.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return '부상 ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => '클래식 보기';
+
+  @override
+  String get pitchViewImmersive => '몰입형 보기';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

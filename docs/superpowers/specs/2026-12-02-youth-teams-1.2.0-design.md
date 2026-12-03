@@ -402,8 +402,9 @@ So:
 - senior read: the team 0 rows, exactly today's rows and meaning;
 - youth read (stage 2): yellows and bans from the youth team's rows, the
   injury from the player's team 0 row;
-- a youth injury (stage 2) is written to the team 0 row, a youth booking or
-  red card to the youth team's row.
+- a youth injury (stage 2) is written to the youth team's row and read by
+  every other side (as built, owner 2026-12-03: see "Stage 2 core as
+  built"), a youth booking or red card to the youth team's row.
 
 `AbsenceRepository.forCareer(careerId, {team = 0})` and
 `replace(careerId, absences, {team = 0})` (which now deletes only that team's
@@ -474,7 +475,13 @@ the same key.
    displaces, or filling a place its own pool cannot; it never leaves the
    U-19 pool fewer than 18 for its own squad (`lowerFloor`). A side its pool
    leaves short of its size under the shape rule is filled with the best
-   left wherever they play (owner, 2026-12-02).
+   left wherever they play (owner, 2026-12-02). A U-21 that would still have
+   fewer than 16 after borrowing fills from the U-19 pool up to 16, best
+   first and past the four, and the U-19's floor drops from 18 to 16
+   (`shortFloor`) so both sides can field a window (owner, 2026-12-03).
+   Where even that leaves the U-21 short (a senior squad that took nearly
+   all of its pool, a small U-19 pool), the U-19 keeps its 16 and the U-21
+   stays short.
 5. **Absences**: an injury rules a player out of every side; a ban only the
    side whose competition gave it (owner answer 2).
 
@@ -1102,7 +1109,8 @@ tested:
   progress keeps its schedule; in an upgraded save every youth competition,
   the annual U-19 included, starts in the NEXT cycle (owner answer 3).
 - **Discipline.** Youth bookings and bans go to the youth team's
-  `player_absences` rows; injuries to the team 0 row (owner answer 2).
+  `player_absences` rows; injuries too, read by every side (as built: see
+  "Injuries in a youth match carry over" below).
 - **Match play and delegation.** Coach-run and assistant-played matches run
   through the background path (`_playBackground`) with the youth pool, the
   coach's squad and XI, and `ratingBonus` from `YouthCoaching`; a manager-run
@@ -1118,7 +1126,13 @@ tested:
   filed only when `youthPopups` is on; results shown only when
   `youthFollowResults` is on. The coach is the federation's and unnamed
   (second round, answer 1): the report is "the coach's", in the inbox and as
-  a sheet over the hub (`YouthReportPopup`).
+  a sheet over the hub (`YouthReportPopup`). Its "call him up to the
+  seniors" recommendation (owner, 2026-12-03) names the side's best man not
+  in the senior squad whose overall is within 2 of the 23rd-best senior
+  player of his line (the weakest of his line among the senior pool's best
+  23), or better than the weakest of his line in the senior squad
+  (`YouthMatchSim.promoteBarsFor`); with no squad named the squad is the
+  best 23. On the seeded test save it fires in 4 of 9 reports.
 - **Filters.** Every "must filter" line of section 1 becomes a test.
 - **Engine.** `MatchTeam.nationId` holds the team id; kit, flag and name
   resolve `TeamId.nationOf`; nothing else in the engine reads the id.
@@ -1225,10 +1239,28 @@ Where the build differs from the sections above, and why.
   (U-21 8, U-19 12) plus a generation swing (+-5, per nation, level and
   year). The manager's side moves off that by its fielded XI against the
   best its pool allows (capped -8/+3) and the coach's bonus.
-- **Injuries in a youth match** stay on the youth side's absence row (they
-  keep him out of youth matches only). The owner's "injuries per player"
-  would put them on the senior row and change senior selection, which the
-  HARD RULE forbids. Owner call.
+- **Injuries in a youth match carry over** (owner, 2026-12-03, replacing the
+  stage 2 rule that kept them to youth matches). The knock is stored on the
+  youth side's own `player_absences` row, which names where it came from;
+  every other side reads it laid over its own rows
+  (`DriftAbsenceRepository.withInjuriesElsewhere`, `withCarriedInjuries`),
+  so the senior squad, call-ups, tactics, availability and the live match
+  see him out ("Injured with U-21 · 2 games"), and so does the other youth
+  side. It heals by one with every match the nation plays at any level: the
+  side's own (with its bans), the other youth side's and the senior side's
+  (`serveInjuryMatch`, injuries only). Bans and yellows stay with the side
+  that earned them. A carried knock to a man in the senior squad files an
+  inbox note whatever the youth pop-ups say. The senior rows never hold a
+  youth injury (the senior flush rewrites them from memory), and the senior
+  simulator reads the carried knocks only for the manager's nation.
+- **Amended HARD RULE**: a youth match may change a senior one only through
+  a youth injury. Youth draws stay on the youth streams.
+  `youth_senior_fingerprint_test.dart` pins the original value with the
+  carry-over off (`youthInjuriesCarryOverProvider`), coaches and pop-ups
+  included, and pins the carry-over run separately: on its seeded cycle it
+  is the same value (5 short knocks, all to men below the senior side's best
+  23, healed before they would have played), while the hub test shows a
+  carried knock taking the nation's best man out of a senior match.
 - **Clock**: a coach-run side's matches and a manager-run side's with the
   assistant on (the default) are played in the catch-up; a manager-run side
   with the assistant off, or a match taken over, stops the advance on its

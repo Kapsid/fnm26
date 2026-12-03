@@ -12,11 +12,13 @@ import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
+import 'package:fnm/data/repositories/drift_absence_repository.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
@@ -28,6 +30,9 @@ import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/squad/youth_competition_providers.dart';
+import 'package:fnm/features/tactics/absence_providers.dart';
+import 'package:fnm/features/tactics/tactics_providers.dart';
+import 'package:fnm/l10n/app_localizations_en.dart';
 
 import '../../helpers/test_database.dart';
 
@@ -44,7 +49,11 @@ final List<Player> _players =
 
 typedef _Save = ({ProviderContainer c, AppDatabase db, Career career});
 
-Future<_Save> _save({bool youth = true, bool flag = true}) async {
+Future<_Save> _save({
+  bool youth = true,
+  bool flag = true,
+  bool carry = true,
+}) async {
   final db = createTestDatabase();
   final c = ProviderContainer(
     overrides: [
@@ -54,6 +63,7 @@ Future<_Save> _save({bool youth = true, bool flag = true}) async {
         InMemorySeedSource(nationList: _nations, playerList: _players),
       ),
       youthTeamsEnabledProvider.overrideWithValue(flag),
+      youthInjuriesCarryOverProvider.overrideWithValue(flag && carry),
     ],
   );
   addTearDown(db.close);
@@ -92,6 +102,32 @@ Future<Career> _advanceUntil(
     career = await _career(s);
   }
   return career;
+}
+
+/// Advances [s] to its senior side's next result; the players who took
+/// part in that match (rated) and the absences it was played under.
+Future<Set<int>> _nextSeniorMatch(_Save s) async {
+  final id = s.career.id;
+  final comp = s.c.read(competitionRepositoryProvider);
+  Future<List<int>> played() async => [
+    for (final f in await comp.fixturesForNation(id, s.career.nationId))
+      if (f.hasResult) f.id,
+  ];
+  final start = (await played()).toSet();
+  await _advanceUntil(
+    s,
+    (c) async => (await played()).length > start.length,
+    max: 40,
+  );
+  final first = (await played()).firstWhere((f) => !start.contains(f));
+  final rows = await s.db
+      .customSelect(
+        'SELECT player_id FROM player_ratings WHERE career_id = ? '
+        'AND fixture_id = ?',
+        variables: [Variable.withInt(id), Variable.withInt(first)],
+      )
+      .get();
+  return {for (final r in rows) r.read<int>('player_id')};
 }
 
 void main() {
@@ -232,6 +268,16 @@ void main() {
         if (f.report != null) f,
     ];
     expect(reports.length, greaterThan(5));
+    // The coach's "call him up" (owner, 2026-12-03): now and then, not
+    // after every match (4 of 9 reports on this save).
+    final promoted = [
+      for (final f in reports)
+        if (YouthMatchReport.fromJson(f.report!).recommendation ==
+            YouthRecommendation.promote)
+          f,
+    ];
+    expect(promoted, isNotEmpty);
+    expect(promoted.length, lessThan(reports.length));
     // Every youth absence row is a youth side's.
     final rows = await s.db
         .customSelect(
@@ -243,6 +289,65 @@ void main() {
     for (final r in rows) {
       expect(mine, contains(r.read<int>('team_id')));
     }
+  }, timeout: const Timeout(Duration(minutes: 3)));
+
+  test(
+    'a youth injury keeps him out of the senior side and heals with it',
+    () async {
+      final s = await _save();
+      final id = s.career.id;
+      final u21 = TeamId.of(s.career.nationId, TeamLevel.u21);
+      final before = (await s.c.read(squadDataProvider(id).future))!;
+      final star = before.pool.first; // the nation's best
+      final banned = before.pool[1];
+      await DriftAbsenceRepository(s.db, team: u21).replace(id, [
+        PlayerAbsence(playerId: star.id, injuryMatches: 3),
+        PlayerAbsence(playerId: banned.id, banMatches: 2),
+      ]);
+      s.c.invalidate(squadDataProvider);
+      final squad = (await s.c.read(squadDataProvider(id).future))!;
+      // The senior call-ups read the knock, and say where it came from...
+      expect(squad.absences[star.id]!.injuryMatches, 3);
+      expect(squad.absences[star.id]!.injuryTeam, u21);
+      expect(
+        absenceShortLabel(AppLocalizationsEn(), squad.absences[star.id]),
+        'Injured with U-21 · 3 games',
+      );
+      // ...never the youth side's ban.
+      expect(squad.absences[banned.id], isNull);
+      final outlook = await s.c.read(absenceOutlookProvider(id).future);
+      expect(outlook[star.id]!.injuryTeam, u21);
+      // The senior side plays without him (the control below, the same save
+      // with the carry-over off, fields him), and its matches heal the
+      // knock.
+      final rated = await _nextSeniorMatch(s);
+      expect(rated, isNotEmpty);
+      expect(rated, isNot(contains(star.id)));
+      final rows = await DriftAbsenceRepository(
+        s.db,
+        team: u21,
+      ).forCareer(id);
+      expect(rows[star.id]?.injuryMatches ?? 0, lessThan(3));
+      // The senior rows never hold a youth injury or ban.
+      final senior = await DriftAbsenceRepository(s.db).forCareer(id);
+      expect(senior[banned.id]?.banMatches ?? 0, 0);
+    },
+    timeout: const Timeout(Duration(minutes: 3)),
+  );
+
+  test('carry-over off: the senior side never reads a youth knock', () async {
+    final s = await _save(carry: false);
+    final id = s.career.id;
+    final u21 = TeamId.of(s.career.nationId, TeamLevel.u21);
+    final star = (await s.c.read(squadDataProvider(id).future))!.pool.first;
+    await DriftAbsenceRepository(s.db, team: u21).replace(id, [
+      PlayerAbsence(playerId: star.id, injuryMatches: 3),
+    ]);
+    s.c.invalidate(squadDataProvider);
+    final squad = (await s.c.read(squadDataProvider(id).future))!;
+    expect(squad.absences[star.id], isNull);
+    // The same match the carried knock kept him out of: he plays it.
+    expect(await _nextSeniorMatch(s), contains(star.id));
   }, timeout: const Timeout(Duration(minutes: 3)));
 
   test('an upgraded save starts its youth championships next cycle', () async {
@@ -272,8 +377,9 @@ void main() {
     final team = TeamId.of(s.career.nationId, TeamLevel.u21);
     // A senior squad of grown men, so the U-21 has its own pool to pick
     // from: left to the default, the senior side takes this nation's best
-    // youngsters, and the U-21 may borrow only four from the U-19 pool
-    // (youth_squad_selection_test), too few to field an XI here.
+    // youngsters and leaves its U-21 pool one man; even filling to 16 from
+    // the U-19 pool (youth_squad_selection_test) stops at the U-19's own 16
+    // here, and the U-21 is five, too few to field an XI.
     final seniors =
         (await s.c
                 .read(playerRepositoryProvider)

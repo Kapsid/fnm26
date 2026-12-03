@@ -12931,6 +12931,97 @@ class AppLocalizationsSv extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Nå semifinal';
 
   @override
+  String get campaignFallenGiantTitle => 'Den fallna jätten';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spanien, från plats 40, bara med spelare under 22, i två cykler';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'En skandal i förbundet har fällt den gamla gardet: alla erfarna spelare är avstängda, och landet som en gång styrde världen startar som nummer 40 på rankingen. Styrelsen har gett tröjan till de unga. I två cykler får du bara ta ut spelare under 22, och pressen talar redan om den stora återuppbyggnaden. För dem till ett VM, sedan till semifinalen och, om grabbarna är redo, till titeln.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Vinn Världsmästerskapet inom två cykler';
+
+  @override
+  String get campaignStars1FallenGiant => 'Kvalificera dig för ett VM';
+
+  @override
+  String get campaignStars2FallenGiant => 'Nå en VM-semifinal';
+
+  @override
+  String get campaignStars3FallenGiant => 'Vinn Världsmästerskapet';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Regel: bara spelare under $age får tas ut, av dig eller av den som väljer åt dig. En spelare faller bort den säsong han fyller $age.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Bara under $age: det gamla gardet är avstängt, och ingen som är $age eller äldre kan tas ut.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Styrelsen kallar det århundradets återuppbyggnad, och pressen har slutat fråga om skandalen.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Återuppbyggnaden är inte klar. Styrelsen tackar för ditt tålamod, och de unga du litade på kommer inte att glömma det.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarktis XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarktis går med i Oceanien med en trupp av personal från forskningsstationerna, utan slut';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Oceaniens nyaste medlem har inga städer, inga klubbar och ingen fotbollshistoria. Truppen är forskarna, teknikerna, kockarna och piloterna från forskningsstationerna, och hemmamatcherna spelas på frusna planer vid världens ände. Varje poäng är en framgång. För dem så långt de kan nå: en första poäng, en första seger och en dag finalrundan i Oceaniens kval.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Ge Antarktis dess första poäng';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Ta en första poäng i en tävlingsmatch';
+
+  @override
+  String get campaignStars2Antarctica => 'Vinn en första tävlingsmatch';
+
+  @override
+  String get campaignStars3Antarctica => 'Nå finalrundan i Oceaniens VM-kval';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Stationerna hörde det på radion. Någonstans ute på isen firar en kock fortfarande.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Den här gången vann isen. Stationerna är stolta över dig ändå.';
+
+  @override
+  String get campaignFirstGoal => 'Första tävlingsmålet';
+
+  @override
+  String get campaignFirstPoint => 'Första poängen';
+
+  @override
+  String get campaignFirstWin => 'Första segern';
+
+  @override
+  String get campaignFirstFinalRound => 'Oceaniens finalrunda';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Nästa: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'En cykel';
 
   @override
@@ -19495,8 +19586,44 @@ class AppLocalizationsSv extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Golden goal i förlängningen';
 
   @override
+  String get classicNationEastGermany => 'Östtyskland';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Nederländska Ostindien';
+
+  @override
+  String get classicFinalRound => 'Finalomgång';
+
+  @override
+  String get classicReplay => 'Omspel';
+
+  @override
+  String get classicRuleKnockout => 'Rak utslagsturnering från första omgången';
+
+  @override
+  String get classicRuleReplays => 'Oavgjort efter förlängning spelas om';
+
+  @override
+  String get classicRuleSeeded =>
+      'Två seedade lag per grupp, som bara möter de oseedade';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Ingen final: en finalgrupp med fyra lag avgör titeln';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Ett andra gruppspel: de två vinnarna möts i finalen';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Ingen bronsmatch';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Alla klassiska turneringar: spela också om världsmästerskapen 1982, 1986, 1990, 2002, 2010 och 2022, med de riktiga lottningarna.';
+      'Alla klassiska turneringar: spela också om världsmästerskapen 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 och 2022, med de riktiga lottningarna.';
 
   @override
   String get editorClassicBlurb =>
@@ -19930,6 +20057,33 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Låt assistenten spela den';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) skadad';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches matcher',
+      one: '1 match',
+    );
+    return '$name ($team) fick en smäll och är borta i $_temp0. Han är borta även för A-landslaget.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Skadad ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Klassisk vy';
+
+  @override
+  String get pitchViewImmersive => 'Uppslukande vy';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

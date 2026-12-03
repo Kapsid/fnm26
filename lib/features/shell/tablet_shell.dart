@@ -23,6 +23,7 @@ const Set<String> tabletReadyPaths = <String>{
   Routes.callUps,
   Routes.matchPreview,
   Routes.match,
+  Routes.youthMatch,
   Routes.roundResults,
   Routes.messages,
   Routes.tactics,

@@ -192,6 +192,13 @@ abstract interface class PlayerRepository {
   /// and for the service that decides them.
   Future<Map<int, IntlRetirement>> internationalRetirements(int careerId);
 
+  /// The age [careerId] caps [nationId]'s selection under (see
+  /// `SelectionAgeCap`), or null for no cap (every ordinary career). [byNation]
+  /// already leaves out whoever is at or over it on a selection read; this is
+  /// for the naturalised men, resolved one by one, and for the screens that
+  /// say so.
+  Future<int?> selectionAgeCap(int? careerId, int nationId);
+
   /// [internationalRetirements] grouped by the nation each player retired
   /// from (0 for a marker that names none), then by player id.
   Future<Map<int, Map<int, IntlRetirement>>> internationalRetirementsByNation(

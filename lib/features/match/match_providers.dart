@@ -5,8 +5,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/repositories/drift_absence_repository.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/nation.dart';
@@ -237,7 +239,13 @@ class MatchPreview {
     this.goldenGoal = false,
     this.crowdAtmosphere,
     this.pitch = 100,
+    this.replayIfLevel = false,
   });
+
+  /// A knockout tie level after extra time is replayed, not settled on
+  /// penalties (a Classic Cup of 1934 or 1938, before its replay): the
+  /// match ends level after 120 minutes. False everywhere a career plays.
+  final bool replayIfLevel;
 
   /// Extra time ends with its first goal (a Classic Cup of 1998): every
   /// (re-)sim is cut at it (see `GoldenGoal.apply`) and the clock stops
@@ -455,7 +463,11 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
   final callUps = await ref.watch(squadRepositoryProvider).callUps(careerId);
   // Drop suspended and injured players — they can't be fielded, so a
   // saved lineup that names one auto-fills their slot from who's fit.
-  final stored = await ref.watch(absenceRepositoryProvider).forCareer(careerId);
+  final stored = await absencesWithCarried(
+    ref.watch(absenceRepositoryProvider),
+    careerId,
+    carry: ref.watch(youthInjuriesCarryOverProvider),
+  );
   // A friendly: a card ban does not keep anyone out of it (see
   // absencesForFriendly).
   final absences = fixture.round == Rounds.friendly

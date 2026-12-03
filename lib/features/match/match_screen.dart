@@ -67,7 +67,9 @@ import 'package:fnm/features/match/pitch/pitch_commentary.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
 import 'package:fnm/features/match/pitch/pitch_mode_controller.dart';
 import 'package:fnm/features/match/pitch/pitch_playback.dart';
+import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
+import 'package:fnm/features/match/pitch/pitch_view_toggle.dart';
 import 'package:fnm/features/match/pitch/shootout_stage.dart';
 import 'package:fnm/features/match/same_day_providers.dart';
 import 'package:fnm/features/match/score_bug_theme.dart';
@@ -1190,7 +1192,9 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     // (the screen always asks for it): read it as extra time that changed
     // nothing, so the tie still goes to penalties rather than nowhere.
     final et = r.extraTime ?? (homeScore: r.homeScore, awayScore: r.awayScore);
-    if (et.homeScore - et.awayScore != margin) {
+    // Level after extra time and replayed (Classic 1934 and 1938): no
+    // shootout, the tie goes to a replay.
+    if (et.homeScore - et.awayScore != margin || preview.replayIfLevel) {
       return KnockoutOutcome(
         homeScore: et.homeScore,
         awayScore: et.awayScore,
@@ -3102,7 +3106,19 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                         shootout: _stage,
                         // The fans follow the header's score.
                         score: (home: homeScore, away: awayScore),
+                        viewStyle:
+                            ref.watch(pitchViewStyleProvider).value ??
+                            PitchViewStyle.classic,
                       ),
+                      // Classic or Immersive, over the picture's corner
+                      // (the tablet's is on its bar: nothing but the game
+                      // over its TV).
+                      if (!tablet)
+                        const PositionedDirectional(
+                          top: AppSpacing.xs,
+                          end: AppSpacing.xs,
+                          child: PitchViewToggle(),
+                        ),
                       // A sending-off: its banner down from under the
                       // score, unless a goal's is out.
                       // (The tablet's TV has it on its header's strip.)
@@ -3391,13 +3407,25 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
             // Pitch or Timeline from the bar, once chosen: the one control
             // for it, on a phone (compact) as on a tablet.
             final mode = _mode;
-            final Widget? toggle = mode != null
+            final Widget? viewToggle = mode != null
                 ? MatchViewToggle(
                     current: mode,
                     compact: !tablet,
                     onChoose: (m) => _chooseMode(preview, m),
                   )
                 : null;
+            // A tablet's Classic / Immersive key, beside it on the bar
+            // while the picture is up.
+            final Widget? toggle = viewToggle != null && tablet && _onPitch
+                ? Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      viewToggle,
+                      const SizedBox(width: AppSpacing.sm),
+                      const PitchViewToggle(silver: true),
+                    ],
+                  )
+                : viewToggle;
             final bar = ft
                 ? Row(
                     children: [

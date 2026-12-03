@@ -13003,6 +13003,100 @@ class AppLocalizationsNl extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Bereik de halve finale';
 
   @override
+  String get campaignFallenGiantTitle => 'De gevallen reus';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spanje, vanaf plek 40, alleen met spelers onder 22, voor twee cycli';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Een schandaal bij de bond heeft de oude garde ten val gebracht: alle ervaren spelers zijn geschorst, en het land dat ooit de wereld regeerde, begint als 40e op de ranglijst. Het bestuur heeft het shirt aan de jeugd gegeven. Twee cycli lang mag je alleen spelers onder de 22 selecteren, en de pers heeft het al over de grote wederopbouw. Breng ze naar een Wereldkampioenschap, dan naar de halve finale en, als de jongens klaar zijn, naar de titel.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Het Wereldkampioenschap binnen twee cycli winnen';
+
+  @override
+  String get campaignStars1FallenGiant =>
+      'Plaats je voor een Wereldkampioenschap';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Bereik een halve finale van een Wereldkampioenschap';
+
+  @override
+  String get campaignStars3FallenGiant => 'Win het Wereldkampioenschap';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Regel: alleen spelers onder de $age mogen geselecteerd worden, door jou of door wie er ook voor je kiest. Een speler valt af in het seizoen dat hij $age wordt.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Alleen onder $age: de oude garde is geschorst en niemand van $age of ouder kan worden opgeroepen.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Het bestuur noemt het de wederopbouw van de eeuw, en de pers vraagt niet meer naar het schandaal.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'De wederopbouw is niet af. Het bestuur bedankt je voor je geduld, en de jongens die je vertrouwde, vergeten het niet.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarctica XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarctica sluit zich aan bij Oceanië met een selectie van personeel van onderzoeksstations, zonder einde';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Het nieuwste lid van Oceanië heeft geen steden, geen clubs en geen voetbalgeschiedenis. De selectie bestaat uit de wetenschappers, technici, koks en piloten van de onderzoeksstations, en de thuiswedstrijden worden op bevroren velden aan het einde van de wereld gespeeld. Elk punt is een succes. Breng ze zo ver als ze kunnen komen: een eerste punt, een eerste zege en ooit de finaleronde van de kwalificatie van Oceanië.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Haal het eerste punt voor Antarctica';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Haal een eerste punt in een officiële wedstrijd';
+
+  @override
+  String get campaignStars2Antarctica => 'Win een eerste officiële wedstrijd';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Bereik de finaleronde van de WK-kwalificatie van Oceanië';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'De stations hoorden het via de radio. Ergens op het ijs viert een kok het nog steeds.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Deze keer won het ijs. De stations zijn toch trots op je.';
+
+  @override
+  String get campaignFirstGoal => 'Eerste officiële doelpunt';
+
+  @override
+  String get campaignFirstPoint => 'Eerste punt';
+
+  @override
+  String get campaignFirstWin => 'Eerste zege';
+
+  @override
+  String get campaignFirstFinalRound => 'Finaleronde van Oceanië';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Volgende: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Eén cyclus';
 
   @override
@@ -19602,8 +19696,44 @@ class AppLocalizationsNl extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Golden goal in de verlenging';
 
   @override
+  String get classicNationEastGermany => 'Oost-Duitsland';
+
+  @override
+  String get classicNationZaire => 'Zaïre';
+
+  @override
+  String get classicNationDutchEastIndies => 'Nederlands-Indië';
+
+  @override
+  String get classicFinalRound => 'Finaleronde';
+
+  @override
+  String get classicReplay => 'Replay';
+
+  @override
+  String get classicRuleKnockout => 'Knock-out vanaf de eerste ronde';
+
+  @override
+  String get classicRuleReplays => 'Gelijk na verlenging wordt overgespeeld';
+
+  @override
+  String get classicRuleSeeded =>
+      'Twee geplaatste teams per groep, die alleen tegen de ongeplaatste spelen';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Geen finale: een finalegroep van vier beslist over de titel';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Een tweede groepsfase: de twee winnaars spelen de finale';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Geen wedstrijd om de derde plaats';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Elk klassiek toernooi: speel ook de Wereldkampioenschappen van 1982, 1986, 1990, 2002, 2010 en 2022 opnieuw, met hun echte lotingen.';
+      'Elk klassiek toernooi: speel ook de Wereldkampioenschappen van 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 en 2022 opnieuw, met hun echte lotingen.';
 
   @override
   String get editorClassicBlurb =>
@@ -20035,6 +20165,33 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Laat de assistent spelen';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) geblesseerd';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches wedstrijden',
+      one: '1 wedstrijd',
+    );
+    return '$name ($team) liep een knauw op en is $_temp0 uitgeschakeld. Hij ontbreekt ook bij de senioren.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Geblesseerd ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Klassieke weergave';
+
+  @override
+  String get pitchViewImmersive => 'Meeslepende weergave';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

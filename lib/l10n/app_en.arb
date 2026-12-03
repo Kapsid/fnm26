@@ -19872,6 +19872,121 @@
   "@campaignStars3HomeSoil": {
     "description": "What earns the third star in the Home Soil campaign: reach the World Championship semi-final."
   },
+  "campaignFallenGiantTitle": "The Fallen Giant",
+  "@campaignFallenGiantTitle": {
+    "description": "Campaign title: Spain rebuild with under-22s only after a (fictional, unnamed) federation scandal bans the whole old guard. Short."
+  },
+  "campaignFallenGiantTwist": "Spain, from 40th, with under-22s only, for two cycles",
+  "@campaignFallenGiantTwist": {
+    "description": "One-line twist of the Fallen Giant campaign: Spain start 40th on the world ranking and may only select players under 22, for two cycles."
+  },
+  "campaignFallenGiantIntro": "A scandal at the federation has brought the old guard down: every senior player is banned, and the country that once ruled the world starts 40th on the ranking. The board has handed the shirt to the young. For two cycles you may only select players under 22, and the press is already calling it the great rebuild. Take them to a World Championship, then to its semi-final and, if the boys are ready, to the title.",
+  "@campaignFallenGiantIntro": {
+    "description": "Brief screen introduction of the Fallen Giant campaign: a fictional federation scandal bans every senior player; Spain start 40th; for two cycles only players under 22 may be selected; reach a World Championship, its semi-final, win it. Names no real player, official or scandal. Use only the name World Championship."
+  },
+  "campaignFallenGiantGoal": "Win the World Championship within two cycles",
+  "@campaignFallenGiantGoal": {
+    "description": "One-line goal of the Fallen Giant campaign: win the World Championship within the campaign's two cycles."
+  },
+  "campaignStars1FallenGiant": "Qualify for a World Championship",
+  "@campaignStars1FallenGiant": {
+    "description": "What earns the first star in the Fallen Giant campaign: qualify for (reach the finals of) a World Championship."
+  },
+  "campaignStars2FallenGiant": "Reach a World Championship semi-final",
+  "@campaignStars2FallenGiant": {
+    "description": "What earns the second star in the Fallen Giant campaign: reach a World Championship semi-final."
+  },
+  "campaignStars3FallenGiant": "Win the World Championship",
+  "@campaignStars3FallenGiant": {
+    "description": "What earns the third star in the Fallen Giant campaign: win the World Championship."
+  },
+  "campaignRuleUnderAge": "Rule: only players under {age} may be selected, by you or by anyone picking for you. A player drops out the season he turns {age}.",
+  "@campaignRuleUnderAge": {
+    "description": "Campaign brief: the rule the campaign plays under. Only players younger than {age} may be selected, by the manager or by the AI; a player drops out in the season he reaches that age.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "callUpsAgeCap": "Under-{age}s only: the old guard is banned, and nobody aged {age} or over can be called up.",
+  "@callUpsAgeCap": {
+    "description": "Call-ups screen banner in the Fallen Giant campaign: only players under {age} may be called up; the old guard is banned.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignVerdictFallenGiantWon": "The board calls it the rebuild of the century, and the press has stopped asking about the scandal.",
+  "@campaignVerdictFallenGiantWon": {
+    "description": "Campaign verdict, under the stamp, for a Fallen Giant run with at least one star: the board and the press on the rebuild. One or two sentences."
+  },
+  "campaignVerdictFallenGiantLost": "The rebuild is not finished. The board thanks you for your patience, and the young men you trusted will not forget it.",
+  "@campaignVerdictFallenGiantLost": {
+    "description": "Campaign verdict, under the stamp, for a Fallen Giant run with no star: the rebuild is not finished. One or two sentences."
+  },
+  "campaignAntarcticaTitle": "Antarctica XI",
+  "@campaignAntarcticaTitle": {
+    "description": "Campaign title: Antarctica, a fictional new member of the Oceania confederation, with a squad of research-station staff. Short; \"XI\" is a football team of eleven."
+  },
+  "campaignAntarcticaTwist": "Antarctica joins Oceania with a squad of research-station staff, with no end",
+  "@campaignAntarcticaTwist": {
+    "description": "One-line twist of the Antarctica XI campaign: Antarctica joins Oceania with a squad of research-station staff, and the run has no end."
+  },
+  "campaignAntarcticaIntro": "The newest member of Oceania has no towns, no clubs and no football history. Its squad is the scientists, engineers, cooks and pilots of the research stations, and its home games are played on frozen pitches at the bottom of the world. Every point is a success. Take them as far as they can go: a first point, a first win and, one day, the final round of Oceania's qualifying.",
+  "@campaignAntarcticaIntro": {
+    "description": "Brief screen introduction of the Antarctica XI campaign: a fictional Antarctica team of research-station staff (scientists, engineers, cooks, pilots), home games on frozen pitches; every point is a success; a first point, a first win, one day the final round of Oceania's World Championship qualifying."
+  },
+  "campaignAntarcticaGoal": "Win Antarctica its first point",
+  "@campaignAntarcticaGoal": {
+    "description": "One-line goal of the Antarctica XI campaign (its first star): win Antarctica its first point in a competitive match."
+  },
+  "campaignStars1Antarctica": "Win a first point in a competitive match",
+  "@campaignStars1Antarctica": {
+    "description": "What earns the first star in the Antarctica XI campaign: a first point (a draw or a win) in a competitive match."
+  },
+  "campaignStars2Antarctica": "Win a first competitive match",
+  "@campaignStars2Antarctica": {
+    "description": "What earns the second star in the Antarctica XI campaign: a first win in a competitive match."
+  },
+  "campaignStars3Antarctica": "Reach the final round of Oceania's World Championship qualifying",
+  "@campaignStars3Antarctica": {
+    "description": "What earns the third star in the Antarctica XI campaign: reach the final round of Oceania's World Championship qualifying (its one-off final)."
+  },
+  "campaignVerdictAntarcticaWon": "The stations heard it over the radio. Somewhere on the ice, a cook is still celebrating.",
+  "@campaignVerdictAntarcticaWon": {
+    "description": "Campaign verdict, under the stamp, for an Antarctica XI run with a star: the research stations celebrate. One or two sentences."
+  },
+  "campaignVerdictAntarcticaLost": "The ice won this time. The stations are proud of you all the same.",
+  "@campaignVerdictAntarcticaLost": {
+    "description": "Campaign verdict, under the stamp, for an Antarctica XI run with no star. One sentence."
+  },
+  "campaignFirstGoal": "First competitive goal",
+  "@campaignFirstGoal": {
+    "description": "Campaign hub card, Antarctica XI: milestone line, the side's first goal in a competitive match. Short."
+  },
+  "campaignFirstPoint": "First point",
+  "@campaignFirstPoint": {
+    "description": "Campaign hub card, Antarctica XI: milestone line, the side's first point (a draw or a win). Short."
+  },
+  "campaignFirstWin": "First win",
+  "@campaignFirstWin": {
+    "description": "Campaign hub card, Antarctica XI: milestone line, the side's first competitive win. Short."
+  },
+  "campaignFirstFinalRound": "Oceania's final round",
+  "@campaignFirstFinalRound": {
+    "description": "Campaign hub card, Antarctica XI: milestone line, reaching the final round of Oceania's World Championship qualifying. Short."
+  },
+  "campaignFirstNext": "Next: {milestone}",
+  "@campaignFirstNext": {
+    "description": "Campaign hub card, folded: the next milestone still to come. {milestone} is one of the milestone lines (First point, First win…).",
+    "placeholders": {
+      "milestone": {
+        "type": "String"
+      }
+    }
+  },
   "campaignSectionOneCycle": "One cycle",
   "@campaignSectionOneCycle": {
     "description": "Campaigns list: section heading for the campaigns that last one cycle. Short."
@@ -30070,7 +30185,51 @@
   "@classicRuleGoldenGoal": {
     "description": "A Classic Cup edition's rule, on its page (1998): the first goal in extra time ends the match."
   },
-  "paywallBenefitClassicCups": "Every Classic Cup: replay the 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.",
+  "classicNationEastGermany": "East Germany",
+  "@classicNationEastGermany": {
+    "description": "Name of the East Germany team (1974), shown only in Classic Cups."
+  },
+  "classicNationZaire": "Zaire",
+  "@classicNationZaire": {
+    "description": "Name of the Zaire team (1974, today DR Congo), shown only in Classic Cups."
+  },
+  "classicNationDutchEastIndies": "Dutch East Indies",
+  "@classicNationDutchEastIndies": {
+    "description": "Name of the Dutch East Indies team (1938, today Indonesia), shown only in Classic Cups."
+  },
+  "classicFinalRound": "Final round",
+  "@classicFinalRound": {
+    "description": "The final group of four that decided the 1950 Classic Cup (no final match): a heading and a stage name."
+  },
+  "classicReplay": "Replay",
+  "@classicReplay": {
+    "description": "Marks a knockout match replayed after a draw (Classic Cups 1934 and 1938), after the round name: \"Quarter-final · Replay\"."
+  },
+  "classicRuleKnockout": "A straight knockout from the first round",
+  "@classicRuleKnockout": {
+    "description": "A Classic Cup edition's rule, on its page (1934, 1938): no groups, a knockout from the first round."
+  },
+  "classicRuleReplays": "A tie level after extra time is replayed",
+  "@classicRuleReplays": {
+    "description": "A Classic Cup edition's rule, on its page (1934, 1938): a knockout match still level after extra time is played again."
+  },
+  "classicRuleSeeded": "Two seeds per group, who play only the unseeded teams",
+  "@classicRuleSeeded": {
+    "description": "A Classic Cup edition's rule, on its page (1954): two seeded teams per group, who play only the two unseeded teams."
+  },
+  "classicRuleFinalGroup": "No final: a final group of four decides the title",
+  "@classicRuleFinalGroup": {
+    "description": "A Classic Cup edition's rule, on its page (1950): no final match; the four group winners play a final group that decides the champion."
+  },
+  "classicRuleSecondStageFinal": "A second group stage: its two winners meet in the final",
+  "@classicRuleSecondStageFinal": {
+    "description": "A Classic Cup edition's rule, on its page (1974, 1978): a second group stage of two groups; the two group winners play the final."
+  },
+  "classicRuleNoThirdPlace": "No match for third place",
+  "@classicRuleNoThirdPlace": {
+    "description": "A Classic Cup edition's rule, on its page (1930): no match for third place."
+  },
+  "paywallBenefitClassicCups": "Every Classic Cup: replay the 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.",
   "@paywallBenefitClassicCups": {
     "description": "Paywall benefit line: the Classic Cups editions that need Unlimited (1982, 1986, 1990, 2002, 2010, 2022)."
   },
@@ -30704,6 +30863,50 @@
   "youthLetAssistantPlay": "Let the assistant play it",
   "@youthLetAssistantPlay": {
     "description": "Button: the quick-sim fallback for a youth match the manager runs."
+  },
+  "youthInjuryTitle": "{name} injured with the {team}",
+  "@youthInjuryTitle": {
+    "description": "Inbox: a senior squad player picked up a knock in a youth match ({team} is U-21 or U-19); it keeps him out of the senior side too.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "youthInjuryBody": "{name} picked up a knock with the {team} and is out for {matches, plural, one{1 match} other{{matches} matches}}, the senior side's included.",
+  "@youthInjuryBody": {
+    "description": "Inbox: body of a youth-match injury that carries over to the senior side.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "team": {
+        "type": "String"
+      },
+      "matches": {
+        "type": "int"
+      }
+    }
+  },
+  "absenceInjuredWith": "Injured with {team}",
+  "@absenceInjuredWith": {
+    "description": "Squad badge: a player hurt in a youth match ({team} is U-21 or U-19), out for the senior side too.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchViewClassic": "Classic view",
+  "@pitchViewClassic": {
+    "description": "Tooltip of the match screen key that switches the 2D pitch back to its classic whole-ground framing."
+  },
+  "pitchViewImmersive": "Immersive view",
+  "@pitchViewImmersive": {
+    "description": "Tooltip of the match screen key that switches the 2D pitch to the close, ball-following broadcast camera."
   },
   "msgStadiumEmptyTitle": "Empty seats at {stadium}",
   "@msgStadiumEmptyTitle": {

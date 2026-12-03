@@ -39,6 +39,7 @@ import 'package:fnm/domain/services/manager/stints.dart';
 import 'package:fnm/domain/services/names/name_pool.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/domain/services/player/golden_generation.dart';
+import 'package:fnm/domain/services/player/selection_age_cap.dart';
 import 'package:fnm/domain/services/player/international_retirement.dart';
 import 'package:fnm/domain/services/player/learned_positions.dart';
 import 'package:fnm/domain/services/player/player_aging.dart';
@@ -315,12 +316,18 @@ class DriftPlayerRepository implements PlayerRepository {
     // [InternationalRetirement]). Every save-bound read passes the career, so
     // the manager's screens, the AI's selection and the world simulation all
     // agree on who is gone.
+    // A career that caps the nation's selection by age (see
+    // [SelectionAgeCap]) leaves out everyone at or over it, on the same
+    // selection reads.
     final selectable = careerId == null || includeIntlRetired
         ? pool
-        : InternationalRetirement.filterPool(
-            pool,
-            await internationalRetirements(careerId),
-            agingYears,
+        : SelectionAgeCap.filter(
+            InternationalRetirement.filterPool(
+              pool,
+              await internationalRetirements(careerId),
+              agingYears,
+            ),
+            await selectionAgeCap(careerId, nationId),
           );
     final name = await _namerFor(
       nationId,
@@ -1648,6 +1655,34 @@ class DriftPlayerRepository implements PlayerRepository {
     if (row == null) return false;
     yes.add(careerId);
     return true;
+  }
+
+  /// Each career's selection age caps by nation (see [SelectionAgeCap]),
+  /// read once. Only a career with a cap is kept: the campaign writes the
+  /// marker right after creating the career, and a read in between must not
+  /// pin a no (one small indexed query asks again).
+  final Map<int, Map<int, int>> _ageCaps = {};
+
+  @override
+  Future<int?> selectionAgeCap(int? careerId, int nationId) async {
+    if (careerId == null) return null;
+    final known = _ageCaps[careerId];
+    if (known != null) return known[nationId];
+    final rows =
+        await (_db.select(_db.drawsWatched)..where(
+              (t) =>
+                  t.careerId.equals(careerId) &
+                  t.cycle.equals(0) &
+                  t.kind.like('${SelectionAgeCap.prefix}%'),
+            ))
+            .get();
+    final caps = {
+      for (final r in rows)
+        if (SelectionAgeCap.decode(r.kind) case final c?)
+          c.nationId: c.underAge,
+    };
+    if (caps.isNotEmpty) _ageCaps[careerId] = caps;
+    return caps[nationId];
   }
 
   /// Careers known to carry a golden generation, per nation (see

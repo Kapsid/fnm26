@@ -1468,6 +1468,18 @@ const List<_League> _moreLeagues = [
     'Seminary United',
     'Castel Gandolfo Doves',
   ]),
+  // Antarctica (dormant): the stations' own sides, as their winter
+  // league has them.
+  _League('ata', 5, destination: false, [
+    'Port Meridian Huskies',
+    'Port Meridian Glaciers',
+    'Aurora Station Skuas',
+    'Halcyon Base Petrels',
+    'Frostmere Icebreakers',
+    'Bluefrost Rovers',
+    'Snowpetrel Point Albatross',
+    'Ice Shelf United',
+  ]),
   // Tonga
   _League('tga', 5, destination: false, [
     "Nuku'alofa Foxes",

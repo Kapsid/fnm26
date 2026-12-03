@@ -33,6 +33,7 @@ import 'package:fnm/domain/services/youth/youth_match_sim.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
+import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 
 /// The youth championships as the save plays them (1.2.0 stage 2): draws
@@ -740,7 +741,7 @@ class YouthSeasonService {
         pensFor: isHome ? score.homePens : score.awayPens,
         pensAgainst: isHome ? score.awayPens : score.homePens,
         rng: rng.fork(0x7E9),
-        seniorBar: side.seniorBar,
+        promoteBars: side.promoteBars,
         seniorSquad: side.seniorSquad,
       );
     }
@@ -793,14 +794,18 @@ class YouthSeasonService {
   /// The youth side's own discipline (owner answer 2): its rows of
   /// `player_absences`, never the senior side's. A ban is served by the
   /// side's next match; two bookings make a one-match ban, a red card one.
-  /// An injury in a youth match keeps the player out of youth matches only
-  /// (stored on the youth side's row): written to the senior row it would
-  /// change senior selection, and no senior match may change (stage 2).
+  ///
+  /// An injury is stored on the youth side's row too, and CARRIES OVER
+  /// (owner, 2026-12-03): every other side reads it
+  /// ([DriftAbsenceRepository.withInjuriesElsewhere]) and it runs down with
+  /// every match the nation plays at any level, this side's here, the other
+  /// youth side's ([DriftAbsenceRepository.serveInjuryMatch] below) and the
+  /// senior side's (`SeasonService`). It is the one way a youth match can
+  /// change a senior one (`youth_senior_fingerprint_test.dart`); bans stay
+  /// with the side that earned them.
   Future<void> _applyDiscipline(Career career, YouthMatchReport r) async {
-    final repo = DriftAbsenceRepository(
-      _ref.read(appDatabaseProvider),
-      team: r.teamId,
-    );
+    final db = _ref.read(appDatabaseProvider);
+    final repo = DriftAbsenceRepository(db, team: r.teamId);
     final before = await repo.forCareer(career.id);
     final after = <int, PlayerAbsence>{};
     for (final a in before.values) {
@@ -829,6 +834,54 @@ class YouthSeasonService {
       for (final a in after.values)
         if (a.isNotable) a,
     ]);
+    if (!_ref.read(youthInjuriesCarryOverProvider)) return;
+    // The other youth side's injuries run down with this match too.
+    final level = TeamId.levelOf(r.teamId) == TeamLevel.u21
+        ? TeamLevel.u19
+        : TeamLevel.u21;
+    await DriftAbsenceRepository(
+      db,
+      team: TeamId.of(TeamId.nationOf(r.teamId), level),
+    ).serveInjuryMatch(career.id);
+    if (r.injuries.isEmpty) return;
+    // The senior screens read the knock at once.
+    _ref
+      ..invalidate(squadDataProvider)
+      ..invalidate(tacticDataProvider)
+      ..invalidate(absenceOutlookProvider);
+    await _fileInjuries(career, r);
+  }
+
+  /// The inbox's word on a youth injury that keeps a man out of the senior
+  /// squad (owner, 2026-12-03), whether or not youth pop-ups are on: it is
+  /// senior news. Only for a man in the senior squad (named, or the best 23
+  /// with nobody named).
+  Future<void> _fileInjuries(Career career, YouthMatchReport r) async {
+    final senior = await _senior(career);
+    if (senior == null) return;
+    final hurt = [
+      for (final e in r.injuries.entries)
+        if (senior.squad.contains(e.key)) e,
+    ];
+    if (hurt.isEmpty) return;
+    final names = {for (final p in senior.pool) p.id: p.name};
+    final level = TeamId.levelOf(r.teamId) == TeamLevel.u21 ? 'U-21' : 'U-19';
+    final l = _ref.read(appLocalizationsProvider);
+    final f = await _repo.byId(r.fixtureId);
+    for (final e in hurt) {
+      final name = names[e.key] ?? '';
+      await _ref
+          .read(competitionRepositoryProvider)
+          .addTextMessage(
+            l: l,
+            careerId: career.id,
+            dedupKey: 'youthInj:${r.fixtureId}:${e.key}',
+            category: 'injury',
+            title: MsgText(MsgKey.youthInjuryTitle, [name, level]),
+            body: MsgText(MsgKey.youthInjuryBody, [name, level, e.value]),
+            year: (f?.date ?? career.inGameDate).year,
+          );
+    }
   }
 
   /// The coach's report in the inbox: only when the manager asked for youth
@@ -924,7 +977,7 @@ class YouthSeasonService {
     var squad = const <Player>[];
     var eligible = const <Player>[];
     var seniorSquad = const <int>{};
-    int? seniorBar;
+    var promoteBars = const <PositionCategory, int>{};
     try {
       final squads = await _read(youthSquadsProvider(career.id).future);
       squad =
@@ -936,20 +989,27 @@ class YouthSeasonService {
             ? [...pools.split.u21, ...pools.split.u19]
             : pools.split.u19;
       }
-      final senior = await _read(squadDataProvider(career.id).future);
-      if (senior != null) {
-        seniorSquad = senior.callUps;
-        final best = [...senior.pool]
-          ..sort((a, b) => b.overall.compareTo(a.overall));
-        if (best.length >= 23) seniorBar = best[22].overall;
+      if (await _senior(career) case final senior?) {
+        seniorSquad = senior.squad;
+        promoteBars = YouthMatchSim.promoteBarsFor(
+          seniorPool: senior.pool,
+          seniorSquad: seniorSquad,
+        );
       }
     } on Object catch (e, st) {
       AppLog.error('youth side', e, st);
     }
-    final absent = await DriftAbsenceRepository(
-      _ref.read(appDatabaseProvider),
-      team: teamId,
-    ).forCareer(career.id);
+    // The side's own bans and injuries and, as youth injuries carry over
+    // (owner, 2026-12-03), the senior side's and the other youth side's
+    // injuries: a man hurt anywhere is hurt here.
+    final absent =
+        await DriftAbsenceRepository(
+          _ref.read(appDatabaseProvider),
+          team: teamId,
+        ).withInjuriesElsewhere(
+          career.id,
+          carry: _ref.read(youthInjuriesCarryOverProvider),
+        );
     final available = [
       for (final p in squad)
         if (absent[p.id]?.isAvailable ?? true) p,
@@ -962,9 +1022,30 @@ class YouthSeasonService {
       bestXi: bestXi,
       bonus: bonus,
       playedBy: playedBy,
-      seniorBar: seniorBar,
+      promoteBars: promoteBars,
       seniorSquad: seniorSquad,
     );
+  }
+
+  /// The senior side as the youth sides read it: its pool (17 and over)
+  /// and its squad, the one the manager named or, with nobody named (every
+  /// senior counts as called up), the best 23. Null without a senior side.
+  Future<({List<Player> pool, Set<int> squad})?> _senior(Career career) async {
+    final senior = await _read(squadDataProvider(career.id).future);
+    if (senior == null) return null;
+    final pool = [
+      for (final p in senior.pool)
+        if (p.age >= PlayerLifecycle.seniorMinAge) p,
+    ];
+    final squad = senior.hasPreviousSquad
+        ? senior.callUps
+        : {
+            for (final p in ([
+              ...pool,
+            ]..sort((a, b) => b.overall.compareTo(a.overall))).take(23))
+              p.id,
+          };
+    return (pool: pool, squad: squad);
   }
 
   Future<Formation> _formation(
@@ -1009,7 +1090,7 @@ class _Side {
     required this.bestXi,
     required this.bonus,
     required this.playedBy,
-    required this.seniorBar,
+    required this.promoteBars,
     required this.seniorSquad,
   });
 
@@ -1017,7 +1098,7 @@ class _Side {
   final List<Player> bestXi;
   final int bonus;
   final String playedBy;
-  final int? seniorBar;
+  final Map<PositionCategory, int> promoteBars;
   final Set<int> seniorSquad;
 
   /// The side's strength, from the world's reading [base] of it.

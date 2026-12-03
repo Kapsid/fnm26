@@ -12874,6 +12874,98 @@ class AppLocalizationsHu extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Bejutni az elődöntőbe';
 
   @override
+  String get campaignFallenGiantTitle => 'A bukott óriás';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spanyolország a 40. helyről, csak 22 év alattiakkal, két cikluson át';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Egy botrány a szövetségben megbuktatta a régi gárdát: minden tapasztalt játékos eltiltva, és az ország, amely egykor uralta a világot, a világranglista 40. helyéről indul. A vezetőség a fiataloknak adta a mezt. Két cikluson át csak 22 év alatti játékosokat választhatsz, és a sajtó már a nagy újjáépítésről beszél. Vidd el őket egy világbajnokságra, aztán az elődöntőbe, és ha a fiúk készen állnak, a címig.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Megnyerni a világbajnokságot két cikluson belül';
+
+  @override
+  String get campaignStars1FallenGiant => 'Kijutni egy világbajnokságra';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Bejutni egy világbajnokság elődöntőjébe';
+
+  @override
+  String get campaignStars3FallenGiant => 'Megnyerni a világbajnokságot';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Szabály: csak $age év alatti játékosok választhatók, akár te választasz, akár bárki más helyetted. Egy játékos abban az idényben esik ki, amikor betölti a $age. évét.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Csak $age év alattiak: a régi gárda eltiltva, és senki, aki $age éves vagy idősebb, nem hívható meg.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'A vezetőség az évszázad újjáépítésének nevezi, a sajtó pedig már nem kérdez a botrányról.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Az újjáépítés nem fejeződött be. A vezetőség köszöni a türelmedet, és a fiatalok, akikben bíztál, nem felejtik el.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarktisz XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Az Antarktisz csatlakozik Óceániához a kutatóállomások személyzetéből álló kerettel, vég nélkül';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Óceánia legújabb tagjának nincsenek városai, klubjai, sem futballmúltja. A kerete a kutatóállomások tudósai, mérnökei, szakácsai és pilótái, a hazai meccseit pedig fagyott pályákon játssza a világ végén. Minden pont siker. Vidd őket olyan messzire, amennyire csak lehet: az első pont, az első győzelem, és egy nap Óceánia selejtezőjének döntő köre.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Megszerezni az Antarktisz első pontját';
+
+  @override
+  String get campaignStars1Antarctica => 'Első pont tétmeccsen';
+
+  @override
+  String get campaignStars2Antarctica => 'Első tétmeccs megnyerése';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Eljutni Óceánia vb-selejtezőjének döntő körébe';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Az állomások a rádióban hallották. Valahol a jégen egy szakács még mindig ünnepel.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Ezúttal a jég nyert. Az állomások így is büszkék rád.';
+
+  @override
+  String get campaignFirstGoal => 'Első tétmeccsgól';
+
+  @override
+  String get campaignFirstPoint => 'Első pont';
+
+  @override
+  String get campaignFirstWin => 'Első győzelem';
+
+  @override
+  String get campaignFirstFinalRound => 'Óceánia döntő köre';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Következő: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Egy ciklus';
 
   @override
@@ -19447,8 +19539,45 @@ class AppLocalizationsHu extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Aranygól a hosszabbításban';
 
   @override
+  String get classicNationEastGermany => 'NDK';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Holland Kelet-India';
+
+  @override
+  String get classicFinalRound => 'Döntő csoport';
+
+  @override
+  String get classicReplay => 'Újrajátszás';
+
+  @override
+  String get classicRuleKnockout => 'Egyenes kiesés az első fordulótól';
+
+  @override
+  String get classicRuleReplays =>
+      'A hosszabbítás után döntetlen meccset újrajátsszák';
+
+  @override
+  String get classicRuleSeeded =>
+      'Csoportonként két kiemelt, akik csak a nem kiemeltekkel játszanak';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Nincs döntő: négycsapatos döntő csoport dönt a címről';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Második csoportkör: a két győztes játssza a döntőt';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Nincs bronzmérkőzés';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Minden klasszikus torna: játszd újra az 1982-es, az 1986-os, az 1990-es, a 2002-es, a 2010-es és a 2022-es világbajnokságot is, a valódi sorsolásokkal.';
+      'Minden klasszikus torna: játszd újra az 1930-as, az 1958-as, az 1962-es, az 1970-es, az 1982-es, az 1986-os, az 1990-es, a 2002-es, a 2010-es és a 2022-es világbajnokságot is, a valódi sorsolásokkal.';
 
   @override
   String get editorClassicBlurb =>
@@ -19883,6 +20012,33 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Játssza le a segítő';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) megsérült';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches meccsről',
+      one: '1 meccsről',
+    );
+    return '$name ($team) megsérült, és $_temp0 kiesik. A felnőttcsapatból is kiesik.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Sérült ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Klasszikus nézet';
+
+  @override
+  String get pitchViewImmersive => 'Magával ragadó nézet';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

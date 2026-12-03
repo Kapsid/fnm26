@@ -241,6 +241,8 @@ abstract final class NationGeography {
     'TAH': 'polynesia',
     'TGA': 'polynesia',
     'VAN': 'melanesia',
+    // Antarctica, a dormant nation: nobody's neighbour.
+    'ATA': 'antarctica',
   };
 
   /// The subregion for [code], falling back to [fallback] (e.g. the

@@ -38,10 +38,29 @@ abstract final class ClassicNations {
   /// kit (an edition team's `display`; see `classicNationName`).
   static const int czechoslovakiaId = DormantNations.czechoslovakiaId;
 
+  /// East Germany played 1974, in the same group as West Germany (who
+  /// plays as Germany), so it needs a nation of its own: classic-only, like
+  /// Russia, with its own flag (`gdr.svg`) and German names (Germany's
+  /// pool). Its id is far above every nation the game hands out.
+  static const int eastGermanyId = 900;
+
+  static const Nation eastGermany = Nation(
+    id: eastGermanyId,
+    name: 'East Germany',
+    code: 'GDR',
+    confederation: Confederation.europe,
+    ranking: 60,
+    primaryColor: '#1C3F94',
+  );
+
+  /// The nation whose name pool a classic-only nation borrows.
+  static const Map<int, int> poolOf = {eastGermanyId: 20};
+
   /// Every classic-only nation, by id.
   static const Map<int, Nation> extra = {
     russiaId: russia,
     czechoslovakiaId: DormantNations.czechoslovakia,
+    eastGermanyId: eastGermany,
   };
 
   /// The name pools of the classic-only nations: common Russian given names

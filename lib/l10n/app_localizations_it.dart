@@ -13000,6 +13000,101 @@ class AppLocalizationsIt extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Arrivare in semifinale';
 
   @override
+  String get campaignFallenGiantTitle => 'Il gigante caduto';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spagna, dal 40º posto, solo con under 22, per due cicli';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Uno scandalo in federazione ha travolto la vecchia guardia: tutti i giocatori esperti sono squalificati e il paese che un tempo dominava il mondo parte 40º nel ranking. La dirigenza ha affidato la maglia ai giovani. Per due cicli puoi convocare solo giocatori sotto i 22 anni, e la stampa parla già della grande ricostruzione. Portali a un Campionato del mondo, poi in semifinale e, se i ragazzi sono pronti, al titolo.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Vincere il Campionato del mondo entro due cicli';
+
+  @override
+  String get campaignStars1FallenGiant =>
+      'Qualificarsi per un Campionato del mondo';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Raggiungere una semifinale del Campionato del mondo';
+
+  @override
+  String get campaignStars3FallenGiant => 'Vincere il Campionato del mondo';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Regola: possono essere selezionati solo giocatori sotto i $age anni, da te o da chiunque scelga per te. Un giocatore esce nella stagione in cui compie $age anni.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Solo under $age: la vecchia guardia è squalificata e nessuno di $age anni o più può essere convocato.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'La dirigenza parla della ricostruzione del secolo, e la stampa ha smesso di chiedere dello scandalo.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'La ricostruzione non è finita. La dirigenza ti ringrazia per la pazienza, e i giovani a cui hai dato fiducia non lo dimenticheranno.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antartide XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'L’Antartide entra in Oceania con una rosa di personale delle basi di ricerca, senza fine';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Il membro più giovane dell’Oceania non ha città, né club, né storia calcistica. La sua rosa sono gli scienziati, i tecnici, i cuochi e i piloti delle basi di ricerca, e gioca in casa su campi ghiacciati in fondo al mondo. Ogni punto è un successo. Portali più lontano possibile: un primo punto, una prima vittoria e, un giorno, il turno finale delle qualificazioni dell’Oceania.';
+
+  @override
+  String get campaignAntarcticaGoal =>
+      'Conquistare il primo punto dell’Antartide';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Conquistare un primo punto in una partita ufficiale';
+
+  @override
+  String get campaignStars2Antarctica => 'Vincere una prima partita ufficiale';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Raggiungere il turno finale delle qualificazioni dell’Oceania al Campionato del mondo';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Le basi l’hanno sentito alla radio. Da qualche parte sul ghiaccio, un cuoco sta ancora festeggiando.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Questa volta ha vinto il ghiaccio. Le basi sono comunque orgogliose di te.';
+
+  @override
+  String get campaignFirstGoal => 'Primo gol ufficiale';
+
+  @override
+  String get campaignFirstPoint => 'Primo punto';
+
+  @override
+  String get campaignFirstWin => 'Prima vittoria';
+
+  @override
+  String get campaignFirstFinalRound => 'Turno finale dell’Oceania';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Prossimo: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Un ciclo';
 
   @override
@@ -19595,8 +19690,45 @@ class AppLocalizationsIt extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Golden gol nei supplementari';
 
   @override
+  String get classicNationEastGermany => 'Germania Est';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Indie orientali olandesi';
+
+  @override
+  String get classicFinalRound => 'Girone finale';
+
+  @override
+  String get classicReplay => 'Ripetizione';
+
+  @override
+  String get classicRuleKnockout => 'Eliminazione diretta dal primo turno';
+
+  @override
+  String get classicRuleReplays =>
+      'Un pareggio dopo i supplementari si rigioca';
+
+  @override
+  String get classicRuleSeeded =>
+      'Due teste di serie per girone, che affrontano solo le altre due';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Nessuna finale: un girone finale a quattro assegna il titolo';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Una seconda fase a gironi: le due vincitrici giocano la finale';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Nessuna finale per il terzo posto';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Tutte le coppe classiche: rivivi anche i Campionati del mondo 1982, 1986, 1990, 2002, 2010 e 2022, con i loro veri sorteggi.';
+      'Tutte le coppe classiche: rivivi anche i Campionati del mondo 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 e 2022, con i loro veri sorteggi.';
 
   @override
   String get editorClassicBlurb =>
@@ -20034,6 +20166,33 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Lascia giocare il vice';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) infortunato';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches partite',
+      one: '1 partita',
+    );
+    return '$name ($team) ha preso una botta e starà fuori per $_temp0. Salterà anche la Nazionale A.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Infortunato ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Vista classica';
+
+  @override
+  String get pitchViewImmersive => 'Vista immersiva';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

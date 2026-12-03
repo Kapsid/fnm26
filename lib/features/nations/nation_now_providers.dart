@@ -3,7 +3,9 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/repositories/drift_absence_repository.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/formation.dart';
@@ -160,9 +162,11 @@ nationNowProvider = FutureProvider.autoDispose
             if (id != null && data!.byId[id] != null) data.byId[id]!,
         ];
       } else {
-        final absences = await ref
-            .watch(absenceRepositoryProvider)
-            .forCareer(arg.careerId);
+        final absences = await absencesWithCarried(
+          ref.watch(absenceRepositoryProvider),
+          arg.careerId,
+          carry: ref.watch(youthInjuriesCarryOverProvider),
+        );
         pool = selectable(
           await careerPoolOf(ref, career, arg.nationId),
           absences,

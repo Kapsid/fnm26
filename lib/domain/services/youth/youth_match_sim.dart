@@ -134,15 +134,60 @@ abstract final class YouthMatchSim {
     return (homePens: h, awayPens: a);
   }
 
+  /// How close to the 23rd-best senior man of his line a youth player must
+  /// come for "call him up" (owner, 2026-12-03).
+  static const int promoteWithin = 2;
+
+  /// The overall a youth man of each line needs for the coach to put him
+  /// forward for the senior side (owner, 2026-12-03): within
+  /// [promoteWithin] of the 23rd-best senior player of his line (the
+  /// weakest of his line among the [seniorPool]'s best 23), or better than
+  /// the weakest of his line in the senior squad ([seniorSquad]). Pure; the
+  /// lower of the two bars wins. A line with neither has no bar.
+  static Map<PositionCategory, int> promoteBarsFor({
+    required List<Player> seniorPool,
+    required Set<int> seniorSquad,
+  }) {
+    final best = [...seniorPool]
+      ..sort((a, b) {
+        final c = b.overall.compareTo(a.overall);
+        return c != 0 ? c : a.id.compareTo(b.id);
+      });
+    final bars = <PositionCategory, int>{};
+    void lower(PositionCategory line, int bar) {
+      final was = bars[line];
+      if (was == null || bar < was) bars[line] = bar;
+    }
+
+    final top = <PositionCategory, int>{};
+    for (final p in best.take(23)) {
+      top[p.position.category] = p.overall; // sorted: the last is the weakest
+    }
+    for (final e in top.entries) {
+      lower(e.key, e.value - promoteWithin);
+    }
+    final weakest = <PositionCategory, int>{};
+    for (final p in seniorPool) {
+      if (!seniorSquad.contains(p.id)) continue;
+      final line = p.position.category;
+      final was = weakest[line];
+      if (was == null || p.overall < was) weakest[line] = p.overall;
+    }
+    for (final e in weakest.entries) {
+      lower(e.key, e.value + 1);
+    }
+    return bars;
+  }
+
   /// What the manager's side did in a match it [scored] [conceded] in: who
   /// scored, who was booked or sent off, who was hurt and for how long,
   /// the best man on the pitch, and the coach's one recommendation. On
   /// [rng] (forked off the match's own stream).
   ///
-  /// [seniorBar] is the level a man needs to be worth a senior call (the
-  /// weakest of the senior squad); his side's best man above it, and not in
-  /// the senior squad already ([seniorSquad]), is the one the coach puts
-  /// forward.
+  /// [promoteBars] is the level a man of each line needs to be worth a
+  /// senior call ([promoteBarsFor]); his side's best man at or above his
+  /// line's bar, and not in the senior squad already ([seniorSquad]), is the
+  /// one the coach puts forward. A line with no bar puts nobody forward.
   static YouthMatchReport report({
     required int fixtureId,
     required int teamId,
@@ -151,7 +196,7 @@ abstract final class YouthMatchSim {
     required int scored,
     required int conceded,
     required SeededRng rng,
-    int? seniorBar,
+    Map<PositionCategory, int> promoteBars = const {},
     Set<int> seniorSquad = const {},
     int? pensFor,
     int? pensAgainst,
@@ -204,9 +249,8 @@ abstract final class YouthMatchSim {
     }
     final ready = [
       for (final p in xi)
-        if (seniorBar != null &&
-            p.overall >= seniorBar &&
-            !seniorSquad.contains(p.id))
+        if (promoteBars[p.position.category] case final bar?
+            when p.overall >= bar && !seniorSquad.contains(p.id))
           p,
     ]..sort((a, b) => b.overall.compareTo(a.overall));
     final YouthRecommendation rec;
