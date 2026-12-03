@@ -20312,4 +20312,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'مصاب (⁨$team⁩)';
   }
+
+  @override
+  String get pitchViewClassic => 'العرض الكلاسيكي';
+
+  @override
+  String get pitchViewImmersive => 'العرض الغامر';
 }

@@ -20261,4 +20261,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Травма ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Классический вид';
+
+  @override
+  String get pitchViewImmersive => 'Иммерсивный вид';
 }

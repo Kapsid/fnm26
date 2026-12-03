@@ -30784,5 +30784,13 @@
         "type": "String"
       }
     }
+  },
+  "pitchViewClassic": "Classic view",
+  "@pitchViewClassic": {
+    "description": "Tooltip of the match screen key that switches the 2D pitch back to its classic whole-ground framing."
+  },
+  "pitchViewImmersive": "Immersive view",
+  "@pitchViewImmersive": {
+    "description": "Tooltip of the match screen key that switches the 2D pitch to the close, ball-following broadcast camera."
   }
 }

@@ -19902,4 +19902,10 @@ class AppLocalizationsId extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Cedera ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Tampilan klasik';
+
+  @override
+  String get pitchViewImmersive => 'Tampilan imersif';
 }

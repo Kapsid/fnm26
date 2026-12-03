@@ -5020,5 +5020,7 @@
   "youthLetAssistantPlay": "アシスタントに任せる",
   "youthInjuryTitle": "{name} ({team})が負傷",
   "youthInjuryBody": "{name} ({team})は負傷し、{matches, plural, other{{matches}試合}}欠場します。 A代表も欠場します。",
-  "absenceInjuredWith": "負傷 ({team})"
+  "absenceInjuredWith": "負傷 ({team})",
+  "pitchViewClassic": "クラシック表示",
+  "pitchViewImmersive": "イマーシブ表示"
 }

@@ -19839,4 +19839,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Chấn thương ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Chế độ xem cổ điển';
+
+  @override
+  String get pitchViewImmersive => 'Chế độ xem nhập vai';
 }

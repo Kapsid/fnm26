@@ -5020,5 +5020,7 @@
   "youthLetAssistantPlay": "Låt assistenten spela den",
   "youthInjuryTitle": "{name} ({team}) skadad",
   "youthInjuryBody": "{name} ({team}) fick en smäll och är borta i {matches, plural, one{1 match} other{{matches} matcher}}. Han är borta även för A-landslaget.",
-  "absenceInjuredWith": "Skadad ({team})"
+  "absenceInjuredWith": "Skadad ({team})",
+  "pitchViewClassic": "Klassisk vy",
+  "pitchViewImmersive": "Uppslukande vy"
 }

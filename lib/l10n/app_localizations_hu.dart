@@ -19941,4 +19941,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Sérült ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Klasszikus nézet';
+
+  @override
+  String get pitchViewImmersive => 'Magával ragadó nézet';
 }

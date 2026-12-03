@@ -20092,4 +20092,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Geblesseerd ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Klassieke weergave';
+
+  @override
+  String get pitchViewImmersive => 'Meeslepende weergave';
 }

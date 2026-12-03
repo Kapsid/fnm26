@@ -5020,5 +5020,7 @@
   "youthLetAssistantPlay": "Ať to odehraje asistent",
   "youthInjuryTitle": "{name} ({team}) je zraněný",
   "youthInjuryBody": "{name} ({team}) se zranil a chybí {matches, plural, one{1 zápas} few{{matches} zápasy} other{{matches} zápasů}}. Chybí i A-týmu.",
-  "absenceInjuredWith": "Zraněn ({team})"
+  "absenceInjuredWith": "Zraněn ({team})",
+  "pitchViewClassic": "Klasický pohled",
+  "pitchViewImmersive": "Pohlcující pohled"
 }

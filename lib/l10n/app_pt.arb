@@ -5020,5 +5020,7 @@
   "youthLetAssistantPlay": "Deixar o auxiliar jogar",
   "youthInjuryTitle": "{name} ({team}) lesionado",
   "youthInjuryBody": "{name} ({team}) sofreu uma pancada e fica fora por {matches, plural, one{1 jogo} other{{matches} jogos}}. Também desfalca a Seleção A.",
-  "absenceInjuredWith": "Lesionado ({team})"
+  "absenceInjuredWith": "Lesionado ({team})",
+  "pitchViewClassic": "Vista clássica",
+  "pitchViewImmersive": "Vista imersiva"
 }
