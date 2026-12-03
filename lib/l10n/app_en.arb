@@ -30802,5 +30802,80 @@
         "type": "String"
       }
     }
+  },
+  "resultsStageFirstRound": "First round",
+  "@resultsStageFirstRound": {
+    "description": "Round label: the first round of Asia's joint qualifying (two-legged ties)."
+  },
+  "newsAfcFirstRoundTitle": "Asian first round: {opponent} over two legs",
+  "@newsAfcFirstRoundTitle": {
+    "description": "Inbox title: the manager's Asian first-round qualifying tie, home and away.",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "newsAfcFirstRoundBody": "Home and away in September. The winner on aggregate goes into the second round's groups; the loser is out of World Championship qualifying but plays on for a place at the continental championship.",
+  "@newsAfcFirstRoundBody": {
+    "description": "Inbox body: what the Asian first-round qualifying tie decides."
+  },
+  "newsAfcSecondRoundBody": "The second round is drawn. Your group: {rivals}. The top two of each group go into the third round of World Championship qualifying and straight into the {cup}; the rest play on for the {cup}.",
+  "@newsAfcSecondRoundBody": {
+    "description": "Inbox body: Asia's joint second-round qualifying groups are drawn; names the manager's group rivals and the continental championship.",
+    "placeholders": {
+      "rivals": {
+        "type": "String"
+      },
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "newsAfcAcPlayoffTitle": "Play-off round: {opponent} over two legs",
+  "@newsAfcAcPlayoffTitle": {
+    "description": "Inbox title: the manager's two-legged play-off tie for a place in the continental championship's final qualifying groups (Asia).",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "newsAfcAcPlayoffBody": "Home and away in September, for a place in the last round of {cup} qualifying. Level on aggregate, it goes to extra time and penalties.",
+  "@newsAfcAcPlayoffBody": {
+    "description": "Inbox body: what the two-legged play-off round decides: a place in the continental championship's final qualifying groups.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "newsAfcAcGroupsBody": "The last round of {cup} qualifying is drawn. Your group: {rivals}. Only the group winners go through.",
+  "@newsAfcAcGroupsBody": {
+    "description": "Inbox body: the continental championship's final qualifying groups are drawn (Asia); names the manager's group rivals. Only group winners qualify.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "rivals": {
+        "type": "String"
+      }
+    }
+  },
+  "newsAfcWcOutTitle": "World Championship hopes over",
+  "@newsAfcWcOutTitle": {
+    "description": "Inbox title: the manager's nation is out of World Championship qualifying in Asia's early rounds."
+  },
+  "newsAfcWcOutBody": "Out of qualifying for the World Championship {year}. The {cup} is still there to play for.",
+  "@newsAfcWcOutBody": {
+    "description": "Inbox body: out of World Championship qualifying for the given year in Asia's early rounds; the continental championship is still to play for.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "cup": {
+        "type": "String"
+      }
+    }
   }
 }

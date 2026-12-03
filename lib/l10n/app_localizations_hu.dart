@@ -19933,4 +19933,44 @@ class AppLocalizationsHu extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, második kiírás';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Első forduló';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Ázsiai első forduló: $opponent oda-vissza';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Oda-vissza szeptemberben. Az összesítésben jobb a második forduló csoportjaiba kerül; a vesztes kiesik a világbajnoki selejtezőből, de tovább küzd a kontinensbajnoki helyért.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Kisorsolták a második fordulót. A csoportotok: $rivals. Minden csoport első két helyezettje a világbajnoki selejtező harmadik fordulójába és egyenesen a(z) $cup tornára jut; a többiek tovább játszanak a(z) $cup helyekért.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Pótselejtező: $opponent oda-vissza';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Oda-vissza szeptemberben a(z) $cup selejtezőjének utolsó fordulójába jutásért. Összesítésben döntetlennél hosszabbítás és tizenegyesek.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Kisorsolták a(z) $cup selejtezőjének utolsó fordulóját. A csoportotok: $rivals. Csak a csoportgyőztesek jutnak tovább.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Vége a világbajnoki álomnak';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Kiestünk a $year-es világbajnokság selejtezőjéből. A(z) $cup még hátravan.';
+  }
 }

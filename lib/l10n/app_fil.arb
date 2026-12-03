@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Manalo sa Southern African Cup.",
   "newsBiennialQualDrawTitle": "Draw ng qualifying ng {cup}",
   "newsBiennialQualDrawBody": "Na-draw na ang qualifying para sa {cup} {year}. Ang grupo ninyo: {rivals}. Uusad ang mga nanguna at ang pinakamahusay na pumangalawa.",
-  "objectiveSecondEdition": "{cup}, ikalawang edisyon"
+  "objectiveSecondEdition": "{cup}, ikalawang edisyon",
+  "resultsStageFirstRound": "Unang round",
+  "newsAfcFirstRoundTitle": "Unang round sa Asya: {opponent} sa dalawang leg",
+  "newsAfcFirstRoundBody": "Home at away sa Setyembre. Ang mananalo sa aggregate ay papasok sa mga grupo ng ikalawang round; ang matatalo ay laglag na sa qualifying ng world championship pero maglalaro pa para sa puwesto sa continental championship.",
+  "newsAfcSecondRoundBody": "Na-draw na ang ikalawang round. Ang grupo ninyo: {rivals}. Ang top two ng bawat grupo ay papasok sa ikatlong round ng qualifying ng world championship at diretso sa {cup}; ang iba ay maglalaro pa para sa {cup}.",
+  "newsAfcAcPlayoffTitle": "Play-off round: {opponent} sa dalawang leg",
+  "newsAfcAcPlayoffBody": "Home at away sa Setyembre, para sa puwesto sa huling round ng qualifying ng {cup}. Kung patas sa aggregate, may extra time at penalties.",
+  "newsAfcAcGroupsBody": "Na-draw na ang huling round ng qualifying ng {cup}. Ang grupo ninyo: {rivals}. Ang mga nanguna lang sa grupo ang uusad.",
+  "newsAfcWcOutTitle": "Tapos na ang pangarap sa world championship",
+  "newsAfcWcOutBody": "Laglag na sa qualifying para sa world championship {year}. May {cup} pang paglalabanan."
 }

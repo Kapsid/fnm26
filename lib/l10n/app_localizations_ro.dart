@@ -20418,4 +20418,44 @@ class AppLocalizationsRo extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, a doua ediție';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Primul tur';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Primul tur asiatic: $opponent în dublă manșă';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Tur și retur în septembrie. Câștigătoarea la general merge în grupele turului doi; învinsa iese din preliminariile campionatului mondial, dar joacă mai departe pentru un loc la campionatul continental.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Turul doi a fost tras la sorți. Grupa voastră: $rivals. Primele două din fiecare grupă merg în turul trei al preliminariilor campionatului mondial și direct la $cup; celelalte joacă mai departe pentru $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Baraj: $opponent în dublă manșă';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Tur și retur în septembrie, pentru un loc în ultimul tur al preliminariilor $cup. La egalitate la general, prelungiri și penalty-uri.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Ultimul tur al preliminariilor $cup a fost tras la sorți. Grupa voastră: $rivals. Se califică doar câștigătoarele grupelor.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'S-a terminat visul mondial';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Eliminați din preliminariile campionatului mondial $year. Mai este de jucat pentru $cup.';
+  }
 }

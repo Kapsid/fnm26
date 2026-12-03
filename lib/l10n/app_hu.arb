@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Nyerd meg a Dél-afrikai Kupát.",
   "newsBiennialQualDrawTitle": "{cup}: selejtezősorsolás",
   "newsBiennialQualDrawBody": "Kisorsolták a {cup} {year} selejtezőjét. A csoportotok: {rivals}. A csoportgyőztesek és a legjobb másodikok jutnak tovább.",
-  "objectiveSecondEdition": "{cup}, második kiírás"
+  "objectiveSecondEdition": "{cup}, második kiírás",
+  "resultsStageFirstRound": "Első forduló",
+  "newsAfcFirstRoundTitle": "Ázsiai első forduló: {opponent} oda-vissza",
+  "newsAfcFirstRoundBody": "Oda-vissza szeptemberben. Az összesítésben jobb a második forduló csoportjaiba kerül; a vesztes kiesik a világbajnoki selejtezőből, de tovább küzd a kontinensbajnoki helyért.",
+  "newsAfcSecondRoundBody": "Kisorsolták a második fordulót. A csoportotok: {rivals}. Minden csoport első két helyezettje a világbajnoki selejtező harmadik fordulójába és egyenesen a(z) {cup} tornára jut; a többiek tovább játszanak a(z) {cup} helyekért.",
+  "newsAfcAcPlayoffTitle": "Pótselejtező: {opponent} oda-vissza",
+  "newsAfcAcPlayoffBody": "Oda-vissza szeptemberben a(z) {cup} selejtezőjének utolsó fordulójába jutásért. Összesítésben döntetlennél hosszabbítás és tizenegyesek.",
+  "newsAfcAcGroupsBody": "Kisorsolták a(z) {cup} selejtezőjének utolsó fordulóját. A csoportotok: {rivals}. Csak a csoportgyőztesek jutnak tovább.",
+  "newsAfcWcOutTitle": "Vége a világbajnoki álomnak",
+  "newsAfcWcOutBody": "Kiestünk a {year}-es világbajnokság selejtezőjéből. A(z) {cup} még hátravan."
 }

@@ -19833,4 +19833,44 @@ class AppLocalizationsVi extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, kỳ thứ hai';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Vòng một';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Vòng một châu Á: $opponent hai lượt trận';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Lượt đi và lượt về vào tháng Chín. Đội thắng chung cuộc vào vòng bảng thứ hai; đội thua bị loại khỏi vòng loại giải vô địch thế giới nhưng vẫn tranh vé dự giải vô địch châu lục.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Vòng hai đã được bốc thăm. Bảng của bạn: $rivals. Hai đội đầu mỗi bảng vào vòng ba vòng loại giải vô địch thế giới và giành vé thẳng dự $cup; các đội còn lại tiếp tục tranh vé $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Vòng play-off: $opponent hai lượt trận';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Lượt đi và lượt về vào tháng Chín, tranh suất vào vòng cuối vòng loại $cup. Nếu hòa tổng tỷ số sẽ đá hiệp phụ và luân lưu.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Vòng cuối vòng loại $cup đã được bốc thăm. Bảng của bạn: $rivals. Chỉ các đội nhất bảng giành vé.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Giấc mơ vô địch thế giới khép lại';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Bị loại khỏi vòng loại giải vô địch thế giới $year. Vẫn còn $cup để tranh đấu.';
+  }
 }

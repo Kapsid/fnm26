@@ -20251,4 +20251,44 @@ class AppLocalizationsRu extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, второй розыгрыш';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Первый раунд';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Первый азиатский раунд: $opponent в двух матчах';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Дома и в гостях в сентябре. Победитель по сумме двух матчей выходит в группы второго раунда; проигравший выбывает из отбора на чемпионат мира, но продолжает борьбу за место на чемпионате континента.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Второй раунд разыгран. Ваша группа: $rivals. Две лучшие команды каждой группы выходят в третий раунд отбора на чемпионат мира и сразу на $cup; остальные продолжают борьбу за $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Стыковой раунд: $opponent в двух матчах';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Дома и в гостях в сентябре за место в последнем раунде отбора на $cup. При равенстве по сумме — дополнительное время и пенальти.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Проведена жеребьёвка последнего раунда отбора на $cup. Ваша группа: $rivals. Проходят только победители групп.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Мечта о чемпионате мира закончилась';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Вылетели из отбора на чемпионат мира $year. За $cup ещё можно побороться.';
+  }
 }

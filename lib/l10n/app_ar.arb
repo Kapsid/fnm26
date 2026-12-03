@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "اربح كأس الجنوب الأفريقي.",
   "newsBiennialQualDrawTitle": "قرعة تصفيات {cup}",
   "newsBiennialQualDrawBody": "أُجريت قرعة تصفيات {cup} {year}. مجموعتكم: {rivals}. يتأهل المتصدرون وأفضل أصحاب المركز الثاني.",
-  "objectiveSecondEdition": "{cup}، النسخة الثانية"
+  "objectiveSecondEdition": "{cup}، النسخة الثانية",
+  "resultsStageFirstRound": "الدور الأول",
+  "newsAfcFirstRoundTitle": "الدور الآسيوي الأول: {opponent} ذهابًا وإيابًا",
+  "newsAfcFirstRoundBody": "ذهابًا وإيابًا في سبتمبر. يتأهل الفائز بمجموع المباراتين إلى مجموعات الدور الثاني؛ أما الخاسر فيودّع تصفيات بطولة العالم لكنه يواصل المنافسة على مقعد في البطولة القارية.",
+  "newsAfcSecondRoundBody": "أُجريت قرعة الدور الثاني. مجموعتكم: {rivals}. يتأهل أول اثنين من كل مجموعة إلى الدور الثالث من تصفيات بطولة العالم ومباشرة إلى {cup}؛ ويواصل الباقون المنافسة على {cup}.",
+  "newsAfcAcPlayoffTitle": "الملحق: {opponent} ذهابًا وإيابًا",
+  "newsAfcAcPlayoffBody": "ذهابًا وإيابًا في سبتمبر على مقعد في الدور الأخير من تصفيات {cup}. وعند التعادل في المجموع تُلعب أشواط إضافية ثم ركلات الترجيح.",
+  "newsAfcAcGroupsBody": "أُجريت قرعة الدور الأخير من تصفيات {cup}. مجموعتكم: {rivals}. يتأهل متصدرو المجموعات فقط.",
+  "newsAfcWcOutTitle": "انتهى حلم بطولة العالم",
+  "newsAfcWcOutBody": "خرجنا من تصفيات بطولة العالم {year}. ولا تزال {cup} في المتناول."
 }

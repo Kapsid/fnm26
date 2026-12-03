@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Vinn Södra Afrikas cup.",
   "newsBiennialQualDrawTitle": "Kvallottning: {cup}",
   "newsBiennialQualDrawBody": "Kvalet till {cup} {year} är lottat. Er grupp: {rivals}. Gruppvinnarna och de bästa tvåorna går vidare.",
-  "objectiveSecondEdition": "{cup}, andra upplagan"
+  "objectiveSecondEdition": "{cup}, andra upplagan",
+  "resultsStageFirstRound": "Första omgången",
+  "newsAfcFirstRoundTitle": "Asiatiska första omgången: {opponent} över två matcher",
+  "newsAfcFirstRoundBody": "Hemma och borta i september. Vinnaren sammanlagt går till andra omgångens grupper; förloraren är ute ur VM-kvalet men spelar vidare om en plats i kontinentalmästerskapet.",
+  "newsAfcSecondRoundBody": "Andra omgången är lottad. Er grupp: {rivals}. De två bästa i varje grupp går till VM-kvalets tredje omgång och direkt till {cup}; övriga spelar vidare om {cup}.",
+  "newsAfcAcPlayoffTitle": "Playoffomgång: {opponent} över två matcher",
+  "newsAfcAcPlayoffBody": "Hemma och borta i september, om en plats i sista omgången av kvalet till {cup}. Lika sammanlagt blir det förlängning och straffar.",
+  "newsAfcAcGroupsBody": "Sista omgången av kvalet till {cup} är lottad. Er grupp: {rivals}. Bara gruppvinnarna går vidare.",
+  "newsAfcWcOutTitle": "VM-drömmen är över",
+  "newsAfcWcOutBody": "Ute ur kvalet till VM {year}. Det finns fortfarande {cup} att spela för."
 }

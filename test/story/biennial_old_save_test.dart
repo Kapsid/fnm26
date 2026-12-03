@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
@@ -28,7 +29,9 @@ import 'driver.dart';
 /// keeps one edition a confederation in the cycle under way and switches at
 /// its rollover: the next cycle carries the marker, North America's first
 /// edition has its preliminary round and Africa's its own qualifying, both
-/// drawn with the new cycle; the second editions come later in it.
+/// drawn with the new cycle; the second editions come later in it. Asia's
+/// five-round qualifying (see [AfcQualifying]) switches at the same
+/// rollover: its first round is drawn with the new cycle.
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   const build = 'v110_37';
@@ -71,6 +74,19 @@ void main() {
       await ContinentalBiennial.isOn(comp, id, manifest.cyclePointer),
       isFalse,
     );
+    expect(
+      await AfcQualifying.isOn(comp, id, manifest.cyclePointer),
+      isFalse,
+    );
+    expect(
+      await comps(
+        db,
+        id,
+        manifest.cyclePointer,
+        CompetitionKind.continentalPlayoff,
+      ),
+      isEmpty,
+    );
     for (final kind in const [
       CompetitionKind.continentalFinals,
       CompetitionKind.continentalQualifying,
@@ -99,6 +115,26 @@ void main() {
     final next = from + 1;
     expect(await ContinentalBiennial.isOn(comp, id, from), isFalse);
     expect(await ContinentalBiennial.isOn(comp, id, next), isTrue);
+    expect(await AfcQualifying.isOn(comp, id, from), isFalse);
+    expect(await AfcQualifying.isOn(comp, id, next), isTrue);
+    // Asia's first round: ties of the lowest-ranked, both legs in September.
+    final r1 = await comp.fixturesByRound(
+      id,
+      AfcQualifying.r1Leg1,
+      kind: CompetitionKind.continentalPlayoff,
+      confederation: Confederation.asia,
+    );
+    expect(r1, isNotEmpty);
+    expect(r1.every((f) => f.date.month == 9), isTrue);
+    // Its second round is drawn once the first is played, not now.
+    expect(
+      await comp.hasTournament(
+        id,
+        CompetitionKind.continentalQualifying,
+        confederation: Confederation.asia,
+      ),
+      isFalse,
+    );
 
     // North America's first edition: its preliminary round (four groups of
     // four) drawn with the cycle; Africa's first qualifying, twelve groups.

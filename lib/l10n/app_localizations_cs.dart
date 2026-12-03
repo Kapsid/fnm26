@@ -20363,4 +20363,44 @@ class AppLocalizationsCs extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, druhý ročník';
   }
+
+  @override
+  String get resultsStageFirstRound => 'První kolo';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Asijské první kolo: $opponent na dva zápasy';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Doma a venku v září. Vítěz podle skóre z obou zápasů postupuje do skupin druhého kola; poražený končí v kvalifikaci mistrovství světa, ale hraje dál o místo na kontinentálním šampionátu.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Druhé kolo je vylosováno. Vaše skupina: $rivals. První dva z každé skupiny postupují do třetího kola kvalifikace mistrovství světa a rovnou na $cup; ostatní hrají dál o $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Baráž: $opponent na dva zápasy';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Doma a venku v září o místo v posledním kole kvalifikace na $cup. Při shodném skóre rozhodne prodloužení a penalty.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Poslední kolo kvalifikace na $cup je vylosováno. Vaše skupina: $rivals. Postupují jen vítězové skupin.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Naděje na mistrovství světa skončily';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Konec v kvalifikaci na mistrovství světa $year. O $cup se ale hraje dál.';
+  }
 }

@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Vence a Taça da África Austral.",
   "newsBiennialQualDrawTitle": "Sorteio da qualificação: {cup}",
   "newsBiennialQualDrawBody": "O sorteio da qualificação para a {cup} {year} está feito. O teu grupo: {rivals}. Passam os vencedores e os melhores segundos.",
-  "objectiveSecondEdition": "{cup}, segunda edição"
+  "objectiveSecondEdition": "{cup}, segunda edição",
+  "resultsStageFirstRound": "Primeira eliminatória",
+  "newsAfcFirstRoundTitle": "Primeira eliminatória asiática: {opponent} a duas mãos",
+  "newsAfcFirstRoundBody": "Duas mãos em setembro. O vencedor no conjunto segue para os grupos da segunda eliminatória; o vencido sai da qualificação para o campeonato do mundo, mas continua a lutar por um lugar no campeonato continental.",
+  "newsAfcSecondRoundBody": "A segunda eliminatória está sorteada. O teu grupo: {rivals}. Os dois primeiros de cada grupo seguem para a terceira eliminatória da qualificação para o campeonato do mundo e diretamente para a {cup}; os restantes continuam a lutar pela {cup}.",
+  "newsAfcAcPlayoffTitle": "Play-off: {opponent} a duas mãos",
+  "newsAfcAcPlayoffBody": "Duas mãos em setembro, por um lugar na última fase da qualificação para a {cup}. Empatados no conjunto, há prolongamento e penáltis.",
+  "newsAfcAcGroupsBody": "A última fase da qualificação para a {cup} está sorteada. O teu grupo: {rivals}. Só os vencedores dos grupos passam.",
+  "newsAfcWcOutTitle": "Fim do sonho mundial",
+  "newsAfcWcOutBody": "Fora da qualificação para o campeonato do mundo {year}. A {cup} ainda está em jogo."
 }

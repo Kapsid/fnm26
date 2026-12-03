@@ -20017,4 +20017,44 @@ class AppLocalizationsFil extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, ikalawang edisyon';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Unang round';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Unang round sa Asya: $opponent sa dalawang leg';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Home at away sa Setyembre. Ang mananalo sa aggregate ay papasok sa mga grupo ng ikalawang round; ang matatalo ay laglag na sa qualifying ng world championship pero maglalaro pa para sa puwesto sa continental championship.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Na-draw na ang ikalawang round. Ang grupo ninyo: $rivals. Ang top two ng bawat grupo ay papasok sa ikatlong round ng qualifying ng world championship at diretso sa $cup; ang iba ay maglalaro pa para sa $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Play-off round: $opponent sa dalawang leg';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Home at away sa Setyembre, para sa puwesto sa huling round ng qualifying ng $cup. Kung patas sa aggregate, may extra time at penalties.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Na-draw na ang huling round ng qualifying ng $cup. Ang grupo ninyo: $rivals. Ang mga nanguna lang sa grupo ang uusad.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Tapos na ang pangarap sa world championship';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Laglag na sa qualifying para sa world championship $year. May $cup pang paglalabanan.';
+  }
 }

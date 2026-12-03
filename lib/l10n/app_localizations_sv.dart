@@ -19980,4 +19980,44 @@ class AppLocalizationsSv extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, andra upplagan';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Första omgången';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Asiatiska första omgången: $opponent över två matcher';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Hemma och borta i september. Vinnaren sammanlagt går till andra omgångens grupper; förloraren är ute ur VM-kvalet men spelar vidare om en plats i kontinentalmästerskapet.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Andra omgången är lottad. Er grupp: $rivals. De två bästa i varje grupp går till VM-kvalets tredje omgång och direkt till $cup; övriga spelar vidare om $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Playoffomgång: $opponent över två matcher';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Hemma och borta i september, om en plats i sista omgången av kvalet till $cup. Lika sammanlagt blir det förlängning och straffar.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Sista omgången av kvalet till $cup är lottad. Er grupp: $rivals. Bara gruppvinnarna går vidare.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'VM-drömmen är över';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Ute ur kvalet till VM $year. Det finns fortfarande $cup att spela för.';
+  }
 }

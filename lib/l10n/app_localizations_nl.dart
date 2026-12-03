@@ -20085,4 +20085,44 @@ class AppLocalizationsNl extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, tweede editie';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Eerste ronde';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Aziatische eerste ronde: $opponent over twee duels';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Thuis en uit in september. De winnaar over twee duels gaat naar de groepen van de tweede ronde; de verliezer ligt uit de WK-kwalificatie maar speelt door voor een plek op het continentale kampioenschap.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'De tweede ronde is geloot. Je groep: $rivals. De nummers één en twee van elke groep gaan naar de derde ronde van de WK-kwalificatie en rechtstreeks naar de $cup; de rest speelt door voor de $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Play-offronde: $opponent over twee duels';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Thuis en uit in september, voor een plek in de laatste ronde van de kwalificatie voor de $cup. Bij een gelijke stand volgen verlenging en strafschoppen.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'De laatste ronde van de kwalificatie voor de $cup is geloot. Je groep: $rivals. Alleen de groepswinnaars plaatsen zich.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'WK-droom voorbij';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Uitgeschakeld in de kwalificatie voor het WK $year. Er valt nog te spelen voor de $cup.';
+  }
 }

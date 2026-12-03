@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Güney Afrika Kupası'nı kazan.",
   "newsBiennialQualDrawTitle": "{cup} eleme kurası",
   "newsBiennialQualDrawBody": "{cup} {year} elemeleri kurası çekildi. Grubun: {rivals}. Grup birincileri ve en iyi ikinciler turnuvaya katılacak.",
-  "objectiveSecondEdition": "{cup}, ikinci turnuva"
+  "objectiveSecondEdition": "{cup}, ikinci turnuva",
+  "resultsStageFirstRound": "İlk tur",
+  "newsAfcFirstRoundTitle": "Asya ilk turu: {opponent} ile iki maç",
+  "newsAfcFirstRoundBody": "Eylül'de iç sahada ve deplasmanda. Toplamda kazanan ikinci turun gruplarına çıkar; kaybeden dünya şampiyonası elemelerine veda eder ama kıta şampiyonasında yer almak için oynamaya devam eder.",
+  "newsAfcSecondRoundBody": "İkinci tur kurası çekildi. Grubun: {rivals}. Her grubun ilk ikisi dünya şampiyonası elemelerinin üçüncü turuna ve doğrudan {cup} turnuvasına gider; diğerleri {cup} için oynamaya devam eder.",
+  "newsAfcAcPlayoffTitle": "Play-off turu: {opponent} ile iki maç",
+  "newsAfcAcPlayoffBody": "Eylül'de iç sahada ve deplasmanda, {cup} elemelerinin son turunda yer almak için. Toplamda eşitlikte uzatma ve penaltılar oynanır.",
+  "newsAfcAcGroupsBody": "{cup} elemelerinin son turu kurası çekildi. Grubun: {rivals}. Yalnızca grup birincileri turnuvaya katılacak.",
+  "newsAfcWcOutTitle": "Dünya şampiyonası hayali sona erdi",
+  "newsAfcWcOutBody": "{year} dünya şampiyonası elemelerinden elendik. {cup} için mücadele sürüyor."
 }

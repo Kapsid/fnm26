@@ -1427,6 +1427,14 @@ extension SeasonCycle on SeasonService {
           return;
         }
       }
+      // Asia on the five-round shape: its finals are made from its joint
+      // qualifying (see [AfcQualifying]).
+      if (conf == Confederation.asia &&
+          await isCalendar2(_comp, careerId, career.cyclePointer) &&
+          await AfcQualifying.isOn(_comp, careerId, career.cyclePointer)) {
+        await _progressAfc(careerId, isManagers: isManagers);
+        return;
+      }
       // Once THIS confederation's qualifying is complete, draw its finals from
       // its own qualifiers. Every qualifying confederation now runs a campaign,
       // so every one of them draws its field the same way the manager's does —
@@ -1688,12 +1696,18 @@ extension SeasonCycle on SeasonService {
     int careerId,
     Confederation conf, {
     required bool isManagers,
+
+    /// The field, hosts first, when its qualifying made it otherwise (Asia's
+    /// five-round shape, see [AfcQualifying]); null reads it off [conf]'s
+    /// qualifying groups.
+    List<int>? fieldOverride,
   }) async {
     final career = await _careers.byId(careerId);
     if (career == null) return;
     final nations = await _nationsById(careerId);
     final cont = ContinentalCups.byConfederation[conf];
     if (cont == null) return;
+    final given = fieldOverride;
 
     // The hosts qualify automatically and reserve their berths, so only
     // (size − hosts) teams come through qualifying — a host does NOT bump the
@@ -1713,16 +1727,21 @@ extension SeasonCycle on SeasonService {
       CompetitionKind.continentalQualifying,
       confederation: conf,
     );
-    final qualifiers = Qualification.qualifiers(
-      tables.map((t) => t.standings).toList(),
-      berths,
-    );
-    if (qualifiers.length < berths) return;
+    final qualifiers = given != null
+        ? [
+            for (final id in given)
+              if (!hosts.contains(id)) id,
+          ]
+        : Qualification.qualifiers(
+            tables.map((t) => t.standings).toList(),
+            berths,
+          );
+    if (given == null && qualifiers.length < berths) return;
 
     final field = [
-      ...qualifiers,
+      ...qualifiers.take(berths),
       for (final h in hosts)
-        if (!qualifiers.contains(h)) h,
+        if (!qualifiers.take(berths).contains(h)) h,
     ].take(cont.size).toList();
 
     final wcYear = CareerService.worldCupYear(career.cyclePointer);

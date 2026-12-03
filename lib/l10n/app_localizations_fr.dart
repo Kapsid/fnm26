@@ -20176,4 +20176,44 @@ class AppLocalizationsFr extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, deuxième édition';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Premier tour';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Premier tour asiatique : $opponent en matches aller-retour';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Aller et retour en septembre. Le vainqueur sur l\'ensemble des deux matches rejoint les groupes du deuxième tour ; le perdant quitte les qualifications du championnat du monde mais joue encore pour une place au championnat continental.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Le deuxième tour est tiré. Votre groupe : $rivals. Les deux premiers de chaque groupe passent au troisième tour des qualifications du championnat du monde et directement à la $cup ; les autres jouent encore pour la $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Barrage : $opponent en matches aller-retour';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Aller et retour en septembre, pour une place au dernier tour des qualifications de la $cup. En cas d\'égalité, prolongation et tirs au but.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Le dernier tour des qualifications de la $cup est tiré. Votre groupe : $rivals. Seuls les premiers de groupe se qualifient.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Fin du rêve de championnat du monde';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Éliminés des qualifications du championnat du monde $year. La $cup reste à jouer.';
+  }
 }

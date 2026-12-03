@@ -20063,4 +20063,44 @@ class AppLocalizationsFi extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, toinen turnaus';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Ensimmäinen kierros';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Aasian ensimmäinen kierros: $opponent kahdessa osassa';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Koti- ja vierasottelu syyskuussa. Yhteismaaleissa voittanut pääsee toisen kierroksen lohkoihin; hävinnyt putoaa MM-karsinnoista mutta pelaa yhä paikasta maanosan mestaruusturnaukseen.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Toinen kierros on arvottu. Lohkonne: $rivals. Kunkin lohkon kaksi parasta pääsevät MM-karsintojen kolmannelle kierrokselle ja suoraan turnaukseen $cup; muut pelaavat yhä turnauspaikasta $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Jatkokarsinta: $opponent kahdessa osassa';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Koti- ja vierasottelu syyskuussa paikasta turnauksen $cup karsintojen viimeiselle kierrokselle. Tasatilanteessa jatkoaika ja rangaistuspotkut.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Turnauksen $cup karsintojen viimeinen kierros on arvottu. Lohkonne: $rivals. Vain lohkovoittajat etenevät.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'MM-unelma päättyi';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Ulos vuoden $year MM-karsinnoista. $cup on yhä pelattavana.';
+  }
 }

@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Menangi Piala Afrika Selatan.",
   "newsBiennialQualDrawTitle": "Cabutan kelayakan {cup}",
   "newsBiennialQualDrawBody": "Kelayakan {cup} {year} telah dicabut. Kumpulan anda: {rivals}. Juara kumpulan dan naib juara terbaik layak.",
-  "objectiveSecondEdition": "{cup}, edisi kedua"
+  "objectiveSecondEdition": "{cup}, edisi kedua",
+  "resultsStageFirstRound": "Pusingan pertama",
+  "newsAfcFirstRoundTitle": "Pusingan pertama Asia: {opponent} dua perlawanan",
+  "newsAfcFirstRoundBody": "Tuan rumah dan pelawat pada September. Pemenang agregat mara ke kumpulan pusingan kedua; yang tewas tersingkir dari kelayakan kejohanan dunia tetapi masih bermain untuk tempat di kejohanan benua.",
+  "newsAfcSecondRoundBody": "Pusingan kedua telah dicabut. Kumpulan anda: {rivals}. Dua teratas setiap kumpulan mara ke pusingan ketiga kelayakan kejohanan dunia dan terus ke {cup}; selebihnya terus bermain untuk {cup}.",
+  "newsAfcAcPlayoffTitle": "Pusingan play-off: {opponent} dua perlawanan",
+  "newsAfcAcPlayoffBody": "Tuan rumah dan pelawat pada September, untuk tempat di pusingan terakhir kelayakan {cup}. Jika agregat seri, masa tambahan dan sepakan penalti.",
+  "newsAfcAcGroupsBody": "Pusingan terakhir kelayakan {cup} telah dicabut. Kumpulan anda: {rivals}. Hanya juara kumpulan yang layak.",
+  "newsAfcWcOutTitle": "Harapan kejohanan dunia berakhir",
+  "newsAfcWcOutBody": "Tersingkir dari kelayakan kejohanan dunia {year}. {cup} masih boleh diperjuangkan."
 }

@@ -7,6 +7,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
@@ -40,6 +41,9 @@ String? drawKindForFixture(Fixture f) {
   // "draw to come" until December of the finals' year.
   if (RegionalCups.isRound(round)) return null;
   if (round == 'CQ') return continentalQualDrawKind;
+  // Asia's first round and its championship's play-off round (see
+  // AfcQualifying): ties set by the ranking, no ceremony; news when made.
+  if (AfcQualifying.isRound(round)) return null;
   // Europe's play-offs (EPSF, EPFINAL): their own ceremony, the paths. They
   // would otherwise fall through to the World Championship key at the bottom.
   if (EuroPlayoffs.rounds.contains(round)) return EuroPlayoffs.drawWatchedKind;

@@ -289,6 +289,10 @@ class StoryDriver {
     /// [euro28]: the stories were found on one edition a cycle, and every
     /// rollover stamps it anyway.
     bool continentalBiennial = false,
+
+    /// Asia's five-round qualifying (`AfcQualifying.kind`) from cycle 0.
+    /// Off by default, as [continentalBiennial].
+    bool afcQualifying = false,
   }) async {
     await c.read(seedLoaderProvider).ensureSeeded();
     final career =
@@ -307,6 +311,7 @@ class StoryDriver {
                   euroQuali2: euroQuali2,
                   euro28: euro28,
                   continentalBiennial: continentalBiennial,
+                  afcQualifying: afcQualifying,
                   difficulty2: difficulty2,
                 ))
             .valueOrNull!;

@@ -20300,4 +20300,44 @@ class AppLocalizationsAr extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup، النسخة الثانية';
   }
+
+  @override
+  String get resultsStageFirstRound => 'الدور الأول';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'الدور الآسيوي الأول: $opponent ذهابًا وإيابًا';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'ذهابًا وإيابًا في سبتمبر. يتأهل الفائز بمجموع المباراتين إلى مجموعات الدور الثاني؛ أما الخاسر فيودّع تصفيات بطولة العالم لكنه يواصل المنافسة على مقعد في البطولة القارية.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'أُجريت قرعة الدور الثاني. مجموعتكم: $rivals. يتأهل أول اثنين من كل مجموعة إلى الدور الثالث من تصفيات بطولة العالم ومباشرة إلى $cup؛ ويواصل الباقون المنافسة على $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'الملحق: $opponent ذهابًا وإيابًا';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'ذهابًا وإيابًا في سبتمبر على مقعد في الدور الأخير من تصفيات $cup. وعند التعادل في المجموع تُلعب أشواط إضافية ثم ركلات الترجيح.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'أُجريت قرعة الدور الأخير من تصفيات $cup. مجموعتكم: $rivals. يتأهل متصدرو المجموعات فقط.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'انتهى حلم بطولة العالم';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'خرجنا من تصفيات بطولة العالم $year. ولا تزال $cup في المتناول.';
+  }
 }

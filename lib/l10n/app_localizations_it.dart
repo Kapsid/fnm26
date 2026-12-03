@@ -20084,4 +20084,44 @@ class AppLocalizationsIt extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, seconda edizione';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Primo turno';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Primo turno asiatico: $opponent tra andata e ritorno';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Andata e ritorno a settembre. Chi vince nel complesso va ai gironi del secondo turno; chi perde esce dalle qualificazioni al campionato del mondo ma gioca ancora per un posto al campionato continentale.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Sorteggiato il secondo turno. Il vostro girone: $rivals. Le prime due di ogni girone vanno al terzo turno delle qualificazioni al campionato del mondo e direttamente alla $cup; le altre giocano ancora per la $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Spareggio: $opponent tra andata e ritorno';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Andata e ritorno a settembre, per un posto nell\'ultimo turno delle qualificazioni alla $cup. In parità nel complesso, supplementari e rigori.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Sorteggiato l\'ultimo turno delle qualificazioni alla $cup. Il vostro girone: $rivals. Passano solo le prime di ogni girone.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Addio al sogno mondiale';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Fuori dalle qualificazioni al campionato del mondo $year. Resta da giocarsi la $cup.';
+  }
 }

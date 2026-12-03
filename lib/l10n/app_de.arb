@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Gewinne den Südafrika-Pokal.",
   "newsBiennialQualDrawTitle": "Qualifikationsauslosung: {cup}",
   "newsBiennialQualDrawBody": "Die Qualifikation für {cup} {year} ist ausgelost. Deine Gruppe: {rivals}. Die Gruppensieger und die besten Zweiten kommen weiter.",
-  "objectiveSecondEdition": "{cup}, zweite Ausgabe"
+  "objectiveSecondEdition": "{cup}, zweite Ausgabe",
+  "resultsStageFirstRound": "Erste Runde",
+  "newsAfcFirstRoundTitle": "Asiatische erste Runde: {opponent} in Hin- und Rückspiel",
+  "newsAfcFirstRoundBody": "Hin- und Rückspiel im September. Der Sieger nach beiden Spielen zieht in die Gruppen der zweiten Runde ein; der Verlierer scheidet aus der WM-Qualifikation aus, spielt aber weiter um einen Platz bei der Kontinentalmeisterschaft.",
+  "newsAfcSecondRoundBody": "Die zweite Runde ist ausgelost. Deine Gruppe: {rivals}. Die beiden Ersten jeder Gruppe erreichen die dritte Runde der WM-Qualifikation und direkt {cup}; die übrigen spielen weiter um {cup}.",
+  "newsAfcAcPlayoffTitle": "Playoff-Runde: {opponent} in Hin- und Rückspiel",
+  "newsAfcAcPlayoffBody": "Hin- und Rückspiel im September um einen Platz in der letzten Runde der Qualifikation für {cup}. Bei Gleichstand Verlängerung und Elfmeterschießen.",
+  "newsAfcAcGroupsBody": "Die letzte Runde der Qualifikation für {cup} ist ausgelost. Deine Gruppe: {rivals}. Nur die Gruppensieger kommen weiter.",
+  "newsAfcWcOutTitle": "WM-Traum geplatzt",
+  "newsAfcWcOutBody": "Aus in der Qualifikation zur WM {year}. Um {cup} wird weiter gespielt."
 }

@@ -12,6 +12,7 @@ import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/achievements/board_satisfaction.dart';
+import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
@@ -691,7 +692,19 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
     fixtures: fixtures,
   );
   var wcActual = wcDrawn?.ordinal ?? _finishOrdinal(fixtures, career.nationId);
-  if (wcActual == 0 && wcDrawn == null) {
+  // Out in Asia's first or second round (see [AfcQualifying]): the
+  // campaign is over there and then.
+  final afcOut =
+      conf == Confederation.asia &&
+      wcDrawn == null &&
+      await AfcQualifying.outEarly(
+        comp,
+        careerId,
+        career.cyclePointer,
+        career.nationId,
+      );
+  if (afcOut) wcActual = 0;
+  if (wcActual == 0 && wcDrawn == null && !afcOut) {
     wcActual = await _qualifyingOrdinal(
       comp: comp,
       careerId: careerId,
@@ -701,6 +714,7 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
     );
   }
   final wcDecided =
+      afcOut ||
       champion != null ||
       (wcDrawn?.over ?? false) ||
       await _runIsOver(

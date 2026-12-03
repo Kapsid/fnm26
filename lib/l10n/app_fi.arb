@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Voita Eteläisen Afrikan cup.",
   "newsBiennialQualDrawTitle": "{cup}: karsinnan arvonta",
   "newsBiennialQualDrawBody": "{cup} {year} -karsinta on arvottu. Lohkonne: {rivals}. Lohkovoittajat ja parhaat kakkoset etenevät.",
-  "objectiveSecondEdition": "{cup}, toinen turnaus"
+  "objectiveSecondEdition": "{cup}, toinen turnaus",
+  "resultsStageFirstRound": "Ensimmäinen kierros",
+  "newsAfcFirstRoundTitle": "Aasian ensimmäinen kierros: {opponent} kahdessa osassa",
+  "newsAfcFirstRoundBody": "Koti- ja vierasottelu syyskuussa. Yhteismaaleissa voittanut pääsee toisen kierroksen lohkoihin; hävinnyt putoaa MM-karsinnoista mutta pelaa yhä paikasta maanosan mestaruusturnaukseen.",
+  "newsAfcSecondRoundBody": "Toinen kierros on arvottu. Lohkonne: {rivals}. Kunkin lohkon kaksi parasta pääsevät MM-karsintojen kolmannelle kierrokselle ja suoraan turnaukseen {cup}; muut pelaavat yhä turnauspaikasta {cup}.",
+  "newsAfcAcPlayoffTitle": "Jatkokarsinta: {opponent} kahdessa osassa",
+  "newsAfcAcPlayoffBody": "Koti- ja vierasottelu syyskuussa paikasta turnauksen {cup} karsintojen viimeiselle kierrokselle. Tasatilanteessa jatkoaika ja rangaistuspotkut.",
+  "newsAfcAcGroupsBody": "Turnauksen {cup} karsintojen viimeinen kierros on arvottu. Lohkonne: {rivals}. Vain lohkovoittajat etenevät.",
+  "newsAfcWcOutTitle": "MM-unelma päättyi",
+  "newsAfcWcOutBody": "Ulos vuoden {year} MM-karsinnoista. {cup} on yhä pelattavana."
 }

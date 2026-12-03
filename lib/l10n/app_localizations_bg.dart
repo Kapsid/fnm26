@@ -20061,4 +20061,44 @@ class AppLocalizationsBg extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, второ издание';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Първи кръг';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Първи азиатски кръг: $opponent в два мача';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Гостуване и домакинство през септември. Победителят след двата мача влиза в групите на втория кръг; загубилият отпада от квалификациите за световното първенство, но продължава да се бори за място на континенталното първенство.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Вторият кръг е изтеглен. Вашата група: $rivals. Първите два от всяка група продължават в третия кръг на квалификациите за световното първенство и директно на $cup; останалите продължават да се борят за $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Плейоф: $opponent в два мача';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Гостуване и домакинство през септември за място в последния кръг на квалификациите за $cup. При равенство — продължения и дузпи.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Последният кръг на квалификациите за $cup е изтеглен. Вашата група: $rivals. Продължават само победителите в групите.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Краят на световната мечта';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Извън квалификациите за световното първенство $year. Остава да се борим за $cup.';
+  }
 }

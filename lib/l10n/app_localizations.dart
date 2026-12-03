@@ -30377,6 +30377,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{cup}, second edition'**
   String objectiveSecondEdition(String cup);
+
+  /// Round label: the first round of Asia's joint qualifying (two-legged ties).
+  ///
+  /// In en, this message translates to:
+  /// **'First round'**
+  String get resultsStageFirstRound;
+
+  /// Inbox title: the manager's Asian first-round qualifying tie, home and away.
+  ///
+  /// In en, this message translates to:
+  /// **'Asian first round: {opponent} over two legs'**
+  String newsAfcFirstRoundTitle(String opponent);
+
+  /// Inbox body: what the Asian first-round qualifying tie decides.
+  ///
+  /// In en, this message translates to:
+  /// **'Home and away in September. The winner on aggregate goes into the second round\'s groups; the loser is out of World Championship qualifying but plays on for a place at the continental championship.'**
+  String get newsAfcFirstRoundBody;
+
+  /// Inbox body: Asia's joint second-round qualifying groups are drawn; names the manager's group rivals and the continental championship.
+  ///
+  /// In en, this message translates to:
+  /// **'The second round is drawn. Your group: {rivals}. The top two of each group go into the third round of World Championship qualifying and straight into the {cup}; the rest play on for the {cup}.'**
+  String newsAfcSecondRoundBody(String rivals, String cup);
+
+  /// Inbox title: the manager's two-legged play-off tie for a place in the continental championship's final qualifying groups (Asia).
+  ///
+  /// In en, this message translates to:
+  /// **'Play-off round: {opponent} over two legs'**
+  String newsAfcAcPlayoffTitle(String opponent);
+
+  /// Inbox body: what the two-legged play-off round decides: a place in the continental championship's final qualifying groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Home and away in September, for a place in the last round of {cup} qualifying. Level on aggregate, it goes to extra time and penalties.'**
+  String newsAfcAcPlayoffBody(String cup);
+
+  /// Inbox body: the continental championship's final qualifying groups are drawn (Asia); names the manager's group rivals. Only group winners qualify.
+  ///
+  /// In en, this message translates to:
+  /// **'The last round of {cup} qualifying is drawn. Your group: {rivals}. Only the group winners go through.'**
+  String newsAfcAcGroupsBody(String cup, String rivals);
+
+  /// Inbox title: the manager's nation is out of World Championship qualifying in Asia's early rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'World Championship hopes over'**
+  String get newsAfcWcOutTitle;
+
+  /// Inbox body: out of World Championship qualifying for the given year in Asia's early rounds; the continental championship is still to play for.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of qualifying for the World Championship {year}. The {cup} is still there to play for.'**
+  String newsAfcWcOutBody(int year, String cup);
 }
 
 class _AppLocalizationsDelegate

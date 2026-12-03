@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Remportez la Coupe d’Afrique australe.",
   "newsBiennialQualDrawTitle": "Tirage des qualifications : {cup}",
   "newsBiennialQualDrawBody": "Le tirage des qualifications pour la {cup} {year} est effectué. Votre groupe : {rivals}. Les premiers et les meilleurs deuxièmes se qualifient.",
-  "objectiveSecondEdition": "{cup}, deuxième édition"
+  "objectiveSecondEdition": "{cup}, deuxième édition",
+  "resultsStageFirstRound": "Premier tour",
+  "newsAfcFirstRoundTitle": "Premier tour asiatique : {opponent} en matches aller-retour",
+  "newsAfcFirstRoundBody": "Aller et retour en septembre. Le vainqueur sur l'ensemble des deux matches rejoint les groupes du deuxième tour ; le perdant quitte les qualifications du championnat du monde mais joue encore pour une place au championnat continental.",
+  "newsAfcSecondRoundBody": "Le deuxième tour est tiré. Votre groupe : {rivals}. Les deux premiers de chaque groupe passent au troisième tour des qualifications du championnat du monde et directement à la {cup} ; les autres jouent encore pour la {cup}.",
+  "newsAfcAcPlayoffTitle": "Barrage : {opponent} en matches aller-retour",
+  "newsAfcAcPlayoffBody": "Aller et retour en septembre, pour une place au dernier tour des qualifications de la {cup}. En cas d'égalité, prolongation et tirs au but.",
+  "newsAfcAcGroupsBody": "Le dernier tour des qualifications de la {cup} est tiré. Votre groupe : {rivals}. Seuls les premiers de groupe se qualifient.",
+  "newsAfcWcOutTitle": "Fin du rêve de championnat du monde",
+  "newsAfcWcOutBody": "Éliminés des qualifications du championnat du monde {year}. La {cup} reste à jouer."
 }

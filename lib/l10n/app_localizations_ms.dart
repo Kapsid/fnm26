@@ -19958,4 +19958,44 @@ class AppLocalizationsMs extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, edisi kedua';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Pusingan pertama';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Pusingan pertama Asia: $opponent dua perlawanan';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Tuan rumah dan pelawat pada September. Pemenang agregat mara ke kumpulan pusingan kedua; yang tewas tersingkir dari kelayakan kejohanan dunia tetapi masih bermain untuk tempat di kejohanan benua.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Pusingan kedua telah dicabut. Kumpulan anda: $rivals. Dua teratas setiap kumpulan mara ke pusingan ketiga kelayakan kejohanan dunia dan terus ke $cup; selebihnya terus bermain untuk $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Pusingan play-off: $opponent dua perlawanan';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Tuan rumah dan pelawat pada September, untuk tempat di pusingan terakhir kelayakan $cup. Jika agregat seri, masa tambahan dan sepakan penalti.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Pusingan terakhir kelayakan $cup telah dicabut. Kumpulan anda: $rivals. Hanya juara kumpulan yang layak.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Harapan kejohanan dunia berakhir';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Tersingkir dari kelayakan kejohanan dunia $year. $cup masih boleh diperjuangkan.';
+  }
 }

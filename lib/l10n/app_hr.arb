@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Osvojite Kup južne Afrike.",
   "newsBiennialQualDrawTitle": "Ždrijeb kvalifikacija: {cup}",
   "newsBiennialQualDrawBody": "Izvučene su kvalifikacije za {cup} {year}. Vaša skupina: {rivals}. Prolaze pobjednici skupina i najbolje drugoplasirane momčadi.",
-  "objectiveSecondEdition": "{cup}, drugo izdanje"
+  "objectiveSecondEdition": "{cup}, drugo izdanje",
+  "resultsStageFirstRound": "Prvo kolo",
+  "newsAfcFirstRoundTitle": "Azijsko prvo kolo: {opponent} u dvije utakmice",
+  "newsAfcFirstRoundBody": "Kod kuće i u gostima u rujnu. Pobjednik ukupnim rezultatom ide u skupine drugog kola; poraženi ispada iz kvalifikacija za svjetsko prvenstvo, ali i dalje igra za mjesto na kontinentalnom prvenstvu.",
+  "newsAfcSecondRoundBody": "Izvučeno je drugo kolo. Vaša skupina: {rivals}. Prve dvije momčadi svake skupine idu u treće kolo kvalifikacija za svjetsko prvenstvo i izravno na {cup}; ostale i dalje igraju za {cup}.",
+  "newsAfcAcPlayoffTitle": "Doigravanje: {opponent} u dvije utakmice",
+  "newsAfcAcPlayoffBody": "Kod kuće i u gostima u rujnu, za mjesto u posljednjem kolu kvalifikacija za {cup}. Ako je ukupno neriješeno, igraju se produžeci i jedanaesterci.",
+  "newsAfcAcGroupsBody": "Izvučeno je posljednje kolo kvalifikacija za {cup}. Vaša skupina: {rivals}. Prolaze samo pobjednici skupina.",
+  "newsAfcWcOutTitle": "Kraj snu o svjetskom prvenstvu",
+  "newsAfcWcOutBody": "Ispali smo iz kvalifikacija za svjetsko prvenstvo {year}. Još se igra za {cup}."
 }

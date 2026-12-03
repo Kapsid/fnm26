@@ -84,8 +84,8 @@ abstract final class MatchStage {
         'AFFINAL' ||
         'OFINAL' => l.matchTinyFinal,
         'AQ4' => l.matchTinyFourthRound,
-        'AQ5L1' || 'EPL1' => l.matchTinyFirstLeg,
-        'AQ5L2' || 'EPL2' => l.matchTinySecondLeg,
+        'AQ5L1' || 'EPL1' || 'AQ1L1' || 'AQPL1' => l.matchTinyFirstLeg,
+        'AQ5L2' || 'EPL2' || 'AQ1L2' || 'AQPL2' => l.matchTinySecondLeg,
         '3RD' || 'C3RD' => l.matchTinyThirdPlace,
         _ => round,
       };
@@ -123,8 +123,10 @@ abstract final class MatchStage {
     'OFINAL' => l.resultsStageFinal,
     'AQ4' => l.resultsStageFourthRound,
     'AQ5L1' || 'AQ5L2' => l.resultsStageFifthRound,
-    'EPL1' => '${l.resultsStagePlayoff}, ${l.matchTinyFirstLeg}',
-    'EPL2' => '${l.resultsStagePlayoff}, ${l.matchTinySecondLeg}',
+    'EPL1' || 'AQPL1' => '${l.resultsStagePlayoff}, ${l.matchTinyFirstLeg}',
+    'EPL2' || 'AQPL2' => '${l.resultsStagePlayoff}, ${l.matchTinySecondLeg}',
+    'AQ1L1' => '${l.resultsStageFirstRound}, ${l.matchTinyFirstLeg}',
+    'AQ1L2' => '${l.resultsStageFirstRound}, ${l.matchTinySecondLeg}',
     _ => round,
   };
 
@@ -172,8 +174,17 @@ abstract final class MatchStage {
     // qualifier and the final of the tournament it leads to read identically
     // on the hub, and the word "qualifying" appeared nowhere on either.
     // Europe's play-offs are the last of its qualifying (EPSF, EPFINAL).
-    if (round == 'CQ' || EuroPlayoffs.rounds.contains(round)) {
+    // Asia's play-off round for its championship (AQPL1/2) is the last of
+    // that qualifying; its first round (AQ1L1/2) the first of the World
+    // Championship's (see AfcQualifying).
+    if (round == 'CQ' ||
+        EuroPlayoffs.rounds.contains(round) ||
+        round == 'AQPL1' ||
+        round == 'AQPL2') {
       return l.resultsCategoryContinentalQualifying;
+    }
+    if (round == 'AQ1L1' || round == 'AQ1L2') {
+      return l.resultsCategoryWorldCupQualifying;
     }
     if (round.startsWith('C')) {
       return conf == null
@@ -205,7 +216,9 @@ abstract final class MatchStage {
     final cup = conf == null ? null : ContinentalCups.byConfederation[conf];
     if (round == null ||
         isWcPlayoffRound(round) ||
-        ConfedPlayoffs.isRound(round)) {
+        ConfedPlayoffs.isRound(round) ||
+        round == 'AQ1L1' ||
+        round == 'AQ1L2') {
       return qualifiers('World Championship');
     }
     if (round == 'FFINAL') return world.competition('Continental Clash');
@@ -215,7 +228,10 @@ abstract final class MatchStage {
           ? null
           : world.competition(NationsCups.forConfederation(nc)!.name);
     }
-    if (round == 'CQ' || EuroPlayoffs.rounds.contains(round)) {
+    if (round == 'CQ' ||
+        EuroPlayoffs.rounds.contains(round) ||
+        round == 'AQPL1' ||
+        round == 'AQPL2') {
       return qualifiers(cup?.name);
     }
     if (round.startsWith('C')) {

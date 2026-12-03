@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Zdobądź Puchar Afryki Południowej.",
   "newsBiennialQualDrawTitle": "Losowanie eliminacji: {cup}",
   "newsBiennialQualDrawBody": "Rozlosowano eliminacje do turnieju {cup} {year}. Wasza grupa: {rivals}. Awansują zwycięzcy grup i najlepsze drużyny z drugich miejsc.",
-  "objectiveSecondEdition": "{cup}, druga edycja"
+  "objectiveSecondEdition": "{cup}, druga edycja",
+  "resultsStageFirstRound": "Pierwsza runda",
+  "newsAfcFirstRoundTitle": "Azjatycka pierwsza runda: {opponent} w dwumeczu",
+  "newsAfcFirstRoundBody": "Mecz i rewanż we wrześniu. Zwycięzca dwumeczu trafia do grup drugiej rundy; przegrany odpada z eliminacji mistrzostw świata, ale dalej gra o miejsce na mistrzostwach kontynentu.",
+  "newsAfcSecondRoundBody": "Rozlosowano drugą rundę. Wasza grupa: {rivals}. Dwie najlepsze drużyny z każdej grupy awansują do trzeciej rundy eliminacji mistrzostw świata i od razu na turniej {cup}; reszta gra dalej o {cup}.",
+  "newsAfcAcPlayoffTitle": "Baraż: {opponent} w dwumeczu",
+  "newsAfcAcPlayoffBody": "Mecz i rewanż we wrześniu o miejsce w ostatniej rundzie eliminacji do turnieju {cup}. Przy remisie w dwumeczu dogrywka i rzuty karne.",
+  "newsAfcAcGroupsBody": "Rozlosowano ostatnią rundę eliminacji do turnieju {cup}. Wasza grupa: {rivals}. Awansują tylko zwycięzcy grup.",
+  "newsAfcWcOutTitle": "Koniec marzeń o mistrzostwach świata",
+  "newsAfcWcOutBody": "Koniec eliminacji mistrzostw świata {year}. Wciąż jest o co grać w turnieju {cup}."
 }

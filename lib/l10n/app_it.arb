@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Vinci la Coppa dell’Africa australe.",
   "newsBiennialQualDrawTitle": "Sorteggio delle qualificazioni: {cup}",
   "newsBiennialQualDrawBody": "Sorteggiate le qualificazioni alla {cup} {year}. Il vostro girone: {rivals}. Passano le prime e le migliori seconde.",
-  "objectiveSecondEdition": "{cup}, seconda edizione"
+  "objectiveSecondEdition": "{cup}, seconda edizione",
+  "resultsStageFirstRound": "Primo turno",
+  "newsAfcFirstRoundTitle": "Primo turno asiatico: {opponent} tra andata e ritorno",
+  "newsAfcFirstRoundBody": "Andata e ritorno a settembre. Chi vince nel complesso va ai gironi del secondo turno; chi perde esce dalle qualificazioni al campionato del mondo ma gioca ancora per un posto al campionato continentale.",
+  "newsAfcSecondRoundBody": "Sorteggiato il secondo turno. Il vostro girone: {rivals}. Le prime due di ogni girone vanno al terzo turno delle qualificazioni al campionato del mondo e direttamente alla {cup}; le altre giocano ancora per la {cup}.",
+  "newsAfcAcPlayoffTitle": "Spareggio: {opponent} tra andata e ritorno",
+  "newsAfcAcPlayoffBody": "Andata e ritorno a settembre, per un posto nell'ultimo turno delle qualificazioni alla {cup}. In parità nel complesso, supplementari e rigori.",
+  "newsAfcAcGroupsBody": "Sorteggiato l'ultimo turno delle qualificazioni alla {cup}. Il vostro girone: {rivals}. Passano solo le prime di ogni girone.",
+  "newsAfcWcOutTitle": "Addio al sogno mondiale",
+  "newsAfcWcOutBody": "Fuori dalle qualificazioni al campionato del mondo {year}. Resta da giocarsi la {cup}."
 }

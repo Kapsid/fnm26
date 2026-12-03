@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Vyhrajte Pohár jižní Afriky.",
   "newsBiennialQualDrawTitle": "Los kvalifikace: {cup}",
   "newsBiennialQualDrawBody": "Los kvalifikace na {cup} {year} je hotový. Vaše skupina: {rivals}. Postupují vítězové a nejlepší týmy z druhých míst.",
-  "objectiveSecondEdition": "{cup}, druhý ročník"
+  "objectiveSecondEdition": "{cup}, druhý ročník",
+  "resultsStageFirstRound": "První kolo",
+  "newsAfcFirstRoundTitle": "Asijské první kolo: {opponent} na dva zápasy",
+  "newsAfcFirstRoundBody": "Doma a venku v září. Vítěz podle skóre z obou zápasů postupuje do skupin druhého kola; poražený končí v kvalifikaci mistrovství světa, ale hraje dál o místo na kontinentálním šampionátu.",
+  "newsAfcSecondRoundBody": "Druhé kolo je vylosováno. Vaše skupina: {rivals}. První dva z každé skupiny postupují do třetího kola kvalifikace mistrovství světa a rovnou na {cup}; ostatní hrají dál o {cup}.",
+  "newsAfcAcPlayoffTitle": "Baráž: {opponent} na dva zápasy",
+  "newsAfcAcPlayoffBody": "Doma a venku v září o místo v posledním kole kvalifikace na {cup}. Při shodném skóre rozhodne prodloužení a penalty.",
+  "newsAfcAcGroupsBody": "Poslední kolo kvalifikace na {cup} je vylosováno. Vaše skupina: {rivals}. Postupují jen vítězové skupin.",
+  "newsAfcWcOutTitle": "Naděje na mistrovství světa skončily",
+  "newsAfcWcOutBody": "Konec v kvalifikaci na mistrovství světa {year}. O {cup} se ale hraje dál."
 }

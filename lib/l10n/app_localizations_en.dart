@@ -20018,4 +20018,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, second edition';
   }
+
+  @override
+  String get resultsStageFirstRound => 'First round';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Asian first round: $opponent over two legs';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Home and away in September. The winner on aggregate goes into the second round\'s groups; the loser is out of World Championship qualifying but plays on for a place at the continental championship.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'The second round is drawn. Your group: $rivals. The top two of each group go into the third round of World Championship qualifying and straight into the $cup; the rest play on for the $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Play-off round: $opponent over two legs';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Home and away in September, for a place in the last round of $cup qualifying. Level on aggregate, it goes to extra time and penalties.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'The last round of $cup qualifying is drawn. Your group: $rivals. Only the group winners go through.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'World Championship hopes over';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Out of qualifying for the World Championship $year. The $cup is still there to play for.';
+  }
 }

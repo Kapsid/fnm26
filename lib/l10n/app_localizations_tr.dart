@@ -19899,4 +19899,44 @@ class AppLocalizationsTr extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, ikinci turnuva';
   }
+
+  @override
+  String get resultsStageFirstRound => 'İlk tur';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Asya ilk turu: $opponent ile iki maç';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Eylül\'de iç sahada ve deplasmanda. Toplamda kazanan ikinci turun gruplarına çıkar; kaybeden dünya şampiyonası elemelerine veda eder ama kıta şampiyonasında yer almak için oynamaya devam eder.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'İkinci tur kurası çekildi. Grubun: $rivals. Her grubun ilk ikisi dünya şampiyonası elemelerinin üçüncü turuna ve doğrudan $cup turnuvasına gider; diğerleri $cup için oynamaya devam eder.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Play-off turu: $opponent ile iki maç';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Eylül\'de iç sahada ve deplasmanda, $cup elemelerinin son turunda yer almak için. Toplamda eşitlikte uzatma ve penaltılar oynanır.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return '$cup elemelerinin son turu kurası çekildi. Grubun: $rivals. Yalnızca grup birincileri turnuvaya katılacak.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Dünya şampiyonası hayali sona erdi';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return '$year dünya şampiyonası elemelerinden elendik. $cup için mücadele sürüyor.';
+  }
 }

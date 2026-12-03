@@ -19267,4 +19267,44 @@ class AppLocalizationsJa extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup（2大会目）';
   }
+
+  @override
+  String get resultsStageFirstRound => '1次予選';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'アジア1次予選：$opponentとホーム＆アウェー';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      '9月にホーム＆アウェーで対戦。2試合合計で勝てば2次予選のグループへ。敗れると世界選手権予選は終わるが、大陸選手権の出場権はまだ争える。';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return '2次予選の組み合わせが決まった。同組は$rivals。各組上位2チームは世界選手権予選の3次予選に進み、$cupの出場権も得る。それ以外は$cup出場を懸けて戦い続ける。';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'プレーオフ：$opponentとホーム＆アウェー';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return '9月にホーム＆アウェーで対戦し、$cup予選の最終ラウンド進出を争う。合計で並べば延長戦とPK戦。';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return '$cup予選の最終ラウンドの組み合わせが決まった。同組は$rivals。本大会へ進めるのは各組の首位のみ。';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => '世界選手権への道が閉ざされた';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return '世界選手権$yearの予選で敗退。それでも$cupへの挑戦は続く。';
+  }
 }

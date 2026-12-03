@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Juarai Piala Afrika Selatan.",
   "newsBiennialQualDrawTitle": "Undian kualifikasi {cup}",
   "newsBiennialQualDrawBody": "Kualifikasi {cup} {year} telah diundi. Grup kalian: {rivals}. Juara grup dan runner-up terbaik lolos.",
-  "objectiveSecondEdition": "{cup}, edisi kedua"
+  "objectiveSecondEdition": "{cup}, edisi kedua",
+  "resultsStageFirstRound": "Babak pertama",
+  "newsAfcFirstRoundTitle": "Babak pertama Asia: {opponent} dua leg",
+  "newsAfcFirstRoundBody": "Kandang dan tandang pada September. Pemenang agregat masuk ke grup babak kedua; yang kalah tersingkir dari kualifikasi kejuaraan dunia tetapi tetap bermain untuk tempat di kejuaraan kontinental.",
+  "newsAfcSecondRoundBody": "Babak kedua telah diundi. Grup kalian: {rivals}. Dua teratas tiap grup masuk babak ketiga kualifikasi kejuaraan dunia dan langsung ke {cup}; sisanya terus berjuang untuk {cup}.",
+  "newsAfcAcPlayoffTitle": "Babak play-off: {opponent} dua leg",
+  "newsAfcAcPlayoffBody": "Kandang dan tandang pada September, demi tempat di babak terakhir kualifikasi {cup}. Jika agregat imbang, ada perpanjangan waktu dan adu penalti.",
+  "newsAfcAcGroupsBody": "Babak terakhir kualifikasi {cup} telah diundi. Grup kalian: {rivals}. Hanya juara grup yang lolos.",
+  "newsAfcWcOutTitle": "Harapan kejuaraan dunia pupus",
+  "newsAfcWcOutBody": "Tersingkir dari kualifikasi kejuaraan dunia {year}. {cup} masih bisa diperjuangkan."
 }

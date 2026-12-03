@@ -20339,4 +20339,44 @@ class AppLocalizationsSr extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, друго издање';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Прво коло';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Азијско прво коло: $opponent у две утакмице';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Код куће и у гостима у септембру. Победник укупним резултатом иде у групе другог кола; поражени испада из квалификација за светско првенство, али и даље игра за место на континенталном првенству.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Извучено је друго коло. Ваша група: $rivals. Прве две екипе сваке групе иду у треће коло квалификација за светско првенство и директно на $cup; остале и даље играју за $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Бараж: $opponent у две утакмице';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Код куће и у гостима у септембру, за место у последњем колу квалификација за $cup. Ако је укупно нерешено, играју се продужеци и пенали.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Извучено је последње коло квалификација за $cup. Ваша група: $rivals. Пролазе само победници група.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Крај сна о светском првенству';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Испали смо из квалификација за светско првенство $year. Још се игра за $cup.';
+  }
 }

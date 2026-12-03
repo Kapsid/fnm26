@@ -19895,4 +19895,44 @@ class AppLocalizationsId extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, edisi kedua';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Babak pertama';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Babak pertama Asia: $opponent dua leg';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Kandang dan tandang pada September. Pemenang agregat masuk ke grup babak kedua; yang kalah tersingkir dari kualifikasi kejuaraan dunia tetapi tetap bermain untuk tempat di kejuaraan kontinental.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Babak kedua telah diundi. Grup kalian: $rivals. Dua teratas tiap grup masuk babak ketiga kualifikasi kejuaraan dunia dan langsung ke $cup; sisanya terus berjuang untuk $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Babak play-off: $opponent dua leg';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Kandang dan tandang pada September, demi tempat di babak terakhir kualifikasi $cup. Jika agregat imbang, ada perpanjangan waktu dan adu penalti.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Babak terakhir kualifikasi $cup telah diundi. Grup kalian: $rivals. Hanya juara grup yang lolos.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Harapan kejuaraan dunia pupus';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Tersingkir dari kualifikasi kejuaraan dunia $year. $cup masih bisa diperjuangkan.';
+  }
 }

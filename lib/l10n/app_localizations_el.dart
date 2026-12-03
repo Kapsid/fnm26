@@ -20094,4 +20094,44 @@ class AppLocalizationsEl extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, δεύτερη διοργάνωση';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Πρώτος γύρος';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Πρώτος ασιατικός γύρος: $opponent σε δύο αγώνες';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Εντός και εκτός έδρας τον Σεπτέμβριο. Ο νικητής στο σύνολο περνά στους ομίλους του δεύτερου γύρου· ο ηττημένος αποκλείεται από τα προκριματικά του παγκοσμίου πρωταθλήματος, αλλά συνεχίζει για μια θέση στο ηπειρωτικό πρωτάθλημα.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Κληρώθηκε ο δεύτερος γύρος. Ο όμιλός σας: $rivals. Οι δύο πρώτοι κάθε ομίλου περνούν στον τρίτο γύρο των προκριματικών του παγκοσμίου πρωταθλήματος και κατευθείαν στο $cup· οι υπόλοιποι συνεχίζουν για το $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Μπαράζ: $opponent σε δύο αγώνες';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Εντός και εκτός έδρας τον Σεπτέμβριο, για μια θέση στον τελευταίο γύρο των προκριματικών του $cup. Σε ισοπαλία στο σύνολο, παράταση και πέναλτι.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Κληρώθηκε ο τελευταίος γύρος των προκριματικών του $cup. Ο όμιλός σας: $rivals. Προκρίνονται μόνο οι πρώτοι των ομίλων.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Τέλος το όνειρο του παγκοσμίου';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Εκτός προκριματικών για το παγκόσμιο πρωτάθλημα $year. Το $cup παραμένει στόχος.';
+  }
 }

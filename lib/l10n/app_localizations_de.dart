@@ -20143,4 +20143,44 @@ class AppLocalizationsDe extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, zweite Ausgabe';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Erste Runde';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Asiatische erste Runde: $opponent in Hin- und Rückspiel';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Hin- und Rückspiel im September. Der Sieger nach beiden Spielen zieht in die Gruppen der zweiten Runde ein; der Verlierer scheidet aus der WM-Qualifikation aus, spielt aber weiter um einen Platz bei der Kontinentalmeisterschaft.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Die zweite Runde ist ausgelost. Deine Gruppe: $rivals. Die beiden Ersten jeder Gruppe erreichen die dritte Runde der WM-Qualifikation und direkt $cup; die übrigen spielen weiter um $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Playoff-Runde: $opponent in Hin- und Rückspiel';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Hin- und Rückspiel im September um einen Platz in der letzten Runde der Qualifikation für $cup. Bei Gleichstand Verlängerung und Elfmeterschießen.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Die letzte Runde der Qualifikation für $cup ist ausgelost. Deine Gruppe: $rivals. Nur die Gruppensieger kommen weiter.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'WM-Traum geplatzt';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Aus in der Qualifikation zur WM $year. Um $cup wird weiter gespielt.';
+  }
 }

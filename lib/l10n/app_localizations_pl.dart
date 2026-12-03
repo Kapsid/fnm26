@@ -20185,4 +20185,44 @@ class AppLocalizationsPl extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, druga edycja';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Pierwsza runda';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Azjatycka pierwsza runda: $opponent w dwumeczu';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Mecz i rewanż we wrześniu. Zwycięzca dwumeczu trafia do grup drugiej rundy; przegrany odpada z eliminacji mistrzostw świata, ale dalej gra o miejsce na mistrzostwach kontynentu.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Rozlosowano drugą rundę. Wasza grupa: $rivals. Dwie najlepsze drużyny z każdej grupy awansują do trzeciej rundy eliminacji mistrzostw świata i od razu na turniej $cup; reszta gra dalej o $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Baraż: $opponent w dwumeczu';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Mecz i rewanż we wrześniu o miejsce w ostatniej rundzie eliminacji do turnieju $cup. Przy remisie w dwumeczu dogrywka i rzuty karne.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Rozlosowano ostatnią rundę eliminacji do turnieju $cup. Wasza grupa: $rivals. Awansują tylko zwycięzcy grup.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Koniec marzeń o mistrzostwach świata';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Koniec eliminacji mistrzostw świata $year. Wciąż jest o co grać w turnieju $cup.';
+  }
 }

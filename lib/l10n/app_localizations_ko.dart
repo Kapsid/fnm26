@@ -19318,4 +19318,44 @@ class AppLocalizationsKo extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, 두 번째 대회';
   }
+
+  @override
+  String get resultsStageFirstRound => '1차 예선';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return '아시아 1차 예선: $opponent와 홈 앤드 어웨이';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      '9월에 홈 앤드 어웨이로 치릅니다. 합계에서 이기면 2차 예선 조별리그로 가고, 지면 세계선수권 예선에서 탈락하지만 대륙선수권 출전권을 놓고 계속 싸웁니다.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return '2차 예선 조 추첨이 끝났습니다. 같은 조: $rivals. 각 조 상위 두 팀은 세계선수권 예선 3차로 가고 $cup에 직행합니다. 나머지는 $cup 출전권을 놓고 계속 싸웁니다.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return '플레이오프: $opponent와 홈 앤드 어웨이';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return '9월에 홈 앤드 어웨이로 $cup 예선 마지막 라운드 진출을 다툽니다. 합계가 같으면 연장전과 승부차기로 가립니다.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return '$cup 예선 마지막 라운드 조 추첨이 끝났습니다. 같은 조: $rivals. 조 1위만 본선에 오릅니다.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => '세계선수권의 꿈이 끝났습니다';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return '세계선수권 $year 예선에서 탈락했습니다. 그래도 $cup은 아직 남아 있습니다.';
+  }
 }

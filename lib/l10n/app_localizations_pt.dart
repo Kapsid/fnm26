@@ -20097,4 +20097,44 @@ class AppLocalizationsPt extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, segunda edição';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Primeira eliminatória';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Primeira eliminatória asiática: $opponent a duas mãos';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Duas mãos em setembro. O vencedor no conjunto segue para os grupos da segunda eliminatória; o vencido sai da qualificação para o campeonato do mundo, mas continua a lutar por um lugar no campeonato continental.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'A segunda eliminatória está sorteada. O teu grupo: $rivals. Os dois primeiros de cada grupo seguem para a terceira eliminatória da qualificação para o campeonato do mundo e diretamente para a $cup; os restantes continuam a lutar pela $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Play-off: $opponent a duas mãos';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Duas mãos em setembro, por um lugar na última fase da qualificação para a $cup. Empatados no conjunto, há prolongamento e penáltis.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'A última fase da qualificação para a $cup está sorteada. O teu grupo: $rivals. Só os vencedores dos grupos passam.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Fim do sonho mundial';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Fora da qualificação para o campeonato do mundo $year. A $cup ainda está em jogo.';
+  }
 }

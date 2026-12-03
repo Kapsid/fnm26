@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Win de Zuidelijk-Afrikaanse Beker.",
   "newsBiennialQualDrawTitle": "Loting kwalificatie: {cup}",
   "newsBiennialQualDrawBody": "De kwalificatie voor de {cup} {year} is geloot. Je groep: {rivals}. De groepswinnaars en de beste nummers twee plaatsen zich.",
-  "objectiveSecondEdition": "{cup}, tweede editie"
+  "objectiveSecondEdition": "{cup}, tweede editie",
+  "resultsStageFirstRound": "Eerste ronde",
+  "newsAfcFirstRoundTitle": "Aziatische eerste ronde: {opponent} over twee duels",
+  "newsAfcFirstRoundBody": "Thuis en uit in september. De winnaar over twee duels gaat naar de groepen van de tweede ronde; de verliezer ligt uit de WK-kwalificatie maar speelt door voor een plek op het continentale kampioenschap.",
+  "newsAfcSecondRoundBody": "De tweede ronde is geloot. Je groep: {rivals}. De nummers één en twee van elke groep gaan naar de derde ronde van de WK-kwalificatie en rechtstreeks naar de {cup}; de rest speelt door voor de {cup}.",
+  "newsAfcAcPlayoffTitle": "Play-offronde: {opponent} over twee duels",
+  "newsAfcAcPlayoffBody": "Thuis en uit in september, voor een plek in de laatste ronde van de kwalificatie voor de {cup}. Bij een gelijke stand volgen verlenging en strafschoppen.",
+  "newsAfcAcGroupsBody": "De laatste ronde van de kwalificatie voor de {cup} is geloot. Je groep: {rivals}. Alleen de groepswinnaars plaatsen zich.",
+  "newsAfcWcOutTitle": "WK-droom voorbij",
+  "newsAfcWcOutBody": "Uitgeschakeld in de kwalificatie voor het WK {year}. Er valt nog te spelen voor de {cup}."
 }

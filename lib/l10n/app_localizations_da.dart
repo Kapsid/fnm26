@@ -19984,4 +19984,44 @@ class AppLocalizationsDa extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, anden udgave';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Første runde';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Asiatisk første runde: $opponent over to kampe';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Ude og hjemme i september. Vinderen samlet går videre til anden rundes grupper; taberen er ude af VM-kvalifikationen, men spiller videre om en plads ved kontinentalmesterskabet.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Anden runde er trukket. Jeres gruppe: $rivals. De to bedste i hver gruppe går til tredje runde af VM-kvalifikationen og direkte til $cup; resten spiller videre om $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Playoff-runde: $opponent over to kampe';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Ude og hjemme i september om en plads i sidste runde af kvalifikationen til $cup. Står det lige samlet, bliver der forlænget spilletid og straffespark.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Sidste runde af kvalifikationen til $cup er trukket. Jeres gruppe: $rivals. Kun gruppevinderne går videre.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'VM-drømmen er slut';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Ude af kvalifikationen til VM $year. Der er stadig $cup at spille for.';
+  }
 }

@@ -51,6 +51,7 @@ class _GatedCareers extends CareerService {
     bool euro28 = true,
     bool regionalCal2 = true,
     bool continentalBiennial = true,
+    bool afcQualifying = true,
     bool difficulty2 = true,
     bool youthCompetitions = true,
   }) async {
@@ -78,6 +79,7 @@ class _GatedCareers extends CareerService {
       euro28: euro28,
       regionalCal2: regionalCal2,
       continentalBiennial: continentalBiennial,
+      afcQualifying: afcQualifying,
       difficulty2: difficulty2,
       youthCompetitions: youthCompetitions,
     );

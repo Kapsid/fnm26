@@ -19640,4 +19640,44 @@ class AppLocalizationsTh extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup ครั้งที่สอง';
   }
+
+  @override
+  String get resultsStageFirstRound => 'รอบแรก';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'รอบแรกโซนเอเชีย: พบ $opponent เหย้าเยือน';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'เหย้าและเยือนในเดือนกันยายน ผู้ชนะสกอร์รวมเข้าสู่รอบแบ่งกลุ่มรอบสอง ผู้แพ้ตกรอบคัดเลือกชิงแชมป์โลกแต่ยังได้ลุ้นที่นั่งในศึกชิงแชมป์ทวีป';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'จับสลากรอบสองแล้ว กลุ่มของคุณ: $rivals สองอันดับแรกของแต่ละกลุ่มผ่านเข้ารอบสามของรอบคัดเลือกชิงแชมป์โลกและได้สิทธิ์ไป $cup โดยตรง ทีมที่เหลือยังลุ้นไป $cup ต่อ';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'รอบเพลย์ออฟ: พบ $opponent เหย้าเยือน';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'เหย้าและเยือนในเดือนกันยายน ชิงที่นั่งในรอบสุดท้ายของรอบคัดเลือก $cup หากสกอร์รวมเสมอจะต่อเวลาและดวลจุดโทษ';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'จับสลากรอบสุดท้ายของรอบคัดเลือก $cup แล้ว กลุ่มของคุณ: $rivals เฉพาะแชมป์กลุ่มเท่านั้นที่ผ่านเข้ารอบ';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'ความหวังชิงแชมป์โลกจบลง';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'ตกรอบคัดเลือกชิงแชมป์โลก $year แต่ยังมี $cup ให้ลุ้นต่อ';
+  }
 }

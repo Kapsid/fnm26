@@ -32,6 +32,7 @@ import 'package:fnm/domain/services/club/clubs.dart';
 import 'package:fnm/domain/services/club/transfer_window.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
+import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
@@ -174,6 +175,7 @@ import 'package:fnm/features/world_managers/world_manager_providers.dart';
 import 'package:fnm/features/y/y_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
+part 'season_afc.dart';
 part 'season_biennial.dart';
 part 'season_confed_playoffs.dart';
 part 'season_cycle.dart';
@@ -2702,7 +2704,10 @@ class SeasonService implements LiveMatchSeason {
         // the clock was going (see [_regionalDrawStopBefore]).
         final vote = voteStopBefore(career.inGameDate, target);
         final regional = await _regionalDrawStopBefore(career, target);
-        final biennial = await _biennialDrawStopBefore(career, target);
+        final biennial = _earlier(
+          await _biennialDrawStopBefore(career, target),
+          await _afcDrawStopBefore(career, target),
+        );
         final draw = regional == null
             ? biennial
             : biennial == null || regional.isBefore(biennial)
@@ -3972,6 +3977,9 @@ class SeasonService implements LiveMatchSeason {
     if (first == null || !first.hasResult) return null;
     return TwoLegged.levelMargin(first);
   }
+
+  static DateTime? _earlier(DateTime? a, DateTime? b) =>
+      a == null || (b != null && b.isBefore(a)) ? b : a;
 
   static int _winner(Fixture f) =>
       f.homeScore! >= f.awayScore! ? f.homeNationId : f.awayNationId;

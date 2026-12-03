@@ -20319,4 +20319,44 @@ class AppLocalizationsUk extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, другий розіграш';
   }
+
+  @override
+  String get resultsStageFirstRound => 'Перший раунд';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Перший азійський раунд: $opponent у двох матчах';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Удома й на виїзді у вересні. Переможець за сумою двох матчів виходить до груп другого раунду; той, хто програв, вибуває з відбору на чемпіонат світу, але грає далі за місце на чемпіонаті континенту.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Другий раунд розіграно. Ваша група: $rivals. Дві найкращі команди кожної групи виходять до третього раунду відбору на чемпіонат світу й одразу на $cup; решта грає далі за $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Плей-оф: $opponent у двох матчах';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Удома й на виїзді у вересні за місце в останньому раунді відбору на $cup. За рівного рахунку — додатковий час і пенальті.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Останній раунд відбору на $cup розіграно. Ваша група: $rivals. Проходять лише переможці груп.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Мрія про чемпіонат світу завершилася';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Вибули з відбору на чемпіонат світу $year. За $cup ще можна поборотися.';
+  }
 }

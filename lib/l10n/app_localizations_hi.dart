@@ -19889,4 +19889,44 @@ class AppLocalizationsHi extends AppLocalizations {
   String objectiveSecondEdition(String cup) {
     return '$cup, दूसरा संस्करण';
   }
+
+  @override
+  String get resultsStageFirstRound => 'पहला दौर';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'एशियाई पहला दौर: $opponent से दो लेग';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'सितंबर में घर और बाहर। कुल स्कोर में जीतने वाला दूसरे दौर के ग्रुपों में जाएगा; हारने वाला विश्व चैंपियनशिप क्वालिफ़ाइंग से बाहर होगा, पर महाद्वीपीय चैंपियनशिप में जगह के लिए खेलता रहेगा।';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'दूसरे दौर का ड्रॉ हो गया। आपका ग्रुप: $rivals। हर ग्रुप की शीर्ष दो टीमें विश्व चैंपियनशिप क्वालिफ़ाइंग के तीसरे दौर में और सीधे $cup में जाएँगी; बाकी $cup के लिए खेलती रहेंगी।';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'प्ले-ऑफ़ दौर: $opponent से दो लेग';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'सितंबर में घर और बाहर, $cup क्वालिफ़ाइंग के आख़िरी दौर में जगह के लिए। कुल स्कोर बराबर रहा तो अतिरिक्त समय और पेनल्टी।';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return '$cup क्वालिफ़ाइंग के आख़िरी दौर का ड्रॉ हो गया। आपका ग्रुप: $rivals। सिर्फ़ ग्रुप विजेता आगे जाएँगे।';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'विश्व चैंपियनशिप की उम्मीदें खत्म';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'विश्व चैंपियनशिप $year के क्वालिफ़ाइंग से बाहर। $cup के लिए अब भी खेलना बाकी है।';
+  }
 }

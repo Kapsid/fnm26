@@ -5018,5 +5018,14 @@
   "achTitleSouthernDesc": "Vinn Det sørlige Afrikas cup.",
   "newsBiennialQualDrawTitle": "Kvalifiseringstrekning: {cup}",
   "newsBiennialQualDrawBody": "Kvalifiseringen til {cup} {year} er trukket. Gruppen deres: {rivals}. Gruppevinnerne og de beste toerne går videre.",
-  "objectiveSecondEdition": "{cup}, andre utgave"
+  "objectiveSecondEdition": "{cup}, andre utgave",
+  "resultsStageFirstRound": "Første runde",
+  "newsAfcFirstRoundTitle": "Asiatisk første runde: {opponent} over to kamper",
+  "newsAfcFirstRoundBody": "Hjemme og borte i september. Vinneren sammenlagt går til gruppene i andre runde; taperen er ute av VM-kvalifiseringen, men spiller videre om en plass i kontinentalmesterskapet.",
+  "newsAfcSecondRoundBody": "Andre runde er trukket. Gruppen deres: {rivals}. De to beste i hver gruppe går til tredje runde av VM-kvalifiseringen og rett til {cup}; resten spiller videre om {cup}.",
+  "newsAfcAcPlayoffTitle": "Playoff-runde: {opponent} over to kamper",
+  "newsAfcAcPlayoffBody": "Hjemme og borte i september, om en plass i siste runde av kvalifiseringen til {cup}. Likt sammenlagt blir det ekstraomganger og straffer.",
+  "newsAfcAcGroupsBody": "Siste runde av kvalifiseringen til {cup} er trukket. Gruppen deres: {rivals}. Bare gruppevinnerne går videre.",
+  "newsAfcWcOutTitle": "VM-drømmen er over",
+  "newsAfcWcOutBody": "Ute av kvalifiseringen til VM {year}. Det er fortsatt {cup} å spille for."
 }
