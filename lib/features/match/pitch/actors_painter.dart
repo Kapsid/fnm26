@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_view_geometry.dart';
 import 'package:fnm/domain/services/match/stadium/daylight.dart';
+import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
 import 'package:fnm/features/match/pitch/stadium_looks.dart';
 import 'package:fnm/features/match/pitch/stadium_painter.dart';
@@ -122,6 +123,7 @@ class ActorsPainter extends CustomPainter {
     required this.lightAt,
     this.isPlaying = _always,
     this.breath = false,
+    this.nets = const [],
   }) : r0 = tokenRadiusFor(projection.viewport),
        super(repaint: clock) {
     _towers = [
@@ -156,6 +158,11 @@ class ActorsPainter extends CustomPainter {
 
   /// Whether the men's breath shows: a frosty night (cosmetic only).
   final bool breath;
+
+  /// The nets the ball strikes ([NetRipples.of]): a ball in the back of
+  /// the net is carried with the bulge and settles ([NetRipples.ballSettle]).
+  /// Empty: the ball lies where the script leaves it (reduced motion).
+  final List<NetHit> nets;
 
   /// The token's half-width at the near touchline.
   final double r0;
@@ -384,11 +391,19 @@ class ActorsPainter extends CustomPainter {
     }
     _offsideLine(canvas, t);
     final dive = _dives(f, at);
-    final ball = f.ball;
+    var ball = f.ball;
+    var height = f.ballHeight;
+    if (nets.isNotEmpty) {
+      final (dx, dz) = NetRipples.ballSettle(nets, t);
+      if (dx != 0 || dz != 0) {
+        ball = Offset2(ball.x + dx, ball.y);
+        height += dz;
+      }
+    }
     final ground = projection.toScreenOpen(ball.x, ball.y);
-    final lifted = projection.toScreenOpen(ball.x, ball.y, f.ballHeight);
+    final lifted = projection.toScreenOpen(ball.x, ball.y, height);
     final br = r0 * 0.34 * projection.scaleAt(ball.y);
-    ballShadow(canvas, ground, br, f.ballHeight, shadows);
+    ballShadow(canvas, ground, br, height, shadows);
 
     // The men back to front, then the ball over them: it sits 0.6 m ahead
     // of a carrier's feet, which a shirt drawn by depth would cover, and
@@ -530,7 +545,8 @@ class ActorsPainter extends CustomPainter {
       !identical(old.script, script) ||
       old.projection.viewport != projection.viewport ||
       !mapEquals(old.names, names) ||
-      old.kits != kits;
+      old.kits != kits ||
+      !identical(old.nets, nets);
 }
 
 /// A kit's shirt fill, trim and name accent.

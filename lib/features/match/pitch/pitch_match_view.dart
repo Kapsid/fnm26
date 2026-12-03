@@ -419,6 +419,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
         mapEquals(a.names, widget.names) &&
         a.kits == widget.stadium.kits &&
         a.breath == _breath &&
+        identical(a.nets, _netsShown) &&
         a.projection.viewport == size) {
       return a;
     }
@@ -431,6 +432,37 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       lightAt: widget.stadium.lightAt,
       isPlaying: () => widget.clock.playing,
       breath: _breath,
+      nets: _netsShown,
+    );
+  }
+
+  /// The nets the ball settles in: none with reduced motion on.
+  List<NetHit> get _netsShown => _live.still ? const [] : _live.nets;
+
+  final Map<(bool, Offset), NetRipplePainter> _netPainters = {};
+
+  /// The [left] goal's net, moving in a layer of its own the size of the
+  /// goal (see [NetRipplePainter]): a ripple repaints nothing else.
+  Widget _netLayer(Size drawSize, {required bool left}) {
+    final region = NetRipples.regionOf(
+      PitchMatchView.projectionFor(drawSize),
+      widget.stadium.spec.goalStyle,
+      left: left,
+    );
+    final key = (left, region.topLeft);
+    final painter = _netPainters[key] ??= NetRipplePainter(
+      _live,
+      left: left,
+      origin: region.topLeft,
+    );
+    if (_netPainters.length > 4) {
+      _netPainters.removeWhere((k, _) => k != key && k.$1 == left);
+    }
+    return Positioned.fromRect(
+      rect: region,
+      child: IgnorePointer(
+        child: RepaintBoundary(child: CustomPaint(painter: painter)),
+      ),
     );
   }
 
@@ -572,6 +604,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
 
   Widget _buildLtr(BuildContext context) {
     final dpr = MediaQuery.devicePixelRatioOf(context);
+    // Reduced motion: the nets hang still and the ball lies where it went.
+    _live.still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = constraints.biggest;
@@ -627,6 +661,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
                       RepaintBoundary(
                         child: CustomPaint(painter: _livePainter),
                       ),
+                      _netLayer(drawSize, left: true),
+                      _netLayer(drawSize, left: false),
                       _actorsLayer(drawSize),
                       if (_weatherFor().animates)
                         IgnorePointer(

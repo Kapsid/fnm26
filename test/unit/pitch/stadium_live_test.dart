@@ -1,10 +1,13 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/services/federation/sponsors.dart';
+import 'package:fnm/domain/services/match/match_engine.dart';
+import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
+import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/domain/services/match/stadium/daylight.dart';
+import 'package:fnm/domain/services/match/stadium/ground_look.dart';
 import 'package:fnm/domain/services/match/stadium/ground_sponsors.dart';
 import 'package:fnm/domain/services/match/stadium/kick_off.dart';
-import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/features/match/pitch/ground_live.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
@@ -180,14 +183,126 @@ void main() {
     });
 
     test('a struck net bulges out, swings back and settles', () {
+      // About a second all told (the owner's 0.8 to 1.2 s).
+      expect(NetRipples.duration, inInclusiveRange(0.8, 1.2));
       expect(NetRipples.envelope(0), 0);
-      expect(NetRipples.envelope(0.15), greaterThan(0.5));
-      expect(NetRipples.envelope(0.6), lessThan(0));
+      // Out to its full bulge within an eighth of a second...
+      expect(NetRipples.envelope(0.13), greaterThan(0.95));
+      for (var tau = 0.0; tau < NetRipples.duration; tau += 0.01) {
+        expect(NetRipples.envelope(tau), lessThanOrEqualTo(1.0001));
+      }
+      // ...back past its rest...
+      expect(NetRipples.envelope(0.5), lessThan(-0.2));
+      // ...each swing smaller than the last, and still at the end.
+      expect(
+        NetRipples.envelope(0.85).abs(),
+        lessThan(NetRipples.envelope(0.5).abs()),
+      );
+      expect(
+        NetRipples.envelope(NetRipples.duration - 0.02).abs(),
+        lessThan(0.01),
+      );
       expect(NetRipples.envelope(NetRipples.duration), 0);
       const hit = NetHit(t: 10, left: true, y: 34, z: 1, side: false);
       expect(NetRipples.activeAt(const [hit], 9.9), isNull);
       expect(NetRipples.activeAt(const [hit], 10.5), hit);
-      expect(NetRipples.activeAt(const [hit], 12.3), isNull);
+      expect(NetRipples.activeAt(const [hit], 11.2), isNull);
+      // A cut ends it early.
+      const cut = NetHit(
+        t: 10,
+        left: true,
+        y: 34,
+        z: 1,
+        side: false,
+        until: 10.4,
+      );
+      expect(NetRipples.activeAt(const [cut], 10.5), isNull);
+    });
+
+    test('the back of the net and the side netting ripple; the woodwork '
+        'does not', () {
+      const mid = PitchDims.width / 2;
+      FlightPhase shot(double y, {double toX = -0.9, double peak = 0.3}) =>
+          FlightPhase(
+            10,
+            11,
+            from: const Offset2(16, mid),
+            to: Offset2(toX, y),
+            peak: peak,
+            pass: false,
+          );
+      final hits = NetRipples.ofPhases(
+        [
+          shot(mid + 1.5),
+          // Wide by half a metre: brushes the side netting.
+          shot(mid + PitchDims.goalHalfWidth + 0.5),
+          // Off the post: stopped on the line, short of the net.
+          shot(mid + PitchDims.goalHalfWidth, toX: 0.12),
+          // Over the bar.
+          shot(mid, peak: 15),
+          // Well wide: nothing.
+          shot(mid + 9),
+        ],
+        const [14],
+      );
+      expect(hits, hasLength(2));
+      expect(hits.where((h) => !h.side), hasLength(1));
+      expect(hits.where((h) => h.side), hasLength(1));
+      expect(hits.first.until, 14);
+      expect(hits.every((h) => h.left), isTrue);
+      final side = hits.firstWhere((h) => h.side);
+      final back = hits.firstWhere((h) => !h.side);
+      expect(side.amplitude, lessThan(back.amplitude));
+    });
+
+    test('the ball is carried with the bulge and settles', () {
+      const hit = NetHit(t: 10, left: true, y: 34, z: 1, side: false);
+      expect(NetRipples.ballSettle(const [hit], 9.9), (0, 0));
+      final (out, _) = NetRipples.ballSettle(const [hit], 10.12);
+      // Out behind the left goal: further negative.
+      expect(out, lessThan(-0.3));
+      final (late, hop) = NetRipples.ballSettle(const [hit], 10 + 1.08);
+      expect(late.abs(), lessThan(0.01));
+      expect(hop.abs(), lessThan(0.01));
+      expect(NetRipples.ballSettle(const [hit], 12), (0, 0));
+      // The side netting moves no ball.
+      const side = NetHit(t: 10, left: false, y: 30, z: 1, side: true);
+      expect(NetRipples.ballSettle(const [side], 10.1), (0, 0));
+    });
+
+    test('a net moves in its own layer; reduced motion keeps it still', () {
+      const hit = NetHit(t: 10, left: true, y: 34, z: 1, side: false);
+      final live = GroundLive(kits: pitchStadiumFor(pitchMatch(seed: 3)).kits)
+        ..nets = const [hit];
+      var pings = 0;
+      live.netMoves.addListener(() => pings++);
+      var repaints = 0;
+      live.addListener(() => repaints++);
+      for (var i = 0; i <= 30; i++) {
+        live.tick(9.5 + i / 30);
+      }
+      // Every frame it moves, and once as it stops.
+      expect(pings, greaterThan(10));
+      // The rest of the ground does not repaint for it.
+      expect(repaints, lessThan(3));
+      live.still = true;
+      expect(live.net, isNull);
+      // Its layer is the goal's size, nowhere near the whole frame.
+      const size = Size(1024, 680);
+      final region = NetRipples.regionOf(
+        PitchMatchView.projectionFor(size),
+        GoalStyle.sloped,
+        left: true,
+      );
+      expect(
+        region.width * region.height,
+        lessThan(size.width * size.height / 20),
+      );
+      expect(
+        region.left,
+        lessThan(PitchMatchView.projectionFor(size).toScreen(0, 34).dx),
+      );
+      live.dispose();
     });
 
     testWidgets('a bulging net and a rippling side net paint', (
