@@ -11,6 +11,17 @@ import 'package:fnm/features/match/score_bug_theme.dart';
 
 void main() {
   const all = [
+    1930,
+    1934,
+    1938,
+    1950,
+    1954,
+    1958,
+    1962,
+    1966,
+    1970,
+    1974,
+    1978,
     1982,
     1986,
     1990,
@@ -25,7 +36,7 @@ void main() {
     2026,
   ];
 
-  test('every edition from 1982 to 2026 has its own scene; any other year '
+  test('every edition from 1930 to 2026 has its own scene; any other year '
       'the neutral one', () {
     expect(ClassicScene.years, all);
     for (final y in all) {
@@ -34,7 +45,7 @@ void main() {
       expect(s.isNeutral, isFalse);
       expect(s.palette, hasLength(4));
     }
-    expect(ClassicScene.forYear(1930).isNeutral, isTrue);
+    expect(ClassicScene.forYear(1926).isNeutral, isTrue);
     expect(ClassicScene.forYear(2030), same(ClassicScene.neutral));
   });
 
@@ -46,7 +57,7 @@ void main() {
   });
 
   test('each edition\'s score bar wears its colours, and they read', () {
-    for (final y in [...all, 1930]) {
+    for (final y in [...all, 1926]) {
       final t = ClassicScene.forYear(y).scoreBug;
       expect(t.kind, ScoreBugThemeKind.classicCup);
       for (final c in t.score) {
@@ -68,7 +79,7 @@ void main() {
     final plates = {
       for (final y in all) ClassicScene.forYear(y).scoreBug.plates.first,
     };
-    expect(plates.length, greaterThanOrEqualTo(11));
+    expect(plates.length, greaterThanOrEqualTo(22));
   });
 
   test('the neutral theme is the classic kind in the themes table', () {
@@ -87,7 +98,7 @@ void main() {
 
   group('edition themes: every text colour reads at 4.5:1', () {
     for (final brightness in Brightness.values) {
-      for (final y in [...all, 1930]) {
+      for (final y in [...all, 1926]) {
         test('$y ${brightness.name}', () {
           final t = ClassicEditionTheme.forYear(y, brightness);
           expect(t.brightness, brightness);
