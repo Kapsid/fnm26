@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/career_bundle.dart';
 import 'package:fnm/data/seed/seed_source.dart';
@@ -47,7 +48,9 @@ final Nation _nation = _nations.singleWhere((n) => n.id == 39);
 
 typedef _World = ({ProviderContainer c, int careerId});
 
-Future<_World> _world({int seed = 7}) async {
+/// The 1.0.7 estate this file pins down: the 1.2.0 stadiums (on in
+/// tests) replace its income, so they are off unless [stadiums2].
+Future<_World> _world({int seed = 7, bool stadiums2 = false}) async {
   SharedPreferences.setMockInitialValues(<String, Object>{});
   final db = createTestDatabase();
   final c = ProviderContainer(
@@ -58,6 +61,7 @@ Future<_World> _world({int seed = 7}) async {
         InMemorySeedSource(nationList: _nations, playerList: const []),
       ),
       countryCitiesProvider.overrideWith((ref) async => _cities),
+      stadiums2EnabledProvider.overrideWithValue(stadiums2),
     ],
   );
   addTearDown(c.dispose);

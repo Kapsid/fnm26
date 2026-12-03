@@ -396,6 +396,10 @@ enum MsgKey {
   punditsMineWinner1,
   punditsMineDarkHorseQuarters,
   punditsMineDarkHorseSemis,
+  msgStadiumEmptyTitle,
+  msgStadiumEmptyBody,
+  msgStadiumMovedTitle,
+  msgStadiumMovedBody,
 }
 
 /// The words for one [MsgText], in the language of [l].
@@ -832,6 +836,10 @@ String renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.compYouthU21 => l.compYouthU21,
     MsgKey.compYouthU19 => l.compYouthU19,
     MsgKey.compWorldU20 => l.compWorldU20,
+    MsgKey.msgStadiumEmptyTitle => l.msgStadiumEmptyTitle(s(0)),
+    MsgKey.msgStadiumEmptyBody => l.msgStadiumEmptyBody(s(0), n(1)),
+    MsgKey.msgStadiumMovedTitle => l.msgStadiumMovedTitle(s(0)),
+    MsgKey.msgStadiumMovedBody => l.msgStadiumMovedBody(s(0), s(1)),
   };
 }
 

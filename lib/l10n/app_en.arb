@@ -30704,5 +30704,812 @@
   "youthLetAssistantPlay": "Let the assistant play it",
   "@youthLetAssistantPlay": {
     "description": "Button: the quick-sim fallback for a youth match the manager runs."
+  },
+  "msgStadiumEmptyTitle": "Empty seats at {stadium}",
+  "@msgStadiumEmptyTitle": {
+    "description": "Inbox title: the press after a home match played in a ground less than three quarters full.",
+    "placeholders": {
+      "stadium": {
+        "type": "String"
+      }
+    }
+  },
+  "msgStadiumEmptyBody": "The papers count the gaps: {stadium} was only {percent}% full. A half-empty ground is worth less to the side, and the country noticed.",
+  "@msgStadiumEmptyBody": {
+    "description": "Inbox body: press criticism of a half-empty home ground.",
+    "placeholders": {
+      "stadium": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "msgStadiumMovedTitle": "Match moved from {stadium}",
+  "@msgStadiumMovedTitle": {
+    "description": "Inbox title: a home match moved because the ground's pitch was unplayable.",
+    "placeholders": {
+      "stadium": {
+        "type": "String"
+      }
+    }
+  },
+  "msgStadiumMovedBody": "The pitch at {from} could not be played on, so the match went to {to}. Repair the pitch from the stadium's page.",
+  "@msgStadiumMovedBody": {
+    "description": "Inbox body: a home match moved to another ground for a ruined pitch.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "st2Title": "Stadiums",
+  "@st2Title": {
+    "description": "Stadiums 1.2.0: title of the stadiums overview."
+  },
+  "st2Overline": "Federation · {nation}",
+  "@st2Overline": {
+    "description": "Stadiums 1.2.0: small line above the overview title.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "st2Attendance": "Attendance",
+  "@st2Attendance": {
+    "description": "Stadiums 1.2.0: summary tile: the cycle's mean fill."
+  },
+  "st2FillChange": "{change} on last cycle",
+  "@st2FillChange": {
+    "description": "Stadiums 1.2.0: under the fill tile: change in points, signed.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "st2NoCrowdYet": "no home match yet",
+  "@st2NoCrowdYet": {
+    "description": "Stadiums 1.2.0: no crowd recorded yet."
+  },
+  "st2GatePerMatch": "Gate/match",
+  "@st2GatePerMatch": {
+    "description": "Stadiums 1.2.0: summary tile: mean ticket income per home match."
+  },
+  "st2ForWorks": "For works",
+  "@st2ForWorks": {
+    "description": "Stadiums 1.2.0: summary tile: money free for stadium works."
+  },
+  "st2FreeFunds": "free funds",
+  "@st2FreeFunds": {
+    "description": "Stadiums 1.2.0: note under the works tile."
+  },
+  "st2AttendanceLink": "Crowds and ticket prices",
+  "@st2AttendanceLink": {
+    "description": "Stadiums 1.2.0: button to the attendance screen."
+  },
+  "st2National": "National",
+  "@st2National": {
+    "description": "Stadiums 1.2.0: label of the national ground."
+  },
+  "st2CityLevel": "{city} · level {level}",
+  "@st2CityLevel": {
+    "description": "Stadiums 1.2.0: city and size level of a ground.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "st2Seats": "seats",
+  "@st2Seats": {
+    "description": "Stadiums 1.2.0: label under a seat count."
+  },
+  "st2Filled": "filled",
+  "@st2Filled": {
+    "description": "Stadiums 1.2.0: label under a fill percentage."
+  },
+  "st2Condition": "condition",
+  "@st2Condition": {
+    "description": "Stadiums 1.2.0: label under a condition score (0-100)."
+  },
+  "st2OtherGrounds": "Other grounds · {count}",
+  "@st2OtherGrounds": {
+    "description": "Stadiums 1.2.0: heading of the list of other grounds.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "st2BuildNew": "+ Build new",
+  "@st2BuildNew": {
+    "description": "Stadiums 1.2.0: button to build a new ground (opens the map)."
+  },
+  "st2GroundSub": "{city} · {seats} · {percent}% full",
+  "@st2GroundSub": {
+    "description": "Stadiums 1.2.0: line under a ground: city, seats, last fill.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "st2GroundSubNone": "{city} · {seats} · not hosted yet",
+  "@st2GroundSubNone": {
+    "description": "Stadiums 1.2.0: line under a ground that has hosted no match.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "st2TagKotel": "cauldron",
+  "@st2TagKotel": {
+    "description": "Stadiums 1.2.0: tag: a small ground that is always full and loud."
+  },
+  "st2TagRebuild": "rebuild {percent}%",
+  "@st2TagRebuild": {
+    "description": "Stadiums 1.2.0: tag: rebuild progress.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "st2TagCondition": "condition {value}",
+  "@st2TagCondition": {
+    "description": "Stadiums 1.2.0: tag: poor condition score.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "st2TagNewRegion": "new region",
+  "@st2TagNewRegion": {
+    "description": "Stadiums 1.2.0: tag: a ground the side has not played at recently."
+  },
+  "st2TagUsual": "usual",
+  "@st2TagUsual": {
+    "description": "Stadiums 1.2.0: venue tag: the usual choice."
+  },
+  "st2TagRisk": "risk",
+  "@st2TagRisk": {
+    "description": "Stadiums 1.2.0: venue tag: poor ground, risky choice."
+  },
+  "st2TagExperiment": "experiment",
+  "@st2TagExperiment": {
+    "description": "Stadiums 1.2.0: venue tag: an untried region."
+  },
+  "st2ArtLabel": "Drawing of {ground}",
+  "@st2ArtLabel": {
+    "description": "Stadiums 1.2.0: accessibility label of the stadium illustration.",
+    "placeholders": {
+      "ground": {
+        "type": "String"
+      }
+    }
+  },
+  "st2FanZoneSign": "FAN ZONE",
+  "@st2FanZoneSign": {
+    "description": "Stadiums 1.2.0: sign painted on the fan zone in the illustration; keep it short."
+  },
+  "st2DetailTitle": "Stadium detail",
+  "@st2DetailTitle": {
+    "description": "Stadiums 1.2.0: small line above a ground's name."
+  },
+  "st2NationalSub": "National ground · {city}",
+  "@st2NationalSub": {
+    "description": "Stadiums 1.2.0: line under the national ground's picture.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "st2Day": "Day",
+  "@st2Day": {
+    "description": "Stadiums 1.2.0: illustration toggle: daylight."
+  },
+  "st2Night": "Night",
+  "@st2Night": {
+    "description": "Stadiums 1.2.0: illustration toggle: evening under floodlights."
+  },
+  "st2TabCondition": "Condition",
+  "@st2TabCondition": {
+    "description": "Stadiums 1.2.0: detail tab."
+  },
+  "st2TabAttendance": "Attendance",
+  "@st2TabAttendance": {
+    "description": "Stadiums 1.2.0: detail tab."
+  },
+  "st2TabHistory": "History",
+  "@st2TabHistory": {
+    "description": "Stadiums 1.2.0: detail tab."
+  },
+  "st2TotalCondition": "Overall condition",
+  "@st2TotalCondition": {
+    "description": "Stadiums 1.2.0: heading of the condition card."
+  },
+  "st2PartPitch": "Pitch",
+  "@st2PartPitch": {
+    "description": "Stadiums 1.2.0: part of a ground."
+  },
+  "st2PartStands": "Stands",
+  "@st2PartStands": {
+    "description": "Stadiums 1.2.0: part of a ground."
+  },
+  "st2PartRoof": "Roof",
+  "@st2PartRoof": {
+    "description": "Stadiums 1.2.0: part of a ground."
+  },
+  "st2PartFacilities": "Facilities and VIP",
+  "@st2PartFacilities": {
+    "description": "Stadiums 1.2.0: part of a ground."
+  },
+  "st2PartAccess": "Access and transport",
+  "@st2PartAccess": {
+    "description": "Stadiums 1.2.0: part of a ground."
+  },
+  "st2PitchNote": "The pitch wears with every match. Below 50 the play suffers; below 25 the match is moved elsewhere.",
+  "@st2PitchNote": {
+    "description": "Stadiums 1.2.0: note under the condition bars."
+  },
+  "st2Capacity": "Capacity",
+  "@st2Capacity": {
+    "description": "Stadiums 1.2.0: tile: seats."
+  },
+  "st2LevelOfFive": "level {level} of 5",
+  "@st2LevelOfFive": {
+    "description": "Stadiums 1.2.0: note under capacity.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "st2Upkeep": "Upkeep / cycle",
+  "@st2Upkeep": {
+    "description": "Stadiums 1.2.0: tile: the ground's upkeep per four-year cycle."
+  },
+  "st2UpkeepNote": "rises with age",
+  "@st2UpkeepNote": {
+    "description": "Stadiums 1.2.0: note under upkeep."
+  },
+  "st2Rebuild": "Rebuild and improve",
+  "@st2Rebuild": {
+    "description": "Stadiums 1.2.0: button to the rebuild screen."
+  },
+  "st2RepairCost": "Repair · {cost}",
+  "@st2RepairCost": {
+    "description": "Stadiums 1.2.0: tooltip of a part's repair button.",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "st2RepairAsk": "Repair it for {cost}? It comes out of the free funds.",
+  "@st2RepairAsk": {
+    "description": "Stadiums 1.2.0: repair confirmation.",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "st2RepairGo": "Repair",
+  "@st2RepairGo": {
+    "description": "Stadiums 1.2.0: repair confirmation button."
+  },
+  "st2Repaired": "Repaired this cycle",
+  "@st2Repaired": {
+    "description": "Stadiums 1.2.0: a part already repaired this cycle."
+  },
+  "st2Last6": "Last 6 matches here",
+  "@st2Last6": {
+    "description": "Stadiums 1.2.0: heading of the recent crowds at a ground."
+  },
+  "st2NoMatchesHere": "No home match here yet.",
+  "@st2NoMatchesHere": {
+    "description": "Stadiums 1.2.0: empty list of crowds at a ground."
+  },
+  "st2HomeRecord": "Home record here: {won} won, {drawn} drawn, {lost} lost.",
+  "@st2HomeRecord": {
+    "description": "Stadiums 1.2.0: the side's record at one ground.",
+    "placeholders": {
+      "won": {
+        "type": "int"
+      },
+      "drawn": {
+        "type": "int"
+      },
+      "lost": {
+        "type": "int"
+      }
+    }
+  },
+  "st2FullBoost": "A full, loud ground gives the side a stronger home advantage.",
+  "@st2FullBoost": {
+    "description": "Stadiums 1.2.0: tip after the home record."
+  },
+  "st2CycleN": "Cycle {n}",
+  "@st2CycleN": {
+    "description": "Stadiums 1.2.0: a four-year cycle's number in the history list.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "st2HistoryModule": "{module} ordered",
+  "@st2HistoryModule": {
+    "description": "Stadiums 1.2.0: history line: a rebuild module ordered.",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "st2HistoryBuilt": "Ground built",
+  "@st2HistoryBuilt": {
+    "description": "Stadiums 1.2.0: history line: a new ground was built."
+  },
+  "st2HistoryEnlarged": "Enlarged to {seats} seats",
+  "@st2HistoryEnlarged": {
+    "description": "Stadiums 1.2.0: history line.",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "st2HistoryReduced": "Reduced to {seats} seats",
+  "@st2HistoryReduced": {
+    "description": "Stadiums 1.2.0: history line.",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "st2HistoryRecord": "Record crowd {crowd} (against {opponent})",
+  "@st2HistoryRecord": {
+    "description": "Stadiums 1.2.0: history line: the biggest crowd at the ground.",
+    "placeholders": {
+      "crowd": {
+        "type": "String"
+      },
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "st2NoHistory": "No works here yet.",
+  "@st2NoHistory": {
+    "description": "Stadiums 1.2.0: empty history."
+  },
+  "st2RebuildTitle": "Stadium rebuild",
+  "@st2RebuildTitle": {
+    "description": "Stadiums 1.2.0: small line above the ground's name on the rebuild screen."
+  },
+  "st2ModSecondTier": "Second tier",
+  "@st2ModSecondTier": {
+    "description": "Stadiums 1.2.0: rebuild module: an upper tier of stands."
+  },
+  "st2ModRoof": "Roof over the stands",
+  "@st2ModRoof": {
+    "description": "Stadiums 1.2.0: rebuild module."
+  },
+  "st2ModHybrid": "Hybrid pitch and heating",
+  "@st2ModHybrid": {
+    "description": "Stadiums 1.2.0: rebuild module."
+  },
+  "st2ModLights": "New floodlights",
+  "@st2ModLights": {
+    "description": "Stadiums 1.2.0: rebuild module."
+  },
+  "st2ModVip": "VIP boxes and facilities",
+  "@st2ModVip": {
+    "description": "Stadiums 1.2.0: rebuild module."
+  },
+  "st2ModFanZone": "Fan zone and transport",
+  "@st2ModFanZone": {
+    "description": "Stadiums 1.2.0: rebuild module."
+  },
+  "st2EffSecondTier": "+{seats} seats · the works cut capacity for a cycle",
+  "@st2EffSecondTier": {
+    "description": "Stadiums 1.2.0: module effect.",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "st2EffRoof": "atmosphere +6% · rain and wind don't keep fans away",
+  "@st2EffRoof": {
+    "description": "Stadiums 1.2.0: module effect."
+  },
+  "st2EffHybrid": "pitch 95 at once · wears half as fast",
+  "@st2EffHybrid": {
+    "description": "Stadiums 1.2.0: module effect."
+  },
+  "st2EffLights": "evening matches · ticket income +4%",
+  "@st2EffLights": {
+    "description": "Stadiums 1.2.0: module effect."
+  },
+  "st2EffVip": "ticket income +12% · a few seats lost",
+  "@st2EffVip": {
+    "description": "Stadiums 1.2.0: module effect."
+  },
+  "st2EffFanZone": "fill +5% · easier to reach from the region",
+  "@st2EffFanZone": {
+    "description": "Stadiums 1.2.0: module effect."
+  },
+  "st2ReadyNow": "ready at once",
+  "@st2ReadyNow": {
+    "description": "Stadiums 1.2.0: module build time."
+  },
+  "st2ReadyCycles": "{count, plural, =1{ready next cycle} other{ready in {count} cycles}}",
+  "@st2ReadyCycles": {
+    "description": "Stadiums 1.2.0: module build time in four-year cycles.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "st2Built": "built",
+  "@st2Built": {
+    "description": "Stadiums 1.2.0: module already in use."
+  },
+  "st2Building": "building",
+  "@st2Building": {
+    "description": "Stadiums 1.2.0: module under construction."
+  },
+  "st2Cost": "Cost",
+  "@st2Cost": {
+    "description": "Stadiums 1.2.0: rebuild total: price."
+  },
+  "st2NoteNothing": "Pick what to build.",
+  "@st2NoteNothing": {
+    "description": "Stadiums 1.2.0: rebuild note with nothing selected."
+  },
+  "st2NoteOk": "Paid now out of the free funds. The higher upkeep comes out of the stadium income.",
+  "@st2NoteOk": {
+    "description": "Stadiums 1.2.0: rebuild note when it can be ordered."
+  },
+  "st2NoteOver": "Only {funds} free: {over} short.",
+  "@st2NoteOver": {
+    "description": "Stadiums 1.2.0: rebuild note over budget.",
+    "placeholders": {
+      "funds": {
+        "type": "String"
+      },
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "st2NoteThisCycle": "One rebuild per ground per cycle: works here are already under way.",
+  "@st2NoteThisCycle": {
+    "description": "Stadiums 1.2.0: rebuild note: blocked this cycle."
+  },
+  "st2NoteUnder": "This ground is still being built.",
+  "@st2NoteUnder": {
+    "description": "Stadiums 1.2.0: rebuild note: ground not open yet."
+  },
+  "st2Order": "Order the works",
+  "@st2Order": {
+    "description": "Stadiums 1.2.0: rebuild button."
+  },
+  "st2OverBudget": "Over budget",
+  "@st2OverBudget": {
+    "description": "Stadiums 1.2.0: rebuild button when too expensive."
+  },
+  "st2Ordered": "Works ordered.",
+  "@st2Ordered": {
+    "description": "Stadiums 1.2.0: snackbar after ordering."
+  },
+  "st2VenueTitle": "Choose the ground",
+  "@st2VenueTitle": {
+    "description": "Stadiums 1.2.0: title of the venue picker."
+  },
+  "st2VenueQuestion": "Where do we play {opponent}?",
+  "@st2VenueQuestion": {
+    "description": "Stadiums 1.2.0: question at the top of the venue picker.",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "st2FanInterest": "Fan interest",
+  "@st2FanInterest": {
+    "description": "Stadiums 1.2.0: fact on the venue picker."
+  },
+  "st2InterestHigh": "high",
+  "@st2InterestHigh": {
+    "description": "Stadiums 1.2.0: fan interest level."
+  },
+  "st2InterestMid": "fair",
+  "@st2InterestMid": {
+    "description": "Stadiums 1.2.0: fan interest level."
+  },
+  "st2InterestLow": "low",
+  "@st2InterestLow": {
+    "description": "Stadiums 1.2.0: fan interest level."
+  },
+  "st2Form": "Form",
+  "@st2Form": {
+    "description": "Stadiums 1.2.0: fact on the venue picker: last five results."
+  },
+  "st2FormW": "W",
+  "@st2FormW": {
+    "description": "Stadiums 1.2.0: one-letter result: win."
+  },
+  "st2FormD": "D",
+  "@st2FormD": {
+    "description": "Stadiums 1.2.0: one-letter result: draw."
+  },
+  "st2FormL": "L",
+  "@st2FormL": {
+    "description": "Stadiums 1.2.0: one-letter result: loss."
+  },
+  "st2Opponent": "Opponent",
+  "@st2Opponent": {
+    "description": "Stadiums 1.2.0: fact on the venue picker: opponent's ranking."
+  },
+  "st2VenueSub": "{city} · {seats}",
+  "@st2VenueSub": {
+    "description": "Stadiums 1.2.0: line under a candidate ground.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "st2VenueSubNational": "{city} · {seats} · national",
+  "@st2VenueSubNational": {
+    "description": "Stadiums 1.2.0: line under the national ground.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "st2VenueSubSoldOut": "{city} · {seats} · sold out, demand {interest}",
+  "@st2VenueSubSoldOut": {
+    "description": "Stadiums 1.2.0: line under a candidate that would sell out.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      },
+      "interest": {
+        "type": "String"
+      }
+    }
+  },
+  "st2VenueSubCondition": "{city} · {seats} · condition {value}",
+  "@st2VenueSubCondition": {
+    "description": "Stadiums 1.2.0: line under a ground in poor shape.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "st2VenueSubNew": "{city} · {seats} · the side hasn't played here lately",
+  "@st2VenueSubNew": {
+    "description": "Stadiums 1.2.0: line under an untried ground.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "st2Crowd": "crowd",
+  "@st2Crowd": {
+    "description": "Stadiums 1.2.0: candidate stat."
+  },
+  "st2Atmosphere": "atmosphere",
+  "@st2Atmosphere": {
+    "description": "Stadiums 1.2.0: candidate stat."
+  },
+  "st2Gate": "gate",
+  "@st2Gate": {
+    "description": "Stadiums 1.2.0: candidate stat: ticket income."
+  },
+  "st2Board": "Board:",
+  "@st2Board": {
+    "description": "Stadiums 1.2.0: prefix of the board's view of the choice."
+  },
+  "st2BoardUsual": "The usual choice. No one will ask questions.",
+  "@st2BoardUsual": {
+    "description": "Stadiums 1.2.0: board view."
+  },
+  "st2BoardKotel": "A small ground, full and loud. A win here pleases the board.",
+  "@st2BoardKotel": {
+    "description": "Stadiums 1.2.0: board view."
+  },
+  "st2BoardRisk": "The ground is in poor shape. Dropped points here will be held against you.",
+  "@st2BoardRisk": {
+    "description": "Stadiums 1.2.0: board view."
+  },
+  "st2BoardExperiment": "A new region. A win earns credit; a defeat costs more than usual.",
+  "@st2BoardExperiment": {
+    "description": "Stadiums 1.2.0: board view."
+  },
+  "st2Confirm": "Play at {ground}",
+  "@st2Confirm": {
+    "description": "Stadiums 1.2.0: venue confirm button.",
+    "placeholders": {
+      "ground": {
+        "type": "String"
+      }
+    }
+  },
+  "st2NoVenue": "No home match to place right now.",
+  "@st2NoVenue": {
+    "description": "Stadiums 1.2.0: venue picker with no home match ahead."
+  },
+  "st2ChooseGround": "Choose the ground",
+  "@st2ChooseGround": {
+    "description": "Stadiums 1.2.0: match preview button to the venue picker."
+  },
+  "st2AttTitle": "Attendance",
+  "@st2AttTitle": {
+    "description": "Stadiums 1.2.0: title of the attendance screen."
+  },
+  "st2FillAndForm": "Fill and form",
+  "@st2FillAndForm": {
+    "description": "Stadiums 1.2.0: chart heading."
+  },
+  "st2LegendFill": "fill",
+  "@st2LegendFill": {
+    "description": "Stadiums 1.2.0: chart legend."
+  },
+  "st2LegendForm": "form",
+  "@st2LegendForm": {
+    "description": "Stadiums 1.2.0: chart legend."
+  },
+  "st2NoRows": "No home crowds this cycle yet.",
+  "@st2NoRows": {
+    "description": "Stadiums 1.2.0: empty chart."
+  },
+  "st2LagNote": "Crowds answer results about two matches late. Lost trust comes back slower than it goes.",
+  "@st2LagNote": {
+    "description": "Stadiums 1.2.0: note under the chart."
+  },
+  "st2Factors": "What moves the demand",
+  "@st2Factors": {
+    "description": "Stadiums 1.2.0: heading: demand factors for the next home match."
+  },
+  "st2FactorsNone": "Shown once a home match is coming up.",
+  "@st2FactorsNone": {
+    "description": "Stadiums 1.2.0: no next home match."
+  },
+  "st2FacForm": "Team form",
+  "@st2FacForm": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2FacAppeal": "Opponent's appeal",
+  "@st2FacAppeal": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2FacOccasion": "Match importance",
+  "@st2FacOccasion": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2FacMood": "Fan mood",
+  "@st2FacMood": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2FacCondition": "Ground condition",
+  "@st2FacCondition": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2FacPrice": "Ticket prices",
+  "@st2FacPrice": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2FacNovelty": "New region",
+  "@st2FacNovelty": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2FacWeather": "Weather",
+  "@st2FacWeather": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2Record": "Cycle record",
+  "@st2Record": {
+    "description": "Stadiums 1.2.0: tile: biggest crowd this cycle."
+  },
+  "st2Lowest": "Lowest",
+  "@st2Lowest": {
+    "description": "Stadiums 1.2.0: tile: emptiest ground this cycle."
+  },
+  "st2RecordSub": "{opponent} · {ground}",
+  "@st2RecordSub": {
+    "description": "Stadiums 1.2.0: under the record crowd.",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      },
+      "ground": {
+        "type": "String"
+      }
+    }
+  },
+  "st2LowestSub": "{opponent} · {city} ({percent}%)",
+  "@st2LowestSub": {
+    "description": "Stadiums 1.2.0: under the lowest crowd.",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "st2Prices": "Ticket prices",
+  "@st2Prices": {
+    "description": "Stadiums 1.2.0: heading of the price setting."
+  },
+  "st2PriceNote": "higher = more money, fewer fans",
+  "@st2PriceNote": {
+    "description": "Stadiums 1.2.0: note on the price setting."
+  },
+  "st2PriceLow": "Low",
+  "@st2PriceLow": {
+    "description": "Stadiums 1.2.0: ticket price level."
+  },
+  "st2PriceNormal": "Normal",
+  "@st2PriceNormal": {
+    "description": "Stadiums 1.2.0: ticket price level."
+  },
+  "st2PriceHigh": "High",
+  "@st2PriceHigh": {
+    "description": "Stadiums 1.2.0: ticket price level."
   }
 }

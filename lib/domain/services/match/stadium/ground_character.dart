@@ -46,6 +46,7 @@ class GroundWorks {
     this.upgrades = 0,
     this.underWay = false,
     this.baseCapacity,
+    this.pitchCondition,
   });
 
   /// The works on the ground in [city] called [stadium] out of [estate]
@@ -102,6 +103,20 @@ class GroundWorks {
   /// Its seats before any work; null when unknown.
   final int? baseCapacity;
 
+  /// Its pitch's condition, 0..100 (the stadiums of 1.2.0, behind
+  /// `kStadiums2`): from 70 down the Pitch view wears it visibly (see
+  /// `PitchWear.of`). Null, as every ground always was drawn.
+  final int? pitchCondition;
+
+  /// These works with the pitch in condition [pitch].
+  GroundWorks withPitch(int? pitch) => GroundWorks(
+    built: built,
+    upgrades: upgrades,
+    underWay: underWay,
+    baseCapacity: baseCapacity,
+    pitchCondition: pitch,
+  );
+
   bool get any => built || upgrades > 0 || underWay;
 
   static const GroundWorks none = GroundWorks();
@@ -112,10 +127,12 @@ class GroundWorks {
       other.built == built &&
       other.upgrades == upgrades &&
       other.underWay == underWay &&
-      other.baseCapacity == baseCapacity;
+      other.baseCapacity == baseCapacity &&
+      other.pitchCondition == pitchCondition;
 
   @override
-  int get hashCode => Object.hash(built, upgrades, underWay, baseCapacity);
+  int get hashCode =>
+      Object.hash(built, upgrades, underWay, baseCapacity, pitchCondition);
 
   @override
   String toString() =>

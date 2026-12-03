@@ -1518,6 +1518,7 @@ class StadiumPainter extends CustomPainter {
       spec.scale,
       built: spec.works.built,
       seed: _wearSeed,
+      condition: spec.works.pitchCondition,
     );
     if (wear.isEmpty) return;
     canvas

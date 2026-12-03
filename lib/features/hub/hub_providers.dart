@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/core/sim_activity.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/core/util/text_variety.dart';
 import 'package:fnm/data/data_providers.dart';
@@ -98,6 +99,7 @@ import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/host_bid_providers.dart';
 import 'package:fnm/features/federation/national_stadium_providers.dart';
+import 'package:fnm/features/federation/stadiums2_providers.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart';
 import 'package:fnm/features/federation/youth_hand.dart';
@@ -1381,7 +1383,25 @@ class SeasonService implements LiveMatchSeason {
       nations: nations.values.toList(),
       memo: memo,
     );
-    return conditionsAt(f, ground, nations: nations, saveSeed: career.rngSeed);
+    final at = conditionsAt(
+      f,
+      ground,
+      nations: nations,
+      saveSeed: career.rngSeed,
+    );
+    // The stadiums of 1.2.0: a skipped home match of his is played on the
+    // pitch the shown one would be (only his, only with the flag on).
+    if (f.homeNationId != career.nationId ||
+        !_ref.read(stadiums2EnabledProvider)) {
+      return at;
+    }
+    final home = await resolveHomeStadium(
+      _ref,
+      career: career,
+      fixture: f,
+      nations: nations.values.toList(),
+    );
+    return home == null ? at : at.onPitch(home.pitch);
   }
 
   /// Pedigree edges per (career, finals year): derived from the honour rows
@@ -1537,6 +1557,13 @@ class SeasonService implements LiveMatchSeason {
       play.homeScore,
       play.awayScore,
     );
+    // His home match, skipped: its crowd and the wear (the stadiums of
+    // 1.2.0; nothing with the flag off or for anyone else's match).
+    if (play.managers && f.homeNationId == career.nationId) {
+      await _ref
+          .read(stadiums2ServiceProvider)
+          .recordHome(f.careerId, f, play.homeScore, play.awayScore);
+    }
     await _recordBackgroundDetail(
       f,
       homeXi: play.homeXi,
@@ -3444,6 +3471,13 @@ class SeasonService implements LiveMatchSeason {
       awayWorldRank: kickoff?.away,
     );
     _bumpRank(fixture, fixture.homeNationId, fixture.awayNationId, hs, as);
+    // His home match: its crowd and the wear (the stadiums of 1.2.0;
+    // nothing with the flag off).
+    if (fixture.homeNationId == career.nationId) {
+      await _ref
+          .read(stadiums2ServiceProvider)
+          .recordHome(careerId, fixture, hs, as);
+    }
     // Persist the engine's actual scorers for the player's match. An own
     // goal is the side's goal but nobody's in a scorer tally: it is stored
     // with the defender's id negated (see `GoalRecord`).

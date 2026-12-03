@@ -548,6 +548,7 @@ class MatchConditions {
     this.homeHeatDrain = 0,
     this.awayHeatDrain = 0,
     this.weather = WeatherKind.clear,
+    this.pitch = 100,
   });
 
   /// Sea level, temperate: changes nothing.
@@ -569,8 +570,24 @@ class MatchConditions {
   /// The weather the match is played in (and the Pitch view draws).
   final WeatherKind weather;
 
-  /// What [weather] does to the match.
-  WeatherPlay get play => WeatherPlay.of(weather);
+  /// The pitch's condition, 0..100 (the stadiums of 1.2.0; 100, the
+  /// default, is a pitch that plays as every pitch always did).
+  final int pitch;
+
+  /// What [weather] (and a worn [pitch]) does to the match.
+  WeatherPlay get play => WeatherPlay.of(weather).onPitch(pitch);
+
+  /// These conditions on a pitch in condition [pitch].
+  MatchConditions onPitch(int pitch) => MatchConditions(
+    altitude: altitude,
+    temperature: temperature,
+    homeAltitudeDrain: homeAltitudeDrain,
+    awayAltitudeDrain: awayAltitudeDrain,
+    homeHeatDrain: homeHeatDrain,
+    awayHeatDrain: awayHeatDrain,
+    weather: weather,
+    pitch: pitch,
+  );
 
   /// How much faster than normal each side's legs go (1.0 = normal).
   double get homeDrain => 1.0 + homeAltitudeDrain + homeHeatDrain;

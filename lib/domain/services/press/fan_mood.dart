@@ -101,10 +101,15 @@ abstract final class FanMood {
 
   /// The supporters' mood as of [asOf]: [results] in any order (anything
   /// after [asOf] or older than [memory] is ignored), [events] likewise.
+  ///
+  /// [shift] is added to the score before it is rounded (the stadiums of
+  /// 1.2.0: the ticket price and the venue experiments, see
+  /// `VenueVerdict.fansShift`); 0, the default, changes nothing.
   static FanMoodReading of({
     required Iterable<FanResult> results,
     required DateTime asOf,
     Iterable<FanEvent> events = const [],
+    double shift = 0,
   }) {
     final from = asOf.subtract(memory);
     final recent = [
@@ -150,6 +155,7 @@ abstract final class FanMood {
       score += lift * (1 - age / lasts);
     }
 
+    score += shift;
     final clamped = score.round().clamp(0, 100);
     return (
       score: clamped,

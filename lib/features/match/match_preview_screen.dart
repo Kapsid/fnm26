@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -26,6 +27,7 @@ import 'package:fnm/domain/services/nation/nation_identity.dart';
 import 'package:fnm/domain/services/rating/overall_rating.dart';
 import 'package:fnm/domain/services/tactics/position_fit.dart';
 import 'package:fnm/features/federation/career_pool.dart';
+import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart';
 import 'package:fnm/features/match/conditions_note.dart';
 import 'package:fnm/features/match/ground_card.dart';
 import 'package:fnm/features/match/match_preview_host.dart';
@@ -166,6 +168,7 @@ class MatchPreviewScreen extends ConsumerWidget {
             l10n: l10n,
             host: host,
             themedRounds: themedRounds,
+            venueChoice: ref.watch(stadiums2EnabledProvider),
           );
           return ListView(
             padding: const EdgeInsets.all(AppSpacing.marginMobile),
@@ -282,6 +285,7 @@ class _PreviewParts {
     required WcHostTheme? host,
     required Set<String> themedRounds,
     this.career = true,
+    this.venueChoice = false,
     WeatherKind? forcedWeather,
   }) : hosted = host != null && themedRounds.contains(preview.fixture.round),
        shown = matchConditionsShown(preview, weather: forcedWeather);
@@ -295,6 +299,9 @@ class _PreviewParts {
 
   /// Whether the career's own parts are drawn (see [MatchPreviewHost]).
   final bool career;
+
+  /// Whether the 1.2.0 stadiums let the manager pick a home match's ground.
+  final bool venueChoice;
 
   /// Whether this match is played in the live finals, under its host's skin.
   final bool hosted;
@@ -407,6 +414,12 @@ class _PreviewParts {
         conditions: preview.conditions,
         playerIsHome: preview.playerIsHome,
       ),
+      if (venueChoice &&
+          career &&
+          preview.playerIsHome &&
+          !preview.neutralGround &&
+          !preview.fixture.hasResult)
+        VenueChoiceButton(careerId: careerId, fixtureId: preview.fixture.id),
     ],
   );
 
