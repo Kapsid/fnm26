@@ -112,6 +112,8 @@ class SeedLoader {
             ))
             .go();
       });
+      // The counts the deep-pool gate reads have moved: ask it again.
+      _poolVerified[_db] = null;
     }
     _dormantVerified[_db] = _source;
   }
@@ -158,6 +160,7 @@ class SeedLoader {
   /// already drawn against a removed nation, but it disappears from every new
   /// draw and from selection.
   Future<void> _reconcileNations() async {
+    if (identical(_nationsVerified[_db], _source)) return;
     final source = await _source.nations();
     if (source.isEmpty) return; // never prune against an empty/failed source
     // A dormant nation is never pruned, even when a source fails to supply
@@ -172,12 +175,29 @@ class SeedLoader {
       for (final n in present)
         if (!keep.contains(n.id)) n.id,
     ];
-    if (drop.isEmpty) return;
-    await _db.transaction(() async {
-      await (_db.delete(_db.players)..where((p) => p.nationId.isIn(drop))).go();
-      await (_db.delete(_db.nations)..where((n) => n.id.isIn(drop))).go();
-    });
+    if (drop.isNotEmpty) {
+      await _db.transaction(() async {
+        await (_db.delete(
+          _db.players,
+        )..where((p) => p.nationId.isIn(drop))).go();
+        await (_db.delete(_db.nations)..where((n) => n.id.isIn(drop))).go();
+      });
+      _poolVerified[_db] = null;
+    }
+    // Only the seeder writes nations, and every nation it adds afterwards
+    // (the source's or a dormant one) is in [keep]: nothing is left to drop.
+    _nationsVerified[_db] = _source;
   }
+
+  /// The source a database's nations were last reconciled against: like
+  /// [_dormantVerified], once per launch.
+  static final Expando<SeedSource> _nationsVerified = Expando();
+
+  /// The source a database's player pool last passed the deep-pool gate
+  /// for. The gate reads only the players' and nations' counts, which only
+  /// the seeder changes; each of its writes clears this, so the next call
+  /// asks again, exactly as it always did.
+  static final Expando<SeedSource> _poolVerified = Expando();
 
   /// The source whose starting ranking a database was last found to match,
   /// per database: like [_dormantVerified], once per launch.
@@ -268,13 +288,20 @@ class SeedLoader {
   /// count gate skips it once the pool is at target; the rebuild is atomic so a
   /// mid-flight kill can't lose the squads.
   Future<void> _ensureDeepPool() async {
+    if (identical(_poolVerified[_db], _source)) return;
     final have = await _count(_db.players, _db.players.id);
     final nationCount = await _count(_db.nations, _db.nations.id);
     final target = nationCount * (23 + PoolGenerator.extraPerNation);
-    if (have >= target - nationCount) return; // within a squad of target → done
+    if (have >= target - nationCount) {
+      _poolVerified[_db] = _source;
+      return; // within a squad of target → done
+    }
 
     final players = await _source.players();
-    if (have >= players.length) return; // in-memory/test source: nothing to add
+    if (have >= players.length) {
+      _poolVerified[_db] = _source;
+      return; // in-memory/test source: nothing to add
+    }
 
     // Every player goes, the dormant ones too: check them again after.
     _dormantVerified[_db] = null;

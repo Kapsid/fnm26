@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
+import 'package:fnm/data/db/connection_native.dart'
+    show configureSaveConnection;
 import 'package:fnm/data/db/save_backup.dart';
 import 'package:fnm/features/settings/save_backup_providers.dart';
 import 'package:sqlite3/sqlite3.dart';
@@ -63,7 +65,9 @@ void main() {
 
   Future<String> aSave(String name, String manager) async {
     final path = '${dir.path}/$name.sqlite';
-    final db = AppDatabase.forTesting(NativeDatabase(File(path)));
+    final db = AppDatabase.forTesting(
+      NativeDatabase(File(path), setup: configureSaveConnection),
+    );
     await db
         .into(db.careers)
         .insert(
@@ -84,7 +88,9 @@ void main() {
     () async {
       final livePath = await aSave('live', 'Current');
       final incoming = await aSave('incoming', 'FromBackup');
-      final live = AppDatabase.forTesting(NativeDatabase(File(livePath)));
+      final live = AppDatabase.forTesting(
+        NativeDatabase(File(livePath), setup: configureSaveConnection),
+      );
       addTearDown(live.close);
       final safety = Directory('${dir.path}/safety');
       late _Recording service;
@@ -124,7 +130,9 @@ void main() {
   test('no safety copy, no restore', () async {
     final livePath = await aSave('live', 'Current');
     final incoming = await aSave('incoming', 'FromBackup');
-    final live = AppDatabase.forTesting(NativeDatabase(File(livePath)));
+    final live = AppDatabase.forTesting(
+      NativeDatabase(File(livePath), setup: configureSaveConnection),
+    );
     addTearDown(live.close);
     late _Recording service;
     final container = ProviderContainer(
@@ -149,7 +157,9 @@ void main() {
   test('a bad file is refused before even the safety copy', () async {
     final livePath = await aSave('live', 'Current');
     final junk = File('${dir.path}/junk.fnmsave')..writeAsStringSync('nope');
-    final live = AppDatabase.forTesting(NativeDatabase(File(livePath)));
+    final live = AppDatabase.forTesting(
+      NativeDatabase(File(livePath), setup: configureSaveConnection),
+    );
     addTearDown(live.close);
     late _Recording service;
     final container = ProviderContainer(

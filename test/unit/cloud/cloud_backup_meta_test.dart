@@ -4,6 +4,8 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/cloud/backup_describer.dart';
 import 'package:fnm/data/db/app_database.dart';
+import 'package:fnm/data/db/connection_native.dart'
+    show configureSaveConnection;
 import 'package:fnm/domain/services/cloud/cloud_backup_meta.dart';
 
 /// The small JSON next to every cloud backup, and reading the careers for it
@@ -61,7 +63,9 @@ void main() {
     final dir = await Directory.systemTemp.createTemp('fnm_meta');
     addTearDown(() => dir.delete(recursive: true));
     final path = '${dir.path}/save.sqlite';
-    final db = AppDatabase.forTesting(NativeDatabase(File(path)));
+    final db = AppDatabase.forTesting(
+      NativeDatabase(File(path), setup: configureSaveConnection),
+    );
     await db.customStatement(
       'INSERT INTO nations (id, name, code, confederation) '
       "VALUES (7, 'Czechia', 'CZE', 'europe')",

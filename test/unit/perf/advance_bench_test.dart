@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
+import 'package:fnm/data/db/connection_native.dart'
+    show configureSaveConnection;
 import 'package:fnm/data/seed/pool_generator.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/enums.dart';
@@ -24,7 +26,10 @@ void main() {
     final dir = Directory.systemTemp.createTempSync('fnm_bench');
     addTearDown(() => dir.deleteSync(recursive: true));
     final db = AppDatabase.forTesting(
-      NativeDatabase(File('${dir.path}/bench.sqlite')),
+      NativeDatabase(
+        File('${dir.path}/bench.sqlite'),
+        setup: configureSaveConnection,
+      ),
     );
     final nations =
         (jsonDecode(File('assets/data/nations.json').readAsStringSync())

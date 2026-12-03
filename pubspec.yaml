@@ -100,7 +100,8 @@ flutter_launcher_icons:
   # The launcher tile: the artwork already carries its own dark rounded plate,
   # cropped full-bleed so iOS and Android apply their OWN mask to it. Supplying
   # the plate with its margin left the icon visibly inset beside its neighbours.
-  image_path: "assets/images/fnm_icon.png"
+  # Kept out of assets/ so the 1 MB master is not bundled into the app.
+  image_path: "tool/branding/fnm_icon.png"
   # iOS icons can't have transparency - flatten onto the app's dark background.
   background_color_ios: "#121416"
   remove_alpha_ios: true
