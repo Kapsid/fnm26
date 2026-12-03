@@ -20403,4 +20403,19 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get achTitleSouthernDesc => 'Câștigă Cupa Africii Australe.';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return 'Tragerea la sorți a preliminariilor: $cup';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return 'Preliminariile pentru $cup $year au fost trase la sorți. Grupa voastră: $rivals. Se califică câștigătoarele și cele mai bune ocupante ale locului doi.';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup, a doua ediție';
+  }
 }

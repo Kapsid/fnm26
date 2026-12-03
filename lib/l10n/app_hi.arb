@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: सीधे क्वार्टर-फ़ाइनल में",
   "newsRegionalSeededBody": "{cup} का ड्रॉ हो गया। छह वरीय टीमों में से एक होने के नाते आप ग्रुप स्टेज छोड़कर जुलाई में सीधे क्वार्टर-फ़ाइनल खेलेंगे, मेज़बान {host} है।",
   "achTitleSouthern": "दक्षिणी अफ़्रीका कप विजेता",
-  "achTitleSouthernDesc": "दक्षिणी अफ़्रीका कप जीतें।"
+  "achTitleSouthernDesc": "दक्षिणी अफ़्रीका कप जीतें।",
+  "newsBiennialQualDrawTitle": "{cup} क्वालिफ़ाइंग ड्रॉ",
+  "newsBiennialQualDrawBody": "{cup} {year} के क्वालिफ़ाइंग का ड्रॉ हो गया। आपका ग्रुप: {rivals}। ग्रुप विजेता और सर्वश्रेष्ठ उपविजेता आगे जाएँगे।",
+  "objectiveSecondEdition": "{cup}, दूसरा संस्करण"
 }

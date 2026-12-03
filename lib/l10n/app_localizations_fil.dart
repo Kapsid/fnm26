@@ -20002,4 +20002,19 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get achTitleSouthernDesc => 'Manalo sa Southern African Cup.';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return 'Draw ng qualifying ng $cup';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return 'Na-draw na ang qualifying para sa $cup $year. Ang grupo ninyo: $rivals. Uusad ang mga nanguna at ang pinakamahusay na pumangalawa.';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup, ikalawang edisyon';
+  }
 }

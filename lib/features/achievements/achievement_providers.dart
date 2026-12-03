@@ -10,6 +10,7 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/achievements/achievements.dart';
 import 'package:fnm/domain/services/achievements/board_satisfaction.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
@@ -24,6 +25,28 @@ import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/stats/stats_providers.dart';
 import 'package:fnm/features/y/y_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+
+/// Whether [conf]'s championship filed under [year] is the second edition
+/// of a biennial cycle (see `ContinentalBiennial`): the board weighs it as
+/// it weighs a Nations Cup.
+Future<bool> _isSecondEdition(
+  CompetitionRepository comp,
+  int careerId,
+  Confederation conf,
+  String name,
+  int year,
+) async {
+  if (!ContinentalBiennial.twoEditions(conf)) return false;
+  final cycle = CareerService.honourCycle(name, year);
+  if (!await ContinentalBiennial.isOn(comp, careerId, cycle)) return false;
+  return ContinentalBiennial.editionOfYear(
+        conf,
+        CareerService.worldCupYear(cycle),
+        year,
+        biennial: true,
+      ) ==
+      1;
+}
 
 /// The localised (title, description) for an achievement, resolved from its
 /// stable [AchievementDef.id]. Falls back to the catalogue's English if an id
@@ -249,7 +272,10 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
       'Continental Clash' => TournamentTier.clash,
       final name when RegionalCups.names.contains(name) =>
         TournamentTier.regional,
-      final name when name == continentalName => TournamentTier.continental,
+      final name when name == continentalName =>
+        await _isSecondEdition(comp, careerId, conf!, name, h.year)
+            ? TournamentTier.continentalSecond
+            : TournamentTier.continental,
       // Another confederation's cup can't be won by this nation, so anything
       // left is a competition the board doesn't weigh.
       _ => null,

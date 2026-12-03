@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: κατευθείαν στους προημιτελικούς",
   "newsRegionalSeededBody": "Η κλήρωση του {cup} έγινε. Ως μία από τις έξι ομάδες-κεφαλές παρακάμπτετε τους ομίλους και μπαίνετε στους προημιτελικούς τον Ιούλιο, με διοργανώτρια την {host}.",
   "achTitleSouthern": "Κυπελλούχοι Νότιας Αφρικής",
-  "achTitleSouthernDesc": "Κατακτήστε το Κύπελλο Νότιας Αφρικής."
+  "achTitleSouthernDesc": "Κατακτήστε το Κύπελλο Νότιας Αφρικής.",
+  "newsBiennialQualDrawTitle": "Κλήρωση προκριματικών: {cup}",
+  "newsBiennialQualDrawBody": "Κληρώθηκαν τα προκριματικά του {cup} {year}. Ο όμιλός σας: {rivals}. Προκρίνονται οι πρώτοι και οι καλύτεροι δεύτεροι.",
+  "objectiveSecondEdition": "{cup}, δεύτερη διοργάνωση"
 }

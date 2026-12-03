@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: diretso sa quarter-finals",
   "newsRegionalSeededBody": "Tapos na ang draw ng {cup}. Bilang isa sa anim na seed, lalaktawan ninyo ang group stage at papasok sa quarter-finals sa Hulyo, at {host} ang host.",
   "achTitleSouthern": "Kampeon ng Southern African Cup",
-  "achTitleSouthernDesc": "Manalo sa Southern African Cup."
+  "achTitleSouthernDesc": "Manalo sa Southern African Cup.",
+  "newsBiennialQualDrawTitle": "Draw ng qualifying ng {cup}",
+  "newsBiennialQualDrawBody": "Na-draw na ang qualifying para sa {cup} {year}. Ang grupo ninyo: {rivals}. Uusad ang mga nanguna at ang pinakamahusay na pumangalawa.",
+  "objectiveSecondEdition": "{cup}, ikalawang edisyon"
 }

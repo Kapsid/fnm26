@@ -19625,4 +19625,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get achTitleSouthernDesc => 'คว้าแชมป์เซาเทิร์นแอฟริกันคัพ';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return 'จับสลากรอบคัดเลือก $cup';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return 'จับสลากรอบคัดเลือก $cup $year แล้ว กลุ่มของคุณ: $rivals แชมป์กลุ่มและอันดับสองที่ดีที่สุดผ่านเข้ารอบ';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup ครั้งที่สอง';
+  }
 }

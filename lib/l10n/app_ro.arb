@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: direct în sferturi",
   "newsRegionalSeededBody": "Tragerea la sorți pentru {cup} a avut loc. Ca una dintre cele șase capi de serie, săriți peste faza grupelor și intrați în sferturi în iulie, cu {host} gazdă.",
   "achTitleSouthern": "Câștigătorii Cupei Africii Australe",
-  "achTitleSouthernDesc": "Câștigă Cupa Africii Australe."
+  "achTitleSouthernDesc": "Câștigă Cupa Africii Australe.",
+  "newsBiennialQualDrawTitle": "Tragerea la sorți a preliminariilor: {cup}",
+  "newsBiennialQualDrawBody": "Preliminariile pentru {cup} {year} au fost trase la sorți. Grupa voastră: {rivals}. Se califică câștigătoarele și cele mai bune ocupante ale locului doi.",
+  "objectiveSecondEdition": "{cup}, a doua ediție"
 }

@@ -19884,4 +19884,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get achTitleSouthernDesc => 'Güney Afrika Kupası\'nı kazan.';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return '$cup eleme kurası';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return '$cup $year elemeleri kurası çekildi. Grubun: $rivals. Grup birincileri ve en iyi ikinciler turnuvaya katılacak.';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup, ikinci turnuva';
+  }
 }

@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: одразу до чвертьфіналу",
   "newsRegionalSeededBody": "Жеребкування {cup} проведено. Як одна з шести сіяних команд ви пропускаєте груповий етап і стартуєте в липні з чвертьфіналу, господар — {host}.",
   "achTitleSouthern": "Володарі Кубка Південної Африки",
-  "achTitleSouthernDesc": "Виграйте Кубок Південної Африки."
+  "achTitleSouthernDesc": "Виграйте Кубок Південної Африки.",
+  "newsBiennialQualDrawTitle": "Жеребкування відбору: {cup}",
+  "newsBiennialQualDrawBody": "Відбір на {cup} {year} розіграно. Ваша група: {rivals}. Проходять переможці груп і найкращі другі команди.",
+  "objectiveSecondEdition": "{cup}, другий розіграш"
 }

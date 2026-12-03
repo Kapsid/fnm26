@@ -19818,4 +19818,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get achTitleSouthernDesc => 'Vô địch Cúp Nam Phi châu.';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return 'Bốc thăm vòng loại $cup';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return 'Vòng loại $cup $year đã được bốc thăm. Bảng của bạn: $rivals. Các đội nhất bảng và đội nhì xuất sắc nhất giành vé.';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup, kỳ thứ hai';
+  }
 }

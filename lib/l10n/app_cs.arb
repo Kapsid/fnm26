@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: rovnou do čtvrtfinále",
   "newsRegionalSeededBody": "Los turnaje {cup} je hotový. Jako jeden ze šesti nasazených přeskakujete základní skupiny a vstupujete do turnaje v červencovém čtvrtfinále, pořádá {host}.",
   "achTitleSouthern": "Vítězové Poháru jižní Afriky",
-  "achTitleSouthernDesc": "Vyhrajte Pohár jižní Afriky."
+  "achTitleSouthernDesc": "Vyhrajte Pohár jižní Afriky.",
+  "newsBiennialQualDrawTitle": "Los kvalifikace: {cup}",
+  "newsBiennialQualDrawBody": "Los kvalifikace na {cup} {year} je hotový. Vaše skupina: {rivals}. Postupují vítězové a nejlepší týmy z druhých míst.",
+  "objectiveSecondEdition": "{cup}, druhý ročník"
 }

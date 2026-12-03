@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: директно на четвъртфиналите",
   "newsRegionalSeededBody": "Жребият за {cup} е изтеглен. Като един от шестте поставени отбора пропускате груповата фаза и влизате в турнира на четвъртфиналите през юли, домакин е {host}.",
   "achTitleSouthern": "Носители на Купата на Южна Африка",
-  "achTitleSouthernDesc": "Спечелете Купата на Южна Африка."
+  "achTitleSouthernDesc": "Спечелете Купата на Южна Африка.",
+  "newsBiennialQualDrawTitle": "Жребий за квалификациите: {cup}",
+  "newsBiennialQualDrawBody": "Квалификациите за {cup} {year} са изтеглени. Вашата група: {rivals}. Продължават победителите и най-добрите втори отбори.",
+  "objectiveSecondEdition": "{cup}, второ издание"
 }

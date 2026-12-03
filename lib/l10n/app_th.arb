@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: เข้ารอบก่อนรองชนะเลิศทันที",
   "newsRegionalSeededBody": "จับสลาก {cup} เรียบร้อยแล้ว ในฐานะหนึ่งในหกทีมวาง คุณข้ามรอบแบ่งกลุ่มและลงสนามในรอบก่อนรองชนะเลิศเดือนกรกฎาคม โดยมี {host} เป็นเจ้าภาพ",
   "achTitleSouthern": "แชมป์เซาเทิร์นแอฟริกันคัพ",
-  "achTitleSouthernDesc": "คว้าแชมป์เซาเทิร์นแอฟริกันคัพ"
+  "achTitleSouthernDesc": "คว้าแชมป์เซาเทิร์นแอฟริกันคัพ",
+  "newsBiennialQualDrawTitle": "จับสลากรอบคัดเลือก {cup}",
+  "newsBiennialQualDrawBody": "จับสลากรอบคัดเลือก {cup} {year} แล้ว กลุ่มของคุณ: {rivals} แชมป์กลุ่มและอันดับสองที่ดีที่สุดผ่านเข้ารอบ",
+  "objectiveSecondEdition": "{cup} ครั้งที่สอง"
 }

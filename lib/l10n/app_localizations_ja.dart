@@ -19252,4 +19252,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get achTitleSouthernDesc => '南部アフリカ杯で優勝する。';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return '$cup予選の組み合わせ抽選';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return '$cup $year予選の組み合わせが決まった。同組は$rivals。各組首位と成績上位の2位が本大会へ進む。';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup（2大会目）';
+  }
 }

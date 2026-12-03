@@ -30,6 +30,7 @@ import 'package:fnm/domain/repositories/player_repository.dart'
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/ground_names.dart';
@@ -357,6 +358,12 @@ class CareerService {
     /// test whose seed was found on the old dates passes false.
     bool regionalCal2 = true,
 
+    /// Whether North America's and Africa's championships are biennial from
+    /// its first cycle (`ContinentalBiennial.kind`; only with [calendar2]).
+    /// Defaults to true; a test whose world was pinned on one edition a
+    /// cycle passes false. Its rollovers stamp it as every save's do.
+    bool continentalBiennial = true,
+
     /// Whether its first cycle plays the 1.1.2 difficulty (see
     /// `BigGameDifficulty.kind`). Defaults to true. A test passes false to
     /// play a first cycle as a save from before it does; its rollovers stamp
@@ -584,6 +591,11 @@ class CareerService {
     if (regionalCal2) {
       await comp.markDrawWatched(career.id, 0, RegionalCups.cal2Kind);
     }
+    // And North America's and Africa's championships twice a cycle, read
+    // by the calendar built below.
+    if (calendar2 && continentalBiennial) {
+      await comp.markDrawWatched(career.id, 0, ContinentalBiennial.kind);
+    }
     // Its big games and its own talent's growth follow the 1.1.2 difficulty
     // (see BigGameDifficulty and GrowthDifficulty), with the manager's hand
     // in the first intake recorded as it stands (see stampYouthHand).
@@ -666,6 +678,7 @@ class CareerService {
     // A cycle on the 1.1.2 rhythm (see calendar2Kind); one without the mark
     // is built exactly as before.
     final cal2 = await isCalendar2(comp, careerId, cycle);
+    final biennial = await ContinentalBiennial.isOn(comp, careerId, cycle);
     int rankOf(Nation n) => rankById?[n.id] ?? n.ranking;
     final byConfederation = <Confederation, List<Nation>>{};
     for (final n in nations) {
@@ -694,6 +707,24 @@ class CareerService {
     for (final confederation in Confederation.values) {
       final cont = ContinentalCups.byConfederation[confederation];
       if (cont == null) continue;
+      // A biennial championship (North America's, Africa's) qualifies each
+      // edition its own way (see [buildBiennialQualifying]); only its first
+      // edition's campaign is drawn with the calendar.
+      if (biennial && ContinentalBiennial.twoEditions(confederation)) {
+        await buildBiennialQualifying(
+          comp: comp,
+          nations: nations,
+          careerId: careerId,
+          rngSeed: rngSeed,
+          cycle: cycle,
+          wcYear: wcYear,
+          confederation: confederation,
+          edition: 0,
+          rankById: rankById,
+          nationsCupTiers: nationsCupTiers,
+        );
+        continue;
+      }
       final contFinalsStart = DateTime(
         continentalFinalsYear(cycle),
         cont.month,
@@ -987,24 +1018,32 @@ class CareerService {
     Map<int, int>? rankById,
     Set<int> noJuneNationIds = const {},
     List<List<int>>? drawnGroups,
+    int groupSize = 6,
+    int? groupCount,
+    int edition = 0,
   }) async {
     final balanced = await isCalendar2(comp, careerId, cycle);
+    // A second edition (a biennial championship's) draws off a stream of
+    // its own; the first keeps the one every campaign always had.
+    final editionTerm = edition * 0xB1E2;
     final cq = const ScheduleGenerator().generate(
       drawnGroups: drawnGroups,
       balancedHomeAway: balanced,
       confederation: confederation,
       nations: field,
-      rngSeed: rngSeed ^ (cycle * 0x71) ^ 0xCAFE,
+      rngSeed: rngSeed ^ (cycle * 0x71) ^ 0xCAFE ^ editionTerm,
       start: start,
       // Groups of six (ten matchdays) spread qualifying across a season
       // instead of finishing in three months, so friendlies fall into shorter
-      // gaps between phases rather than one long block.
-      groupSize: 6,
+      // gaps between phases rather than one long block. A biennial
+      // championship's are of four, as the real ones are.
+      groupSize: groupSize,
+      groupCount: groupCount,
       rankById: rankById,
       windows: (
         start: start,
         deadline: deadline,
-        seed: rngSeed ^ (cycle * 0x71) ^ 0xCAFE ^ _fluidSalt,
+        seed: rngSeed ^ (cycle * 0x71) ^ 0xCAFE ^ _fluidSalt ^ editionTerm,
         fillAll: false,
       ),
       noJuneNationIds: noJuneNationIds,
@@ -1019,7 +1058,161 @@ class CareerService {
       cycle: cycle,
       kind: CompetitionKind.continentalQualifying,
       fixtureRound: 'CQ',
+      edition: edition,
     );
+  }
+
+  /// Draws one edition of a biennial championship's qualifying (see
+  /// [ContinentalBiennial]):
+  ///
+  /// * Africa: every member but the cycle's hosts, in twelve groups of four
+  ///   (a few of five), home and away, over [ContinentalBiennial.africaQualifying].
+  /// * North America, edition 0 only: the preliminary round, the sixteen
+  ///   below the [ContinentalBiennial.naDirect] best of the ladder (League
+  ///   A first, then by ranking), in four groups of four, home and away,
+  ///   over [ContinentalBiennial.naPrelim].
+  ///
+  /// North America's edition 1 has no qualifying matches (see
+  /// [ContinentalBiennial]); nothing is drawn for it.
+  static Future<void> buildBiennialQualifying({
+    required CompetitionRepository comp,
+    required List<Nation> nations,
+    required int careerId,
+    required int rngSeed,
+    required int cycle,
+    required int wcYear,
+    required Confederation confederation,
+    required int edition,
+    Map<int, int>? rankById,
+    Map<int, int> nationsCupTiers = const {},
+  }) async {
+    final cont = ContinentalCups.byConfederation[confederation];
+    if (cont == null) return;
+    int rankOf(Nation n) => rankById?[n.id] ?? n.ranking;
+    final hosts = WorldCupHosts.continentalHostsFor(
+      confederation: confederation,
+      cycle: cycle,
+      seed: rngSeed,
+      nations: nations,
+    ).toSet();
+    if (confederation == Confederation.africa) {
+      final field = [
+        for (final n in nations)
+          if (n.confederation == confederation && !hosts.contains(n.id)) n,
+      ]..sort((a, b) => rankOf(a).compareTo(rankOf(b)));
+      if (field.length <= cont.size) return;
+      final span = ContinentalBiennial.africaQualifying(wcYear, edition);
+      await _saveContinentalQualifying(
+        comp: comp,
+        careerId: careerId,
+        cycle: cycle,
+        confederation: confederation,
+        name: '${cont.name} Qualifiers',
+        field: field,
+        rngSeed: rngSeed,
+        rankById: rankById,
+        start: span.start,
+        deadline: span.deadline,
+        groupSize: 4,
+        groupCount: ContinentalBiennial.africaGroups,
+        edition: edition,
+      );
+      return;
+    }
+    if (confederation != Confederation.northAmerica || edition != 0) return;
+    final prelim = naPrelimField(
+      nations: nations,
+      hosts: hosts,
+      rankOf: rankOf,
+      nationsCupTiers: nationsCupTiers,
+    );
+    if (prelim.length < 4) return;
+    final span = ContinentalBiennial.naPrelim(wcYear);
+    await _saveContinentalQualifying(
+      comp: comp,
+      careerId: careerId,
+      cycle: cycle,
+      confederation: confederation,
+      name: '${cont.name} Qualifiers',
+      field: prelim,
+      rngSeed: rngSeed,
+      rankById: rankById,
+      start: span.start,
+      deadline: span.deadline,
+      groupSize: 4,
+      groupCount: ContinentalBiennial.naPrelimBerths,
+      edition: edition,
+    );
+  }
+
+  /// North America's members in ladder order: League A first (the persisted
+  /// Nations Cup tiers, or a ranking seed before the first cup), then by
+  /// ranking within a league.
+  static List<Nation> naLadderOrder({
+    required List<Nation> nations,
+    required int Function(Nation) rankOf,
+    Map<int, int> nationsCupTiers = const {},
+  }) {
+    final members = [
+      for (final n in nations)
+        if (n.confederation == Confederation.northAmerica) n,
+    ];
+    var tiers = nationsCupTiers;
+    if (tiers.isEmpty || !members.any((n) => tiers.containsKey(n.id))) {
+      tiers = NationsCup.seedTiers(nations, rankOf);
+    }
+    members.sort((a, b) {
+      final t = (tiers[a.id] ?? 99).compareTo(tiers[b.id] ?? 99);
+      if (t != 0) return t;
+      final r = rankOf(a).compareTo(rankOf(b));
+      return r != 0 ? r : a.id.compareTo(b.id);
+    });
+    return members;
+  }
+
+  /// North America's edition 0 straight-in places: the hosts and the best
+  /// of the ladder up to [ContinentalBiennial.naDirect].
+  static List<int> naDirectField({
+    required List<Nation> nations,
+    required Set<int> hosts,
+    required int Function(Nation) rankOf,
+    Map<int, int> nationsCupTiers = const {},
+    Set<int> exclude = const {},
+  }) {
+    final order = naLadderOrder(
+      nations: nations,
+      rankOf: rankOf,
+      nationsCupTiers: nationsCupTiers,
+    );
+    return [
+      ...hosts,
+      for (final n in order)
+        if (!hosts.contains(n.id) && !exclude.contains(n.id)) n.id,
+    ].take(ContinentalBiennial.naDirect).toList();
+  }
+
+  /// North America's edition 0 preliminary round: the sixteen of the ladder
+  /// below its straight-in places.
+  static List<Nation> naPrelimField({
+    required List<Nation> nations,
+    required Set<int> hosts,
+    required int Function(Nation) rankOf,
+    Map<int, int> nationsCupTiers = const {},
+  }) {
+    final direct = naDirectField(
+      nations: nations,
+      hosts: hosts,
+      rankOf: rankOf,
+      nationsCupTiers: nationsCupTiers,
+    ).toSet();
+    return [
+      for (final n in naLadderOrder(
+        nations: nations,
+        rankOf: rankOf,
+        nationsCupTiers: nationsCupTiers,
+      ))
+        if (!direct.contains(n.id)) n,
+    ].take(ContinentalBiennial.naPrelimBerths * 4).toList();
   }
 
   /// Draws Europe's qualifying for the continental finals in a calendar2

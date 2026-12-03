@@ -350,7 +350,7 @@ cycleReviewProvider = FutureProvider.autoDispose.family<CycleReview?, int>((
   final worded = await ref.watch(cycleObjectivesProvider(careerId).future);
   String? trophyOf(TournamentTier tier, String competition) => switch (tier) {
     TournamentTier.world => Trophies.worldCup,
-    TournamentTier.continental =>
+    TournamentTier.continental || TournamentTier.continentalSecond =>
       nation == null ? null : Trophies.forConfederation(nation.confederation),
     TournamentTier.nationsCup => Trophies.nationsCup,
     TournamentTier.clash => Trophies.continentalClash,

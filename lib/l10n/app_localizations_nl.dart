@@ -20070,4 +20070,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get achTitleSouthernDesc => 'Win de Zuidelijk-Afrikaanse Beker.';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return 'Loting kwalificatie: $cup';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return 'De kwalificatie voor de $cup $year is geloot. Je groep: $rivals. De groepswinnaars en de beste nummers twee plaatsen zich.';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup, tweede editie';
+  }
 }

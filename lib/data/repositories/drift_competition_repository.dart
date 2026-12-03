@@ -930,6 +930,41 @@ class DriftCompetitionRepository implements CompetitionRepository {
   /// [edition] names one of a calendar2 cycle's two Nations Cups. Null takes
   /// the latest edition there is; only a Nations Cup is ordered that way, so
   /// every other lookup reads exactly as it did before editions existed.
+  /// The kinds a cycle may hold more than one edition of, where a lookup
+  /// that names none reads the latest: the Nations Cups (calendar2) and the
+  /// continental championships and their qualifying (North America's and
+  /// Africa's, biennial — see `ContinentalBiennial`). Their editions follow
+  /// one another, so the latest is the one under way.
+  static const _latestEditionKinds = {
+    CompetitionKind.nationsLeague,
+    CompetitionKind.continentalFinals,
+    CompetitionKind.continentalQualifying,
+  };
+
+  /// [comps] cut to their latest edition, per confederation, when [kind] is
+  /// a continental championship's or its qualifying's and no edition was
+  /// named (a Nations Cup's scorers and fixtures still read every edition).
+  static List<CompetitionRow> _latestEditions(
+    List<CompetitionRow> comps,
+    CompetitionKind? kind,
+    int? edition,
+  ) {
+    if (edition != null ||
+        (kind != CompetitionKind.continentalFinals &&
+            kind != CompetitionKind.continentalQualifying)) {
+      return comps;
+    }
+    final latest = <Confederation, int>{};
+    for (final c in comps) {
+      final e = latest[c.confederation];
+      if (e == null || c.edition > e) latest[c.confederation] = c.edition;
+    }
+    return [
+      for (final c in comps)
+        if (c.edition == latest[c.confederation]) c,
+    ];
+  }
+
   Future<CompetitionRow?> _tournamentComp(
     int careerId,
     CompetitionKind kind, {
@@ -950,7 +985,7 @@ class DriftCompetitionRepository implements CompetitionRepository {
                 ? const Constant(true)
                 : t.edition.equals(edition)),
       );
-    if (edition == null && kind == CompetitionKind.nationsLeague) {
+    if (edition == null && _latestEditionKinds.contains(kind)) {
       query.orderBy([
         (t) => OrderingTerm(expression: t.edition, mode: OrderingMode.desc),
         (t) => OrderingTerm(expression: t.id),
@@ -1035,19 +1070,26 @@ class DriftCompetitionRepository implements CompetitionRepository {
     int careerId,
     CompetitionKind kind, {
     Confederation? confederation,
+    int? edition,
   }) async {
     final cycle = await _cycle(careerId);
-    final comps =
-        await (_db.select(_db.competitions)..where(
-              (t) =>
-                  t.careerId.equals(careerId) &
-                  t.cycle.equals(cycle) &
-                  t.kind.equalsValue(kind) &
-                  (confederation == null
-                      ? const Constant(true)
-                      : t.confederation.equalsValue(confederation)),
-            ))
-            .get();
+    final comps = _latestEditions(
+      await (_db.select(_db.competitions)..where(
+            (t) =>
+                t.careerId.equals(careerId) &
+                t.cycle.equals(cycle) &
+                t.kind.equalsValue(kind) &
+                (confederation == null
+                    ? const Constant(true)
+                    : t.confederation.equalsValue(confederation)) &
+                (edition == null
+                    ? const Constant(true)
+                    : t.edition.equals(edition)),
+          ))
+          .get(),
+      kind,
+      edition,
+    );
     if (comps.isEmpty) return false;
     final ids = comps.map((c) => c.id).toList();
     final unplayed =
@@ -1890,7 +1932,11 @@ class DriftCompetitionRepository implements CompetitionRepository {
                       : t.edition.equals(edition)),
             ))
             .get();
-    final compIds = comps.map((c) => c.id).toSet();
+    final compIds = _latestEditions(
+      comps,
+      kind,
+      edition,
+    ).map((c) => c.id).toSet();
     if (compIds.isEmpty) return [];
 
     final list = await _scorerTally(careerId, compIds)

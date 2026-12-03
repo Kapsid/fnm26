@@ -19303,4 +19303,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get achTitleSouthernDesc => '남부 아프리카컵에서 우승하세요.';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return '$cup 예선 조 추첨';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return '$cup $year 예선 조 추첨이 끝났습니다. 같은 조: $rivals. 조 1위와 성적이 좋은 2위 팀이 본선에 오릅니다.';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup, 두 번째 대회';
+  }
 }

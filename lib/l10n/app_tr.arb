@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: doğrudan çeyrek finale",
   "newsRegionalSeededBody": "{cup} kuraları çekildi. Altı seri başından biri olarak grup aşamasını atlıyor ve Temmuz'da çeyrek finalde sahneye çıkıyorsun; ev sahibi {host}.",
   "achTitleSouthern": "Güney Afrika Kupası Şampiyonu",
-  "achTitleSouthernDesc": "Güney Afrika Kupası'nı kazan."
+  "achTitleSouthernDesc": "Güney Afrika Kupası'nı kazan.",
+  "newsBiennialQualDrawTitle": "{cup} eleme kurası",
+  "newsBiennialQualDrawBody": "{cup} {year} elemeleri kurası çekildi. Grubun: {rivals}. Grup birincileri ve en iyi ikinciler turnuvaya katılacak.",
+  "objectiveSecondEdition": "{cup}, ikinci turnuva"
 }

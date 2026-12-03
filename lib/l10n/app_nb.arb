@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: rett til kvartfinalen",
   "newsRegionalSeededBody": "Trekningen av {cup} er klar. Som ett av seks seedede lag hopper dere over gruppespillet og kommer inn i kvartfinalen i juli, med {host} som vertskap.",
   "achTitleSouthern": "Vinnere av Det sørlige Afrikas cup",
-  "achTitleSouthernDesc": "Vinn Det sørlige Afrikas cup."
+  "achTitleSouthernDesc": "Vinn Det sørlige Afrikas cup.",
+  "newsBiennialQualDrawTitle": "Kvalifiseringstrekning: {cup}",
+  "newsBiennialQualDrawBody": "Kvalifiseringen til {cup} {year} er trukket. Gruppen deres: {rivals}. Gruppevinnerne og de beste toerne går videre.",
+  "objectiveSecondEdition": "{cup}, andre utgave"
 }

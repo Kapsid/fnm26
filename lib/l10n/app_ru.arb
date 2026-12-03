@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: сразу в четвертьфинал",
   "newsRegionalSeededBody": "Жеребьёвка {cup} проведена. Как одна из шести сеяных команд вы пропускаете групповой этап и вступаете в борьбу в июле с четвертьфинала, хозяин — {host}.",
   "achTitleSouthern": "Обладатели Кубка Южной Африки",
-  "achTitleSouthernDesc": "Выиграйте Кубок Южной Африки."
+  "achTitleSouthernDesc": "Выиграйте Кубок Южной Африки.",
+  "newsBiennialQualDrawTitle": "Жеребьёвка отбора: {cup}",
+  "newsBiennialQualDrawBody": "Проведена жеребьёвка отбора на {cup} {year}. Ваша группа: {rivals}. Проходят победители групп и лучшие команды со вторых мест.",
+  "objectiveSecondEdition": "{cup}, второй розыгрыш"
 }

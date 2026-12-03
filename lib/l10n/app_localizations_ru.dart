@@ -20236,4 +20236,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get achTitleSouthernDesc => 'Выиграйте Кубок Южной Африки.';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return 'Жеребьёвка отбора: $cup';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return 'Проведена жеребьёвка отбора на $cup $year. Ваша группа: $rivals. Проходят победители групп и лучшие команды со вторых мест.';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup, второй розыгрыш';
+  }
 }

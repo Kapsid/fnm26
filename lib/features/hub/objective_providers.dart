@@ -21,6 +21,7 @@ import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
@@ -396,17 +397,53 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
           )
         : (target: usual, graded: false);
     final target = brief.target;
-    final run = await continentalRun(
-      comp: comp,
-      careerId: careerId,
-      nationId: career.nationId,
-      confederation: conf,
-      fixtures: fixtures,
-      cycle: career.cyclePointer,
-    );
+    // A biennial championship (North America's, Africa's: see
+    // [ContinentalBiennial]) sets a brief for each edition: the first at
+    // the continental weight, the second lighter, as a Nations Cup is, so
+    // the board's stake in the cycle stays what a one-cup continent's is.
+    final biennial =
+        ContinentalBiennial.twoEditions(conf) &&
+        await ContinentalBiennial.isOn(comp, careerId, career.cyclePointer);
+    if (biennial && target > 0) {
+      final wcYear = CareerService.worldCupYear(career.cyclePointer);
+      for (final e in const [0, 1]) {
+        final o = await _biennialEditionBrief(
+          comp: comp,
+          careerId: careerId,
+          nationId: career.nationId,
+          conf: conf,
+          cupName: cup.name,
+          wcYear: wcYear,
+          edition: e,
+          fixtures: fixtures,
+        );
+        out.add((
+          tier: e == 0
+              ? TournamentTier.continental
+              : TournamentTier.continentalSecond,
+          competition: cup.name,
+          target: target,
+          decided: o.decided,
+          met: o.decided && o.actual >= target,
+          actual: o.actual,
+          offTheBottom: false,
+          graded: brief.graded,
+        ));
+      }
+    }
+    final run = biennial
+        ? (ordinal: 0, over: false)
+        : await continentalRun(
+            comp: comp,
+            careerId: careerId,
+            nationId: career.nationId,
+            confederation: conf,
+            fixtures: fixtures,
+            cycle: career.cyclePointer,
+          );
     final decided = run.over;
     var actual = run.ordinal;
-    if (actual == 0) {
+    if (actual == 0 && !biennial) {
       actual = await _qualifyingOrdinal(
         comp: comp,
         careerId: careerId,
@@ -416,7 +453,7 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
       );
     }
     // No brief (0): nothing for the board to grade.
-    if (target > 0) {
+    if (target > 0 && !biennial) {
       out.add((
         tier: TournamentTier.continental,
         competition: cup.name,
@@ -837,6 +874,9 @@ cycleObjectivesProvider = FutureProvider.autoDispose
             competition: switch (o.competition) {
               _worldCupName => l.objectiveWorldCup,
               _nationsCupName => l.careerNationsCupLabel,
+              // A biennial championship's second edition of the cycle.
+              final name when o.tier == TournamentTier.continentalSecond =>
+                l.objectiveSecondEdition(competitionLabel(l, name)),
               final name => competitionLabel(l, name),
             },
             label: _labelFor(
@@ -1065,6 +1105,76 @@ Future<({int ordinal, bool over})> continentalRun({
     ordinal: continentalFinishOrdinal(fixtures, nationId),
     over: decided,
   );
+}
+
+/// One edition of a biennial championship, for its brief: how far the
+/// side went ([continentalFinishOrdinal] of that edition's finals, else its
+/// qualifying group's half, 1 or 0) and whether it is settled (its honour is
+/// filed, or the side is out of an edition under way or never made it).
+Future<({int actual, bool decided})> _biennialEditionBrief({
+  required CompetitionRepository comp,
+  required int careerId,
+  required int nationId,
+  required Confederation conf,
+  required String cupName,
+  required int wcYear,
+  required int edition,
+  required List<Fixture> fixtures,
+}) async {
+  final year = ContinentalBiennial.finalsYear(
+    conf,
+    wcYear,
+    edition,
+    biennial: true,
+  );
+  final finals = [
+    for (final f in fixtures)
+      if (f.round != null &&
+          f.round!.startsWith('C') &&
+          f.round != 'CQ' &&
+          f.date.year == year)
+        f,
+  ];
+  final filed = (await comp.honours(
+    careerId,
+  )).any((h) => h.competition == cupName && h.year == year);
+  final drawn = await comp.hasTournament(
+    careerId,
+    CompetitionKind.continentalFinals,
+    confederation: conf,
+    edition: edition,
+  );
+  var actual = continentalFinishOrdinal(finals, nationId);
+  if (actual == 0) {
+    final tables = await comp.tournamentGroupTables(
+      careerId,
+      CompetitionKind.continentalQualifying,
+      confederation: conf,
+      edition: edition,
+    );
+    actual = 1;
+    for (final t in tables) {
+      final idx = t.standings.indexWhere((s) => s.nationId == nationId);
+      if (idx < 0) continue;
+      actual = idx < (t.standings.length + 1) ~/ 2 ? 1 : 0;
+    }
+  }
+  // Out of it: drawn without the side, or every one of its finals games
+  // played and none still to come in a round it could reach.
+  final missed = drawn && finals.isEmpty;
+  final out =
+      finals.isNotEmpty &&
+      finals.every((f) => f.hasResult) &&
+      await _runIsOver(
+        comp: comp,
+        careerId: careerId,
+        nationId: nationId,
+        fixtures: finals,
+        prefix: 'C',
+        kind: CompetitionKind.continentalFinals,
+        confederation: conf,
+      );
+  return (actual: actual, decided: filed || missed || out);
 }
 
 /// [continentalRun] read off a stored draw with placeholders, while its

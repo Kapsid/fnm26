@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}：準々決勝から登場",
   "newsRegionalSeededBody": "{cup}の組み合わせ抽選が行われた。6つのシード国の一つとしてグループステージを免除され、7月の準々決勝から登場する。開催国は{host}。",
   "achTitleSouthern": "南部アフリカ杯王者",
-  "achTitleSouthernDesc": "南部アフリカ杯で優勝する。"
+  "achTitleSouthernDesc": "南部アフリカ杯で優勝する。",
+  "newsBiennialQualDrawTitle": "{cup}予選の組み合わせ抽選",
+  "newsBiennialQualDrawBody": "{cup} {year}予選の組み合わせが決まった。同組は{rivals}。各組首位と成績上位の2位が本大会へ進む。",
+  "objectiveSecondEdition": "{cup}（2大会目）"
 }

@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: egyenesen a negyeddöntőbe",
   "newsRegionalSeededBody": "Megvolt a {cup} sorsolása. A hat kiemelt egyikeként kihagyjátok a csoportkört, és júliusban a negyeddöntőben kapcsolódtok be, a házigazda {host}.",
   "achTitleSouthern": "Dél-afrikai Kupa-győztes",
-  "achTitleSouthernDesc": "Nyerd meg a Dél-afrikai Kupát."
+  "achTitleSouthernDesc": "Nyerd meg a Dél-afrikai Kupát.",
+  "newsBiennialQualDrawTitle": "{cup}: selejtezősorsolás",
+  "newsBiennialQualDrawBody": "Kisorsolták a {cup} {year} selejtezőjét. A csoportotok: {rivals}. A csoportgyőztesek és a legjobb másodikok jutnak tovább.",
+  "objectiveSecondEdition": "{cup}, második kiírás"
 }

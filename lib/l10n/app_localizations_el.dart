@@ -20079,4 +20079,19 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get achTitleSouthernDesc => 'Κατακτήστε το Κύπελλο Νότιας Αφρικής.';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return 'Κλήρωση προκριματικών: $cup';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return 'Κληρώθηκαν τα προκριματικά του $cup $year. Ο όμιλός σας: $rivals. Προκρίνονται οι πρώτοι και οι καλύτεροι δεύτεροι.';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup, δεύτερη διοργάνωση';
+  }
 }

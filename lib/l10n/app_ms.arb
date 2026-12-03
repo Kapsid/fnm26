@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: terus ke suku akhir",
   "newsRegionalSeededBody": "Cabutan {cup} telah dibuat. Sebagai salah satu daripada enam pilihan, anda melangkau peringkat kumpulan dan bermula di suku akhir pada Julai, dengan {host} sebagai tuan rumah.",
   "achTitleSouthern": "Juara Piala Afrika Selatan",
-  "achTitleSouthernDesc": "Menangi Piala Afrika Selatan."
+  "achTitleSouthernDesc": "Menangi Piala Afrika Selatan.",
+  "newsBiennialQualDrawTitle": "Cabutan kelayakan {cup}",
+  "newsBiennialQualDrawBody": "Kelayakan {cup} {year} telah dicabut. Kumpulan anda: {rivals}. Juara kumpulan dan naib juara terbaik layak.",
+  "objectiveSecondEdition": "{cup}, edisi kedua"
 }

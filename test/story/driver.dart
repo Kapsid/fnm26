@@ -283,6 +283,12 @@ class StoryDriver {
     /// shape (`Euro28.kind`) from cycle 0. Off by default: the stories were
     /// found on the shape before it, and every rollover stamps it anyway.
     bool euro28 = false,
+
+    /// North America's and Africa's championships twice a cycle
+    /// (`ContinentalBiennial.kind`) from cycle 0. Off by default, as
+    /// [euro28]: the stories were found on one edition a cycle, and every
+    /// rollover stamps it anyway.
+    bool continentalBiennial = false,
   }) async {
     await c.read(seedLoaderProvider).ensureSeeded();
     final career =
@@ -300,6 +306,7 @@ class StoryDriver {
                   calendar2: calendar2,
                   euroQuali2: euroQuali2,
                   euro28: euro28,
+                  continentalBiennial: continentalBiennial,
                   difficulty2: difficulty2,
                 ))
             .valueOrNull!;

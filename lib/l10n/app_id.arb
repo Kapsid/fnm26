@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: langsung ke perempat final",
   "newsRegionalSeededBody": "Undian {cup} telah dilakukan. Sebagai salah satu dari enam unggulan, kalian melewati fase grup dan langsung tampil di perempat final pada Juli, dengan {host} sebagai tuan rumah.",
   "achTitleSouthern": "Juara Piala Afrika Selatan",
-  "achTitleSouthernDesc": "Juarai Piala Afrika Selatan."
+  "achTitleSouthernDesc": "Juarai Piala Afrika Selatan.",
+  "newsBiennialQualDrawTitle": "Undian kualifikasi {cup}",
+  "newsBiennialQualDrawBody": "Kualifikasi {cup} {year} telah diundi. Grup kalian: {rivals}. Juara grup dan runner-up terbaik lolos.",
+  "objectiveSecondEdition": "{cup}, edisi kedua"
 }

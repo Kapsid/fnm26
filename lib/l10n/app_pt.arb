@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: direto aos quartos de final",
   "newsRegionalSeededBody": "O sorteio da {cup} está feito. Como uma das seis cabeças de série, saltas a fase de grupos e entras nos quartos de final em julho, com {host} como anfitrião.",
   "achTitleSouthern": "Vencedores da Taça da África Austral",
-  "achTitleSouthernDesc": "Vence a Taça da África Austral."
+  "achTitleSouthernDesc": "Vence a Taça da África Austral.",
+  "newsBiennialQualDrawTitle": "Sorteio da qualificação: {cup}",
+  "newsBiennialQualDrawBody": "O sorteio da qualificação para a {cup} {year} está feito. O teu grupo: {rivals}. Passam os vencedores e os melhores segundos.",
+  "objectiveSecondEdition": "{cup}, segunda edição"
 }

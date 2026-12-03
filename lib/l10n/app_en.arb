@@ -30769,5 +30769,38 @@
   "achTitleSouthernDesc": "Win the Southern African Cup.",
   "@achTitleSouthernDesc": {
     "description": "Achievement description."
+  },
+  "newsBiennialQualDrawTitle": "{cup} qualifying draw",
+  "@newsBiennialQualDrawTitle": {
+    "description": "Inbox title: the qualifying draw for a continental championship's next edition is made.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "newsBiennialQualDrawBody": "Qualifying for the {cup} {year} is drawn. Your group: {rivals}. The winners and the best runners-up go through.",
+  "@newsBiennialQualDrawBody": {
+    "description": "Inbox body: the qualifying draw for a biennial continental championship's next edition, naming its year and the manager's group rivals.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      },
+      "rivals": {
+        "type": "String"
+      }
+    }
+  },
+  "objectiveSecondEdition": "{cup}, second edition",
+  "@objectiveSecondEdition": {
+    "description": "Board objectives: the second edition in the cycle of a championship played twice a cycle (North America's, Africa's).",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: direkt ins Viertelfinale",
   "newsRegionalSeededBody": "Die Auslosung des {cup} steht. Als einer der sechs gesetzten Teams überspringst du die Gruppenphase und steigst im Juli im Viertelfinale ein, Gastgeber ist {host}.",
   "achTitleSouthern": "Südafrika-Pokal-Sieger",
-  "achTitleSouthernDesc": "Gewinne den Südafrika-Pokal."
+  "achTitleSouthernDesc": "Gewinne den Südafrika-Pokal.",
+  "newsBiennialQualDrawTitle": "Qualifikationsauslosung: {cup}",
+  "newsBiennialQualDrawBody": "Die Qualifikation für {cup} {year} ist ausgelost. Deine Gruppe: {rivals}. Die Gruppensieger und die besten Zweiten kommen weiter.",
+  "objectiveSecondEdition": "{cup}, zweite Ausgabe"
 }

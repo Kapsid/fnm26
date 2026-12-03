@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: direct naar de kwartfinales",
   "newsRegionalSeededBody": "De loting voor de {cup} is verricht. Als een van de zes geplaatste landen sla je de groepsfase over en stap je in juli in bij de kwartfinales, met {host} als gastland.",
   "achTitleSouthern": "Winnaars van de Zuidelijk-Afrikaanse Beker",
-  "achTitleSouthernDesc": "Win de Zuidelijk-Afrikaanse Beker."
+  "achTitleSouthernDesc": "Win de Zuidelijk-Afrikaanse Beker.",
+  "newsBiennialQualDrawTitle": "Loting kwalificatie: {cup}",
+  "newsBiennialQualDrawBody": "De kwalificatie voor de {cup} {year} is geloot. Je groep: {rivals}. De groepswinnaars en de beste nummers twee plaatsen zich.",
+  "objectiveSecondEdition": "{cup}, tweede editie"
 }

@@ -489,6 +489,11 @@ abstract interface class CompetitionRepository {
     int careerId,
     CompetitionKind kind, {
     Confederation? confederation,
+
+    /// One edition of a kind a cycle holds two of (a calendar2 Nations Cup,
+    /// a biennial continental championship); null reads the latest of a
+    /// continental kind, and every edition of any other.
+    int? edition,
   });
 
   /// Whether the finals competition has been created for this save.

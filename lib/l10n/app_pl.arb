@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: prosto do ćwierćfinału",
   "newsRegionalSeededBody": "Losowanie turnieju {cup} za nami. Jako jedna z sześciu rozstawionych drużyn omijacie fazę grupową i wchodzicie do gry w lipcowym ćwierćfinale, gospodarzem jest {host}.",
   "achTitleSouthern": "Zdobywcy Pucharu Afryki Południowej",
-  "achTitleSouthernDesc": "Zdobądź Puchar Afryki Południowej."
+  "achTitleSouthernDesc": "Zdobądź Puchar Afryki Południowej.",
+  "newsBiennialQualDrawTitle": "Losowanie eliminacji: {cup}",
+  "newsBiennialQualDrawBody": "Rozlosowano eliminacje do turnieju {cup} {year}. Wasza grupa: {rivals}. Awansują zwycięzcy grup i najlepsze drużyny z drugich miejsc.",
+  "objectiveSecondEdition": "{cup}, druga edycja"
 }

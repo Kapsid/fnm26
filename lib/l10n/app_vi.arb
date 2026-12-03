@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: vào thẳng tứ kết",
   "newsRegionalSeededBody": "Lễ bốc thăm {cup} đã diễn ra. Là một trong sáu đội hạt giống, bạn bỏ qua vòng bảng và vào thẳng tứ kết vào tháng 7, {host} là chủ nhà.",
   "achTitleSouthern": "Vô địch Cúp Nam Phi châu",
-  "achTitleSouthernDesc": "Vô địch Cúp Nam Phi châu."
+  "achTitleSouthernDesc": "Vô địch Cúp Nam Phi châu.",
+  "newsBiennialQualDrawTitle": "Bốc thăm vòng loại {cup}",
+  "newsBiennialQualDrawBody": "Vòng loại {cup} {year} đã được bốc thăm. Bảng của bạn: {rivals}. Các đội nhất bảng và đội nhì xuất sắc nhất giành vé.",
+  "objectiveSecondEdition": "{cup}, kỳ thứ hai"
 }

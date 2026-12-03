@@ -30359,6 +30359,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Win the Southern African Cup.'**
   String get achTitleSouthernDesc;
+
+  /// Inbox title: the qualifying draw for a continental championship's next edition is made.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup} qualifying draw'**
+  String newsBiennialQualDrawTitle(String cup);
+
+  /// Inbox body: the qualifying draw for a biennial continental championship's next edition, naming its year and the manager's group rivals.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualifying for the {cup} {year} is drawn. Your group: {rivals}. The winners and the best runners-up go through.'**
+  String newsBiennialQualDrawBody(String cup, int year, String rivals);
+
+  /// Board objectives: the second edition in the cycle of a championship played twice a cycle (North America's, Africa's).
+  ///
+  /// In en, this message translates to:
+  /// **'{cup}, second edition'**
+  String objectiveSecondEdition(String cup);
 }
 
 class _AppLocalizationsDelegate

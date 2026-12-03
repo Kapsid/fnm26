@@ -19880,4 +19880,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get achTitleSouthernDesc => 'Juarai Piala Afrika Selatan.';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return 'Undian kualifikasi $cup';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return 'Kualifikasi $cup $year telah diundi. Grup kalian: $rivals. Juara grup dan runner-up terbaik lolos.';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup, edisi kedua';
+  }
 }

@@ -5015,5 +5015,8 @@
   "newsRegionalSeededTitle": "{cup}: مباشرةً إلى ربع النهائي",
   "newsRegionalSeededBody": "أُجريت قرعة {cup}. بصفتكم أحد المصنفين الستة تتخطون دور المجموعات وتبدؤون من ربع النهائي في يوليو، والمضيف {host}.",
   "achTitleSouthern": "أبطال كأس الجنوب الأفريقي",
-  "achTitleSouthernDesc": "اربح كأس الجنوب الأفريقي."
+  "achTitleSouthernDesc": "اربح كأس الجنوب الأفريقي.",
+  "newsBiennialQualDrawTitle": "قرعة تصفيات {cup}",
+  "newsBiennialQualDrawBody": "أُجريت قرعة تصفيات {cup} {year}. مجموعتكم: {rivals}. يتأهل المتصدرون وأفضل أصحاب المركز الثاني.",
+  "objectiveSecondEdition": "{cup}، النسخة الثانية"
 }
