@@ -828,16 +828,17 @@ class CampaignService {
     }
     // A run that starts its nation on a designed place (the Fallen Giant's
     // 40th) moves the nations it passes, on the world it is drawn from: the
-    // world a new career gets, Belarus in for a European scenario, the
-    // ranking frozen at creation as every run's is.
+    // world a new career gets (Belarus out unless a European scenario takes
+    // it in: it shares Palestine's place, so leaving it out moves no one),
+    // the ranking frozen at creation as every run's is.
     final startingRanks = def.startingRank == null
         ? const <int, int>{}
         : campaignStartingRanks(def, {
             for (final n
-                in def.withBelarus
-                    ? await _ref.read(nationRepositoryProvider).newCareerWorld()
-                    : await _ref.read(nationRepositoryProvider).all())
-              n.id: n.ranking,
+                in await _ref.read(nationRepositoryProvider).newCareerWorld())
+              if (def.withBelarus ||
+                  !DormantNations.forNewCareers.contains(n.id))
+                n.id: n.ranking,
           });
     final result = await _ref
         .read(careerServiceProvider)
