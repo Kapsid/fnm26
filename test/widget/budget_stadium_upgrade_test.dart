@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
@@ -103,7 +104,11 @@ void main() {
         'and the budget screen then has less to split ($formFactor)', (
       tester,
     ) async {
-      final save = await seedSave(tester, formFactor: formFactor);
+      final save = await seedSave(
+        tester,
+        formFactor: formFactor,
+        overrides: [stadiums2EnabledProvider.overrideWithValue(false)],
+      );
       await pumpRoute(
         tester,
         save,
@@ -137,7 +142,11 @@ void main() {
 
     testWidgets('an allocation made before the work cannot be confirmed past '
         'the money left ($formFactor)', (tester) async {
-      final save = await seedSave(tester, formFactor: formFactor);
+      final save = await seedSave(
+        tester,
+        formFactor: formFactor,
+        overrides: [stadiums2EnabledProvider.overrideWithValue(false)],
+      );
       await pumpRoute(
         tester,
         save,

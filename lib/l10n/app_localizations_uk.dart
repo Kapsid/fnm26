@@ -19838,7 +19838,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Усі класичні турніри: зіграй заново й чемпіонати світу 1982, 1986, 1990, 2002, 2010 і 2022 років зі справжніми жеребкуваннями.';
+      'Усі класичні турніри: зіграй заново й чемпіонати світу 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 і 2022 років зі справжніми жеребкуваннями.';
 
   @override
   String get editorClassicBlurb =>
@@ -20359,4 +20359,676 @@ class AppLocalizationsUk extends AppLocalizations {
   String newsAfcWcOutBody(int year, String cup) {
     return 'Вибули з відбору на чемпіонат світу $year. За $cup ще можна поборотися.';
   }
+
+  @override
+  String get campaignFallenGiantTitle => 'Повалений велетень';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Іспанія, з 40-го місця, лише з гравцями до 22 років, на два цикли';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Скандал у федерації повалив стару гвардію: усі досвідчені гравці дискваліфіковані, а країна, що колись правила світом, стартує з 40-го місця рейтингу. Керівництво віддало футболку молоді. Два цикли ти можеш обирати лише гравців, молодших за 22 роки, а преса вже говорить про велику перебудову. Виведи їх на Чемпіонат світу, потім у півфінал і, якщо хлопці готові, до титулу.';
+
+  @override
+  String get campaignFallenGiantGoal => 'Виграти Чемпіонат світу за два цикли';
+
+  @override
+  String get campaignStars1FallenGiant => 'Кваліфікуватися на Чемпіонат світу';
+
+  @override
+  String get campaignStars2FallenGiant => 'Дійти до півфіналу Чемпіонату світу';
+
+  @override
+  String get campaignStars3FallenGiant => 'Виграти Чемпіонат світу';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Правило: обирати можна лише гравців, молодших за $age років, тобі чи будь-кому, хто обирає за тебе. Гравець вибуває в сезоні, коли йому виповнюється $age.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Лише до $age років: стару гвардію дискваліфіковано, і нікого віком $age років і старше не можна викликати.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Керівництво називає це перебудовою століття, а преса перестала питати про скандал.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Перебудову не завершено. Керівництво дякує тобі за терпіння, а молоді, яким ти довірився, цього не забудуть.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Антарктида XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Антарктида вступає до Океанії зі збірною з персоналу дослідницьких станцій, без кінця';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Найновіший член Океанії не має міст, клубів чи футбольної історії. У її складі науковці, інженери, кухарі й пілоти дослідницьких станцій, а домашні матчі вона грає на замерзлих полях на краю світу. Кожне очко вважається успіхом. Проведи їх якнайдалі: перше очко, перша перемога і колись фінальний раунд кваліфікації Океанії.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Здобути перше очко для Антарктиди';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Здобути перше очко в офіційному матчі';
+
+  @override
+  String get campaignStars2Antarctica => 'Виграти перший офіційний матч';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Дійти до фінального раунду кваліфікації Океанії на Чемпіонат світу';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Станції почули це по радіо. Десь на кризі кухар досі святкує.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Цього разу переміг лід. Станції все одно пишаються тобою.';
+
+  @override
+  String get campaignFirstGoal => 'Перший офіційний гол';
+
+  @override
+  String get campaignFirstPoint => 'Перше очко';
+
+  @override
+  String get campaignFirstWin => 'Перша перемога';
+
+  @override
+  String get campaignFirstFinalRound => 'Фінальний раунд Океанії';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Далі: $milestone';
+  }
+
+  @override
+  String get classicNationEastGermany => 'НДР';
+
+  @override
+  String get classicNationZaire => 'Заїр';
+
+  @override
+  String get classicNationDutchEastIndies => 'Нідерландська Ост-Індія';
+
+  @override
+  String get classicFinalRound => 'Фінальний турнір';
+
+  @override
+  String get classicReplay => 'Перегравання';
+
+  @override
+  String get classicRuleKnockout => 'Плей-оф із першого раунду';
+
+  @override
+  String get classicRuleReplays => 'Нічия після додаткового часу переграється';
+
+  @override
+  String get classicRuleSeeded =>
+      'У кожній групі дві сіяні команди грають лише з несіяними';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Без фіналу: титул розігрує фінальна група з чотирьох команд';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Другий груповий етап: два переможці грають у фіналі';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Без матчу за третє місце';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) травмований';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches матчу',
+      many: '$matches матчів',
+      few: '$matches матчі',
+      one: '$matches матч',
+    );
+    return '$name ($team) дістав травму й пропустить $_temp0. Він пропустить і матчі основної збірної.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Травмований ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Класичний вигляд';
+
+  @override
+  String get pitchViewImmersive => 'Занурювальний вигляд';
+
+  @override
+  String msgStadiumEmptyTitle(String stadium) {
+    return 'Порожні місця на стадіоні $stadium';
+  }
+
+  @override
+  String msgStadiumEmptyBody(String stadium, int percent) {
+    return 'Газети рахують порожнечі: $stadium був заповнений лише на $percent%. Напівпорожній стадіон менше допомагає команді, і країна це помітила.';
+  }
+
+  @override
+  String msgStadiumMovedTitle(String stadium) {
+    return 'Матч перенесено зі стадіону $stadium';
+  }
+
+  @override
+  String msgStadiumMovedBody(String from, String to) {
+    return 'На газоні в $from грати було неможливо, тож матч відбувся в $to. Газон можна відремонтувати на сторінці стадіону.';
+  }
+
+  @override
+  String get st2Title => 'Стадіони';
+
+  @override
+  String st2Overline(String nation) {
+    return 'Федерація · $nation';
+  }
+
+  @override
+  String get st2Attendance => 'Відвідуваність';
+
+  @override
+  String st2FillChange(String change) {
+    return '$change до минулого циклу';
+  }
+
+  @override
+  String get st2NoCrowdYet => 'домашніх матчів ще не було';
+
+  @override
+  String get st2GatePerMatch => 'Збори/матч';
+
+  @override
+  String get st2ForWorks => 'На будівництво';
+
+  @override
+  String get st2FreeFunds => 'вільні кошти';
+
+  @override
+  String get st2AttendanceLink => 'Глядачі та ціни квитків';
+
+  @override
+  String get st2National => 'Національний';
+
+  @override
+  String st2CityLevel(String city, int level) {
+    return '$city · рівень $level';
+  }
+
+  @override
+  String get st2Seats => 'місць';
+
+  @override
+  String get st2Filled => 'заповнено';
+
+  @override
+  String get st2Condition => 'стан';
+
+  @override
+  String st2OtherGrounds(int count) {
+    return 'Інші стадіони · $count';
+  }
+
+  @override
+  String get st2BuildNew => '+ Збудувати новий';
+
+  @override
+  String st2GroundSub(String city, String seats, int percent) {
+    return '$city · $seats · заповнено $percent%';
+  }
+
+  @override
+  String st2GroundSubNone(String city, String seats) {
+    return '$city · $seats · матчів ще не було';
+  }
+
+  @override
+  String get st2TagKotel => 'казан';
+
+  @override
+  String st2TagRebuild(int percent) {
+    return 'реконструкція $percent%';
+  }
+
+  @override
+  String st2TagCondition(int value) {
+    return 'стан $value';
+  }
+
+  @override
+  String get st2TagNewRegion => 'новий регіон';
+
+  @override
+  String get st2TagUsual => 'звично';
+
+  @override
+  String get st2TagRisk => 'ризик';
+
+  @override
+  String get st2TagExperiment => 'експеримент';
+
+  @override
+  String st2ArtLabel(String ground) {
+    return 'Малюнок стадіону $ground';
+  }
+
+  @override
+  String get st2FanZoneSign => 'ФАН-ЗОНА';
+
+  @override
+  String get st2DetailTitle => 'Про стадіон';
+
+  @override
+  String st2NationalSub(String city) {
+    return 'Національний стадіон · $city';
+  }
+
+  @override
+  String get st2Day => 'День';
+
+  @override
+  String get st2Night => 'Ніч';
+
+  @override
+  String get st2TabCondition => 'Стан';
+
+  @override
+  String get st2TabAttendance => 'Відвідуваність';
+
+  @override
+  String get st2TabHistory => 'Історія';
+
+  @override
+  String get st2TotalCondition => 'Загальний стан';
+
+  @override
+  String get st2PartPitch => 'Газон';
+
+  @override
+  String get st2PartStands => 'Трибуни';
+
+  @override
+  String get st2PartRoof => 'Дах';
+
+  @override
+  String get st2PartFacilities => 'Приміщення і VIP';
+
+  @override
+  String get st2PartAccess => 'Під\'їзд і транспорт';
+
+  @override
+  String get st2PitchNote =>
+      'Газон зношується з кожним матчем. Нижче 50 страждає гра, нижче 25 матч переносять.';
+
+  @override
+  String get st2Capacity => 'Місткість';
+
+  @override
+  String st2LevelOfFive(int level) {
+    return 'рівень $level з 5';
+  }
+
+  @override
+  String get st2Upkeep => 'Утримання / цикл';
+
+  @override
+  String get st2UpkeepNote => 'зростає з віком';
+
+  @override
+  String get st2Rebuild => 'Перебудувати й покращити';
+
+  @override
+  String st2RepairCost(String cost) {
+    return 'Ремонт · $cost';
+  }
+
+  @override
+  String st2RepairAsk(String cost) {
+    return 'Відремонтувати за $cost? Гроші підуть із вільних коштів.';
+  }
+
+  @override
+  String get st2RepairGo => 'Ремонт';
+
+  @override
+  String get st2Repaired => 'Відремонтовано в цьому циклі';
+
+  @override
+  String get st2Last6 => 'Останні 6 матчів тут';
+
+  @override
+  String get st2NoMatchesHere => 'Тут ще не було домашніх матчів.';
+
+  @override
+  String st2HomeRecord(int won, int drawn, int lost) {
+    return 'Удома тут: $won перемог, $drawn нічиїх, $lost поразок.';
+  }
+
+  @override
+  String get st2FullBoost =>
+      'Повний і гучний стадіон дає команді більшу перевагу свого поля.';
+
+  @override
+  String st2CycleN(int n) {
+    return 'Цикл $n';
+  }
+
+  @override
+  String st2HistoryModule(String module) {
+    return 'Замовлено: $module';
+  }
+
+  @override
+  String get st2HistoryBuilt => 'Стадіон збудовано';
+
+  @override
+  String st2HistoryEnlarged(String seats) {
+    return 'Розширено до $seats місць';
+  }
+
+  @override
+  String st2HistoryReduced(String seats) {
+    return 'Зменшено до $seats місць';
+  }
+
+  @override
+  String st2HistoryRecord(String crowd, String opponent) {
+    return 'Рекорд відвідуваності $crowd (суперник: $opponent)';
+  }
+
+  @override
+  String get st2NoHistory => 'Тут ще нічого не будували.';
+
+  @override
+  String get st2RebuildTitle => 'Реконструкція стадіону';
+
+  @override
+  String get st2ModSecondTier => 'Другий ярус';
+
+  @override
+  String get st2ModRoof => 'Дах над трибунами';
+
+  @override
+  String get st2ModHybrid => 'Гібридний газон і підігрів';
+
+  @override
+  String get st2ModLights => 'Нове освітлення';
+
+  @override
+  String get st2ModVip => 'VIP-ложі та приміщення';
+
+  @override
+  String get st2ModFanZone => 'Фан-зона і транспорт';
+
+  @override
+  String st2EffSecondTier(String seats) {
+    return '+$seats місць · будівництво зменшить місткість на цикл';
+  }
+
+  @override
+  String get st2EffRoof => 'атмосфера +6% · дощ і вітер не відлякають глядачів';
+
+  @override
+  String get st2EffHybrid => 'газон одразу 95 · зношується вдвічі повільніше';
+
+  @override
+  String get st2EffLights => 'вечірні матчі · збори +4%';
+
+  @override
+  String get st2EffVip => 'збори +12% · трохи менше місць';
+
+  @override
+  String get st2EffFanZone => 'заповнюваність +5% · легше дістатися з регіону';
+
+  @override
+  String get st2ReadyNow => 'готово одразу';
+
+  @override
+  String st2ReadyCycles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'готово через $count циклів',
+      few: 'готово через $count цикли',
+      one: 'готово в наступному циклі',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get st2Built => 'збудовано';
+
+  @override
+  String get st2Building => 'будується';
+
+  @override
+  String get st2Cost => 'Ціна';
+
+  @override
+  String get st2NoteNothing => 'Виберіть, що будувати.';
+
+  @override
+  String get st2NoteOk =>
+      'Оплата одразу з вільних коштів. Більше утримання піде з доходів стадіонів.';
+
+  @override
+  String st2NoteOver(String funds, String over) {
+    return 'Вільно лише $funds: бракує $over.';
+  }
+
+  @override
+  String get st2NoteThisCycle =>
+      'Одна реконструкція стадіону за цикл: тут уже тривають роботи.';
+
+  @override
+  String get st2NoteUnder => 'Цей стадіон ще будується.';
+
+  @override
+  String get st2Order => 'Замовити роботи';
+
+  @override
+  String get st2OverBudget => 'Понад бюджет';
+
+  @override
+  String get st2Ordered => 'Роботи замовлено.';
+
+  @override
+  String get st2VenueTitle => 'Вибір стадіону';
+
+  @override
+  String st2VenueQuestion(String opponent) {
+    return 'Де граємо із суперником $opponent?';
+  }
+
+  @override
+  String get st2FanInterest => 'Інтерес уболівальників';
+
+  @override
+  String get st2InterestHigh => 'високий';
+
+  @override
+  String get st2InterestMid => 'середній';
+
+  @override
+  String get st2InterestLow => 'низький';
+
+  @override
+  String get st2Form => 'Форма';
+
+  @override
+  String get st2FormW => 'П';
+
+  @override
+  String get st2FormD => 'Н';
+
+  @override
+  String get st2FormL => 'Пр';
+
+  @override
+  String get st2Opponent => 'Суперник';
+
+  @override
+  String st2VenueSub(String city, String seats) {
+    return '$city · $seats';
+  }
+
+  @override
+  String st2VenueSubNational(String city, String seats) {
+    return '$city · $seats · національний';
+  }
+
+  @override
+  String st2VenueSubSoldOut(String city, String seats, String interest) {
+    return '$city · $seats · аншлаг, попит $interest';
+  }
+
+  @override
+  String st2VenueSubCondition(String city, String seats, int value) {
+    return '$city · $seats · стан $value';
+  }
+
+  @override
+  String st2VenueSubNew(String city, String seats) {
+    return '$city · $seats · команда давно тут не грала';
+  }
+
+  @override
+  String get st2Crowd => 'глядачі';
+
+  @override
+  String get st2Atmosphere => 'атмосфера';
+
+  @override
+  String get st2Gate => 'збори';
+
+  @override
+  String get st2Board => 'Керівництво:';
+
+  @override
+  String get st2BoardUsual => 'Звичний вибір. Питань не буде.';
+
+  @override
+  String get st2BoardKotel =>
+      'Маленький стадіон, повний і гучний. Перемога тут потішить керівництво.';
+
+  @override
+  String get st2BoardRisk =>
+      'Стадіон у поганому стані. Втрачені тут очки вам пригадають.';
+
+  @override
+  String get st2BoardExperiment =>
+      'Новий регіон. Перемога додасть довіри, поразка коштуватиме більше, ніж зазвичай.';
+
+  @override
+  String st2Confirm(String ground) {
+    return 'Грати: $ground';
+  }
+
+  @override
+  String get st2NoVenue =>
+      'Зараз немає домашнього матчу, для якого потрібен стадіон.';
+
+  @override
+  String get st2ChooseGround => 'Вибрати стадіон';
+
+  @override
+  String get st2AttTitle => 'Відвідуваність';
+
+  @override
+  String get st2FillAndForm => 'Заповнюваність і форма';
+
+  @override
+  String get st2LegendFill => 'заповнюваність';
+
+  @override
+  String get st2LegendForm => 'форма';
+
+  @override
+  String get st2NoRows => 'У цьому циклі домашніх глядачів ще не було.';
+
+  @override
+  String get st2LagNote =>
+      'Глядачі реагують на результати із запізненням приблизно у два матчі. Втрачена довіра повертається повільніше, ніж зникає.';
+
+  @override
+  String get st2Factors => 'Що впливає на попит';
+
+  @override
+  String get st2FactorsNone =>
+      'З\'явиться, коли наближатиметься домашній матч.';
+
+  @override
+  String get st2FacForm => 'Форма команди';
+
+  @override
+  String get st2FacAppeal => 'Привабливість суперника';
+
+  @override
+  String get st2FacOccasion => 'Важливість матчу';
+
+  @override
+  String get st2FacMood => 'Настрій уболівальників';
+
+  @override
+  String get st2FacCondition => 'Стан стадіону';
+
+  @override
+  String get st2FacPrice => 'Ціни квитків';
+
+  @override
+  String get st2FacNovelty => 'Новий регіон';
+
+  @override
+  String get st2FacWeather => 'Погода';
+
+  @override
+  String get st2Record => 'Рекорд циклу';
+
+  @override
+  String get st2Lowest => 'Мінімум';
+
+  @override
+  String st2RecordSub(String opponent, String ground) {
+    return '$opponent · $ground';
+  }
+
+  @override
+  String st2LowestSub(String opponent, String city, int percent) {
+    return '$opponent · $city ($percent%)';
+  }
+
+  @override
+  String get st2Prices => 'Ціни квитків';
+
+  @override
+  String get st2PriceNote => 'вище = більше грошей, менше глядачів';
+
+  @override
+  String get st2PriceLow => 'Низькі';
+
+  @override
+  String get st2PriceNormal => 'Звичайні';
+
+  @override
+  String get st2PriceHigh => 'Високі';
 }

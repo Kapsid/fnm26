@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
@@ -15,6 +16,7 @@ import 'package:fnm/domain/services/match/match_conditions.dart';
 import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/domain/services/match/venue.dart';
 import 'package:fnm/features/federation/national_stadium_providers.dart';
+import 'package:fnm/features/federation/stadiums2_providers.dart';
 import 'package:fnm/features/tournaments/city_providers.dart';
 
 /// The ONE place that decides where a fixture is played, for the match
@@ -57,6 +59,20 @@ Future<MatchGround> resolveMatchGround(
         cycle: career.cyclePointer,
         hostsMemo: memo?._hosts,
       );
+  // The stadiums of 1.2.0: his own home match is staged by its own rules
+  // (the venue he chose, the crowd by form, price and novelty, a pitch too
+  // worn to play on), behind the flag. Nobody else's match changes.
+  if (!v.neutral &&
+      fixture.homeNationId == career.nationId &&
+      ref.read(stadiums2EnabledProvider)) {
+    final home = await resolveHomeStadium(
+      ref,
+      career: career,
+      fixture: fixture,
+      nations: nations,
+    );
+    if (home != null) return home.matchGround;
+  }
   final cities = await loadCountryCities(ref);
   // The grounds the career's custom world adds (none in a default career):
   // an AI nation's home games rotate over them too. His own nation's are

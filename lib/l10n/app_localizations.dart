@@ -29578,7 +29578,7 @@ abstract class AppLocalizations {
   /// Paywall benefit line: the Classic Cups editions that need Unlimited (1982, 1986, 1990, 2002, 2010, 2022).
   ///
   /// In en, this message translates to:
-  /// **'Every Classic Cup: replay the 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.'**
+  /// **'Every Classic Cup: replay the 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.'**
   String get paywallBenefitClassicCups;
 
   /// Editor section blurb for Classic Cups.
@@ -30431,6 +30431,1110 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Out of qualifying for the World Championship {year}. The {cup} is still there to play for.'**
   String newsAfcWcOutBody(int year, String cup);
+
+  /// Campaign title: Spain rebuild with under-22s only after a (fictional, unnamed) federation scandal bans the whole old guard. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'The Fallen Giant'**
+  String get campaignFallenGiantTitle;
+
+  /// One-line twist of the Fallen Giant campaign: Spain start 40th on the world ranking and may only select players under 22, for two cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Spain, from 40th, with under-22s only, for two cycles'**
+  String get campaignFallenGiantTwist;
+
+  /// Brief screen introduction of the Fallen Giant campaign: a fictional federation scandal bans every senior player; Spain start 40th; for two cycles only players under 22 may be selected; reach a World Championship, its semi-final, win it. Names no real player, official or scandal. Use only the name World Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'A scandal at the federation has brought the old guard down: every senior player is banned, and the country that once ruled the world starts 40th on the ranking. The board has handed the shirt to the young. For two cycles you may only select players under 22, and the press is already calling it the great rebuild. Take them to a World Championship, then to its semi-final and, if the boys are ready, to the title.'**
+  String get campaignFallenGiantIntro;
+
+  /// One-line goal of the Fallen Giant campaign: win the World Championship within the campaign's two cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Win the World Championship within two cycles'**
+  String get campaignFallenGiantGoal;
+
+  /// What earns the first star in the Fallen Giant campaign: qualify for (reach the finals of) a World Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify for a World Championship'**
+  String get campaignStars1FallenGiant;
+
+  /// What earns the second star in the Fallen Giant campaign: reach a World Championship semi-final.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a World Championship semi-final'**
+  String get campaignStars2FallenGiant;
+
+  /// What earns the third star in the Fallen Giant campaign: win the World Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Win the World Championship'**
+  String get campaignStars3FallenGiant;
+
+  /// Campaign brief: the rule the campaign plays under. Only players younger than {age} may be selected, by the manager or by the AI; a player drops out in the season he reaches that age.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule: only players under {age} may be selected, by you or by anyone picking for you. A player drops out the season he turns {age}.'**
+  String campaignRuleUnderAge(int age);
+
+  /// Call-ups screen banner in the Fallen Giant campaign: only players under {age} may be called up; the old guard is banned.
+  ///
+  /// In en, this message translates to:
+  /// **'Under-{age}s only: the old guard is banned, and nobody aged {age} or over can be called up.'**
+  String callUpsAgeCap(int age);
+
+  /// Campaign verdict, under the stamp, for a Fallen Giant run with at least one star: the board and the press on the rebuild. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'The board calls it the rebuild of the century, and the press has stopped asking about the scandal.'**
+  String get campaignVerdictFallenGiantWon;
+
+  /// Campaign verdict, under the stamp, for a Fallen Giant run with no star: the rebuild is not finished. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'The rebuild is not finished. The board thanks you for your patience, and the young men you trusted will not forget it.'**
+  String get campaignVerdictFallenGiantLost;
+
+  /// Campaign title: Antarctica, a fictional new member of the Oceania confederation, with a squad of research-station staff. Short; "XI" is a football team of eleven.
+  ///
+  /// In en, this message translates to:
+  /// **'Antarctica XI'**
+  String get campaignAntarcticaTitle;
+
+  /// One-line twist of the Antarctica XI campaign: Antarctica joins Oceania with a squad of research-station staff, and the run has no end.
+  ///
+  /// In en, this message translates to:
+  /// **'Antarctica joins Oceania with a squad of research-station staff, with no end'**
+  String get campaignAntarcticaTwist;
+
+  /// Brief screen introduction of the Antarctica XI campaign: a fictional Antarctica team of research-station staff (scientists, engineers, cooks, pilots), home games on frozen pitches; every point is a success; a first point, a first win, one day the final round of Oceania's World Championship qualifying.
+  ///
+  /// In en, this message translates to:
+  /// **'The newest member of Oceania has no towns, no clubs and no football history. Its squad is the scientists, engineers, cooks and pilots of the research stations, and its home games are played on frozen pitches at the bottom of the world. Every point is a success. Take them as far as they can go: a first point, a first win and, one day, the final round of Oceania\'s qualifying.'**
+  String get campaignAntarcticaIntro;
+
+  /// One-line goal of the Antarctica XI campaign (its first star): win Antarctica its first point in a competitive match.
+  ///
+  /// In en, this message translates to:
+  /// **'Win Antarctica its first point'**
+  String get campaignAntarcticaGoal;
+
+  /// What earns the first star in the Antarctica XI campaign: a first point (a draw or a win) in a competitive match.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a first point in a competitive match'**
+  String get campaignStars1Antarctica;
+
+  /// What earns the second star in the Antarctica XI campaign: a first win in a competitive match.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a first competitive match'**
+  String get campaignStars2Antarctica;
+
+  /// What earns the third star in the Antarctica XI campaign: reach the final round of Oceania's World Championship qualifying (its one-off final).
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the final round of Oceania\'s World Championship qualifying'**
+  String get campaignStars3Antarctica;
+
+  /// Campaign verdict, under the stamp, for an Antarctica XI run with a star: the research stations celebrate. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'The stations heard it over the radio. Somewhere on the ice, a cook is still celebrating.'**
+  String get campaignVerdictAntarcticaWon;
+
+  /// Campaign verdict, under the stamp, for an Antarctica XI run with no star. One sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'The ice won this time. The stations are proud of you all the same.'**
+  String get campaignVerdictAntarcticaLost;
+
+  /// Campaign hub card, Antarctica XI: milestone line, the side's first goal in a competitive match. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'First competitive goal'**
+  String get campaignFirstGoal;
+
+  /// Campaign hub card, Antarctica XI: milestone line, the side's first point (a draw or a win). Short.
+  ///
+  /// In en, this message translates to:
+  /// **'First point'**
+  String get campaignFirstPoint;
+
+  /// Campaign hub card, Antarctica XI: milestone line, the side's first competitive win. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'First win'**
+  String get campaignFirstWin;
+
+  /// Campaign hub card, Antarctica XI: milestone line, reaching the final round of Oceania's World Championship qualifying. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Oceania\'s final round'**
+  String get campaignFirstFinalRound;
+
+  /// Campaign hub card, folded: the next milestone still to come. {milestone} is one of the milestone lines (First point, First win…).
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {milestone}'**
+  String campaignFirstNext(String milestone);
+
+  /// Name of the East Germany team (1974), shown only in Classic Cups.
+  ///
+  /// In en, this message translates to:
+  /// **'East Germany'**
+  String get classicNationEastGermany;
+
+  /// Name of the Zaire team (1974, today DR Congo), shown only in Classic Cups.
+  ///
+  /// In en, this message translates to:
+  /// **'Zaire'**
+  String get classicNationZaire;
+
+  /// Name of the Dutch East Indies team (1938, today Indonesia), shown only in Classic Cups.
+  ///
+  /// In en, this message translates to:
+  /// **'Dutch East Indies'**
+  String get classicNationDutchEastIndies;
+
+  /// The final group of four that decided the 1950 Classic Cup (no final match): a heading and a stage name.
+  ///
+  /// In en, this message translates to:
+  /// **'Final round'**
+  String get classicFinalRound;
+
+  /// Marks a knockout match replayed after a draw (Classic Cups 1934 and 1938), after the round name: "Quarter-final · Replay".
+  ///
+  /// In en, this message translates to:
+  /// **'Replay'**
+  String get classicReplay;
+
+  /// A Classic Cup edition's rule, on its page (1934, 1938): no groups, a knockout from the first round.
+  ///
+  /// In en, this message translates to:
+  /// **'A straight knockout from the first round'**
+  String get classicRuleKnockout;
+
+  /// A Classic Cup edition's rule, on its page (1934, 1938): a knockout match still level after extra time is played again.
+  ///
+  /// In en, this message translates to:
+  /// **'A tie level after extra time is replayed'**
+  String get classicRuleReplays;
+
+  /// A Classic Cup edition's rule, on its page (1954): two seeded teams per group, who play only the two unseeded teams.
+  ///
+  /// In en, this message translates to:
+  /// **'Two seeds per group, who play only the unseeded teams'**
+  String get classicRuleSeeded;
+
+  /// A Classic Cup edition's rule, on its page (1950): no final match; the four group winners play a final group that decides the champion.
+  ///
+  /// In en, this message translates to:
+  /// **'No final: a final group of four decides the title'**
+  String get classicRuleFinalGroup;
+
+  /// A Classic Cup edition's rule, on its page (1974, 1978): a second group stage of two groups; the two group winners play the final.
+  ///
+  /// In en, this message translates to:
+  /// **'A second group stage: its two winners meet in the final'**
+  String get classicRuleSecondStageFinal;
+
+  /// A Classic Cup edition's rule, on its page (1930): no match for third place.
+  ///
+  /// In en, this message translates to:
+  /// **'No match for third place'**
+  String get classicRuleNoThirdPlace;
+
+  /// Inbox: a senior squad player picked up a knock in a youth match ({team} is U-21 or U-19); it keeps him out of the senior side too.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} injured with the {team}'**
+  String youthInjuryTitle(String name, String team);
+
+  /// Inbox: body of a youth-match injury that carries over to the senior side.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} picked up a knock with the {team} and is out for {matches, plural, one{1 match} other{{matches} matches}}, the senior side\'s included.'**
+  String youthInjuryBody(String name, String team, int matches);
+
+  /// Squad badge: a player hurt in a youth match ({team} is U-21 or U-19), out for the senior side too.
+  ///
+  /// In en, this message translates to:
+  /// **'Injured with {team}'**
+  String absenceInjuredWith(String team);
+
+  /// Tooltip of the match screen key that switches the 2D pitch back to its classic whole-ground framing.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic view'**
+  String get pitchViewClassic;
+
+  /// Tooltip of the match screen key that switches the 2D pitch to the close, ball-following broadcast camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Immersive view'**
+  String get pitchViewImmersive;
+
+  /// Inbox title: the press after a home match played in a ground less than three quarters full.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty seats at {stadium}'**
+  String msgStadiumEmptyTitle(String stadium);
+
+  /// Inbox body: press criticism of a half-empty home ground.
+  ///
+  /// In en, this message translates to:
+  /// **'The papers count the gaps: {stadium} was only {percent}% full. A half-empty ground is worth less to the side, and the country noticed.'**
+  String msgStadiumEmptyBody(String stadium, int percent);
+
+  /// Inbox title: a home match moved because the ground's pitch was unplayable.
+  ///
+  /// In en, this message translates to:
+  /// **'Match moved from {stadium}'**
+  String msgStadiumMovedTitle(String stadium);
+
+  /// Inbox body: a home match moved to another ground for a ruined pitch.
+  ///
+  /// In en, this message translates to:
+  /// **'The pitch at {from} could not be played on, so the match went to {to}. Repair the pitch from the stadium\'s page.'**
+  String msgStadiumMovedBody(String from, String to);
+
+  /// Stadiums 1.2.0: title of the stadiums overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Stadiums'**
+  String get st2Title;
+
+  /// Stadiums 1.2.0: small line above the overview title.
+  ///
+  /// In en, this message translates to:
+  /// **'Federation · {nation}'**
+  String st2Overline(String nation);
+
+  /// Stadiums 1.2.0: summary tile: the cycle's mean fill.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get st2Attendance;
+
+  /// Stadiums 1.2.0: under the fill tile: change in points, signed.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} on last cycle'**
+  String st2FillChange(String change);
+
+  /// Stadiums 1.2.0: no crowd recorded yet.
+  ///
+  /// In en, this message translates to:
+  /// **'no home match yet'**
+  String get st2NoCrowdYet;
+
+  /// Stadiums 1.2.0: summary tile: mean ticket income per home match.
+  ///
+  /// In en, this message translates to:
+  /// **'Gate/match'**
+  String get st2GatePerMatch;
+
+  /// Stadiums 1.2.0: summary tile: money free for stadium works.
+  ///
+  /// In en, this message translates to:
+  /// **'For works'**
+  String get st2ForWorks;
+
+  /// Stadiums 1.2.0: note under the works tile.
+  ///
+  /// In en, this message translates to:
+  /// **'free funds'**
+  String get st2FreeFunds;
+
+  /// Stadiums 1.2.0: button to the attendance screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Crowds and ticket prices'**
+  String get st2AttendanceLink;
+
+  /// Stadiums 1.2.0: label of the national ground.
+  ///
+  /// In en, this message translates to:
+  /// **'National'**
+  String get st2National;
+
+  /// Stadiums 1.2.0: city and size level of a ground.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} · level {level}'**
+  String st2CityLevel(String city, int level);
+
+  /// Stadiums 1.2.0: label under a seat count.
+  ///
+  /// In en, this message translates to:
+  /// **'seats'**
+  String get st2Seats;
+
+  /// Stadiums 1.2.0: label under a fill percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'filled'**
+  String get st2Filled;
+
+  /// Stadiums 1.2.0: label under a condition score (0-100).
+  ///
+  /// In en, this message translates to:
+  /// **'condition'**
+  String get st2Condition;
+
+  /// Stadiums 1.2.0: heading of the list of other grounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Other grounds · {count}'**
+  String st2OtherGrounds(int count);
+
+  /// Stadiums 1.2.0: button to build a new ground (opens the map).
+  ///
+  /// In en, this message translates to:
+  /// **'+ Build new'**
+  String get st2BuildNew;
+
+  /// Stadiums 1.2.0: line under a ground: city, seats, last fill.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} · {seats} · {percent}% full'**
+  String st2GroundSub(String city, String seats, int percent);
+
+  /// Stadiums 1.2.0: line under a ground that has hosted no match.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} · {seats} · not hosted yet'**
+  String st2GroundSubNone(String city, String seats);
+
+  /// Stadiums 1.2.0: tag: a small ground that is always full and loud.
+  ///
+  /// In en, this message translates to:
+  /// **'cauldron'**
+  String get st2TagKotel;
+
+  /// Stadiums 1.2.0: tag: rebuild progress.
+  ///
+  /// In en, this message translates to:
+  /// **'rebuild {percent}%'**
+  String st2TagRebuild(int percent);
+
+  /// Stadiums 1.2.0: tag: poor condition score.
+  ///
+  /// In en, this message translates to:
+  /// **'condition {value}'**
+  String st2TagCondition(int value);
+
+  /// Stadiums 1.2.0: tag: a ground the side has not played at recently.
+  ///
+  /// In en, this message translates to:
+  /// **'new region'**
+  String get st2TagNewRegion;
+
+  /// Stadiums 1.2.0: venue tag: the usual choice.
+  ///
+  /// In en, this message translates to:
+  /// **'usual'**
+  String get st2TagUsual;
+
+  /// Stadiums 1.2.0: venue tag: poor ground, risky choice.
+  ///
+  /// In en, this message translates to:
+  /// **'risk'**
+  String get st2TagRisk;
+
+  /// Stadiums 1.2.0: venue tag: an untried region.
+  ///
+  /// In en, this message translates to:
+  /// **'experiment'**
+  String get st2TagExperiment;
+
+  /// Stadiums 1.2.0: accessibility label of the stadium illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing of {ground}'**
+  String st2ArtLabel(String ground);
+
+  /// Stadiums 1.2.0: sign painted on the fan zone in the illustration; keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'FAN ZONE'**
+  String get st2FanZoneSign;
+
+  /// Stadiums 1.2.0: small line above a ground's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Stadium detail'**
+  String get st2DetailTitle;
+
+  /// Stadiums 1.2.0: line under the national ground's picture.
+  ///
+  /// In en, this message translates to:
+  /// **'National ground · {city}'**
+  String st2NationalSub(String city);
+
+  /// Stadiums 1.2.0: illustration toggle: daylight.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get st2Day;
+
+  /// Stadiums 1.2.0: illustration toggle: evening under floodlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get st2Night;
+
+  /// Stadiums 1.2.0: detail tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition'**
+  String get st2TabCondition;
+
+  /// Stadiums 1.2.0: detail tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get st2TabAttendance;
+
+  /// Stadiums 1.2.0: detail tab.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get st2TabHistory;
+
+  /// Stadiums 1.2.0: heading of the condition card.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall condition'**
+  String get st2TotalCondition;
+
+  /// Stadiums 1.2.0: part of a ground.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitch'**
+  String get st2PartPitch;
+
+  /// Stadiums 1.2.0: part of a ground.
+  ///
+  /// In en, this message translates to:
+  /// **'Stands'**
+  String get st2PartStands;
+
+  /// Stadiums 1.2.0: part of a ground.
+  ///
+  /// In en, this message translates to:
+  /// **'Roof'**
+  String get st2PartRoof;
+
+  /// Stadiums 1.2.0: part of a ground.
+  ///
+  /// In en, this message translates to:
+  /// **'Facilities and VIP'**
+  String get st2PartFacilities;
+
+  /// Stadiums 1.2.0: part of a ground.
+  ///
+  /// In en, this message translates to:
+  /// **'Access and transport'**
+  String get st2PartAccess;
+
+  /// Stadiums 1.2.0: note under the condition bars.
+  ///
+  /// In en, this message translates to:
+  /// **'The pitch wears with every match. Below 50 the play suffers; below 25 the match is moved elsewhere.'**
+  String get st2PitchNote;
+
+  /// Stadiums 1.2.0: tile: seats.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get st2Capacity;
+
+  /// Stadiums 1.2.0: note under capacity.
+  ///
+  /// In en, this message translates to:
+  /// **'level {level} of 5'**
+  String st2LevelOfFive(int level);
+
+  /// Stadiums 1.2.0: tile: the ground's upkeep per four-year cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upkeep / cycle'**
+  String get st2Upkeep;
+
+  /// Stadiums 1.2.0: note under upkeep.
+  ///
+  /// In en, this message translates to:
+  /// **'rises with age'**
+  String get st2UpkeepNote;
+
+  /// Stadiums 1.2.0: button to the rebuild screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebuild and improve'**
+  String get st2Rebuild;
+
+  /// Stadiums 1.2.0: tooltip of a part's repair button.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair · {cost}'**
+  String st2RepairCost(String cost);
+
+  /// Stadiums 1.2.0: repair confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair it for {cost}? It comes out of the free funds.'**
+  String st2RepairAsk(String cost);
+
+  /// Stadiums 1.2.0: repair confirmation button.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair'**
+  String get st2RepairGo;
+
+  /// Stadiums 1.2.0: a part already repaired this cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repaired this cycle'**
+  String get st2Repaired;
+
+  /// Stadiums 1.2.0: heading of the recent crowds at a ground.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 6 matches here'**
+  String get st2Last6;
+
+  /// Stadiums 1.2.0: empty list of crowds at a ground.
+  ///
+  /// In en, this message translates to:
+  /// **'No home match here yet.'**
+  String get st2NoMatchesHere;
+
+  /// Stadiums 1.2.0: the side's record at one ground.
+  ///
+  /// In en, this message translates to:
+  /// **'Home record here: {won} won, {drawn} drawn, {lost} lost.'**
+  String st2HomeRecord(int won, int drawn, int lost);
+
+  /// Stadiums 1.2.0: tip after the home record.
+  ///
+  /// In en, this message translates to:
+  /// **'A full, loud ground gives the side a stronger home advantage.'**
+  String get st2FullBoost;
+
+  /// Stadiums 1.2.0: a four-year cycle's number in the history list.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle {n}'**
+  String st2CycleN(int n);
+
+  /// Stadiums 1.2.0: history line: a rebuild module ordered.
+  ///
+  /// In en, this message translates to:
+  /// **'{module} ordered'**
+  String st2HistoryModule(String module);
+
+  /// Stadiums 1.2.0: history line: a new ground was built.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground built'**
+  String get st2HistoryBuilt;
+
+  /// Stadiums 1.2.0: history line.
+  ///
+  /// In en, this message translates to:
+  /// **'Enlarged to {seats} seats'**
+  String st2HistoryEnlarged(String seats);
+
+  /// Stadiums 1.2.0: history line.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduced to {seats} seats'**
+  String st2HistoryReduced(String seats);
+
+  /// Stadiums 1.2.0: history line: the biggest crowd at the ground.
+  ///
+  /// In en, this message translates to:
+  /// **'Record crowd {crowd} (against {opponent})'**
+  String st2HistoryRecord(String crowd, String opponent);
+
+  /// Stadiums 1.2.0: empty history.
+  ///
+  /// In en, this message translates to:
+  /// **'No works here yet.'**
+  String get st2NoHistory;
+
+  /// Stadiums 1.2.0: small line above the ground's name on the rebuild screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Stadium rebuild'**
+  String get st2RebuildTitle;
+
+  /// Stadiums 1.2.0: rebuild module: an upper tier of stands.
+  ///
+  /// In en, this message translates to:
+  /// **'Second tier'**
+  String get st2ModSecondTier;
+
+  /// Stadiums 1.2.0: rebuild module.
+  ///
+  /// In en, this message translates to:
+  /// **'Roof over the stands'**
+  String get st2ModRoof;
+
+  /// Stadiums 1.2.0: rebuild module.
+  ///
+  /// In en, this message translates to:
+  /// **'Hybrid pitch and heating'**
+  String get st2ModHybrid;
+
+  /// Stadiums 1.2.0: rebuild module.
+  ///
+  /// In en, this message translates to:
+  /// **'New floodlights'**
+  String get st2ModLights;
+
+  /// Stadiums 1.2.0: rebuild module.
+  ///
+  /// In en, this message translates to:
+  /// **'VIP boxes and facilities'**
+  String get st2ModVip;
+
+  /// Stadiums 1.2.0: rebuild module.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan zone and transport'**
+  String get st2ModFanZone;
+
+  /// Stadiums 1.2.0: module effect.
+  ///
+  /// In en, this message translates to:
+  /// **'+{seats} seats · the works cut capacity for a cycle'**
+  String st2EffSecondTier(String seats);
+
+  /// Stadiums 1.2.0: module effect.
+  ///
+  /// In en, this message translates to:
+  /// **'atmosphere +6% · rain and wind don\'t keep fans away'**
+  String get st2EffRoof;
+
+  /// Stadiums 1.2.0: module effect.
+  ///
+  /// In en, this message translates to:
+  /// **'pitch 95 at once · wears half as fast'**
+  String get st2EffHybrid;
+
+  /// Stadiums 1.2.0: module effect.
+  ///
+  /// In en, this message translates to:
+  /// **'evening matches · ticket income +4%'**
+  String get st2EffLights;
+
+  /// Stadiums 1.2.0: module effect.
+  ///
+  /// In en, this message translates to:
+  /// **'ticket income +12% · a few seats lost'**
+  String get st2EffVip;
+
+  /// Stadiums 1.2.0: module effect.
+  ///
+  /// In en, this message translates to:
+  /// **'fill +5% · easier to reach from the region'**
+  String get st2EffFanZone;
+
+  /// Stadiums 1.2.0: module build time.
+  ///
+  /// In en, this message translates to:
+  /// **'ready at once'**
+  String get st2ReadyNow;
+
+  /// Stadiums 1.2.0: module build time in four-year cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{ready next cycle} other{ready in {count} cycles}}'**
+  String st2ReadyCycles(int count);
+
+  /// Stadiums 1.2.0: module already in use.
+  ///
+  /// In en, this message translates to:
+  /// **'built'**
+  String get st2Built;
+
+  /// Stadiums 1.2.0: module under construction.
+  ///
+  /// In en, this message translates to:
+  /// **'building'**
+  String get st2Building;
+
+  /// Stadiums 1.2.0: rebuild total: price.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get st2Cost;
+
+  /// Stadiums 1.2.0: rebuild note with nothing selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what to build.'**
+  String get st2NoteNothing;
+
+  /// Stadiums 1.2.0: rebuild note when it can be ordered.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid now out of the free funds. The higher upkeep comes out of the stadium income.'**
+  String get st2NoteOk;
+
+  /// Stadiums 1.2.0: rebuild note over budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {funds} free: {over} short.'**
+  String st2NoteOver(String funds, String over);
+
+  /// Stadiums 1.2.0: rebuild note: blocked this cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'One rebuild per ground per cycle: works here are already under way.'**
+  String get st2NoteThisCycle;
+
+  /// Stadiums 1.2.0: rebuild note: ground not open yet.
+  ///
+  /// In en, this message translates to:
+  /// **'This ground is still being built.'**
+  String get st2NoteUnder;
+
+  /// Stadiums 1.2.0: rebuild button.
+  ///
+  /// In en, this message translates to:
+  /// **'Order the works'**
+  String get st2Order;
+
+  /// Stadiums 1.2.0: rebuild button when too expensive.
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget'**
+  String get st2OverBudget;
+
+  /// Stadiums 1.2.0: snackbar after ordering.
+  ///
+  /// In en, this message translates to:
+  /// **'Works ordered.'**
+  String get st2Ordered;
+
+  /// Stadiums 1.2.0: title of the venue picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the ground'**
+  String get st2VenueTitle;
+
+  /// Stadiums 1.2.0: question at the top of the venue picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do we play {opponent}?'**
+  String st2VenueQuestion(String opponent);
+
+  /// Stadiums 1.2.0: fact on the venue picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan interest'**
+  String get st2FanInterest;
+
+  /// Stadiums 1.2.0: fan interest level.
+  ///
+  /// In en, this message translates to:
+  /// **'high'**
+  String get st2InterestHigh;
+
+  /// Stadiums 1.2.0: fan interest level.
+  ///
+  /// In en, this message translates to:
+  /// **'fair'**
+  String get st2InterestMid;
+
+  /// Stadiums 1.2.0: fan interest level.
+  ///
+  /// In en, this message translates to:
+  /// **'low'**
+  String get st2InterestLow;
+
+  /// Stadiums 1.2.0: fact on the venue picker: last five results.
+  ///
+  /// In en, this message translates to:
+  /// **'Form'**
+  String get st2Form;
+
+  /// Stadiums 1.2.0: one-letter result: win.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get st2FormW;
+
+  /// Stadiums 1.2.0: one-letter result: draw.
+  ///
+  /// In en, this message translates to:
+  /// **'D'**
+  String get st2FormD;
+
+  /// Stadiums 1.2.0: one-letter result: loss.
+  ///
+  /// In en, this message translates to:
+  /// **'L'**
+  String get st2FormL;
+
+  /// Stadiums 1.2.0: fact on the venue picker: opponent's ranking.
+  ///
+  /// In en, this message translates to:
+  /// **'Opponent'**
+  String get st2Opponent;
+
+  /// Stadiums 1.2.0: line under a candidate ground.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} · {seats}'**
+  String st2VenueSub(String city, String seats);
+
+  /// Stadiums 1.2.0: line under the national ground.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} · {seats} · national'**
+  String st2VenueSubNational(String city, String seats);
+
+  /// Stadiums 1.2.0: line under a candidate that would sell out.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} · {seats} · sold out, demand {interest}'**
+  String st2VenueSubSoldOut(String city, String seats, String interest);
+
+  /// Stadiums 1.2.0: line under a ground in poor shape.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} · {seats} · condition {value}'**
+  String st2VenueSubCondition(String city, String seats, int value);
+
+  /// Stadiums 1.2.0: line under an untried ground.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} · {seats} · the side hasn\'t played here lately'**
+  String st2VenueSubNew(String city, String seats);
+
+  /// Stadiums 1.2.0: candidate stat.
+  ///
+  /// In en, this message translates to:
+  /// **'crowd'**
+  String get st2Crowd;
+
+  /// Stadiums 1.2.0: candidate stat.
+  ///
+  /// In en, this message translates to:
+  /// **'atmosphere'**
+  String get st2Atmosphere;
+
+  /// Stadiums 1.2.0: candidate stat: ticket income.
+  ///
+  /// In en, this message translates to:
+  /// **'gate'**
+  String get st2Gate;
+
+  /// Stadiums 1.2.0: prefix of the board's view of the choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Board:'**
+  String get st2Board;
+
+  /// Stadiums 1.2.0: board view.
+  ///
+  /// In en, this message translates to:
+  /// **'The usual choice. No one will ask questions.'**
+  String get st2BoardUsual;
+
+  /// Stadiums 1.2.0: board view.
+  ///
+  /// In en, this message translates to:
+  /// **'A small ground, full and loud. A win here pleases the board.'**
+  String get st2BoardKotel;
+
+  /// Stadiums 1.2.0: board view.
+  ///
+  /// In en, this message translates to:
+  /// **'The ground is in poor shape. Dropped points here will be held against you.'**
+  String get st2BoardRisk;
+
+  /// Stadiums 1.2.0: board view.
+  ///
+  /// In en, this message translates to:
+  /// **'A new region. A win earns credit; a defeat costs more than usual.'**
+  String get st2BoardExperiment;
+
+  /// Stadiums 1.2.0: venue confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Play at {ground}'**
+  String st2Confirm(String ground);
+
+  /// Stadiums 1.2.0: venue picker with no home match ahead.
+  ///
+  /// In en, this message translates to:
+  /// **'No home match to place right now.'**
+  String get st2NoVenue;
+
+  /// Stadiums 1.2.0: match preview button to the venue picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the ground'**
+  String get st2ChooseGround;
+
+  /// Stadiums 1.2.0: title of the attendance screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get st2AttTitle;
+
+  /// Stadiums 1.2.0: chart heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill and form'**
+  String get st2FillAndForm;
+
+  /// Stadiums 1.2.0: chart legend.
+  ///
+  /// In en, this message translates to:
+  /// **'fill'**
+  String get st2LegendFill;
+
+  /// Stadiums 1.2.0: chart legend.
+  ///
+  /// In en, this message translates to:
+  /// **'form'**
+  String get st2LegendForm;
+
+  /// Stadiums 1.2.0: empty chart.
+  ///
+  /// In en, this message translates to:
+  /// **'No home crowds this cycle yet.'**
+  String get st2NoRows;
+
+  /// Stadiums 1.2.0: note under the chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Crowds answer results about two matches late. Lost trust comes back slower than it goes.'**
+  String get st2LagNote;
+
+  /// Stadiums 1.2.0: heading: demand factors for the next home match.
+  ///
+  /// In en, this message translates to:
+  /// **'What moves the demand'**
+  String get st2Factors;
+
+  /// Stadiums 1.2.0: no next home match.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown once a home match is coming up.'**
+  String get st2FactorsNone;
+
+  /// Stadiums 1.2.0: demand factor.
+  ///
+  /// In en, this message translates to:
+  /// **'Team form'**
+  String get st2FacForm;
+
+  /// Stadiums 1.2.0: demand factor.
+  ///
+  /// In en, this message translates to:
+  /// **'Opponent\'s appeal'**
+  String get st2FacAppeal;
+
+  /// Stadiums 1.2.0: demand factor.
+  ///
+  /// In en, this message translates to:
+  /// **'Match importance'**
+  String get st2FacOccasion;
+
+  /// Stadiums 1.2.0: demand factor.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan mood'**
+  String get st2FacMood;
+
+  /// Stadiums 1.2.0: demand factor.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground condition'**
+  String get st2FacCondition;
+
+  /// Stadiums 1.2.0: demand factor.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket prices'**
+  String get st2FacPrice;
+
+  /// Stadiums 1.2.0: demand factor.
+  ///
+  /// In en, this message translates to:
+  /// **'New region'**
+  String get st2FacNovelty;
+
+  /// Stadiums 1.2.0: demand factor.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get st2FacWeather;
+
+  /// Stadiums 1.2.0: tile: biggest crowd this cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle record'**
+  String get st2Record;
+
+  /// Stadiums 1.2.0: tile: emptiest ground this cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest'**
+  String get st2Lowest;
+
+  /// Stadiums 1.2.0: under the record crowd.
+  ///
+  /// In en, this message translates to:
+  /// **'{opponent} · {ground}'**
+  String st2RecordSub(String opponent, String ground);
+
+  /// Stadiums 1.2.0: under the lowest crowd.
+  ///
+  /// In en, this message translates to:
+  /// **'{opponent} · {city} ({percent}%)'**
+  String st2LowestSub(String opponent, String city, int percent);
+
+  /// Stadiums 1.2.0: heading of the price setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket prices'**
+  String get st2Prices;
+
+  /// Stadiums 1.2.0: note on the price setting.
+  ///
+  /// In en, this message translates to:
+  /// **'higher = more money, fewer fans'**
+  String get st2PriceNote;
+
+  /// Stadiums 1.2.0: ticket price level.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get st2PriceLow;
+
+  /// Stadiums 1.2.0: ticket price level.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get st2PriceNormal;
+
+  /// Stadiums 1.2.0: ticket price level.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get st2PriceHigh;
 }
 
 class _AppLocalizationsDelegate

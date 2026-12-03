@@ -92,6 +92,9 @@ Future<void> _sweepFullScreen(WidgetTester tester, Size size) async {
   const elsewhere = {
     // Needs its pre-simulated preview warmed first: match_tablet_test.
     Routes.match,
+    // Plays a youth fixture waiting for the manager on the real match
+    // screen; needs one set up first: youth_match_flow_test.
+    Routes.youthMatch,
     // Needs a settled, refused entitlement and a save past the free cycle to
     // be reached at all (anything else redirects past it): save_lock_test
     // lays it out at every tablet size.

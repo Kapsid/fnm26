@@ -1369,6 +1369,16 @@ abstract final class CityGeography {
     },
 
     // --- Oceania -----------------------------------------------------------
+    // Antarctica (dormant): research stations on the coast, the ice
+    // sheet's ridges behind them.
+    'ATA': {
+      'Port Meridian': 'cm',
+      'Aurora Station': 'c',
+      'Halcyon Base': 'cm',
+      'Frostmere': 'm',
+      'Bluefrost Base': 'c',
+      'Snowpetrel Point': 'c',
+    },
     'NZL': {
       'Auckland': 'c',
       'Wellington': 'c',

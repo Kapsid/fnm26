@@ -19495,7 +19495,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Alle klassiske turneringer: spill også verdensmesterskapene i 1982, 1986, 1990, 2002, 2010 og 2022 på nytt, med de ekte trekningene.';
+      'Alle klassiske turneringer: spill også verdensmesterskapene i 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 og 2022 på nytt, med de ekte trekningene.';
 
   @override
   String get editorClassicBlurb =>
@@ -20014,4 +20014,673 @@ class AppLocalizationsNb extends AppLocalizations {
   String newsAfcWcOutBody(int year, String cup) {
     return 'Ute av kvalifiseringen til VM $year. Det er fortsatt $cup å spille for.';
   }
+
+  @override
+  String get campaignFallenGiantTitle => 'Den falne kjempen';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spania, fra 40.-plass, kun med spillere under 22, i to sykluser';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'En skandale i forbundet har felt den gamle garde: alle de erfarne spillerne er utestengt, og landet som en gang styrte verden, starter som nummer 40 på rankingen. Styret har gitt drakten til de unge. I to sykluser kan du bare ta ut spillere under 22, og pressen snakker allerede om den store gjenoppbyggingen. Før dem til et VM, så til semifinalen og, om guttene er klare, til tittelen.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Vinn Verdensmesterskapet innen to sykluser';
+
+  @override
+  String get campaignStars1FallenGiant => 'Kvalifiser deg til et VM';
+
+  @override
+  String get campaignStars2FallenGiant => 'Nå en VM-semifinale';
+
+  @override
+  String get campaignStars3FallenGiant => 'Vinn Verdensmesterskapet';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Regel: bare spillere under $age kan tas ut, av deg eller av hvem som enn velger for deg. En spiller faller ut den sesongen han fyller $age.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Bare under $age: den gamle garden er utestengt, og ingen på $age år eller eldre kan tas ut.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Styret kaller det århundrets gjenoppbygging, og pressen har sluttet å spørre om skandalen.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Gjenoppbyggingen er ikke ferdig. Styret takker for tålmodigheten, og de unge du stolte på, kommer ikke til å glemme det.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarktis XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarktis blir med i Oseania med en tropp av personell fra forskningsstasjonene, uten ende';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Oseanias nyeste medlem har ingen byer, ingen klubber og ingen fotballhistorie. Troppen er forskerne, ingeniørene, kokkene og pilotene fra forskningsstasjonene, og hjemmekampene spilles på frosne baner ved verdens ende. Hvert poeng er en suksess. Før dem så langt de kan komme: et første poeng, en første seier og en dag finalerunden i Oseanias kvalifisering.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Skaff Antarktis sitt første poeng';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Ta et første poeng i en tellende kamp';
+
+  @override
+  String get campaignStars2Antarctica => 'Vinn en første tellende kamp';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Nå finalerunden i Oseanias VM-kvalifisering';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Stasjonene hørte det over radioen. Et sted ute på isen feirer en kokk fortsatt.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Denne gangen vant isen. Stasjonene er stolte av deg likevel.';
+
+  @override
+  String get campaignFirstGoal => 'Første tellende mål';
+
+  @override
+  String get campaignFirstPoint => 'Første poeng';
+
+  @override
+  String get campaignFirstWin => 'Første seier';
+
+  @override
+  String get campaignFirstFinalRound => 'Oseanias finalerunde';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Neste: $milestone';
+  }
+
+  @override
+  String get classicNationEastGermany => 'Øst-Tyskland';
+
+  @override
+  String get classicNationZaire => 'Zaïre';
+
+  @override
+  String get classicNationDutchEastIndies => 'Nederlandsk Øst-India';
+
+  @override
+  String get classicFinalRound => 'Finalerunde';
+
+  @override
+  String get classicReplay => 'Omkamp';
+
+  @override
+  String get classicRuleKnockout => 'Rent utslag fra første runde';
+
+  @override
+  String get classicRuleReplays => 'Uavgjort etter ekstraomganger spilles om';
+
+  @override
+  String get classicRuleSeeded =>
+      'To seedede lag i hver gruppe, som bare møter de useedede';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Ingen finale: en finalegruppe på fire avgjør tittelen';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Et nytt gruppespill: de to vinnerne møtes i finalen';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Ingen bronsefinale';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) skadet';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches kamper',
+      one: '1 kamp',
+    );
+    return '$name ($team) fikk en smell og er ute i $_temp0. Han er også ute for A-landslaget.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Skadet ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Klassisk visning';
+
+  @override
+  String get pitchViewImmersive => 'Oppslukende visning';
+
+  @override
+  String msgStadiumEmptyTitle(String stadium) {
+    return 'Tomme seter på $stadium';
+  }
+
+  @override
+  String msgStadiumEmptyBody(String stadium, int percent) {
+    return 'Avisene teller hullene: $stadium var bare $percent % fullt. Et halvtomt stadion hjelper laget mindre, og landet har merket det.';
+  }
+
+  @override
+  String msgStadiumMovedTitle(String stadium) {
+    return 'Kamp flyttet fra $stadium';
+  }
+
+  @override
+  String msgStadiumMovedBody(String from, String to) {
+    return 'Banen i $from var ikke spillbar, så kampen ble spilt i $to. Reparer banen fra stadionsiden.';
+  }
+
+  @override
+  String get st2Title => 'Stadioner';
+
+  @override
+  String st2Overline(String nation) {
+    return 'Forbund · $nation';
+  }
+
+  @override
+  String get st2Attendance => 'Tilskuere';
+
+  @override
+  String st2FillChange(String change) {
+    return '$change mot forrige syklus';
+  }
+
+  @override
+  String get st2NoCrowdYet => 'ingen hjemmekamp ennå';
+
+  @override
+  String get st2GatePerMatch => 'Billettinntekt/kamp';
+
+  @override
+  String get st2ForWorks => 'Til bygging';
+
+  @override
+  String get st2FreeFunds => 'frie midler';
+
+  @override
+  String get st2AttendanceLink => 'Tilskuere og billettpriser';
+
+  @override
+  String get st2National => 'Nasjonalt';
+
+  @override
+  String st2CityLevel(String city, int level) {
+    return '$city · nivå $level';
+  }
+
+  @override
+  String get st2Seats => 'plasser';
+
+  @override
+  String get st2Filled => 'fylt';
+
+  @override
+  String get st2Condition => 'stand';
+
+  @override
+  String st2OtherGrounds(int count) {
+    return 'Andre stadioner · $count';
+  }
+
+  @override
+  String get st2BuildNew => '+ Bygg nytt';
+
+  @override
+  String st2GroundSub(String city, String seats, int percent) {
+    return '$city · $seats · $percent % fylt';
+  }
+
+  @override
+  String st2GroundSubNone(String city, String seats) {
+    return '$city · $seats · ingen kamper ennå';
+  }
+
+  @override
+  String get st2TagKotel => 'heksegryte';
+
+  @override
+  String st2TagRebuild(int percent) {
+    return 'ombygging $percent %';
+  }
+
+  @override
+  String st2TagCondition(int value) {
+    return 'stand $value';
+  }
+
+  @override
+  String get st2TagNewRegion => 'ny region';
+
+  @override
+  String get st2TagUsual => 'vanlig';
+
+  @override
+  String get st2TagRisk => 'risiko';
+
+  @override
+  String get st2TagExperiment => 'eksperiment';
+
+  @override
+  String st2ArtLabel(String ground) {
+    return 'Tegning av $ground';
+  }
+
+  @override
+  String get st2FanZoneSign => 'FANSONE';
+
+  @override
+  String get st2DetailTitle => 'Stadiondetaljer';
+
+  @override
+  String st2NationalSub(String city) {
+    return 'Nasjonalstadion · $city';
+  }
+
+  @override
+  String get st2Day => 'Dag';
+
+  @override
+  String get st2Night => 'Natt';
+
+  @override
+  String get st2TabCondition => 'Stand';
+
+  @override
+  String get st2TabAttendance => 'Tilskuere';
+
+  @override
+  String get st2TabHistory => 'Historikk';
+
+  @override
+  String get st2TotalCondition => 'Samlet stand';
+
+  @override
+  String get st2PartPitch => 'Bane';
+
+  @override
+  String get st2PartStands => 'Tribuner';
+
+  @override
+  String get st2PartRoof => 'Tak';
+
+  @override
+  String get st2PartFacilities => 'Fasiliteter og VIP';
+
+  @override
+  String get st2PartAccess => 'Adkomst og transport';
+
+  @override
+  String get st2PitchNote =>
+      'Banen slites for hver kamp. Under 50 lider spillet; under 25 flyttes kampen.';
+
+  @override
+  String get st2Capacity => 'Kapasitet';
+
+  @override
+  String st2LevelOfFive(int level) {
+    return 'nivå $level av 5';
+  }
+
+  @override
+  String get st2Upkeep => 'Vedlikehold / syklus';
+
+  @override
+  String get st2UpkeepNote => 'stiger med alderen';
+
+  @override
+  String get st2Rebuild => 'Bygg om og forbedre';
+
+  @override
+  String st2RepairCost(String cost) {
+    return 'Reparer · $cost';
+  }
+
+  @override
+  String st2RepairAsk(String cost) {
+    return 'Reparere for $cost? Det tas fra de frie midlene.';
+  }
+
+  @override
+  String get st2RepairGo => 'Reparer';
+
+  @override
+  String get st2Repaired => 'Reparert denne syklusen';
+
+  @override
+  String get st2Last6 => 'Siste 6 kamper her';
+
+  @override
+  String get st2NoMatchesHere => 'Ingen hjemmekamp her ennå.';
+
+  @override
+  String st2HomeRecord(int won, int drawn, int lost) {
+    return 'Hjemmebalanse her: $won seire, $drawn uavgjort, $lost tap.';
+  }
+
+  @override
+  String get st2FullBoost =>
+      'Et fullt og høylytt stadion gir laget større hjemmefordel.';
+
+  @override
+  String st2CycleN(int n) {
+    return 'Syklus $n';
+  }
+
+  @override
+  String st2HistoryModule(String module) {
+    return '$module bestilt';
+  }
+
+  @override
+  String get st2HistoryBuilt => 'Stadion bygd';
+
+  @override
+  String st2HistoryEnlarged(String seats) {
+    return 'Utvidet til $seats plasser';
+  }
+
+  @override
+  String st2HistoryReduced(String seats) {
+    return 'Redusert til $seats plasser';
+  }
+
+  @override
+  String st2HistoryRecord(String crowd, String opponent) {
+    return 'Publikumsrekord $crowd (mot $opponent)';
+  }
+
+  @override
+  String get st2NoHistory => 'Ingen bygging her ennå.';
+
+  @override
+  String get st2RebuildTitle => 'Ombygging av stadion';
+
+  @override
+  String get st2ModSecondTier => 'Andre etasje';
+
+  @override
+  String get st2ModRoof => 'Tak over tribunene';
+
+  @override
+  String get st2ModHybrid => 'Hybridgress og undervarme';
+
+  @override
+  String get st2ModLights => 'Nytt lysanlegg';
+
+  @override
+  String get st2ModVip => 'VIP-losjer og fasiliteter';
+
+  @override
+  String get st2ModFanZone => 'Fansone og transport';
+
+  @override
+  String st2EffSecondTier(String seats) {
+    return '+$seats plasser · byggingen senker kapasiteten i en syklus';
+  }
+
+  @override
+  String get st2EffRoof =>
+      'stemning +6 % · regn og vind holder ikke fansen borte';
+
+  @override
+  String get st2EffHybrid => 'banen straks 95 · slites halvt så fort';
+
+  @override
+  String get st2EffLights => 'kveldskamper · billettinntekter +4 %';
+
+  @override
+  String get st2EffVip => 'billettinntekter +12 % · noen færre plasser';
+
+  @override
+  String get st2EffFanZone => 'fyllingsgrad +5 % · lettere å nå fra regionen';
+
+  @override
+  String get st2ReadyNow => 'klar med en gang';
+
+  @override
+  String st2ReadyCycles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'klar om $count sykluser',
+      one: 'klar neste syklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get st2Built => 'bygd';
+
+  @override
+  String get st2Building => 'under bygging';
+
+  @override
+  String get st2Cost => 'Kostnad';
+
+  @override
+  String get st2NoteNothing => 'Velg hva som skal bygges.';
+
+  @override
+  String get st2NoteOk =>
+      'Betales nå av de frie midlene. Det høyere vedlikeholdet tas fra stadioninntektene.';
+
+  @override
+  String st2NoteOver(String funds, String over) {
+    return 'Bare $funds ledig: mangler $over.';
+  }
+
+  @override
+  String get st2NoteThisCycle =>
+      'Én ombygging per stadion per syklus: det bygges allerede her.';
+
+  @override
+  String get st2NoteUnder => 'Dette stadionet er fortsatt under bygging.';
+
+  @override
+  String get st2Order => 'Bestill byggingen';
+
+  @override
+  String get st2OverBudget => 'Over budsjett';
+
+  @override
+  String get st2Ordered => 'Bygging bestilt.';
+
+  @override
+  String get st2VenueTitle => 'Velg stadion';
+
+  @override
+  String st2VenueQuestion(String opponent) {
+    return 'Hvor spiller vi mot $opponent?';
+  }
+
+  @override
+  String get st2FanInterest => 'Interesse blant fansen';
+
+  @override
+  String get st2InterestHigh => 'høy';
+
+  @override
+  String get st2InterestMid => 'middels';
+
+  @override
+  String get st2InterestLow => 'lav';
+
+  @override
+  String get st2Form => 'Form';
+
+  @override
+  String get st2FormW => 'S';
+
+  @override
+  String get st2FormD => 'U';
+
+  @override
+  String get st2FormL => 'T';
+
+  @override
+  String get st2Opponent => 'Motstander';
+
+  @override
+  String st2VenueSub(String city, String seats) {
+    return '$city · $seats';
+  }
+
+  @override
+  String st2VenueSubNational(String city, String seats) {
+    return '$city · $seats · nasjonalt';
+  }
+
+  @override
+  String st2VenueSubSoldOut(String city, String seats, String interest) {
+    return '$city · $seats · utsolgt, etterspørsel $interest';
+  }
+
+  @override
+  String st2VenueSubCondition(String city, String seats, int value) {
+    return '$city · $seats · stand $value';
+  }
+
+  @override
+  String st2VenueSubNew(String city, String seats) {
+    return '$city · $seats · laget har lenge ikke spilt her';
+  }
+
+  @override
+  String get st2Crowd => 'tilskuere';
+
+  @override
+  String get st2Atmosphere => 'stemning';
+
+  @override
+  String get st2Gate => 'billettinntekt';
+
+  @override
+  String get st2Board => 'Ledelsen:';
+
+  @override
+  String get st2BoardUsual => 'Det vanlige valget. Ingen stiller spørsmål.';
+
+  @override
+  String get st2BoardKotel =>
+      'Et lite stadion, fullt og høylytt. En seier her gleder ledelsen.';
+
+  @override
+  String get st2BoardRisk =>
+      'Stadionet er i dårlig stand. Tapte poeng her blir holdt mot deg.';
+
+  @override
+  String get st2BoardExperiment =>
+      'En ny region. Seier gir anseelse; tap koster mer enn vanlig.';
+
+  @override
+  String st2Confirm(String ground) {
+    return 'Spill på $ground';
+  }
+
+  @override
+  String get st2NoVenue => 'Ingen hjemmekamp å plassere akkurat nå.';
+
+  @override
+  String get st2ChooseGround => 'Velg stadion';
+
+  @override
+  String get st2AttTitle => 'Tilskuere';
+
+  @override
+  String get st2FillAndForm => 'Fyllingsgrad og form';
+
+  @override
+  String get st2LegendFill => 'fyllingsgrad';
+
+  @override
+  String get st2LegendForm => 'form';
+
+  @override
+  String get st2NoRows => 'Ingen hjemmetilskuere denne syklusen ennå.';
+
+  @override
+  String get st2LagNote =>
+      'Tilskuerne reagerer på resultater omtrent to kamper for sent. Tapt tillit kommer saktere tilbake enn den forsvinner.';
+
+  @override
+  String get st2Factors => 'Hva styrer etterspørselen';
+
+  @override
+  String get st2FactorsNone => 'Vises når en hjemmekamp nærmer seg.';
+
+  @override
+  String get st2FacForm => 'Lagets form';
+
+  @override
+  String get st2FacAppeal => 'Motstanderens tiltrekning';
+
+  @override
+  String get st2FacOccasion => 'Kampens betydning';
+
+  @override
+  String get st2FacMood => 'Fansens humør';
+
+  @override
+  String get st2FacCondition => 'Stadionets stand';
+
+  @override
+  String get st2FacPrice => 'Billettpriser';
+
+  @override
+  String get st2FacNovelty => 'Ny region';
+
+  @override
+  String get st2FacWeather => 'Vær';
+
+  @override
+  String get st2Record => 'Syklusrekord';
+
+  @override
+  String get st2Lowest => 'Lavest';
+
+  @override
+  String st2RecordSub(String opponent, String ground) {
+    return '$opponent · $ground';
+  }
+
+  @override
+  String st2LowestSub(String opponent, String city, int percent) {
+    return '$opponent · $city ($percent %)';
+  }
+
+  @override
+  String get st2Prices => 'Billettpriser';
+
+  @override
+  String get st2PriceNote => 'høyere = mer penger, færre tilskuere';
+
+  @override
+  String get st2PriceLow => 'Lave';
+
+  @override
+  String get st2PriceNormal => 'Normale';
+
+  @override
+  String get st2PriceHigh => 'Høye';
 }

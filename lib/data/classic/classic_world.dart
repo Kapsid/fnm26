@@ -75,6 +75,10 @@ class ClassicWorld {
         ),
       ...ClassicNations.pools,
     };
+    for (final MapEntry(key: id, value: from)
+        in ClassicNations.poolOf.entries) {
+      if (pools[from] case final pool?) pools[id] ??= pool;
+    }
     return ClassicWorld(
       editions: {
         for (final e in editionJson.entries)

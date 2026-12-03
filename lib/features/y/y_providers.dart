@@ -41,6 +41,8 @@ import 'package:fnm/domain/services/world_managers/manager_relation.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart'
     show PackYAccount;
+import 'package:fnm/features/federation/stadiums2_providers.dart'
+    show stadiumFansShift;
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart'
@@ -1325,7 +1327,11 @@ final AutoDisposeFutureProviderFamily<FanMoodReading, int> fanMoodProvider =
       final milestones = await ref.watch(
         yMilestonesProvider(careerId).future,
       );
+      // The stadiums of 1.2.0 (0 with the flag off): the ticket price and
+      // the venue experiments won.
+      final shift = await stadiumFansShift(ref, career);
       return FanMood.of(
+        shift: shift,
         results: [
           for (final j in judged)
             (

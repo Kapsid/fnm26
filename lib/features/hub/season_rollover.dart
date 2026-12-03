@@ -93,6 +93,11 @@ extension SeasonRollover on SeasonService {
         .read(youthSeasonServiceProvider)
         .closeCycle(careerId, career.cyclePointer);
     final money = await rolloverMoney(_ref, career);
+    // The stadiums of 1.2.0 (behind the flag): every ground ages a cycle
+    // and is kept up out of the money read just above; once per rollover.
+    await _ref
+        .read(stadiums2ServiceProvider)
+        .closeCycle(careerId, career.cyclePointer);
     var budget = money.balance;
     final stadiumIncome = money.stadiumIncome;
     final next = career.cyclePointer + 1;

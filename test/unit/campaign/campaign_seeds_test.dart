@@ -217,16 +217,29 @@ List<List<int>> qualifyingGroups(
 /// ones) in every cycle: the markers its creation and rollovers stamp, on
 /// the run's nation. A World Championship the run hands its hosts
 /// ([CampaignDef.worldHostNationIds]) rides on each of them, as the
-/// creation stamps it.
-List<Nation> campaignWorld(CampaignDef def, List<Nation> nations) => [
-  for (final n in DormantNations.worldFrom(
+/// creation stamps it. A designed starting place
+/// ([CampaignDef.startingRank]) moves the ranking as the run's frozen
+/// snapshot does ([campaignStartingRanks]).
+List<Nation> campaignWorld(CampaignDef def, List<Nation> nations) {
+  final base = DormantNations.worldFrom(
     nations,
     {
       if (def.withBelarus) DormantNations.belarusId,
       ?def.dormantNationId,
     },
     dormant: (id) => DormantNations.all.firstWhere((n) => n.id == id),
-  ))
+  );
+  final moved = campaignStartingRanks(def, {
+    for (final n in base) n.id: n.ranking,
+  });
+  return _withHostBids(def, [
+    for (final n in base)
+      if (moved[n.id] case final r?) n.copyWith(ranking: r) else n,
+  ]);
+}
+
+List<Nation> _withHostBids(CampaignDef def, List<Nation> world) => [
+  for (final n in world)
     if (n.id == def.nationId || def.worldHostNationIds.contains(n.id))
       n.copyWith(
         hostBids: {
@@ -349,6 +362,29 @@ void main() {
         contains(def.nationId),
         reason: 'cycle $cycle',
       );
+    }
+  });
+
+  test('Fallen Giant: Spain, 40th, hosts neither the World nor the European '
+      'Championship in either of its two cycles', () {
+    const def = Campaigns.fallenGiant;
+    final world = campaignWorld(def, nations);
+    expect(world.firstWhere((n) => n.id == def.nationId).ranking, 40);
+    expect(def.cycles, 2);
+    for (var cycle = 0; cycle < def.cycles; cycle++) {
+      final wc = WorldCupHosts.hostsFor(
+        year: CareerService.worldCupYear(cycle),
+        nations: world,
+        seed: def.rngSeed,
+      );
+      final euro = WorldCupHosts.continentalHostsFor(
+        confederation: Confederation.europe,
+        cycle: cycle,
+        seed: def.rngSeed,
+        nations: world,
+      );
+      expect(wc, isNot(contains(def.nationId)), reason: 'cycle $cycle');
+      expect(euro, isNot(contains(def.nationId)), reason: 'cycle $cycle');
     }
   });
 
@@ -708,6 +744,86 @@ void main() {
         rebuilt.map((g) => g.join(',')).toSet(),
       );
       expect(stored.where((g) => g.contains(213)), hasLength(1));
+    });
+  });
+
+  group('Antarctica', () {
+    const def = Campaigns.antarctica;
+    // Its world: Oceania's eleven and Antarctica, added (what forCareer
+    // gives the run).
+    final world = campaignWorld(def, nations);
+
+    test('its world adds Antarctica to Oceania and takes no one out', () {
+      expect(world, hasLength(nations.length + 1));
+      expect(
+        world.where((n) => n.confederation == Confederation.oceania),
+        hasLength(12),
+      );
+      expect(world.firstWhere((n) => n.id == 218).ranking, 210);
+    });
+
+    test('seed 218 keeps Antarctica from hosting either championship in the '
+        'first 25 cycles of its run with no end', () {
+      expect(def.rngSeed, 218);
+      expect(def.unlimited, isTrue);
+      for (var cycle = 0; cycle < 25; cycle++) {
+        final world0 = WorldCupHosts.hostsFor(
+          year: CareerService.worldCupYear(cycle),
+          nations: world,
+          seed: def.rngSeed,
+        );
+        final oceania = WorldCupHosts.continentalHostsFor(
+          confederation: Confederation.oceania,
+          cycle: cycle,
+          seed: def.rngSeed,
+          nations: world,
+        );
+        expect(world0, isNot(contains(218)), reason: 'cycle $cycle');
+        expect(oceania, isNot(contains(218)), reason: 'cycle $cycle');
+      }
+    });
+
+    test('a real Antarctica run plays in a qualifying group of its own '
+        "confederation's", () async {
+      SharedPreferences.setMockInitialValues({});
+      final db = createTestDatabase();
+      addTearDown(db.close);
+      final c = greenlandContainer(db);
+      addTearDown(c.dispose);
+      await c.read(seedLoaderProvider).ensureSeeded();
+      final career =
+          (await c
+                  .read(careerServiceProvider)
+                  .create(
+                    nationId: def.nationId,
+                    managerName: 'M',
+                    rngSeed: def.rngSeed,
+                    currentHostRules: true,
+                    newCareerNations: def.withBelarus,
+                    worldMarkers: [DormantNations.markerFor(218)],
+                  ))
+              .valueOrNull!;
+      final tables = await c
+          .read(competitionRepositoryProvider)
+          .tournamentGroupTables(
+            career.id,
+            CompetitionKind.continentalQualifying,
+            confederation: Confederation.oceania,
+          );
+      final groups = [
+        for (final t in tables) [for (final s in t.standings) s.nationId],
+      ];
+      // Every Oceanian side but the Oceania Cup's hosts, who qualify.
+      final hosts = WorldCupHosts.continentalHostsFor(
+        confederation: Confederation.oceania,
+        cycle: 0,
+        seed: def.rngSeed,
+        nations: world,
+      );
+      expect(groups.expand((g) => g).toSet(), hasLength(12 - hosts.length));
+      final mine = groups.where((g) => g.contains(218)).toList();
+      expect(mine, hasLength(1));
+      expect(mine.single.length, greaterThanOrEqualTo(5));
     });
   });
 

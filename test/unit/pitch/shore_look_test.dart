@@ -153,8 +153,9 @@ void main() {
       }
     });
 
-    test('only the listed island codes and Greenland are named', () {
-      expect(ShoreLook.arcticNations, {'GRL'});
+    test('only the listed island codes, Greenland and Antarctica are '
+        'named', () {
+      expect(ShoreLook.arcticNations, {'GRL', 'ATA'});
       expect(ShoreLook.tropicalIslands, contains('ZAN'));
       expect(ShoreLook.tropicalIslands, isNot(contains('GRL')));
       expect(ShoreLook.dhowCoasts, containsAll(['ZAN', 'TAN', 'KEN']));

@@ -65,12 +65,19 @@ abstract final class GoldenGeneration {
     final spec = _specs[nationId];
     if (spec == null) return const [];
     final rng = SeededRng((nationId * 0x9E3779B1) ^ 0x60D1E7);
-    final ids = _pickIds(nationId, [for (final m in _template) m.band]);
+    final template = spec.template;
+    final ids = _pickIds(nationId, [for (final m in template) m.band]);
     return [
-      for (var i = 0; i < _template.length; i++)
-        _member(nationId, ids[i], _template[i], spec, rng),
+      for (var i = 0; i < template.length; i++)
+        _member(nationId, ids[i], template[i], spec, rng),
     ];
   }
+
+  /// Whether [nationId]'s cohort joins its seeded players rather than
+  /// standing in for them (see [_CohortSpec.keepSeeded]): the Fallen Giant's
+  /// academies' next wave beside Spain's own young men.
+  static bool keepsSeeded(int nationId) =>
+      _specs[nationId]?.keepSeeded ?? false;
 
   /// [nationId]'s pool [agingYears] into the save: its newgen intakes as
   /// [PlayerLifecycle.poolAt] builds them, plus the cohort aged to the year.
@@ -85,6 +92,7 @@ abstract final class GoldenGeneration {
     Map<int, int> careerStartsByPlayer = const {},
     int clubSeed = 0,
   }) {
+    final keep = keepsSeeded(nationId);
     final out = [
       for (final p in PlayerLifecycle.poolAt(
         seeded,
@@ -95,7 +103,7 @@ abstract final class GoldenGeneration {
         careerStartsByPlayer: careerStartsByPlayer,
         clubSeed: clubSeed,
       ))
-        if (PlayerLifecycle.isNewgenId(p.id)) p,
+        if (keep || PlayerLifecycle.isNewgenId(p.id)) p,
     ];
     for (final g in cohort(nationId)) {
       final p = _aged(g, agingYears, careerStartsByPlayer, clubSeed);
@@ -152,8 +160,55 @@ abstract final class GoldenGeneration {
     // more in 10 of 10 and three stars in 1; 79 gave 10 and 3, 78 gave 9
     // and 2. Three stars hardly moves across that range (a world title is a
     // knockout draw once there); lower costs the first star first.
-    17: _CohortSpec(level: 80),
+    17: _CohortSpec(level: 80, template: _template),
+    // Spain, for the Fallen Giant: not a golden generation but the
+    // academies' next wave, boys of 12 to 16 on the first day who come of
+    // age through the run's two cycles, beside the young men Spain already
+    // has (the cohort keeps the seeded players: the run's age cap, not the
+    // cohort, takes the old guard out). Without it the under-22 side falls
+    // from about 80 to about 72 by the second cycle as the seeded youngsters
+    // age out. With it the under-22 squad rating stays about 79 to 83 from
+    // the first year to the eighth (the top sides are 88 to 90): a
+    // contender's, not a favourite's; fallen_giant_test.dart pins the depth.
+    50: _CohortSpec(
+      level: _spainLevel,
+      template: _nextWave,
+      keepSeeded: true,
+    ),
   };
+
+  /// The Fallen Giant's next wave's level (see [_specs]).
+  static const int _spainLevel = 87;
+
+  /// The Fallen Giant's next wave: two elevens a year group apart, the older
+  /// one (15 and 16 on the first day) of age for the first cycle's World
+  /// Championship, the younger (12 to 14) for the second's. No superstar:
+  /// the rebuild is a squad, not a saviour.
+  static const List<_Member> _nextWave = [
+    _Member(PlayerPosition.gk, 16, 0),
+    _Member(PlayerPosition.rb, 15, 0),
+    _Member(PlayerPosition.cb, 16, 0),
+    _Member(PlayerPosition.cb, 15, 0),
+    _Member(PlayerPosition.lb, 16, 0),
+    _Member(PlayerPosition.dm, 15, 0),
+    _Member(PlayerPosition.cm, 16, 0, band: _Band.wonder),
+    _Member(PlayerPosition.cm, 15, 0),
+    _Member(PlayerPosition.rw, 16, 0),
+    _Member(PlayerPosition.st, 15, 0),
+    _Member(PlayerPosition.lw, 16, 0),
+    _Member(PlayerPosition.gk, 13, 1),
+    _Member(PlayerPosition.rb, 14, 1),
+    _Member(PlayerPosition.cb, 13, 1),
+    _Member(PlayerPosition.cb, 14, 1),
+    _Member(PlayerPosition.lb, 12, 1),
+    _Member(PlayerPosition.dm, 13, 1),
+    _Member(PlayerPosition.cm, 14, 1),
+    _Member(PlayerPosition.am, 12, 1, band: _Band.wonder),
+    _Member(PlayerPosition.rw, 13, 1),
+    _Member(PlayerPosition.st, 14, 1),
+    _Member(PlayerPosition.st, 12, 1),
+    _Member(PlayerPosition.lw, 13, 1),
+  ];
 
   /// The cohort's shape, in depth order: a first eleven (4-3-3), a second,
   /// and a third. Ages 15 to 18, most of them 17 or 18, the youngest in the
@@ -298,9 +353,22 @@ abstract final class GoldenGeneration {
 
 /// How good a nation's cohort is (see [GoldenGeneration._specs]).
 class _CohortSpec {
-  const _CohortSpec({required this.level});
+  const _CohortSpec({
+    required this.level,
+    required this.template,
+    this.keepSeeded = false,
+  });
 
   final int level;
+
+  /// The cohort's shape, in depth order.
+  final List<_Member> template;
+
+  /// Whether the cohort joins the nation's seeded players instead of taking
+  /// their place (a golden generation's seniors are simply not the nation's
+  /// in its world; the Fallen Giant's next wave plays beside the young men
+  /// Spain already has).
+  final bool keepSeeded;
 }
 
 /// The potential draw a cohort member is made from.

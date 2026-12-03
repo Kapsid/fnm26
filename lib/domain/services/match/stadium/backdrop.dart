@@ -257,5 +257,6 @@ abstract final class NationBackdrops {
     'NCL': (_st, _sea), 'NZL': (_gt, _volc), 'PNG': (_st, _hills),
     'SAM': (_st, _sea), 'SOL': (_st, _sea), 'TAH': (_st, _volc),
     'TGA': (_st, _sea), 'VAN': (_st, _volc),
+    'ATA': (_st, _sea),
   };
 }

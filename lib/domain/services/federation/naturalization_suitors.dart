@@ -20,14 +20,15 @@ import 'package:fnm/domain/services/nation/dormant_nations.dart';
 /// micro-nations, never take part; the better sides are much likelier.
 abstract final class NaturalizationSuitors {
   /// The dormant nations too small to be part of anybody's naturalisation,
-  /// wherever they stand on the table: Greenland, Zanzibar, the Isle of Man
-  /// and Vatican City. The strong dormant ones (Czechoslovakia, Texas,
+  /// wherever they stand on the table: Greenland, Zanzibar, the Isle of Man,
+  /// Vatican City and Antarctica. The strong dormant ones (Czechoslovakia, Texas,
   /// Belarus) are judged on the table like anyone else.
   static const Set<int> microNations = {
     DormantNations.greenlandId,
     DormantNations.zanzibarId,
     DormantNations.isleOfManId,
     DormantNations.vaticanId,
+    DormantNations.antarcticaId,
   };
 
   /// The last places of the table that never take part.

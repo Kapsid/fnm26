@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/services/match/stadium/daylight.dart';
 import 'package:fnm/domain/services/match/stadium/stadium_spec.dart';
 import 'package:fnm/features/match/pitch/ground_live.dart';
+import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/match/pitch/stadium_painter.dart';
@@ -56,6 +57,10 @@ Future<void> stadiumShot(
   final canvas = Canvas(recorder)..scale(dpr);
   painter.paint(canvas, size);
   LiveGroundPainter(live).paint(canvas, size);
+  final net = live.net;
+  if (net != null) {
+    NetRipples.paint(canvas, projection, live.goalStyle, net, live.t);
+  }
   extra?.call(canvas, size);
   final picture = recorder.endRecording();
   final dir = stadiumShotsDir;

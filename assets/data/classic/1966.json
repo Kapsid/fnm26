@@ -1,0 +1,255 @@
+{
+ "year": 1966,
+ "free": true,
+ "hosts": [
+  14
+ ],
+ "hostLabel": "england",
+ "opener": "1966-07-11",
+ "calendar": {
+  "gaps": [
+   4,
+   4
+  ],
+  "knockouts": {
+   "QF": [
+    12,
+    12
+   ],
+   "SF": [
+    14,
+    15
+   ],
+   "3RD": [
+    17,
+    17
+   ],
+   "FINAL": [
+    19,
+    19
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 14,
+   "city": "London",
+   "seats": 98000
+  },
+  {
+   "host": 14,
+   "city": "Birmingham",
+   "seats": 52000
+  },
+  {
+   "host": 14,
+   "city": "Liverpool",
+   "seats": 53000
+  },
+  {
+   "host": 14,
+   "city": "Manchester",
+   "seats": 58000
+  },
+  {
+   "host": 14,
+   "city": "Sheffield",
+   "seats": 42000
+  },
+  {
+   "host": 14,
+   "city": "Middlesbrough",
+   "seats": 40000
+  },
+  {
+   "host": 14,
+   "city": "Sunderland",
+   "seats": 50000
+  }
+ ],
+ "openingCity": "London",
+ "finalCity": "London",
+ "groups": {
+  "1": [
+   14,
+   64,
+   88,
+   18
+  ],
+  "2": [
+   20,
+   52,
+   56,
+   50
+  ],
+  "3": [
+   58,
+   9,
+   23,
+   41
+  ],
+  "4": [
+   44,
+   182,
+   26,
+   59
+  ]
+ },
+ "teams": [
+  {
+   "nation": 14,
+   "code": "ENG",
+   "overall": 88,
+   "star": 92,
+   "depth": 82,
+   "style": "direct"
+  },
+  {
+   "nation": 64,
+   "code": "URU",
+   "overall": 81,
+   "star": 85,
+   "depth": 74,
+   "style": "defensive"
+  },
+  {
+   "nation": 88,
+   "code": "MEX",
+   "overall": 75,
+   "star": 79,
+   "depth": 68,
+   "style": "balanced"
+  },
+  {
+   "nation": 18,
+   "code": "FRA",
+   "overall": 79,
+   "star": 83,
+   "depth": 72,
+   "style": "balanced"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 87,
+   "star": 91,
+   "depth": 81,
+   "style": "direct",
+   "display": "westGermany"
+  },
+  {
+   "nation": 52,
+   "code": "SUI",
+   "overall": 74,
+   "star": 78,
+   "depth": 67,
+   "style": "defensive"
+  },
+  {
+   "nation": 56,
+   "code": "ARG",
+   "overall": 84,
+   "star": 88,
+   "depth": 77,
+   "style": "flair"
+  },
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 81,
+   "star": 85,
+   "depth": 74,
+   "style": "balanced"
+  },
+  {
+   "nation": 58,
+   "code": "BRA",
+   "overall": 85,
+   "star": 90,
+   "depth": 78,
+   "style": "flair"
+  },
+  {
+   "nation": 9,
+   "code": "BUL",
+   "overall": 76,
+   "star": 80,
+   "depth": 69,
+   "style": "balanced"
+  },
+  {
+   "nation": 23,
+   "code": "HUN",
+   "overall": 83,
+   "star": 87,
+   "depth": 76,
+   "style": "possession"
+  },
+  {
+   "nation": 41,
+   "code": "POR",
+   "overall": 86,
+   "star": 92,
+   "depth": 79,
+   "style": "counter"
+  },
+  {
+   "nation": 44,
+   "code": "RUS",
+   "overall": 85,
+   "star": 89,
+   "depth": 78,
+   "style": "possession",
+   "display": "sovietUnion"
+  },
+  {
+   "nation": 182,
+   "code": "PRK",
+   "overall": 74,
+   "star": 78,
+   "depth": 67,
+   "style": "highPress"
+  },
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 83,
+   "star": 87,
+   "depth": 76,
+   "style": "defensive"
+  },
+  {
+   "nation": 59,
+   "code": "CHI",
+   "overall": 76,
+   "star": 80,
+   "depth": 69,
+   "style": "balanced"
+  }
+ ],
+ "result": {
+  "champion": 14,
+  "runnerUp": 20,
+  "third": 41,
+  "fourth": 44
+ },
+ "winPoints": 2,
+ "knockout": [
+  [
+   "1:1",
+   "2:2"
+  ],
+  [
+   "1:3",
+   "2:4"
+  ],
+  [
+   "1:2",
+   "2:1"
+  ],
+  [
+   "1:4",
+   "2:3"
+  ]
+ ]
+}

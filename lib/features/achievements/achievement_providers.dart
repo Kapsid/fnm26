@@ -17,6 +17,8 @@ import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/tournament_stars.dart';
 import 'package:fnm/domain/services/manager/stints.dart';
+import 'package:fnm/features/federation/stadiums2_providers.dart'
+    show stadiumBoardTermProvider;
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
 import 'package:fnm/features/hub/objective_providers.dart';
@@ -411,6 +413,11 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
   // it is the one thing that moves the board between matches.
   final press = await ref.watch(pressEffectProvider(careerId).future);
 
+  // Where his home matches were played (the stadiums of 1.2.0; 0 with the
+  // flag off): an experiment won or lost, a risk taken, a half-empty ground
+  // after a bad run.
+  final stadiums = await ref.watch(stadiumBoardTermProvider(careerId).future);
+
   final base =
       (BoardSatisfaction.compute(
                 recent: const [],
@@ -437,7 +444,8 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
                 lockedInLosses: lockedInLosses,
                 minnow: minnow,
               ) +
-              press.board)
+              press.board +
+              stadiums)
           .clamp(0, 100);
 
   // Board promise kept: once EVERY settled objective has been met, the board

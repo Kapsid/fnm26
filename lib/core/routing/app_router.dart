@@ -5,6 +5,7 @@
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
@@ -40,6 +41,11 @@ import 'package:fnm/features/federation/host_bid_screen.dart';
 import 'package:fnm/features/federation/national_stadiums_screen.dart';
 import 'package:fnm/features/federation/naturalization_screen.dart';
 import 'package:fnm/features/federation/sponsor_screen.dart';
+import 'package:fnm/features/federation/stadiums2/stadium_attendance_screen.dart';
+import 'package:fnm/features/federation/stadiums2/stadium_detail_screen.dart';
+import 'package:fnm/features/federation/stadiums2/stadium_rebuild_screen.dart';
+import 'package:fnm/features/federation/stadiums2/stadiums_overview_screen.dart';
+import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart';
 import 'package:fnm/features/federation/youth_setup_screen.dart';
 import 'package:fnm/features/friendlies/friendlies_screen.dart';
 import 'package:fnm/features/friendlies/warm_up_offer_screen.dart';
@@ -297,6 +303,16 @@ abstract final class Routes {
   /// The nation's national stadiums: upgrades and new builds. Expects
   /// `?careerId=`.
   static const stadiums = '/stadiums';
+
+  /// The 1.2.0 stadiums (behind `kStadiums2`): the map and the works of
+  /// 1.0.7 (`/stadiums` itself, with the flag off), a ground's detail and
+  /// rebuild (`&key=`, a `stadiumKey`), a home match's ground
+  /// (`&fixtureId=`, the next home match when absent) and the crowds.
+  static const stadiumsMap = '/stadiums/map';
+  static const stadiumDetail = '/stadiums/detail';
+  static const stadiumRebuild = '/stadiums/rebuild';
+  static const stadiumVenue = '/stadiums/venue';
+  static const stadiumAttendance = '/stadiums/attendance';
 
   /// Replace a squad player injured mid-window.
   static const injuryCover = '/injury-cover';
@@ -983,8 +999,50 @@ final routerProvider = Provider<GoRouter>((ref) {
               state.uri.queryParameters['careerId'] ?? '',
             ) ??
             0;
-        return NationalStadiumsScreen(careerId: id);
+        return Consumer(
+          builder: (context, ref, _) => ref.watch(stadiums2EnabledProvider)
+              ? StadiumsOverviewScreen(careerId: id)
+              : NationalStadiumsScreen(careerId: id),
+        );
       },
+    ),
+    GoRoute(
+      path: Routes.stadiumsMap,
+      builder: (context, state) => NationalStadiumsScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+      ),
+    ),
+    GoRoute(
+      path: Routes.stadiumDetail,
+      builder: (context, state) => StadiumDetailScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        stadiumKey: state.uri.queryParameters['key'],
+      ),
+    ),
+    GoRoute(
+      path: Routes.stadiumRebuild,
+      builder: (context, state) => StadiumRebuildScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        stadiumKey: state.uri.queryParameters['key'],
+      ),
+    ),
+    GoRoute(
+      path: Routes.stadiumVenue,
+      builder: (context, state) => VenueChoiceScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        fixtureId: int.tryParse(state.uri.queryParameters['fixtureId'] ?? ''),
+      ),
+    ),
+    GoRoute(
+      path: Routes.stadiumAttendance,
+      builder: (context, state) => StadiumAttendanceScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+      ),
     ),
     GoRoute(
       path: Routes.injuryCover,

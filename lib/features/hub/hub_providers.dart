@@ -6,12 +6,15 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/core/sim_activity.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/core/util/text_variety.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/repositories/drift_absence_repository.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
@@ -22,6 +25,7 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/entities/player_role.dart';
 import 'package:fnm/domain/entities/tactics.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/repositories/tactic_familiarity_repository.dart';
@@ -100,6 +104,7 @@ import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/host_bid_providers.dart';
 import 'package:fnm/features/federation/national_stadium_providers.dart';
+import 'package:fnm/features/federation/stadiums2_providers.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart';
 import 'package:fnm/features/federation/youth_hand.dart';
@@ -742,6 +747,9 @@ class SeasonService implements LiveMatchSeason {
     Future<void> run() {
       _managerSetup = null;
       _managerSetupCareer = null;
+      // And his youth sides' injuries: a youth match he played on the match
+      // screen may have added one between two operations.
+      _youthCarried = null;
       // Likewise who has been naturalised: he may have accepted an offer
       // between two operations.
       _naturalized = null;
@@ -924,6 +932,57 @@ class SeasonService implements LiveMatchSeason {
     return _absences!;
   }
 
+  /// The injuries the manager's men picked up with his youth sides, as the
+  /// senior side reads them (1.2.0: a youth injury carries over, owner
+  /// 2026-12-03); loaded once and dropped whenever a youth match or a match
+  /// of his could have changed them. Never part of [_absences]: they live on
+  /// the youth sides' rows, and the flush writes only the senior ones.
+  Map<int, PlayerAbsence>? _youthCarried;
+  int? _youthCarriedCareer;
+
+  /// Whether youth injuries reach the senior side (and are served down by
+  /// its matches): off only for the fingerprint test's control run.
+  bool get _carryYouthInjuries =>
+      _ref.read(youthInjuriesCarryOverProvider) &&
+      _ref.read(absenceRepositoryProvider) is DriftAbsenceRepository;
+
+  /// [nationId]'s absences as its selection reads them: the shared map, with
+  /// the manager's youth injuries laid over it when [nationId] is his
+  /// ([withCarriedInjuries]). Every other nation, and a save without youth
+  /// injuries, reads [_ensureAbsences] itself.
+  Future<Map<int, PlayerAbsence>> _absencesFor(
+    int careerId,
+    int nationId,
+  ) async {
+    final all = await _ensureAbsences(careerId);
+    if (!_carryYouthInjuries) return all;
+    final setup = await _ensureManagerSetup(careerId);
+    if (setup == null || setup.nationId != nationId) return all;
+    if (_youthCarriedCareer != careerId || _youthCarried == null) {
+      final db = _ref.read(appDatabaseProvider);
+      _youthCarried = await DriftAbsenceRepository(
+        db,
+      ).injuriesElsewhere(careerId);
+      _youthCarriedCareer = careerId;
+    }
+    return withCarriedInjuries(all, _youthCarried!);
+  }
+
+  /// One match of the manager's nation's senior side: his youth sides'
+  /// injuries run down with it (a youth injury keeps the man out of every
+  /// side, and heals with every match his nation plays, owner 2026-12-03).
+  Future<void> _serveYouthInjuries(int careerId, int nationId) async {
+    if (!_carryYouthInjuries) return;
+    final db = _ref.read(appDatabaseProvider);
+    for (final level in [TeamLevel.u21, TeamLevel.u19]) {
+      await DriftAbsenceRepository(
+        db,
+        team: TeamId.of(nationId, level),
+      ).serveInjuryMatch(careerId);
+    }
+    _youthCarried = null;
+  }
+
   /// The manager's own selection for the save being simulated: who he called
   /// up, the eleven and shape he named, and how drilled that shape is. Null
   /// until the first fixture of an operation asks for it, and dropped at the
@@ -1005,6 +1064,12 @@ class SeasonService implements LiveMatchSeason {
     required bool competitive,
   }) async {
     final all = await _ensureAbsences(careerId);
+    if (_carryYouthInjuries) {
+      final manager = await _ensureManagerSetup(careerId);
+      if (manager != null && manager.nationId == nationId) {
+        await _serveYouthInjuries(careerId, nationId);
+      }
+    }
     final mine = {for (final p in await _pool(nationId)) p.id};
     final after = Discipline.applyMatch(
       before: {
@@ -1386,7 +1451,25 @@ class SeasonService implements LiveMatchSeason {
       nations: nations.values.toList(),
       memo: memo,
     );
-    return conditionsAt(f, ground, nations: nations, saveSeed: career.rngSeed);
+    final at = conditionsAt(
+      f,
+      ground,
+      nations: nations,
+      saveSeed: career.rngSeed,
+    );
+    // The stadiums of 1.2.0: a skipped home match of his is played on the
+    // pitch the shown one would be (only his, only with the flag on).
+    if (f.homeNationId != career.nationId ||
+        !_ref.read(stadiums2EnabledProvider)) {
+      return at;
+    }
+    final home = await resolveHomeStadium(
+      _ref,
+      career: career,
+      fixture: f,
+      nations: nations.values.toList(),
+    );
+    return home == null ? at : at.onPitch(home.pitch);
   }
 
   /// Pedigree edges per (career, finals year): derived from the honour rows
@@ -1542,6 +1625,13 @@ class SeasonService implements LiveMatchSeason {
       play.homeScore,
       play.awayScore,
     );
+    // His home match, skipped: its crowd and the wear (the stadiums of
+    // 1.2.0; nothing with the flag off or for anyone else's match).
+    if (play.managers && f.homeNationId == career.nationId) {
+      await _ref
+          .read(stadiums2ServiceProvider)
+          .recordHome(f.careerId, f, play.homeScore, play.awayScore);
+    }
     await _recordBackgroundDetail(
       f,
       homeXi: play.homeXi,
@@ -2315,7 +2405,7 @@ class SeasonService implements LiveMatchSeason {
     final setup = await _ensureManagerSetup(careerId);
     if (setup == null || setup.nationId != nationId) return const [];
     final pool = await _pool(nationId, minAge: PlayerLifecycle.callUpMinAge);
-    final absences = await _ensureAbsences(careerId);
+    final absences = await _absencesFor(careerId, nationId);
     // A card ban does not keep his man out of a friendly (see
     // absencesForFriendly).
     return selectable(
@@ -2423,7 +2513,10 @@ class SeasonService implements LiveMatchSeason {
     // does field a weaker side, because `_squadStrength` reads this XI.
     // The same [selectable] the manager's own XI is filtered through, so "can
     // he play the next match" has one answer in the whole game.
-    final available = selectable(pool, await _ensureAbsences(careerId));
+    final available = selectable(
+      pool,
+      await _absencesFor(careerId, nationId),
+    );
     // Never field nobody: a pool decimated by absences still puts out its best
     // available eleven, and a pool somehow entirely absent falls back to itself
     // rather than forfeiting.
@@ -2452,7 +2545,7 @@ class SeasonService implements LiveMatchSeason {
     if (xi.isEmpty) return const [];
     final pool = await _pool(nationId);
     final onPitch = xi.map((p) => p.id).toSet();
-    final absences = await _ensureAbsences(careerId);
+    final absences = await _absencesFor(careerId, nationId);
     // The manager's bench is drawn from the squad HE named, like his XI — a
     // man he left at home does not come on in the 60th minute of a match he
     // skipped. Every other nation benches its best available.
@@ -2631,6 +2724,8 @@ class SeasonService implements LiveMatchSeason {
       // every senior match: their own tables, their own random streams, so
       // no senior result depends on them (youth_senior_fingerprint_test).
       await _ref.read(youthSeasonServiceProvider).catchUp(careerId, upTo);
+      // Its injuries reach the senior side's next selection.
+      _youthCarried = null;
     });
   }
 
@@ -3463,6 +3558,13 @@ class SeasonService implements LiveMatchSeason {
       awayWorldRank: kickoff?.away,
     );
     _bumpRank(fixture, fixture.homeNationId, fixture.awayNationId, hs, as);
+    // His home match: its crowd and the wear (the stadiums of 1.2.0;
+    // nothing with the flag off).
+    if (fixture.homeNationId == career.nationId) {
+      await _ref
+          .read(stadiums2ServiceProvider)
+          .recordHome(careerId, fixture, hs, as);
+    }
     // Persist the engine's actual scorers for the player's match. An own
     // goal is the side's goal but nobody's in a scorer tally: it is stored
     // with the defender's id negated (see `GoalRecord`).

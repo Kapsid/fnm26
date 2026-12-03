@@ -34,3 +34,28 @@ const bool kYouthTeams = !kReleaseMode;
 /// [kYouthTeams] as a provider, so a widget test can turn the feature off
 /// and check that a release build looks exactly as it did.
 final youthTeamsEnabledProvider = Provider<bool>((ref) => kYouthTeams);
+
+/// Whether the stadiums of 1.2.0 (stadium condition, rebuild modules, crowds
+/// per match and their gate receipts, ticket prices and the venue choice
+/// before a home match) are on. See
+/// `docs/superpowers/specs/2026-12-03-stadiums-1.2.0-design.md`.
+///
+/// The same `!kReleaseMode` as [kYouthTeams]: on under `flutter test`, in
+/// debug and in profile builds, off in release builds. Off, nothing reads
+/// the new state: the senior results, the money and the board are exactly
+/// what they were, and `/stadiums` is the old screen.
+const bool kStadiums2 = !kReleaseMode;
+
+/// [kStadiums2] as a provider, so a test can turn the feature off and check
+/// that a release build plays exactly as it did.
+final stadiums2EnabledProvider = Provider<bool>((ref) => kStadiums2);
+
+/// Whether an injury picked up in a youth match keeps the player out of the
+/// senior side (and the other youth side) for its duration (owner,
+/// 2026-12-03); bans stay with the side that earned them. On with the youth
+/// teams. The senior fingerprint test turns it off to show that youth
+/// injuries are the ONLY way youth football reaches a senior match
+/// (`youth_senior_fingerprint_test.dart`).
+final youthInjuriesCarryOverProvider = Provider<bool>(
+  (ref) => ref.watch(youthTeamsEnabledProvider),
+);

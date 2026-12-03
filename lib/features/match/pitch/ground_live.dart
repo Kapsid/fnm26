@@ -110,8 +110,20 @@ class GroundLive extends ChangeNotifier {
   /// Every net the picture's ball strikes (see [NetRipples.of]).
   List<NetHit> nets = const [];
 
-  /// The net moving now, if any.
-  NetHit? get net => NetRipples.activeAt(nets, t);
+  /// The net moving now, if any: none with reduced motion on ([still]),
+  /// when a net stays as it hangs.
+  NetHit? get net => still ? null : NetRipples.activeAt(nets, t);
+
+  /// Reduced motion (the platform's accessibility setting): the nets do
+  /// not move.
+  bool still = false;
+
+  /// Ticks every frame a net moves, and once as it comes to rest: the
+  /// nets are drawn in small layers of their own ([NetRipplePainter]), so
+  /// a ripple repaints the goal and nothing else.
+  Listenable get netMoves => _netPing;
+  final _Ping _netPing = _Ping();
+  bool _netMoving = false;
 
   PitchScore? get score => _score;
   PitchScore? _score;
@@ -154,14 +166,21 @@ class GroundLive extends ChangeNotifier {
     _refresh();
   }
 
+  @override
+  void dispose() {
+    _netPing.dispose();
+    super.dispose();
+  }
+
   void _refresh({bool force = false}) {
+    final moving = net != null;
+    if (moving || _netMoving) _netPing.ping();
+    _netMoving = moving;
     final since = sinceGoal;
     final key = (
       _score,
       _anchors,
       (t / ledStep).floor(),
-      // A moving net is drawn every frame.
-      net != null ? t : null,
       (mosaic * 20).round(),
       giantFlag > 0.01 ? (t * 6).floor() : -1,
       (giantFlag * 20).round(),
@@ -220,11 +239,6 @@ class LiveGroundPainter extends CustomPainter {
         live.torches,
       );
     }
-    final net = live.net;
-    final projection = live.projection;
-    if (net != null && projection != null) {
-      NetRipples.paint(canvas, projection, live.goalStyle, net, live.t);
-    }
     LedBoards.paint(canvas, a.led, live, _textOf);
   }
 
@@ -253,6 +267,39 @@ class LiveGroundPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant LiveGroundPainter old) =>
       !identical(old.live, live);
+}
+
+class _Ping extends ChangeNotifier {
+  void ping() => notifyListeners();
+}
+
+/// Paints the [left] goal's net (or the right one's) while [GroundLive.net]
+/// moves it, in a layer the size of the goal's region alone
+/// ([NetRipples.regionOf]), whose top left is the frame's [origin].
+class NetRipplePainter extends CustomPainter {
+  NetRipplePainter(this.live, {required this.left, required this.origin})
+    : super(repaint: live.netMoves);
+
+  final GroundLive live;
+  final bool left;
+  final Offset origin;
+  final NetMesh _mesh = NetMesh();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final net = live.net;
+    final projection = live.projection;
+    if (net == null || net.left != left || projection == null) return;
+    canvas
+      ..save()
+      ..translate(-origin.dx, -origin.dy);
+    _mesh.paint(canvas, projection, live.goalStyle, net, live.t);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant NetRipplePainter old) =>
+      !identical(old.live, live) || old.left != left || old.origin != origin;
 }
 
 /// Lays out a text the board draws: (text, size, colour, bold).

@@ -5,8 +5,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/repositories/drift_absence_repository.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/nation.dart';
@@ -39,6 +41,7 @@ import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
+import 'package:fnm/features/federation/stadiums2_providers.dart';
 import 'package:fnm/features/match/match_ground.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
 import 'package:fnm/features/tactics/player_roles_providers.dart';
@@ -234,7 +237,15 @@ class MatchPreview {
     this.shootoutWeights,
     this.composureCap = 1.08,
     this.goldenGoal = false,
+    this.crowdAtmosphere,
+    this.pitch = 100,
+    this.replayIfLevel = false,
   });
+
+  /// A knockout tie level after extra time is replayed, not settled on
+  /// penalties (a Classic Cup of 1934 or 1938, before its replay): the
+  /// match ends level after 120 minutes. False everywhere a career plays.
+  final bool replayIfLevel;
 
   /// Extra time ends with its first goal (a Classic Cup of 1998): every
   /// (re-)sim is cut at it (see `GoldenGoal.apply`) and the clock stops
@@ -258,8 +269,17 @@ class MatchPreview {
   /// The most the extra-time turnaround talk may steady his penalty takers.
   final double composureCap;
 
+  /// What the crowd is worth by the 1.2.0 stadiums' rules
+  /// (`StadiumAtmosphere`) at his own home match with `kStadiums2` on;
+  /// null everywhere else, where [Attendance.atmosphere] reads the ground.
+  final double? crowdAtmosphere;
+
+  /// The pitch's condition (the stadiums of 1.2.0; 100 everywhere else).
+  final int pitch;
+
   /// What the crowd is worth this match, as the engine is handed it.
-  double get atmosphere => Attendance.atmosphere(ground) * atmosphereScale;
+  double get atmosphere =>
+      (crowdAtmosphere ?? Attendance.atmosphere(ground)) * atmosphereScale;
 
   final Fixture fixture;
   final MatchResult result;
@@ -345,7 +365,7 @@ class MatchPreview {
     ground,
     nations: nations,
     saveSeed: saveSeed,
-  );
+  ).onPitch(pitch);
 
   static MatchConditions conditionsFor(
     Fixture fixture,
@@ -443,7 +463,11 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
   final callUps = await ref.watch(squadRepositoryProvider).callUps(careerId);
   // Drop suspended and injured players — they can't be fielded, so a
   // saved lineup that names one auto-fills their slot from who's fit.
-  final stored = await ref.watch(absenceRepositoryProvider).forCareer(careerId);
+  final stored = await absencesWithCarried(
+    ref.watch(absenceRepositoryProvider),
+    careerId,
+    carry: ref.watch(youthInjuriesCarryOverProvider),
+  );
   // A friendly: a card ban does not keep anyone out of it (see
   // absencesForFriendly).
   final absences = fixture.round == Rounds.friendly
@@ -736,6 +760,17 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
     awayStrength: _teamRating(awayTeam),
     moodFill: fans == null ? 0 : FanMood.fillShift(fans.score),
   );
+  // The stadiums of 1.2.0 (behind the flag): his home match's crowd is
+  // worth what its fill and ground make it, and a worn pitch plays worse.
+  // The same helper the ground above came through, so they agree.
+  final home = playerIsHome && !venue.neutral
+      ? await resolveHomeStadium(
+          ref,
+          career: career,
+          fixture: fixture,
+          nations: allNations,
+        )
+      : null;
 
   // The rest of the 1.1.2 difficulty (a difficulty2 cycle only; every value
   // below is the neutral one otherwise): his talks lift him less, his own
@@ -776,7 +811,8 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
       neutralVenue: venue.neutral,
       venueHostId: venue.hostId,
       bigMatch: bigMatch,
-      atmosphere: Attendance.atmosphere(ground) * atmosphereScale,
+      atmosphere:
+          (home?.atmosphere ?? Attendance.atmosphere(ground)) * atmosphereScale,
       extraTimeIfLevel: Rounds.isKnockout(fixture.round),
       extraTimeAtMargin: secondLegMargin,
       conditions: MatchPreview.conditionsFor(
@@ -784,7 +820,7 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
         ground,
         nations: {for (final n in allNations) n.id: n},
         saveSeed: career.rngSeed,
-      ),
+      ).onPitch(home?.pitch ?? 100),
     ),
     aiSubs: opponentSubs,
     aiTeam: oppTeam,
@@ -819,6 +855,8 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
     atmosphereScale: atmosphereScale,
     shootoutWeights: shootoutWeights,
     composureCap: composureCap,
+    crowdAtmosphere: home?.atmosphere,
+    pitch: home?.pitch ?? 100,
   );
 });
 

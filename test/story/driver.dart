@@ -229,6 +229,7 @@ ProviderContainer _storyContainer(
             ...czechoslovakiaSquad,
             ...texasSquad,
             ...vaticanSquad,
+            ...antarcticaSquad,
           ],
         ),
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/util/federation_label.dart';
@@ -21,7 +22,11 @@ Future<SeededSave> _open(
   Size size = kPhoneSize,
   bool invested = false,
 }) async {
-  final save = await seedSave(tester, formFactor: formFactor);
+  final save = await seedSave(
+    tester,
+    formFactor: formFactor,
+    overrides: [stadiums2EnabledProvider.overrideWithValue(false)],
+  );
   if (invested) {
     await tester.runAsync(
       () => save.container.read(careerRepositoryProvider).setInvestment(
@@ -148,7 +153,10 @@ void main() {
     testWidgets('phone at the largest text, $locale: the tiles fit', (
       tester,
     ) async {
-      final save = await seedSave(tester);
+      final save = await seedSave(
+        tester,
+        overrides: [stadiums2EnabledProvider.overrideWithValue(false)],
+      );
       tester.platformDispatcher.textScaleFactorTestValue = 1.4;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await pumpRoute(

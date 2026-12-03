@@ -19409,7 +19409,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Setiap turnamen klasik: mainkan ulang juga Kejuaraan Dunia 1982, 1986, 1990, 2002, 2010, dan 2022, lengkap dengan undian aslinya.';
+      'Setiap turnamen klasik: mainkan ulang juga Kejuaraan Dunia 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010, dan 2022, lengkap dengan undian aslinya.';
 
   @override
   String get editorClassicBlurb =>
@@ -19935,4 +19935,675 @@ class AppLocalizationsId extends AppLocalizations {
   String newsAfcWcOutBody(int year, String cup) {
     return 'Tersingkir dari kualifikasi kejuaraan dunia $year. $cup masih bisa diperjuangkan.';
   }
+
+  @override
+  String get campaignFallenGiantTitle => 'Raksasa yang Jatuh';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spanyol, dari peringkat 40, hanya pemain U-22, selama dua siklus';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Skandal di federasi telah menjatuhkan generasi lama: semua pemain senior dihukum, dan negara yang dulu menguasai dunia memulai dari peringkat 40. Dewan menyerahkan seragam kepada para pemuda. Selama dua siklus kamu hanya boleh memilih pemain di bawah 22 tahun, dan pers sudah menyebutnya pembangunan ulang besar. Bawa mereka ke Kejuaraan Dunia, lalu ke semifinal, dan jika anak-anak sudah siap, ke gelar juara.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Juara Kejuaraan Dunia dalam dua siklus';
+
+  @override
+  String get campaignStars1FallenGiant => 'Lolos ke sebuah Kejuaraan Dunia';
+
+  @override
+  String get campaignStars2FallenGiant => 'Mencapai semifinal Kejuaraan Dunia';
+
+  @override
+  String get campaignStars3FallenGiant => 'Juara Kejuaraan Dunia';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Aturan: hanya pemain di bawah $age tahun yang boleh dipilih, olehmu atau oleh siapa pun yang memilih untukmu. Seorang pemain keluar pada musim ia berusia $age.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Hanya U-$age: generasi lama dihukum, dan tak seorang pun berusia $age tahun ke atas bisa dipanggil.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Dewan menyebutnya pembangunan ulang abad ini, dan pers berhenti bertanya soal skandal.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Pembangunan ulang belum selesai. Dewan berterima kasih atas kesabaranmu, dan para pemuda yang kamu percayai tidak akan melupakannya.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarktika XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarktika bergabung dengan Oseania dengan skuad staf stasiun riset, tanpa akhir';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Anggota terbaru Oseania tidak punya kota, klub, maupun sejarah sepak bola. Skuadnya adalah para ilmuwan, insinyur, juru masak, dan pilot stasiun riset, dan laga kandangnya dimainkan di lapangan beku di ujung dunia. Setiap poin adalah keberhasilan. Bawa mereka sejauh mungkin: poin pertama, kemenangan pertama, dan suatu hari babak final kualifikasi Oseania.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Raih poin pertama Antarktika';
+
+  @override
+  String get campaignStars1Antarctica => 'Raih poin pertama di laga resmi';
+
+  @override
+  String get campaignStars2Antarctica => 'Menangi laga resmi pertama';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Mencapai babak final kualifikasi Kejuaraan Dunia zona Oseania';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Stasiun-stasiun mendengarnya lewat radio. Di suatu tempat di atas es, seorang juru masak masih merayakannya.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Kali ini es yang menang. Stasiun-stasiun tetap bangga padamu.';
+
+  @override
+  String get campaignFirstGoal => 'Gol resmi pertama';
+
+  @override
+  String get campaignFirstPoint => 'Poin pertama';
+
+  @override
+  String get campaignFirstWin => 'Kemenangan pertama';
+
+  @override
+  String get campaignFirstFinalRound => 'Babak final Oseania';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Berikutnya: $milestone';
+  }
+
+  @override
+  String get classicNationEastGermany => 'Jerman Timur';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Hindia Belanda';
+
+  @override
+  String get classicFinalRound => 'Babak final';
+
+  @override
+  String get classicReplay => 'Laga ulang';
+
+  @override
+  String get classicRuleKnockout => 'Sistem gugur sejak babak pertama';
+
+  @override
+  String get classicRuleReplays =>
+      'Laga yang masih imbang setelah perpanjangan waktu diulang';
+
+  @override
+  String get classicRuleSeeded =>
+      'Dua unggulan per grup, yang hanya melawan tim nonunggulan';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Tanpa final: grup final berisi empat tim menentukan juara';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Fase grup kedua: dua pemenangnya bertemu di final';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Tanpa perebutan tempat ketiga';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) cedera';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches laga',
+    );
+    return '$name ($team) mengalami cedera dan absen $_temp0. Ia juga absen di tim senior.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Cedera ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Tampilan klasik';
+
+  @override
+  String get pitchViewImmersive => 'Tampilan imersif';
+
+  @override
+  String msgStadiumEmptyTitle(String stadium) {
+    return 'Kursi kosong di $stadium';
+  }
+
+  @override
+  String msgStadiumEmptyBody(String stadium, int percent) {
+    return 'Koran menghitung celahnya: $stadium hanya terisi $percent%. Stadion setengah kosong kurang membantu tim, dan seluruh negeri melihatnya.';
+  }
+
+  @override
+  String msgStadiumMovedTitle(String stadium) {
+    return 'Laga dipindah dari $stadium';
+  }
+
+  @override
+  String msgStadiumMovedBody(String from, String to) {
+    return 'Lapangan di $from tidak bisa dipakai, jadi laga dimainkan di $to. Perbaiki lapangan dari halaman stadion.';
+  }
+
+  @override
+  String get st2Title => 'Stadion';
+
+  @override
+  String st2Overline(String nation) {
+    return 'Federasi · $nation';
+  }
+
+  @override
+  String get st2Attendance => 'Penonton';
+
+  @override
+  String st2FillChange(String change) {
+    return '$change dibanding siklus lalu';
+  }
+
+  @override
+  String get st2NoCrowdYet => 'belum ada laga kandang';
+
+  @override
+  String get st2GatePerMatch => 'Tiket/laga';
+
+  @override
+  String get st2ForWorks => 'Untuk proyek';
+
+  @override
+  String get st2FreeFunds => 'dana bebas';
+
+  @override
+  String get st2AttendanceLink => 'Penonton dan harga tiket';
+
+  @override
+  String get st2National => 'Nasional';
+
+  @override
+  String st2CityLevel(String city, int level) {
+    return '$city · level $level';
+  }
+
+  @override
+  String get st2Seats => 'kursi';
+
+  @override
+  String get st2Filled => 'terisi';
+
+  @override
+  String get st2Condition => 'kondisi';
+
+  @override
+  String st2OtherGrounds(int count) {
+    return 'Stadion lain · $count';
+  }
+
+  @override
+  String get st2BuildNew => '+ Bangun baru';
+
+  @override
+  String st2GroundSub(String city, String seats, int percent) {
+    return '$city · $seats · terisi $percent%';
+  }
+
+  @override
+  String st2GroundSubNone(String city, String seats) {
+    return '$city · $seats · belum pernah jadi tuan rumah';
+  }
+
+  @override
+  String get st2TagKotel => 'kawah';
+
+  @override
+  String st2TagRebuild(int percent) {
+    return 'renovasi $percent%';
+  }
+
+  @override
+  String st2TagCondition(int value) {
+    return 'kondisi $value';
+  }
+
+  @override
+  String get st2TagNewRegion => 'wilayah baru';
+
+  @override
+  String get st2TagUsual => 'biasa';
+
+  @override
+  String get st2TagRisk => 'risiko';
+
+  @override
+  String get st2TagExperiment => 'eksperimen';
+
+  @override
+  String st2ArtLabel(String ground) {
+    return 'Gambar $ground';
+  }
+
+  @override
+  String get st2FanZoneSign => 'FAN ZONE';
+
+  @override
+  String get st2DetailTitle => 'Detail stadion';
+
+  @override
+  String st2NationalSub(String city) {
+    return 'Stadion nasional · $city';
+  }
+
+  @override
+  String get st2Day => 'Siang';
+
+  @override
+  String get st2Night => 'Malam';
+
+  @override
+  String get st2TabCondition => 'Kondisi';
+
+  @override
+  String get st2TabAttendance => 'Penonton';
+
+  @override
+  String get st2TabHistory => 'Riwayat';
+
+  @override
+  String get st2TotalCondition => 'Kondisi umum';
+
+  @override
+  String get st2PartPitch => 'Lapangan';
+
+  @override
+  String get st2PartStands => 'Tribun';
+
+  @override
+  String get st2PartRoof => 'Atap';
+
+  @override
+  String get st2PartFacilities => 'Fasilitas dan VIP';
+
+  @override
+  String get st2PartAccess => 'Akses dan transportasi';
+
+  @override
+  String get st2PitchNote =>
+      'Lapangan aus setiap laga. Di bawah 50 permainan terganggu; di bawah 25 laga dipindahkan.';
+
+  @override
+  String get st2Capacity => 'Kapasitas';
+
+  @override
+  String st2LevelOfFive(int level) {
+    return 'level $level dari 5';
+  }
+
+  @override
+  String get st2Upkeep => 'Perawatan / siklus';
+
+  @override
+  String get st2UpkeepNote => 'naik seiring usia';
+
+  @override
+  String get st2Rebuild => 'Renovasi dan tingkatkan';
+
+  @override
+  String st2RepairCost(String cost) {
+    return 'Perbaiki · $cost';
+  }
+
+  @override
+  String st2RepairAsk(String cost) {
+    return 'Perbaiki seharga $cost? Diambil dari dana bebas.';
+  }
+
+  @override
+  String get st2RepairGo => 'Perbaiki';
+
+  @override
+  String get st2Repaired => 'Diperbaiki siklus ini';
+
+  @override
+  String get st2Last6 => '6 laga terakhir di sini';
+
+  @override
+  String get st2NoMatchesHere => 'Belum ada laga kandang di sini.';
+
+  @override
+  String st2HomeRecord(int won, int drawn, int lost) {
+    return 'Rekor kandang di sini: $won menang, $drawn seri, $lost kalah.';
+  }
+
+  @override
+  String get st2FullBoost =>
+      'Stadion penuh dan bising memberi tim keuntungan kandang lebih besar.';
+
+  @override
+  String st2CycleN(int n) {
+    return 'Siklus $n';
+  }
+
+  @override
+  String st2HistoryModule(String module) {
+    return 'Dipesan: $module';
+  }
+
+  @override
+  String get st2HistoryBuilt => 'Stadion dibangun';
+
+  @override
+  String st2HistoryEnlarged(String seats) {
+    return 'Diperluas menjadi $seats kursi';
+  }
+
+  @override
+  String st2HistoryReduced(String seats) {
+    return 'Dikurangi menjadi $seats kursi';
+  }
+
+  @override
+  String st2HistoryRecord(String crowd, String opponent) {
+    return 'Rekor penonton $crowd (lawan $opponent)';
+  }
+
+  @override
+  String get st2NoHistory => 'Belum ada proyek di sini.';
+
+  @override
+  String get st2RebuildTitle => 'Renovasi stadion';
+
+  @override
+  String get st2ModSecondTier => 'Tribun tingkat dua';
+
+  @override
+  String get st2ModRoof => 'Atap tribun';
+
+  @override
+  String get st2ModHybrid => 'Rumput hibrida dan pemanas';
+
+  @override
+  String get st2ModLights => 'Lampu stadion baru';
+
+  @override
+  String get st2ModVip => 'Boks VIP dan fasilitas';
+
+  @override
+  String get st2ModFanZone => 'Fan zone dan transportasi';
+
+  @override
+  String st2EffSecondTier(String seats) {
+    return '+$seats kursi · pembangunan mengurangi kapasitas satu siklus';
+  }
+
+  @override
+  String get st2EffRoof =>
+      'atmosfer +6% · hujan dan angin tak membuat penonton absen';
+
+  @override
+  String get st2EffHybrid => 'lapangan langsung 95 · aus separuh lebih lambat';
+
+  @override
+  String get st2EffLights => 'laga malam · pendapatan tiket +4%';
+
+  @override
+  String get st2EffVip => 'pendapatan tiket +12% · beberapa kursi berkurang';
+
+  @override
+  String get st2EffFanZone =>
+      'keterisian +5% · lebih mudah dijangkau dari daerah';
+
+  @override
+  String get st2ReadyNow => 'langsung jadi';
+
+  @override
+  String st2ReadyCycles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'jadi dalam $count siklus',
+      one: 'jadi siklus depan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get st2Built => 'jadi';
+
+  @override
+  String get st2Building => 'dibangun';
+
+  @override
+  String get st2Cost => 'Biaya';
+
+  @override
+  String get st2NoteNothing => 'Pilih yang akan dibangun.';
+
+  @override
+  String get st2NoteOk =>
+      'Dibayar sekarang dari dana bebas. Perawatan tambahan dipotong dari pendapatan stadion.';
+
+  @override
+  String st2NoteOver(String funds, String over) {
+    return 'Hanya $funds bebas: kurang $over.';
+  }
+
+  @override
+  String get st2NoteThisCycle =>
+      'Satu renovasi per stadion per siklus: di sini sudah ada proyek.';
+
+  @override
+  String get st2NoteUnder => 'Stadion ini masih dibangun.';
+
+  @override
+  String get st2Order => 'Pesan proyek';
+
+  @override
+  String get st2OverBudget => 'Melebihi anggaran';
+
+  @override
+  String get st2Ordered => 'Proyek dipesan.';
+
+  @override
+  String get st2VenueTitle => 'Pilih stadion';
+
+  @override
+  String st2VenueQuestion(String opponent) {
+    return 'Di mana kita melawan $opponent?';
+  }
+
+  @override
+  String get st2FanInterest => 'Minat suporter';
+
+  @override
+  String get st2InterestHigh => 'tinggi';
+
+  @override
+  String get st2InterestMid => 'sedang';
+
+  @override
+  String get st2InterestLow => 'rendah';
+
+  @override
+  String get st2Form => 'Performa';
+
+  @override
+  String get st2FormW => 'M';
+
+  @override
+  String get st2FormD => 'S';
+
+  @override
+  String get st2FormL => 'K';
+
+  @override
+  String get st2Opponent => 'Lawan';
+
+  @override
+  String st2VenueSub(String city, String seats) {
+    return '$city · $seats';
+  }
+
+  @override
+  String st2VenueSubNational(String city, String seats) {
+    return '$city · $seats · nasional';
+  }
+
+  @override
+  String st2VenueSubSoldOut(String city, String seats, String interest) {
+    return '$city · $seats · habis terjual, permintaan $interest';
+  }
+
+  @override
+  String st2VenueSubCondition(String city, String seats, int value) {
+    return '$city · $seats · kondisi $value';
+  }
+
+  @override
+  String st2VenueSubNew(String city, String seats) {
+    return '$city · $seats · tim lama tak bermain di sini';
+  }
+
+  @override
+  String get st2Crowd => 'penonton';
+
+  @override
+  String get st2Atmosphere => 'atmosfer';
+
+  @override
+  String get st2Gate => 'tiket';
+
+  @override
+  String get st2Board => 'Pengurus:';
+
+  @override
+  String get st2BoardUsual => 'Pilihan biasa. Tak ada yang bertanya.';
+
+  @override
+  String get st2BoardKotel =>
+      'Stadion kecil, penuh dan bising. Menang di sini menyenangkan pengurus.';
+
+  @override
+  String get st2BoardRisk =>
+      'Kondisi stadion buruk. Poin yang hilang di sini akan dipersoalkan.';
+
+  @override
+  String get st2BoardExperiment =>
+      'Wilayah baru. Menang menambah kepercayaan; kalah lebih mahal dari biasanya.';
+
+  @override
+  String st2Confirm(String ground) {
+    return 'Main di $ground';
+  }
+
+  @override
+  String get st2NoVenue =>
+      'Saat ini tidak ada laga kandang yang perlu dipilihkan stadion.';
+
+  @override
+  String get st2ChooseGround => 'Pilih stadion';
+
+  @override
+  String get st2AttTitle => 'Penonton';
+
+  @override
+  String get st2FillAndForm => 'Keterisian dan performa';
+
+  @override
+  String get st2LegendFill => 'keterisian';
+
+  @override
+  String get st2LegendForm => 'performa';
+
+  @override
+  String get st2NoRows => 'Belum ada penonton kandang siklus ini.';
+
+  @override
+  String get st2LagNote =>
+      'Penonton bereaksi terhadap hasil sekitar dua laga terlambat. Kepercayaan yang hilang kembali lebih lambat daripada perginya.';
+
+  @override
+  String get st2Factors => 'Apa yang menggerakkan permintaan';
+
+  @override
+  String get st2FactorsNone => 'Muncul saat laga kandang mendekat.';
+
+  @override
+  String get st2FacForm => 'Performa tim';
+
+  @override
+  String get st2FacAppeal => 'Daya tarik lawan';
+
+  @override
+  String get st2FacOccasion => 'Pentingnya laga';
+
+  @override
+  String get st2FacMood => 'Suasana hati suporter';
+
+  @override
+  String get st2FacCondition => 'Kondisi stadion';
+
+  @override
+  String get st2FacPrice => 'Harga tiket';
+
+  @override
+  String get st2FacNovelty => 'Wilayah baru';
+
+  @override
+  String get st2FacWeather => 'Cuaca';
+
+  @override
+  String get st2Record => 'Rekor siklus';
+
+  @override
+  String get st2Lowest => 'Terendah';
+
+  @override
+  String st2RecordSub(String opponent, String ground) {
+    return '$opponent · $ground';
+  }
+
+  @override
+  String st2LowestSub(String opponent, String city, int percent) {
+    return '$opponent · $city ($percent%)';
+  }
+
+  @override
+  String get st2Prices => 'Harga tiket';
+
+  @override
+  String get st2PriceNote =>
+      'lebih mahal = lebih banyak uang, lebih sedikit penonton';
+
+  @override
+  String get st2PriceLow => 'Rendah';
+
+  @override
+  String get st2PriceNormal => 'Normal';
+
+  @override
+  String get st2PriceHigh => 'Tinggi';
 }

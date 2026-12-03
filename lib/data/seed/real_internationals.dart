@@ -805,6 +805,47 @@ const Set<String> realVaticanNames = {
   'Vincenzo Montella',
 };
 
+/// Real people whose names no Antarctica player may be given, in the
+/// two-name form the game prints: the pools mix a dozen nations' names, so
+/// the pairings that would spell a known footballer, coach, athlete or
+/// public figure of those nations (or a common enough name to be one) are
+/// stepped over. No polar explorer's surname is in the pools at all. The
+/// namer steps over every one for Antarctica (see [guardedNamesByNation]).
+const Set<String> realAntarcticaNames = {
+  'Aleksi Heikkilä',
+  'Aleksi Virtanen',
+  'Arjun Iyer',
+  'Aziz Karimov',
+  'Bartosz Wróblewski',
+  'Bohdan Kovalenko',
+  'Facundo Quiroga',
+  'Gianluca Moretti',
+  'Ilya Polyakov',
+  'Ji-hoon Park',
+  'Joaquín Larraín',
+  'Kenta Takeda',
+  'Kofi Mensah',
+  'Matías Vergara',
+  'Min-jun Park',
+  'Nikolai Morozov',
+  'Oskar Lindqvist',
+  'Pieter Botha',
+  'Rafael Nogueira',
+  'Sipho Mokoena',
+  'Snorri Gunnarsson',
+  'Stoyan Dimitrov',
+  'Tapio Virtanen',
+  'Taras Kovalenko',
+  'Thabo Mokoena',
+  'Thiago Nogueira',
+  'Timur Karimov',
+  'Tommaso Moretti',
+  'Vojtěch Novotný',
+  'Wei Zhao',
+  'Wojciech Szymański',
+  'Yevgeny Morozov',
+};
+
 /// The real-name guard per nation, applied by the namer only to dormant
 /// nations (see `DormantNations`): widening it to an ordinary nation would
 /// rename players in that nation's existing saves.
@@ -816,6 +857,7 @@ const Map<int, Set<String>> guardedNamesByNation = {
   215: realCzechoslovakiaNames,
   216: realTexasNames,
   217: realVaticanNames,
+  218: realAntarcticaNames,
 };
 
 /// The extra real-name guard per nation for careers on the full pools (see

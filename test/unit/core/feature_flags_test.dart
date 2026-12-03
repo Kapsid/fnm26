@@ -21,4 +21,16 @@ void main() {
     addTearDown(c.dispose);
     expect(c.read(youthTeamsEnabledProvider), isFalse);
   });
+
+  test('stadiums 2 is on under test, and a test can turn it off', () {
+    expect(kStadiums2, isTrue);
+    final on = ProviderContainer();
+    addTearDown(on.dispose);
+    expect(on.read(stadiums2EnabledProvider), isTrue);
+    final off = ProviderContainer(
+      overrides: [stadiums2EnabledProvider.overrideWithValue(false)],
+    );
+    addTearDown(off.dispose);
+    expect(off.read(stadiums2EnabledProvider), isFalse);
+  });
 }

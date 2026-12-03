@@ -19538,7 +19538,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Every Classic Cup: replay the 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.';
+      'Every Classic Cup: replay the 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.';
 
   @override
   String get editorClassicBlurb =>
@@ -20058,4 +20058,674 @@ class AppLocalizationsEn extends AppLocalizations {
   String newsAfcWcOutBody(int year, String cup) {
     return 'Out of qualifying for the World Championship $year. The $cup is still there to play for.';
   }
+
+  @override
+  String get campaignFallenGiantTitle => 'The Fallen Giant';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spain, from 40th, with under-22s only, for two cycles';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'A scandal at the federation has brought the old guard down: every senior player is banned, and the country that once ruled the world starts 40th on the ranking. The board has handed the shirt to the young. For two cycles you may only select players under 22, and the press is already calling it the great rebuild. Take them to a World Championship, then to its semi-final and, if the boys are ready, to the title.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Win the World Championship within two cycles';
+
+  @override
+  String get campaignStars1FallenGiant => 'Qualify for a World Championship';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Reach a World Championship semi-final';
+
+  @override
+  String get campaignStars3FallenGiant => 'Win the World Championship';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Rule: only players under $age may be selected, by you or by anyone picking for you. A player drops out the season he turns $age.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Under-${age}s only: the old guard is banned, and nobody aged $age or over can be called up.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'The board calls it the rebuild of the century, and the press has stopped asking about the scandal.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'The rebuild is not finished. The board thanks you for your patience, and the young men you trusted will not forget it.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarctica XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarctica joins Oceania with a squad of research-station staff, with no end';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'The newest member of Oceania has no towns, no clubs and no football history. Its squad is the scientists, engineers, cooks and pilots of the research stations, and its home games are played on frozen pitches at the bottom of the world. Every point is a success. Take them as far as they can go: a first point, a first win and, one day, the final round of Oceania\'s qualifying.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Win Antarctica its first point';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Win a first point in a competitive match';
+
+  @override
+  String get campaignStars2Antarctica => 'Win a first competitive match';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Reach the final round of Oceania\'s World Championship qualifying';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'The stations heard it over the radio. Somewhere on the ice, a cook is still celebrating.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'The ice won this time. The stations are proud of you all the same.';
+
+  @override
+  String get campaignFirstGoal => 'First competitive goal';
+
+  @override
+  String get campaignFirstPoint => 'First point';
+
+  @override
+  String get campaignFirstWin => 'First win';
+
+  @override
+  String get campaignFirstFinalRound => 'Oceania\'s final round';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Next: $milestone';
+  }
+
+  @override
+  String get classicNationEastGermany => 'East Germany';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Dutch East Indies';
+
+  @override
+  String get classicFinalRound => 'Final round';
+
+  @override
+  String get classicReplay => 'Replay';
+
+  @override
+  String get classicRuleKnockout => 'A straight knockout from the first round';
+
+  @override
+  String get classicRuleReplays => 'A tie level after extra time is replayed';
+
+  @override
+  String get classicRuleSeeded =>
+      'Two seeds per group, who play only the unseeded teams';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'No final: a final group of four decides the title';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'A second group stage: its two winners meet in the final';
+
+  @override
+  String get classicRuleNoThirdPlace => 'No match for third place';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name injured with the $team';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches matches',
+      one: '1 match',
+    );
+    return '$name picked up a knock with the $team and is out for $_temp0, the senior side\'s included.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Injured with $team';
+  }
+
+  @override
+  String get pitchViewClassic => 'Classic view';
+
+  @override
+  String get pitchViewImmersive => 'Immersive view';
+
+  @override
+  String msgStadiumEmptyTitle(String stadium) {
+    return 'Empty seats at $stadium';
+  }
+
+  @override
+  String msgStadiumEmptyBody(String stadium, int percent) {
+    return 'The papers count the gaps: $stadium was only $percent% full. A half-empty ground is worth less to the side, and the country noticed.';
+  }
+
+  @override
+  String msgStadiumMovedTitle(String stadium) {
+    return 'Match moved from $stadium';
+  }
+
+  @override
+  String msgStadiumMovedBody(String from, String to) {
+    return 'The pitch at $from could not be played on, so the match went to $to. Repair the pitch from the stadium\'s page.';
+  }
+
+  @override
+  String get st2Title => 'Stadiums';
+
+  @override
+  String st2Overline(String nation) {
+    return 'Federation · $nation';
+  }
+
+  @override
+  String get st2Attendance => 'Attendance';
+
+  @override
+  String st2FillChange(String change) {
+    return '$change on last cycle';
+  }
+
+  @override
+  String get st2NoCrowdYet => 'no home match yet';
+
+  @override
+  String get st2GatePerMatch => 'Gate/match';
+
+  @override
+  String get st2ForWorks => 'For works';
+
+  @override
+  String get st2FreeFunds => 'free funds';
+
+  @override
+  String get st2AttendanceLink => 'Crowds and ticket prices';
+
+  @override
+  String get st2National => 'National';
+
+  @override
+  String st2CityLevel(String city, int level) {
+    return '$city · level $level';
+  }
+
+  @override
+  String get st2Seats => 'seats';
+
+  @override
+  String get st2Filled => 'filled';
+
+  @override
+  String get st2Condition => 'condition';
+
+  @override
+  String st2OtherGrounds(int count) {
+    return 'Other grounds · $count';
+  }
+
+  @override
+  String get st2BuildNew => '+ Build new';
+
+  @override
+  String st2GroundSub(String city, String seats, int percent) {
+    return '$city · $seats · $percent% full';
+  }
+
+  @override
+  String st2GroundSubNone(String city, String seats) {
+    return '$city · $seats · not hosted yet';
+  }
+
+  @override
+  String get st2TagKotel => 'cauldron';
+
+  @override
+  String st2TagRebuild(int percent) {
+    return 'rebuild $percent%';
+  }
+
+  @override
+  String st2TagCondition(int value) {
+    return 'condition $value';
+  }
+
+  @override
+  String get st2TagNewRegion => 'new region';
+
+  @override
+  String get st2TagUsual => 'usual';
+
+  @override
+  String get st2TagRisk => 'risk';
+
+  @override
+  String get st2TagExperiment => 'experiment';
+
+  @override
+  String st2ArtLabel(String ground) {
+    return 'Drawing of $ground';
+  }
+
+  @override
+  String get st2FanZoneSign => 'FAN ZONE';
+
+  @override
+  String get st2DetailTitle => 'Stadium detail';
+
+  @override
+  String st2NationalSub(String city) {
+    return 'National ground · $city';
+  }
+
+  @override
+  String get st2Day => 'Day';
+
+  @override
+  String get st2Night => 'Night';
+
+  @override
+  String get st2TabCondition => 'Condition';
+
+  @override
+  String get st2TabAttendance => 'Attendance';
+
+  @override
+  String get st2TabHistory => 'History';
+
+  @override
+  String get st2TotalCondition => 'Overall condition';
+
+  @override
+  String get st2PartPitch => 'Pitch';
+
+  @override
+  String get st2PartStands => 'Stands';
+
+  @override
+  String get st2PartRoof => 'Roof';
+
+  @override
+  String get st2PartFacilities => 'Facilities and VIP';
+
+  @override
+  String get st2PartAccess => 'Access and transport';
+
+  @override
+  String get st2PitchNote =>
+      'The pitch wears with every match. Below 50 the play suffers; below 25 the match is moved elsewhere.';
+
+  @override
+  String get st2Capacity => 'Capacity';
+
+  @override
+  String st2LevelOfFive(int level) {
+    return 'level $level of 5';
+  }
+
+  @override
+  String get st2Upkeep => 'Upkeep / cycle';
+
+  @override
+  String get st2UpkeepNote => 'rises with age';
+
+  @override
+  String get st2Rebuild => 'Rebuild and improve';
+
+  @override
+  String st2RepairCost(String cost) {
+    return 'Repair · $cost';
+  }
+
+  @override
+  String st2RepairAsk(String cost) {
+    return 'Repair it for $cost? It comes out of the free funds.';
+  }
+
+  @override
+  String get st2RepairGo => 'Repair';
+
+  @override
+  String get st2Repaired => 'Repaired this cycle';
+
+  @override
+  String get st2Last6 => 'Last 6 matches here';
+
+  @override
+  String get st2NoMatchesHere => 'No home match here yet.';
+
+  @override
+  String st2HomeRecord(int won, int drawn, int lost) {
+    return 'Home record here: $won won, $drawn drawn, $lost lost.';
+  }
+
+  @override
+  String get st2FullBoost =>
+      'A full, loud ground gives the side a stronger home advantage.';
+
+  @override
+  String st2CycleN(int n) {
+    return 'Cycle $n';
+  }
+
+  @override
+  String st2HistoryModule(String module) {
+    return '$module ordered';
+  }
+
+  @override
+  String get st2HistoryBuilt => 'Ground built';
+
+  @override
+  String st2HistoryEnlarged(String seats) {
+    return 'Enlarged to $seats seats';
+  }
+
+  @override
+  String st2HistoryReduced(String seats) {
+    return 'Reduced to $seats seats';
+  }
+
+  @override
+  String st2HistoryRecord(String crowd, String opponent) {
+    return 'Record crowd $crowd (against $opponent)';
+  }
+
+  @override
+  String get st2NoHistory => 'No works here yet.';
+
+  @override
+  String get st2RebuildTitle => 'Stadium rebuild';
+
+  @override
+  String get st2ModSecondTier => 'Second tier';
+
+  @override
+  String get st2ModRoof => 'Roof over the stands';
+
+  @override
+  String get st2ModHybrid => 'Hybrid pitch and heating';
+
+  @override
+  String get st2ModLights => 'New floodlights';
+
+  @override
+  String get st2ModVip => 'VIP boxes and facilities';
+
+  @override
+  String get st2ModFanZone => 'Fan zone and transport';
+
+  @override
+  String st2EffSecondTier(String seats) {
+    return '+$seats seats · the works cut capacity for a cycle';
+  }
+
+  @override
+  String get st2EffRoof =>
+      'atmosphere +6% · rain and wind don\'t keep fans away';
+
+  @override
+  String get st2EffHybrid => 'pitch 95 at once · wears half as fast';
+
+  @override
+  String get st2EffLights => 'evening matches · ticket income +4%';
+
+  @override
+  String get st2EffVip => 'ticket income +12% · a few seats lost';
+
+  @override
+  String get st2EffFanZone => 'fill +5% · easier to reach from the region';
+
+  @override
+  String get st2ReadyNow => 'ready at once';
+
+  @override
+  String st2ReadyCycles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ready in $count cycles',
+      one: 'ready next cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get st2Built => 'built';
+
+  @override
+  String get st2Building => 'building';
+
+  @override
+  String get st2Cost => 'Cost';
+
+  @override
+  String get st2NoteNothing => 'Pick what to build.';
+
+  @override
+  String get st2NoteOk =>
+      'Paid now out of the free funds. The higher upkeep comes out of the stadium income.';
+
+  @override
+  String st2NoteOver(String funds, String over) {
+    return 'Only $funds free: $over short.';
+  }
+
+  @override
+  String get st2NoteThisCycle =>
+      'One rebuild per ground per cycle: works here are already under way.';
+
+  @override
+  String get st2NoteUnder => 'This ground is still being built.';
+
+  @override
+  String get st2Order => 'Order the works';
+
+  @override
+  String get st2OverBudget => 'Over budget';
+
+  @override
+  String get st2Ordered => 'Works ordered.';
+
+  @override
+  String get st2VenueTitle => 'Choose the ground';
+
+  @override
+  String st2VenueQuestion(String opponent) {
+    return 'Where do we play $opponent?';
+  }
+
+  @override
+  String get st2FanInterest => 'Fan interest';
+
+  @override
+  String get st2InterestHigh => 'high';
+
+  @override
+  String get st2InterestMid => 'fair';
+
+  @override
+  String get st2InterestLow => 'low';
+
+  @override
+  String get st2Form => 'Form';
+
+  @override
+  String get st2FormW => 'W';
+
+  @override
+  String get st2FormD => 'D';
+
+  @override
+  String get st2FormL => 'L';
+
+  @override
+  String get st2Opponent => 'Opponent';
+
+  @override
+  String st2VenueSub(String city, String seats) {
+    return '$city · $seats';
+  }
+
+  @override
+  String st2VenueSubNational(String city, String seats) {
+    return '$city · $seats · national';
+  }
+
+  @override
+  String st2VenueSubSoldOut(String city, String seats, String interest) {
+    return '$city · $seats · sold out, demand $interest';
+  }
+
+  @override
+  String st2VenueSubCondition(String city, String seats, int value) {
+    return '$city · $seats · condition $value';
+  }
+
+  @override
+  String st2VenueSubNew(String city, String seats) {
+    return '$city · $seats · the side hasn\'t played here lately';
+  }
+
+  @override
+  String get st2Crowd => 'crowd';
+
+  @override
+  String get st2Atmosphere => 'atmosphere';
+
+  @override
+  String get st2Gate => 'gate';
+
+  @override
+  String get st2Board => 'Board:';
+
+  @override
+  String get st2BoardUsual => 'The usual choice. No one will ask questions.';
+
+  @override
+  String get st2BoardKotel =>
+      'A small ground, full and loud. A win here pleases the board.';
+
+  @override
+  String get st2BoardRisk =>
+      'The ground is in poor shape. Dropped points here will be held against you.';
+
+  @override
+  String get st2BoardExperiment =>
+      'A new region. A win earns credit; a defeat costs more than usual.';
+
+  @override
+  String st2Confirm(String ground) {
+    return 'Play at $ground';
+  }
+
+  @override
+  String get st2NoVenue => 'No home match to place right now.';
+
+  @override
+  String get st2ChooseGround => 'Choose the ground';
+
+  @override
+  String get st2AttTitle => 'Attendance';
+
+  @override
+  String get st2FillAndForm => 'Fill and form';
+
+  @override
+  String get st2LegendFill => 'fill';
+
+  @override
+  String get st2LegendForm => 'form';
+
+  @override
+  String get st2NoRows => 'No home crowds this cycle yet.';
+
+  @override
+  String get st2LagNote =>
+      'Crowds answer results about two matches late. Lost trust comes back slower than it goes.';
+
+  @override
+  String get st2Factors => 'What moves the demand';
+
+  @override
+  String get st2FactorsNone => 'Shown once a home match is coming up.';
+
+  @override
+  String get st2FacForm => 'Team form';
+
+  @override
+  String get st2FacAppeal => 'Opponent\'s appeal';
+
+  @override
+  String get st2FacOccasion => 'Match importance';
+
+  @override
+  String get st2FacMood => 'Fan mood';
+
+  @override
+  String get st2FacCondition => 'Ground condition';
+
+  @override
+  String get st2FacPrice => 'Ticket prices';
+
+  @override
+  String get st2FacNovelty => 'New region';
+
+  @override
+  String get st2FacWeather => 'Weather';
+
+  @override
+  String get st2Record => 'Cycle record';
+
+  @override
+  String get st2Lowest => 'Lowest';
+
+  @override
+  String st2RecordSub(String opponent, String ground) {
+    return '$opponent · $ground';
+  }
+
+  @override
+  String st2LowestSub(String opponent, String city, int percent) {
+    return '$opponent · $city ($percent%)';
+  }
+
+  @override
+  String get st2Prices => 'Ticket prices';
+
+  @override
+  String get st2PriceNote => 'higher = more money, fewer fans';
+
+  @override
+  String get st2PriceLow => 'Low';
+
+  @override
+  String get st2PriceNormal => 'Normal';
+
+  @override
+  String get st2PriceHigh => 'High';
 }
