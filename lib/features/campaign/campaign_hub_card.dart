@@ -69,6 +69,10 @@ class CampaignHubCard extends ConsumerStatefulWidget {
   /// One cycle's World Championship line, for a goal that reads it.
   static Key worldCycleKey(int cycle) => Key('campaign.hubCard.world.$cycle');
 
+  /// One of a side from nowhere's firsts (see [CampaignMilestones]):
+  /// `goal`, `point`, `win` or `finalRound`, ticked once reached.
+  static Key milestoneKey(String name) => Key('campaign.hubCard.first.$name');
+
   /// The Nations Cup line, for a goal that reads it.
   static const Key nationsCupKey = Key('campaign.hubCard.nationsCup');
 
@@ -134,6 +138,7 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
         goal == CampaignGoal.qualifyWorldThenTitles ||
         goal == CampaignGoal.qualifyBothThenTitle ||
         goal == CampaignGoal.qualifyBothThenWorldTitle ||
+        goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
         goal == CampaignGoal.titleTreble;
     // A goal judged across its cycles lists each cycle's championship.
     final perCycle = titles || goal == CampaignGoal.beatRivalsThenContinental;
@@ -153,9 +158,25 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
             ),
           )
         : null;
+    // A side from nowhere's firsts, each with its tick; the summary is the
+    // next one still to come.
+    final firsts = switch (progress.milestones) {
+      final m? => [
+        ('goal', l.campaignFirstGoal, m.goal),
+        ('point', l.campaignFirstPoint, m.point),
+        ('win', l.campaignFirstWin, m.win),
+        ('finalRound', l.campaignFirstFinalRound, m.finalRound),
+      ],
+      null => const <(String, String, bool)>[],
+    };
     // The championship of the moment: this cycle's continental one until it
     // is over for the nation, then its World Championship.
-    final summary = host && worlds.isNotEmpty
+    final nextFirst = firsts.where((f) => !f.$3).firstOrNull;
+    final summary = firsts.isNotEmpty
+        ? (nextFirst == null
+              ? firsts.last.$2
+              : l.campaignFirstNext(nextFirst.$2))
+        : host && worlds.isNotEmpty
         ? worlds.last
         : nationsCup != null && progress.cycleRuns.last.over && !nationsCupOver
         ? nationsCup
@@ -255,6 +276,31 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
                     children: [
                       const SizedBox(height: AppSpacing.xs),
                       Text(words.goal, style: AppTypography.titleMedium),
+                      for (final (name, text, done) in firsts)
+                        Padding(
+                          key: CampaignHubCard.milestoneKey(name),
+                          padding: const EdgeInsets.only(top: AppSpacing.xs),
+                          child: Row(
+                            children: [
+                              Icon(
+                                done
+                                    ? Icons.check_circle_rounded
+                                    : Icons.radio_button_unchecked_rounded,
+                                size: 16,
+                                color: done
+                                    ? AppColors.positive
+                                    : AppColors.onSurfaceVariant,
+                              ),
+                              const SizedBox(width: AppSpacing.xs),
+                              Expanded(
+                                child: Text(
+                                  text,
+                                  style: AppTypography.bodyMedium,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       if (host)
                         for (var c = 0; c < worlds.length; c++)
                           line(CampaignHubCard.worldCycleKey(c), worlds[c])

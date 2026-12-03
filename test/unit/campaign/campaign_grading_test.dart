@@ -75,13 +75,14 @@ void main() {
     expect(def.difficulty, CampaignDifficulty.medium);
     expect(Campaigns.all, contains(def));
     expect(Campaigns.byId('youngFinns'), def);
-    // Only this campaign rebuilds a pool.
+    // Only this campaign and the Fallen Giant (whose next wave joins the
+    // under-22s it keeps) rebuild a pool.
     expect(
       [
         for (final c in Campaigns.all)
           if (c.goldenGeneration) c.id,
       ],
-      ['youngFinns'],
+      ['fallenGiant', 'youngFinns'],
     );
   });
 

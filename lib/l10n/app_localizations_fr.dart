@@ -13063,6 +13063,101 @@ class AppLocalizationsFr extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Atteindre les demi-finales';
 
   @override
+  String get campaignFallenGiantTitle => 'Le Géant déchu';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'L’Espagne, depuis la 40e place, avec des moins de 22 ans uniquement, pour deux cycles';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Un scandale à la fédération a fait tomber la vieille garde : tous les cadres sont suspendus, et le pays qui régnait autrefois sur le monde part 40e du classement. La direction a confié le maillot aux jeunes. Pendant deux cycles, tu ne peux sélectionner que des joueurs de moins de 22 ans, et la presse parle déjà de la grande reconstruction. Mène-les à un Championnat du monde, puis en demi-finale et, si les jeunes sont prêts, jusqu’au titre.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Gagner le Championnat du monde en deux cycles';
+
+  @override
+  String get campaignStars1FallenGiant =>
+      'Se qualifier pour un Championnat du monde';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Atteindre une demi-finale de Championnat du monde';
+
+  @override
+  String get campaignStars3FallenGiant => 'Gagner le Championnat du monde';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Règle : seuls les joueurs de moins de $age ans peuvent être sélectionnés, par toi ou par quiconque choisit à ta place. Un joueur sort la saison de ses $age ans.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Moins de $age ans uniquement : la vieille garde est suspendue, et personne de $age ans ou plus ne peut être convoqué.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'La direction parle de la reconstruction du siècle, et la presse ne pose plus de questions sur le scandale.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'La reconstruction n’est pas terminée. La direction te remercie de ta patience, et les jeunes à qui tu as fait confiance ne l’oublieront pas.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarctique XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'L’Antarctique rejoint l’Océanie avec une équipe de personnel des stations de recherche, sans fin';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Le plus récent membre de l’Océanie n’a ni villes, ni clubs, ni histoire footballistique. Son effectif, ce sont les scientifiques, ingénieurs, cuisiniers et pilotes des stations de recherche, et il joue à domicile sur des terrains gelés au bout du monde. Chaque point est un succès. Emmène-les le plus loin possible : un premier point, une première victoire et, un jour, le tour final des qualifications de l’Océanie.';
+
+  @override
+  String get campaignAntarcticaGoal =>
+      'Offrir à l’Antarctique son premier point';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Obtenir un premier point en match officiel';
+
+  @override
+  String get campaignStars2Antarctica => 'Gagner un premier match officiel';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Atteindre le tour final des qualifications de l’Océanie pour le Championnat du monde';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Les stations l’ont appris par la radio. Quelque part sur la glace, un cuisinier fait encore la fête.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Cette fois, la glace a gagné. Les stations sont fières de toi quand même.';
+
+  @override
+  String get campaignFirstGoal => 'Premier but officiel';
+
+  @override
+  String get campaignFirstPoint => 'Premier point';
+
+  @override
+  String get campaignFirstWin => 'Première victoire';
+
+  @override
+  String get campaignFirstFinalRound => 'Tour final de l’Océanie';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Prochaine étape : $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Un cycle';
 
   @override

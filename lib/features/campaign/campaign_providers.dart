@@ -14,12 +14,14 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/campaign/campaign_grading.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
+import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/domain/services/player/golden_generation.dart';
+import 'package:fnm/domain/services/player/selection_age_cap.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
 import 'package:fnm/features/campaign/campaign_record_store.dart';
@@ -153,7 +155,9 @@ bool countsAsSave(CampaignTag? tag) => tag == null || tag.moved;
 /// `nationsCupRun` is this cycle's Nations Cup (see [campaignNationsCupRun]),
 /// read only for a [CampaignGoal.titleTreble] and null for every other goal.
 /// `reached` is the grade the run stands at now, settled or not; `stars` only
-/// takes it at the verdict.
+/// takes it at the verdict. `milestones` are the firsts of a run graded by
+/// [CampaignGoal.pointThenWinThenFinalRound] (see [campaignMilestones]),
+/// null for every other goal.
 typedef CampaignProgress = ({
   CampaignDef def,
   bool settled,
@@ -169,7 +173,53 @@ typedef CampaignProgress = ({
   List<({int ordinal, bool over})> cycleRuns,
   List<({int ordinal, bool over})> worldRuns,
   ({int ordinal, bool over})? nationsCupRun,
+  CampaignMilestones? milestones,
 });
+
+/// A side from nowhere's firsts, across every cycle of its run so far, in
+/// competitive matches only (a friendly is no milestone): its first goal,
+/// its first point (a draw or a win), its first win, and the final round of
+/// its confederation's World Championship qualifying (Oceania's final, or
+/// further: the intercontinental play-off or the finals themselves).
+typedef CampaignMilestones = ({
+  bool goal,
+  bool point,
+  bool win,
+  bool finalRound,
+});
+
+/// The rounds that are the final round of Oceania's World Championship
+/// qualifying or beyond it: Oceania's final and the intercontinental
+/// play-off. A World Championship finals place counts too (see
+/// [campaignMilestones]).
+const Set<String> campaignFinalRoundRounds = {
+  ConfedPlayoffs.ofcFinal,
+  'ICSF',
+  'ICFINAL',
+};
+
+/// [nationId]'s [CampaignMilestones] over [span], its fixtures across the
+/// campaign's cycles so far. Friendlies never count; a shootout is a draw
+/// on the score (a point) and a win only through [campaignNationWon].
+CampaignMilestones campaignMilestones(List<Fixture> span, int nationId) {
+  var goal = false;
+  var point = false;
+  var win = false;
+  var finalRound = false;
+  for (final f in span) {
+    if (f.round == 'FRIENDLY') continue;
+    if (campaignFinalRoundRounds.contains(f.round)) finalRound = true;
+    if (!f.hasResult) continue;
+    final home = f.homeNationId == nationId;
+    final mine = home ? f.homeScore! : f.awayScore!;
+    final theirs = home ? f.awayScore! : f.homeScore!;
+    if (mine > 0) goal = true;
+    if (mine >= theirs) point = true;
+    if (campaignNationWon(f, nationId)) win = true;
+  }
+  if (worldFinishOrdinal(span, nationId) >= 2) finalRound = true;
+  return (goal: goal, point: point, win: win, finalRound: finalRound);
+}
 
 /// Whether [nationId] won [f]: on the score, or level and through the
 /// shootout. A shootout is stored either way (level with the kicks beside it,
@@ -308,7 +358,8 @@ campaignProgressProvider = FutureProvider.autoDispose
           def.goal == CampaignGoal.qualifyBothThenTitle ||
           def.goal == CampaignGoal.qualifyBothThenWorldTitle ||
           def.goal == CampaignGoal.titleTreble ||
-          def.goal == CampaignGoal.hostOutOfGroupThenQuarterThenSemi;
+          def.goal == CampaignGoal.hostOutOfGroupThenQuarterThenSemi ||
+          def.goal == CampaignGoal.qualifyWorldThenSemiThenTitle;
       final cycleRuns = <({int ordinal, bool over})>[];
       final worldRuns = <({int ordinal, bool over})>[];
       // Read once: a century-long campaign has up to 24 past cycles.
@@ -388,6 +439,21 @@ campaignProgressProvider = FutureProvider.autoDispose
         }
       }
 
+      // A side from nowhere's firsts, across the campaign's cycles: read only
+      // for the goal that asks them.
+      final milestones = def.goal == CampaignGoal.pointThenWinThenFinalRound
+          ? campaignMilestones(
+              await campaignSpanFixtures(
+                comp,
+                careerId,
+                def,
+                cyclePointer,
+                fixtures,
+              ),
+              def.nationId,
+            )
+          : null;
+
       final aboveRival =
           myPosition != null &&
           rivalPosition != null &&
@@ -432,6 +498,16 @@ campaignProgressProvider = FutureProvider.autoDispose
         CampaignGoal.hostOutOfGroupThenQuarterThenSemi => hostOutOfGroupStars(
           worldRuns.last.ordinal,
         ),
+        CampaignGoal.qualifyWorldThenSemiThenTitle =>
+          worldQualifySemiTitleStars(
+            worldRuns.map((r) => r.ordinal).reduce((a, b) => a > b ? a : b),
+          ),
+        CampaignGoal.pointThenWinThenFinalRound =>
+          pointThenWinThenFinalRoundStars(
+            point: milestones!.point,
+            won: milestones.win,
+            finalRound: milestones.finalRound,
+          ),
       };
       var settled = switch (def.goal) {
         CampaignGoal.qualifyContinental => run.over,
@@ -472,6 +548,10 @@ campaignProgressProvider = FutureProvider.autoDispose
         // out in the group (a failure), knocked out later, or the final
         // played. A semi-final reached is three stars but plays on.
         CampaignGoal.hostOutOfGroupThenQuarterThenSemi => worldRuns.last.over,
+        // The world title ends it, anything less runs to the last cycle.
+        CampaignGoal.qualifyWorldThenSemiThenTitle => reached == 3,
+        // A run with no end has nothing else to end it.
+        CampaignGoal.pointThenWinThenFinalRound => reached == 3,
       };
       // A cycle is over. At the end of the campaign's LAST cycle whatever is
       // still open is judged as it stands; at the end of any cycle a manager
@@ -510,6 +590,7 @@ campaignProgressProvider = FutureProvider.autoDispose
         cycleRuns: cycleRuns,
         worldRuns: worldRuns,
         nationsCupRun: nationsCupRun,
+        milestones: milestones,
       );
     });
 
@@ -745,6 +826,19 @@ class CampaignService {
     if (runs.containsKey(def.id)) {
       throw StateError('Campaign ${def.id} already has a run in progress.');
     }
+    // A run that starts its nation on a designed place (the Fallen Giant's
+    // 40th) moves the nations it passes, on the world it is drawn from: the
+    // world a new career gets, Belarus in for a European scenario, the
+    // ranking frozen at creation as every run's is.
+    final startingRanks = def.startingRank == null
+        ? const <int, int>{}
+        : campaignStartingRanks(def, {
+            for (final n
+                in def.withBelarus
+                    ? await _ref.read(nationRepositoryProvider).newCareerWorld()
+                    : await _ref.read(nationRepositoryProvider).all())
+              n.id: n.ranking,
+          });
     final result = await _ref
         .read(careerServiceProvider)
         .create(
@@ -765,7 +859,13 @@ class CampaignService {
             // is drawn without them.
             for (var i = 0; i < def.worldHostNationIds.length; i++)
               HostBidding.forcedWcKind(0, def.worldHostNationIds[i], i),
+            // And an age cap on its nation's selection (the Fallen Giant's),
+            // before anything reads its players: the default XI is picked
+            // from the capped pool.
+            if (def.selectionUnderAge case final age?)
+              SelectionAgeCap.markerFor(def.nationId, age),
           ],
+          startingRanks: startingRanks,
           // A run starts on the current starting ranking, the same one a
           // new career gets, frozen into the run (its cycle-0 snapshot) so
           // the world its seed was searched on stays its world whatever a

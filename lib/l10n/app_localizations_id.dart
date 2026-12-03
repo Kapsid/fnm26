@@ -12835,6 +12835,97 @@ class AppLocalizationsId extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Capai semifinal';
 
   @override
+  String get campaignFallenGiantTitle => 'Raksasa yang Jatuh';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spanyol, dari peringkat 40, hanya pemain U-22, selama dua siklus';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Skandal di federasi telah menjatuhkan generasi lama: semua pemain senior dihukum, dan negara yang dulu menguasai dunia memulai dari peringkat 40. Dewan menyerahkan seragam kepada para pemuda. Selama dua siklus kamu hanya boleh memilih pemain di bawah 22 tahun, dan pers sudah menyebutnya pembangunan ulang besar. Bawa mereka ke Kejuaraan Dunia, lalu ke semifinal, dan jika anak-anak sudah siap, ke gelar juara.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Juara Kejuaraan Dunia dalam dua siklus';
+
+  @override
+  String get campaignStars1FallenGiant => 'Lolos ke sebuah Kejuaraan Dunia';
+
+  @override
+  String get campaignStars2FallenGiant => 'Mencapai semifinal Kejuaraan Dunia';
+
+  @override
+  String get campaignStars3FallenGiant => 'Juara Kejuaraan Dunia';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Aturan: hanya pemain di bawah $age tahun yang boleh dipilih, olehmu atau oleh siapa pun yang memilih untukmu. Seorang pemain keluar pada musim ia berusia $age.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Hanya U-$age: generasi lama dihukum, dan tak seorang pun berusia $age tahun ke atas bisa dipanggil.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Dewan menyebutnya pembangunan ulang abad ini, dan pers berhenti bertanya soal skandal.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Pembangunan ulang belum selesai. Dewan berterima kasih atas kesabaranmu, dan para pemuda yang kamu percayai tidak akan melupakannya.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarktika XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarktika bergabung dengan Oseania dengan skuad staf stasiun riset, tanpa akhir';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Anggota terbaru Oseania tidak punya kota, klub, maupun sejarah sepak bola. Skuadnya adalah para ilmuwan, insinyur, juru masak, dan pilot stasiun riset, dan laga kandangnya dimainkan di lapangan beku di ujung dunia. Setiap poin adalah keberhasilan. Bawa mereka sejauh mungkin: poin pertama, kemenangan pertama, dan suatu hari babak final kualifikasi Oseania.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Raih poin pertama Antarktika';
+
+  @override
+  String get campaignStars1Antarctica => 'Raih poin pertama di laga resmi';
+
+  @override
+  String get campaignStars2Antarctica => 'Menangi laga resmi pertama';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Mencapai babak final kualifikasi Kejuaraan Dunia zona Oseania';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Stasiun-stasiun mendengarnya lewat radio. Di suatu tempat di atas es, seorang juru masak masih merayakannya.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Kali ini es yang menang. Stasiun-stasiun tetap bangga padamu.';
+
+  @override
+  String get campaignFirstGoal => 'Gol resmi pertama';
+
+  @override
+  String get campaignFirstPoint => 'Poin pertama';
+
+  @override
+  String get campaignFirstWin => 'Kemenangan pertama';
+
+  @override
+  String get campaignFirstFinalRound => 'Babak final Oseania';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Berikutnya: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Satu siklus';
 
   @override

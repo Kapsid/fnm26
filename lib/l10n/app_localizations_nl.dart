@@ -13003,6 +13003,100 @@ class AppLocalizationsNl extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Bereik de halve finale';
 
   @override
+  String get campaignFallenGiantTitle => 'De gevallen reus';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spanje, vanaf plek 40, alleen met spelers onder 22, voor twee cycli';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Een schandaal bij de bond heeft de oude garde ten val gebracht: alle ervaren spelers zijn geschorst, en het land dat ooit de wereld regeerde, begint als 40e op de ranglijst. Het bestuur heeft het shirt aan de jeugd gegeven. Twee cycli lang mag je alleen spelers onder de 22 selecteren, en de pers heeft het al over de grote wederopbouw. Breng ze naar een Wereldkampioenschap, dan naar de halve finale en, als de jongens klaar zijn, naar de titel.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Het Wereldkampioenschap binnen twee cycli winnen';
+
+  @override
+  String get campaignStars1FallenGiant =>
+      'Plaats je voor een Wereldkampioenschap';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Bereik een halve finale van een Wereldkampioenschap';
+
+  @override
+  String get campaignStars3FallenGiant => 'Win het Wereldkampioenschap';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Regel: alleen spelers onder de $age mogen geselecteerd worden, door jou of door wie er ook voor je kiest. Een speler valt af in het seizoen dat hij $age wordt.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Alleen onder $age: de oude garde is geschorst en niemand van $age of ouder kan worden opgeroepen.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Het bestuur noemt het de wederopbouw van de eeuw, en de pers vraagt niet meer naar het schandaal.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'De wederopbouw is niet af. Het bestuur bedankt je voor je geduld, en de jongens die je vertrouwde, vergeten het niet.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarctica XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarctica sluit zich aan bij Oceanië met een selectie van personeel van onderzoeksstations, zonder einde';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Het nieuwste lid van Oceanië heeft geen steden, geen clubs en geen voetbalgeschiedenis. De selectie bestaat uit de wetenschappers, technici, koks en piloten van de onderzoeksstations, en de thuiswedstrijden worden op bevroren velden aan het einde van de wereld gespeeld. Elk punt is een succes. Breng ze zo ver als ze kunnen komen: een eerste punt, een eerste zege en ooit de finaleronde van de kwalificatie van Oceanië.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Haal het eerste punt voor Antarctica';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Haal een eerste punt in een officiële wedstrijd';
+
+  @override
+  String get campaignStars2Antarctica => 'Win een eerste officiële wedstrijd';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Bereik de finaleronde van de WK-kwalificatie van Oceanië';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'De stations hoorden het via de radio. Ergens op het ijs viert een kok het nog steeds.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Deze keer won het ijs. De stations zijn toch trots op je.';
+
+  @override
+  String get campaignFirstGoal => 'Eerste officiële doelpunt';
+
+  @override
+  String get campaignFirstPoint => 'Eerste punt';
+
+  @override
+  String get campaignFirstWin => 'Eerste zege';
+
+  @override
+  String get campaignFirstFinalRound => 'Finaleronde van Oceanië';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Volgende: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Eén cyclus';
 
   @override

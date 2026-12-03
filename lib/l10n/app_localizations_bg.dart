@@ -13012,6 +13012,98 @@ class AppLocalizationsBg extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Стигни до полуфинала';
 
   @override
+  String get campaignFallenGiantTitle => 'Падналият гигант';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Испания, от 40-о място, само с играчи под 22 години, за два цикъла';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Скандал във федерацията свали старата гвардия: всички опитни играчи са наказани, а страната, която някога управляваше света, започва от 40-о място в класацията. Ръководството даде фланелката на младите. Два цикъла можеш да избираш само играчи под 22 години, а пресата вече говори за голямото възстановяване. Изведи ги до Световно първенство, после до полуфинал и, ако момчетата са готови, до титлата.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Спечели Световното първенство в рамките на два цикъла';
+
+  @override
+  String get campaignStars1FallenGiant => 'Класирай се за Световно първенство';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Стигни до полуфинал на Световно първенство';
+
+  @override
+  String get campaignStars3FallenGiant => 'Спечели Световното първенство';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Правило: могат да бъдат избирани само играчи под $age години, от теб или от всеки, който избира вместо теб. Играч отпада през сезона, в който навърши $age.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Само под $age години: старата гвардия е наказана и никой на $age или повече години не може да бъде повикан.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Ръководството го нарича възстановяването на века, а пресата спря да пита за скандала.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Възстановяването не е завършено. Ръководството ти благодари за търпението, а младите, на които повярва, няма да го забравят.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Антарктида XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Антарктида се присъединява към Океания с отбор от персонала на изследователските станции, без край';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Най-новият член на Океания няма градове, клубове, нито футболна история. Отборът му са учените, инженерите, готвачите и пилотите от изследователските станции, а домакинските мачове се играят на замръзнали терени на края на света. Всяка точка е успех. Изведи ги колкото се може по-далеч: първа точка, първа победа и един ден финалния кръг на квалификациите в Океания.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Спечели първата точка на Антарктида';
+
+  @override
+  String get campaignStars1Antarctica => 'Първа точка в официален мач';
+
+  @override
+  String get campaignStars2Antarctica => 'Първа победа в официален мач';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Стигни до финалния кръг на квалификациите в Океания за Световното първенство';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Станциите го чуха по радиото. Някъде по леда един готвач още празнува.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Този път ледът спечели. Станциите все пак се гордеят с теб.';
+
+  @override
+  String get campaignFirstGoal => 'Първи официален гол';
+
+  @override
+  String get campaignFirstPoint => 'Първа точка';
+
+  @override
+  String get campaignFirstWin => 'Първа победа';
+
+  @override
+  String get campaignFirstFinalRound => 'Финален кръг на Океания';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Следва: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Един цикъл';
 
   @override

@@ -54,11 +54,11 @@ void main() {
     );
     expect(find.text('1 cycle'), findsNWidgets(4));
     await tester.scrollUntilVisible(find.text('Young Finns'), 200);
-    expect(find.text('A FEW CYCLES · 4'), findsOneWidget);
+    expect(find.text('A FEW CYCLES · 5'), findsOneWidget);
     expect(find.text('Best of Guineas'), findsOneWidget);
     expect(find.text('3 cycles'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Reunited'), 200);
-    expect(find.text('2 cycles'), findsOneWidget);
+    expect(find.text('2 cycles'), findsNWidgets(2));
     await tester.scrollUntilVisible(find.text('The Lone Star'), 200);
     expect(find.text('4 cycles'), findsOneWidget);
     expect(find.text('5 cycles'), findsOneWidget);

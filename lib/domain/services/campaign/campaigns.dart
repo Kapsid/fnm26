@@ -45,6 +45,19 @@ enum CampaignGoal {
   /// `hostOutOfGroupStars`); going out in the group is the failure. Settled
   /// the moment the tournament is over for the nation.
   hostOutOfGroupThenQuarterThenSemi,
+
+  /// Reach a World Championship finals, then its semi-final, then win it:
+  /// one star each, the deepest run across all the campaign's cycles counts
+  /// (see `worldQualifySemiTitleStars`). The Fallen Giant's rebuild. Settled
+  /// at the world title, else at the end of the last cycle.
+  qualifyWorldThenSemiThenTitle,
+
+  /// For a side from nowhere: a first point in a competitive match, a first
+  /// win, then the final round of its confederation's World Championship
+  /// qualifying (Oceania's final, or beyond). One star each, the highest
+  /// reached counts, across all the campaign's cycles (see
+  /// `pointThenWinThenFinalRoundStars`). Antarctica XI's.
+  pointThenWinThenFinalRound,
 }
 
 /// How hard a campaign plays, from the calibration lab
@@ -87,6 +100,8 @@ class CampaignDef {
     this.withBelarus = false,
     this.worldHostNationIds = const [],
     this.euro28 = true,
+    this.selectionUnderAge,
+    this.startingRank,
   });
 
   final String id;
@@ -166,6 +181,19 @@ class CampaignDef {
   /// a run whose brief needs a pairing the old draw fixes from the seed
   /// (the Grudge); its later cycles take the new shape all the same.
   final bool euro28;
+
+  /// The age [nationId]'s selection is capped under for the whole run (see
+  /// `SelectionAgeCap`): only players younger than it may be called up,
+  /// picked or fielded, by the manager or by the AI. Null for no cap (every
+  /// campaign but the Fallen Giant).
+  final int? selectionUnderAge;
+
+  /// The world-ranking place [nationId] starts the run on, in place of its
+  /// own; the nations it passes move up one each (see
+  /// [campaignStartingRanks]). Frozen into the run's starting ranking, so
+  /// the seeding pots, the Nations Cup ladder, the budget and the board's
+  /// expectations all start from it. Null keeps the nation's own place.
+  final int? startingRank;
 
   /// The [cycles] of a campaign with no end. Not a number anyone reaches (a
   /// cycle is four years: this is four thousand), so a run of it only ends
@@ -498,12 +526,43 @@ abstract final class Campaigns {
     rngSeed: 1958,
   );
 
+  /// The Fallen Giant: Spain, after a federation scandal (fictional, and
+  /// never named) has the whole old guard banned. The senior pool is gone:
+  /// for the run's two cycles Spain may only select players under 22
+  /// ([CampaignDef.selectionUnderAge]), the men the AI fields for it too.
+  /// The young men Spain already has keep their quality, and the academies'
+  /// next wave (`GoldenGeneration`'s Spanish cohort, boys of 12 to 16 on the
+  /// first day) comes of age through the run, so the under-22 side stays a
+  /// competitive, not a dominant, one. It starts 40th on the world ranking
+  /// ([CampaignDef.startingRank]), the nations above moving up one each, so
+  /// its pots, its Nations Cup league and its board start from there. Pro,
+  /// as every run longer than a cycle; hard. Reach a World Championship,
+  /// its semi-final, win it, the deepest run across the two cycles. Cannot be
+  /// continued: a cap on a nation's selection is no fair save. Seed 2032
+  /// keeps Spain from hosting either championship in both cycles
+  /// (campaign_seeds_test.dart).
+  static const fallenGiant = CampaignDef(
+    withBelarus: true,
+    id: 'fallenGiant',
+    nationId: 50, // Spain
+    goal: CampaignGoal.qualifyWorldThenSemiThenTitle,
+    selectionUnderAge: 22,
+    startingRank: 40,
+    goldenGeneration: true,
+    canContinue: false,
+    cycles: 2,
+    needsPro: true,
+    difficulty: CampaignDifficulty.hard,
+    rngSeed: 2032,
+  );
+
   static const List<CampaignDef> all = [
     transplant,
     grudge,
     legacy,
     homeSoil,
     guineas,
+    fallenGiant,
     youngFinns,
     greenland,
     zanzibar,
@@ -519,6 +578,30 @@ abstract final class Campaigns {
     }
     return null;
   }
+}
+
+/// [world]'s ranks (nation id to place) with [def]'s nation moved to its
+/// [CampaignDef.startingRank]: every nation between its own place and the new
+/// one moves one place towards the one it left (up, for a nation falling
+/// down the table), so no place is doubled and none is left empty. Empty for
+/// a campaign that keeps its nation's own place, or whose nation is not in
+/// [world]. Pure: the run freezes the result as its starting ranking.
+Map<int, int> campaignStartingRanks(
+  CampaignDef def,
+  Map<int, int> world,
+) {
+  final target = def.startingRank;
+  final own = world[def.nationId];
+  if (target == null || own == null || own == target) return const {};
+  return {
+    for (final e in world.entries)
+      if (e.key == def.nationId)
+        e.key: target
+      else if (own < target && e.value > own && e.value <= target)
+        e.key: e.value - 1
+      else if (own > target && e.value >= target && e.value < own)
+        e.key: e.value + 1,
+  };
 }
 
 /// The draw-watched marker that records a campaign run (cycle 0).

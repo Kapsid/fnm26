@@ -13168,6 +13168,96 @@ class AppLocalizationsAr extends AppLocalizations {
   String get campaignStars3HomeSoil => 'بلوغ نصف النهائي';
 
   @override
+  String get campaignFallenGiantTitle => 'العملاق الساقط';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'إسبانيا، من المركز الأربعين، بلاعبين دون 22 عامًا فقط، لدورتين';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'أطاحت فضيحة في الاتحاد بالحرس القديم: كل اللاعبين المخضرمين موقوفون، والبلد الذي حكم العالم يومًا يبدأ في المركز الأربعين في التصنيف. سلّم المجلس القميص إلى الشباب. لمدة دورتين لا يمكنك اختيار إلا لاعبين دون 22 عامًا، والصحافة تتحدث بالفعل عن إعادة البناء الكبرى. قدهم إلى بطولة العالم، ثم إلى نصف النهائي، وإن كان الشباب مستعدين، إلى اللقب.';
+
+  @override
+  String get campaignFallenGiantGoal => 'الفوز ببطولة العالم خلال دورتين';
+
+  @override
+  String get campaignStars1FallenGiant => 'التأهل إلى بطولة العالم';
+
+  @override
+  String get campaignStars2FallenGiant => 'بلوغ نصف نهائي بطولة العالم';
+
+  @override
+  String get campaignStars3FallenGiant => 'الفوز ببطولة العالم';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'القاعدة: لا يُختار إلا اللاعبون دون $age عامًا، سواء اخترت أنت أو أي أحد يختار عنك. يخرج اللاعب في الموسم الذي يبلغ فيه $age عامًا.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'دون $age عامًا فقط: الحرس القديم موقوف، ولا يمكن استدعاء أي لاعب يبلغ $age عامًا أو أكثر.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'يسمّيها المجلس إعادة بناء القرن، وتوقفت الصحافة عن السؤال عن الفضيحة.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'لم تكتمل إعادة البناء. يشكرك المجلس على صبرك، ولن ينسى الشباب الذين وثقت بهم ذلك.';
+
+  @override
+  String get campaignAntarcticaTitle => 'أنتاركتيكا XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'أنتاركتيكا تنضم إلى أوقيانوسيا بفريق من طواقم محطات الأبحاث، بلا نهاية';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'أحدث أعضاء أوقيانوسيا بلا مدن ولا أندية ولا تاريخ كروي. فريقه هم علماء محطات الأبحاث ومهندسوها وطهاتها وطياروها، ويلعب مبارياته على أرضه في ملاعب متجمدة في أقصى الأرض. كل نقطة نجاح. قدهم إلى أبعد ما يستطيعون: أول نقطة، أول فوز، ويومًا ما الدور النهائي من تصفيات أوقيانوسيا.';
+
+  @override
+  String get campaignAntarcticaGoal => 'أول نقطة لأنتاركتيكا';
+
+  @override
+  String get campaignStars1Antarctica => 'أول نقطة في مباراة رسمية';
+
+  @override
+  String get campaignStars2Antarctica => 'أول فوز في مباراة رسمية';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'بلوغ الدور النهائي من تصفيات أوقيانوسيا لبطولة العالم';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'سمعت المحطات الخبر عبر اللاسلكي. في مكان ما على الجليد، ما زال طاهٍ يحتفل.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'فاز الجليد هذه المرة. المحطات فخورة بك رغم ذلك.';
+
+  @override
+  String get campaignFirstGoal => 'أول هدف رسمي';
+
+  @override
+  String get campaignFirstPoint => 'أول نقطة';
+
+  @override
+  String get campaignFirstWin => 'أول فوز';
+
+  @override
+  String get campaignFirstFinalRound => 'الدور النهائي لأوقيانوسيا';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'التالي: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'دورة واحدة';
 
   @override

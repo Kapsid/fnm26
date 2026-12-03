@@ -217,16 +217,29 @@ List<List<int>> qualifyingGroups(
 /// ones) in every cycle: the markers its creation and rollovers stamp, on
 /// the run's nation. A World Championship the run hands its hosts
 /// ([CampaignDef.worldHostNationIds]) rides on each of them, as the
-/// creation stamps it.
-List<Nation> campaignWorld(CampaignDef def, List<Nation> nations) => [
-  for (final n in DormantNations.worldFrom(
+/// creation stamps it. A designed starting place
+/// ([CampaignDef.startingRank]) moves the ranking as the run's frozen
+/// snapshot does ([campaignStartingRanks]).
+List<Nation> campaignWorld(CampaignDef def, List<Nation> nations) {
+  final base = DormantNations.worldFrom(
     nations,
     {
       if (def.withBelarus) DormantNations.belarusId,
       ?def.dormantNationId,
     },
     dormant: (id) => DormantNations.all.firstWhere((n) => n.id == id),
-  ))
+  );
+  final moved = campaignStartingRanks(def, {
+    for (final n in base) n.id: n.ranking,
+  });
+  return _withHostBids(def, [
+    for (final n in base)
+      if (moved[n.id] case final r?) n.copyWith(ranking: r) else n,
+  ]);
+}
+
+List<Nation> _withHostBids(CampaignDef def, List<Nation> world) => [
+  for (final n in world)
     if (n.id == def.nationId || def.worldHostNationIds.contains(n.id))
       n.copyWith(
         hostBids: {
@@ -349,6 +362,29 @@ void main() {
         contains(def.nationId),
         reason: 'cycle $cycle',
       );
+    }
+  });
+
+  test('Fallen Giant: Spain, 40th, hosts neither the World nor the European '
+      'Championship in either of its two cycles', () {
+    const def = Campaigns.fallenGiant;
+    final world = campaignWorld(def, nations);
+    expect(world.firstWhere((n) => n.id == def.nationId).ranking, 40);
+    expect(def.cycles, 2);
+    for (var cycle = 0; cycle < def.cycles; cycle++) {
+      final wc = WorldCupHosts.hostsFor(
+        year: CareerService.worldCupYear(cycle),
+        nations: world,
+        seed: def.rngSeed,
+      );
+      final euro = WorldCupHosts.continentalHostsFor(
+        confederation: Confederation.europe,
+        cycle: cycle,
+        seed: def.rngSeed,
+        nations: world,
+      );
+      expect(wc, isNot(contains(def.nationId)), reason: 'cycle $cycle');
+      expect(euro, isNot(contains(def.nationId)), reason: 'cycle $cycle');
     }
   });
 

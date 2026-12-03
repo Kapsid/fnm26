@@ -11,6 +11,7 @@ import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/services/manager/stints.dart';
 import 'package:fnm/domain/services/player/international_retirement.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
+import 'package:fnm/domain/services/player/selection_age_cap.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 
@@ -193,6 +194,11 @@ Future<List<Player>> resolveNaturalized(
     youthBonusByCycleProvider(career.id).future,
   );
   final careerDev = await ref.read(careerDevBonusProvider(career.id).future);
+  // A nation whose selection is capped by age (see SelectionAgeCap) fields
+  // no naturalised man at or over it either, on a selection read.
+  final ageCap = includeIntlRetired
+      ? null
+      : await repo.selectionAgeCap(career.id, nationId);
   final out = <Player>[];
   for (final link in links) {
     final p = await repo.byId(
@@ -209,7 +215,8 @@ Future<List<Player>> resolveNaturalized(
     // both dropped men still playing and kept men who had finished.
     if (p != null &&
         !PlayerLifecycle.hasRetiredAt(p.id, p.age, years) &&
-        !(intlRetired[p.id]?.isRetiredAt(years) ?? false)) {
+        !(intlRetired[p.id]?.isRetiredAt(years) ?? false) &&
+        SelectionAgeCap.allows(p, ageCap)) {
       out.add(p.copyWith(nationId: nationId));
     }
   }

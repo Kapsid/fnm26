@@ -13293,6 +13293,99 @@ class AppLocalizationsRo extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Atingerea semifinalelor';
 
   @override
+  String get campaignFallenGiantTitle => 'Gigantul căzut';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spania, de pe locul 40, doar cu jucători sub 22 de ani, timp de două cicluri';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Un scandal la federație a doborât vechea gardă: toți jucătorii experimentați sunt suspendați, iar țara care odinioară stăpânea lumea pornește de pe locul 40 în clasament. Conducerea a dat tricoul tinerilor. Timp de două cicluri poți selecta doar jucători sub 22 de ani, iar presa vorbește deja despre marea reconstrucție. Du-i la un Campionat Mondial, apoi în semifinale și, dacă băieții sunt pregătiți, la titlu.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Câștigarea Campionatului Mondial în două cicluri';
+
+  @override
+  String get campaignStars1FallenGiant => 'Calificarea la un Campionat Mondial';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Atingerea semifinalelor unui Campionat Mondial';
+
+  @override
+  String get campaignStars3FallenGiant => 'Câștigarea Campionatului Mondial';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Regulă: pot fi selectați doar jucători sub $age ani, de tine sau de oricine alege în locul tău. Un jucător iese în sezonul în care împlinește $age ani.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Doar sub $age ani: vechea gardă este suspendată și nimeni de $age ani sau mai mult nu poate fi convocat.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Conducerea vorbește despre reconstrucția secolului, iar presa nu mai întreabă de scandal.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Reconstrucția nu s-a încheiat. Conducerea îți mulțumește pentru răbdare, iar tinerii în care ai avut încredere nu vor uita.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarctica XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarctica intră în Oceania cu un lot din personalul stațiilor de cercetare, fără sfârșit';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Cel mai nou membru al Oceaniei nu are orașe, cluburi sau istorie fotbalistică. Lotul său sunt oamenii de știință, inginerii, bucătarii și piloții stațiilor de cercetare, iar meciurile de acasă se joacă pe terenuri înghețate la capătul lumii. Fiecare punct e un succes. Du-i cât de departe pot ajunge: un prim punct, o primă victorie și, într-o zi, runda finală a preliminariilor Oceaniei.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Primul punct al Antarcticii';
+
+  @override
+  String get campaignStars1Antarctica => 'Un prim punct într-un meci oficial';
+
+  @override
+  String get campaignStars2Antarctica =>
+      'O primă victorie într-un meci oficial';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Runda finală a preliminariilor Oceaniei pentru Campionatul Mondial';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Stațiile au auzit vestea la radio. Undeva pe gheață, un bucătar încă sărbătorește.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'De data asta a câștigat gheața. Stațiile sunt mândre de tine oricum.';
+
+  @override
+  String get campaignFirstGoal => 'Primul gol oficial';
+
+  @override
+  String get campaignFirstPoint => 'Primul punct';
+
+  @override
+  String get campaignFirstWin => 'Prima victorie';
+
+  @override
+  String get campaignFirstFinalRound => 'Runda finală a Oceaniei';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Următorul: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Un ciclu';
 
   @override
