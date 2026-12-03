@@ -1327,3 +1327,74 @@ class YouthHonours extends Table {
   @override
   Set<Column> get primaryKey => {careerId, competition, year};
 }
+
+/// The condition of one of the manager's nation's grounds (schema 63, the
+/// stadiums of 1.2.0, behind `kStadiums2`): its five parts in tenths of a
+/// point (see `StadiumCondition`). A ground without a row reads its seed
+/// (`StadiumConditionRules.seed`), so a row is written only once it changes.
+@DataClassName('StadiumConditionRow')
+class StadiumConditions extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+  IntColumn get nationId => integer()();
+
+  /// The ground's site (`NationalStadium.site`) and whether the federation
+  /// built it.
+  TextColumn get site => text()();
+  BoolColumn get built => boolean()();
+  IntColumn get pitch => integer()();
+  IntColumn get stands => integer()();
+  IntColumn get roof => integer()();
+  IntColumn get facilities => integer()();
+  IntColumn get access => integer()();
+
+  /// The in-game date the pitch was last regrown to (or worn at).
+  DateTimeColumn get asOf => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {careerId, nationId, site, built};
+}
+
+/// The crowd at one home match of the manager's nation (schema 63): where,
+/// how many, what they paid and what the board made of the ground. Written
+/// when the match is recorded, played or skipped.
+@DataClassName('HomeAttendanceRow')
+class HomeAttendances extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+  IntColumn get fixtureId => integer()();
+  IntColumn get nationId => integer()();
+  IntColumn get opponentId => integer()();
+  IntColumn get cycle => integer()();
+  DateTimeColumn get date => dateTime()();
+  TextColumn get site => text()();
+  BoolColumn get built => boolean()();
+  TextColumn get stadium => text()();
+  TextColumn get city => text()();
+  IntColumn get seats => integer()();
+  IntColumn get crowd => integer()();
+
+  /// How many wanted a ticket (above [seats] at a sell-out).
+  IntColumn get interest => integer()();
+
+  /// Euros taken at the gate.
+  IntColumn get gate => integer()();
+
+  /// `TicketPrice.name` and `VenueTag.name`.
+  TextColumn get price => text()();
+  TextColumn get tag => text()();
+
+  /// The manager chose the ground (away from the automatic one).
+  BoolColumn get chosen => boolean().withDefault(const Constant(false))();
+
+  /// The atmosphere, in thousandths.
+  IntColumn get atmosphere => integer()();
+
+  /// The run the match was played after (see `StadiumVerdictRow.badRun`).
+  BoolColumn get badRun => boolean().withDefault(const Constant(false))();
+  IntColumn get homeScore => integer().nullable()();
+  IntColumn get awayScore => integer().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {careerId, fixtureId};
+}

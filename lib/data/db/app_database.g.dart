@@ -24724,6 +24724,1763 @@ class YouthHonoursCompanion extends UpdateCompanion<YouthHonourRow> {
   }
 }
 
+class $StadiumConditionsTable extends StadiumConditions
+    with TableInfo<$StadiumConditionsTable, StadiumConditionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StadiumConditionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _careerIdMeta = const VerificationMeta(
+    'careerId',
+  );
+  @override
+  late final GeneratedColumn<int> careerId = GeneratedColumn<int>(
+    'career_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES careers (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _nationIdMeta = const VerificationMeta(
+    'nationId',
+  );
+  @override
+  late final GeneratedColumn<int> nationId = GeneratedColumn<int>(
+    'nation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _siteMeta = const VerificationMeta('site');
+  @override
+  late final GeneratedColumn<String> site = GeneratedColumn<String>(
+    'site',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _builtMeta = const VerificationMeta('built');
+  @override
+  late final GeneratedColumn<bool> built = GeneratedColumn<bool>(
+    'built',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("built" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _pitchMeta = const VerificationMeta('pitch');
+  @override
+  late final GeneratedColumn<int> pitch = GeneratedColumn<int>(
+    'pitch',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _standsMeta = const VerificationMeta('stands');
+  @override
+  late final GeneratedColumn<int> stands = GeneratedColumn<int>(
+    'stands',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _roofMeta = const VerificationMeta('roof');
+  @override
+  late final GeneratedColumn<int> roof = GeneratedColumn<int>(
+    'roof',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _facilitiesMeta = const VerificationMeta(
+    'facilities',
+  );
+  @override
+  late final GeneratedColumn<int> facilities = GeneratedColumn<int>(
+    'facilities',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accessMeta = const VerificationMeta('access');
+  @override
+  late final GeneratedColumn<int> access = GeneratedColumn<int>(
+    'access',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _asOfMeta = const VerificationMeta('asOf');
+  @override
+  late final GeneratedColumn<DateTime> asOf = GeneratedColumn<DateTime>(
+    'as_of',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    careerId,
+    nationId,
+    site,
+    built,
+    pitch,
+    stands,
+    roof,
+    facilities,
+    access,
+    asOf,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stadium_conditions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StadiumConditionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('career_id')) {
+      context.handle(
+        _careerIdMeta,
+        careerId.isAcceptableOrUnknown(data['career_id']!, _careerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_careerIdMeta);
+    }
+    if (data.containsKey('nation_id')) {
+      context.handle(
+        _nationIdMeta,
+        nationId.isAcceptableOrUnknown(data['nation_id']!, _nationIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nationIdMeta);
+    }
+    if (data.containsKey('site')) {
+      context.handle(
+        _siteMeta,
+        site.isAcceptableOrUnknown(data['site']!, _siteMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_siteMeta);
+    }
+    if (data.containsKey('built')) {
+      context.handle(
+        _builtMeta,
+        built.isAcceptableOrUnknown(data['built']!, _builtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_builtMeta);
+    }
+    if (data.containsKey('pitch')) {
+      context.handle(
+        _pitchMeta,
+        pitch.isAcceptableOrUnknown(data['pitch']!, _pitchMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pitchMeta);
+    }
+    if (data.containsKey('stands')) {
+      context.handle(
+        _standsMeta,
+        stands.isAcceptableOrUnknown(data['stands']!, _standsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_standsMeta);
+    }
+    if (data.containsKey('roof')) {
+      context.handle(
+        _roofMeta,
+        roof.isAcceptableOrUnknown(data['roof']!, _roofMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_roofMeta);
+    }
+    if (data.containsKey('facilities')) {
+      context.handle(
+        _facilitiesMeta,
+        facilities.isAcceptableOrUnknown(data['facilities']!, _facilitiesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_facilitiesMeta);
+    }
+    if (data.containsKey('access')) {
+      context.handle(
+        _accessMeta,
+        access.isAcceptableOrUnknown(data['access']!, _accessMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_accessMeta);
+    }
+    if (data.containsKey('as_of')) {
+      context.handle(
+        _asOfMeta,
+        asOf.isAcceptableOrUnknown(data['as_of']!, _asOfMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_asOfMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {careerId, nationId, site, built};
+  @override
+  StadiumConditionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StadiumConditionRow(
+      careerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}career_id'],
+      )!,
+      nationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}nation_id'],
+      )!,
+      site: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}site'],
+      )!,
+      built: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}built'],
+      )!,
+      pitch: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pitch'],
+      )!,
+      stands: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}stands'],
+      )!,
+      roof: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}roof'],
+      )!,
+      facilities: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}facilities'],
+      )!,
+      access: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}access'],
+      )!,
+      asOf: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}as_of'],
+      )!,
+    );
+  }
+
+  @override
+  $StadiumConditionsTable createAlias(String alias) {
+    return $StadiumConditionsTable(attachedDatabase, alias);
+  }
+}
+
+class StadiumConditionRow extends DataClass
+    implements Insertable<StadiumConditionRow> {
+  final int careerId;
+  final int nationId;
+
+  /// The ground's site (`NationalStadium.site`) and whether the federation
+  /// built it.
+  final String site;
+  final bool built;
+  final int pitch;
+  final int stands;
+  final int roof;
+  final int facilities;
+  final int access;
+
+  /// The in-game date the pitch was last regrown to (or worn at).
+  final DateTime asOf;
+  const StadiumConditionRow({
+    required this.careerId,
+    required this.nationId,
+    required this.site,
+    required this.built,
+    required this.pitch,
+    required this.stands,
+    required this.roof,
+    required this.facilities,
+    required this.access,
+    required this.asOf,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['career_id'] = Variable<int>(careerId);
+    map['nation_id'] = Variable<int>(nationId);
+    map['site'] = Variable<String>(site);
+    map['built'] = Variable<bool>(built);
+    map['pitch'] = Variable<int>(pitch);
+    map['stands'] = Variable<int>(stands);
+    map['roof'] = Variable<int>(roof);
+    map['facilities'] = Variable<int>(facilities);
+    map['access'] = Variable<int>(access);
+    map['as_of'] = Variable<DateTime>(asOf);
+    return map;
+  }
+
+  StadiumConditionsCompanion toCompanion(bool nullToAbsent) {
+    return StadiumConditionsCompanion(
+      careerId: Value(careerId),
+      nationId: Value(nationId),
+      site: Value(site),
+      built: Value(built),
+      pitch: Value(pitch),
+      stands: Value(stands),
+      roof: Value(roof),
+      facilities: Value(facilities),
+      access: Value(access),
+      asOf: Value(asOf),
+    );
+  }
+
+  factory StadiumConditionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StadiumConditionRow(
+      careerId: serializer.fromJson<int>(json['careerId']),
+      nationId: serializer.fromJson<int>(json['nationId']),
+      site: serializer.fromJson<String>(json['site']),
+      built: serializer.fromJson<bool>(json['built']),
+      pitch: serializer.fromJson<int>(json['pitch']),
+      stands: serializer.fromJson<int>(json['stands']),
+      roof: serializer.fromJson<int>(json['roof']),
+      facilities: serializer.fromJson<int>(json['facilities']),
+      access: serializer.fromJson<int>(json['access']),
+      asOf: serializer.fromJson<DateTime>(json['asOf']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'careerId': serializer.toJson<int>(careerId),
+      'nationId': serializer.toJson<int>(nationId),
+      'site': serializer.toJson<String>(site),
+      'built': serializer.toJson<bool>(built),
+      'pitch': serializer.toJson<int>(pitch),
+      'stands': serializer.toJson<int>(stands),
+      'roof': serializer.toJson<int>(roof),
+      'facilities': serializer.toJson<int>(facilities),
+      'access': serializer.toJson<int>(access),
+      'asOf': serializer.toJson<DateTime>(asOf),
+    };
+  }
+
+  StadiumConditionRow copyWith({
+    int? careerId,
+    int? nationId,
+    String? site,
+    bool? built,
+    int? pitch,
+    int? stands,
+    int? roof,
+    int? facilities,
+    int? access,
+    DateTime? asOf,
+  }) => StadiumConditionRow(
+    careerId: careerId ?? this.careerId,
+    nationId: nationId ?? this.nationId,
+    site: site ?? this.site,
+    built: built ?? this.built,
+    pitch: pitch ?? this.pitch,
+    stands: stands ?? this.stands,
+    roof: roof ?? this.roof,
+    facilities: facilities ?? this.facilities,
+    access: access ?? this.access,
+    asOf: asOf ?? this.asOf,
+  );
+  StadiumConditionRow copyWithCompanion(StadiumConditionsCompanion data) {
+    return StadiumConditionRow(
+      careerId: data.careerId.present ? data.careerId.value : this.careerId,
+      nationId: data.nationId.present ? data.nationId.value : this.nationId,
+      site: data.site.present ? data.site.value : this.site,
+      built: data.built.present ? data.built.value : this.built,
+      pitch: data.pitch.present ? data.pitch.value : this.pitch,
+      stands: data.stands.present ? data.stands.value : this.stands,
+      roof: data.roof.present ? data.roof.value : this.roof,
+      facilities: data.facilities.present
+          ? data.facilities.value
+          : this.facilities,
+      access: data.access.present ? data.access.value : this.access,
+      asOf: data.asOf.present ? data.asOf.value : this.asOf,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StadiumConditionRow(')
+          ..write('careerId: $careerId, ')
+          ..write('nationId: $nationId, ')
+          ..write('site: $site, ')
+          ..write('built: $built, ')
+          ..write('pitch: $pitch, ')
+          ..write('stands: $stands, ')
+          ..write('roof: $roof, ')
+          ..write('facilities: $facilities, ')
+          ..write('access: $access, ')
+          ..write('asOf: $asOf')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    careerId,
+    nationId,
+    site,
+    built,
+    pitch,
+    stands,
+    roof,
+    facilities,
+    access,
+    asOf,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StadiumConditionRow &&
+          other.careerId == this.careerId &&
+          other.nationId == this.nationId &&
+          other.site == this.site &&
+          other.built == this.built &&
+          other.pitch == this.pitch &&
+          other.stands == this.stands &&
+          other.roof == this.roof &&
+          other.facilities == this.facilities &&
+          other.access == this.access &&
+          other.asOf == this.asOf);
+}
+
+class StadiumConditionsCompanion extends UpdateCompanion<StadiumConditionRow> {
+  final Value<int> careerId;
+  final Value<int> nationId;
+  final Value<String> site;
+  final Value<bool> built;
+  final Value<int> pitch;
+  final Value<int> stands;
+  final Value<int> roof;
+  final Value<int> facilities;
+  final Value<int> access;
+  final Value<DateTime> asOf;
+  final Value<int> rowid;
+  const StadiumConditionsCompanion({
+    this.careerId = const Value.absent(),
+    this.nationId = const Value.absent(),
+    this.site = const Value.absent(),
+    this.built = const Value.absent(),
+    this.pitch = const Value.absent(),
+    this.stands = const Value.absent(),
+    this.roof = const Value.absent(),
+    this.facilities = const Value.absent(),
+    this.access = const Value.absent(),
+    this.asOf = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StadiumConditionsCompanion.insert({
+    required int careerId,
+    required int nationId,
+    required String site,
+    required bool built,
+    required int pitch,
+    required int stands,
+    required int roof,
+    required int facilities,
+    required int access,
+    required DateTime asOf,
+    this.rowid = const Value.absent(),
+  }) : careerId = Value(careerId),
+       nationId = Value(nationId),
+       site = Value(site),
+       built = Value(built),
+       pitch = Value(pitch),
+       stands = Value(stands),
+       roof = Value(roof),
+       facilities = Value(facilities),
+       access = Value(access),
+       asOf = Value(asOf);
+  static Insertable<StadiumConditionRow> custom({
+    Expression<int>? careerId,
+    Expression<int>? nationId,
+    Expression<String>? site,
+    Expression<bool>? built,
+    Expression<int>? pitch,
+    Expression<int>? stands,
+    Expression<int>? roof,
+    Expression<int>? facilities,
+    Expression<int>? access,
+    Expression<DateTime>? asOf,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (careerId != null) 'career_id': careerId,
+      if (nationId != null) 'nation_id': nationId,
+      if (site != null) 'site': site,
+      if (built != null) 'built': built,
+      if (pitch != null) 'pitch': pitch,
+      if (stands != null) 'stands': stands,
+      if (roof != null) 'roof': roof,
+      if (facilities != null) 'facilities': facilities,
+      if (access != null) 'access': access,
+      if (asOf != null) 'as_of': asOf,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StadiumConditionsCompanion copyWith({
+    Value<int>? careerId,
+    Value<int>? nationId,
+    Value<String>? site,
+    Value<bool>? built,
+    Value<int>? pitch,
+    Value<int>? stands,
+    Value<int>? roof,
+    Value<int>? facilities,
+    Value<int>? access,
+    Value<DateTime>? asOf,
+    Value<int>? rowid,
+  }) {
+    return StadiumConditionsCompanion(
+      careerId: careerId ?? this.careerId,
+      nationId: nationId ?? this.nationId,
+      site: site ?? this.site,
+      built: built ?? this.built,
+      pitch: pitch ?? this.pitch,
+      stands: stands ?? this.stands,
+      roof: roof ?? this.roof,
+      facilities: facilities ?? this.facilities,
+      access: access ?? this.access,
+      asOf: asOf ?? this.asOf,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (careerId.present) {
+      map['career_id'] = Variable<int>(careerId.value);
+    }
+    if (nationId.present) {
+      map['nation_id'] = Variable<int>(nationId.value);
+    }
+    if (site.present) {
+      map['site'] = Variable<String>(site.value);
+    }
+    if (built.present) {
+      map['built'] = Variable<bool>(built.value);
+    }
+    if (pitch.present) {
+      map['pitch'] = Variable<int>(pitch.value);
+    }
+    if (stands.present) {
+      map['stands'] = Variable<int>(stands.value);
+    }
+    if (roof.present) {
+      map['roof'] = Variable<int>(roof.value);
+    }
+    if (facilities.present) {
+      map['facilities'] = Variable<int>(facilities.value);
+    }
+    if (access.present) {
+      map['access'] = Variable<int>(access.value);
+    }
+    if (asOf.present) {
+      map['as_of'] = Variable<DateTime>(asOf.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StadiumConditionsCompanion(')
+          ..write('careerId: $careerId, ')
+          ..write('nationId: $nationId, ')
+          ..write('site: $site, ')
+          ..write('built: $built, ')
+          ..write('pitch: $pitch, ')
+          ..write('stands: $stands, ')
+          ..write('roof: $roof, ')
+          ..write('facilities: $facilities, ')
+          ..write('access: $access, ')
+          ..write('asOf: $asOf, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $HomeAttendancesTable extends HomeAttendances
+    with TableInfo<$HomeAttendancesTable, HomeAttendanceRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HomeAttendancesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _careerIdMeta = const VerificationMeta(
+    'careerId',
+  );
+  @override
+  late final GeneratedColumn<int> careerId = GeneratedColumn<int>(
+    'career_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES careers (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _fixtureIdMeta = const VerificationMeta(
+    'fixtureId',
+  );
+  @override
+  late final GeneratedColumn<int> fixtureId = GeneratedColumn<int>(
+    'fixture_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nationIdMeta = const VerificationMeta(
+    'nationId',
+  );
+  @override
+  late final GeneratedColumn<int> nationId = GeneratedColumn<int>(
+    'nation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _opponentIdMeta = const VerificationMeta(
+    'opponentId',
+  );
+  @override
+  late final GeneratedColumn<int> opponentId = GeneratedColumn<int>(
+    'opponent_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cycleMeta = const VerificationMeta('cycle');
+  @override
+  late final GeneratedColumn<int> cycle = GeneratedColumn<int>(
+    'cycle',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<DateTime> date = GeneratedColumn<DateTime>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _siteMeta = const VerificationMeta('site');
+  @override
+  late final GeneratedColumn<String> site = GeneratedColumn<String>(
+    'site',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _builtMeta = const VerificationMeta('built');
+  @override
+  late final GeneratedColumn<bool> built = GeneratedColumn<bool>(
+    'built',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("built" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _stadiumMeta = const VerificationMeta(
+    'stadium',
+  );
+  @override
+  late final GeneratedColumn<String> stadium = GeneratedColumn<String>(
+    'stadium',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cityMeta = const VerificationMeta('city');
+  @override
+  late final GeneratedColumn<String> city = GeneratedColumn<String>(
+    'city',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _seatsMeta = const VerificationMeta('seats');
+  @override
+  late final GeneratedColumn<int> seats = GeneratedColumn<int>(
+    'seats',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _crowdMeta = const VerificationMeta('crowd');
+  @override
+  late final GeneratedColumn<int> crowd = GeneratedColumn<int>(
+    'crowd',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _interestMeta = const VerificationMeta(
+    'interest',
+  );
+  @override
+  late final GeneratedColumn<int> interest = GeneratedColumn<int>(
+    'interest',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _gateMeta = const VerificationMeta('gate');
+  @override
+  late final GeneratedColumn<int> gate = GeneratedColumn<int>(
+    'gate',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _priceMeta = const VerificationMeta('price');
+  @override
+  late final GeneratedColumn<String> price = GeneratedColumn<String>(
+    'price',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tagMeta = const VerificationMeta('tag');
+  @override
+  late final GeneratedColumn<String> tag = GeneratedColumn<String>(
+    'tag',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _chosenMeta = const VerificationMeta('chosen');
+  @override
+  late final GeneratedColumn<bool> chosen = GeneratedColumn<bool>(
+    'chosen',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("chosen" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _atmosphereMeta = const VerificationMeta(
+    'atmosphere',
+  );
+  @override
+  late final GeneratedColumn<int> atmosphere = GeneratedColumn<int>(
+    'atmosphere',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _badRunMeta = const VerificationMeta('badRun');
+  @override
+  late final GeneratedColumn<bool> badRun = GeneratedColumn<bool>(
+    'bad_run',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("bad_run" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _homeScoreMeta = const VerificationMeta(
+    'homeScore',
+  );
+  @override
+  late final GeneratedColumn<int> homeScore = GeneratedColumn<int>(
+    'home_score',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _awayScoreMeta = const VerificationMeta(
+    'awayScore',
+  );
+  @override
+  late final GeneratedColumn<int> awayScore = GeneratedColumn<int>(
+    'away_score',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    careerId,
+    fixtureId,
+    nationId,
+    opponentId,
+    cycle,
+    date,
+    site,
+    built,
+    stadium,
+    city,
+    seats,
+    crowd,
+    interest,
+    gate,
+    price,
+    tag,
+    chosen,
+    atmosphere,
+    badRun,
+    homeScore,
+    awayScore,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'home_attendances';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HomeAttendanceRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('career_id')) {
+      context.handle(
+        _careerIdMeta,
+        careerId.isAcceptableOrUnknown(data['career_id']!, _careerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_careerIdMeta);
+    }
+    if (data.containsKey('fixture_id')) {
+      context.handle(
+        _fixtureIdMeta,
+        fixtureId.isAcceptableOrUnknown(data['fixture_id']!, _fixtureIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fixtureIdMeta);
+    }
+    if (data.containsKey('nation_id')) {
+      context.handle(
+        _nationIdMeta,
+        nationId.isAcceptableOrUnknown(data['nation_id']!, _nationIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nationIdMeta);
+    }
+    if (data.containsKey('opponent_id')) {
+      context.handle(
+        _opponentIdMeta,
+        opponentId.isAcceptableOrUnknown(data['opponent_id']!, _opponentIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_opponentIdMeta);
+    }
+    if (data.containsKey('cycle')) {
+      context.handle(
+        _cycleMeta,
+        cycle.isAcceptableOrUnknown(data['cycle']!, _cycleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cycleMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('site')) {
+      context.handle(
+        _siteMeta,
+        site.isAcceptableOrUnknown(data['site']!, _siteMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_siteMeta);
+    }
+    if (data.containsKey('built')) {
+      context.handle(
+        _builtMeta,
+        built.isAcceptableOrUnknown(data['built']!, _builtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_builtMeta);
+    }
+    if (data.containsKey('stadium')) {
+      context.handle(
+        _stadiumMeta,
+        stadium.isAcceptableOrUnknown(data['stadium']!, _stadiumMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stadiumMeta);
+    }
+    if (data.containsKey('city')) {
+      context.handle(
+        _cityMeta,
+        city.isAcceptableOrUnknown(data['city']!, _cityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cityMeta);
+    }
+    if (data.containsKey('seats')) {
+      context.handle(
+        _seatsMeta,
+        seats.isAcceptableOrUnknown(data['seats']!, _seatsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_seatsMeta);
+    }
+    if (data.containsKey('crowd')) {
+      context.handle(
+        _crowdMeta,
+        crowd.isAcceptableOrUnknown(data['crowd']!, _crowdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_crowdMeta);
+    }
+    if (data.containsKey('interest')) {
+      context.handle(
+        _interestMeta,
+        interest.isAcceptableOrUnknown(data['interest']!, _interestMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_interestMeta);
+    }
+    if (data.containsKey('gate')) {
+      context.handle(
+        _gateMeta,
+        gate.isAcceptableOrUnknown(data['gate']!, _gateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_gateMeta);
+    }
+    if (data.containsKey('price')) {
+      context.handle(
+        _priceMeta,
+        price.isAcceptableOrUnknown(data['price']!, _priceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_priceMeta);
+    }
+    if (data.containsKey('tag')) {
+      context.handle(
+        _tagMeta,
+        tag.isAcceptableOrUnknown(data['tag']!, _tagMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tagMeta);
+    }
+    if (data.containsKey('chosen')) {
+      context.handle(
+        _chosenMeta,
+        chosen.isAcceptableOrUnknown(data['chosen']!, _chosenMeta),
+      );
+    }
+    if (data.containsKey('atmosphere')) {
+      context.handle(
+        _atmosphereMeta,
+        atmosphere.isAcceptableOrUnknown(data['atmosphere']!, _atmosphereMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_atmosphereMeta);
+    }
+    if (data.containsKey('bad_run')) {
+      context.handle(
+        _badRunMeta,
+        badRun.isAcceptableOrUnknown(data['bad_run']!, _badRunMeta),
+      );
+    }
+    if (data.containsKey('home_score')) {
+      context.handle(
+        _homeScoreMeta,
+        homeScore.isAcceptableOrUnknown(data['home_score']!, _homeScoreMeta),
+      );
+    }
+    if (data.containsKey('away_score')) {
+      context.handle(
+        _awayScoreMeta,
+        awayScore.isAcceptableOrUnknown(data['away_score']!, _awayScoreMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {careerId, fixtureId};
+  @override
+  HomeAttendanceRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HomeAttendanceRow(
+      careerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}career_id'],
+      )!,
+      fixtureId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}fixture_id'],
+      )!,
+      nationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}nation_id'],
+      )!,
+      opponentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}opponent_id'],
+      )!,
+      cycle: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cycle'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}date'],
+      )!,
+      site: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}site'],
+      )!,
+      built: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}built'],
+      )!,
+      stadium: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}stadium'],
+      )!,
+      city: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}city'],
+      )!,
+      seats: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seats'],
+      )!,
+      crowd: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}crowd'],
+      )!,
+      interest: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}interest'],
+      )!,
+      gate: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}gate'],
+      )!,
+      price: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}price'],
+      )!,
+      tag: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tag'],
+      )!,
+      chosen: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}chosen'],
+      )!,
+      atmosphere: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}atmosphere'],
+      )!,
+      badRun: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}bad_run'],
+      )!,
+      homeScore: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}home_score'],
+      ),
+      awayScore: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}away_score'],
+      ),
+    );
+  }
+
+  @override
+  $HomeAttendancesTable createAlias(String alias) {
+    return $HomeAttendancesTable(attachedDatabase, alias);
+  }
+}
+
+class HomeAttendanceRow extends DataClass
+    implements Insertable<HomeAttendanceRow> {
+  final int careerId;
+  final int fixtureId;
+  final int nationId;
+  final int opponentId;
+  final int cycle;
+  final DateTime date;
+  final String site;
+  final bool built;
+  final String stadium;
+  final String city;
+  final int seats;
+  final int crowd;
+
+  /// How many wanted a ticket (above [seats] at a sell-out).
+  final int interest;
+
+  /// Euros taken at the gate.
+  final int gate;
+
+  /// `TicketPrice.name` and `VenueTag.name`.
+  final String price;
+  final String tag;
+
+  /// The manager chose the ground (away from the automatic one).
+  final bool chosen;
+
+  /// The atmosphere, in thousandths.
+  final int atmosphere;
+
+  /// The run the match was played after (see `StadiumVerdictRow.badRun`).
+  final bool badRun;
+  final int? homeScore;
+  final int? awayScore;
+  const HomeAttendanceRow({
+    required this.careerId,
+    required this.fixtureId,
+    required this.nationId,
+    required this.opponentId,
+    required this.cycle,
+    required this.date,
+    required this.site,
+    required this.built,
+    required this.stadium,
+    required this.city,
+    required this.seats,
+    required this.crowd,
+    required this.interest,
+    required this.gate,
+    required this.price,
+    required this.tag,
+    required this.chosen,
+    required this.atmosphere,
+    required this.badRun,
+    this.homeScore,
+    this.awayScore,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['career_id'] = Variable<int>(careerId);
+    map['fixture_id'] = Variable<int>(fixtureId);
+    map['nation_id'] = Variable<int>(nationId);
+    map['opponent_id'] = Variable<int>(opponentId);
+    map['cycle'] = Variable<int>(cycle);
+    map['date'] = Variable<DateTime>(date);
+    map['site'] = Variable<String>(site);
+    map['built'] = Variable<bool>(built);
+    map['stadium'] = Variable<String>(stadium);
+    map['city'] = Variable<String>(city);
+    map['seats'] = Variable<int>(seats);
+    map['crowd'] = Variable<int>(crowd);
+    map['interest'] = Variable<int>(interest);
+    map['gate'] = Variable<int>(gate);
+    map['price'] = Variable<String>(price);
+    map['tag'] = Variable<String>(tag);
+    map['chosen'] = Variable<bool>(chosen);
+    map['atmosphere'] = Variable<int>(atmosphere);
+    map['bad_run'] = Variable<bool>(badRun);
+    if (!nullToAbsent || homeScore != null) {
+      map['home_score'] = Variable<int>(homeScore);
+    }
+    if (!nullToAbsent || awayScore != null) {
+      map['away_score'] = Variable<int>(awayScore);
+    }
+    return map;
+  }
+
+  HomeAttendancesCompanion toCompanion(bool nullToAbsent) {
+    return HomeAttendancesCompanion(
+      careerId: Value(careerId),
+      fixtureId: Value(fixtureId),
+      nationId: Value(nationId),
+      opponentId: Value(opponentId),
+      cycle: Value(cycle),
+      date: Value(date),
+      site: Value(site),
+      built: Value(built),
+      stadium: Value(stadium),
+      city: Value(city),
+      seats: Value(seats),
+      crowd: Value(crowd),
+      interest: Value(interest),
+      gate: Value(gate),
+      price: Value(price),
+      tag: Value(tag),
+      chosen: Value(chosen),
+      atmosphere: Value(atmosphere),
+      badRun: Value(badRun),
+      homeScore: homeScore == null && nullToAbsent
+          ? const Value.absent()
+          : Value(homeScore),
+      awayScore: awayScore == null && nullToAbsent
+          ? const Value.absent()
+          : Value(awayScore),
+    );
+  }
+
+  factory HomeAttendanceRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HomeAttendanceRow(
+      careerId: serializer.fromJson<int>(json['careerId']),
+      fixtureId: serializer.fromJson<int>(json['fixtureId']),
+      nationId: serializer.fromJson<int>(json['nationId']),
+      opponentId: serializer.fromJson<int>(json['opponentId']),
+      cycle: serializer.fromJson<int>(json['cycle']),
+      date: serializer.fromJson<DateTime>(json['date']),
+      site: serializer.fromJson<String>(json['site']),
+      built: serializer.fromJson<bool>(json['built']),
+      stadium: serializer.fromJson<String>(json['stadium']),
+      city: serializer.fromJson<String>(json['city']),
+      seats: serializer.fromJson<int>(json['seats']),
+      crowd: serializer.fromJson<int>(json['crowd']),
+      interest: serializer.fromJson<int>(json['interest']),
+      gate: serializer.fromJson<int>(json['gate']),
+      price: serializer.fromJson<String>(json['price']),
+      tag: serializer.fromJson<String>(json['tag']),
+      chosen: serializer.fromJson<bool>(json['chosen']),
+      atmosphere: serializer.fromJson<int>(json['atmosphere']),
+      badRun: serializer.fromJson<bool>(json['badRun']),
+      homeScore: serializer.fromJson<int?>(json['homeScore']),
+      awayScore: serializer.fromJson<int?>(json['awayScore']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'careerId': serializer.toJson<int>(careerId),
+      'fixtureId': serializer.toJson<int>(fixtureId),
+      'nationId': serializer.toJson<int>(nationId),
+      'opponentId': serializer.toJson<int>(opponentId),
+      'cycle': serializer.toJson<int>(cycle),
+      'date': serializer.toJson<DateTime>(date),
+      'site': serializer.toJson<String>(site),
+      'built': serializer.toJson<bool>(built),
+      'stadium': serializer.toJson<String>(stadium),
+      'city': serializer.toJson<String>(city),
+      'seats': serializer.toJson<int>(seats),
+      'crowd': serializer.toJson<int>(crowd),
+      'interest': serializer.toJson<int>(interest),
+      'gate': serializer.toJson<int>(gate),
+      'price': serializer.toJson<String>(price),
+      'tag': serializer.toJson<String>(tag),
+      'chosen': serializer.toJson<bool>(chosen),
+      'atmosphere': serializer.toJson<int>(atmosphere),
+      'badRun': serializer.toJson<bool>(badRun),
+      'homeScore': serializer.toJson<int?>(homeScore),
+      'awayScore': serializer.toJson<int?>(awayScore),
+    };
+  }
+
+  HomeAttendanceRow copyWith({
+    int? careerId,
+    int? fixtureId,
+    int? nationId,
+    int? opponentId,
+    int? cycle,
+    DateTime? date,
+    String? site,
+    bool? built,
+    String? stadium,
+    String? city,
+    int? seats,
+    int? crowd,
+    int? interest,
+    int? gate,
+    String? price,
+    String? tag,
+    bool? chosen,
+    int? atmosphere,
+    bool? badRun,
+    Value<int?> homeScore = const Value.absent(),
+    Value<int?> awayScore = const Value.absent(),
+  }) => HomeAttendanceRow(
+    careerId: careerId ?? this.careerId,
+    fixtureId: fixtureId ?? this.fixtureId,
+    nationId: nationId ?? this.nationId,
+    opponentId: opponentId ?? this.opponentId,
+    cycle: cycle ?? this.cycle,
+    date: date ?? this.date,
+    site: site ?? this.site,
+    built: built ?? this.built,
+    stadium: stadium ?? this.stadium,
+    city: city ?? this.city,
+    seats: seats ?? this.seats,
+    crowd: crowd ?? this.crowd,
+    interest: interest ?? this.interest,
+    gate: gate ?? this.gate,
+    price: price ?? this.price,
+    tag: tag ?? this.tag,
+    chosen: chosen ?? this.chosen,
+    atmosphere: atmosphere ?? this.atmosphere,
+    badRun: badRun ?? this.badRun,
+    homeScore: homeScore.present ? homeScore.value : this.homeScore,
+    awayScore: awayScore.present ? awayScore.value : this.awayScore,
+  );
+  HomeAttendanceRow copyWithCompanion(HomeAttendancesCompanion data) {
+    return HomeAttendanceRow(
+      careerId: data.careerId.present ? data.careerId.value : this.careerId,
+      fixtureId: data.fixtureId.present ? data.fixtureId.value : this.fixtureId,
+      nationId: data.nationId.present ? data.nationId.value : this.nationId,
+      opponentId: data.opponentId.present
+          ? data.opponentId.value
+          : this.opponentId,
+      cycle: data.cycle.present ? data.cycle.value : this.cycle,
+      date: data.date.present ? data.date.value : this.date,
+      site: data.site.present ? data.site.value : this.site,
+      built: data.built.present ? data.built.value : this.built,
+      stadium: data.stadium.present ? data.stadium.value : this.stadium,
+      city: data.city.present ? data.city.value : this.city,
+      seats: data.seats.present ? data.seats.value : this.seats,
+      crowd: data.crowd.present ? data.crowd.value : this.crowd,
+      interest: data.interest.present ? data.interest.value : this.interest,
+      gate: data.gate.present ? data.gate.value : this.gate,
+      price: data.price.present ? data.price.value : this.price,
+      tag: data.tag.present ? data.tag.value : this.tag,
+      chosen: data.chosen.present ? data.chosen.value : this.chosen,
+      atmosphere: data.atmosphere.present
+          ? data.atmosphere.value
+          : this.atmosphere,
+      badRun: data.badRun.present ? data.badRun.value : this.badRun,
+      homeScore: data.homeScore.present ? data.homeScore.value : this.homeScore,
+      awayScore: data.awayScore.present ? data.awayScore.value : this.awayScore,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HomeAttendanceRow(')
+          ..write('careerId: $careerId, ')
+          ..write('fixtureId: $fixtureId, ')
+          ..write('nationId: $nationId, ')
+          ..write('opponentId: $opponentId, ')
+          ..write('cycle: $cycle, ')
+          ..write('date: $date, ')
+          ..write('site: $site, ')
+          ..write('built: $built, ')
+          ..write('stadium: $stadium, ')
+          ..write('city: $city, ')
+          ..write('seats: $seats, ')
+          ..write('crowd: $crowd, ')
+          ..write('interest: $interest, ')
+          ..write('gate: $gate, ')
+          ..write('price: $price, ')
+          ..write('tag: $tag, ')
+          ..write('chosen: $chosen, ')
+          ..write('atmosphere: $atmosphere, ')
+          ..write('badRun: $badRun, ')
+          ..write('homeScore: $homeScore, ')
+          ..write('awayScore: $awayScore')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    careerId,
+    fixtureId,
+    nationId,
+    opponentId,
+    cycle,
+    date,
+    site,
+    built,
+    stadium,
+    city,
+    seats,
+    crowd,
+    interest,
+    gate,
+    price,
+    tag,
+    chosen,
+    atmosphere,
+    badRun,
+    homeScore,
+    awayScore,
+  ]);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HomeAttendanceRow &&
+          other.careerId == this.careerId &&
+          other.fixtureId == this.fixtureId &&
+          other.nationId == this.nationId &&
+          other.opponentId == this.opponentId &&
+          other.cycle == this.cycle &&
+          other.date == this.date &&
+          other.site == this.site &&
+          other.built == this.built &&
+          other.stadium == this.stadium &&
+          other.city == this.city &&
+          other.seats == this.seats &&
+          other.crowd == this.crowd &&
+          other.interest == this.interest &&
+          other.gate == this.gate &&
+          other.price == this.price &&
+          other.tag == this.tag &&
+          other.chosen == this.chosen &&
+          other.atmosphere == this.atmosphere &&
+          other.badRun == this.badRun &&
+          other.homeScore == this.homeScore &&
+          other.awayScore == this.awayScore);
+}
+
+class HomeAttendancesCompanion extends UpdateCompanion<HomeAttendanceRow> {
+  final Value<int> careerId;
+  final Value<int> fixtureId;
+  final Value<int> nationId;
+  final Value<int> opponentId;
+  final Value<int> cycle;
+  final Value<DateTime> date;
+  final Value<String> site;
+  final Value<bool> built;
+  final Value<String> stadium;
+  final Value<String> city;
+  final Value<int> seats;
+  final Value<int> crowd;
+  final Value<int> interest;
+  final Value<int> gate;
+  final Value<String> price;
+  final Value<String> tag;
+  final Value<bool> chosen;
+  final Value<int> atmosphere;
+  final Value<bool> badRun;
+  final Value<int?> homeScore;
+  final Value<int?> awayScore;
+  final Value<int> rowid;
+  const HomeAttendancesCompanion({
+    this.careerId = const Value.absent(),
+    this.fixtureId = const Value.absent(),
+    this.nationId = const Value.absent(),
+    this.opponentId = const Value.absent(),
+    this.cycle = const Value.absent(),
+    this.date = const Value.absent(),
+    this.site = const Value.absent(),
+    this.built = const Value.absent(),
+    this.stadium = const Value.absent(),
+    this.city = const Value.absent(),
+    this.seats = const Value.absent(),
+    this.crowd = const Value.absent(),
+    this.interest = const Value.absent(),
+    this.gate = const Value.absent(),
+    this.price = const Value.absent(),
+    this.tag = const Value.absent(),
+    this.chosen = const Value.absent(),
+    this.atmosphere = const Value.absent(),
+    this.badRun = const Value.absent(),
+    this.homeScore = const Value.absent(),
+    this.awayScore = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HomeAttendancesCompanion.insert({
+    required int careerId,
+    required int fixtureId,
+    required int nationId,
+    required int opponentId,
+    required int cycle,
+    required DateTime date,
+    required String site,
+    required bool built,
+    required String stadium,
+    required String city,
+    required int seats,
+    required int crowd,
+    required int interest,
+    required int gate,
+    required String price,
+    required String tag,
+    this.chosen = const Value.absent(),
+    required int atmosphere,
+    this.badRun = const Value.absent(),
+    this.homeScore = const Value.absent(),
+    this.awayScore = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : careerId = Value(careerId),
+       fixtureId = Value(fixtureId),
+       nationId = Value(nationId),
+       opponentId = Value(opponentId),
+       cycle = Value(cycle),
+       date = Value(date),
+       site = Value(site),
+       built = Value(built),
+       stadium = Value(stadium),
+       city = Value(city),
+       seats = Value(seats),
+       crowd = Value(crowd),
+       interest = Value(interest),
+       gate = Value(gate),
+       price = Value(price),
+       tag = Value(tag),
+       atmosphere = Value(atmosphere);
+  static Insertable<HomeAttendanceRow> custom({
+    Expression<int>? careerId,
+    Expression<int>? fixtureId,
+    Expression<int>? nationId,
+    Expression<int>? opponentId,
+    Expression<int>? cycle,
+    Expression<DateTime>? date,
+    Expression<String>? site,
+    Expression<bool>? built,
+    Expression<String>? stadium,
+    Expression<String>? city,
+    Expression<int>? seats,
+    Expression<int>? crowd,
+    Expression<int>? interest,
+    Expression<int>? gate,
+    Expression<String>? price,
+    Expression<String>? tag,
+    Expression<bool>? chosen,
+    Expression<int>? atmosphere,
+    Expression<bool>? badRun,
+    Expression<int>? homeScore,
+    Expression<int>? awayScore,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (careerId != null) 'career_id': careerId,
+      if (fixtureId != null) 'fixture_id': fixtureId,
+      if (nationId != null) 'nation_id': nationId,
+      if (opponentId != null) 'opponent_id': opponentId,
+      if (cycle != null) 'cycle': cycle,
+      if (date != null) 'date': date,
+      if (site != null) 'site': site,
+      if (built != null) 'built': built,
+      if (stadium != null) 'stadium': stadium,
+      if (city != null) 'city': city,
+      if (seats != null) 'seats': seats,
+      if (crowd != null) 'crowd': crowd,
+      if (interest != null) 'interest': interest,
+      if (gate != null) 'gate': gate,
+      if (price != null) 'price': price,
+      if (tag != null) 'tag': tag,
+      if (chosen != null) 'chosen': chosen,
+      if (atmosphere != null) 'atmosphere': atmosphere,
+      if (badRun != null) 'bad_run': badRun,
+      if (homeScore != null) 'home_score': homeScore,
+      if (awayScore != null) 'away_score': awayScore,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HomeAttendancesCompanion copyWith({
+    Value<int>? careerId,
+    Value<int>? fixtureId,
+    Value<int>? nationId,
+    Value<int>? opponentId,
+    Value<int>? cycle,
+    Value<DateTime>? date,
+    Value<String>? site,
+    Value<bool>? built,
+    Value<String>? stadium,
+    Value<String>? city,
+    Value<int>? seats,
+    Value<int>? crowd,
+    Value<int>? interest,
+    Value<int>? gate,
+    Value<String>? price,
+    Value<String>? tag,
+    Value<bool>? chosen,
+    Value<int>? atmosphere,
+    Value<bool>? badRun,
+    Value<int?>? homeScore,
+    Value<int?>? awayScore,
+    Value<int>? rowid,
+  }) {
+    return HomeAttendancesCompanion(
+      careerId: careerId ?? this.careerId,
+      fixtureId: fixtureId ?? this.fixtureId,
+      nationId: nationId ?? this.nationId,
+      opponentId: opponentId ?? this.opponentId,
+      cycle: cycle ?? this.cycle,
+      date: date ?? this.date,
+      site: site ?? this.site,
+      built: built ?? this.built,
+      stadium: stadium ?? this.stadium,
+      city: city ?? this.city,
+      seats: seats ?? this.seats,
+      crowd: crowd ?? this.crowd,
+      interest: interest ?? this.interest,
+      gate: gate ?? this.gate,
+      price: price ?? this.price,
+      tag: tag ?? this.tag,
+      chosen: chosen ?? this.chosen,
+      atmosphere: atmosphere ?? this.atmosphere,
+      badRun: badRun ?? this.badRun,
+      homeScore: homeScore ?? this.homeScore,
+      awayScore: awayScore ?? this.awayScore,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (careerId.present) {
+      map['career_id'] = Variable<int>(careerId.value);
+    }
+    if (fixtureId.present) {
+      map['fixture_id'] = Variable<int>(fixtureId.value);
+    }
+    if (nationId.present) {
+      map['nation_id'] = Variable<int>(nationId.value);
+    }
+    if (opponentId.present) {
+      map['opponent_id'] = Variable<int>(opponentId.value);
+    }
+    if (cycle.present) {
+      map['cycle'] = Variable<int>(cycle.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<DateTime>(date.value);
+    }
+    if (site.present) {
+      map['site'] = Variable<String>(site.value);
+    }
+    if (built.present) {
+      map['built'] = Variable<bool>(built.value);
+    }
+    if (stadium.present) {
+      map['stadium'] = Variable<String>(stadium.value);
+    }
+    if (city.present) {
+      map['city'] = Variable<String>(city.value);
+    }
+    if (seats.present) {
+      map['seats'] = Variable<int>(seats.value);
+    }
+    if (crowd.present) {
+      map['crowd'] = Variable<int>(crowd.value);
+    }
+    if (interest.present) {
+      map['interest'] = Variable<int>(interest.value);
+    }
+    if (gate.present) {
+      map['gate'] = Variable<int>(gate.value);
+    }
+    if (price.present) {
+      map['price'] = Variable<String>(price.value);
+    }
+    if (tag.present) {
+      map['tag'] = Variable<String>(tag.value);
+    }
+    if (chosen.present) {
+      map['chosen'] = Variable<bool>(chosen.value);
+    }
+    if (atmosphere.present) {
+      map['atmosphere'] = Variable<int>(atmosphere.value);
+    }
+    if (badRun.present) {
+      map['bad_run'] = Variable<bool>(badRun.value);
+    }
+    if (homeScore.present) {
+      map['home_score'] = Variable<int>(homeScore.value);
+    }
+    if (awayScore.present) {
+      map['away_score'] = Variable<int>(awayScore.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HomeAttendancesCompanion(')
+          ..write('careerId: $careerId, ')
+          ..write('fixtureId: $fixtureId, ')
+          ..write('nationId: $nationId, ')
+          ..write('opponentId: $opponentId, ')
+          ..write('cycle: $cycle, ')
+          ..write('date: $date, ')
+          ..write('site: $site, ')
+          ..write('built: $built, ')
+          ..write('stadium: $stadium, ')
+          ..write('city: $city, ')
+          ..write('seats: $seats, ')
+          ..write('crowd: $crowd, ')
+          ..write('interest: $interest, ')
+          ..write('gate: $gate, ')
+          ..write('price: $price, ')
+          ..write('tag: $tag, ')
+          ..write('chosen: $chosen, ')
+          ..write('atmosphere: $atmosphere, ')
+          ..write('badRun: $badRun, ')
+          ..write('homeScore: $homeScore, ')
+          ..write('awayScore: $awayScore, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -24801,6 +26558,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $YouthHonoursTable youthHonours = $YouthHonoursTable(this);
+  late final $StadiumConditionsTable stadiumConditions =
+      $StadiumConditionsTable(this);
+  late final $HomeAttendancesTable homeAttendances = $HomeAttendancesTable(
+    this,
+  );
   late final Index managerSpellsNation = Index(
     'manager_spells_nation',
     'CREATE INDEX manager_spells_nation ON manager_spells (career_id, nation_id)',
@@ -24862,6 +26624,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     youthFixtures,
     youthPlayerStats,
     youthHonours,
+    stadiumConditions,
+    homeAttendances,
     managerSpellsNation,
   ];
   @override
@@ -25201,6 +26965,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('youth_honours', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'careers',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('stadium_conditions', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'careers',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('home_attendances', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -26924,6 +28702,47 @@ final class $$CareersTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$StadiumConditionsTable, List<StadiumConditionRow>>
+  _stadiumConditionsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.stadiumConditions,
+        aliasName: 'careers__id__stadium_conditions__career_id',
+      );
+
+  $$StadiumConditionsTableProcessedTableManager get stadiumConditionsRefs {
+    final manager = $$StadiumConditionsTableTableManager(
+      $_db,
+      $_db.stadiumConditions,
+    ).filter((f) => f.careerId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _stadiumConditionsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$HomeAttendancesTable, List<HomeAttendanceRow>>
+  _homeAttendancesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.homeAttendances,
+    aliasName: 'careers__id__home_attendances__career_id',
+  );
+
+  $$HomeAttendancesTableProcessedTableManager get homeAttendancesRefs {
+    final manager = $$HomeAttendancesTableTableManager(
+      $_db,
+      $_db.homeAttendances,
+    ).filter((f) => f.careerId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _homeAttendancesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$CareersTableFilterComposer
@@ -28126,6 +29945,56 @@ class $$CareersTableFilterComposer
           }) => $$YouthHonoursTableFilterComposer(
             $db: $db,
             $table: $db.youthHonours,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> stadiumConditionsRefs(
+    Expression<bool> Function($$StadiumConditionsTableFilterComposer f) f,
+  ) {
+    final $$StadiumConditionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.stadiumConditions,
+      getReferencedColumn: (t) => t.careerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StadiumConditionsTableFilterComposer(
+            $db: $db,
+            $table: $db.stadiumConditions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> homeAttendancesRefs(
+    Expression<bool> Function($$HomeAttendancesTableFilterComposer f) f,
+  ) {
+    final $$HomeAttendancesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.homeAttendances,
+      getReferencedColumn: (t) => t.careerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HomeAttendancesTableFilterComposer(
+            $db: $db,
+            $table: $db.homeAttendances,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -29496,6 +31365,57 @@ class $$CareersTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> stadiumConditionsRefs<T extends Object>(
+    Expression<T> Function($$StadiumConditionsTableAnnotationComposer a) f,
+  ) {
+    final $$StadiumConditionsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.stadiumConditions,
+          getReferencedColumn: (t) => t.careerId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StadiumConditionsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.stadiumConditions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> homeAttendancesRefs<T extends Object>(
+    Expression<T> Function($$HomeAttendancesTableAnnotationComposer a) f,
+  ) {
+    final $$HomeAttendancesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.homeAttendances,
+      getReferencedColumn: (t) => t.careerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HomeAttendancesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.homeAttendances,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CareersTableTableManager
@@ -29555,6 +31475,8 @@ class $$CareersTableTableManager
             bool youthFixturesRefs,
             bool youthPlayerStatsRefs,
             bool youthHonoursRefs,
+            bool stadiumConditionsRefs,
+            bool homeAttendancesRefs,
           })
         > {
   $$CareersTableTableManager(_$AppDatabase db, $CareersTable table)
@@ -29733,6 +31655,8 @@ class $$CareersTableTableManager
                 youthFixturesRefs = false,
                 youthPlayerStatsRefs = false,
                 youthHonoursRefs = false,
+                stadiumConditionsRefs = false,
+                homeAttendancesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -29779,6 +31703,8 @@ class $$CareersTableTableManager
                     if (youthFixturesRefs) db.youthFixtures,
                     if (youthPlayerStatsRefs) db.youthPlayerStats,
                     if (youthHonoursRefs) db.youthHonours,
+                    if (stadiumConditionsRefs) db.stadiumConditions,
+                    if (homeAttendancesRefs) db.homeAttendances,
                   ],
                   addJoins:
                       <
@@ -30696,6 +32622,48 @@ class $$CareersTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (stadiumConditionsRefs)
+                        await $_getPrefetchedData<
+                          CareerRow,
+                          $CareersTable,
+                          StadiumConditionRow
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CareersTableReferences
+                              ._stadiumConditionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CareersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).stadiumConditionsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.careerId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (homeAttendancesRefs)
+                        await $_getPrefetchedData<
+                          CareerRow,
+                          $CareersTable,
+                          HomeAttendanceRow
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CareersTableReferences
+                              ._homeAttendancesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CareersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).homeAttendancesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.careerId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -30760,6 +32728,8 @@ typedef $$CareersTableProcessedTableManager =
         bool youthFixturesRefs,
         bool youthPlayerStatsRefs,
         bool youthHonoursRefs,
+        bool stadiumConditionsRefs,
+        bool homeAttendancesRefs,
       })
     >;
 typedef $$CompetitionsTableCreateCompanionBuilder =
@@ -49687,6 +51657,1074 @@ typedef $$YouthHonoursTableProcessedTableManager =
       YouthHonourRow,
       PrefetchHooks Function({bool careerId})
     >;
+typedef $$StadiumConditionsTableCreateCompanionBuilder =
+    StadiumConditionsCompanion Function({
+      required int careerId,
+      required int nationId,
+      required String site,
+      required bool built,
+      required int pitch,
+      required int stands,
+      required int roof,
+      required int facilities,
+      required int access,
+      required DateTime asOf,
+      Value<int> rowid,
+    });
+typedef $$StadiumConditionsTableUpdateCompanionBuilder =
+    StadiumConditionsCompanion Function({
+      Value<int> careerId,
+      Value<int> nationId,
+      Value<String> site,
+      Value<bool> built,
+      Value<int> pitch,
+      Value<int> stands,
+      Value<int> roof,
+      Value<int> facilities,
+      Value<int> access,
+      Value<DateTime> asOf,
+      Value<int> rowid,
+    });
+
+final class $$StadiumConditionsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $StadiumConditionsTable,
+          StadiumConditionRow
+        > {
+  $$StadiumConditionsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $CareersTable _careerIdTable(_$AppDatabase db) =>
+      db.careers.createAlias('stadium_conditions__career_id__careers__id');
+
+  $$CareersTableProcessedTableManager get careerId {
+    final $_column = $_itemColumn<int>('career_id')!;
+
+    final manager = $$CareersTableTableManager(
+      $_db,
+      $_db.careers,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_careerIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$StadiumConditionsTableFilterComposer
+    extends Composer<_$AppDatabase, $StadiumConditionsTable> {
+  $$StadiumConditionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get nationId => $composableBuilder(
+    column: $table.nationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get site => $composableBuilder(
+    column: $table.site,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get built => $composableBuilder(
+    column: $table.built,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pitch => $composableBuilder(
+    column: $table.pitch,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get stands => $composableBuilder(
+    column: $table.stands,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get roof => $composableBuilder(
+    column: $table.roof,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get facilities => $composableBuilder(
+    column: $table.facilities,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get access => $composableBuilder(
+    column: $table.access,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get asOf => $composableBuilder(
+    column: $table.asOf,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CareersTableFilterComposer get careerId {
+    final $$CareersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableFilterComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StadiumConditionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $StadiumConditionsTable> {
+  $$StadiumConditionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get nationId => $composableBuilder(
+    column: $table.nationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get site => $composableBuilder(
+    column: $table.site,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get built => $composableBuilder(
+    column: $table.built,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pitch => $composableBuilder(
+    column: $table.pitch,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get stands => $composableBuilder(
+    column: $table.stands,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get roof => $composableBuilder(
+    column: $table.roof,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get facilities => $composableBuilder(
+    column: $table.facilities,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get access => $composableBuilder(
+    column: $table.access,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get asOf => $composableBuilder(
+    column: $table.asOf,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CareersTableOrderingComposer get careerId {
+    final $$CareersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableOrderingComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StadiumConditionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $StadiumConditionsTable> {
+  $$StadiumConditionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get nationId =>
+      $composableBuilder(column: $table.nationId, builder: (column) => column);
+
+  GeneratedColumn<String> get site =>
+      $composableBuilder(column: $table.site, builder: (column) => column);
+
+  GeneratedColumn<bool> get built =>
+      $composableBuilder(column: $table.built, builder: (column) => column);
+
+  GeneratedColumn<int> get pitch =>
+      $composableBuilder(column: $table.pitch, builder: (column) => column);
+
+  GeneratedColumn<int> get stands =>
+      $composableBuilder(column: $table.stands, builder: (column) => column);
+
+  GeneratedColumn<int> get roof =>
+      $composableBuilder(column: $table.roof, builder: (column) => column);
+
+  GeneratedColumn<int> get facilities => $composableBuilder(
+    column: $table.facilities,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get access =>
+      $composableBuilder(column: $table.access, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get asOf =>
+      $composableBuilder(column: $table.asOf, builder: (column) => column);
+
+  $$CareersTableAnnotationComposer get careerId {
+    final $$CareersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StadiumConditionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $StadiumConditionsTable,
+          StadiumConditionRow,
+          $$StadiumConditionsTableFilterComposer,
+          $$StadiumConditionsTableOrderingComposer,
+          $$StadiumConditionsTableAnnotationComposer,
+          $$StadiumConditionsTableCreateCompanionBuilder,
+          $$StadiumConditionsTableUpdateCompanionBuilder,
+          (StadiumConditionRow, $$StadiumConditionsTableReferences),
+          StadiumConditionRow,
+          PrefetchHooks Function({bool careerId})
+        > {
+  $$StadiumConditionsTableTableManager(
+    _$AppDatabase db,
+    $StadiumConditionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StadiumConditionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StadiumConditionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StadiumConditionsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> careerId = const Value.absent(),
+                Value<int> nationId = const Value.absent(),
+                Value<String> site = const Value.absent(),
+                Value<bool> built = const Value.absent(),
+                Value<int> pitch = const Value.absent(),
+                Value<int> stands = const Value.absent(),
+                Value<int> roof = const Value.absent(),
+                Value<int> facilities = const Value.absent(),
+                Value<int> access = const Value.absent(),
+                Value<DateTime> asOf = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StadiumConditionsCompanion(
+                careerId: careerId,
+                nationId: nationId,
+                site: site,
+                built: built,
+                pitch: pitch,
+                stands: stands,
+                roof: roof,
+                facilities: facilities,
+                access: access,
+                asOf: asOf,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int careerId,
+                required int nationId,
+                required String site,
+                required bool built,
+                required int pitch,
+                required int stands,
+                required int roof,
+                required int facilities,
+                required int access,
+                required DateTime asOf,
+                Value<int> rowid = const Value.absent(),
+              }) => StadiumConditionsCompanion.insert(
+                careerId: careerId,
+                nationId: nationId,
+                site: site,
+                built: built,
+                pitch: pitch,
+                stands: stands,
+                roof: roof,
+                facilities: facilities,
+                access: access,
+                asOf: asOf,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$StadiumConditionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({careerId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (careerId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.careerId,
+                                referencedTable:
+                                    $$StadiumConditionsTableReferences
+                                        ._careerIdTable(db),
+                                referencedColumn:
+                                    $$StadiumConditionsTableReferences
+                                        ._careerIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$StadiumConditionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $StadiumConditionsTable,
+      StadiumConditionRow,
+      $$StadiumConditionsTableFilterComposer,
+      $$StadiumConditionsTableOrderingComposer,
+      $$StadiumConditionsTableAnnotationComposer,
+      $$StadiumConditionsTableCreateCompanionBuilder,
+      $$StadiumConditionsTableUpdateCompanionBuilder,
+      (StadiumConditionRow, $$StadiumConditionsTableReferences),
+      StadiumConditionRow,
+      PrefetchHooks Function({bool careerId})
+    >;
+typedef $$HomeAttendancesTableCreateCompanionBuilder =
+    HomeAttendancesCompanion Function({
+      required int careerId,
+      required int fixtureId,
+      required int nationId,
+      required int opponentId,
+      required int cycle,
+      required DateTime date,
+      required String site,
+      required bool built,
+      required String stadium,
+      required String city,
+      required int seats,
+      required int crowd,
+      required int interest,
+      required int gate,
+      required String price,
+      required String tag,
+      Value<bool> chosen,
+      required int atmosphere,
+      Value<bool> badRun,
+      Value<int?> homeScore,
+      Value<int?> awayScore,
+      Value<int> rowid,
+    });
+typedef $$HomeAttendancesTableUpdateCompanionBuilder =
+    HomeAttendancesCompanion Function({
+      Value<int> careerId,
+      Value<int> fixtureId,
+      Value<int> nationId,
+      Value<int> opponentId,
+      Value<int> cycle,
+      Value<DateTime> date,
+      Value<String> site,
+      Value<bool> built,
+      Value<String> stadium,
+      Value<String> city,
+      Value<int> seats,
+      Value<int> crowd,
+      Value<int> interest,
+      Value<int> gate,
+      Value<String> price,
+      Value<String> tag,
+      Value<bool> chosen,
+      Value<int> atmosphere,
+      Value<bool> badRun,
+      Value<int?> homeScore,
+      Value<int?> awayScore,
+      Value<int> rowid,
+    });
+
+final class $$HomeAttendancesTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $HomeAttendancesTable,
+          HomeAttendanceRow
+        > {
+  $$HomeAttendancesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $CareersTable _careerIdTable(_$AppDatabase db) =>
+      db.careers.createAlias('home_attendances__career_id__careers__id');
+
+  $$CareersTableProcessedTableManager get careerId {
+    final $_column = $_itemColumn<int>('career_id')!;
+
+    final manager = $$CareersTableTableManager(
+      $_db,
+      $_db.careers,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_careerIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$HomeAttendancesTableFilterComposer
+    extends Composer<_$AppDatabase, $HomeAttendancesTable> {
+  $$HomeAttendancesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get fixtureId => $composableBuilder(
+    column: $table.fixtureId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get nationId => $composableBuilder(
+    column: $table.nationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get opponentId => $composableBuilder(
+    column: $table.opponentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get site => $composableBuilder(
+    column: $table.site,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get built => $composableBuilder(
+    column: $table.built,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get stadium => $composableBuilder(
+    column: $table.stadium,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get city => $composableBuilder(
+    column: $table.city,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get seats => $composableBuilder(
+    column: $table.seats,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get crowd => $composableBuilder(
+    column: $table.crowd,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get interest => $composableBuilder(
+    column: $table.interest,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get gate => $composableBuilder(
+    column: $table.gate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get price => $composableBuilder(
+    column: $table.price,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tag => $composableBuilder(
+    column: $table.tag,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get chosen => $composableBuilder(
+    column: $table.chosen,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get atmosphere => $composableBuilder(
+    column: $table.atmosphere,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get badRun => $composableBuilder(
+    column: $table.badRun,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get homeScore => $composableBuilder(
+    column: $table.homeScore,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get awayScore => $composableBuilder(
+    column: $table.awayScore,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CareersTableFilterComposer get careerId {
+    final $$CareersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableFilterComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HomeAttendancesTableOrderingComposer
+    extends Composer<_$AppDatabase, $HomeAttendancesTable> {
+  $$HomeAttendancesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get fixtureId => $composableBuilder(
+    column: $table.fixtureId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get nationId => $composableBuilder(
+    column: $table.nationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get opponentId => $composableBuilder(
+    column: $table.opponentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get site => $composableBuilder(
+    column: $table.site,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get built => $composableBuilder(
+    column: $table.built,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get stadium => $composableBuilder(
+    column: $table.stadium,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get city => $composableBuilder(
+    column: $table.city,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get seats => $composableBuilder(
+    column: $table.seats,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get crowd => $composableBuilder(
+    column: $table.crowd,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get interest => $composableBuilder(
+    column: $table.interest,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get gate => $composableBuilder(
+    column: $table.gate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get price => $composableBuilder(
+    column: $table.price,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tag => $composableBuilder(
+    column: $table.tag,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get chosen => $composableBuilder(
+    column: $table.chosen,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get atmosphere => $composableBuilder(
+    column: $table.atmosphere,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get badRun => $composableBuilder(
+    column: $table.badRun,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get homeScore => $composableBuilder(
+    column: $table.homeScore,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get awayScore => $composableBuilder(
+    column: $table.awayScore,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CareersTableOrderingComposer get careerId {
+    final $$CareersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableOrderingComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HomeAttendancesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HomeAttendancesTable> {
+  $$HomeAttendancesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get fixtureId =>
+      $composableBuilder(column: $table.fixtureId, builder: (column) => column);
+
+  GeneratedColumn<int> get nationId =>
+      $composableBuilder(column: $table.nationId, builder: (column) => column);
+
+  GeneratedColumn<int> get opponentId => $composableBuilder(
+    column: $table.opponentId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get cycle =>
+      $composableBuilder(column: $table.cycle, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<String> get site =>
+      $composableBuilder(column: $table.site, builder: (column) => column);
+
+  GeneratedColumn<bool> get built =>
+      $composableBuilder(column: $table.built, builder: (column) => column);
+
+  GeneratedColumn<String> get stadium =>
+      $composableBuilder(column: $table.stadium, builder: (column) => column);
+
+  GeneratedColumn<String> get city =>
+      $composableBuilder(column: $table.city, builder: (column) => column);
+
+  GeneratedColumn<int> get seats =>
+      $composableBuilder(column: $table.seats, builder: (column) => column);
+
+  GeneratedColumn<int> get crowd =>
+      $composableBuilder(column: $table.crowd, builder: (column) => column);
+
+  GeneratedColumn<int> get interest =>
+      $composableBuilder(column: $table.interest, builder: (column) => column);
+
+  GeneratedColumn<int> get gate =>
+      $composableBuilder(column: $table.gate, builder: (column) => column);
+
+  GeneratedColumn<String> get price =>
+      $composableBuilder(column: $table.price, builder: (column) => column);
+
+  GeneratedColumn<String> get tag =>
+      $composableBuilder(column: $table.tag, builder: (column) => column);
+
+  GeneratedColumn<bool> get chosen =>
+      $composableBuilder(column: $table.chosen, builder: (column) => column);
+
+  GeneratedColumn<int> get atmosphere => $composableBuilder(
+    column: $table.atmosphere,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get badRun =>
+      $composableBuilder(column: $table.badRun, builder: (column) => column);
+
+  GeneratedColumn<int> get homeScore =>
+      $composableBuilder(column: $table.homeScore, builder: (column) => column);
+
+  GeneratedColumn<int> get awayScore =>
+      $composableBuilder(column: $table.awayScore, builder: (column) => column);
+
+  $$CareersTableAnnotationComposer get careerId {
+    final $$CareersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HomeAttendancesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $HomeAttendancesTable,
+          HomeAttendanceRow,
+          $$HomeAttendancesTableFilterComposer,
+          $$HomeAttendancesTableOrderingComposer,
+          $$HomeAttendancesTableAnnotationComposer,
+          $$HomeAttendancesTableCreateCompanionBuilder,
+          $$HomeAttendancesTableUpdateCompanionBuilder,
+          (HomeAttendanceRow, $$HomeAttendancesTableReferences),
+          HomeAttendanceRow,
+          PrefetchHooks Function({bool careerId})
+        > {
+  $$HomeAttendancesTableTableManager(
+    _$AppDatabase db,
+    $HomeAttendancesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HomeAttendancesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HomeAttendancesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HomeAttendancesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> careerId = const Value.absent(),
+                Value<int> fixtureId = const Value.absent(),
+                Value<int> nationId = const Value.absent(),
+                Value<int> opponentId = const Value.absent(),
+                Value<int> cycle = const Value.absent(),
+                Value<DateTime> date = const Value.absent(),
+                Value<String> site = const Value.absent(),
+                Value<bool> built = const Value.absent(),
+                Value<String> stadium = const Value.absent(),
+                Value<String> city = const Value.absent(),
+                Value<int> seats = const Value.absent(),
+                Value<int> crowd = const Value.absent(),
+                Value<int> interest = const Value.absent(),
+                Value<int> gate = const Value.absent(),
+                Value<String> price = const Value.absent(),
+                Value<String> tag = const Value.absent(),
+                Value<bool> chosen = const Value.absent(),
+                Value<int> atmosphere = const Value.absent(),
+                Value<bool> badRun = const Value.absent(),
+                Value<int?> homeScore = const Value.absent(),
+                Value<int?> awayScore = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HomeAttendancesCompanion(
+                careerId: careerId,
+                fixtureId: fixtureId,
+                nationId: nationId,
+                opponentId: opponentId,
+                cycle: cycle,
+                date: date,
+                site: site,
+                built: built,
+                stadium: stadium,
+                city: city,
+                seats: seats,
+                crowd: crowd,
+                interest: interest,
+                gate: gate,
+                price: price,
+                tag: tag,
+                chosen: chosen,
+                atmosphere: atmosphere,
+                badRun: badRun,
+                homeScore: homeScore,
+                awayScore: awayScore,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int careerId,
+                required int fixtureId,
+                required int nationId,
+                required int opponentId,
+                required int cycle,
+                required DateTime date,
+                required String site,
+                required bool built,
+                required String stadium,
+                required String city,
+                required int seats,
+                required int crowd,
+                required int interest,
+                required int gate,
+                required String price,
+                required String tag,
+                Value<bool> chosen = const Value.absent(),
+                required int atmosphere,
+                Value<bool> badRun = const Value.absent(),
+                Value<int?> homeScore = const Value.absent(),
+                Value<int?> awayScore = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HomeAttendancesCompanion.insert(
+                careerId: careerId,
+                fixtureId: fixtureId,
+                nationId: nationId,
+                opponentId: opponentId,
+                cycle: cycle,
+                date: date,
+                site: site,
+                built: built,
+                stadium: stadium,
+                city: city,
+                seats: seats,
+                crowd: crowd,
+                interest: interest,
+                gate: gate,
+                price: price,
+                tag: tag,
+                chosen: chosen,
+                atmosphere: atmosphere,
+                badRun: badRun,
+                homeScore: homeScore,
+                awayScore: awayScore,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$HomeAttendancesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({careerId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (careerId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.careerId,
+                                referencedTable:
+                                    $$HomeAttendancesTableReferences
+                                        ._careerIdTable(db),
+                                referencedColumn:
+                                    $$HomeAttendancesTableReferences
+                                        ._careerIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$HomeAttendancesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $HomeAttendancesTable,
+      HomeAttendanceRow,
+      $$HomeAttendancesTableFilterComposer,
+      $$HomeAttendancesTableOrderingComposer,
+      $$HomeAttendancesTableAnnotationComposer,
+      $$HomeAttendancesTableCreateCompanionBuilder,
+      $$HomeAttendancesTableUpdateCompanionBuilder,
+      (HomeAttendanceRow, $$HomeAttendancesTableReferences),
+      HomeAttendanceRow,
+      PrefetchHooks Function({bool careerId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -49795,4 +52833,8 @@ class $AppDatabaseManager {
       $$YouthPlayerStatsTableTableManager(_db, _db.youthPlayerStats);
   $$YouthHonoursTableTableManager get youthHonours =>
       $$YouthHonoursTableTableManager(_db, _db.youthHonours);
+  $$StadiumConditionsTableTableManager get stadiumConditions =>
+      $$StadiumConditionsTableTableManager(_db, _db.stadiumConditions);
+  $$HomeAttendancesTableTableManager get homeAttendances =>
+      $$HomeAttendancesTableTableManager(_db, _db.homeAttendances);
 }

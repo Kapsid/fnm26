@@ -19500,6 +19500,1246 @@ class Shape70 extends i0.VersionedTable {
       columnsByName['runner_up_id']! as i1.GeneratedColumn<int>;
 }
 
+final class Schema63 extends i0.VersionedSchema {
+  Schema63({required super.database}) : super(version: 63);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    nations,
+    players,
+    careers,
+    competitions,
+    qualifyingGroups,
+    groupMembers,
+    fixtures,
+    tactics,
+    lineupSlots,
+    callUps,
+    callUpDrafts,
+    trainingCampChoices,
+    goalEvents,
+    matchIncidents,
+    honours,
+    drawsWatched,
+    playerAbsences,
+    rankPoints,
+    seedRankings,
+    rankingReleases,
+    achievements,
+    appearances,
+    tournamentAppearances,
+    messages,
+    careerStints,
+    playerRatings,
+    federationInvestments,
+    matchTeamStats,
+    nationsCupTiers,
+    naturalizedPlayers,
+    tacticFamiliarities,
+    pressAnswers,
+    pressStatements,
+    pressConferences,
+    playerHonours,
+    tacticLibrary,
+    worldPacks,
+    worldPackTrophies,
+    careerWorlds,
+    careerWorldTrophies,
+    worldManagers,
+    managerSpells,
+    managerTies,
+    packVersions,
+    packVersionImages,
+    drawSlots,
+    positionStarts,
+    youthTeams,
+    youthPlayerMarks,
+    youthFixtures,
+    youthPlayerStats,
+    youthHonours,
+    stadiumConditions,
+    homeAttendances,
+    managerSpellsNation,
+  ];
+  late final Shape0 nations = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'nations',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_4,
+        _column_5,
+        _column_6,
+        _column_7,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape1 players = Shape1(
+    source: i0.VersionedTable(
+      entityName: 'players',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_8,
+        _column_1,
+        _column_9,
+        _column_10,
+        _column_11,
+        _column_12,
+        _column_13,
+        _column_14,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape54 careers = Shape54(
+    source: i0.VersionedTable(
+      entityName: 'careers',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_15,
+        _column_16,
+        _column_17,
+        _column_18,
+        _column_19,
+        _column_20,
+        _column_21,
+        _column_22,
+        _column_23,
+        _column_24,
+        _column_122,
+        _column_123,
+        _column_124,
+        _column_125,
+        _column_126,
+        _column_127,
+        _column_128,
+        _column_129,
+        _column_130,
+        _column_132,
+        _column_133,
+        _column_134,
+        _column_136,
+        _column_152,
+        _column_153,
+        _column_179,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape55 competitions = Shape55(
+    source: i0.VersionedTable(
+      entityName: 'competitions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_15,
+        _column_25,
+        _column_3,
+        _column_1,
+        _column_26,
+        _column_27,
+        _column_180,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape4 qualifyingGroups = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'qualifying_groups',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_15, _column_28, _column_1],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape5 groupMembers = Shape5(
+    source: i0.VersionedTable(
+      entityName: 'group_members',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(group_id, nation_id)'],
+      columns: [_column_29, _column_30],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape59 fixtures = Shape59(
+    source: i0.VersionedTable(
+      entityName: 'fixtures',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_15,
+        _column_25,
+        _column_31,
+        _column_32,
+        _column_33,
+        _column_34,
+        _column_35,
+        _column_36,
+        _column_37,
+        _column_38,
+        _column_39,
+        _column_40,
+        _column_41,
+        _column_42,
+        _column_43,
+        _column_196,
+        _column_197,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape60 tactics = Shape60(
+    source: i0.VersionedTable(
+      entityName: 'tactics',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, team_id)'],
+      columns: [
+        _column_25,
+        _column_44,
+        _column_45,
+        _column_46,
+        _column_47,
+        _column_48,
+        _column_49,
+        _column_50,
+        _column_51,
+        _column_198,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape61 lineupSlots = Shape61(
+    source: i0.VersionedTable(
+      entityName: 'lineup_slots',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, team_id, slot)'],
+      columns: [_column_25, _column_52, _column_53, _column_198],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape62 callUps = Shape62(
+    source: i0.VersionedTable(
+      entityName: 'call_ups',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, team_id, player_id)'],
+      columns: [_column_25, _column_54, _column_198],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape63 callUpDrafts = Shape63(
+    source: i0.VersionedTable(
+      entityName: 'call_up_drafts',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [
+        'PRIMARY KEY(career_id, team_id, draft_key, player_id)',
+      ],
+      columns: [_column_25, _column_55, _column_54, _column_198],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape11 trainingCampChoices = Shape11(
+    source: i0.VersionedTable(
+      entityName: 'training_camp_choices',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, cycle, tournament)'],
+      columns: [_column_25, _column_56, _column_57, _column_58, _column_59],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape12 goalEvents = Shape12(
+    source: i0.VersionedTable(
+      entityName: 'goal_events',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_15,
+        _column_25,
+        _column_31,
+        _column_60,
+        _column_30,
+        _column_54,
+        _column_61,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape38 matchIncidents = Shape38(
+    source: i0.VersionedTable(
+      entityName: 'match_incidents',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_15,
+        _column_25,
+        _column_60,
+        _column_30,
+        _column_54,
+        _column_61,
+        _column_138,
+        _column_139,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape37 honours = Shape37(
+    source: i0.VersionedTable(
+      entityName: 'honours',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_15,
+        _column_25,
+        _column_62,
+        _column_63,
+        _column_64,
+        _column_65,
+        _column_66,
+        _column_67,
+        _column_68,
+        _column_137,
+        _column_69,
+        _column_70,
+        _column_71,
+        _column_72,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape14 drawsWatched = Shape14(
+    source: i0.VersionedTable(
+      entityName: 'draws_watched',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, cycle, kind)'],
+      columns: [_column_25, _column_56, _column_73],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape64 playerAbsences = Shape64(
+    source: i0.VersionedTable(
+      entityName: 'player_absences',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, team_id, player_id)'],
+      columns: [
+        _column_25,
+        _column_54,
+        _column_74,
+        _column_75,
+        _column_76,
+        _column_198,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape16 rankPoints = Shape16(
+    source: i0.VersionedTable(
+      entityName: 'rank_points',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, nation_id)'],
+      columns: [_column_25, _column_30, _column_77],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape17 seedRankings = Shape17(
+    source: i0.VersionedTable(
+      entityName: 'seed_rankings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, cycle, nation_id)'],
+      columns: [_column_25, _column_56, _column_30, _column_78],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape18 rankingReleases = Shape18(
+    source: i0.VersionedTable(
+      entityName: 'ranking_releases',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, published_on)'],
+      columns: [
+        _column_25,
+        _column_79,
+        _column_27,
+        _column_80,
+        _column_81,
+        _column_82,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape19 achievements = Shape19(
+    source: i0.VersionedTable(
+      entityName: 'achievements',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, achievement_id)'],
+      columns: [_column_25, _column_83, _column_84],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape20 appearances = Shape20(
+    source: i0.VersionedTable(
+      entityName: 'appearances',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, player_id)'],
+      columns: [_column_25, _column_30, _column_54, _column_85],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape21 tournamentAppearances = Shape21(
+    source: i0.VersionedTable(
+      entityName: 'tournament_appearances',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, competition_id, player_id)'],
+      columns: [
+        _column_25,
+        _column_86,
+        _column_30,
+        _column_54,
+        _column_87,
+        _column_88,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape39 messages = Shape39(
+    source: i0.VersionedTable(
+      entityName: 'messages',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['UNIQUE(career_id, dedup_key)'],
+      columns: [
+        _column_15,
+        _column_25,
+        _column_89,
+        _column_90,
+        _column_91,
+        _column_92,
+        _column_140,
+        _column_62,
+        _column_93,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape23 careerStints = Shape23(
+    source: i0.VersionedTable(
+      entityName: 'career_stints',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, cycle)'],
+      columns: [_column_25, _column_56, _column_30],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape57 playerRatings = Shape57(
+    source: i0.VersionedTable(
+      entityName: 'player_ratings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, fixture_id, player_id)'],
+      columns: [
+        _column_25,
+        _column_60,
+        _column_54,
+        _column_80,
+        _column_94,
+        _column_95,
+        _column_96,
+        _column_97,
+        _column_98,
+        _column_74,
+        _column_99,
+        _column_188,
+        _column_189,
+        _column_190,
+        _column_191,
+        _column_192,
+        _column_193,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape25 federationInvestments = Shape25(
+    source: i0.VersionedTable(
+      entityName: 'federation_investments',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, cycle)'],
+      columns: [
+        _column_25,
+        _column_56,
+        _column_100,
+        _column_101,
+        _column_102,
+        _column_103,
+        _column_104,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape26 matchTeamStats = Shape26(
+    source: i0.VersionedTable(
+      entityName: 'match_team_stats',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, fixture_id)'],
+      columns: [
+        _column_25,
+        _column_60,
+        _column_105,
+        _column_106,
+        _column_107,
+        _column_108,
+        _column_109,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape27 nationsCupTiers = Shape27(
+    source: i0.VersionedTable(
+      entityName: 'nations_cup_tiers',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, nation_id)'],
+      columns: [_column_25, _column_30, _column_110],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape28 naturalizedPlayers = Shape28(
+    source: i0.VersionedTable(
+      entityName: 'naturalized_players',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, player_id)'],
+      columns: [_column_25, _column_54, _column_111, _column_56, _column_112],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape65 tacticFamiliarities = Shape65(
+    source: i0.VersionedTable(
+      entityName: 'tactic_familiarities',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, team_id, formation)'],
+      columns: [
+        _column_25,
+        _column_44,
+        _column_113,
+        _column_114,
+        _column_115,
+        _column_198,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape30 pressAnswers = Shape30(
+    source: i0.VersionedTable(
+      entityName: 'press_answers',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_15,
+        _column_25,
+        _column_56,
+        _column_116,
+        _column_117,
+        _column_118,
+        _column_119,
+        _column_120,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape42 pressStatements = Shape42(
+    source: i0.VersionedTable(
+      entityName: 'press_statements',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_15,
+        _column_25,
+        _column_56,
+        _column_30,
+        _column_73,
+        _column_53,
+        _column_141,
+        _column_142,
+        _column_143,
+        _column_144,
+        _column_145,
+        _column_149,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape41 pressConferences = Shape41(
+    source: i0.VersionedTable(
+      entityName: 'press_conferences',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_15,
+        _column_25,
+        _column_56,
+        _column_146,
+        _column_147,
+        _column_148,
+        _column_112,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape31 playerHonours = Shape31(
+    source: i0.VersionedTable(
+      entityName: 'player_honours',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [
+        'PRIMARY KEY(career_id, kind, competition, year, player_id)',
+      ],
+      columns: [
+        _column_25,
+        _column_54,
+        _column_30,
+        _column_73,
+        _column_121,
+        _column_62,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape43 tacticLibrary = Shape43(
+    source: i0.VersionedTable(
+      entityName: 'tactic_library',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_15, _column_1, _column_150, _column_151],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape45 worldPacks = Shape45(
+    source: i0.VersionedTable(
+      entityName: 'world_packs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_15, _column_154, _column_1, _column_155, _column_151],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape46 worldPackTrophies = Shape46(
+    source: i0.VersionedTable(
+      entityName: 'world_pack_trophies',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(pack_id, "key")'],
+      columns: [_column_156, _column_157, _column_158],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape47 careerWorlds = Shape47(
+    source: i0.VersionedTable(
+      entityName: 'career_worlds',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id)'],
+      columns: [_column_25, _column_159, _column_155],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape48 careerWorldTrophies = Shape48(
+    source: i0.VersionedTable(
+      entityName: 'career_world_trophies',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, "key")'],
+      columns: [_column_25, _column_157, _column_158],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape49 worldManagers = Shape49(
+    source: i0.VersionedTable(
+      entityName: 'world_managers',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, manager_id)'],
+      columns: [
+        _column_25,
+        _column_160,
+        _column_1,
+        _column_161,
+        _column_162,
+        _column_163,
+        _column_164,
+        _column_165,
+        _column_166,
+        _column_167,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape50 managerSpells = Shape50(
+    source: i0.VersionedTable(
+      entityName: 'manager_spells',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, spell_no)'],
+      columns: [
+        _column_25,
+        _column_168,
+        _column_160,
+        _column_30,
+        _column_169,
+        _column_170,
+        _column_171,
+        _column_172,
+        _column_173,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape51 managerTies = Shape51(
+    source: i0.VersionedTable(
+      entityName: 'manager_ties',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, tie_no)'],
+      columns: [
+        _column_25,
+        _column_174,
+        _column_160,
+        _column_73,
+        _column_175,
+        _column_34,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape52 packVersions = Shape52(
+    source: i0.VersionedTable(
+      entityName: 'pack_versions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_15,
+        _column_156,
+        _column_19,
+        _column_146,
+        _column_1,
+        _column_176,
+        _column_177,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape53 packVersionImages = Shape53(
+    source: i0.VersionedTable(
+      entityName: 'pack_version_images',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(pack_id, hash)'],
+      columns: [_column_156, _column_178, _column_158],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape56 drawSlots = Shape56(
+    source: i0.VersionedTable(
+      entityName: 'draw_slots',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_15,
+        _column_25,
+        _column_56,
+        _column_181,
+        _column_182,
+        _column_183,
+        _column_184,
+        _column_185,
+        _column_186,
+        _column_187,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape58 positionStarts = Shape58(
+    source: i0.VersionedTable(
+      entityName: 'position_starts',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, player_id, position)'],
+      columns: [_column_25, _column_54, _column_10, _column_194, _column_195],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape66 youthTeams = Shape66(
+    source: i0.VersionedTable(
+      entityName: 'youth_teams',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, team_id)'],
+      columns: [
+        _column_25,
+        _column_199,
+        _column_200,
+        _column_201,
+        _column_202,
+        _column_203,
+        _column_204,
+        _column_205,
+        _column_206,
+        _column_207,
+        _column_208,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape67 youthPlayerMarks = Shape67(
+    source: i0.VersionedTable(
+      entityName: 'youth_player_marks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, team_id, player_id)'],
+      columns: [_column_25, _column_199, _column_54, _column_209, _column_210],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape68 youthFixtures = Shape68(
+    source: i0.VersionedTable(
+      entityName: 'youth_fixtures',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_15,
+        _column_25,
+        _column_56,
+        _column_211,
+        _column_212,
+        _column_213,
+        _column_33,
+        _column_34,
+        _column_214,
+        _column_215,
+        _column_37,
+        _column_38,
+        _column_42,
+        _column_43,
+        _column_216,
+        _column_217,
+        _column_218,
+        _column_219,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape69 youthPlayerStats = Shape69(
+    source: i0.VersionedTable(
+      entityName: 'youth_player_stats',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, team_id, player_id)'],
+      columns: [
+        _column_25,
+        _column_199,
+        _column_54,
+        _column_88,
+        _column_95,
+        _column_74,
+        _column_99,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape70 youthHonours = Shape70(
+    source: i0.VersionedTable(
+      entityName: 'youth_honours',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, competition, year)'],
+      columns: [_column_25, _column_63, _column_62, _column_64, _column_65],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape71 stadiumConditions = Shape71(
+    source: i0.VersionedTable(
+      entityName: 'stadium_conditions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, nation_id, site, built)'],
+      columns: [
+        _column_25,
+        _column_30,
+        _column_220,
+        _column_221,
+        _column_222,
+        _column_223,
+        _column_224,
+        _column_225,
+        _column_226,
+        _column_227,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape72 homeAttendances = Shape72(
+    source: i0.VersionedTable(
+      entityName: 'home_attendances',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(career_id, fixture_id)'],
+      columns: [
+        _column_25,
+        _column_147,
+        _column_30,
+        _column_228,
+        _column_56,
+        _column_34,
+        _column_220,
+        _column_221,
+        _column_229,
+        _column_230,
+        _column_231,
+        _column_232,
+        _column_233,
+        _column_234,
+        _column_235,
+        _column_236,
+        _column_237,
+        _column_238,
+        _column_239,
+        _column_37,
+        _column_38,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Index managerSpellsNation = i1.Index(
+    'manager_spells_nation',
+    'CREATE INDEX manager_spells_nation ON manager_spells (career_id, nation_id)',
+  );
+}
+
+class Shape71 extends i0.VersionedTable {
+  Shape71({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get careerId =>
+      columnsByName['career_id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get nationId =>
+      columnsByName['nation_id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get site =>
+      columnsByName['site']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get built =>
+      columnsByName['built']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get pitch =>
+      columnsByName['pitch']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get stands =>
+      columnsByName['stands']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get roof =>
+      columnsByName['roof']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get facilities =>
+      columnsByName['facilities']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get access =>
+      columnsByName['access']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get asOf =>
+      columnsByName['as_of']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<String> _column_220(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'site',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_221(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'built',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL CHECK (built IN (0, 1))',
+    );
+i1.GeneratedColumn<int> _column_222(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'pitch',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_223(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'stands',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_224(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'roof',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_225(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'facilities',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_226(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'access',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_227(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'as_of',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+
+class Shape72 extends i0.VersionedTable {
+  Shape72({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get careerId =>
+      columnsByName['career_id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get fixtureId =>
+      columnsByName['fixture_id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get nationId =>
+      columnsByName['nation_id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get opponentId =>
+      columnsByName['opponent_id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get cycle =>
+      columnsByName['cycle']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get date =>
+      columnsByName['date']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get site =>
+      columnsByName['site']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get built =>
+      columnsByName['built']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get stadium =>
+      columnsByName['stadium']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get city =>
+      columnsByName['city']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get seats =>
+      columnsByName['seats']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get crowd =>
+      columnsByName['crowd']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get interest =>
+      columnsByName['interest']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get gate =>
+      columnsByName['gate']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get price =>
+      columnsByName['price']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get tag =>
+      columnsByName['tag']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get chosen =>
+      columnsByName['chosen']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get atmosphere =>
+      columnsByName['atmosphere']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get badRun =>
+      columnsByName['bad_run']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get homeScore =>
+      columnsByName['home_score']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get awayScore =>
+      columnsByName['away_score']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<int> _column_228(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'opponent_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_229(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'stadium',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_230(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'city',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_231(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'seats',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_232(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'crowd',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_233(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'interest',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_234(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'gate',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_235(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'price',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_236(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'tag',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_237(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'chosen',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 0 CHECK (chosen IN (0, 1))',
+      defaultValue: const i1.CustomExpression('0'),
+    );
+i1.GeneratedColumn<int> _column_238(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'atmosphere',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_239(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'bad_run',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 0 CHECK (bad_run IN (0, 1))',
+      defaultValue: const i1.CustomExpression('0'),
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema39 schema) from38To39,
   required Future<void> Function(i1.Migrator m, Schema40 schema) from39To40,
@@ -19525,6 +20765,7 @@ i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema60 schema) from59To60,
   required Future<void> Function(i1.Migrator m, Schema61 schema) from60To61,
   required Future<void> Function(i1.Migrator m, Schema62 schema) from61To62,
+  required Future<void> Function(i1.Migrator m, Schema63 schema) from62To63,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -19648,6 +20889,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from61To62(migrator, schema);
         return 62;
+      case 62:
+        final schema = Schema63(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from62To63(migrator, schema);
+        return 63;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -19679,6 +20925,7 @@ i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema60 schema) from59To60,
   required Future<void> Function(i1.Migrator m, Schema61 schema) from60To61,
   required Future<void> Function(i1.Migrator m, Schema62 schema) from61To62,
+  required Future<void> Function(i1.Migrator m, Schema63 schema) from62To63,
 }) => i0.VersionedSchema.stepByStepHelper(
   step: migrationSteps(
     from38To39: from38To39,
@@ -19705,5 +20952,6 @@ i1.OnUpgrade stepByStep({
     from59To60: from59To60,
     from60To61: from60To61,
     from61To62: from61To62,
+    from62To63: from62To63,
   ),
 );
