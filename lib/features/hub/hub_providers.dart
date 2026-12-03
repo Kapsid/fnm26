@@ -277,9 +277,15 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
   final career = await careerRepo.byId(careerId);
   if (career == null) return null;
 
-  final group = await compRepo.groupTableForNation(careerId, career.nationId);
-  final next = await compRepo.nextFixtureForNation(careerId, career.nationId);
-  final fixtures = await compRepo.fixturesForNation(careerId, career.nationId);
+  // Independent reads, issued together (Future.wait rethrows the first
+  // error as it is).
+  final groupRead = compRepo.groupTableForNation(careerId, career.nationId);
+  final nextRead = compRepo.nextFixtureForNation(careerId, career.nationId);
+  final fixturesRead = compRepo.fixturesForNation(careerId, career.nationId);
+  await Future.wait([groupRead, nextRead, fixturesRead]);
+  final group = await groupRead;
+  final next = await nextRead;
+  final fixtures = await fixturesRead;
   final nations = {
     for (final n
         in await ref.watch(nationRepositoryProvider).forCareer(careerId))
@@ -293,8 +299,11 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
       ? 0
       : (squad.fold<int>(0, (s, p) => s + p.overall) / squad.length).round();
 
-  final champion = await compRepo.worldChampion(careerId);
-  final hasFinals = await compRepo.hasFinals(careerId);
+  final championRead = compRepo.worldChampion(careerId);
+  final hasFinalsRead = compRepo.hasFinals(careerId);
+  await Future.wait([championRead, hasFinalsRead]);
+  final champion = await championRead;
+  final hasFinals = await hasFinalsRead;
 
   // Whether the draw for the next fixture's competition has been watched — the
   // opponent and group table stay hidden until it has. Computed here (not in a
@@ -1926,9 +1935,13 @@ class SeasonService implements LiveMatchSeason {
       for (final f in mine) ...[f.homeNationId, f.awayNationId],
     };
     if (members.length < 3) return null;
+    // One read for every side (oldest first, as each side's own read was),
+    // then taken side by side in the same order as before.
+    final all = await _comp.fixturesForNations(careerId, members);
     final byId = <int, Fixture>{};
     for (final n in members) {
-      for (final f in await _comp.cycleFixturesForNation(careerId, n)) {
+      for (final f in all) {
+        if (f.homeNationId != n && f.awayNationId != n) continue;
         if (inGroup(f) && f.hasResult && f.date.isBefore(day)) byId[f.id] = f;
       }
     }
