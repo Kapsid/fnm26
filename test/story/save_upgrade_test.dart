@@ -184,7 +184,11 @@ void main() {
                           _newDormant.contains(r['id']) &&
                           !had.contains(r['id'])) &&
                       !(table == 'players' &&
-                          _newDormant.contains(r['nation_id'])))
+                          _newDormant.contains(r['nation_id'])) &&
+                      // 1.2.0: every upgraded career is told it owes the
+                      // youth setup once (a cycle-0 mark).
+                      !(table == 'draws_watched' &&
+                          r['kind'] == 'youthSetupDue'))
                     r,
               ];
               expect(now.length, rows.length, reason: '$table row count');
