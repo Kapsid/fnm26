@@ -118,6 +118,21 @@ void main() {
       );
       expect(gate(l, TicketPrice.low), lessThan(gate(n, TicketPrice.normal)));
       expect(l.atmosphere, greaterThan(n.atmosphere));
+      expect(h.atmosphere, lessThan(n.atmosphere));
+    });
+
+    test('High prices empty seats even where the match would sell out', () {
+      // A small ground for a big qualifier: sold out at Normal.
+      final n = _d(round: 'QUAL', seats: 12000);
+      final h = _d(round: 'QUAL', seats: 12000, price: TicketPrice.high);
+      expect(n.soldOut, isTrue);
+      final drop = 1 - h.fill / n.fill;
+      expect(drop, inInclusiveRange(0.12, 0.18));
+      expect(h.soldOut, isFalse);
+      // And at a ground that does not sell out, about as much.
+      final n2 = _d(round: 'FRIENDLY', seats: 60000);
+      final h2 = _d(round: 'FRIENDLY', seats: 60000, price: TicketPrice.high);
+      expect(1 - h2.fill / n2.fill, inInclusiveRange(0.12, 0.18));
     });
   });
 
@@ -190,10 +205,10 @@ void main() {
 
     test('a gate reads the level, the price and the modules', () {
       final plain = StadiumEconomy.gate(crowd: 10000, seats: 10000, cycle: 0);
-      expect(plain, 10000);
+      expect(plain, 80000);
       expect(
         StadiumEconomy.gate(crowd: 10000, seats: 42000, cycle: 0),
-        13000, // level 4: x1.3
+        104000, // level 4: x1.3
       );
       expect(
         StadiumEconomy.gate(
@@ -202,8 +217,10 @@ void main() {
           cycle: 0,
           modules: const ModuleEffects(ready: {StadiumModule.vip}),
         ),
-        11200,
+        89600,
       );
+      // The matchday takes most of it.
+      expect(StadiumEconomy.matchdayCost(80000), 70000);
     });
   });
 
@@ -272,6 +289,19 @@ void main() {
       expect(VenueVerdict.board(row(VenueTag.experiment, 2, 0)), 2);
       expect(VenueVerdict.board(row(VenueTag.experiment, 1, 1)), -2);
       expect(VenueVerdict.board(row(VenueTag.experiment, 0, 1)), -4);
+      // A defeat costs a minnow less than a giant.
+      expect(
+        VenueVerdict.board(row(VenueTag.experiment, 0, 1), ranking: 3),
+        -4,
+      );
+      expect(
+        VenueVerdict.board(row(VenueTag.experiment, 0, 1), ranking: 65),
+        -3,
+      );
+      expect(
+        VenueVerdict.board(row(VenueTag.experiment, 0, 1), ranking: 180),
+        -2,
+      );
       expect(VenueVerdict.board(row(VenueTag.kotel, 1, 0)), 1);
       expect(VenueVerdict.board(row(VenueTag.risk, 0, 0)), -2);
       expect(VenueVerdict.board(row(VenueTag.usual, 0, 3)), 0);

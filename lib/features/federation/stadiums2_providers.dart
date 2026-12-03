@@ -493,7 +493,7 @@ Future<List<HomeMatchStadium>> venueOptions(
 }
 
 /// What one closing cycle's stadiums earned and cost.
-typedef CycleMoney = ({int gates, int upkeep, int matches});
+typedef CycleMoney = ({int gates, int matchday, int upkeep, int matches});
 
 /// Writes what the 1.2.0 stadiums keep: the crowds, the wear, the repairs,
 /// the rebuilds, the price and the venue choices.
@@ -619,8 +619,8 @@ class Stadiums2Service {
     );
   }
 
-  /// The gates [nationId]'s home crowds paid in [cycle] and what its open
-  /// grounds cost to keep through it.
+  /// The gates [nationId]'s home crowds paid in [cycle], what staging those
+  /// matches cost, and what its open grounds cost to keep through it.
   Future<CycleMoney> cycleMoney(int careerId, int nationId, int cycle) async {
     final rows = await _repo.attendances(
       careerId,
@@ -645,6 +645,10 @@ class Stadiums2Service {
     }
     return (
       gates: rows.fold(0, (s, r) => s + r.gate),
+      matchday: rows.fold(
+        0,
+        (s, r) => s + StadiumEconomy.matchdayCost(r.gate),
+      ),
       upkeep: upkeep,
       matches: rows.length,
     );
@@ -660,7 +664,7 @@ class Stadiums2Service {
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     if (career == null) return;
     final money = await cycleMoney(careerId, career.nationId, closing);
-    final maintained = money.gates >= money.upkeep;
+    final maintained = money.gates - money.matchday >= money.upkeep;
     final estate = await estate2(_ref, career);
     final orders = await moduleOrders(_comp, careerId);
     for (final g in estate) {
@@ -921,7 +925,13 @@ final AutoDisposeFutureProviderFamily<int, int> stadiumBoardTermProvider =
             nationId: career.nationId,
             cycle: career.cyclePointer,
           );
-      return VenueVerdict.boardTerm([for (final r in rows) r.verdict]);
+      final nations = await ref
+          .read(nationRepositoryProvider)
+          .forCareer(careerId);
+      return VenueVerdict.boardTerm(
+        [for (final r in rows) r.verdict],
+        ranking: _rankingOf(nations, career.nationId),
+      );
     });
 
 /// The fans' stadium shift as of [careerId]'s date (0 with the flag off).

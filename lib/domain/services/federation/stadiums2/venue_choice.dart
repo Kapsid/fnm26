@@ -100,7 +100,29 @@ abstract final class VenueVerdict {
 
   static const int experimentWin = 2;
   static const int experimentDraw = -2;
-  static const int experimentLoss = -4;
+
+  /// What a defeat at a chosen experiment costs: [experimentLossGiant] for
+  /// one of the world's best (the board expected the win wherever it was
+  /// played), [experimentLossMinnow] for a minnow (nobody expected it),
+  /// scaled by the world ranking in between ([experimentLossFor]).
+  static const int experimentLossGiant = -4;
+  static const int experimentLossMinnow = -2;
+
+  /// The rankings the defeat's cost is scaled between.
+  static const int giantRank = 10, minnowRank = 120;
+
+  /// What a defeat at a chosen experiment costs a nation ranked [ranking]
+  /// (the giant's cost when unknown).
+  static int experimentLossFor(int? ranking) {
+    if (ranking == null) return experimentLossGiant;
+    final t = ((minnowRank - ranking) / (minnowRank - giantRank)).clamp(
+      0.0,
+      1.0,
+    );
+    return (experimentLossMinnow +
+            (experimentLossGiant - experimentLossMinnow) * t)
+        .round();
+  }
   static const int kotelWin = 1;
   static const int riskDropped = -2;
   static const int halfEmptyAfterBadRun = -2;
@@ -132,8 +154,9 @@ abstract final class VenueVerdict {
     return VenueTag.usual;
   }
 
-  /// What one played match does to the board.
-  static int board(StadiumVerdictRow r) {
+  /// What one played match does to the board, for a nation ranked
+  /// [ranking].
+  static int board(StadiumVerdictRow r, {int? ranking}) {
     final scored = r.scored;
     final conceded = r.conceded;
     if (scored == null || conceded == null) return 0;
@@ -146,7 +169,7 @@ abstract final class VenueVerdict {
             ? experimentWin
             : drew
             ? experimentDraw
-            : experimentLoss;
+            : experimentLossFor(ranking);
       case VenueTag.kotel when r.chosen:
         if (won) out += kotelWin;
       case VenueTag.risk:
@@ -160,8 +183,10 @@ abstract final class VenueVerdict {
 
   /// The board's stadium term over a cycle's [rows], held to
   /// [boardMin]..[boardMax].
-  static int boardTerm(Iterable<StadiumVerdictRow> rows) =>
-      rows.fold(0, (s, r) => s + board(r)).clamp(boardMin, boardMax);
+  static int boardTerm(Iterable<StadiumVerdictRow> rows, {int? ranking}) =>
+      rows
+          .fold(0, (s, r) => s + board(r, ranking: ranking))
+          .clamp(boardMin, boardMax);
 
   /// The fans' shift as of [asOf] from [rows] (any order): a chosen
   /// experiment won lifts them (fading over 240 days), and the price of the

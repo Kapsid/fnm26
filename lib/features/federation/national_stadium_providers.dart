@@ -732,7 +732,8 @@ class NationalStadiumService {
   /// grounds through a good run earn more than half-empty ones. Only the
   /// career's own nation has a mood the game reads.
   Future<int> incomeAt(int careerId, int nationId, int intoCycle) async {
-    // The stadiums of 1.2.0: the closing cycle's gates less the upkeep
+    // The stadiums of 1.2.0: the closing cycle's gates less the matchday
+    // costs and the upkeep
     // (see `Stadiums2Service.cycleMoney`), held to the same cap.
     if (_ref.read(stadiums2EnabledProvider)) {
       final money = await _ref
@@ -745,6 +746,7 @@ class NationalStadiumService {
               .grant;
       return StadiumEconomy.cycleIncome(
         gates: money.gates,
+        matchday: money.matchday,
         upkeep: money.upkeep,
         grant: grant,
       );

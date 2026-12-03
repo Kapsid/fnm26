@@ -92,7 +92,8 @@ class DemandBreakdown {
   final double occasion, appeal, form, mood, condition, novelty, modules;
   final double weather, wobble;
 
-  /// What the ticket price multiplied the demand by.
+  /// What the ticket price multiplied the demand by (at High the seats
+  /// that sell at all shrink by as much, so the fill falls by it too).
   final double price;
 
   /// The share of the market that wanted a ticket, after the price.
@@ -172,7 +173,9 @@ abstract final class StadiumDemand {
     final share = math.max(0.2, raw) * i.price.demand;
     final interest = (share * i.market).round();
     final floor = i.seats < minCrowd ? 0 : minCrowd;
-    final crowd = math.min(i.seats, interest).clamp(floor, i.seats);
+    final sellable = (i.seats * i.price.sellable).round();
+    final int lowest = math.min(floor, sellable);
+    final crowd = math.min(sellable, interest).clamp(lowest, i.seats);
     final fill = i.seats <= 0 ? 0.0 : crowd / i.seats;
     final small = i.seats < i.market * smallGround;
     final kotel = small && fill >= 0.95;

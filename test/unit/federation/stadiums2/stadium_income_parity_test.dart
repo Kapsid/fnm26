@@ -46,8 +46,12 @@ final List<String> _rounds = [
 ];
 const List<int> _ranks = [4, 12, 25, 33, 41, 55, 68, 80, 95, 110, 130];
 
+/// The competitive home gates [_newIncome] saw, before their costs.
+final List<int> _competitiveGates = [];
+
 /// The gates the 1.2.0 crowds pay [nationId] over a typical cycle at a
-/// neutral mood and form, less the estate's upkeep.
+/// neutral mood and form, less what staging them cost and the estate's
+/// upkeep.
 int _newIncome(int nationId, {TicketPrice price = TicketPrice.normal}) {
   final estate = _estate(nationId);
   final market = NationalStadiums.marketOf(nationId);
@@ -73,12 +77,14 @@ int _newIncome(int nationId, {TicketPrice price = TicketPrice.normal}) {
         price: price,
       ),
     );
-    gates += StadiumEconomy.gate(
+    final gate = StadiumEconomy.gate(
       crowd: d.crowd,
       seats: ground.capacity,
       cycle: 0,
       price: price,
     );
+    gates += gate - StadiumEconomy.matchdayCost(gate);
+    if (_rounds[i] != 'FRIENDLY') _competitiveGates.add(gate);
   }
   final upkeep = estate.fold(
     0,
@@ -111,6 +117,25 @@ void main() {
     print('mean ratio ${mean.toStringAsFixed(3)} over $counted nations');
     expect(counted, greaterThanOrEqualTo(6));
     expect(mean, inInclusiveRange(0.85, 1.15));
+  });
+
+  test('a competitive home gate is about €0.3M to €1.0M', () {
+    _competitiveGates.clear();
+    for (final id in nations) {
+      if (_cities[id] == null || NationalStadiums.marketOf(id) < 15000) {
+        continue;
+      }
+      _newIncome(id);
+    }
+    _competitiveGates.sort();
+    final median = _competitiveGates[_competitiveGates.length ~/ 2];
+    // ignore: avoid_print
+    print(
+      'competitive gates: ${_competitiveGates.first} .. median $median .. '
+      '${_competitiveGates.last}',
+    );
+    expect(median, inInclusiveRange(300000, 1000000));
+    expect(_competitiveGates.last, lessThan(1600000));
   });
 
   test('High prices earn more, Low less, over the same cycle', () {

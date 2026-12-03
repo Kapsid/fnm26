@@ -22,6 +22,12 @@ enum TicketPrice {
     TicketPrice.high => 0.85,
   };
 
+  /// The share of the seats that sell at all at this price. At [high] the
+  /// dearest seats stay empty even when the match would sell out, so the
+  /// ground fills about 15% less at any demand (owner, 2026-12-03: a real
+  /// trade-off, not free money at a sold-out ground).
+  double get sellable => this == TicketPrice.high ? 0.85 : 1.0;
+
   /// What a fan pays, against [normal].
   double get perFan => switch (this) {
     TicketPrice.low => 0.75,
@@ -29,10 +35,17 @@ enum TicketPrice {
     TicketPrice.high => 1.35,
   };
 
-  /// What a crowd of cheap seats adds to the atmosphere.
-  double get atmosphere => this == TicketPrice.low ? 0.02 : 0;
+  /// What the price adds to the atmosphere: cheap seats are louder, dear
+  /// ones a little quieter.
+  double get atmosphere => switch (this) {
+    TicketPrice.low => 0.02,
+    TicketPrice.normal => 0,
+    TicketPrice.high => -0.02,
+  };
 
-  /// What one recent home match at this price does to the fans' mood.
+  /// What one recent home match at this price does to the fans' mood: it
+  /// builds up slowly over the last `VenueVerdict.priceWindow` home
+  /// matches, so a cycle on [high] sours the stands, one match hardly.
   double get moodPerMatch => switch (this) {
     TicketPrice.low => 0.5,
     TicketPrice.normal => 0,
