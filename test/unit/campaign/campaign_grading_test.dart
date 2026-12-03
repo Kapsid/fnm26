@@ -274,7 +274,7 @@ void main() {
     },
   );
 
-  test('Antarctica XI: Pro, hard, no end, its dormant world added to '
+  test('Antarctica XI: Pro, hard, fifty cycles, its dormant world added to '
       'Oceania, every point a success', () {
     const def = Campaigns.antarctica;
     expect(def.nationId, 218);
@@ -286,7 +286,8 @@ void main() {
     expect(DormantNations.antarctica.confederation, Confederation.oceania);
     expect(def.withBelarus, isFalse);
     expect(def.donorNationIds, isEmpty);
-    expect(def.unlimited, isTrue);
+    expect(def.cycles, 50);
+    expect(def.unlimited, isFalse);
     expect(def.needsPro, isTrue);
     expect(def.goal, CampaignGoal.pointThenWinThenFinalRound);
     expect(def.difficulty, CampaignDifficulty.hard);

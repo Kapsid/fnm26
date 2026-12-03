@@ -12,6 +12,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
@@ -209,6 +210,82 @@ List<List<int>> qualifyingGroups(
   return [for (final g in cq.groups) g.nationIds];
 }
 
+/// A biennial championship's edition-0 qualifying groups of cycle 0 for
+/// [seed] (see [ContinentalBiennial]), as `CareerService
+/// .buildBiennialQualifying` draws them when a new career (and so every
+/// campaign run) is created: [field], best ranked first, in [groupCount]
+/// groups of four (a few of five), off the stream the old groups of six
+/// were drawn on.
+List<List<int>> biennialQualifyingGroups(
+  int seed,
+  List<Nation> field,
+  Confederation confederation,
+  int groupCount,
+  ({DateTime start, DateTime deadline}) span,
+) {
+  final cq = const ScheduleGenerator().generate(
+    confederation: confederation,
+    nations: [...field]..sort((a, b) => a.ranking.compareTo(b.ranking)),
+    rngSeed: seed ^ 0 ^ 0xCAFE,
+    start: span.start,
+    groupSize: 4,
+    groupCount: groupCount,
+    windows: (
+      start: span.start,
+      deadline: span.deadline,
+      seed: seed ^ 0xCAFE ^ 0xF1D0,
+      fillAll: false,
+    ),
+  );
+  return [for (final g in cq.groups) g.nationIds];
+}
+
+/// Africa's edition-0 qualifying of cycle 0 for [seed]: every member but the
+/// African Championship's hosts, in twelve groups.
+List<List<int>> africaQualifyingGroups(int seed, List<Nation> nations) {
+  const africa = Confederation.africa;
+  final hosts = WorldCupHosts.continentalHostsFor(
+    confederation: africa,
+    cycle: 0,
+    seed: seed,
+    nations: nations,
+  ).toSet();
+  return biennialQualifyingGroups(
+    seed,
+    [
+      for (final n in nations)
+        if (n.confederation == africa && !hosts.contains(n.id)) n,
+    ],
+    africa,
+    ContinentalBiennial.africaGroups,
+    ContinentalBiennial.africaQualifying(CareerService.worldCupYear(0), 0),
+  );
+}
+
+/// North America's edition-0 preliminary round of cycle 0 for [seed]: the
+/// sixteen of the ladder below the straight-in places, in four groups.
+List<List<int>> naPrelimGroups(int seed, List<Nation> nations) =>
+    biennialQualifyingGroups(
+      seed,
+      CareerService.naPrelimField(
+        nations: nations,
+        hosts: naHosts(seed, nations),
+        rankOf: (n) => n.ranking,
+      ),
+      Confederation.northAmerica,
+      ContinentalBiennial.naPrelimBerths,
+      ContinentalBiennial.naPrelim(CareerService.worldCupYear(0)),
+    );
+
+/// North America's continental hosts of cycle 0 for [seed].
+Set<int> naHosts(int seed, List<Nation> nations) =>
+    WorldCupHosts.continentalHostsFor(
+      confederation: Confederation.northAmerica,
+      cycle: 0,
+      seed: seed,
+      nations: nations,
+    ).toSet();
+
 /// The world a run of [def] started now is drawn from: the seed's nations,
 /// its dormant nation in place of the one it replaces, and Belarus for a
 /// European scenario ([CampaignDef.withBelarus]), as an ordinary career has.
@@ -388,13 +465,14 @@ void main() {
     }
   });
 
+  // Africa's first African Championship of a cycle has a qualifying of its
+  // own (twelve groups of four, a few of five), drawn when the run starts.
   test('Best of Guineas draws Guinea and Guinea-Bissau into Equatorial '
       "Guinea's qualifying group", () {
     const def = Campaigns.guineas;
-    final groups = qualifyingGroups(
+    final groups = africaQualifyingGroups(
       def.rngSeed,
       campaignWorld(def, nations),
-      Confederation.africa,
     );
     expect(
       groups.where(
@@ -573,10 +651,9 @@ void main() {
       hasLength(1),
     );
     final rebuilt = [
-      for (final g in qualifyingGroups(
+      for (final g in africaQualifyingGroups(
         def.rngSeed,
         campaignWorld(def, nations),
-        Confederation.africa,
       ))
         [...g]..sort(),
     ];
@@ -690,14 +767,14 @@ void main() {
       }
     });
 
+    // A full group: one of the draw's few groups of five, the most matches
+    // the African Championship's qualifying offers.
     test('seed 213 draws Zanzibar into a full African qualifying group', () {
-      final mine = qualifyingGroups(
-        def.rngSeed,
-        world,
-        Confederation.africa,
-      ).where((g) => g.contains(213)).toList();
+      final groups = africaQualifyingGroups(def.rngSeed, world);
+      final mine = groups.where((g) => g.contains(213)).toList();
       expect(mine, hasLength(1));
-      expect(mine.single.length, 6);
+      expect(mine.single.length, 5);
+      expect(groups.map((g) => g.length).reduce((a, b) => a > b ? a : b), 5);
       expect(mine.single, isNot(contains(110)));
     });
 
@@ -732,11 +809,7 @@ void main() {
           [for (final s in t.standings) s.nationId]..sort(),
       ];
       final rebuilt = [
-        for (final g in qualifyingGroups(
-          def.rngSeed,
-          world,
-          Confederation.africa,
-        ))
+        for (final g in africaQualifyingGroups(def.rngSeed, world))
           [...g]..sort(),
       ];
       expect(
@@ -762,11 +835,12 @@ void main() {
       expect(world.firstWhere((n) => n.id == 218).ranking, 210);
     });
 
-    test('seed 218 keeps Antarctica from hosting either championship in the '
-        'first 25 cycles of its run with no end', () {
+    test('seed 218 keeps Antarctica from hosting either championship in '
+        'any of the fifty cycles of its run', () {
       expect(def.rngSeed, 218);
-      expect(def.unlimited, isTrue);
-      for (var cycle = 0; cycle < 25; cycle++) {
+      expect(def.cycles, 50);
+      expect(def.unlimited, isFalse);
+      for (var cycle = 0; cycle < def.cycles; cycle++) {
         final world0 = WorldCupHosts.hostsFor(
           year: CareerService.worldCupYear(cycle),
           nations: world,
@@ -946,20 +1020,23 @@ void main() {
       }
     });
 
-    test('seed 221 draws Texas, a top seed, into a North American '
-        'qualifying group it heads, Anguilla nowhere', () {
-      final mine = qualifyingGroups(
-        def.rngSeed,
-        world,
-        Confederation.northAmerica,
-      ).where((g) => g.contains(216)).toList();
-      expect(mine, hasLength(1));
-      // It heads its group: every other side in it is ranked below it.
-      final rank = {for (final n in world) n.id: n.ranking};
-      for (final other in mine.single.where((id) => id != 216)) {
-        expect(rank[other]!, greaterThan(rank[216]!), reason: 'nation $other');
-      }
-      expect(mine.single, isNot(contains(99)));
+    // North America's first championship of a cycle takes the hosts and the
+    // best of the Nations Cup ladder straight in; the sixteen below them
+    // play a preliminary round. Texas, sixth in North America, is drawn
+    // into no qualifying group: it is straight in, and so meets neither the
+    // United States nor anyone else on the way.
+    test('seed 221 puts Texas, a top seed, straight into the North America '
+        'Cup, Anguilla nowhere', () {
+      final direct = CareerService.naDirectField(
+        nations: world,
+        hosts: naHosts(def.rngSeed, world),
+        rankOf: (n) => n.ranking,
+      );
+      expect(direct, contains(216));
+      expect(
+        naPrelimGroups(def.rngSeed, world).expand((g) => g),
+        isNot(contains(216)),
+      );
       expect(world.map((n) => n.id), isNot(contains(66)));
       // A swap: North America keeps its 35.
       expect(
@@ -998,18 +1075,14 @@ void main() {
           [for (final s in t.standings) s.nationId]..sort(),
       ];
       final rebuilt = [
-        for (final g in qualifyingGroups(
-          def.rngSeed,
-          world,
-          Confederation.northAmerica,
-        ))
-          [...g]..sort(),
+        for (final g in naPrelimGroups(def.rngSeed, world)) [...g]..sort(),
       ];
+      expect(stored, hasLength(ContinentalBiennial.naPrelimBerths));
       expect(
         stored.map((g) => g.join(',')).toSet(),
         rebuilt.map((g) => g.join(',')).toSet(),
       );
-      expect(stored.where((g) => g.contains(216)), hasLength(1));
+      expect(stored.expand((g) => g), isNot(contains(216)));
     });
   });
 

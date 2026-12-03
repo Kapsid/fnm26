@@ -275,15 +275,18 @@ abstract final class Campaigns {
   /// New Guinea, "the fourth Guinea", is booked for a friendly at the start.
   /// On the real starting ranking Equatorial Guinea (103rd) sit between
   /// Guinea (80th) and Guinea-Bissau (130th), so the copy names their size,
-  /// not their rank (it said "lowest-ranked" on the 1.0.6 ranking). Seed 26
-  /// draws both rivals into Equatorial Guinea's first qualifying group, so
-  /// every rival is met, while Equatorial Guinea hosts neither cycle's
-  /// African Championship (campaign_seeds_test.dart). The two rivals now sit
-  /// in different pots, so a seed can draw both. The first one-rival seed
-  /// (2, Guinea-Bissau only) left Guinea all but unmet: no star in 20 lab
-  /// runs (campaign_lab_test.dart). Seed 26 earns one in about 12% of 100
-  /// lab runs: below the spec's 20-50% band, accepted as hard (twice the
-  /// 1.0.6 rate, seed 13: about 5%).
+  /// not their rank (it said "lowest-ranked" on the 1.0.6 ranking). Seed 367
+  /// draws both rivals into Equatorial Guinea's first qualifying group (the
+  /// first African Championship's own qualifying, twelve groups of four or
+  /// five since Africa plays twice a cycle), so every rival is met, while
+  /// Equatorial Guinea hosts neither cycle's African Championship
+  /// (campaign_seeds_test.dart). Seed 26 did so in the old groups of six;
+  /// the new draw split them. The two rivals sit in different pots, so a
+  /// seed can draw both. The first one-rival seed (2, Guinea-Bissau only)
+  /// left Guinea all but unmet: no star in 20 lab runs
+  /// (campaign_lab_test.dart). Seed 26 earned one in about 12% of 100 lab
+  /// runs on the old draw: below the spec's 20-50% band, accepted as hard
+  /// (twice the 1.0.6 rate, seed 13: about 5%); seed 367 is not yet labbed.
   static const guineas = CampaignDef(
     id: 'guineas',
     nationId: 116, // Equatorial Guinea
@@ -293,7 +296,7 @@ abstract final class Campaigns {
     cycles: 2,
     needsPro: true,
     difficulty: CampaignDifficulty.hard,
-    rngSeed: 26,
+    rngSeed: 367,
   );
 
   /// Finland for three cycles, its senior pool replaced by a golden
@@ -351,7 +354,9 @@ abstract final class Campaigns {
   /// qualify for an African Championship, qualify for a World Championship,
   /// win the World Championship. Seed 213, the first searched, keeps
   /// Zanzibar from hosting either championship in all 25 cycles and draws it
-  /// into an African qualifying group of six (campaign_seeds_test.dart).
+  /// into a full African qualifying group (campaign_seeds_test.dart): one of
+  /// the first African Championship's few groups of five (twelve groups of
+  /// four or five since Africa plays twice a cycle; it was six before).
   /// Zanzibar's strength was tuned on the lab (campaign_lab_test.dart).
   static const zanzibar = CampaignDef(
     id: 'zanzibar',
@@ -449,9 +454,11 @@ abstract final class Campaigns {
   /// nations taken out of the world, and the stored players carry no
   /// birthplace to tell a Texan from anyone else. Seed 221 keeps Texas from
   /// hosting either championship in all five cycles (216, the first searched,
-  /// made it the United States' co-host in the third). As a top seed of its
-  /// qualifying draw it heads a group of its own and does not meet the
-  /// United States there (campaign_seeds_test.dart). Its strength was not
+  /// made it the United States' co-host in the third). As a top seed, in
+  /// League A of the Nations Cup ladder, it goes straight into the first
+  /// North America Cup of a cycle and plays no preliminary round, so it
+  /// meets no one, the United States included, in a qualifying group
+  /// (campaign_seeds_test.dart). Its strength was not
   /// tuned on the lab (campaign_lab_test.dart); the badge is the design's
   /// call.
   static const texas = CampaignDef(
@@ -511,8 +518,8 @@ abstract final class Campaigns {
   /// final round (its play-off final for the World Championship place, the
   /// intercontinental play-off, or the finals themselves), the highest
   /// reached; the third settles the run. Seed 218 keeps Antarctica from
-  /// hosting the World Championship in the first 25 cycles
-  /// (campaign_seeds_test.dart).
+  /// hosting either the World Championship or the Oceania Cup in all fifty
+  /// cycles (campaign_seeds_test.dart).
   static const antarctica = CampaignDef(
     id: 'antarctica',
     nationId: 218, // DormantNations.antarcticaId
