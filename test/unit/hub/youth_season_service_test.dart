@@ -272,8 +272,9 @@ void main() {
     final team = TeamId.of(s.career.nationId, TeamLevel.u21);
     // A senior squad of grown men, so the U-21 has its own pool to pick
     // from: left to the default, the senior side takes this nation's best
-    // youngsters, and the U-21 may borrow only four from the U-19 pool
-    // (youth_squad_selection_test), too few to field an XI here.
+    // youngsters and leaves its U-21 pool one man; even filling to 16 from
+    // the U-19 pool (youth_squad_selection_test) stops at the U-19's own 16
+    // here, and the U-21 is five, too few to field an XI.
     final seniors =
         (await s.c
                 .read(playerRepositoryProvider)

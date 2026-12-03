@@ -55,11 +55,25 @@ void main() {
       };
       // The U-21 borrows at most four from the U-19 pool and always leaves
       // the U-19 a squad of its own: a player plays for one side a window.
-      expect(
-        u21.intersection(u19Pool).length,
-        lessThanOrEqualTo(YouthSquadSelection.maxBorrow),
-      );
-      expect(u19.length, greaterThanOrEqualTo(YouthSquadSelection.lowerFloor));
+      // Only a U-21 short of 16 takes more, up to 16, and then the U-19
+      // keeps 16 rather than 18.
+      final borrowed = u21.intersection(u19Pool).length;
+      if (squads[0].shortFilled) {
+        expect(u21.length, lessThanOrEqualTo(YouthSquadSelection.minSquad));
+        expect(
+          u19.length,
+          greaterThanOrEqualTo(YouthSquadSelection.shortFloor),
+        );
+      } else {
+        expect(
+          borrowed,
+          lessThanOrEqualTo(YouthSquadSelection.maxBorrow),
+        );
+        expect(
+          u19.length,
+          greaterThanOrEqualTo(YouthSquadSelection.lowerFloor),
+        );
+      }
       // The U-21 is full, or holds every man of its own pool the senior side
       // left it (filled up wherever they play).
       expect(

@@ -474,7 +474,13 @@ the same key.
    displaces, or filling a place its own pool cannot; it never leaves the
    U-19 pool fewer than 18 for its own squad (`lowerFloor`). A side its pool
    leaves short of its size under the shape rule is filled with the best
-   left wherever they play (owner, 2026-12-02).
+   left wherever they play (owner, 2026-12-02). A U-21 that would still have
+   fewer than 16 after borrowing fills from the U-19 pool up to 16, best
+   first and past the four, and the U-19's floor drops from 18 to 16
+   (`shortFloor`) so both sides can field a window (owner, 2026-12-03).
+   Where even that leaves the U-21 short (a senior squad that took nearly
+   all of its pool, a small U-19 pool), the U-19 keeps its 16 and the U-21
+   stays short.
 5. **Absences**: an injury rules a player out of every side; a ban only the
    side whose competition gave it (owner answer 2).
 

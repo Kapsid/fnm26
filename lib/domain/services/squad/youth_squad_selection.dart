@@ -83,6 +83,12 @@ abstract final class YouthSquadSelection {
   /// borrowed: the U-21 never leaves the U-19 short of this.
   static const int lowerFloor = 18;
 
+  /// The lower floor when the U-21 would otherwise be short of [minSquad]
+  /// (owner, 2026-12-03): the U-19 then keeps [minSquad] for itself and the
+  /// U-21 fills from its pool up to [minSquad], best first, past
+  /// [maxBorrow]. Both sides can field a window.
+  static const int shortFloor = minSquad;
+
   /// How much better (in the picker's reading) a U-19 player must be than
   /// the U-21 man he displaces for the U-21 to take him.
   static const double clearlyBetter = 3;
@@ -93,7 +99,10 @@ abstract final class YouthSquadSelection {
   /// side may borrow from (the U-21 from the U-19 pool): at most [maxBorrow]
   /// of them, each [clearlyBetter] than the man he displaces or filling a
   /// place the own pool cannot, and never so many that fewer than
-  /// [lowerFloor] of the lower pool are left for its own side. [claimed] the
+  /// [lowerFloor] of the lower pool are left for its own side. A side that
+  /// would still be short of [minSquad] then fills from the lower pool up to
+  /// [minSquad], best first, whatever [maxBorrow] says, leaving the lower pool
+  /// [shortFloor] (not [lowerFloor]). [claimed] the
   /// players already taken (the senior squad, and for the U-19 the U-21's
   /// pick); [priority] the manager's priority players, named first when
   /// eligible and fit (a claimed one is still claimed). [eye] is the
@@ -196,10 +205,12 @@ abstract final class YouthSquadSelection {
       picked.add(p.id);
     }
     var shortFilled = false;
-    // Still short of the minimum: the lower pool down to its floor.
+    // Still short of the minimum: the lower pool's best, past [maxBorrow],
+    // down to [shortFloor] (owner, 2026-12-03), so the side can field a
+    // window and the lower side still has a squad of its own.
     for (final p in lowerRanked) {
       if (picked.length >= minSquad) break;
-      if (lowerFit.length - borrowed() <= lowerFloor) break;
+      if (lowerFit.length - borrowed() <= shortFloor) break;
       if (picked.add(p.id)) shortFilled = true;
     }
     if (picked.length < minSquad && fallbackBand.isNotEmpty) {
