@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Advies: na deze nederlaag moet het plan opnieuw bekeken worden.",
   "youthRecKeepGoing": "Advies: niets veranderen, zo doorgaan.",
   "youthTakeOverMatch": "De wedstrijd overnemen",
-  "youthLetAssistantPlay": "Laat de assistent spelen"
+  "youthLetAssistantPlay": "Laat de assistent spelen",
+  "youthInjuryTitle": "{name} ({team}) geblesseerd",
+  "youthInjuryBody": "{name} ({team}) liep een knauw op en is {matches, plural, one{1 wedstrijd} other{{matches} wedstrijden}} uitgeschakeld. Hij ontbreekt ook bij de senioren.",
+  "absenceInjuredWith": "Geblesseerd ({team})"
 }

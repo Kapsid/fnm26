@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Javaslat: a vereség után át kell gondolni a tervet.",
   "youthRecKeepGoing": "Javaslat: nincs változtatás, így tovább.",
   "youthTakeOverMatch": "A meccs átvétele",
-  "youthLetAssistantPlay": "Játssza le a segítő"
+  "youthLetAssistantPlay": "Játssza le a segítő",
+  "youthInjuryTitle": "{name} ({team}) megsérült",
+  "youthInjuryBody": "{name} ({team}) megsérült, és {matches, plural, one{1 meccsről} other{{matches} meccsről}} kiesik. A felnőttcsapatból is kiesik.",
+  "absenceInjuredWith": "Sérült ({team})"
 }

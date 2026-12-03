@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Rekomendasyon: kailangang suriin muli ang plano matapos ang talong iyon.",
   "youthRecKeepGoing": "Rekomendasyon: walang babaguhin, ituloy lang.",
   "youthTakeOverMatch": "Hawakan ang laban",
-  "youthLetAssistantPlay": "Hayaang ang assistant ang maglaro"
+  "youthLetAssistantPlay": "Hayaang ang assistant ang maglaro",
+  "youthInjuryTitle": "Injured si {name} ({team})",
+  "youthInjuryBody": "Nasaktan si {name} ({team}) at wala siya sa {matches, plural, one{1 laro} other{{matches} laro}}. Wala rin siya sa senior team.",
+  "absenceInjuredWith": "Injured ({team})"
 }

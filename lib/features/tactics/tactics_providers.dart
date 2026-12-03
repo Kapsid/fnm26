@@ -3,7 +3,9 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/repositories/drift_absence_repository.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/library_tactic.dart';
@@ -73,7 +75,11 @@ Future<Map<int, PlayerAbsence>> absencesForNextMatch(
   Ref ref,
   int careerId,
 ) async {
-  final stored = await ref.read(absenceRepositoryProvider).forCareer(careerId);
+  final stored = await absencesWithCarried(
+    ref.read(absenceRepositoryProvider),
+    careerId,
+    carry: ref.read(youthInjuriesCarryOverProvider),
+  );
   final career = await ref.read(careerRepositoryProvider).byId(careerId);
   if (career == null) return stored;
   final next = await ref
@@ -165,7 +171,11 @@ tacticDataProvider = FutureProvider.autoDispose.family<TacticData?, int>((
   // manager picks from. The match already refuses to field him — but it did so
   // silently, discarding the whole saved XI and re-picking eleven fresh names,
   // so the side that kicked off was not the side on this screen.
-  final stored = await ref.watch(absenceRepositoryProvider).forCareer(careerId);
+  final stored = await absencesWithCarried(
+    ref.watch(absenceRepositoryProvider),
+    careerId,
+    carry: ref.watch(youthInjuriesCarryOverProvider),
+  );
   // The next match a friendly: a card ban does not keep anyone out of it
   // (see absencesForFriendly); he serves it in the next competitive game.
   final next = await ref
@@ -286,9 +296,11 @@ squadDataProvider = FutureProvider.autoDispose.family<SquadData?, int>((
   pool.removeWhere((p) => walked.contains(p.id));
   final stored = await ref.watch(squadRepositoryProvider).callUps(careerId);
   final callUps = stored.isEmpty ? defaultCallUpIds(pool) : stored;
-  final absences = await ref
-      .watch(absenceRepositoryProvider)
-      .forCareer(careerId);
+  final absences = await absencesWithCarried(
+    ref.watch(absenceRepositoryProvider),
+    careerId,
+    carry: ref.watch(youthInjuriesCarryOverProvider),
+  );
   return SquadData(
     pool: pool,
     callUps: callUps,

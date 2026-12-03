@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Suositus: tappion jälkeen suunnitelma kaipaa uutta katsetta.",
   "youthRecKeepGoing": "Suositus: ei muutoksia, samaan malliin.",
   "youthTakeOverMatch": "Ota ottelu hoitaaksesi",
-  "youthLetAssistantPlay": "Anna avustajan pelata se"
+  "youthLetAssistantPlay": "Anna avustajan pelata se",
+  "youthInjuryTitle": "{name} ({team}) loukkaantui",
+  "youthInjuryBody": "{name} ({team}) sai vamman ja on sivussa {matches, plural, one{1 ottelun} other{{matches} ottelua}}. Hän on sivussa myös A-maajoukkueesta.",
+  "absenceInjuredWith": "Loukkaantunut ({team})"
 }

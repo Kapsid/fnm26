@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Rekomendacja: po tej porażce plan wymaga przemyślenia.",
   "youthRecKeepGoing": "Rekomendacja: bez zmian, tak trzymać.",
   "youthTakeOverMatch": "Przejmij mecz",
-  "youthLetAssistantPlay": "Niech zagra asystent"
+  "youthLetAssistantPlay": "Niech zagra asystent",
+  "youthInjuryTitle": "{name} ({team}) kontuzjowany",
+  "youthInjuryBody": "{name} ({team}) doznał urazu i opuści {matches, plural, one{1 mecz} few{{matches} mecze} many{{matches} meczów} other{{matches} meczu}}. Nie zagra też w reprezentacji seniorów.",
+  "absenceInjuredWith": "Kontuzja ({team})"
 }

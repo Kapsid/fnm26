@@ -19783,4 +19783,24 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Để trợ lý chỉ đạo';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) chấn thương';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches trận',
+    );
+    return '$name ($team) dính chấn thương và nghỉ $_temp0. Anh cũng vắng mặt ở đội tuyển quốc gia.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Chấn thương ($team)';
+  }
 }

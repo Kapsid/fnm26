@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Cadangan: selepas kekalahan itu, rancangan perlu dilihat semula.",
   "youthRecKeepGoing": "Cadangan: tiada perubahan, teruskan.",
   "youthTakeOverMatch": "Ambil alih perlawanan",
-  "youthLetAssistantPlay": "Biar penolong yang bermain"
+  "youthLetAssistantPlay": "Biar penolong yang bermain",
+  "youthInjuryTitle": "{name} ({team}) cedera",
+  "youthInjuryBody": "{name} ({team}) mengalami kecederaan dan tidak dapat bermain untuk {matches, plural, other{{matches} perlawanan}}. Dia juga tidak dapat bermain untuk pasukan senior.",
+  "absenceInjuredWith": "Cedera ({team})"
 }

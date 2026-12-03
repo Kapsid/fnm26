@@ -20201,4 +20201,27 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Пусть сыграет помощник';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) травмирован';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches матча',
+      many: '$matches матчей',
+      few: '$matches матча',
+      one: '$matches матч',
+    );
+    return '$name ($team) получил повреждение и пропустит $_temp0. Он пропустит и матчи основной сборной.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Травма ($team)';
+  }
 }

@@ -30704,5 +30704,41 @@
   "youthLetAssistantPlay": "Let the assistant play it",
   "@youthLetAssistantPlay": {
     "description": "Button: the quick-sim fallback for a youth match the manager runs."
+  },
+  "youthInjuryTitle": "{name} injured with the {team}",
+  "@youthInjuryTitle": {
+    "description": "Inbox: a senior squad player picked up a knock in a youth match ({team} is U-21 or U-19); it keeps him out of the senior side too.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "youthInjuryBody": "{name} picked up a knock with the {team} and is out for {matches, plural, one{1 match} other{{matches} matches}}, the senior side's included.",
+  "@youthInjuryBody": {
+    "description": "Inbox: body of a youth-match injury that carries over to the senior side.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "team": {
+        "type": "String"
+      },
+      "matches": {
+        "type": "int"
+      }
+    }
+  },
+  "absenceInjuredWith": "Injured with {team}",
+  "@absenceInjuredWith": {
+    "description": "Squad badge: a player hurt in a youth match ({team} is U-21 or U-19), out for the senior side too.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
   }
 }

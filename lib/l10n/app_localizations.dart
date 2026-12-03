@@ -30305,6 +30305,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Let the assistant play it'**
   String get youthLetAssistantPlay;
+
+  /// Inbox: a senior squad player picked up a knock in a youth match ({team} is U-21 or U-19); it keeps him out of the senior side too.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} injured with the {team}'**
+  String youthInjuryTitle(String name, String team);
+
+  /// Inbox: body of a youth-match injury that carries over to the senior side.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} picked up a knock with the {team} and is out for {matches, plural, one{1 match} other{{matches} matches}}, the senior side\'s included.'**
+  String youthInjuryBody(String name, String team, int matches);
+
+  /// Squad badge: a player hurt in a youth match ({team} is U-21 or U-19), out for the senior side too.
+  ///
+  /// In en, this message translates to:
+  /// **'Injured with {team}'**
+  String absenceInjuredWith(String team);
 }
 
 class _AppLocalizationsDelegate

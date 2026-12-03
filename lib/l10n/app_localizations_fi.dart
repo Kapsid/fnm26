@@ -20013,4 +20013,25 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Anna avustajan pelata se';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) loukkaantui';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches ottelua',
+      one: '1 ottelun',
+    );
+    return '$name ($team) sai vamman ja on sivussa $_temp0. Hän on sivussa myös A-maajoukkueesta.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Loukkaantunut ($team)';
+  }
 }

@@ -27,6 +27,10 @@ typedef AbsenceOutlook = ({
   DateTime? returnDate,
   int? returnOpponentId,
   String? returnRound,
+
+  /// The youth side (team id) the injury was picked up with when it carried
+  /// over from a youth match ([PlayerAbsence.injuryTeam]); 0 otherwise.
+  int injuryTeam,
 });
 
 abstract final class AbsenceOutlooks {
@@ -58,6 +62,7 @@ abstract final class AbsenceOutlooks {
       returnDate: back?.date,
       returnOpponentId: back == null ? null : opponentOf(back, nationId),
       returnRound: back?.round,
+      injuryTeam: absence.injuryMatches > 0 ? absence.injuryTeam : 0,
     );
   }
 

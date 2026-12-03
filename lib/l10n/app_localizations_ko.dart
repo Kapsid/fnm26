@@ -19268,4 +19268,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => '코치에게 맡기기';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) 부상';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches경기',
+    );
+    return '$name ($team) 선수가 부상을 당해 $_temp0 결장합니다. A대표팀에도 결장합니다.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return '부상 ($team)';
+  }
 }

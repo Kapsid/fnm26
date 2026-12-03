@@ -5006,5 +5006,8 @@
   "youthRecRethink": "提言: この敗戦を受けてプランを見直すべきです。",
   "youthRecKeepGoing": "提言: 変更なし、この調子で。",
   "youthTakeOverMatch": "自分で指揮する",
-  "youthLetAssistantPlay": "アシスタントに任せる"
+  "youthLetAssistantPlay": "アシスタントに任せる",
+  "youthInjuryTitle": "{name} ({team})が負傷",
+  "youthInjuryBody": "{name} ({team})は負傷し、{matches, plural, other{{matches}試合}}欠場します。 A代表も欠場します。",
+  "absenceInjuredWith": "負傷 ({team})"
 }

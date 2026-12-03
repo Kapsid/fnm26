@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Πρόταση: μετά από αυτή την ήττα το πλάνο θέλει ξανά κοίταγμα.",
   "youthRecKeepGoing": "Πρόταση: καμία αλλαγή, συνεχίζουμε.",
   "youthTakeOverMatch": "Ανάληψη του αγώνα",
-  "youthLetAssistantPlay": "Να τον παίξει ο βοηθός"
+  "youthLetAssistantPlay": "Να τον παίξει ο βοηθός",
+  "youthInjuryTitle": "Τραυματισμός: {name} ({team})",
+  "youthInjuryBody": "{name} ({team}): χτύπημα, θα λείψει {matches, plural, one{1 αγώνα} other{{matches} αγώνες}}. Λείπει και από την ανδρική ομάδα.",
+  "absenceInjuredWith": "Τραυματίας ({team})"
 }

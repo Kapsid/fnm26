@@ -19930,4 +19930,25 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Låt assistenten spela den';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) skadad';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches matcher',
+      one: '1 match',
+    );
+    return '$name ($team) fick en smäll och är borta i $_temp0. Han är borta även för A-landslaget.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Skadad ($team)';
+  }
 }

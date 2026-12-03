@@ -3,7 +3,9 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/repositories/drift_absence_repository.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
@@ -160,9 +162,11 @@ nationSquadProvider = FutureProvider.autoDispose.family<NationSquadData?, int>((
       .watch(tacticsRepositoryProvider)
       .tacticForCareer(careerId);
   final starting = (tactic?.lineup ?? const <int?>[]).whereType<int>().toSet();
-  final absences = await ref
-      .watch(absenceRepositoryProvider)
-      .forCareer(careerId);
+  final absences = await absencesWithCarried(
+    ref.watch(absenceRepositoryProvider),
+    careerId,
+    carry: ref.watch(youthInjuriesCarryOverProvider),
+  );
   final conditions = await ref.watch(squadConditionProvider(careerId).future);
 
   return NationSquadData(

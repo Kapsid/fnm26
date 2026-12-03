@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Recomendación: tras esa derrota hay que revisar el plan.",
   "youthRecKeepGoing": "Recomendación: sin cambios, a seguir así.",
   "youthTakeOverMatch": "Dirigir el partido",
-  "youthLetAssistantPlay": "Que lo juegue el ayudante"
+  "youthLetAssistantPlay": "Que lo juegue el ayudante",
+  "youthInjuryTitle": "{name} ({team}), lesionado",
+  "youthInjuryBody": "{name} ({team}) ha sufrido un golpe y estará de baja {matches, plural, one{1 partido} other{{matches} partidos}}. También es baja con la absoluta.",
+  "absenceInjuredWith": "Lesionado ({team})"
 }

@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Порада: після цієї поразки план варто переглянути.",
   "youthRecKeepGoing": "Порада: без змін, продовжуємо.",
   "youthTakeOverMatch": "Взяти матч на себе",
-  "youthLetAssistantPlay": "Нехай зіграє помічник"
+  "youthLetAssistantPlay": "Нехай зіграє помічник",
+  "youthInjuryTitle": "{name} ({team}) травмований",
+  "youthInjuryBody": "{name} ({team}) дістав травму й пропустить {matches, plural, one{{matches} матч} few{{matches} матчі} many{{matches} матчів} other{{matches} матчу}}. Він пропустить і матчі основної збірної.",
+  "absenceInjuredWith": "Травмований ({team})"
 }

@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Empfehlung: Nach dieser Niederlage muss der Plan überdacht werden.",
   "youthRecKeepGoing": "Empfehlung: nichts ändern, weiter so.",
   "youthTakeOverMatch": "Spiel selbst übernehmen",
-  "youthLetAssistantPlay": "Den Assistenten spielen lassen"
+  "youthLetAssistantPlay": "Den Assistenten spielen lassen",
+  "youthInjuryTitle": "{name} ({team}) verletzt",
+  "youthInjuryBody": "{name} ({team}) hat sich verletzt und fällt für {matches, plural, one{1 Spiel} other{{matches} Spiele}} aus. Er fehlt auch dem A-Team.",
+  "absenceInjuredWith": "Verletzt ({team})"
 }

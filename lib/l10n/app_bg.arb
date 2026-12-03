@@ -5006,5 +5006,8 @@
   "youthRecRethink": "Препоръка: след тази загуба планът трябва да се преразгледа.",
   "youthRecKeepGoing": "Препоръка: без промени, продължаваме така.",
   "youthTakeOverMatch": "Поеми мача",
-  "youthLetAssistantPlay": "Остави помощника да го изиграе"
+  "youthLetAssistantPlay": "Остави помощника да го изиграе",
+  "youthInjuryTitle": "{name} ({team}) е контузен",
+  "youthInjuryBody": "{name} ({team}) се контузи и ще пропусне {matches, plural, one{1 мач} other{{matches} мача}}. Отсъства и от мъжкия отбор.",
+  "absenceInjuredWith": "Контузен ({team})"
 }

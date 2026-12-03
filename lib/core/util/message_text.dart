@@ -372,6 +372,8 @@ enum MsgKey {
   compYouthU21,
   compYouthU19,
   compWorldU20,
+  youthInjuryTitle,
+  youthInjuryBody,
   warmUpOfferMsgTitle,
   warmUpOfferMsgBody,
   punditsMsgTitle,
@@ -832,6 +834,8 @@ String renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.compYouthU21 => l.compYouthU21,
     MsgKey.compYouthU19 => l.compYouthU19,
     MsgKey.compWorldU20 => l.compWorldU20,
+    MsgKey.youthInjuryTitle => l.youthInjuryTitle(s(0), s(1)),
+    MsgKey.youthInjuryBody => l.youthInjuryBody(s(0), s(1), n(2)),
   };
 }
 
