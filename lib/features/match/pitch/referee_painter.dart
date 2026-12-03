@@ -98,6 +98,14 @@ class RefereePainter extends CustomPainter {
     );
   }
 
+  // Reused on every frame rather than built per shape: a draw call takes a
+  // Paint's values as they stand, and each use below sets every value its
+  // shape reads (each Paint only ever has the same few fields changed).
+  static final Paint _fill = Paint();
+  static final Paint _stroke = Paint()..style = PaintingStyle.stroke;
+  static final Paint _line = Paint()..strokeCap = StrokeCap.round;
+  static final Paint _shadow = Paint();
+
   /// An assistant at [at] on his touchline, his flag [flag] of the way up.
   static void paintAssistant(
     Canvas canvas,
@@ -115,18 +123,17 @@ class RefereePainter extends CustomPainter {
         width: r * 1.9,
         height: r * 0.7,
       ),
-      Paint()..color = Colors.black.withValues(alpha: 0.25),
+      _fill..color = Colors.black.withValues(alpha: 0.25),
     );
     final body = RRect.fromRectAndRadius(
       Rect.fromCenter(center: c, width: r * 1.5, height: r * 1.8),
       Radius.circular(r * 0.55),
     );
     canvas
-      ..drawRRect(body, Paint()..color = kit.shirt)
+      ..drawRRect(body, _fill..color = kit.shirt)
       ..drawRRect(
         body,
-        Paint()
-          ..style = PaintingStyle.stroke
+        _stroke
           ..strokeWidth = math.max(0.7, r * 0.1)
           ..color = Colors.white.withValues(alpha: 0.7),
       );
@@ -140,9 +147,8 @@ class RefereePainter extends CustomPainter {
     canvas.drawLine(
       hand,
       tip,
-      Paint()
+      _line
         ..strokeWidth = math.max(1.0, r * 0.16)
-        ..strokeCap = StrokeCap.round
         ..color = const Color(0xFF2A2A2A),
     );
     final w = r * (0.7 + 0.5 * u);
@@ -152,15 +158,15 @@ class RefereePainter extends CustomPainter {
     canvas
       ..drawRect(
         Rect.fromLTWH(flagRect.left, flagRect.top, w / 2, h / 2),
-        Paint()..color = red,
+        _fill..color = red,
       )
       ..drawRect(
         Rect.fromLTWH(flagRect.left + w / 2, flagRect.top, w / 2, h / 2),
-        Paint()..color = yellow,
+        _fill..color = yellow,
       )
       ..drawRect(
         Rect.fromLTWH(flagRect.left, flagRect.top + h / 2, w / 2, h / 2),
-        Paint()..color = yellow,
+        _fill..color = yellow,
       )
       ..drawRect(
         Rect.fromLTWH(
@@ -169,7 +175,7 @@ class RefereePainter extends CustomPainter {
           w / 2,
           h / 2,
         ),
-        Paint()..color = red,
+        _fill..color = red,
       );
   }
 
@@ -193,7 +199,7 @@ class RefereePainter extends CustomPainter {
         width: r * 2.1,
         height: r * 0.8,
       ),
-      Paint()
+      _shadow
         ..color = Colors.black.withValues(alpha: 0.3 * a)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.3),
     );
@@ -202,11 +208,10 @@ class RefereePainter extends CustomPainter {
       Radius.circular(r * 0.55),
     );
     canvas
-      ..drawRRect(body, Paint()..color = kit.shirt.withValues(alpha: a))
+      ..drawRRect(body, _fill..color = kit.shirt.withValues(alpha: a))
       ..drawRRect(
         body,
-        Paint()
-          ..style = PaintingStyle.stroke
+        _stroke
           ..strokeWidth = math.max(0.8, r * 0.1)
           ..color = Colors.white.withValues(alpha: 0.75 * a),
       )
@@ -220,8 +225,7 @@ class RefereePainter extends CustomPainter {
         0,
         math.pi,
         false,
-        Paint()
-          ..style = PaintingStyle.stroke
+        _stroke
           ..strokeWidth = math.max(1.0, r * 0.2)
           ..color = kit.collar.withValues(alpha: a),
       );
@@ -281,19 +285,18 @@ class RefereePainter extends CustomPainter {
           rect.shift(Offset(r * 0.12, r * 0.14)),
           Radius.circular(r * 0.1),
         ),
-        Paint()..color = Colors.black.withValues(alpha: 0.35 * a),
+        _fill..color = Colors.black.withValues(alpha: 0.35 * a),
       )
       ..drawRRect(
         RRect.fromRectAndRadius(rect, Radius.circular(r * 0.1)),
-        Paint()
+        _fill
           ..color = (card == RefereeCard.red ? red : yellow).withValues(
             alpha: a,
           ),
       )
       ..drawRRect(
         RRect.fromRectAndRadius(rect, Radius.circular(r * 0.1)),
-        Paint()
-          ..style = PaintingStyle.stroke
+        _stroke
           ..strokeWidth = math.max(0.7, r * 0.07)
           ..color = Colors.white.withValues(alpha: 0.85 * a),
       )

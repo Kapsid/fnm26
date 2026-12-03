@@ -476,11 +476,41 @@ class AppDatabase extends _$AppDatabase {
     beforeOpen: (details) async {
       // Not below 61 either (a migration test stopping on an older schema
       // has no youth_teams).
-      if (details.wasCreated || details.versionNow < 61) return;
+      if (details.versionNow < 61) return;
+      for (final ddl in lookupIndexes) {
+        await customStatement(ddl);
+      }
+      if (details.wasCreated) return;
       await customStatement(youthSetupOwedRepair);
     },
   );
 }
+
+/// Lookup indexes created on every open (idempotent), outside the recorded
+/// schema so no save needs a version bump for them.
+///
+/// Each is single-column, so an equality lookup through it visits the rows in
+/// rowid order, exactly as the full scan it replaces did: every read keeps
+/// its row order, ties included. (The reads that filter one of these columns
+/// by a list of several values either order by `id` or keep only a date, a
+/// count or a set, so the index's walk order never shows.) The nation columns of `fixtures` are left
+/// unindexed on purpose: a `home = ? OR away = ?` read would union two index
+/// walks and hand its date ties back in a different order.
+const List<String> lookupIndexes = [
+  'CREATE INDEX IF NOT EXISTS perf_fixtures_career ON fixtures (career_id)',
+  'CREATE INDEX IF NOT EXISTS perf_fixtures_competition '
+      'ON fixtures (competition_id)',
+  'CREATE INDEX IF NOT EXISTS perf_fixtures_group ON fixtures (group_id)',
+  'CREATE INDEX IF NOT EXISTS perf_goal_events_fixture '
+      'ON goal_events (fixture_id)',
+  'CREATE INDEX IF NOT EXISTS perf_match_incidents_fixture '
+      'ON match_incidents (fixture_id)',
+  'CREATE INDEX IF NOT EXISTS perf_competitions_career '
+      'ON competitions (career_id)',
+  'CREATE INDEX IF NOT EXISTS perf_players_nation ON players (nation_id)',
+  'CREATE INDEX IF NOT EXISTS perf_player_ratings_player '
+      'ON player_ratings (player_id)',
+];
 
 /// Marks `youthSetupDue` (cycle 0) on every career whose youth setup has
 /// never been done: neither the `youthSetup` mark nor a youth_teams row.

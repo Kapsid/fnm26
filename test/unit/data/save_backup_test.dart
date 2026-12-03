@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/db/app_database.dart';
+import 'package:fnm/data/db/connection_native.dart'
+    show configureSaveConnection;
 import 'package:fnm/data/db/save_backup.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
@@ -28,7 +30,9 @@ void main() {
   /// A real database file with one career in it.
   Future<String> aSaveWith(String managerName) async {
     final path = '${dir.path}/live_$managerName.sqlite';
-    final db = AppDatabase.forTesting(NativeDatabase(File(path)));
+    final db = AppDatabase.forTesting(
+      NativeDatabase(File(path), setup: configureSaveConnection),
+    );
     await db
         .into(db.careers)
         .insert(
@@ -51,7 +55,9 @@ void main() {
       // file would produce a backup that opens fine and is missing the last
       // thing the player did.
       final path = '${dir.path}/live.sqlite';
-      final db = AppDatabase.forTesting(NativeDatabase(File(path)));
+      final db = AppDatabase.forTesting(
+        NativeDatabase(File(path), setup: configureSaveConnection),
+      );
       addTearDown(db.close);
       await db
           .into(db.careers)
@@ -84,7 +90,9 @@ void main() {
       // A backup is one file. A -wal left next to it is how a restore later
       // turns into corruption.
       final path = '${dir.path}/live.sqlite';
-      final db = AppDatabase.forTesting(NativeDatabase(File(path)));
+      final db = AppDatabase.forTesting(
+        NativeDatabase(File(path), setup: configureSaveConnection),
+      );
       addTearDown(db.close);
       await db.customStatement('SELECT 1');
 
@@ -101,7 +109,9 @@ void main() {
       // VACUUM INTO refuses to write over a file, so exporting twice in a row
       // used to fail on the second go.
       final path = '${dir.path}/live.sqlite';
-      final db = AppDatabase.forTesting(NativeDatabase(File(path)));
+      final db = AppDatabase.forTesting(
+        NativeDatabase(File(path), setup: configureSaveConnection),
+      );
       addTearDown(db.close);
       await db.customStatement('SELECT 1');
 
