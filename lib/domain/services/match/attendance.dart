@@ -221,17 +221,7 @@ abstract final class Attendance {
     double mood = 0,
   }) {
     // The occasion is most of it: a final sells out, a friendly half-fills.
-    final base = switch (round) {
-      'FINAL' || 'CFINAL' => 1.0,
-      '3RD' || 'C3RD' => 0.9,
-      'SF' || 'CSF' || 'QF' || 'CQF' => 0.97,
-      'R32' || 'R16' || 'CR16' => 0.93,
-      'GROUP' || 'CGROUP' => 0.88,
-      'NFINAL' || 'NSF' || 'NQF' || 'NR16' => 0.86,
-      'FRIENDLY' => 0.62,
-      'NGROUP' => 0.76,
-      _ => 0.8, // qualifying, home and away
-    };
+    final base = occasionFill(round);
     // A glamour tie fills the last seats; two poor sides do not.
     final draw = ((homeStrength + awayStrength) / 2 - 70) / 100;
     // A better ground (upgraded seats and comfort) fills a little more.
@@ -239,6 +229,21 @@ abstract final class Attendance {
     // last of them.
     return (base + draw + quality + mood + wobble).clamp(_floor, 1.0);
   }
+
+  /// How full the occasion of [round] alone fills a ground: a final sells
+  /// out, a friendly fills about three fifths. The 1.2.0 crowd model
+  /// (`StadiumDemand`) starts from it too.
+  static double occasionFill(String? round) => switch (round) {
+    'FINAL' || 'CFINAL' => 1.0,
+    '3RD' || 'C3RD' => 0.9,
+    'SF' || 'CSF' || 'QF' || 'CQF' => 0.97,
+    'R32' || 'R16' || 'CR16' => 0.93,
+    'GROUP' || 'CGROUP' => 0.88,
+    'NFINAL' || 'NSF' || 'NQF' || 'NR16' => 0.86,
+    'FRIENDLY' => 0.62,
+    'NGROUP' => 0.76,
+    _ => 0.8, // qualifying, home and away
+  };
 
   /// How much of the home advantage the crowd is actually worth: a packed,
   /// hostile ground is worth more than a half-empty one. Centred on 1.0 at a
