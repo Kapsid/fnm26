@@ -7,7 +7,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart' show kIsWeb, setEquals;
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/widgets.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -59,8 +59,8 @@ enum EditorSection {
   trophies(Routes.editorTrophies),
 
   /// The database's Classic Cups edits ([WorldPack.classic]): what a
-  /// Classic Cup started on it plays. Not in the web editor, which has no
-  /// Classic Cups to play them in.
+  /// Classic Cup started on it plays. Listed on the web too, so a database
+  /// made in the browser can carry Classic Cups edits to a phone.
   classic(Routes.editorClassic),
 
   /// What no section edits any more: a nation's name and code. A database
@@ -76,11 +76,10 @@ enum EditorSection {
   /// `&nation=`.
   final String route;
 
-  /// The sections the home lists, in order: all but [none], and on the web
-  /// all but [classic].
+  /// The sections the home lists, in order: all but [none].
   static List<EditorSection> get onHome => [
     for (final s in values)
-      if (s != none && !(kIsWeb && s == classic)) s,
+      if (s != none) s,
   ];
 
   /// Whether this section has a screen to open.
