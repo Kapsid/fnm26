@@ -214,6 +214,7 @@ class ClassicEdition {
     1990,
     1986,
     1982,
+    1930,
   ];
 
   /// The asset an edition is read from.
