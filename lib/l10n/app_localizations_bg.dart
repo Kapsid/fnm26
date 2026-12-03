@@ -20014,374 +20014,375 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String msgStadiumEmptyTitle(String stadium) {
-    return 'Empty seats at $stadium';
+    return 'Празни места на $stadium';
   }
 
   @override
   String msgStadiumEmptyBody(String stadium, int percent) {
-    return 'The papers count the gaps: $stadium was only $percent% full. A half-empty ground is worth less to the side, and the country noticed.';
+    return 'Вестниците броят празнините: $stadium беше пълен само на $percent%. Полупразният стадион помага по-малко на отбора и страната го забеляза.';
   }
 
   @override
   String msgStadiumMovedTitle(String stadium) {
-    return 'Match moved from $stadium';
+    return 'Мачът е преместен от $stadium';
   }
 
   @override
   String msgStadiumMovedBody(String from, String to) {
-    return 'The pitch at $from could not be played on, so the match went to $to. Repair the pitch from the stadium\'s page.';
+    return 'Теренът в $from беше негоден за игра, затова мачът се игра в $to. Поправете терена от страницата на стадиона.';
   }
 
   @override
-  String get st2Title => 'Stadiums';
+  String get st2Title => 'Стадиони';
 
   @override
   String st2Overline(String nation) {
-    return 'Federation · $nation';
+    return 'Федерация · $nation';
   }
 
   @override
-  String get st2Attendance => 'Attendance';
+  String get st2Attendance => 'Посещаемост';
 
   @override
   String st2FillChange(String change) {
-    return '$change on last cycle';
+    return '$change спрямо миналия цикъл';
   }
 
   @override
-  String get st2NoCrowdYet => 'no home match yet';
+  String get st2NoCrowdYet => 'още няма домакински мач';
 
   @override
-  String get st2GatePerMatch => 'Gate/match';
+  String get st2GatePerMatch => 'Билети/мач';
 
   @override
-  String get st2ForWorks => 'For works';
+  String get st2ForWorks => 'За строежи';
 
   @override
-  String get st2FreeFunds => 'free funds';
+  String get st2FreeFunds => 'свободни средства';
 
   @override
-  String get st2AttendanceLink => 'Crowds and ticket prices';
+  String get st2AttendanceLink => 'Публика и цени на билетите';
 
   @override
-  String get st2National => 'National';
+  String get st2National => 'Национален';
 
   @override
   String st2CityLevel(String city, int level) {
-    return '$city · level $level';
+    return '$city · ниво $level';
   }
 
   @override
-  String get st2Seats => 'seats';
+  String get st2Seats => 'места';
 
   @override
-  String get st2Filled => 'filled';
+  String get st2Filled => 'запълнен';
 
   @override
-  String get st2Condition => 'condition';
+  String get st2Condition => 'състояние';
 
   @override
   String st2OtherGrounds(int count) {
-    return 'Other grounds · $count';
+    return 'Други стадиони · $count';
   }
 
   @override
-  String get st2BuildNew => '+ Build new';
+  String get st2BuildNew => '+ Построй нов';
 
   @override
   String st2GroundSub(String city, String seats, int percent) {
-    return '$city · $seats · $percent% full';
+    return '$city · $seats · запълнен $percent%';
   }
 
   @override
   String st2GroundSubNone(String city, String seats) {
-    return '$city · $seats · not hosted yet';
+    return '$city · $seats · още без мачове';
   }
 
   @override
-  String get st2TagKotel => 'cauldron';
+  String get st2TagKotel => 'котел';
 
   @override
   String st2TagRebuild(int percent) {
-    return 'rebuild $percent%';
+    return 'ремонт $percent%';
   }
 
   @override
   String st2TagCondition(int value) {
-    return 'condition $value';
+    return 'състояние $value';
   }
 
   @override
-  String get st2TagNewRegion => 'new region';
+  String get st2TagNewRegion => 'нов регион';
 
   @override
-  String get st2TagUsual => 'usual';
+  String get st2TagUsual => 'обичайно';
 
   @override
-  String get st2TagRisk => 'risk';
+  String get st2TagRisk => 'риск';
 
   @override
-  String get st2TagExperiment => 'experiment';
+  String get st2TagExperiment => 'експеримент';
 
   @override
   String st2ArtLabel(String ground) {
-    return 'Drawing of $ground';
+    return 'Рисунка на $ground';
   }
 
   @override
-  String get st2FanZoneSign => 'FAN ZONE';
+  String get st2FanZoneSign => 'ФЕН ЗОНА';
 
   @override
-  String get st2DetailTitle => 'Stadium detail';
+  String get st2DetailTitle => 'За стадиона';
 
   @override
   String st2NationalSub(String city) {
-    return 'National ground · $city';
+    return 'Национален стадион · $city';
   }
 
   @override
-  String get st2Day => 'Day';
+  String get st2Day => 'Ден';
 
   @override
-  String get st2Night => 'Night';
+  String get st2Night => 'Нощ';
 
   @override
-  String get st2TabCondition => 'Condition';
+  String get st2TabCondition => 'Състояние';
 
   @override
-  String get st2TabAttendance => 'Attendance';
+  String get st2TabAttendance => 'Посещаемост';
 
   @override
-  String get st2TabHistory => 'History';
+  String get st2TabHistory => 'История';
 
   @override
-  String get st2TotalCondition => 'Overall condition';
+  String get st2TotalCondition => 'Общо състояние';
 
   @override
-  String get st2PartPitch => 'Pitch';
+  String get st2PartPitch => 'Терен';
 
   @override
-  String get st2PartStands => 'Stands';
+  String get st2PartStands => 'Трибуни';
 
   @override
-  String get st2PartRoof => 'Roof';
+  String get st2PartRoof => 'Покрив';
 
   @override
-  String get st2PartFacilities => 'Facilities and VIP';
+  String get st2PartFacilities => 'Помещения и VIP';
 
   @override
-  String get st2PartAccess => 'Access and transport';
+  String get st2PartAccess => 'Достъп и транспорт';
 
   @override
   String get st2PitchNote =>
-      'The pitch wears with every match. Below 50 the play suffers; below 25 the match is moved elsewhere.';
+      'Теренът се износва с всеки мач. Под 50 играта страда; под 25 мачът се мести.';
 
   @override
-  String get st2Capacity => 'Capacity';
+  String get st2Capacity => 'Капацитет';
 
   @override
   String st2LevelOfFive(int level) {
-    return 'level $level of 5';
+    return 'ниво $level от 5';
   }
 
   @override
-  String get st2Upkeep => 'Upkeep / cycle';
+  String get st2Upkeep => 'Поддръжка / цикъл';
 
   @override
-  String get st2UpkeepNote => 'rises with age';
+  String get st2UpkeepNote => 'расте с възрастта';
 
   @override
-  String get st2Rebuild => 'Rebuild and improve';
+  String get st2Rebuild => 'Преустрой и подобри';
 
   @override
   String st2RepairCost(String cost) {
-    return 'Repair · $cost';
+    return 'Ремонт · $cost';
   }
 
   @override
   String st2RepairAsk(String cost) {
-    return 'Repair it for $cost? It comes out of the free funds.';
+    return 'Ремонт за $cost? Парите излизат от свободните средства.';
   }
 
   @override
-  String get st2RepairGo => 'Repair';
+  String get st2RepairGo => 'Ремонт';
 
   @override
-  String get st2Repaired => 'Repaired this cycle';
+  String get st2Repaired => 'Ремонтирано в този цикъл';
 
   @override
-  String get st2Last6 => 'Last 6 matches here';
+  String get st2Last6 => 'Последните 6 мача тук';
 
   @override
-  String get st2NoMatchesHere => 'No home match here yet.';
+  String get st2NoMatchesHere => 'Тук още не е имало домакински мач.';
 
   @override
   String st2HomeRecord(int won, int drawn, int lost) {
-    return 'Home record here: $won won, $drawn drawn, $lost lost.';
+    return 'Домакински баланс тук: $won победи, $drawn равенства, $lost загуби.';
   }
 
   @override
   String get st2FullBoost =>
-      'A full, loud ground gives the side a stronger home advantage.';
+      'Пълен и шумен стадион дава на отбора по-голямо домакинско предимство.';
 
   @override
   String st2CycleN(int n) {
-    return 'Cycle $n';
+    return 'Цикъл $n';
   }
 
   @override
   String st2HistoryModule(String module) {
-    return '$module ordered';
+    return 'Поръчано: $module';
   }
 
   @override
-  String get st2HistoryBuilt => 'Ground built';
+  String get st2HistoryBuilt => 'Стадионът е построен';
 
   @override
   String st2HistoryEnlarged(String seats) {
-    return 'Enlarged to $seats seats';
+    return 'Разширен до $seats места';
   }
 
   @override
   String st2HistoryReduced(String seats) {
-    return 'Reduced to $seats seats';
+    return 'Намален до $seats места';
   }
 
   @override
   String st2HistoryRecord(String crowd, String opponent) {
-    return 'Record crowd $crowd (against $opponent)';
+    return 'Рекордна посещаемост $crowd (срещу $opponent)';
   }
 
   @override
-  String get st2NoHistory => 'No works here yet.';
+  String get st2NoHistory => 'Тук още не е строено.';
 
   @override
-  String get st2RebuildTitle => 'Stadium rebuild';
+  String get st2RebuildTitle => 'Преустройство на стадиона';
 
   @override
-  String get st2ModSecondTier => 'Second tier';
+  String get st2ModSecondTier => 'Втори етаж трибуни';
 
   @override
-  String get st2ModRoof => 'Roof over the stands';
+  String get st2ModRoof => 'Покрив над трибуните';
 
   @override
-  String get st2ModHybrid => 'Hybrid pitch and heating';
+  String get st2ModHybrid => 'Хибриден терен и подгряване';
 
   @override
-  String get st2ModLights => 'New floodlights';
+  String get st2ModLights => 'Ново осветление';
 
   @override
-  String get st2ModVip => 'VIP boxes and facilities';
+  String get st2ModVip => 'VIP ложи и помещения';
 
   @override
-  String get st2ModFanZone => 'Fan zone and transport';
+  String get st2ModFanZone => 'Фен зона и транспорт';
 
   @override
   String st2EffSecondTier(String seats) {
-    return '+$seats seats · the works cut capacity for a cycle';
+    return '+$seats места · строежът намалява капацитета за един цикъл';
   }
 
   @override
   String get st2EffRoof =>
-      'atmosphere +6% · rain and wind don\'t keep fans away';
+      'атмосфера +6% · дъждът и вятърът не гонят публиката';
 
   @override
-  String get st2EffHybrid => 'pitch 95 at once · wears half as fast';
+  String get st2EffHybrid =>
+      'терен веднага 95 · износва се наполовина по-бавно';
 
   @override
-  String get st2EffLights => 'evening matches · ticket income +4%';
+  String get st2EffLights => 'вечерни мачове · приходи от билети +4%';
 
   @override
-  String get st2EffVip => 'ticket income +12% · a few seats lost';
+  String get st2EffVip => 'приходи от билети +12% · малко по-малко места';
 
   @override
-  String get st2EffFanZone => 'fill +5% · easier to reach from the region';
+  String get st2EffFanZone => 'запълване +5% · по-лесен достъп от региона';
 
   @override
-  String get st2ReadyNow => 'ready at once';
+  String get st2ReadyNow => 'готово веднага';
 
   @override
   String st2ReadyCycles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'ready in $count cycles',
-      one: 'ready next cycle',
+      other: 'готово след $count цикъла',
+      one: 'готово следващия цикъл',
     );
     return '$_temp0';
   }
 
   @override
-  String get st2Built => 'built';
+  String get st2Built => 'построено';
 
   @override
-  String get st2Building => 'building';
+  String get st2Building => 'в строеж';
 
   @override
-  String get st2Cost => 'Cost';
+  String get st2Cost => 'Цена';
 
   @override
-  String get st2NoteNothing => 'Pick what to build.';
+  String get st2NoteNothing => 'Изберете какво да се строи.';
 
   @override
   String get st2NoteOk =>
-      'Paid now out of the free funds. The higher upkeep comes out of the stadium income.';
+      'Плаща се веднага от свободните средства. По-високата поддръжка излиза от приходите на стадионите.';
 
   @override
   String st2NoteOver(String funds, String over) {
-    return 'Only $funds free: $over short.';
+    return 'Свободни са само $funds: липсват $over.';
   }
 
   @override
   String get st2NoteThisCycle =>
-      'One rebuild per ground per cycle: works here are already under way.';
+      'Едно преустройство на стадион за цикъл: тук вече се строи.';
 
   @override
-  String get st2NoteUnder => 'This ground is still being built.';
+  String get st2NoteUnder => 'Този стадион още се строи.';
 
   @override
-  String get st2Order => 'Order the works';
+  String get st2Order => 'Поръчай строежа';
 
   @override
-  String get st2OverBudget => 'Over budget';
+  String get st2OverBudget => 'Над бюджета';
 
   @override
-  String get st2Ordered => 'Works ordered.';
+  String get st2Ordered => 'Строежът е поръчан.';
 
   @override
-  String get st2VenueTitle => 'Choose the ground';
+  String get st2VenueTitle => 'Избор на стадион';
 
   @override
   String st2VenueQuestion(String opponent) {
-    return 'Where do we play $opponent?';
+    return 'Къде играем срещу $opponent?';
   }
 
   @override
-  String get st2FanInterest => 'Fan interest';
+  String get st2FanInterest => 'Интерес на феновете';
 
   @override
-  String get st2InterestHigh => 'high';
+  String get st2InterestHigh => 'висок';
 
   @override
-  String get st2InterestMid => 'fair';
+  String get st2InterestMid => 'среден';
 
   @override
-  String get st2InterestLow => 'low';
+  String get st2InterestLow => 'нисък';
 
   @override
-  String get st2Form => 'Form';
+  String get st2Form => 'Форма';
 
   @override
-  String get st2FormW => 'W';
+  String get st2FormW => 'П';
 
   @override
-  String get st2FormD => 'D';
+  String get st2FormD => 'Р';
 
   @override
-  String get st2FormL => 'L';
+  String get st2FormL => 'З';
 
   @override
-  String get st2Opponent => 'Opponent';
+  String get st2Opponent => 'Съперник';
 
   @override
   String st2VenueSub(String city, String seats) {
@@ -20390,116 +20391,116 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String st2VenueSubNational(String city, String seats) {
-    return '$city · $seats · national';
+    return '$city · $seats · национален';
   }
 
   @override
   String st2VenueSubSoldOut(String city, String seats, String interest) {
-    return '$city · $seats · sold out, demand $interest';
+    return '$city · $seats · разпродаден, търсене $interest';
   }
 
   @override
   String st2VenueSubCondition(String city, String seats, int value) {
-    return '$city · $seats · condition $value';
+    return '$city · $seats · състояние $value';
   }
 
   @override
   String st2VenueSubNew(String city, String seats) {
-    return '$city · $seats · the side hasn\'t played here lately';
+    return '$city · $seats · отборът отдавна не е играл тук';
   }
 
   @override
-  String get st2Crowd => 'crowd';
+  String get st2Crowd => 'публика';
 
   @override
-  String get st2Atmosphere => 'atmosphere';
+  String get st2Atmosphere => 'атмосфера';
 
   @override
-  String get st2Gate => 'gate';
+  String get st2Gate => 'билети';
 
   @override
-  String get st2Board => 'Board:';
+  String get st2Board => 'Ръководство:';
 
   @override
-  String get st2BoardUsual => 'The usual choice. No one will ask questions.';
+  String get st2BoardUsual => 'Обичайният избор. Никой няма да задава въпроси.';
 
   @override
   String get st2BoardKotel =>
-      'A small ground, full and loud. A win here pleases the board.';
+      'Малък стадион, пълен и шумен. Победа тук ще зарадва ръководството.';
 
   @override
   String get st2BoardRisk =>
-      'The ground is in poor shape. Dropped points here will be held against you.';
+      'Стадионът е в лошо състояние. Изгубените тук точки ще ви бъдат припомнени.';
 
   @override
   String get st2BoardExperiment =>
-      'A new region. A win earns credit; a defeat costs more than usual.';
+      'Нов регион. Победата носи доверие; загубата струва повече от обикновено.';
 
   @override
   String st2Confirm(String ground) {
-    return 'Play at $ground';
+    return 'Играй на $ground';
   }
 
   @override
-  String get st2NoVenue => 'No home match to place right now.';
+  String get st2NoVenue => 'В момента няма домакински мач за разпределяне.';
 
   @override
-  String get st2ChooseGround => 'Choose the ground';
+  String get st2ChooseGround => 'Избери стадион';
 
   @override
-  String get st2AttTitle => 'Attendance';
+  String get st2AttTitle => 'Посещаемост';
 
   @override
-  String get st2FillAndForm => 'Fill and form';
+  String get st2FillAndForm => 'Запълване и форма';
 
   @override
-  String get st2LegendFill => 'fill';
+  String get st2LegendFill => 'запълване';
 
   @override
-  String get st2LegendForm => 'form';
+  String get st2LegendForm => 'форма';
 
   @override
-  String get st2NoRows => 'No home crowds this cycle yet.';
+  String get st2NoRows => 'В този цикъл още няма домакинска публика.';
 
   @override
   String get st2LagNote =>
-      'Crowds answer results about two matches late. Lost trust comes back slower than it goes.';
+      'Публиката реагира на резултатите със закъснение от около два мача. Изгубеното доверие се връща по-бавно, отколкото си отива.';
 
   @override
-  String get st2Factors => 'What moves the demand';
+  String get st2Factors => 'Какво движи търсенето';
 
   @override
-  String get st2FactorsNone => 'Shown once a home match is coming up.';
+  String get st2FactorsNone => 'Показва се, когато наближи домакински мач.';
 
   @override
-  String get st2FacForm => 'Team form';
+  String get st2FacForm => 'Форма на отбора';
 
   @override
-  String get st2FacAppeal => 'Opponent\'s appeal';
+  String get st2FacAppeal => 'Привлекателност на съперника';
 
   @override
-  String get st2FacOccasion => 'Match importance';
+  String get st2FacOccasion => 'Значимост на мача';
 
   @override
-  String get st2FacMood => 'Fan mood';
+  String get st2FacMood => 'Настроение на феновете';
 
   @override
-  String get st2FacCondition => 'Ground condition';
+  String get st2FacCondition => 'Състояние на стадиона';
 
   @override
-  String get st2FacPrice => 'Ticket prices';
+  String get st2FacPrice => 'Цени на билетите';
 
   @override
-  String get st2FacNovelty => 'New region';
+  String get st2FacNovelty => 'Нов регион';
 
   @override
-  String get st2FacWeather => 'Weather';
+  String get st2FacWeather => 'Време';
 
   @override
-  String get st2Record => 'Cycle record';
+  String get st2Record => 'Рекорд на цикъла';
 
   @override
-  String get st2Lowest => 'Lowest';
+  String get st2Lowest => 'Най-малко';
 
   @override
   String st2RecordSub(String opponent, String ground) {
@@ -20512,17 +20513,17 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get st2Prices => 'Ticket prices';
+  String get st2Prices => 'Цени на билетите';
 
   @override
-  String get st2PriceNote => 'higher = more money, fewer fans';
+  String get st2PriceNote => 'по-високи = повече пари, по-малко публика';
 
   @override
-  String get st2PriceLow => 'Low';
+  String get st2PriceLow => 'Ниски';
 
   @override
-  String get st2PriceNormal => 'Normal';
+  String get st2PriceNormal => 'Обичайни';
 
   @override
-  String get st2PriceHigh => 'High';
+  String get st2PriceHigh => 'Високи';
 }

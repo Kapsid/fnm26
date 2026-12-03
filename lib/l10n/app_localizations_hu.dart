@@ -19886,374 +19886,375 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String msgStadiumEmptyTitle(String stadium) {
-    return 'Empty seats at $stadium';
+    return 'Üres helyek: $stadium';
   }
 
   @override
   String msgStadiumEmptyBody(String stadium, int percent) {
-    return 'The papers count the gaps: $stadium was only $percent% full. A half-empty ground is worth less to the side, and the country noticed.';
+    return 'Az újságok számolják a foghíjakat: $stadium csak $percent%-ig telt meg. A félig üres stadion kevésbé segíti a csapatot, és az ország észrevette.';
   }
 
   @override
   String msgStadiumMovedTitle(String stadium) {
-    return 'Match moved from $stadium';
+    return 'Áthelyezett meccs: $stadium';
   }
 
   @override
   String msgStadiumMovedBody(String from, String to) {
-    return 'The pitch at $from could not be played on, so the match went to $to. Repair the pitch from the stadium\'s page.';
+    return 'A gyep játékra alkalmatlan volt ($from), ezért a meccset itt játszották: $to. A gyepet a stadion oldalán javíthatod.';
   }
 
   @override
-  String get st2Title => 'Stadiums';
+  String get st2Title => 'Stadionok';
 
   @override
   String st2Overline(String nation) {
-    return 'Federation · $nation';
+    return 'Szövetség · $nation';
   }
 
   @override
-  String get st2Attendance => 'Attendance';
+  String get st2Attendance => 'Nézőszám';
 
   @override
   String st2FillChange(String change) {
-    return '$change on last cycle';
+    return '$change az előző ciklushoz';
   }
 
   @override
-  String get st2NoCrowdYet => 'no home match yet';
+  String get st2NoCrowdYet => 'még nem volt hazai meccs';
 
   @override
-  String get st2GatePerMatch => 'Gate/match';
+  String get st2GatePerMatch => 'Jegybevétel/meccs';
 
   @override
-  String get st2ForWorks => 'For works';
+  String get st2ForWorks => 'Építkezésre';
 
   @override
-  String get st2FreeFunds => 'free funds';
+  String get st2FreeFunds => 'szabad keret';
 
   @override
-  String get st2AttendanceLink => 'Crowds and ticket prices';
+  String get st2AttendanceLink => 'Nézők és jegyárak';
 
   @override
-  String get st2National => 'National';
+  String get st2National => 'Nemzeti';
 
   @override
   String st2CityLevel(String city, int level) {
-    return '$city · level $level';
+    return '$city · $level. szint';
   }
 
   @override
-  String get st2Seats => 'seats';
+  String get st2Seats => 'hely';
 
   @override
-  String get st2Filled => 'filled';
+  String get st2Filled => 'telítettség';
 
   @override
-  String get st2Condition => 'condition';
+  String get st2Condition => 'állapot';
 
   @override
   String st2OtherGrounds(int count) {
-    return 'Other grounds · $count';
+    return 'További stadionok · $count';
   }
 
   @override
-  String get st2BuildNew => '+ Build new';
+  String get st2BuildNew => '+ Új építése';
 
   @override
   String st2GroundSub(String city, String seats, int percent) {
-    return '$city · $seats · $percent% full';
+    return '$city · $seats · $percent% telt';
   }
 
   @override
   String st2GroundSubNone(String city, String seats) {
-    return '$city · $seats · not hosted yet';
+    return '$city · $seats · még nem volt meccs';
   }
 
   @override
-  String get st2TagKotel => 'cauldron';
+  String get st2TagKotel => 'katlan';
 
   @override
   String st2TagRebuild(int percent) {
-    return 'rebuild $percent%';
+    return 'átépítés $percent%';
   }
 
   @override
   String st2TagCondition(int value) {
-    return 'condition $value';
+    return 'állapot $value';
   }
 
   @override
-  String get st2TagNewRegion => 'new region';
+  String get st2TagNewRegion => 'új régió';
 
   @override
-  String get st2TagUsual => 'usual';
+  String get st2TagUsual => 'szokásos';
 
   @override
-  String get st2TagRisk => 'risk';
+  String get st2TagRisk => 'kockázat';
 
   @override
-  String get st2TagExperiment => 'experiment';
+  String get st2TagExperiment => 'kísérlet';
 
   @override
   String st2ArtLabel(String ground) {
-    return 'Drawing of $ground';
+    return 'Rajz: $ground';
   }
 
   @override
-  String get st2FanZoneSign => 'FAN ZONE';
+  String get st2FanZoneSign => 'SZURKOLÓI ZÓNA';
 
   @override
-  String get st2DetailTitle => 'Stadium detail';
+  String get st2DetailTitle => 'Stadion részletei';
 
   @override
   String st2NationalSub(String city) {
-    return 'National ground · $city';
+    return 'Nemzeti stadion · $city';
   }
 
   @override
-  String get st2Day => 'Day';
+  String get st2Day => 'Nappal';
 
   @override
-  String get st2Night => 'Night';
+  String get st2Night => 'Este';
 
   @override
-  String get st2TabCondition => 'Condition';
+  String get st2TabCondition => 'Állapot';
 
   @override
-  String get st2TabAttendance => 'Attendance';
+  String get st2TabAttendance => 'Nézőszám';
 
   @override
-  String get st2TabHistory => 'History';
+  String get st2TabHistory => 'Előzmények';
 
   @override
-  String get st2TotalCondition => 'Overall condition';
+  String get st2TotalCondition => 'Általános állapot';
 
   @override
-  String get st2PartPitch => 'Pitch';
+  String get st2PartPitch => 'Gyep';
 
   @override
-  String get st2PartStands => 'Stands';
+  String get st2PartStands => 'Lelátók';
 
   @override
-  String get st2PartRoof => 'Roof';
+  String get st2PartRoof => 'Tető';
 
   @override
-  String get st2PartFacilities => 'Facilities and VIP';
+  String get st2PartFacilities => 'Létesítmények és VIP';
 
   @override
-  String get st2PartAccess => 'Access and transport';
+  String get st2PartAccess => 'Megközelítés és közlekedés';
 
   @override
   String get st2PitchNote =>
-      'The pitch wears with every match. Below 50 the play suffers; below 25 the match is moved elsewhere.';
+      'A gyep minden meccsel kopik. 50 alatt a játék látja kárát, 25 alatt a meccset áthelyezik.';
 
   @override
-  String get st2Capacity => 'Capacity';
+  String get st2Capacity => 'Befogadóképesség';
 
   @override
   String st2LevelOfFive(int level) {
-    return 'level $level of 5';
+    return '$level. szint az 5-ből';
   }
 
   @override
-  String get st2Upkeep => 'Upkeep / cycle';
+  String get st2Upkeep => 'Fenntartás / ciklus';
 
   @override
-  String get st2UpkeepNote => 'rises with age';
+  String get st2UpkeepNote => 'nő a korral';
 
   @override
-  String get st2Rebuild => 'Rebuild and improve';
+  String get st2Rebuild => 'Átépítés és fejlesztés';
 
   @override
   String st2RepairCost(String cost) {
-    return 'Repair · $cost';
+    return 'Javítás · $cost';
   }
 
   @override
   String st2RepairAsk(String cost) {
-    return 'Repair it for $cost? It comes out of the free funds.';
+    return 'Javítás $cost összegért? A szabad keretből megy.';
   }
 
   @override
-  String get st2RepairGo => 'Repair';
+  String get st2RepairGo => 'Javítás';
 
   @override
-  String get st2Repaired => 'Repaired this cycle';
+  String get st2Repaired => 'Ebben a ciklusban javítva';
 
   @override
-  String get st2Last6 => 'Last 6 matches here';
+  String get st2Last6 => 'Az utolsó 6 meccs itt';
 
   @override
-  String get st2NoMatchesHere => 'No home match here yet.';
+  String get st2NoMatchesHere => 'Itt még nem volt hazai meccs.';
 
   @override
   String st2HomeRecord(int won, int drawn, int lost) {
-    return 'Home record here: $won won, $drawn drawn, $lost lost.';
+    return 'Hazai mérleg itt: $won győzelem, $drawn döntetlen, $lost vereség.';
   }
 
   @override
   String get st2FullBoost =>
-      'A full, loud ground gives the side a stronger home advantage.';
+      'A teli, hangos stadion nagyobb hazai előnyt ad a csapatnak.';
 
   @override
   String st2CycleN(int n) {
-    return 'Cycle $n';
+    return '$n. ciklus';
   }
 
   @override
   String st2HistoryModule(String module) {
-    return '$module ordered';
+    return 'Megrendelve: $module';
   }
 
   @override
-  String get st2HistoryBuilt => 'Ground built';
+  String get st2HistoryBuilt => 'Stadion megépült';
 
   @override
   String st2HistoryEnlarged(String seats) {
-    return 'Enlarged to $seats seats';
+    return 'Bővítés $seats helyre';
   }
 
   @override
   String st2HistoryReduced(String seats) {
-    return 'Reduced to $seats seats';
+    return 'Szűkítés $seats helyre';
   }
 
   @override
   String st2HistoryRecord(String crowd, String opponent) {
-    return 'Record crowd $crowd (against $opponent)';
+    return 'Nézőcsúcs $crowd (ellenfél: $opponent)';
   }
 
   @override
-  String get st2NoHistory => 'No works here yet.';
+  String get st2NoHistory => 'Itt még nem építkeztek.';
 
   @override
-  String get st2RebuildTitle => 'Stadium rebuild';
+  String get st2RebuildTitle => 'Stadionátépítés';
 
   @override
-  String get st2ModSecondTier => 'Second tier';
+  String get st2ModSecondTier => 'Második lelátószint';
 
   @override
-  String get st2ModRoof => 'Roof over the stands';
+  String get st2ModRoof => 'Tető a lelátók fölé';
 
   @override
-  String get st2ModHybrid => 'Hybrid pitch and heating';
+  String get st2ModHybrid => 'Hibrid gyep és fűtés';
 
   @override
-  String get st2ModLights => 'New floodlights';
+  String get st2ModLights => 'Új világítás';
 
   @override
-  String get st2ModVip => 'VIP boxes and facilities';
+  String get st2ModVip => 'VIP-páholyok és létesítmények';
 
   @override
-  String get st2ModFanZone => 'Fan zone and transport';
+  String get st2ModFanZone => 'Szurkolói zóna és közlekedés';
 
   @override
   String st2EffSecondTier(String seats) {
-    return '+$seats seats · the works cut capacity for a cycle';
+    return '+$seats hely · az építés egy ciklusra csökkenti a kapacitást';
   }
 
   @override
   String get st2EffRoof =>
-      'atmosphere +6% · rain and wind don\'t keep fans away';
+      'hangulat +6% · eső és szél nem tartja távol a nézőket';
 
   @override
-  String get st2EffHybrid => 'pitch 95 at once · wears half as fast';
+  String get st2EffHybrid => 'gyep azonnal 95 · feleannyira kopik';
 
   @override
-  String get st2EffLights => 'evening matches · ticket income +4%';
+  String get st2EffLights => 'esti meccsek · jegybevétel +4%';
 
   @override
-  String get st2EffVip => 'ticket income +12% · a few seats lost';
+  String get st2EffVip => 'jegybevétel +12% · néhány hellyel kevesebb';
 
   @override
-  String get st2EffFanZone => 'fill +5% · easier to reach from the region';
+  String get st2EffFanZone =>
+      'telítettség +5% · könnyebb megközelítés a régióból';
 
   @override
-  String get st2ReadyNow => 'ready at once';
+  String get st2ReadyNow => 'azonnal kész';
 
   @override
   String st2ReadyCycles(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'ready in $count cycles',
-      one: 'ready next cycle',
+      other: '$count ciklus múlva kész',
+      one: 'a következő ciklusban kész',
     );
     return '$_temp0';
   }
 
   @override
-  String get st2Built => 'built';
+  String get st2Built => 'kész';
 
   @override
-  String get st2Building => 'building';
+  String get st2Building => 'épül';
 
   @override
-  String get st2Cost => 'Cost';
+  String get st2Cost => 'Ár';
 
   @override
-  String get st2NoteNothing => 'Pick what to build.';
+  String get st2NoteNothing => 'Válaszd ki, mit építesz.';
 
   @override
   String get st2NoteOk =>
-      'Paid now out of the free funds. The higher upkeep comes out of the stadium income.';
+      'Azonnal fizetendő a szabad keretből. A nagyobb fenntartás a stadionbevételekből megy.';
 
   @override
   String st2NoteOver(String funds, String over) {
-    return 'Only $funds free: $over short.';
+    return 'Csak $funds szabad: hiányzik $over.';
   }
 
   @override
   String get st2NoteThisCycle =>
-      'One rebuild per ground per cycle: works here are already under way.';
+      'Ciklusonként stadiononként egy átépítés: itt már folyik a munka.';
 
   @override
-  String get st2NoteUnder => 'This ground is still being built.';
+  String get st2NoteUnder => 'Ez a stadion még épül.';
 
   @override
-  String get st2Order => 'Order the works';
+  String get st2Order => 'Munkák megrendelése';
 
   @override
-  String get st2OverBudget => 'Over budget';
+  String get st2OverBudget => 'Keret felett';
 
   @override
-  String get st2Ordered => 'Works ordered.';
+  String get st2Ordered => 'Munkák megrendelve.';
 
   @override
-  String get st2VenueTitle => 'Choose the ground';
+  String get st2VenueTitle => 'Helyszín kiválasztása';
 
   @override
   String st2VenueQuestion(String opponent) {
-    return 'Where do we play $opponent?';
+    return 'Hol játszunk ellene: $opponent?';
   }
 
   @override
-  String get st2FanInterest => 'Fan interest';
+  String get st2FanInterest => 'Szurkolói érdeklődés';
 
   @override
-  String get st2InterestHigh => 'high';
+  String get st2InterestHigh => 'magas';
 
   @override
-  String get st2InterestMid => 'fair';
+  String get st2InterestMid => 'közepes';
 
   @override
-  String get st2InterestLow => 'low';
+  String get st2InterestLow => 'alacsony';
 
   @override
-  String get st2Form => 'Form';
+  String get st2Form => 'Forma';
 
   @override
-  String get st2FormW => 'W';
+  String get st2FormW => 'Gy';
 
   @override
   String get st2FormD => 'D';
 
   @override
-  String get st2FormL => 'L';
+  String get st2FormL => 'V';
 
   @override
-  String get st2Opponent => 'Opponent';
+  String get st2Opponent => 'Ellenfél';
 
   @override
   String st2VenueSub(String city, String seats) {
@@ -20262,116 +20263,116 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String st2VenueSubNational(String city, String seats) {
-    return '$city · $seats · national';
+    return '$city · $seats · nemzeti';
   }
 
   @override
   String st2VenueSubSoldOut(String city, String seats, String interest) {
-    return '$city · $seats · sold out, demand $interest';
+    return '$city · $seats · telt ház, kereslet $interest';
   }
 
   @override
   String st2VenueSubCondition(String city, String seats, int value) {
-    return '$city · $seats · condition $value';
+    return '$city · $seats · állapot $value';
   }
 
   @override
   String st2VenueSubNew(String city, String seats) {
-    return '$city · $seats · the side hasn\'t played here lately';
+    return '$city · $seats · a csapat régóta nem játszott itt';
   }
 
   @override
-  String get st2Crowd => 'crowd';
+  String get st2Crowd => 'nézők';
 
   @override
-  String get st2Atmosphere => 'atmosphere';
+  String get st2Atmosphere => 'hangulat';
 
   @override
-  String get st2Gate => 'gate';
+  String get st2Gate => 'bevétel';
 
   @override
-  String get st2Board => 'Board:';
+  String get st2Board => 'Vezetőség:';
 
   @override
-  String get st2BoardUsual => 'The usual choice. No one will ask questions.';
+  String get st2BoardUsual => 'A szokásos választás. Senki sem kérdez.';
 
   @override
   String get st2BoardKotel =>
-      'A small ground, full and loud. A win here pleases the board.';
+      'Kis stadion, teli és hangos. Egy győzelem itt örömet szerez a vezetőségnek.';
 
   @override
   String get st2BoardRisk =>
-      'The ground is in poor shape. Dropped points here will be held against you.';
+      'A stadion rossz állapotban van. Az itt elvesztett pontokat felróják neked.';
 
   @override
   String get st2BoardExperiment =>
-      'A new region. A win earns credit; a defeat costs more than usual.';
+      'Új régió. A győzelem elismerést hoz, a vereség a szokásosnál többe kerül.';
 
   @override
   String st2Confirm(String ground) {
-    return 'Play at $ground';
+    return 'Játék itt: $ground';
   }
 
   @override
-  String get st2NoVenue => 'No home match to place right now.';
+  String get st2NoVenue => 'Most nincs elhelyezendő hazai meccs.';
 
   @override
-  String get st2ChooseGround => 'Choose the ground';
+  String get st2ChooseGround => 'Helyszín kiválasztása';
 
   @override
-  String get st2AttTitle => 'Attendance';
+  String get st2AttTitle => 'Nézőszám';
 
   @override
-  String get st2FillAndForm => 'Fill and form';
+  String get st2FillAndForm => 'Telítettség és forma';
 
   @override
-  String get st2LegendFill => 'fill';
+  String get st2LegendFill => 'telítettség';
 
   @override
-  String get st2LegendForm => 'form';
+  String get st2LegendForm => 'forma';
 
   @override
-  String get st2NoRows => 'No home crowds this cycle yet.';
+  String get st2NoRows => 'Ebben a ciklusban még nem volt hazai közönség.';
 
   @override
   String get st2LagNote =>
-      'Crowds answer results about two matches late. Lost trust comes back slower than it goes.';
+      'A nézők nagyjából két meccs késéssel reagálnak az eredményekre. Az elvesztett bizalom lassabban tér vissza, mint ahogy elmegy.';
 
   @override
-  String get st2Factors => 'What moves the demand';
+  String get st2Factors => 'Mi mozgatja a keresletet';
 
   @override
-  String get st2FactorsNone => 'Shown once a home match is coming up.';
+  String get st2FactorsNone => 'Megjelenik, amikor közeleg egy hazai meccs.';
 
   @override
-  String get st2FacForm => 'Team form';
+  String get st2FacForm => 'A csapat formája';
 
   @override
-  String get st2FacAppeal => 'Opponent\'s appeal';
+  String get st2FacAppeal => 'Az ellenfél vonzereje';
 
   @override
-  String get st2FacOccasion => 'Match importance';
+  String get st2FacOccasion => 'A meccs tétje';
 
   @override
-  String get st2FacMood => 'Fan mood';
+  String get st2FacMood => 'A szurkolók hangulata';
 
   @override
-  String get st2FacCondition => 'Ground condition';
+  String get st2FacCondition => 'A stadion állapota';
 
   @override
-  String get st2FacPrice => 'Ticket prices';
+  String get st2FacPrice => 'Jegyárak';
 
   @override
-  String get st2FacNovelty => 'New region';
+  String get st2FacNovelty => 'Új régió';
 
   @override
-  String get st2FacWeather => 'Weather';
+  String get st2FacWeather => 'Időjárás';
 
   @override
-  String get st2Record => 'Cycle record';
+  String get st2Record => 'Ciklusrekord';
 
   @override
-  String get st2Lowest => 'Lowest';
+  String get st2Lowest => 'Legkevesebb';
 
   @override
   String st2RecordSub(String opponent, String ground) {
@@ -20384,17 +20385,17 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get st2Prices => 'Ticket prices';
+  String get st2Prices => 'Jegyárak';
 
   @override
-  String get st2PriceNote => 'higher = more money, fewer fans';
+  String get st2PriceNote => 'magasabb = több pénz, kevesebb néző';
 
   @override
-  String get st2PriceLow => 'Low';
+  String get st2PriceLow => 'Alacsony';
 
   @override
-  String get st2PriceNormal => 'Normal';
+  String get st2PriceNormal => 'Szokásos';
 
   @override
-  String get st2PriceHigh => 'High';
+  String get st2PriceHigh => 'Magas';
 }
