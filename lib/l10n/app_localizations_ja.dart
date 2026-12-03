@@ -19352,7 +19352,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get campaignAntarcticaTitle => '南極XI';
 
   @override
-  String get campaignAntarcticaTwist => '南極が観測基地のスタッフで構成されたチームでオセアニアに加盟、終わりなし';
+  String get campaignAntarcticaTwist => '南極が観測基地のスタッフで構成されたチームでオセアニアに加盟、50サイクル';
 
   @override
   String get campaignAntarcticaIntro =>

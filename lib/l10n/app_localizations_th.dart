@@ -19727,7 +19727,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'แอนตาร์กติกาเข้าร่วมโอเชียเนียด้วยทีมจากเจ้าหน้าที่สถานีวิจัย ไม่มีที่สิ้นสุด';
+      'แอนตาร์กติกาเข้าร่วมโอเชียเนียด้วยทีมจากเจ้าหน้าที่สถานีวิจัย เป็นเวลาห้าสิบรอบ';
 
   @override
   String get campaignAntarcticaIntro =>

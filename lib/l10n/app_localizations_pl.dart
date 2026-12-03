@@ -20274,7 +20274,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Antarktyda dołącza do Oceanii z kadrą personelu stacji badawczych, bez końca';
+      'Antarktyda dołącza do Oceanii z kadrą personelu stacji badawczych, na pięćdziesiąt cykli';
 
   @override
   String get campaignAntarcticaIntro =>

@@ -20062,7 +20062,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Antarktis blir med i Oseania med en tropp av personell fra forskningsstasjonene, uten ende';
+      'Antarktis blir med i Oseania med en tropp av personell fra forskningsstasjonene, i femti sykluser';
 
   @override
   String get campaignAntarcticaIntro =>

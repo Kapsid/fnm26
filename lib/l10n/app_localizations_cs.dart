@@ -20452,7 +20452,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Antarktida vstupuje do Oceánie s týmem personálu výzkumných stanic, bez konce';
+      'Antarktida vstupuje do Oceánie s týmem personálu výzkumných stanic, na padesát cyklů';
 
   @override
   String get campaignAntarcticaIntro =>

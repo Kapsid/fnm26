@@ -20175,7 +20175,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Antarctica sluit zich aan bij Oceanië met een selectie van personeel van onderzoeksstations, zonder einde';
+      'Antarctica sluit zich aan bij Oceanië met een selectie van personeel van onderzoeksstations, voor vijftig cycli';
 
   @override
   String get campaignAntarcticaIntro =>

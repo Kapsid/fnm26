@@ -20186,7 +20186,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'La Antártida se une a Oceanía con una plantilla de personal de estaciones de investigación, sin final';
+      'La Antártida se une a Oceanía con una plantilla de personal de estaciones de investigación, durante cincuenta ciclos';
 
   @override
   String get campaignAntarcticaIntro =>

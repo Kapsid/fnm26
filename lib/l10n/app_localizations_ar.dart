@@ -20387,7 +20387,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'أنتاركتيكا تنضم إلى أوقيانوسيا بفريق من طواقم محطات الأبحاث، بلا نهاية';
+      'أنتاركتيكا تنضم إلى أوقيانوسيا بفريق من طواقم محطات الأبحاث، لخمسين دورة';
 
   @override
   String get campaignAntarcticaIntro =>

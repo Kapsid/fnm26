@@ -30936,9 +30936,9 @@
   "@campaignAntarcticaTitle": {
     "description": "Campaign title: Antarctica, a fictional new member of the Oceania confederation, with a squad of research-station staff. Short; \"XI\" is a football team of eleven."
   },
-  "campaignAntarcticaTwist": "Antarctica joins Oceania with a squad of research-station staff, with no end",
+  "campaignAntarcticaTwist": "Antarctica joins Oceania with a squad of research-station staff, for fifty cycles",
   "@campaignAntarcticaTwist": {
-    "description": "One-line twist of the Antarctica XI campaign: Antarctica joins Oceania with a squad of research-station staff, and the run has no end."
+    "description": "One-line twist of the Antarctica XI campaign: Antarctica joins Oceania with a squad of research-station staff, and the run lasts fifty cycles."
   },
   "campaignAntarcticaIntro": "The newest member of Oceania has no towns, no clubs and no football history. Its squad is the scientists, engineers, cooks and pilots of the research stations, and its home games are played on frozen pitches at the bottom of the world. Every point is a success. Take them as far as they can go: a first point, a first win and, one day, the final round of Oceania's qualifying.",
   "@campaignAntarcticaIntro": {

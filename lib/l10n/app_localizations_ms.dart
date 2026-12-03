@@ -20047,7 +20047,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Antartika menyertai Oceania dengan skuad kakitangan stesen penyelidikan, tanpa penghujung';
+      'Antartika menyertai Oceania dengan skuad kakitangan stesen penyelidikan, selama lima puluh kitaran';
 
   @override
   String get campaignAntarcticaIntro =>

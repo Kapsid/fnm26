@@ -506,7 +506,7 @@ abstract final class Campaigns {
   /// 12, still two qualifying groups of six). They start at the very bottom
   /// of the ranking (210th) with a squad of meteorologists, mechanics and
   /// cooks, American Samoa's slots at 0.90 (see `antarcticaAttributeFactor`):
-  /// the weakest side in Oceania. No end, Pro, hard. Every point counts: the
+  /// the weakest side in Oceania. Fifty cycles (owner, 2026-12-03), Pro, hard. Every point counts: the
   /// stars are a first point, a first win and a first place in Oceania's
   /// final round (its play-off final for the World Championship place, the
   /// intercontinental play-off, or the finals themselves), the highest
@@ -518,7 +518,7 @@ abstract final class Campaigns {
     nationId: 218, // DormantNations.antarcticaId
     dormantNationId: 218,
     goal: CampaignGoal.pointThenWinThenFinalRound,
-    cycles: CampaignDef.unlimitedCycles,
+    cycles: 50,
     needsPro: true,
     difficulty: CampaignDifficulty.hard,
     rngSeed: 218,

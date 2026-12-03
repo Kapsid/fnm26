@@ -20408,7 +20408,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Antarktika ulazi u Oceaniju s momčadi osoblja istraživačkih postaja, bez kraja';
+      'Antarktika ulazi u Oceaniju s momčadi osoblja istraživačkih postaja, na pedeset ciklusa';
 
   @override
   String get campaignAntarcticaIntro =>

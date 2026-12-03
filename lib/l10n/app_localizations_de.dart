@@ -20232,7 +20232,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Die Antarktis tritt Ozeanien bei, mit einem Kader aus Forschungsstationen, ohne Ende';
+      'Die Antarktis tritt Ozeanien bei, mit einem Kader aus Forschungsstationen, für fünfzig Zyklen';
 
   @override
   String get campaignAntarcticaIntro =>

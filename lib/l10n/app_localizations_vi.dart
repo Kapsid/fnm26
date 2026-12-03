@@ -19923,7 +19923,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Nam Cực gia nhập châu Đại Dương với đội hình là nhân viên các trạm nghiên cứu, không có hồi kết';
+      'Nam Cực gia nhập châu Đại Dương với đội hình là nhân viên các trạm nghiên cứu, trong năm mươi chu kỳ';
 
   @override
   String get campaignAntarcticaIntro =>

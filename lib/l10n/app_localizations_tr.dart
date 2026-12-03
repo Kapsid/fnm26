@@ -19989,7 +19989,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Antarktika, araştırma istasyonu personelinden bir kadroyla Okyanusya\'ya katılıyor, sonu yok';
+      'Antarktika, araştırma istasyonu personelinden bir kadroyla Okyanusya\'ya katılıyor, elli döngü boyunca';
 
   @override
   String get campaignAntarcticaIntro =>

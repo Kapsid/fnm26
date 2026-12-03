@@ -20150,7 +20150,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Антарктида се присъединява към Океания с отбор от персонала на изследователските станции, без край';
+      'Антарктида се присъединява към Океания с отбор от персонала на изследователските станции, за петдесет цикъла';
 
   @override
   String get campaignAntarcticaIntro =>

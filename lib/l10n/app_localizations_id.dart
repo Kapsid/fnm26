@@ -19983,7 +19983,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Antarktika bergabung dengan Oseania dengan skuad staf stasiun riset, tanpa akhir';
+      'Antarktika bergabung dengan Oseania dengan skuad staf stasiun riset, selama lima puluh siklus';
 
   @override
   String get campaignAntarcticaIntro =>

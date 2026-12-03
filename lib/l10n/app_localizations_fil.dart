@@ -20107,7 +20107,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Sumasali ang Antarctica sa Oceania na may koponan ng mga tauhan ng research station, walang katapusan';
+      'Sumasali ang Antarctica sa Oceania na may koponan ng mga tauhan ng research station, sa loob ng limampung siklo';
 
   @override
   String get campaignAntarcticaIntro =>

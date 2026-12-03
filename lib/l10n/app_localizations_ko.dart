@@ -19403,7 +19403,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get campaignAntarcticaTitle => '남극 XI';
 
   @override
-  String get campaignAntarcticaTwist => '남극이 연구 기지 직원들로 꾸린 팀으로 오세아니아에 가입, 끝 없음';
+  String get campaignAntarcticaTwist =>
+      '남극이 연구 기지 직원들로 꾸린 팀으로 오세아니아에 가입, 50사이클';
 
   @override
   String get campaignAntarcticaIntro =>

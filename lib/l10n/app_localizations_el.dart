@@ -20184,7 +20184,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Η Ανταρκτική μπαίνει στην Ωκεανία με ομάδα από το προσωπικό των ερευνητικών σταθμών, χωρίς τέλος';
+      'Η Ανταρκτική μπαίνει στην Ωκεανία με ομάδα από το προσωπικό των ερευνητικών σταθμών, για πενήντα κύκλους';
 
   @override
   String get campaignAntarcticaIntro =>

@@ -19978,7 +19978,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'अंटार्कटिका शोध केंद्रों के कर्मचारियों की टीम के साथ ओशिनिया में शामिल होता है, बिना अंत के';
+      'अंटार्कटिका शोध केंद्रों के कर्मचारियों की टीम के साथ ओशिनिया में शामिल होता है, पचास चक्रों के लिए';
 
   @override
   String get campaignAntarcticaIntro =>

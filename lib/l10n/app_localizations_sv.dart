@@ -20068,7 +20068,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Antarktis går med i Oceanien med en trupp av personal från forskningsstationerna, utan slut';
+      'Antarktis går med i Oceanien med en trupp av personal från forskningsstationerna, i femtio cykler';
 
   @override
   String get campaignAntarcticaIntro =>

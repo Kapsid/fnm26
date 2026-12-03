@@ -20507,7 +20507,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Antarctica intră în Oceania cu un lot din personalul stațiilor de cercetare, fără sfârșit';
+      'Antarctica intră în Oceania cu un lot din personalul stațiilor de cercetare, pentru cincizeci de cicluri';
 
   @override
   String get campaignAntarcticaIntro =>

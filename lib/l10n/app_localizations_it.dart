@@ -20174,7 +20174,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'L’Antartide entra in Oceania con una rosa di personale delle basi di ricerca, senza fine';
+      'L’Antartide entra in Oceania con una rosa di personale delle basi di ricerca, per cinquanta cicli';
 
   @override
   String get campaignAntarcticaIntro =>

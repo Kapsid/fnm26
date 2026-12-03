@@ -20072,7 +20072,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Antarktis bliver medlem af Oceanien med en trup af personale fra forskningsstationerne, uden ende';
+      'Antarktis bliver medlem af Oceanien med en trup af personale fra forskningsstationerne, i halvtreds cyklusser';
 
   @override
   String get campaignAntarcticaIntro =>

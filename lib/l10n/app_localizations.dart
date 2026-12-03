@@ -30504,10 +30504,10 @@ abstract class AppLocalizations {
   /// **'Antarctica XI'**
   String get campaignAntarcticaTitle;
 
-  /// One-line twist of the Antarctica XI campaign: Antarctica joins Oceania with a squad of research-station staff, and the run has no end.
+  /// One-line twist of the Antarctica XI campaign: Antarctica joins Oceania with a squad of research-station staff, and the run lasts fifty cycles.
   ///
   /// In en, this message translates to:
-  /// **'Antarctica joins Oceania with a squad of research-station staff, with no end'**
+  /// **'Antarctica joins Oceania with a squad of research-station staff, for fifty cycles'**
   String get campaignAntarcticaTwist;
 
   /// Brief screen introduction of the Antarctica XI campaign: a fictional Antarctica team of research-station staff (scientists, engineers, cooks, pilots), home games on frozen pitches; every point is a success; a first point, a first win, one day the final round of Oceania's World Championship qualifying.

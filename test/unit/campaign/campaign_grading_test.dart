@@ -253,8 +253,8 @@ void main() {
       expect(def.withBelarus, isTrue);
       expect(def.donorNationIds, isEmpty);
       expect(def.donorNationId, isNull);
-      // Fifty cycles (no campaign but Antarctica XI runs without an end
-      // since 1.1.4).
+      // Fifty cycles; no campaign runs without an end since Antarctica XI
+      // took fifty too (2026-12-03).
       expect(def.cycles, 50);
       expect(def.unlimited, isFalse);
       expect(
@@ -262,7 +262,7 @@ void main() {
           for (final c in Campaigns.all)
             if (c.unlimited) c.id,
         ],
-        ['antarctica'],
+        isEmpty,
       );
       expect(def.needsPro, isTrue);
       expect(def.canContinue, isTrue);

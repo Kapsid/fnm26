@@ -20150,7 +20150,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Etelämanner liittyy Oseaniaan tutkimusasemien henkilökunnasta kootulla joukkueella, ilman loppua';
+      'Etelämanner liittyy Oseaniaan tutkimusasemien henkilökunnasta kootulla joukkueella, viidenkymmenen syklin ajan';
 
   @override
   String get campaignAntarcticaIntro =>

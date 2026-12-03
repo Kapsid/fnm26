@@ -20022,7 +20022,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get campaignAntarcticaTwist =>
-      'Az Antarktisz csatlakozik Óceániához a kutatóállomások személyzetéből álló kerettel, vég nélkül';
+      'Az Antarktisz csatlakozik Óceániához a kutatóállomások személyzetéből álló kerettel, ötven ciklusra';
 
   @override
   String get campaignAntarcticaIntro =>
