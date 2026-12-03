@@ -13001,6 +13001,98 @@ class AppLocalizationsFi extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Pääse välieriin';
 
   @override
+  String get campaignFallenGiantTitle => 'Kaatunut jättiläinen';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Espanja sijalta 40, vain alle 22-vuotiailla, kaksi kautta';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Liiton skandaali on kaatanut vanhan kaartin: kaikki kokeneet pelaajat ovat pelikiellossa, ja maa, joka kerran hallitsi maailmaa, aloittaa rankingin sijalta 40. Johto on antanut paidan nuorille. Kahden kauden ajan saat valita vain alle 22-vuotiaita pelaajia, ja lehdistö puhuu jo suuresta jälleenrakennuksesta. Vie heidät MM-kisoihin, sitten välieriin ja, jos pojat ovat valmiita, mestaruuteen.';
+
+  @override
+  String get campaignFallenGiantGoal => 'Voita MM-kisat kahden kauden aikana';
+
+  @override
+  String get campaignStars1FallenGiant => 'Selviä MM-kisoihin';
+
+  @override
+  String get campaignStars2FallenGiant => 'Pääse MM-kisojen välieriin';
+
+  @override
+  String get campaignStars3FallenGiant => 'Voita MM-kisat';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Sääntö: vain alle $age-vuotiaita pelaajia saa valita, valitsitpa sinä tai kuka tahansa puolestasi. Pelaaja putoaa pois sillä kaudella, kun hän täyttää $age.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Vain alle $age-vuotiaat: vanha kaarti on pelikiellossa, eikä ketään $age vuotta täyttänyttä voi kutsua.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Johto kutsuu sitä vuosisadan jälleenrakennukseksi, eikä lehdistö enää kysele skandaalista.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Jälleenrakennus ei ole valmis. Johto kiittää kärsivällisyydestäsi, eivätkä nuoret, joihin luotit, unohda sitä.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Etelämanner XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Etelämanner liittyy Oseaniaan tutkimusasemien henkilökunnasta kootulla joukkueella, ilman loppua';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Oseanian uusimmalla jäsenellä ei ole kaupunkeja, seuroja eikä jalkapallohistoriaa. Sen joukkue on tutkimusasemien tutkijat, insinöörit, kokit ja lentäjät, ja kotiottelut pelataan jäätyneillä kentillä maailman laidalla. Jokainen piste on menestys. Vie heidät niin pitkälle kuin he pääsevät: ensimmäinen piste, ensimmäinen voitto ja jonain päivänä Oseanian karsinnan loppukierros.';
+
+  @override
+  String get campaignAntarcticaGoal =>
+      'Hanki Etelämantereelle sen ensimmäinen piste';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Ota ensimmäinen piste kilpailuottelussa';
+
+  @override
+  String get campaignStars2Antarctica => 'Voita ensimmäinen kilpailuottelu';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Pääse Oseanian MM-karsinnan loppukierrokselle';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Asemat kuulivat sen radiosta. Jossain jäällä kokki juhlii yhä.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Tällä kertaa jää voitti. Asemat ovat silti ylpeitä sinusta.';
+
+  @override
+  String get campaignFirstGoal => 'Ensimmäinen kilpailumaali';
+
+  @override
+  String get campaignFirstPoint => 'Ensimmäinen piste';
+
+  @override
+  String get campaignFirstWin => 'Ensimmäinen voitto';
+
+  @override
+  String get campaignFirstFinalRound => 'Oseanian loppukierros';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Seuraavaksi: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Yksi kausi';
 
   @override

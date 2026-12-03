@@ -13000,6 +13000,101 @@ class AppLocalizationsIt extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Arrivare in semifinale';
 
   @override
+  String get campaignFallenGiantTitle => 'Il gigante caduto';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spagna, dal 40º posto, solo con under 22, per due cicli';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Uno scandalo in federazione ha travolto la vecchia guardia: tutti i giocatori esperti sono squalificati e il paese che un tempo dominava il mondo parte 40º nel ranking. La dirigenza ha affidato la maglia ai giovani. Per due cicli puoi convocare solo giocatori sotto i 22 anni, e la stampa parla già della grande ricostruzione. Portali a un Campionato del mondo, poi in semifinale e, se i ragazzi sono pronti, al titolo.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Vincere il Campionato del mondo entro due cicli';
+
+  @override
+  String get campaignStars1FallenGiant =>
+      'Qualificarsi per un Campionato del mondo';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Raggiungere una semifinale del Campionato del mondo';
+
+  @override
+  String get campaignStars3FallenGiant => 'Vincere il Campionato del mondo';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Regola: possono essere selezionati solo giocatori sotto i $age anni, da te o da chiunque scelga per te. Un giocatore esce nella stagione in cui compie $age anni.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Solo under $age: la vecchia guardia è squalificata e nessuno di $age anni o più può essere convocato.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'La dirigenza parla della ricostruzione del secolo, e la stampa ha smesso di chiedere dello scandalo.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'La ricostruzione non è finita. La dirigenza ti ringrazia per la pazienza, e i giovani a cui hai dato fiducia non lo dimenticheranno.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antartide XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'L’Antartide entra in Oceania con una rosa di personale delle basi di ricerca, senza fine';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Il membro più giovane dell’Oceania non ha città, né club, né storia calcistica. La sua rosa sono gli scienziati, i tecnici, i cuochi e i piloti delle basi di ricerca, e gioca in casa su campi ghiacciati in fondo al mondo. Ogni punto è un successo. Portali più lontano possibile: un primo punto, una prima vittoria e, un giorno, il turno finale delle qualificazioni dell’Oceania.';
+
+  @override
+  String get campaignAntarcticaGoal =>
+      'Conquistare il primo punto dell’Antartide';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Conquistare un primo punto in una partita ufficiale';
+
+  @override
+  String get campaignStars2Antarctica => 'Vincere una prima partita ufficiale';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Raggiungere il turno finale delle qualificazioni dell’Oceania al Campionato del mondo';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Le basi l’hanno sentito alla radio. Da qualche parte sul ghiaccio, un cuoco sta ancora festeggiando.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Questa volta ha vinto il ghiaccio. Le basi sono comunque orgogliose di te.';
+
+  @override
+  String get campaignFirstGoal => 'Primo gol ufficiale';
+
+  @override
+  String get campaignFirstPoint => 'Primo punto';
+
+  @override
+  String get campaignFirstWin => 'Prima vittoria';
+
+  @override
+  String get campaignFirstFinalRound => 'Turno finale dell’Oceania';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Prossimo: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Un ciclo';
 
   @override

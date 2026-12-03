@@ -34,6 +34,7 @@ void main() {
           cycleRuns: const [(ordinal: 7, over: true)],
           worldRuns: const [(ordinal: 0, over: false)],
           nationsCupRun: (ordinal: 5, over: false),
+          milestones: null,
         )
       : (
           def: def,
@@ -55,6 +56,7 @@ void main() {
               ? const [(ordinal: 3, over: true), (ordinal: 0, over: false)]
               : const [],
           nationsCupRun: null,
+          milestones: null,
         );
 
   Future<void> pumpCard(

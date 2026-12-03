@@ -30,6 +30,7 @@ import 'package:fnm/features/player/player_detail_screen.dart'
     show PlayerTraitGlyphs;
 import 'package:fnm/features/squad/camp_scandal_providers.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
+import 'package:fnm/features/tactics/age_cap_banner.dart';
 import 'package:fnm/features/tactics/call_up_advice_sheet.dart';
 import 'package:fnm/features/tactics/call_up_match_tiles.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
@@ -582,10 +583,17 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
               callUps: true,
             );
             final banner = ref.watch(tacticsHostProvider).readOnlyBanner;
-            if (switcher == null && banner == null) return layout;
+            // A capped selection (the Fallen Giant's under-22s) says so.
+            final capped =
+                ref
+                    .watch(selectionAgeCapProvider(widget.careerId))
+                    .valueOrNull !=
+                null;
+            if (switcher == null && banner == null && !capped) return layout;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (capped) SelectionAgeCapBanner(careerId: widget.careerId),
                 if (switcher != null)
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
@@ -664,6 +672,8 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
               if (ref.watch(tacticsHostProvider).readOnlyBanner
                   case final banner?)
                 banner(context),
+              // Who may not be named under a capped selection, and why.
+              SelectionAgeCapBanner(careerId: widget.careerId),
               if (window != null && window.matches.isNotEmpty)
                 _CoverageBanner(
                   window: window,

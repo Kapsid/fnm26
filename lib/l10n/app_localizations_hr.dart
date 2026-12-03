@@ -13252,6 +13252,100 @@ class AppLocalizationsHr extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Stigni do polufinala';
 
   @override
+  String get campaignFallenGiantTitle => 'Pali div';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Španjolska od 40. mjesta, samo s igračima do 22 godine, kroz dva ciklusa';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Skandal u savezu srušio je staru gardu: svi iskusni igrači su suspendirani, a zemlja koja je nekoć vladala svijetom kreće s 40. mjesta ljestvice. Uprava je dres predala mladima. Dva ciklusa smiješ birati samo igrače mlađe od 22 godine, a tisak već govori o velikoj obnovi. Odvedi ih na Svjetsko prvenstvo, zatim u polufinale i, ako su dečki spremni, do naslova.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Osvoji Svjetsko prvenstvo unutar dva ciklusa';
+
+  @override
+  String get campaignStars1FallenGiant =>
+      'Kvalificiraj se na Svjetsko prvenstvo';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Dođi do polufinala Svjetskog prvenstva';
+
+  @override
+  String get campaignStars3FallenGiant => 'Osvoji Svjetsko prvenstvo';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Pravilo: birati se smiju samo igrači mlađi od $age godina, bilo da biraš ti ili netko umjesto tebe. Igrač ispada u sezoni u kojoj navrši $age.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Samo do $age godina: stara garda je suspendirana i nitko s $age ili više godina ne može biti pozvan.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Uprava to zove obnovom stoljeća, a tisak je prestao pitati o skandalu.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Obnova nije gotova. Uprava ti zahvaljuje na strpljenju, a mladi kojima si vjerovao to neće zaboraviti.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarktika XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarktika ulazi u Oceaniju s momčadi osoblja istraživačkih postaja, bez kraja';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Najnoviji član Oceanije nema gradova, klubova ni nogometne povijesti. Momčad čine znanstvenici, inženjeri, kuhari i piloti istraživačkih postaja, a domaće utakmice igra na zaleđenim terenima na kraju svijeta. Svaki bod je uspjeh. Odvedi ih što dalje možeš: prvi bod, prva pobjeda i jednog dana završni krug kvalifikacija Oceanije.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Osvoji prvi bod za Antarktiku';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Osvoji prvi bod u natjecateljskoj utakmici';
+
+  @override
+  String get campaignStars2Antarctica => 'Dobij prvu natjecateljsku utakmicu';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Dođi do završnog kruga kvalifikacija Oceanije za Svjetsko prvenstvo';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Postaje su to čule preko radija. Negdje na ledu jedan kuhar još slavi.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Ovaj put je pobijedio led. Postaje su svejedno ponosne na tebe.';
+
+  @override
+  String get campaignFirstGoal => 'Prvi natjecateljski gol';
+
+  @override
+  String get campaignFirstPoint => 'Prvi bod';
+
+  @override
+  String get campaignFirstWin => 'Prva pobjeda';
+
+  @override
+  String get campaignFirstFinalRound => 'Završni krug Oceanije';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Sljedeće: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Jedan ciklus';
 
   @override

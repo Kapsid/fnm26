@@ -19776,6 +19776,156 @@ abstract class AppLocalizations {
   /// **'Reach the semi-final'**
   String get campaignStars3HomeSoil;
 
+  /// Campaign title: Spain rebuild with under-22s only after a (fictional, unnamed) federation scandal bans the whole old guard. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'The Fallen Giant'**
+  String get campaignFallenGiantTitle;
+
+  /// One-line twist of the Fallen Giant campaign: Spain start 40th on the world ranking and may only select players under 22, for two cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Spain, from 40th, with under-22s only, for two cycles'**
+  String get campaignFallenGiantTwist;
+
+  /// Brief screen introduction of the Fallen Giant campaign: a fictional federation scandal bans every senior player; Spain start 40th; for two cycles only players under 22 may be selected; reach a World Championship, its semi-final, win it. Names no real player, official or scandal. Use only the name World Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'A scandal at the federation has brought the old guard down: every senior player is banned, and the country that once ruled the world starts 40th on the ranking. The board has handed the shirt to the young. For two cycles you may only select players under 22, and the press is already calling it the great rebuild. Take them to a World Championship, then to its semi-final and, if the boys are ready, to the title.'**
+  String get campaignFallenGiantIntro;
+
+  /// One-line goal of the Fallen Giant campaign: win the World Championship within the campaign's two cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Win the World Championship within two cycles'**
+  String get campaignFallenGiantGoal;
+
+  /// What earns the first star in the Fallen Giant campaign: qualify for (reach the finals of) a World Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify for a World Championship'**
+  String get campaignStars1FallenGiant;
+
+  /// What earns the second star in the Fallen Giant campaign: reach a World Championship semi-final.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a World Championship semi-final'**
+  String get campaignStars2FallenGiant;
+
+  /// What earns the third star in the Fallen Giant campaign: win the World Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Win the World Championship'**
+  String get campaignStars3FallenGiant;
+
+  /// Campaign brief: the rule the campaign plays under. Only players younger than {age} may be selected, by the manager or by the AI; a player drops out in the season he reaches that age.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule: only players under {age} may be selected, by you or by anyone picking for you. A player drops out the season he turns {age}.'**
+  String campaignRuleUnderAge(int age);
+
+  /// Call-ups screen banner in the Fallen Giant campaign: only players under {age} may be called up; the old guard is banned.
+  ///
+  /// In en, this message translates to:
+  /// **'Under-{age}s only: the old guard is banned, and nobody aged {age} or over can be called up.'**
+  String callUpsAgeCap(int age);
+
+  /// Campaign verdict, under the stamp, for a Fallen Giant run with at least one star: the board and the press on the rebuild. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'The board calls it the rebuild of the century, and the press has stopped asking about the scandal.'**
+  String get campaignVerdictFallenGiantWon;
+
+  /// Campaign verdict, under the stamp, for a Fallen Giant run with no star: the rebuild is not finished. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'The rebuild is not finished. The board thanks you for your patience, and the young men you trusted will not forget it.'**
+  String get campaignVerdictFallenGiantLost;
+
+  /// Campaign title: Antarctica, a fictional new member of the Oceania confederation, with a squad of research-station staff. Short; "XI" is a football team of eleven.
+  ///
+  /// In en, this message translates to:
+  /// **'Antarctica XI'**
+  String get campaignAntarcticaTitle;
+
+  /// One-line twist of the Antarctica XI campaign: Antarctica joins Oceania with a squad of research-station staff, and the run has no end.
+  ///
+  /// In en, this message translates to:
+  /// **'Antarctica joins Oceania with a squad of research-station staff, with no end'**
+  String get campaignAntarcticaTwist;
+
+  /// Brief screen introduction of the Antarctica XI campaign: a fictional Antarctica team of research-station staff (scientists, engineers, cooks, pilots), home games on frozen pitches; every point is a success; a first point, a first win, one day the final round of Oceania's World Championship qualifying.
+  ///
+  /// In en, this message translates to:
+  /// **'The newest member of Oceania has no towns, no clubs and no football history. Its squad is the scientists, engineers, cooks and pilots of the research stations, and its home games are played on frozen pitches at the bottom of the world. Every point is a success. Take them as far as they can go: a first point, a first win and, one day, the final round of Oceania\'s qualifying.'**
+  String get campaignAntarcticaIntro;
+
+  /// One-line goal of the Antarctica XI campaign (its first star): win Antarctica its first point in a competitive match.
+  ///
+  /// In en, this message translates to:
+  /// **'Win Antarctica its first point'**
+  String get campaignAntarcticaGoal;
+
+  /// What earns the first star in the Antarctica XI campaign: a first point (a draw or a win) in a competitive match.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a first point in a competitive match'**
+  String get campaignStars1Antarctica;
+
+  /// What earns the second star in the Antarctica XI campaign: a first win in a competitive match.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a first competitive match'**
+  String get campaignStars2Antarctica;
+
+  /// What earns the third star in the Antarctica XI campaign: reach the final round of Oceania's World Championship qualifying (its one-off final).
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the final round of Oceania\'s World Championship qualifying'**
+  String get campaignStars3Antarctica;
+
+  /// Campaign verdict, under the stamp, for an Antarctica XI run with a star: the research stations celebrate. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'The stations heard it over the radio. Somewhere on the ice, a cook is still celebrating.'**
+  String get campaignVerdictAntarcticaWon;
+
+  /// Campaign verdict, under the stamp, for an Antarctica XI run with no star. One sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'The ice won this time. The stations are proud of you all the same.'**
+  String get campaignVerdictAntarcticaLost;
+
+  /// Campaign hub card, Antarctica XI: milestone line, the side's first goal in a competitive match. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'First competitive goal'**
+  String get campaignFirstGoal;
+
+  /// Campaign hub card, Antarctica XI: milestone line, the side's first point (a draw or a win). Short.
+  ///
+  /// In en, this message translates to:
+  /// **'First point'**
+  String get campaignFirstPoint;
+
+  /// Campaign hub card, Antarctica XI: milestone line, the side's first competitive win. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'First win'**
+  String get campaignFirstWin;
+
+  /// Campaign hub card, Antarctica XI: milestone line, reaching the final round of Oceania's World Championship qualifying. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Oceania\'s final round'**
+  String get campaignFirstFinalRound;
+
+  /// Campaign hub card, folded: the next milestone still to come. {milestone} is one of the milestone lines (First point, First win…).
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {milestone}'**
+  String campaignFirstNext(String milestone);
+
   /// Campaigns list: section heading for the campaigns that last one cycle. Short.
   ///
   /// In en, this message translates to:

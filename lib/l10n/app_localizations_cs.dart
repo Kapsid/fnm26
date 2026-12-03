@@ -13301,6 +13301,98 @@ class AppLocalizationsCs extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Dostat se do semifinále';
 
   @override
+  String get campaignFallenGiantTitle => 'Padlý obr';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Španělsko od 40. místa, jen s hráči do 22 let, na dva cykly';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Skandál ve svazu smetl starou gardu: všichni zkušení hráči mají zákaz a země, která kdysi vládla světu, začíná na 40. místě žebříčku. Vedení svěřilo dres mladým. Dva cykly smíš nominovat jen hráče mladší 22 let a tisk už mluví o velké přestavbě. Doveď je na mistrovství světa, pak do semifinále, a pokud jsou kluci připraveni, až k titulu.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Vyhrát mistrovství světa do dvou cyklů';
+
+  @override
+  String get campaignStars1FallenGiant => 'Postoupit na mistrovství světa';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Dojít do semifinále mistrovství světa';
+
+  @override
+  String get campaignStars3FallenGiant => 'Vyhrát mistrovství světa';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Pravidlo: nominovat lze jen hráče mladší $age let, ať vybíráš ty, nebo kdokoli za tebe. Hráč vypadává v sezóně, kdy mu bude $age.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Jen hráči do $age let: stará garda má zákaz a nikoho, komu je $age a více, nelze nominovat.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Vedení mluví o přestavbě století a tisk se na skandál přestal ptát.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Přestavba není hotová. Vedení děkuje za trpělivost a mladí, kterým jsi věřil, na to nezapomenou.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarktida XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarktida vstupuje do Oceánie s týmem personálu výzkumných stanic, bez konce';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Nejnovější člen Oceánie nemá města, kluby ani fotbalovou historii. Jeho tým tvoří vědci, technici, kuchaři a piloti z výzkumných stanic a domácí zápasy hraje na zmrzlých hřištích na konci světa. Každý bod je úspěch. Doveď je co nejdál: první bod, první výhra a jednou i finálové kolo kvalifikace Oceánie.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Získat pro Antarktidu první bod';
+
+  @override
+  String get campaignStars1Antarctica => 'Získat první bod v soutěžním zápase';
+
+  @override
+  String get campaignStars2Antarctica => 'Vyhrát první soutěžní zápas';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Dojít do finálového kola kvalifikace Oceánie na mistrovství světa';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Stanice to slyšely v rádiu. Někde na ledu kuchař pořád slaví.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Tentokrát vyhrál led. Stanice jsou na tebe i tak hrdé.';
+
+  @override
+  String get campaignFirstGoal => 'První soutěžní gól';
+
+  @override
+  String get campaignFirstPoint => 'První bod';
+
+  @override
+  String get campaignFirstWin => 'První výhra';
+
+  @override
+  String get campaignFirstFinalRound => 'Finálové kolo Oceánie';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Další: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Jeden cyklus';
 
   @override

@@ -81,7 +81,7 @@ class ShoreLook {
 
   /// Nations whose grounds all stand in the arctic. Only Greenland for now;
   /// the look is built so another arctic place can join by its code.
-  static const Set<String> arcticNations = {'GRL'};
+  static const Set<String> arcticNations = {'GRL', 'ATA'};
 
   /// Tropical island and beach nations: a coastal ground there looks out
   /// over a beach with palms.

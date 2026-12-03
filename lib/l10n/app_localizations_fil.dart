@@ -12930,6 +12930,101 @@ class AppLocalizationsFil extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Umabot sa semifinal';
 
   @override
+  String get campaignFallenGiantTitle => 'Ang Bumagsak na Higante';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spain, mula sa ika-40, mga wala pang 22 lang, sa loob ng dalawang cycle';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Isang iskandalo sa pederasyon ang nagpabagsak sa lumang henerasyon: lahat ng beteranong manlalaro ay banned, at ang bansang minsang naghari sa mundo ay nagsisimula sa ika-40 sa ranking. Ibinigay ng board ang jersey sa mga kabataan. Sa loob ng dalawang cycle, mga manlalarong wala pang 22 lang ang puwede mong piliin, at tinatawag na ito ng press na malaking muling pagbuo. Dalhin sila sa isang Kampeonato ng Mundo, pagkatapos sa semi-final at, kung handa na ang mga bata, sa titulo.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Ipanalo ang Kampeonato ng Mundo sa loob ng dalawang cycle';
+
+  @override
+  String get campaignStars1FallenGiant =>
+      'Makapasok sa isang Kampeonato ng Mundo';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Umabot sa semi-final ng isang Kampeonato ng Mundo';
+
+  @override
+  String get campaignStars3FallenGiant => 'Ipanalo ang Kampeonato ng Mundo';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Patakaran: mga manlalarong wala pang $age lang ang puwedeng piliin, ikaw man o sinumang pumipili para sa iyo. Natatanggal ang isang manlalaro sa season na mag-$age siya.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Wala pang $age lang: banned ang lumang henerasyon, at walang $age pataas ang puwedeng i-call up.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Tinatawag ito ng board na muling pagbuo ng siglo, at tumigil na ang press sa pagtatanong tungkol sa iskandalo.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Hindi pa tapos ang muling pagbuo. Nagpapasalamat ang board sa iyong pasensya, at hindi ito makakalimutan ng mga kabataang pinagkatiwalaan mo.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarctica XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Sumasali ang Antarctica sa Oceania na may koponan ng mga tauhan ng research station, walang katapusan';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Ang pinakabagong miyembro ng Oceania ay walang bayan, walang club at walang kasaysayan sa football. Ang koponan nito ay ang mga siyentipiko, inhinyero, kusinero at piloto ng mga research station, at naglalaro ito sa bahay sa mga nagyeyelong pitch sa dulo ng mundo. Bawat puntos ay tagumpay. Dalhin sila hangga\'t kaya nila: unang puntos, unang panalo at balang araw ang huling round ng qualifying ng Oceania.';
+
+  @override
+  String get campaignAntarcticaGoal =>
+      'Bigyan ang Antarctica ng una nitong puntos';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Makakuha ng unang puntos sa isang opisyal na laro';
+
+  @override
+  String get campaignStars2Antarctica => 'Manalo sa unang opisyal na laro';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Umabot sa huling round ng qualifying ng Oceania para sa Kampeonato ng Mundo';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Narinig ito ng mga station sa radyo. Sa kung saan sa yelo, may kusinerong nagdiriwang pa rin.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Yelo ang nanalo ngayon. Proud pa rin sa iyo ang mga station.';
+
+  @override
+  String get campaignFirstGoal => 'Unang opisyal na gol';
+
+  @override
+  String get campaignFirstPoint => 'Unang puntos';
+
+  @override
+  String get campaignFirstWin => 'Unang panalo';
+
+  @override
+  String get campaignFirstFinalRound => 'Huling round ng Oceania';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Susunod: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Isang cycle';
 
   @override

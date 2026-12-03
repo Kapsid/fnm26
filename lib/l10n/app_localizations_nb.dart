@@ -12936,6 +12936,98 @@ class AppLocalizationsNb extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Nå semifinalen';
 
   @override
+  String get campaignFallenGiantTitle => 'Den falne kjempen';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spania, fra 40.-plass, kun med spillere under 22, i to sykluser';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'En skandale i forbundet har felt den gamle garde: alle de erfarne spillerne er utestengt, og landet som en gang styrte verden, starter som nummer 40 på rankingen. Styret har gitt drakten til de unge. I to sykluser kan du bare ta ut spillere under 22, og pressen snakker allerede om den store gjenoppbyggingen. Før dem til et VM, så til semifinalen og, om guttene er klare, til tittelen.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Vinn Verdensmesterskapet innen to sykluser';
+
+  @override
+  String get campaignStars1FallenGiant => 'Kvalifiser deg til et VM';
+
+  @override
+  String get campaignStars2FallenGiant => 'Nå en VM-semifinale';
+
+  @override
+  String get campaignStars3FallenGiant => 'Vinn Verdensmesterskapet';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Regel: bare spillere under $age kan tas ut, av deg eller av hvem som enn velger for deg. En spiller faller ut den sesongen han fyller $age.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Bare under $age: den gamle garden er utestengt, og ingen på $age år eller eldre kan tas ut.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Styret kaller det århundrets gjenoppbygging, og pressen har sluttet å spørre om skandalen.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Gjenoppbyggingen er ikke ferdig. Styret takker for tålmodigheten, og de unge du stolte på, kommer ikke til å glemme det.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarktis XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarktis blir med i Oseania med en tropp av personell fra forskningsstasjonene, uten ende';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Oseanias nyeste medlem har ingen byer, ingen klubber og ingen fotballhistorie. Troppen er forskerne, ingeniørene, kokkene og pilotene fra forskningsstasjonene, og hjemmekampene spilles på frosne baner ved verdens ende. Hvert poeng er en suksess. Før dem så langt de kan komme: et første poeng, en første seier og en dag finalerunden i Oseanias kvalifisering.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Skaff Antarktis sitt første poeng';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Ta et første poeng i en tellende kamp';
+
+  @override
+  String get campaignStars2Antarctica => 'Vinn en første tellende kamp';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Nå finalerunden i Oseanias VM-kvalifisering';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Stasjonene hørte det over radioen. Et sted ute på isen feirer en kokk fortsatt.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Denne gangen vant isen. Stasjonene er stolte av deg likevel.';
+
+  @override
+  String get campaignFirstGoal => 'Første tellende mål';
+
+  @override
+  String get campaignFirstPoint => 'Første poeng';
+
+  @override
+  String get campaignFirstWin => 'Første seier';
+
+  @override
+  String get campaignFirstFinalRound => 'Oseanias finalerunde';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Neste: $milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => 'Én syklus';
 
   @override

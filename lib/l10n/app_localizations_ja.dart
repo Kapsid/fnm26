@@ -12455,6 +12455,93 @@ class AppLocalizationsJa extends AppLocalizations {
   String get campaignStars3HomeSoil => '準決勝進出';
 
   @override
+  String get campaignFallenGiantTitle => '堕ちた巨人';
+
+  @override
+  String get campaignFallenGiantTwist => 'スペイン、世界40位から、22歳未満のみで、2サイクル';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      '連盟のスキャンダルが旧世代を一掃した。ベテラン選手は全員出場停止となり、かつて世界を制した国はランキング40位からの再出発だ。理事会は若者に代表のユニフォームを託した。2サイクルの間、選べるのは22歳未満の選手だけ。メディアはすでに「大再建」と呼んでいる。彼らを世界選手権へ、さらに準決勝へ、そして若者たちの準備が整えば優勝へ導こう。';
+
+  @override
+  String get campaignFallenGiantGoal => '2サイクル以内に世界選手権で優勝する';
+
+  @override
+  String get campaignStars1FallenGiant => '世界選手権出場';
+
+  @override
+  String get campaignStars2FallenGiant => '世界選手権ベスト4';
+
+  @override
+  String get campaignStars3FallenGiant => '世界選手権優勝';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'ルール：選べるのは$age歳未満の選手のみ。あなたが選んでも、誰かが代わりに選んでも同じ。選手は$age歳になるシーズンに対象外となる。';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return '$age歳未満のみ：旧世代は出場停止。$age歳以上の選手は招集できない。';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      '理事会は「世紀の再建」と称え、メディアはもうスキャンダルについて尋ねない。';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      '再建はまだ終わらない。理事会はあなたの忍耐に感謝し、あなたが信じた若者たちもそれを忘れないだろう。';
+
+  @override
+  String get campaignAntarcticaTitle => '南極XI';
+
+  @override
+  String get campaignAntarcticaTwist => '南極が観測基地のスタッフで構成されたチームでオセアニアに加盟、終わりなし';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'オセアニアの最新の加盟国には、町もクラブもサッカーの歴史もない。チームは観測基地の研究者、技術者、料理人、パイロットたちで、ホームゲームは世界の果ての凍ったピッチで行われる。1ポイントでも成功だ。行けるところまで連れて行こう：初の勝ち点、初勝利、そしていつかオセアニア予選の最終ラウンドへ。';
+
+  @override
+  String get campaignAntarcticaGoal => '南極に初の勝ち点をもたらす';
+
+  @override
+  String get campaignStars1Antarctica => '公式戦で初の勝ち点を獲得';
+
+  @override
+  String get campaignStars2Antarctica => '公式戦で初勝利';
+
+  @override
+  String get campaignStars3Antarctica => '世界選手権オセアニア予選の最終ラウンド進出';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      '基地は無線でそれを聞いた。氷の上のどこかで、料理人がまだ祝っている。';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      '今回は氷の勝ちだ。それでも基地のみんなはあなたを誇りに思っている。';
+
+  @override
+  String get campaignFirstGoal => '公式戦初ゴール';
+
+  @override
+  String get campaignFirstPoint => '初の勝ち点';
+
+  @override
+  String get campaignFirstWin => '初勝利';
+
+  @override
+  String get campaignFirstFinalRound => 'オセアニア最終ラウンド';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return '次：$milestone';
+  }
+
+  @override
   String get campaignSectionOneCycle => '1サイクル';
 
   @override
