@@ -160,6 +160,7 @@ MatchPreview classicMatchPreview({
     bigMatch: knockout,
     ground: ground,
     goldenGoal: knockout && t.edition.goldenGoal,
+    replayIfLevel: knockout && t.edition.replays && !f.replay,
   );
   // The bare seed's match: what the screen plays at salt 0.
   const none = MatchResult(
@@ -329,7 +330,8 @@ LiveTableZones classicLiveZones(
         ClassicFormat.table(edition, g, t.run.fixtures, seed: t.run.seed),
   ];
   return LiveTableZones(
-    direct: 2,
+    // The winners alone in 1930 and 1950.
+    direct: edition.groupQualifiers,
     directNations: ClassicFormat.thirdsThrough(
       edition,
       tables,

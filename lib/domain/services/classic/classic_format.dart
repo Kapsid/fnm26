@@ -26,6 +26,7 @@ class ClassicFixture {
     this.afterExtraTime = false,
     this.homePens,
     this.awayPens,
+    this.replay = false,
   });
 
   factory ClassicFixture.fromJson(Map<String, Object?> j) => ClassicFixture(
@@ -43,6 +44,7 @@ class ClassicFixture {
     afterExtraTime: (j['et'] as bool?) ?? false,
     homePens: j['hp'] as int?,
     awayPens: j['ap'] as int?,
+    replay: (j['rp'] as bool?) ?? false,
   );
 
   final int id;
@@ -65,6 +67,9 @@ class ClassicFixture {
   bool afterExtraTime;
   int? homePens;
   int? awayPens;
+
+  /// The replay of a knockout tie left level after extra time (1934, 1938).
+  final bool replay;
 
   bool get played => homeScore != null && awayScore != null;
 
@@ -110,6 +115,7 @@ class ClassicFixture {
     if (afterExtraTime) 'et': true,
     if (homePens != null) 'hp': homePens,
     if (awayPens != null) 'ap': awayPens,
+    if (replay) 'rp': true,
   };
 
   /// The game's own [Fixture], for the shared tables and the bracket. A
@@ -144,7 +150,26 @@ class ClassicFixture {
 typedef ThirdSlot = ({String winnerOf, Set<String> from});
 
 /// The real finals formats: the group schedule, the tables and the
-/// knockout pairings of 1982 to 2026. Pure and deterministic.
+/// knockout pairings of 1930 to 2026. Pure and deterministic.
+///
+/// * 1930: 13 teams in four groups (one of four, three of three), the
+///   winners into the semi-finals; no match for third place.
+/// * 1934 and 1938: a straight knockout of sixteen (1938: fifteen, Sweden
+///   through on a bye), a tie level after extra time replayed.
+/// * 1950: 13 teams in four groups (of four, four, three and two), the
+///   winners into a final group of four that decides the title.
+/// * 1954: four groups of four, two seeds a group meeting only the two
+///   unseeded teams; the top two into quarter-finals that pair the group
+///   winners with each other.
+/// * 1958 to 1970: four groups of four, the top two into the
+///   quarter-finals.
+/// * 1974 and 1978: four groups of four, the top two into a second group
+///   stage of two groups of four, whose winners play the final and whose
+///   runners-up play for third place.
+///
+/// The era's group play-offs (1954, 1958) and its goal average are left out:
+/// teams level on points are split by goal difference, then goals, then lots
+/// (see [eraTable]). Two points a win throughout.
 ///
 /// * 1982: 24 teams in six groups (1 to 6), the top two into a second group
 ///   stage of four groups of three (A to D), whose winners play the
@@ -180,14 +205,61 @@ abstract final class ClassicFormat {
       ? const {groupRound, qf}
       : const {qf};
 
-  /// The knockout rounds of [edition], in order.
-  static List<String> knockoutRounds(ClassicEdition edition) => [
-    if (edition.hasRoundOf32) r32,
-    if (!edition.hasSecondGroupStage) ...[r16, qf],
-    sf,
-    third,
-    finalRound,
-  ];
+  /// The knockout rounds of [edition], in order: none after 1950's final
+  /// group, the final and third place straight after 1974's and 1978's
+  /// second stage, and otherwise from the first knockout round (by its
+  /// size) to the final.
+  static List<String> knockoutRounds(ClassicEdition edition) {
+    if (edition.hasFinalGroup) return const [];
+    final ladder = [
+      if (!edition.secondStageToFinal) ...[r32, r16, qf, sf],
+      if (edition.thirdPlace) third,
+      finalRound,
+    ];
+    final from = switch (firstRoundTies(edition)) {
+      16 => r32,
+      8 => r16,
+      4 => qf,
+      2 => sf,
+      _ => ladder.first,
+    };
+    final i = ladder.indexOf(from);
+    return ladder.sublist(i < 0 ? 0 : i);
+  }
+
+  /// How many ties the first knockout round of [edition] has: 16 (a round of
+  /// 32), 8, 4 or 2; 0 where a second group stage leads straight to the
+  /// final (or decides the title).
+  static int firstRoundTies(ClassicEdition edition) {
+    if (edition.bracket case final b?) return b.length ~/ 2;
+    if (edition.knockout case final k? when k.isNotEmpty) return k.length;
+    if (edition.secondRound case final s?) return s.length == 4 ? 2 : 0;
+    return edition.hasRoundOf32 ? 16 : 8;
+  }
+
+  /// The order of play of a group of [size] (positions from 0), one list of
+  /// pairings per matchday: [matchdayPairs] for four; for four [seeded],
+  /// the seeds (drawn first) meet only the two others, over two matchdays
+  /// (1954); for three, one match a matchday, each team resting once; for
+  /// two, their one match on the last matchday (1950).
+  static List<List<(int, int)>> scheduleFor(int size, {bool seeded = false}) =>
+      switch (size) {
+        4 when seeded => const [
+          [(0, 3), (1, 2)],
+          [(0, 2), (1, 3)],
+        ],
+        3 => const [
+          [(0, 1)],
+          [(1, 2)],
+          [(0, 2)],
+        ],
+        2 => const [
+          <(int, int)>[],
+          <(int, int)>[],
+          [(0, 1)],
+        ],
+        _ => matchdayPairs,
+      };
 
   /// The official group matchday pairings by draw position (0-based):
   /// 1v2 and 3v4, then 1v3 and 4v2, then 4v1 and 2v3.
@@ -210,16 +282,18 @@ abstract final class ClassicFormat {
       for (var gi = 0; gi < names.length; gi++) {
         final g = names[gi];
         final members = edition.groups[g]!;
+        final schedule = scheduleFor(members.length, seeded: edition.seeded);
+        if (md > schedule.length) continue;
         final date = TournamentCalendar.groupDate(
           opener: edition.opener,
           template: edition.calendar,
           groupIndex: gi,
           matchday: md,
         );
-        for (final (a, b) in matchdayPairs[md - 1]) {
+        for (final (k, (a, b)) in schedule[md - 1].indexed) {
           final home = members[a];
           final away = members[b];
-          final opener = md == 1 && gi == 0 && a == 0;
+          final opener = md == 1 && gi == 0 && k == 0;
           final venue = opener
               ? edition.openingVenue
               : venueFor(edition, home, away, cityTurn++);
@@ -667,6 +741,10 @@ abstract final class ClassicFormat {
     int matchday,
     List<ClassicFixture> played,
   ) {
+    if (members.length == 4) {
+      final (a, b) = matchdayPairs[matchday - 1].first;
+      return (members[a], members[b]);
+    }
     if (matchday == 1) return (members[0], members[1]);
     final opener = played.firstWhere((f) => f.matchday == 1);
     final hs = opener.homeScore!;
@@ -676,10 +754,29 @@ abstract final class ClassicFormat {
     return matchday == 2 ? (loser, members[2]) : (other, members[2]);
   }
 
+  /// A second-stage group's pairings for [matchday] (1 to 3), from its
+  /// [members] (in order) and its [played] matches: a group of four plays
+  /// [matchdayPairs]; a group of three one match a day (see
+  /// [secondRoundPairing]).
+  static List<(int, int)> secondRoundPairings(
+    List<int> members,
+    int matchday,
+    List<ClassicFixture> played,
+  ) => members.length == 4
+      ? [
+          for (final (a, b) in matchdayPairs[matchday - 1])
+            (members[a], members[b]),
+        ]
+      : [secondRoundPairing(members, matchday, played)];
+
+  /// How many matches a second-stage group of [size] plays.
+  static int secondRoundMatches(int size) => size * (size - 1) ~/ 2;
+
   /// The day of a second-stage group's [matchday]: the round's window
-  /// (`G2` in the calendar) holds two day slots and the matchdays an equal
-  /// gap apart. Groups A and D took the first slot in 1982, B and C the
-  /// second.
+  /// (`G2` in the calendar). 1982's four groups of three hold two day
+  /// slots, the matchdays an equal gap apart (A and D took the first slot,
+  /// B and C the second); otherwise every group plays the same days, the
+  /// first and last of the window and one between.
   static DateTime secondRoundDate(
     ClassicEdition edition,
     int groupIndex,
@@ -687,9 +784,14 @@ abstract final class ClassicFormat {
   ) {
     final (first, last) =
         edition.calendar.knockouts[secondGroupRound] ?? (15, 22);
-    final gap = ((last - first - 1) ~/ 2).clamp(1, 30);
-    final slot = groupIndex == 1 || groupIndex == 2 ? 1 : 0;
-    final day = first + slot + (matchday - 1) * gap;
+    final int day;
+    if (edition.secondRound?.length == 4) {
+      final gap = ((last - first - 1) ~/ 2).clamp(1, 30);
+      final slot = groupIndex == 1 || groupIndex == 2 ? 1 : 0;
+      day = first + slot + (matchday - 1) * gap;
+    } else {
+      day = first + ((last - first) * (matchday - 1)) ~/ 2;
+    }
     final o = edition.opener;
     return DateTime(o.year, o.month, o.day + day);
   }
@@ -710,6 +812,16 @@ abstract final class ClassicFormat {
     }
     return venueFor(edition, home, away, turn);
   }
+
+  /// The final and the match for third place of 1974 and 1978 from the
+  /// second-stage tables (A first): the two winners, and the two
+  /// runners-up.
+  static ({(int, int) finalTie, (int, int) thirdTie}) finalsFromGroups(
+    List<List<GroupStanding>> second,
+  ) => (
+    finalTie: (second[0][0].nationId, second[1][0].nationId),
+    thirdTie: (second[0][1].nationId, second[1][1].nationId),
+  );
 
   /// The semi-finals of 1982 from the second-stage tables (A first): the
   /// winners of A and C, and of B and D.
@@ -761,11 +873,44 @@ abstract final class ClassicFormat {
     ClassicEdition edition,
     List<List<GroupStanding>> tables, {
     int seed = 0,
-  }) => edition.hasRoundOf32
-      ? roundOf32(edition, tables)
-      : edition.hasBestThirds
-      ? roundOf16OfSix(edition, tables, seed: seed)
-      : roundOf16(edition.year, tables);
+  }) {
+    if (edition.knockout case final ties? when ties.isNotEmpty) {
+      final names = edition.groupNames;
+      int at(ClassicSlot s) =>
+          tables[names.indexOf(s.group)][s.position - 1].nationId;
+      return [for (final (a, b) in ties) (at(a), at(b))];
+    }
+    return edition.hasRoundOf32
+        ? roundOf32(edition, tables)
+        : edition.hasBestThirds
+        ? roundOf16OfSix(edition, tables, seed: seed)
+        : roundOf16(edition.year, tables);
+  }
+
+  /// The first round of a straight knockout (1934, 1938): its ties in
+  /// bracket order, a bye left out (see [ClassicEdition.bracket]).
+  static List<(int, int)> bracketTies(ClassicEdition edition) {
+    final b = edition.bracket ?? const <int>[];
+    return [
+      for (var i = 0; i + 1 < b.length; i += 2)
+        if (b[i] != 0 && b[i + 1] != 0) (b[i], b[i + 1]),
+    ];
+  }
+
+  /// The team a straight knockout's first-round tie number [tie] (from 0,
+  /// in bracket order) sends through on a bye, or null where it is played.
+  static int? byeAt(ClassicEdition edition, int tie) {
+    final b = edition.bracket;
+    if (b == null || tie * 2 + 1 >= b.length) return null;
+    final (x, y) = (b[tie * 2], b[tie * 2 + 1]);
+    if (x == 0) return y;
+    if (y == 0) return x;
+    return null;
+  }
+
+  /// The day a replay of [f] is played: the next day, as in 1934.
+  static DateTime replayDate(ClassicFixture f) =>
+      DateTime(f.date.year, f.date.month, f.date.day + 1);
 
   /// The next round's ties: consecutive winners meet, in bracket order.
   static List<(int, int)> pairWinners(List<int> winners) =>
