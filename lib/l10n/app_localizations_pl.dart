@@ -20898,4 +20898,61 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Wysokie';
+
+  @override
+  String get youthDevTitle => 'Rozwój w młodzieżówce';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start w wieku $age lat, teraz $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: mecze $apps, gole $goals';
+  }
+
+  @override
+  String get youthDevNone => 'Jeszcze bez meczów w młodzieżówce';
+
+  @override
+  String get youthDevForm => 'Ostatnie oceny w młodzieżówce';
+
+  @override
+  String get youthDevPotential => 'Zakres potencjału';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return 'od $low do $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Kontuzje w młodzieżówce: $count (opuszczone mecze: $matches)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Mecze w młodzieżówce w tym roku: $count, liczą się do rozwoju od przyszłego grudnia';
+  }
+
+  @override
+  String get youthPromoteAction => 'Przenieś do kadry seniorów';
+
+  @override
+  String get youthPromoteDone => 'W kadrze seniorów';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name na stałe dołącza do kadry seniorów. Dopóki spełnia warunki, może grać w młodzieżówkach.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Absolwenci akademii dołączają do kadry seniorów';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Lata w młodzieżówce minęły, a miejsce w kadrze seniorów wywalczyli: $names.';
+  }
 }

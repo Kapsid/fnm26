@@ -20011,4 +20011,60 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get st2PriceHigh => '높음';
+
+  @override
+  String get youthDevTitle => '유스 성장';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$age세 때 $start, 현재 $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps경기 $goals골';
+  }
+
+  @override
+  String get youthDevNone => '아직 유스 경기 출전 없음';
+
+  @override
+  String get youthDevForm => '최근 유스 평점';
+
+  @override
+  String get youthDevPotential => '잠재력 범위';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low~$high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return '유스 부상: $count회 ($matches경기 결장)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return '올해 유스 경기: $count경기, 다음 12월부터 성장에 반영';
+  }
+
+  @override
+  String get youthPromoteAction => '성인 대표 후보로 올리기';
+
+  @override
+  String get youthPromoteDone => '성인 대표 후보';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name은(는) 성인 대표 후보에 영구 합류합니다. 자격이 있는 동안은 유스 팀에서도 뛸 수 있습니다.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle => '아카데미 졸업생, 성인 대표 후보 합류';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return '유스 시절을 마치고 성인 대표 후보 자리를 얻은 선수: $names.';
+  }
 }

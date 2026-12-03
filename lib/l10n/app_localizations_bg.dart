@@ -20771,4 +20771,61 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Високи';
+
+  @override
+  String get youthDevTitle => 'Развитие в младежките отбори';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start на $age, $now сега';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps мача, $goals гола';
+  }
+
+  @override
+  String get youthDevNone => 'Още няма мачове за младежките отбори';
+
+  @override
+  String get youthDevForm => 'Последни оценки в младежките отбори';
+
+  @override
+  String get youthDevPotential => 'Диапазон на потенциала';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return 'от $low до $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Контузии в младежките отбори: $count (пропуснати мачове: $matches)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Младежки мачове тази година: $count, броят се за развитието му от следващия декември';
+  }
+
+  @override
+  String get youthPromoteAction => 'Премести в мъжкия състав';
+
+  @override
+  String get youthPromoteDone => 'В мъжкия състав';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name влиза в мъжкия състав завинаги. Може да играе за младежките отбори, докато отговаря на условията.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Възпитаници на академията влизат в мъжкия състав';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Младежките им години свършиха и си спечелиха място в мъжкия състав: $names.';
+  }
 }

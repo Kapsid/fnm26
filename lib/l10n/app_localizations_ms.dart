@@ -20671,4 +20671,61 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Tinggi';
+
+  @override
+  String get youthDevTitle => 'Perkembangan belia';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start pada usia $age, kini $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps perlawanan, $goals gol';
+  }
+
+  @override
+  String get youthDevNone => 'Belum ada perlawanan belia';
+
+  @override
+  String get youthDevForm => 'Penilaian belia terkini';
+
+  @override
+  String get youthDevPotential => 'Julat potensi';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low hingga $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Kecederaan belia: $count ($matches perlawanan terlepas)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Perlawanan belia tahun ini: $count, dikira dalam perkembangannya mulai Disember depan';
+  }
+
+  @override
+  String get youthPromoteAction => 'Pindahkan ke kumpulan senior';
+
+  @override
+  String get youthPromoteDone => 'Dalam kumpulan senior';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name menyertai kumpulan senior untuk selamanya. Dia masih boleh bermain untuk pasukan belia selagi layak.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Graduan akademi menyertai kumpulan senior';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Zaman belia mereka sudah berakhir dan mereka layak mendapat tempat dalam kumpulan senior: $names.';
+  }
 }

@@ -5211,5 +5211,19 @@
   "st2PriceNote": "magasabb = több pénz, kevesebb néző",
   "st2PriceLow": "Alacsony",
   "st2PriceNormal": "Szokásos",
-  "st2PriceHigh": "Magas"
+  "st2PriceHigh": "Magas",
+  "youthDevTitle": "Utánpótlás-fejlődés",
+  "youthDevTrend": "{age} évesen {start}, most {now}",
+  "youthDevSide": "{team}: {apps} meccs, {goals} gól",
+  "youthDevNone": "Még nincs utánpótlásmeccse",
+  "youthDevForm": "Legutóbbi utánpótlásjegyek",
+  "youthDevPotential": "Potenciálsáv",
+  "youthDevBand": "{low}–{high}",
+  "youthDevInjuries": "Utánpótlássérülések: {count} ({matches} kihagyott meccs)",
+  "youthDevUnbanked": "Idei utánpótlásmeccsek: {count}, jövő decembertől számítanak a fejlődésébe",
+  "youthPromoteAction": "Felnőtt keretbe emelés",
+  "youthPromoteDone": "A felnőtt keretben",
+  "youthPromoteConfirm": "{name} végleg a felnőtt keretbe kerül. Amíg jogosult, az utánpótláscsapatokban is játszhat.",
+  "msgYouthGraduatesTitle": "Akadémiai végzősök a felnőtt keretben",
+  "msgYouthGraduatesBody": "Az utánpótlásévek véget értek, a felnőtt keretben helyet érdemeltek ki: {names}."
 }

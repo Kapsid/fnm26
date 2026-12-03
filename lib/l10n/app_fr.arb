@@ -5211,5 +5211,19 @@
   "st2PriceNote": "plus cher = plus d'argent, moins de public",
   "st2PriceLow": "Bas",
   "st2PriceNormal": "Normal",
-  "st2PriceHigh": "Élevé"
+  "st2PriceHigh": "Élevé",
+  "youthDevTitle": "Formation chez les jeunes",
+  "youthDevTrend": "{start} à {age} ans, {now} aujourd’hui",
+  "youthDevSide": "{team} : {apps} matchs, {goals} buts",
+  "youthDevNone": "Pas encore de match chez les jeunes",
+  "youthDevForm": "Dernières notes chez les jeunes",
+  "youthDevPotential": "Fourchette de potentiel",
+  "youthDevBand": "de {low} à {high}",
+  "youthDevInjuries": "Blessures chez les jeunes : {count} ({matches} matchs manqués)",
+  "youthDevUnbanked": "Matchs chez les jeunes cette année : {count}, comptés dans sa progression dès décembre prochain",
+  "youthPromoteAction": "Intégrer le groupe senior",
+  "youthPromoteDone": "Dans le groupe senior",
+  "youthPromoteConfirm": "{name} intègre le groupe senior pour de bon. Il peut encore jouer avec les équipes de jeunes tant qu’il en a l’âge.",
+  "msgYouthGraduatesTitle": "Des diplômés de l’académie rejoignent le groupe senior",
+  "msgYouthGraduatesBody": "Leurs années chez les jeunes sont finies et ils ont gagné leur place dans le groupe senior : {names}."
 }

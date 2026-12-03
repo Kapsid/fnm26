@@ -5211,5 +5211,19 @@
   "st2PriceNote": "cao hơn = nhiều tiền hơn, ít khán giả hơn",
   "st2PriceLow": "Thấp",
   "st2PriceNormal": "Bình thường",
-  "st2PriceHigh": "Cao"
+  "st2PriceHigh": "Cao",
+  "youthDevTitle": "Phát triển trẻ",
+  "youthDevTrend": "{start} lúc {age} tuổi, nay {now}",
+  "youthDevSide": "{team}: {apps} trận, {goals} bàn",
+  "youthDevNone": "Chưa có trận đấu trẻ nào",
+  "youthDevForm": "Điểm số gần đây ở đội trẻ",
+  "youthDevPotential": "Khoảng tiềm năng",
+  "youthDevBand": "từ {low} đến {high}",
+  "youthDevInjuries": "Chấn thương ở đội trẻ: {count} (vắng {matches} trận)",
+  "youthDevUnbanked": "Số trận trẻ năm nay: {count}, được tính vào sự phát triển từ tháng 12 tới",
+  "youthPromoteAction": "Đưa lên đội tuyển chính",
+  "youthPromoteDone": "Trong đội tuyển chính",
+  "youthPromoteConfirm": "{name} gia nhập đội tuyển chính vĩnh viễn. Cậu vẫn có thể chơi cho các đội trẻ khi còn đủ điều kiện.",
+  "msgYouthGraduatesTitle": "Học viên tốt nghiệp học viện lên đội tuyển chính",
+  "msgYouthGraduatesBody": "Những năm ở đội trẻ đã khép lại và họ xứng đáng có chỗ ở đội tuyển chính: {names}."
 }

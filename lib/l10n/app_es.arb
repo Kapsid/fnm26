@@ -5211,5 +5211,19 @@
   "st2PriceNote": "más caro = más dinero, menos público",
   "st2PriceLow": "Bajo",
   "st2PriceNormal": "Normal",
-  "st2PriceHigh": "Alto"
+  "st2PriceHigh": "Alto",
+  "youthDevTitle": "Desarrollo juvenil",
+  "youthDevTrend": "{start} a los {age}, {now} ahora",
+  "youthDevSide": "{team}: {apps} partidos, {goals} goles",
+  "youthDevNone": "Aún sin partidos juveniles",
+  "youthDevForm": "Últimas notas juveniles",
+  "youthDevPotential": "Rango de potencial",
+  "youthDevBand": "de {low} a {high}",
+  "youthDevInjuries": "Lesiones juveniles: {count} ({matches} partidos perdidos)",
+  "youthDevUnbanked": "Partidos juveniles este año: {count}, cuentan para su desarrollo desde el próximo diciembre",
+  "youthPromoteAction": "Pasar al grupo absoluto",
+  "youthPromoteDone": "En el grupo absoluto",
+  "youthPromoteConfirm": "{name} se une al grupo absoluto para siempre. Puede seguir jugando con las categorías inferiores mientras sea elegible.",
+  "msgYouthGraduatesTitle": "Graduados de la academia se unen al grupo absoluto",
+  "msgYouthGraduatesBody": "Sus años juveniles han terminado y se han ganado un sitio en el grupo absoluto: {names}."
 }

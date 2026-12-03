@@ -20800,4 +20800,61 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Alti';
+
+  @override
+  String get youthDevTitle => 'Crescita giovanile';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start a $age anni, $now adesso';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps partite, $goals gol';
+  }
+
+  @override
+  String get youthDevNone => 'Ancora nessuna partita giovanile';
+
+  @override
+  String get youthDevForm => 'Ultimi voti giovanili';
+
+  @override
+  String get youthDevPotential => 'Fascia di potenziale';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return 'da $low a $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Infortuni giovanili: $count ($matches partite saltate)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Partite giovanili quest’anno: $count, contano per la sua crescita dal prossimo dicembre';
+  }
+
+  @override
+  String get youthPromoteAction => 'Porta nel gruppo maggiore';
+
+  @override
+  String get youthPromoteDone => 'Nel gruppo maggiore';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name entra per sempre nel gruppo maggiore. Può ancora giocare con le giovanili finché ne ha l’età.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'I diplomati dell’accademia entrano nel gruppo maggiore';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Gli anni nelle giovanili sono finiti e si sono guadagnati un posto nel gruppo maggiore: $names.';
+  }
 }

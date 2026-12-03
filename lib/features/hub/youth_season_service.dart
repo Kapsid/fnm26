@@ -29,6 +29,7 @@ import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/domain/services/tactics/youth_tactic_resolver.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
+import 'package:fnm/domain/services/youth/youth_development.dart';
 import 'package:fnm/domain/services/youth/youth_match_sim.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
@@ -257,6 +258,10 @@ class YouthSeasonService {
           ? YouthRecommendation.rethink
           : YouthRecommendation.keepGoing,
       recommendedPlayerId: injuries.keys.firstOrNull,
+      ratings: {
+        for (final e in ratings.entries)
+          e.key: YouthMatchReport.roundRating(e.value),
+      },
     );
     await _store(
       career,
@@ -270,6 +275,7 @@ class YouthSeasonService {
       ),
       playedBy: YouthPlayedBy.manager,
       report: report,
+      devMultiplier: YouthCoaching.managerDevMultiplier,
     );
     await _progress(career, await _world(careerId));
   }
@@ -752,6 +758,7 @@ class YouthSeasonService {
       score: score,
       playedBy: playedBy,
       report: report,
+      devMultiplier: side?.devMultiplier ?? 1,
     );
   }
 
@@ -761,6 +768,7 @@ class YouthSeasonService {
     YouthMatch f, {
     required YouthScore score,
     required String playedBy,
+    required double devMultiplier,
     YouthMatchReport? report,
   }) async {
     await _repo.recordResult(
@@ -774,6 +782,7 @@ class YouthSeasonService {
     );
     if (report == null) return;
     await _recordStats(career, report);
+    await _recordDevelopment(career, f, report, devMultiplier);
     await _applyDiscipline(career, report);
     await _fileReport(career, world, f, report);
   }
@@ -789,6 +798,36 @@ class YouthSeasonService {
       );
     }
     await _repo.addStats(career.id, r.teamId, lines);
+  }
+
+  /// What the match earned the manager's boys toward their development
+  /// (stage 3): an appearance each, at [multiplier] (who ran it,
+  /// `YouthCoaching.devMultiplier`) times his form. Banked at the next
+  /// December aging step (`careerStartsByPlayer`). Off with
+  /// [youthDevelopmentProvider].
+  Future<void> _recordDevelopment(
+    Career career,
+    YouthMatch f,
+    YouthMatchReport r,
+    double multiplier,
+  ) async {
+    if (!_ref.read(youthDevelopmentProvider) || r.lineup.isEmpty) return;
+    await _repo.addDevCredits(
+      career.id,
+      fixtureId: f.id,
+      teamId: r.teamId,
+      agingYear: YouthDevelopment.agingYearOf(f.date),
+      lines: {
+        for (final id in r.lineup)
+          id: (
+            rating: r.ratings[id],
+            credit: YouthDevelopment.creditFor(
+              multiplier: multiplier,
+              rating: r.ratings[id],
+            ),
+          ),
+      },
+    );
   }
 
   /// The youth side's own discipline (owner answer 2): its rows of
@@ -974,6 +1013,7 @@ class YouthSeasonService {
         ? await _read(youthCoachTierProvider(career.id).future)
         : YouthCoaching.eyeTier(runBy: YouthRunBy.manager);
     final bonus = YouthCoaching.ratingBonus(eye);
+    final devMultiplier = YouthCoaching.devMultiplier(eye);
     var squad = const <Player>[];
     var eligible = const <Player>[];
     var seniorSquad = const <int>{};
@@ -1021,6 +1061,7 @@ class YouthSeasonService {
       xi: xi,
       bestXi: bestXi,
       bonus: bonus,
+      devMultiplier: devMultiplier,
       playedBy: playedBy,
       promoteBars: promoteBars,
       seniorSquad: seniorSquad,
@@ -1089,6 +1130,7 @@ class _Side {
     required this.xi,
     required this.bestXi,
     required this.bonus,
+    required this.devMultiplier,
     required this.playedBy,
     required this.promoteBars,
     required this.seniorSquad,
@@ -1097,6 +1139,9 @@ class _Side {
   final List<Player> xi;
   final List<Player> bestXi;
   final int bonus;
+
+  /// What a match under this side's eye is worth toward growth (stage 3).
+  final double devMultiplier;
   final String playedBy;
   final Map<PositionCategory, int> promoteBars;
   final Set<int> seniorSquad;

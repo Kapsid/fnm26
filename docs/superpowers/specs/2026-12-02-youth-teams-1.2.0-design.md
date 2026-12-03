@@ -1286,3 +1286,76 @@ answer 4, 7 by answer 5, squad sizes of 8 by answer 7.
    (the manager's own nation at least) without moving the core intake or
    the senior pool fingerprint for saves that never use it.
 3. ~~Pool maxima~~: answered, 23 for both (owner, 2026-12-02).
+
+## Stage 3 and 4 design (2026-12-03)
+
+Decisions taken for stages 3 and 4, honouring the owner's answers above
+(unnamed coaches whose tier follows the Youth Academy; pools of 23; youth
+injuries carry over; the U-21 short rule; "call him up"; depth boys may
+reach the senior pool). Everything user-facing stays behind `kYouthTeams`.
+
+### Stage 3: development and the path to the senior side
+
+- **Who runs the side is worth (the development column of section 5):**
+  elite coach 1.20, good 1.05, basic 0.90, the manager playing the match
+  himself 1.00, his assistant (the caretaker) 0.85
+  (`YouthCoaching.devMultiplier` / `managerDevMultiplier`).
+- **Youth game time feeds growth through the existing career-development
+  bump**, not a second one. Each appearance for one of the manager's youth
+  sides earns a credit of `multiplier x form`, form
+  `clamp(1 + 0.15 x (rating - 6.8), 0.8, 1.2)` from the match rating (the
+  quick-sim's per-man mark, or the engine's rating when he plays it). Credits
+  are stored per (side, player, aging year) in `youth_dev_credits` and
+  **banked at the December aging step**: a year's credits count from the
+  next aging year, so nobody's number moves in the middle of a tournament
+  (the rule senior starts keep). `careerStartsByPlayer` adds
+  `round(0.5 x banked credits)` to the player's starts (**a youth start
+  weighs half a finished-tournament start**), marked like senior starts when
+  the credits' cycle is a `difficulty2` one. Through the bump's square root,
+  tier weight, potential and cap, a regular of both sides from 15 to 21
+  (about 30 to 40 matches) gains one point, rarely two: modest, and it
+  cannot be farmed. Only the manager's nation has players in its youth
+  matches (the world's are strength-simmed), so only his boys earn credits.
+- **Senior matches.** The world simulation builds pools without career
+  development (unchanged), so youth growth reaches a senior match only
+  through the manager's own squad screens and the matches he plays. The
+  fingerprint test pins the original value with `youthDevelopmentProvider`
+  off and on (see the test), and with the youth teams off.
+- **Youth player view**: a "Youth development" card on the player page
+  (every youth row already opens it, phone and tablet): growth trend (his
+  overall each year from his first youth year), youth matches and goals per
+  side, form (his last five youth ratings), potential band (the scout's
+  stars), youth injuries, the credits waiting to bank and who runs his side.
+- **Depth boys into the senior pool** (owner decision 2): a `promote` mark
+  in `youth_player_marks` with the **senior nation id** as its team (so the
+  rollover's youth clean-up never removes it and a later youth release does
+  not either). `PlayerRepository.byNation` adds the marked depth boys,
+  rebuilt by id from the depth stream (its own seed, never the core
+  intake's) and aged, retired and developed like any newgen. A save with no
+  mark builds exactly today's pool, so the senior pool fingerprint and the
+  core intake cannot move. Marks are written two ways, without any draw:
+  automatically at the U-21 pool review, every depth boy still in the U-21
+  pool in his last eligible year graduates (inbox item); and by hand, the
+  youth card's "Move to the senior pool" for a depth boy of 17 or more.
+  Only the manager's nation (other nations have no stored youth state).
+- **Watchlist in the DB** (section 2's plan): table `youth_watchlist`; the
+  `youth_watchlist_v1:<careerId>` preference is imported on first read and
+  removed.
+- **Schema 64**: `youth_dev_credits` and `youth_watchlist`, additive
+  (`from63To64` creates both).
+
+### Stage 4: honours, history, press, polish
+
+- **Youth history** (`/youth-history`, from the youth hub): the roll of
+  honour of every youth championship (`youth_honours`, the manager's nation
+  highlighted), each side's record (`youth_fixtures`) and its most capped
+  and top scorers (`youth_player_stats`). Phone and tablet.
+- **Press**: a Y post when the manager's nation wins a youth title
+  (`YTemplate.youthTitle`, four wordings), dated on the final. Youth titles
+  stay out of milestones and the fans' mood (they are not the senior
+  side's).
+- **Debut moments**: the first senior appearance of a player with youth
+  matches for the manager's nation files one inbox item
+  (`youthDebut:<id>`), whatever the youth pop-ups say.
+- **Balance**: the numbers above; the coach's match bonus (0 / +1 / +2,
+  caretaker -2) and the cut noise are unchanged.

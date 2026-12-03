@@ -20609,4 +20609,60 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Yüksek';
+
+  @override
+  String get youthDevTitle => 'Altyapı gelişimi';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$age yaşında $start, şimdi $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps maç, $goals gol';
+  }
+
+  @override
+  String get youthDevNone => 'Henüz altyapı maçı yok';
+
+  @override
+  String get youthDevForm => 'Son altyapı notları';
+
+  @override
+  String get youthDevPotential => 'Potansiyel aralığı';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low ile $high arası';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Altyapı sakatlıkları: $count ($matches maç kaçırdı)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Bu yılki altyapı maçları: $count, gelecek aralıktan itibaren gelişimine sayılır';
+  }
+
+  @override
+  String get youthPromoteAction => 'A takım havuzuna al';
+
+  @override
+  String get youthPromoteDone => 'A takım havuzunda';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name kalıcı olarak A takım havuzuna katılır. Uygun olduğu sürece altyapı takımlarında da oynayabilir.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle => 'Akademi mezunları A takım havuzunda';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Altyapı yılları bitti ve A takım havuzunda yeri hak edenler: $names.';
+  }
 }

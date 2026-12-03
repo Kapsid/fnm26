@@ -21051,4 +21051,61 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Високе';
+
+  @override
+  String get youthDevTitle => 'Развој у млађим селекцијама';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start са $age година, сада $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: утакмице $apps, голови $goals';
+  }
+
+  @override
+  String get youthDevNone => 'Још нема утакмица за млађе селекције';
+
+  @override
+  String get youthDevForm => 'Последње оцене у млађим селекцијама';
+
+  @override
+  String get youthDevPotential => 'Распон потенцијала';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return 'од $low до $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Повреде у млађим селекцијама: $count (пропуштене утакмице: $matches)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Утакмице за млађе селекције ове године: $count, рачунају се у развој од следећег децембра';
+  }
+
+  @override
+  String get youthPromoteAction => 'Пребаци у сениорски избор';
+
+  @override
+  String get youthPromoteDone => 'У сениорском избору';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name трајно улази у сениорски избор. За млађе селекције може да игра док има право наступа.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Свршени питомци академије улазе у сениорски избор';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Године у млађим селекцијама су иза њих, а место у сениорском избору заслужили су: $names.';
+  }
 }

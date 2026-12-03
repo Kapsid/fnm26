@@ -8,6 +8,7 @@ import 'package:fnm/data/repositories/drift_absence_repository.dart';
 import 'package:fnm/data/repositories/drift_squad_repository.dart';
 import 'package:fnm/data/repositories/drift_tactic_familiarity_repository.dart';
 import 'package:fnm/data/repositories/drift_tactics_repository.dart';
+import 'package:fnm/data/repositories/promoted_depth_cache.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
@@ -124,8 +125,13 @@ class DriftYouthTeamRepository implements YouthTeamRepository {
     required int agingYear,
   }) => _db.transaction(() async {
     for (final id in playerIds) {
+      // A promotion to the senior pool stays: the senior pool is not the
+      // youth sides' to change.
       await (_db.delete(_db.youthPlayerMarks)..where(
-            (t) => t.careerId.equals(careerId) & t.playerId.equals(id),
+            (t) =>
+                t.careerId.equals(careerId) &
+                t.playerId.equals(id) &
+                t.kind.equals(YouthMarkKind.promote).not(),
           ))
           .go();
       await _db
@@ -141,6 +147,32 @@ class DriftYouthTeamRepository implements YouthTeamRepository {
           );
     }
   });
+
+  @override
+  Future<void> promote(
+    int careerId,
+    int nationId,
+    Iterable<int> playerIds, {
+    required int agingYear,
+  }) async {
+    await _db.transaction(() async {
+      for (final id in playerIds) {
+        await _db
+            .into(_db.youthPlayerMarks)
+            .insert(
+              YouthPlayerMarksCompanion.insert(
+                careerId: careerId,
+                teamId: nationId,
+                playerId: id,
+                kind: const Value(YouthMarkKind.promote),
+                agingYear: Value(agingYear),
+              ),
+              mode: InsertMode.insertOrIgnore,
+            );
+      }
+    });
+    PromotedDepthCache.of(_db).forget(careerId);
+  }
 
   @override
   Future<void> deleteForNation(int careerId, int nationId) =>

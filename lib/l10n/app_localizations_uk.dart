@@ -21031,4 +21031,61 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Високі';
+
+  @override
+  String get youthDevTitle => 'Розвиток у молодіжці';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start у $age, зараз $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: матчі $apps, голи $goals';
+  }
+
+  @override
+  String get youthDevNone => 'Ще жодного матчу за молодіжку';
+
+  @override
+  String get youthDevForm => 'Останні оцінки в молодіжці';
+
+  @override
+  String get youthDevPotential => 'Діапазон потенціалу';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return 'від $low до $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Травми в молодіжці: $count (пропущено матчів: $matches)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Матчів за молодіжку цього року: $count, зарахуються в розвиток з наступного грудня';
+  }
+
+  @override
+  String get youthPromoteAction => 'Перевести до основного резерву';
+
+  @override
+  String get youthPromoteDone => 'В основному резерві';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name назавжди переходить до основного резерву. Поки дозволяє вік, він може грати й за молодіжні збірні.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Випускники академії переходять до основного резерву';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Молодіжні роки позаду, місце в основному резерві заслужили: $names.';
+  }
 }

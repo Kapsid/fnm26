@@ -20809,4 +20809,61 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Alto';
+
+  @override
+  String get youthDevTitle => 'Desenvolvimento na formação';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start aos $age, $now agora';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps jogos, $goals golos';
+  }
+
+  @override
+  String get youthDevNone => 'Ainda sem jogos na formação';
+
+  @override
+  String get youthDevForm => 'Últimas notas na formação';
+
+  @override
+  String get youthDevPotential => 'Faixa de potencial';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return 'de $low a $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Lesões na formação: $count ($matches jogos falhados)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Jogos na formação este ano: $count, contam para a evolução a partir do próximo dezembro';
+  }
+
+  @override
+  String get youthPromoteAction => 'Passar ao grupo sénior';
+
+  @override
+  String get youthPromoteDone => 'No grupo sénior';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name junta-se ao grupo sénior de vez. Pode continuar a jogar pelas seleções jovens enquanto for elegível.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Formados da academia juntam-se ao grupo sénior';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Os anos de formação acabaram e conquistaram um lugar no grupo sénior: $names.';
+  }
 }

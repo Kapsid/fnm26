@@ -20810,4 +20810,61 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Υψηλές';
+
+  @override
+  String get youthDevTitle => 'Εξέλιξη στις μικρές ομάδες';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start στα $age, τώρα $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps αγώνες, $goals γκολ';
+  }
+
+  @override
+  String get youthDevNone => 'Καμία συμμετοχή σε μικρή ομάδα ακόμη';
+
+  @override
+  String get youthDevForm => 'Πρόσφατες βαθμολογίες στις μικρές ομάδες';
+
+  @override
+  String get youthDevPotential => 'Εύρος δυναμικού';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low έως $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Τραυματισμοί στις μικρές ομάδες: $count ($matches χαμένοι αγώνες)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Αγώνες μικρών ομάδων φέτος: $count, μετράνε στην εξέλιξή του από τον επόμενο Δεκέμβριο';
+  }
+
+  @override
+  String get youthPromoteAction => 'Μεταφορά στο ρόστερ της εθνικής ανδρών';
+
+  @override
+  String get youthPromoteDone => 'Στο ρόστερ της εθνικής ανδρών';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return 'Ο $name μπαίνει οριστικά στο ρόστερ της εθνικής ανδρών. Μπορεί να παίζει με τις μικρές ομάδες όσο δικαιούται.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Απόφοιτοι της ακαδημίας μπαίνουν στο ρόστερ των ανδρών';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Τα χρόνια τους στις μικρές ομάδες τελείωσαν και κέρδισαν θέση στο ρόστερ των ανδρών: $names.';
+  }
 }

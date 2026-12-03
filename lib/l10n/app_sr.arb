@@ -5211,5 +5211,19 @@
   "st2PriceNote": "више = више новца, мање гледалаца",
   "st2PriceLow": "Ниске",
   "st2PriceNormal": "Уобичајене",
-  "st2PriceHigh": "Високе"
+  "st2PriceHigh": "Високе",
+  "youthDevTitle": "Развој у млађим селекцијама",
+  "youthDevTrend": "{start} са {age} година, сада {now}",
+  "youthDevSide": "{team}: утакмице {apps}, голови {goals}",
+  "youthDevNone": "Још нема утакмица за млађе селекције",
+  "youthDevForm": "Последње оцене у млађим селекцијама",
+  "youthDevPotential": "Распон потенцијала",
+  "youthDevBand": "од {low} до {high}",
+  "youthDevInjuries": "Повреде у млађим селекцијама: {count} (пропуштене утакмице: {matches})",
+  "youthDevUnbanked": "Утакмице за млађе селекције ове године: {count}, рачунају се у развој од следећег децембра",
+  "youthPromoteAction": "Пребаци у сениорски избор",
+  "youthPromoteDone": "У сениорском избору",
+  "youthPromoteConfirm": "{name} трајно улази у сениорски избор. За млађе селекције може да игра док има право наступа.",
+  "msgYouthGraduatesTitle": "Свршени питомци академије улазе у сениорски избор",
+  "msgYouthGraduatesBody": "Године у млађим селекцијама су иза њих, а место у сениорском избору заслужили су: {names}."
 }

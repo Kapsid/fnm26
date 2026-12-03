@@ -20891,4 +20891,61 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Élevé';
+
+  @override
+  String get youthDevTitle => 'Formation chez les jeunes';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start à $age ans, $now aujourd’hui';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team : $apps matchs, $goals buts';
+  }
+
+  @override
+  String get youthDevNone => 'Pas encore de match chez les jeunes';
+
+  @override
+  String get youthDevForm => 'Dernières notes chez les jeunes';
+
+  @override
+  String get youthDevPotential => 'Fourchette de potentiel';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return 'de $low à $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Blessures chez les jeunes : $count ($matches matchs manqués)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Matchs chez les jeunes cette année : $count, comptés dans sa progression dès décembre prochain';
+  }
+
+  @override
+  String get youthPromoteAction => 'Intégrer le groupe senior';
+
+  @override
+  String get youthPromoteDone => 'Dans le groupe senior';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name intègre le groupe senior pour de bon. Il peut encore jouer avec les équipes de jeunes tant qu’il en a l’âge.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Des diplômés de l’académie rejoignent le groupe senior';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Leurs années chez les jeunes sont finies et ils ont gagné leur place dans le groupe senior : $names.';
+  }
 }

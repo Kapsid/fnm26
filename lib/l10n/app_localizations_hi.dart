@@ -20598,4 +20598,60 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'ऊँचे';
+
+  @override
+  String get youthDevTitle => 'युवा विकास';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$age की उम्र में $start, अब $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps मैच, $goals गोल';
+  }
+
+  @override
+  String get youthDevNone => 'अभी तक कोई युवा मैच नहीं';
+
+  @override
+  String get youthDevForm => 'हाल की युवा रेटिंग';
+
+  @override
+  String get youthDevPotential => 'संभावना का दायरा';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low से $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'युवा चोटें: $count ($matches मैच छूटे)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'इस साल युवा मैच: $count, अगले दिसंबर से उसके विकास में गिने जाएंगे';
+  }
+
+  @override
+  String get youthPromoteAction => 'सीनियर पूल में भेजें';
+
+  @override
+  String get youthPromoteDone => 'सीनियर पूल में';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name हमेशा के लिए सीनियर पूल में शामिल होगा। योग्य रहने तक वह युवा टीमों के लिए भी खेल सकता है।';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle => 'अकादमी के स्नातक सीनियर पूल में';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'उनके युवा वर्ष पूरे हुए और उन्होंने सीनियर पूल में जगह कमाई: $names.';
+  }
 }

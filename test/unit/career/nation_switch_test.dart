@@ -139,7 +139,10 @@ void main() {
       )).first;
       await container.read(youthWatchStoreProvider).mark(career.id, oldBoy, 0);
       expect(
-        await loadYouthMarks(career.id),
+        await loadYouthMarks(
+          container.read(appDatabaseProvider),
+          career.id,
+        ),
         hasLength(1),
         reason: 'the boy must really be on the list before the move',
       );
@@ -272,7 +275,10 @@ void main() {
       // boys on it are the old academy's, and none of them is in the new
       // nation's pyramid.
       expect(
-        await loadYouthMarks(career.id),
+        await loadYouthMarks(
+          container.read(appDatabaseProvider),
+          career.id,
+        ),
         isEmpty,
         reason: "a watchlist of another nation's boys must not survive a move",
       );

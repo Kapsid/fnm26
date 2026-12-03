@@ -35,6 +35,7 @@ import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/player/club_history_card.dart';
 import 'package:fnm/features/player/club_history_providers.dart';
+import 'package:fnm/features/squad/youth_development_card.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart'
     show clubStandingLabel;
 import 'package:fnm/features/tactics/condition_mark.dart';
@@ -546,6 +547,9 @@ _playerSections(
           title: l.playerCareerRecord,
           child: _fact(l.playerInternationalGoals, '${view.goals}'),
         ),
+      // His youth football (youth teams stage 3): nothing for a player with
+      // neither a youth past nor a youth future, or with the teams off.
+      YouthDevelopmentCard(careerId: careerId, playerId: p.id),
     ],
     career: [
       _TrophyCabinet(careerId: careerId, playerId: p.id),

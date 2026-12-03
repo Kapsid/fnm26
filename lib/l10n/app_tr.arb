@@ -5211,5 +5211,19 @@
   "st2PriceNote": "yüksek = daha çok para, daha az seyirci",
   "st2PriceLow": "Düşük",
   "st2PriceNormal": "Normal",
-  "st2PriceHigh": "Yüksek"
+  "st2PriceHigh": "Yüksek",
+  "youthDevTitle": "Altyapı gelişimi",
+  "youthDevTrend": "{age} yaşında {start}, şimdi {now}",
+  "youthDevSide": "{team}: {apps} maç, {goals} gol",
+  "youthDevNone": "Henüz altyapı maçı yok",
+  "youthDevForm": "Son altyapı notları",
+  "youthDevPotential": "Potansiyel aralığı",
+  "youthDevBand": "{low} ile {high} arası",
+  "youthDevInjuries": "Altyapı sakatlıkları: {count} ({matches} maç kaçırdı)",
+  "youthDevUnbanked": "Bu yılki altyapı maçları: {count}, gelecek aralıktan itibaren gelişimine sayılır",
+  "youthPromoteAction": "A takım havuzuna al",
+  "youthPromoteDone": "A takım havuzunda",
+  "youthPromoteConfirm": "{name} kalıcı olarak A takım havuzuna katılır. Uygun olduğu sürece altyapı takımlarında da oynayabilir.",
+  "msgYouthGraduatesTitle": "Akademi mezunları A takım havuzunda",
+  "msgYouthGraduatesBody": "Altyapı yılları bitti ve A takım havuzunda yeri hak edenler: {names}."
 }

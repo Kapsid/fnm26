@@ -5211,5 +5211,19 @@
   "st2PriceNote": "höher = mehr Geld, weniger Fans",
   "st2PriceLow": "Niedrig",
   "st2PriceNormal": "Normal",
-  "st2PriceHigh": "Hoch"
+  "st2PriceHigh": "Hoch",
+  "youthDevTitle": "Nachwuchsentwicklung",
+  "youthDevTrend": "{start} mit {age}, jetzt {now}",
+  "youthDevSide": "{team}: {apps} Spiele, {goals} Tore",
+  "youthDevNone": "Noch keine Nachwuchsspiele",
+  "youthDevForm": "Letzte Noten im Nachwuchs",
+  "youthDevPotential": "Potenzialbereich",
+  "youthDevBand": "{low} bis {high}",
+  "youthDevInjuries": "Verletzungen im Nachwuchs: {count} ({matches} Spiele verpasst)",
+  "youthDevUnbanked": "Nachwuchsspiele in diesem Jahr: {count}, zählen ab nächstem Dezember für seine Entwicklung",
+  "youthPromoteAction": "In den A-Kader-Pool aufnehmen",
+  "youthPromoteDone": "Im A-Kader-Pool",
+  "youthPromoteConfirm": "{name} gehört dauerhaft zum A-Kader-Pool. Für die Nachwuchsteams darf er spielen, solange er spielberechtigt ist.",
+  "msgYouthGraduatesTitle": "Akademie-Absolventen rücken in den A-Kader-Pool",
+  "msgYouthGraduatesBody": "Ihre Nachwuchsjahre sind vorbei, einen Platz im A-Kader-Pool haben sie sich verdient: {names}."
 }

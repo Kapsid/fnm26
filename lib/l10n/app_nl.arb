@@ -5211,5 +5211,19 @@
   "st2PriceNote": "hoger = meer geld, minder publiek",
   "st2PriceLow": "Laag",
   "st2PriceNormal": "Normaal",
-  "st2PriceHigh": "Hoog"
+  "st2PriceHigh": "Hoog",
+  "youthDevTitle": "Jeugdontwikkeling",
+  "youthDevTrend": "{start} op {age}-jarige leeftijd, nu {now}",
+  "youthDevSide": "{team}: {apps} wedstrijden, {goals} doelpunten",
+  "youthDevNone": "Nog geen jeugdwedstrijden",
+  "youthDevForm": "Recente jeugdcijfers",
+  "youthDevPotential": "Potentieelbereik",
+  "youthDevBand": "{low} tot {high}",
+  "youthDevInjuries": "Jeugdblessures: {count} ({matches} wedstrijden gemist)",
+  "youthDevUnbanked": "Jeugdwedstrijden dit jaar: {count}, tellen vanaf volgende december mee voor zijn ontwikkeling",
+  "youthPromoteAction": "Naar de seniorenselectie",
+  "youthPromoteDone": "In de seniorenselectie",
+  "youthPromoteConfirm": "{name} hoort voorgoed bij de seniorenselectie. Zolang hij speelgerechtigd is, kan hij nog voor de jeugdteams uitkomen.",
+  "msgYouthGraduatesTitle": "Academiespelers stromen door naar de seniorenselectie",
+  "msgYouthGraduatesBody": "Hun jeugdjaren zitten erop en ze hebben een plek in de seniorenselectie verdiend: {names}."
 }

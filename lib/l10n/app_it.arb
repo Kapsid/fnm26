@@ -5211,5 +5211,19 @@
   "st2PriceNote": "più alti = più soldi, meno pubblico",
   "st2PriceLow": "Bassi",
   "st2PriceNormal": "Normali",
-  "st2PriceHigh": "Alti"
+  "st2PriceHigh": "Alti",
+  "youthDevTitle": "Crescita giovanile",
+  "youthDevTrend": "{start} a {age} anni, {now} adesso",
+  "youthDevSide": "{team}: {apps} partite, {goals} gol",
+  "youthDevNone": "Ancora nessuna partita giovanile",
+  "youthDevForm": "Ultimi voti giovanili",
+  "youthDevPotential": "Fascia di potenziale",
+  "youthDevBand": "da {low} a {high}",
+  "youthDevInjuries": "Infortuni giovanili: {count} ({matches} partite saltate)",
+  "youthDevUnbanked": "Partite giovanili quest’anno: {count}, contano per la sua crescita dal prossimo dicembre",
+  "youthPromoteAction": "Porta nel gruppo maggiore",
+  "youthPromoteDone": "Nel gruppo maggiore",
+  "youthPromoteConfirm": "{name} entra per sempre nel gruppo maggiore. Può ancora giocare con le giovanili finché ne ha l’età.",
+  "msgYouthGraduatesTitle": "I diplomati dell’accademia entrano nel gruppo maggiore",
+  "msgYouthGraduatesBody": "Gli anni nelle giovanili sono finiti e si sono guadagnati un posto nel gruppo maggiore: {names}."
 }

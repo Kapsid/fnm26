@@ -21010,4 +21010,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'مرتفعة';
+
+  @override
+  String get youthDevTitle => 'تطور الناشئين';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start في سن $age، و$now الآن';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps مباراة، $goals هدف';
+  }
+
+  @override
+  String get youthDevNone => 'لا مباريات مع الناشئين بعد';
+
+  @override
+  String get youthDevForm => 'آخر تقييماته مع الناشئين';
+
+  @override
+  String get youthDevPotential => 'نطاق الإمكانات';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return 'من $low إلى $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'إصابات مع الناشئين: $count (غاب عن $matches مباراة)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'مباريات الناشئين هذا العام: $count، تُحتسب في تطوره من ديسمبر المقبل';
+  }
+
+  @override
+  String get youthPromoteAction => 'انقله إلى قائمة الكبار';
+
+  @override
+  String get youthPromoteDone => 'ضمن قائمة الكبار';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return 'ينضم $name إلى قائمة الكبار نهائيًا. ويمكنه اللعب مع منتخبات الناشئين ما دام مؤهلًا.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'خريجو الأكاديمية ينضمون إلى قائمة الكبار';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'انتهت سنوات الناشئين، واستحقوا مكانًا في قائمة الكبار: $names.';
+  }
 }

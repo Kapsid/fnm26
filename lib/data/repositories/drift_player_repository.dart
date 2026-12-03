@@ -18,6 +18,7 @@ import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/repositories/intl_retirement_cache.dart';
 import 'package:fnm/data/repositories/mappers.dart';
+import 'package:fnm/data/repositories/promoted_depth_cache.dart';
 import 'package:fnm/data/repositories/world_pack_repository.dart';
 import 'package:fnm/data/seed/dormant_seed.dart';
 import 'package:fnm/data/seed/frozen_name_pools.dart';
@@ -297,7 +298,7 @@ class DriftPlayerRepository implements PlayerRepository {
     final build = await _hasGoldenGeneration(careerId, nationId)
         ? GoldenGeneration.poolAt
         : PlayerLifecycle.poolAt;
-    final pool = build(
+    final built = build(
       seeded,
       nationId,
       agingYears,
@@ -310,7 +311,32 @@ class DriftPlayerRepository implements PlayerRepository {
       // callers pass it, the world simulation included; zero means no club
       // effect.
       clubSeed: saveSeed,
-    )..sort((a, b) => b.overall.compareTo(a.overall));
+    );
+    // The depth boys this nation has taken into its senior pool (youth
+    // teams stage 3). None in a save that never promoted one, which then
+    // builds exactly the pool it always did.
+    final promotedIds = careerId == null
+        ? const <int>[]
+        : await PromotedDepthCache.of(
+            _db,
+          ).forNation(_db, careerId, nationId);
+    final pool =
+        (promotedIds.isEmpty
+              ? built
+              : [
+                  ...built,
+                  ...PlayerLifecycle.promotedDepthAt(
+                    seeded,
+                    nationId,
+                    promotedIds,
+                    agingYears,
+                    minAge: minAge,
+                    youthBonusByCycle: youthBonusByCycle,
+                    careerStartsByPlayer: careerStartsByPlayer,
+                    clubSeed: saveSeed,
+                  ),
+                ])
+          ..sort((a, b) => b.overall.compareTo(a.overall));
     // Veterans who announced their international retirement in this career
     // are not selectable for the years they stay retired (see
     // [InternationalRetirement]). Every save-bound read passes the career, so

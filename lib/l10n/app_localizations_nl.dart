@@ -20795,4 +20795,61 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Hoog';
+
+  @override
+  String get youthDevTitle => 'Jeugdontwikkeling';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start op $age-jarige leeftijd, nu $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps wedstrijden, $goals doelpunten';
+  }
+
+  @override
+  String get youthDevNone => 'Nog geen jeugdwedstrijden';
+
+  @override
+  String get youthDevForm => 'Recente jeugdcijfers';
+
+  @override
+  String get youthDevPotential => 'Potentieelbereik';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low tot $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Jeugdblessures: $count ($matches wedstrijden gemist)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Jeugdwedstrijden dit jaar: $count, tellen vanaf volgende december mee voor zijn ontwikkeling';
+  }
+
+  @override
+  String get youthPromoteAction => 'Naar de seniorenselectie';
+
+  @override
+  String get youthPromoteDone => 'In de seniorenselectie';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name hoort voorgoed bij de seniorenselectie. Zolang hij speelgerechtigd is, kan hij nog voor de jeugdteams uitkomen.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Academiespelers stromen door naar de seniorenselectie';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Hun jeugdjaren zitten erop en ze hebben een plek in de seniorenselectie verdiend: $names.';
+  }
 }

@@ -59,3 +59,11 @@ final stadiums2EnabledProvider = Provider<bool>((ref) => kStadiums2);
 final youthInjuriesCarryOverProvider = Provider<bool>(
   (ref) => ref.watch(youthTeamsEnabledProvider),
 );
+
+/// Whether the manager's youth matches earn his players development credit
+/// (youth teams stage 3, `YouthDevelopment`): banked at each December aging
+/// step into the career-development bump. On with the youth teams. The
+/// senior fingerprint test runs the cycle with it off and on.
+final youthDevelopmentProvider = Provider<bool>(
+  (ref) => ref.watch(youthTeamsEnabledProvider),
+);

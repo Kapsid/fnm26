@@ -20774,4 +20774,61 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Korkea';
+
+  @override
+  String get youthDevTitle => 'Nuorisokehitys';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start $age-vuotiaana, nyt $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps ottelua, $goals maalia';
+  }
+
+  @override
+  String get youthDevNone => 'Ei vielä nuorisotason otteluita';
+
+  @override
+  String get youthDevForm => 'Viimeisimmät nuorisoarvosanat';
+
+  @override
+  String get youthDevPotential => 'Potentiaalin haarukka';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low–$high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Nuorisotason loukkaantumiset: $count ($matches ottelua väliin)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Nuorisotason otteluita tänä vuonna: $count, lasketaan kehitykseen ensi joulukuusta';
+  }
+
+  @override
+  String get youthPromoteAction => 'Siirrä aikuisten joukkoon';
+
+  @override
+  String get youthPromoteDone => 'Aikuisten joukossa';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name liittyy aikuisten joukkoon pysyvästi. Hän voi pelata nuorisojoukkueissa niin kauan kuin on pelikelpoinen.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Akatemian kasvatit siirtyvät aikuisten joukkoon';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Nuorisovuodet ovat ohi, ja paikan aikuisten joukossa ansaitsivat: $names.';
+  }
 }

@@ -5211,5 +5211,19 @@
   "st2PriceNote": "više = više novca, manje gledatelja",
   "st2PriceLow": "Niske",
   "st2PriceNormal": "Uobičajene",
-  "st2PriceHigh": "Visoke"
+  "st2PriceHigh": "Visoke",
+  "youthDevTitle": "Razvoj u mladim reprezentacijama",
+  "youthDevTrend": "{start} s {age} godina, sada {now}",
+  "youthDevSide": "{team}: utakmice {apps}, golovi {goals}",
+  "youthDevNone": "Još nema utakmica za mlade reprezentacije",
+  "youthDevForm": "Posljednje ocjene u mladima",
+  "youthDevPotential": "Raspon potencijala",
+  "youthDevBand": "od {low} do {high}",
+  "youthDevInjuries": "Ozljede u mladima: {count} (propuštene utakmice: {matches})",
+  "youthDevUnbanked": "Utakmice za mlade ove godine: {count}, računaju se u razvoj od sljedećeg prosinca",
+  "youthPromoteAction": "Prebaci u seniorski bazen",
+  "youthPromoteDone": "U seniorskom bazenu",
+  "youthPromoteConfirm": "{name} trajno ulazi u seniorski bazen. Za mlade reprezentacije može igrati dok ima pravo nastupa.",
+  "msgYouthGraduatesTitle": "Polaznici akademije ulaze u seniorski bazen",
+  "msgYouthGraduatesBody": "Godine u mladima su iza njih, a mjesto u seniorskom bazenu zaslužili su: {names}."
 }

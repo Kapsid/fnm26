@@ -227,6 +227,97 @@ class DriftYouthCompetitionRepository implements YouthCompetitionRepository {
   }
 
   @override
+  Future<List<({int playerId, int apps, int goals})>> statsForTeam(
+    int careerId,
+    int teamId,
+  ) async {
+    final rows =
+        await (_db.select(_db.youthPlayerStats)
+              ..where(
+                (t) => t.careerId.equals(careerId) & t.teamId.equals(teamId),
+              )
+              ..orderBy([
+                (t) =>
+                    OrderingTerm(expression: t.apps, mode: OrderingMode.desc),
+                (t) => OrderingTerm(expression: t.playerId),
+              ]))
+            .get();
+    return [
+      for (final r in rows)
+        (playerId: r.playerId, apps: r.apps, goals: r.goals),
+    ];
+  }
+
+  @override
+  Future<void> addDevCredits(
+    int careerId, {
+    required int fixtureId,
+    required int teamId,
+    required int agingYear,
+    required Map<int, ({double? rating, int credit})> lines,
+  }) async {
+    if (lines.isEmpty) return;
+    final cycle =
+        (await (_db.selectOnly(_db.youthFixtures)
+                  ..addColumns([_db.youthFixtures.cycle])
+                  ..where(_db.youthFixtures.id.equals(fixtureId)))
+                .map((r) => r.read(_db.youthFixtures.cycle))
+                .getSingleOrNull()) ??
+        0;
+    await _db.transaction(() async {
+      for (final e in lines.entries) {
+        final rating = e.value.rating;
+        await _db.customStatement(
+          'INSERT INTO youth_dev_credits '
+          '(career_id, team_id, player_id, aging_year, cycle, apps, '
+          'rating_tenths, credit) VALUES (?, ?, ?, ?, ?, 1, ?, ?) '
+          'ON CONFLICT(career_id, team_id, player_id, aging_year) DO UPDATE '
+          'SET apps = apps + 1, '
+          'rating_tenths = rating_tenths + excluded.rating_tenths, '
+          'credit = credit + excluded.credit',
+          [
+            careerId,
+            teamId,
+            e.key,
+            agingYear,
+            cycle,
+            rating == null ? 0 : (rating * 10).round(),
+            e.value.credit,
+          ],
+        );
+      }
+    });
+  }
+
+  @override
+  Future<List<YouthDevCredit>> devCreditsFor(
+    int careerId,
+    int playerId,
+  ) async {
+    final rows =
+        await (_db.select(_db.youthDevCredits)
+              ..where(
+                (t) =>
+                    t.careerId.equals(careerId) & t.playerId.equals(playerId),
+              )
+              ..orderBy([
+                (t) => OrderingTerm(expression: t.agingYear),
+                (t) => OrderingTerm(expression: t.teamId),
+              ]))
+            .get();
+    return [
+      for (final r in rows)
+        (
+          teamId: r.teamId,
+          agingYear: r.agingYear,
+          apps: r.apps,
+          ratingTenths: r.ratingTenths,
+          credit: r.credit,
+        ),
+    ];
+  }
+
+  @override
   Future<void> recordHonour(int careerId, YouthHonour honour) => _db
       .into(_db.youthHonours)
       .insert(

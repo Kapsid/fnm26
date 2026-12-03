@@ -14,6 +14,20 @@ typedef YouthPlayerRecord = ({
   int reds,
 });
 
+/// What a player's matches for one youth side earned him in one aging year
+/// (stage 3).
+typedef YouthDevCredit = ({
+  int teamId,
+  int agingYear,
+  int apps,
+
+  /// The sum of his ratings, in tenths (0 for unrated appearances).
+  int ratingTenths,
+
+  /// Hundredths of an appearance (`YouthDevelopment.creditFor`).
+  int credit,
+});
+
 /// A youth championship's title.
 typedef YouthHonour = ({
   String competition,
@@ -82,6 +96,29 @@ abstract interface class YouthCompetitionRepository {
 
   /// [playerId]'s youth records, by side.
   Future<List<YouthPlayerRecord>> statsFor(int careerId, int playerId);
+
+  /// Every record of [teamId]'s players (stage 4's history), most
+  /// appearances first.
+  Future<List<({int playerId, int apps, int goals})>> statsForTeam(
+    int careerId,
+    int teamId,
+  );
+
+  /// Adds what youth fixture [fixtureId] earned [teamId]'s players toward
+  /// their development (stage 3) in [agingYear]: an appearance each, his
+  /// match rating (null when unrated) and the credit
+  /// (`YouthDevelopment.creditFor`, hundredths).
+  Future<void> addDevCredits(
+    int careerId, {
+    required int fixtureId,
+    required int teamId,
+    required int agingYear,
+    required Map<int, ({double? rating, int credit})> lines,
+  });
+
+  /// [playerId]'s development credits, by side and aging year, oldest
+  /// first.
+  Future<List<YouthDevCredit>> devCreditsFor(int careerId, int playerId);
 
   /// Files a title (once per competition and year).
   Future<void> recordHonour(int careerId, YouthHonour honour);

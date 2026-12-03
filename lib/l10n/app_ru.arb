@@ -5211,5 +5211,19 @@
   "st2PriceNote": "выше = больше денег, меньше зрителей",
   "st2PriceLow": "Низкие",
   "st2PriceNormal": "Обычные",
-  "st2PriceHigh": "Высокие"
+  "st2PriceHigh": "Высокие",
+  "youthDevTitle": "Развитие в молодёжке",
+  "youthDevTrend": "{start} в {age}, сейчас {now}",
+  "youthDevSide": "{team}: матчи {apps}, голы {goals}",
+  "youthDevNone": "Пока ни одного матча за молодёжку",
+  "youthDevForm": "Последние оценки в молодёжке",
+  "youthDevPotential": "Диапазон потенциала",
+  "youthDevBand": "от {low} до {high}",
+  "youthDevInjuries": "Травмы в молодёжке: {count} (пропущено матчей: {matches})",
+  "youthDevUnbanked": "Матчей за молодёжку в этом году: {count}, учтутся в развитии со следующего декабря",
+  "youthPromoteAction": "Перевести в основной резерв",
+  "youthPromoteDone": "В основном резерве",
+  "youthPromoteConfirm": "{name} навсегда переходит в основной резерв. Пока позволяет возраст, он может играть и за молодёжные сборные.",
+  "msgYouthGraduatesTitle": "Выпускники академии переходят в основной резерв",
+  "msgYouthGraduatesBody": "Молодёжные годы позади, место в основном резерве заслужили: {names}."
 }

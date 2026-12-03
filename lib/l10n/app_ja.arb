@@ -5211,5 +5211,19 @@
   "st2PriceNote": "高いほど収入増、観客減",
   "st2PriceLow": "安い",
   "st2PriceNormal": "標準",
-  "st2PriceHigh": "高い"
+  "st2PriceHigh": "高い",
+  "youthDevTitle": "ユース育成",
+  "youthDevTrend": "{age}歳で{start}、現在{now}",
+  "youthDevSide": "{team}: {apps}試合、{goals}得点",
+  "youthDevNone": "ユースでの出場はまだない",
+  "youthDevForm": "最近のユース評価",
+  "youthDevPotential": "潜在能力の幅",
+  "youthDevBand": "{low}〜{high}",
+  "youthDevInjuries": "ユースでの負傷: {count}回（欠場{matches}試合）",
+  "youthDevUnbanked": "今年のユース出場: {count}試合（来年12月から成長に反映）",
+  "youthPromoteAction": "A代表候補に加える",
+  "youthPromoteDone": "A代表候補",
+  "youthPromoteConfirm": "{name}はA代表候補に正式に加わる。資格がある間はユースでもプレーできる。",
+  "msgYouthGraduatesTitle": "アカデミー卒業生がA代表候補に",
+  "msgYouthGraduatesBody": "ユース年代を終え、A代表候補の座をつかんだ: {names}。"
 }

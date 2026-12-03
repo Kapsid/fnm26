@@ -20606,4 +20606,60 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Tinggi';
+
+  @override
+  String get youthDevTitle => 'Perkembangan muda';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start di usia $age, kini $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps laga, $goals gol';
+  }
+
+  @override
+  String get youthDevNone => 'Belum ada laga tim muda';
+
+  @override
+  String get youthDevForm => 'Nilai terbaru di tim muda';
+
+  @override
+  String get youthDevPotential => 'Rentang potensi';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low hingga $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Cedera di tim muda: $count ($matches laga absen)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Laga tim muda tahun ini: $count, dihitung untuk perkembangannya mulai Desember depan';
+  }
+
+  @override
+  String get youthPromoteAction => 'Pindahkan ke skuad senior';
+
+  @override
+  String get youthPromoteDone => 'Di skuad senior';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name bergabung dengan skuad senior untuk seterusnya. Ia tetap bisa bermain untuk tim muda selama masih memenuhi syarat.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle => 'Lulusan akademi masuk skuad senior';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Masa muda mereka sudah selesai dan mereka layak masuk skuad senior: $names.';
+  }
 }

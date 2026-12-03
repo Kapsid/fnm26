@@ -21132,4 +21132,61 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Mari';
+
+  @override
+  String get youthDevTitle => 'Dezvoltare la tineret';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start la $age ani, acum $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: meciuri $apps, goluri $goals';
+  }
+
+  @override
+  String get youthDevNone => 'Încă niciun meci la tineret';
+
+  @override
+  String get youthDevForm => 'Ultimele note la tineret';
+
+  @override
+  String get youthDevPotential => 'Interval de potențial';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return 'de la $low la $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Accidentări la tineret: $count (meciuri ratate: $matches)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Meciuri la tineret anul acesta: $count, contează la dezvoltare din decembrie viitor';
+  }
+
+  @override
+  String get youthPromoteAction => 'Mută în lotul de seniori';
+
+  @override
+  String get youthPromoteDone => 'În lotul de seniori';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name intră definitiv în lotul de seniori. Poate juca în continuare la tineret cât timp este eligibil.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Absolvenții academiei intră în lotul de seniori';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Anii de tineret s-au încheiat, iar un loc în lotul de seniori și-au câștigat: $names.';
+  }
 }

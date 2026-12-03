@@ -20644,4 +20644,60 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Magas';
+
+  @override
+  String get youthDevTitle => 'Utánpótlás-fejlődés';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$age évesen $start, most $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps meccs, $goals gól';
+  }
+
+  @override
+  String get youthDevNone => 'Még nincs utánpótlásmeccse';
+
+  @override
+  String get youthDevForm => 'Legutóbbi utánpótlásjegyek';
+
+  @override
+  String get youthDevPotential => 'Potenciálsáv';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low–$high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Utánpótlássérülések: $count ($matches kihagyott meccs)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Idei utánpótlásmeccsek: $count, jövő decembertől számítanak a fejlődésébe';
+  }
+
+  @override
+  String get youthPromoteAction => 'Felnőtt keretbe emelés';
+
+  @override
+  String get youthPromoteDone => 'A felnőtt keretben';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name végleg a felnőtt keretbe kerül. Amíg jogosult, az utánpótláscsapatokban is játszhat.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle => 'Akadémiai végzősök a felnőtt keretben';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Az utánpótlásévek véget értek, a felnőtt keretben helyet érdemeltek ki: $names.';
+  }
 }

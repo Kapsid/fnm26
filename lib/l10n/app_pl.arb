@@ -5211,5 +5211,19 @@
   "st2PriceNote": "wyższe = więcej pieniędzy, mniej kibiców",
   "st2PriceLow": "Niskie",
   "st2PriceNormal": "Zwykłe",
-  "st2PriceHigh": "Wysokie"
+  "st2PriceHigh": "Wysokie",
+  "youthDevTitle": "Rozwój w młodzieżówce",
+  "youthDevTrend": "{start} w wieku {age} lat, teraz {now}",
+  "youthDevSide": "{team}: mecze {apps}, gole {goals}",
+  "youthDevNone": "Jeszcze bez meczów w młodzieżówce",
+  "youthDevForm": "Ostatnie oceny w młodzieżówce",
+  "youthDevPotential": "Zakres potencjału",
+  "youthDevBand": "od {low} do {high}",
+  "youthDevInjuries": "Kontuzje w młodzieżówce: {count} (opuszczone mecze: {matches})",
+  "youthDevUnbanked": "Mecze w młodzieżówce w tym roku: {count}, liczą się do rozwoju od przyszłego grudnia",
+  "youthPromoteAction": "Przenieś do kadry seniorów",
+  "youthPromoteDone": "W kadrze seniorów",
+  "youthPromoteConfirm": "{name} na stałe dołącza do kadry seniorów. Dopóki spełnia warunki, może grać w młodzieżówkach.",
+  "msgYouthGraduatesTitle": "Absolwenci akademii dołączają do kadry seniorów",
+  "msgYouthGraduatesBody": "Lata w młodzieżówce minęły, a miejsce w kadrze seniorów wywalczyli: {names}."
 }

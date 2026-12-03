@@ -115,6 +115,28 @@ abstract final class YouthPools {
     return [for (final p in candidates.take(over)) p.id];
   }
 
+  /// The depth boys of [u21Pool] who graduate into the senior pool at
+  /// [agingYears] (youth teams stage 3, owner decision 2): every one still
+  /// in the U-21 pool (he survived every cut) in his last eligible year, the
+  /// one after which no U-21 edition can pick him and, as a depth boy, he
+  /// would leave the game. [promoted] are already in it. Best first. No
+  /// draw: the cuts already decided who is good enough.
+  static List<Player> graduates(
+    List<Player> u21Pool,
+    int agingYears, {
+    Set<int> promoted = const {},
+  }) => [
+    for (final p in u21Pool)
+      if (PlayerLifecycle.isDepthId(p.id) &&
+          !promoted.contains(p.id) &&
+          YouthEligibility.birthYear(p, agingYears) <
+              YouthEligibility.currentCutYear(TeamLevel.u21, agingYears + 1))
+        p,
+  ]..sort((a, b) {
+    final c = b.overall.compareTo(a.overall);
+    return c != 0 ? c : a.id.compareTo(b.id);
+  });
+
   /// [pool] weakest first, as the manager's release sheet lists it: by his
   /// level now only, as the hidden potential is not the manager's to see
   /// (the sheet shows the scout's stars beside each name).

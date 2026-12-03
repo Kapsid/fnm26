@@ -5211,5 +5211,19 @@
   "st2PriceNote": "ऊँचे = ज़्यादा पैसा, कम दर्शक",
   "st2PriceLow": "कम",
   "st2PriceNormal": "सामान्य",
-  "st2PriceHigh": "ऊँचे"
+  "st2PriceHigh": "ऊँचे",
+  "youthDevTitle": "युवा विकास",
+  "youthDevTrend": "{age} की उम्र में {start}, अब {now}",
+  "youthDevSide": "{team}: {apps} मैच, {goals} गोल",
+  "youthDevNone": "अभी तक कोई युवा मैच नहीं",
+  "youthDevForm": "हाल की युवा रेटिंग",
+  "youthDevPotential": "संभावना का दायरा",
+  "youthDevBand": "{low} से {high}",
+  "youthDevInjuries": "युवा चोटें: {count} ({matches} मैच छूटे)",
+  "youthDevUnbanked": "इस साल युवा मैच: {count}, अगले दिसंबर से उसके विकास में गिने जाएंगे",
+  "youthPromoteAction": "सीनियर पूल में भेजें",
+  "youthPromoteDone": "सीनियर पूल में",
+  "youthPromoteConfirm": "{name} हमेशा के लिए सीनियर पूल में शामिल होगा। योग्य रहने तक वह युवा टीमों के लिए भी खेल सकता है।",
+  "msgYouthGraduatesTitle": "अकादमी के स्नातक सीनियर पूल में",
+  "msgYouthGraduatesBody": "उनके युवा वर्ष पूरे हुए और उन्होंने सीनियर पूल में जगह कमाई: {names}."
 }

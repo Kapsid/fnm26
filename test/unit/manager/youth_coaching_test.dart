@@ -71,9 +71,13 @@ void main() {
     expect(YouthCoaching.ratingBonus(StaffTier.basic), 0);
     expect(YouthCoaching.ratingBonus(StaffTier.good), 1);
     expect(YouthCoaching.ratingBonus(StaffTier.elite), 2);
-    for (final t in [null, ...StaffTier.values]) {
-      expect(YouthCoaching.devMultiplier(t), 1.0);
-    }
+    // Stage 3: elite > good > the manager himself > basic > caretaker.
+    expect(YouthCoaching.devMultiplier(StaffTier.elite), 1.20);
+    expect(YouthCoaching.devMultiplier(StaffTier.good), 1.05);
+    expect(YouthCoaching.managerDevMultiplier, 1.0);
+    expect(YouthCoaching.devMultiplier(StaffTier.basic), 0.90);
+    expect(YouthCoaching.devMultiplier(null), 0.85);
+    expect(YouthCoaching.devMultiplier(StaffTier.none), 0.85);
   });
 
   test('defaults: manager-run, assistant plays, senior tactic, balanced', () {

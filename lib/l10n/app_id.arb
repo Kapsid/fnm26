@@ -5211,5 +5211,19 @@
   "st2PriceNote": "lebih mahal = lebih banyak uang, lebih sedikit penonton",
   "st2PriceLow": "Rendah",
   "st2PriceNormal": "Normal",
-  "st2PriceHigh": "Tinggi"
+  "st2PriceHigh": "Tinggi",
+  "youthDevTitle": "Perkembangan muda",
+  "youthDevTrend": "{start} di usia {age}, kini {now}",
+  "youthDevSide": "{team}: {apps} laga, {goals} gol",
+  "youthDevNone": "Belum ada laga tim muda",
+  "youthDevForm": "Nilai terbaru di tim muda",
+  "youthDevPotential": "Rentang potensi",
+  "youthDevBand": "{low} hingga {high}",
+  "youthDevInjuries": "Cedera di tim muda: {count} ({matches} laga absen)",
+  "youthDevUnbanked": "Laga tim muda tahun ini: {count}, dihitung untuk perkembangannya mulai Desember depan",
+  "youthPromoteAction": "Pindahkan ke skuad senior",
+  "youthPromoteDone": "Di skuad senior",
+  "youthPromoteConfirm": "{name} bergabung dengan skuad senior untuk seterusnya. Ia tetap bisa bermain untuk tim muda selama masih memenuhi syarat.",
+  "msgYouthGraduatesTitle": "Lulusan akademi masuk skuad senior",
+  "msgYouthGraduatesBody": "Masa muda mereka sudah selesai dan mereka layak masuk skuad senior: {names}."
 }

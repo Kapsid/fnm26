@@ -909,7 +909,10 @@ class MessageService {
     // The boys the manager has BOOKMARKED on the youth screen. Nothing at all
     // happens for a save with an empty watchlist, which is most of them: the
     // pyramid is a derived pool and building it is not free.
-    final marks = await loadYouthMarks(careerId);
+    final marks = await loadYouthMarks(
+      _ref.read(appDatabaseProvider),
+      careerId,
+    );
     if (marks.isNotEmpty) {
       final academy = await _ref.read(
         youthBonusByCycleProvider(careerId).future,

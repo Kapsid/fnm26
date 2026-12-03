@@ -5211,5 +5211,19 @@
   "st2PriceNote": "mai scump = mai mulți bani, mai puțini spectatori",
   "st2PriceLow": "Mici",
   "st2PriceNormal": "Normale",
-  "st2PriceHigh": "Mari"
+  "st2PriceHigh": "Mari",
+  "youthDevTitle": "Dezvoltare la tineret",
+  "youthDevTrend": "{start} la {age} ani, acum {now}",
+  "youthDevSide": "{team}: meciuri {apps}, goluri {goals}",
+  "youthDevNone": "Încă niciun meci la tineret",
+  "youthDevForm": "Ultimele note la tineret",
+  "youthDevPotential": "Interval de potențial",
+  "youthDevBand": "de la {low} la {high}",
+  "youthDevInjuries": "Accidentări la tineret: {count} (meciuri ratate: {matches})",
+  "youthDevUnbanked": "Meciuri la tineret anul acesta: {count}, contează la dezvoltare din decembrie viitor",
+  "youthPromoteAction": "Mută în lotul de seniori",
+  "youthPromoteDone": "În lotul de seniori",
+  "youthPromoteConfirm": "{name} intră definitiv în lotul de seniori. Poate juca în continuare la tineret cât timp este eligibil.",
+  "msgYouthGraduatesTitle": "Absolvenții academiei intră în lotul de seniori",
+  "msgYouthGraduatesBody": "Anii de tineret s-au încheiat, iar un loc în lotul de seniori și-au câștigat: {names}."
 }

@@ -31887,5 +31887,114 @@
   "st2PriceHigh": "High",
   "@st2PriceHigh": {
     "description": "Stadiums 1.2.0: ticket price level."
+  },
+  "youthDevTitle": "Youth development",
+  "@youthDevTitle": {
+    "description": "Youth teams stage 3: player page card title."
+  },
+  "youthDevTrend": "{start} at {age}, {now} now",
+  "@youthDevTrend": {
+    "description": "Youth teams stage 3: his rating when the trend starts, at what age, and now.",
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "age": {
+        "type": "int"
+      },
+      "now": {
+        "type": "int"
+      }
+    }
+  },
+  "youthDevSide": "{team}: {apps} matches, {goals} goals",
+  "@youthDevSide": {
+    "description": "Youth teams stage 3: his record for one youth side.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      },
+      "apps": {
+        "type": "int"
+      },
+      "goals": {
+        "type": "int"
+      }
+    }
+  },
+  "youthDevNone": "No youth matches yet",
+  "@youthDevNone": {
+    "description": "Youth teams stage 3: he has not played for a youth side."
+  },
+  "youthDevForm": "Recent youth ratings",
+  "@youthDevForm": {
+    "description": "Youth teams stage 3: label over his last youth match ratings."
+  },
+  "youthDevPotential": "Potential band",
+  "@youthDevPotential": {
+    "description": "Youth teams stage 3: label of the scouted potential band."
+  },
+  "youthDevBand": "{low} to {high}",
+  "@youthDevBand": {
+    "description": "Youth teams stage 3: a band of stars, lowest to highest (each argument is a row of star glyphs).",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "youthDevInjuries": "Youth injuries: {count} ({matches} matches missed)",
+  "@youthDevInjuries": {
+    "description": "Youth teams stage 3: knocks he took in youth matches and the matches they cost.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "matches": {
+        "type": "int"
+      }
+    }
+  },
+  "youthDevUnbanked": "Youth matches this year: {count}, counted toward his growth from next December",
+  "@youthDevUnbanked": {
+    "description": "Youth teams stage 3: youth matches this year count toward his growth only from the next December development step.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthPromoteAction": "Move to the senior pool",
+  "@youthPromoteAction": {
+    "description": "Youth teams stage 3: button that moves an academy squad player into the senior pool."
+  },
+  "youthPromoteDone": "In the senior pool",
+  "@youthPromoteDone": {
+    "description": "Youth teams stage 3: an academy squad player already in the senior pool."
+  },
+  "youthPromoteConfirm": "{name} joins the senior pool for good. He can still play for the youth sides while he is eligible.",
+  "@youthPromoteConfirm": {
+    "description": "Youth teams stage 3: confirmation before an academy squad player joins the senior pool.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "msgYouthGraduatesTitle": "Academy graduates join the senior pool",
+  "@msgYouthGraduatesTitle": {
+    "description": "Youth teams stage 3: inbox title when academy squad players graduate into the senior pool."
+  },
+  "msgYouthGraduatesBody": "Their youth years are over, and they have earned a place in the senior pool: {names}.",
+  "@msgYouthGraduatesBody": {
+    "description": "Youth teams stage 3: inbox body naming the academy squad players who graduated into the senior pool.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   }
 }

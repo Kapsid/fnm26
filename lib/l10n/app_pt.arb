@@ -5211,5 +5211,19 @@
   "st2PriceNote": "mais caro = mais dinheiro, menos público",
   "st2PriceLow": "Baixo",
   "st2PriceNormal": "Normal",
-  "st2PriceHigh": "Alto"
+  "st2PriceHigh": "Alto",
+  "youthDevTitle": "Desenvolvimento na formação",
+  "youthDevTrend": "{start} aos {age}, {now} agora",
+  "youthDevSide": "{team}: {apps} jogos, {goals} golos",
+  "youthDevNone": "Ainda sem jogos na formação",
+  "youthDevForm": "Últimas notas na formação",
+  "youthDevPotential": "Faixa de potencial",
+  "youthDevBand": "de {low} a {high}",
+  "youthDevInjuries": "Lesões na formação: {count} ({matches} jogos falhados)",
+  "youthDevUnbanked": "Jogos na formação este ano: {count}, contam para a evolução a partir do próximo dezembro",
+  "youthPromoteAction": "Passar ao grupo sénior",
+  "youthPromoteDone": "No grupo sénior",
+  "youthPromoteConfirm": "{name} junta-se ao grupo sénior de vez. Pode continuar a jogar pelas seleções jovens enquanto for elegível.",
+  "msgYouthGraduatesTitle": "Formados da academia juntam-se ao grupo sénior",
+  "msgYouthGraduatesBody": "Os anos de formação acabaram e conquistaram um lugar no grupo sénior: {names}."
 }

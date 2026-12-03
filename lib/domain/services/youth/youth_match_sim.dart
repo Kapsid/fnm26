@@ -234,6 +234,7 @@ abstract final class YouthMatchSim {
     // The best man: a mark each, lifted by his goals and his level.
     int? best;
     var bestMark = -1.0;
+    final ratings = <int, double>{};
     for (final p in xi) {
       final mark =
           6.2 +
@@ -242,6 +243,8 @@ abstract final class YouthMatchSim {
           (p.overall - 60) / 40 +
           (scored - conceded) * 0.15 -
           (reds.contains(p.id) ? 2 : 0);
+      // His match rating (stage 3's form): the same mark, on the 1-10 scale.
+      ratings[p.id] = YouthMatchReport.roundRating(mark);
       if (mark > bestMark) {
         bestMark = mark;
         best = p.id;
@@ -282,6 +285,7 @@ abstract final class YouthMatchSim {
       bestPlayerId: best,
       recommendation: rec,
       recommendedPlayerId: recPlayer,
+      ratings: ratings,
     );
   }
 
@@ -333,6 +337,7 @@ class YouthMatchReport {
     this.bestPlayerId,
     this.recommendation = YouthRecommendation.keepGoing,
     this.recommendedPlayerId,
+    this.ratings = const {},
   });
 
   factory YouthMatchReport.fromJson(String source) {
@@ -361,8 +366,16 @@ class YouthMatchReport {
           YouthRecommendation.values.asNameMap()[j['rec']] ??
           YouthRecommendation.keepGoing,
       recommendedPlayerId: (j['rp'] as num?)?.toInt(),
+      ratings: {
+        for (final e in ((j['m'] as Map?) ?? const {}).entries)
+          int.parse(e.key as String): (e.value as num).toDouble(),
+      },
     );
   }
+
+  /// [r] as a stored rating: one decimal, between 1 and 10.
+  static double roundRating(double r) =>
+      (r.clamp(1.0, 10.0) * 10).round() / 10;
 
   final int fixtureId;
 
@@ -388,6 +401,9 @@ class YouthMatchReport {
   final YouthRecommendation recommendation;
   final int? recommendedPlayerId;
 
+  /// Each man's match rating (stage 3; empty in a report stored before it).
+  final Map<int, double> ratings;
+
   String toJson() => jsonEncode({
     'f': fixtureId,
     't': teamId,
@@ -404,5 +420,7 @@ class YouthMatchReport {
     if (bestPlayerId != null) 'b': bestPlayerId,
     'rec': recommendation.name,
     if (recommendedPlayerId != null) 'rp': recommendedPlayerId,
+    if (ratings.isNotEmpty)
+      'm': {for (final e in ratings.entries) '${e.key}': e.value},
   });
 }

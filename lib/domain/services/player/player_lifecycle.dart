@@ -334,6 +334,41 @@ abstract final class PlayerLifecycle {
     return out;
   }
 
+  /// The depth boys of [ids] who have joined their nation's senior pool
+  /// (youth teams stage 3: a `promote` mark, by hand or on graduating from
+  /// the U-21 pool), as they stand at [agingYears]: each rebuilt by id from
+  /// his own depth intake (the depth stream, never the core intake's) and
+  /// aged, developed and retired like any newgen, from [minAge] up. Past
+  /// [depthMaxAge] he stays: that is the point. Ids that are not depth boys
+  /// of [nationId], or not yet taken in, are skipped. Pure; no draw.
+  static List<Player> promotedDepthAt(
+    List<Player> seeded,
+    int nationId,
+    Iterable<int> ids,
+    int agingYears, {
+    int minAge = seniorMinAge,
+    Map<int, double> youthBonusByCycle = const {},
+    Map<int, int> careerStartsByPlayer = const {},
+    int clubSeed = 0,
+  }) {
+    final out = <Player>[];
+    for (final id in ids) {
+      if (!isDepthId(id) || nationIdOf(id) != nationId) continue;
+      final p = newgenById(
+        seeded,
+        id,
+        agingYears,
+        youthBonusByCycle: youthBonusByCycle,
+        careerStartsByPlayer: careerStartsByPlayer,
+        clubSeed: clubSeed,
+      );
+      if (p == null || p.age < minAge) continue;
+      if (hasRetiredAt(p.id, p.age, agingYears)) continue;
+      out.add(p);
+    }
+    return out;
+  }
+
   static List<Player> _corePoolAt(
     List<Player> seeded,
     int nationId,

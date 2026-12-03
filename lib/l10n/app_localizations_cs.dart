@@ -21074,4 +21074,61 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Vysoké';
+
+  @override
+  String get youthDevTitle => 'Mládežnický vývoj';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start v $age letech, nyní $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: zápasy $apps, góly $goals';
+  }
+
+  @override
+  String get youthDevNone => 'Zatím žádné mládežnické zápasy';
+
+  @override
+  String get youthDevForm => 'Poslední mládežnická hodnocení';
+
+  @override
+  String get youthDevPotential => 'Rozpětí potenciálu';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low až $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Mládežnická zranění: $count (zmeškané zápasy: $matches)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Mládežnické zápasy letos: $count, do vývoje se započtou od příštího prosince';
+  }
+
+  @override
+  String get youthPromoteAction => 'Přesunout do seniorského kádru';
+
+  @override
+  String get youthPromoteDone => 'V seniorském kádru';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name se natrvalo připojí k seniorskému kádru. Za mládežnické výběry může hrát, dokud na ně věkem stačí.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Absolventi akademie míří do seniorského kádru';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Mládežnická léta skončila a místo v seniorském kádru si vysloužili: $names.';
+  }
 }

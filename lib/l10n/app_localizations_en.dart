@@ -20728,4 +20728,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'High';
+
+  @override
+  String get youthDevTitle => 'Youth development';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start at $age, $now now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps matches, $goals goals';
+  }
+
+  @override
+  String get youthDevNone => 'No youth matches yet';
+
+  @override
+  String get youthDevForm => 'Recent youth ratings';
+
+  @override
+  String get youthDevPotential => 'Potential band';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low to $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Youth injuries: $count ($matches matches missed)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Youth matches this year: $count, counted toward his growth from next December';
+  }
+
+  @override
+  String get youthPromoteAction => 'Move to the senior pool';
+
+  @override
+  String get youthPromoteDone => 'In the senior pool';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name joins the senior pool for good. He can still play for the youth sides while he is eligible.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle => 'Academy graduates join the senior pool';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Their youth years are over, and they have earned a place in the senior pool: $names.';
+  }
 }

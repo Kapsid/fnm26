@@ -5211,5 +5211,19 @@
   "st2PriceNote": "mas mataas = mas maraming pera, mas kaunting manonood",
   "st2PriceLow": "Mababa",
   "st2PriceNormal": "Karaniwan",
-  "st2PriceHigh": "Mataas"
+  "st2PriceHigh": "Mataas",
+  "youthDevTitle": "Pag-unlad sa kabataan",
+  "youthDevTrend": "{start} sa edad na {age}, {now} ngayon",
+  "youthDevSide": "{team}: {apps} laban, {goals} gol",
+  "youthDevNone": "Wala pang laban sa kabataan",
+  "youthDevForm": "Mga huling marka sa kabataan",
+  "youthDevPotential": "Saklaw ng potensyal",
+  "youthDevBand": "{low} hanggang {high}",
+  "youthDevInjuries": "Pinsala sa kabataan: {count} ({matches} larong hindi nalaro)",
+  "youthDevUnbanked": "Mga laban sa kabataan ngayong taon: {count}, bibilangin sa pag-unlad niya mula sa susunod na Disyembre",
+  "youthPromoteAction": "Ilipat sa senior pool",
+  "youthPromoteDone": "Nasa senior pool",
+  "youthPromoteConfirm": "Si {name} ay permanente nang sasali sa senior pool. Puwede pa rin siyang maglaro sa kabataan habang kwalipikado.",
+  "msgYouthGraduatesTitle": "Mga nagtapos sa akademya, pasok sa senior pool",
+  "msgYouthGraduatesBody": "Tapos na ang kanilang mga taon sa kabataan at nakamit nila ang puwesto sa senior pool: {names}."
 }

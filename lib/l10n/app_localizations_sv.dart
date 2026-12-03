@@ -20689,4 +20689,61 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Höga';
+
+  @override
+  String get youthDevTitle => 'Ungdomsutveckling';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start som $age-åring, $now nu';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps matcher, $goals mål';
+  }
+
+  @override
+  String get youthDevNone => 'Inga ungdomsmatcher än';
+
+  @override
+  String get youthDevForm => 'Senaste ungdomsbetygen';
+
+  @override
+  String get youthDevPotential => 'Potentialspann';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low till $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Ungdomsskador: $count ($matches missade matcher)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Ungdomsmatcher i år: $count, räknas in i utvecklingen från nästa december';
+  }
+
+  @override
+  String get youthPromoteAction => 'Flytta till seniortruppen';
+
+  @override
+  String get youthPromoteDone => 'I seniortruppen';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name går med i seniortruppen för gott. Han kan fortfarande spela för ungdomslagen så länge han är spelberättigad.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Akademiens produkter går med i seniortruppen';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Ungdomsåren är över, och en plats i seniortruppen har de förtjänat: $names.';
+  }
 }

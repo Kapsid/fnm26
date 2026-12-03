@@ -20543,4 +20543,61 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Cao';
+
+  @override
+  String get youthDevTitle => 'Phát triển trẻ';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start lúc $age tuổi, nay $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps trận, $goals bàn';
+  }
+
+  @override
+  String get youthDevNone => 'Chưa có trận đấu trẻ nào';
+
+  @override
+  String get youthDevForm => 'Điểm số gần đây ở đội trẻ';
+
+  @override
+  String get youthDevPotential => 'Khoảng tiềm năng';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return 'từ $low đến $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Chấn thương ở đội trẻ: $count (vắng $matches trận)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Số trận trẻ năm nay: $count, được tính vào sự phát triển từ tháng 12 tới';
+  }
+
+  @override
+  String get youthPromoteAction => 'Đưa lên đội tuyển chính';
+
+  @override
+  String get youthPromoteDone => 'Trong đội tuyển chính';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name gia nhập đội tuyển chính vĩnh viễn. Cậu vẫn có thể chơi cho các đội trẻ khi còn đủ điều kiện.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Học viên tốt nghiệp học viện lên đội tuyển chính';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Những năm ở đội trẻ đã khép lại và họ xứng đáng có chỗ ở đội tuyển chính: $names.';
+  }
 }

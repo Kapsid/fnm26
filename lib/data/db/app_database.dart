@@ -88,6 +88,8 @@ const int _newgenIdBase = 1000000000;
     YouthHonours,
     StadiumConditions,
     HomeAttendances,
+    YouthDevCredits,
+    YouthWatchlist,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -108,7 +110,7 @@ class AppDatabase extends _$AppDatabase {
   /// full set of upgrade paths from it — see `schema_migration_test.dart`.
   /// A hand-written list of paths is a step somebody forgets on the bump that
   /// matters.
-  static const int currentSchemaVersion = 63;
+  static const int currentSchemaVersion = 64;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -464,6 +466,14 @@ class AppDatabase extends _$AppDatabase {
         from62To63: (m, schema) async {
           await m.createTable(schema.stadiumConditions);
           await m.createTable(schema.homeAttendances);
+        },
+        // 63 → 64 (youth teams stage 3): what youth matches earn a player
+        // toward his development, and the youth watchlist moved out of the
+        // preferences (imported on its first read). Nothing existing
+        // changes.
+        from63To64: (m, schema) async {
+          await m.createTable(schema.youthDevCredits);
+          await m.createTable(schema.youthWatchlist);
         },
       )(m, from, to);
     },

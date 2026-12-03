@@ -19958,4 +19958,60 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get st2PriceHigh => '高い';
+
+  @override
+  String get youthDevTitle => 'ユース育成';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$age歳で$start、現在$now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps試合、$goals得点';
+  }
+
+  @override
+  String get youthDevNone => 'ユースでの出場はまだない';
+
+  @override
+  String get youthDevForm => '最近のユース評価';
+
+  @override
+  String get youthDevPotential => '潜在能力の幅';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low〜$high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'ユースでの負傷: $count回（欠場$matches試合）';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return '今年のユース出場: $count試合（来年12月から成長に反映）';
+  }
+
+  @override
+  String get youthPromoteAction => 'A代表候補に加える';
+
+  @override
+  String get youthPromoteDone => 'A代表候補';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$nameはA代表候補に正式に加わる。資格がある間はユースでもプレーできる。';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle => 'アカデミー卒業生がA代表候補に';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'ユース年代を終え、A代表候補の座をつかんだ: $names。';
+  }
 }

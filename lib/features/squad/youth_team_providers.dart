@@ -117,8 +117,14 @@ youthPoolsProvider = FutureProvider.autoDispose.family<YouthPoolsState?, int>((
     if (m.kind != YouthMarkKind.priority) continue;
     (priority[m.teamId] ??= {}).add(m.playerId);
   }
-  final all = [...squad.pool, ...depth]
-    ..sort((a, b) => b.overall.compareTo(a.overall));
+  // A depth boy already promoted to the senior pool (stage 3) is in both
+  // lists: once is enough.
+  final senior = {for (final p in squad.pool) p.id};
+  final all = [
+    ...squad.pool,
+    for (final p in depth)
+      if (!senior.contains(p.id)) p,
+  ]..sort((a, b) => b.overall.compareTo(a.overall));
   return (
     split: YouthPools.split(all, years, released: released),
     agingYears: years,

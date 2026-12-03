@@ -23,6 +23,7 @@ import 'package:fnm/domain/services/competition/schedule_generator.dart';
 import 'package:fnm/domain/services/competition/tournament_calendar.dart';
 import 'package:fnm/domain/services/match/big_game_difficulty.dart';
 import 'package:fnm/domain/services/player/growth_difficulty.dart';
+import 'package:fnm/domain/services/youth/youth_development.dart';
 
 /// Drift-backed [CompetitionRepository].
 class DriftCompetitionRepository implements CompetitionRepository {
@@ -2599,7 +2600,52 @@ class DriftCompetitionRepository implements CompetitionRepository {
     final marked = <int, int>{
       for (final r in markedRows) r.player: r.markedStarts,
     };
+    await _addBankedYouthStarts(careerId, markedCycles, byPlayer, marked);
     return CareerStarts(byPlayer, marked: marked);
+  }
+
+  /// Adds the youth game time of [careerId]'s players (youth teams stage
+  /// 3) to [byPlayer] and [marked]: the development credit earned for the
+  /// manager's youth sides in every aging year BEFORE the current one, so a
+  /// year's youth matches bank at the December aging step and nobody's
+  /// rating moves in the middle of a tournament, worth
+  /// [YouthDevelopment.equivalentStarts] each. Credit earned in a cycle of
+  /// [markedCycles] is marked like a senior start of that cycle. A save with
+  /// no youth credit (every save before 1.2.0, and every one with the youth
+  /// teams off) reads exactly as before.
+  Future<void> _addBankedYouthStarts(
+    int careerId,
+    Set<int> markedCycles,
+    Map<int, int> byPlayer,
+    Map<int, int> marked,
+  ) async {
+    final career = await (_db.select(
+      _db.careers,
+    )..where((t) => t.id.equals(careerId))).getSingleOrNull();
+    if (career == null) return;
+    final now = YouthDevelopment.agingYearOf(career.inGameDate);
+    final isMarked = markedCycles.isEmpty
+        ? '0'
+        : 'cycle IN (${_sqlIntList(markedCycles)})';
+    final rows = await _db
+        .customSelect(
+          'SELECT player_id, SUM(credit) AS c, '
+          'SUM(CASE WHEN $isMarked THEN credit ELSE 0 END) AS mc '
+          'FROM youth_dev_credits '
+          'WHERE career_id = ? AND aging_year < ? '
+          'GROUP BY player_id ORDER BY player_id',
+          variables: [Variable<int>(careerId), Variable<int>(now)],
+          readsFrom: {_db.youthDevCredits},
+        )
+        .get();
+    for (final r in rows) {
+      final id = _sqlInt(r.data['player_id']);
+      final starts = YouthDevelopment.equivalentStarts(_sqlInt(r.data['c']));
+      if (starts <= 0) continue;
+      byPlayer[id] = (byPlayer[id] ?? 0) + starts;
+      final m = YouthDevelopment.equivalentStarts(_sqlInt(r.data['mc']));
+      if (m > 0) marked[id] = (marked[id] ?? 0) + m.clamp(0, starts);
+    }
   }
 
   /// When the earliest finals tournament that is currently IN PROGRESS kicked

@@ -687,7 +687,7 @@ extension SeasonRollover on SeasonService {
     // academy's, player ids are partitioned per nation, and not one of them is
     // in the new nation's pyramid: left in place, every name on his shortlist
     // would read as released or gone.
-    await clearYouthMarks(careerId);
+    await clearYouthMarks(_ref.read(appDatabaseProvider), careerId);
     _ref.invalidate(youthMarksProvider(careerId));
 
     // Nor do the old nation's youth sides: their coaches, marked players,

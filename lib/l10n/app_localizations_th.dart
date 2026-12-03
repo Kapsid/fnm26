@@ -20345,4 +20345,60 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'สูง';
+
+  @override
+  String get youthDevTitle => 'พัฒนาการเยาวชน';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start ตอนอายุ $age ปัจจุบัน $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps นัด $goals ประตู';
+  }
+
+  @override
+  String get youthDevNone => 'ยังไม่มีนัดเยาวชน';
+
+  @override
+  String get youthDevForm => 'คะแนนเยาวชนล่าสุด';
+
+  @override
+  String get youthDevPotential => 'ช่วงศักยภาพ';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low ถึง $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'อาการบาดเจ็บในทีมเยาวชน: $count (พลาด $matches นัด)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'นัดเยาวชนปีนี้: $count นัด นับรวมในพัฒนาการตั้งแต่ธันวาคมหน้า';
+  }
+
+  @override
+  String get youthPromoteAction => 'ย้ายเข้าทีมชุดใหญ่';
+
+  @override
+  String get youthPromoteDone => 'อยู่ในทีมชุดใหญ่';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name จะเข้าทีมชุดใหญ่อย่างถาวร และยังเล่นให้ทีมเยาวชนได้ตราบที่ยังมีสิทธิ์';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle => 'ศิษย์อะคาเดมีก้าวสู่ทีมชุดใหญ่';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'ปีในทีมเยาวชนจบลงแล้ว และพวกเขาได้ที่ในทีมชุดใหญ่: $names';
+  }
 }

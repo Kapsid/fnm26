@@ -5211,5 +5211,19 @@
   "st2PriceNote": "أعلى = مال أكثر وجمهور أقل",
   "st2PriceLow": "منخفضة",
   "st2PriceNormal": "عادية",
-  "st2PriceHigh": "مرتفعة"
+  "st2PriceHigh": "مرتفعة",
+  "youthDevTitle": "تطور الناشئين",
+  "youthDevTrend": "{start} في سن {age}، و{now} الآن",
+  "youthDevSide": "{team}: {apps} مباراة، {goals} هدف",
+  "youthDevNone": "لا مباريات مع الناشئين بعد",
+  "youthDevForm": "آخر تقييماته مع الناشئين",
+  "youthDevPotential": "نطاق الإمكانات",
+  "youthDevBand": "من {low} إلى {high}",
+  "youthDevInjuries": "إصابات مع الناشئين: {count} (غاب عن {matches} مباراة)",
+  "youthDevUnbanked": "مباريات الناشئين هذا العام: {count}، تُحتسب في تطوره من ديسمبر المقبل",
+  "youthPromoteAction": "انقله إلى قائمة الكبار",
+  "youthPromoteDone": "ضمن قائمة الكبار",
+  "youthPromoteConfirm": "ينضم {name} إلى قائمة الكبار نهائيًا. ويمكنه اللعب مع منتخبات الناشئين ما دام مؤهلًا.",
+  "msgYouthGraduatesTitle": "خريجو الأكاديمية ينضمون إلى قائمة الكبار",
+  "msgYouthGraduatesBody": "انتهت سنوات الناشئين، واستحقوا مكانًا في قائمة الكبار: {names}."
 }

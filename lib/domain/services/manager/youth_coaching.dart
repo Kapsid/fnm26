@@ -66,9 +66,9 @@ class YouthTeamSetup {
       Object.hash(runBy, assistantPlays, tacticSource, philosophy);
 }
 
-/// What who runs a youth side is worth (spec, section 5). Stage 1 uses the
-/// eye (the squad pick and the pool cut); the match bonus lands in stage 2
-/// and the development multiplier in stage 3.
+/// What who runs a youth side is worth (spec, section 5): the eye (the
+/// squad pick and the pool cut), the match bonus and the development
+/// multiplier.
 abstract final class YouthCoaching {
   /// How good the federation's youth coach is, from the Youth Academy
   /// building's level (1 to 10, `FederationBuildings.levelFor` of its
@@ -110,7 +110,19 @@ abstract final class YouthCoaching {
     StaffTier.elite => 2,
   };
 
-  /// The development multiplier (stage 3): 1.0 for everybody until stage 3
-  /// tunes it, so the plumbing exists and the numbers come later.
-  static double devMultiplier(StaffTier? eye) => 1;
+  /// The development multiplier (stage 3) of the eye that runs a match: what
+  /// a youth appearance under him is worth toward a player's growth
+  /// (`YouthDevelopment.creditFor`). An elite coach 1.20, a good one 1.05, a
+  /// basic one 0.90; the caretaker (the manager's assistant, no tier) 0.85.
+  /// A match the manager plays himself is [managerDevMultiplier].
+  static double devMultiplier(StaffTier? eye) => switch (eye) {
+    null || StaffTier.none => 0.85,
+    StaffTier.basic => 0.90,
+    StaffTier.good => 1.05,
+    StaffTier.elite => 1.20,
+  };
+
+  /// The development multiplier of a match the manager plays himself: his
+  /// own teaching, between a basic and a good coach's (stage 3).
+  static const double managerDevMultiplier = 1;
 }

@@ -21033,4 +21033,61 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Visoke';
+
+  @override
+  String get youthDevTitle => 'Razvoj u mladim reprezentacijama';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start s $age godina, sada $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: utakmice $apps, golovi $goals';
+  }
+
+  @override
+  String get youthDevNone => 'Još nema utakmica za mlade reprezentacije';
+
+  @override
+  String get youthDevForm => 'Posljednje ocjene u mladima';
+
+  @override
+  String get youthDevPotential => 'Raspon potencijala';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return 'od $low do $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Ozljede u mladima: $count (propuštene utakmice: $matches)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Utakmice za mlade ove godine: $count, računaju se u razvoj od sljedećeg prosinca';
+  }
+
+  @override
+  String get youthPromoteAction => 'Prebaci u seniorski bazen';
+
+  @override
+  String get youthPromoteDone => 'U seniorskom bazenu';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name trajno ulazi u seniorski bazen. Za mlade reprezentacije može igrati dok ima pravo nastupa.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Polaznici akademije ulaze u seniorski bazen';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Godine u mladima su iza njih, a mjesto u seniorskom bazenu zaslužili su: $names.';
+  }
 }

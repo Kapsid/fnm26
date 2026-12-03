@@ -5211,5 +5211,19 @@
   "st2PriceNote": "korkeampi = enemmän rahaa, vähemmän yleisöä",
   "st2PriceLow": "Matala",
   "st2PriceNormal": "Normaali",
-  "st2PriceHigh": "Korkea"
+  "st2PriceHigh": "Korkea",
+  "youthDevTitle": "Nuorisokehitys",
+  "youthDevTrend": "{start} {age}-vuotiaana, nyt {now}",
+  "youthDevSide": "{team}: {apps} ottelua, {goals} maalia",
+  "youthDevNone": "Ei vielä nuorisotason otteluita",
+  "youthDevForm": "Viimeisimmät nuorisoarvosanat",
+  "youthDevPotential": "Potentiaalin haarukka",
+  "youthDevBand": "{low}–{high}",
+  "youthDevInjuries": "Nuorisotason loukkaantumiset: {count} ({matches} ottelua väliin)",
+  "youthDevUnbanked": "Nuorisotason otteluita tänä vuonna: {count}, lasketaan kehitykseen ensi joulukuusta",
+  "youthPromoteAction": "Siirrä aikuisten joukkoon",
+  "youthPromoteDone": "Aikuisten joukossa",
+  "youthPromoteConfirm": "{name} liittyy aikuisten joukkoon pysyvästi. Hän voi pelata nuorisojoukkueissa niin kauan kuin on pelikelpoinen.",
+  "msgYouthGraduatesTitle": "Akatemian kasvatit siirtyvät aikuisten joukkoon",
+  "msgYouthGraduatesBody": "Nuorisovuodet ovat ohi, ja paikan aikuisten joukossa ansaitsivat: {names}."
 }

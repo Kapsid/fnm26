@@ -5211,5 +5211,19 @@
   "st2PriceNote": "lebih tinggi = lebih wang, kurang penonton",
   "st2PriceLow": "Rendah",
   "st2PriceNormal": "Biasa",
-  "st2PriceHigh": "Tinggi"
+  "st2PriceHigh": "Tinggi",
+  "youthDevTitle": "Perkembangan belia",
+  "youthDevTrend": "{start} pada usia {age}, kini {now}",
+  "youthDevSide": "{team}: {apps} perlawanan, {goals} gol",
+  "youthDevNone": "Belum ada perlawanan belia",
+  "youthDevForm": "Penilaian belia terkini",
+  "youthDevPotential": "Julat potensi",
+  "youthDevBand": "{low} hingga {high}",
+  "youthDevInjuries": "Kecederaan belia: {count} ({matches} perlawanan terlepas)",
+  "youthDevUnbanked": "Perlawanan belia tahun ini: {count}, dikira dalam perkembangannya mulai Disember depan",
+  "youthPromoteAction": "Pindahkan ke kumpulan senior",
+  "youthPromoteDone": "Dalam kumpulan senior",
+  "youthPromoteConfirm": "{name} menyertai kumpulan senior untuk selamanya. Dia masih boleh bermain untuk pasukan belia selagi layak.",
+  "msgYouthGraduatesTitle": "Graduan akademi menyertai kumpulan senior",
+  "msgYouthGraduatesBody": "Zaman belia mereka sudah berakhir dan mereka layak mendapat tempat dalam kumpulan senior: {names}."
 }

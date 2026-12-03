@@ -5211,5 +5211,19 @@
   "st2PriceNote": "แพงขึ้น = เงินมากขึ้น ผู้ชมน้อยลง",
   "st2PriceLow": "ต่ำ",
   "st2PriceNormal": "ปกติ",
-  "st2PriceHigh": "สูง"
+  "st2PriceHigh": "สูง",
+  "youthDevTitle": "พัฒนาการเยาวชน",
+  "youthDevTrend": "{start} ตอนอายุ {age} ปัจจุบัน {now}",
+  "youthDevSide": "{team}: {apps} นัด {goals} ประตู",
+  "youthDevNone": "ยังไม่มีนัดเยาวชน",
+  "youthDevForm": "คะแนนเยาวชนล่าสุด",
+  "youthDevPotential": "ช่วงศักยภาพ",
+  "youthDevBand": "{low} ถึง {high}",
+  "youthDevInjuries": "อาการบาดเจ็บในทีมเยาวชน: {count} (พลาด {matches} นัด)",
+  "youthDevUnbanked": "นัดเยาวชนปีนี้: {count} นัด นับรวมในพัฒนาการตั้งแต่ธันวาคมหน้า",
+  "youthPromoteAction": "ย้ายเข้าทีมชุดใหญ่",
+  "youthPromoteDone": "อยู่ในทีมชุดใหญ่",
+  "youthPromoteConfirm": "{name} จะเข้าทีมชุดใหญ่อย่างถาวร และยังเล่นให้ทีมเยาวชนได้ตราบที่ยังมีสิทธิ์",
+  "msgYouthGraduatesTitle": "ศิษย์อะคาเดมีก้าวสู่ทีมชุดใหญ่",
+  "msgYouthGraduatesBody": "ปีในทีมเยาวชนจบลงแล้ว และพวกเขาได้ที่ในทีมชุดใหญ่: {names}"
 }

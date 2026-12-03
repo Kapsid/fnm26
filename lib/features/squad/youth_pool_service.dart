@@ -7,9 +7,11 @@ import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/repositories/youth_team_repository.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
+import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 
@@ -65,7 +67,12 @@ class YouthPoolService {
       await comp.markDrawWatched(careerId, 0, kind);
       final pool = YouthPools.of(pools.split, team.level);
       final max = YouthPools.maxPool(team.level);
-      if (pool.length <= max) continue;
+      if (pool.length <= max) {
+        if (team.level == TeamLevel.u21) {
+          await _graduate(careerId, pools, pool, silent: first);
+        }
+        continue;
+      }
       final keep = pools.priority[team.teamId] ?? const <int>{};
       final label = team.level == TeamLevel.u21 ? 'U-21' : 'U-19';
       if (first || team.setup.hasCoach) {
@@ -84,6 +91,13 @@ class YouthPoolService {
           cut,
           agingYear: pools.agingYears,
         );
+        if (team.level == TeamLevel.u21) {
+          final gone = cut.toSet();
+          await _graduate(careerId, pools, [
+            for (final p in pool)
+              if (!gone.contains(p.id)) p,
+          ], silent: first);
+        }
         if (first) continue;
         final byId = {for (final p in pool) p.id: p};
         await comp.addTextMessage(
@@ -99,6 +113,9 @@ class YouthPoolService {
           year: YouthEligibility.seasonYear(pools.agingYears),
         );
       } else {
+        if (team.level == TeamLevel.u21) {
+          await _graduate(careerId, pools, pool, silent: false);
+        }
         await comp.addTextMessage(
           l: l,
           careerId: careerId,
@@ -114,6 +131,46 @@ class YouthPoolService {
         );
       }
     }
+  }
+
+  /// Takes the depth boys of the U-21 [pool] in their last youth year into
+  /// the senior pool (stage 3, [YouthPools.graduates]) and, unless
+  /// [silent] (a save's first review), tells the manager who.
+  Future<void> _graduate(
+    int careerId,
+    YouthPoolsState pools,
+    List<Player> pool, {
+    required bool silent,
+  }) async {
+    final repo = _ref.read(youthTeamRepositoryProvider);
+    final promoted = {
+      for (final m in await repo.marks(careerId, kind: YouthMarkKind.promote))
+        m.playerId,
+    };
+    final graduates = YouthPools.graduates(
+      pool,
+      pools.agingYears,
+      promoted: promoted,
+    );
+    if (graduates.isEmpty) return;
+    await repo.promote(careerId, pools.nationId, [
+      for (final p in graduates) p.id,
+    ], agingYear: pools.agingYears);
+    _ref.read(seasonServiceProvider).forgetPools(careerId);
+    if (silent) return;
+    await _ref
+        .read(competitionRepositoryProvider)
+        .addTextMessage(
+          l: _ref.read(appLocalizationsProvider),
+          careerId: careerId,
+          dedupKey: 'youthGraduates:${pools.nationId}:${pools.agingYears}',
+          category: 'youth',
+          title: const MsgText(MsgKey.msgYouthGraduatesTitle),
+          body: MsgText(MsgKey.msgYouthGraduatesBody, [
+            [for (final p in graduates) p.name].join(', '),
+          ]),
+          year: YouthEligibility.seasonYear(pools.agingYears),
+        );
   }
 
   /// The manager releases [players] from [teamId]'s pool. The caller

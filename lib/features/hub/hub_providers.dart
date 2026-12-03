@@ -680,6 +680,11 @@ class SeasonService implements LiveMatchSeason {
   /// naturalisations applied (see [_pool]).
   final Map<(int, int, int, int), List<Player>> _poolCache = {};
 
+  /// Forgets [careerId]'s cached pools: a depth boy has joined a senior
+  /// pool (youth teams stage 3), so the next match fields from the new one.
+  void forgetPools(int careerId) =>
+      _poolCache.removeWhere((k, _) => k.$1 == careerId);
+
   /// The position each man [_fieldedXi] last fielded starts in, by id: what
   /// [_recordStarts] counts once the match is recorded, so a player learns
   /// a position by starting there (`LearnedPositions`).

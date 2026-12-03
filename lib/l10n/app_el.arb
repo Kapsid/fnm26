@@ -5211,5 +5211,19 @@
   "st2PriceNote": "υψηλότερες = περισσότερα χρήματα, λιγότερος κόσμος",
   "st2PriceLow": "Χαμηλές",
   "st2PriceNormal": "Κανονικές",
-  "st2PriceHigh": "Υψηλές"
+  "st2PriceHigh": "Υψηλές",
+  "youthDevTitle": "Εξέλιξη στις μικρές ομάδες",
+  "youthDevTrend": "{start} στα {age}, τώρα {now}",
+  "youthDevSide": "{team}: {apps} αγώνες, {goals} γκολ",
+  "youthDevNone": "Καμία συμμετοχή σε μικρή ομάδα ακόμη",
+  "youthDevForm": "Πρόσφατες βαθμολογίες στις μικρές ομάδες",
+  "youthDevPotential": "Εύρος δυναμικού",
+  "youthDevBand": "{low} έως {high}",
+  "youthDevInjuries": "Τραυματισμοί στις μικρές ομάδες: {count} ({matches} χαμένοι αγώνες)",
+  "youthDevUnbanked": "Αγώνες μικρών ομάδων φέτος: {count}, μετράνε στην εξέλιξή του από τον επόμενο Δεκέμβριο",
+  "youthPromoteAction": "Μεταφορά στο ρόστερ της εθνικής ανδρών",
+  "youthPromoteDone": "Στο ρόστερ της εθνικής ανδρών",
+  "youthPromoteConfirm": "Ο {name} μπαίνει οριστικά στο ρόστερ της εθνικής ανδρών. Μπορεί να παίζει με τις μικρές ομάδες όσο δικαιούται.",
+  "msgYouthGraduatesTitle": "Απόφοιτοι της ακαδημίας μπαίνουν στο ρόστερ των ανδρών",
+  "msgYouthGraduatesBody": "Τα χρόνια τους στις μικρές ομάδες τελείωσαν και κέρδισαν θέση στο ρόστερ των ανδρών: {names}."
 }

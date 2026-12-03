@@ -4,7 +4,10 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:convert';
 
+import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -31,50 +34,112 @@ typedef YouthMark = ({
   int year,
 });
 
-/// Prefs key — outside the save database (no schema bump), scoped per career,
-/// exactly as `set_piece_takers_v1:<careerId>` is.
-///
-/// Preferences rather than a table because there is nothing in the database to
-/// hang a flag off: the youth pyramid is DERIVED from the save seed, ages 11 to
-/// 20, and none of those boys has a row. A marks table would be a table of
-/// foreign keys pointing at players who do not exist, needing a schema bump and
-/// a migration to store what is really a per-device UI preference.
-String _marksKey(int careerId) => 'youth_watchlist_v1:$careerId';
+/// The preference the watchlist lived in before schema 64, scoped per
+/// career. Read once, on the first load of a save that still has it, and
+/// imported into the `youth_watchlist` table (youth teams stage 3).
+String _legacyKey(int careerId) => 'youth_watchlist_v1:$careerId';
 
-/// Reads a save's marks, outside any provider.
+/// Reads a save's marks, outside any provider, in the order they were made.
 ///
 /// Top level for the same reason `_loadTakers` is: the store invalidates the
 /// provider after a write, and a provider that depended on the store would be
 /// invalidating its own dependant, which Riverpod calls a circular dependency.
 /// The inbox reads it here too, without going near a widget.
-Future<List<YouthMark>> loadYouthMarks(int careerId) async {
+///
+/// The list lives in the save database (schema 64), so it travels in backups
+/// and career bundles with the rest of the save; a list a save still keeps in
+/// the preferences (before 1.2.0) is moved across on the first read.
+Future<List<YouthMark>> loadYouthMarks(AppDatabase db, int careerId) async {
+  await _importLegacy(db, careerId);
   try {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_marksKey(careerId));
-    if (raw == null || raw.isEmpty) return const [];
-    final json = jsonDecode(raw);
-    if (json is! List) return const [];
-    final out = <YouthMark>[];
-    for (final entry in json) {
-      if (entry is! Map) continue;
-      final id = _asInt(entry['i']);
-      if (id == null) continue;
-      out.add((
-        playerId: id,
-        name: entry['n'] as String? ?? '',
-        rating: _asInt(entry['r']) ?? 0,
-        age: _asInt(entry['a']) ?? 0,
-        year: _asInt(entry['y']) ?? 0,
-      ));
-    }
-    return out;
+    final rows =
+        await (db.select(db.youthWatchlist)
+              ..where((t) => t.careerId.equals(careerId))
+              ..orderBy([(t) => OrderingTerm(expression: t.seq)]))
+            .get();
+    return [
+      for (final r in rows)
+        (
+          playerId: r.playerId,
+          name: r.name,
+          rating: r.rating,
+          age: r.age,
+          year: r.year,
+        ),
+    ];
   } on Object {
     // Unreadable marks are an empty watchlist, not a crash on the youth screen.
     return const [];
   }
 }
 
+/// Moves a watchlist still kept in the preferences into the database, once:
+/// the preference is removed after. A list that cannot be read is dropped
+/// (it was already an empty watchlist), keeping every readable entry.
+Future<void> _importLegacy(AppDatabase db, int careerId) async {
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    final key = _legacyKey(careerId);
+    final raw = prefs.getString(key);
+    if (raw == null) return;
+    final marks = <YouthMark>[];
+    try {
+      final json = jsonDecode(raw);
+      if (json is List) {
+        for (final entry in json) {
+          if (entry is! Map) continue;
+          final id = _asInt(entry['i']);
+          if (id == null) continue;
+          marks.add((
+            playerId: id,
+            name: entry['n'] as String? ?? '',
+            rating: _asInt(entry['r']) ?? 0,
+            age: _asInt(entry['a']) ?? 0,
+            year: _asInt(entry['y']) ?? 0,
+          ));
+        }
+      }
+    } on Object {
+      // Not JSON: nothing to keep.
+    }
+    for (final m in marks) {
+      await _insert(db, careerId, m);
+    }
+    await prefs.remove(key);
+  } on Object {
+    // No preferences, or no career row to hang them on: try again next time.
+  }
+}
+
 int? _asInt(Object? v) => v is int ? v : int.tryParse('$v');
+
+/// Adds [m] to [careerId]'s list after every mark already on it; a boy
+/// already marked keeps his first mark.
+Future<void> _insert(AppDatabase db, int careerId, YouthMark m) async {
+  final t = db.youthWatchlist;
+  final last = t.seq.max();
+  final seq =
+      await (db.selectOnly(t)
+            ..addColumns([last])
+            ..where(t.careerId.equals(careerId)))
+          .map((r) => r.read(last))
+          .getSingle() ??
+      -1;
+  await db
+      .into(t)
+      .insert(
+        YouthWatchlistCompanion.insert(
+          careerId: careerId,
+          playerId: m.playerId,
+          seq: seq + 1,
+          name: m.name,
+          rating: m.rating,
+          age: m.age,
+          year: m.year,
+        ),
+        mode: InsertMode.insertOrIgnore,
+      );
+}
 
 /// Forgets a save's marks entirely.
 ///
@@ -83,32 +148,18 @@ int? _asInt(Object? v) => v is int ? v : int.tryParse('$v');
 /// are another federation's academy and not one of them is in the new nation's
 /// pyramid, so every name left on the list would read as released or gone.
 ///
-/// Swallows a preferences failure rather than throwing: this is called from the
-/// cycle rollover, and a save must never be left half-rolled over a UI list.
-Future<void> clearYouthMarks(int careerId) async {
+/// Swallows a failure rather than throwing: this is called from the cycle
+/// rollover, and a save must never be left half-rolled over a UI list.
+Future<void> clearYouthMarks(AppDatabase db, int careerId) async {
   try {
+    await (db.delete(
+      db.youthWatchlist,
+    )..where((t) => t.careerId.equals(careerId))).go();
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_marksKey(careerId));
+    await prefs.remove(_legacyKey(careerId));
   } on Object {
     // Nothing to do about it, and nothing worth failing a rollover for.
   }
-}
-
-Future<void> _saveMarks(int careerId, List<YouthMark> marks) async {
-  final prefs = await SharedPreferences.getInstance();
-  await prefs.setString(
-    _marksKey(careerId),
-    jsonEncode([
-      for (final m in marks)
-        {
-          'i': m.playerId,
-          'n': m.name,
-          'r': m.rating,
-          'a': m.age,
-          'y': m.year,
-        },
-    ]),
-  );
 }
 
 /// Marks and unmarks the boys a manager is following.
@@ -117,29 +168,31 @@ class YouthWatchStore {
 
   final Ref _ref;
 
-  Future<List<YouthMark>> load(int careerId) => loadYouthMarks(careerId);
+  AppDatabase get _db => _ref.read(appDatabaseProvider);
+
+  Future<List<YouthMark>> load(int careerId) => loadYouthMarks(_db, careerId);
 
   /// Marks [player] as he is now, in save year [year]; marking a boy who is
   /// already marked leaves the ORIGINAL mark alone, because the rating it
   /// carries is the reading the whole list is measured against.
   Future<void> mark(int careerId, Player player, int year) async {
-    final marks = [...await load(careerId)];
-    if (marks.any((m) => m.playerId == player.id)) return;
-    marks.add((
+    await _importLegacy(_db, careerId);
+    await _insert(_db, careerId, (
       playerId: player.id,
       name: player.name,
       rating: player.overall,
       age: player.age,
       year: year,
     ));
-    await _saveMarks(careerId, marks);
     _ref.invalidate(youthMarksProvider(careerId));
   }
 
   Future<void> unmark(int careerId, int playerId) async {
-    final marks = [...await load(careerId)]
-      ..removeWhere((m) => m.playerId == playerId);
-    await _saveMarks(careerId, marks);
+    await _importLegacy(_db, careerId);
+    await (_db.delete(_db.youthWatchlist)..where(
+          (t) => t.careerId.equals(careerId) & t.playerId.equals(playerId),
+        ))
+        .go();
     _ref.invalidate(youthMarksProvider(careerId));
   }
 
@@ -161,7 +214,8 @@ final Provider<YouthWatchStore> youthWatchStoreProvider = Provider(
 /// The boys this save has marked, in the order they were marked.
 final AutoDisposeFutureProviderFamily<List<YouthMark>, int> youthMarksProvider =
     FutureProvider.autoDispose.family<List<YouthMark>, int>(
-      // Reads the prefs directly, not through [youthWatchStoreProvider]: see
+      // Reads the table directly, not through [youthWatchStoreProvider]: see
       // [loadYouthMarks] for why this provider must not depend on the store.
-      (ref, careerId) => loadYouthMarks(careerId),
+      (ref, careerId) =>
+          loadYouthMarks(ref.watch(appDatabaseProvider), careerId),
     );

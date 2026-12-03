@@ -5211,5 +5211,19 @@
   "st2PriceNote": "по-високи = повече пари, по-малко публика",
   "st2PriceLow": "Ниски",
   "st2PriceNormal": "Обичайни",
-  "st2PriceHigh": "Високи"
+  "st2PriceHigh": "Високи",
+  "youthDevTitle": "Развитие в младежките отбори",
+  "youthDevTrend": "{start} на {age}, {now} сега",
+  "youthDevSide": "{team}: {apps} мача, {goals} гола",
+  "youthDevNone": "Още няма мачове за младежките отбори",
+  "youthDevForm": "Последни оценки в младежките отбори",
+  "youthDevPotential": "Диапазон на потенциала",
+  "youthDevBand": "от {low} до {high}",
+  "youthDevInjuries": "Контузии в младежките отбори: {count} (пропуснати мачове: {matches})",
+  "youthDevUnbanked": "Младежки мачове тази година: {count}, броят се за развитието му от следващия декември",
+  "youthPromoteAction": "Премести в мъжкия състав",
+  "youthPromoteDone": "В мъжкия състав",
+  "youthPromoteConfirm": "{name} влиза в мъжкия състав завинаги. Може да играе за младежките отбори, докато отговаря на условията.",
+  "msgYouthGraduatesTitle": "Възпитаници на академията влизат в мъжкия състав",
+  "msgYouthGraduatesBody": "Младежките им години свършиха и си спечелиха място в мъжкия състав: {names}."
 }

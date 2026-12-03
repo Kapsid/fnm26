@@ -5211,5 +5211,19 @@
   "st2PriceNote": "högre = mer pengar, mindre publik",
   "st2PriceLow": "Låga",
   "st2PriceNormal": "Normala",
-  "st2PriceHigh": "Höga"
+  "st2PriceHigh": "Höga",
+  "youthDevTitle": "Ungdomsutveckling",
+  "youthDevTrend": "{start} som {age}-åring, {now} nu",
+  "youthDevSide": "{team}: {apps} matcher, {goals} mål",
+  "youthDevNone": "Inga ungdomsmatcher än",
+  "youthDevForm": "Senaste ungdomsbetygen",
+  "youthDevPotential": "Potentialspann",
+  "youthDevBand": "{low} till {high}",
+  "youthDevInjuries": "Ungdomsskador: {count} ({matches} missade matcher)",
+  "youthDevUnbanked": "Ungdomsmatcher i år: {count}, räknas in i utvecklingen från nästa december",
+  "youthPromoteAction": "Flytta till seniortruppen",
+  "youthPromoteDone": "I seniortruppen",
+  "youthPromoteConfirm": "{name} går med i seniortruppen för gott. Han kan fortfarande spela för ungdomslagen så länge han är spelberättigad.",
+  "msgYouthGraduatesTitle": "Akademiens produkter går med i seniortruppen",
+  "msgYouthGraduatesBody": "Ungdomsåren är över, och en plats i seniortruppen har de förtjänat: {names}."
 }

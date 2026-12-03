@@ -20732,4 +20732,61 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Mataas';
+
+  @override
+  String get youthDevTitle => 'Pag-unlad sa kabataan';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start sa edad na $age, $now ngayon';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps laban, $goals gol';
+  }
+
+  @override
+  String get youthDevNone => 'Wala pang laban sa kabataan';
+
+  @override
+  String get youthDevForm => 'Mga huling marka sa kabataan';
+
+  @override
+  String get youthDevPotential => 'Saklaw ng potensyal';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low hanggang $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Pinsala sa kabataan: $count ($matches larong hindi nalaro)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Mga laban sa kabataan ngayong taon: $count, bibilangin sa pag-unlad niya mula sa susunod na Disyembre';
+  }
+
+  @override
+  String get youthPromoteAction => 'Ilipat sa senior pool';
+
+  @override
+  String get youthPromoteDone => 'Nasa senior pool';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return 'Si $name ay permanente nang sasali sa senior pool. Puwede pa rin siyang maglaro sa kabataan habang kwalipikado.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Mga nagtapos sa akademya, pasok sa senior pool';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Tapos na ang kanilang mga taon sa kabataan at nakamit nila ang puwesto sa senior pool: $names.';
+  }
 }

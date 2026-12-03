@@ -5211,5 +5211,19 @@
   "st2PriceNote": "높을수록 수입 증가, 관중 감소",
   "st2PriceLow": "낮음",
   "st2PriceNormal": "보통",
-  "st2PriceHigh": "높음"
+  "st2PriceHigh": "높음",
+  "youthDevTitle": "유스 성장",
+  "youthDevTrend": "{age}세 때 {start}, 현재 {now}",
+  "youthDevSide": "{team}: {apps}경기 {goals}골",
+  "youthDevNone": "아직 유스 경기 출전 없음",
+  "youthDevForm": "최근 유스 평점",
+  "youthDevPotential": "잠재력 범위",
+  "youthDevBand": "{low}~{high}",
+  "youthDevInjuries": "유스 부상: {count}회 ({matches}경기 결장)",
+  "youthDevUnbanked": "올해 유스 경기: {count}경기, 다음 12월부터 성장에 반영",
+  "youthPromoteAction": "성인 대표 후보로 올리기",
+  "youthPromoteDone": "성인 대표 후보",
+  "youthPromoteConfirm": "{name}은(는) 성인 대표 후보에 영구 합류합니다. 자격이 있는 동안은 유스 팀에서도 뛸 수 있습니다.",
+  "msgYouthGraduatesTitle": "아카데미 졸업생, 성인 대표 후보 합류",
+  "msgYouthGraduatesBody": "유스 시절을 마치고 성인 대표 후보 자리를 얻은 선수: {names}."
 }

@@ -66,6 +66,17 @@ const String kSeniorCycleFingerprint = '102050_3ece9ec6ce90b8';
 /// and sit on no senior bench before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries = '102050_3ece9ec6ce90b8';
 
+// Youth teams stage 3 (2026-12-03): youth matches now also earn the
+// manager's boys development credit (`YouthDevelopment`), banked each
+// December into the career-development starts, and a depth boy may join the
+// senior pool. Both values above hold with the credits on (every run below
+// leaves `youthDevelopmentProvider` at its default, on): the world simulation
+// builds its pools without career development, so the credits reach only the
+// manager's own screens and the matches he plays himself, and no depth boy
+// is old enough to graduate in a first cycle (the oldest backfilled one is 21
+// at its end). With the youth teams off altogether (a release build before
+// 1.2.0) the cycle is the original one, `youth teams off` below.
+
 void main() {
   test(
     'with youth injuries kept to the youth sides, a seeded cycle plays the '
@@ -80,6 +91,17 @@ void main() {
       expect(run.youthPlayed, greaterThan(1000));
       expect(run.youthUnplayed, 0);
       expect(run.youthHonours, 2 * 6 + 4 * 6 + 2);
+    },
+    timeout: const Timeout(Duration(minutes: 10)),
+  );
+
+  test(
+    'youth teams off: the original senior cycle, no youth football at all',
+    () async {
+      final run = await seniorCycleFingerprint(youth: false);
+      expect(run.fingerprint, kSeniorCycleFingerprint);
+      expect(run.youthPlayed, 0);
+      expect(run.devCredits, 0);
     },
     timeout: const Timeout(Duration(minutes: 10)),
   );
@@ -104,6 +126,8 @@ void main() {
       expect(run.fingerprint, kSeniorCycleFingerprint);
       expect(run.reports, greaterThan(20));
       expect(run.youthMessages, run.reports);
+      // ...and the coach's matches earned the boys their development credit.
+      expect(run.devCredits, greaterThan(0));
     },
     timeout: const Timeout(Duration(minutes: 10)),
   );
@@ -135,11 +159,15 @@ typedef _Run = ({
   int reports,
   int youthMessages,
   int youthInjuries,
+
+  /// Rows of youth development credit (stage 3).
+  int devCredits,
 });
 
 /// FNV-1a over a canonical dump of the senior tables after one cycle.
 Future<_Run> seniorCycleFingerprint({
   bool carry = true,
+  bool youth = true,
   Future<void> Function(ProviderContainer, int careerId, int nationId)? before,
   Future<void> Function(ProviderContainer, int careerId, int nationId)? after,
 }) async {
@@ -159,6 +187,7 @@ Future<_Run> seniorCycleFingerprint({
       appDatabaseProvider.overrideWithValue(db),
       premiumUnlockedProvider.overrideWith((ref) => true),
       youthInjuriesCarryOverProvider.overrideWithValue(carry),
+      if (!youth) youthTeamsEnabledProvider.overrideWithValue(false),
       seedSourceProvider.overrideWithValue(
         InMemorySeedSource(nationList: nations, playerList: players),
       ),
@@ -216,6 +245,7 @@ Future<_Run> seniorCycleFingerprint({
         final r = f.report;
         return r != null && YouthMatchReport.fromJson(r).injuries.isNotEmpty;
       }).length,
+      devCredits: (await db.select(db.youthDevCredits).get()).length,
     );
   } finally {
     container.dispose();

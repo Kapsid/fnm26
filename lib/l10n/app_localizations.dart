@@ -31535,6 +31535,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'High'**
   String get st2PriceHigh;
+
+  /// Youth teams stage 3: player page card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Youth development'**
+  String get youthDevTitle;
+
+  /// Youth teams stage 3: his rating when the trend starts, at what age, and now.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} at {age}, {now} now'**
+  String youthDevTrend(int start, int age, int now);
+
+  /// Youth teams stage 3: his record for one youth side.
+  ///
+  /// In en, this message translates to:
+  /// **'{team}: {apps} matches, {goals} goals'**
+  String youthDevSide(String team, int apps, int goals);
+
+  /// Youth teams stage 3: he has not played for a youth side.
+  ///
+  /// In en, this message translates to:
+  /// **'No youth matches yet'**
+  String get youthDevNone;
+
+  /// Youth teams stage 3: label over his last youth match ratings.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent youth ratings'**
+  String get youthDevForm;
+
+  /// Youth teams stage 3: label of the scouted potential band.
+  ///
+  /// In en, this message translates to:
+  /// **'Potential band'**
+  String get youthDevPotential;
+
+  /// Youth teams stage 3: a band of stars, lowest to highest (each argument is a row of star glyphs).
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high}'**
+  String youthDevBand(String low, String high);
+
+  /// Youth teams stage 3: knocks he took in youth matches and the matches they cost.
+  ///
+  /// In en, this message translates to:
+  /// **'Youth injuries: {count} ({matches} matches missed)'**
+  String youthDevInjuries(int count, int matches);
+
+  /// Youth teams stage 3: youth matches this year count toward his growth only from the next December development step.
+  ///
+  /// In en, this message translates to:
+  /// **'Youth matches this year: {count}, counted toward his growth from next December'**
+  String youthDevUnbanked(int count);
+
+  /// Youth teams stage 3: button that moves an academy squad player into the senior pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to the senior pool'**
+  String get youthPromoteAction;
+
+  /// Youth teams stage 3: an academy squad player already in the senior pool.
+  ///
+  /// In en, this message translates to:
+  /// **'In the senior pool'**
+  String get youthPromoteDone;
+
+  /// Youth teams stage 3: confirmation before an academy squad player joins the senior pool.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joins the senior pool for good. He can still play for the youth sides while he is eligible.'**
+  String youthPromoteConfirm(String name);
+
+  /// Youth teams stage 3: inbox title when academy squad players graduate into the senior pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Academy graduates join the senior pool'**
+  String get msgYouthGraduatesTitle;
+
+  /// Youth teams stage 3: inbox body naming the academy squad players who graduated into the senior pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Their youth years are over, and they have earned a place in the senior pool: {names}.'**
+  String msgYouthGraduatesBody(String names);
 }
 
 class _AppLocalizationsDelegate

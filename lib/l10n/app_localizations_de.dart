@@ -20855,4 +20855,61 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get st2PriceHigh => 'Hoch';
+
+  @override
+  String get youthDevTitle => 'Nachwuchsentwicklung';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start mit $age, jetzt $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps Spiele, $goals Tore';
+  }
+
+  @override
+  String get youthDevNone => 'Noch keine Nachwuchsspiele';
+
+  @override
+  String get youthDevForm => 'Letzte Noten im Nachwuchs';
+
+  @override
+  String get youthDevPotential => 'Potenzialbereich';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low bis $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Verletzungen im Nachwuchs: $count ($matches Spiele verpasst)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Nachwuchsspiele in diesem Jahr: $count, zählen ab nächstem Dezember für seine Entwicklung';
+  }
+
+  @override
+  String get youthPromoteAction => 'In den A-Kader-Pool aufnehmen';
+
+  @override
+  String get youthPromoteDone => 'Im A-Kader-Pool';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name gehört dauerhaft zum A-Kader-Pool. Für die Nachwuchsteams darf er spielen, solange er spielberechtigt ist.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Akademie-Absolventen rücken in den A-Kader-Pool';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Ihre Nachwuchsjahre sind vorbei, einen Platz im A-Kader-Pool haben sie sich verdient: $names.';
+  }
 }

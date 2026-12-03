@@ -1398,3 +1398,57 @@ class HomeAttendances extends Table {
   @override
   Set<Column> get primaryKey => {careerId, fixtureId};
 }
+
+/// What a youth side's matches have earned a player toward his development
+/// (schema 64, youth teams stage 3): his appearances for the side in one
+/// aging year, the sum of his match ratings and the credit they earned
+/// (`YouthDevelopment.creditFor`, in hundredths). A year's credit banks at
+/// the next December aging step (`careerStartsByPlayer`).
+@DataClassName('YouthDevCreditRow')
+class YouthDevCredits extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+
+  /// The youth team id (`TeamId.of(nation, level)`).
+  IntColumn get teamId => integer()();
+  IntColumn get playerId => integer()();
+
+  /// The aging year the matches were played in.
+  IntColumn get agingYear => integer()();
+
+  /// The cycle the matches belonged to (whether it grows on the 1.1.2
+  /// difficulty, as senior starts do).
+  IntColumn get cycle => integer()();
+  IntColumn get apps => integer().withDefault(const Constant(0))();
+
+  /// The sum of his match ratings, in tenths.
+  IntColumn get ratingTenths => integer().withDefault(const Constant(0))();
+
+  /// The development credit earned, in hundredths of an appearance.
+  IntColumn get credit => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {careerId, teamId, playerId, agingYear};
+}
+
+/// The boys a manager follows on the youth screen's watchlist (schema 64;
+/// before it, a `youth_watchlist_v1:<careerId>` preference): each as he was
+/// on the day he was marked, so the list can show what he has become.
+@DataClassName('YouthWatchRow')
+class YouthWatchlist extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+  IntColumn get playerId => integer()();
+
+  /// The order he was marked in (the list is shown in it).
+  IntColumn get seq => integer()();
+  TextColumn get name => text()();
+
+  /// His overall, age and the save's aging year when he was marked.
+  IntColumn get rating => integer()();
+  IntColumn get age => integer()();
+  IntColumn get year => integer()();
+
+  @override
+  Set<Column> get primaryKey => {careerId, playerId};
+}

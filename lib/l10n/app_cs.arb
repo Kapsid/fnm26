@@ -5211,5 +5211,19 @@
   "st2PriceNote": "vyšší = víc peněz, méně diváků",
   "st2PriceLow": "Nízké",
   "st2PriceNormal": "Běžné",
-  "st2PriceHigh": "Vysoké"
+  "st2PriceHigh": "Vysoké",
+  "youthDevTitle": "Mládežnický vývoj",
+  "youthDevTrend": "{start} v {age} letech, nyní {now}",
+  "youthDevSide": "{team}: zápasy {apps}, góly {goals}",
+  "youthDevNone": "Zatím žádné mládežnické zápasy",
+  "youthDevForm": "Poslední mládežnická hodnocení",
+  "youthDevPotential": "Rozpětí potenciálu",
+  "youthDevBand": "{low} až {high}",
+  "youthDevInjuries": "Mládežnická zranění: {count} (zmeškané zápasy: {matches})",
+  "youthDevUnbanked": "Mládežnické zápasy letos: {count}, do vývoje se započtou od příštího prosince",
+  "youthPromoteAction": "Přesunout do seniorského kádru",
+  "youthPromoteDone": "V seniorském kádru",
+  "youthPromoteConfirm": "{name} se natrvalo připojí k seniorskému kádru. Za mládežnické výběry může hrát, dokud na ně věkem stačí.",
+  "msgYouthGraduatesTitle": "Absolventi akademie míří do seniorského kádru",
+  "msgYouthGraduatesBody": "Mládežnická léta skončila a místo v seniorském kádru si vysloužili: {names}."
 }

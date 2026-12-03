@@ -11,6 +11,13 @@ abstract final class YouthMarkKind {
 
   /// Cut from the nation's youth pools, by the coach or the manager.
   static const String released = 'released';
+
+  /// A depth boy taken into the senior pool (stage 3), by hand or on
+  /// graduating from the U-21 pool. Keyed by the SENIOR nation id, so the
+  /// youth sides' clean-up on a change of nation never removes him, and no
+  /// later youth release does either: the senior pool is not the youth
+  /// sides' to change.
+  static const String promote = 'promote';
 }
 
 /// One marked player.
@@ -48,6 +55,15 @@ abstract interface class YouthTeamRepository {
   Future<void> release(
     int careerId,
     int teamId,
+    Iterable<int> playerIds, {
+    required int agingYear,
+  });
+
+  /// Takes depth boys [playerIds] of [nationId] into its senior pool for
+  /// good (a [YouthMarkKind.promote] mark each, keyed by [nationId]).
+  Future<void> promote(
+    int careerId,
+    int nationId,
     Iterable<int> playerIds, {
     required int agingYear,
   });
