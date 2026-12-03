@@ -5026,6 +5026,6 @@
   "newsAfcAcPlayoffTitle": "Eliminatoria previa: {opponent} a doble partido",
   "newsAfcAcPlayoffBody": "Ida y vuelta en septiembre, por una plaza en la última ronda de la clasificación para la {cup}. Con empate en el global, prórroga y penaltis.",
   "newsAfcAcGroupsBody": "Ya se ha sorteado la última ronda de la clasificación para la {cup}. Tu grupo: {rivals}. Solo pasan los primeros de grupo.",
-  "newsAfcWcOutTitle": "Adiós al sueño mundialista",
+  "newsAfcWcOutTitle": "Adiós al sueño del Campeonato del Mundo",
   "newsAfcWcOutBody": "Fuera de la clasificación para el campeonato del mundo {year}. Aún queda la {cup} por la que pelear."
 }

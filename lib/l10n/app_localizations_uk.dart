@@ -20286,7 +20286,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
-    return 'Жеребкування $cup проведено. Наприкінці червня ви граєте з $rivals, господар — $host.';
+    return 'Жеребкування $cup проведено. Наприкінці червня ви граєте з $rivals, господар: $host.';
   }
 
   @override
@@ -20296,7 +20296,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String newsRegionalSeededBody(String cup, String host) {
-    return 'Жеребкування $cup проведено. Як одна з шести сіяних команд ви пропускаєте груповий етап і стартуєте в липні з чвертьфіналу, господар — $host.';
+    return 'Жеребкування $cup проведено. Як одна з шести сіяних команд ви пропускаєте груповий етап і стартуєте в липні з чвертьфіналу, господар: $host.';
   }
 
   @override
@@ -20344,7 +20344,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String newsAfcAcPlayoffBody(String cup) {
-    return 'Удома й на виїзді у вересні за місце в останньому раунді відбору на $cup. За рівного рахунку — додатковий час і пенальті.';
+    return 'Удома й на виїзді у вересні за місце в останньому раунді відбору на $cup. За рівного рахунку: додатковий час і пенальті.';
   }
 
   @override

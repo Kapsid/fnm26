@@ -20130,7 +20130,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get newsAfcWcOutTitle => 'Adiós al sueño mundialista';
+  String get newsAfcWcOutTitle => 'Adiós al sueño del Campeonato del Mundo';
 
   @override
   String newsAfcWcOutBody(int year, String cup) {

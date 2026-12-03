@@ -231,10 +231,12 @@ void main() {
     () async {
       // A finals match goes through the neutral-venue branch of the skip path
       // and a level knockout through extra time and maybe penalties
-      // (`decideKnockout`); both are still ONE recording of his plan. Seed 135
+      // (`decideKnockout`); both are still ONE recording of his plan. Seed 124
       // reaches both a finals match and a knockout settled after extra time
-      // by the 19th advance, on the 1.0.6 starting ranking (re-found when
-      // background sides began using a varying number of substitutes).
+      // by the 24th advance, on the 1.0.6 starting ranking (re-found when
+      // background sides began using a varying number of substitutes, and
+      // again for the Southern African Cup: its fixtures move every later
+      // fixture's id, and its 1 May draw days are two more stops).
       final w = open();
       await w.c.read(seedLoaderProvider).ensureSeeded();
       final career =
@@ -243,7 +245,7 @@ void main() {
                   .create(
                     nationId: czechia,
                     managerName: 'M',
-                    rngSeed: 135,
+                    rngSeed: 124,
                     startingRanks: legacySeedRanking,
                     stadiumHostRules: false,
                     // Found on the finals before TournamentCalendar spaced them.
@@ -266,7 +268,7 @@ void main() {
                   .create(
                     nationId: czechia,
                     managerName: 'M',
-                    rngSeed: 135,
+                    rngSeed: 124,
                     startingRanks: legacySeedRanking,
                     stadiumHostRules: false,
                     // Found on the finals before TournamentCalendar spaced them.
@@ -284,7 +286,7 @@ void main() {
       var recorded = 0;
       var finals = false;
       var extraTime = false;
-      for (var step = 0; step < 20 && !(finals && extraTime); step++) {
+      for (var step = 0; step < 24 && !(finals && extraTime); step++) {
         await w.c.read(seasonServiceProvider).advance(career.id);
         var ours = 0;
         for (final f in await w.db.select(w.db.fixtures).get()) {

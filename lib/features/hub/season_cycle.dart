@@ -1881,12 +1881,14 @@ extension SeasonCycle on SeasonService {
 
     // Every other confederation's championship is decided in the same window,
     // so record them now rather than two years later after the World Cup.
-    // The cycle's own World Championship year: a biennial edition's final
-    // is not always two years before it.
-    await _simulateContinentalCups(
-      careerId,
-      SeasonService.finalsYear(career.cyclePointer),
-    );
+    // Only a final of the championships' own year (two before the World
+    // Championship): a biennial edition's in another year (North America's
+    // in W-3 and W-1, Africa's in W) has no other cup to share its window,
+    // and the backstop run then played a EURO not yet qualified for.
+    final wcYear = SeasonService.finalsYear(career.cyclePointer);
+    if (year == wcYear - 2) {
+      await _simulateContinentalCups(careerId, wcYear);
+    }
     await _managersAfterContinentalFinal(careerId, conf, f);
   }
 

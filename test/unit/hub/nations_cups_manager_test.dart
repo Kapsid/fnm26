@@ -88,7 +88,10 @@ void main() {
       kind: CompetitionKind.nationsLeague,
       confederation: conf,
       pairings: pairs,
-      date: next!.date,
+      // A side with no fixture yet (an Asian one with a first-round bye:
+      // its second round is drawn once the first is played) gets a date a
+      // month on.
+      date: next?.date ?? career.inGameDate.add(const Duration(days: 30)),
     );
   }
 

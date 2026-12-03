@@ -20086,7 +20086,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String newsAfcAcPlayoffBody(String cup) {
-    return 'Гостуване и домакинство през септември за място в последния кръг на квалификациите за $cup. При равенство — продължения и дузпи.';
+    return 'Гостуване и домакинство през септември за място в последния кръг на квалификациите за $cup. При равенство: продължения и дузпи.';
   }
 
   @override

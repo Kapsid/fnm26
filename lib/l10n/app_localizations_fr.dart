@@ -20148,7 +20148,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String newsRegionalSeededTitle(String cup) {
-    return '$cup : directement en quarts de finale';
+    return '$cup : directement en quarts de finale';
   }
 
   @override
@@ -20164,12 +20164,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String newsBiennialQualDrawTitle(String cup) {
-    return 'Tirage des qualifications : $cup';
+    return 'Tirage des qualifications : $cup';
   }
 
   @override
   String newsBiennialQualDrawBody(String cup, int year, String rivals) {
-    return 'Le tirage des qualifications pour la $cup $year est effectué. Votre groupe : $rivals. Les premiers et les meilleurs deuxièmes se qualifient.';
+    return 'Le tirage des qualifications pour la $cup $year est effectué. Votre groupe : $rivals. Les premiers et les meilleurs deuxièmes se qualifient.';
   }
 
   @override
@@ -20182,7 +20182,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String newsAfcFirstRoundTitle(String opponent) {
-    return 'Premier tour asiatique : $opponent en matches aller-retour';
+    return 'Premier tour asiatique : $opponent en matches aller-retour';
   }
 
   @override
@@ -20191,12 +20191,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String newsAfcSecondRoundBody(String rivals, String cup) {
-    return 'Le deuxième tour est tiré. Votre groupe : $rivals. Les deux premiers de chaque groupe passent au troisième tour des qualifications du championnat du monde et directement à la $cup ; les autres jouent encore pour la $cup.';
+    return 'Le deuxième tour est tiré. Votre groupe : $rivals. Les deux premiers de chaque groupe passent au troisième tour des qualifications du championnat du monde et directement à la $cup ; les autres jouent encore pour la $cup.';
   }
 
   @override
   String newsAfcAcPlayoffTitle(String opponent) {
-    return 'Barrage : $opponent en matches aller-retour';
+    return 'Barrage : $opponent en matches aller-retour';
   }
 
   @override
@@ -20206,7 +20206,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String newsAfcAcGroupsBody(String cup, String rivals) {
-    return 'Le dernier tour des qualifications de la $cup est tiré. Votre groupe : $rivals. Seuls les premiers de groupe se qualifient.';
+    return 'Le dernier tour des qualifications de la $cup est tiré. Votre groupe : $rivals. Seuls les premiers de groupe se qualifient.';
   }
 
   @override

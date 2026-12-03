@@ -3044,7 +3044,12 @@ class SeasonService implements LiveMatchSeason {
         //     [pendingCallUpStop]), so the squad is picked on that day's
         //     injuries and form rather than on the last window's. Nothing of
         //     his is due by then, and none of it is played.
-        if (await pendingCallUpStop(_comp, career) != null) {
+        //     A draw day before the call-up (a biennial edition's, Asia's
+        //     rounds', a regional cup's) stops the walk first, so the draw
+        //     lands on its day and its fixtures are never behind the clock.
+        final callUp = await pendingCallUpStop(_comp, career);
+        if (callUp != null) {
+          if (await stopForVote(callUp)) break;
           await _walkToCallUp(careerId);
           break;
         }

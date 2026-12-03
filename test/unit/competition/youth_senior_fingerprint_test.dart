@@ -29,8 +29,15 @@ import '../../helpers/test_database.dart';
 /// absence and honour is folded into one fingerprint. The value below was
 /// recorded BEFORE any youth competition existed; the youth fixtures, their
 /// matches and their reports run on their own tables and their own random
-/// streams, so it must never move.
-const String kSeniorCycleFingerprint = '102076_3570d9c5ecc592e7';
+/// streams, so it must never move because of them.
+///
+/// Re-pinned once for a change to the SENIOR calendar itself (release 1.2.x:
+/// the Southern African Cup; North America's and Africa's championships
+/// twice a cycle, each edition with its own qualifying; Asia's five-round
+/// qualifying), which moves the senior world by design: before it, with the
+/// youth competitions on, it was 102076_3570d9c5ecc592e7. Both tests below
+/// still agree on the one value, coaches, reports and pop-ups included.
+const String kSeniorCycleFingerprint = '102050_3ece9ec6ce90b8';
 
 void main() {
   test(
