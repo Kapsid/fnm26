@@ -23,14 +23,20 @@ abstract final class ClassicSquads {
   static const int idBase = 900000000;
 
   /// A classic player's id: the edition, the nation, his place in the squad.
-  /// The editions from 2000 take 900 to 926 million; those before take 932
-  /// to 948 million (1982 to 1998), clear of them and still under the
-  /// classic range's top.
-  static int idFor(int year, int nationId, int index) =>
-      idBase +
-      (year >= 2000 ? year - 2000 : year - 1950) * 1000000 +
-      nationId * 1000 +
-      index;
+  /// The editions from 2000 take 900 to 926 million; 1982 to 1998 take 932
+  /// to 948 million. The editions before 1982 share the gap between, from
+  /// 927 million: a quarter of a million each (256 places a nation, room
+  /// for the editor's added players), every nation id under 1000.
+  static int idFor(int year, int nationId, int index) => year < 1982
+      ? idBase +
+            27000000 +
+            ((year - 1930) ~/ 4) * 256000 +
+            nationId * 256 +
+            index
+      : idBase +
+            (year >= 2000 ? year - 2000 : year - 1950) * 1000000 +
+            nationId * 1000 +
+            index;
 
   /// Whether [id] is a classic player's.
   static bool isClassicId(int id) => id >= idBase && id < 950000000;

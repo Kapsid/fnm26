@@ -19821,8 +19821,45 @@ class AppLocalizationsAr extends AppLocalizations {
   String get classicRuleGoldenGoal => 'الهدف الذهبي في الوقت الإضافي';
 
   @override
+  String get classicNationEastGermany => 'ألمانيا الشرقية';
+
+  @override
+  String get classicNationZaire => 'زائير';
+
+  @override
+  String get classicNationDutchEastIndies => 'جزر الهند الشرقية الهولندية';
+
+  @override
+  String get classicFinalRound => 'الدور النهائي';
+
+  @override
+  String get classicReplay => 'مباراة معادة';
+
+  @override
+  String get classicRuleKnockout => 'خروج المغلوب من الدور الأول';
+
+  @override
+  String get classicRuleReplays =>
+      'تُعاد المباراة إذا انتهى الوقت الإضافي بالتعادل';
+
+  @override
+  String get classicRuleSeeded =>
+      'فريقان مصنفان في كل مجموعة يلعبان مع غير المصنفين فقط';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'لا مباراة نهائية: مجموعة نهائية من أربعة فرق تحسم اللقب';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'دور مجموعات ثانٍ: يلتقي الفائزان في النهائي';
+
+  @override
+  String get classicRuleNoThirdPlace => 'لا مباراة على المركز الثالث';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'كل الكؤوس الكلاسيكية: أعد خوض بطولات العالم 1982 و1986 و1990 و2002 و2010 و2022 أيضًا، بقرعاتها الحقيقية.';
+      'كل الكؤوس الكلاسيكية: أعد خوض بطولات العالم 1930 و1958 و1962 و1970 و1982 و1986 و1990 و2002 و2010 و2022 أيضًا، بقرعاتها الحقيقية.';
 
   @override
   String get editorClassicBlurb =>

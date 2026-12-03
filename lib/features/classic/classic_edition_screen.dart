@@ -188,7 +188,7 @@ class _EditionBody extends ConsumerWidget {
                 spacing: AppSpacing.sm,
                 runSpacing: AppSpacing.sm,
                 children: [
-                  for (final g in edition.groupNames)
+                  for (final g in edition.draw.keys.toList()..sort())
                     SizedBox(
                       width: w,
                       child: _GroupCard(
@@ -330,13 +330,13 @@ class _GroupCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            l.tourCupGroupName(group),
+            classicDrawHeading(l, edition, group),
             style: AppTypography.labelMedium.copyWith(
               color: Theme.of(context).colorScheme.primary,
               fontWeight: FontWeight.w800,
             ),
           ),
-          for (final id in edition.groups[group]!)
+          for (final id in edition.draw[group]!)
             InkWell(
               key: ClassicEditionScreen.nationKey(id),
               onTap: () => showClassicNationSheet(
@@ -490,7 +490,7 @@ class _NationSheetState extends ConsumerState<_NationSheet> {
                       ),
                       Text(
                         [
-                          l.tourCupGroupName(edition.groupOf(id)),
+                          classicDrawHeading(l, edition, edition.drawOf(id)!),
                           if (team.pot != null) l.classicPot(team.pot!),
                         ].join(' · '),
                         style: AppTypography.bodySmall.copyWith(
@@ -516,7 +516,7 @@ class _NationSheetState extends ConsumerState<_NationSheet> {
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.xs,
               children: [
-                for (final other in edition.groups[edition.groupOf(id)]!)
+                for (final other in edition.draw[edition.drawOf(id)]!)
                   if (other != id)
                     Chip(
                       avatar: ClassicFlag(

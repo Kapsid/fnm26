@@ -1190,7 +1190,9 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     // (the screen always asks for it): read it as extra time that changed
     // nothing, so the tie still goes to penalties rather than nowhere.
     final et = r.extraTime ?? (homeScore: r.homeScore, awayScore: r.awayScore);
-    if (et.homeScore - et.awayScore != margin) {
+    // Level after extra time and replayed (Classic 1934 and 1938): no
+    // shootout, the tie goes to a replay.
+    if (et.homeScore - et.awayScore != margin || preview.replayIfLevel) {
       return KnockoutOutcome(
         homeScore: et.homeScore,
         awayScore: et.awayScore,

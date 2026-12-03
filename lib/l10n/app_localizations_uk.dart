@@ -19837,8 +19837,44 @@ class AppLocalizationsUk extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Золотий гол у додатковий час';
 
   @override
+  String get classicNationEastGermany => 'НДР';
+
+  @override
+  String get classicNationZaire => 'Заїр';
+
+  @override
+  String get classicNationDutchEastIndies => 'Нідерландська Ост-Індія';
+
+  @override
+  String get classicFinalRound => 'Фінальний турнір';
+
+  @override
+  String get classicReplay => 'Перегравання';
+
+  @override
+  String get classicRuleKnockout => 'Плей-оф із першого раунду';
+
+  @override
+  String get classicRuleReplays => 'Нічия після додаткового часу переграється';
+
+  @override
+  String get classicRuleSeeded =>
+      'У кожній групі дві сіяні команди грають лише з несіяними';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Без фіналу: титул розігрує фінальна група з чотирьох команд';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Другий груповий етап: два переможці грають у фіналі';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Без матчу за третє місце';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Усі класичні турніри: зіграй заново й чемпіонати світу 1982, 1986, 1990, 2002, 2010 і 2022 років зі справжніми жеребкуваннями.';
+      'Усі класичні турніри: зіграй заново й чемпіонати світу 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 і 2022 років зі справжніми жеребкуваннями.';
 
   @override
   String get editorClassicBlurb =>

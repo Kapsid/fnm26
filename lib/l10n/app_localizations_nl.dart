@@ -19602,8 +19602,44 @@ class AppLocalizationsNl extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Golden goal in de verlenging';
 
   @override
+  String get classicNationEastGermany => 'Oost-Duitsland';
+
+  @override
+  String get classicNationZaire => 'Zaïre';
+
+  @override
+  String get classicNationDutchEastIndies => 'Nederlands-Indië';
+
+  @override
+  String get classicFinalRound => 'Finaleronde';
+
+  @override
+  String get classicReplay => 'Replay';
+
+  @override
+  String get classicRuleKnockout => 'Knock-out vanaf de eerste ronde';
+
+  @override
+  String get classicRuleReplays => 'Gelijk na verlenging wordt overgespeeld';
+
+  @override
+  String get classicRuleSeeded =>
+      'Twee geplaatste teams per groep, die alleen tegen de ongeplaatste spelen';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Geen finale: een finalegroep van vier beslist over de titel';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Een tweede groepsfase: de twee winnaars spelen de finale';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Geen wedstrijd om de derde plaats';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Elk klassiek toernooi: speel ook de Wereldkampioenschappen van 1982, 1986, 1990, 2002, 2010 en 2022 opnieuw, met hun echte lotingen.';
+      'Elk klassiek toernooi: speel ook de Wereldkampioenschappen van 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 en 2022 opnieuw, met hun echte lotingen.';
 
   @override
   String get editorClassicBlurb =>

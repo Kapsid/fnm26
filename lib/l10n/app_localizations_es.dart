@@ -19609,8 +19609,46 @@ class AppLocalizationsEs extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Gol de oro en la prórroga';
 
   @override
+  String get classicNationEastGermany => 'Alemania Oriental';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Indias Orientales Neerlandesas';
+
+  @override
+  String get classicFinalRound => 'Ronda final';
+
+  @override
+  String get classicReplay => 'Desempate';
+
+  @override
+  String get classicRuleKnockout =>
+      'Eliminación directa desde la primera ronda';
+
+  @override
+  String get classicRuleReplays =>
+      'Un empate tras la prórroga se vuelve a jugar';
+
+  @override
+  String get classicRuleSeeded =>
+      'Dos cabezas de serie por grupo, que solo juegan contra los no cabezas de serie';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Sin final: una liguilla final de cuatro decide el título';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Una segunda fase de grupos: sus dos ganadores juegan la final';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Sin partido por el tercer puesto';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Todas las copas clásicas: revive también los Campeonatos del Mundo de 1982, 1986, 1990, 2002, 2010 y 2022, con sus sorteos reales.';
+      'Todas las copas clásicas: revive también los Campeonatos del Mundo de 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 y 2022, con sus sorteos reales.';
 
   @override
   String get editorClassicBlurb =>

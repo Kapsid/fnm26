@@ -19349,8 +19349,44 @@ class AppLocalizationsVi extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Bàn thắng vàng trong hiệp phụ';
 
   @override
+  String get classicNationEastGermany => 'Đông Đức';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Đông Ấn Hà Lan';
+
+  @override
+  String get classicFinalRound => 'Vòng chung kết bảng';
+
+  @override
+  String get classicReplay => 'Đá lại';
+
+  @override
+  String get classicRuleKnockout => 'Loại trực tiếp từ vòng đầu';
+
+  @override
+  String get classicRuleReplays => 'Trận hòa sau hiệp phụ sẽ được đá lại';
+
+  @override
+  String get classicRuleSeeded =>
+      'Hai đội hạt giống mỗi bảng chỉ gặp các đội không phải hạt giống';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Không có trận chung kết: bảng chung kết bốn đội quyết định ngôi vô địch';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Vòng bảng thứ hai: hai đội nhất bảng gặp nhau ở chung kết';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Không có trận tranh hạng ba';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Mọi giải đấu kinh điển: chơi lại cả các Giải vô địch thế giới 1982, 1986, 1990, 2002, 2010 và 2022 với lễ bốc thăm thật.';
+      'Mọi giải đấu kinh điển: chơi lại cả các Giải vô địch thế giới 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 và 2022 với lễ bốc thăm thật.';
 
   @override
   String get editorClassicBlurb =>

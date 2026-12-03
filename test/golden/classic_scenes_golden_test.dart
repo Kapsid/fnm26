@@ -27,7 +27,7 @@ void main() {
             key: key,
             child: ClassicSceneView(
               // A year with no scene of its own: the neutral one.
-              year: year == 0 ? 1930 : year,
+              year: year == 0 ? 1926 : year,
               night: night,
             ),
           ),

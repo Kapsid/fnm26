@@ -1,0 +1,254 @@
+{
+ "year": 1954,
+ "free": true,
+ "hosts": [
+  52
+ ],
+ "hostLabel": "switzerland",
+ "opener": "1954-06-16",
+ "calendar": {
+  "gaps": [
+   3
+  ],
+  "knockouts": {
+   "QF": [
+    10,
+    11
+   ],
+   "SF": [
+    14,
+    14
+   ],
+   "3RD": [
+    17,
+    17
+   ],
+   "FINAL": [
+    18,
+    18
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 52,
+   "city": "Bern",
+   "seats": 64000
+  },
+  {
+   "host": 52,
+   "city": "Basel",
+   "seats": 54000
+  },
+  {
+   "host": 52,
+   "city": "Zürich",
+   "seats": 35000
+  },
+  {
+   "host": 52,
+   "city": "Geneva",
+   "seats": 35000
+  },
+  {
+   "host": 52,
+   "city": "Lausanne",
+   "seats": 50000
+  },
+  {
+   "host": 52,
+   "city": "Lugano",
+   "seats": 26000
+  }
+ ],
+ "openingCity": "Lausanne",
+ "finalCity": "Bern",
+ "groups": {
+  "1": [
+   58,
+   18,
+   47,
+   88
+  ],
+  "2": [
+   23,
+   53,
+   20,
+   190
+  ],
+  "3": [
+   64,
+   4,
+   46,
+   215
+  ],
+  "4": [
+   14,
+   26,
+   52,
+   7
+  ]
+ },
+ "teams": [
+  {
+   "nation": 58,
+   "code": "BRA",
+   "overall": 85,
+   "star": 89,
+   "depth": 78,
+   "style": "flair"
+  },
+  {
+   "nation": 18,
+   "code": "FRA",
+   "overall": 79,
+   "star": 84,
+   "depth": 72,
+   "style": "balanced"
+  },
+  {
+   "nation": 47,
+   "code": "SRB",
+   "overall": 82,
+   "star": 86,
+   "depth": 75,
+   "style": "possession",
+   "display": "yugoslavia",
+   "primary": "#1C3F94",
+   "secondary": "#FFFFFF"
+  },
+  {
+   "nation": 88,
+   "code": "MEX",
+   "overall": 70,
+   "star": 74,
+   "depth": 63,
+   "style": "balanced"
+  },
+  {
+   "nation": 23,
+   "code": "HUN",
+   "overall": 91,
+   "star": 95,
+   "depth": 85,
+   "style": "possession"
+  },
+  {
+   "nation": 53,
+   "code": "TUR",
+   "overall": 76,
+   "star": 80,
+   "depth": 69,
+   "style": "physical"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 84,
+   "star": 88,
+   "depth": 78,
+   "style": "direct",
+   "display": "westGermany"
+  },
+  {
+   "nation": 190,
+   "code": "KOR",
+   "overall": 62,
+   "star": 66,
+   "depth": 55,
+   "style": "highPress"
+  },
+  {
+   "nation": 64,
+   "code": "URU",
+   "overall": 86,
+   "star": 90,
+   "depth": 79,
+   "style": "balanced"
+  },
+  {
+   "nation": 4,
+   "code": "AUT",
+   "overall": 84,
+   "star": 88,
+   "depth": 77,
+   "style": "possession",
+   "primary": "#FFFFFF",
+   "secondary": "#000000"
+  },
+  {
+   "nation": 46,
+   "code": "SCO",
+   "overall": 74,
+   "star": 78,
+   "depth": 67,
+   "style": "direct"
+  },
+  {
+   "nation": 215,
+   "code": "TCH",
+   "overall": 77,
+   "star": 81,
+   "depth": 70,
+   "style": "balanced"
+  },
+  {
+   "nation": 14,
+   "code": "ENG",
+   "overall": 83,
+   "star": 87,
+   "depth": 76,
+   "style": "direct"
+  },
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 82,
+   "star": 86,
+   "depth": 75,
+   "style": "defensive"
+  },
+  {
+   "nation": 52,
+   "code": "SUI",
+   "overall": 78,
+   "star": 82,
+   "depth": 71,
+   "style": "defensive"
+  },
+  {
+   "nation": 7,
+   "code": "BEL",
+   "overall": 75,
+   "star": 79,
+   "depth": 68,
+   "style": "balanced"
+  }
+ ],
+ "result": {
+  "champion": 20,
+  "runnerUp": 23,
+  "third": 4,
+  "fourth": 64
+ },
+ "winPoints": 2,
+ "knockout": [
+  [
+   "1:1",
+   "1:2"
+  ],
+  [
+   "1:3",
+   "1:4"
+  ],
+  [
+   "2:1",
+   "2:2"
+  ],
+  [
+   "2:3",
+   "2:4"
+  ]
+ ],
+ "seeded": true
+}

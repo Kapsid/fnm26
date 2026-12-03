@@ -1,0 +1,204 @@
+{
+ "year": 1950,
+ "free": true,
+ "hosts": [
+  58
+ ],
+ "hostLabel": "brazil",
+ "opener": "1950-06-24",
+ "calendar": {
+  "gaps": [
+   4,
+   4
+  ],
+  "knockouts": {
+   "G2": [
+    15,
+    22
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 58,
+   "city": "Rio de Janeiro",
+   "seats": 150000
+  },
+  {
+   "host": 58,
+   "city": "São Paulo",
+   "seats": 60000
+  },
+  {
+   "host": 58,
+   "city": "Belo Horizonte",
+   "seats": 30000
+  },
+  {
+   "host": 58,
+   "city": "Porto Alegre",
+   "seats": 30000
+  },
+  {
+   "host": 58,
+   "city": "Recife",
+   "seats": 20000
+  },
+  {
+   "host": 58,
+   "city": "Curitiba",
+   "seats": 20000
+  }
+ ],
+ "openingCity": "Rio de Janeiro",
+ "finalCity": "Rio de Janeiro",
+ "groups": {
+  "1": [
+   58,
+   88,
+   52,
+   47
+  ],
+  "2": [
+   14,
+   59,
+   99,
+   50
+  ],
+  "3": [
+   26,
+   51,
+   62
+  ],
+  "4": [
+   64,
+   57
+  ]
+ },
+ "teams": [
+  {
+   "nation": 58,
+   "code": "BRA",
+   "overall": 88,
+   "star": 92,
+   "depth": 82,
+   "style": "flair",
+   "primary": "#FFFFFF",
+   "secondary": "#1C3F94"
+  },
+  {
+   "nation": 88,
+   "code": "MEX",
+   "overall": 70,
+   "star": 74,
+   "depth": 63,
+   "style": "balanced"
+  },
+  {
+   "nation": 52,
+   "code": "SUI",
+   "overall": 77,
+   "star": 81,
+   "depth": 70,
+   "style": "defensive"
+  },
+  {
+   "nation": 47,
+   "code": "SRB",
+   "overall": 82,
+   "star": 86,
+   "depth": 75,
+   "style": "possession",
+   "display": "yugoslavia",
+   "primary": "#1C3F94",
+   "secondary": "#FFFFFF"
+  },
+  {
+   "nation": 14,
+   "code": "ENG",
+   "overall": 84,
+   "star": 88,
+   "depth": 77,
+   "style": "direct"
+  },
+  {
+   "nation": 59,
+   "code": "CHI",
+   "overall": 74,
+   "star": 78,
+   "depth": 67,
+   "style": "balanced"
+  },
+  {
+   "nation": 99,
+   "code": "USA",
+   "overall": 70,
+   "star": 74,
+   "depth": 63,
+   "style": "physical"
+  },
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 82,
+   "star": 86,
+   "depth": 75,
+   "style": "balanced"
+  },
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 81,
+   "star": 85,
+   "depth": 74,
+   "style": "defensive"
+  },
+  {
+   "nation": 51,
+   "code": "SWE",
+   "overall": 81,
+   "star": 85,
+   "depth": 74,
+   "style": "direct"
+  },
+  {
+   "nation": 62,
+   "code": "PAR",
+   "overall": 74,
+   "star": 78,
+   "depth": 67,
+   "style": "defensive"
+  },
+  {
+   "nation": 64,
+   "code": "URU",
+   "overall": 85,
+   "star": 90,
+   "depth": 78,
+   "style": "balanced"
+  },
+  {
+   "nation": 57,
+   "code": "BOL",
+   "overall": 64,
+   "star": 68,
+   "depth": 57,
+   "style": "defensive"
+  }
+ ],
+ "result": {
+  "champion": 64,
+  "runnerUp": 58,
+  "third": 51,
+  "fourth": 50
+ },
+ "winPoints": 2,
+ "secondRound": {
+  "A": [
+   "1:1",
+   "1:3",
+   "1:2",
+   "1:4"
+  ]
+ }
+}

@@ -19495,8 +19495,44 @@ class AppLocalizationsSv extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Golden goal i förlängningen';
 
   @override
+  String get classicNationEastGermany => 'Östtyskland';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Nederländska Ostindien';
+
+  @override
+  String get classicFinalRound => 'Finalomgång';
+
+  @override
+  String get classicReplay => 'Omspel';
+
+  @override
+  String get classicRuleKnockout => 'Rak utslagsturnering från första omgången';
+
+  @override
+  String get classicRuleReplays => 'Oavgjort efter förlängning spelas om';
+
+  @override
+  String get classicRuleSeeded =>
+      'Två seedade lag per grupp, som bara möter de oseedade';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Ingen final: en finalgrupp med fyra lag avgör titeln';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Ett andra gruppspel: de två vinnarna möts i finalen';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Ingen bronsmatch';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Alla klassiska turneringar: spela också om världsmästerskapen 1982, 1986, 1990, 2002, 2010 och 2022, med de riktiga lottningarna.';
+      'Alla klassiska turneringar: spela också om världsmästerskapen 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 och 2022, med de riktiga lottningarna.';
 
   @override
   String get editorClassicBlurb =>

@@ -1,0 +1,239 @@
+{
+ "year": 1938,
+ "free": true,
+ "hosts": [
+  18
+ ],
+ "hostLabel": "france",
+ "opener": "1938-06-04",
+ "calendar": {
+  "gaps": [
+   1
+  ],
+  "knockouts": {
+   "R16": [
+    0,
+    1
+   ],
+   "QF": [
+    8,
+    8
+   ],
+   "SF": [
+    12,
+    12
+   ],
+   "3RD": [
+    15,
+    15
+   ],
+   "FINAL": [
+    15,
+    15
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 18,
+   "city": "Paris",
+   "seats": 60000
+  },
+  {
+   "host": 18,
+   "city": "Marseille",
+   "seats": 48000
+  },
+  {
+   "host": 18,
+   "city": "Bordeaux",
+   "seats": 30000
+  },
+  {
+   "host": 18,
+   "city": "Lille",
+   "seats": 15000
+  },
+  {
+   "host": 18,
+   "city": "Reims",
+   "seats": 21000
+  },
+  {
+   "host": 18,
+   "city": "Strasbourg",
+   "seats": 30000
+  },
+  {
+   "host": 18,
+   "city": "Toulouse",
+   "seats": 32000
+  },
+  {
+   "host": 18,
+   "city": "Le Havre",
+   "seats": 22000
+  },
+  {
+   "host": 18,
+   "city": "Antibes",
+   "seats": 7000
+  }
+ ],
+ "openingCity": "Paris",
+ "finalCity": "Paris",
+ "groups": {},
+ "teams": [
+  {
+   "nation": 52,
+   "code": "SUI",
+   "overall": 79,
+   "star": 83,
+   "depth": 72,
+   "style": "defensive"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 81,
+   "star": 85,
+   "depth": 74,
+   "style": "direct"
+  },
+  {
+   "nation": 23,
+   "code": "HUN",
+   "overall": 85,
+   "star": 91,
+   "depth": 78,
+   "style": "possession"
+  },
+  {
+   "nation": 167,
+   "code": "IDN",
+   "overall": 60,
+   "star": 64,
+   "depth": 53,
+   "style": "counter",
+   "display": "dutchEastIndies",
+   "primary": "#FF6C00",
+   "secondary": "#FFFFFF"
+  },
+  {
+   "nation": 51,
+   "code": "SWE",
+   "overall": 80,
+   "star": 84,
+   "depth": 73,
+   "style": "direct"
+  },
+  {
+   "nation": 77,
+   "code": "CUB",
+   "overall": 68,
+   "star": 72,
+   "depth": 61,
+   "style": "counter"
+  },
+  {
+   "nation": 43,
+   "code": "ROU",
+   "overall": 74,
+   "star": 78,
+   "depth": 67,
+   "style": "balanced"
+  },
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 88,
+   "star": 92,
+   "depth": 82,
+   "style": "defensive"
+  },
+  {
+   "nation": 39,
+   "code": "NOR",
+   "overall": 75,
+   "star": 79,
+   "depth": 68,
+   "style": "direct"
+  },
+  {
+   "nation": 18,
+   "code": "FRA",
+   "overall": 79,
+   "star": 83,
+   "depth": 72,
+   "style": "balanced"
+  },
+  {
+   "nation": 7,
+   "code": "BEL",
+   "overall": 74,
+   "star": 78,
+   "depth": 67,
+   "style": "balanced"
+  },
+  {
+   "nation": 58,
+   "code": "BRA",
+   "overall": 84,
+   "star": 91,
+   "depth": 77,
+   "style": "flair",
+   "primary": "#FFFFFF",
+   "secondary": "#1C3F94"
+  },
+  {
+   "nation": 40,
+   "code": "POL",
+   "overall": 76,
+   "star": 81,
+   "depth": 69,
+   "style": "counter"
+  },
+  {
+   "nation": 215,
+   "code": "TCH",
+   "overall": 82,
+   "star": 87,
+   "depth": 75,
+   "style": "possession"
+  },
+  {
+   "nation": 36,
+   "code": "NED",
+   "overall": 76,
+   "star": 80,
+   "depth": 69,
+   "style": "balanced"
+  }
+ ],
+ "result": {
+  "champion": 26,
+  "runnerUp": 23,
+  "third": 58,
+  "fourth": 51
+ },
+ "winPoints": 2,
+ "bracket": [
+  52,
+  20,
+  23,
+  167,
+  51,
+  0,
+  77,
+  43,
+  26,
+  39,
+  18,
+  7,
+  58,
+  40,
+  215,
+  36
+ ],
+ "replays": true
+}

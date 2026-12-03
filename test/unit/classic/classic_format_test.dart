@@ -30,7 +30,9 @@ void main() {
 
   group('group schedule', () {
     test('every edition: three matchdays, everyone plays everyone once', () {
-      for (final y in world.years) {
+      // Since 1982: groups of four. The older formats (groups of two, three
+      // or seeded, or none) are checked in classic_vintage_test.
+      for (final y in world.years.where((y) => y >= 1982)) {
         final e = world.edition(y);
         final f = ClassicFormat.groupFixtures(e);
         expect(f, hasLength(e.groups.length * 6));

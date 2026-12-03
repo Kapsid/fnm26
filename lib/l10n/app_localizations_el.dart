@@ -19608,8 +19608,45 @@ class AppLocalizationsEl extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Χρυσό γκολ στην παράταση';
 
   @override
+  String get classicNationEastGermany => 'Ανατολική Γερμανία';
+
+  @override
+  String get classicNationZaire => 'Ζαΐρ';
+
+  @override
+  String get classicNationDutchEastIndies => 'Ολλανδικές Ανατολικές Ινδίες';
+
+  @override
+  String get classicFinalRound => 'Τελική φάση';
+
+  @override
+  String get classicReplay => 'Επαναληπτικός';
+
+  @override
+  String get classicRuleKnockout => 'Νοκ άουτ από τον πρώτο γύρο';
+
+  @override
+  String get classicRuleReplays =>
+      'Η ισοπαλία μετά την παράταση επαναλαμβάνεται';
+
+  @override
+  String get classicRuleSeeded =>
+      'Δύο ισχυρές ομάδες ανά όμιλο παίζουν μόνο με τις υπόλοιπες δύο';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Χωρίς τελικό: ένας τελικός όμιλος τεσσάρων κρίνει τον τίτλο';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Δεύτερη φάση ομίλων: οι δύο νικητές παίζουν στον τελικό';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Χωρίς αγώνα για την τρίτη θέση';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Όλες οι κλασικές διοργανώσεις: ξαναπαίξε και τα Παγκόσμια Πρωταθλήματα του 1982, του 1986, του 1990, του 2002, του 2010 και του 2022, με τις πραγματικές κληρώσεις.';
+      'Όλες οι κλασικές διοργανώσεις: ξαναπαίξε και τα Παγκόσμια Πρωταθλήματα του 1930, του 1958, του 1962, του 1970, του 1982, του 1986, του 1990, του 2002, του 2010 και του 2022, με τις πραγματικές κληρώσεις.';
 
   @override
   String get editorClassicBlurb =>

@@ -400,8 +400,8 @@ void main() {
       find.byKey(ClassicMedalsScreen.overallMedalKey(OverallMedal.grandSlam)),
       findsOneWidget,
     );
-    // Two editions won of twelve, two nations of seven.
-    expect(find.text('2/12'), findsOneWidget);
+    // Two editions won of twenty-three, two nations of seven.
+    expect(find.text('2/23'), findsOneWidget);
     expect(find.text('2/7'), findsOneWidget);
     final list = find.byType(Scrollable).first;
     await tester.scrollUntilVisible(

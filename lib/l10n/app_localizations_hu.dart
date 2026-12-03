@@ -19447,8 +19447,45 @@ class AppLocalizationsHu extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Aranygól a hosszabbításban';
 
   @override
+  String get classicNationEastGermany => 'NDK';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Holland Kelet-India';
+
+  @override
+  String get classicFinalRound => 'Döntő csoport';
+
+  @override
+  String get classicReplay => 'Újrajátszás';
+
+  @override
+  String get classicRuleKnockout => 'Egyenes kiesés az első fordulótól';
+
+  @override
+  String get classicRuleReplays =>
+      'A hosszabbítás után döntetlen meccset újrajátsszák';
+
+  @override
+  String get classicRuleSeeded =>
+      'Csoportonként két kiemelt, akik csak a nem kiemeltekkel játszanak';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Nincs döntő: négycsapatos döntő csoport dönt a címről';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Második csoportkör: a két győztes játssza a döntőt';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Nincs bronzmérkőzés';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Minden klasszikus torna: játszd újra az 1982-es, az 1986-os, az 1990-es, a 2002-es, a 2010-es és a 2022-es világbajnokságot is, a valódi sorsolásokkal.';
+      'Minden klasszikus torna: játszd újra az 1930-as, az 1958-as, az 1962-es, az 1970-es, az 1982-es, az 1986-os, az 1990-es, a 2002-es, a 2010-es és a 2022-es világbajnokságot is, a valódi sorsolásokkal.';
 
   @override
   String get editorClassicBlurb =>

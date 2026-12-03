@@ -19528,8 +19528,45 @@ class AppLocalizationsFil extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Golden goal sa extra time';
 
   @override
+  String get classicNationEastGermany => 'Silangang Alemanya';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Dutch East Indies';
+
+  @override
+  String get classicFinalRound => 'Huling round';
+
+  @override
+  String get classicReplay => 'Ulit na laban';
+
+  @override
+  String get classicRuleKnockout => 'Diretsong knockout mula sa unang round';
+
+  @override
+  String get classicRuleReplays =>
+      'Inuulit ang laban na tabla pa rin pagkatapos ng extra time';
+
+  @override
+  String get classicRuleSeeded =>
+      'Dalawang seeded sa bawat grupo, na naglalaro lang laban sa mga hindi seeded';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Walang final: isang huling grupo ng apat ang magpapasya sa titulo';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Ikalawang group stage: maghaharap sa final ang dalawang nanalo';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Walang laban para sa ikatlong puwesto';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Bawat klasikong torneo: laruin muli pati ang Kampeonato ng Mundo ng 1982, 1986, 1990, 2002, 2010 at 2022, kasama ang tunay nilang mga draw.';
+      'Bawat klasikong torneo: laruin muli pati ang Kampeonato ng Mundo ng 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 at 2022, kasama ang tunay nilang mga draw.';
 
   @override
   String get editorClassicBlurb =>

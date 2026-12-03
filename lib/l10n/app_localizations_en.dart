@@ -19537,8 +19537,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Golden goal in extra time';
 
   @override
+  String get classicNationEastGermany => 'East Germany';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Dutch East Indies';
+
+  @override
+  String get classicFinalRound => 'Final round';
+
+  @override
+  String get classicReplay => 'Replay';
+
+  @override
+  String get classicRuleKnockout => 'A straight knockout from the first round';
+
+  @override
+  String get classicRuleReplays => 'A tie level after extra time is replayed';
+
+  @override
+  String get classicRuleSeeded =>
+      'Two seeds per group, who play only the unseeded teams';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'No final: a final group of four decides the title';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'A second group stage: its two winners meet in the final';
+
+  @override
+  String get classicRuleNoThirdPlace => 'No match for third place';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Every Classic Cup: replay the 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.';
+      'Every Classic Cup: replay the 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.';
 
   @override
   String get editorClassicBlurb =>

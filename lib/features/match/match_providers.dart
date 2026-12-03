@@ -236,7 +236,13 @@ class MatchPreview {
     this.shootoutWeights,
     this.composureCap = 1.08,
     this.goldenGoal = false,
+    this.replayIfLevel = false,
   });
+
+  /// A knockout tie level after extra time is replayed, not settled on
+  /// penalties (a Classic Cup of 1934 or 1938, before its replay): the
+  /// match ends level after 120 minutes. False everywhere a career plays.
+  final bool replayIfLevel;
 
   /// Extra time ends with its first goal (a Classic Cup of 1998): every
   /// (re-)sim is cut at it (see `GoldenGoal.apply`) and the clock stops

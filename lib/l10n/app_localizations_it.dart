@@ -19595,8 +19595,45 @@ class AppLocalizationsIt extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Golden gol nei supplementari';
 
   @override
+  String get classicNationEastGermany => 'Germania Est';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Indie orientali olandesi';
+
+  @override
+  String get classicFinalRound => 'Girone finale';
+
+  @override
+  String get classicReplay => 'Ripetizione';
+
+  @override
+  String get classicRuleKnockout => 'Eliminazione diretta dal primo turno';
+
+  @override
+  String get classicRuleReplays =>
+      'Un pareggio dopo i supplementari si rigioca';
+
+  @override
+  String get classicRuleSeeded =>
+      'Due teste di serie per girone, che affrontano solo le altre due';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Nessuna finale: un girone finale a quattro assegna il titolo';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Una seconda fase a gironi: le due vincitrici giocano la finale';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Nessuna finale per il terzo posto';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Tutte le coppe classiche: rivivi anche i Campionati del mondo 1982, 1986, 1990, 2002, 2010 e 2022, con i loro veri sorteggi.';
+      'Tutte le coppe classiche: rivivi anche i Campionati del mondo 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 e 2022, con i loro veri sorteggi.';
 
   @override
   String get editorClassicBlurb =>

@@ -19700,8 +19700,44 @@ class AppLocalizationsPl extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Złoty gol w dogrywce';
 
   @override
+  String get classicNationEastGermany => 'NRD';
+
+  @override
+  String get classicNationZaire => 'Zair';
+
+  @override
+  String get classicNationDutchEastIndies => 'Holenderskie Indie Wschodnie';
+
+  @override
+  String get classicFinalRound => 'Runda finałowa';
+
+  @override
+  String get classicReplay => 'Powtórzony mecz';
+
+  @override
+  String get classicRuleKnockout => 'System pucharowy od pierwszej rundy';
+
+  @override
+  String get classicRuleReplays => 'Remis po dogrywce oznacza powtórkę meczu';
+
+  @override
+  String get classicRuleSeeded =>
+      'Dwie rozstawione drużyny w grupie grają tylko z nierozstawionymi';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Bez finału: o tytule decyduje czterozespołowa grupa finałowa';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Druga faza grupowa: jej dwaj zwycięzcy grają w finale';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Bez meczu o trzecie miejsce';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Wszystkie klasyczne turnieje: rozegraj na nowo także Mistrzostwa Świata 1982, 1986, 1990, 2002, 2010 i 2022, z prawdziwymi losowaniami.';
+      'Wszystkie klasyczne turnieje: rozegraj na nowo także Mistrzostwa Świata 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 i 2022, z prawdziwymi losowaniami.';
 
   @override
   String get editorClassicBlurb =>

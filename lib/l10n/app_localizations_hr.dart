@@ -19837,8 +19837,45 @@ class AppLocalizationsHr extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Zlatni gol u produžecima';
 
   @override
+  String get classicNationEastGermany => 'Istočna Njemačka';
+
+  @override
+  String get classicNationZaire => 'Zair';
+
+  @override
+  String get classicNationDutchEastIndies => 'Nizozemska Istočna Indija';
+
+  @override
+  String get classicFinalRound => 'Završna skupina';
+
+  @override
+  String get classicReplay => 'Ponovljena utakmica';
+
+  @override
+  String get classicRuleKnockout => 'Ispadanje od prvog kola';
+
+  @override
+  String get classicRuleReplays =>
+      'Neriješena utakmica nakon produžetaka se ponavlja';
+
+  @override
+  String get classicRuleSeeded =>
+      'Dvije nositeljske momčadi po skupini igraju samo s nenositeljima';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Bez finala: o naslovu odlučuje završna skupina od četiri momčadi';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Druga skupna faza: njezina dva pobjednika igraju finale';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Bez utakmice za treće mjesto';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Svi klasični turniri: ponovno odigraj i svjetska prvenstva 1982., 1986., 1990., 2002., 2010. i 2022., s pravim ždrijebovima.';
+      'Svi klasični turniri: ponovno odigraj i svjetska prvenstva 1930., 1958., 1962., 1970., 1982., 1986., 1990., 2002., 2010. i 2022., s pravim ždrijebovima.';
 
   @override
   String get editorClassicBlurb =>
