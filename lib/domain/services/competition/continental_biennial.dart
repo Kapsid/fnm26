@@ -109,6 +109,30 @@ abstract final class ContinentalBiennial {
     return null;
   }
 
+  /// The edition of [conf]'s championship ([cupName]) under way in career
+  /// [careerId]'s [cycle] (World Championship year [wcYear]) and the year it
+  /// is filed under: the first whose honour is not yet filed, else the last.
+  /// A confederation playing once a cycle always answers edition 0, W-2.
+  static Future<({int edition, int year})> current(
+    CompetitionRepository comp,
+    int careerId,
+    int cycle,
+    int wcYear,
+    Confederation conf,
+    String cupName,
+  ) async {
+    final biennial = twoEditions(conf) && await isOn(comp, careerId, cycle);
+    final editions = editionsOf(conf, biennial: biennial);
+    for (final e in editions) {
+      final year = finalsYear(conf, wcYear, e, biennial: biennial);
+      if (e == editions.last ||
+          !await comp.hasHonour(careerId, cupName, year)) {
+        return (edition: e, year: year);
+      }
+    }
+    return (edition: 0, year: wcYear - 2);
+  }
+
   /// North America's edition 0: how many go straight in (hosts included).
   static const int naDirect = 12;
 

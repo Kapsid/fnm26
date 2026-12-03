@@ -9,6 +9,7 @@ import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
@@ -354,25 +355,18 @@ Future<DateTime?> _hostedFinalsStart(
   }
   final conf = nations[me]?.confederation;
   final cup = conf == null ? null : ContinentalCups.byConfederation[conf];
+  final contStart = conf == null || cup == null
+      ? null
+      : await _undrawnContinentalStart(comp, career, conf);
   if (conf != null &&
-      cup != null &&
-      !await comp.hasTournament(
-        career.id,
-        CompetitionKind.continentalFinals,
-        confederation: conf,
-      ) &&
+      contStart != null &&
       WorldCupHosts.continentalHostsFor(
         confederation: conf,
         cycle: career.cyclePointer,
         seed: career.rngSeed,
         nations: list,
       ).contains(me)) {
-    starts.add(
-      DateTime(
-        CareerService.continentalFinalsYear(career.cyclePointer),
-        cup.month,
-      ),
-    );
+    starts.add(DateTime(contStart.year, contStart.month));
   }
   final ahead = [
     for (final d in starts)
@@ -404,22 +398,51 @@ Future<Set<(int, int)>> _finalsWindows(
   }
 
   // The continental championship: two years before the World Cup, in the
-  // confederation's own finals month.
+  // confederation's own finals month (the edition under way of one played
+  // twice a cycle).
   final conf = nations[career.nationId]?.confederation;
-  final cup = conf == null ? null : ContinentalCups.byConfederation[conf];
-  if (conf != null &&
-      cup != null &&
-      !await comp.hasTournament(
-        career.id,
-        CompetitionKind.continentalFinals,
-        confederation: conf,
-      )) {
-    blocked.add((
-      CareerService.continentalFinalsYear(career.cyclePointer),
-      cup.month,
-    ));
-  }
+  final start = conf == null
+      ? null
+      : await _undrawnContinentalStart(comp, career, conf);
+  if (start != null) blocked.add((start.year, start.month));
   return blocked;
+}
+
+/// The day the edition under way of [conf]'s championship opens, while it
+/// is still to be drawn; null once drawn (its fixtures speak for it).
+Future<DateTime?> _undrawnContinentalStart(
+  CompetitionRepository comp,
+  Career career,
+  Confederation conf,
+) async {
+  final cup = ContinentalCups.byConfederation[conf];
+  if (cup == null) return null;
+  final wcYear = CareerService.worldCupYear(career.cyclePointer);
+  final current = await ContinentalBiennial.current(
+    comp,
+    career.id,
+    career.cyclePointer,
+    wcYear,
+    conf,
+    cup.name,
+  );
+  if (await comp.hasTournament(
+    career.id,
+    CompetitionKind.continentalFinals,
+    confederation: conf,
+    edition: current.edition,
+  )) {
+    return null;
+  }
+  return ContinentalBiennial.opener(
+    conf,
+    wcYear,
+    current.edition,
+    cup.month,
+    biennial:
+        ContinentalBiennial.twoEditions(conf) &&
+        await ContinentalBiennial.isOn(comp, career.id, career.cyclePointer),
+  );
 }
 
 /// Arranges the manager's chosen friendlies and records that every offered

@@ -13,6 +13,8 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
+import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -70,8 +72,16 @@ tournamentKickoffProvider = FutureProvider.autoDispose
         );
       } else {
         title = continentalCupLabel(l, conf).capsIn(l.localeName);
-        // Continental finals sit two years off the World Cup in the cycle.
-        year = CareerService.worldCupYear(career.cyclePointer) - 2;
+        // Continental finals sit two years off the World Cup in the cycle;
+        // North America's and Africa's twice a cycle, the edition under way.
+        year = (await ContinentalBiennial.current(
+          ref.read(competitionRepositoryProvider),
+          arg.careerId,
+          career.cyclePointer,
+          CareerService.worldCupYear(career.cyclePointer),
+          conf,
+          ContinentalCups.byConfederation[conf]?.name ?? '',
+        )).year;
         trophy = Trophies.forConfederation(conf);
         hosts = WorldCupHosts.continentalHostsFor(
           confederation: conf,

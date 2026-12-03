@@ -280,6 +280,18 @@ extension SeasonBiennial on SeasonService {
       edition: edition,
     );
 
+    // The second edition is a tournament of its own on the manager's hub:
+    // its draw ceremony and opening ceremony come round again (the per-cycle
+    // markers the first edition set are lifted).
+    if (isManagers && edition > 0) {
+      for (final marker in const [
+        continentalFinalsDrawKind,
+        continentalKickoffKind,
+      ]) {
+        await _comp.unmarkDrawWatched(careerId, cycle, marker);
+      }
+    }
+
     // The manager's own continent: missing the cut is news.
     if (isManagers && !field.contains(career.nationId)) {
       final year = ContinentalBiennial.finalsYear(

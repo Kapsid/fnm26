@@ -110,6 +110,7 @@ import 'package:fnm/features/hub/hub_event.dart'
     show
         HubEvent,
         HubEventKind,
+        continentalFinalsDrawKind,
         continentalQualDrawKind,
         nextEventProvider,
         worldCupQualDrawKind;

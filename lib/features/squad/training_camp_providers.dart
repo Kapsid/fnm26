@@ -106,10 +106,20 @@ trainingCampPlanProvider = FutureProvider.autoDispose.family<TrainingCampPlan?, 
 
   // The nearest tournament the nation is in that has not kicked off yet.
   for (final rounds in [_contFinalsRounds, _wcFinalsRounds]) {
-    final mine = [
+    var mine = [
       for (final f in fixtures)
         if (f.round != null && rounds.contains(f.round)) f,
     ]..sort((a, b) => a.date.compareTo(b.date));
+    // North America's and Africa's championships are played twice a cycle:
+    // the edition that matters is the latest (each is played inside one
+    // calendar year, two years after the other).
+    if (mine.isNotEmpty) {
+      final last = mine.last.date.year;
+      mine = [
+        for (final f in mine)
+          if (f.date.year == last) f,
+      ];
+    }
     if (mine.isEmpty || mine.any((f) => f.hasResult)) continue;
 
     final isWc = rounds == _wcFinalsRounds;

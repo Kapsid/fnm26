@@ -13,6 +13,7 @@ import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -185,8 +186,16 @@ final continentalHostThemeProvider = FutureProvider.autoDispose
           .whereType<Nation>()
           .toList();
 
-      final year =
-          CareerService.worldCupYear(cycle) - 2; // finals sit two before
+      // The finals sit two years before the World Championship; North
+      // America's and Africa's twice a cycle, the edition under way.
+      final year = (await ContinentalBiennial.current(
+        comp,
+        careerId,
+        cycle,
+        CareerService.worldCupYear(cycle),
+        me.confederation,
+        cup.name,
+      )).year;
       final accent = usableHostAccent(primary);
       return (
         active: true,
