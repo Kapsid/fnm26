@@ -740,7 +740,7 @@ class YouthSeasonService {
         pensFor: isHome ? score.homePens : score.awayPens,
         pensAgainst: isHome ? score.awayPens : score.homePens,
         rng: rng.fork(0x7E9),
-        seniorBar: side.seniorBar,
+        promoteBars: side.promoteBars,
         seniorSquad: side.seniorSquad,
       );
     }
@@ -924,7 +924,7 @@ class YouthSeasonService {
     var squad = const <Player>[];
     var eligible = const <Player>[];
     var seniorSquad = const <int>{};
-    int? seniorBar;
+    var promoteBars = const <PositionCategory, int>{};
     try {
       final squads = await _read(youthSquadsProvider(career.id).future);
       squad =
@@ -938,10 +938,26 @@ class YouthSeasonService {
       }
       final senior = await _read(squadDataProvider(career.id).future);
       if (senior != null) {
-        seniorSquad = senior.callUps;
-        final best = [...senior.pool]
-          ..sort((a, b) => b.overall.compareTo(a.overall));
-        if (best.length >= 23) seniorBar = best[22].overall;
+        final pool = [
+          for (final p in senior.pool)
+            if (p.age >= PlayerLifecycle.seniorMinAge) p,
+        ];
+        // With nobody named every senior counts as called up: the squad
+        // is then the best 23, as the youth squads read it.
+        seniorSquad = senior.hasPreviousSquad
+            ? senior.callUps
+            : {
+                for (final p
+                    in ([...pool]..sort(
+                          (a, b) => b.overall.compareTo(a.overall),
+                        ))
+                        .take(23))
+                  p.id,
+              };
+        promoteBars = YouthMatchSim.promoteBarsFor(
+          seniorPool: pool,
+          seniorSquad: seniorSquad,
+        );
       }
     } on Object catch (e, st) {
       AppLog.error('youth side', e, st);
@@ -962,7 +978,7 @@ class YouthSeasonService {
       bestXi: bestXi,
       bonus: bonus,
       playedBy: playedBy,
-      seniorBar: seniorBar,
+      promoteBars: promoteBars,
       seniorSquad: seniorSquad,
     );
   }
@@ -1009,7 +1025,7 @@ class _Side {
     required this.bestXi,
     required this.bonus,
     required this.playedBy,
-    required this.seniorBar,
+    required this.promoteBars,
     required this.seniorSquad,
   });
 
@@ -1017,7 +1033,7 @@ class _Side {
   final List<Player> bestXi;
   final int bonus;
   final String playedBy;
-  final int? seniorBar;
+  final Map<PositionCategory, int> promoteBars;
   final Set<int> seniorSquad;
 
   /// The side's strength, from the world's reading [base] of it.

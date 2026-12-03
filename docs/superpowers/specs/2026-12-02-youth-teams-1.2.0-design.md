@@ -1124,7 +1124,13 @@ tested:
   filed only when `youthPopups` is on; results shown only when
   `youthFollowResults` is on. The coach is the federation's and unnamed
   (second round, answer 1): the report is "the coach's", in the inbox and as
-  a sheet over the hub (`YouthReportPopup`).
+  a sheet over the hub (`YouthReportPopup`). Its "call him up to the
+  seniors" recommendation (owner, 2026-12-03) names the side's best man not
+  in the senior squad whose overall is within 2 of the 23rd-best senior
+  player of his line (the weakest of his line among the senior pool's best
+  23), or better than the weakest of his line in the senior squad
+  (`YouthMatchSim.promoteBarsFor`); with no squad named the squad is the
+  best 23. On the seeded test save it fires in 4 of 9 reports.
 - **Filters.** Every "must filter" line of section 1 becomes a test.
 - **Engine.** `MatchTeam.nationId` holds the team id; kit, flag and name
   resolve `TeamId.nationOf`; nothing else in the engine reads the id.

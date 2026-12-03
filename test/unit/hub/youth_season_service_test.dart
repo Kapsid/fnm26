@@ -232,6 +232,16 @@ void main() {
         if (f.report != null) f,
     ];
     expect(reports.length, greaterThan(5));
+    // The coach's "call him up" (owner, 2026-12-03): now and then, not
+    // after every match (4 of 9 reports on this save).
+    final promoted = [
+      for (final f in reports)
+        if (YouthMatchReport.fromJson(f.report!).recommendation ==
+            YouthRecommendation.promote)
+          f,
+    ];
+    expect(promoted, isNotEmpty);
+    expect(promoted.length, lessThan(reports.length));
     // Every youth absence row is a youth side's.
     final rows = await s.db
         .customSelect(
