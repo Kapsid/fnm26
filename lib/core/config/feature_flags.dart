@@ -10,7 +10,6 @@
 /// seeing it, and it is deleted when the second half lands.
 library;
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Whether the youth teams of 1.2.0 (the U-21 and U-19 sides) are shown.
@@ -18,9 +17,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// Stage 1 (team identity, per-team manager state, youth pools, coaches, the
 /// youth setup page, the team switcher, the youth hub's Teams view) lands
 /// before stage 2 (the youth competitions and their matches), and the owner
-/// ships the two together. Until stage 2 is in, a release build must show
-/// nothing of stage 1, so this is `!kReleaseMode`: on under `flutter test`,
-/// in debug and in profile builds, off in release builds.
+/// ships the two together. On in every build since 1.2.0 (owner,
+/// 2026-12-03); it was `!kReleaseMode` while the stages were being built.
 ///
 /// When stage 2 lands, set this to `true` (and then remove it with every
 /// read of [youthTeamsEnabledProvider]). Turning it off takes away: the
@@ -29,7 +27,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// youth hub's Teams view and release sheet, the hub-load pool review, and
 /// the depth boys in the pyramid. The schema and the domain code are there
 /// either way and change nothing a player sees.
-const bool kYouthTeams = !kReleaseMode;
+const bool kYouthTeams = true;
 
 /// [kYouthTeams] as a provider, so a widget test can turn the feature off
 /// and check that a release build looks exactly as it did.
@@ -40,11 +38,11 @@ final youthTeamsEnabledProvider = Provider<bool>((ref) => kYouthTeams);
 /// before a home match) are on. See
 /// `docs/superpowers/specs/2026-12-03-stadiums-1.2.0-design.md`.
 ///
-/// The same `!kReleaseMode` as [kYouthTeams]: on under `flutter test`, in
-/// debug and in profile builds, off in release builds. Off, nothing reads
+/// On in every build since 1.2.0 (owner, 2026-12-03), as [kYouthTeams].
+/// Off (the provider overridden in a test), nothing reads
 /// the new state: the senior results, the money and the board are exactly
 /// what they were, and `/stadiums` is the old screen.
-const bool kStadiums2 = !kReleaseMode;
+const bool kStadiums2 = true;
 
 /// [kStadiums2] as a provider, so a test can turn the feature off and check
 /// that a release build plays exactly as it did.
