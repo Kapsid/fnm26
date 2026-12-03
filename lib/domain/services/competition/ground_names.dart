@@ -488,12 +488,14 @@ abstract final class GroundNames {
 
   /// [s] lower-cased, without accents, every run of anything but letters and
   /// digits one space: what [denied] matches whole words in.
+  static final RegExp _wordChar = RegExp('[a-z0-9&]');
+
   static String _fold(String s) {
     final out = StringBuffer();
     var space = true;
     for (final r in s.toLowerCase().runes) {
       final c = _plain[r] ?? String.fromCharCode(r);
-      final word = RegExp('[a-z0-9&]').hasMatch(c);
+      final word = _wordChar.hasMatch(c);
       if (word) {
         out.write(c);
         space = false;
