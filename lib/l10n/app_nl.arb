@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Advies: na deze nederlaag moet het plan opnieuw bekeken worden.",
   "youthRecKeepGoing": "Advies: niets veranderen, zo doorgaan.",
   "youthTakeOverMatch": "De wedstrijd overnemen",
-  "youthLetAssistantPlay": "Laat de assistent spelen"
+  "youthLetAssistantPlay": "Laat de assistent spelen",
+  "compSouthernAfricanCup": "Zuidelijk-Afrikaanse Beker",
+  "matchTinySouthernAfrica": "Zuid. Afr.",
+  "tourZoneSouthernAfrica": "ZUIDELIJK AFRIKA",
+  "regionalCupNextSummer": "De volgende editie wordt in juni en juli {year} gespeeld.",
+  "newsRegionalDrawBodySummer": "De loting voor de {cup} is verricht. Eind juni speel je tegen {rivals}, met {host} als gastland.",
+  "newsRegionalSeededTitle": "{cup}: direct naar de kwartfinales",
+  "newsRegionalSeededBody": "De loting voor de {cup} is verricht. Als een van de zes geplaatste landen sla je de groepsfase over en stap je in juli in bij de kwartfinales, met {host} als gastland.",
+  "achTitleSouthern": "Winnaars van de Zuidelijk-Afrikaanse Beker",
+  "achTitleSouthernDesc": "Win de Zuidelijk-Afrikaanse Beker."
 }

@@ -116,6 +116,7 @@ String _zoneOceania(AppLocalizations l) => l.tourZoneOceania;
 String _zoneIntercontinental(AppLocalizations l) => l.tourZoneIntercontinental;
 String _zoneGulf(AppLocalizations l) => l.tourZoneGulf;
 String _zoneSoutheastAsia(AppLocalizations l) => l.tourZoneSoutheastAsia;
+String _zoneSouthernAfrica(AppLocalizations l) => l.tourZoneSouthernAfrica;
 
 /// What the overview can open.
 enum _PickKind { worldChampionship, continental, nationsCup, clash, regional }
@@ -357,12 +358,16 @@ class TournamentsScreen extends ConsumerWidget {
     return (
       championship: _Championship(
         name: cup.name,
-        zone: cup.index == RegionalCups.gulf.index
-            ? _zoneGulf
-            : _zoneSoutheastAsia,
-        icon: cup.index == RegionalCups.gulf.index
-            ? Icons.waves_rounded
-            : Icons.forest_rounded,
+        zone: switch (cup.index) {
+          0 => _zoneGulf,
+          1 => _zoneSoutheastAsia,
+          _ => _zoneSouthernAfrica,
+        },
+        icon: switch (cup.index) {
+          0 => Icons.waves_rounded,
+          1 => Icons.forest_rounded,
+          _ => Icons.wb_twilight_rounded,
+        },
       ),
       status: status,
       championName: champ == null ? null : overview.nations[champ]?.name,

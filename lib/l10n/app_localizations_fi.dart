@@ -20013,4 +20013,39 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Anna avustajan pelata se';
+
+  @override
+  String get compSouthernAfricanCup => 'Eteläisen Afrikan cup';
+
+  @override
+  String get matchTinySouthernAfrica => 'Eteläinen';
+
+  @override
+  String get tourZoneSouthernAfrica => 'ETELÄINEN AFRIKKA';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Seuraava turnaus pelataan kesä- ja heinäkuussa $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return '$cup on arvottu. Kesäkuun lopulla vastassa ovat $rivals, isäntänä $host.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: suoraan puolivälieriin';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return '$cup on arvottu. Yhtenä kuudesta sijoitetusta joukkueesta ohitatte lohkovaiheen ja aloitatte heinäkuun puolivälieristä, isäntänä $host.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Eteläisen Afrikan cupin voittajat';
+
+  @override
+  String get achTitleSouthernDesc => 'Voita Eteläisen Afrikan cup.';
 }

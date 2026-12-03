@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Порада: після цієї поразки план варто переглянути.",
   "youthRecKeepGoing": "Порада: без змін, продовжуємо.",
   "youthTakeOverMatch": "Взяти матч на себе",
-  "youthLetAssistantPlay": "Нехай зіграє помічник"
+  "youthLetAssistantPlay": "Нехай зіграє помічник",
+  "compSouthernAfricanCup": "Кубок Південної Африки",
+  "matchTinySouthernAfrica": "Пд. Афр.",
+  "tourZoneSouthernAfrica": "ПІВДЕННА АФРИКА",
+  "regionalCupNextSummer": "Наступний розіграш пройде в червні та липні {year}.",
+  "newsRegionalDrawBodySummer": "Жеребкування {cup} проведено. Наприкінці червня ви граєте з {rivals}, господар — {host}.",
+  "newsRegionalSeededTitle": "{cup}: одразу до чвертьфіналу",
+  "newsRegionalSeededBody": "Жеребкування {cup} проведено. Як одна з шести сіяних команд ви пропускаєте груповий етап і стартуєте в липні з чвертьфіналу, господар — {host}.",
+  "achTitleSouthern": "Володарі Кубка Південної Африки",
+  "achTitleSouthernDesc": "Виграйте Кубок Південної Африки."
 }

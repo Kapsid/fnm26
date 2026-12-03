@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Rekomendacja: po tej porażce plan wymaga przemyślenia.",
   "youthRecKeepGoing": "Rekomendacja: bez zmian, tak trzymać.",
   "youthTakeOverMatch": "Przejmij mecz",
-  "youthLetAssistantPlay": "Niech zagra asystent"
+  "youthLetAssistantPlay": "Niech zagra asystent",
+  "compSouthernAfricanCup": "Puchar Afryki Południowej",
+  "matchTinySouthernAfrica": "Płd. Afr.",
+  "tourZoneSouthernAfrica": "AFRYKA POŁUDNIOWA",
+  "regionalCupNextSummer": "Kolejna edycja odbędzie się w czerwcu i lipcu {year}.",
+  "newsRegionalDrawBodySummer": "Losowanie turnieju {cup} za nami. Pod koniec czerwca zagracie z: {rivals}, gospodarzem jest {host}.",
+  "newsRegionalSeededTitle": "{cup}: prosto do ćwierćfinału",
+  "newsRegionalSeededBody": "Losowanie turnieju {cup} za nami. Jako jedna z sześciu rozstawionych drużyn omijacie fazę grupową i wchodzicie do gry w lipcowym ćwierćfinale, gospodarzem jest {host}.",
+  "achTitleSouthern": "Zdobywcy Pucharu Afryki Południowej",
+  "achTitleSouthernDesc": "Zdobądź Puchar Afryki Południowej."
 }

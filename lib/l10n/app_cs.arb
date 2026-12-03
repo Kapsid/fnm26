@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Doporučení: po té porážce je třeba plán přehodnotit.",
   "youthRecKeepGoing": "Doporučení: nic neměnit, pokračovat.",
   "youthTakeOverMatch": "Převzít zápas",
-  "youthLetAssistantPlay": "Ať to odehraje asistent"
+  "youthLetAssistantPlay": "Ať to odehraje asistent",
+  "compSouthernAfricanCup": "Pohár jižní Afriky",
+  "matchTinySouthernAfrica": "Již. Afr.",
+  "tourZoneSouthernAfrica": "JIŽNÍ AFRIKA",
+  "regionalCupNextSummer": "Další ročník se hraje v červnu a červenci {year}.",
+  "newsRegionalDrawBodySummer": "Los turnaje {cup} je hotový. Na konci června se utkáte s týmy {rivals}, pořádá {host}.",
+  "newsRegionalSeededTitle": "{cup}: rovnou do čtvrtfinále",
+  "newsRegionalSeededBody": "Los turnaje {cup} je hotový. Jako jeden ze šesti nasazených přeskakujete základní skupiny a vstupujete do turnaje v červencovém čtvrtfinále, pořádá {host}.",
+  "achTitleSouthern": "Vítězové Poháru jižní Afriky",
+  "achTitleSouthernDesc": "Vyhrajte Pohár jižní Afriky."
 }

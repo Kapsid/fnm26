@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Öneri: bu yenilgiden sonra plan yeniden gözden geçirilmeli.",
   "youthRecKeepGoing": "Öneri: değişiklik yok, böyle devam.",
   "youthTakeOverMatch": "Maçı devral",
-  "youthLetAssistantPlay": "Yardımcı oynatsın"
+  "youthLetAssistantPlay": "Yardımcı oynatsın",
+  "compSouthernAfricanCup": "Güney Afrika Kupası",
+  "matchTinySouthernAfrica": "G. Afrika",
+  "tourZoneSouthernAfrica": "GÜNEY AFRİKA",
+  "regionalCupNextSummer": "Bir sonraki turnuva Haziran ve Temmuz {year} tarihlerinde oynanacak.",
+  "newsRegionalDrawBodySummer": "{cup} kuraları çekildi. Haziran sonunda rakiplerin {rivals}; ev sahibi {host}.",
+  "newsRegionalSeededTitle": "{cup}: doğrudan çeyrek finale",
+  "newsRegionalSeededBody": "{cup} kuraları çekildi. Altı seri başından biri olarak grup aşamasını atlıyor ve Temmuz'da çeyrek finalde sahneye çıkıyorsun; ev sahibi {host}.",
+  "achTitleSouthern": "Güney Afrika Kupası Şampiyonu",
+  "achTitleSouthernDesc": "Güney Afrika Kupası'nı kazan."
 }

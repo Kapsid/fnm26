@@ -130,5 +130,11 @@ void main() {
         ScoreBugThemeKind.southeastAsia,
       );
     }
+    for (final r in ['XSGROUP', 'XSQF', 'XSSF', 'XSFINAL']) {
+      expect(
+        ScoreBugTheme.kindFor(r, Confederation.africa),
+        ScoreBugThemeKind.southernAfrica,
+      );
+    }
   });
 }

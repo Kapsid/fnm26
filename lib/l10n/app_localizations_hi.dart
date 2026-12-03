@@ -19839,4 +19839,39 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'सहायक को खेलने दें';
+
+  @override
+  String get compSouthernAfricanCup => 'दक्षिणी अफ़्रीका कप';
+
+  @override
+  String get matchTinySouthernAfrica => 'दक्षिणी';
+
+  @override
+  String get tourZoneSouthernAfrica => 'दक्षिणी अफ़्रीका';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'अगला संस्करण जून और जुलाई $year में खेला जाएगा।';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return '$cup का ड्रॉ हो गया। जून के आख़िर में आपका सामना $rivals से होगा, मेज़बान $host है।';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: सीधे क्वार्टर-फ़ाइनल में';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return '$cup का ड्रॉ हो गया। छह वरीय टीमों में से एक होने के नाते आप ग्रुप स्टेज छोड़कर जुलाई में सीधे क्वार्टर-फ़ाइनल खेलेंगे, मेज़बान $host है।';
+  }
+
+  @override
+  String get achTitleSouthern => 'दक्षिणी अफ़्रीका कप विजेता';
+
+  @override
+  String get achTitleSouthernDesc => 'दक्षिणी अफ़्रीका कप जीतें।';
 }

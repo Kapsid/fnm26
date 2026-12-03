@@ -30704,5 +30704,70 @@
   "youthLetAssistantPlay": "Let the assistant play it",
   "@youthLetAssistantPlay": {
     "description": "Button: the quick-sim fallback for a youth match the manager runs."
+  },
+  "compSouthernAfricanCup": "Southern African Cup",
+  "@compSouthernAfricanCup": {
+    "description": "Competition name: the regional cup of the Southern African nations, an invented name (never the real tournament's)."
+  },
+  "matchTinySouthernAfrica": "Southern",
+  "@matchTinySouthernAfrica": {
+    "description": "Very short tag for the Southern African Cup on small fixture tiles."
+  },
+  "tourZoneSouthernAfrica": "SOUTHERN AFRICA",
+  "@tourZoneSouthernAfrica": {
+    "description": "Competitions list: zone strap of the Southern African Cup (upper case like the other zone straps)."
+  },
+  "regionalCupNextSummer": "The next edition is played in June and July {year}.",
+  "@regionalCupNextSummer": {
+    "description": "Regional cup page before an edition is drawn, for a cup played mid-year: when the next one is played.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "newsRegionalDrawBodySummer": "The {cup} draw is made. In late June you meet {rivals}, with {host} hosting.",
+  "@newsRegionalDrawBodySummer": {
+    "description": "Inbox body: the draw of a regional cup played mid-year is made, with the host nation named.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "rivals": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "newsRegionalSeededTitle": "{cup}: straight into the quarter-finals",
+  "@newsRegionalSeededTitle": {
+    "description": "Inbox title: the manager's side is one of a regional cup's seeds and enters at the quarter-finals.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "newsRegionalSeededBody": "The {cup} draw is made. As one of its six seeds you skip the group stage and enter at the quarter-finals in July, with {host} hosting.",
+  "@newsRegionalSeededBody": {
+    "description": "Inbox body: a regional cup's draw is made and the manager's side, one of its seeds, skips the group stage.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "achTitleSouthern": "Southern African Cup Winners",
+  "@achTitleSouthern": {
+    "description": "Achievement title."
+  },
+  "achTitleSouthernDesc": "Win the Southern African Cup.",
+  "@achTitleSouthernDesc": {
+    "description": "Achievement description."
   }
 }

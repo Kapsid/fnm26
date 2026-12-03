@@ -5006,5 +5006,14 @@
   "youthRecRethink": "توصية: بعد هذه الهزيمة يجب مراجعة الخطة.",
   "youthRecKeepGoing": "توصية: لا تغييرات، واصلوا.",
   "youthTakeOverMatch": "تولَّ المباراة بنفسك",
-  "youthLetAssistantPlay": "دع المساعد يدير المباراة"
+  "youthLetAssistantPlay": "دع المساعد يدير المباراة",
+  "compSouthernAfricanCup": "كأس الجنوب الأفريقي",
+  "matchTinySouthernAfrica": "الجنوب",
+  "tourZoneSouthernAfrica": "الجنوب الأفريقي",
+  "regionalCupNextSummer": "تُقام النسخة المقبلة في يونيو ويوليو {year}.",
+  "newsRegionalDrawBodySummer": "أُجريت قرعة {cup}. في أواخر يونيو تواجهون {rivals}، والمضيف {host}.",
+  "newsRegionalSeededTitle": "{cup}: مباشرةً إلى ربع النهائي",
+  "newsRegionalSeededBody": "أُجريت قرعة {cup}. بصفتكم أحد المصنفين الستة تتخطون دور المجموعات وتبدؤون من ربع النهائي في يوليو، والمضيف {host}.",
+  "achTitleSouthern": "أبطال كأس الجنوب الأفريقي",
+  "achTitleSouthernDesc": "اربح كأس الجنوب الأفريقي."
 }

@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Πρόταση: μετά από αυτή την ήττα το πλάνο θέλει ξανά κοίταγμα.",
   "youthRecKeepGoing": "Πρόταση: καμία αλλαγή, συνεχίζουμε.",
   "youthTakeOverMatch": "Ανάληψη του αγώνα",
-  "youthLetAssistantPlay": "Να τον παίξει ο βοηθός"
+  "youthLetAssistantPlay": "Να τον παίξει ο βοηθός",
+  "compSouthernAfricanCup": "Κύπελλο Νότιας Αφρικής",
+  "matchTinySouthernAfrica": "Ν. Αφρική",
+  "tourZoneSouthernAfrica": "ΝΟΤΙΑ ΑΦΡΙΚΗ",
+  "regionalCupNextSummer": "Η επόμενη διοργάνωση διεξάγεται τον Ιούνιο και τον Ιούλιο του {year}.",
+  "newsRegionalDrawBodySummer": "Η κλήρωση του {cup} έγινε. Στα τέλη Ιουνίου αντιμετωπίζετε τις {rivals}, με διοργανώτρια την {host}.",
+  "newsRegionalSeededTitle": "{cup}: κατευθείαν στους προημιτελικούς",
+  "newsRegionalSeededBody": "Η κλήρωση του {cup} έγινε. Ως μία από τις έξι ομάδες-κεφαλές παρακάμπτετε τους ομίλους και μπαίνετε στους προημιτελικούς τον Ιούλιο, με διοργανώτρια την {host}.",
+  "achTitleSouthern": "Κυπελλούχοι Νότιας Αφρικής",
+  "achTitleSouthernDesc": "Κατακτήστε το Κύπελλο Νότιας Αφρικής."
 }

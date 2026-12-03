@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Препорука: после тог пораза план треба поново погледати.",
   "youthRecKeepGoing": "Препорука: без промена, само напред.",
   "youthTakeOverMatch": "Преузми утакмицу",
-  "youthLetAssistantPlay": "Нека игра помоћник"
+  "youthLetAssistantPlay": "Нека игра помоћник",
+  "compSouthernAfricanCup": "Куп јужне Африке",
+  "matchTinySouthernAfrica": "Јуж. Афр.",
+  "tourZoneSouthernAfrica": "ЈУЖНА АФРИКА",
+  "regionalCupNextSummer": "Следеће издање игра се у јуну и јулу {year}.",
+  "newsRegionalDrawBodySummer": "Жреб за {cup} је обављен. Крајем јуна играте против {rivals}, домаћин је {host}.",
+  "newsRegionalSeededTitle": "{cup}: директно у четвртфинале",
+  "newsRegionalSeededBody": "Жреб за {cup} је обављен. Као један од шест носилаца прескачете групе и улазите у четвртфинале у јулу, домаћин је {host}.",
+  "achTitleSouthern": "Освајачи Купа јужне Африке",
+  "achTitleSouthernDesc": "Освојите Куп јужне Африке."
 }

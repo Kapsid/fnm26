@@ -30305,6 +30305,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Let the assistant play it'**
   String get youthLetAssistantPlay;
+
+  /// Competition name: the regional cup of the Southern African nations, an invented name (never the real tournament's).
+  ///
+  /// In en, this message translates to:
+  /// **'Southern African Cup'**
+  String get compSouthernAfricanCup;
+
+  /// Very short tag for the Southern African Cup on small fixture tiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Southern'**
+  String get matchTinySouthernAfrica;
+
+  /// Competitions list: zone strap of the Southern African Cup (upper case like the other zone straps).
+  ///
+  /// In en, this message translates to:
+  /// **'SOUTHERN AFRICA'**
+  String get tourZoneSouthernAfrica;
+
+  /// Regional cup page before an edition is drawn, for a cup played mid-year: when the next one is played.
+  ///
+  /// In en, this message translates to:
+  /// **'The next edition is played in June and July {year}.'**
+  String regionalCupNextSummer(int year);
+
+  /// Inbox body: the draw of a regional cup played mid-year is made, with the host nation named.
+  ///
+  /// In en, this message translates to:
+  /// **'The {cup} draw is made. In late June you meet {rivals}, with {host} hosting.'**
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host);
+
+  /// Inbox title: the manager's side is one of a regional cup's seeds and enters at the quarter-finals.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup}: straight into the quarter-finals'**
+  String newsRegionalSeededTitle(String cup);
+
+  /// Inbox body: a regional cup's draw is made and the manager's side, one of its seeds, skips the group stage.
+  ///
+  /// In en, this message translates to:
+  /// **'The {cup} draw is made. As one of its six seeds you skip the group stage and enter at the quarter-finals in July, with {host} hosting.'**
+  String newsRegionalSeededBody(String cup, String host);
+
+  /// Achievement title.
+  ///
+  /// In en, this message translates to:
+  /// **'Southern African Cup Winners'**
+  String get achTitleSouthern;
+
+  /// Achievement description.
+  ///
+  /// In en, this message translates to:
+  /// **'Win the Southern African Cup.'**
+  String get achTitleSouthernDesc;
 }
 
 class _AppLocalizationsDelegate

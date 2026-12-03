@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Javaslat: a vereség után át kell gondolni a tervet.",
   "youthRecKeepGoing": "Javaslat: nincs változtatás, így tovább.",
   "youthTakeOverMatch": "A meccs átvétele",
-  "youthLetAssistantPlay": "Játssza le a segítő"
+  "youthLetAssistantPlay": "Játssza le a segítő",
+  "compSouthernAfricanCup": "Dél-afrikai Kupa",
+  "matchTinySouthernAfrica": "Dél-afr.",
+  "tourZoneSouthernAfrica": "DÉL-AFRIKA",
+  "regionalCupNextSummer": "A következő kiírást {year} júniusában és júliusában rendezik.",
+  "newsRegionalDrawBodySummer": "Megvolt a {cup} sorsolása. Június végén {rivals} ellen léptek pályára, a házigazda {host}.",
+  "newsRegionalSeededTitle": "{cup}: egyenesen a negyeddöntőbe",
+  "newsRegionalSeededBody": "Megvolt a {cup} sorsolása. A hat kiemelt egyikeként kihagyjátok a csoportkört, és júliusban a negyeddöntőben kapcsolódtok be, a házigazda {host}.",
+  "achTitleSouthern": "Dél-afrikai Kupa-győztes",
+  "achTitleSouthernDesc": "Nyerd meg a Dél-afrikai Kupát."
 }

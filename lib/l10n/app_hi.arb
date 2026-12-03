@@ -5006,5 +5006,14 @@
   "youthRecRethink": "सुझाव: इस हार के बाद योजना पर फिर से नज़र डालनी होगी।",
   "youthRecKeepGoing": "सुझाव: कोई बदलाव नहीं, ऐसे ही चलते रहें।",
   "youthTakeOverMatch": "मैच ख़ुद संभालें",
-  "youthLetAssistantPlay": "सहायक को खेलने दें"
+  "youthLetAssistantPlay": "सहायक को खेलने दें",
+  "compSouthernAfricanCup": "दक्षिणी अफ़्रीका कप",
+  "matchTinySouthernAfrica": "दक्षिणी",
+  "tourZoneSouthernAfrica": "दक्षिणी अफ़्रीका",
+  "regionalCupNextSummer": "अगला संस्करण जून और जुलाई {year} में खेला जाएगा।",
+  "newsRegionalDrawBodySummer": "{cup} का ड्रॉ हो गया। जून के आख़िर में आपका सामना {rivals} से होगा, मेज़बान {host} है।",
+  "newsRegionalSeededTitle": "{cup}: सीधे क्वार्टर-फ़ाइनल में",
+  "newsRegionalSeededBody": "{cup} का ड्रॉ हो गया। छह वरीय टीमों में से एक होने के नाते आप ग्रुप स्टेज छोड़कर जुलाई में सीधे क्वार्टर-फ़ाइनल खेलेंगे, मेज़बान {host} है।",
+  "achTitleSouthern": "दक्षिणी अफ़्रीका कप विजेता",
+  "achTitleSouthernDesc": "दक्षिणी अफ़्रीका कप जीतें।"
 }

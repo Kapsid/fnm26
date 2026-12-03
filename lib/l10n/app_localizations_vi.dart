@@ -19783,4 +19783,39 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Để trợ lý chỉ đạo';
+
+  @override
+  String get compSouthernAfricanCup => 'Cúp Nam Phi châu';
+
+  @override
+  String get matchTinySouthernAfrica => 'Nam Phi';
+
+  @override
+  String get tourZoneSouthernAfrica => 'NAM PHI CHÂU';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Kỳ tiếp theo diễn ra vào tháng 6 và tháng 7 năm $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Lễ bốc thăm $cup đã diễn ra. Cuối tháng 6 bạn gặp $rivals, $host là chủ nhà.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: vào thẳng tứ kết';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Lễ bốc thăm $cup đã diễn ra. Là một trong sáu đội hạt giống, bạn bỏ qua vòng bảng và vào thẳng tứ kết vào tháng 7, $host là chủ nhà.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Vô địch Cúp Nam Phi châu';
+
+  @override
+  String get achTitleSouthernDesc => 'Vô địch Cúp Nam Phi châu.';
 }

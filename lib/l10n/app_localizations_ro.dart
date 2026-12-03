@@ -20368,4 +20368,39 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Lasă-l pe secund să-l joace';
+
+  @override
+  String get compSouthernAfricanCup => 'Cupa Africii Australe';
+
+  @override
+  String get matchTinySouthernAfrica => 'Australă';
+
+  @override
+  String get tourZoneSouthernAfrica => 'AFRICA AUSTRALĂ';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Următoarea ediție se joacă în iunie și iulie $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Tragerea la sorți pentru $cup a avut loc. La final de iunie înfruntați $rivals, cu $host gazdă.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: direct în sferturi';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Tragerea la sorți pentru $cup a avut loc. Ca una dintre cele șase capi de serie, săriți peste faza grupelor și intrați în sferturi în iulie, cu $host gazdă.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Câștigătorii Cupei Africii Australe';
+
+  @override
+  String get achTitleSouthernDesc => 'Câștigă Cupa Africii Australe.';
 }

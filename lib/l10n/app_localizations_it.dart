@@ -20034,4 +20034,39 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Lascia giocare il vice';
+
+  @override
+  String get compSouthernAfricanCup => 'Coppa dell’Africa australe';
+
+  @override
+  String get matchTinySouthernAfrica => 'Australe';
+
+  @override
+  String get tourZoneSouthernAfrica => 'AFRICA AUSTRALE';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'La prossima edizione si gioca a giugno e luglio $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Il sorteggio della $cup è fatto. A fine giugno affronterete $rivals, con $host padrone di casa.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: direttamente ai quarti di finale';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Il sorteggio della $cup è fatto. Come una delle sei teste di serie saltate la fase a gironi ed entrate ai quarti di finale a luglio, con $host padrone di casa.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Vincitori della Coppa dell’Africa australe';
+
+  @override
+  String get achTitleSouthernDesc => 'Vinci la Coppa dell’Africa australe.';
 }

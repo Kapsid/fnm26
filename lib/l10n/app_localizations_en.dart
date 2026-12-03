@@ -19968,4 +19968,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Let the assistant play it';
+
+  @override
+  String get compSouthernAfricanCup => 'Southern African Cup';
+
+  @override
+  String get matchTinySouthernAfrica => 'Southern';
+
+  @override
+  String get tourZoneSouthernAfrica => 'SOUTHERN AFRICA';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'The next edition is played in June and July $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'The $cup draw is made. In late June you meet $rivals, with $host hosting.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: straight into the quarter-finals';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'The $cup draw is made. As one of its six seeds you skip the group stage and enter at the quarter-finals in July, with $host hosting.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Southern African Cup Winners';
+
+  @override
+  String get achTitleSouthernDesc => 'Win the Southern African Cup.';
 }

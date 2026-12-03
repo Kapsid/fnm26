@@ -20035,4 +20035,39 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Laat de assistent spelen';
+
+  @override
+  String get compSouthernAfricanCup => 'Zuidelijk-Afrikaanse Beker';
+
+  @override
+  String get matchTinySouthernAfrica => 'Zuid. Afr.';
+
+  @override
+  String get tourZoneSouthernAfrica => 'ZUIDELIJK AFRIKA';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'De volgende editie wordt in juni en juli $year gespeeld.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'De loting voor de $cup is verricht. Eind juni speel je tegen $rivals, met $host als gastland.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: direct naar de kwartfinales';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'De loting voor de $cup is verricht. Als een van de zes geplaatste landen sla je de groepsfase over en stap je in juli in bij de kwartfinales, met $host als gastland.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Winnaars van de Zuidelijk-Afrikaanse Beker';
+
+  @override
+  String get achTitleSouthernDesc => 'Win de Zuidelijk-Afrikaanse Beker.';
 }

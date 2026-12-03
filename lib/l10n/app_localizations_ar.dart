@@ -20250,4 +20250,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'دع المساعد يدير المباراة';
+
+  @override
+  String get compSouthernAfricanCup => 'كأس الجنوب الأفريقي';
+
+  @override
+  String get matchTinySouthernAfrica => 'الجنوب';
+
+  @override
+  String get tourZoneSouthernAfrica => 'الجنوب الأفريقي';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'تُقام النسخة المقبلة في يونيو ويوليو $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'أُجريت قرعة $cup. في أواخر يونيو تواجهون $rivals، والمضيف $host.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: مباشرةً إلى ربع النهائي';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'أُجريت قرعة $cup. بصفتكم أحد المصنفين الستة تتخطون دور المجموعات وتبدؤون من ربع النهائي في يوليو، والمضيف $host.';
+  }
+
+  @override
+  String get achTitleSouthern => 'أبطال كأس الجنوب الأفريقي';
+
+  @override
+  String get achTitleSouthernDesc => 'اربح كأس الجنوب الأفريقي.';
 }

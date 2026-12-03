@@ -5006,5 +5006,14 @@
   "youthRecRethink": "제안: 이번 패배 후 계획을 다시 살펴봐야 합니다.",
   "youthRecKeepGoing": "제안: 변화 없이 이대로 가세요.",
   "youthTakeOverMatch": "직접 지휘하기",
-  "youthLetAssistantPlay": "코치에게 맡기기"
+  "youthLetAssistantPlay": "코치에게 맡기기",
+  "compSouthernAfricanCup": "남부 아프리카컵",
+  "matchTinySouthernAfrica": "남부아",
+  "tourZoneSouthernAfrica": "남부 아프리카",
+  "regionalCupNextSummer": "다음 대회는 {year}년 6~7월에 열립니다.",
+  "newsRegionalDrawBodySummer": "{cup} 조 추첨이 끝났습니다. 6월 말 상대는 {rivals}이며, 개최국은 {host}입니다.",
+  "newsRegionalSeededTitle": "{cup}: 8강 직행",
+  "newsRegionalSeededBody": "{cup} 조 추첨이 끝났습니다. 6개 시드 팀 중 하나로서 조별 리그를 건너뛰고 7월 8강전부터 출전합니다. 개최국은 {host}입니다.",
+  "achTitleSouthern": "남부 아프리카컵 우승",
+  "achTitleSouthernDesc": "남부 아프리카컵에서 우승하세요."
 }

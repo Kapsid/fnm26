@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Empfehlung: Nach dieser Niederlage muss der Plan überdacht werden.",
   "youthRecKeepGoing": "Empfehlung: nichts ändern, weiter so.",
   "youthTakeOverMatch": "Spiel selbst übernehmen",
-  "youthLetAssistantPlay": "Den Assistenten spielen lassen"
+  "youthLetAssistantPlay": "Den Assistenten spielen lassen",
+  "compSouthernAfricanCup": "Südafrika-Pokal",
+  "matchTinySouthernAfrica": "Südafr.",
+  "tourZoneSouthernAfrica": "SÜDLICHES AFRIKA",
+  "regionalCupNextSummer": "Die nächste Ausgabe wird im Juni und Juli {year} gespielt.",
+  "newsRegionalDrawBodySummer": "Die Auslosung des {cup} steht. Ende Juni triffst du auf {rivals}, Gastgeber ist {host}.",
+  "newsRegionalSeededTitle": "{cup}: direkt ins Viertelfinale",
+  "newsRegionalSeededBody": "Die Auslosung des {cup} steht. Als einer der sechs gesetzten Teams überspringst du die Gruppenphase und steigst im Juli im Viertelfinale ein, Gastgeber ist {host}.",
+  "achTitleSouthern": "Südafrika-Pokal-Sieger",
+  "achTitleSouthernDesc": "Gewinne den Südafrika-Pokal."
 }

@@ -20289,4 +20289,39 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Нека игра помоћник';
+
+  @override
+  String get compSouthernAfricanCup => 'Куп јужне Африке';
+
+  @override
+  String get matchTinySouthernAfrica => 'Јуж. Афр.';
+
+  @override
+  String get tourZoneSouthernAfrica => 'ЈУЖНА АФРИКА';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Следеће издање игра се у јуну и јулу $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Жреб за $cup је обављен. Крајем јуна играте против $rivals, домаћин је $host.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: директно у четвртфинале';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Жреб за $cup је обављен. Као један од шест носилаца прескачете групе и улазите у четвртфинале у јулу, домаћин је $host.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Освајачи Купа јужне Африке';
+
+  @override
+  String get achTitleSouthernDesc => 'Освојите Куп јужне Африке.';
 }

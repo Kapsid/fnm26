@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Препоръка: след тази загуба планът трябва да се преразгледа.",
   "youthRecKeepGoing": "Препоръка: без промени, продължаваме така.",
   "youthTakeOverMatch": "Поеми мача",
-  "youthLetAssistantPlay": "Остави помощника да го изиграе"
+  "youthLetAssistantPlay": "Остави помощника да го изиграе",
+  "compSouthernAfricanCup": "Купа на Южна Африка",
+  "matchTinySouthernAfrica": "Юж. Афр.",
+  "tourZoneSouthernAfrica": "ЮЖНА АФРИКА",
+  "regionalCupNextSummer": "Следващото издание се играе през юни и юли {year}.",
+  "newsRegionalDrawBodySummer": "Жребият за {cup} е изтеглен. В края на юни срещате {rivals}, домакин е {host}.",
+  "newsRegionalSeededTitle": "{cup}: директно на четвъртфиналите",
+  "newsRegionalSeededBody": "Жребият за {cup} е изтеглен. Като един от шестте поставени отбора пропускате груповата фаза и влизате в турнира на четвъртфиналите през юли, домакин е {host}.",
+  "achTitleSouthern": "Носители на Купата на Южна Африка",
+  "achTitleSouthernDesc": "Спечелете Купата на Южна Африка."
 }

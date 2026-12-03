@@ -20044,4 +20044,39 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Να τον παίξει ο βοηθός';
+
+  @override
+  String get compSouthernAfricanCup => 'Κύπελλο Νότιας Αφρικής';
+
+  @override
+  String get matchTinySouthernAfrica => 'Ν. Αφρική';
+
+  @override
+  String get tourZoneSouthernAfrica => 'ΝΟΤΙΑ ΑΦΡΙΚΗ';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Η επόμενη διοργάνωση διεξάγεται τον Ιούνιο και τον Ιούλιο του $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Η κλήρωση του $cup έγινε. Στα τέλη Ιουνίου αντιμετωπίζετε τις $rivals, με διοργανώτρια την $host.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: κατευθείαν στους προημιτελικούς';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Η κλήρωση του $cup έγινε. Ως μία από τις έξι ομάδες-κεφαλές παρακάμπτετε τους ομίλους και μπαίνετε στους προημιτελικούς τον Ιούλιο, με διοργανώτρια την $host.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Κυπελλούχοι Νότιας Αφρικής';
+
+  @override
+  String get achTitleSouthernDesc => 'Κατακτήστε το Κύπελλο Νότιας Αφρικής.';
 }

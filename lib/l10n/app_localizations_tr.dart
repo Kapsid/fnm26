@@ -19849,4 +19849,39 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Yardımcı oynatsın';
+
+  @override
+  String get compSouthernAfricanCup => 'Güney Afrika Kupası';
+
+  @override
+  String get matchTinySouthernAfrica => 'G. Afrika';
+
+  @override
+  String get tourZoneSouthernAfrica => 'GÜNEY AFRİKA';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Bir sonraki turnuva Haziran ve Temmuz $year tarihlerinde oynanacak.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return '$cup kuraları çekildi. Haziran sonunda rakiplerin $rivals; ev sahibi $host.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: doğrudan çeyrek finale';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return '$cup kuraları çekildi. Altı seri başından biri olarak grup aşamasını atlıyor ve Temmuz\'da çeyrek finalde sahneye çıkıyorsun; ev sahibi $host.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Güney Afrika Kupası Şampiyonu';
+
+  @override
+  String get achTitleSouthernDesc => 'Güney Afrika Kupası\'nı kazan.';
 }

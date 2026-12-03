@@ -20135,4 +20135,39 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Niech zagra asystent';
+
+  @override
+  String get compSouthernAfricanCup => 'Puchar Afryki Południowej';
+
+  @override
+  String get matchTinySouthernAfrica => 'Płd. Afr.';
+
+  @override
+  String get tourZoneSouthernAfrica => 'AFRYKA POŁUDNIOWA';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Kolejna edycja odbędzie się w czerwcu i lipcu $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Losowanie turnieju $cup za nami. Pod koniec czerwca zagracie z: $rivals, gospodarzem jest $host.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: prosto do ćwierćfinału';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Losowanie turnieju $cup za nami. Jako jedna z sześciu rozstawionych drużyn omijacie fazę grupową i wchodzicie do gry w lipcowym ćwierćfinale, gospodarzem jest $host.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Zdobywcy Pucharu Afryki Południowej';
+
+  @override
+  String get achTitleSouthernDesc => 'Zdobądź Puchar Afryki Południowej.';
 }

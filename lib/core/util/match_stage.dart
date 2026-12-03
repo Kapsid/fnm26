@@ -23,14 +23,16 @@ import 'package:fnm/l10n/app_localizations.dart';
 /// Czech save doesn't say "WC FINALS · QUARTER-FINAL" on the one screen that
 /// matters most and "ČTVRTFINÁLE" on the next.
 abstract final class MatchStage {
-  /// A regional cup's round as the stage it is: `G` group, `S` semi-final,
-  /// `F` final, with the leg (0 for a one-off), or null for any other round.
+  /// A regional cup's round as the stage it is: `G` group, `Q`
+  /// quarter-final, `S` semi-final, `F` final, with the leg (0 for a
+  /// one-off), or null for any other round.
   static ({String stage, int leg})? _regional(String? round) {
     final cup = RegionalCups.ofRound(round);
     if (cup == null) return null;
     final r = RegionalCups.roundsOf(cup);
     return switch (round) {
       _ when round == r.group => (stage: 'G', leg: 0),
+      _ when round == r.quarter => (stage: 'Q', leg: 0),
       _ when round == r.semi => (stage: 'S', leg: 0),
       _ when round == r.semiLeg1 => (stage: 'S', leg: 1),
       _ when round == r.semiLeg2 => (stage: 'S', leg: 2),
@@ -46,18 +48,21 @@ abstract final class MatchStage {
     AppLocalizations l,
     RegionalCup cup, {
     bool tiny = false,
-  }) => cup.index == RegionalCups.gulf.index
-      ? (tiny ? l.matchTinyGulfCup : l.compGulfCup)
-      : (tiny ? l.matchTinySoutheastAsia : l.compSoutheastAsianChampionship);
+  }) => switch (cup.index) {
+    0 => tiny ? l.matchTinyGulfCup : l.compGulfCup,
+    1 => tiny ? l.matchTinySoutheastAsia : l.compSoutheastAsianChampionship,
+    _ => tiny ? l.matchTinySouthernAfrica : l.compSouthernAfricanCup,
+  };
 
   /// The short column heading for a knockout round in a visual bracket
   /// ("QF", "čtvrtf."). Unknown codes are returned as they are.
   static String ladderLabel(AppLocalizations l, String round) =>
       switch (round) {
-        _ when _regional(round) != null =>
-          _regional(round)!.stage == 'F'
-              ? l.matchTinyFinal
-              : l.matchTinySemiFinal,
+        _ when _regional(round) != null => switch (_regional(round)!.stage) {
+          'F' => l.matchTinyFinal,
+          'Q' => l.matchTinyQuarterFinal,
+          _ => l.matchTinySemiFinal,
+        },
         'R32' => l.matchTinyRoundOf32,
         'R16' || 'NR16' || 'CR16' => l.matchTinyRoundOf16,
         'QF' || 'NQF' || 'CQF' => l.matchTinyQuarterFinal,
@@ -129,6 +134,7 @@ abstract final class MatchStage {
   ) {
     final base = switch (r.stage) {
       'G' => l.resultsStageGroupStage,
+      'Q' => l.resultsStageQuarterFinal,
       'S' => l.resultsStageSemiFinal,
       _ => l.resultsStageFinal,
     };
@@ -302,6 +308,7 @@ abstract final class MatchStage {
           (stage: _, leg: 1) => l.matchTinyFirstLeg,
           (stage: _, leg: 2) => l.matchTinySecondLeg,
           (stage: 'S', leg: _) => l.matchTinySemiFinal,
+          (stage: 'Q', leg: _) => l.matchTinyQuarterFinal,
           _ => l.matchTinyFinal,
         },
       );

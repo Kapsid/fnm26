@@ -653,7 +653,11 @@ class DriftCompetitionRepository implements CompetitionRepository {
     // final, either leg.
     if (RegionalCups.isRound(round)) {
       final r = round.substring(2);
-      return r.startsWith('SF') ? 'Semi-finals' : 'Final';
+      return r == 'QF'
+          ? 'Quarter-finals'
+          : r.startsWith('SF')
+          ? 'Semi-finals'
+          : 'Final';
     }
     final core = round.startsWith('C') ? round.substring(1) : round;
     return switch (core) {

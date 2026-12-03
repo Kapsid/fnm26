@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Saran: setelah kekalahan itu, rencana perlu ditinjau ulang.",
   "youthRecKeepGoing": "Saran: tidak ada perubahan, lanjutkan.",
   "youthTakeOverMatch": "Ambil alih pertandingan",
-  "youthLetAssistantPlay": "Biarkan asisten yang main"
+  "youthLetAssistantPlay": "Biarkan asisten yang main",
+  "compSouthernAfricanCup": "Piala Afrika Selatan",
+  "matchTinySouthernAfrica": "Afsel",
+  "tourZoneSouthernAfrica": "AFRIKA SELATAN",
+  "regionalCupNextSummer": "Edisi berikutnya dimainkan pada Juni dan Juli {year}.",
+  "newsRegionalDrawBodySummer": "Undian {cup} telah dilakukan. Akhir Juni kalian menghadapi {rivals}, dengan {host} sebagai tuan rumah.",
+  "newsRegionalSeededTitle": "{cup}: langsung ke perempat final",
+  "newsRegionalSeededBody": "Undian {cup} telah dilakukan. Sebagai salah satu dari enam unggulan, kalian melewati fase grup dan langsung tampil di perempat final pada Juli, dengan {host} sebagai tuan rumah.",
+  "achTitleSouthern": "Juara Piala Afrika Selatan",
+  "achTitleSouthernDesc": "Juarai Piala Afrika Selatan."
 }

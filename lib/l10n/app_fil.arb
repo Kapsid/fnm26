@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Rekomendasyon: kailangang suriin muli ang plano matapos ang talong iyon.",
   "youthRecKeepGoing": "Rekomendasyon: walang babaguhin, ituloy lang.",
   "youthTakeOverMatch": "Hawakan ang laban",
-  "youthLetAssistantPlay": "Hayaang ang assistant ang maglaro"
+  "youthLetAssistantPlay": "Hayaang ang assistant ang maglaro",
+  "compSouthernAfricanCup": "Southern African Cup",
+  "matchTinySouthernAfrica": "Southern",
+  "tourZoneSouthernAfrica": "TIMOG NA AFRICA",
+  "regionalCupNextSummer": "Lalaruin ang susunod na edisyon sa Hunyo at Hulyo {year}.",
+  "newsRegionalDrawBodySummer": "Tapos na ang draw ng {cup}. Sa huling bahagi ng Hunyo, makakaharap ninyo ang {rivals}, at {host} ang host.",
+  "newsRegionalSeededTitle": "{cup}: diretso sa quarter-finals",
+  "newsRegionalSeededBody": "Tapos na ang draw ng {cup}. Bilang isa sa anim na seed, lalaktawan ninyo ang group stage at papasok sa quarter-finals sa Hulyo, at {host} ang host.",
+  "achTitleSouthern": "Kampeon ng Southern African Cup",
+  "achTitleSouthernDesc": "Manalo sa Southern African Cup."
 }

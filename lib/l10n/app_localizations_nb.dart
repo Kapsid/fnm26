@@ -19924,4 +19924,39 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'La assistenten spille den';
+
+  @override
+  String get compSouthernAfricanCup => 'Det sørlige Afrikas cup';
+
+  @override
+  String get matchTinySouthernAfrica => 'Sørlige';
+
+  @override
+  String get tourZoneSouthernAfrica => 'DET SØRLIGE AFRIKA';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Neste utgave spilles i juni og juli $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Trekningen av $cup er klar. I slutten av juni møter dere $rivals, med $host som vertskap.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: rett til kvartfinalen';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Trekningen av $cup er klar. Som ett av seks seedede lag hopper dere over gruppespillet og kommer inn i kvartfinalen i juli, med $host som vertskap.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Vinnere av Det sørlige Afrikas cup';
+
+  @override
+  String get achTitleSouthernDesc => 'Vinn Det sørlige Afrikas cup.';
 }

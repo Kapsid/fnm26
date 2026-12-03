@@ -20269,4 +20269,39 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Нехай зіграє помічник';
+
+  @override
+  String get compSouthernAfricanCup => 'Кубок Південної Африки';
+
+  @override
+  String get matchTinySouthernAfrica => 'Пд. Афр.';
+
+  @override
+  String get tourZoneSouthernAfrica => 'ПІВДЕННА АФРИКА';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Наступний розіграш пройде в червні та липні $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Жеребкування $cup проведено. Наприкінці червня ви граєте з $rivals, господар — $host.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: одразу до чвертьфіналу';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Жеребкування $cup проведено. Як одна з шести сіяних команд ви пропускаєте груповий етап і стартуєте в липні з чвертьфіналу, господар — $host.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Володарі Кубка Південної Африки';
+
+  @override
+  String get achTitleSouthernDesc => 'Виграйте Кубок Південної Африки.';
 }

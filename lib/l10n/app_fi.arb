@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Suositus: tappion jälkeen suunnitelma kaipaa uutta katsetta.",
   "youthRecKeepGoing": "Suositus: ei muutoksia, samaan malliin.",
   "youthTakeOverMatch": "Ota ottelu hoitaaksesi",
-  "youthLetAssistantPlay": "Anna avustajan pelata se"
+  "youthLetAssistantPlay": "Anna avustajan pelata se",
+  "compSouthernAfricanCup": "Eteläisen Afrikan cup",
+  "matchTinySouthernAfrica": "Eteläinen",
+  "tourZoneSouthernAfrica": "ETELÄINEN AFRIKKA",
+  "regionalCupNextSummer": "Seuraava turnaus pelataan kesä- ja heinäkuussa {year}.",
+  "newsRegionalDrawBodySummer": "{cup} on arvottu. Kesäkuun lopulla vastassa ovat {rivals}, isäntänä {host}.",
+  "newsRegionalSeededTitle": "{cup}: suoraan puolivälieriin",
+  "newsRegionalSeededBody": "{cup} on arvottu. Yhtenä kuudesta sijoitetusta joukkueesta ohitatte lohkovaiheen ja aloitatte heinäkuun puolivälieristä, isäntänä {host}.",
+  "achTitleSouthern": "Eteläisen Afrikan cupin voittajat",
+  "achTitleSouthernDesc": "Voita Eteläisen Afrikan cup."
 }

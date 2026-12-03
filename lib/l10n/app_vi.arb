@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Đề xuất: sau thất bại này cần xem lại kế hoạch.",
   "youthRecKeepGoing": "Đề xuất: không thay đổi, cứ thế tiếp tục.",
   "youthTakeOverMatch": "Tự chỉ đạo trận đấu",
-  "youthLetAssistantPlay": "Để trợ lý chỉ đạo"
+  "youthLetAssistantPlay": "Để trợ lý chỉ đạo",
+  "compSouthernAfricanCup": "Cúp Nam Phi châu",
+  "matchTinySouthernAfrica": "Nam Phi",
+  "tourZoneSouthernAfrica": "NAM PHI CHÂU",
+  "regionalCupNextSummer": "Kỳ tiếp theo diễn ra vào tháng 6 và tháng 7 năm {year}.",
+  "newsRegionalDrawBodySummer": "Lễ bốc thăm {cup} đã diễn ra. Cuối tháng 6 bạn gặp {rivals}, {host} là chủ nhà.",
+  "newsRegionalSeededTitle": "{cup}: vào thẳng tứ kết",
+  "newsRegionalSeededBody": "Lễ bốc thăm {cup} đã diễn ra. Là một trong sáu đội hạt giống, bạn bỏ qua vòng bảng và vào thẳng tứ kết vào tháng 7, {host} là chủ nhà.",
+  "achTitleSouthern": "Vô địch Cúp Nam Phi châu",
+  "achTitleSouthernDesc": "Vô địch Cúp Nam Phi châu."
 }

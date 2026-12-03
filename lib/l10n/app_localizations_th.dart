@@ -19590,4 +19590,39 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'ให้ผู้ช่วยคุมเกม';
+
+  @override
+  String get compSouthernAfricanCup => 'เซาเทิร์นแอฟริกันคัพ';
+
+  @override
+  String get matchTinySouthernAfrica => 'เซาเทิร์น';
+
+  @override
+  String get tourZoneSouthernAfrica => 'แอฟริกาตอนใต้';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'การแข่งขันครั้งถัดไปจะเล่นในเดือนมิถุนายนและกรกฎาคม $year';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'จับสลาก $cup เรียบร้อยแล้ว ปลายเดือนมิถุนายนคุณพบกับ $rivals โดยมี $host เป็นเจ้าภาพ';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: เข้ารอบก่อนรองชนะเลิศทันที';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'จับสลาก $cup เรียบร้อยแล้ว ในฐานะหนึ่งในหกทีมวาง คุณข้ามรอบแบ่งกลุ่มและลงสนามในรอบก่อนรองชนะเลิศเดือนกรกฎาคม โดยมี $host เป็นเจ้าภาพ';
+  }
+
+  @override
+  String get achTitleSouthern => 'แชมป์เซาเทิร์นแอฟริกันคัพ';
+
+  @override
+  String get achTitleSouthernDesc => 'คว้าแชมป์เซาเทิร์นแอฟริกันคัพ';
 }

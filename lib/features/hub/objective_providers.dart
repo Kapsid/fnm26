@@ -709,7 +709,13 @@ Future<ObjectiveOutcome?> _regionalBrief({
   required int nationId,
   required List<Fixture> fixtures,
 }) async {
-  final years = await RegionalCups.yearsFor(comp, careerId, cycle, wcYear);
+  final years = await RegionalCups.yearsFor(
+    comp,
+    careerId,
+    cycle,
+    wcYear,
+    cup,
+  );
   int? slot;
   for (var i = 0; i < years.length && slot == null; i++) {
     if (await comp.hasTournament(
@@ -731,7 +737,7 @@ Future<ObjectiveOutcome?> _regionalBrief({
     };
     for (var i = 0; i < years.length && slot == null; i++) {
       if (filed.contains(years[i])) continue;
-      if (!today.isAfter(RegionalCups.latestDraw(years[i]))) slot = i;
+      if (!today.isAfter(RegionalCups.latestDraw(cup, years[i]))) slot = i;
     }
   }
   if (slot == null) return null;
@@ -764,11 +770,15 @@ Future<ObjectiveOutcome?> _regionalBrief({
             ? 6
             : honour.thirdId == nationId || honour.thirdId2 == nationId
             ? 5
+            : reached({r.quarter})
+            ? 4
             : 2)
       : reached({r.finalRound, r.finalLeg1, r.finalLeg2})
       ? 6
       : reached({r.semi, r.semiLeg1, r.semiLeg2})
       ? 5
+      : reached({r.quarter})
+      ? 4
       : mine.any((f) => f.hasResult)
       ? 2
       : 0;

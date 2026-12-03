@@ -19845,4 +19845,39 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Biarkan asisten yang main';
+
+  @override
+  String get compSouthernAfricanCup => 'Piala Afrika Selatan';
+
+  @override
+  String get matchTinySouthernAfrica => 'Afsel';
+
+  @override
+  String get tourZoneSouthernAfrica => 'AFRIKA SELATAN';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Edisi berikutnya dimainkan pada Juni dan Juli $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Undian $cup telah dilakukan. Akhir Juni kalian menghadapi $rivals, dengan $host sebagai tuan rumah.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: langsung ke perempat final';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Undian $cup telah dilakukan. Sebagai salah satu dari enam unggulan, kalian melewati fase grup dan langsung tampil di perempat final pada Juli, dengan $host sebagai tuan rumah.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Juara Piala Afrika Selatan';
+
+  @override
+  String get achTitleSouthernDesc => 'Juarai Piala Afrika Selatan.';
 }

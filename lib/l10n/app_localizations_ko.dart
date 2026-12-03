@@ -19268,4 +19268,39 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => '코치에게 맡기기';
+
+  @override
+  String get compSouthernAfricanCup => '남부 아프리카컵';
+
+  @override
+  String get matchTinySouthernAfrica => '남부아';
+
+  @override
+  String get tourZoneSouthernAfrica => '남부 아프리카';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return '다음 대회는 $year년 6~7월에 열립니다.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return '$cup 조 추첨이 끝났습니다. 6월 말 상대는 $rivals이며, 개최국은 $host입니다.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: 8강 직행';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return '$cup 조 추첨이 끝났습니다. 6개 시드 팀 중 하나로서 조별 리그를 건너뛰고 7월 8강전부터 출전합니다. 개최국은 $host입니다.';
+  }
+
+  @override
+  String get achTitleSouthern => '남부 아프리카컵 우승';
+
+  @override
+  String get achTitleSouthernDesc => '남부 아프리카컵에서 우승하세요.';
 }

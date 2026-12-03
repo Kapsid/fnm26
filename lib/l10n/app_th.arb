@@ -5006,5 +5006,14 @@
   "youthRecRethink": "คำแนะนำ: หลังความพ่ายแพ้นี้ต้องทบทวนแผนใหม่",
   "youthRecKeepGoing": "คำแนะนำ: ไม่ต้องเปลี่ยน เดินหน้าต่อ",
   "youthTakeOverMatch": "คุมเกมเอง",
-  "youthLetAssistantPlay": "ให้ผู้ช่วยคุมเกม"
+  "youthLetAssistantPlay": "ให้ผู้ช่วยคุมเกม",
+  "compSouthernAfricanCup": "เซาเทิร์นแอฟริกันคัพ",
+  "matchTinySouthernAfrica": "เซาเทิร์น",
+  "tourZoneSouthernAfrica": "แอฟริกาตอนใต้",
+  "regionalCupNextSummer": "การแข่งขันครั้งถัดไปจะเล่นในเดือนมิถุนายนและกรกฎาคม {year}",
+  "newsRegionalDrawBodySummer": "จับสลาก {cup} เรียบร้อยแล้ว ปลายเดือนมิถุนายนคุณพบกับ {rivals} โดยมี {host} เป็นเจ้าภาพ",
+  "newsRegionalSeededTitle": "{cup}: เข้ารอบก่อนรองชนะเลิศทันที",
+  "newsRegionalSeededBody": "จับสลาก {cup} เรียบร้อยแล้ว ในฐานะหนึ่งในหกทีมวาง คุณข้ามรอบแบ่งกลุ่มและลงสนามในรอบก่อนรองชนะเลิศเดือนกรกฎาคม โดยมี {host} เป็นเจ้าภาพ",
+  "achTitleSouthern": "แชมป์เซาเทิร์นแอฟริกันคัพ",
+  "achTitleSouthernDesc": "คว้าแชมป์เซาเทิร์นแอฟริกันคัพ"
 }

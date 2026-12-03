@@ -19967,4 +19967,39 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Hayaang ang assistant ang maglaro';
+
+  @override
+  String get compSouthernAfricanCup => 'Southern African Cup';
+
+  @override
+  String get matchTinySouthernAfrica => 'Southern';
+
+  @override
+  String get tourZoneSouthernAfrica => 'TIMOG NA AFRICA';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Lalaruin ang susunod na edisyon sa Hunyo at Hulyo $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Tapos na ang draw ng $cup. Sa huling bahagi ng Hunyo, makakaharap ninyo ang $rivals, at $host ang host.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: diretso sa quarter-finals';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Tapos na ang draw ng $cup. Bilang isa sa anim na seed, lalaktawan ninyo ang group stage at papasok sa quarter-finals sa Hulyo, at $host ang host.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Kampeon ng Southern African Cup';
+
+  @override
+  String get achTitleSouthernDesc => 'Manalo sa Southern African Cup.';
 }

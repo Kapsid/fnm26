@@ -5006,5 +5006,14 @@
   "youthRecRethink": "提言: この敗戦を受けてプランを見直すべきです。",
   "youthRecKeepGoing": "提言: 変更なし、この調子で。",
   "youthTakeOverMatch": "自分で指揮する",
-  "youthLetAssistantPlay": "アシスタントに任せる"
+  "youthLetAssistantPlay": "アシスタントに任せる",
+  "compSouthernAfricanCup": "南部アフリカ杯",
+  "matchTinySouthernAfrica": "南部ア",
+  "tourZoneSouthernAfrica": "南部アフリカ",
+  "regionalCupNextSummer": "次回大会は{year}年6月から7月に開催される。",
+  "newsRegionalDrawBodySummer": "{cup}の組み合わせ抽選が行われた。6月下旬の対戦相手は{rivals}。開催国は{host}。",
+  "newsRegionalSeededTitle": "{cup}：準々決勝から登場",
+  "newsRegionalSeededBody": "{cup}の組み合わせ抽選が行われた。6つのシード国の一つとしてグループステージを免除され、7月の準々決勝から登場する。開催国は{host}。",
+  "achTitleSouthern": "南部アフリカ杯王者",
+  "achTitleSouthernDesc": "南部アフリカ杯で優勝する。"
 }

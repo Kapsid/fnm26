@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Recomendación: tras esa derrota hay que revisar el plan.",
   "youthRecKeepGoing": "Recomendación: sin cambios, a seguir así.",
   "youthTakeOverMatch": "Dirigir el partido",
-  "youthLetAssistantPlay": "Que lo juegue el ayudante"
+  "youthLetAssistantPlay": "Que lo juegue el ayudante",
+  "compSouthernAfricanCup": "Copa de África Austral",
+  "matchTinySouthernAfrica": "Austral",
+  "tourZoneSouthernAfrica": "ÁFRICA AUSTRAL",
+  "regionalCupNextSummer": "La próxima edición se juega en junio y julio de {year}.",
+  "newsRegionalDrawBodySummer": "Ya se ha sorteado la {cup}. A finales de junio te enfrentas a {rivals}, con {host} como anfitrión.",
+  "newsRegionalSeededTitle": "{cup}: directos a cuartos de final",
+  "newsRegionalSeededBody": "Ya se ha sorteado la {cup}. Como uno de los seis cabezas de serie te saltas la fase de grupos y entras en cuartos de final en julio, con {host} como anfitrión.",
+  "achTitleSouthern": "Campeones de la Copa de África Austral",
+  "achTitleSouthernDesc": "Gana la Copa de África Austral."
 }

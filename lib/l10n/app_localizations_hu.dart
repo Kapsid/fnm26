@@ -19883,4 +19883,39 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Játssza le a segítő';
+
+  @override
+  String get compSouthernAfricanCup => 'Dél-afrikai Kupa';
+
+  @override
+  String get matchTinySouthernAfrica => 'Dél-afr.';
+
+  @override
+  String get tourZoneSouthernAfrica => 'DÉL-AFRIKA';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'A következő kiírást $year júniusában és júliusában rendezik.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Megvolt a $cup sorsolása. Június végén $rivals ellen léptek pályára, a házigazda $host.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: egyenesen a negyeddöntőbe';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Megvolt a $cup sorsolása. A hat kiemelt egyikeként kihagyjátok a csoportkört, és júliusban a negyeddöntőben kapcsolódtok be, a házigazda $host.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Dél-afrikai Kupa-győztes';
+
+  @override
+  String get achTitleSouthernDesc => 'Nyerd meg a Dél-afrikai Kupát.';
 }

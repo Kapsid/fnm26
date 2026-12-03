@@ -102,6 +102,10 @@ import 'package:fnm/l10n/app_localizations.dart';
     ),
     'title_gulf' => (title: l.achTitleGulf, description: l.achTitleGulfDesc),
     'title_sea' => (title: l.achTitleSea, description: l.achTitleSeaDesc),
+    'title_southern' => (
+      title: l.achTitleSouthern,
+      description: l.achTitleSouthernDesc,
+    ),
     'wc_marksman' => (title: l.achMarksman, description: l.achMarksmanDesc),
     'mega_sweep' => (title: l.achSweep, description: l.achSweepDesc),
     'mega_allstar' => (title: l.achAllstar, description: l.achAllstarDesc),

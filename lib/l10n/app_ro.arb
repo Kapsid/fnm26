@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Recomandare: după această înfrângere, planul trebuie revăzut.",
   "youthRecKeepGoing": "Recomandare: fără schimbări, mergem mai departe.",
   "youthTakeOverMatch": "Preia meciul",
-  "youthLetAssistantPlay": "Lasă-l pe secund să-l joace"
+  "youthLetAssistantPlay": "Lasă-l pe secund să-l joace",
+  "compSouthernAfricanCup": "Cupa Africii Australe",
+  "matchTinySouthernAfrica": "Australă",
+  "tourZoneSouthernAfrica": "AFRICA AUSTRALĂ",
+  "regionalCupNextSummer": "Următoarea ediție se joacă în iunie și iulie {year}.",
+  "newsRegionalDrawBodySummer": "Tragerea la sorți pentru {cup} a avut loc. La final de iunie înfruntați {rivals}, cu {host} gazdă.",
+  "newsRegionalSeededTitle": "{cup}: direct în sferturi",
+  "newsRegionalSeededBody": "Tragerea la sorți pentru {cup} a avut loc. Ca una dintre cele șase capi de serie, săriți peste faza grupelor și intrați în sferturi în iulie, cu {host} gazdă.",
+  "achTitleSouthern": "Câștigătorii Cupei Africii Australe",
+  "achTitleSouthernDesc": "Câștigă Cupa Africii Australe."
 }

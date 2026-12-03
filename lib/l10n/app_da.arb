@@ -5006,5 +5006,14 @@
   "youthRecRethink": "Anbefaling: efter det nederlag skal planen ses efter i sømmene.",
   "youthRecKeepGoing": "Anbefaling: ingen ændringer, fortsæt sådan.",
   "youthTakeOverMatch": "Overtag kampen",
-  "youthLetAssistantPlay": "Lad assistenten spille den"
+  "youthLetAssistantPlay": "Lad assistenten spille den",
+  "compSouthernAfricanCup": "Det sydlige Afrikas pokal",
+  "matchTinySouthernAfrica": "Sydlige",
+  "tourZoneSouthernAfrica": "DET SYDLIGE AFRIKA",
+  "regionalCupNextSummer": "Næste udgave spilles i juni og juli {year}.",
+  "newsRegionalDrawBodySummer": "Lodtrækningen til {cup} er foretaget. Sidst i juni møder I {rivals}, med {host} som vært.",
+  "newsRegionalSeededTitle": "{cup}: direkte i kvartfinalen",
+  "newsRegionalSeededBody": "Lodtrækningen til {cup} er foretaget. Som et af seks seedede hold springer I gruppespillet over og træder ind i kvartfinalen i juli, med {host} som vært.",
+  "achTitleSouthern": "Vindere af Det sydlige Afrikas pokal",
+  "achTitleSouthernDesc": "Vind Det sydlige Afrikas pokal."
 }

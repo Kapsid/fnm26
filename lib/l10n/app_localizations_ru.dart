@@ -20201,4 +20201,39 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get youthLetAssistantPlay => 'Пусть сыграет помощник';
+
+  @override
+  String get compSouthernAfricanCup => 'Кубок Южной Африки';
+
+  @override
+  String get matchTinySouthernAfrica => 'Юж. Афр.';
+
+  @override
+  String get tourZoneSouthernAfrica => 'ЮЖНАЯ АФРИКА';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Следующий розыгрыш пройдёт в июне и июле $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Жеребьёвка $cup проведена. В конце июня вы сыграете с $rivals, хозяин — $host.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: сразу в четвертьфинал';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Жеребьёвка $cup проведена. Как одна из шести сеяных команд вы пропускаете групповой этап и вступаете в борьбу в июле с четвертьфинала, хозяин — $host.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Обладатели Кубка Южной Африки';
+
+  @override
+  String get achTitleSouthernDesc => 'Выиграйте Кубок Южной Африки.';
 }
