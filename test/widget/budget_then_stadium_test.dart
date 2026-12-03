@@ -50,7 +50,10 @@ void main() {
         final save = await seedSave(
           tester,
           formFactor: formFactor,
-          overrides: [youthTeamsEnabledProvider.overrideWithValue(false)],
+          overrides: [
+            youthTeamsEnabledProvider.overrideWithValue(false),
+            stadiums2EnabledProvider.overrideWithValue(false),
+          ],
         );
         final size = formFactor == FormFactor.tablet ? kTabletSize : _tall;
         await pumpRoute(
