@@ -19408,4 +19408,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return '부상 ($team)';
   }
+
+  @override
+  String get pitchViewClassic => '클래식 보기';
+
+  @override
+  String get pitchViewImmersive => '몰입형 보기';
 }

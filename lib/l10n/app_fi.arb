@@ -5045,5 +5045,7 @@
   "youthLetAssistantPlay": "Anna avustajan pelata se",
   "youthInjuryTitle": "{name} ({team}) loukkaantui",
   "youthInjuryBody": "{name} ({team}) sai vamman ja on sivussa {matches, plural, one{1 ottelun} other{{matches} ottelua}}. Hän on sivussa myös A-maajoukkueesta.",
-  "absenceInjuredWith": "Loukkaantunut ({team})"
+  "absenceInjuredWith": "Loukkaantunut ({team})",
+  "pitchViewClassic": "Klassinen näkymä",
+  "pitchViewImmersive": "Mukaansatempaava näkymä"
 }

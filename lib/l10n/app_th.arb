@@ -5045,5 +5045,7 @@
   "youthLetAssistantPlay": "ให้ผู้ช่วยคุมเกม",
   "youthInjuryTitle": "{name} ({team}) บาดเจ็บ",
   "youthInjuryBody": "{name} ({team}) ได้รับบาดเจ็บและต้องพัก {matches, plural, other{{matches} นัด}} และต้องพักจากทีมชุดใหญ่ด้วย",
-  "absenceInjuredWith": "บาดเจ็บ ({team})"
+  "absenceInjuredWith": "บาดเจ็บ ({team})",
+  "pitchViewClassic": "มุมมองคลาสสิก",
+  "pitchViewImmersive": "มุมมองแบบสมจริง"
 }

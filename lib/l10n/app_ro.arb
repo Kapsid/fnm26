@@ -5045,5 +5045,7 @@
   "youthLetAssistantPlay": "Lasă-l pe secund să-l joace",
   "youthInjuryTitle": "{name} ({team}) accidentat",
   "youthInjuryBody": "{name} ({team}) s-a accidentat și lipsește {matches, plural, one{1 meci} few{{matches} meciuri} other{{matches} de meciuri}}. Lipsește și de la echipa de seniori.",
-  "absenceInjuredWith": "Accidentat ({team})"
+  "absenceInjuredWith": "Accidentat ({team})",
+  "pitchViewClassic": "Vizualizare clasică",
+  "pitchViewImmersive": "Vizualizare imersivă"
 }

@@ -5045,5 +5045,7 @@
   "youthLetAssistantPlay": "Niech zagra asystent",
   "youthInjuryTitle": "{name} ({team}) kontuzjowany",
   "youthInjuryBody": "{name} ({team}) doznał urazu i opuści {matches, plural, one{1 mecz} few{{matches} mecze} many{{matches} meczów} other{{matches} meczu}}. Nie zagra też w reprezentacji seniorów.",
-  "absenceInjuredWith": "Kontuzja ({team})"
+  "absenceInjuredWith": "Kontuzja ({team})",
+  "pitchViewClassic": "Widok klasyczny",
+  "pitchViewImmersive": "Widok immersyjny"
 }

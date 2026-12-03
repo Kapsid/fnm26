@@ -20058,4 +20058,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Cedera ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Paparan klasik';
+
+  @override
+  String get pitchViewImmersive => 'Paparan imersif';
 }

@@ -20164,4 +20164,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Loukkaantunut ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Klassinen näkymä';
+
+  @override
+  String get pitchViewImmersive => 'Mukaansatempaava näkymä';
 }

@@ -30539,6 +30539,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Injured with {team}'**
   String absenceInjuredWith(String team);
+
+  /// Tooltip of the match screen key that switches the 2D pitch back to its classic whole-ground framing.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic view'**
+  String get pitchViewClassic;
+
+  /// Tooltip of the match screen key that switches the 2D pitch to the close, ball-following broadcast camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Immersive view'**
+  String get pitchViewImmersive;
 }
 
 class _AppLocalizationsDelegate

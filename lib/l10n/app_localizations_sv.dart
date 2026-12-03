@@ -20078,4 +20078,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Skadad ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Klassisk vy';
+
+  @override
+  String get pitchViewImmersive => 'Uppslukande vy';
 }

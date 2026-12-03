@@ -5045,5 +5045,7 @@
   "youthLetAssistantPlay": "دع المساعد يدير المباراة",
   "youthInjuryTitle": "إصابة ⁨{name}⁩ (⁨{team}⁩)",
   "youthInjuryBody": "تعرّض ⁨{name}⁩ (⁨{team}⁩) لإصابة وسيغيب {matches, plural, zero{{matches} مباراة} one{مباراة واحدة} two{مباراتين} few{{matches} مباريات} many{{matches} مباراة} other{{matches} مباراة}}. ويغيب عن المنتخب الأول أيضًا.",
-  "absenceInjuredWith": "مصاب (⁨{team}⁩)"
+  "absenceInjuredWith": "مصاب (⁨{team}⁩)",
+  "pitchViewClassic": "العرض الكلاسيكي",
+  "pitchViewImmersive": "العرض الغامر"
 }

@@ -5045,5 +5045,7 @@
   "youthLetAssistantPlay": "Остави помощника да го изиграе",
   "youthInjuryTitle": "{name} ({team}) е контузен",
   "youthInjuryBody": "{name} ({team}) се контузи и ще пропусне {matches, plural, one{1 мач} other{{matches} мача}}. Отсъства и от мъжкия отбор.",
-  "absenceInjuredWith": "Контузен ({team})"
+  "absenceInjuredWith": "Контузен ({team})",
+  "pitchViewClassic": "Класически изглед",
+  "pitchViewImmersive": "Потапящ изглед"
 }

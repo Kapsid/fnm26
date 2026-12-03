@@ -20160,4 +20160,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Контузен ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Класически изглед';
+
+  @override
+  String get pitchViewImmersive => 'Потапящ изглед';
 }

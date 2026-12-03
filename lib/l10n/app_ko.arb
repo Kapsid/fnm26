@@ -5045,5 +5045,7 @@
   "youthLetAssistantPlay": "코치에게 맡기기",
   "youthInjuryTitle": "{name} ({team}) 부상",
   "youthInjuryBody": "{name} ({team}) 선수가 부상을 당해 {matches, plural, other{{matches}경기}} 결장합니다. A대표팀에도 결장합니다.",
-  "absenceInjuredWith": "부상 ({team})"
+  "absenceInjuredWith": "부상 ({team})",
+  "pitchViewClassic": "클래식 보기",
+  "pitchViewImmersive": "몰입형 보기"
 }

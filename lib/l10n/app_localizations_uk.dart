@@ -20419,4 +20419,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Травмований ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Класичний вигляд';
+
+  @override
+  String get pitchViewImmersive => 'Занурювальний вигляд';
 }

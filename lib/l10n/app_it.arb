@@ -5045,5 +5045,7 @@
   "youthLetAssistantPlay": "Lascia giocare il vice",
   "youthInjuryTitle": "{name} ({team}) infortunato",
   "youthInjuryBody": "{name} ({team}) ha preso una botta e starà fuori per {matches, plural, one{1 partita} other{{matches} partite}}. Salterà anche la Nazionale A.",
-  "absenceInjuredWith": "Infortunato ({team})"
+  "absenceInjuredWith": "Infortunato ({team})",
+  "pitchViewClassic": "Vista classica",
+  "pitchViewImmersive": "Vista immersiva"
 }

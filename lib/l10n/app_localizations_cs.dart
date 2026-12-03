@@ -20463,4 +20463,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Zraněn ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Klasický pohled';
+
+  @override
+  String get pitchViewImmersive => 'Pohlcující pohled';
 }

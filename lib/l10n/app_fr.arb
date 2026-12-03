@@ -5045,5 +5045,7 @@
   "youthLetAssistantPlay": "Laisser l’adjoint le jouer",
   "youthInjuryTitle": "{name} ({team}) blessé",
   "youthInjuryBody": "{name} ({team}) s’est blessé et sera absent pour {matches, plural, one{{matches} match} other{{matches} matchs}}. Il manquera aussi à l’équipe A.",
-  "absenceInjuredWith": "Blessé ({team})"
+  "absenceInjuredWith": "Blessé ({team})",
+  "pitchViewClassic": "Vue classique",
+  "pitchViewImmersive": "Vue immersive"
 }

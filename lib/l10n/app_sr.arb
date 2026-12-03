@@ -5045,5 +5045,7 @@
   "youthLetAssistantPlay": "Нека игра помоћник",
   "youthInjuryTitle": "{name} ({team}) повређен",
   "youthInjuryBody": "{name} ({team}) је повређен и одсуствује {matches, plural, one{{matches} утакмицу} few{{matches} утакмице} other{{matches} утакмица}}. Одсуствује и из А тима.",
-  "absenceInjuredWith": "Повређен ({team})"
+  "absenceInjuredWith": "Повређен ({team})",
+  "pitchViewClassic": "Класичан приказ",
+  "pitchViewImmersive": "Имерзивни приказ"
 }

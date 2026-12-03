@@ -20195,4 +20195,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Τραυματίας ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Κλασική προβολή';
+
+  @override
+  String get pitchViewImmersive => 'Καθηλωτική προβολή';
 }

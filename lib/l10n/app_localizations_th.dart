@@ -19736,4 +19736,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'บาดเจ็บ ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'มุมมองคลาสสิก';
+
+  @override
+  String get pitchViewImmersive => 'มุมมองแบบสมจริง';
 }

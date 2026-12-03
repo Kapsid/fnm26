@@ -5045,5 +5045,7 @@
   "youthLetAssistantPlay": "Пусть сыграет помощник",
   "youthInjuryTitle": "{name} ({team}) травмирован",
   "youthInjuryBody": "{name} ({team}) получил повреждение и пропустит {matches, plural, one{{matches} матч} few{{matches} матча} many{{matches} матчей} other{{matches} матча}}. Он пропустит и матчи основной сборной.",
-  "absenceInjuredWith": "Травма ({team})"
+  "absenceInjuredWith": "Травма ({team})",
+  "pitchViewClassic": "Классический вид",
+  "pitchViewImmersive": "Иммерсивный вид"
 }

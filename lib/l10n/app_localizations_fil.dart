@@ -20120,4 +20120,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Injured ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Klasikong view';
+
+  @override
+  String get pitchViewImmersive => 'Immersive na view';
 }

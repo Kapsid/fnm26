@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/domain/services/match/pitch/match_officials.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/domain/services/match/stadium/daylight.dart';
@@ -9,6 +10,7 @@ import 'package:fnm/domain/services/match/stadium/kick_off.dart';
 import 'package:fnm/features/match/pitch/actors_painter.dart';
 import 'package:fnm/features/match/pitch/confetti_painter.dart';
 import 'package:fnm/features/match/pitch/match_dressing.dart';
+import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
@@ -56,6 +58,7 @@ Future<PitchMatchViewState> _pump(
   _CountingBaker? baker,
   PitchStadium? stadium,
   Key? key,
+  PitchViewStyle viewStyle = PitchViewStyle.classic,
 }) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = const Size(390, 280);
@@ -67,6 +70,7 @@ Future<PitchMatchViewState> _pump(
       stadium: stadium ?? pitchStadiumFor(m),
       clock: clock,
       names: m.names,
+      viewStyle: viewStyle,
     ),
     overrides: [
       if (baker != null) pitchStadiumBakerProvider.overrideWithValue(baker),
@@ -437,5 +441,103 @@ void main() {
     clock.seek(-const Duration(seconds: 3));
     expect(clock.value, Duration.zero);
     clock.dispose();
+  });
+
+  group('immersive', () {
+    testWidgets('classic never moves the camera, nor runs it', (tester) async {
+      final clock = PitchClock(vsync: const TestVSync(), pacer: m.script.pacer);
+      addTearDown(clock.dispose);
+      final state = await _pump(tester, m: m, clock: clock);
+      clock
+        ..seek(const Duration(seconds: 30))
+        ..play();
+      for (var i = 0; i < 60; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      clock.pause();
+      expect(state.debugCamera.isIdentity, isTrue);
+      expect(state.debugCamera.scale, 1);
+      expect(state.debugCameraRunning, isFalse);
+    });
+
+    testWidgets('immersive follows play in close, inside the frame, and '
+        'draws a whole match without exceptions', (tester) async {
+      final clock = PitchClock(vsync: const TestVSync(), pacer: m.script.pacer);
+      addTearDown(clock.dispose);
+      final state = await _pump(
+        tester,
+        m: m,
+        clock: clock,
+        viewStyle: PitchViewStyle.immersive,
+      );
+      final cam = state.debugCamera;
+      clock
+        ..seek(const Duration(seconds: 20))
+        ..play();
+      for (var i = 0; i < 120; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        final s = cam.scale;
+        final w = cam.viewport.width / s, h = cam.viewport.height / s;
+        final win = Rect.fromCenter(center: cam.focus, width: w, height: h);
+        expect(win.left, greaterThanOrEqualTo(-1e-6));
+        expect(win.top, greaterThanOrEqualTo(-1e-6));
+        expect(win.right, lessThanOrEqualTo(cam.viewport.width + 1e-6));
+        expect(win.bottom, lessThanOrEqualTo(cam.viewport.height + 1e-6));
+      }
+      expect(cam.scale, greaterThan(1.2));
+      clock.pause();
+      final total = m.script.totalSeconds;
+      for (var s = 0.0; s <= total; s += 3) {
+        clock.seek(Duration(microseconds: (s * 1e6).round()));
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(tester.takeException(), isNull, reason: 'at ${s}s');
+      }
+      // A video check: back to the whole picture under its caption.
+      final checks = VarCheckShow.of(m.script);
+      if (checks.isNotEmpty) {
+        final v = checks.first;
+        clock
+          ..seek(Duration(microseconds: ((v.checkFrom + 0.2) * 1e6).round()))
+          ..play();
+        for (var i = 0; i < 90; i++) {
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+        clock.pause();
+        expect(cam.scale, closeTo(1, 0.02));
+      }
+    });
+
+    testWidgets('back to classic eases out to the identity', (tester) async {
+      final clock = PitchClock(vsync: const TestVSync(), pacer: m.script.pacer);
+      addTearDown(clock.dispose);
+      const key = ValueKey('view');
+      final state = await _pump(
+        tester,
+        m: m,
+        clock: clock,
+        key: key,
+        viewStyle: PitchViewStyle.immersive,
+      );
+      clock.seek(const Duration(seconds: 40));
+      for (var i = 0; i < 40; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(state.debugCamera.isIdentity, isFalse);
+      await tester.pumpApp(
+        PitchMatchView(
+          key: key,
+          script: m.script,
+          stadium: pitchStadiumFor(m),
+          clock: clock,
+          names: m.names,
+        ),
+      );
+      for (var i = 0; i < 200 && !state.debugCamera.isIdentity; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(state.debugCamera.isIdentity, isTrue);
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(state.debugCameraRunning, isFalse);
+    });
   });
 }

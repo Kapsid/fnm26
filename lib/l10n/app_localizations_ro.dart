@@ -20519,4 +20519,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Accidentat ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Vizualizare clasică';
+
+  @override
+  String get pitchViewImmersive => 'Vizualizare imersivă';
 }

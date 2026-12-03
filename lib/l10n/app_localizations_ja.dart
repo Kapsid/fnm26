@@ -19357,4 +19357,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return '負傷 ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'クラシック表示';
+
+  @override
+  String get pitchViewImmersive => 'イマーシブ表示';
 }

@@ -20287,4 +20287,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Kontuzja ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Widok klasyczny';
+
+  @override
+  String get pitchViewImmersive => 'Widok immersyjny';
 }

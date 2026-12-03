@@ -5045,5 +5045,7 @@
   "youthLetAssistantPlay": "Để trợ lý chỉ đạo",
   "youthInjuryTitle": "{name} ({team}) chấn thương",
   "youthInjuryBody": "{name} ({team}) dính chấn thương và nghỉ {matches, plural, other{{matches} trận}}. Anh cũng vắng mặt ở đội tuyển quốc gia.",
-  "absenceInjuredWith": "Chấn thương ({team})"
+  "absenceInjuredWith": "Chấn thương ({team})",
+  "pitchViewClassic": "Chế độ xem cổ điển",
+  "pitchViewImmersive": "Chế độ xem nhập vai"
 }

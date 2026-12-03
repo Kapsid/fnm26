@@ -20000,4 +20000,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Sakat ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Klasik görünüm';
+
+  @override
+  String get pitchViewImmersive => 'Sürükleyici görünüm';
 }

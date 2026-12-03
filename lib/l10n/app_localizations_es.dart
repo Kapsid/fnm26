@@ -20200,4 +20200,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String absenceInjuredWith(String team) {
     return 'Lesionado ($team)';
   }
+
+  @override
+  String get pitchViewClassic => 'Vista clásica';
+
+  @override
+  String get pitchViewImmersive => 'Vista inmersiva';
 }
