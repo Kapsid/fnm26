@@ -29,6 +29,8 @@ void main() {
         expect(e.cities[e.openingVenue].city, e.openingCity);
         expect(e.cities[e.finalVenue].city, e.finalCity);
         final fixtures = ClassicFormat.groupFixtures(e);
+        // 1934 and 1938 were knockout from the first match.
+        if (fixtures.isEmpty) continue;
         expect(fixtures.first.city, e.openingCity);
         var turn = 0;
         for (final f in fixtures) {
