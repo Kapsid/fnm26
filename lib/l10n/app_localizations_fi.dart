@@ -20831,4 +20831,82 @@ class AppLocalizationsFi extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Nuorisovuodet ovat ohi, ja paikan aikuisten joukossa ansaitsivat: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Nuorisojoukkueiden historia';
+
+  @override
+  String get youthHistoryEmpty => 'Nuoriso-otteluita ei ole vielä pelattu.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Pelattu $played: voitot $won, tasapelit $drawn, tappiot $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Tehdyt maalit $scored, päästetyt $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Mestaruudet: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Eniten otteluita';
+
+  @override
+  String get youthHistoryTopScorers => 'Maalitykit';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps ottelua, $goals maalia';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'A-maajoukkueeseen';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Maaottelut: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Mestarit';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Voittaja $champion, finalisti $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'MESTARIT. $side voitti $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Tulevaisuus on valoisa. $side nostaa $competition -pokaalin, enkä minä itke, te itkette.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Opetelkaa nimet nyt. $competition voittanut $side on pian A-maajoukkue.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Hienoa, $side voitti $competition. Katsotaan, moniko heistä pelaa A-maaottelun.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name pelasi ensimmäisen A-maaottelunsa';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name nousi nuorisojoukkueidemme kautta, yhteensä $apps ottelua, ja on nyt pelannut A-maajoukkueessa.';
+  }
 }

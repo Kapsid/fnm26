@@ -20654,4 +20654,82 @@ class AppLocalizationsHi extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'उनके युवा वर्ष पूरे हुए और उन्होंने सीनियर पूल में जगह कमाई: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'युवा टीमों का इतिहास';
+
+  @override
+  String get youthHistoryEmpty => 'अभी तक कोई युवा मैच नहीं खेला गया।';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'खेले $played: जीते $won, ड्रॉ $drawn, हारे $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'गोल किए $scored, खाए $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'खिताब: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'सबसे ज़्यादा मैच';
+
+  @override
+  String get youthHistoryTopScorers => 'शीर्ष स्कोरर';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps मैच, $goals गोल';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'सीनियर टीम तक';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'कैप: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'विजेताओं की सूची';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'विजेता $champion, उपविजेता $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'चैंपियन। हमारी $side ने $competition जीत ली।';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'भविष्य उज्ज्वल है। $side ने $competition उठाई और मैं रो नहीं रहा, आप रो रहे हैं।';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'ये नाम अभी याद कर लीजिए। $competition जीतने वाली $side जल्द ही सीनियर टीम होगी।';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'बढ़िया, $side ने $competition जीत ली। अब देखते हैं कितने सीनियर टीम तक पहुँचते हैं।';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name ने सीनियर टीम के लिए पहला मैच खेला';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name हमारी युवा टीमों से निकले, कुल $apps युवा मैच, और अब सीनियर टीम के लिए खेल चुके हैं।';
+  }
 }

@@ -417,6 +417,8 @@ enum MsgKey {
   msgStadiumMovedBody,
   msgYouthGraduatesTitle,
   msgYouthGraduatesBody,
+  msgYouthDebutTitle,
+  msgYouthDebutBody,
 }
 
 /// The words for one [MsgText], in the language of [l].
@@ -866,6 +868,8 @@ String renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.msgYouthCoachCutBody => l.msgYouthCoachCutBody(n(0), s(1)),
     MsgKey.msgYouthGraduatesTitle => l.msgYouthGraduatesTitle,
     MsgKey.msgYouthGraduatesBody => l.msgYouthGraduatesBody(s(0)),
+    MsgKey.msgYouthDebutTitle => l.msgYouthDebutTitle(s(0)),
+    MsgKey.msgYouthDebutBody => l.msgYouthDebutBody(s(0), n(1)),
     MsgKey.msgYouthReportTitle => l.msgYouthReportTitle(s(0), s(1), s(2)),
     MsgKey.msgYouthReportBody => l.msgYouthReportBody(s(0), s(1), s(2), s(3)),
     MsgKey.youthReportNone => l.youthReportNone,

@@ -20665,4 +20665,82 @@ class AppLocalizationsTr extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Altyapı yılları bitti ve A takım havuzunda yeri hak edenler: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Altyapı tarihi';
+
+  @override
+  String get youthHistoryEmpty => 'Henüz altyapı maçı oynanmadı.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Oynanan $played: galibiyet $won, beraberlik $drawn, mağlubiyet $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Atılan gol $scored, yenilen $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Şampiyonluk: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'En çok maça çıkanlar';
+
+  @override
+  String get youthHistoryTopScorers => 'Gol krallığı';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps maç, $goals gol';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'A milli takıma yükselenler';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Milli maç: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Şampiyonlar listesi';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Şampiyon $champion, finalist $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'ŞAMPİYON. $side takımımız $competition şampiyonu oldu.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Gelecek parlak. $side $competition kupasını kaldırdı ve hayır, ağlamıyorum.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Bu isimleri şimdiden ezberleyin. $competition şampiyonu $side takımı yakında A milli takım olacak.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Güzel, $side takımı $competition kazandı. Bakalım kaçı A milli takımda forma giyecek.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name A milli takımda ilk maçına çıktı';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name altyapı milli takımlarımızdan geldi, toplam $apps maç, ve artık A milli takımda da oynadı.';
+  }
 }

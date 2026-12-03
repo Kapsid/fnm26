@@ -20700,4 +20700,82 @@ class AppLocalizationsHu extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Az utánpótlásévek véget értek, a felnőtt keretben helyet érdemeltek ki: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Utánpótlás-történet';
+
+  @override
+  String get youthHistoryEmpty => 'Még nem volt utánpótlásmeccs.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Lejátszott $played: győzelem $won, döntetlen $drawn, vereség $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Lőtt gól $scored, kapott $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Címek: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Legtöbb meccs';
+
+  @override
+  String get youthHistoryTopScorers => 'Góllövőlista';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps meccs, $goals gól';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'A felnőtt válogatottig';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Válogatottság: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Bajnokok';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Győztes $champion, döntős $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'BAJNOKOK. A $side megnyerte: $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Fényes a jövő. A $side magasba emeli a trófeát ($competition), és nem én sírok, ti.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Jegyezzétek meg a neveket. A $side, amely megnyerte ezt: $competition, hamarosan a felnőtt válogatott lesz.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Szép, a $side megnyerte ezt: $competition. Lássuk, hányan jutnak el a felnőtt válogatottig.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name bemutatkozott a felnőtt válogatottban';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name a mi utánpótlás-válogatottjainkon nőtt fel, összesen $apps meccsel, és most a felnőtt válogatottban is pályára lépett.';
+  }
 }

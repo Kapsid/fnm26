@@ -20866,4 +20866,82 @@ class AppLocalizationsPt extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Os anos de formação acabaram e conquistaram um lugar no grupo sénior: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'História da formação';
+
+  @override
+  String get youthHistoryEmpty => 'Ainda não se jogou nenhum jogo da formação.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Jogos $played: vitórias $won, empates $drawn, derrotas $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Golos marcados $scored, sofridos $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Títulos: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Mais jogos';
+
+  @override
+  String get youthHistoryTopScorers => 'Melhores marcadores';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps jogos, $goals golos';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Chegaram à seleção principal';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Internacionalizações: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Palmarés';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Campeão $champion, finalista $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'CAMPEÕES. Os nossos $side vencem o $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'O futuro é brilhante. Os $side erguem o $competition e não, não estou a chorar.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Decorem estes nomes. Os $side que venceram o $competition serão em breve a seleção principal.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Muito bonito, os $side venceram o $competition. Vamos ver quantos chegam à seleção principal.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name estreia-se na seleção principal';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name formou-se nas nossas seleções jovens, $apps jogos ao todo, e já jogou pela seleção principal.';
+  }
 }

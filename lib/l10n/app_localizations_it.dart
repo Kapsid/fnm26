@@ -20857,4 +20857,82 @@ class AppLocalizationsIt extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Gli anni nelle giovanili sono finiti e si sono guadagnati un posto nel gruppo maggiore: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Storia delle giovanili';
+
+  @override
+  String get youthHistoryEmpty => 'Nessuna partita delle giovanili ancora.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Giocate $played: vinte $won, pareggiate $drawn, perse $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Gol fatti $scored, subiti $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Titoli: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Più presenze';
+
+  @override
+  String get youthHistoryTopScorers => 'Capocannonieri';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps partite, $goals gol';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Approdati in nazionale maggiore';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Presenze: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Albo d’oro';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Vincitore $champion, finalista $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'CAMPIONI. La nostra $side vince il $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Il futuro è luminoso. La $side alza il $competition e no, non sto piangendo.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Imparate questi nomi. La $side che ha vinto il $competition sarà presto la nazionale maggiore.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Bello, la $side ha vinto il $competition. Vediamo quanti arriveranno in nazionale maggiore.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name esordisce in nazionale maggiore';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name è cresciuto nelle nostre giovanili, $apps partite in tutto, e ora ha giocato con la nazionale maggiore.';
+  }
 }

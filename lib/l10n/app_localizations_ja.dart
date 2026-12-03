@@ -20014,4 +20014,82 @@ class AppLocalizationsJa extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'ユース年代を終え、A代表候補の座をつかんだ: $names。';
   }
+
+  @override
+  String get youthHistoryTitle => 'ユースの歴史';
+
+  @override
+  String get youthHistoryEmpty => 'ユースの試合はまだありません。';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return '$played試合: $won勝$drawn分$lost敗';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return '得点$scored、失点$conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'タイトル: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => '最多出場';
+
+  @override
+  String get youthHistoryTopScorers => '得点ランキング';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps試合、$goals得点';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'A代表へ';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return '代表出場: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => '歴代優勝';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return '優勝 $champion、準優勝 $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return '優勝。$sideが$competitionを制した。';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return '未来は明るい。$sideが$competitionのトロフィーを掲げた。泣いてない、泣いてるのは君だ。';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return '今のうちに名前を覚えておこう。$competitionを制した$sideは、すぐにA代表になる。';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return '$sideが$competitionで優勝。結構だ。さて、このうち何人がA代表に呼ばれるかな。';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$nameがA代表デビュー';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$nameはユース代表で計$apps試合を戦い、ついにA代表のピッチに立った。';
+  }
 }

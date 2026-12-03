@@ -20728,4 +20728,82 @@ class AppLocalizationsMs extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Zaman belia mereka sudah berakhir dan mereka layak mendapat tempat dalam kumpulan senior: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Sejarah pasukan belia';
+
+  @override
+  String get youthHistoryEmpty => 'Belum ada perlawanan belia.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Main $played: menang $won, seri $drawn, kalah $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Gol dijaringkan $scored, dibolosi $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Gelaran: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Penampilan terbanyak';
+
+  @override
+  String get youthHistoryTopScorers => 'Penjaring terbanyak';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps perlawanan, $goals gol';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Ke pasukan senior';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Caps: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Senarai juara';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Juara $champion, naib juara $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'JUARA. $side kita menjuarai $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Masa depan cerah. $side menjulang $competition dan bukan saya yang menangis.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Ingat nama-nama ini. $side yang menjuarai $competition akan menjadi pasukan senior tidak lama lagi.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Bagus, $side menjuarai $competition. Mari kita lihat berapa ramai yang sampai ke pasukan senior.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name membuat penampilan sulung bersama pasukan senior';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name meningkat melalui pasukan belia kita, $apps perlawanan semuanya, dan kini telah bermain untuk pasukan senior.';
+  }
 }

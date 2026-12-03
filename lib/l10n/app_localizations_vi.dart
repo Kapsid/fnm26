@@ -20600,4 +20600,82 @@ class AppLocalizationsVi extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Những năm ở đội trẻ đã khép lại và họ xứng đáng có chỗ ở đội tuyển chính: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Lịch sử đội trẻ';
+
+  @override
+  String get youthHistoryEmpty => 'Chưa có trận đấu đội trẻ nào.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Đã đấu $played: thắng $won, hòa $drawn, thua $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Bàn thắng $scored, bàn thua $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Danh hiệu: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Ra sân nhiều nhất';
+
+  @override
+  String get youthHistoryTopScorers => 'Vua phá lưới';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps trận, $goals bàn';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Lên đội tuyển quốc gia';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Số trận: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Danh sách vô địch';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Vô địch $champion, á quân $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'VÔ ĐỊCH. Đội $side của chúng ta vô địch $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Tương lai thật tươi sáng. Đội $side nâng cúp $competition, và không, tôi không khóc đâu.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Hãy nhớ những cái tên này. Đội $side vô địch $competition sẽ sớm là đội tuyển quốc gia.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Hay đấy, đội $side vô địch $competition. Giờ xem bao nhiêu người được lên tuyển quốc gia.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name ra mắt đội tuyển quốc gia';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name trưởng thành từ các đội trẻ của chúng ta, tổng cộng $apps trận, và nay đã khoác áo đội tuyển quốc gia.';
+  }
 }

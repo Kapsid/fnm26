@@ -20740,4 +20740,82 @@ class AppLocalizationsNb extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Ungdomsårene er over, og de har fortjent en plass i seniortroppen: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Ungdomshistorikk';
+
+  @override
+  String get youthHistoryEmpty => 'Ingen ungdomskamper spilt ennå.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Spilt $played: vunnet $won, uavgjort $drawn, tapt $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Mål scoret $scored, sluppet inn $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Titler: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Flest kamper';
+
+  @override
+  String get youthHistoryTopScorers => 'Toppscorere';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps kamper, $goals mål';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Videre til A-landslaget';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Landskamper: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Vinnere';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Vinner $champion, toer $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'MESTERE. Vårt $side har vunnet $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Fremtiden er lys. $side løfter $competition, og jeg gråter ikke, det gjør du.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Lær navnene nå. Det $side-laget som vant $competition, er snart A-landslaget.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Fint, $side vant $competition. La oss se hvor mange av dem som får en A-landskamp.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name får sin første A-landskamp';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name kom gjennom ungdomslagene våre, $apps ungdomskamper i alt, og har nå spilt for A-landslaget.';
+  }
 }

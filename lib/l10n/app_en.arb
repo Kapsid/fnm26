@@ -31996,5 +31996,170 @@
         "type": "String"
       }
     }
+  },
+  "youthHistoryTitle": "Youth history",
+  "@youthHistoryTitle": {
+    "description": "Youth teams stage 4: the youth history screen title."
+  },
+  "youthHistoryEmpty": "No youth matches played yet.",
+  "@youthHistoryEmpty": {
+    "description": "Youth teams stage 4: the youth history before any youth match."
+  },
+  "youthHistoryRecord": "Played {played}: won {won}, drawn {drawn}, lost {lost}",
+  "@youthHistoryRecord": {
+    "description": "Youth teams stage 4: a youth side's all-time record.",
+    "placeholders": {
+      "played": {
+        "type": "int"
+      },
+      "won": {
+        "type": "int"
+      },
+      "drawn": {
+        "type": "int"
+      },
+      "lost": {
+        "type": "int"
+      }
+    }
+  },
+  "youthHistoryGoals": "Goals scored {scored}, conceded {conceded}",
+  "@youthHistoryGoals": {
+    "description": "Youth teams stage 4: a youth side's all-time goals for and against.",
+    "placeholders": {
+      "scored": {
+        "type": "int"
+      },
+      "conceded": {
+        "type": "int"
+      }
+    }
+  },
+  "youthHistoryTitles": "Titles: {count}",
+  "@youthHistoryTitles": {
+    "description": "Youth teams stage 4: how many championships a youth side has won.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthHistoryMostApps": "Most appearances",
+  "@youthHistoryMostApps": {
+    "description": "Youth teams stage 4: heading over a youth side's most capped players."
+  },
+  "youthHistoryTopScorers": "Top scorers",
+  "@youthHistoryTopScorers": {
+    "description": "Youth teams stage 4: heading over a youth side's top scorers."
+  },
+  "youthHistoryApps": "{apps} matches, {goals} goals",
+  "@youthHistoryApps": {
+    "description": "Youth teams stage 4: a player's youth matches and goals.",
+    "placeholders": {
+      "apps": {
+        "type": "int"
+      },
+      "goals": {
+        "type": "int"
+      }
+    }
+  },
+  "youthHistoryGraduates": "On to the senior side",
+  "@youthHistoryGraduates": {
+    "description": "Youth teams stage 4: heading over the youth players since capped by the senior side."
+  },
+  "youthHistoryCaps": "Caps: {caps}",
+  "@youthHistoryCaps": {
+    "description": "Youth teams stage 4: a graduate's senior caps.",
+    "placeholders": {
+      "caps": {
+        "type": "int"
+      }
+    }
+  },
+  "youthHistoryHonours": "Roll of honour",
+  "@youthHistoryHonours": {
+    "description": "Youth teams stage 4: heading over the youth championships' roll of honour."
+  },
+  "youthHistoryFinal": "Winner {champion}, runner-up {runnerUp}",
+  "@youthHistoryFinal": {
+    "description": "Youth teams stage 4: a youth championship's winner and runner-up.",
+    "placeholders": {
+      "champion": {
+        "type": "String"
+      },
+      "runnerUp": {
+        "type": "String"
+      }
+    }
+  },
+  "yYouthTitle0": "CHAMPIONS. Our {side} have won the {competition}.",
+  "@yYouthTitle0": {
+    "description": "Y post (wire): one of our youth sides has won its championship. side is U-21 or U-19.",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "yYouthTitle1": "The future is bright. {side} lift the {competition} and I am not crying, you are.",
+  "@yYouthTitle1": {
+    "description": "Y post (fan): one of our youth sides has won its championship.",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "yYouthTitle2": "Learn these names now. The {side} who won the {competition} will be the senior side soon enough.",
+  "@yYouthTitle2": {
+    "description": "Y post: one of our youth sides has won its championship (measured voice).",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "yYouthTitle3": "Lovely, the {side} won the {competition}. Now let us see how many of them get a senior cap.",
+  "@yYouthTitle3": {
+    "description": "Y post: one of our youth sides has won its championship (sceptical voice).",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "msgYouthDebutTitle": "{name} wins his first senior cap",
+  "@msgYouthDebutTitle": {
+    "description": "Youth teams stage 4: inbox title when a former youth player wins his first senior cap.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "msgYouthDebutBody": "{name} came through our youth sides, {apps} youth matches in all, and has now played for the senior team.",
+  "@msgYouthDebutBody": {
+    "description": "Youth teams stage 4: inbox body when a former youth player wins his first senior cap; apps are his youth matches.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "apps": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -46,16 +46,33 @@ class _YouthHubTabletLayoutState extends ConsumerState<_YouthHubTabletLayout> {
         onBack: () => context.canPop()
             ? context.pop()
             : context.go('${Routes.hub}?careerId=$careerId'),
-        trailing: OutlinedButton.icon(
-          key: const Key('youthHub.settings'),
-          onPressed: () =>
-              context.push('${Routes.youthSetup}?careerId=$careerId'),
-          icon: const Icon(Icons.settings_outlined, size: 18),
-          label: Text(l.youthSetupStepTitle),
-          style: OutlinedButton.styleFrom(
-            foregroundColor: AppColors.primary,
-            side: const BorderSide(color: AppColors.outlineVariant),
-          ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            OutlinedButton.icon(
+              key: const Key('youthHub.history'),
+              onPressed: () =>
+                  context.push('${Routes.youthHistory}?careerId=$careerId'),
+              icon: const Icon(Icons.emoji_events_outlined, size: 18),
+              label: Text(l.youthHistoryTitle),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.primary,
+                side: const BorderSide(color: AppColors.outlineVariant),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            OutlinedButton.icon(
+              key: const Key('youthHub.settings'),
+              onPressed: () =>
+                  context.push('${Routes.youthSetup}?careerId=$careerId'),
+              icon: const Icon(Icons.settings_outlined, size: 18),
+              label: Text(l.youthSetupStepTitle),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.primary,
+                side: const BorderSide(color: AppColors.outlineVariant),
+              ),
+            ),
+          ],
         ),
         child: DetailPaneScope(
           controller: _pane,

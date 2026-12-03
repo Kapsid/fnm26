@@ -20852,4 +20852,82 @@ class AppLocalizationsNl extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Hun jeugdjaren zitten erop en ze hebben een plek in de seniorenselectie verdiend: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Jeugdgeschiedenis';
+
+  @override
+  String get youthHistoryEmpty => 'Nog geen jeugdwedstrijden gespeeld.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Gespeeld $played: gewonnen $won, gelijk $drawn, verloren $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Doelpunten voor $scored, tegen $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Titels: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Meeste wedstrijden';
+
+  @override
+  String get youthHistoryTopScorers => 'Topscorers';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps wedstrijden, $goals doelpunten';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Door naar het eerste elftal';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Interlands: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Erelijst';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Winnaar $champion, finalist $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'KAMPIOEN. Onze $side wint het $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'De toekomst is stralend. $side tilt het $competition omhoog en nee, ik huil niet.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Onthoud deze namen. De $side die het $competition won, is straks het eerste elftal.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Mooi, $side won het $competition. Eens zien hoeveel er ooit een interland spelen.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name maakt zijn debuut in het eerste elftal';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name kwam door onze jeugdteams, $apps jeugdwedstrijden in totaal, en heeft nu voor het eerste elftal gespeeld.';
+  }
 }

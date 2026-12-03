@@ -20868,4 +20868,82 @@ class AppLocalizationsEs extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Sus años juveniles han terminado y se han ganado un sitio en el grupo absoluto: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Historia juvenil';
+
+  @override
+  String get youthHistoryEmpty => 'Aún no se ha jugado ningún partido juvenil.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Jugados $played: ganados $won, empatados $drawn, perdidos $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Goles a favor $scored, en contra $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Títulos: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Más partidos';
+
+  @override
+  String get youthHistoryTopScorers => 'Máximos goleadores';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps partidos, $goals goles';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'A la selección absoluta';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Internacionalidades: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Palmarés';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Campeón $champion, subcampeón $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'CAMPEONES. Nuestra $side gana el $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'El futuro es brillante. La $side levanta el $competition y no, no estoy llorando.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Apréndanse estos nombres. La $side que ganó el $competition será pronto la selección absoluta.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Precioso, la $side ganó el $competition. A ver cuántos llegan a la absoluta.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name debuta con la absoluta';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name se formó en nuestras categorías inferiores, $apps partidos en total, y ya ha jugado con la absoluta.';
+  }
 }

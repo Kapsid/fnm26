@@ -20067,4 +20067,82 @@ class AppLocalizationsKo extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return '유스 시절을 마치고 성인 대표 후보 자리를 얻은 선수: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => '유스 역사';
+
+  @override
+  String get youthHistoryEmpty => '아직 유스 경기가 없습니다.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return '$played경기: $won승 $drawn무 $lost패';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return '득점 $scored, 실점 $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return '우승: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => '최다 출전';
+
+  @override
+  String get youthHistoryTopScorers => '득점 순위';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps경기 $goals골';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'A대표팀으로';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'A매치: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => '역대 우승';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return '우승 $champion, 준우승 $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return '우승. 우리 $side 대표팀이 $competition 정상에 올랐다.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return '미래가 밝다. $side 대표팀이 $competition 트로피를 들었다. 나 안 운다, 너희가 우는 거지.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return '이 이름들을 기억해 두자. $competition에서 우승한 $side 대표팀이 곧 A대표팀이 된다.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return '좋다, $side 대표팀이 $competition에서 우승했다. 이제 몇 명이나 A매치에 나설지 보자.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name, A대표팀 데뷔';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name은 유스 대표팀에서 모두 $apps경기를 뛰었고, 이제 A대표팀에서도 뛰었다.';
+  }
 }

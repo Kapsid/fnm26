@@ -31619,6 +31619,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Their youth years are over, and they have earned a place in the senior pool: {names}.'**
   String msgYouthGraduatesBody(String names);
+
+  /// Youth teams stage 4: the youth history screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Youth history'**
+  String get youthHistoryTitle;
+
+  /// Youth teams stage 4: the youth history before any youth match.
+  ///
+  /// In en, this message translates to:
+  /// **'No youth matches played yet.'**
+  String get youthHistoryEmpty;
+
+  /// Youth teams stage 4: a youth side's all-time record.
+  ///
+  /// In en, this message translates to:
+  /// **'Played {played}: won {won}, drawn {drawn}, lost {lost}'**
+  String youthHistoryRecord(int played, int won, int drawn, int lost);
+
+  /// Youth teams stage 4: a youth side's all-time goals for and against.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals scored {scored}, conceded {conceded}'**
+  String youthHistoryGoals(int scored, int conceded);
+
+  /// Youth teams stage 4: how many championships a youth side has won.
+  ///
+  /// In en, this message translates to:
+  /// **'Titles: {count}'**
+  String youthHistoryTitles(int count);
+
+  /// Youth teams stage 4: heading over a youth side's most capped players.
+  ///
+  /// In en, this message translates to:
+  /// **'Most appearances'**
+  String get youthHistoryMostApps;
+
+  /// Youth teams stage 4: heading over a youth side's top scorers.
+  ///
+  /// In en, this message translates to:
+  /// **'Top scorers'**
+  String get youthHistoryTopScorers;
+
+  /// Youth teams stage 4: a player's youth matches and goals.
+  ///
+  /// In en, this message translates to:
+  /// **'{apps} matches, {goals} goals'**
+  String youthHistoryApps(int apps, int goals);
+
+  /// Youth teams stage 4: heading over the youth players since capped by the senior side.
+  ///
+  /// In en, this message translates to:
+  /// **'On to the senior side'**
+  String get youthHistoryGraduates;
+
+  /// Youth teams stage 4: a graduate's senior caps.
+  ///
+  /// In en, this message translates to:
+  /// **'Caps: {caps}'**
+  String youthHistoryCaps(int caps);
+
+  /// Youth teams stage 4: heading over the youth championships' roll of honour.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll of honour'**
+  String get youthHistoryHonours;
+
+  /// Youth teams stage 4: a youth championship's winner and runner-up.
+  ///
+  /// In en, this message translates to:
+  /// **'Winner {champion}, runner-up {runnerUp}'**
+  String youthHistoryFinal(String champion, String runnerUp);
+
+  /// Y post (wire): one of our youth sides has won its championship. side is U-21 or U-19.
+  ///
+  /// In en, this message translates to:
+  /// **'CHAMPIONS. Our {side} have won the {competition}.'**
+  String yYouthTitle0(String side, String competition);
+
+  /// Y post (fan): one of our youth sides has won its championship.
+  ///
+  /// In en, this message translates to:
+  /// **'The future is bright. {side} lift the {competition} and I am not crying, you are.'**
+  String yYouthTitle1(String side, String competition);
+
+  /// Y post: one of our youth sides has won its championship (measured voice).
+  ///
+  /// In en, this message translates to:
+  /// **'Learn these names now. The {side} who won the {competition} will be the senior side soon enough.'**
+  String yYouthTitle2(String side, String competition);
+
+  /// Y post: one of our youth sides has won its championship (sceptical voice).
+  ///
+  /// In en, this message translates to:
+  /// **'Lovely, the {side} won the {competition}. Now let us see how many of them get a senior cap.'**
+  String yYouthTitle3(String side, String competition);
+
+  /// Youth teams stage 4: inbox title when a former youth player wins his first senior cap.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wins his first senior cap'**
+  String msgYouthDebutTitle(String name);
+
+  /// Youth teams stage 4: inbox body when a former youth player wins his first senior cap; apps are his youth matches.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} came through our youth sides, {apps} youth matches in all, and has now played for the senior team.'**
+  String msgYouthDebutBody(String name, int apps);
 }
 
 class _AppLocalizationsDelegate

@@ -1347,15 +1347,27 @@ reach the senior pool). Everything user-facing stays behind `kYouthTeams`.
 ### Stage 4: honours, history, press, polish
 
 - **Youth history** (`/youth-history`, from the youth hub): the roll of
-  honour of every youth championship (`youth_honours`, the manager's nation
-  highlighted), each side's record (`youth_fixtures`) and its most capped
-  and top scorers (`youth_player_stats`). Phone and tablet.
+  honour of the youth championships the nation's sides played in
+  (`youth_honours`, the manager's nation highlighted), each side's record
+  (`youth_fixtures`, a shoot-out counts as a draw), titles, most
+  appearances and top scorers (`youth_player_stats`), and the youth players
+  since capped by the senior side. Phone and tablet (a shell route, so it is
+  in `tabletReadyPaths` and the route sweep; the full-screen sweep covers
+  only `Routes.fullScreen`).
 - **Press**: a Y post when the manager's nation wins a youth title
   (`YTemplate.youthTitle`, four wordings), dated on the final. Youth titles
   stay out of milestones and the fans' mood (they are not the senior
   side's).
 - **Debut moments**: the first senior appearance of a player with youth
   matches for the manager's nation files one inbox item
-  (`youthDebut:<id>`), whatever the youth pop-ups say.
+  (`youthDebut:<id>`), whatever the youth pop-ups say. Only while the cap is
+  fresh (at most 2 caps when the sync first sees it), so a player capped
+  before he ever played youth football is not reported; a watched boy's
+  `watch:debut` message takes precedence.
 - **Balance**: the numbers above; the coach's match bonus (0 / +1 / +2,
-  caretaker -2) and the cut noise are unchanged.
+  caretaker -2) and the cut noise are unchanged. Checked with
+  `youth_development_test`: 400 boys of 58..77 after forty youth matches at
+  a 7.1 average gain +148 overall points in all under an elite coach and
+  +116 under a basic one (about a third of a point a boy, never above the
+  1.1.2 cap of 2). Kept: youth football should show on the best prospects
+  and never outgrow senior starts. The senior fingerprint is unchanged.

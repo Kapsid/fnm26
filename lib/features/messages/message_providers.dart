@@ -30,6 +30,7 @@ import 'package:fnm/features/messages/youth_star_news.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/squad/captain_providers.dart';
+import 'package:fnm/features/squad/youth_history_providers.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_watch_providers.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart';
@@ -990,6 +991,43 @@ class MessageService {
             ),
           );
         }
+      }
+    }
+
+    // A boy who came through the youth sides winning his first senior cap
+    // (youth teams stage 4). Filed once, while the cap is fresh: a player
+    // first seen here with more caps was capped before he ever played youth
+    // football, and that is no debut of theirs.
+    if (_ref.read(youthTeamsEnabledProvider)) {
+      final capped = await youthGraduatesCapped(
+        _ref,
+        careerId,
+        career.nationId,
+      );
+      final filed = {...existing, for (final d in drafts) d.key};
+      for (final e in capped.entries) {
+        final key = 'youthDebut:${e.key}';
+        if (filed.contains(key) || filed.contains('watch:debut:${e.key}')) {
+          continue;
+        }
+        if (e.value.caps > youthDebutFreshCaps) continue;
+        final p = await playerRepo.byId(
+          e.key,
+          agingYears: agingYears,
+          saveSeed: career.rngSeed,
+          careerId: career.id,
+        );
+        if (p == null) continue;
+        drafts.add(
+          _Draft(
+            key,
+            'milestone',
+            MsgText(MsgKey.msgYouthDebutTitle, [p.name]),
+            MsgText(MsgKey.msgYouthDebutBody, [p.name, e.value.apps]),
+            career.inGameDate.year,
+            5,
+          ),
+        );
       }
     }
 

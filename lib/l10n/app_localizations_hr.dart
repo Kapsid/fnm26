@@ -21090,4 +21090,82 @@ class AppLocalizationsHr extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Godine u mladima su iza njih, a mjesto u seniorskom bazenu zaslužili su: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Povijest mladih reprezentacija';
+
+  @override
+  String get youthHistoryEmpty => 'Još nije odigrana nijedna utakmica mladih.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Odigrano $played: pobjede $won, neriješeno $drawn, porazi $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Postignuti golovi $scored, primljeni $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Naslovi: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Najviše nastupa';
+
+  @override
+  String get youthHistoryTopScorers => 'Najbolji strijelci';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return 'utakmice $apps, golovi $goals';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Do A reprezentacije';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Nastupi: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Popis prvaka';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Pobjednik $champion, finalist $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'PRVACI. Naša $side osvojila je $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Budućnost je svijetla. $side podiže $competition, a ja ne plačem, vi plačete.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Zapamtite ova imena. $side koja je osvojila $competition uskoro će biti A reprezentacija.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Lijepo, $side je osvojila $competition. Da vidimo koliko će ih zaigrati za A reprezentaciju.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name upisao prvi nastup za A reprezentaciju';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name je prošao naše mlade reprezentacije, ukupno utakmica $apps, i sada je zaigrao za A reprezentaciju.';
+  }
 }

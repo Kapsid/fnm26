@@ -20784,4 +20784,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Their youth years are over, and they have earned a place in the senior pool: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Youth history';
+
+  @override
+  String get youthHistoryEmpty => 'No youth matches played yet.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Played $played: won $won, drawn $drawn, lost $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Goals scored $scored, conceded $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Titles: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Most appearances';
+
+  @override
+  String get youthHistoryTopScorers => 'Top scorers';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps matches, $goals goals';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'On to the senior side';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Caps: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Roll of honour';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Winner $champion, runner-up $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'CHAMPIONS. Our $side have won the $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'The future is bright. $side lift the $competition and I am not crying, you are.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Learn these names now. The $side who won the $competition will be the senior side soon enough.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Lovely, the $side won the $competition. Now let us see how many of them get a senior cap.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name wins his first senior cap';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name came through our youth sides, $apps youth matches in all, and has now played for the senior team.';
+  }
 }

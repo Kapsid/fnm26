@@ -20867,4 +20867,83 @@ class AppLocalizationsEl extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Τα χρόνια τους στις μικρές ομάδες τελείωσαν και κέρδισαν θέση στο ρόστερ των ανδρών: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Ιστορία μικρών ομάδων';
+
+  @override
+  String get youthHistoryEmpty =>
+      'Δεν έχει γίνει ακόμη κανένας αγώνας μικρών ομάδων.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Αγώνες $played: νίκες $won, ισοπαλίες $drawn, ήττες $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Γκολ υπέρ $scored, κατά $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Τίτλοι: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Περισσότερες συμμετοχές';
+
+  @override
+  String get youthHistoryTopScorers => 'Σκόρερ';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps αγώνες, $goals γκολ';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Στην πρώτη ομάδα';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Συμμετοχές: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Πίνακας πρωταθλητών';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Νικητής $champion, φιναλίστ $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'ΠΡΩΤΑΘΛΗΤΕΣ. Η $side μας κατέκτησε το $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Το μέλλον είναι λαμπρό. Η $side σήκωσε το $competition και δεν κλαίω εγώ, εσείς κλαίτε.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Μάθετε αυτά τα ονόματα. Η $side που κατέκτησε το $competition θα είναι σύντομα η πρώτη ομάδα.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Ωραία, η $side κατέκτησε το $competition. Ας δούμε πόσοι θα παίξουν στην πρώτη ομάδα.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name: πρώτη συμμετοχή με την πρώτη ομάδα';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return 'Ο $name πέρασε από τις μικρές μας ομάδες, $apps αγώνες συνολικά, και τώρα έπαιξε με την πρώτη ομάδα.';
+  }
 }

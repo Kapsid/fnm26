@@ -20401,4 +20401,82 @@ class AppLocalizationsTh extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'ปีในทีมเยาวชนจบลงแล้ว และพวกเขาได้ที่ในทีมชุดใหญ่: $names';
   }
+
+  @override
+  String get youthHistoryTitle => 'ประวัติทีมเยาวชน';
+
+  @override
+  String get youthHistoryEmpty => 'ยังไม่มีการแข่งขันของทีมเยาวชน';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'ลงเล่น $played: ชนะ $won เสมอ $drawn แพ้ $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'ยิงได้ $scored เสีย $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'แชมป์: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'ลงเล่นมากที่สุด';
+
+  @override
+  String get youthHistoryTopScorers => 'ดาวซัลโว';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps นัด $goals ประตู';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'ก้าวสู่ทีมชุดใหญ่';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'ติดทีมชาติ: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'ทำเนียบแชมป์';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'แชมป์ $champion รองแชมป์ $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'แชมป์ ทีม $side ของเราคว้าแชมป์ $competition';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'อนาคตสดใส ทีม $side ชูถ้วย $competition และฉันไม่ได้ร้องไห้นะ';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'จำชื่อเหล่านี้ไว้ ทีม $side ที่คว้าแชมป์ $competition จะเป็นทีมชุดใหญ่ในไม่ช้า';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'ดีมาก ทีม $side คว้าแชมป์ $competition มาดูกันว่าจะมีกี่คนได้ติดทีมชุดใหญ่';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name ลงเล่นให้ทีมชุดใหญ่เป็นครั้งแรก';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name ผ่านทีมเยาวชนของเรามา รวม $apps นัด และตอนนี้ได้ลงเล่นให้ทีมชุดใหญ่แล้ว';
+  }
 }

@@ -21189,4 +21189,82 @@ class AppLocalizationsRo extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Anii de tineret s-au încheiat, iar un loc în lotul de seniori și-au câștigat: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Istoria echipelor de tineret';
+
+  @override
+  String get youthHistoryEmpty => 'Nu s-a jucat încă niciun meci de tineret.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Jucate $played: victorii $won, egaluri $drawn, înfrângeri $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Goluri marcate $scored, primite $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Titluri: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Cele mai multe meciuri';
+
+  @override
+  String get youthHistoryTopScorers => 'Golgheteri';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return 'meciuri $apps, goluri $goals';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Promovați la prima reprezentativă';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Selecții: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Palmares';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Câștigătoare $champion, finalistă $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'CAMPIONI. Echipa noastră $side câștigă $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Viitorul arată bine. $side ridică trofeul $competition și nu, nu plâng.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Rețineți aceste nume. Echipa $side care a câștigat $competition va fi curând prima reprezentativă.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Frumos, $side a câștigat $competition. Să vedem câți ajung la prima reprezentativă.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name debutează la prima reprezentativă';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name a trecut prin echipele noastre de tineret, în total meciuri $apps, și acum a jucat pentru prima reprezentativă.';
+  }
 }

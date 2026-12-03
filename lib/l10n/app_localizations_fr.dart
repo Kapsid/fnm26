@@ -20948,4 +20948,82 @@ class AppLocalizationsFr extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Leurs années chez les jeunes sont finies et ils ont gagné leur place dans le groupe senior : $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Histoire des équipes de jeunes';
+
+  @override
+  String get youthHistoryEmpty => 'Aucun match des jeunes joué pour l’instant.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Joués $played : $won victoires, $drawn nuls, $lost défaites';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Buts marqués $scored, encaissés $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Titres : $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Les plus capés';
+
+  @override
+  String get youthHistoryTopScorers => 'Meilleurs buteurs';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps matchs, $goals buts';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Passés en équipe A';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Sélections : $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Palmarès';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Vainqueur $champion, finaliste $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'CHAMPIONS. Nos $side remportent le $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'L’avenir est radieux. Les $side soulèvent le $competition et non, je ne pleure pas.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Retenez ces noms. Les $side vainqueurs du $competition seront bientôt l’équipe A.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Charmant, les $side ont gagné le $competition. Voyons combien seront sélectionnés en équipe A.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name honore sa première sélection en équipe A';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name est passé par nos équipes de jeunes, $apps matchs au total, et vient de jouer en équipe A.';
+  }
 }

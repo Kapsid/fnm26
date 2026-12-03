@@ -21067,4 +21067,82 @@ class AppLocalizationsAr extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'انتهت سنوات الناشئين، واستحقوا مكانًا في قائمة الكبار: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'تاريخ الناشئين';
+
+  @override
+  String get youthHistoryEmpty => 'لم تُلعب أي مباراة للناشئين بعد.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'لعب $played: فاز $won، تعادل $drawn، خسر $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'الأهداف المسجلة $scored، المستقبلة $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'الألقاب: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'الأكثر مشاركة';
+
+  @override
+  String get youthHistoryTopScorers => 'الهدافون';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps مباراة، $goals هدف';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'إلى المنتخب الأول';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'المباريات الدولية: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'سجل الأبطال';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'البطل $champion، الوصيف $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'أبطال. فريقنا $side يتوج بلقب $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'المستقبل مشرق. $side يرفع كأس $competition ولست أنا من يبكي.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'احفظوا هذه الأسماء الآن. فريق $side الذي فاز بـ$competition سيكون المنتخب الأول قريبًا.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'جميل، فاز فريق $side بـ$competition. لنرَ الآن كم منهم سيلعب للمنتخب الأول.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name يخوض أول مباراة دولية مع المنتخب الأول';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return 'تدرّج $name في منتخبات الناشئين، بمجموع $apps مباراة، وقد لعب الآن للمنتخب الأول.';
+  }
 }

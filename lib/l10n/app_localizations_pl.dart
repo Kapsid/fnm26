@@ -20955,4 +20955,83 @@ class AppLocalizationsPl extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Lata w młodzieżówce minęły, a miejsce w kadrze seniorów wywalczyli: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Historia młodzieżówek';
+
+  @override
+  String get youthHistoryEmpty =>
+      'Nie rozegrano jeszcze żadnego meczu młodzieżówki.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Rozegrane $played: wygrane $won, remisy $drawn, porażki $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Gole strzelone $scored, stracone $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Tytuły: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Najwięcej występów';
+
+  @override
+  String get youthHistoryTopScorers => 'Najlepsi strzelcy';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return 'mecze $apps, gole $goals';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Do pierwszej reprezentacji';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Występy: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Lista zwycięzców';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Zwycięzca $champion, finalista $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'MISTRZOWIE. Nasza $side wygrywa $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Przyszłość jest jasna. $side unosi $competition, a ja nie płaczę, to wy.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Zapamiętajcie te nazwiska. $side, która wygrała $competition, wkrótce będzie pierwszą reprezentacją.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Pięknie, $side wygrała $competition. Zobaczymy, ilu z nich zagra w pierwszej reprezentacji.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name debiutuje w pierwszej reprezentacji';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name przeszedł przez nasze młodzieżówki, łącznie mecze $apps, a teraz zagrał w pierwszej reprezentacji.';
+  }
 }

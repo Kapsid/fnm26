@@ -20912,4 +20912,82 @@ class AppLocalizationsDe extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Ihre Nachwuchsjahre sind vorbei, einen Platz im A-Kader-Pool haben sie sich verdient: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Nachwuchs-Historie';
+
+  @override
+  String get youthHistoryEmpty => 'Noch keine Nachwuchsspiele gespielt.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Spiele $played: $won Siege, $drawn Remis, $lost Niederlagen';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Tore erzielt $scored, kassiert $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Titel: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Die meisten Einsätze';
+
+  @override
+  String get youthHistoryTopScorers => 'Torjäger';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps Spiele, $goals Tore';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Weiter in die A-Nationalmannschaft';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Länderspiele: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Siegerliste';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Sieger $champion, Finalist $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'MEISTER. Unsere $side gewinnt die $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Die Zukunft ist hell. Die $side holt die $competition und ich weine nicht, ihr weint.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Merkt euch diese Namen. Die $side, die die $competition gewonnen hat, ist bald die A-Mannschaft.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Schön, die $side hat die $competition gewonnen. Mal sehen, wie viele davon je ein A-Länderspiel machen.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name feiert sein Debüt in der A-Nationalmannschaft';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name kam durch unsere Nachwuchsteams, insgesamt $apps Spiele, und hat jetzt für die A-Mannschaft gespielt.';
+  }
 }

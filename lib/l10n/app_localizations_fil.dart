@@ -20789,4 +20789,82 @@ class AppLocalizationsFil extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Tapos na ang kanilang mga taon sa kabataan at nakamit nila ang puwesto sa senior pool: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Kasaysayan ng kabataan';
+
+  @override
+  String get youthHistoryEmpty => 'Wala pang larong pangkabataan.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Nilaro $played: panalo $won, tabla $drawn, talo $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Gol na naiskor $scored, naipasok ng kalaban $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Mga titulo: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Pinakamaraming laro';
+
+  @override
+  String get youthHistoryTopScorers => 'Nangungunang taga-iskor';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps laban, $goals gol';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Patungo sa senior na koponan';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Mga cap: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Mga kampeon';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Kampeon $champion, ikalawa $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'KAMPEON. Panalo ang ating $side sa $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Maliwanag ang kinabukasan. Itinaas ng $side ang $competition at hindi ako umiiyak, kayo.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Tandaan na ang mga pangalang ito. Ang $side na nanalo sa $competition ang magiging senior na koponan.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Ayos, nanalo ang $side sa $competition. Tingnan natin ilan sa kanila ang aabot sa senior na koponan.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return 'Unang laro ni $name sa senior na koponan';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return 'Dumaan si $name sa ating mga koponang pangkabataan, $apps laro lahat, at naglaro na siya para sa senior na koponan.';
+  }
 }

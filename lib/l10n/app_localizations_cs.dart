@@ -21131,4 +21131,82 @@ class AppLocalizationsCs extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Mládežnická léta skončila a místo v seniorském kádru si vysloužili: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Historie mládežnických týmů';
+
+  @override
+  String get youthHistoryEmpty => 'Zatím se nehrál žádný mládežnický zápas.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Odehráno $played: výhry $won, remízy $drawn, prohry $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Vstřelené góly $scored, obdržené $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Tituly: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Nejvíce zápasů';
+
+  @override
+  String get youthHistoryTopScorers => 'Nejlepší střelci';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return 'zápasy $apps, góly $goals';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Do seniorského týmu';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Starty za áčko: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Síň slávy';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Vítěz $champion, finalista $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'MISTŘI. Naše $side vyhrála $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Budoucnost je světlá. $side zvedá nad hlavu $competition a já nebrečím, to vy.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Pamatujte si ta jména. $side, která vyhrála $competition, bude brzy tvořit áčko.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Krásné, $side vyhrála $competition. Teď uvidíme, kolik z nich si zahraje za áčko.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name si připsal první start za áčko';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name prošel našimi mládežnickými týmy, celkem zápasy $apps, a teď nastoupil za áčko.';
+  }
 }

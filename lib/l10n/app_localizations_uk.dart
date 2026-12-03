@@ -21088,4 +21088,82 @@ class AppLocalizationsUk extends AppLocalizations {
   String msgYouthGraduatesBody(String names) {
     return 'Молодіжні роки позаду, місце в основному резерві заслужили: $names.';
   }
+
+  @override
+  String get youthHistoryTitle => 'Історія молодіжних збірних';
+
+  @override
+  String get youthHistoryEmpty => 'Молодіжні матчі ще не зіграно.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Зіграно $played: перемоги $won, нічиї $drawn, поразки $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Голи забито $scored, пропущено $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Титули: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Найбільше матчів';
+
+  @override
+  String get youthHistoryTopScorers => 'Найкращі бомбардири';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return 'матчі $apps, голи $goals';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Дійшли до першої збірної';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Матчі за збірну: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Список переможців';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Переможець $champion, фіналіст $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'ЧЕМПІОНИ. Наша $side виграла $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Майбутнє світле. $side піднімає трофей $competition, і ні, я не плачу.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Запам’ятайте ці імена. $side, що виграла $competition, скоро стане першою збірною.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Чудово, $side виграла $competition. Подивимося, скільки з них зіграють за першу збірну.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name дебютував за першу збірну';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name пройшов наші молодіжні збірні, усього матчів $apps, і тепер зіграв за першу збірну.';
+  }
 }
