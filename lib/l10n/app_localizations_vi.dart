@@ -19368,7 +19368,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Mọi giải đấu kinh điển: chơi lại cả các Giải vô địch thế giới 1982, 1986, 1990, 2002 và 2010 với lễ bốc thăm thật.';
+      'Mọi giải đấu kinh điển: chơi lại cả các Giải vô địch thế giới 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 và 2010 với lễ bốc thăm thật.';
 
   @override
   String get editorClassicBlurb =>
@@ -19517,4 +19517,1183 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'Một cầu thủ đá chính của họ hay dính chấn thương.';
+
+  @override
+  String get teamU21Label => 'U21';
+
+  @override
+  String get teamU19Label => 'U19';
+
+  @override
+  String get youthTeamsTitle => 'Các đội trẻ';
+
+  @override
+  String get youthTeamRunByYou => 'Bạn tự dẫn dắt đội này';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'Sinh từ năm $year trở về sau';
+  }
+
+  @override
+  String get youthTeamSquad => 'Đội hình';
+
+  @override
+  String get youthTeamShortSquad =>
+      'Không đủ cầu thủ hợp lệ: bổ sung từ lứa dưới';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Nhường cho đội tuyển quốc gia';
+
+  @override
+  String get youthTacticFollowSenior => 'Chơi như đội tuyển quốc gia';
+
+  @override
+  String get youthPhilosophyTitle => 'Triết lý';
+
+  @override
+  String get youthPhilosophyResults => 'Kết quả là trên hết';
+
+  @override
+  String get youthPhilosophyBalanced => 'Cân bằng';
+
+  @override
+  String get youthPhilosophyDevelopment => 'Ưu tiên lứa trẻ nhất';
+
+  @override
+  String get youthSetupIntro =>
+      'Giao từng đội cho HLV của liên đoàn, hoặc tự dẫn dắt. Bạn có thể đổi bất cứ lúc nào.';
+
+  @override
+  String get youthSetupRunMyself => 'Tôi sẽ tự dẫn dắt';
+
+  @override
+  String get youthSetupCoach => 'HLV';
+
+  @override
+  String get youthSetupCoachSub =>
+      'HLV của liên đoàn chọn đội hình và chỉ đạo các trận đấu';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Chất lượng HLV: $tier, theo cấp Học viện trẻ';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'HLV của liên đoàn dẫn dắt đội này';
+
+  @override
+  String get youthCoachReadOnly =>
+      'HLV của liên đoàn dẫn dắt đội này. Hãy tự dẫn dắt để thay đổi chiến thuật và danh sách triệu tập.';
+
+  @override
+  String get teamSeniorLabel => 'Đội tuyển';
+
+  @override
+  String get hubEventYouthSetupSub => 'Chọn người dẫn dắt U21 và U19';
+
+  @override
+  String get tourYouthBody =>
+      'Giao từng đội trẻ cho HLV của liên đoàn, hoặc tự dẫn dắt. Bạn có thể đổi bất cứ lúc nào.';
+
+  @override
+  String get youthUseOwnTactic => 'Dùng chiến thuật riêng';
+
+  @override
+  String get youthSetupFollow => 'Theo dõi kết quả đội trẻ';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Kết quả đội trẻ hiện trong lịch và kết quả';
+
+  @override
+  String get youthSetupPopups => 'Thông báo và tin nhắn';
+
+  @override
+  String get youthSetupPopupsSub => 'Báo cáo ngắn sau mỗi trận đội trẻ';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Nhóm $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Loại khỏi nhóm $team';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return 'Loại $count';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: quá nhiều cầu thủ trong nhóm';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return 'Nhóm $team có $count cầu thủ trong khi chỉ có chỗ cho $max. Hãy loại những người không cần ở màn hình các đội trẻ.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String team) {
+    return 'HLV rút gọn nhóm $team';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Để giữ nhóm ở mức $max, HLV đã loại: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'Ai dẫn dắt các đội trẻ?';
+
+  @override
+  String get youthSetupBack => 'Quay lại';
+
+  @override
+  String get youthSetupContinue => 'Tiếp tục';
+
+  @override
+  String get youthHubTitle => 'Trung tâm trẻ';
+
+  @override
+  String get youthTabOverview => 'Tổng quan';
+
+  @override
+  String get youthTabPyramid => 'Kim tự tháp';
+
+  @override
+  String get youthBadgeCoach => 'HLV';
+
+  @override
+  String get youthBadgeMine => 'TÔI DẪN DẮT';
+
+  @override
+  String get youthNoForm => 'Chưa có trận nào';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return 'Nhóm $team vượt giới hạn $count. Chạm để loại cầu thủ';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Các trận sắp tới';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Các giải trẻ sắp khởi tranh: trận đấu sẽ hiện ở đây.';
+
+  @override
+  String get youthKnockingTitle => 'Gõ cửa đội tuyển quốc gia';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count năm nay';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Giải đấu';
+
+  @override
+  String get youthCompetitionsEmpty => 'Chưa có giải trẻ nào diễn ra.';
+
+  @override
+  String get youthInstructionsTitle => 'Chỉ đạo của bạn cho HLV';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'Đội tuyển quốc gia: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'Cầu thủ mang sự quen thuộc với hệ thống lên đội tuyển quốc gia.';
+
+  @override
+  String get youthPriorityTitle => 'Cầu thủ ưu tiên';
+
+  @override
+  String get youthPriorityAdd => 'Thêm';
+
+  @override
+  String get youthReleaseForSenior =>
+      'Nhường cho đội tuyển quốc gia: luôn luôn';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'Bạn vượt giới hạn $count. Hãy loại cầu thủ để về trong giới hạn.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Đề xuất loại';
+
+  @override
+  String get youthFilterAll => 'Tất cả';
+
+  @override
+  String get youthFilterMovingUp => 'Lên U21';
+
+  @override
+  String get youthRelease => 'Loại';
+
+  @override
+  String get youthUndo => 'Hoàn tác';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Loại thêm $count';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Tuổi $age';
+  }
+
+  @override
+  String get compYouthU21 => 'Giải vô địch U-21 châu lục';
+
+  @override
+  String get compYouthU19 => 'Giải vô địch U-19 châu lục';
+
+  @override
+  String get compWorldU20 => 'Giải vô địch thế giới U-20';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score trước $opponent';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. Bàn thắng: $scorers. Cầu thủ xuất sắc: $best. Chấn thương: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'không có';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'Đề xuất: $name đã sẵn sàng cho đội tuyển quốc gia.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'Đề xuất: cho $name nghỉ sau va chạm.';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'Đề xuất: sau thất bại này cần xem lại kế hoạch.';
+
+  @override
+  String get youthRecKeepGoing => 'Đề xuất: không thay đổi, cứ thế tiếp tục.';
+
+  @override
+  String get youthTakeOverMatch => 'Tự chỉ đạo trận đấu';
+
+  @override
+  String get youthLetAssistantPlay => 'Để trợ lý chỉ đạo';
+
+  @override
+  String get compSouthernAfricanCup => 'Cúp Nam Phi châu';
+
+  @override
+  String get matchTinySouthernAfrica => 'Nam Phi';
+
+  @override
+  String get tourZoneSouthernAfrica => 'NAM PHI CHÂU';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Kỳ tiếp theo diễn ra vào tháng 6 và tháng 7 năm $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Lễ bốc thăm $cup đã diễn ra. Cuối tháng 6 bạn gặp $rivals, $host là chủ nhà.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: vào thẳng tứ kết';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Lễ bốc thăm $cup đã diễn ra. Là một trong sáu đội hạt giống, bạn bỏ qua vòng bảng và vào thẳng tứ kết vào tháng 7, $host là chủ nhà.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Vô địch Cúp Nam Phi châu';
+
+  @override
+  String get achTitleSouthernDesc => 'Vô địch Cúp Nam Phi châu.';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return 'Bốc thăm vòng loại $cup';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return 'Vòng loại $cup $year đã được bốc thăm. Bảng của bạn: $rivals. Các đội nhất bảng và đội nhì xuất sắc nhất giành vé.';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup, kỳ thứ hai';
+  }
+
+  @override
+  String get resultsStageFirstRound => 'Vòng một';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Vòng một châu Á: $opponent hai lượt trận';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Lượt đi và lượt về vào tháng Chín. Đội thắng chung cuộc vào vòng bảng thứ hai; đội thua bị loại khỏi vòng loại giải vô địch thế giới nhưng vẫn tranh vé dự giải vô địch châu lục.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Vòng hai đã được bốc thăm. Bảng của bạn: $rivals. Hai đội đầu mỗi bảng vào vòng ba vòng loại giải vô địch thế giới và giành vé thẳng dự $cup; các đội còn lại tiếp tục tranh vé $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Vòng play-off: $opponent hai lượt trận';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Lượt đi và lượt về vào tháng Chín, tranh suất vào vòng cuối vòng loại $cup. Nếu hòa tổng tỷ số sẽ đá hiệp phụ và luân lưu.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Vòng cuối vòng loại $cup đã được bốc thăm. Bảng của bạn: $rivals. Chỉ các đội nhất bảng giành vé.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Giấc mơ vô địch thế giới khép lại';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Bị loại khỏi vòng loại giải vô địch thế giới $year. Vẫn còn $cup để tranh đấu.';
+  }
+
+  @override
+  String get campaignFallenGiantTitle => 'Gã khổng lồ sụp đổ';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Tây Ban Nha, từ hạng 40, chỉ với cầu thủ dưới 22 tuổi, trong hai chu kỳ';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Một vụ bê bối ở liên đoàn đã quật ngã thế hệ cũ: mọi cầu thủ kỳ cựu đều bị cấm, và quốc gia từng thống trị thế giới khởi đầu ở hạng 40 bảng xếp hạng. Ban lãnh đạo đã trao chiếc áo cho lớp trẻ. Trong hai chu kỳ, bạn chỉ được chọn cầu thủ dưới 22 tuổi, và báo chí đã gọi đây là cuộc tái thiết vĩ đại. Hãy đưa họ đến một Giải vô địch thế giới, rồi vào bán kết và, nếu các chàng trai đã sẵn sàng, đến chức vô địch.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Vô địch Giải vô địch thế giới trong hai chu kỳ';
+
+  @override
+  String get campaignStars1FallenGiant =>
+      'Giành vé dự một kỳ Giải vô địch thế giới';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Vào bán kết một kỳ Giải vô địch thế giới';
+
+  @override
+  String get campaignStars3FallenGiant => 'Vô địch Giải vô địch thế giới';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Luật: chỉ được chọn cầu thủ dưới $age tuổi, dù bạn chọn hay ai chọn thay bạn. Cầu thủ bị loại trong mùa giải anh ấy tròn $age tuổi.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Chỉ dưới $age tuổi: thế hệ cũ bị cấm, và không ai từ $age tuổi trở lên được triệu tập.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Ban lãnh đạo gọi đây là cuộc tái thiết của thế kỷ, và báo chí đã thôi hỏi về vụ bê bối.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Cuộc tái thiết chưa xong. Ban lãnh đạo cảm ơn sự kiên nhẫn của bạn, và những cầu thủ trẻ bạn tin tưởng sẽ không quên điều đó.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Nam Cực XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Nam Cực gia nhập châu Đại Dương với đội hình là nhân viên các trạm nghiên cứu, trong năm mươi chu kỳ';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Thành viên mới nhất của châu Đại Dương không có thành phố, câu lạc bộ hay lịch sử bóng đá. Đội hình của họ là các nhà khoa học, kỹ sư, đầu bếp và phi công của các trạm nghiên cứu, và họ đá sân nhà trên những mặt sân đóng băng ở tận cùng thế giới. Mỗi điểm là một thành công. Hãy đưa họ đi xa nhất có thể: điểm đầu tiên, trận thắng đầu tiên và một ngày nào đó là vòng chung kết vòng loại châu Đại Dương.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Giành điểm đầu tiên cho Nam Cực';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Giành điểm đầu tiên trong một trận chính thức';
+
+  @override
+  String get campaignStars2Antarctica => 'Thắng trận chính thức đầu tiên';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Vào vòng cuối vòng loại Giải vô địch thế giới khu vực châu Đại Dương';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Các trạm nghe tin qua radio. Đâu đó trên băng, một đầu bếp vẫn đang ăn mừng.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Lần này băng đã thắng. Các trạm vẫn tự hào về bạn.';
+
+  @override
+  String get campaignFirstGoal => 'Bàn thắng chính thức đầu tiên';
+
+  @override
+  String get campaignFirstPoint => 'Điểm đầu tiên';
+
+  @override
+  String get campaignFirstWin => 'Trận thắng đầu tiên';
+
+  @override
+  String get campaignFirstFinalRound => 'Vòng cuối châu Đại Dương';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Tiếp theo: $milestone';
+  }
+
+  @override
+  String get classicNationEastGermany => 'Đông Đức';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Đông Ấn Hà Lan';
+
+  @override
+  String get classicFinalRound => 'Vòng chung kết bảng';
+
+  @override
+  String get classicReplay => 'Đá lại';
+
+  @override
+  String get classicRuleKnockout => 'Loại trực tiếp từ vòng đầu';
+
+  @override
+  String get classicRuleReplays => 'Trận hòa sau hiệp phụ sẽ được đá lại';
+
+  @override
+  String get classicRuleSeeded =>
+      'Hai đội hạt giống mỗi bảng chỉ gặp các đội không phải hạt giống';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Không có trận chung kết: bảng chung kết bốn đội quyết định ngôi vô địch';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Vòng bảng thứ hai: hai đội nhất bảng gặp nhau ở chung kết';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Không có trận tranh hạng ba';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) chấn thương';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches trận',
+    );
+    return '$name ($team) dính chấn thương và nghỉ $_temp0. Anh cũng vắng mặt ở đội tuyển quốc gia.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Chấn thương ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Chế độ xem cổ điển';
+
+  @override
+  String get pitchViewImmersive => 'Chế độ xem nhập vai';
+
+  @override
+  String msgStadiumEmptyTitle(String stadium) {
+    return 'Ghế trống tại $stadium';
+  }
+
+  @override
+  String msgStadiumEmptyBody(String stadium, int percent) {
+    return 'Báo chí đếm những khoảng trống: $stadium chỉ kín $percent%. Một sân vắng nửa giúp đội ít hơn, và cả nước đã nhận ra.';
+  }
+
+  @override
+  String msgStadiumMovedTitle(String stadium) {
+    return 'Trận đấu dời khỏi $stadium';
+  }
+
+  @override
+  String msgStadiumMovedBody(String from, String to) {
+    return 'Mặt sân ở $from không thể thi đấu nên trận đấu chuyển sang $to. Hãy sửa mặt sân từ trang sân vận động.';
+  }
+
+  @override
+  String get st2Title => 'Sân vận động';
+
+  @override
+  String st2Overline(String nation) {
+    return 'Liên đoàn · $nation';
+  }
+
+  @override
+  String get st2Attendance => 'Khán giả';
+
+  @override
+  String st2FillChange(String change) {
+    return '$change so với chu kỳ trước';
+  }
+
+  @override
+  String get st2NoCrowdYet => 'chưa có trận sân nhà';
+
+  @override
+  String get st2GatePerMatch => 'Tiền vé/trận';
+
+  @override
+  String get st2ForWorks => 'Cho xây dựng';
+
+  @override
+  String get st2FreeFunds => 'quỹ khả dụng';
+
+  @override
+  String get st2AttendanceLink => 'Khán giả và giá vé';
+
+  @override
+  String get st2National => 'Quốc gia';
+
+  @override
+  String st2CityLevel(String city, int level) {
+    return '$city · cấp $level';
+  }
+
+  @override
+  String get st2Seats => 'chỗ';
+
+  @override
+  String get st2Filled => 'lấp đầy';
+
+  @override
+  String get st2Condition => 'tình trạng';
+
+  @override
+  String st2OtherGrounds(int count) {
+    return 'Sân khác · $count';
+  }
+
+  @override
+  String get st2BuildNew => '+ Xây mới';
+
+  @override
+  String st2GroundSub(String city, String seats, int percent) {
+    return '$city · $seats · kín $percent%';
+  }
+
+  @override
+  String st2GroundSubNone(String city, String seats) {
+    return '$city · $seats · chưa tổ chức trận nào';
+  }
+
+  @override
+  String get st2TagKotel => 'chảo lửa';
+
+  @override
+  String st2TagRebuild(int percent) {
+    return 'cải tạo $percent%';
+  }
+
+  @override
+  String st2TagCondition(int value) {
+    return 'tình trạng $value';
+  }
+
+  @override
+  String get st2TagNewRegion => 'vùng mới';
+
+  @override
+  String get st2TagUsual => 'quen thuộc';
+
+  @override
+  String get st2TagRisk => 'rủi ro';
+
+  @override
+  String get st2TagExperiment => 'thử nghiệm';
+
+  @override
+  String st2ArtLabel(String ground) {
+    return 'Hình vẽ $ground';
+  }
+
+  @override
+  String get st2FanZoneSign => 'FAN ZONE';
+
+  @override
+  String get st2DetailTitle => 'Chi tiết sân';
+
+  @override
+  String st2NationalSub(String city) {
+    return 'Sân quốc gia · $city';
+  }
+
+  @override
+  String get st2Day => 'Ngày';
+
+  @override
+  String get st2Night => 'Đêm';
+
+  @override
+  String get st2TabCondition => 'Tình trạng';
+
+  @override
+  String get st2TabAttendance => 'Khán giả';
+
+  @override
+  String get st2TabHistory => 'Lịch sử';
+
+  @override
+  String get st2TotalCondition => 'Tình trạng chung';
+
+  @override
+  String get st2PartPitch => 'Mặt sân';
+
+  @override
+  String get st2PartStands => 'Khán đài';
+
+  @override
+  String get st2PartRoof => 'Mái che';
+
+  @override
+  String get st2PartFacilities => 'Tiện nghi và VIP';
+
+  @override
+  String get st2PartAccess => 'Lối vào và giao thông';
+
+  @override
+  String get st2PitchNote =>
+      'Mặt sân xuống cấp sau mỗi trận. Dưới 50 lối chơi bị ảnh hưởng; dưới 25 trận đấu phải dời đi.';
+
+  @override
+  String get st2Capacity => 'Sức chứa';
+
+  @override
+  String st2LevelOfFive(int level) {
+    return 'cấp $level/5';
+  }
+
+  @override
+  String get st2Upkeep => 'Bảo trì / chu kỳ';
+
+  @override
+  String get st2UpkeepNote => 'tăng theo tuổi';
+
+  @override
+  String get st2Rebuild => 'Cải tạo và nâng cấp';
+
+  @override
+  String st2RepairCost(String cost) {
+    return 'Sửa · $cost';
+  }
+
+  @override
+  String st2RepairAsk(String cost) {
+    return 'Sửa với giá $cost? Tiền lấy từ quỹ khả dụng.';
+  }
+
+  @override
+  String get st2RepairGo => 'Sửa';
+
+  @override
+  String get st2Repaired => 'Đã sửa trong chu kỳ này';
+
+  @override
+  String get st2Last6 => '6 trận gần nhất ở đây';
+
+  @override
+  String get st2NoMatchesHere => 'Chưa có trận sân nhà nào ở đây.';
+
+  @override
+  String st2HomeRecord(int won, int drawn, int lost) {
+    return 'Thành tích ở đây: $won thắng, $drawn hòa, $lost thua.';
+  }
+
+  @override
+  String get st2FullBoost =>
+      'Một sân kín và náo nhiệt mang lại lợi thế sân nhà lớn hơn.';
+
+  @override
+  String st2CycleN(int n) {
+    return 'Chu kỳ $n';
+  }
+
+  @override
+  String st2HistoryModule(String module) {
+    return 'Đã đặt: $module';
+  }
+
+  @override
+  String get st2HistoryBuilt => 'Sân được xây xong';
+
+  @override
+  String st2HistoryEnlarged(String seats) {
+    return 'Mở rộng lên $seats chỗ';
+  }
+
+  @override
+  String st2HistoryReduced(String seats) {
+    return 'Thu hẹp còn $seats chỗ';
+  }
+
+  @override
+  String st2HistoryRecord(String crowd, String opponent) {
+    return 'Kỷ lục khán giả $crowd (gặp $opponent)';
+  }
+
+  @override
+  String get st2NoHistory => 'Chưa có công trình nào ở đây.';
+
+  @override
+  String get st2RebuildTitle => 'Cải tạo sân';
+
+  @override
+  String get st2ModSecondTier => 'Tầng khán đài thứ hai';
+
+  @override
+  String get st2ModRoof => 'Mái che khán đài';
+
+  @override
+  String get st2ModHybrid => 'Cỏ lai và hệ thống sưởi';
+
+  @override
+  String get st2ModLights => 'Hệ thống đèn mới';
+
+  @override
+  String get st2ModVip => 'Phòng VIP và tiện nghi';
+
+  @override
+  String get st2ModFanZone => 'Fan zone và giao thông';
+
+  @override
+  String st2EffSecondTier(String seats) {
+    return '+$seats chỗ · thi công làm giảm sức chứa một chu kỳ';
+  }
+
+  @override
+  String get st2EffRoof =>
+      'bầu không khí +6% · mưa gió không làm khán giả vắng';
+
+  @override
+  String get st2EffHybrid => 'mặt sân lên 95 ngay · hao mòn chậm một nửa';
+
+  @override
+  String get st2EffLights => 'trận buổi tối · tiền vé +4%';
+
+  @override
+  String get st2EffVip => 'tiền vé +12% · bớt vài chỗ';
+
+  @override
+  String get st2EffFanZone => 'lấp đầy +5% · dễ đến từ khu vực';
+
+  @override
+  String get st2ReadyNow => 'xong ngay';
+
+  @override
+  String st2ReadyCycles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'xong sau $count chu kỳ',
+      one: 'xong ở chu kỳ sau',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get st2Built => 'đã xây';
+
+  @override
+  String get st2Building => 'đang xây';
+
+  @override
+  String get st2Cost => 'Chi phí';
+
+  @override
+  String get st2NoteNothing => 'Chọn hạng mục cần xây.';
+
+  @override
+  String get st2NoteOk =>
+      'Trả ngay từ quỹ khả dụng. Chi phí bảo trì tăng thêm trừ vào thu nhập sân.';
+
+  @override
+  String st2NoteOver(String funds, String over) {
+    return 'Chỉ còn $funds: thiếu $over.';
+  }
+
+  @override
+  String get st2NoteThisCycle =>
+      'Mỗi sân một lần cải tạo mỗi chu kỳ: ở đây đang thi công.';
+
+  @override
+  String get st2NoteUnder => 'Sân này vẫn đang được xây.';
+
+  @override
+  String get st2Order => 'Đặt thi công';
+
+  @override
+  String get st2OverBudget => 'Vượt ngân sách';
+
+  @override
+  String get st2Ordered => 'Đã đặt thi công.';
+
+  @override
+  String get st2VenueTitle => 'Chọn sân';
+
+  @override
+  String st2VenueQuestion(String opponent) {
+    return 'Đá với $opponent ở đâu?';
+  }
+
+  @override
+  String get st2FanInterest => 'Sự quan tâm';
+
+  @override
+  String get st2InterestHigh => 'cao';
+
+  @override
+  String get st2InterestMid => 'vừa';
+
+  @override
+  String get st2InterestLow => 'thấp';
+
+  @override
+  String get st2Form => 'Phong độ';
+
+  @override
+  String get st2FormW => 'T';
+
+  @override
+  String get st2FormD => 'H';
+
+  @override
+  String get st2FormL => 'B';
+
+  @override
+  String get st2Opponent => 'Đối thủ';
+
+  @override
+  String st2VenueSub(String city, String seats) {
+    return '$city · $seats';
+  }
+
+  @override
+  String st2VenueSubNational(String city, String seats) {
+    return '$city · $seats · quốc gia';
+  }
+
+  @override
+  String st2VenueSubSoldOut(String city, String seats, String interest) {
+    return '$city · $seats · hết vé, nhu cầu $interest';
+  }
+
+  @override
+  String st2VenueSubCondition(String city, String seats, int value) {
+    return '$city · $seats · tình trạng $value';
+  }
+
+  @override
+  String st2VenueSubNew(String city, String seats) {
+    return '$city · $seats · lâu rồi đội chưa đá ở đây';
+  }
+
+  @override
+  String get st2Crowd => 'khán giả';
+
+  @override
+  String get st2Atmosphere => 'không khí';
+
+  @override
+  String get st2Gate => 'tiền vé';
+
+  @override
+  String get st2Board => 'Ban lãnh đạo:';
+
+  @override
+  String get st2BoardUsual => 'Lựa chọn quen thuộc. Không ai thắc mắc.';
+
+  @override
+  String get st2BoardKotel =>
+      'Sân nhỏ, kín và náo nhiệt. Thắng ở đây sẽ làm ban lãnh đạo hài lòng.';
+
+  @override
+  String get st2BoardRisk =>
+      'Sân đang xuống cấp. Mất điểm ở đây sẽ bị quy trách nhiệm.';
+
+  @override
+  String get st2BoardExperiment =>
+      'Một vùng mới. Thắng được tín nhiệm; thua sẽ bị trừ nặng hơn thường lệ.';
+
+  @override
+  String st2Confirm(String ground) {
+    return 'Đá tại $ground';
+  }
+
+  @override
+  String get st2NoVenue => 'Hiện không có trận sân nhà nào cần chọn sân.';
+
+  @override
+  String get st2ChooseGround => 'Chọn sân';
+
+  @override
+  String get st2AttTitle => 'Khán giả';
+
+  @override
+  String get st2FillAndForm => 'Lấp đầy và phong độ';
+
+  @override
+  String get st2LegendFill => 'lấp đầy';
+
+  @override
+  String get st2LegendForm => 'phong độ';
+
+  @override
+  String get st2NoRows => 'Chu kỳ này chưa có khán giả sân nhà.';
+
+  @override
+  String get st2LagNote =>
+      'Khán giả phản ứng với kết quả chậm khoảng hai trận. Niềm tin đã mất quay lại chậm hơn lúc mất đi.';
+
+  @override
+  String get st2Factors => 'Điều gì tác động nhu cầu';
+
+  @override
+  String get st2FactorsNone => 'Hiện ra khi sắp có trận sân nhà.';
+
+  @override
+  String get st2FacForm => 'Phong độ đội';
+
+  @override
+  String get st2FacAppeal => 'Sức hút đối thủ';
+
+  @override
+  String get st2FacOccasion => 'Tầm quan trọng trận đấu';
+
+  @override
+  String get st2FacMood => 'Tâm trạng cổ động viên';
+
+  @override
+  String get st2FacCondition => 'Tình trạng sân';
+
+  @override
+  String get st2FacPrice => 'Giá vé';
+
+  @override
+  String get st2FacNovelty => 'Vùng mới';
+
+  @override
+  String get st2FacWeather => 'Thời tiết';
+
+  @override
+  String get st2Record => 'Kỷ lục chu kỳ';
+
+  @override
+  String get st2Lowest => 'Thấp nhất';
+
+  @override
+  String st2RecordSub(String opponent, String ground) {
+    return '$opponent · $ground';
+  }
+
+  @override
+  String st2LowestSub(String opponent, String city, int percent) {
+    return '$opponent · $city ($percent%)';
+  }
+
+  @override
+  String get st2Prices => 'Giá vé';
+
+  @override
+  String get st2PriceNote => 'cao hơn = nhiều tiền hơn, ít khán giả hơn';
+
+  @override
+  String get st2PriceLow => 'Thấp';
+
+  @override
+  String get st2PriceNormal => 'Bình thường';
+
+  @override
+  String get st2PriceHigh => 'Cao';
+
+  @override
+  String get youthDevTitle => 'Phát triển trẻ';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start lúc $age tuổi, nay $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps trận, $goals bàn';
+  }
+
+  @override
+  String get youthDevNone => 'Chưa có trận đấu trẻ nào';
+
+  @override
+  String get youthDevForm => 'Điểm số gần đây ở đội trẻ';
+
+  @override
+  String get youthDevPotential => 'Khoảng tiềm năng';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return 'từ $low đến $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Chấn thương ở đội trẻ: $count (vắng $matches trận)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Số trận trẻ năm nay: $count, được tính vào sự phát triển từ tháng 12 tới';
+  }
+
+  @override
+  String get youthPromoteAction => 'Đưa lên đội tuyển chính';
+
+  @override
+  String get youthPromoteDone => 'Trong đội tuyển chính';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name gia nhập đội tuyển chính vĩnh viễn. Cậu vẫn có thể chơi cho các đội trẻ khi còn đủ điều kiện.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Học viên tốt nghiệp học viện lên đội tuyển chính';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Những năm ở đội trẻ đã khép lại và họ xứng đáng có chỗ ở đội tuyển chính: $names.';
+  }
+
+  @override
+  String get youthHistoryTitle => 'Lịch sử đội trẻ';
+
+  @override
+  String get youthHistoryEmpty => 'Chưa có trận đấu đội trẻ nào.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Đã đấu $played: thắng $won, hòa $drawn, thua $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Bàn thắng $scored, bàn thua $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Danh hiệu: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Ra sân nhiều nhất';
+
+  @override
+  String get youthHistoryTopScorers => 'Vua phá lưới';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps trận, $goals bàn';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Lên đội tuyển quốc gia';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Số trận: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Danh sách vô địch';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Vô địch $champion, á quân $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'VÔ ĐỊCH. Đội $side của chúng ta vô địch $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Tương lai thật tươi sáng. Đội $side nâng cúp $competition, và không, tôi không khóc đâu.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Hãy nhớ những cái tên này. Đội $side vô địch $competition sẽ sớm là đội tuyển quốc gia.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Hay đấy, đội $side vô địch $competition. Giờ xem bao nhiêu người được lên tuyển quốc gia.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name ra mắt đội tuyển quốc gia';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name trưởng thành từ các đội trẻ của chúng ta, tổng cộng $apps trận, và nay đã khoác áo đội tuyển quốc gia.';
+  }
 }

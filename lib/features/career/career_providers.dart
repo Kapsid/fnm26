@@ -30,6 +30,8 @@ import 'package:fnm/domain/repositories/player_repository.dart'
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
+import 'package:fnm/domain/services/competition/afc_qualifying.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/ground_names.dart';
@@ -59,6 +61,7 @@ import 'package:fnm/features/federation/youth_hand.dart';
 import 'package:fnm/features/hub/hub_event.dart' show worldCupQualDrawKind;
 import 'package:fnm/features/hub/objective_providers.dart'
     show briefRulesV2Kind, briefRulesV3Kind, briefRulesV4Kind;
+import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/tournaments/city_providers.dart'
     show hostVenuesV2Kind;
 import 'package:fnm/features/world_managers/world_manager_markers.dart';
@@ -333,6 +336,11 @@ class CareerService {
     /// save's do.
     bool calendar2 = true,
 
+    /// Whether its first cycle plays the youth championships (1.2.0, see
+    /// `YouthCalendar.kind`), when the youth teams are on. Defaults to true;
+    /// its rollovers stamp the mark as every save's do.
+    bool youthCompetitions = true,
+
     /// Whether its first cycle, on the 1.1.2 calendar, runs Europe's World
     /// Championship qualifying in the real UEFA shape
     /// (`UefaWcPlayoffs.kind2`). Defaults to true; a test passes false to
@@ -351,6 +359,18 @@ class CareerService {
     /// Asian Championship (`RegionalCups.cal2Kind`). Defaults to true; a
     /// test whose seed was found on the old dates passes false.
     bool regionalCal2 = true,
+
+    /// Whether North America's and Africa's championships are biennial from
+    /// its first cycle (`ContinentalBiennial.kind`; only with [calendar2]).
+    /// Defaults to true; a test whose world was pinned on one edition a
+    /// cycle passes false. Its rollovers stamp it as every save's do.
+    bool continentalBiennial = true,
+
+    /// Whether Asia qualifies on the real five-round shape from its first
+    /// cycle (`AfcQualifying.kind`; only with [calendar2]). Defaults to
+    /// true; a test whose world was pinned on the shape before passes false.
+    /// Its rollovers stamp it as every save's do.
+    bool afcQualifying = true,
 
     /// Whether its first cycle plays the 1.1.2 difficulty (see
     /// `BigGameDifficulty.kind`). Defaults to true. A test passes false to
@@ -567,6 +587,11 @@ class CareerService {
     // Its calendar is the four-year rhythm of Calendar2 (see calendar2Kind),
     // read by the calendar built below.
     if (calendar2) await comp.markDrawWatched(career.id, 0, calendar2Kind);
+    // And its youth championships from the first cycle (1.2.0, while the
+    // youth teams are on; see `YouthCalendar.kind`).
+    if (youthCompetitions) {
+      await _ref.read(youthSeasonServiceProvider).stamp(career.id, 0);
+    }
     // And Europe's World Championship qualifying in the real UEFA shape.
     if (calendar2 && euroQuali2) {
       await comp.markDrawWatched(career.id, 0, UefaWcPlayoffs.kind2);
@@ -579,6 +604,15 @@ class CareerService {
     // And its regional cups clear of the Asian Championship.
     if (regionalCal2) {
       await comp.markDrawWatched(career.id, 0, RegionalCups.cal2Kind);
+    }
+    // And North America's and Africa's championships twice a cycle, read
+    // by the calendar built below.
+    if (calendar2 && continentalBiennial) {
+      await comp.markDrawWatched(career.id, 0, ContinentalBiennial.kind);
+    }
+    // And Asia's five-round qualifying, read by the calendar built below.
+    if (calendar2 && afcQualifying) {
+      await comp.markDrawWatched(career.id, 0, AfcQualifying.kind);
     }
     // Its big games and its own talent's growth follow the 1.1.2 difficulty
     // (see BigGameDifficulty and GrowthDifficulty), with the manager's hand
@@ -666,6 +700,7 @@ class CareerService {
     // A cycle on the 1.1.2 rhythm (see calendar2Kind); one without the mark
     // is built exactly as before.
     final cal2 = await isCalendar2(comp, careerId, cycle);
+    final biennial = await ContinentalBiennial.isOn(comp, careerId, cycle);
     int rankOf(Nation n) => rankById?[n.id] ?? n.ranking;
     final byConfederation = <Confederation, List<Nation>>{};
     for (final n in nations) {
@@ -694,6 +729,41 @@ class CareerService {
     for (final confederation in Confederation.values) {
       final cont = ContinentalCups.byConfederation[confederation];
       if (cont == null) continue;
+      // A biennial championship (North America's, Africa's) qualifies each
+      // edition its own way (see [buildBiennialQualifying]); only its first
+      // edition's campaign is drawn with the calendar.
+      // Asia on the five-round shape (see [AfcQualifying]): its first round
+      // opens the cycle; the second round, and the Asian Championship's own
+      // stage, are drawn as the rounds before them are played out.
+      if (confederation == Confederation.asia &&
+          cal2 &&
+          await AfcQualifying.isOn(comp, careerId, cycle)) {
+        await buildAfcFirstRound(
+          comp: comp,
+          nations: nations,
+          careerId: careerId,
+          rngSeed: rngSeed,
+          cycle: cycle,
+          wcYear: wcYear,
+          rankById: rankById,
+        );
+        continue;
+      }
+      if (biennial && ContinentalBiennial.twoEditions(confederation)) {
+        await buildBiennialQualifying(
+          comp: comp,
+          nations: nations,
+          careerId: careerId,
+          rngSeed: rngSeed,
+          cycle: cycle,
+          wcYear: wcYear,
+          confederation: confederation,
+          edition: 0,
+          rankById: rankById,
+          nationsCupTiers: nationsCupTiers,
+        );
+        continue;
+      }
       final contFinalsStart = DateTime(
         continentalFinalsYear(cycle),
         cont.month,
@@ -987,24 +1057,32 @@ class CareerService {
     Map<int, int>? rankById,
     Set<int> noJuneNationIds = const {},
     List<List<int>>? drawnGroups,
+    int groupSize = 6,
+    int? groupCount,
+    int edition = 0,
   }) async {
     final balanced = await isCalendar2(comp, careerId, cycle);
+    // A second edition (a biennial championship's) draws off a stream of
+    // its own; the first keeps the one every campaign always had.
+    final editionTerm = edition * 0xB1E2;
     final cq = const ScheduleGenerator().generate(
       drawnGroups: drawnGroups,
       balancedHomeAway: balanced,
       confederation: confederation,
       nations: field,
-      rngSeed: rngSeed ^ (cycle * 0x71) ^ 0xCAFE,
+      rngSeed: rngSeed ^ (cycle * 0x71) ^ 0xCAFE ^ editionTerm,
       start: start,
       // Groups of six (ten matchdays) spread qualifying across a season
       // instead of finishing in three months, so friendlies fall into shorter
-      // gaps between phases rather than one long block.
-      groupSize: 6,
+      // gaps between phases rather than one long block. A biennial
+      // championship's are of four, as the real ones are.
+      groupSize: groupSize,
+      groupCount: groupCount,
       rankById: rankById,
       windows: (
         start: start,
         deadline: deadline,
-        seed: rngSeed ^ (cycle * 0x71) ^ 0xCAFE ^ _fluidSalt,
+        seed: rngSeed ^ (cycle * 0x71) ^ 0xCAFE ^ _fluidSalt ^ editionTerm,
         fillAll: false,
       ),
       noJuneNationIds: noJuneNationIds,
@@ -1019,7 +1097,314 @@ class CareerService {
       cycle: cycle,
       kind: CompetitionKind.continentalQualifying,
       fixtureRound: 'CQ',
+      edition: edition,
     );
+  }
+
+  /// Asia's World Championship qualifying field on the five-round shape
+  /// (see [AfcQualifying]): every member but a World Championship host,
+  /// best ranked first.
+  static List<int> afcField({
+    required List<Nation> nations,
+    required int wcYear,
+    required int rngSeed,
+    required int Function(Nation) rankOf,
+  }) {
+    final wcHosts = WorldCupHosts.worldCupHostIds(
+      year: wcYear,
+      nations: nations,
+      seed: rngSeed,
+    ).toSet();
+    final field = [
+      for (final n in nations)
+        if (n.confederation == Confederation.asia && !wcHosts.contains(n.id)) n,
+    ]..sort((a, b) => rankOf(a).compareTo(rankOf(b)));
+    return [for (final n in field) n.id];
+  }
+
+  /// Opens Asia's qualifying on the five-round shape (see [AfcQualifying]):
+  /// the first round's ties, both legs, in September W-4, or straight to
+  /// the second round when the field needs no first round.
+  static Future<void> buildAfcFirstRound({
+    required CompetitionRepository comp,
+    required List<Nation> nations,
+    required int careerId,
+    required int rngSeed,
+    required int cycle,
+    required int wcYear,
+    Map<int, int>? rankById,
+  }) async {
+    int rankOf(Nation n) => rankById?[n.id] ?? n.ranking;
+    final field = afcField(
+      nations: nations,
+      wcYear: wcYear,
+      rngSeed: rngSeed,
+      rankOf: rankOf,
+    );
+    final ties = AfcQualifying.r1Ties(field);
+    if (ties.isEmpty) {
+      await buildAfcSecondRound(
+        comp: comp,
+        nations: nations,
+        careerId: careerId,
+        rngSeed: rngSeed,
+        cycle: cycle,
+        wcYear: wcYear,
+        field: field,
+        rankById: rankById,
+      );
+      return;
+    }
+    final (first, second) = AfcQualifying.r1Days(wcYear);
+    await comp.createKnockout(
+      careerId: careerId,
+      cycle: cycle,
+      confederation: Confederation.asia,
+      kind: CompetitionKind.continentalPlayoff,
+      name: AfcQualifying.playoffName,
+      pairings: ties,
+      date: first,
+      firstRound: AfcQualifying.r1Leg1,
+    );
+    await comp.addKnockoutFixtures(
+      careerId: careerId,
+      round: AfcQualifying.r1Leg2,
+      kind: CompetitionKind.continentalPlayoff,
+      confederation: Confederation.asia,
+      pairings: [for (final (h, a) in ties) (a, h)],
+      date: second,
+    );
+  }
+
+  /// Asia's second round (see [AfcQualifying]): [field] (the first round's
+  /// winners and the sides with a bye) in nine groups of four, home and
+  /// away, October W-4 to June W-3. Asia's continental qualifying, edition 0.
+  static Future<void> buildAfcSecondRound({
+    required CompetitionRepository comp,
+    required List<Nation> nations,
+    required int careerId,
+    required int rngSeed,
+    required int cycle,
+    required int wcYear,
+    required List<int> field,
+    Map<int, int>? rankById,
+  }) async {
+    final cont = ContinentalCups.byConfederation[Confederation.asia];
+    if (cont == null) return;
+    final byId = {for (final n in nations) n.id: n};
+    final members = [
+      for (final id in field)
+        if (byId[id] case final n?) n,
+    ];
+    if (members.length < 4) return;
+    final span = AfcQualifying.r2Span(wcYear);
+    await _saveContinentalQualifying(
+      comp: comp,
+      careerId: careerId,
+      cycle: cycle,
+      confederation: Confederation.asia,
+      name: '${cont.name} Qualifiers',
+      field: members,
+      rngSeed: rngSeed,
+      rankById: rankById,
+      start: span.start,
+      deadline: span.deadline,
+      groupSize: 4,
+      groupCount: (members.length / 4).ceil().clamp(1, AfcQualifying.r2Groups),
+    );
+  }
+
+  /// The Asian Championship's own qualifying groups (see [AfcQualifying]):
+  /// [field] in [groups] groups of four, October and November W-3, every
+  /// winner through. Asia's continental qualifying, edition 1.
+  static Future<void> buildAfcChampionshipGroups({
+    required CompetitionRepository comp,
+    required List<Nation> nations,
+    required int careerId,
+    required int rngSeed,
+    required int cycle,
+    required int wcYear,
+    required List<int> field,
+    required int groups,
+    Map<int, int>? rankById,
+  }) async {
+    final cont = ContinentalCups.byConfederation[Confederation.asia];
+    if (cont == null || groups <= 0) return;
+    final byId = {for (final n in nations) n.id: n};
+    final members = [
+      for (final id in field)
+        if (byId[id] case final n?) n,
+    ];
+    if (members.length < groups * 2) return;
+    final span = AfcQualifying.acGroupSpan(wcYear);
+    await _saveContinentalQualifying(
+      comp: comp,
+      careerId: careerId,
+      cycle: cycle,
+      confederation: Confederation.asia,
+      name: '${cont.name} Qualifiers',
+      field: members,
+      rngSeed: rngSeed,
+      rankById: rankById,
+      start: span.start,
+      deadline: span.deadline,
+      groupSize: 4,
+      groupCount: groups,
+      edition: 1,
+    );
+  }
+
+  /// Draws one edition of a biennial championship's qualifying (see
+  /// [ContinentalBiennial]):
+  ///
+  /// * Africa: every member but the cycle's hosts, in twelve groups of four
+  ///   (a few of five), home and away, over [ContinentalBiennial.africaQualifying].
+  /// * North America, edition 0 only: the preliminary round, the sixteen
+  ///   below the [ContinentalBiennial.naDirect] best of the ladder (League
+  ///   A first, then by ranking), in four groups of four, home and away,
+  ///   over [ContinentalBiennial.naPrelim].
+  ///
+  /// North America's edition 1 has no qualifying matches (see
+  /// [ContinentalBiennial]); nothing is drawn for it.
+  static Future<void> buildBiennialQualifying({
+    required CompetitionRepository comp,
+    required List<Nation> nations,
+    required int careerId,
+    required int rngSeed,
+    required int cycle,
+    required int wcYear,
+    required Confederation confederation,
+    required int edition,
+    Map<int, int>? rankById,
+    Map<int, int> nationsCupTiers = const {},
+  }) async {
+    final cont = ContinentalCups.byConfederation[confederation];
+    if (cont == null) return;
+    int rankOf(Nation n) => rankById?[n.id] ?? n.ranking;
+    final hosts = WorldCupHosts.continentalHostsFor(
+      confederation: confederation,
+      cycle: cycle,
+      seed: rngSeed,
+      nations: nations,
+    ).toSet();
+    if (confederation == Confederation.africa) {
+      final field = [
+        for (final n in nations)
+          if (n.confederation == confederation && !hosts.contains(n.id)) n,
+      ]..sort((a, b) => rankOf(a).compareTo(rankOf(b)));
+      if (field.length <= cont.size) return;
+      final span = ContinentalBiennial.africaQualifying(wcYear, edition);
+      await _saveContinentalQualifying(
+        comp: comp,
+        careerId: careerId,
+        cycle: cycle,
+        confederation: confederation,
+        name: '${cont.name} Qualifiers',
+        field: field,
+        rngSeed: rngSeed,
+        rankById: rankById,
+        start: span.start,
+        deadline: span.deadline,
+        groupSize: 4,
+        groupCount: ContinentalBiennial.africaGroups,
+        edition: edition,
+      );
+      return;
+    }
+    if (confederation != Confederation.northAmerica || edition != 0) return;
+    final prelim = naPrelimField(
+      nations: nations,
+      hosts: hosts,
+      rankOf: rankOf,
+      nationsCupTiers: nationsCupTiers,
+    );
+    if (prelim.length < 4) return;
+    final span = ContinentalBiennial.naPrelim(wcYear);
+    await _saveContinentalQualifying(
+      comp: comp,
+      careerId: careerId,
+      cycle: cycle,
+      confederation: confederation,
+      name: '${cont.name} Qualifiers',
+      field: prelim,
+      rngSeed: rngSeed,
+      rankById: rankById,
+      start: span.start,
+      deadline: span.deadline,
+      groupSize: 4,
+      groupCount: ContinentalBiennial.naPrelimBerths,
+      edition: edition,
+    );
+  }
+
+  /// North America's members in ladder order: League A first (the persisted
+  /// Nations Cup tiers, or a ranking seed before the first cup), then by
+  /// ranking within a league.
+  static List<Nation> naLadderOrder({
+    required List<Nation> nations,
+    required int Function(Nation) rankOf,
+    Map<int, int> nationsCupTiers = const {},
+  }) {
+    final members = [
+      for (final n in nations)
+        if (n.confederation == Confederation.northAmerica) n,
+    ];
+    var tiers = nationsCupTiers;
+    if (tiers.isEmpty || !members.any((n) => tiers.containsKey(n.id))) {
+      tiers = NationsCup.seedTiers(nations, rankOf);
+    }
+    members.sort((a, b) {
+      final t = (tiers[a.id] ?? 99).compareTo(tiers[b.id] ?? 99);
+      if (t != 0) return t;
+      final r = rankOf(a).compareTo(rankOf(b));
+      return r != 0 ? r : a.id.compareTo(b.id);
+    });
+    return members;
+  }
+
+  /// North America's edition 0 straight-in places: the hosts and the best
+  /// of the ladder up to [ContinentalBiennial.naDirect].
+  static List<int> naDirectField({
+    required List<Nation> nations,
+    required Set<int> hosts,
+    required int Function(Nation) rankOf,
+    Map<int, int> nationsCupTiers = const {},
+    Set<int> exclude = const {},
+  }) {
+    final order = naLadderOrder(
+      nations: nations,
+      rankOf: rankOf,
+      nationsCupTiers: nationsCupTiers,
+    );
+    return [
+      ...hosts,
+      for (final n in order)
+        if (!hosts.contains(n.id) && !exclude.contains(n.id)) n.id,
+    ].take(ContinentalBiennial.naDirect).toList();
+  }
+
+  /// North America's edition 0 preliminary round: the sixteen of the ladder
+  /// below its straight-in places.
+  static List<Nation> naPrelimField({
+    required List<Nation> nations,
+    required Set<int> hosts,
+    required int Function(Nation) rankOf,
+    Map<int, int> nationsCupTiers = const {},
+  }) {
+    final direct = naDirectField(
+      nations: nations,
+      hosts: hosts,
+      rankOf: rankOf,
+      nationsCupTiers: nationsCupTiers,
+    ).toSet();
+    return [
+      for (final n in naLadderOrder(
+        nations: nations,
+        rankOf: rankOf,
+        nationsCupTiers: nationsCupTiers,
+      ))
+        if (!direct.contains(n.id)) n,
+    ].take(ContinentalBiennial.naPrelimBerths * 4).toList();
   }
 
   /// Draws Europe's qualifying for the continental finals in a calendar2
@@ -1183,9 +1568,31 @@ class CareerService {
     );
     for (final entry in byConfederation.entries) {
       if (only != null && !only.contains(entry.key)) continue;
-      final quals = entry.value
-          .where((n) => !wcHostIds.contains(n.id))
-          .toList();
+      var quals = entry.value.where((n) => !wcHostIds.contains(n.id)).toList();
+      // Asia on the five-round shape (see [AfcQualifying]): this is its
+      // third round, the second round's top two of each group in three
+      // groups of six.
+      var afcThird = false;
+      if (cal2 &&
+          entry.key == Confederation.asia &&
+          await AfcQualifying.isOn(comp, careerId, cycle)) {
+        final r2 = await comp.tournamentGroupTables(
+          careerId,
+          CompetitionKind.continentalQualifying,
+          confederation: Confederation.asia,
+          edition: 0,
+        );
+        final third = AfcQualifying.r3Field([
+          for (final t in r2) t.standings,
+        ]).toSet();
+        if (third.length >= AfcQualifying.r3Groups * 2) {
+          quals = [
+            for (final n in quals)
+              if (third.contains(n.id)) n,
+          ];
+          afcThird = true;
+        }
+      }
       if (quals.length < 2) continue;
       // A calendar2 cycle: CONMEBOL from September after the Copa, everyone
       // else March to November, all done by November (see Calendar2).
@@ -1202,6 +1609,8 @@ class CareerService {
         // UefaWcPlayoffs).
         groupCount: cal2 && entry.key == Confederation.europe
             ? UefaWcPlayoffs.groupCount(quals.length)
+            : afcThird
+            ? AfcQualifying.r3Groups
             : null,
         noJuneNationIds: span2 == null ? const {} : noJuneNationIds,
         // Done by November, or, for South America's eighteen matchdays, in

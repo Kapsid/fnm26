@@ -121,6 +121,11 @@ class ClassicEdition {
     this.openingGroup,
     this.secondRound,
     this.secondRoundCities = const {},
+    this.bracket,
+    this.knockout,
+    this.thirdPlace = true,
+    this.replays = false,
+    this.seeded = false,
     int? openingVenue,
     int? finalVenue,
   }) : _openingVenue = openingVenue,
@@ -144,6 +149,8 @@ class ClassicEdition {
           ),
       ]),
     );
+    ClassicSlot slot(String s) =>
+        (position: int.parse(s.split(':').first), group: s.split(':').last);
     return ClassicEdition(
       year: j['year']! as int,
       free: j['free']! as bool,
@@ -179,10 +186,21 @@ class ClassicEdition {
       secondRound: second,
       secondRoundCities:
           (j['secondRoundCities'] as Map<String, Object?>?)?.cast() ?? const {},
+      bracket: (j['bracket'] as List?)?.cast<int>(),
+      knockout: switch (j['knockout']) {
+        final List<Object?> ties => [
+          for (final tie in ties.cast<List<Object?>>())
+            (slot(tie[0]! as String), slot(tie[1]! as String)),
+        ],
+        _ => null,
+      },
+      thirdPlace: (j['thirdPlace'] as bool?) ?? true,
+      replays: (j['replays'] as bool?) ?? false,
+      seeded: (j['seeded'] as bool?) ?? false,
     );
   }
 
-  /// The twelve editions, newest first.
+  /// Every edition, newest first.
   static const years = [
     2026,
     2022,
@@ -196,6 +214,17 @@ class ClassicEdition {
     1990,
     1986,
     1982,
+    1978,
+    1974,
+    1970,
+    1966,
+    1962,
+    1958,
+    1954,
+    1950,
+    1938,
+    1934,
+    1930,
   ];
 
   /// The asset an edition is read from.
@@ -243,6 +272,29 @@ class ClassicEdition {
   /// Points for a win: three, or two up to 1990.
   final int winPoints;
 
+  /// A straight knockout from the first round (1934, 1938): the entrants in
+  /// bracket order, each consecutive two a tie, a 0 a bye (Austria's place
+  /// in 1938: Sweden went through without a match). Null where groups come
+  /// first.
+  final List<int>? bracket;
+
+  /// The first knockout round as the group places that meet in it, in
+  /// bracket order (1930's semi-finals, the quarter-finals of 1954 to
+  /// 1970). Empty where the format pairs them itself.
+  final List<(ClassicSlot, ClassicSlot)>? knockout;
+
+  /// A match for third place (none in 1930).
+  final bool thirdPlace;
+
+  /// A knockout tie level after extra time is replayed (1934, 1938); a
+  /// replay still level after extra time goes to penalties (the era drew
+  /// lots or replayed again).
+  final bool replays;
+
+  /// Two seeds per group who meet only the two unseeded teams (1954): four
+  /// matches a group over two matchdays. The seeds are drawn first.
+  final bool seeded;
+
   /// Extra time ends with its first goal (1998).
   final bool goldenGoal;
 
@@ -262,6 +314,17 @@ class ClassicEdition {
   final Map<String, String> secondRoundCities;
 
   int get fieldSize => teams.length;
+
+  /// A straight knockout from the first round (1934, 1938).
+  bool get isKnockoutOnly => bracket != null;
+
+  /// A last group of four decides the title, with no final (1950).
+  bool get hasFinalGroup => secondRound != null && secondRound!.length == 1;
+
+  /// A second group stage whose two winners meet in the final and its
+  /// runners-up for third place (1974, 1978).
+  bool get secondStageToFinal =>
+      secondRound != null && secondRound!.length == 2;
 
   /// 48-team format with a round of 32.
   bool get hasRoundOf32 => groups.length == 12;
@@ -302,6 +365,46 @@ class ClassicEdition {
   String groupOf(int nationId) =>
       groups.entries.firstWhere((e) => e.value.contains(nationId)).key;
 
+  /// The draw as the edition's pages show it: the groups, or for a straight
+  /// knockout its first-round ties (`1` to `8`, a bye a tie of one).
+  Map<String, List<int>> get draw {
+    final b = bracket;
+    if (b == null) return groups;
+    return {
+      for (var i = 0; i * 2 + 1 < b.length; i++)
+        '${i + 1}': [
+          for (final n in [b[i * 2], b[i * 2 + 1]])
+            if (n != 0) n,
+        ],
+    };
+  }
+
+  /// How many of each first-round group go through: the deepest place the
+  /// next stage is drawn from (the winners alone in 1930 and 1950), else
+  /// the top two.
+  int get groupQualifiers {
+    var deepest = 0;
+    for (final (a, b) in knockout ?? const <(ClassicSlot, ClassicSlot)>[]) {
+      for (final s in [a, b]) {
+        if (s.position > deepest) deepest = s.position;
+      }
+    }
+    for (final slots in secondRound?.values ?? const <List<ClassicSlot>>[]) {
+      for (final s in slots) {
+        if (s.position > deepest) deepest = s.position;
+      }
+    }
+    return deepest == 0 ? 2 : deepest;
+  }
+
+  /// The key of [draw] [nationId] is in, or null.
+  String? drawOf(int nationId) {
+    for (final e in draw.entries) {
+      if (e.value.contains(nationId)) return e.key;
+    }
+    return null;
+  }
+
   /// The real semi-finalists.
   Set<int> get semiFinalists => {
     result.champion,
@@ -335,6 +438,11 @@ class ClassicEdition {
     openingGroup: openingGroup,
     secondRound: secondRound,
     secondRoundCities: secondRoundCities,
+    bracket: bracket,
+    knockout: knockout,
+    thirdPlace: thirdPlace,
+    replays: replays,
+    seeded: seeded,
     openingVenue: openingVenue ?? _openingVenue,
     finalVenue: finalVenue ?? _finalVenue,
   );

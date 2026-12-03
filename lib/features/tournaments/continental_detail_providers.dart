@@ -8,6 +8,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
@@ -651,7 +652,16 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
   // that closes the cycle (the January cups in January of that year). Its
   // champion holds the trophy once its final is played, the previous one
   // before (see `TournamentHolders`).
-  final editionYear = CareerService.worldCupYear(career.cyclePointer) - 2;
+  // North America's and Africa's are played twice a cycle: the edition
+  // under way is the first not yet decided (see `ContinentalBiennial`).
+  final editionYear = (await ContinentalBiennial.current(
+    comp,
+    key.careerId,
+    career.cyclePointer,
+    CareerService.worldCupYear(career.cyclePointer),
+    key.confederation,
+    config.name,
+  )).year;
   final holders = TournamentHolders.forEdition(
     honours: honours,
     competition: config.name,

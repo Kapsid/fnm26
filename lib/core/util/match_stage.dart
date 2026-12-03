@@ -23,14 +23,16 @@ import 'package:fnm/l10n/app_localizations.dart';
 /// Czech save doesn't say "WC FINALS · QUARTER-FINAL" on the one screen that
 /// matters most and "ČTVRTFINÁLE" on the next.
 abstract final class MatchStage {
-  /// A regional cup's round as the stage it is: `G` group, `S` semi-final,
-  /// `F` final, with the leg (0 for a one-off), or null for any other round.
+  /// A regional cup's round as the stage it is: `G` group, `Q`
+  /// quarter-final, `S` semi-final, `F` final, with the leg (0 for a
+  /// one-off), or null for any other round.
   static ({String stage, int leg})? _regional(String? round) {
     final cup = RegionalCups.ofRound(round);
     if (cup == null) return null;
     final r = RegionalCups.roundsOf(cup);
     return switch (round) {
       _ when round == r.group => (stage: 'G', leg: 0),
+      _ when round == r.quarter => (stage: 'Q', leg: 0),
       _ when round == r.semi => (stage: 'S', leg: 0),
       _ when round == r.semiLeg1 => (stage: 'S', leg: 1),
       _ when round == r.semiLeg2 => (stage: 'S', leg: 2),
@@ -46,18 +48,21 @@ abstract final class MatchStage {
     AppLocalizations l,
     RegionalCup cup, {
     bool tiny = false,
-  }) => cup.index == RegionalCups.gulf.index
-      ? (tiny ? l.matchTinyGulfCup : l.compGulfCup)
-      : (tiny ? l.matchTinySoutheastAsia : l.compSoutheastAsianChampionship);
+  }) => switch (cup.index) {
+    0 => tiny ? l.matchTinyGulfCup : l.compGulfCup,
+    1 => tiny ? l.matchTinySoutheastAsia : l.compSoutheastAsianChampionship,
+    _ => tiny ? l.matchTinySouthernAfrica : l.compSouthernAfricanCup,
+  };
 
   /// The short column heading for a knockout round in a visual bracket
   /// ("QF", "čtvrtf."). Unknown codes are returned as they are.
   static String ladderLabel(AppLocalizations l, String round) =>
       switch (round) {
-        _ when _regional(round) != null =>
-          _regional(round)!.stage == 'F'
-              ? l.matchTinyFinal
-              : l.matchTinySemiFinal,
+        _ when _regional(round) != null => switch (_regional(round)!.stage) {
+          'F' => l.matchTinyFinal,
+          'Q' => l.matchTinyQuarterFinal,
+          _ => l.matchTinySemiFinal,
+        },
         'R32' => l.matchTinyRoundOf32,
         'R16' || 'NR16' || 'CR16' => l.matchTinyRoundOf16,
         'QF' || 'NQF' || 'CQF' => l.matchTinyQuarterFinal,
@@ -79,8 +84,8 @@ abstract final class MatchStage {
         'AFFINAL' ||
         'OFINAL' => l.matchTinyFinal,
         'AQ4' => l.matchTinyFourthRound,
-        'AQ5L1' || 'EPL1' => l.matchTinyFirstLeg,
-        'AQ5L2' || 'EPL2' => l.matchTinySecondLeg,
+        'AQ5L1' || 'EPL1' || 'AQ1L1' || 'AQPL1' => l.matchTinyFirstLeg,
+        'AQ5L2' || 'EPL2' || 'AQ1L2' || 'AQPL2' => l.matchTinySecondLeg,
         '3RD' || 'C3RD' => l.matchTinyThirdPlace,
         _ => round,
       };
@@ -118,8 +123,10 @@ abstract final class MatchStage {
     'OFINAL' => l.resultsStageFinal,
     'AQ4' => l.resultsStageFourthRound,
     'AQ5L1' || 'AQ5L2' => l.resultsStageFifthRound,
-    'EPL1' => '${l.resultsStagePlayoff}, ${l.matchTinyFirstLeg}',
-    'EPL2' => '${l.resultsStagePlayoff}, ${l.matchTinySecondLeg}',
+    'EPL1' || 'AQPL1' => '${l.resultsStagePlayoff}, ${l.matchTinyFirstLeg}',
+    'EPL2' || 'AQPL2' => '${l.resultsStagePlayoff}, ${l.matchTinySecondLeg}',
+    'AQ1L1' => '${l.resultsStageFirstRound}, ${l.matchTinyFirstLeg}',
+    'AQ1L2' => '${l.resultsStageFirstRound}, ${l.matchTinySecondLeg}',
     _ => round,
   };
 
@@ -129,6 +136,7 @@ abstract final class MatchStage {
   ) {
     final base = switch (r.stage) {
       'G' => l.resultsStageGroupStage,
+      'Q' => l.resultsStageQuarterFinal,
       'S' => l.resultsStageSemiFinal,
       _ => l.resultsStageFinal,
     };
@@ -166,8 +174,17 @@ abstract final class MatchStage {
     // qualifier and the final of the tournament it leads to read identically
     // on the hub, and the word "qualifying" appeared nowhere on either.
     // Europe's play-offs are the last of its qualifying (EPSF, EPFINAL).
-    if (round == 'CQ' || EuroPlayoffs.rounds.contains(round)) {
+    // Asia's play-off round for its championship (AQPL1/2) is the last of
+    // that qualifying; its first round (AQ1L1/2) the first of the World
+    // Championship's (see AfcQualifying).
+    if (round == 'CQ' ||
+        EuroPlayoffs.rounds.contains(round) ||
+        round == 'AQPL1' ||
+        round == 'AQPL2') {
       return l.resultsCategoryContinentalQualifying;
+    }
+    if (round == 'AQ1L1' || round == 'AQ1L2') {
+      return l.resultsCategoryWorldCupQualifying;
     }
     if (round.startsWith('C')) {
       return conf == null
@@ -199,7 +216,9 @@ abstract final class MatchStage {
     final cup = conf == null ? null : ContinentalCups.byConfederation[conf];
     if (round == null ||
         isWcPlayoffRound(round) ||
-        ConfedPlayoffs.isRound(round)) {
+        ConfedPlayoffs.isRound(round) ||
+        round == 'AQ1L1' ||
+        round == 'AQ1L2') {
       return qualifiers('World Championship');
     }
     if (round == 'FFINAL') return world.competition('Continental Clash');
@@ -209,7 +228,10 @@ abstract final class MatchStage {
           ? null
           : world.competition(NationsCups.forConfederation(nc)!.name);
     }
-    if (round == 'CQ' || EuroPlayoffs.rounds.contains(round)) {
+    if (round == 'CQ' ||
+        EuroPlayoffs.rounds.contains(round) ||
+        round == 'AQPL1' ||
+        round == 'AQPL2') {
       return qualifiers(cup?.name);
     }
     if (round.startsWith('C')) {
@@ -302,6 +324,7 @@ abstract final class MatchStage {
           (stage: _, leg: 1) => l.matchTinyFirstLeg,
           (stage: _, leg: 2) => l.matchTinySecondLeg,
           (stage: 'S', leg: _) => l.matchTinySemiFinal,
+          (stage: 'Q', leg: _) => l.matchTinyQuarterFinal,
           _ => l.matchTinyFinal,
         },
       );

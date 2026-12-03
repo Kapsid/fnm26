@@ -3,6 +3,8 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
+import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/core/util/text_variety.dart';
 import 'package:fnm/data/data_providers.dart';
@@ -28,6 +30,8 @@ import 'package:fnm/features/messages/youth_star_news.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/squad/captain_providers.dart';
+import 'package:fnm/features/squad/youth_history_providers.dart';
+import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_watch_providers.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart';
 import 'package:fnm/features/tournaments/host_draw_providers.dart';
@@ -85,6 +89,24 @@ class MessageService {
   Future<void> sync(int careerId) async {
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     if (career == null) return;
+    // The youth pools' yearly review (1.2.0, behind its flag): a coach cuts
+    // his pool back to its maximum, a manager running a side is told to.
+    // Never allowed to break the inbox.
+    if (_ref.read(youthTeamsEnabledProvider)) {
+      try {
+        await _ref.read(youthPoolServiceProvider).review(careerId);
+      } on Object catch (e, st) {
+        AppLog.error('youth pool review', e, st);
+      }
+      // The review reads the youth pools through autoDispose providers
+      // (the senior squad and all under it), which Riverpod lets go on a
+      // later turn of the event loop. One turn here lets them go before the
+      // sync carries on: left pending past the sync they outlived it into
+      // the next read of the same providers, and in the widget tests (a new
+      // save's first sync runs in the real zone) the match preview, built
+      // next in fake async, never finished.
+      await Future<void>.delayed(Duration.zero);
+    }
     final comp = _ref.read(competitionRepositoryProvider);
     // The news is STORED AS MEANING and written when it is read, so the inbox
     // is in the manager's language whatever language the news happened in — see
@@ -888,7 +910,10 @@ class MessageService {
     // The boys the manager has BOOKMARKED on the youth screen. Nothing at all
     // happens for a save with an empty watchlist, which is most of them: the
     // pyramid is a derived pool and building it is not free.
-    final marks = await loadYouthMarks(careerId);
+    final marks = await loadYouthMarks(
+      _ref.read(appDatabaseProvider),
+      careerId,
+    );
     if (marks.isNotEmpty) {
       final academy = await _ref.read(
         youthBonusByCycleProvider(careerId).future,
@@ -966,6 +991,43 @@ class MessageService {
             ),
           );
         }
+      }
+    }
+
+    // A boy who came through the youth sides winning his first senior cap
+    // (youth teams stage 4). Filed once, while the cap is fresh: a player
+    // first seen here with more caps was capped before he ever played youth
+    // football, and that is no debut of theirs.
+    if (_ref.read(youthTeamsEnabledProvider)) {
+      final capped = await youthGraduatesCapped(
+        _ref,
+        careerId,
+        career.nationId,
+      );
+      final filed = {...existing, for (final d in drafts) d.key};
+      for (final e in capped.entries) {
+        final key = 'youthDebut:${e.key}';
+        if (filed.contains(key) || filed.contains('watch:debut:${e.key}')) {
+          continue;
+        }
+        if (e.value.caps > youthDebutFreshCaps) continue;
+        final p = await playerRepo.byId(
+          e.key,
+          agingYears: agingYears,
+          saveSeed: career.rngSeed,
+          careerId: career.id,
+        );
+        if (p == null) continue;
+        drafts.add(
+          _Draft(
+            key,
+            'milestone',
+            MsgText(MsgKey.msgYouthDebutTitle, [p.name]),
+            MsgText(MsgKey.msgYouthDebutBody, [p.name, e.value.apps]),
+            career.inGameDate.year,
+            5,
+          ),
+        );
       }
     }
 

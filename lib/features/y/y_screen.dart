@@ -15,6 +15,8 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/services/press/persona.dart';
 import 'package:fnm/domain/services/press/y_feed.dart';
+import 'package:fnm/domain/services/youth/youth_calendar.dart';
+import 'package:fnm/features/squad/youth_competition_cards.dart';
 import 'package:fnm/features/y/y_post_detail.dart';
 import 'package:fnm/features/y/y_profile_sheet.dart';
 import 'package:fnm/features/y/y_providers.dart';
@@ -25,6 +27,16 @@ import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 part 'y_tablet_layout.dart';
+
+/// A youth side as a youth title post stores it (`u21` or `u19`).
+String _youthSide(AppLocalizations l, String side) =>
+    side == 'u21' ? l.teamU21Label : l.teamU19Label;
+
+/// A youth championship's edition as a youth title post stores it (its key).
+String _youthComp(AppLocalizations l, String key) {
+  final edition = YouthEdition.parse(key);
+  return edition == null ? key : youthEditionLabel(l, edition);
+}
 
 /// The words for a post.
 ///
@@ -540,6 +552,22 @@ String yPostBody(AppLocalizations l, YPost p) {
     (YTemplate.playerGrievance, 1) => l.yPlayerGrievance1,
     (YTemplate.playerGrievance, 2) => l.yPlayerGrievance2,
     (YTemplate.playerGrievance, 3) => l.yPlayerGrievance3,
+    (YTemplate.youthTitle, 0) => l.yYouthTitle0(
+      _youthSide(l, a0),
+      _youthComp(l, a1),
+    ),
+    (YTemplate.youthTitle, 1) => l.yYouthTitle1(
+      _youthSide(l, a0),
+      _youthComp(l, a1),
+    ),
+    (YTemplate.youthTitle, 2) => l.yYouthTitle2(
+      _youthSide(l, a0),
+      _youthComp(l, a1),
+    ),
+    (YTemplate.youthTitle, 3) => l.yYouthTitle3(
+      _youthSide(l, a0),
+      _youthComp(l, a1),
+    ),
     (YTemplate.legendRetires, 0) => l.yLegendRetires0(a0),
     (YTemplate.legendRetires, 1) => l.yLegendRetires1(a0),
     (YTemplate.legendRetires, 2) => l.yLegendRetires2(a0),

@@ -32,19 +32,29 @@ String classicNationName(
       return l.classicNationYugoslavia;
     case 'westGermany':
       return l.classicNationWestGermany;
+    case 'zaire':
+      return l.classicNationZaire;
+    case 'dutchEastIndies':
+      return l.classicNationDutchEastIndies;
   }
   if (nationId == ClassicNations.russiaId) return l.classicNationRussia;
+  if (nationId == ClassicNations.eastGermanyId) {
+    return l.classicNationEastGermany;
+  }
   final n = world.nations[nationId];
   if (n == null) return '$nationId';
   return NationNames.display(n.code, n.name, l.localeName);
 }
 
 /// The flag code of an edition-only name, where it has its own flag: the
-/// Soviet Union's and Yugoslavia's (West Germany's was Germany's, and
-/// Serbia and Montenegro keeps Serbia's).
+/// Soviet Union's, Yugoslavia's, Zaire's and the Dutch East Indies' (which
+/// played under the Dutch tricolour); West Germany's was Germany's, and
+/// Serbia and Montenegro keeps Serbia's.
 const Map<String, String> classicDisplayCodes = {
   'sovietUnion': 'URS',
   'yugoslavia': 'YUG',
+  'zaire': 'ZAI',
+  'dutchEastIndies': 'DEI',
 };
 
 /// A nation's three-letter code, for its flag: at [edition], the historic
@@ -65,7 +75,9 @@ String classicHostLabel(
   ClassicEdition edition,
 ) {
   final names = [
-    for (final h in edition.hosts) classicNationName(l, world, h),
+    // West Germany hosted 1974 under its own name.
+    for (final h in edition.hosts)
+      classicNationName(l, world, h, edition: edition),
   ];
   return switch (names.length) {
     1 => names.single,
@@ -84,19 +96,62 @@ String classicEditionLabel(
   classicHostLabel(l, world, edition),
 );
 
-/// A round's name: the finals group stage, 1982's second round, or a
-/// knockout round.
-String classicStageLabel(AppLocalizations l, String round) =>
-    round == ClassicFormat.secondGroupRound
-    ? l.classicSecondRound
+/// A round's name: the finals group stage, a second group stage (1950's
+/// final round), or a knockout round.
+String classicStageLabel(
+  AppLocalizations l,
+  String round, {
+  ClassicEdition? edition,
+}) => round == ClassicFormat.secondGroupRound
+    ? classicSecondStageLabel(l, edition)
     : MatchStage.stage(l, round == ClassicFormat.groupRound ? 'GROUP' : round);
 
+/// The name of [edition]'s second group stage: 1950's final round, else
+/// the second round.
+String classicSecondStageLabel(AppLocalizations l, ClassicEdition? edition) =>
+    edition?.hasFinalGroup ?? false
+    ? l.classicFinalRound
+    : l.classicSecondRound;
+
+/// A fixture's stage name, a replay marked as one.
+String classicFixtureStage(
+  AppLocalizations l,
+  ClassicFixture f, {
+  ClassicEdition? edition,
+}) {
+  final stage = classicStageLabel(l, f.round, edition: edition);
+  return f.replay ? '$stage · ${l.classicReplay}' : stage;
+}
+
+/// The heading of one entry of [edition]'s draw: a group, or a first-round
+/// tie of a straight knockout.
+String classicDrawHeading(
+  AppLocalizations l,
+  ClassicEdition edition,
+  String key,
+) => edition.isKnockoutOnly
+    ? '${MatchStage.stage(l, ClassicFormat.knockoutRounds(edition).first)} · '
+          '$key'
+    : l.tourCupGroupName(key);
+
 /// The rules of [edition] that are not today's, one line each: two points a
-/// win, a second group stage (1982), the four best thirds (1986 to 1994),
-/// the golden goal (1998). Empty for an edition played by today's rules.
+/// win, a straight knockout and its replays (1934, 1938), seeded groups
+/// (1954), a second group stage (to the semi-finals in 1982, to the final
+/// in 1974 and 1978, deciding the title in 1950), no match for third place
+/// (1930), the four best thirds (1986 to 1994), the golden goal (1998).
+/// Empty for an edition played by today's rules.
 List<String> classicRuleLines(AppLocalizations l, ClassicEdition edition) => [
-  if (edition.winPoints == 2) l.classicRuleTwoPoints,
-  if (edition.hasSecondGroupStage) l.classicRuleSecondStage,
+  if (edition.winPoints == 2 && !edition.isKnockoutOnly) l.classicRuleTwoPoints,
+  if (edition.isKnockoutOnly) l.classicRuleKnockout,
+  if (edition.replays) l.classicRuleReplays,
+  if (edition.seeded) l.classicRuleSeeded,
+  if (edition.hasFinalGroup)
+    l.classicRuleFinalGroup
+  else if (edition.secondStageToFinal)
+    l.classicRuleSecondStageFinal
+  else if (edition.hasSecondGroupStage)
+    l.classicRuleSecondStage,
+  if (!edition.thirdPlace) l.classicRuleNoThirdPlace,
   if (edition.hasBestThirds) l.classicRuleBestThirds,
   if (edition.goldenGoal) l.classicRuleGoldenGoal,
 ];

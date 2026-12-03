@@ -1163,11 +1163,13 @@ abstract final class RealHistory {
       year: 2025,
       competition: africanChampionship,
       hosts: ['Morocco'],
-      champion: 'Morocco',
-      runnerUp: 'Senegal',
-      third: 'Egypt',
-      finalHome: 2,
-      finalAway: 1,
+      // Played December 2025 to January 2026: Senegal beat the hosts 1-0
+      // after extra time in Rabat; Nigeria beat Egypt on penalties for third.
+      champion: 'Senegal',
+      runnerUp: 'Morocco',
+      third: 'Nigeria',
+      finalHome: 1,
+      finalAway: 0,
     ),
 
     // --- Asian Championship (AFC Asian Cup) --------------------------------

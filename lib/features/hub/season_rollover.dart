@@ -86,7 +86,18 @@ extension SeasonRollover on SeasonService {
     //
     // The national stadiums' income is that of the nation managed through
     // the cycle just finished, read before any move.
+    // The youth championships of the cycle just finished are played out
+    // (whatever is left; the manager's own matches by his coach or
+    // assistant), on their own tables, before anything moves.
+    await _ref
+        .read(youthSeasonServiceProvider)
+        .closeCycle(careerId, career.cyclePointer);
     final money = await rolloverMoney(_ref, career);
+    // The stadiums of 1.2.0 (behind the flag): every ground ages a cycle
+    // and is kept up out of the money read just above; once per rollover.
+    await _ref
+        .read(stadiums2ServiceProvider)
+        .closeCycle(careerId, career.cyclePointer);
     var budget = money.balance;
     final stadiumIncome = money.stadiumIncome;
     final next = career.cyclePointer + 1;
@@ -323,6 +334,10 @@ extension SeasonRollover on SeasonService {
     // Its calendar is the 1.1.2 rhythm (see calendar2Kind), marked before
     // the calendar below is built from it.
     await _comp.markDrawWatched(careerId, nextCycle, calendar2Kind);
+    // And its youth championships (1.2.0, while the youth teams are on): a
+    // save upgraded mid-cycle starts them here, never in the cycle under
+    // way (owner answer 3).
+    await _ref.read(youthSeasonServiceProvider).stamp(careerId, nextCycle);
     // And Europe's World Championship qualifying in the real UEFA shape
     // (1.1.2): from the next cycle on, never the one under way.
     await _comp.markDrawWatched(careerId, nextCycle, UefaWcPlayoffs.kind2);
@@ -333,6 +348,15 @@ extension SeasonRollover on SeasonService {
     // And its regional cups in the Decembers clear of the Asian
     // Championship (see RegionalCups.yearsOf).
     await _comp.markDrawWatched(careerId, nextCycle, RegionalCups.cal2Kind);
+    // And North America's and Africa's championships twice a cycle (see
+    // ContinentalBiennial): from the next cycle on, never the one under way.
+    await _comp.markDrawWatched(
+      careerId,
+      nextCycle,
+      ContinentalBiennial.kind,
+    );
+    // And Asia's five-round qualifying (see AfcQualifying).
+    await _comp.markDrawWatched(careerId, nextCycle, AfcQualifying.kind);
     // Its big games and its own talent's growth follow the 1.1.2 difficulty
     // (see BigGameDifficulty), with the manager's hand in its intake
     // recorded as it stands when the cycle opens (see stampYouthHand).
@@ -665,8 +689,14 @@ extension SeasonRollover on SeasonService {
     // academy's, player ids are partitioned per nation, and not one of them is
     // in the new nation's pyramid: left in place, every name on his shortlist
     // would read as released or gone.
-    await clearYouthMarks(careerId);
+    await clearYouthMarks(_ref.read(appDatabaseProvider), careerId);
     _ref.invalidate(youthMarksProvider(careerId));
+
+    // Nor do the old nation's youth sides: their coaches, marked players,
+    // squads and tactics were that federation's (youth teams, 1.2.0).
+    await _ref
+        .read(youthTeamRepositoryProvider)
+        .deleteForNation(careerId, career.nationId);
 
     // An offer to naturalise was made to the old federation: it lapses with
     // the job rather than turning into a player for the new one. (Accepted

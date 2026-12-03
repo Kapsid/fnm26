@@ -1,0 +1,239 @@
+{
+ "year": 1978,
+ "free": true,
+ "hosts": [
+  56
+ ],
+ "hostLabel": "argentina",
+ "opener": "1978-06-01",
+ "calendar": {
+  "gaps": [
+   5,
+   4
+  ],
+  "knockouts": {
+   "G2": [
+    13,
+    20
+   ],
+   "3RD": [
+    23,
+    23
+   ],
+   "FINAL": [
+    24,
+    24
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 56,
+   "city": "Buenos Aires",
+   "seats": 77000
+  },
+  {
+   "host": 56,
+   "city": "Córdoba",
+   "seats": 46000
+  },
+  {
+   "host": 56,
+   "city": "Rosario",
+   "seats": 41000
+  },
+  {
+   "host": 56,
+   "city": "Mendoza",
+   "seats": 35000
+  },
+  {
+   "host": 56,
+   "city": "Mar del Plata",
+   "seats": 43000
+  }
+ ],
+ "openingCity": "Buenos Aires",
+ "finalCity": "Buenos Aires",
+ "groups": {
+  "1": [
+   56,
+   23,
+   18,
+   26
+  ],
+  "2": [
+   20,
+   40,
+   88,
+   151
+  ],
+  "3": [
+   4,
+   50,
+   51,
+   58
+  ],
+  "4": [
+   63,
+   46,
+   36,
+   168
+  ]
+ },
+ "teams": [
+  {
+   "nation": 56,
+   "code": "ARG",
+   "overall": 88,
+   "star": 92,
+   "depth": 82,
+   "style": "flair"
+  },
+  {
+   "nation": 23,
+   "code": "HUN",
+   "overall": 78,
+   "star": 82,
+   "depth": 71,
+   "style": "balanced"
+  },
+  {
+   "nation": 18,
+   "code": "FRA",
+   "overall": 81,
+   "star": 86,
+   "depth": 74,
+   "style": "possession"
+  },
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 86,
+   "star": 90,
+   "depth": 79,
+   "style": "defensive"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 85,
+   "star": 89,
+   "depth": 78,
+   "style": "direct",
+   "display": "westGermany"
+  },
+  {
+   "nation": 40,
+   "code": "POL",
+   "overall": 84,
+   "star": 88,
+   "depth": 77,
+   "style": "counter"
+  },
+  {
+   "nation": 88,
+   "code": "MEX",
+   "overall": 74,
+   "star": 78,
+   "depth": 67,
+   "style": "balanced"
+  },
+  {
+   "nation": 151,
+   "code": "TUN",
+   "overall": 72,
+   "star": 76,
+   "depth": 65,
+   "style": "counter"
+  },
+  {
+   "nation": 4,
+   "code": "AUT",
+   "overall": 82,
+   "star": 86,
+   "depth": 75,
+   "style": "balanced",
+   "primary": "#FFFFFF",
+   "secondary": "#000000"
+  },
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 81,
+   "star": 85,
+   "depth": 74,
+   "style": "balanced"
+  },
+  {
+   "nation": 51,
+   "code": "SWE",
+   "overall": 78,
+   "star": 82,
+   "depth": 71,
+   "style": "direct"
+  },
+  {
+   "nation": 58,
+   "code": "BRA",
+   "overall": 87,
+   "star": 91,
+   "depth": 80,
+   "style": "flair"
+  },
+  {
+   "nation": 63,
+   "code": "PER",
+   "overall": 81,
+   "star": 86,
+   "depth": 74,
+   "style": "flair"
+  },
+  {
+   "nation": 46,
+   "code": "SCO",
+   "overall": 80,
+   "star": 84,
+   "depth": 73,
+   "style": "direct"
+  },
+  {
+   "nation": 36,
+   "code": "NED",
+   "overall": 89,
+   "star": 92,
+   "depth": 83,
+   "style": "possession"
+  },
+  {
+   "nation": 168,
+   "code": "IRN",
+   "overall": 70,
+   "star": 74,
+   "depth": 63,
+   "style": "balanced"
+  }
+ ],
+ "result": {
+  "champion": 56,
+  "runnerUp": 36,
+  "third": 58,
+  "fourth": 26
+ },
+ "winPoints": 2,
+ "openingGroup": "2",
+ "secondRound": {
+  "A": [
+   "2:2",
+   "1:1",
+   "2:4",
+   "1:3"
+  ],
+  "B": [
+   "2:3",
+   "1:4",
+   "2:1",
+   "1:2"
+  ]
+ }
+}

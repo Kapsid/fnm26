@@ -275,7 +275,9 @@ void main() {
           .value
           .uri
           .path,
-      Routes.hub,
+      // A new career goes on to the youth setup (1.2.0, while youth teams
+      // are on).
+      Routes.youthSetup,
     );
     await tester.runAsync(() async {
       final career = (await save.container

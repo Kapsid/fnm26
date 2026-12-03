@@ -275,6 +275,7 @@ abstract final class NationNames {
     'TCH': 'Československo',
     'TEX': 'Texas',
     'VAT': 'Vatikán',
+    'ATA': 'Antarktida',
     'ZIM': 'Zimbabwe',
   };
 
@@ -514,6 +515,7 @@ abstract final class NationNames {
     'TCH': 'Československu',
     'TEX': 'Texasu',
     'VAT': 'Vatikánu',
+    'ATA': 'Antarktidě',
     'ZIM': 'Zimbabwe',
   };
 

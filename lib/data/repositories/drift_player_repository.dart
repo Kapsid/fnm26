@@ -18,6 +18,7 @@ import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/repositories/intl_retirement_cache.dart';
 import 'package:fnm/data/repositories/mappers.dart';
+import 'package:fnm/data/repositories/promoted_depth_cache.dart';
 import 'package:fnm/data/repositories/world_pack_repository.dart';
 import 'package:fnm/data/seed/dormant_seed.dart';
 import 'package:fnm/data/seed/frozen_name_pools.dart';
@@ -28,7 +29,7 @@ import 'package:fnm/data/seed/real_internationals.dart';
 import 'package:fnm/data/seed/real_internationals_v7.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/enums.dart'
-    show Confederation, PlayerPosition, YouthLevel;
+    show Confederation, PlayerPosition;
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_attributes.dart';
 import 'package:fnm/domain/repositories/career_repository.dart'
@@ -39,6 +40,7 @@ import 'package:fnm/domain/services/manager/stints.dart';
 import 'package:fnm/domain/services/names/name_pool.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/domain/services/player/golden_generation.dart';
+import 'package:fnm/domain/services/player/selection_age_cap.dart';
 import 'package:fnm/domain/services/player/international_retirement.dart';
 import 'package:fnm/domain/services/player/learned_positions.dart';
 import 'package:fnm/domain/services/player/player_aging.dart';
@@ -130,6 +132,14 @@ class DriftPlayerRepository implements PlayerRepository {
   /// Per-nation richer pools (the classic ones plus the extras), built once
   /// per [_PoolEra].
   final Map<_PoolEra, Map<int, _NamePool>> _richNamePools = {};
+
+  /// The extras asset, decoded, read once: every [_PoolEra] builds from the
+  /// same file. Kept as the VALUE, never the loading future: rootBundle keeps
+  /// the future of a load made in the real zone, and a second era's pools
+  /// built later in a widget test's fake-async zone (the opponent's names in
+  /// the match preview) awaited it there and never resumed, so the preview
+  /// never finished (match_preview_world_cache_test, the match widget tests).
+  Map<String, Object?>? _moreNames;
 
   /// Classic lists a career without [namePoolsV4Kind] reads in place of the
   /// asset's: the nation's pools as they stood before names in them were
@@ -288,7 +298,7 @@ class DriftPlayerRepository implements PlayerRepository {
     final build = await _hasGoldenGeneration(careerId, nationId)
         ? GoldenGeneration.poolAt
         : PlayerLifecycle.poolAt;
-    final pool = build(
+    final built = build(
       seeded,
       nationId,
       agingYears,
@@ -301,18 +311,49 @@ class DriftPlayerRepository implements PlayerRepository {
       // callers pass it, the world simulation included; zero means no club
       // effect.
       clubSeed: saveSeed,
-    )..sort((a, b) => b.overall.compareTo(a.overall));
+    );
+    // The depth boys this nation has taken into its senior pool (youth
+    // teams stage 3). None in a save that never promoted one, which then
+    // builds exactly the pool it always did.
+    final promotedIds = careerId == null
+        ? const <int>[]
+        : await PromotedDepthCache.of(
+            _db,
+          ).forNation(_db, careerId, nationId);
+    final pool =
+        (promotedIds.isEmpty
+              ? built
+              : [
+                  ...built,
+                  ...PlayerLifecycle.promotedDepthAt(
+                    seeded,
+                    nationId,
+                    promotedIds,
+                    agingYears,
+                    minAge: minAge,
+                    youthBonusByCycle: youthBonusByCycle,
+                    careerStartsByPlayer: careerStartsByPlayer,
+                    clubSeed: saveSeed,
+                  ),
+                ])
+          ..sort((a, b) => b.overall.compareTo(a.overall));
     // Veterans who announced their international retirement in this career
     // are not selectable for the years they stay retired (see
     // [InternationalRetirement]). Every save-bound read passes the career, so
     // the manager's screens, the AI's selection and the world simulation all
     // agree on who is gone.
+    // A career that caps the nation's selection by age (see
+    // [SelectionAgeCap]) leaves out everyone at or over it, on the same
+    // selection reads.
     final selectable = careerId == null || includeIntlRetired
         ? pool
-        : InternationalRetirement.filterPool(
-            pool,
-            await internationalRetirements(careerId),
-            agingYears,
+        : SelectionAgeCap.filter(
+            InternationalRetirement.filterPool(
+              pool,
+              await internationalRetirements(careerId),
+              agingYears,
+            ),
+            await selectionAgeCap(careerId, nationId),
           );
     final name = await _namerFor(
       nationId,
@@ -487,6 +528,9 @@ class DriftPlayerRepository implements PlayerRepository {
     int? careerId,
     Map<int, double> youthBonusByCycle = const {},
     Map<int, int> careerStartsByPlayer = const {},
+    int? depthFrom,
+    int minAge = PlayerLifecycle.intakeAge,
+    int maxAge = 20, // YouthLevel.u21.maxAge (a default must be const)
   }) async {
     final world = await _worldFor(careerId);
     if (!WorldZone.runs(world?.zone)) {
@@ -499,6 +543,9 @@ class DriftPlayerRepository implements PlayerRepository {
           careerId: careerId,
           youthBonusByCycle: youthBonusByCycle,
           careerStartsByPlayer: careerStartsByPlayer,
+          depthFrom: depthFrom,
+          minAge: minAge,
+          maxAge: maxAge,
         ),
       );
     }
@@ -515,25 +562,45 @@ class DriftPlayerRepository implements PlayerRepository {
           agingYears,
           youthBonusByCycle: youthBonusByCycle,
           careerStartsByPlayer: careerStartsByPlayer,
-          minAge: PlayerLifecycle.intakeAge,
+          minAge: minAge,
           clubSeed: saveSeed,
         ))
-          if (p.age <= YouthLevel.u21.maxAge) p,
+          if (p.age <= maxAge) p,
       ];
     } else {
-      pool = PlayerLifecycle.youthPoolAt(
-        seeded,
-        nationId,
-        agingYears,
-        youthBonusByCycle: youthBonusByCycle,
-        careerStartsByPlayer: careerStartsByPlayer,
-        // The save seed weights development by club minutes, but only for a
-        // player with career starts (withCareerDev leaves one with none as he
-        // is), so a save's day one carries the seed-free ratings. Save-bound
-        // callers pass it, the world simulation included; zero means no club
-        // effect.
-        clubSeed: saveSeed,
-      );
+      pool = [
+        for (final p in PlayerLifecycle.poolAt(
+          seeded,
+          nationId,
+          agingYears,
+          youthBonusByCycle: youthBonusByCycle,
+          careerStartsByPlayer: careerStartsByPlayer,
+          minAge: minAge,
+          // The save seed weights development by club minutes, but only for
+          // a player with career starts (withCareerDev leaves one with none
+          // as he is), so a save's day one carries the seed-free ratings.
+          // Save-bound callers pass it, the world simulation included; zero
+          // means no club effect.
+          clubSeed: saveSeed,
+        ))
+          if (p.age <= maxAge) p,
+      ];
+    }
+    // The depth boys of 1.2.0's youth teams (never in the senior pool).
+    if (depthFrom != null) {
+      pool.addAll([
+        for (final p in PlayerLifecycle.depthPoolAt(
+          seeded,
+          nationId,
+          agingYears,
+          depthFrom: depthFrom,
+          minAge: minAge,
+          youthBonusByCycle: youthBonusByCycle,
+          careerStartsByPlayer: careerStartsByPlayer,
+          clubSeed: saveSeed,
+        ))
+          if (p.age <= maxAge) p,
+      ]);
     }
     pool.sort((a, b) => b.overall.compareTo(a.overall));
     final name = await _namerFor(nationId, seeded, saveSeed, careerId);
@@ -1430,12 +1497,6 @@ class DriftPlayerRepository implements PlayerRepository {
   /// Before [_PoolEra.v4], a nation in [_v3Extras] reads its frozen extras;
   /// before [_PoolEra.v5], one in [_v4Extras] does; before [_PoolEra.v6],
   /// one in [_v5Extras]; before [_PoolEra.v7], one in [_v6Extras].
-  /// `country_names_more.json`, decoded, kept as a value (see [_worlds]):
-  /// the asset bundle remembers the *future* of its first load, and an older
-  /// name era read later (a pre-1.1.4 career's opponent) awaited that future
-  /// from another zone, which hung the match preview in the widget tests.
-  Map<String, Object?>? _moreNames;
-
   Future<Map<int, _NamePool>> _richPools({_PoolEra era = _PoolEra.v7}) async {
     if (_richNamePools[era] case final cached?) return cached;
     final base = await _pools(era: era);
@@ -1447,6 +1508,7 @@ class DriftPlayerRepository implements PlayerRepository {
                 as Map<String, Object?>;
       } on Object {
         // No extras bundled (pure unit tests): the classic names alone.
+        _moreNames = const {};
       }
     }
     List<String> extra(int nationId, String key) {
@@ -1619,6 +1681,34 @@ class DriftPlayerRepository implements PlayerRepository {
     if (row == null) return false;
     yes.add(careerId);
     return true;
+  }
+
+  /// Each career's selection age caps by nation (see [SelectionAgeCap]),
+  /// read once. Only a career with a cap is kept: the campaign writes the
+  /// marker right after creating the career, and a read in between must not
+  /// pin a no (one small indexed query asks again).
+  final Map<int, Map<int, int>> _ageCaps = {};
+
+  @override
+  Future<int?> selectionAgeCap(int? careerId, int nationId) async {
+    if (careerId == null) return null;
+    final known = _ageCaps[careerId];
+    if (known != null) return known[nationId];
+    final rows =
+        await (_db.select(_db.drawsWatched)..where(
+              (t) =>
+                  t.careerId.equals(careerId) &
+                  t.cycle.equals(0) &
+                  t.kind.like('${SelectionAgeCap.prefix}%'),
+            ))
+            .get();
+    final caps = {
+      for (final r in rows)
+        if (SelectionAgeCap.decode(r.kind) case final c?)
+          c.nationId: c.underAge,
+    };
+    if (caps.isNotEmpty) _ageCaps[careerId] = caps;
+    return caps[nationId];
   }
 
   /// Careers known to carry a golden generation, per nation (see

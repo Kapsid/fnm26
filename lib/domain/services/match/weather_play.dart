@@ -84,6 +84,28 @@ class WeatherPlay {
       fouls != 1 ||
       backgroundGoals != 1;
 
+  /// This weather on a pitch in condition [pitch] (0..100, the stadiums of
+  /// 1.2.0): from [poorPitch] down, a worn pitch slows the passing and the
+  /// tempo and favours the long ball, for both sides alike. At [poorPitch]
+  /// or better it is this weather exactly.
+  WeatherPlay onPitch(int pitch) {
+    if (pitch >= poorPitch) return this;
+    final k = (poorPitch - pitch.clamp(0, poorPitch)) / poorPitch;
+    return WeatherPlay(
+      finishing: finishing,
+      longRange: longRange,
+      longBall: longBall * (1 + 0.03 * k),
+      delivery: delivery,
+      tempo: tempo * (1 - 0.03 * k),
+      passing: passing * (1 - 0.04 * k),
+      fouls: fouls,
+      backgroundGoals: backgroundGoals * (1 - 0.03 * k),
+    );
+  }
+
+  /// The pitch condition below which it plays worse.
+  static const int poorPitch = 50;
+
   /// The weather's own model of how often a chance is struck from
   /// distance: one of this xG or less 45% of the time, one of
   /// [longRangeXgHigh] or more 10% of the time, straight in between. It was

@@ -16,10 +16,13 @@ import 'package:fnm/data/repositories/drift_ranking_release_repository.dart';
 import 'package:fnm/data/repositories/drift_ranking_repository.dart';
 import 'package:fnm/data/repositories/drift_seed_ranking_repository.dart';
 import 'package:fnm/data/repositories/drift_squad_repository.dart';
+import 'package:fnm/data/repositories/drift_stadium_repository.dart';
 import 'package:fnm/data/repositories/drift_tactic_familiarity_repository.dart';
 import 'package:fnm/data/repositories/drift_tactic_library_repository.dart';
 import 'package:fnm/data/repositories/drift_tactics_repository.dart';
 import 'package:fnm/data/repositories/drift_world_manager_repository.dart';
+import 'package:fnm/data/repositories/drift_youth_competition_repository.dart';
+import 'package:fnm/data/repositories/drift_youth_team_repository.dart';
 import 'package:fnm/data/seed/seed_loader.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/repositories/absence_repository.dart';
@@ -32,10 +35,13 @@ import 'package:fnm/domain/repositories/ranking_release_repository.dart';
 import 'package:fnm/domain/repositories/ranking_repository.dart';
 import 'package:fnm/domain/repositories/seed_ranking_repository.dart';
 import 'package:fnm/domain/repositories/squad_repository.dart';
+import 'package:fnm/domain/repositories/stadium_repository.dart';
 import 'package:fnm/domain/repositories/tactic_familiarity_repository.dart';
 import 'package:fnm/domain/repositories/tactic_library_repository.dart';
 import 'package:fnm/domain/repositories/tactics_repository.dart';
 import 'package:fnm/domain/repositories/world_manager_repository.dart';
+import 'package:fnm/domain/repositories/youth_competition_repository.dart';
+import 'package:fnm/domain/repositories/youth_team_repository.dart';
 import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 
@@ -167,6 +173,22 @@ final squadRepositoryProvider = Provider<SquadRepository>(
 
 final absenceRepositoryProvider = Provider<AbsenceRepository>(
   (ref) => DriftAbsenceRepository(ref.watch(appDatabaseProvider)),
+);
+
+/// Who runs the youth sides, their marked players and the manager's youth
+/// notification choices (schema 61, youth teams).
+final youthTeamRepositoryProvider = Provider<YouthTeamRepository>(
+  (ref) => DriftYouthTeamRepository(ref.watch(appDatabaseProvider)),
+);
+
+/// The youth championships' fixtures, records and honours (schema 62).
+final youthCompetitionRepositoryProvider = Provider<YouthCompetitionRepository>(
+  (ref) => DriftYouthCompetitionRepository(ref.watch(appDatabaseProvider)),
+);
+
+/// The stadiums of 1.2.0 (schema 63): conditions and home crowds.
+final stadiumRepositoryProvider = Provider<StadiumRepository>(
+  (ref) => DriftStadiumRepository(ref.watch(appDatabaseProvider)),
 );
 
 final rankingRepositoryProvider = Provider<RankingRepository>(

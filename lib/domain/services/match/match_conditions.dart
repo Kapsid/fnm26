@@ -25,7 +25,11 @@ enum ClimateBand {
   desert([23, 25, 29, 34, 39, 42, 43, 43, 40, 35, 29, 24]),
   sahel([32, 35, 38, 40, 40, 37, 33, 31, 33, 36, 35, 32]),
   tropical([30, 31, 31, 31, 30, 30, 29, 29, 30, 30, 30, 30]),
-  monsoon([25, 28, 33, 37, 39, 37, 33, 32, 32, 31, 28, 25]);
+  monsoon([25, 28, 33, 37, 39, 37, 33, 32, 32, 31, 28, 25]),
+  // Antarctica's coast, in the northern calendar (a southern nation's
+  // months are shifted): barely above freezing at the height of its
+  // summer, twenty below in its winter.
+  polar([-1, -4, -9, -14, -18, -20, -22, -21, -18, -12, -6, -2]);
 
   const ClimateBand(this.monthly);
 
@@ -114,6 +118,7 @@ abstract final class MatchClimate {
     56, 59, 62, 63, 64, // Argentina, Chile, Paraguay, Peru, Uruguay
     104, 118, 127, 137, 146, // Botswana, Eswatini, Lesotho, Namibia, S. Africa
     156, 205, // Australia, New Zealand
+    218, // Antarctica (dormant)
   };
 
   /// Every ground at or above [altitudeFloor], by nation and city. The rest
@@ -479,6 +484,9 @@ abstract final class MatchClimate {
     // Vatican City (dormant), in Andorra's place: Rome's hot, dry
     // summers and mild, wet winters.
     217: ClimateBand.mediterranean,
+    // Antarctica (dormant), added to Oceania: the coldest place a
+    // match is played.
+    218: ClimateBand.polar,
     // Belarus (dormant, in new careers from 1.0.9): cold winters, warm
     // summers.
     6: ClimateBand.continental,
@@ -548,6 +556,7 @@ class MatchConditions {
     this.homeHeatDrain = 0,
     this.awayHeatDrain = 0,
     this.weather = WeatherKind.clear,
+    this.pitch = 100,
   });
 
   /// Sea level, temperate: changes nothing.
@@ -569,8 +578,24 @@ class MatchConditions {
   /// The weather the match is played in (and the Pitch view draws).
   final WeatherKind weather;
 
-  /// What [weather] does to the match.
-  WeatherPlay get play => WeatherPlay.of(weather);
+  /// The pitch's condition, 0..100 (the stadiums of 1.2.0; 100, the
+  /// default, is a pitch that plays as every pitch always did).
+  final int pitch;
+
+  /// What [weather] (and a worn [pitch]) does to the match.
+  WeatherPlay get play => WeatherPlay.of(weather).onPitch(pitch);
+
+  /// These conditions on a pitch in condition [pitch].
+  MatchConditions onPitch(int pitch) => MatchConditions(
+    altitude: altitude,
+    temperature: temperature,
+    homeAltitudeDrain: homeAltitudeDrain,
+    awayAltitudeDrain: awayAltitudeDrain,
+    homeHeatDrain: homeHeatDrain,
+    awayHeatDrain: awayHeatDrain,
+    weather: weather,
+    pitch: pitch,
+  );
 
   /// How much faster than normal each side's legs go (1.0 = normal).
   double get homeDrain => 1.0 + homeAltitudeDrain + homeHeatDrain;

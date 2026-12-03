@@ -53,6 +53,7 @@ void main() {
         cycleRuns: const [(ordinal: 0, over: false)],
         worldRuns: const <({int ordinal, bool over})>[],
         nationsCupRun: null,
+        milestones: null,
       ),
     ),
   ];
@@ -238,6 +239,7 @@ void main() {
             ],
             worldRuns: const <({int ordinal, bool over})>[],
             nationsCupRun: null,
+            milestones: null,
           ),
         ),
       ],
@@ -295,6 +297,8 @@ void main() {
     for (final goal in CampaignGoal.values) {
       if (goal == CampaignGoal.qualifyBothThenTitle ||
           goal == CampaignGoal.qualifyBothThenWorldTitle ||
+          goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
+          goal == CampaignGoal.pointThenWinThenFinalRound ||
           goal == CampaignGoal.titleTreble) {
         continue;
       }
@@ -356,6 +360,16 @@ void main() {
       campaignRunCounts(CampaignGoal.qualifyBothThenTitle, 'FRIENDLY'),
       isFalse,
     );
+    // The Fallen Giant and Antarctica XI: every competitive match too.
+    for (final goal in [
+      CampaignGoal.qualifyWorldThenSemiThenTitle,
+      CampaignGoal.pointThenWinThenFinalRound,
+    ]) {
+      for (final round in [null, 'CQ', 'NGROUP', 'OFINAL', 'ICSF', 'SF']) {
+        expect(campaignRunCounts(goal, round), isTrue, reason: '$goal $round');
+      }
+      expect(campaignRunCounts(goal, 'FRIENDLY'), isFalse);
+    }
     // Zanzibar and Hail Mary the same: every competitive match, play-offs
     // included.
     for (final round in [

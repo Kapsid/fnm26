@@ -7,6 +7,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -27,6 +28,7 @@ import 'package:fnm/features/federation/national_stadium_providers.dart'
     show freeFunds, nationalStadiumsViewProvider;
 import 'package:fnm/features/federation/national_stadiums_screen.dart';
 import 'package:fnm/features/federation/staff_card.dart';
+import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -204,6 +206,16 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
       fresh.cyclePointer,
       budgetSetupKind,
     );
+    // A new career goes on to choose who runs its youth teams (1.2.0, behind
+    // its flag), once: the page marks the choice made, and a manager who
+    // backs out of it is offered it again by the hub (the owed mark).
+    final toYouthSetup =
+        container.read(youthTeamsEnabledProvider) &&
+        fresh.cyclePointer == 0 &&
+        !await comp.hasWatchedDraw(careerId, 0, youthSetupKind);
+    if (toYouthSetup) {
+      await comp.markDrawWatched(careerId, 0, youthSetupDueKind);
+    }
     // The naturalisation offer is no longer rolled here — it now arrives at a
     // random point in the cycle (see SeasonService._rollNaturalizationIfDue),
     // so an approach isn't always glued to setting the budget.
@@ -227,7 +239,11 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
     // `router.state` is the top-most route, a pushed one included: a manager
     // who went elsewhere meanwhile is left there.
     if (router.state.uri.path == Routes.budgetSetup) {
-      router.go('${Routes.hub}?careerId=$careerId');
+      router.go(
+        toYouthSetup
+            ? '${Routes.youthSetup}?careerId=$careerId&onboarding=1'
+            : '${Routes.hub}?careerId=$careerId',
+      );
     }
   }
 

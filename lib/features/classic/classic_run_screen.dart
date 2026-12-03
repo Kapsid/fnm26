@@ -15,6 +15,7 @@ import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/bidi.dart';
 import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/data/classic/classic_world.dart';
+import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/entities/player.dart';
@@ -255,11 +256,13 @@ class _NextCard extends ConsumerWidget {
     final ground = classicGroundName(venue);
     final stage = f.isGroup
         ? [
-            if (f.isSecondGroup) l.classicSecondRound,
-            l.tourCupGroupName(f.group!),
+            if (f.isSecondGroup) classicSecondStageLabel(l, edition),
+            // 1950's final round is one group: no name of its own.
+            if (!(f.isSecondGroup && edition.hasFinalGroup))
+              l.tourCupGroupName(f.group!),
             l.classicMatchday(f.matchday),
           ].join(' · ')
-        : classicStageLabel(l, f.round);
+        : classicFixtureStage(l, f, edition: edition);
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -375,7 +378,9 @@ class _ResultCard extends ConsumerWidget {
         if (f.involves(t.me)) f,
     ];
     final last = mine.isEmpty ? null : mine.last;
-    final stage = last == null ? '' : classicStageLabel(l, last.round);
+    final stage = last == null
+        ? ''
+        : classicStageLabel(l, last.round, edition: t.edition);
     final records = ref.watch(classicRecordsProvider).valueOrNull ?? const [];
     final medals = ClassicMedals.edition(
       t.edition,
@@ -469,6 +474,22 @@ class _GroupsTab extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final edition = t.edition;
     final seed = t.run.seed;
+    // A straight knockout (1934, 1938) has no groups: its rules instead,
+    // and the bracket next door.
+    if (edition.groups.isEmpty) {
+      return ListView(
+        padding: const EdgeInsets.all(AppSpacing.marginMobile),
+        children: [
+          AppCard(
+            child: Text(
+              classicRuleLines(l, edition).join('\n'),
+              style: AppTypography.bodyMedium,
+            ),
+          ),
+        ],
+      );
+    }
+    final qualifiers = edition.groupQualifiers;
     final mine = edition.groupOf(t.me);
     final order = [mine, ...edition.groupNames.where((g) => g != mine)];
     // Marked as a career's finals groups are: the top two and, in a 48-team
@@ -524,13 +545,16 @@ class _GroupsTab extends StatelessWidget {
           ),
         ),
         if (second != null) ...[
-          heading(l.classicSecondRound),
+          heading(classicSecondStageLabel(l, edition)),
           ...columns([
             for (final g in secondOrder)
               _groupCard(
                 context,
                 l,
                 group: g,
+                title: edition.hasFinalGroup
+                    ? classicSecondStageLabel(l, edition)
+                    : null,
                 table: second[secondNames.indexOf(g)],
                 through: (i, _) => i == 0,
                 fixtures: [
@@ -549,7 +573,7 @@ class _GroupsTab extends StatelessWidget {
               l,
               group: g,
               table: tableOf[g]!,
-              through: (i, id) => i < 2 || thirdsThrough.contains(id),
+              through: (i, id) => i < qualifiers || thirdsThrough.contains(id),
               fixtures: [
                 for (final f in t.run.fixtures)
                   if (f.round == ClassicFormat.groupRound && f.group == g) f,
@@ -582,6 +606,7 @@ class _GroupsTab extends StatelessWidget {
     required bool Function(int place, int nationId) through,
     required List<ClassicFixture> fixtures,
     required Key Function(int nationId) rowKey,
+    String? title,
   }) {
     final edition = t.edition;
     return Padding(
@@ -592,7 +617,7 @@ class _GroupsTab extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              l.tourCupGroupName(group),
+              title ?? l.tourCupGroupName(group),
               style: AppTypography.labelMedium.copyWith(
                 color: Theme.of(context).colorScheme.primary,
                 fontWeight: FontWeight.w800,
@@ -780,24 +805,29 @@ class _BracketTab extends StatelessWidget {
       for (final r in ClassicFormat.knockoutRounds(t.edition))
         if (r != ClassicFormat.third) r,
     ];
+    // Each tie by the match that settled it (a replay in 1934 and 1938),
+    // under the tie's own id so the bracket keeps its order.
     final columns = BracketTree.order([
       for (final r in rounds)
         [
-          for (final f in t.run.fixtures)
-            if (f.round == r) f.toFixture(),
+          for (final (i, f) in t.deciders(r).indexed)
+            _asTie(f, t.run.fixtures, r, i),
         ],
     ]);
-    final third = [
-      for (final f in t.run.fixtures)
-        if (f.round == ClassicFormat.third) f,
-    ];
+    final third = t.deciders(ClassicFormat.third);
     final firstDrawn = rounds.length - columns.length;
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.marginMobile),
       children: [
-        if (columns.isEmpty)
+        // 1950: no knockout, the final round decides it.
+        if (rounds.isEmpty)
           Text(
-            classicStageLabel(l, rounds.first),
+            classicRuleLines(l, t.edition).join('\n'),
+            style: AppTypography.bodySmall,
+          )
+        else if (columns.isEmpty)
+          Text(
+            classicStageLabel(l, rounds.first, edition: t.edition),
             style: AppTypography.bodySmall,
           )
         else
@@ -825,6 +855,38 @@ class _BracketTab extends StatelessWidget {
           _FixtureLine(world: world, t: t, f: third.single),
         ],
       ],
+    );
+  }
+
+  /// [decider] as its tie's bracket entry: the tie's first match's id (the
+  /// [index]th of [round] as drawn), the deciding match's score.
+  static Fixture _asTie(
+    ClassicFixture decider,
+    List<ClassicFixture> all,
+    String round,
+    int index,
+  ) {
+    final drawn = [
+      for (final f in all)
+        if (f.round == round && !f.replay) f,
+    ];
+    final f = decider.toFixture();
+    if (!decider.replay || index >= drawn.length) return f;
+    return Fixture(
+      id: drawn[index].id,
+      careerId: f.careerId,
+      competitionId: f.competitionId,
+      matchday: f.matchday,
+      date: f.date,
+      homeNationId: f.homeNationId,
+      awayNationId: f.awayNationId,
+      round: f.round,
+      played: f.played,
+      homeScore: f.homeScore,
+      awayScore: f.awayScore,
+      afterExtraTime: f.afterExtraTime,
+      homePenalties: f.homePenalties,
+      awayPenalties: f.awayPenalties,
     );
   }
 }

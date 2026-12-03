@@ -45,6 +45,19 @@ enum CampaignGoal {
   /// `hostOutOfGroupStars`); going out in the group is the failure. Settled
   /// the moment the tournament is over for the nation.
   hostOutOfGroupThenQuarterThenSemi,
+
+  /// Reach a World Championship finals, then its semi-final, then win it:
+  /// one star each, the deepest run across all the campaign's cycles counts
+  /// (see `worldQualifySemiTitleStars`). The Fallen Giant's rebuild. Settled
+  /// at the world title, else at the end of the last cycle.
+  qualifyWorldThenSemiThenTitle,
+
+  /// For a side from nowhere: a first point in a competitive match, a first
+  /// win, then the final round of its confederation's World Championship
+  /// qualifying (Oceania's final, or beyond). One star each, the highest
+  /// reached counts, across all the campaign's cycles (see
+  /// `pointThenWinThenFinalRoundStars`). Antarctica XI's.
+  pointThenWinThenFinalRound,
 }
 
 /// How hard a campaign plays, from the calibration lab
@@ -87,6 +100,8 @@ class CampaignDef {
     this.withBelarus = false,
     this.worldHostNationIds = const [],
     this.euro28 = true,
+    this.selectionUnderAge,
+    this.startingRank,
   });
 
   final String id;
@@ -166,6 +181,19 @@ class CampaignDef {
   /// a run whose brief needs a pairing the old draw fixes from the seed
   /// (the Grudge); its later cycles take the new shape all the same.
   final bool euro28;
+
+  /// The age [nationId]'s selection is capped under for the whole run (see
+  /// `SelectionAgeCap`): only players younger than it may be called up,
+  /// picked or fielded, by the manager or by the AI. Null for no cap (every
+  /// campaign but the Fallen Giant).
+  final int? selectionUnderAge;
+
+  /// The world-ranking place [nationId] starts the run on, in place of its
+  /// own; the nations it passes move up one each (see
+  /// [campaignStartingRanks]). Frozen into the run's starting ranking, so
+  /// the seeding pots, the Nations Cup ladder, the budget and the board's
+  /// expectations all start from it. Null keeps the nation's own place.
+  final int? startingRank;
 
   /// The [cycles] of a campaign with no end. Not a number anyone reaches (a
   /// cycle is four years: this is four thousand), so a run of it only ends
@@ -247,15 +275,18 @@ abstract final class Campaigns {
   /// New Guinea, "the fourth Guinea", is booked for a friendly at the start.
   /// On the real starting ranking Equatorial Guinea (103rd) sit between
   /// Guinea (80th) and Guinea-Bissau (130th), so the copy names their size,
-  /// not their rank (it said "lowest-ranked" on the 1.0.6 ranking). Seed 26
-  /// draws both rivals into Equatorial Guinea's first qualifying group, so
-  /// every rival is met, while Equatorial Guinea hosts neither cycle's
-  /// African Championship (campaign_seeds_test.dart). The two rivals now sit
-  /// in different pots, so a seed can draw both. The first one-rival seed
-  /// (2, Guinea-Bissau only) left Guinea all but unmet: no star in 20 lab
-  /// runs (campaign_lab_test.dart). Seed 26 earns one in about 12% of 100
-  /// lab runs: below the spec's 20-50% band, accepted as hard (twice the
-  /// 1.0.6 rate, seed 13: about 5%).
+  /// not their rank (it said "lowest-ranked" on the 1.0.6 ranking). Seed 367
+  /// draws both rivals into Equatorial Guinea's first qualifying group (the
+  /// first African Championship's own qualifying, twelve groups of four or
+  /// five since Africa plays twice a cycle), so every rival is met, while
+  /// Equatorial Guinea hosts neither cycle's African Championship
+  /// (campaign_seeds_test.dart). Seed 26 did so in the old groups of six;
+  /// the new draw split them. The two rivals sit in different pots, so a
+  /// seed can draw both. The first one-rival seed (2, Guinea-Bissau only)
+  /// left Guinea all but unmet: no star in 20 lab runs
+  /// (campaign_lab_test.dart). Seed 26 earned one in about 12% of 100 lab
+  /// runs on the old draw: below the spec's 20-50% band, accepted as hard
+  /// (twice the 1.0.6 rate, seed 13: about 5%); seed 367 is not yet labbed.
   static const guineas = CampaignDef(
     id: 'guineas',
     nationId: 116, // Equatorial Guinea
@@ -265,7 +296,7 @@ abstract final class Campaigns {
     cycles: 2,
     needsPro: true,
     difficulty: CampaignDifficulty.hard,
-    rngSeed: 26,
+    rngSeed: 367,
   );
 
   /// Finland for three cycles, its senior pool replaced by a golden
@@ -323,7 +354,9 @@ abstract final class Campaigns {
   /// qualify for an African Championship, qualify for a World Championship,
   /// win the World Championship. Seed 213, the first searched, keeps
   /// Zanzibar from hosting either championship in all 25 cycles and draws it
-  /// into an African qualifying group of six (campaign_seeds_test.dart).
+  /// into a full African qualifying group (campaign_seeds_test.dart): one of
+  /// the first African Championship's few groups of five (twelve groups of
+  /// four or five since Africa plays twice a cycle; it was six before).
   /// Zanzibar's strength was tuned on the lab (campaign_lab_test.dart).
   static const zanzibar = CampaignDef(
     id: 'zanzibar',
@@ -421,9 +454,11 @@ abstract final class Campaigns {
   /// nations taken out of the world, and the stored players carry no
   /// birthplace to tell a Texan from anyone else. Seed 221 keeps Texas from
   /// hosting either championship in all five cycles (216, the first searched,
-  /// made it the United States' co-host in the third). As a top seed of its
-  /// qualifying draw it heads a group of its own and does not meet the
-  /// United States there (campaign_seeds_test.dart). Its strength was not
+  /// made it the United States' co-host in the third). As a top seed, in
+  /// League A of the Nations Cup ladder, it goes straight into the first
+  /// North America Cup of a cycle and plays no preliminary round, so it
+  /// meets no one, the United States included, in a qualifying group
+  /// (campaign_seeds_test.dart). Its strength was not
   /// tuned on the lab (campaign_lab_test.dart); the badge is the design's
   /// call.
   static const texas = CampaignDef(
@@ -472,6 +507,30 @@ abstract final class Campaigns {
     rngSeed: 217,
   );
 
+  /// Antarctica XI: the research stations' staff, a nation the world does
+  /// not have, join Oceania (an addition, not a replacement: no Pacific
+  /// island loses its football for them, and the confederation's 11 become
+  /// 12, still two qualifying groups of six). They start at the very bottom
+  /// of the ranking (210th) with a squad of meteorologists, mechanics and
+  /// cooks, American Samoa's slots at 0.90 (see `antarcticaAttributeFactor`):
+  /// the weakest side in Oceania. Fifty cycles (owner, 2026-12-03), Pro, hard. Every point counts: the
+  /// stars are a first point, a first win and a first place in Oceania's
+  /// final round (its play-off final for the World Championship place, the
+  /// intercontinental play-off, or the finals themselves), the highest
+  /// reached; the third settles the run. Seed 218 keeps Antarctica from
+  /// hosting either the World Championship or the Oceania Cup in all fifty
+  /// cycles (campaign_seeds_test.dart).
+  static const antarctica = CampaignDef(
+    id: 'antarctica',
+    nationId: 218, // DormantNations.antarcticaId
+    dormantNationId: 218,
+    goal: CampaignGoal.pointThenWinThenFinalRound,
+    cycles: 50,
+    needsPro: true,
+    difficulty: CampaignDifficulty.hard,
+    rngSeed: 218,
+  );
+
   /// Home Soil: Sweden, an average side by design (its real squad, ranked
   /// 36th), handed the World Championship of its one cycle with Denmark and
   /// Norway as co-hosts. No Nordic ground reaches the World Championship's
@@ -498,12 +557,43 @@ abstract final class Campaigns {
     rngSeed: 1958,
   );
 
+  /// The Fallen Giant: Spain, after a federation scandal (fictional, and
+  /// never named) has the whole old guard banned. The senior pool is gone:
+  /// for the run's two cycles Spain may only select players under 22
+  /// ([CampaignDef.selectionUnderAge]), the men the AI fields for it too.
+  /// The young men Spain already has keep their quality, and the academies'
+  /// next wave (`GoldenGeneration`'s Spanish cohort, boys of 12 to 16 on the
+  /// first day) comes of age through the run, so the under-22 side stays a
+  /// competitive, not a dominant, one. It starts 40th on the world ranking
+  /// ([CampaignDef.startingRank]), the nations above moving up one each, so
+  /// its pots, its Nations Cup league and its board start from there. Pro,
+  /// as every run longer than a cycle; hard. Reach a World Championship,
+  /// its semi-final, win it, the deepest run across the two cycles. Cannot be
+  /// continued: a cap on a nation's selection is no fair save. Seed 2032
+  /// keeps Spain from hosting either championship in both cycles
+  /// (campaign_seeds_test.dart).
+  static const fallenGiant = CampaignDef(
+    withBelarus: true,
+    id: 'fallenGiant',
+    nationId: 50, // Spain
+    goal: CampaignGoal.qualifyWorldThenSemiThenTitle,
+    selectionUnderAge: 22,
+    startingRank: 40,
+    goldenGeneration: true,
+    canContinue: false,
+    cycles: 2,
+    needsPro: true,
+    difficulty: CampaignDifficulty.hard,
+    rngSeed: 2032,
+  );
+
   static const List<CampaignDef> all = [
     transplant,
     grudge,
     legacy,
     homeSoil,
     guineas,
+    fallenGiant,
     youngFinns,
     greenland,
     zanzibar,
@@ -511,6 +601,7 @@ abstract final class Campaigns {
     czechoslovakia,
     texas,
     vatican,
+    antarctica,
   ];
 
   static CampaignDef? byId(String id) {
@@ -519,6 +610,30 @@ abstract final class Campaigns {
     }
     return null;
   }
+}
+
+/// [world]'s ranks (nation id to place) with [def]'s nation moved to its
+/// [CampaignDef.startingRank]: every nation between its own place and the new
+/// one moves one place towards the one it left (up, for a nation falling
+/// down the table), so no place is doubled and none is left empty. Empty for
+/// a campaign that keeps its nation's own place, or whose nation is not in
+/// [world]. Pure: the run freezes the result as its starting ranking.
+Map<int, int> campaignStartingRanks(
+  CampaignDef def,
+  Map<int, int> world,
+) {
+  final target = def.startingRank;
+  final own = world[def.nationId];
+  if (target == null || own == null || own == target) return const {};
+  return {
+    for (final e in world.entries)
+      if (e.key == def.nationId)
+        e.key: target
+      else if (own < target && e.value > own && e.value <= target)
+        e.key: e.value - 1
+      else if (own > target && e.value >= target && e.value < own)
+        e.key: e.value + 1,
+  };
 }
 
 /// The draw-watched marker that records a campaign run (cycle 0).

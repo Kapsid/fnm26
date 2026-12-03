@@ -19514,7 +19514,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Alla klassiska turneringar: spela också om världsmästerskapen 1982, 1986, 1990, 2002 och 2010, med de riktiga lottningarna.';
+      'Alla klassiska turneringar: spela också om världsmästerskapen 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 och 2010, med de riktiga lottningarna.';
 
   @override
   String get editorClassicBlurb =>
@@ -19664,4 +19664,1182 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'En av deras startspelare är ofta skadad.';
+
+  @override
+  String get teamU21Label => 'U21';
+
+  @override
+  String get teamU19Label => 'U19';
+
+  @override
+  String get youthTeamsTitle => 'Ungdomslandslag';
+
+  @override
+  String get youthTeamRunByYou => 'Du leder laget själv';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return 'Födda $year eller senare';
+  }
+
+  @override
+  String get youthTeamSquad => 'Trupp';
+
+  @override
+  String get youthTeamShortSquad =>
+      'För få spelare i rätt ålder: fyllt på från årgången under';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Släppt till A-landslaget';
+
+  @override
+  String get youthTacticFollowSenior => 'Spela som A-landslaget';
+
+  @override
+  String get youthPhilosophyTitle => 'Filosofi';
+
+  @override
+  String get youthPhilosophyResults => 'Resultat först';
+
+  @override
+  String get youthPhilosophyBalanced => 'Balanserat';
+
+  @override
+  String get youthPhilosophyDevelopment => 'Släpp fram de yngsta';
+
+  @override
+  String get youthSetupIntro =>
+      'Låt förbundets tränare leda varje lag eller led det själv. Du kan ändra det när som helst.';
+
+  @override
+  String get youthSetupRunMyself => 'Jag leder det själv';
+
+  @override
+  String get youthSetupCoach => 'Tränare';
+
+  @override
+  String get youthSetupCoachSub =>
+      'Förbundets tränare tar ut truppen och spelar matcherna';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Tränarens nivå: $tier, efter ungdomsakademins nivå';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'Förbundets tränare leder det här laget';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Förbundets tränare leder det här laget. Led det själv för att ändra taktik och uttagningar.';
+
+  @override
+  String get teamSeniorLabel => 'A-landslaget';
+
+  @override
+  String get hubEventYouthSetupSub => 'Välj vem som leder U21 och U19';
+
+  @override
+  String get tourYouthBody =>
+      'Låt förbundets tränare leda varje ungdomslandslag eller led det själv. Du kan ändra det när som helst.';
+
+  @override
+  String get youthUseOwnTactic => 'Använd egen taktik';
+
+  @override
+  String get youthSetupFollow => 'Följ ungdomsresultat';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Ungdomsresultat visas i schemat och resultaten';
+
+  @override
+  String get youthSetupPopups => 'Notiser och meddelanden';
+
+  @override
+  String get youthSetupPopupsSub => 'En kort rapport efter varje ungdomsmatch';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Trupp $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Släpp från $team-truppen';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return 'Släpp $count';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: för många spelare i truppen';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return '$team-truppen har $count spelare och plats för $max. Släpp dem du inte behöver från skärmen för ungdomslandslagen.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String team) {
+    return 'Tränaren bantar $team-truppen';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'För att hålla truppen på $max har tränaren släppt: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'Vem leder ungdomslandslagen?';
+
+  @override
+  String get youthSetupBack => 'Tillbaka';
+
+  @override
+  String get youthSetupContinue => 'Fortsätt';
+
+  @override
+  String get youthHubTitle => 'Ungdomsnav';
+
+  @override
+  String get youthTabOverview => 'Översikt';
+
+  @override
+  String get youthTabPyramid => 'Pyramid';
+
+  @override
+  String get youthBadgeCoach => 'TRÄNARE';
+
+  @override
+  String get youthBadgeMine => 'JAG LEDER';
+
+  @override
+  String get youthNoForm => 'Inga matcher än';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return '$team-truppen är $count över gränsen. Tryck för att släppa spelare';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Nästa matcher';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Ungdomsmästerskapen börjar snart: matcherna visas här.';
+
+  @override
+  String get youthKnockingTitle => 'Knackar på A-landslagets dörr';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count i år';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Turneringar';
+
+  @override
+  String get youthCompetitionsEmpty => 'Inget ungdomsmästerskap pågår ännu.';
+
+  @override
+  String get youthInstructionsTitle => 'Dina instruktioner till tränaren';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'A-landslaget: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'Spelarna tar med sig känslan för systemet upp till A-landslaget.';
+
+  @override
+  String get youthPriorityTitle => 'Prioriterade spelare';
+
+  @override
+  String get youthPriorityAdd => 'Lägg till';
+
+  @override
+  String get youthReleaseForSenior => 'Släpp till A-landslaget: alltid';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'Du är $count över gränsen. Släpp spelare för att komma under den.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Föreslagna att släppa';
+
+  @override
+  String get youthFilterAll => 'Alla';
+
+  @override
+  String get youthFilterMovingUp => 'Flyttas upp till U21';
+
+  @override
+  String get youthRelease => 'Släpp';
+
+  @override
+  String get youthUndo => 'Ångra';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Släpp $count till';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Ålder $age';
+  }
+
+  @override
+  String get compYouthU21 => 'Kontinentala U21-mästerskapet';
+
+  @override
+  String get compYouthU19 => 'Kontinentala U19-mästerskapet';
+
+  @override
+  String get compWorldU20 => 'U20-världsmästerskapet';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score mot $opponent';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. Mål: $scorers. Bäste spelare: $best. Skador: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'inga';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'Rekommendation: $name är redo för A-landslaget.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'Rekommendation: låt $name vila efter smällen.';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'Rekommendation: efter den förlusten behöver planen ses över.';
+
+  @override
+  String get youthRecKeepGoing =>
+      'Rekommendation: inga ändringar, fortsätt så.';
+
+  @override
+  String get youthTakeOverMatch => 'Ta över matchen';
+
+  @override
+  String get youthLetAssistantPlay => 'Låt assistenten spela den';
+
+  @override
+  String get compSouthernAfricanCup => 'Södra Afrikas cup';
+
+  @override
+  String get matchTinySouthernAfrica => 'Södra';
+
+  @override
+  String get tourZoneSouthernAfrica => 'SÖDRA AFRIKA';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Nästa upplaga spelas i juni och juli $year.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Lottningen av $cup är klar. I slutet av juni möter ni $rivals, med $host som värd.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: direkt till kvartsfinal';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Lottningen av $cup är klar. Som ett av sex seedade lag hoppar ni över gruppspelet och går in i kvartsfinalen i juli, med $host som värd.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Vinnare av Södra Afrikas cup';
+
+  @override
+  String get achTitleSouthernDesc => 'Vinn Södra Afrikas cup.';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return 'Kvallottning: $cup';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return 'Kvalet till $cup $year är lottat. Er grupp: $rivals. Gruppvinnarna och de bästa tvåorna går vidare.';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup, andra upplagan';
+  }
+
+  @override
+  String get resultsStageFirstRound => 'Första omgången';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Asiatiska första omgången: $opponent över två matcher';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Hemma och borta i september. Vinnaren sammanlagt går till andra omgångens grupper; förloraren är ute ur VM-kvalet men spelar vidare om en plats i kontinentalmästerskapet.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Andra omgången är lottad. Er grupp: $rivals. De två bästa i varje grupp går till VM-kvalets tredje omgång och direkt till $cup; övriga spelar vidare om $cup.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Playoffomgång: $opponent över två matcher';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Hemma och borta i september, om en plats i sista omgången av kvalet till $cup. Lika sammanlagt blir det förlängning och straffar.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Sista omgången av kvalet till $cup är lottad. Er grupp: $rivals. Bara gruppvinnarna går vidare.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'VM-drömmen är över';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Ute ur kvalet till VM $year. Det finns fortfarande $cup att spela för.';
+  }
+
+  @override
+  String get campaignFallenGiantTitle => 'Den fallna jätten';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spanien, från plats 40, bara med spelare under 22, i två cykler';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'En skandal i förbundet har fällt den gamla gardet: alla erfarna spelare är avstängda, och landet som en gång styrde världen startar som nummer 40 på rankingen. Styrelsen har gett tröjan till de unga. I två cykler får du bara ta ut spelare under 22, och pressen talar redan om den stora återuppbyggnaden. För dem till ett VM, sedan till semifinalen och, om grabbarna är redo, till titeln.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Vinn Världsmästerskapet inom två cykler';
+
+  @override
+  String get campaignStars1FallenGiant => 'Kvalificera dig för ett VM';
+
+  @override
+  String get campaignStars2FallenGiant => 'Nå en VM-semifinal';
+
+  @override
+  String get campaignStars3FallenGiant => 'Vinn Världsmästerskapet';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Regel: bara spelare under $age får tas ut, av dig eller av den som väljer åt dig. En spelare faller bort den säsong han fyller $age.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Bara under $age: det gamla gardet är avstängt, och ingen som är $age eller äldre kan tas ut.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Styrelsen kallar det århundradets återuppbyggnad, och pressen har slutat fråga om skandalen.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Återuppbyggnaden är inte klar. Styrelsen tackar för ditt tålamod, och de unga du litade på kommer inte att glömma det.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarktis XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarktis går med i Oceanien med en trupp av personal från forskningsstationerna, i femtio cykler';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Oceaniens nyaste medlem har inga städer, inga klubbar och ingen fotbollshistoria. Truppen är forskarna, teknikerna, kockarna och piloterna från forskningsstationerna, och hemmamatcherna spelas på frusna planer vid världens ände. Varje poäng är en framgång. För dem så långt de kan nå: en första poäng, en första seger och en dag finalrundan i Oceaniens kval.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Ge Antarktis dess första poäng';
+
+  @override
+  String get campaignStars1Antarctica =>
+      'Ta en första poäng i en tävlingsmatch';
+
+  @override
+  String get campaignStars2Antarctica => 'Vinn en första tävlingsmatch';
+
+  @override
+  String get campaignStars3Antarctica => 'Nå finalrundan i Oceaniens VM-kval';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Stationerna hörde det på radion. Någonstans ute på isen firar en kock fortfarande.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Den här gången vann isen. Stationerna är stolta över dig ändå.';
+
+  @override
+  String get campaignFirstGoal => 'Första tävlingsmålet';
+
+  @override
+  String get campaignFirstPoint => 'Första poängen';
+
+  @override
+  String get campaignFirstWin => 'Första segern';
+
+  @override
+  String get campaignFirstFinalRound => 'Oceaniens finalrunda';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Nästa: $milestone';
+  }
+
+  @override
+  String get classicNationEastGermany => 'Östtyskland';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Nederländska Ostindien';
+
+  @override
+  String get classicFinalRound => 'Finalomgång';
+
+  @override
+  String get classicReplay => 'Omspel';
+
+  @override
+  String get classicRuleKnockout => 'Rak utslagsturnering från första omgången';
+
+  @override
+  String get classicRuleReplays => 'Oavgjort efter förlängning spelas om';
+
+  @override
+  String get classicRuleSeeded =>
+      'Två seedade lag per grupp, som bara möter de oseedade';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Ingen final: en finalgrupp med fyra lag avgör titeln';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Ett andra gruppspel: de två vinnarna möts i finalen';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Ingen bronsmatch';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) skadad';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches matcher',
+      one: '1 match',
+    );
+    return '$name ($team) fick en smäll och är borta i $_temp0. Han är borta även för A-landslaget.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Skadad ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Klassisk vy';
+
+  @override
+  String get pitchViewImmersive => 'Uppslukande vy';
+
+  @override
+  String msgStadiumEmptyTitle(String stadium) {
+    return 'Tomma platser på $stadium';
+  }
+
+  @override
+  String msgStadiumEmptyBody(String stadium, int percent) {
+    return 'Tidningarna räknar luckorna: $stadium var bara fyllt till $percent %. En halvtom arena hjälper laget mindre, och landet har märkt det.';
+  }
+
+  @override
+  String msgStadiumMovedTitle(String stadium) {
+    return 'Match flyttad från $stadium';
+  }
+
+  @override
+  String msgStadiumMovedBody(String from, String to) {
+    return 'Planen i $from gick inte att spela på, så matchen spelades i $to. Reparera planen från arenasidan.';
+  }
+
+  @override
+  String get st2Title => 'Arenor';
+
+  @override
+  String st2Overline(String nation) {
+    return 'Förbund · $nation';
+  }
+
+  @override
+  String get st2Attendance => 'Publik';
+
+  @override
+  String st2FillChange(String change) {
+    return '$change mot förra cykeln';
+  }
+
+  @override
+  String get st2NoCrowdYet => 'ingen hemmamatch än';
+
+  @override
+  String get st2GatePerMatch => 'Biljettintäkt/match';
+
+  @override
+  String get st2ForWorks => 'Till bygge';
+
+  @override
+  String get st2FreeFunds => 'fria medel';
+
+  @override
+  String get st2AttendanceLink => 'Publik och biljettpriser';
+
+  @override
+  String get st2National => 'Nationell';
+
+  @override
+  String st2CityLevel(String city, int level) {
+    return '$city · nivå $level';
+  }
+
+  @override
+  String get st2Seats => 'platser';
+
+  @override
+  String get st2Filled => 'fyllt';
+
+  @override
+  String get st2Condition => 'skick';
+
+  @override
+  String st2OtherGrounds(int count) {
+    return 'Andra arenor · $count';
+  }
+
+  @override
+  String get st2BuildNew => '+ Bygg ny';
+
+  @override
+  String st2GroundSub(String city, String seats, int percent) {
+    return '$city · $seats · $percent % fyllt';
+  }
+
+  @override
+  String st2GroundSubNone(String city, String seats) {
+    return '$city · $seats · inga matcher än';
+  }
+
+  @override
+  String get st2TagKotel => 'häxkittel';
+
+  @override
+  String st2TagRebuild(int percent) {
+    return 'ombyggnad $percent %';
+  }
+
+  @override
+  String st2TagCondition(int value) {
+    return 'skick $value';
+  }
+
+  @override
+  String get st2TagNewRegion => 'ny region';
+
+  @override
+  String get st2TagUsual => 'vanlig';
+
+  @override
+  String get st2TagRisk => 'risk';
+
+  @override
+  String get st2TagExperiment => 'experiment';
+
+  @override
+  String st2ArtLabel(String ground) {
+    return 'Teckning av $ground';
+  }
+
+  @override
+  String get st2FanZoneSign => 'FANZON';
+
+  @override
+  String get st2DetailTitle => 'Arenadetaljer';
+
+  @override
+  String st2NationalSub(String city) {
+    return 'Nationalarena · $city';
+  }
+
+  @override
+  String get st2Day => 'Dag';
+
+  @override
+  String get st2Night => 'Natt';
+
+  @override
+  String get st2TabCondition => 'Skick';
+
+  @override
+  String get st2TabAttendance => 'Publik';
+
+  @override
+  String get st2TabHistory => 'Historik';
+
+  @override
+  String get st2TotalCondition => 'Totalt skick';
+
+  @override
+  String get st2PartPitch => 'Plan';
+
+  @override
+  String get st2PartStands => 'Läktare';
+
+  @override
+  String get st2PartRoof => 'Tak';
+
+  @override
+  String get st2PartFacilities => 'Faciliteter och VIP';
+
+  @override
+  String get st2PartAccess => 'Tillgänglighet och transport';
+
+  @override
+  String get st2PitchNote =>
+      'Planen slits för varje match. Under 50 lider spelet; under 25 flyttas matchen.';
+
+  @override
+  String get st2Capacity => 'Kapacitet';
+
+  @override
+  String st2LevelOfFive(int level) {
+    return 'nivå $level av 5';
+  }
+
+  @override
+  String get st2Upkeep => 'Underhåll / cykel';
+
+  @override
+  String get st2UpkeepNote => 'ökar med åldern';
+
+  @override
+  String get st2Rebuild => 'Bygg om och förbättra';
+
+  @override
+  String st2RepairCost(String cost) {
+    return 'Reparera · $cost';
+  }
+
+  @override
+  String st2RepairAsk(String cost) {
+    return 'Reparera för $cost? Det tas från de fria medlen.';
+  }
+
+  @override
+  String get st2RepairGo => 'Reparera';
+
+  @override
+  String get st2Repaired => 'Reparerad denna cykel';
+
+  @override
+  String get st2Last6 => 'Senaste 6 matcherna här';
+
+  @override
+  String get st2NoMatchesHere => 'Ingen hemmamatch här än.';
+
+  @override
+  String st2HomeRecord(int won, int drawn, int lost) {
+    return 'Hemmafacit här: $won vinster, $drawn oavgjorda, $lost förluster.';
+  }
+
+  @override
+  String get st2FullBoost =>
+      'En full och högljudd arena ger laget en större hemmafördel.';
+
+  @override
+  String st2CycleN(int n) {
+    return 'Cykel $n';
+  }
+
+  @override
+  String st2HistoryModule(String module) {
+    return '$module beställd';
+  }
+
+  @override
+  String get st2HistoryBuilt => 'Arena byggd';
+
+  @override
+  String st2HistoryEnlarged(String seats) {
+    return 'Utbyggd till $seats platser';
+  }
+
+  @override
+  String st2HistoryReduced(String seats) {
+    return 'Minskad till $seats platser';
+  }
+
+  @override
+  String st2HistoryRecord(String crowd, String opponent) {
+    return 'Publikrekord $crowd (mot $opponent)';
+  }
+
+  @override
+  String get st2NoHistory => 'Inga byggen här än.';
+
+  @override
+  String get st2RebuildTitle => 'Ombyggnad av arena';
+
+  @override
+  String get st2ModSecondTier => 'Andra ring';
+
+  @override
+  String get st2ModRoof => 'Tak över läktarna';
+
+  @override
+  String get st2ModHybrid => 'Hybridgräs och undervärme';
+
+  @override
+  String get st2ModLights => 'Ny belysning';
+
+  @override
+  String get st2ModVip => 'VIP-loger och faciliteter';
+
+  @override
+  String get st2ModFanZone => 'Fanzon och transport';
+
+  @override
+  String st2EffSecondTier(String seats) {
+    return '+$seats platser · bygget sänker kapaciteten en cykel';
+  }
+
+  @override
+  String get st2EffRoof =>
+      'stämning +6 % · regn och blåst håller inte fansen borta';
+
+  @override
+  String get st2EffHybrid => 'planen direkt 95 · slits hälften så fort';
+
+  @override
+  String get st2EffLights => 'kvällsmatcher · biljettintäkter +4 %';
+
+  @override
+  String get st2EffVip => 'biljettintäkter +12 % · några färre platser';
+
+  @override
+  String get st2EffFanZone => 'beläggning +5 % · lättare att nå från regionen';
+
+  @override
+  String get st2ReadyNow => 'klart direkt';
+
+  @override
+  String st2ReadyCycles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'klart om $count cykler',
+      one: 'klart nästa cykel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get st2Built => 'byggd';
+
+  @override
+  String get st2Building => 'byggs';
+
+  @override
+  String get st2Cost => 'Kostnad';
+
+  @override
+  String get st2NoteNothing => 'Välj vad som ska byggas.';
+
+  @override
+  String get st2NoteOk =>
+      'Betalas nu ur de fria medlen. Det högre underhållet tas från arenaintäkterna.';
+
+  @override
+  String st2NoteOver(String funds, String over) {
+    return 'Bara $funds fritt: $over saknas.';
+  }
+
+  @override
+  String get st2NoteThisCycle =>
+      'En ombyggnad per arena och cykel: här byggs det redan.';
+
+  @override
+  String get st2NoteUnder => 'Den här arenan byggs fortfarande.';
+
+  @override
+  String get st2Order => 'Beställ bygget';
+
+  @override
+  String get st2OverBudget => 'Över budget';
+
+  @override
+  String get st2Ordered => 'Bygge beställt.';
+
+  @override
+  String get st2VenueTitle => 'Välj arena';
+
+  @override
+  String st2VenueQuestion(String opponent) {
+    return 'Var spelar vi mot $opponent?';
+  }
+
+  @override
+  String get st2FanInterest => 'Fansens intresse';
+
+  @override
+  String get st2InterestHigh => 'högt';
+
+  @override
+  String get st2InterestMid => 'medel';
+
+  @override
+  String get st2InterestLow => 'lågt';
+
+  @override
+  String get st2Form => 'Form';
+
+  @override
+  String get st2FormW => 'V';
+
+  @override
+  String get st2FormD => 'O';
+
+  @override
+  String get st2FormL => 'F';
+
+  @override
+  String get st2Opponent => 'Motståndare';
+
+  @override
+  String st2VenueSub(String city, String seats) {
+    return '$city · $seats';
+  }
+
+  @override
+  String st2VenueSubNational(String city, String seats) {
+    return '$city · $seats · nationell';
+  }
+
+  @override
+  String st2VenueSubSoldOut(String city, String seats, String interest) {
+    return '$city · $seats · slutsålt, efterfrågan $interest';
+  }
+
+  @override
+  String st2VenueSubCondition(String city, String seats, int value) {
+    return '$city · $seats · skick $value';
+  }
+
+  @override
+  String st2VenueSubNew(String city, String seats) {
+    return '$city · $seats · laget har inte spelat här på länge';
+  }
+
+  @override
+  String get st2Crowd => 'publik';
+
+  @override
+  String get st2Atmosphere => 'stämning';
+
+  @override
+  String get st2Gate => 'biljettintäkt';
+
+  @override
+  String get st2Board => 'Ledningen:';
+
+  @override
+  String get st2BoardUsual =>
+      'Det vanliga valet. Ingen kommer att ställa frågor.';
+
+  @override
+  String get st2BoardKotel =>
+      'En liten arena, full och högljudd. En seger här gläder ledningen.';
+
+  @override
+  String get st2BoardRisk =>
+      'Arenan är i dåligt skick. Tappade poäng här kommer att läggas dig till last.';
+
+  @override
+  String get st2BoardExperiment =>
+      'En ny region. En seger ger förtroende; en förlust kostar mer än vanligt.';
+
+  @override
+  String st2Confirm(String ground) {
+    return 'Spela på $ground';
+  }
+
+  @override
+  String get st2NoVenue => 'Ingen hemmamatch att placera just nu.';
+
+  @override
+  String get st2ChooseGround => 'Välj arena';
+
+  @override
+  String get st2AttTitle => 'Publik';
+
+  @override
+  String get st2FillAndForm => 'Beläggning och form';
+
+  @override
+  String get st2LegendFill => 'beläggning';
+
+  @override
+  String get st2LegendForm => 'form';
+
+  @override
+  String get st2NoRows => 'Ingen hemmapublik denna cykel än.';
+
+  @override
+  String get st2LagNote =>
+      'Publiken reagerar på resultat ungefär två matcher sent. Förlorat förtroende kommer tillbaka långsammare än det försvinner.';
+
+  @override
+  String get st2Factors => 'Vad styr efterfrågan';
+
+  @override
+  String get st2FactorsNone => 'Visas när en hemmamatch närmar sig.';
+
+  @override
+  String get st2FacForm => 'Lagets form';
+
+  @override
+  String get st2FacAppeal => 'Motståndarens dragningskraft';
+
+  @override
+  String get st2FacOccasion => 'Matchens betydelse';
+
+  @override
+  String get st2FacMood => 'Fansens humör';
+
+  @override
+  String get st2FacCondition => 'Arenans skick';
+
+  @override
+  String get st2FacPrice => 'Biljettpriser';
+
+  @override
+  String get st2FacNovelty => 'Ny region';
+
+  @override
+  String get st2FacWeather => 'Väder';
+
+  @override
+  String get st2Record => 'Cykelrekord';
+
+  @override
+  String get st2Lowest => 'Lägst';
+
+  @override
+  String st2RecordSub(String opponent, String ground) {
+    return '$opponent · $ground';
+  }
+
+  @override
+  String st2LowestSub(String opponent, String city, int percent) {
+    return '$opponent · $city ($percent %)';
+  }
+
+  @override
+  String get st2Prices => 'Biljettpriser';
+
+  @override
+  String get st2PriceNote => 'högre = mer pengar, mindre publik';
+
+  @override
+  String get st2PriceLow => 'Låga';
+
+  @override
+  String get st2PriceNormal => 'Normala';
+
+  @override
+  String get st2PriceHigh => 'Höga';
+
+  @override
+  String get youthDevTitle => 'Ungdomsutveckling';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$start som $age-åring, $now nu';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps matcher, $goals mål';
+  }
+
+  @override
+  String get youthDevNone => 'Inga ungdomsmatcher än';
+
+  @override
+  String get youthDevForm => 'Senaste ungdomsbetygen';
+
+  @override
+  String get youthDevPotential => 'Potentialspann';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low till $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Ungdomsskador: $count ($matches missade matcher)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Ungdomsmatcher i år: $count, räknas in i utvecklingen från nästa december';
+  }
+
+  @override
+  String get youthPromoteAction => 'Flytta till seniortruppen';
+
+  @override
+  String get youthPromoteDone => 'I seniortruppen';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name går med i seniortruppen för gott. Han kan fortfarande spela för ungdomslagen så länge han är spelberättigad.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle =>
+      'Akademiens produkter går med i seniortruppen';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Ungdomsåren är över, och en plats i seniortruppen har de förtjänat: $names.';
+  }
+
+  @override
+  String get youthHistoryTitle => 'Ungdomshistorik';
+
+  @override
+  String get youthHistoryEmpty => 'Inga ungdomsmatcher spelade ännu.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Spelade $played: vunna $won, oavgjorda $drawn, förlorade $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Gjorda mål $scored, insläppta $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Titlar: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Flest matcher';
+
+  @override
+  String get youthHistoryTopScorers => 'Skytteliga';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps matcher, $goals mål';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'Vidare till A-landslaget';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Landskamper: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Vinnare';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Vinnare $champion, tvåa $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'MÄSTARE. Vårt $side har vunnit $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Framtiden är ljus. $side lyfter $competition och jag gråter inte, det gör du.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Lär er namnen nu. Det $side-lag som vann $competition är snart A-landslaget.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Fint, $side vann $competition. Nu får vi se hur många av dem som gör en A-landskamp.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name gör sin första A-landskamp';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name kom upp genom våra ungdomslag, $apps ungdomsmatcher totalt, och har nu spelat för A-landslaget.';
+  }
 }

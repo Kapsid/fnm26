@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/db/app_database.dart';
+import 'package:fnm/data/db/connection_native.dart'
+    show configureSaveConnection;
 import 'package:sqlite3/sqlite3.dart';
 
 void main() {
@@ -27,7 +29,9 @@ void main() {
 
     // Opening the app database must run the destructive upgrade cleanly — no
     // "no such table"/"duplicate column" errors.
-    final db = AppDatabase.forTesting(NativeDatabase(File(path)));
+    final db = AppDatabase.forTesting(
+      NativeDatabase(File(path), setup: configureSaveConnection),
+    );
     addTearDown(() async {
       await db.close();
       await dir.delete(recursive: true);

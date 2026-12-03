@@ -44,6 +44,7 @@ void main() {
       id,
       career.cyclePointer,
       CareerService.worldCupYear(career.cyclePointer),
+      RegionalCups.gulf,
     )).firstWhere((y) => !filed.contains(y));
     expect(year, 2028);
 
@@ -144,7 +145,8 @@ void main() {
     // As an older build left it: no regional honours at all.
     await db.customStatement(
       'DELETE FROM honours WHERE competition IN '
-      "('Gulf Cup', 'Southeast Asian Championship')",
+      "('Gulf Cup', 'Southeast Asian Championship', "
+      "'Southern African Cup')",
     );
     expect(
       (await comp.honours(d.careerId)).where(

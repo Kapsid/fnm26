@@ -125,14 +125,28 @@ final FutureProvider<ClassicWorld> classicBaseWorldProvider =
         }
       }
 
+      // Every file read at once; the editions keep their year order.
+      const years = ClassicEdition.years;
+      final editionsRead = Future.wait([
+        for (final y in years) load(ClassicEdition.assetFor(y)),
+      ]);
+      final nationsRead = load('assets/data/nations.json');
+      final namesRead = load('assets/data/country_names.json');
+      final namesMoreRead = optional('assets/data/country_names_more.json');
+      await Future.wait<Object>([
+        editionsRead,
+        nationsRead,
+        namesRead,
+        namesMoreRead,
+      ]);
+      final editions = await editionsRead;
       return ClassicWorld.fromAssets(
         editionJson: {
-          for (final y in ClassicEdition.years)
-            y: await load(ClassicEdition.assetFor(y)),
+          for (var i = 0; i < years.length; i++) years[i]: editions[i],
         },
-        nationsJson: await load('assets/data/nations.json'),
-        namesJson: await load('assets/data/country_names.json'),
-        namesMoreJson: await optional('assets/data/country_names_more.json'),
+        nationsJson: await nationsRead,
+        namesJson: await namesRead,
+        namesMoreJson: await namesMoreRead,
       );
     });
 

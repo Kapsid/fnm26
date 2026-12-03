@@ -50,8 +50,11 @@ class _GatedCareers extends CareerService {
     bool euroQuali2 = true,
     bool euro28 = true,
     bool regionalCal2 = true,
+    bool continentalBiennial = true,
+    bool afcQualifying = true,
     bool difficulty2 = true,
     bool balance3 = true,
+    bool youthCompetitions = true,
   }) async {
     await gate?.future;
     if (throwOnce) {
@@ -76,8 +79,11 @@ class _GatedCareers extends CareerService {
       euroQuali2: euroQuali2,
       euro28: euro28,
       regionalCal2: regionalCal2,
+      continentalBiennial: continentalBiennial,
+      afcQualifying: afcQualifying,
       difficulty2: difficulty2,
       balance3: balance3,
+      youthCompetitions: youthCompetitions,
     );
   }
 }

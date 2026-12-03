@@ -116,6 +116,7 @@ Map<String, String> _byEnglishName(AppLocalizations l) => {
   'Continental Clash': l.compContinentalClash,
   RegionalCups.gulf.name: l.compGulfCup,
   RegionalCups.southeastAsia.name: l.compSoutheastAsianChampionship,
+  RegionalCups.southernAfrica.name: l.compSouthernAfricanCup,
   'Intercontinental Play-off': l.compIntercontinentalPlayoff,
   // Africa's, Asia's and Oceania's own qualifying play-off steps
   // (`ConfedPlayoffs.name`).

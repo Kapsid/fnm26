@@ -82,6 +82,6 @@ abstract final class NationLatitudes {
     // Oceania
     'ASA': -14.3, 'COK': -21.2, 'FIJ': -18.1, 'NCL': -22.3, 'NZL': -36.8,
     'PNG': -9.4, 'SAM': -13.8, 'SOL': -9.4, 'TAH': -17.5, 'TGA': -21.1,
-    'VAN': -17.7,
+    'VAN': -17.7, 'ATA': -64.6,
   };
 }

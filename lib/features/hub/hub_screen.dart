@@ -50,6 +50,8 @@ import 'package:fnm/features/tournaments/wc_host_theme.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/features/y/y_providers.dart';
 import 'package:fnm/features/y/y_screen.dart' show yPostBody;
+import 'package:fnm/features/squad/youth_match_prompts.dart';
+import 'package:fnm/features/squad/youth_pool_hub_card.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -184,12 +186,14 @@ class _HubScreenState extends ConsumerState<HubScreen> {
       context.go('${Routes.nationsCup}?careerId=$careerId');
       return;
     }
-    // By kind, not by name: the finals are stored as 'World Cup' and the
-    // qualifiers per continent ('Europe Qualifiers').
+    // The finals are stored as "World Championship Finals", so go by the
+    // group's kind first; the names are the fallback.
     final kind = hub.group!.kind;
     final isWc =
+        kind == CompetitionKind.worldCupFinals ||
         kind == CompetitionKind.worldCupQualifying ||
-        kind == CompetitionKind.worldCupFinals;
+        comp == 'World Cup Qualifiers' ||
+        comp.startsWith('World Championship');
     context.go(
       isWc || conf == null
           ? '${Routes.cup}?careerId=$careerId'
@@ -429,6 +433,12 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                   // A save from before ages: the one-time, skippable question.
                   // Under the event button, so it never stands before Continue.
                   ManagerAgeQuestionCard(careerId: careerId, gapAbove: true),
+                  // A youth pool the manager runs, over its maximum (1.2.0).
+                  YouthPoolOverHubCard(careerId: careerId, gapAbove: true),
+                  // A youth match waiting for him: take it over or let the
+                  // assistant play it; and the coach's reports, if he asked.
+                  YouthPendingMatchCard(careerId: careerId, gapAbove: true),
+                  YouthReportPopup(careerId: careerId),
                   if (hub.championNationId == null) ...[
                     const SizedBox(height: AppSpacing.md),
                     _Upcoming(careerId: careerId),

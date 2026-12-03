@@ -242,15 +242,17 @@ class WeatherOverlay {
       Color colour = const Color(0xFFD6E0EA),
     }) {
       final n = (area / per).round();
+      // One Paint for every streak: a draw call takes its values as they
+      // stand, so resetting them per streak draws exactly the same.
+      final paint = Paint()..strokeCap = StrokeCap.round;
       for (var i = 0; i < n; i++) {
         final p = Offset(
           r.nextDouble() * size.width,
           r.nextDouble() * size.height,
         );
         final d = slant * (len0 + r.nextDouble() * (len1 - len0));
-        final paint = Paint()
+        paint
           ..strokeWidth = 0.8 + r.nextDouble() * 0.5
-          ..strokeCap = StrokeCap.round
           ..color = colour.withValues(alpha: a0 + r.nextDouble() * (a1 - a0));
         _wrapped(size, p, (o) => canvas.drawLine(o, o + d, paint));
       }
@@ -258,16 +260,16 @@ class WeatherOverlay {
 
     void flakes(double per, double alpha0) {
       final n = (area / per).round();
+      final paint = Paint();
       for (var i = 0; i < n; i++) {
         final p = Offset(
           r.nextDouble() * size.width,
           r.nextDouble() * size.height,
         );
         final rad = 0.8 + r.nextDouble() * 1.5;
-        final paint = Paint()
-          ..color = const Color(
-            0xFFF4F7FA,
-          ).withValues(alpha: alpha0 + r.nextDouble() * 0.4);
+        paint.color = const Color(
+          0xFFF4F7FA,
+        ).withValues(alpha: alpha0 + r.nextDouble() * 0.4);
         _wrapped(size, p, (o) => canvas.drawCircle(o, rad, paint));
       }
     }
@@ -348,15 +350,15 @@ class WeatherOverlay {
           );
         }
         final grit = (area / 700).round();
+        final paint = Paint()..strokeCap = StrokeCap.round;
         for (var i = 0; i < grit; i++) {
           final p = Offset(
             r.nextDouble() * size.width,
             r.nextDouble() * size.height,
           );
           final len = 2 + r.nextDouble() * 5;
-          final paint = Paint()
+          paint
             ..strokeWidth = 0.7 + r.nextDouble() * 0.6
-            ..strokeCap = StrokeCap.round
             ..color = const Color(
               0xFFE2BC82,
             ).withValues(alpha: 0.25 + r.nextDouble() * 0.3);

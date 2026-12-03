@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/util/competition_label.dart';
@@ -33,6 +34,7 @@ import 'package:fnm/features/federation/budget_setup_screen.dart';
 import 'package:fnm/features/federation/host_bid_providers.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart';
+import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/friendlies/friendlies_providers.dart';
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
@@ -91,6 +93,10 @@ enum HubEventKind {
 
   /// Points to spend on the manager's own skills, offered once a cycle.
   managerSkills,
+
+  /// Who runs the youth teams (1.2.0, behind its flag): offered once to a
+  /// save that owes the choice, right after the budget.
+  youthSetup,
 
   /// The cycle's general sponsor offers, left open after the budget: sign
   /// one or none. Only a save from before the sponsor existed, caught
@@ -357,6 +363,24 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
       icon: Icons.account_balance_rounded,
       route: '${Routes.budgetSetup}?careerId=$careerId',
       subtitle: l.hubEventSetBudgetSub,
+    );
+  }
+
+  // 1a-i. Who runs the youth teams (1.2.0, behind its flag), right after the
+  //       budget. A new career is taken there by the budget's confirm; one
+  //       that backed out, and every save from before 1.2.0 (marked owing by
+  //       the schema 61 migration), is offered it here once. Taken, it is
+  //       marked offered (see the event button): a prompt, not a toll.
+  if (ref.watch(youthTeamsEnabledProvider) &&
+      await comp.hasWatchedDraw(careerId, 0, youthSetupDueKind) &&
+      !await comp.hasWatchedDraw(careerId, 0, youthSetupKind) &&
+      !await comp.hasWatchedDraw(careerId, 0, youthSetupOfferedKind)) {
+    return HubEvent(
+      kind: HubEventKind.youthSetup,
+      label: l.youthTeamsTitle,
+      icon: Icons.groups_rounded,
+      route: '${Routes.youthSetup}?careerId=$careerId',
+      subtitle: l.hubEventYouthSetupSub,
     );
   }
 

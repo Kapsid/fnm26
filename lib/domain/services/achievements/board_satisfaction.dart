@@ -13,7 +13,19 @@ enum MatchOutcome { win, draw, loss }
 /// [regional] is a regional cup (the Gulf Cup, the Southeast Asian
 /// Championship): a trophy the board is glad of, worth less than a Nations
 /// Cup and briefed more lightly.
-enum TournamentTier { world, continental, nationsCup, clash, regional }
+enum TournamentTier {
+  world,
+  continental,
+  nationsCup,
+  clash,
+  regional,
+
+  /// The second edition of a biennial continental championship in a cycle
+  /// (North America's and Africa's, see `ContinentalBiennial`): weighed
+  /// like a Nations Cup, so two championships a cycle do not double the
+  /// board's stake against a manager whose continent plays one.
+  continentalSecond,
+}
 
 /// Where the manager's nation finished a tournament.
 enum Placing { champion, runnerUp, third }
@@ -254,6 +266,11 @@ abstract final class BoardSatisfaction {
       Placing.runnerUp: 3,
       Placing.third: 1,
     },
+    TournamentTier.continentalSecond: {
+      Placing.champion: 12,
+      Placing.runnerUp: 5,
+      Placing.third: 2,
+    },
   };
 
   /// What a [placing] in [tier] is worth to the board.
@@ -489,6 +506,7 @@ abstract final class BoardSatisfaction {
         TournamentTier.nationsCup => (met: 5, step: 2),
         TournamentTier.clash => (met: 2, step: 1),
         TournamentTier.regional => (met: 3, step: 1),
+        TournamentTier.continentalSecond => (met: 5, step: 2),
       };
 
   /// How much harder a board judges the brief it actually set, by the height of
@@ -553,7 +571,8 @@ abstract final class BoardSatisfaction {
   /// can still slip, so they wait for the verdict.
   static bool lockedIn(ObjectiveResult o) =>
       (o.tier == TournamentTier.world ||
-          o.tier == TournamentTier.continental) &&
+          o.tier == TournamentTier.continental ||
+          o.tier == TournamentTier.continentalSecond) &&
       o.actual >= 2 &&
       o.actual >= o.target;
 

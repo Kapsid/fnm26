@@ -132,7 +132,7 @@ class _NationalStadiumsScreenState
 
   void _upgrade(AppLocalizations l, NationalStadiumsView view, int i) {
     final s = view.stadiums[i];
-    final cost = NationalStadiums.enlargeCost(s.capacity);
+    final cost = view.enlargeCostOf(s);
     if (cost == null) return;
     unawaited(
       _order(
@@ -554,6 +554,7 @@ class _NationalStadiumsScreenState
               block: view.upgradeBlock(s),
               downsizeBlock: view.downsizeBlock(s),
               income: view.incomeOf(s),
+              enlargeCost: view.enlargeCostOf(s),
               freeFunds: view.freeFunds,
               sayClosed: true,
               busy: _busy,
@@ -638,6 +639,7 @@ class _NationalStadiumsScreenState
             block: view.upgradeBlock(view.stadiums[i]),
             downsizeBlock: view.downsizeBlock(view.stadiums[i]),
             income: view.incomeOf(view.stadiums[i]),
+            enlargeCost: view.enlargeCostOf(view.stadiums[i]),
             freeFunds: view.freeFunds,
             busy: _busy,
             onUpgrade: () => _upgrade(l, view, i),
@@ -800,6 +802,7 @@ class _StadiumCard extends StatelessWidget {
     required this.block,
     required this.downsizeBlock,
     required this.income,
+    required this.enlargeCost,
     required this.freeFunds,
     required this.busy,
     required this.onUpgrade,
@@ -816,6 +819,9 @@ class _StadiumCard extends StatelessWidget {
 
   /// What it earns at the next cycle start.
   final int income;
+
+  /// What enlarging it costs now; null at the top level.
+  final int? enlargeCost;
 
   /// What the federation may spend on works now, said beside a price it
   /// cannot meet.
@@ -855,7 +861,7 @@ class _StadiumCard extends StatelessWidget {
         block == null ||
         block == StadiumBlock.closed ||
         block == StadiumBlock.funds;
-    final cost = NationalStadiums.enlargeCost(s.capacity);
+    final cost = enlargeCost;
     final canShrink =
         downsizeBlock == null || downsizeBlock == StadiumBlock.closed;
     return AppCard(

@@ -10,12 +10,15 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/achievements/achievements.dart';
 import 'package:fnm/domain/services/achievements/board_satisfaction.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/tournament_stars.dart';
 import 'package:fnm/domain/services/manager/stints.dart';
+import 'package:fnm/features/federation/stadiums2_providers.dart'
+    show stadiumBoardTermProvider;
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
 import 'package:fnm/features/hub/objective_providers.dart';
@@ -24,6 +27,28 @@ import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/stats/stats_providers.dart';
 import 'package:fnm/features/y/y_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+
+/// Whether [conf]'s championship filed under [year] is the second edition
+/// of a biennial cycle (see `ContinentalBiennial`): the board weighs it as
+/// it weighs a Nations Cup.
+Future<bool> _isSecondEdition(
+  CompetitionRepository comp,
+  int careerId,
+  Confederation conf,
+  String name,
+  int year,
+) async {
+  if (!ContinentalBiennial.twoEditions(conf)) return false;
+  final cycle = CareerService.honourCycle(name, year);
+  if (!await ContinentalBiennial.isOn(comp, careerId, cycle)) return false;
+  return ContinentalBiennial.editionOfYear(
+        conf,
+        CareerService.worldCupYear(cycle),
+        year,
+        biennial: true,
+      ) ==
+      1;
+}
 
 /// The localised (title, description) for an achievement, resolved from its
 /// stable [AchievementDef.id]. Falls back to the catalogue's English if an id
@@ -102,6 +127,10 @@ import 'package:fnm/l10n/app_localizations.dart';
     ),
     'title_gulf' => (title: l.achTitleGulf, description: l.achTitleGulfDesc),
     'title_sea' => (title: l.achTitleSea, description: l.achTitleSeaDesc),
+    'title_southern' => (
+      title: l.achTitleSouthern,
+      description: l.achTitleSouthernDesc,
+    ),
     'wc_marksman' => (title: l.achMarksman, description: l.achMarksmanDesc),
     'mega_sweep' => (title: l.achSweep, description: l.achSweepDesc),
     'mega_allstar' => (title: l.achAllstar, description: l.achAllstarDesc),
@@ -245,7 +274,10 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
       'Continental Clash' => TournamentTier.clash,
       final name when RegionalCups.names.contains(name) =>
         TournamentTier.regional,
-      final name when name == continentalName => TournamentTier.continental,
+      final name when name == continentalName =>
+        await _isSecondEdition(comp, careerId, conf!, name, h.year)
+            ? TournamentTier.continentalSecond
+            : TournamentTier.continental,
       // Another confederation's cup can't be won by this nation, so anything
       // left is a competition the board doesn't weigh.
       _ => null,
@@ -381,6 +413,11 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
   // it is the one thing that moves the board between matches.
   final press = await ref.watch(pressEffectProvider(careerId).future);
 
+  // Where his home matches were played (the stadiums of 1.2.0; 0 with the
+  // flag off): an experiment won or lost, a risk taken, a half-empty ground
+  // after a bad run.
+  final stadiums = await ref.watch(stadiumBoardTermProvider(careerId).future);
+
   final base =
       (BoardSatisfaction.compute(
                 recent: const [],
@@ -407,7 +444,8 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
                 lockedInLosses: lockedInLosses,
                 minnow: minnow,
               ) +
-              press.board)
+              press.board +
+              stadiums)
           .clamp(0, 100);
 
   // Board promise kept: once EVERY settled objective has been met, the board

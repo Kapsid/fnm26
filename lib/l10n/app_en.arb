@@ -30088,7 +30088,7 @@
   "@classicRuleGoldenGoal": {
     "description": "A Classic Cup edition's rule, on its page (1998): the first goal in extra time ends the match."
   },
-  "paywallBenefitClassicCups": "Every Classic Cup: replay the 1982, 1986, 1990, 2002 and 2010 World Championships too, with their real draws.",
+  "paywallBenefitClassicCups": "Every Classic Cup: replay the 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 and 2010 World Championships too, with their real draws.",
   "@paywallBenefitClassicCups": {
     "description": "Paywall benefit line: the Classic Cups editions that need Unlimited (1982, 1986, 1990, 2002, 2010)."
   },
@@ -30289,5 +30289,1895 @@
   "matchScoutTraitInjuryProne": "One of their starters has a history of knocks.",
   "@matchScoutTraitInjuryProne": {
     "description": "Scout report line: one of their starting players is often injured."
+  },
+  "teamU21Label": "U-21",
+  "@teamU21Label": {
+    "description": "Short label of the national under-21 side."
+  },
+  "teamU19Label": "U-19",
+  "@teamU19Label": {
+    "description": "Short label of the national under-19 side."
+  },
+  "youthTeamsTitle": "Youth teams",
+  "@youthTeamsTitle": {
+    "description": "Title of the youth teams screen and its card on the Federation screen."
+  },
+  "youthTeamRunByYou": "You run this side",
+  "@youthTeamRunByYou": {
+    "description": "Youth team card: the manager runs this side himself."
+  },
+  "youthTeamEligibility": "Born {year} or later",
+  "@youthTeamEligibility": {
+    "description": "Youth team card: who is young enough for the current edition.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "youthTeamSquad": "Squad",
+  "@youthTeamSquad": {
+    "description": "Youth team card: the squad preview heading."
+  },
+  "youthTeamShortSquad": "Not enough eligible players: filled from the age group below",
+  "@youthTeamShortSquad": {
+    "description": "Youth squad: fewer than sixteen were eligible."
+  },
+  "youthTeamReleasedToSenior": "Released to the senior side",
+  "@youthTeamReleasedToSenior": {
+    "description": "Youth squad: a player the senior side has called up."
+  },
+  "youthTacticFollowSenior": "Play like the senior side",
+  "@youthTacticFollowSenior": {
+    "description": "Youth setup switch: the side plays the senior tactic."
+  },
+  "youthPhilosophyTitle": "Philosophy",
+  "@youthPhilosophyTitle": {
+    "description": "Youth setup: heading of the philosophy choice."
+  },
+  "youthPhilosophyResults": "Results first",
+  "@youthPhilosophyResults": {
+    "description": "Youth philosophy: pick the best now."
+  },
+  "youthPhilosophyBalanced": "Balanced",
+  "@youthPhilosophyBalanced": {
+    "description": "Youth philosophy: a little weight to youth."
+  },
+  "youthPhilosophyDevelopment": "Bring the youngest through",
+  "@youthPhilosophyDevelopment": {
+    "description": "Youth philosophy: favour the youngest players."
+  },
+  "youthSetupIntro": "Let the federation's coach run each side, or run it yourself. You can change this at any time.",
+  "@youthSetupIntro": {
+    "description": "Youth setup page: the one-line explainer. The coach is the federation's, unnamed; there is no list to pick from."
+  },
+  "youthSetupRunMyself": "I'll run it myself",
+  "@youthSetupRunMyself": {
+    "description": "Youth setup: the manager runs the side himself."
+  },
+  "youthSetupCoach": "Coach",
+  "@youthSetupCoach": {
+    "description": "Youth setup: the federation's (unnamed) coach runs the side."
+  },
+  "youthSetupCoachSub": "The federation's coach picks the squad and plays the matches",
+  "@youthSetupCoachSub": {
+    "description": "Youth setup: what the coach option means."
+  },
+  "youthCoachQuality": "Coach quality: {tier}, from your Youth Academy level",
+  "@youthCoachQuality": {
+    "description": "Youth team page: how good the federation's youth coach is. tier is Basic, Good or Elite.",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "youthTeamRunByCoach": "The federation's coach runs this side",
+  "@youthTeamRunByCoach": {
+    "description": "Youth team card: the federation's coach runs this side."
+  },
+  "youthCoachReadOnly": "The federation's coach runs this side. Run it yourself to change its tactics and call-ups.",
+  "@youthCoachReadOnly": {
+    "description": "Tactics and call-up screens of a youth side the coach runs: they are read-only."
+  },
+  "teamSeniorLabel": "Senior",
+  "@teamSeniorLabel": {
+    "description": "Team switcher segment: the senior national side (beside U-21 and U-19). Short."
+  },
+  "hubEventYouthSetupSub": "Choose who runs the U-21 and U-19 sides",
+  "@hubEventYouthSetupSub": {
+    "description": "Hub event subtitle: choose who runs the two youth sides."
+  },
+  "tourYouthBody": "Let the federation's coach run each youth side, or run it yourself. You can change it at any time.",
+  "@tourYouthBody": {
+    "description": "Guided tour step on the youth setup page."
+  },
+  "youthUseOwnTactic": "Use our own tactic",
+  "@youthUseOwnTactic": {
+    "description": "Button on a youth side's tactics screen while it plays like the senior side: give it a tactic of its own (a copy of the senior one to start from)."
+  },
+  "youthSetupFollow": "Follow youth results",
+  "@youthSetupFollow": {
+    "description": "Youth setup switch."
+  },
+  "youthSetupFollowSub": "Youth results appear in your schedule and results",
+  "@youthSetupFollowSub": {
+    "description": "Youth setup switch subtitle."
+  },
+  "youthSetupPopups": "Pop-ups and messages",
+  "@youthSetupPopups": {
+    "description": "Youth setup switch: youth popups and inbox items."
+  },
+  "youthSetupPopupsSub": "A short report after every youth match",
+  "@youthSetupPopupsSub": {
+    "description": "Youth setup switch subtitle."
+  },
+  "youthPoolCount": "Pool {count} / {max}",
+  "@youthPoolCount": {
+    "description": "Youth team card: players in the pool and its maximum.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "youthPoolReleaseTitle": "Release from the {team} pool",
+  "@youthPoolReleaseTitle": {
+    "description": "Release sheet title.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "youthPoolReleaseConfirm": "Release {count}",
+  "@youthPoolReleaseConfirm": {
+    "description": "Release sheet confirm button.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "msgYouthPoolOverTitle": "{team}: too many players in the pool",
+  "@msgYouthPoolOverTitle": {
+    "description": "Inbox title: a manager-run youth pool is over its maximum.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "msgYouthPoolOverBody": "The {team} pool has {count} players and room for {max}. Release the ones you do not need from the youth teams screen.",
+  "@msgYouthPoolOverBody": {
+    "description": "Inbox body: a manager-run youth pool is over its maximum.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "msgYouthCoachCutTitle": "The coach trims the {team} pool",
+  "@msgYouthCoachCutTitle": {
+    "description": "Inbox title: the youth coach released players to keep the pool at its maximum.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "msgYouthCoachCutBody": "To keep the pool at {max}, the coach has released: {names}.",
+  "@msgYouthCoachCutBody": {
+    "description": "Inbox body: who the youth coach released.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "youthSetupStepTitle": "Who runs the youth teams?",
+  "@youthSetupStepTitle": {
+    "description": "Title of the youth setup page."
+  },
+  "youthSetupBack": "Back",
+  "@youthSetupBack": {
+    "description": "Youth setup page: go back."
+  },
+  "youthSetupContinue": "Continue",
+  "@youthSetupContinue": {
+    "description": "Youth setup page: save and go on."
+  },
+  "youthHubTitle": "Youth hub",
+  "@youthHubTitle": {
+    "description": "Title of the youth hub screen."
+  },
+  "youthTabOverview": "Overview",
+  "@youthTabOverview": {
+    "description": "Youth hub tab: overview."
+  },
+  "youthTabPyramid": "Pyramid",
+  "@youthTabPyramid": {
+    "description": "Youth hub tab: the academy pyramid by age."
+  },
+  "youthBadgeCoach": "COACH",
+  "@youthBadgeCoach": {
+    "description": "Badge on a youth team card: run by a coach."
+  },
+  "youthBadgeMine": "I RUN IT",
+  "@youthBadgeMine": {
+    "description": "Badge on a youth team card: the manager runs it."
+  },
+  "youthNoForm": "No matches yet",
+  "@youthNoForm": {
+    "description": "Youth team card: no results to show yet."
+  },
+  "youthPoolOverWarning": "{team} pool is {count} over the cap. Tap to release players",
+  "@youthPoolOverWarning": {
+    "description": "Youth hub warning row: a pool over its maximum.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthNextMatchesTitle": "Next matches",
+  "@youthNextMatchesTitle": {
+    "description": "Youth hub heading: the coming fixtures of every side."
+  },
+  "youthNextMatchesEmpty": "The youth championships start soon: their matches will appear here.",
+  "@youthNextMatchesEmpty": {
+    "description": "Youth hub: no youth fixtures yet."
+  },
+  "youthKnockingTitle": "Knocking on the senior door",
+  "@youthKnockingTitle": {
+    "description": "Youth hub heading: the best prospects close to the senior side."
+  },
+  "youthYearGain": "+{count} this year",
+  "@youthYearGain": {
+    "description": "Youth hub: rating points a prospect gained this year.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthCompetitionsTitle": "Competitions",
+  "@youthCompetitionsTitle": {
+    "description": "Youth hub heading: the youth championships."
+  },
+  "youthCompetitionsEmpty": "No youth championship under way yet.",
+  "@youthCompetitionsEmpty": {
+    "description": "Youth hub: no youth competition yet."
+  },
+  "youthInstructionsTitle": "Your instructions to the coach",
+  "@youthInstructionsTitle": {
+    "description": "Youth team page heading."
+  },
+  "youthSeniorSystem": "Senior side: {system}",
+  "@youthSeniorSystem": {
+    "description": "Youth team page: the senior formation the youth side follows.",
+    "placeholders": {
+      "system": {
+        "type": "String"
+      }
+    }
+  },
+  "youthFamiliarityNote": "Players carry their feel for the system up to the senior side.",
+  "@youthFamiliarityNote": {
+    "description": "Youth team page: why playing like the senior side helps."
+  },
+  "youthPriorityTitle": "Priority players",
+  "@youthPriorityTitle": {
+    "description": "Youth team page: the players the manager wants in the squad."
+  },
+  "youthPriorityAdd": "Add",
+  "@youthPriorityAdd": {
+    "description": "Youth team page: add a priority player."
+  },
+  "youthReleaseForSenior": "Release for the senior side: always",
+  "@youthReleaseForSenior": {
+    "description": "Youth team page: senior call-ups always come first (fixed)."
+  },
+  "youthPoolOverBanner": "You're {count} over the cap. Release players to get back within it.",
+  "@youthPoolOverBanner": {
+    "description": "Pool screen banner.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthFilterSuggested": "Suggested to release",
+  "@youthFilterSuggested": {
+    "description": "Pool screen filter."
+  },
+  "youthFilterAll": "All",
+  "@youthFilterAll": {
+    "description": "Pool screen filter."
+  },
+  "youthFilterMovingUp": "Moving up to U-21",
+  "@youthFilterMovingUp": {
+    "description": "Pool screen filter: the U-19 players too old for it next year."
+  },
+  "youthRelease": "Release",
+  "@youthRelease": {
+    "description": "Pool screen row button: mark a player to release."
+  },
+  "youthUndo": "Undo",
+  "@youthUndo": {
+    "description": "Pool screen row button: keep a player marked for release."
+  },
+  "youthReleaseMore": "Release {count} more",
+  "@youthReleaseMore": {
+    "description": "Pool screen button while still over the cap.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthRowAge": "Age {age}",
+  "@youthRowAge": {
+    "description": "Pool screen row info line.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "compYouthU21": "Continental U-21 Championship",
+  "@compYouthU21": {
+    "description": "Name of the continental under-21 championship (no trademarks)."
+  },
+  "compYouthU19": "Continental U-19 Championship",
+  "@compYouthU19": {
+    "description": "Name of the continental under-19 championship (no trademarks)."
+  },
+  "compWorldU20": "World U-20 Championship",
+  "@compWorldU20": {
+    "description": "Name of the world under-20 championship (no trademarks)."
+  },
+  "msgYouthReportTitle": "{team}: {score} against {opponent}",
+  "@msgYouthReportTitle": {
+    "description": "Inbox title of a youth coach's match report, e.g. 'U-21: 2-1 against Spain'.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      },
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "msgYouthReportBody": "{competition}. Goals: {scorers}. Best player: {best}. Injuries: {injuries}.",
+  "@msgYouthReportBody": {
+    "description": "Youth coach's match report: competition, scorers, best player, injuries.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "scorers": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      },
+      "injuries": {
+        "type": "String"
+      }
+    }
+  },
+  "youthReportNone": "none",
+  "@youthReportNone": {
+    "description": "Youth match report: nobody (no scorers, no injuries)."
+  },
+  "youthRecPromote": "Recommendation: {name} is ready for the senior squad.",
+  "@youthRecPromote": {
+    "description": "Youth coach's recommendation: a player is ready for the senior squad.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youthRecRest": "Recommendation: rest {name} after his knock.",
+  "@youthRecRest": {
+    "description": "Youth coach's recommendation: rest an injured player.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youthRecRethink": "Recommendation: the plan needs another look after that defeat.",
+  "@youthRecRethink": {
+    "description": "Youth coach's recommendation after a heavy defeat."
+  },
+  "youthRecKeepGoing": "Recommendation: no changes, keep going.",
+  "@youthRecKeepGoing": {
+    "description": "Youth coach's recommendation: nothing to change."
+  },
+  "youthTakeOverMatch": "Take over the match",
+  "@youthTakeOverMatch": {
+    "description": "Button: the manager plays a youth match himself instead of the coach."
+  },
+  "youthLetAssistantPlay": "Let the assistant play it",
+  "@youthLetAssistantPlay": {
+    "description": "Button: the quick-sim fallback for a youth match the manager runs."
+  },
+  "compSouthernAfricanCup": "Southern African Cup",
+  "@compSouthernAfricanCup": {
+    "description": "Competition name: the regional cup of the Southern African nations, an invented name (never the real tournament's)."
+  },
+  "matchTinySouthernAfrica": "Southern",
+  "@matchTinySouthernAfrica": {
+    "description": "Very short tag for the Southern African Cup on small fixture tiles."
+  },
+  "tourZoneSouthernAfrica": "SOUTHERN AFRICA",
+  "@tourZoneSouthernAfrica": {
+    "description": "Competitions list: zone strap of the Southern African Cup (upper case like the other zone straps)."
+  },
+  "regionalCupNextSummer": "The next edition is played in June and July {year}.",
+  "@regionalCupNextSummer": {
+    "description": "Regional cup page before an edition is drawn, for a cup played mid-year: when the next one is played.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "newsRegionalDrawBodySummer": "The {cup} draw is made. In late June you meet {rivals}, with {host} hosting.",
+  "@newsRegionalDrawBodySummer": {
+    "description": "Inbox body: the draw of a regional cup played mid-year is made, with the host nation named.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "rivals": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "newsRegionalSeededTitle": "{cup}: straight into the quarter-finals",
+  "@newsRegionalSeededTitle": {
+    "description": "Inbox title: the manager's side is one of a regional cup's seeds and enters at the quarter-finals.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "newsRegionalSeededBody": "The {cup} draw is made. As one of its six seeds you skip the group stage and enter at the quarter-finals in July, with {host} hosting.",
+  "@newsRegionalSeededBody": {
+    "description": "Inbox body: a regional cup's draw is made and the manager's side, one of its seeds, skips the group stage.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "achTitleSouthern": "Southern African Cup Winners",
+  "@achTitleSouthern": {
+    "description": "Achievement title."
+  },
+  "achTitleSouthernDesc": "Win the Southern African Cup.",
+  "@achTitleSouthernDesc": {
+    "description": "Achievement description."
+  },
+  "newsBiennialQualDrawTitle": "{cup} qualifying draw",
+  "@newsBiennialQualDrawTitle": {
+    "description": "Inbox title: the qualifying draw for a continental championship's next edition is made.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "newsBiennialQualDrawBody": "Qualifying for the {cup} {year} is drawn. Your group: {rivals}. The winners and the best runners-up go through.",
+  "@newsBiennialQualDrawBody": {
+    "description": "Inbox body: the qualifying draw for a biennial continental championship's next edition, naming its year and the manager's group rivals.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      },
+      "rivals": {
+        "type": "String"
+      }
+    }
+  },
+  "objectiveSecondEdition": "{cup}, second edition",
+  "@objectiveSecondEdition": {
+    "description": "Board objectives: the second edition in the cycle of a championship played twice a cycle (North America's, Africa's).",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsStageFirstRound": "First round",
+  "@resultsStageFirstRound": {
+    "description": "Round label: the first round of Asia's joint qualifying (two-legged ties)."
+  },
+  "newsAfcFirstRoundTitle": "Asian first round: {opponent} over two legs",
+  "@newsAfcFirstRoundTitle": {
+    "description": "Inbox title: the manager's Asian first-round qualifying tie, home and away.",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "newsAfcFirstRoundBody": "Home and away in September. The winner on aggregate goes into the second round's groups; the loser is out of World Championship qualifying but plays on for a place at the continental championship.",
+  "@newsAfcFirstRoundBody": {
+    "description": "Inbox body: what the Asian first-round qualifying tie decides."
+  },
+  "newsAfcSecondRoundBody": "The second round is drawn. Your group: {rivals}. The top two of each group go into the third round of World Championship qualifying and straight into the {cup}; the rest play on for the {cup}.",
+  "@newsAfcSecondRoundBody": {
+    "description": "Inbox body: Asia's joint second-round qualifying groups are drawn; names the manager's group rivals and the continental championship.",
+    "placeholders": {
+      "rivals": {
+        "type": "String"
+      },
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "newsAfcAcPlayoffTitle": "Play-off round: {opponent} over two legs",
+  "@newsAfcAcPlayoffTitle": {
+    "description": "Inbox title: the manager's two-legged play-off tie for a place in the continental championship's final qualifying groups (Asia).",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "newsAfcAcPlayoffBody": "Home and away in September, for a place in the last round of {cup} qualifying. Level on aggregate, it goes to extra time and penalties.",
+  "@newsAfcAcPlayoffBody": {
+    "description": "Inbox body: what the two-legged play-off round decides: a place in the continental championship's final qualifying groups.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "newsAfcAcGroupsBody": "The last round of {cup} qualifying is drawn. Your group: {rivals}. Only the group winners go through.",
+  "@newsAfcAcGroupsBody": {
+    "description": "Inbox body: the continental championship's final qualifying groups are drawn (Asia); names the manager's group rivals. Only group winners qualify.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "rivals": {
+        "type": "String"
+      }
+    }
+  },
+  "newsAfcWcOutTitle": "World Championship hopes over",
+  "@newsAfcWcOutTitle": {
+    "description": "Inbox title: the manager's nation is out of World Championship qualifying in Asia's early rounds."
+  },
+  "newsAfcWcOutBody": "Out of qualifying for the World Championship {year}. The {cup} is still there to play for.",
+  "@newsAfcWcOutBody": {
+    "description": "Inbox body: out of World Championship qualifying for the given year in Asia's early rounds; the continental championship is still to play for.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignFallenGiantTitle": "The Fallen Giant",
+  "@campaignFallenGiantTitle": {
+    "description": "Campaign title: Spain rebuild with under-22s only after a (fictional, unnamed) federation scandal bans the whole old guard. Short."
+  },
+  "campaignFallenGiantTwist": "Spain, from 40th, with under-22s only, for two cycles",
+  "@campaignFallenGiantTwist": {
+    "description": "One-line twist of the Fallen Giant campaign: Spain start 40th on the world ranking and may only select players under 22, for two cycles."
+  },
+  "campaignFallenGiantIntro": "A scandal at the federation has brought the old guard down: every senior player is banned, and the country that once ruled the world starts 40th on the ranking. The board has handed the shirt to the young. For two cycles you may only select players under 22, and the press is already calling it the great rebuild. Take them to a World Championship, then to its semi-final and, if the boys are ready, to the title.",
+  "@campaignFallenGiantIntro": {
+    "description": "Brief screen introduction of the Fallen Giant campaign: a fictional federation scandal bans every senior player; Spain start 40th; for two cycles only players under 22 may be selected; reach a World Championship, its semi-final, win it. Names no real player, official or scandal. Use only the name World Championship."
+  },
+  "campaignFallenGiantGoal": "Win the World Championship within two cycles",
+  "@campaignFallenGiantGoal": {
+    "description": "One-line goal of the Fallen Giant campaign: win the World Championship within the campaign's two cycles."
+  },
+  "campaignStars1FallenGiant": "Qualify for a World Championship",
+  "@campaignStars1FallenGiant": {
+    "description": "What earns the first star in the Fallen Giant campaign: qualify for (reach the finals of) a World Championship."
+  },
+  "campaignStars2FallenGiant": "Reach a World Championship semi-final",
+  "@campaignStars2FallenGiant": {
+    "description": "What earns the second star in the Fallen Giant campaign: reach a World Championship semi-final."
+  },
+  "campaignStars3FallenGiant": "Win the World Championship",
+  "@campaignStars3FallenGiant": {
+    "description": "What earns the third star in the Fallen Giant campaign: win the World Championship."
+  },
+  "campaignRuleUnderAge": "Rule: only players under {age} may be selected, by you or by anyone picking for you. A player drops out the season he turns {age}.",
+  "@campaignRuleUnderAge": {
+    "description": "Campaign brief: the rule the campaign plays under. Only players younger than {age} may be selected, by the manager or by the AI; a player drops out in the season he reaches that age.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "callUpsAgeCap": "Under-{age}s only: the old guard is banned, and nobody aged {age} or over can be called up.",
+  "@callUpsAgeCap": {
+    "description": "Call-ups screen banner in the Fallen Giant campaign: only players under {age} may be called up; the old guard is banned.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignVerdictFallenGiantWon": "The board calls it the rebuild of the century, and the press has stopped asking about the scandal.",
+  "@campaignVerdictFallenGiantWon": {
+    "description": "Campaign verdict, under the stamp, for a Fallen Giant run with at least one star: the board and the press on the rebuild. One or two sentences."
+  },
+  "campaignVerdictFallenGiantLost": "The rebuild is not finished. The board thanks you for your patience, and the young men you trusted will not forget it.",
+  "@campaignVerdictFallenGiantLost": {
+    "description": "Campaign verdict, under the stamp, for a Fallen Giant run with no star: the rebuild is not finished. One or two sentences."
+  },
+  "campaignAntarcticaTitle": "Antarctica XI",
+  "@campaignAntarcticaTitle": {
+    "description": "Campaign title: Antarctica, a fictional new member of the Oceania confederation, with a squad of research-station staff. Short; \"XI\" is a football team of eleven."
+  },
+  "campaignAntarcticaTwist": "Antarctica joins Oceania with a squad of research-station staff, for fifty cycles",
+  "@campaignAntarcticaTwist": {
+    "description": "One-line twist of the Antarctica XI campaign: Antarctica joins Oceania with a squad of research-station staff, and the run lasts fifty cycles."
+  },
+  "campaignAntarcticaIntro": "The newest member of Oceania has no towns, no clubs and no football history. Its squad is the scientists, engineers, cooks and pilots of the research stations, and its home games are played on frozen pitches at the bottom of the world. Every point is a success. Take them as far as they can go: a first point, a first win and, one day, the final round of Oceania's qualifying.",
+  "@campaignAntarcticaIntro": {
+    "description": "Brief screen introduction of the Antarctica XI campaign: a fictional Antarctica team of research-station staff (scientists, engineers, cooks, pilots), home games on frozen pitches; every point is a success; a first point, a first win, one day the final round of Oceania's World Championship qualifying."
+  },
+  "campaignAntarcticaGoal": "Win Antarctica its first point",
+  "@campaignAntarcticaGoal": {
+    "description": "One-line goal of the Antarctica XI campaign (its first star): win Antarctica its first point in a competitive match."
+  },
+  "campaignStars1Antarctica": "Win a first point in a competitive match",
+  "@campaignStars1Antarctica": {
+    "description": "What earns the first star in the Antarctica XI campaign: a first point (a draw or a win) in a competitive match."
+  },
+  "campaignStars2Antarctica": "Win a first competitive match",
+  "@campaignStars2Antarctica": {
+    "description": "What earns the second star in the Antarctica XI campaign: a first win in a competitive match."
+  },
+  "campaignStars3Antarctica": "Reach the final round of Oceania's World Championship qualifying",
+  "@campaignStars3Antarctica": {
+    "description": "What earns the third star in the Antarctica XI campaign: reach the final round of Oceania's World Championship qualifying (its one-off final)."
+  },
+  "campaignVerdictAntarcticaWon": "The stations heard it over the radio. Somewhere on the ice, a cook is still celebrating.",
+  "@campaignVerdictAntarcticaWon": {
+    "description": "Campaign verdict, under the stamp, for an Antarctica XI run with a star: the research stations celebrate. One or two sentences."
+  },
+  "campaignVerdictAntarcticaLost": "The ice won this time. The stations are proud of you all the same.",
+  "@campaignVerdictAntarcticaLost": {
+    "description": "Campaign verdict, under the stamp, for an Antarctica XI run with no star. One sentence."
+  },
+  "campaignFirstGoal": "First competitive goal",
+  "@campaignFirstGoal": {
+    "description": "Campaign hub card, Antarctica XI: milestone line, the side's first goal in a competitive match. Short."
+  },
+  "campaignFirstPoint": "First point",
+  "@campaignFirstPoint": {
+    "description": "Campaign hub card, Antarctica XI: milestone line, the side's first point (a draw or a win). Short."
+  },
+  "campaignFirstWin": "First win",
+  "@campaignFirstWin": {
+    "description": "Campaign hub card, Antarctica XI: milestone line, the side's first competitive win. Short."
+  },
+  "campaignFirstFinalRound": "Oceania's final round",
+  "@campaignFirstFinalRound": {
+    "description": "Campaign hub card, Antarctica XI: milestone line, reaching the final round of Oceania's World Championship qualifying. Short."
+  },
+  "campaignFirstNext": "Next: {milestone}",
+  "@campaignFirstNext": {
+    "description": "Campaign hub card, folded: the next milestone still to come. {milestone} is one of the milestone lines (First point, First win…).",
+    "placeholders": {
+      "milestone": {
+        "type": "String"
+      }
+    }
+  },
+  "classicNationEastGermany": "East Germany",
+  "@classicNationEastGermany": {
+    "description": "Name of the East Germany team (1974), shown only in Classic Cups."
+  },
+  "classicNationZaire": "Zaire",
+  "@classicNationZaire": {
+    "description": "Name of the Zaire team (1974, today DR Congo), shown only in Classic Cups."
+  },
+  "classicNationDutchEastIndies": "Dutch East Indies",
+  "@classicNationDutchEastIndies": {
+    "description": "Name of the Dutch East Indies team (1938, today Indonesia), shown only in Classic Cups."
+  },
+  "classicFinalRound": "Final round",
+  "@classicFinalRound": {
+    "description": "The final group of four that decided the 1950 Classic Cup (no final match): a heading and a stage name."
+  },
+  "classicReplay": "Replay",
+  "@classicReplay": {
+    "description": "Marks a knockout match replayed after a draw (Classic Cups 1934 and 1938), after the round name: \"Quarter-final · Replay\"."
+  },
+  "classicRuleKnockout": "A straight knockout from the first round",
+  "@classicRuleKnockout": {
+    "description": "A Classic Cup edition's rule, on its page (1934, 1938): no groups, a knockout from the first round."
+  },
+  "classicRuleReplays": "A tie level after extra time is replayed",
+  "@classicRuleReplays": {
+    "description": "A Classic Cup edition's rule, on its page (1934, 1938): a knockout match still level after extra time is played again."
+  },
+  "classicRuleSeeded": "Two seeds per group, who play only the unseeded teams",
+  "@classicRuleSeeded": {
+    "description": "A Classic Cup edition's rule, on its page (1954): two seeded teams per group, who play only the two unseeded teams."
+  },
+  "classicRuleFinalGroup": "No final: a final group of four decides the title",
+  "@classicRuleFinalGroup": {
+    "description": "A Classic Cup edition's rule, on its page (1950): no final match; the four group winners play a final group that decides the champion."
+  },
+  "classicRuleSecondStageFinal": "A second group stage: its two winners meet in the final",
+  "@classicRuleSecondStageFinal": {
+    "description": "A Classic Cup edition's rule, on its page (1974, 1978): a second group stage of two groups; the two group winners play the final."
+  },
+  "classicRuleNoThirdPlace": "No match for third place",
+  "@classicRuleNoThirdPlace": {
+    "description": "A Classic Cup edition's rule, on its page (1930): no match for third place."
+  },
+  "youthInjuryTitle": "{name} injured with the {team}",
+  "@youthInjuryTitle": {
+    "description": "Inbox: a senior squad player picked up a knock in a youth match ({team} is U-21 or U-19); it keeps him out of the senior side too.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "youthInjuryBody": "{name} picked up a knock with the {team} and is out for {matches, plural, one{1 match} other{{matches} matches}}, the senior side's included.",
+  "@youthInjuryBody": {
+    "description": "Inbox: body of a youth-match injury that carries over to the senior side.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "team": {
+        "type": "String"
+      },
+      "matches": {
+        "type": "int"
+      }
+    }
+  },
+  "absenceInjuredWith": "Injured with {team}",
+  "@absenceInjuredWith": {
+    "description": "Squad badge: a player hurt in a youth match ({team} is U-21 or U-19), out for the senior side too.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchViewClassic": "Classic view",
+  "@pitchViewClassic": {
+    "description": "Tooltip of the match screen key that switches the 2D pitch back to its classic whole-ground framing."
+  },
+  "pitchViewImmersive": "Immersive view",
+  "@pitchViewImmersive": {
+    "description": "Tooltip of the match screen key that switches the 2D pitch to the close, ball-following broadcast camera."
+  },
+  "msgStadiumEmptyTitle": "Empty seats at {stadium}",
+  "@msgStadiumEmptyTitle": {
+    "description": "Inbox title: the press after a home match played in a ground less than three quarters full.",
+    "placeholders": {
+      "stadium": {
+        "type": "String"
+      }
+    }
+  },
+  "msgStadiumEmptyBody": "The papers count the gaps: {stadium} was only {percent}% full. A half-empty ground is worth less to the side, and the country noticed.",
+  "@msgStadiumEmptyBody": {
+    "description": "Inbox body: press criticism of a half-empty home ground.",
+    "placeholders": {
+      "stadium": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "msgStadiumMovedTitle": "Match moved from {stadium}",
+  "@msgStadiumMovedTitle": {
+    "description": "Inbox title: a home match moved because the ground's pitch was unplayable.",
+    "placeholders": {
+      "stadium": {
+        "type": "String"
+      }
+    }
+  },
+  "msgStadiumMovedBody": "The pitch at {from} could not be played on, so the match went to {to}. Repair the pitch from the stadium's page.",
+  "@msgStadiumMovedBody": {
+    "description": "Inbox body: a home match moved to another ground for a ruined pitch.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "st2Title": "Stadiums",
+  "@st2Title": {
+    "description": "Stadiums 1.2.0: title of the stadiums overview."
+  },
+  "st2Overline": "Federation · {nation}",
+  "@st2Overline": {
+    "description": "Stadiums 1.2.0: small line above the overview title.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "st2Attendance": "Attendance",
+  "@st2Attendance": {
+    "description": "Stadiums 1.2.0: summary tile: the cycle's mean fill."
+  },
+  "st2FillChange": "{change} on last cycle",
+  "@st2FillChange": {
+    "description": "Stadiums 1.2.0: under the fill tile: change in points, signed.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "st2NoCrowdYet": "no home match yet",
+  "@st2NoCrowdYet": {
+    "description": "Stadiums 1.2.0: no crowd recorded yet."
+  },
+  "st2GatePerMatch": "Gate/match",
+  "@st2GatePerMatch": {
+    "description": "Stadiums 1.2.0: summary tile: mean ticket income per home match."
+  },
+  "st2ForWorks": "For works",
+  "@st2ForWorks": {
+    "description": "Stadiums 1.2.0: summary tile: money free for stadium works."
+  },
+  "st2FreeFunds": "free funds",
+  "@st2FreeFunds": {
+    "description": "Stadiums 1.2.0: note under the works tile."
+  },
+  "st2AttendanceLink": "Crowds and ticket prices",
+  "@st2AttendanceLink": {
+    "description": "Stadiums 1.2.0: button to the attendance screen."
+  },
+  "st2National": "National",
+  "@st2National": {
+    "description": "Stadiums 1.2.0: label of the national ground."
+  },
+  "st2CityLevel": "{city} · level {level}",
+  "@st2CityLevel": {
+    "description": "Stadiums 1.2.0: city and size level of a ground.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "st2Seats": "seats",
+  "@st2Seats": {
+    "description": "Stadiums 1.2.0: label under a seat count."
+  },
+  "st2Filled": "filled",
+  "@st2Filled": {
+    "description": "Stadiums 1.2.0: label under a fill percentage."
+  },
+  "st2Condition": "condition",
+  "@st2Condition": {
+    "description": "Stadiums 1.2.0: label under a condition score (0-100)."
+  },
+  "st2OtherGrounds": "Other grounds · {count}",
+  "@st2OtherGrounds": {
+    "description": "Stadiums 1.2.0: heading of the list of other grounds.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "st2BuildNew": "+ Build new",
+  "@st2BuildNew": {
+    "description": "Stadiums 1.2.0: button to build a new ground (opens the map)."
+  },
+  "st2GroundSub": "{city} · {seats} · {percent}% full",
+  "@st2GroundSub": {
+    "description": "Stadiums 1.2.0: line under a ground: city, seats, last fill.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "st2GroundSubNone": "{city} · {seats} · not hosted yet",
+  "@st2GroundSubNone": {
+    "description": "Stadiums 1.2.0: line under a ground that has hosted no match.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "st2TagKotel": "cauldron",
+  "@st2TagKotel": {
+    "description": "Stadiums 1.2.0: tag: a small ground that is always full and loud."
+  },
+  "st2TagRebuild": "rebuild {percent}%",
+  "@st2TagRebuild": {
+    "description": "Stadiums 1.2.0: tag: rebuild progress.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "st2TagCondition": "condition {value}",
+  "@st2TagCondition": {
+    "description": "Stadiums 1.2.0: tag: poor condition score.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "st2TagNewRegion": "new region",
+  "@st2TagNewRegion": {
+    "description": "Stadiums 1.2.0: tag: a ground the side has not played at recently."
+  },
+  "st2TagUsual": "usual",
+  "@st2TagUsual": {
+    "description": "Stadiums 1.2.0: venue tag: the usual choice."
+  },
+  "st2TagRisk": "risk",
+  "@st2TagRisk": {
+    "description": "Stadiums 1.2.0: venue tag: poor ground, risky choice."
+  },
+  "st2TagExperiment": "experiment",
+  "@st2TagExperiment": {
+    "description": "Stadiums 1.2.0: venue tag: an untried region."
+  },
+  "st2ArtLabel": "Drawing of {ground}",
+  "@st2ArtLabel": {
+    "description": "Stadiums 1.2.0: accessibility label of the stadium illustration.",
+    "placeholders": {
+      "ground": {
+        "type": "String"
+      }
+    }
+  },
+  "st2FanZoneSign": "FAN ZONE",
+  "@st2FanZoneSign": {
+    "description": "Stadiums 1.2.0: sign painted on the fan zone in the illustration; keep it short."
+  },
+  "st2DetailTitle": "Stadium detail",
+  "@st2DetailTitle": {
+    "description": "Stadiums 1.2.0: small line above a ground's name."
+  },
+  "st2NationalSub": "National ground · {city}",
+  "@st2NationalSub": {
+    "description": "Stadiums 1.2.0: line under the national ground's picture.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "st2Day": "Day",
+  "@st2Day": {
+    "description": "Stadiums 1.2.0: illustration toggle: daylight."
+  },
+  "st2Night": "Night",
+  "@st2Night": {
+    "description": "Stadiums 1.2.0: illustration toggle: evening under floodlights."
+  },
+  "st2TabCondition": "Condition",
+  "@st2TabCondition": {
+    "description": "Stadiums 1.2.0: detail tab."
+  },
+  "st2TabAttendance": "Attendance",
+  "@st2TabAttendance": {
+    "description": "Stadiums 1.2.0: detail tab."
+  },
+  "st2TabHistory": "History",
+  "@st2TabHistory": {
+    "description": "Stadiums 1.2.0: detail tab."
+  },
+  "st2TotalCondition": "Overall condition",
+  "@st2TotalCondition": {
+    "description": "Stadiums 1.2.0: heading of the condition card."
+  },
+  "st2PartPitch": "Pitch",
+  "@st2PartPitch": {
+    "description": "Stadiums 1.2.0: part of a ground."
+  },
+  "st2PartStands": "Stands",
+  "@st2PartStands": {
+    "description": "Stadiums 1.2.0: part of a ground."
+  },
+  "st2PartRoof": "Roof",
+  "@st2PartRoof": {
+    "description": "Stadiums 1.2.0: part of a ground."
+  },
+  "st2PartFacilities": "Facilities and VIP",
+  "@st2PartFacilities": {
+    "description": "Stadiums 1.2.0: part of a ground."
+  },
+  "st2PartAccess": "Access and transport",
+  "@st2PartAccess": {
+    "description": "Stadiums 1.2.0: part of a ground."
+  },
+  "st2PitchNote": "The pitch wears with every match. Below 50 the play suffers; below 25 the match is moved elsewhere.",
+  "@st2PitchNote": {
+    "description": "Stadiums 1.2.0: note under the condition bars."
+  },
+  "st2Capacity": "Capacity",
+  "@st2Capacity": {
+    "description": "Stadiums 1.2.0: tile: seats."
+  },
+  "st2LevelOfFive": "level {level} of 5",
+  "@st2LevelOfFive": {
+    "description": "Stadiums 1.2.0: note under capacity.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "st2Upkeep": "Upkeep / cycle",
+  "@st2Upkeep": {
+    "description": "Stadiums 1.2.0: tile: the ground's upkeep per four-year cycle."
+  },
+  "st2UpkeepNote": "rises with age",
+  "@st2UpkeepNote": {
+    "description": "Stadiums 1.2.0: note under upkeep."
+  },
+  "st2Rebuild": "Rebuild and improve",
+  "@st2Rebuild": {
+    "description": "Stadiums 1.2.0: button to the rebuild screen."
+  },
+  "st2RepairCost": "Repair · {cost}",
+  "@st2RepairCost": {
+    "description": "Stadiums 1.2.0: tooltip of a part's repair button.",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "st2RepairAsk": "Repair it for {cost}? It comes out of the free funds.",
+  "@st2RepairAsk": {
+    "description": "Stadiums 1.2.0: repair confirmation.",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "st2RepairGo": "Repair",
+  "@st2RepairGo": {
+    "description": "Stadiums 1.2.0: repair confirmation button."
+  },
+  "st2Repaired": "Repaired this cycle",
+  "@st2Repaired": {
+    "description": "Stadiums 1.2.0: a part already repaired this cycle."
+  },
+  "st2Last6": "Last 6 matches here",
+  "@st2Last6": {
+    "description": "Stadiums 1.2.0: heading of the recent crowds at a ground."
+  },
+  "st2NoMatchesHere": "No home match here yet.",
+  "@st2NoMatchesHere": {
+    "description": "Stadiums 1.2.0: empty list of crowds at a ground."
+  },
+  "st2HomeRecord": "Home record here: {won} won, {drawn} drawn, {lost} lost.",
+  "@st2HomeRecord": {
+    "description": "Stadiums 1.2.0: the side's record at one ground.",
+    "placeholders": {
+      "won": {
+        "type": "int"
+      },
+      "drawn": {
+        "type": "int"
+      },
+      "lost": {
+        "type": "int"
+      }
+    }
+  },
+  "st2FullBoost": "A full, loud ground gives the side a stronger home advantage.",
+  "@st2FullBoost": {
+    "description": "Stadiums 1.2.0: tip after the home record."
+  },
+  "st2CycleN": "Cycle {n}",
+  "@st2CycleN": {
+    "description": "Stadiums 1.2.0: a four-year cycle's number in the history list.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "st2HistoryModule": "{module} ordered",
+  "@st2HistoryModule": {
+    "description": "Stadiums 1.2.0: history line: a rebuild module ordered.",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "st2HistoryBuilt": "Ground built",
+  "@st2HistoryBuilt": {
+    "description": "Stadiums 1.2.0: history line: a new ground was built."
+  },
+  "st2HistoryEnlarged": "Enlarged to {seats} seats",
+  "@st2HistoryEnlarged": {
+    "description": "Stadiums 1.2.0: history line.",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "st2HistoryReduced": "Reduced to {seats} seats",
+  "@st2HistoryReduced": {
+    "description": "Stadiums 1.2.0: history line.",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "st2HistoryRecord": "Record crowd {crowd} (against {opponent})",
+  "@st2HistoryRecord": {
+    "description": "Stadiums 1.2.0: history line: the biggest crowd at the ground.",
+    "placeholders": {
+      "crowd": {
+        "type": "String"
+      },
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "st2NoHistory": "No works here yet.",
+  "@st2NoHistory": {
+    "description": "Stadiums 1.2.0: empty history."
+  },
+  "st2RebuildTitle": "Stadium rebuild",
+  "@st2RebuildTitle": {
+    "description": "Stadiums 1.2.0: small line above the ground's name on the rebuild screen."
+  },
+  "st2ModSecondTier": "Second tier",
+  "@st2ModSecondTier": {
+    "description": "Stadiums 1.2.0: rebuild module: an upper tier of stands."
+  },
+  "st2ModRoof": "Roof over the stands",
+  "@st2ModRoof": {
+    "description": "Stadiums 1.2.0: rebuild module."
+  },
+  "st2ModHybrid": "Hybrid pitch and heating",
+  "@st2ModHybrid": {
+    "description": "Stadiums 1.2.0: rebuild module."
+  },
+  "st2ModLights": "New floodlights",
+  "@st2ModLights": {
+    "description": "Stadiums 1.2.0: rebuild module."
+  },
+  "st2ModVip": "VIP boxes and facilities",
+  "@st2ModVip": {
+    "description": "Stadiums 1.2.0: rebuild module."
+  },
+  "st2ModFanZone": "Fan zone and transport",
+  "@st2ModFanZone": {
+    "description": "Stadiums 1.2.0: rebuild module."
+  },
+  "st2EffSecondTier": "+{seats} seats · the works cut capacity for a cycle",
+  "@st2EffSecondTier": {
+    "description": "Stadiums 1.2.0: module effect.",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "st2EffRoof": "atmosphere +6% · rain and wind don't keep fans away",
+  "@st2EffRoof": {
+    "description": "Stadiums 1.2.0: module effect."
+  },
+  "st2EffHybrid": "pitch 95 at once · wears half as fast",
+  "@st2EffHybrid": {
+    "description": "Stadiums 1.2.0: module effect."
+  },
+  "st2EffLights": "evening matches · ticket income +4%",
+  "@st2EffLights": {
+    "description": "Stadiums 1.2.0: module effect."
+  },
+  "st2EffVip": "ticket income +12% · a few seats lost",
+  "@st2EffVip": {
+    "description": "Stadiums 1.2.0: module effect."
+  },
+  "st2EffFanZone": "fill +5% · easier to reach from the region",
+  "@st2EffFanZone": {
+    "description": "Stadiums 1.2.0: module effect."
+  },
+  "st2ReadyNow": "ready at once",
+  "@st2ReadyNow": {
+    "description": "Stadiums 1.2.0: module build time."
+  },
+  "st2ReadyCycles": "{count, plural, =1{ready next cycle} other{ready in {count} cycles}}",
+  "@st2ReadyCycles": {
+    "description": "Stadiums 1.2.0: module build time in four-year cycles.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "st2Built": "built",
+  "@st2Built": {
+    "description": "Stadiums 1.2.0: module already in use."
+  },
+  "st2Building": "building",
+  "@st2Building": {
+    "description": "Stadiums 1.2.0: module under construction."
+  },
+  "st2Cost": "Cost",
+  "@st2Cost": {
+    "description": "Stadiums 1.2.0: rebuild total: price."
+  },
+  "st2NoteNothing": "Pick what to build.",
+  "@st2NoteNothing": {
+    "description": "Stadiums 1.2.0: rebuild note with nothing selected."
+  },
+  "st2NoteOk": "Paid now out of the free funds. The higher upkeep comes out of the stadium income.",
+  "@st2NoteOk": {
+    "description": "Stadiums 1.2.0: rebuild note when it can be ordered."
+  },
+  "st2NoteOver": "Only {funds} free: {over} short.",
+  "@st2NoteOver": {
+    "description": "Stadiums 1.2.0: rebuild note over budget.",
+    "placeholders": {
+      "funds": {
+        "type": "String"
+      },
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "st2NoteThisCycle": "One rebuild per ground per cycle: works here are already under way.",
+  "@st2NoteThisCycle": {
+    "description": "Stadiums 1.2.0: rebuild note: blocked this cycle."
+  },
+  "st2NoteUnder": "This ground is still being built.",
+  "@st2NoteUnder": {
+    "description": "Stadiums 1.2.0: rebuild note: ground not open yet."
+  },
+  "st2Order": "Order the works",
+  "@st2Order": {
+    "description": "Stadiums 1.2.0: rebuild button."
+  },
+  "st2OverBudget": "Over budget",
+  "@st2OverBudget": {
+    "description": "Stadiums 1.2.0: rebuild button when too expensive."
+  },
+  "st2Ordered": "Works ordered.",
+  "@st2Ordered": {
+    "description": "Stadiums 1.2.0: snackbar after ordering."
+  },
+  "st2VenueTitle": "Choose the ground",
+  "@st2VenueTitle": {
+    "description": "Stadiums 1.2.0: title of the venue picker."
+  },
+  "st2VenueQuestion": "Where do we play {opponent}?",
+  "@st2VenueQuestion": {
+    "description": "Stadiums 1.2.0: question at the top of the venue picker.",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "st2FanInterest": "Fan interest",
+  "@st2FanInterest": {
+    "description": "Stadiums 1.2.0: fact on the venue picker."
+  },
+  "st2InterestHigh": "high",
+  "@st2InterestHigh": {
+    "description": "Stadiums 1.2.0: fan interest level."
+  },
+  "st2InterestMid": "fair",
+  "@st2InterestMid": {
+    "description": "Stadiums 1.2.0: fan interest level."
+  },
+  "st2InterestLow": "low",
+  "@st2InterestLow": {
+    "description": "Stadiums 1.2.0: fan interest level."
+  },
+  "st2Form": "Form",
+  "@st2Form": {
+    "description": "Stadiums 1.2.0: fact on the venue picker: last five results."
+  },
+  "st2FormW": "W",
+  "@st2FormW": {
+    "description": "Stadiums 1.2.0: one-letter result: win."
+  },
+  "st2FormD": "D",
+  "@st2FormD": {
+    "description": "Stadiums 1.2.0: one-letter result: draw."
+  },
+  "st2FormL": "L",
+  "@st2FormL": {
+    "description": "Stadiums 1.2.0: one-letter result: loss."
+  },
+  "st2Opponent": "Opponent",
+  "@st2Opponent": {
+    "description": "Stadiums 1.2.0: fact on the venue picker: opponent's ranking."
+  },
+  "st2VenueSub": "{city} · {seats}",
+  "@st2VenueSub": {
+    "description": "Stadiums 1.2.0: line under a candidate ground.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "st2VenueSubNational": "{city} · {seats} · national",
+  "@st2VenueSubNational": {
+    "description": "Stadiums 1.2.0: line under the national ground.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "st2VenueSubSoldOut": "{city} · {seats} · sold out, demand {interest}",
+  "@st2VenueSubSoldOut": {
+    "description": "Stadiums 1.2.0: line under a candidate that would sell out.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      },
+      "interest": {
+        "type": "String"
+      }
+    }
+  },
+  "st2VenueSubCondition": "{city} · {seats} · condition {value}",
+  "@st2VenueSubCondition": {
+    "description": "Stadiums 1.2.0: line under a ground in poor shape.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "st2VenueSubNew": "{city} · {seats} · the side hasn't played here lately",
+  "@st2VenueSubNew": {
+    "description": "Stadiums 1.2.0: line under an untried ground.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "st2Crowd": "crowd",
+  "@st2Crowd": {
+    "description": "Stadiums 1.2.0: candidate stat."
+  },
+  "st2Atmosphere": "atmosphere",
+  "@st2Atmosphere": {
+    "description": "Stadiums 1.2.0: candidate stat."
+  },
+  "st2Gate": "gate",
+  "@st2Gate": {
+    "description": "Stadiums 1.2.0: candidate stat: ticket income."
+  },
+  "st2Board": "Board:",
+  "@st2Board": {
+    "description": "Stadiums 1.2.0: prefix of the board's view of the choice."
+  },
+  "st2BoardUsual": "The usual choice. No one will ask questions.",
+  "@st2BoardUsual": {
+    "description": "Stadiums 1.2.0: board view."
+  },
+  "st2BoardKotel": "A small ground, full and loud. A win here pleases the board.",
+  "@st2BoardKotel": {
+    "description": "Stadiums 1.2.0: board view."
+  },
+  "st2BoardRisk": "The ground is in poor shape. Dropped points here will be held against you.",
+  "@st2BoardRisk": {
+    "description": "Stadiums 1.2.0: board view."
+  },
+  "st2BoardExperiment": "A new region. A win earns credit; a defeat costs more than usual.",
+  "@st2BoardExperiment": {
+    "description": "Stadiums 1.2.0: board view."
+  },
+  "st2Confirm": "Play at {ground}",
+  "@st2Confirm": {
+    "description": "Stadiums 1.2.0: venue confirm button.",
+    "placeholders": {
+      "ground": {
+        "type": "String"
+      }
+    }
+  },
+  "st2NoVenue": "No home match to place right now.",
+  "@st2NoVenue": {
+    "description": "Stadiums 1.2.0: venue picker with no home match ahead."
+  },
+  "st2ChooseGround": "Choose the ground",
+  "@st2ChooseGround": {
+    "description": "Stadiums 1.2.0: match preview button to the venue picker."
+  },
+  "st2AttTitle": "Attendance",
+  "@st2AttTitle": {
+    "description": "Stadiums 1.2.0: title of the attendance screen."
+  },
+  "st2FillAndForm": "Fill and form",
+  "@st2FillAndForm": {
+    "description": "Stadiums 1.2.0: chart heading."
+  },
+  "st2LegendFill": "fill",
+  "@st2LegendFill": {
+    "description": "Stadiums 1.2.0: chart legend."
+  },
+  "st2LegendForm": "form",
+  "@st2LegendForm": {
+    "description": "Stadiums 1.2.0: chart legend."
+  },
+  "st2NoRows": "No home crowds this cycle yet.",
+  "@st2NoRows": {
+    "description": "Stadiums 1.2.0: empty chart."
+  },
+  "st2LagNote": "Crowds answer results about two matches late. Lost trust comes back slower than it goes.",
+  "@st2LagNote": {
+    "description": "Stadiums 1.2.0: note under the chart."
+  },
+  "st2Factors": "What moves the demand",
+  "@st2Factors": {
+    "description": "Stadiums 1.2.0: heading: demand factors for the next home match."
+  },
+  "st2FactorsNone": "Shown once a home match is coming up.",
+  "@st2FactorsNone": {
+    "description": "Stadiums 1.2.0: no next home match."
+  },
+  "st2FacForm": "Team form",
+  "@st2FacForm": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2FacAppeal": "Opponent's appeal",
+  "@st2FacAppeal": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2FacOccasion": "Match importance",
+  "@st2FacOccasion": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2FacMood": "Fan mood",
+  "@st2FacMood": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2FacCondition": "Ground condition",
+  "@st2FacCondition": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2FacPrice": "Ticket prices",
+  "@st2FacPrice": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2FacNovelty": "New region",
+  "@st2FacNovelty": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2FacWeather": "Weather",
+  "@st2FacWeather": {
+    "description": "Stadiums 1.2.0: demand factor."
+  },
+  "st2Record": "Cycle record",
+  "@st2Record": {
+    "description": "Stadiums 1.2.0: tile: biggest crowd this cycle."
+  },
+  "st2Lowest": "Lowest",
+  "@st2Lowest": {
+    "description": "Stadiums 1.2.0: tile: emptiest ground this cycle."
+  },
+  "st2RecordSub": "{opponent} · {ground}",
+  "@st2RecordSub": {
+    "description": "Stadiums 1.2.0: under the record crowd.",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      },
+      "ground": {
+        "type": "String"
+      }
+    }
+  },
+  "st2LowestSub": "{opponent} · {city} ({percent}%)",
+  "@st2LowestSub": {
+    "description": "Stadiums 1.2.0: under the lowest crowd.",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "st2Prices": "Ticket prices",
+  "@st2Prices": {
+    "description": "Stadiums 1.2.0: heading of the price setting."
+  },
+  "st2PriceNote": "higher = more money, fewer fans",
+  "@st2PriceNote": {
+    "description": "Stadiums 1.2.0: note on the price setting."
+  },
+  "st2PriceLow": "Low",
+  "@st2PriceLow": {
+    "description": "Stadiums 1.2.0: ticket price level."
+  },
+  "st2PriceNormal": "Normal",
+  "@st2PriceNormal": {
+    "description": "Stadiums 1.2.0: ticket price level."
+  },
+  "st2PriceHigh": "High",
+  "@st2PriceHigh": {
+    "description": "Stadiums 1.2.0: ticket price level."
+  },
+  "youthDevTitle": "Youth development",
+  "@youthDevTitle": {
+    "description": "Youth teams stage 3: player page card title."
+  },
+  "youthDevTrend": "{start} at {age}, {now} now",
+  "@youthDevTrend": {
+    "description": "Youth teams stage 3: his rating when the trend starts, at what age, and now.",
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "age": {
+        "type": "int"
+      },
+      "now": {
+        "type": "int"
+      }
+    }
+  },
+  "youthDevSide": "{team}: {apps} matches, {goals} goals",
+  "@youthDevSide": {
+    "description": "Youth teams stage 3: his record for one youth side.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      },
+      "apps": {
+        "type": "int"
+      },
+      "goals": {
+        "type": "int"
+      }
+    }
+  },
+  "youthDevNone": "No youth matches yet",
+  "@youthDevNone": {
+    "description": "Youth teams stage 3: he has not played for a youth side."
+  },
+  "youthDevForm": "Recent youth ratings",
+  "@youthDevForm": {
+    "description": "Youth teams stage 3: label over his last youth match ratings."
+  },
+  "youthDevPotential": "Potential band",
+  "@youthDevPotential": {
+    "description": "Youth teams stage 3: label of the scouted potential band."
+  },
+  "youthDevBand": "{low} to {high}",
+  "@youthDevBand": {
+    "description": "Youth teams stage 3: a band of stars, lowest to highest (each argument is a row of star glyphs).",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "youthDevInjuries": "Youth injuries: {count} ({matches} matches missed)",
+  "@youthDevInjuries": {
+    "description": "Youth teams stage 3: knocks he took in youth matches and the matches they cost.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "matches": {
+        "type": "int"
+      }
+    }
+  },
+  "youthDevUnbanked": "Youth matches this year: {count}, counted toward his growth from next December",
+  "@youthDevUnbanked": {
+    "description": "Youth teams stage 3: youth matches this year count toward his growth only from the next December development step.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthPromoteAction": "Move to the senior pool",
+  "@youthPromoteAction": {
+    "description": "Youth teams stage 3: button that moves an academy squad player into the senior pool."
+  },
+  "youthPromoteDone": "In the senior pool",
+  "@youthPromoteDone": {
+    "description": "Youth teams stage 3: an academy squad player already in the senior pool."
+  },
+  "youthPromoteConfirm": "{name} joins the senior pool for good. He can still play for the youth sides while he is eligible.",
+  "@youthPromoteConfirm": {
+    "description": "Youth teams stage 3: confirmation before an academy squad player joins the senior pool.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "msgYouthGraduatesTitle": "Academy graduates join the senior pool",
+  "@msgYouthGraduatesTitle": {
+    "description": "Youth teams stage 3: inbox title when academy squad players graduate into the senior pool."
+  },
+  "msgYouthGraduatesBody": "Their youth years are over, and they have earned a place in the senior pool: {names}.",
+  "@msgYouthGraduatesBody": {
+    "description": "Youth teams stage 3: inbox body naming the academy squad players who graduated into the senior pool.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "youthHistoryTitle": "Youth history",
+  "@youthHistoryTitle": {
+    "description": "Youth teams stage 4: the youth history screen title."
+  },
+  "youthHistoryEmpty": "No youth matches played yet.",
+  "@youthHistoryEmpty": {
+    "description": "Youth teams stage 4: the youth history before any youth match."
+  },
+  "youthHistoryRecord": "Played {played}: won {won}, drawn {drawn}, lost {lost}",
+  "@youthHistoryRecord": {
+    "description": "Youth teams stage 4: a youth side's all-time record.",
+    "placeholders": {
+      "played": {
+        "type": "int"
+      },
+      "won": {
+        "type": "int"
+      },
+      "drawn": {
+        "type": "int"
+      },
+      "lost": {
+        "type": "int"
+      }
+    }
+  },
+  "youthHistoryGoals": "Goals scored {scored}, conceded {conceded}",
+  "@youthHistoryGoals": {
+    "description": "Youth teams stage 4: a youth side's all-time goals for and against.",
+    "placeholders": {
+      "scored": {
+        "type": "int"
+      },
+      "conceded": {
+        "type": "int"
+      }
+    }
+  },
+  "youthHistoryTitles": "Titles: {count}",
+  "@youthHistoryTitles": {
+    "description": "Youth teams stage 4: how many championships a youth side has won.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthHistoryMostApps": "Most appearances",
+  "@youthHistoryMostApps": {
+    "description": "Youth teams stage 4: heading over a youth side's most capped players."
+  },
+  "youthHistoryTopScorers": "Top scorers",
+  "@youthHistoryTopScorers": {
+    "description": "Youth teams stage 4: heading over a youth side's top scorers."
+  },
+  "youthHistoryApps": "{apps} matches, {goals} goals",
+  "@youthHistoryApps": {
+    "description": "Youth teams stage 4: a player's youth matches and goals.",
+    "placeholders": {
+      "apps": {
+        "type": "int"
+      },
+      "goals": {
+        "type": "int"
+      }
+    }
+  },
+  "youthHistoryGraduates": "On to the senior side",
+  "@youthHistoryGraduates": {
+    "description": "Youth teams stage 4: heading over the youth players since capped by the senior side."
+  },
+  "youthHistoryCaps": "Caps: {caps}",
+  "@youthHistoryCaps": {
+    "description": "Youth teams stage 4: a graduate's senior caps.",
+    "placeholders": {
+      "caps": {
+        "type": "int"
+      }
+    }
+  },
+  "youthHistoryHonours": "Roll of honour",
+  "@youthHistoryHonours": {
+    "description": "Youth teams stage 4: heading over the youth championships' roll of honour."
+  },
+  "youthHistoryFinal": "Winner {champion}, runner-up {runnerUp}",
+  "@youthHistoryFinal": {
+    "description": "Youth teams stage 4: a youth championship's winner and runner-up.",
+    "placeholders": {
+      "champion": {
+        "type": "String"
+      },
+      "runnerUp": {
+        "type": "String"
+      }
+    }
+  },
+  "yYouthTitle0": "CHAMPIONS. Our {side} have won the {competition}.",
+  "@yYouthTitle0": {
+    "description": "Y post (wire): one of our youth sides has won its championship. side is U-21 or U-19.",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "yYouthTitle1": "The future is bright. {side} lift the {competition} and I am not crying, you are.",
+  "@yYouthTitle1": {
+    "description": "Y post (fan): one of our youth sides has won its championship.",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "yYouthTitle2": "Learn these names now. The {side} who won the {competition} will be the senior side soon enough.",
+  "@yYouthTitle2": {
+    "description": "Y post: one of our youth sides has won its championship (measured voice).",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "yYouthTitle3": "Lovely, the {side} won the {competition}. Now let us see how many of them get a senior cap.",
+  "@yYouthTitle3": {
+    "description": "Y post: one of our youth sides has won its championship (sceptical voice).",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "msgYouthDebutTitle": "{name} wins his first senior cap",
+  "@msgYouthDebutTitle": {
+    "description": "Youth teams stage 4: inbox title when a former youth player wins his first senior cap.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "msgYouthDebutBody": "{name} came through our youth sides, {apps} youth matches in all, and has now played for the senior team.",
+  "@msgYouthDebutBody": {
+    "description": "Youth teams stage 4: inbox body when a former youth player wins his first senior cap; apps are his youth matches.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "apps": {
+        "type": "int"
+      }
+    }
   }
 }

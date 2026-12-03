@@ -231,6 +231,7 @@ extension SeasonCycle on SeasonService {
     }
     await _revealQualifyingToHost(careerId);
     await _progressWorldCup(careerId);
+    await _progressBiennialQualifying(careerId);
     await _progressContinental(careerId);
     await _progressNationsLeague(careerId);
     await _progressFinalissima(careerId);
@@ -1362,12 +1363,50 @@ extension SeasonCycle on SeasonService {
     // Already decided this cycle: nothing to advance, and this is by far the
     // cheapest way to say so — `_progress` runs up to forty times in a single
     // catch-up, and there are six cups to look at on every one of those passes.
+    // A biennial championship (see [ContinentalBiennial]) is decided once
+    // both its editions are; the edition under way is the first still open.
     final cupName = ContinentalCups.byConfederation[conf]?.name;
+    final career = await _careers.byId(careerId);
+    if (career == null) return;
+    final wcYear = SeasonService.finalsYear(career.cyclePointer);
+    final biennial =
+        ContinentalBiennial.twoEditions(conf) &&
+        await ContinentalBiennial.isOn(_comp, careerId, career.cyclePointer);
+    var edition = 0;
     if (cupName != null) {
-      final career = await _careers.byId(careerId);
-      if (career == null) return;
-      final cupYear = SeasonService.finalsYear(career.cyclePointer) - 2;
-      if (await _comp.hasHonour(careerId, cupName, cupYear)) return;
+      int? open;
+      for (final e in ContinentalBiennial.editionsOf(
+        conf,
+        biennial: biennial,
+      )) {
+        final year = ContinentalBiennial.finalsYear(
+          conf,
+          wcYear,
+          e,
+          biennial: biennial,
+        );
+        if (!await _comp.hasHonour(careerId, cupName, year)) {
+          open = e;
+          break;
+        }
+      }
+      if (open == null) return;
+      edition = open;
+    }
+    if (biennial &&
+        !await _comp.hasTournament(
+          careerId,
+          kind,
+          confederation: conf,
+          edition: edition,
+        )) {
+      await _drawBiennialFinals(
+        careerId,
+        conf,
+        edition,
+        isManagers: isManagers,
+      );
+      return;
     }
     // EVERY confederation's championship lives in this cycle as a competition
     // of this same kind, so a lookup that doesn't name the confederation picks
@@ -1387,6 +1426,14 @@ extension SeasonCycle on SeasonService {
           await _progressEuroPlayoffs(careerId, isManagers: isManagers);
           return;
         }
+      }
+      // Asia on the five-round shape: its finals are made from its joint
+      // qualifying (see [AfcQualifying]).
+      if (conf == Confederation.asia &&
+          await isCalendar2(_comp, careerId, career.cyclePointer) &&
+          await AfcQualifying.isOn(_comp, careerId, career.cyclePointer)) {
+        await _progressAfc(careerId, isManagers: isManagers);
+        return;
       }
       // Once THIS confederation's qualifying is complete, draw its finals from
       // its own qualifiers. Every qualifying confederation now runs a campaign,
@@ -1649,12 +1696,18 @@ extension SeasonCycle on SeasonService {
     int careerId,
     Confederation conf, {
     required bool isManagers,
+
+    /// The field, hosts first, when its qualifying made it otherwise (Asia's
+    /// five-round shape, see [AfcQualifying]); null reads it off [conf]'s
+    /// qualifying groups.
+    List<int>? fieldOverride,
   }) async {
     final career = await _careers.byId(careerId);
     if (career == null) return;
     final nations = await _nationsById(careerId);
     final cont = ContinentalCups.byConfederation[conf];
     if (cont == null) return;
+    final given = fieldOverride;
 
     // The hosts qualify automatically and reserve their berths, so only
     // (size − hosts) teams come through qualifying — a host does NOT bump the
@@ -1674,16 +1727,21 @@ extension SeasonCycle on SeasonService {
       CompetitionKind.continentalQualifying,
       confederation: conf,
     );
-    final qualifiers = Qualification.qualifiers(
-      tables.map((t) => t.standings).toList(),
-      berths,
-    );
-    if (qualifiers.length < berths) return;
+    final qualifiers = given != null
+        ? [
+            for (final id in given)
+              if (!hosts.contains(id)) id,
+          ]
+        : Qualification.qualifiers(
+            tables.map((t) => t.standings).toList(),
+            berths,
+          );
+    if (given == null && qualifiers.length < berths) return;
 
     final field = [
-      ...qualifiers,
+      ...qualifiers.take(berths),
       for (final h in hosts)
-        if (!qualifiers.contains(h)) h,
+        if (!qualifiers.take(berths).contains(h)) h,
     ].take(cont.size).toList();
 
     final wcYear = CareerService.worldCupYear(career.cyclePointer);
@@ -1823,7 +1881,14 @@ extension SeasonCycle on SeasonService {
 
     // Every other confederation's championship is decided in the same window,
     // so record them now rather than two years later after the World Cup.
-    await _simulateContinentalCups(careerId, year + 2);
+    // Only a final of the championships' own year (two before the World
+    // Championship): a biennial edition's in another year (North America's
+    // in W-3 and W-1, Africa's in W) has no other cup to share its window,
+    // and the backstop run then played a EURO not yet qualified for.
+    final wcYear = SeasonService.finalsYear(career.cyclePointer);
+    if (year == wcYear - 2) {
+      await _simulateContinentalCups(careerId, wcYear);
+    }
     await _managersAfterContinentalFinal(careerId, conf, f);
   }
 
@@ -1979,8 +2044,17 @@ extension SeasonCycle on SeasonService {
         .read(nationRepositoryProvider)
         .forCareer(careerId);
 
+    final biennial = await ContinentalBiennial.isOn(
+      _comp,
+      careerId,
+      career.cyclePointer,
+    );
     for (final entry in ContinentalCups.byConfederation.entries) {
       final cont = entry.value;
+      // A biennial championship's editions are drawn and played by its own
+      // progression (see [ContinentalBiennial]); North America has none in
+      // the year this backstop looks at.
+      if (biennial && ContinentalBiennial.twoEditions(entry.key)) continue;
       if (await _comp.hasHonour(careerId, cont.name, year)) continue;
       // Already drawn (and being played, or waiting on a round) — leave it to
       // the normal progression rather than drawing a second competition of the

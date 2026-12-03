@@ -58,7 +58,8 @@ class MatchDressing {
         }
         return MatchDressing.tournament(colour ?? AppColors.primary);
       // A regional cup in its own colour (the Gulf's sand, Southeast Asia's
-      // green), its final, either leg, in gold.
+      // green, Southern Africa's sunset amber), its final, either leg, in
+      // gold.
       case CompetitionKind.regionalCup:
         final cup = RegionalCups.ofRound(round);
         if (cup == null) return none;
@@ -70,9 +71,11 @@ class MatchDressing {
         }
         return MatchDressing.tournament(
           colour ??
-              (cup.index == RegionalCups.gulf.index
-                  ? const Color(0xFFE8CB91)
-                  : const Color(0xFFB9EBA6)),
+              switch (cup.index) {
+                0 => const Color(0xFFE8CB91),
+                1 => const Color(0xFFB9EBA6),
+                _ => const Color(0xFFF6C27A),
+              },
         );
       default:
         return none;

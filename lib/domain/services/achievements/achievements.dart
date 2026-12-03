@@ -363,6 +363,14 @@ abstract final class AchievementCatalog {
       isEarned: (s) => s.titlesWon.contains(RegionalCups.southeastAsia.name),
       tier: AchievementTier.silver,
     ),
+    AchievementDef(
+      id: 'title_southern',
+      category: AchievementCategory.titles,
+      title: 'Southern African Cup Winners',
+      description: 'Win the Southern African Cup.',
+      isEarned: (s) => s.titlesWon.contains(RegionalCups.southernAfrica.name),
+      tier: AchievementTier.silver,
+    ),
     // ---- Misc ----
     AchievementDef(
       id: 'wc_marksman',

@@ -75,13 +75,14 @@ void main() {
     expect(def.difficulty, CampaignDifficulty.medium);
     expect(Campaigns.all, contains(def));
     expect(Campaigns.byId('youngFinns'), def);
-    // Only this campaign rebuilds a pool.
+    // Only this campaign and the Fallen Giant (whose next wave joins the
+    // under-22s it keeps) rebuild a pool.
     expect(
       [
         for (final c in Campaigns.all)
           if (c.goldenGeneration) c.id,
       ],
-      ['youngFinns'],
+      ['fallenGiant', 'youngFinns'],
     );
   });
 
@@ -133,6 +134,7 @@ void main() {
         'czechoslovakia',
         'texas',
         'vatican',
+        'antarctica',
       ],
     );
   });
@@ -251,7 +253,8 @@ void main() {
       expect(def.withBelarus, isTrue);
       expect(def.donorNationIds, isEmpty);
       expect(def.donorNationId, isNull);
-      // Fifty cycles (no campaign runs without an end since 1.1.4).
+      // Fifty cycles; no campaign runs without an end since Antarctica XI
+      // took fifty too (2026-12-03).
       expect(def.cycles, 50);
       expect(def.unlimited, isFalse);
       expect(
@@ -266,8 +269,66 @@ void main() {
       expect(def.goal, CampaignGoal.qualifyBothThenWorldTitle);
       expect(def.difficulty, CampaignDifficulty.hard);
       expect(def.rngSeed, 217);
-      expect(Campaigns.all.last, def);
+      expect(Campaigns.all, contains(def));
       expect(Campaigns.byId('vatican'), def);
     },
   );
+
+  test('Antarctica XI: Pro, hard, fifty cycles, its dormant world added to '
+      'Oceania, every point a success', () {
+    const def = Campaigns.antarctica;
+    expect(def.nationId, 218);
+    expect(def.dormantNationId, 218);
+    // An addition: it stands in for no one.
+    expect(DormantNations.replaces[218], isNull);
+    expect(DormantNations.additions, contains(218));
+    expect(DormantNations.forNewCareers, isNot(contains(218)));
+    expect(DormantNations.antarctica.confederation, Confederation.oceania);
+    expect(def.withBelarus, isFalse);
+    expect(def.donorNationIds, isEmpty);
+    expect(def.cycles, 50);
+    expect(def.unlimited, isFalse);
+    expect(def.needsPro, isTrue);
+    expect(def.goal, CampaignGoal.pointThenWinThenFinalRound);
+    expect(def.difficulty, CampaignDifficulty.hard);
+    expect(def.rngSeed, 218);
+    expect(Campaigns.all.last, def);
+    expect(Campaigns.byId('antarctica'), def);
+  });
+
+  test('pointThenWinThenFinalRoundStars: the highest tier reached', () {
+    expect(
+      pointThenWinThenFinalRoundStars(
+        point: false,
+        won: false,
+        finalRound: false,
+      ),
+      0,
+    );
+    expect(
+      pointThenWinThenFinalRoundStars(
+        point: true,
+        won: false,
+        finalRound: false,
+      ),
+      1,
+    );
+    expect(
+      pointThenWinThenFinalRoundStars(
+        point: true,
+        won: true,
+        finalRound: false,
+      ),
+      2,
+    );
+    // A final round reached is three whatever came before it.
+    expect(
+      pointThenWinThenFinalRoundStars(
+        point: false,
+        won: false,
+        finalRound: true,
+      ),
+      3,
+    );
+  });
 }

@@ -112,3 +112,35 @@ int hostOutOfGroupStars(int worldOrdinal) => worldOrdinal >= 5
     : worldOrdinal >= 3
     ? 1
     : 0;
+
+/// Stars for a rebuild's run at the World Championship, off [bestOrdinal],
+/// the deepest round reached there across the campaign's cycles on the
+/// board's scale (2 group, 3 the last 32 or 16, 4 quarter-final, 5
+/// semi-final or the third-place match, 6 final, 7 champions): a finals
+/// place is one, the semi-final two, the title three. A final lost is still
+/// two: the semi-final was reached, the title was not.
+int worldQualifySemiTitleStars(int bestOrdinal) => bestOrdinal >= 7
+    ? 3
+    : bestOrdinal >= 5
+    ? 2
+    : bestOrdinal >= 2
+    ? 1
+    : 0;
+
+/// Stars for a side from nowhere, each tier judged across all the campaign's
+/// cycles in competitive matches: a first point (a draw or a win) is one, a
+/// first win two, the final round of its World Championship qualifying three.
+/// The highest tier reached counts on its own (as in
+/// [qualifyBothThenTitleStars]): a final round reached without a win, on
+/// draws alone, is still three.
+int pointThenWinThenFinalRoundStars({
+  required bool point,
+  required bool won,
+  required bool finalRound,
+}) => finalRound
+    ? 3
+    : won
+    ? 2
+    : point
+    ? 1
+    : 0;

@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_tactics_repository.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/features/tactics/team_pref_key.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The manager's designated set-piece takers for a save: who steps up for
@@ -16,13 +17,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 typedef SetPieceTakers = ({int? penalty, int? deadBall});
 
 /// Prefs key — outside the save database (no schema bump), scoped per career.
-String _takersKey(int careerId) => 'set_piece_takers_v1:$careerId';
+String _takersKey(int careerId, [int team = 0]) =>
+    teamPrefKey('set_piece_takers_v1', careerId, team);
 
 /// Prefs key for "I am happy with the coach picking".
 ///
 /// Its own key rather than a third field in the stored pair: [SetPieceTakers]
 /// is read in four places and none of them wants to know about this.
-String _autoKey(int careerId) => 'set_piece_auto_v1:$careerId';
+String _autoKey(int careerId, [int team = 0]) =>
+    teamPrefKey('set_piece_auto_v1', careerId, team);
 
 /// Whether the manager has said he is content to leave the takers automatic.
 ///
@@ -31,10 +34,13 @@ String _autoKey(int careerId) => 'set_piece_auto_v1:$careerId';
 /// every game with an unchanged side. Leaving the choice to the coach is a
 /// legitimate way to play and the code already said so in a comment; it simply
 /// had no way to hear it said back. This is that way.
-Future<bool> _loadAuto(int careerId) async {
+Future<bool> _loadAuto(int careerId) => loadSetPieceAuto(careerId);
+
+/// [_loadAuto] for any side: [team] 0 is the senior side.
+Future<bool> loadSetPieceAuto(int careerId, {int team = 0}) async {
   try {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool(_autoKey(careerId)) ?? false;
+    return prefs.getBool(_autoKey(careerId, team)) ?? false;
   } on Object {
     // Unreadable preferences are not an acknowledgement. Warning a manager
     // who had waved this away is a small annoyance; silencing one who never
@@ -50,9 +56,13 @@ Future<bool> _loadAuto(int careerId) async {
 /// and Riverpod calls invalidating your own dependant a circular dependency —
 /// which in a debug build threw after the prefs write had already landed, so
 /// the choice was saved and the screen never heard about it.
-Future<SetPieceTakers> _loadTakers(int careerId) async {
+Future<SetPieceTakers> _loadTakers(int careerId) =>
+    loadSetPieceTakers(careerId);
+
+/// [_loadTakers] for any side: [team] 0 is the senior side.
+Future<SetPieceTakers> loadSetPieceTakers(int careerId, {int team = 0}) async {
   final prefs = await SharedPreferences.getInstance();
-  final raw = prefs.getString(_takersKey(careerId));
+  final raw = prefs.getString(_takersKey(careerId, team));
   if (raw == null || raw.isEmpty) return (penalty: null, deadBall: null);
   try {
     final map = jsonDecode(raw);
@@ -66,11 +76,15 @@ Future<SetPieceTakers> _loadTakers(int careerId) async {
 
 /// Loads and saves a save's set-piece taker choices.
 class SetPieceTakersStore {
-  const SetPieceTakersStore(this._ref);
+  const SetPieceTakersStore(this._ref, {this.team = 0});
 
   final Ref _ref;
 
-  Future<SetPieceTakers> load(int careerId) => _loadTakers(careerId);
+  /// The side whose takers this store keeps: 0 for the senior side.
+  final int team;
+
+  Future<SetPieceTakers> load(int careerId) =>
+      loadSetPieceTakers(careerId, team: team);
 
   /// Sets the penalty taker ([penalty] true) or the dead-ball taker; a null
   /// [playerId] clears that choice (back to automatic).
@@ -85,7 +99,7 @@ class SetPieceTakersStore {
         : (penalty: cur.penalty, deadBall: playerId);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
-      _takersKey(careerId),
+      _takersKey(careerId, team),
       jsonEncode({'penalty': next.penalty, 'deadBall': next.deadBall}),
     );
     _ref.invalidate(setPieceTakersProvider(careerId));
@@ -98,7 +112,7 @@ class SetPieceTakersStore {
   /// acknowledgement only holds while nobody is named.
   Future<void> acceptAuto(int careerId) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_autoKey(careerId), true);
+    await prefs.setBool(_autoKey(careerId, team), true);
     _ref.invalidate(setPieceAutoAcceptedProvider(careerId));
   }
 
@@ -114,7 +128,7 @@ class SetPieceTakersStore {
   }) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
-      _takersKey(careerId),
+      _takersKey(careerId, team),
       jsonEncode({'penalty': penalty, 'deadBall': deadBall}),
     );
     _ref.invalidate(setPieceTakersProvider(careerId));
@@ -126,7 +140,8 @@ final Provider<SetPieceTakersStore> setPieceTakersStoreProvider = Provider(
 );
 
 /// Prefs key marking a save whose stored takers have had keepers swept out.
-String _keeperSweepKey(int careerId) => 'set_piece_gk_swept_v1:$careerId';
+String _keeperSweepKey(int careerId, [int team = 0]) =>
+    teamPrefKey('set_piece_gk_swept_v1', careerId, team);
 
 /// Whether a player of a save is a goalkeeper.
 ///
@@ -224,18 +239,24 @@ final AutoDisposeFutureProviderFamily<int?, int> throwInTakerProvider =
 
 /// Names and clears a save's throw-in taker.
 class ThrowInTakerStore {
-  const ThrowInTakerStore(this._ref);
+  const ThrowInTakerStore(this._ref, {this.team = 0});
 
   final Ref _ref;
 
+  /// The side whose taker this is: 0 the senior side, else a youth team id
+  /// (its marks kept apart, see [DriftTacticsRepository.teamMarkPrefix]).
+  final int team;
+
   Future<int?> load(int careerId) => DriftTacticsRepository(
     _ref.read(appDatabaseProvider),
+    team: team,
   ).throwInTaker(careerId);
 
   /// Names [playerId]; null hands the throws back to the automatic pick.
   Future<void> set(int careerId, int? playerId) async {
     await DriftTacticsRepository(
       _ref.read(appDatabaseProvider),
+      team: team,
     ).setThrowInTaker(careerId, playerId);
     _ref.invalidate(throwInTakerProvider(careerId));
   }

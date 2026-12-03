@@ -5,9 +5,11 @@
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/features/achievements/achievements_screen.dart';
@@ -39,6 +41,12 @@ import 'package:fnm/features/federation/host_bid_screen.dart';
 import 'package:fnm/features/federation/national_stadiums_screen.dart';
 import 'package:fnm/features/federation/naturalization_screen.dart';
 import 'package:fnm/features/federation/sponsor_screen.dart';
+import 'package:fnm/features/federation/stadiums2/stadium_attendance_screen.dart';
+import 'package:fnm/features/federation/stadiums2/stadium_detail_screen.dart';
+import 'package:fnm/features/federation/stadiums2/stadium_rebuild_screen.dart';
+import 'package:fnm/features/federation/stadiums2/stadiums_overview_screen.dart';
+import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart';
+import 'package:fnm/features/federation/youth_setup_screen.dart';
 import 'package:fnm/features/friendlies/friendlies_screen.dart';
 import 'package:fnm/features/friendlies/warm_up_offer_screen.dart';
 import 'package:fnm/features/home/home_screen.dart';
@@ -68,7 +76,11 @@ import 'package:fnm/features/shell/tablet_shell.dart';
 import 'package:fnm/features/squad/camp_scandal_screen.dart';
 import 'package:fnm/features/squad/injury_cover_screen.dart';
 import 'package:fnm/features/squad/training_camp_screen.dart';
+import 'package:fnm/features/squad/youth_history_screen.dart';
+import 'package:fnm/features/squad/youth_match_host.dart';
+import 'package:fnm/features/squad/youth_pool_screen.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
+import 'package:fnm/features/squad/youth_team_overrides.dart';
 import 'package:fnm/features/stats/team_stats_screen.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart';
 import 'package:fnm/features/tactics/tactics_screen.dart';
@@ -91,6 +103,7 @@ import 'package:fnm/features/world_managers/manager_detail_screen.dart';
 import 'package:fnm/features/world_managers/managers_screen.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:fnm/features/y/y_screen.dart';
+import 'package:fnm/shared/widgets/team_switcher.dart';
 import 'package:go_router/go_router.dart';
 
 /// Named route paths, centralised so navigation call-sites never hard-code
@@ -237,6 +250,26 @@ abstract final class Routes {
   /// boys he is following. Expects `?careerId=`.
   static const youth = '/youth';
 
+  /// The youth hub of 1.2.0 (behind `kYouthTeams`): the U-21 and U-19 sides
+  /// beside the pyramid. Expects `?careerId=`.
+  static const youthHub = '/youth-hub';
+
+  /// Who runs the youth teams. Expects `?careerId=`; `&onboarding=1` is the
+  /// career-start step.
+  static const youthSetup = '/youth-setup';
+
+  /// A youth side's pool, to release players from. Expects `?careerId=` and
+  /// `&team=u21|u19`.
+  static const youthPool = '/youth-pool';
+
+  /// A youth match the manager takes over, on the live match screen.
+  /// Expects `?careerId=` and `&fixtureId=` (a youth fixture).
+  static const youthMatch = '/youth-match';
+
+  /// The youth sides' history: records, titles, best players, graduates
+  /// and the roll of honour. Expects `?careerId=`.
+  static const youthHistory = '/youth-history';
+
   /// The social feed.
   static const y = '/y';
 
@@ -275,6 +308,16 @@ abstract final class Routes {
   /// The nation's national stadiums: upgrades and new builds. Expects
   /// `?careerId=`.
   static const stadiums = '/stadiums';
+
+  /// The 1.2.0 stadiums (behind `kStadiums2`): the map and the works of
+  /// 1.0.7 (`/stadiums` itself, with the flag off), a ground's detail and
+  /// rebuild (`&key=`, a `stadiumKey`), a home match's ground
+  /// (`&fixtureId=`, the next home match when absent) and the crowds.
+  static const stadiumsMap = '/stadiums/map';
+  static const stadiumDetail = '/stadiums/detail';
+  static const stadiumRebuild = '/stadiums/rebuild';
+  static const stadiumVenue = '/stadiums/venue';
+  static const stadiumAttendance = '/stadiums/attendance';
 
   /// Replace a squad player injured mid-window.
   static const injuryCover = '/injury-cover';
@@ -408,6 +451,7 @@ abstract final class Routes {
     startFromBottom,
     newGame,
     match,
+    youthMatch,
     hostDraw,
     qualifyingDraw,
     finalsDraw,
@@ -577,7 +621,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         // which both live on the second one; landing on the lineup instead
         // left the manager to find the thing they had just been told about.
         final tab = int.tryParse(state.uri.queryParameters['tab'] ?? '') ?? 0;
-        return TacticsScreen(careerId: id, initialTab: tab);
+        // `?team=u21` / `u19`: a youth side's tactics (1.2.0, behind its
+        // flag), in a scope of their own; the senior screen otherwise.
+        return YouthTeamRoute(
+          careerId: id,
+          level: teamLevelFromQuery(state.uri.queryParameters[teamQueryParam]),
+          callUps: false,
+          senior: TacticsScreen(careerId: id, initialTab: tab),
+        );
       },
     ),
     GoRoute(
@@ -588,12 +639,17 @@ final routerProvider = Provider<GoRouter>((ref) {
               state.uri.queryParameters['careerId'] ?? '',
             ) ??
             0;
-        return CallUpScreen(
+        return YouthTeamRoute(
           careerId: id,
-          // When launched as a timeline event, these mark the call-up done.
-          eventKind: state.uri.queryParameters['event'],
-          eventCycle: int.tryParse(
-            state.uri.queryParameters['cycle'] ?? '',
+          level: teamLevelFromQuery(state.uri.queryParameters[teamQueryParam]),
+          callUps: true,
+          senior: CallUpScreen(
+            careerId: id,
+            // When launched as a timeline event, these mark the call-up done.
+            eventKind: state.uri.queryParameters['event'],
+            eventCycle: int.tryParse(
+              state.uri.queryParameters['cycle'] ?? '',
+            ),
           ),
         );
       },
@@ -619,6 +675,15 @@ final routerProvider = Provider<GoRouter>((ref) {
             0;
         return MatchScreen(careerId: id);
       },
+    ),
+    GoRoute(
+      path: Routes.youthMatch,
+      builder: (context, state) => YouthMatchHost(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        fixtureId:
+            int.tryParse(state.uri.queryParameters['fixtureId'] ?? '') ?? 0,
+      ),
     ),
     GoRoute(
       path: Routes.roundResults,
@@ -759,8 +824,42 @@ final routerProvider = Provider<GoRouter>((ref) {
               state.uri.queryParameters['careerId'] ?? '',
             ) ??
             0;
-        return YouthScreen(careerId: id);
+        // The youth hub once youth teams are out from behind their flag;
+        // the pyramid screen it grew from until then.
+        return YouthRouteScreen(careerId: id);
       },
+    ),
+    GoRoute(
+      path: Routes.youthHub,
+      builder: (context, state) => YouthHubScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+      ),
+    ),
+    GoRoute(
+      path: Routes.youthSetup,
+      builder: (context, state) => YouthSetupScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        onboarding: state.uri.queryParameters['onboarding'] == '1',
+      ),
+    ),
+    GoRoute(
+      path: Routes.youthHistory,
+      builder: (context, state) => YouthHistoryScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+      ),
+    ),
+    GoRoute(
+      path: Routes.youthPool,
+      builder: (context, state) => YouthPoolScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        level: state.uri.queryParameters['team'] == 'u21'
+            ? TeamLevel.u21
+            : TeamLevel.u19,
+      ),
     ),
     GoRoute(
       path: Routes.y,
@@ -914,8 +1013,50 @@ final routerProvider = Provider<GoRouter>((ref) {
               state.uri.queryParameters['careerId'] ?? '',
             ) ??
             0;
-        return NationalStadiumsScreen(careerId: id);
+        return Consumer(
+          builder: (context, ref, _) => ref.watch(stadiums2EnabledProvider)
+              ? StadiumsOverviewScreen(careerId: id)
+              : NationalStadiumsScreen(careerId: id),
+        );
       },
+    ),
+    GoRoute(
+      path: Routes.stadiumsMap,
+      builder: (context, state) => NationalStadiumsScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+      ),
+    ),
+    GoRoute(
+      path: Routes.stadiumDetail,
+      builder: (context, state) => StadiumDetailScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        stadiumKey: state.uri.queryParameters['key'],
+      ),
+    ),
+    GoRoute(
+      path: Routes.stadiumRebuild,
+      builder: (context, state) => StadiumRebuildScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        stadiumKey: state.uri.queryParameters['key'],
+      ),
+    ),
+    GoRoute(
+      path: Routes.stadiumVenue,
+      builder: (context, state) => VenueChoiceScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        fixtureId: int.tryParse(state.uri.queryParameters['fixtureId'] ?? ''),
+      ),
+    ),
+    GoRoute(
+      path: Routes.stadiumAttendance,
+      builder: (context, state) => StadiumAttendanceScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+      ),
     ),
     GoRoute(
       path: Routes.injuryCover,

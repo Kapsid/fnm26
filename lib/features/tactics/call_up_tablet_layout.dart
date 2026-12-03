@@ -258,17 +258,17 @@ class _CallUpTabletLayout extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    l.tacticsSquadCount(status.count, kMaxSquadSize),
+                    l.tacticsSquadCount(status.count, state._maxSquad),
                     style: AppTypography.labelMedium.copyWith(
                       color: status.ok ? AppColors.onSurface : AppColors.error,
                     ),
                   ),
                   Text(
                     status.count >= kMinSquadSize &&
-                            status.count <= kMaxSquadSize &&
+                            status.count <= state._maxSquad &&
                             status.fit < kMinFitPlayers
                         ? l.tacticsNeedFitPlayers(kMinFitPlayers, status.fit)
-                        : l.tacticsMinMax(kMinSquadSize, kMaxSquadSize),
+                        : l.tacticsMinMax(kMinSquadSize, state._maxSquad),
                     style: AppTypography.labelSmall.copyWith(
                       color: status.ok
                           ? AppColors.onSurfaceVariant

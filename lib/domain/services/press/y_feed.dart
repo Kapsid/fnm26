@@ -372,6 +372,12 @@ enum YTemplate {
   /// times over was being pushed onto "Now the inquest." and "Somebody
   /// explain that to me." for an exit nobody could have been surprised by.
   exitAccepted,
+
+  /// One of the manager's youth sides has won its championship (youth teams
+  /// stage 4): args the side (`u21` or `u19`) and the edition's key. Kept out
+  /// of the milestones and the supporters' mood: a youth title is good news,
+  /// not a senior result.
+  youthTitle,
 }
 
 /// What the feed remembers when it writes about a match.
@@ -2817,6 +2823,7 @@ abstract final class YFeed {
     YTemplate.cameoKralik ||
     YTemplate.cameoPosuk => YMood.shrug,
     YTemplate.legendRetires => YMood.shrug,
+    YTemplate.youthTitle => YMood.elation,
     // A repeat is read by what it repeats: being done over by the same side
     // again is fury, and a familiar bad afternoon is weariness.
     YTemplate.againstThemAgain => YMood.fury,

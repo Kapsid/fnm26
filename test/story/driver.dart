@@ -37,6 +37,7 @@ import 'package:fnm/features/career/nation_offers_providers.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart';
+import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/friendlies/friendlies_providers.dart';
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
@@ -228,6 +229,7 @@ ProviderContainer _storyContainer(
             ...czechoslovakiaSquad,
             ...texasSquad,
             ...vaticanSquad,
+            ...antarcticaSquad,
           ],
         ),
       ),
@@ -290,6 +292,16 @@ class StoryDriver {
     /// The 1.1.4 match balance (`MatchBalance.kind`) from cycle 0. Off by
     /// default: the stories were found before it (its rollovers stamp it).
     bool balance3 = false,
+
+    /// North America's and Africa's championships twice a cycle
+    /// (`ContinentalBiennial.kind`) from cycle 0. Off by default, as
+    /// [euro28]: the stories were found on one edition a cycle, and every
+    /// rollover stamps it anyway.
+    bool continentalBiennial = false,
+
+    /// Asia's five-round qualifying (`AfcQualifying.kind`) from cycle 0.
+    /// Off by default, as [continentalBiennial].
+    bool afcQualifying = false,
   }) async {
     await c.read(seedLoaderProvider).ensureSeeded();
     final career =
@@ -307,6 +319,8 @@ class StoryDriver {
                   calendar2: calendar2,
                   euroQuali2: euroQuali2,
                   euro28: euro28,
+                  continentalBiennial: continentalBiennial,
+                  afcQualifying: afcQualifying,
                   difficulty2: difficulty2,
                   balance3: balance3,
                 ))
@@ -412,6 +426,11 @@ class StoryDriver {
         } else {
           await _budget();
         }
+      case HubEventKind.youthSetup:
+        // Taken and the defaults kept: the stories were found before it.
+        await c
+            .read(competitionRepositoryProvider)
+            .markDrawWatched(careerId, 0, youthSetupOfferedKind);
       case HubEventKind.sponsor:
         await c.read(sponsorServiceProvider).decline(careerId);
       case HubEventKind.naturalization:
@@ -511,9 +530,13 @@ class StoryDriver {
       formation: formation,
       max: 23,
     );
-    final xi = (await c.read(tacticsRepositoryProvider).tacticForCareer(
-      careerId,
-    ))?.lineup;
+    final xi =
+        (await c
+                .read(tacticsRepositoryProvider)
+                .tacticForCareer(
+                  careerId,
+                ))
+            ?.lineup;
     await c.read(squadServiceProvider).setCallUps(careerId, picked);
     // The call-up now refills only the slots of the starters it left out.
     // The stories were found when it re-picked the whole default eleven

@@ -30,6 +30,7 @@ import 'package:fnm/domain/services/match/stadium/stadium_spec.dart';
 import 'package:fnm/features/match/match_ground.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/pitch/match_dressing.dart';
+import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
 import 'package:fnm/features/match/pitch/scene_look.dart';
 import 'package:fnm/features/match/pitch/stadium_painter.dart';
@@ -385,6 +386,52 @@ final AsyncNotifierProvider<MatchViewModeNotifier, MatchViewMode?>
 matchViewModeProvider =
     AsyncNotifierProvider<MatchViewModeNotifier, MatchViewMode?>(
       MatchViewModeNotifier.new,
+    );
+
+/// Prefs key for [PitchViewStyleStore]: per device, beside the
+/// [MatchViewMode] (outside the save database, so no schema bump).
+const String kPitchViewStylePrefsKey = 'match_pitch_view_style_v1';
+
+/// Remembers how the manager last chose to frame the Pitch view, on this
+/// device: [PitchViewStyle.classic] until he chooses otherwise.
+class PitchViewStyleStore {
+  const PitchViewStyleStore();
+
+  Future<PitchViewStyle> load() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString(kPitchViewStylePrefsKey);
+    for (final s in PitchViewStyle.values) {
+      if (s.name == saved) return s;
+    }
+    return PitchViewStyle.classic;
+  }
+
+  Future<void> save(PitchViewStyle style) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(kPitchViewStylePrefsKey, style.name);
+  }
+}
+
+final Provider<PitchViewStyleStore> pitchViewStyleStoreProvider =
+    Provider<PitchViewStyleStore>((ref) => const PitchViewStyleStore());
+
+/// The Pitch view's framing on this device (see [PitchViewStyle]), loaded
+/// from [PitchViewStyleStore]; [choose] sets it and remembers it.
+class PitchViewStyleNotifier extends AsyncNotifier<PitchViewStyle> {
+  @override
+  Future<PitchViewStyle> build() =>
+      ref.read(pitchViewStyleStoreProvider).load();
+
+  Future<void> choose(PitchViewStyle style) async {
+    state = AsyncData(style);
+    await ref.read(pitchViewStyleStoreProvider).save(style);
+  }
+}
+
+final AsyncNotifierProvider<PitchViewStyleNotifier, PitchViewStyle>
+pitchViewStyleProvider =
+    AsyncNotifierProvider<PitchViewStyleNotifier, PitchViewStyle>(
+      PitchViewStyleNotifier.new,
     );
 
 /// The Pitch view's pacing for the match screen's speed step [index]

@@ -16,6 +16,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/awards/awards_ceremony_screen.dart';
+import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart'
     show sponsorRoundProvider;
 import 'package:fnm/features/hub/assistant_match.dart';
@@ -476,6 +477,17 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
         // leaves by popping itself. Replacing the hub with it left nothing
         // underneath, so its back arrow popped the last route in the stack and
         // the player was staring at a black screen.
+        if (event.route != null) context.push(event.route!);
+      case HubEventKind.youthSetup:
+        // Marked offered as it is TAKEN, as the skills prompt is: a manager
+        // who looks and keeps the defaults has answered it.
+        _guarded(context, () async {
+          await ref
+              .read(competitionRepositoryProvider)
+              .markDrawWatched(careerId, 0, youthSetupOfferedKind);
+          ref.invalidate(nextEventProvider(careerId));
+        });
+        // Pushed: the page leaves by popping itself (Back or Continue).
         if (event.route != null) context.push(event.route!);
       case HubEventKind.cycleRollover:
       case HubEventKind.campaignVerdict:

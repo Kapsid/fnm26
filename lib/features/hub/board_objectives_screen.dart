@@ -317,10 +317,11 @@ List<({CycleObjective? objective, ObjectiveGap? gap})> objectiveRows(
 ) {
   int order(TournamentTier t) => switch (t) {
     TournamentTier.continental => 0,
-    TournamentTier.nationsCup => 1,
-    TournamentTier.regional => 2,
-    TournamentTier.world => 3,
-    TournamentTier.clash => 4,
+    TournamentTier.continentalSecond => 1,
+    TournamentTier.nationsCup => 2,
+    TournamentTier.regional => 3,
+    TournamentTier.world => 4,
+    TournamentTier.clash => 5,
   };
   final rows = <({CycleObjective? objective, ObjectiveGap? gap})>[
     for (final o in objectives) (objective: o, gap: null),

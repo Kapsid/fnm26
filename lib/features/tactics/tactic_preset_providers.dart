@@ -6,22 +6,27 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/domain/entities/tactic_preset.dart';
+import 'package:fnm/features/tactics/team_pref_key.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The shared_preferences key holding one save's JSON array of tactic presets.
 /// Presets live outside the save database (so adding them needs no schema bump)
 /// but are scoped per-career, so one save's setups never leak into another.
-String _presetsKey(int careerId) => 'tactic_presets_v2:$careerId';
+String _presetsKey(int careerId, [int team = 0]) =>
+    teamPrefKey('tactic_presets_v2', careerId, team);
 
 /// Loads, saves and deletes a save's named tactic presets.
 class TacticPresetStore {
-  const TacticPresetStore(this._ref);
+  const TacticPresetStore(this._ref, {this.team = 0});
 
   final Ref _ref;
 
+  /// The side whose presets this store keeps: 0 for the senior side.
+  final int team;
+
   Future<List<TacticPreset>> load(int careerId) async {
     final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_presetsKey(careerId));
+    final raw = prefs.getString(_presetsKey(careerId, team));
     if (raw == null || raw.isEmpty) return const [];
     try {
       final list = jsonDecode(raw);
@@ -41,7 +46,7 @@ class TacticPresetStore {
   Future<void> _persist(int careerId, List<TacticPreset> presets) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
-      _presetsKey(careerId),
+      _presetsKey(careerId, team),
       jsonEncode([for (final p in presets) p.toJson()]),
     );
     _ref.invalidate(tacticPresetsProvider(careerId));

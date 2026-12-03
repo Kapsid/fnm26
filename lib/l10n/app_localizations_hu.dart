@@ -19467,7 +19467,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Minden klasszikus torna: játszd újra az 1982-es, az 1986-os, az 1990-es, a 2002-es és a 2010-es világbajnokságot is, a valódi sorsolásokkal.';
+      'Minden klasszikus torna: játszd újra az 1930-as, az 1958-as, az 1962-es, az 1970-es, az 1982-es, az 1986-os, az 1990-es, a 2002-es és a 2010-es világbajnokságot is, a valódi sorsolásokkal.';
 
   @override
   String get editorClassicBlurb =>
@@ -19616,4 +19616,1185 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get matchScoutTraitInjuryProne => 'Az egyik kezdőjük gyakran sérült.';
+
+  @override
+  String get teamU21Label => 'U21';
+
+  @override
+  String get teamU19Label => 'U19';
+
+  @override
+  String get youthTeamsTitle => 'Utánpótlás-válogatottak';
+
+  @override
+  String get youthTeamRunByYou => 'Ezt a csapatot ön vezeti';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return '$year-ben vagy később születettek';
+  }
+
+  @override
+  String get youthTeamSquad => 'Keret';
+
+  @override
+  String get youthTeamShortSquad =>
+      'Kevés a játékjogosult: a fiatalabb korosztályból kiegészítve';
+
+  @override
+  String get youthTeamReleasedToSenior => 'Átadva a felnőtt csapatnak';
+
+  @override
+  String get youthTacticFollowSenior => 'Úgy játsszon, mint a felnőtt csapat';
+
+  @override
+  String get youthPhilosophyTitle => 'Filozófia';
+
+  @override
+  String get youthPhilosophyResults => 'Az eredmény az első';
+
+  @override
+  String get youthPhilosophyBalanced => 'Kiegyensúlyozott';
+
+  @override
+  String get youthPhilosophyDevelopment => 'A legfiatalabbaknak esély';
+
+  @override
+  String get youthSetupIntro =>
+      'Bízza mindkét csapatot a szövetség edzőjére, vagy irányítsa maga. Bármikor módosíthatja.';
+
+  @override
+  String get youthSetupRunMyself => 'Magam irányítom';
+
+  @override
+  String get youthSetupCoach => 'Edző';
+
+  @override
+  String get youthSetupCoachSub =>
+      'A szövetség edzője választja ki a keretet és vezeti a meccseket';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Az edző szintje: $tier, az utánpótlás-akadémia szintje szerint';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'Ezt a csapatot a szövetség edzője vezeti';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Ezt a csapatot a szövetség edzője vezeti. Irányítsa maga, ha a taktikáján és a keretén változtatna.';
+
+  @override
+  String get teamSeniorLabel => 'Felnőtt';
+
+  @override
+  String get hubEventYouthSetupSub =>
+      'Döntse el, ki irányítja az U21-et és az U19-et';
+
+  @override
+  String get tourYouthBody =>
+      'Bízza az utánpótlás-válogatottakat a szövetség edzőjére, vagy irányítsa őket maga. Bármikor módosíthatja.';
+
+  @override
+  String get youthUseOwnTactic => 'Saját taktika';
+
+  @override
+  String get youthSetupFollow => 'Utánpótlás-eredmények követése';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Az utánpótlás eredményei megjelennek a programban és az eredményeknél';
+
+  @override
+  String get youthSetupPopups => 'Felugró ablakok és üzenetek';
+
+  @override
+  String get youthSetupPopupsSub =>
+      'Rövid jelentés minden utánpótlásmeccs után';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Keret $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return 'Elengedés a(z) $team keretből';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return '$count elengedése';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: túl sok játékos a keretben';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return 'A(z) $team keretben $count játékos van, a hely $max főre elég. A feleslegeseket engedje el az utánpótlás-válogatottak képernyőjén.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String team) {
+    return 'Az edző szűkíti a(z) $team keretet';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Hogy a keret $max fős maradjon, az edző elengedte: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle =>
+      'Ki irányítsa az utánpótlás-válogatottakat?';
+
+  @override
+  String get youthSetupBack => 'Vissza';
+
+  @override
+  String get youthSetupContinue => 'Tovább';
+
+  @override
+  String get youthHubTitle => 'Utánpótlásközpont';
+
+  @override
+  String get youthTabOverview => 'Áttekintés';
+
+  @override
+  String get youthTabPyramid => 'Piramis';
+
+  @override
+  String get youthBadgeCoach => 'EDZŐ';
+
+  @override
+  String get youthBadgeMine => 'ÉN IRÁNYÍTOM';
+
+  @override
+  String get youthNoForm => 'Még nincs meccs';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return 'A(z) $team keret $count fővel a határ felett van. Koppintson a játékosok elengedéséhez';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Következő meccsek';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Hamarosan indulnak az utánpótlás-bajnokságok: a meccsek itt jelennek meg.';
+
+  @override
+  String get youthKnockingTitle => 'Kopogtatnak a felnőtt csapat ajtaján';
+
+  @override
+  String youthYearGain(int count) {
+    return '+$count idén';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Sorozatok';
+
+  @override
+  String get youthCompetitionsEmpty => 'Még nem zajlik utánpótlás-bajnokság.';
+
+  @override
+  String get youthInstructionsTitle => 'Az ön utasításai az edzőnek';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'Felnőtt csapat: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'A játékosok a rendszer ismeretét magukkal viszik a felnőtt csapatba.';
+
+  @override
+  String get youthPriorityTitle => 'Kiemelt játékosok';
+
+  @override
+  String get youthPriorityAdd => 'Hozzáadás';
+
+  @override
+  String get youthReleaseForSenior => 'Átadás a felnőtt csapatnak: mindig';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return '$count fővel a határ felett van. Engedjen el játékosokat, hogy visszakerüljön alá.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Elengedésre javasolt';
+
+  @override
+  String get youthFilterAll => 'Mind';
+
+  @override
+  String get youthFilterMovingUp => 'Az U21-be lépnek';
+
+  @override
+  String get youthRelease => 'Elenged';
+
+  @override
+  String get youthUndo => 'Visszavonás';
+
+  @override
+  String youthReleaseMore(int count) {
+    return 'Még $count főt engedjen el';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Kor: $age';
+  }
+
+  @override
+  String get compYouthU21 => 'Kontinentális U21-es bajnokság';
+
+  @override
+  String get compYouthU19 => 'Kontinentális U19-es bajnokság';
+
+  @override
+  String get compWorldU20 => 'U20-as világbajnokság';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $score a(z) $opponent ellen';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. Gólok: $scorers. Legjobb játékos: $best. Sérülések: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'nincs';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'Javaslat: $name készen áll a felnőtt keretre.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'Javaslat: pihentesd $name játékost az ütés után.';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'Javaslat: a vereség után át kell gondolni a tervet.';
+
+  @override
+  String get youthRecKeepGoing => 'Javaslat: nincs változtatás, így tovább.';
+
+  @override
+  String get youthTakeOverMatch => 'A meccs átvétele';
+
+  @override
+  String get youthLetAssistantPlay => 'Játssza le a segítő';
+
+  @override
+  String get compSouthernAfricanCup => 'Dél-afrikai Kupa';
+
+  @override
+  String get matchTinySouthernAfrica => 'Dél-afr.';
+
+  @override
+  String get tourZoneSouthernAfrica => 'DÉL-AFRIKA';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'A következő kiírást $year júniusában és júliusában rendezik.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return 'Megvolt a $cup sorsolása. Június végén $rivals ellen léptek pályára, a házigazda $host.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: egyenesen a negyeddöntőbe';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return 'Megvolt a $cup sorsolása. A hat kiemelt egyikeként kihagyjátok a csoportkört, és júliusban a negyeddöntőben kapcsolódtok be, a házigazda $host.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Dél-afrikai Kupa-győztes';
+
+  @override
+  String get achTitleSouthernDesc => 'Nyerd meg a Dél-afrikai Kupát.';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return '$cup: selejtezősorsolás';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return 'Kisorsolták a $cup $year selejtezőjét. A csoportotok: $rivals. A csoportgyőztesek és a legjobb másodikok jutnak tovább.';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup, második kiírás';
+  }
+
+  @override
+  String get resultsStageFirstRound => 'Első forduló';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Ázsiai első forduló: $opponent oda-vissza';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Oda-vissza szeptemberben. Az összesítésben jobb a második forduló csoportjaiba kerül; a vesztes kiesik a világbajnoki selejtezőből, de tovább küzd a kontinensbajnoki helyért.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'Kisorsolták a második fordulót. A csoportotok: $rivals. Minden csoport első két helyezettje a világbajnoki selejtező harmadik fordulójába és egyenesen a(z) $cup tornára jut; a többiek tovább játszanak a(z) $cup helyekért.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Pótselejtező: $opponent oda-vissza';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Oda-vissza szeptemberben a(z) $cup selejtezőjének utolsó fordulójába jutásért. Összesítésben döntetlennél hosszabbítás és tizenegyesek.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return 'Kisorsolták a(z) $cup selejtezőjének utolsó fordulóját. A csoportotok: $rivals. Csak a csoportgyőztesek jutnak tovább.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Vége a világbajnoki álomnak';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'Kiestünk a $year-es világbajnokság selejtezőjéből. A(z) $cup még hátravan.';
+  }
+
+  @override
+  String get campaignFallenGiantTitle => 'A bukott óriás';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'Spanyolország a 40. helyről, csak 22 év alattiakkal, két cikluson át';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Egy botrány a szövetségben megbuktatta a régi gárdát: minden tapasztalt játékos eltiltva, és az ország, amely egykor uralta a világot, a világranglista 40. helyéről indul. A vezetőség a fiataloknak adta a mezt. Két cikluson át csak 22 év alatti játékosokat választhatsz, és a sajtó már a nagy újjáépítésről beszél. Vidd el őket egy világbajnokságra, aztán az elődöntőbe, és ha a fiúk készen állnak, a címig.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'Megnyerni a világbajnokságot két cikluson belül';
+
+  @override
+  String get campaignStars1FallenGiant => 'Kijutni egy világbajnokságra';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Bejutni egy világbajnokság elődöntőjébe';
+
+  @override
+  String get campaignStars3FallenGiant => 'Megnyerni a világbajnokságot';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Szabály: csak $age év alatti játékosok választhatók, akár te választasz, akár bárki más helyetted. Egy játékos abban az idényben esik ki, amikor betölti a $age. évét.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Csak $age év alattiak: a régi gárda eltiltva, és senki, aki $age éves vagy idősebb, nem hívható meg.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'A vezetőség az évszázad újjáépítésének nevezi, a sajtó pedig már nem kérdez a botrányról.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Az újjáépítés nem fejeződött be. A vezetőség köszöni a türelmedet, és a fiatalok, akikben bíztál, nem felejtik el.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarktisz XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Az Antarktisz csatlakozik Óceániához a kutatóállomások személyzetéből álló kerettel, ötven ciklusra';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Óceánia legújabb tagjának nincsenek városai, klubjai, sem futballmúltja. A kerete a kutatóállomások tudósai, mérnökei, szakácsai és pilótái, a hazai meccseit pedig fagyott pályákon játssza a világ végén. Minden pont siker. Vidd őket olyan messzire, amennyire csak lehet: az első pont, az első győzelem, és egy nap Óceánia selejtezőjének döntő köre.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Megszerezni az Antarktisz első pontját';
+
+  @override
+  String get campaignStars1Antarctica => 'Első pont tétmeccsen';
+
+  @override
+  String get campaignStars2Antarctica => 'Első tétmeccs megnyerése';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Eljutni Óceánia vb-selejtezőjének döntő körébe';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'Az állomások a rádióban hallották. Valahol a jégen egy szakács még mindig ünnepel.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Ezúttal a jég nyert. Az állomások így is büszkék rád.';
+
+  @override
+  String get campaignFirstGoal => 'Első tétmeccsgól';
+
+  @override
+  String get campaignFirstPoint => 'Első pont';
+
+  @override
+  String get campaignFirstWin => 'Első győzelem';
+
+  @override
+  String get campaignFirstFinalRound => 'Óceánia döntő köre';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Következő: $milestone';
+  }
+
+  @override
+  String get classicNationEastGermany => 'NDK';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Holland Kelet-India';
+
+  @override
+  String get classicFinalRound => 'Döntő csoport';
+
+  @override
+  String get classicReplay => 'Újrajátszás';
+
+  @override
+  String get classicRuleKnockout => 'Egyenes kiesés az első fordulótól';
+
+  @override
+  String get classicRuleReplays =>
+      'A hosszabbítás után döntetlen meccset újrajátsszák';
+
+  @override
+  String get classicRuleSeeded =>
+      'Csoportonként két kiemelt, akik csak a nem kiemeltekkel játszanak';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Nincs döntő: négycsapatos döntő csoport dönt a címről';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Második csoportkör: a két győztes játssza a döntőt';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Nincs bronzmérkőzés';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) megsérült';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches meccsről',
+      one: '1 meccsről',
+    );
+    return '$name ($team) megsérült, és $_temp0 kiesik. A felnőttcsapatból is kiesik.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Sérült ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Klasszikus nézet';
+
+  @override
+  String get pitchViewImmersive => 'Magával ragadó nézet';
+
+  @override
+  String msgStadiumEmptyTitle(String stadium) {
+    return 'Üres helyek: $stadium';
+  }
+
+  @override
+  String msgStadiumEmptyBody(String stadium, int percent) {
+    return 'Az újságok számolják a foghíjakat: $stadium csak $percent%-ig telt meg. A félig üres stadion kevésbé segíti a csapatot, és az ország észrevette.';
+  }
+
+  @override
+  String msgStadiumMovedTitle(String stadium) {
+    return 'Áthelyezett meccs: $stadium';
+  }
+
+  @override
+  String msgStadiumMovedBody(String from, String to) {
+    return 'A gyep játékra alkalmatlan volt ($from), ezért a meccset itt játszották: $to. A gyepet a stadion oldalán javíthatod.';
+  }
+
+  @override
+  String get st2Title => 'Stadionok';
+
+  @override
+  String st2Overline(String nation) {
+    return 'Szövetség · $nation';
+  }
+
+  @override
+  String get st2Attendance => 'Nézőszám';
+
+  @override
+  String st2FillChange(String change) {
+    return '$change az előző ciklushoz';
+  }
+
+  @override
+  String get st2NoCrowdYet => 'még nem volt hazai meccs';
+
+  @override
+  String get st2GatePerMatch => 'Jegybevétel/meccs';
+
+  @override
+  String get st2ForWorks => 'Építkezésre';
+
+  @override
+  String get st2FreeFunds => 'szabad keret';
+
+  @override
+  String get st2AttendanceLink => 'Nézők és jegyárak';
+
+  @override
+  String get st2National => 'Nemzeti';
+
+  @override
+  String st2CityLevel(String city, int level) {
+    return '$city · $level. szint';
+  }
+
+  @override
+  String get st2Seats => 'hely';
+
+  @override
+  String get st2Filled => 'telítettség';
+
+  @override
+  String get st2Condition => 'állapot';
+
+  @override
+  String st2OtherGrounds(int count) {
+    return 'További stadionok · $count';
+  }
+
+  @override
+  String get st2BuildNew => '+ Új építése';
+
+  @override
+  String st2GroundSub(String city, String seats, int percent) {
+    return '$city · $seats · $percent% telt';
+  }
+
+  @override
+  String st2GroundSubNone(String city, String seats) {
+    return '$city · $seats · még nem volt meccs';
+  }
+
+  @override
+  String get st2TagKotel => 'katlan';
+
+  @override
+  String st2TagRebuild(int percent) {
+    return 'átépítés $percent%';
+  }
+
+  @override
+  String st2TagCondition(int value) {
+    return 'állapot $value';
+  }
+
+  @override
+  String get st2TagNewRegion => 'új régió';
+
+  @override
+  String get st2TagUsual => 'szokásos';
+
+  @override
+  String get st2TagRisk => 'kockázat';
+
+  @override
+  String get st2TagExperiment => 'kísérlet';
+
+  @override
+  String st2ArtLabel(String ground) {
+    return 'Rajz: $ground';
+  }
+
+  @override
+  String get st2FanZoneSign => 'SZURKOLÓI ZÓNA';
+
+  @override
+  String get st2DetailTitle => 'Stadion részletei';
+
+  @override
+  String st2NationalSub(String city) {
+    return 'Nemzeti stadion · $city';
+  }
+
+  @override
+  String get st2Day => 'Nappal';
+
+  @override
+  String get st2Night => 'Este';
+
+  @override
+  String get st2TabCondition => 'Állapot';
+
+  @override
+  String get st2TabAttendance => 'Nézőszám';
+
+  @override
+  String get st2TabHistory => 'Előzmények';
+
+  @override
+  String get st2TotalCondition => 'Általános állapot';
+
+  @override
+  String get st2PartPitch => 'Gyep';
+
+  @override
+  String get st2PartStands => 'Lelátók';
+
+  @override
+  String get st2PartRoof => 'Tető';
+
+  @override
+  String get st2PartFacilities => 'Létesítmények és VIP';
+
+  @override
+  String get st2PartAccess => 'Megközelítés és közlekedés';
+
+  @override
+  String get st2PitchNote =>
+      'A gyep minden meccsel kopik. 50 alatt a játék látja kárát, 25 alatt a meccset áthelyezik.';
+
+  @override
+  String get st2Capacity => 'Befogadóképesség';
+
+  @override
+  String st2LevelOfFive(int level) {
+    return '$level. szint az 5-ből';
+  }
+
+  @override
+  String get st2Upkeep => 'Fenntartás / ciklus';
+
+  @override
+  String get st2UpkeepNote => 'nő a korral';
+
+  @override
+  String get st2Rebuild => 'Átépítés és fejlesztés';
+
+  @override
+  String st2RepairCost(String cost) {
+    return 'Javítás · $cost';
+  }
+
+  @override
+  String st2RepairAsk(String cost) {
+    return 'Javítás $cost összegért? A szabad keretből megy.';
+  }
+
+  @override
+  String get st2RepairGo => 'Javítás';
+
+  @override
+  String get st2Repaired => 'Ebben a ciklusban javítva';
+
+  @override
+  String get st2Last6 => 'Az utolsó 6 meccs itt';
+
+  @override
+  String get st2NoMatchesHere => 'Itt még nem volt hazai meccs.';
+
+  @override
+  String st2HomeRecord(int won, int drawn, int lost) {
+    return 'Hazai mérleg itt: $won győzelem, $drawn döntetlen, $lost vereség.';
+  }
+
+  @override
+  String get st2FullBoost =>
+      'A teli, hangos stadion nagyobb hazai előnyt ad a csapatnak.';
+
+  @override
+  String st2CycleN(int n) {
+    return '$n. ciklus';
+  }
+
+  @override
+  String st2HistoryModule(String module) {
+    return 'Megrendelve: $module';
+  }
+
+  @override
+  String get st2HistoryBuilt => 'Stadion megépült';
+
+  @override
+  String st2HistoryEnlarged(String seats) {
+    return 'Bővítés $seats helyre';
+  }
+
+  @override
+  String st2HistoryReduced(String seats) {
+    return 'Szűkítés $seats helyre';
+  }
+
+  @override
+  String st2HistoryRecord(String crowd, String opponent) {
+    return 'Nézőcsúcs $crowd (ellenfél: $opponent)';
+  }
+
+  @override
+  String get st2NoHistory => 'Itt még nem építkeztek.';
+
+  @override
+  String get st2RebuildTitle => 'Stadionátépítés';
+
+  @override
+  String get st2ModSecondTier => 'Második lelátószint';
+
+  @override
+  String get st2ModRoof => 'Tető a lelátók fölé';
+
+  @override
+  String get st2ModHybrid => 'Hibrid gyep és fűtés';
+
+  @override
+  String get st2ModLights => 'Új világítás';
+
+  @override
+  String get st2ModVip => 'VIP-páholyok és létesítmények';
+
+  @override
+  String get st2ModFanZone => 'Szurkolói zóna és közlekedés';
+
+  @override
+  String st2EffSecondTier(String seats) {
+    return '+$seats hely · az építés egy ciklusra csökkenti a kapacitást';
+  }
+
+  @override
+  String get st2EffRoof =>
+      'hangulat +6% · eső és szél nem tartja távol a nézőket';
+
+  @override
+  String get st2EffHybrid => 'gyep azonnal 95 · feleannyira kopik';
+
+  @override
+  String get st2EffLights => 'esti meccsek · jegybevétel +4%';
+
+  @override
+  String get st2EffVip => 'jegybevétel +12% · néhány hellyel kevesebb';
+
+  @override
+  String get st2EffFanZone =>
+      'telítettség +5% · könnyebb megközelítés a régióból';
+
+  @override
+  String get st2ReadyNow => 'azonnal kész';
+
+  @override
+  String st2ReadyCycles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ciklus múlva kész',
+      one: 'a következő ciklusban kész',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get st2Built => 'kész';
+
+  @override
+  String get st2Building => 'épül';
+
+  @override
+  String get st2Cost => 'Ár';
+
+  @override
+  String get st2NoteNothing => 'Válaszd ki, mit építesz.';
+
+  @override
+  String get st2NoteOk =>
+      'Azonnal fizetendő a szabad keretből. A nagyobb fenntartás a stadionbevételekből megy.';
+
+  @override
+  String st2NoteOver(String funds, String over) {
+    return 'Csak $funds szabad: hiányzik $over.';
+  }
+
+  @override
+  String get st2NoteThisCycle =>
+      'Ciklusonként stadiononként egy átépítés: itt már folyik a munka.';
+
+  @override
+  String get st2NoteUnder => 'Ez a stadion még épül.';
+
+  @override
+  String get st2Order => 'Munkák megrendelése';
+
+  @override
+  String get st2OverBudget => 'Keret felett';
+
+  @override
+  String get st2Ordered => 'Munkák megrendelve.';
+
+  @override
+  String get st2VenueTitle => 'Helyszín kiválasztása';
+
+  @override
+  String st2VenueQuestion(String opponent) {
+    return 'Hol játszunk ellene: $opponent?';
+  }
+
+  @override
+  String get st2FanInterest => 'Szurkolói érdeklődés';
+
+  @override
+  String get st2InterestHigh => 'magas';
+
+  @override
+  String get st2InterestMid => 'közepes';
+
+  @override
+  String get st2InterestLow => 'alacsony';
+
+  @override
+  String get st2Form => 'Forma';
+
+  @override
+  String get st2FormW => 'Gy';
+
+  @override
+  String get st2FormD => 'D';
+
+  @override
+  String get st2FormL => 'V';
+
+  @override
+  String get st2Opponent => 'Ellenfél';
+
+  @override
+  String st2VenueSub(String city, String seats) {
+    return '$city · $seats';
+  }
+
+  @override
+  String st2VenueSubNational(String city, String seats) {
+    return '$city · $seats · nemzeti';
+  }
+
+  @override
+  String st2VenueSubSoldOut(String city, String seats, String interest) {
+    return '$city · $seats · telt ház, kereslet $interest';
+  }
+
+  @override
+  String st2VenueSubCondition(String city, String seats, int value) {
+    return '$city · $seats · állapot $value';
+  }
+
+  @override
+  String st2VenueSubNew(String city, String seats) {
+    return '$city · $seats · a csapat régóta nem játszott itt';
+  }
+
+  @override
+  String get st2Crowd => 'nézők';
+
+  @override
+  String get st2Atmosphere => 'hangulat';
+
+  @override
+  String get st2Gate => 'bevétel';
+
+  @override
+  String get st2Board => 'Vezetőség:';
+
+  @override
+  String get st2BoardUsual => 'A szokásos választás. Senki sem kérdez.';
+
+  @override
+  String get st2BoardKotel =>
+      'Kis stadion, teli és hangos. Egy győzelem itt örömet szerez a vezetőségnek.';
+
+  @override
+  String get st2BoardRisk =>
+      'A stadion rossz állapotban van. Az itt elvesztett pontokat felróják neked.';
+
+  @override
+  String get st2BoardExperiment =>
+      'Új régió. A győzelem elismerést hoz, a vereség a szokásosnál többe kerül.';
+
+  @override
+  String st2Confirm(String ground) {
+    return 'Játék itt: $ground';
+  }
+
+  @override
+  String get st2NoVenue => 'Most nincs elhelyezendő hazai meccs.';
+
+  @override
+  String get st2ChooseGround => 'Helyszín kiválasztása';
+
+  @override
+  String get st2AttTitle => 'Nézőszám';
+
+  @override
+  String get st2FillAndForm => 'Telítettség és forma';
+
+  @override
+  String get st2LegendFill => 'telítettség';
+
+  @override
+  String get st2LegendForm => 'forma';
+
+  @override
+  String get st2NoRows => 'Ebben a ciklusban még nem volt hazai közönség.';
+
+  @override
+  String get st2LagNote =>
+      'A nézők nagyjából két meccs késéssel reagálnak az eredményekre. Az elvesztett bizalom lassabban tér vissza, mint ahogy elmegy.';
+
+  @override
+  String get st2Factors => 'Mi mozgatja a keresletet';
+
+  @override
+  String get st2FactorsNone => 'Megjelenik, amikor közeleg egy hazai meccs.';
+
+  @override
+  String get st2FacForm => 'A csapat formája';
+
+  @override
+  String get st2FacAppeal => 'Az ellenfél vonzereje';
+
+  @override
+  String get st2FacOccasion => 'A meccs tétje';
+
+  @override
+  String get st2FacMood => 'A szurkolók hangulata';
+
+  @override
+  String get st2FacCondition => 'A stadion állapota';
+
+  @override
+  String get st2FacPrice => 'Jegyárak';
+
+  @override
+  String get st2FacNovelty => 'Új régió';
+
+  @override
+  String get st2FacWeather => 'Időjárás';
+
+  @override
+  String get st2Record => 'Ciklusrekord';
+
+  @override
+  String get st2Lowest => 'Legkevesebb';
+
+  @override
+  String st2RecordSub(String opponent, String ground) {
+    return '$opponent · $ground';
+  }
+
+  @override
+  String st2LowestSub(String opponent, String city, int percent) {
+    return '$opponent · $city ($percent%)';
+  }
+
+  @override
+  String get st2Prices => 'Jegyárak';
+
+  @override
+  String get st2PriceNote => 'magasabb = több pénz, kevesebb néző';
+
+  @override
+  String get st2PriceLow => 'Alacsony';
+
+  @override
+  String get st2PriceNormal => 'Szokásos';
+
+  @override
+  String get st2PriceHigh => 'Magas';
+
+  @override
+  String get youthDevTitle => 'Utánpótlás-fejlődés';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$age évesen $start, most $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps meccs, $goals gól';
+  }
+
+  @override
+  String get youthDevNone => 'Még nincs utánpótlásmeccse';
+
+  @override
+  String get youthDevForm => 'Legutóbbi utánpótlásjegyek';
+
+  @override
+  String get youthDevPotential => 'Potenciálsáv';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low–$high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Utánpótlássérülések: $count ($matches kihagyott meccs)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Idei utánpótlásmeccsek: $count, jövő decembertől számítanak a fejlődésébe';
+  }
+
+  @override
+  String get youthPromoteAction => 'Felnőtt keretbe emelés';
+
+  @override
+  String get youthPromoteDone => 'A felnőtt keretben';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name végleg a felnőtt keretbe kerül. Amíg jogosult, az utánpótláscsapatokban is játszhat.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle => 'Akadémiai végzősök a felnőtt keretben';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Az utánpótlásévek véget értek, a felnőtt keretben helyet érdemeltek ki: $names.';
+  }
+
+  @override
+  String get youthHistoryTitle => 'Utánpótlás-történet';
+
+  @override
+  String get youthHistoryEmpty => 'Még nem volt utánpótlásmeccs.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Lejátszott $played: győzelem $won, döntetlen $drawn, vereség $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Lőtt gól $scored, kapott $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Címek: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'Legtöbb meccs';
+
+  @override
+  String get youthHistoryTopScorers => 'Góllövőlista';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps meccs, $goals gól';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'A felnőtt válogatottig';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Válogatottság: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Bajnokok';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Győztes $champion, döntős $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'BAJNOKOK. A $side megnyerte: $competition.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Fényes a jövő. A $side magasba emeli a trófeát ($competition), és nem én sírok, ti.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Jegyezzétek meg a neveket. A $side, amely megnyerte ezt: $competition, hamarosan a felnőtt válogatott lesz.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Szép, a $side megnyerte ezt: $competition. Lássuk, hányan jutnak el a felnőtt válogatottig.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name bemutatkozott a felnőtt válogatottban';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name a mi utánpótlás-válogatottjainkon nőtt fel, összesen $apps meccsel, és most a felnőtt válogatottban is pályára lépett.';
+  }
 }

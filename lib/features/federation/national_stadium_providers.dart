@@ -3,11 +3,14 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/venues.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
+import 'package:fnm/domain/services/federation/stadiums2/stadium_condition.dart';
+import 'package:fnm/domain/services/federation/stadiums2/stadium_economy.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/match/attendance.dart' show MatchGround;
 import 'package:fnm/domain/services/match/stadium/ground_character.dart';
@@ -21,6 +24,7 @@ import 'package:fnm/features/federation/host_bid_providers.dart'
         hostBidOffersProvider,
         hostBidStatusProvider,
         nationStadiumsProvider;
+import 'package:fnm/features/federation/stadiums2_providers.dart';
 import 'package:fnm/features/tournaments/city_providers.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart'
     show worldPackRepositoryProvider;
@@ -141,6 +145,24 @@ Future<GroundWorks> groundWorksFor(
   int careerId,
   MatchGround ground,
 ) async {
+  final works = await _groundWorksFor(ref, careerId, ground);
+  // The stadiums of 1.2.0: the pitch as worn as it really is.
+  if (!ref.read(stadiums2EnabledProvider)) return works;
+  final career = await ref.read(careerRepositoryProvider).byId(careerId);
+  if (career == null || ground.groundNationId != career.nationId) return works;
+  for (final g in await estate2(ref, career)) {
+    if (g.stadium.city == ground.city && g.stadium.name == ground.stadium) {
+      return works.withPitch(g.condition.of(StadiumPart.pitch));
+    }
+  }
+  return works;
+}
+
+Future<GroundWorks> _groundWorksFor(
+  Ref ref,
+  int careerId,
+  MatchGround ground,
+) async {
   final career = await ref.read(careerRepositoryProvider).byId(careerId);
   if (career == null || ground.groundNationId != career.nationId) {
     return GroundWorks.none;
@@ -225,7 +247,24 @@ class NationalStadiumsView {
     required this.reputation,
     required this.resizedThisCycle,
     required this.building,
+    this.inflationCycle,
   });
+
+  /// The cycle whose cost inflation the works' prices take (the stadiums of
+  /// 1.2.0, `kStadiums2`: +4% a cycle from the second); null, today's prices.
+  final int? inflationCycle;
+
+  /// [euros] with the inflation of [inflationCycle], to €0.1M.
+  int priced(int euros) {
+    final c = inflationCycle;
+    return c == null ? euros : StadiumEconomy.inflate(euros, c);
+  }
+
+  /// What enlarging [s] costs now, or null at the top level.
+  int? enlargeCostOf(NationalStadium s) {
+    final cost = NationalStadiums.enlargeCost(s.capacity);
+    return cost == null ? null : priced(cost);
+  }
 
   final int careerId;
   final int nationId;
@@ -264,11 +303,11 @@ class NationalStadiumsView {
   /// A stadium under construction (one at a time).
   final bool building;
 
-  int get buildCost => NationalStadiums.buildCost(nationId);
+  int get buildCost => priced(NationalStadiums.buildCost(nationId));
   int get newCapacity => NationalStadiums.newCapacity(nationId);
 
   /// What a new ground of [seats] costs (the manager picks the size).
-  int buildCostFor(int seats) => NationalStadiums.buildCostFor(seats);
+  int buildCostFor(int seats) => priced(NationalStadiums.buildCostFor(seats));
 
   /// The size a new ground starts at in the picker: the nation's usual new
   /// ground, held to what may be built.
@@ -293,7 +332,7 @@ class NationalStadiumsView {
   /// Why [s] cannot be enlarged now, or null when it can.
   StadiumBlock? upgradeBlock(NationalStadium s) {
     if (!s.openIn(cycle)) return StadiumBlock.underConstruction;
-    final cost = NationalStadiums.enlargeCost(s.capacity);
+    final cost = enlargeCostOf(s);
     if (cost == null) return StadiumBlock.topLevel;
     if (resizedThisCycle.contains(s.ref)) return StadiumBlock.doneThisCycle;
     if (!window) return StadiumBlock.closed;
@@ -386,8 +425,15 @@ Future<NationalStadiumsView?> _loadView(
     ],
     window: !await comp.hasWatchedDraw(careerId, cycle, budgetSetupKind),
     freeFunds: freeFunds(career),
-    income: withIncome
-        ? FanMood.stadiumIncome(
+    income: !withIncome
+        ? 0
+        : ref.read(stadiums2EnabledProvider)
+        // The gates of the cycle so far, less the estate's upkeep.
+        // (A service of its own: the service reads this view too.)
+        ? await NationalStadiumService(
+            ref,
+          ).incomeAt(careerId, nationId, cycle + 1)
+        : FanMood.stadiumIncome(
             estate: NationalStadiums.incomeOf(
               NationalStadiums.openIn(set, cycle + 1),
               nationId,
@@ -398,8 +444,7 @@ Future<NationalStadiumsView?> _loadView(
                         .read(federationServiceProvider)
                         .incomeForCycle(careerId, cycle))
                     .grant,
-          )
-        : 0,
+          ),
     reputation: NationalStadiums.reputationFor(
       NationalStadiums.reputationPoints(works, cycle),
     ),
@@ -408,6 +453,7 @@ Future<NationalStadiumsView?> _loadView(
         if (!w.isBuild && w.nationId == nationId && w.cycle == cycle) w.stadium,
     },
     building: all.any((s) => s.built && !s.openIn(cycle)),
+    inflationCycle: ref.read(stadiums2EnabledProvider) ? cycle : null,
   );
 }
 
@@ -435,6 +481,9 @@ nationalStadiumsViewProvider = FutureProvider.autoDispose
 final AutoDisposeFutureProviderFamily<({FanMoodBand band, int percent})?, int>
 stadiumMoodEffectProvider = FutureProvider.autoDispose
     .family<({FanMoodBand band, int percent})?, int>((ref, careerId) async {
+      // The stadiums of 1.2.0 pay by the crowd, which the mood already
+      // sizes: there is no separate mood factor on the money to show.
+      if (ref.watch(stadiums2EnabledProvider)) return null;
       final mood = await ref.watch(fanMoodProvider(careerId).future);
       final career = await ref.watch(careerRepositoryProvider).byId(careerId);
       if (career == null) return null;
@@ -504,7 +553,7 @@ class NationalStadiumService {
       enlarge: enlarge,
     );
     final cost = enlarge
-        ? NationalStadiums.enlargeCost(target.capacity)!
+        ? view.enlargeCostOf(target)!
         : -NationalStadiums.downsizeRefund;
     return _charge(
       careerId,
@@ -683,6 +732,25 @@ class NationalStadiumService {
   /// grounds through a good run earn more than half-empty ones. Only the
   /// career's own nation has a mood the game reads.
   Future<int> incomeAt(int careerId, int nationId, int intoCycle) async {
+    // The stadiums of 1.2.0: the closing cycle's gates less the matchday
+    // costs and the upkeep
+    // (see `Stadiums2Service.cycleMoney`), held to the same cap.
+    if (_ref.read(stadiums2EnabledProvider)) {
+      final money = await _ref
+          .read(stadiums2ServiceProvider)
+          .cycleMoney(careerId, nationId, intoCycle - 1);
+      final grant =
+          (await _ref
+                  .read(federationServiceProvider)
+                  .incomeForCycle(careerId, intoCycle - 1))
+              .grant;
+      return StadiumEconomy.cycleIncome(
+        gates: money.gates,
+        matchday: money.matchday,
+        upkeep: money.upkeep,
+        grant: grant,
+      );
+    }
     final parts = await incomeParts(careerId, nationId, intoCycle);
     return FanMood.stadiumIncome(
       estate: parts.estate,

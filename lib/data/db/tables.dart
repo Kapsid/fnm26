@@ -8,6 +8,7 @@ import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
+import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 
 /// Drift table definitions for the local SQLite database.
@@ -347,8 +348,13 @@ class Tactics extends Table {
   IntColumn get defensiveLine => integer().withDefault(const Constant(50))();
   IntColumn get directness => integer().withDefault(const Constant(50))();
 
+  /// The side this row belongs to (schema 61, youth teams): 0 for the
+  /// manager's senior side, which every row before 61 was and still is; a
+  /// youth team id (`TeamId.stateKey`) for the U-21 or U-19.
+  IntColumn get teamId => integer().withDefault(const Constant(0))();
+
   @override
-  Set<Column> get primaryKey => {careerId};
+  Set<Column> get primaryKey => {careerId, teamId};
 }
 
 /// A starting-XI slot for a save's tactic (slot 0–10).
@@ -359,8 +365,13 @@ class LineupSlots extends Table {
   IntColumn get slot => integer()();
   IntColumn get playerId => integer().nullable()();
 
+  /// The side this row belongs to (schema 61, youth teams): 0 for the
+  /// manager's senior side, which every row before 61 was and still is; a
+  /// youth team id (`TeamId.stateKey`) for the U-21 or U-19.
+  IntColumn get teamId => integer().withDefault(const Constant(0))();
+
   @override
-  Set<Column> get primaryKey => {careerId, slot};
+  Set<Column> get primaryKey => {careerId, teamId, slot};
 }
 
 /// A player called up to a save's national squad. The presence of any rows for
@@ -372,8 +383,13 @@ class CallUps extends Table {
       integer().references(Careers, #id, onDelete: KeyAction.cascade)();
   IntColumn get playerId => integer()();
 
+  /// The side this row belongs to (schema 61, youth teams): 0 for the
+  /// manager's senior side, which every row before 61 was and still is; a
+  /// youth team id (`TeamId.stateKey`) for the U-21 or U-19.
+  IntColumn get teamId => integer().withDefault(const Constant(0))();
+
   @override
-  Set<Column> get primaryKey => {careerId, playerId};
+  Set<Column> get primaryKey => {careerId, teamId, playerId};
 }
 
 /// A call-up list the manager is part-way through naming.
@@ -394,8 +410,13 @@ class CallUpDrafts extends Table {
   TextColumn get draftKey => text()();
   IntColumn get playerId => integer()();
 
+  /// The side this row belongs to (schema 61, youth teams): 0 for the
+  /// manager's senior side, which every row before 61 was and still is; a
+  /// youth team id (`TeamId.stateKey`) for the U-21 or U-19.
+  IntColumn get teamId => integer().withDefault(const Constant(0))();
+
   @override
-  Set<Column> get primaryKey => {careerId, draftKey, playerId};
+  Set<Column> get primaryKey => {careerId, teamId, draftKey, playerId};
 }
 
 /// The world-ranking positions frozen at the start of a cycle, used to seed
@@ -483,8 +504,15 @@ class PlayerAbsences extends Table {
   /// Matches the player is still sidelined by injury.
   IntColumn get injuryMatches => integer().withDefault(const Constant(0))();
 
+  /// The side whose competitions the yellows and the ban belong to (schema
+  /// 61): bans are per team (owner, 2026-12-02), so a youth red card never
+  /// rules a player out of the senior side, nor the reverse. Injuries are
+  /// per player and live on the team 0 row, whichever side he was hurt for.
+  /// Every row before 61 is a senior row, team 0.
+  IntColumn get teamId => integer().withDefault(const Constant(0))();
+
   @override
-  Set<Column> get primaryKey => {careerId, playerId};
+  Set<Column> get primaryKey => {careerId, teamId, playerId};
 }
 
 /// A draw ceremony the manager has already watched. The presence of a row for
@@ -820,8 +848,13 @@ class TacticFamiliarities extends Table {
   /// fielded). See `TeamChemistry.afterMatch`.
   IntColumn get lastPlanKey => integer().withDefault(const Constant(0))();
 
+  /// The side this row belongs to (schema 61, youth teams): 0 for the
+  /// manager's senior side, which every row before 61 was and still is; a
+  /// youth team id (`TeamId.stateKey`) for the U-21 or U-19.
+  IntColumn get teamId => integer().withDefault(const Constant(0))();
+
   @override
-  Set<Column> get primaryKey => {careerId, formation};
+  Set<Column> get primaryKey => {careerId, teamId, formation};
 }
 
 /// What the manager said to the press, and what it cost or bought.
@@ -1142,4 +1175,280 @@ class PositionStarts extends Table {
 
   @override
   Set<Column> get primaryKey => {careerId, playerId, position};
+}
+
+/// Who runs a youth side of the manager's nation and how he directs it
+/// (schema 61). One row per (career, youth team) once the manager has made a
+/// choice; no row reads as `YouthTeamSetup.defaults`.
+@DataClassName('YouthTeamRow')
+class YouthTeams extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+
+  /// The youth team id (`TeamId.of(nation, TeamLevel.u21 | u19)`).
+  IntColumn get teamId => integer()();
+
+  /// coach | manager. Appointing a coach sets coach.
+  TextColumn get runBy =>
+      textEnum<YouthRunBy>().withDefault(const Constant('manager'))();
+
+  /// The appointed coach's `YouthCoachMarket` id.
+  IntColumn get coachId => integer().nullable()();
+
+  /// The coach's `StaffTier` index (0 = none).
+  IntColumn get coachTier => integer().withDefault(const Constant(0))();
+
+  /// The coach's name and flag code, stored: the list he came from refreshes
+  /// every cycle.
+  TextColumn get coachName => text().nullable()();
+  TextColumn get coachCountry => text().nullable()();
+
+  /// The cycle the coach was appointed in.
+  IntColumn get coachHiredCycle => integer().nullable()();
+
+  /// Manager-run only: the assistant plays the matches the manager skips.
+  BoolColumn get assistantPlays =>
+      boolean().withDefault(const Constant(true))();
+
+  /// senior (a live link to the senior tactic) | own.
+  TextColumn get tacticSource =>
+      textEnum<YouthTacticSource>().withDefault(const Constant('senior'))();
+
+  /// results | balanced | development.
+  TextColumn get philosophy =>
+      textEnum<YouthPhilosophy>().withDefault(const Constant('balanced'))();
+
+  @override
+  Set<Column> get primaryKey => {careerId, teamId};
+}
+
+/// A player marked for a youth side (schema 61): `priority` (the manager wants
+/// him in the squad) or `released` (cut from the nation's youth pools by the
+/// coach or the manager). Text, so a later stage can add a kind without a
+/// migration. A released player is out of both youth pools; a core-intake
+/// player released stays in the senior pool, which no youth decision touches.
+@DataClassName('YouthPlayerMarkRow')
+class YouthPlayerMarks extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+  IntColumn get teamId => integer()();
+  IntColumn get playerId => integer()();
+  TextColumn get kind => text().withDefault(const Constant('priority'))();
+
+  /// The aging year the mark was set.
+  IntColumn get agingYear => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {careerId, teamId, playerId};
+}
+
+/// A match of a youth championship (schema 62): the Continental U-21 and
+/// U-19 Championships and the World U-20 Championship, qualifying and finals,
+/// every nation's youth sides.
+///
+/// A table of its own rather than rows in `fixtures`: a youth row there would
+/// take an autoincrement id, and every background senior match is seeded by
+/// its fixture's id, so the senior results of every later fixture would move
+/// (the youth teams' HARD RULE is that no senior match changes). It also keeps
+/// every reader of `fixtures` (rankings, records, honours, the feed) senior.
+@DataClassName('YouthFixtureRow')
+class YouthFixtures extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+
+  /// The cycle the edition belongs to.
+  IntColumn get cycle => integer()();
+
+  /// The edition's key (`YouthEdition.key`), e.g. `u21:europe:2027`.
+  TextColumn get edition => text()();
+
+  /// `Q` qualifying group, `G` finals group, `QF`, `SF`, `F`.
+  TextColumn get stage => text()();
+
+  /// The group's letter; null for a knockout tie.
+  TextColumn get groupName => text().nullable()();
+
+  /// The round within the group; the bracket slot (1-based) in a knockout.
+  IntColumn get matchday => integer()();
+  DateTimeColumn get date => dateTime()();
+
+  /// Youth team ids (`TeamId.of(nation, level)`).
+  IntColumn get homeTeamId => integer()();
+  IntColumn get awayTeamId => integer()();
+  IntColumn get homeScore => integer().nullable()();
+  IntColumn get awayScore => integer().nullable()();
+  IntColumn get homePenalties => integer().nullable()();
+  IntColumn get awayPenalties => integer().nullable()();
+
+  /// sim | coach | assistant | manager (`YouthPlayedBy`); null unplayed.
+  TextColumn get playedBy => text().nullable()();
+
+  /// The manager asked to play this one himself.
+  BoolColumn get takeOver => boolean().withDefault(const Constant(false))();
+
+  /// The coach's report (`YouthMatchReport` as JSON), the manager's sides.
+  TextColumn get report => text().nullable()();
+
+  /// Whether the report has been seen (its pop-up shown or dismissed).
+  BoolColumn get reportSeen => boolean().withDefault(const Constant(false))();
+}
+
+/// A player's record for a youth side (schema 62): appearances, goals and
+/// cards by team, so a U-21 cap is never a senior cap.
+@DataClassName('YouthPlayerStatRow')
+class YouthPlayerStats extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+  IntColumn get teamId => integer()();
+  IntColumn get playerId => integer()();
+  IntColumn get apps => integer().withDefault(const Constant(0))();
+  IntColumn get goals => integer().withDefault(const Constant(0))();
+  IntColumn get yellows => integer().withDefault(const Constant(0))();
+  IntColumn get reds => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {careerId, teamId, playerId};
+}
+
+/// The roll of honour of the youth championships (schema 62), apart from the
+/// senior `honours` that thirty screens read.
+@DataClassName('YouthHonourRow')
+class YouthHonours extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+
+  /// The competition without its year (`YouthEdition.competitionKey`).
+  TextColumn get competition => text()();
+  IntColumn get year => integer()();
+  IntColumn get championId => integer()();
+  IntColumn get runnerUpId => integer()();
+
+  @override
+  Set<Column> get primaryKey => {careerId, competition, year};
+}
+
+/// The condition of one of the manager's nation's grounds (schema 63, the
+/// stadiums of 1.2.0, behind `kStadiums2`): its five parts in tenths of a
+/// point (see `StadiumCondition`). A ground without a row reads its seed
+/// (`StadiumConditionRules.seed`), so a row is written only once it changes.
+@DataClassName('StadiumConditionRow')
+class StadiumConditions extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+  IntColumn get nationId => integer()();
+
+  /// The ground's site (`NationalStadium.site`) and whether the federation
+  /// built it.
+  TextColumn get site => text()();
+  BoolColumn get built => boolean()();
+  IntColumn get pitch => integer()();
+  IntColumn get stands => integer()();
+  IntColumn get roof => integer()();
+  IntColumn get facilities => integer()();
+  IntColumn get access => integer()();
+
+  /// The in-game date the pitch was last regrown to (or worn at).
+  DateTimeColumn get asOf => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {careerId, nationId, site, built};
+}
+
+/// The crowd at one home match of the manager's nation (schema 63): where,
+/// how many, what they paid and what the board made of the ground. Written
+/// when the match is recorded, played or skipped.
+@DataClassName('HomeAttendanceRow')
+class HomeAttendances extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+  IntColumn get fixtureId => integer()();
+  IntColumn get nationId => integer()();
+  IntColumn get opponentId => integer()();
+  IntColumn get cycle => integer()();
+  DateTimeColumn get date => dateTime()();
+  TextColumn get site => text()();
+  BoolColumn get built => boolean()();
+  TextColumn get stadium => text()();
+  TextColumn get city => text()();
+  IntColumn get seats => integer()();
+  IntColumn get crowd => integer()();
+
+  /// How many wanted a ticket (above [seats] at a sell-out).
+  IntColumn get interest => integer()();
+
+  /// Euros taken at the gate.
+  IntColumn get gate => integer()();
+
+  /// `TicketPrice.name` and `VenueTag.name`.
+  TextColumn get price => text()();
+  TextColumn get tag => text()();
+
+  /// The manager chose the ground (away from the automatic one).
+  BoolColumn get chosen => boolean().withDefault(const Constant(false))();
+
+  /// The atmosphere, in thousandths.
+  IntColumn get atmosphere => integer()();
+
+  /// The run the match was played after (see `StadiumVerdictRow.badRun`).
+  BoolColumn get badRun => boolean().withDefault(const Constant(false))();
+  IntColumn get homeScore => integer().nullable()();
+  IntColumn get awayScore => integer().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {careerId, fixtureId};
+}
+
+/// What a youth side's matches have earned a player toward his development
+/// (schema 64, youth teams stage 3): his appearances for the side in one
+/// aging year, the sum of his match ratings and the credit they earned
+/// (`YouthDevelopment.creditFor`, in hundredths). A year's credit banks at
+/// the next December aging step (`careerStartsByPlayer`).
+@DataClassName('YouthDevCreditRow')
+class YouthDevCredits extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+
+  /// The youth team id (`TeamId.of(nation, level)`).
+  IntColumn get teamId => integer()();
+  IntColumn get playerId => integer()();
+
+  /// The aging year the matches were played in.
+  IntColumn get agingYear => integer()();
+
+  /// The cycle the matches belonged to (whether it grows on the 1.1.2
+  /// difficulty, as senior starts do).
+  IntColumn get cycle => integer()();
+  IntColumn get apps => integer().withDefault(const Constant(0))();
+
+  /// The sum of his match ratings, in tenths.
+  IntColumn get ratingTenths => integer().withDefault(const Constant(0))();
+
+  /// The development credit earned, in hundredths of an appearance.
+  IntColumn get credit => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {careerId, teamId, playerId, agingYear};
+}
+
+/// The boys a manager follows on the youth screen's watchlist (schema 64;
+/// before it, a `youth_watchlist_v1:<careerId>` preference): each as he was
+/// on the day he was marked, so the list can show what he has become.
+@DataClassName('YouthWatchRow')
+class YouthWatchlist extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+  IntColumn get playerId => integer()();
+
+  /// The order he was marked in (the list is shown in it).
+  IntColumn get seq => integer()();
+  TextColumn get name => text()();
+
+  /// His overall, age and the save's aging year when he was marked.
+  IntColumn get rating => integer()();
+  IntColumn get age => integer()();
+  IntColumn get year => integer()();
+
+  @override
+  Set<Column> get primaryKey => {careerId, playerId};
 }

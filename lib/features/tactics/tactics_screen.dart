@@ -212,14 +212,20 @@ class TacticsScreen extends ConsumerWidget {
           // dials, the set-piece takers, and the wider squad each get their
           // own tab. Each man's position, role and run are set in his sheet,
           // from the pitch.
-          bottom: AppSegmentedTabBar(
-            tabs: [
-              SegmentTab(l.tacticsTabLineup),
-              SegmentTab(l.tacticsTabInstructions),
-              SegmentTab(l.tacticsTabSetPieces),
-              if (host.squadTab)
-                SegmentTab(l.tacticsSquad, key: TourKeys.squadTab),
-            ],
+          bottom: teamSwitcherBar(
+            context,
+            ref,
+            careerId: careerId,
+            callUps: false,
+            below: AppSegmentedTabBar(
+              tabs: [
+                SegmentTab(l.tacticsTabLineup),
+                SegmentTab(l.tacticsTabInstructions),
+                SegmentTab(l.tacticsTabSetPieces),
+                if (host.squadTab)
+                  SegmentTab(l.tacticsSquad, key: TourKeys.squadTab),
+              ],
+            ),
           ),
           // Squad, instructions, saving how they play, then who is coming
           // through: the order a manager works in.
@@ -229,7 +235,7 @@ class TacticsScreen extends ConsumerWidget {
                 icon: const Icon(Icons.groups, color: AppColors.primary),
                 tooltip: l.tacticsTooltipCallUps,
                 onPressed: () =>
-                    context.go('${Routes.callUps}?careerId=$careerId'),
+                    context.go(teamRoute(Routes.callUps, careerId, host.team)),
               ),
             // The instructions have a tab of their own now, and this still
             // goes to them — the icon is where a manager's hand already is,
@@ -242,19 +248,20 @@ class TacticsScreen extends ConsumerWidget {
                 onPressed: () => DefaultTabController.of(context).animateTo(1),
               ),
             ),
-            dataAsync.maybeWhen(
-              data: (data) => IconButton(
-                icon: const Icon(
-                  Icons.bookmark_border,
-                  color: AppColors.primary,
+            if (!host.readOnly)
+              dataAsync.maybeWhen(
+                data: (data) => IconButton(
+                  icon: const Icon(
+                    Icons.bookmark_border,
+                    color: AppColors.primary,
+                  ),
+                  tooltip: l.tacticsTooltipPresets,
+                  onPressed: data == null
+                      ? null
+                      : () => _openPresets(context, ref, data.tactic),
                 ),
-                tooltip: l.tacticsTooltipPresets,
-                onPressed: data == null
-                    ? null
-                    : () => _openPresets(context, ref, data.tactic),
+                orElse: () => const SizedBox.shrink(),
               ),
-              orElse: () => const SizedBox.shrink(),
-            ),
             // The same watchlist the call-up screen carries, reachable from
             // here too: "who is coming through" is asked while looking at the
             // squad, not only while naming one.
@@ -297,7 +304,7 @@ class TacticsScreen extends ConsumerWidget {
 
             // A Builder for the body's own context: the dock's clearance is
             // read from the padding the Scaffold gives its body.
-            return Builder(
+            final tabsView = Builder(
               builder: (context) => TabBarView(
                 children: [
                   // 1. LINEUP — the pitch and the formation, the everyday setup.
@@ -474,6 +481,16 @@ class TacticsScreen extends ConsumerWidget {
                 ],
               ),
             );
+            // A youth side the manager cannot change from here: why, and the
+            // way to change that, above what it plays.
+            final banner = host.readOnlyBanner;
+            if (banner == null) return tabsView;
+            return Column(
+              children: [
+                banner(context),
+                Expanded(child: tabsView),
+              ],
+            );
           },
         ),
       ),
@@ -636,7 +653,7 @@ class TacticsScreen extends ConsumerWidget {
     final store = ref.read(setPieceTakersStoreProvider);
     final id = player.id;
     return [
-      if (ref.read(tacticsHostProvider).career)
+      if (ref.read(tacticsHostProvider).armband)
         SlotSheetToggle(
           id: 'captain',
           icon: Icons.military_tech_outlined,
@@ -753,7 +770,7 @@ class TacticsScreen extends ConsumerWidget {
       // called-up group, not only the fit.
       // The armband is a career's (its captaincy and morale live in the
       // save).
-      if (ref.watch(tacticsHostProvider).career) ...[
+      if (ref.watch(tacticsHostProvider).armband) ...[
         _CaptainCard(
           careerId: careerId,
           pool: [...data.pool, ...data.unavailable],

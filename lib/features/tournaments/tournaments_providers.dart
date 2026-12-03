@@ -466,14 +466,15 @@ tournamentsOverviewProvider = FutureProvider.autoDispose.family<TournamentsOverv
   final regionalCups = <String, TournamentStatus>{};
   final regionalMine = <String>{};
   final wcYear = CareerService.worldCupYear(career.cyclePointer);
-  final regionalYears = await RegionalCups.yearsFor(
-    comp,
-    careerId,
-    career.cyclePointer,
-    wcYear,
-  );
   final myCode = nations[career.nationId]?.code;
   for (final cup in RegionalCups.all) {
+    final regionalYears = await RegionalCups.yearsFor(
+      comp,
+      careerId,
+      career.cyclePointer,
+      wcYear,
+      cup,
+    );
     if (cup.memberCodes.contains(myCode)) regionalMine.add(cup.name);
     var live = false;
     for (final (slot, year) in regionalYears.indexed) {

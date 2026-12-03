@@ -29,6 +29,9 @@ abstract final class TourKeys {
     debugLabel: 'tour.budgetDepartments',
   );
 
+  /// Who runs the youth teams: the coach or the manager, per side (1.2.0).
+  static final youthSetup = GlobalKey(debugLabel: 'tour.youthSetup');
+
   /// The shape the side plays.
   static final tacticsFormation = GlobalKey(
     debugLabel: 'tour.tacticsFormation',

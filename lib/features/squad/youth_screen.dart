@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -11,16 +12,41 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
+import 'package:fnm/domain/services/squad/youth_pools.dart';
+import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart';
+import 'package:fnm/features/squad/youth_competition_cards.dart';
+import 'package:fnm/features/squad/youth_competition_providers.dart';
+import 'package:fnm/features/squad/youth_match_prompts.dart';
 import 'package:fnm/features/squad/youth_providers.dart';
+import 'package:fnm/features/squad/youth_team_page.dart';
+import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/squad/youth_watch_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
+import 'package:fnm/shared/widgets/directional_icons.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'youth_hub_screen.dart';
+part 'youth_hub_tablet_layout.dart';
 part 'youth_tablet_layout.dart';
+
+/// What `/youth` opens: the youth hub (1.2.0) while youth teams are on, the
+/// pyramid screen it grew from while they are behind their flag.
+class YouthRouteScreen extends ConsumerWidget {
+  const YouthRouteScreen({required this.careerId, super.key});
+
+  final int careerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      ref.watch(youthTeamsEnabledProvider)
+      ? YouthHubScreen(careerId: careerId)
+      : YouthScreen(careerId: careerId);
+}
 
 /// The nation's youth pyramid: five levels, from the eleven-year-olds who have
 /// just come in to the twenty-year-olds about to be seniors, with the manager's
@@ -69,6 +95,18 @@ class YouthScreen extends ConsumerWidget {
           ),
           title: Text(l.youthTitle, style: AppTypography.titleMedium),
           centerTitle: true,
+          actions: [
+            // The youth teams of 1.2.0, while they are behind their flag.
+            if (ref.watch(youthTeamsEnabledProvider))
+              IconButton(
+                key: const Key('youth.openHub'),
+                icon: const Icon(Icons.groups_rounded),
+                color: AppColors.primary,
+                tooltip: l.youthHubTitle,
+                onPressed: () =>
+                    context.push('${Routes.youthHub}?careerId=$careerId'),
+              ),
+          ],
           bottom: AppSegmentedTabBar(
             tabs: [
               SegmentTab(l.youthWatching),

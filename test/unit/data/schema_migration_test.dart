@@ -748,7 +748,9 @@ void main() {
           .getSingle();
       expect(
         count,
-        1,
+        // 60 -> 61 marks every career owing the youth setup (a cycle-0
+        // `youthSetupDue` row), beside the row the save already had.
+        name == 'draws_watched' ? 2 : 1,
         reason:
             'the migration emptied "$name" — a save loses this table on '
             'upgrade',

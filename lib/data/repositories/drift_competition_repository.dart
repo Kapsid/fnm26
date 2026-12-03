@@ -23,6 +23,7 @@ import 'package:fnm/domain/services/competition/schedule_generator.dart';
 import 'package:fnm/domain/services/competition/tournament_calendar.dart';
 import 'package:fnm/domain/services/match/big_game_difficulty.dart';
 import 'package:fnm/domain/services/player/growth_difficulty.dart';
+import 'package:fnm/domain/services/youth/youth_development.dart';
 
 /// Drift-backed [CompetitionRepository].
 class DriftCompetitionRepository implements CompetitionRepository {
@@ -653,7 +654,11 @@ class DriftCompetitionRepository implements CompetitionRepository {
     // final, either leg.
     if (RegionalCups.isRound(round)) {
       final r = round.substring(2);
-      return r.startsWith('SF') ? 'Semi-finals' : 'Final';
+      return r == 'QF'
+          ? 'Quarter-finals'
+          : r.startsWith('SF')
+          ? 'Semi-finals'
+          : 'Final';
     }
     final core = round.startsWith('C') ? round.substring(1) : round;
     return switch (core) {
@@ -926,6 +931,41 @@ class DriftCompetitionRepository implements CompetitionRepository {
   /// [edition] names one of a calendar2 cycle's two Nations Cups. Null takes
   /// the latest edition there is; only a Nations Cup is ordered that way, so
   /// every other lookup reads exactly as it did before editions existed.
+  /// The kinds a cycle may hold more than one edition of, where a lookup
+  /// that names none reads the latest: the Nations Cups (calendar2) and the
+  /// continental championships and their qualifying (North America's and
+  /// Africa's, biennial — see `ContinentalBiennial`). Their editions follow
+  /// one another, so the latest is the one under way.
+  static const _latestEditionKinds = {
+    CompetitionKind.nationsLeague,
+    CompetitionKind.continentalFinals,
+    CompetitionKind.continentalQualifying,
+  };
+
+  /// [comps] cut to their latest edition, per confederation, when [kind] is
+  /// a continental championship's or its qualifying's and no edition was
+  /// named (a Nations Cup's scorers and fixtures still read every edition).
+  static List<CompetitionRow> _latestEditions(
+    List<CompetitionRow> comps,
+    CompetitionKind? kind,
+    int? edition,
+  ) {
+    if (edition != null ||
+        (kind != CompetitionKind.continentalFinals &&
+            kind != CompetitionKind.continentalQualifying)) {
+      return comps;
+    }
+    final latest = <Confederation, int>{};
+    for (final c in comps) {
+      final e = latest[c.confederation];
+      if (e == null || c.edition > e) latest[c.confederation] = c.edition;
+    }
+    return [
+      for (final c in comps)
+        if (c.edition == latest[c.confederation]) c,
+    ];
+  }
+
   Future<CompetitionRow?> _tournamentComp(
     int careerId,
     CompetitionKind kind, {
@@ -946,7 +986,7 @@ class DriftCompetitionRepository implements CompetitionRepository {
                 ? const Constant(true)
                 : t.edition.equals(edition)),
       );
-    if (edition == null && kind == CompetitionKind.nationsLeague) {
+    if (edition == null && _latestEditionKinds.contains(kind)) {
       query.orderBy([
         (t) => OrderingTerm(expression: t.edition, mode: OrderingMode.desc),
         (t) => OrderingTerm(expression: t.id),
@@ -1031,19 +1071,26 @@ class DriftCompetitionRepository implements CompetitionRepository {
     int careerId,
     CompetitionKind kind, {
     Confederation? confederation,
+    int? edition,
   }) async {
     final cycle = await _cycle(careerId);
-    final comps =
-        await (_db.select(_db.competitions)..where(
-              (t) =>
-                  t.careerId.equals(careerId) &
-                  t.cycle.equals(cycle) &
-                  t.kind.equalsValue(kind) &
-                  (confederation == null
-                      ? const Constant(true)
-                      : t.confederation.equalsValue(confederation)),
-            ))
-            .get();
+    final comps = _latestEditions(
+      await (_db.select(_db.competitions)..where(
+            (t) =>
+                t.careerId.equals(careerId) &
+                t.cycle.equals(cycle) &
+                t.kind.equalsValue(kind) &
+                (confederation == null
+                    ? const Constant(true)
+                    : t.confederation.equalsValue(confederation)) &
+                (edition == null
+                    ? const Constant(true)
+                    : t.edition.equals(edition)),
+          ))
+          .get(),
+      kind,
+      edition,
+    );
     if (comps.isEmpty) return false;
     final ids = comps.map((c) => c.id).toList();
     final unplayed =
@@ -1886,7 +1933,11 @@ class DriftCompetitionRepository implements CompetitionRepository {
                       : t.edition.equals(edition)),
             ))
             .get();
-    final compIds = comps.map((c) => c.id).toSet();
+    final compIds = _latestEditions(
+      comps,
+      kind,
+      edition,
+    ).map((c) => c.id).toSet();
     if (compIds.isEmpty) return [];
 
     final list = await _scorerTally(careerId, compIds)
@@ -2549,7 +2600,52 @@ class DriftCompetitionRepository implements CompetitionRepository {
     final marked = <int, int>{
       for (final r in markedRows) r.player: r.markedStarts,
     };
+    await _addBankedYouthStarts(careerId, markedCycles, byPlayer, marked);
     return CareerStarts(byPlayer, marked: marked);
+  }
+
+  /// Adds the youth game time of [careerId]'s players (youth teams stage
+  /// 3) to [byPlayer] and [marked]: the development credit earned for the
+  /// manager's youth sides in every aging year BEFORE the current one, so a
+  /// year's youth matches bank at the December aging step and nobody's
+  /// rating moves in the middle of a tournament, worth
+  /// [YouthDevelopment.equivalentStarts] each. Credit earned in a cycle of
+  /// [markedCycles] is marked like a senior start of that cycle. A save with
+  /// no youth credit (every save before 1.2.0, and every one with the youth
+  /// teams off) reads exactly as before.
+  Future<void> _addBankedYouthStarts(
+    int careerId,
+    Set<int> markedCycles,
+    Map<int, int> byPlayer,
+    Map<int, int> marked,
+  ) async {
+    final career = await (_db.select(
+      _db.careers,
+    )..where((t) => t.id.equals(careerId))).getSingleOrNull();
+    if (career == null) return;
+    final now = YouthDevelopment.agingYearOf(career.inGameDate);
+    final isMarked = markedCycles.isEmpty
+        ? '0'
+        : 'cycle IN (${_sqlIntList(markedCycles)})';
+    final rows = await _db
+        .customSelect(
+          'SELECT player_id, SUM(credit) AS c, '
+          'SUM(CASE WHEN $isMarked THEN credit ELSE 0 END) AS mc '
+          'FROM youth_dev_credits '
+          'WHERE career_id = ? AND aging_year < ? '
+          'GROUP BY player_id ORDER BY player_id',
+          variables: [Variable<int>(careerId), Variable<int>(now)],
+          readsFrom: {_db.youthDevCredits},
+        )
+        .get();
+    for (final r in rows) {
+      final id = _sqlInt(r.data['player_id']);
+      final starts = YouthDevelopment.equivalentStarts(_sqlInt(r.data['c']));
+      if (starts <= 0) continue;
+      byPlayer[id] = (byPlayer[id] ?? 0) + starts;
+      final m = YouthDevelopment.equivalentStarts(_sqlInt(r.data['mc']));
+      if (m > 0) marked[id] = (marked[id] ?? 0) + m.clamp(0, starts);
+    }
   }
 
   /// When the earliest finals tournament that is currently IN PROGRESS kicked

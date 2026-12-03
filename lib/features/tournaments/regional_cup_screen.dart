@@ -136,7 +136,11 @@ class _Body extends ConsumerWidget {
         String code(int id) => data.nations[id]?.code ?? '??';
         String name(int id) => data.nations[id]?.name ?? l.tourContUnknown;
         final edition = data.year == null
-            ? TournamentSoon(message: l.regionalCupNext(data.nextYear))
+            ? TournamentSoon(
+                message: data.cup.midYear
+                    ? l.regionalCupNextSummer(data.nextYear)
+                    : l.regionalCupNext(data.nextYear),
+              )
             : _Edition(careerId: careerId, data: data, code: code, name: name);
         return TabBarView(
           children: [
@@ -196,6 +200,10 @@ class _Edition extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final cup = data.cup;
     final r = RegionalCups.roundsOf(cup);
+    final quarters = [
+      for (final f in data.knockout)
+        if (f.round == r.quarter) f,
+    ];
     final semis = [
       for (final f in data.knockout)
         if (f.round == r.semi || f.round == r.semiLeg1 || f.round == r.semiLeg2)
@@ -270,11 +278,26 @@ class _Edition extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
         ],
+        if (quarters.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            MatchStage.stage(l, r.quarter),
+            key: knockoutKey,
+            style: heading,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          _Ties(
+            careerId: careerId,
+            fixtures: quarters,
+            data: data,
+            code: code,
+          ),
+        ],
         if (semis.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(
             MatchStage.stage(l, r.semi),
-            key: knockoutKey,
+            key: quarters.isEmpty ? knockoutKey : null,
             style: heading,
           ),
           const SizedBox(height: AppSpacing.sm),

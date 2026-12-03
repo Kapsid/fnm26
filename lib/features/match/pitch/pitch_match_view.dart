@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -22,7 +23,9 @@ import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/features/match/pitch/actors_painter.dart';
 import 'package:fnm/features/match/pitch/confetti_painter.dart';
 import 'package:fnm/features/match/pitch/ground_live.dart';
+import 'package:fnm/features/match/pitch/immersive_detail.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
+import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
@@ -52,7 +55,13 @@ import 'package:fnm/features/match/pitch/weather_painter.dart';
 /// not follow the script's camera pan. The ground is baked for a centred
 /// camera; at this zoom the whole pitch, its run-off and both end stands
 /// are in frame, so no pan is needed to follow play and no unbaked edge can
-/// ever show.
+/// ever show. That is the [PitchViewStyle.classic] view, and it is drawn
+/// exactly so. The [PitchViewStyle.immersive] view moves and enlarges that
+/// same picture ([ZoomCamera], directed by [CameraDirector]), its window
+/// always inside the baked frame, the ground baked sharper for it, and
+/// adds the detail only a close camera shows ([ImmersiveDetail]). The
+/// weather, the video referee's caption and the confetti stay on the
+/// screen, outside the camera.
 ///
 /// **Bake.** Before kick-off the ground is baked once per size: the flag,
 /// then the look the kick-off's light needs, a frame let through, then the
@@ -68,8 +77,13 @@ class PitchMatchView extends ConsumerStatefulWidget {
     this.onReady,
     this.shootout,
     this.score,
+    this.viewStyle = PitchViewStyle.classic,
     super.key,
   });
+
+  /// How the picture is framed: the whole ground ([PitchViewStyle.classic])
+  /// or the immersive camera.
+  final PitchViewStyle viewStyle;
 
   final PitchScript script;
   final PitchStadium stadium;
@@ -106,7 +120,7 @@ class PitchMatchView extends ConsumerStatefulWidget {
 }
 
 class PitchMatchViewState extends ConsumerState<PitchMatchView>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   StadiumLooks? _looks;
   ({Size size, double dpr, PitchStadium stadium})? _bakedFor;
   int _bakeGeneration = 0;
@@ -155,6 +169,34 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   @visibleForTesting
   GroundLive get debugLive => _live;
 
+  /// The immersive camera: the identity in the classic view.
+  final ZoomCamera _camera = ZoomCamera();
+  late final Ticker _cameraTicker;
+  Duration _cameraLast = Duration.zero;
+  double _cameraClock = double.nan;
+  CameraDirector? _director;
+  ImmersiveDetail? _detail;
+
+  /// Reduced motion (the platform's setting): the camera changes scale at
+  /// once, never zooming.
+  bool _still = false;
+
+  /// The camera (for tests).
+  @visibleForTesting
+  ZoomCamera get debugCamera => _camera;
+
+  /// Whether the camera's ticker runs (for tests).
+  @visibleForTesting
+  bool get debugCameraRunning => _cameraTicker.isActive;
+
+  bool get _immersive => widget.viewStyle == PitchViewStyle.immersive;
+
+  /// A penalty shootout or a match penalty's close-up: framed by its own
+  /// painter, so the camera stands back to the whole picture.
+  bool get _closeUp =>
+      (widget.shootout?.active.value ?? false) ||
+      (_penalty?.active.value ?? false);
+
   /// Completes once all three looks are baked (for tests).
   @visibleForTesting
   Future<void> get debugBaked => _baked.future;
@@ -184,6 +226,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       _confetti.value = t;
       if (t > 14) _confettiTicker.stop();
     });
+    _cameraTicker = createTicker(_onCameraTick);
+    widget.shootout?.active.addListener(_kickCamera);
     _penalty = _penaltyFor(widget.script);
     _live
       ..setScore(widget.score, at: _seconds)
@@ -216,7 +260,15 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       old.clock.removeListener(_onClock);
       widget.clock.addListener(_onClock);
     }
+    if (!identical(old.shootout, widget.shootout)) {
+      old.shootout?.active.removeListener(_kickCamera);
+      widget.shootout?.active.addListener(_kickCamera);
+    }
+    if (old.viewStyle != widget.viewStyle) _kickCamera();
     if (!identical(old.script, widget.script)) {
+      _director = null;
+      _detail = null;
+      _cameraClock = double.nan;
       _live.nets = NetRipples.of(widget.script);
       _penalty?.dispose();
       _penalty = _penaltyFor(widget.script);
@@ -238,6 +290,9 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   @override
   void dispose() {
     widget.clock.removeListener(_onClock);
+    widget.shootout?.active.removeListener(_kickCamera);
+    _cameraTicker.dispose();
+    _camera.dispose();
     _bakeGeneration++;
     _confettiTicker.dispose();
     _confetti.dispose();
@@ -279,6 +334,12 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     final t = widget.clock.value.inMicroseconds / 1e6;
     _live.tick(t);
     _penalty?.update(t);
+    // A close-up is framed by its own painter: straight back to the whole
+    // picture for it, not a frame late.
+    if (_closeUp && !_camera.isIdentity) {
+      _camera.step(0, Offset.zero, 1, snap: true);
+    }
+    _kickCamera();
     if (at != null && t >= at - 1e-6) {
       if (_confetti.value == null && !_confettiTicker.isActive) {
         _confettiFrom = t - at;
@@ -290,6 +351,71 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       _confetti.value = null;
     }
   }
+
+  /// Runs the camera's ticker while it has work: always in the immersive
+  /// view, and in the classic one until it is back at the identity. The
+  /// classic view at rest never runs it.
+  void _kickCamera() {
+    if (!mounted || _cameraTicker.isActive) return;
+    if (!_immersive && _camera.isIdentity) return;
+    if (_camera.viewport.isEmpty) return;
+    _cameraLast = Duration.zero;
+    _cameraTicker.start();
+  }
+
+  void _onCameraTick(Duration elapsed) {
+    final dt = (elapsed - _cameraLast).inMicroseconds / 1e6;
+    _cameraLast = elapsed;
+    final size = _camera.viewport;
+    final t = _seconds;
+    final director = _director ??= CameraDirector(widget.script);
+    var scale = 1.0;
+    var target = size.center(Offset.zero);
+    final closeUp = _closeUp;
+    if (_immersive && !closeUp) {
+      final shot = director.shotAt(t);
+      scale = shot.scale;
+      target = PitchMatchView.projectionFor(
+        size,
+      ).toScreen(shot.aim.x, shot.aim.y);
+    }
+    final last = _cameraClock;
+    _cameraClock = t;
+    // A cut or a seek: the camera jumps with the picture.
+    final jump =
+        !last.isNaN && ((t - last).abs() > 1.5 || director.cutBetween(last, t));
+    final moving = _camera.step(
+      dt,
+      target,
+      scale,
+      snap: jump || last.isNaN,
+      instantZoom: _still || closeUp,
+    );
+    if (!moving && (!widget.clock.playing || !_immersive)) {
+      _cameraTicker.stop();
+    }
+  }
+
+  /// The camera, framed for [drawSize] (the ticker kicked after the frame
+  /// when the view is immersive).
+  ZoomCamera _cameraFor(Size drawSize) {
+    if (_camera.viewport != drawSize) {
+      _camera.configure(
+        drawSize,
+        CameraDirector.boundsFor(PitchMatchView.projectionFor(drawSize)),
+      );
+      _cameraClock = double.nan;
+    }
+    if (_immersive && !_cameraTicker.isActive) {
+      SchedulerBinding.instance.addPostFrameCallback((_) => _kickCamera());
+    }
+    return _camera;
+  }
+
+  /// The pixel ratio the ground is baked at: the screen's, and in the
+  /// immersive view as much sharper as its camera enlarges it, up to 3.
+  double _bakeRatio(double dpr) =>
+      _immersive ? math.min(dpr * CameraDirector.close, math.max(dpr, 3)) : dpr;
 
   /// Starts a bake for [size] if the ground is not baked for it yet.
   /// Returns false when one is needed but must wait for a pause.
@@ -419,6 +545,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
         mapEquals(a.names, widget.names) &&
         a.kits == widget.stadium.kits &&
         a.breath == _breath &&
+        identical(a.nets, _netsShown) &&
+        identical(a.detail, _detailNow) &&
         a.projection.viewport == size) {
       return a;
     }
@@ -431,6 +559,46 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       lightAt: widget.stadium.lightAt,
       isPlaying: () => widget.clock.playing,
       breath: _breath,
+      nets: _netsShown,
+      detail: _detailNow,
+    );
+  }
+
+  /// The immersive detail, made once per script; null in the classic view.
+  ImmersiveDetail? get _detailNow {
+    if (!_immersive) return null;
+    final d = _detail;
+    if (d != null && identical(d.script, widget.script)) return d;
+    return _detail = ImmersiveDetail(widget.script, _camera);
+  }
+
+  /// The nets the ball settles in: none with reduced motion on.
+  List<NetHit> get _netsShown => _live.still ? const [] : _live.nets;
+
+  final Map<(bool, Offset), NetRipplePainter> _netPainters = {};
+
+  /// The [left] goal's net, moving in a layer of its own the size of the
+  /// goal (see [NetRipplePainter]): a ripple repaints nothing else.
+  Widget _netLayer(Size drawSize, {required bool left}) {
+    final region = NetRipples.regionOf(
+      PitchMatchView.projectionFor(drawSize),
+      widget.stadium.spec.goalStyle,
+      left: left,
+    );
+    final key = (left, region.topLeft);
+    final painter = _netPainters[key] ??= NetRipplePainter(
+      _live,
+      left: left,
+      origin: region.topLeft,
+    );
+    if (_netPainters.length > 4) {
+      _netPainters.removeWhere((k, _) => k != key && k.$1 == left);
+    }
+    return IgnorePointer(
+      child: CustomSingleChildLayout(
+        delegate: _AtRect(region),
+        child: RepaintBoundary(child: CustomPaint(painter: painter)),
+      ),
     );
   }
 
@@ -572,11 +740,14 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
 
   Widget _buildLtr(BuildContext context) {
     final dpr = MediaQuery.devicePixelRatioOf(context);
+    // Reduced motion: the nets hang still and the ball lies where it went.
+    _live.still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    _still = _live.still;
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = constraints.biggest;
         if (!size.isFinite || size.isEmpty) return const SizedBox.shrink();
-        final current = _ensureBaked(size, dpr);
+        final current = _ensureBaked(size, _bakeRatio(dpr));
         final looks = _looks;
         // Waiting to re-bake: the picture as baked, scaled to the new size.
         final drawSize = current || looks == null ? size : looks.size;
@@ -599,35 +770,47 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
                   Stack(
                     fit: StackFit.expand,
                     children: [
-                      RepaintBoundary(
-                        child: CustomPaint(
-                          painter: _StadiumLayer(
-                            looks,
-                            _light,
-                            _stadiumRepaint,
-                            (r) => _stadiumRect = r,
-                          ),
+                      // The ground, the nets and the men: through the
+                      // camera (the classic view: as they are).
+                      CameraView(
+                        camera: _cameraFor(drawSize),
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            RepaintBoundary(
+                              child: CustomPaint(
+                                painter: _StadiumLayer(
+                                  looks,
+                                  _light,
+                                  _stadiumRepaint,
+                                  (r) => _stadiumRect = r,
+                                ),
+                              ),
+                            ),
+                            RepaintBoundary(
+                              child: CustomPaint(
+                                painter: _ShadowLayer(
+                                  widget.stadium,
+                                  PitchMatchView.projectionFor(drawSize),
+                                  _light,
+                                ),
+                              ),
+                            ),
+                            if (_show != null)
+                              RepaintBoundary(
+                                child: CustomPaint(
+                                  painter: _ShowLayer(_show!, _showOpacity),
+                                ),
+                              ),
+                            RepaintBoundary(
+                              child: CustomPaint(painter: _livePainter),
+                            ),
+                            _netLayer(drawSize, left: true),
+                            _netLayer(drawSize, left: false),
+                            _actorsLayer(drawSize),
+                          ],
                         ),
                       ),
-                      RepaintBoundary(
-                        child: CustomPaint(
-                          painter: _ShadowLayer(
-                            widget.stadium,
-                            PitchMatchView.projectionFor(drawSize),
-                            _light,
-                          ),
-                        ),
-                      ),
-                      if (_show != null)
-                        RepaintBoundary(
-                          child: CustomPaint(
-                            painter: _ShowLayer(_show!, _showOpacity),
-                          ),
-                        ),
-                      RepaintBoundary(
-                        child: CustomPaint(painter: _livePainter),
-                      ),
-                      _actorsLayer(drawSize),
                       if (_weatherFor().animates)
                         IgnorePointer(
                           child: RepaintBoundary(
@@ -669,6 +852,23 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       },
     );
   }
+}
+
+/// Lays its child out at [rect] of its box.
+class _AtRect extends SingleChildLayoutDelegate {
+  const _AtRect(this.rect);
+
+  final Rect rect;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
+      BoxConstraints.tight(rect.size);
+
+  @override
+  Offset getPositionForChild(Size size, Size childSize) => rect.topLeft;
+
+  @override
+  bool shouldRelayout(_AtRect old) => old.rect != rect;
 }
 
 /// [child] laid out at [drawn] and stretched to [size] when the two differ

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
@@ -370,7 +371,11 @@ void main() {
     testWidgets('in the tablet shell: the map beside its panel, $size', (
       tester,
     ) async {
-      final save = await seedSave(tester, formFactor: FormFactor.tablet);
+      final save = await seedSave(
+        tester,
+        formFactor: FormFactor.tablet,
+        overrides: [stadiums2EnabledProvider.overrideWithValue(false)],
+      );
       await pumpRoute(
         tester,
         save,

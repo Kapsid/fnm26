@@ -137,6 +137,27 @@ abstract final class DormantNations {
     secondaryColor: '#FFFFFF',
   );
 
+  /// Antarctica, the eighth: the next free id after Vatican City. Not a
+  /// state at all but its research stations' staff, so it stands in for no
+  /// one: it joins Oceania as an [additions] nation (the confederation's 11
+  /// become 12, still two qualifying groups of six), rather than taking a
+  /// Pacific island's place and costing that island its football. It starts
+  /// at the very bottom of the starting ranking, 210th, below Tonga's 198th
+  /// and every other side of its world (Vatican City shares the number, but
+  /// the two are never in one world). Its colours are the flag's: the white
+  /// field and the ice blue of the continent.
+  static const int antarcticaId = 218;
+
+  static const Nation antarctica = Nation(
+    id: antarcticaId,
+    name: 'Antarctica',
+    code: 'ATA',
+    confederation: Confederation.oceania,
+    ranking: 210,
+    primaryColor: '#FFFFFF',
+    secondaryColor: '#3A7DCE',
+  );
+
   static const List<Nation> all = [
     greenland,
     zanzibar,
@@ -145,6 +166,7 @@ abstract final class DormantNations {
     czechoslovakia,
     texas,
     vatican,
+    antarctica,
   ];
 
   static const Set<int> ids = {
@@ -155,11 +177,12 @@ abstract final class DormantNations {
     czechoslovakiaId,
     texasId,
     vaticanId,
+    antarcticaId,
   };
 
   /// Dormant nations that join a world without standing in for anyone: the
-  /// world grows by one (Europe's 53 become 54).
-  static const Set<int> additions = {belarusId};
+  /// world grows by one (Europe's 53 become 54, Oceania's 11 become 12).
+  static const Set<int> additions = {belarusId, antarcticaId};
 
   /// The dormant nations every ordinary career created from 1.0.9 on
   /// includes (`CareerService.create`). A campaign run never does (its seed

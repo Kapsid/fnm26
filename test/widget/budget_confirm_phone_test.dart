@@ -12,7 +12,7 @@ import '../helpers/seeded_save.dart';
 /// The phone's budget Confirm: its post-await code now reads through a
 /// captured container and router, so pin what it does on a phone.
 void main() {
-  testWidgets('Confirm stores the budget and lands on the hub', (
+  testWidgets('Confirm stores the budget and goes on to the youth setup', (
     tester,
   ) async {
     final save = await seedSave(tester);
@@ -74,7 +74,12 @@ void main() {
       isTrue,
     );
     expect(after.budget, before.budget - spent);
-    expect(save.container.read(routerProvider).state.uri.path, Routes.hub);
+    // A new career goes on to choose who runs its youth teams (1.2.0, while
+    // youth teams are on); with them off it lands on the hub as it always
+    // did (`youth_onboarding_test`).
+    final uri = save.container.read(routerProvider).state.uri;
+    expect(uri.path, Routes.youthSetup);
+    expect(uri.queryParameters['onboarding'], '1');
     await tester.pumpWidget(const SizedBox());
   });
 

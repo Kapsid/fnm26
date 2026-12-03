@@ -143,18 +143,28 @@ class AssetSeedSource implements SeedSource {
   Future<({List<Nation> nations, List<Player> players})> dormant() async =>
       _dormant;
 
+  /// The decoded nations, kept: the seed loader asks on every launch check.
+  List<Nation>? _nations;
+
   @override
   Future<List<Nation>> nations() async {
-    final raw = await _bundle.loadString(_nationsAsset);
-    final list = jsonDecode(raw) as List<dynamic>;
-    return list
-        .map((e) => Nation.fromJson(e as Map<String, Object?>))
-        .toList(growable: false);
+    var decoded = _nations;
+    if (decoded == null) {
+      final raw = await _bundle.loadString(_nationsAsset);
+      final list = jsonDecode(raw) as List<dynamic>;
+      decoded = _nations = list
+          .map((e) => Nation.fromJson(e as Map<String, Object?>))
+          .toList(growable: false);
+    }
+    // A fresh list each time, as before: a caller may sort it in place.
+    return List.of(decoded, growable: false);
   }
 
   @override
   Future<List<Player>> players() async {
-    final raw = await _bundle.loadString(_playersAsset);
+    // Read once per (rare) pool rebuild: the multi-megabyte string is not
+    // worth keeping in the bundle's cache.
+    final raw = await _bundle.loadString(_playersAsset, cache: false);
     final list = jsonDecode(raw) as List<dynamic>;
     final base = list
         .map((e) => Player.fromJson(e as Map<String, Object?>))

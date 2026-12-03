@@ -37,6 +37,7 @@ export 'set_piece_taker_summary.dart';
 export 'silver_dock.dart';
 export 'stat_bar.dart';
 export 'tactical_chip.dart';
+export 'team_switcher.dart';
 export 'throw_in_style_picker.dart';
 export 'whole_text.dart';
 export 'word_safe_text.dart';

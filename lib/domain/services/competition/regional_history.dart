@@ -8,8 +8,8 @@ import 'package:fnm/domain/services/competition/real_history.dart';
 
 /// The real regional cups' past editions, mapped onto the game's names
 /// (country-level facts only), so a regional cup has a roll of honour from
-/// the first day: every Gulf Cup from 1970 and every Southeast Asian
-/// Championship from 1996.
+/// the first day: every Gulf Cup from 1970, every Southeast Asian
+/// Championship from 1996 and every Southern African Cup from 1997.
 ///
 /// As in [RealHistory], the champion leads the scoreline and an edition won
 /// on penalties is level. A two-legged final carries its aggregate. The
@@ -450,6 +450,248 @@ abstract final class RegionalHistory {
       finalHome: 4, // aggregate over two legs
       finalAway: 2,
     ),
+    // --- Southern African Cup (the real regional cup of Southern Africa,
+    // filed from 1997; 2010-2012, 2014 and 2020 were not played).
+    (
+      year: 1997,
+      competition: 'Southern African Cup',
+      hosts: [''],
+      champion: 'Zambia',
+      runnerUp: 'Namibia',
+      third: 'Mozambique',
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    (
+      year: 1998,
+      competition: 'Southern African Cup',
+      hosts: [''],
+      champion: 'Zambia',
+      runnerUp: 'Zimbabwe',
+      third: 'Angola',
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    (
+      year: 1999,
+      competition: 'Southern African Cup',
+      hosts: [''],
+      champion: 'Angola',
+      runnerUp: 'Namibia',
+      third: null,
+      finalHome: 2, // aggregate over two legs
+      finalAway: 1,
+    ),
+    (
+      year: 2000,
+      competition: 'Southern African Cup',
+      hosts: [''],
+      champion: 'Zimbabwe',
+      runnerUp: 'Lesotho',
+      third: null,
+      finalHome: 6, // aggregate over two legs
+      finalAway: 0,
+    ),
+    (
+      year: 2001,
+      competition: 'Southern African Cup',
+      hosts: [''],
+      champion: 'Angola',
+      runnerUp: 'Zimbabwe',
+      third: null,
+      finalHome: 1, // aggregate over two legs
+      finalAway: 0,
+    ),
+    (
+      year: 2002,
+      competition: 'Southern African Cup',
+      hosts: [''],
+      champion: 'South Africa',
+      runnerUp: 'Malawi',
+      third: null,
+      finalHome: 4, // aggregate over two legs
+      finalAway: 1,
+    ),
+    (
+      year: 2003,
+      competition: 'Southern African Cup',
+      hosts: [''],
+      champion: 'Zimbabwe',
+      runnerUp: 'Malawi',
+      third: null,
+      finalHome: 4, // aggregate over two legs
+      finalAway: 1,
+    ),
+    (
+      year: 2004,
+      competition: 'Southern African Cup',
+      hosts: [''],
+      champion: 'Angola',
+      runnerUp: 'Zambia',
+      third: null,
+      finalHome: 0, // Angola won on penalties
+      finalAway: 0,
+    ),
+    (
+      year: 2005,
+      competition: 'Southern African Cup',
+      hosts: [''],
+      champion: 'Zimbabwe',
+      runnerUp: 'Zambia',
+      third: null,
+      finalHome: 1,
+      finalAway: 0,
+    ),
+    (
+      year: 2006,
+      competition: 'Southern African Cup',
+      hosts: [''],
+      champion: 'Zambia',
+      runnerUp: 'Angola',
+      third: null,
+      finalHome: 2,
+      finalAway: 0,
+    ),
+    (
+      year: 2007,
+      competition: 'Southern African Cup',
+      hosts: [''],
+      champion: 'South Africa',
+      runnerUp: 'Zambia',
+      third: null,
+      finalHome: 0, // South Africa won on penalties
+      finalAway: 0,
+    ),
+    (
+      year: 2008,
+      competition: 'Southern African Cup',
+      hosts: ['South Africa'],
+      champion: 'South Africa',
+      runnerUp: 'Mozambique',
+      third: 'Zambia',
+      finalHome: 2,
+      finalAway: 1,
+    ),
+    (
+      year: 2009,
+      competition: 'Southern African Cup',
+      hosts: ['Zimbabwe'],
+      champion: 'Zimbabwe',
+      runnerUp: 'Zambia',
+      third: 'Mozambique',
+      finalHome: 3,
+      finalAway: 1,
+    ),
+    (
+      year: 2013,
+      competition: 'Southern African Cup',
+      hosts: ['Zambia'],
+      champion: 'Zambia',
+      runnerUp: 'Zimbabwe',
+      third: 'South Africa',
+      finalHome: 2,
+      finalAway: 0,
+    ),
+    (
+      year: 2015,
+      competition: 'Southern African Cup',
+      hosts: ['South Africa'],
+      champion: 'Namibia',
+      runnerUp: 'Mozambique',
+      third: 'Madagascar',
+      finalHome: 2,
+      finalAway: 0,
+    ),
+    (
+      year: 2016,
+      competition: 'Southern African Cup',
+      hosts: ['Namibia'],
+      champion: 'South Africa',
+      runnerUp: 'Botswana',
+      third: 'Eswatini',
+      finalHome: 3,
+      finalAway: 2,
+    ),
+    (
+      year: 2017,
+      competition: 'Southern African Cup',
+      hosts: ['South Africa'],
+      champion: 'Zimbabwe',
+      runnerUp: 'Zambia',
+      third: 'Tanzania',
+      finalHome: 3,
+      finalAway: 1,
+    ),
+    (
+      year: 2018,
+      competition: 'Southern African Cup',
+      hosts: ['South Africa'],
+      champion: 'Zimbabwe',
+      runnerUp: 'Zambia',
+      third: 'Lesotho',
+      finalHome: 4, // after extra time
+      finalAway: 2,
+    ),
+    (
+      year: 2019,
+      competition: 'Southern African Cup',
+      hosts: ['South Africa'],
+      champion: 'Zambia',
+      runnerUp: 'Botswana',
+      third: 'Zimbabwe',
+      finalHome: 1,
+      finalAway: 0,
+    ),
+    (
+      year: 2021,
+      competition: 'Southern African Cup',
+      hosts: ['South Africa'],
+      champion: 'South Africa',
+      runnerUp: 'Senegal',
+      third: 'Eswatini',
+      finalHome: 0, // South Africa won on penalties
+      finalAway: 0,
+    ),
+    (
+      year: 2022,
+      competition: 'Southern African Cup',
+      hosts: ['South Africa'],
+      champion: 'Zambia',
+      runnerUp: 'Namibia',
+      third: 'Senegal',
+      finalHome: 1, // after extra time
+      finalAway: 0,
+    ),
+    (
+      year: 2023,
+      competition: 'Southern African Cup',
+      hosts: ['South Africa'],
+      champion: 'Zambia',
+      runnerUp: 'Lesotho',
+      third: 'South Africa',
+      finalHome: 1,
+      finalAway: 0,
+    ),
+    (
+      year: 2024,
+      competition: 'Southern African Cup',
+      hosts: ['South Africa'],
+      champion: 'Angola',
+      runnerUp: 'Namibia',
+      third: 'Mozambique',
+      finalHome: 5,
+      finalAway: 0,
+    ),
+    (
+      year: 2025,
+      competition: 'Southern African Cup',
+      hosts: ['South Africa'],
+      champion: 'Angola',
+      runnerUp: 'South Africa',
+      third: 'Comoros',
+      finalHome: 3,
+      finalAway: 0,
+    ),
   ];
 
   /// The two beaten semi-finalists of the editions that had no third place
@@ -474,6 +716,15 @@ abstract final class RegionalHistory {
     'Southeast Asian Championship|2022': ('Indonesia', 'Malaysia'),
     'Southeast Asian Championship|2024': ('Philippines', 'Singapore'),
     'Southeast Asian Championship|2026': ('Malaysia', 'Singapore'),
+    'Southern African Cup|1999': ('Eswatini', 'Zambia'),
+    'Southern African Cup|2000': ('South Africa', 'Angola'),
+    'Southern African Cup|2001': ('Malawi', 'Zambia'),
+    'Southern African Cup|2002': ('Eswatini', 'Zambia'),
+    'Southern African Cup|2003': ('Zambia', 'Eswatini'),
+    'Southern African Cup|2004': ('Mozambique', 'Zimbabwe'),
+    'Southern African Cup|2005': ('South Africa', 'Angola'),
+    'Southern African Cup|2006': ('Botswana', 'Zimbabwe'),
+    'Southern African Cup|2007': ('Botswana', 'Mozambique'),
   };
 
   /// Files every edition [comp] does not hold yet for [careerId], resolving
@@ -517,4 +768,16 @@ abstract final class RegionalHistory {
 
   /// The last edition on file, by which a save tells it holds the history.
   static HistoryEdition get latest => editions.last;
+
+  /// Each cup's last edition on file: a save missing any of them is seeded
+  /// (a save made before the Southern African Cup holds the Asian cups'
+  /// history but not its).
+  static List<HistoryEdition> get latestOfEachCup {
+    final byCup = <String, HistoryEdition>{};
+    for (final e in editions) {
+      final seen = byCup[e.competition];
+      if (seen == null || e.year > seen.year) byCup[e.competition] = e;
+    }
+    return byCup.values.toList();
+  }
 }

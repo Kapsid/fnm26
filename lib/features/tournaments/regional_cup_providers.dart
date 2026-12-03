@@ -29,7 +29,7 @@ typedef RegionalCupData = ({
   Map<int, String> playerNames,
 });
 
-/// The regional cup lettered [letter] (`G`, `A`) of career [careerId].
+/// The regional cup lettered [letter] (`G`, `A`, `S`) of career [careerId].
 final AutoDisposeFutureProviderFamily<
   RegionalCupData?,
   ({int careerId, String letter})
@@ -59,6 +59,7 @@ regionalCupProvider = FutureProvider.autoDispose
         careerId,
         career.cyclePointer,
         wcYear,
+        cup,
       );
 
       // The cycle's latest edition on the calendar.
@@ -86,6 +87,7 @@ regionalCupProvider = FutureProvider.autoDispose
         );
         final r = RegionalCups.roundsOf(cup);
         for (final code in [
+          r.quarter,
           r.semi,
           r.semiLeg1,
           r.semiLeg2,
@@ -110,7 +112,7 @@ regionalCupProvider = FutureProvider.autoDispose
       final nextYear = [
         ...years,
         // Every cycle a rollover opens is on the 1.1.2 calendar.
-        ...RegionalCups.yearsOf(wcYear + 4, cal2: true),
+        ...RegionalCups.yearsOfCup(cup, wcYear + 4, cal2: true),
       ].firstWhere((y) => y >= today && y != year, orElse: () => years.last);
       final honours =
           (await comp.honours(

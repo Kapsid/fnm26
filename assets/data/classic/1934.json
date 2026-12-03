@@ -1,0 +1,241 @@
+{
+ "year": 1934,
+ "free": true,
+ "hosts": [
+  26
+ ],
+ "hostLabel": "italy",
+ "opener": "1934-05-27",
+ "calendar": {
+  "gaps": [
+   1
+  ],
+  "knockouts": {
+   "R16": [
+    0,
+    0
+   ],
+   "QF": [
+    4,
+    4
+   ],
+   "SF": [
+    7,
+    7
+   ],
+   "3RD": [
+    11,
+    11
+   ],
+   "FINAL": [
+    14,
+    14
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 26,
+   "city": "Rome",
+   "seats": 50000
+  },
+  {
+   "host": 26,
+   "city": "Milan",
+   "seats": 35000
+  },
+  {
+   "host": 26,
+   "city": "Turin",
+   "seats": 65000
+  },
+  {
+   "host": 26,
+   "city": "Genoa",
+   "seats": 30000
+  },
+  {
+   "host": 26,
+   "city": "Florence",
+   "seats": 47000
+  },
+  {
+   "host": 26,
+   "city": "Bologna",
+   "seats": 50000
+  },
+  {
+   "host": 26,
+   "city": "Naples",
+   "seats": 40000
+  },
+  {
+   "host": 26,
+   "city": "Trieste",
+   "seats": 20000
+  }
+ ],
+ "openingCity": "Rome",
+ "finalCity": "Rome",
+ "groups": {},
+ "teams": [
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 87,
+   "star": 91,
+   "depth": 81,
+   "style": "defensive"
+  },
+  {
+   "nation": 99,
+   "code": "USA",
+   "overall": 70,
+   "star": 74,
+   "depth": 63,
+   "style": "physical"
+  },
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 82,
+   "star": 88,
+   "depth": 75,
+   "style": "balanced"
+  },
+  {
+   "nation": 58,
+   "code": "BRA",
+   "overall": 77,
+   "star": 83,
+   "depth": 70,
+   "style": "flair",
+   "primary": "#FFFFFF",
+   "secondary": "#1C3F94"
+  },
+  {
+   "nation": 4,
+   "code": "AUT",
+   "overall": 85,
+   "star": 90,
+   "depth": 79,
+   "style": "possession",
+   "primary": "#FFFFFF",
+   "secondary": "#000000"
+  },
+  {
+   "nation": 18,
+   "code": "FRA",
+   "overall": 76,
+   "star": 80,
+   "depth": 69,
+   "style": "balanced"
+  },
+  {
+   "nation": 23,
+   "code": "HUN",
+   "overall": 81,
+   "star": 85,
+   "depth": 74,
+   "style": "possession"
+  },
+  {
+   "nation": 115,
+   "code": "EGY",
+   "overall": 68,
+   "star": 73,
+   "depth": 61,
+   "style": "counter"
+  },
+  {
+   "nation": 215,
+   "code": "TCH",
+   "overall": 83,
+   "star": 88,
+   "depth": 76,
+   "style": "possession"
+  },
+  {
+   "nation": 43,
+   "code": "ROU",
+   "overall": 74,
+   "star": 78,
+   "depth": 67,
+   "style": "balanced"
+  },
+  {
+   "nation": 52,
+   "code": "SUI",
+   "overall": 78,
+   "star": 82,
+   "depth": 71,
+   "style": "defensive"
+  },
+  {
+   "nation": 36,
+   "code": "NED",
+   "overall": 77,
+   "star": 81,
+   "depth": 70,
+   "style": "balanced"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 82,
+   "star": 86,
+   "depth": 75,
+   "style": "direct"
+  },
+  {
+   "nation": 7,
+   "code": "BEL",
+   "overall": 74,
+   "star": 78,
+   "depth": 67,
+   "style": "balanced"
+  },
+  {
+   "nation": 51,
+   "code": "SWE",
+   "overall": 78,
+   "star": 82,
+   "depth": 71,
+   "style": "direct"
+  },
+  {
+   "nation": 56,
+   "code": "ARG",
+   "overall": 77,
+   "star": 81,
+   "depth": 70,
+   "style": "flair"
+  }
+ ],
+ "result": {
+  "champion": 26,
+  "runnerUp": 215,
+  "third": 20,
+  "fourth": 4
+ },
+ "winPoints": 2,
+ "bracket": [
+  26,
+  99,
+  50,
+  58,
+  4,
+  18,
+  23,
+  115,
+  215,
+  43,
+  52,
+  36,
+  20,
+  7,
+  51,
+  56
+ ],
+ "replays": true
+}

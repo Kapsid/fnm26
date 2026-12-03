@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -569,6 +570,9 @@ class _PinPainter extends CustomPainter {
   final bool picking;
   final TextScaler textScaler;
 
+  /// Each label laid out once per painter, not on every pan and zoom frame.
+  final Map<(String, Color), TextPainter> _labels = {};
+
   Offset _at(Offset plane) {
     final z = zoom;
     final p = fit.apply(plane);
@@ -715,7 +719,7 @@ class _PinPainter extends CustomPainter {
     Rect screen, {
     Color color = AppColors.onSurface,
   }) {
-    final tp = TextPainter(
+    final tp = _labels[(text, color)] ??= TextPainter(
       text: TextSpan(
         text: text,
         style: AppTypography.labelSmall.copyWith(
@@ -752,7 +756,16 @@ class _PinPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PinPainter old) => true;
+  bool shouldRepaint(_PinPainter old) =>
+      !identical(old.geo, geo) ||
+      old.fit != fit ||
+      !identical(old.zoom, zoom) ||
+      !listEquals(old.pins, pins) ||
+      !mapEquals(old.offsets, offsets) ||
+      !listEquals(old.candidates, candidates) ||
+      !setEquals(old.haloCities, haloCities) ||
+      old.picking != picking ||
+      old.textScaler != textScaler;
 }
 
 /// A far outpost (Madeira for Portugal) in a small fixed frame of its own.

@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/config/ui_language.dart' show uiLanguageCodeProvider;
 import 'package:fnm/core/util/sponsor_label.dart';
 import 'package:fnm/data/data_providers.dart';
@@ -16,6 +17,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/repositories/player_repository.dart'
     show namePoolsV7Kind;
@@ -41,6 +43,9 @@ import 'package:fnm/domain/services/world_managers/manager_relation.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart'
     show PackYAccount;
+import 'package:fnm/domain/services/youth/youth_calendar.dart';
+import 'package:fnm/features/federation/stadiums2_providers.dart'
+    show stadiumFansShift;
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart'
@@ -53,6 +58,7 @@ import 'package:fnm/features/settings/settings_providers.dart'
 import 'package:fnm/features/squad/camp_scandal_providers.dart';
 import 'package:fnm/features/squad/grievance_providers.dart';
 import 'package:fnm/features/squad/international_retirement_providers.dart';
+import 'package:fnm/features/squad/youth_team_providers.dart' show youthLevels;
 import 'package:fnm/features/tactics/tactics_providers.dart'
     show squadDataProvider;
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
@@ -779,6 +785,40 @@ Future<YTimeline> _feedOf(
     );
   }
 
+  // One of our youth sides winning its championship (youth teams stage 4):
+  // the wire and the fans, dated on its final. Not a milestone: the stands'
+  // mood is read from senior football alone. Recent titles only, like the
+  // retirements above.
+  if (ref.watch(youthTeamsEnabledProvider)) {
+    final youth = ref.watch(youthCompetitionRepositoryProvider);
+    final honours = await youth.honours(careerId);
+    for (final level in youthLevels) {
+      final teamId = TeamId.of(career.nationId, level);
+      if (!honours.any((h) => h.championId == teamId)) continue;
+      final finals = {
+        for (final f in await youth.fixturesForTeam(careerId, teamId))
+          if (f.stage == YouthStage.finalMatch) f.edition.key: f.date,
+      };
+      for (final h in honours) {
+        if (h.championId != teamId) continue;
+        final key = '${h.competition}:${h.year}';
+        final on = finals[key];
+        if (on == null || on.isAfter(career.inGameDate)) continue;
+        if (career.inGameDate.difference(on).inDays > 4 * 365) continue;
+        posts.addAll(
+          YFeed.forEvent(
+            template: YTemplate.youthTitle,
+            args: [level.name, key],
+            date: on,
+            key: 'youthTitle:$key',
+            nation: nation,
+            seed: career.rngSeed,
+          ),
+        );
+      }
+    }
+  }
+
   // WHO is in the squad, and who they are playing next. The same two
   // readings the conference is built on — see [squadStoriesProvider] —
   // so the room and the country are talking about one week rather than
@@ -1325,7 +1365,11 @@ final AutoDisposeFutureProviderFamily<FanMoodReading, int> fanMoodProvider =
       final milestones = await ref.watch(
         yMilestonesProvider(careerId).future,
       );
+      // The stadiums of 1.2.0 (0 with the flag off): the ticket price and
+      // the venue experiments won.
+      final shift = await stadiumFansShift(ref, career);
       return FanMood.of(
+        shift: shift,
         results: [
           for (final j in judged)
             (

@@ -19434,7 +19434,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'Tüm klasik turnuvalar: 1982, 1986, 1990, 2002 ve 2010 Dünya Şampiyonalarını da gerçek kuralarıyla yeniden oyna.';
+      'Tüm klasik turnuvalar: 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 ve 2010 Dünya Şampiyonalarını da gerçek kuralarıyla yeniden oyna.';
 
   @override
   String get editorClassicBlurb =>
@@ -19581,4 +19581,1185 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'İlk on birlerinden biri sık sık sakatlanıyor.';
+
+  @override
+  String get teamU21Label => 'U21';
+
+  @override
+  String get teamU19Label => 'U19';
+
+  @override
+  String get youthTeamsTitle => 'Genç milli takımlar';
+
+  @override
+  String get youthTeamRunByYou => 'Bu takımı siz yönetiyorsunuz';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return '$year ve sonrası doğumlular';
+  }
+
+  @override
+  String get youthTeamSquad => 'Kadro';
+
+  @override
+  String get youthTeamShortSquad =>
+      'Yeterli uygun oyuncu yok: alt yaş grubundan tamamlandı';
+
+  @override
+  String get youthTeamReleasedToSenior => 'A takıma verildi';
+
+  @override
+  String get youthTacticFollowSenior => 'A takım gibi oynasın';
+
+  @override
+  String get youthPhilosophyTitle => 'Felsefe';
+
+  @override
+  String get youthPhilosophyResults => 'Önce sonuç';
+
+  @override
+  String get youthPhilosophyBalanced => 'Dengeli';
+
+  @override
+  String get youthPhilosophyDevelopment => 'En gençlere şans';
+
+  @override
+  String get youthSetupIntro =>
+      'Her takımı federasyonun teknik direktörüne bırakın ya da kendiniz yönetin. Bunu istediğiniz zaman değiştirebilirsiniz.';
+
+  @override
+  String get youthSetupRunMyself => 'Kendim yöneteceğim';
+
+  @override
+  String get youthSetupCoach => 'Teknik direktör';
+
+  @override
+  String get youthSetupCoachSub =>
+      'Federasyonun teknik direktörü kadroyu seçer ve maçları yönetir';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'Teknik direktörün seviyesi: $tier, Gençlik Akademisi seviyesine göre';
+  }
+
+  @override
+  String get youthTeamRunByCoach =>
+      'Bu takımı federasyonun teknik direktörü yönetiyor';
+
+  @override
+  String get youthCoachReadOnly =>
+      'Bu takımı federasyonun teknik direktörü yönetiyor. Taktiğini ve kadrosunu değiştirmek için kendiniz yönetin.';
+
+  @override
+  String get teamSeniorLabel => 'A Milli';
+
+  @override
+  String get hubEventYouthSetupSub =>
+      'U21 ve U19 takımlarını kimin yöneteceğini seçin';
+
+  @override
+  String get tourYouthBody =>
+      'Her genç milli takımı federasyonun teknik direktörüne bırakın ya da kendiniz yönetin. Bunu istediğiniz zaman değiştirebilirsiniz.';
+
+  @override
+  String get youthUseOwnTactic => 'Kendi taktiğimizi kullan';
+
+  @override
+  String get youthSetupFollow => 'Genç takım sonuçlarını takip et';
+
+  @override
+  String get youthSetupFollowSub =>
+      'Genç takım sonuçları fikstürde ve sonuçlarda görünür';
+
+  @override
+  String get youthSetupPopups => 'Bildirimler ve mesajlar';
+
+  @override
+  String get youthSetupPopupsSub =>
+      'Her genç takım maçından sonra kısa bir rapor';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'Havuz $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return '$team havuzundan bırak';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return '$count oyuncu bırak';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: havuzda çok fazla oyuncu var';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return '$team havuzunda $count oyuncu var, kapasite $max. İhtiyacınız olmayanları genç milli takımlar ekranından bırakın.';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String team) {
+    return 'Teknik direktör $team havuzunu daraltıyor';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'Havuzu $max kişide tutmak için teknik direktör şu oyuncuları bıraktı: $names.';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'Genç milli takımları kim yönetecek?';
+
+  @override
+  String get youthSetupBack => 'Geri';
+
+  @override
+  String get youthSetupContinue => 'Devam';
+
+  @override
+  String get youthHubTitle => 'Gençlik merkezi';
+
+  @override
+  String get youthTabOverview => 'Genel bakış';
+
+  @override
+  String get youthTabPyramid => 'Piramit';
+
+  @override
+  String get youthBadgeCoach => 'TEKNİK DİREKTÖR';
+
+  @override
+  String get youthBadgeMine => 'BEN YÖNETİYORUM';
+
+  @override
+  String get youthNoForm => 'Henüz maç yok';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return '$team havuzu sınırı $count aşıyor. Oyuncu bırakmak için dokunun';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'Sıradaki maçlar';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'Gençler şampiyonaları yakında başlıyor: maçlar burada görünecek.';
+
+  @override
+  String get youthKnockingTitle => 'A takımın kapısını çalanlar';
+
+  @override
+  String youthYearGain(int count) {
+    return 'Bu yıl +$count';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'Turnuvalar';
+
+  @override
+  String get youthCompetitionsEmpty =>
+      'Henüz süren bir gençler şampiyonası yok.';
+
+  @override
+  String get youthInstructionsTitle => 'Teknik direktöre talimatlarınız';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'A takım: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'Oyuncular sisteme alışkanlıklarını A takıma taşır.';
+
+  @override
+  String get youthPriorityTitle => 'Öncelikli oyuncular';
+
+  @override
+  String get youthPriorityAdd => 'Ekle';
+
+  @override
+  String get youthReleaseForSenior => 'A takıma bırak: her zaman';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'Sınırı $count aşıyorsunuz. Sınırın altına inmek için oyuncu bırakın.';
+  }
+
+  @override
+  String get youthFilterSuggested => 'Bırakılması önerilen';
+
+  @override
+  String get youthFilterAll => 'Tümü';
+
+  @override
+  String get youthFilterMovingUp => 'U21\'e yükseliyor';
+
+  @override
+  String get youthRelease => 'Bırak';
+
+  @override
+  String get youthUndo => 'Geri al';
+
+  @override
+  String youthReleaseMore(int count) {
+    return '$count oyuncu daha bırakın';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'Yaş $age';
+  }
+
+  @override
+  String get compYouthU21 => 'Kıta U-21 Şampiyonası';
+
+  @override
+  String get compYouthU19 => 'Kıta U-19 Şampiyonası';
+
+  @override
+  String get compWorldU20 => 'Dünya U-20 Şampiyonası';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $opponent karşısında $score';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition. Goller: $scorers. En iyi oyuncu: $best. Sakatlıklar: $injuries.';
+  }
+
+  @override
+  String get youthReportNone => 'yok';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'Öneri: $name A takıma hazır.';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'Öneri: $name darbeden sonra dinlensin.';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'Öneri: bu yenilgiden sonra plan yeniden gözden geçirilmeli.';
+
+  @override
+  String get youthRecKeepGoing => 'Öneri: değişiklik yok, böyle devam.';
+
+  @override
+  String get youthTakeOverMatch => 'Maçı devral';
+
+  @override
+  String get youthLetAssistantPlay => 'Yardımcı oynatsın';
+
+  @override
+  String get compSouthernAfricanCup => 'Güney Afrika Kupası';
+
+  @override
+  String get matchTinySouthernAfrica => 'G. Afrika';
+
+  @override
+  String get tourZoneSouthernAfrica => 'GÜNEY AFRİKA';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'Bir sonraki turnuva Haziran ve Temmuz $year tarihlerinde oynanacak.';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return '$cup kuraları çekildi. Haziran sonunda rakiplerin $rivals; ev sahibi $host.';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: doğrudan çeyrek finale';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return '$cup kuraları çekildi. Altı seri başından biri olarak grup aşamasını atlıyor ve Temmuz\'da çeyrek finalde sahneye çıkıyorsun; ev sahibi $host.';
+  }
+
+  @override
+  String get achTitleSouthern => 'Güney Afrika Kupası Şampiyonu';
+
+  @override
+  String get achTitleSouthernDesc => 'Güney Afrika Kupası\'nı kazan.';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return '$cup eleme kurası';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return '$cup $year elemeleri kurası çekildi. Grubun: $rivals. Grup birincileri ve en iyi ikinciler turnuvaya katılacak.';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup, ikinci turnuva';
+  }
+
+  @override
+  String get resultsStageFirstRound => 'İlk tur';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'Asya ilk turu: $opponent ile iki maç';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'Eylül\'de iç sahada ve deplasmanda. Toplamda kazanan ikinci turun gruplarına çıkar; kaybeden dünya şampiyonası elemelerine veda eder ama kıta şampiyonasında yer almak için oynamaya devam eder.';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'İkinci tur kurası çekildi. Grubun: $rivals. Her grubun ilk ikisi dünya şampiyonası elemelerinin üçüncü turuna ve doğrudan $cup turnuvasına gider; diğerleri $cup için oynamaya devam eder.';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'Play-off turu: $opponent ile iki maç';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'Eylül\'de iç sahada ve deplasmanda, $cup elemelerinin son turunda yer almak için. Toplamda eşitlikte uzatma ve penaltılar oynanır.';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return '$cup elemelerinin son turu kurası çekildi. Grubun: $rivals. Yalnızca grup birincileri turnuvaya katılacak.';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'Dünya şampiyonası hayali sona erdi';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return '$year dünya şampiyonası elemelerinden elendik. $cup için mücadele sürüyor.';
+  }
+
+  @override
+  String get campaignFallenGiantTitle => 'Düşen Dev';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'İspanya, 40. sıradan, yalnızca 22 yaş altıyla, iki dönem';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'Federasyondaki bir skandal eski kuşağı devirdi: tüm deneyimli oyuncular cezalı ve bir zamanlar dünyaya hükmeden ülke sıralamada 40. sıradan başlıyor. Yönetim formayı gençlere teslim etti. İki dönem boyunca yalnızca 22 yaşından küçük oyuncuları seçebilirsin ve basın şimdiden büyük yeniden yapılanmadan söz ediyor. Onları bir Dünya Şampiyonası\'na, sonra yarı finale ve gençler hazırsa şampiyonluğa taşı.';
+
+  @override
+  String get campaignFallenGiantGoal =>
+      'İki dönem içinde Dünya Şampiyonası\'nı kazan';
+
+  @override
+  String get campaignStars1FallenGiant =>
+      'Bir Dünya Şampiyonası\'na katılma hakkı kazan';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'Bir Dünya Şampiyonası\'nda yarı finale çık';
+
+  @override
+  String get campaignStars3FallenGiant => 'Dünya Şampiyonası\'nı kazan';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'Kural: yalnızca $age yaşından küçük oyuncular seçilebilir; seçimi sen de yapsan, senin yerine başkası da yapsa. Bir oyuncu $age yaşına girdiği sezon kadro dışı kalır.';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'Yalnızca $age yaş altı: eski kuşak cezalı ve $age yaş ve üstü kimse davet edilemez.';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'Yönetim buna yüzyılın yeniden yapılanması diyor ve basın artık skandalı sormuyor.';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'Yeniden yapılanma bitmedi. Yönetim sabrın için teşekkür ediyor; güvendiğin gençler bunu unutmayacak.';
+
+  @override
+  String get campaignAntarcticaTitle => 'Antarktika XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'Antarktika, araştırma istasyonu personelinden bir kadroyla Okyanusya\'ya katılıyor, elli döngü boyunca';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'Okyanusya\'nın en yeni üyesinin ne şehirleri ne kulüpleri ne de futbol geçmişi var. Kadrosu araştırma istasyonlarının bilim insanları, mühendisleri, aşçıları ve pilotları; iç saha maçlarını dünyanın ucunda donmuş sahalarda oynuyor. Her puan bir başarı. Onları gidebilecekleri en uzak yere götür: ilk puan, ilk galibiyet ve bir gün Okyanusya elemelerinin final turu.';
+
+  @override
+  String get campaignAntarcticaGoal => 'Antarktika\'ya ilk puanını kazandır';
+
+  @override
+  String get campaignStars1Antarctica => 'Resmi bir maçta ilk puanı al';
+
+  @override
+  String get campaignStars2Antarctica => 'İlk resmi maçı kazan';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'Okyanusya\'nın Dünya Şampiyonası elemelerinde final turuna çık';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'İstasyonlar haberi telsizden duydu. Buzun bir yerinde bir aşçı hâlâ kutluyor.';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'Bu sefer buz kazandı. İstasyonlar yine de seninle gurur duyuyor.';
+
+  @override
+  String get campaignFirstGoal => 'İlk resmi gol';
+
+  @override
+  String get campaignFirstPoint => 'İlk puan';
+
+  @override
+  String get campaignFirstWin => 'İlk galibiyet';
+
+  @override
+  String get campaignFirstFinalRound => 'Okyanusya final turu';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'Sıradaki: $milestone';
+  }
+
+  @override
+  String get classicNationEastGermany => 'Doğu Almanya';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Hollanda Doğu Hint Adaları';
+
+  @override
+  String get classicFinalRound => 'Final grubu';
+
+  @override
+  String get classicReplay => 'Tekrar maçı';
+
+  @override
+  String get classicRuleKnockout => 'İlk turdan itibaren eleme usulü';
+
+  @override
+  String get classicRuleReplays =>
+      'Uzatmalardan sonra berabere biten maç tekrarlanır';
+
+  @override
+  String get classicRuleSeeded =>
+      'Her grupta iki seri başı, yalnızca seri başı olmayanlarla oynar';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Final yok: dört takımlı final grubu şampiyonu belirler';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'İkinci grup aşaması: iki galibi finalde karşılaşır';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Üçüncülük maçı yok';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) sakatlandı';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches maç',
+      one: '1 maç',
+    );
+    return '$name ($team) sakatlandı ve $_temp0 forma giyemeyecek. A Milli Takım\'da da forma giyemeyecek.';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'Sakat ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'Klasik görünüm';
+
+  @override
+  String get pitchViewImmersive => 'Sürükleyici görünüm';
+
+  @override
+  String msgStadiumEmptyTitle(String stadium) {
+    return '$stadium içinde boş koltuklar';
+  }
+
+  @override
+  String msgStadiumEmptyBody(String stadium, int percent) {
+    return 'Gazeteler boşlukları sayıyor: $stadium yalnızca %$percent doluydu. Yarı boş bir stat takıma daha az destek verir ve ülke bunu fark etti.';
+  }
+
+  @override
+  String msgStadiumMovedTitle(String stadium) {
+    return 'Maç $stadium statından alındı';
+  }
+
+  @override
+  String msgStadiumMovedBody(String from, String to) {
+    return '$from zemininde oynanamadı, bu yüzden maç $to statında oynandı. Zemini stat sayfasından onarın.';
+  }
+
+  @override
+  String get st2Title => 'Statlar';
+
+  @override
+  String st2Overline(String nation) {
+    return 'Federasyon · $nation';
+  }
+
+  @override
+  String get st2Attendance => 'Seyirci';
+
+  @override
+  String st2FillChange(String change) {
+    return 'geçen döngüye göre $change';
+  }
+
+  @override
+  String get st2NoCrowdYet => 'henüz iç saha maçı yok';
+
+  @override
+  String get st2GatePerMatch => 'Hasılat/maç';
+
+  @override
+  String get st2ForWorks => 'İnşaat için';
+
+  @override
+  String get st2FreeFunds => 'serbest fon';
+
+  @override
+  String get st2AttendanceLink => 'Seyirci ve bilet fiyatları';
+
+  @override
+  String get st2National => 'Ulusal';
+
+  @override
+  String st2CityLevel(String city, int level) {
+    return '$city · seviye $level';
+  }
+
+  @override
+  String get st2Seats => 'koltuk';
+
+  @override
+  String get st2Filled => 'doluluk';
+
+  @override
+  String get st2Condition => 'durum';
+
+  @override
+  String st2OtherGrounds(int count) {
+    return 'Diğer statlar · $count';
+  }
+
+  @override
+  String get st2BuildNew => '+ Yeni inşa et';
+
+  @override
+  String st2GroundSub(String city, String seats, int percent) {
+    return '$city · $seats · %$percent dolu';
+  }
+
+  @override
+  String st2GroundSubNone(String city, String seats) {
+    return '$city · $seats · henüz maç yok';
+  }
+
+  @override
+  String get st2TagKotel => 'kazan';
+
+  @override
+  String st2TagRebuild(int percent) {
+    return 'yenileme %$percent';
+  }
+
+  @override
+  String st2TagCondition(int value) {
+    return 'durum $value';
+  }
+
+  @override
+  String get st2TagNewRegion => 'yeni bölge';
+
+  @override
+  String get st2TagUsual => 'olağan';
+
+  @override
+  String get st2TagRisk => 'risk';
+
+  @override
+  String get st2TagExperiment => 'deneme';
+
+  @override
+  String st2ArtLabel(String ground) {
+    return '$ground çizimi';
+  }
+
+  @override
+  String get st2FanZoneSign => 'TARAFTAR ALANI';
+
+  @override
+  String get st2DetailTitle => 'Stat ayrıntısı';
+
+  @override
+  String st2NationalSub(String city) {
+    return 'Ulusal stat · $city';
+  }
+
+  @override
+  String get st2Day => 'Gündüz';
+
+  @override
+  String get st2Night => 'Gece';
+
+  @override
+  String get st2TabCondition => 'Durum';
+
+  @override
+  String get st2TabAttendance => 'Seyirci';
+
+  @override
+  String get st2TabHistory => 'Geçmiş';
+
+  @override
+  String get st2TotalCondition => 'Genel durum';
+
+  @override
+  String get st2PartPitch => 'Zemin';
+
+  @override
+  String get st2PartStands => 'Tribünler';
+
+  @override
+  String get st2PartRoof => 'Çatı';
+
+  @override
+  String get st2PartFacilities => 'Tesisler ve VIP';
+
+  @override
+  String get st2PartAccess => 'Ulaşım';
+
+  @override
+  String get st2PitchNote =>
+      'Zemin her maçta aşınır. 50\'nin altında oyun bozulur; 25\'in altında maç başka yere alınır.';
+
+  @override
+  String get st2Capacity => 'Kapasite';
+
+  @override
+  String st2LevelOfFive(int level) {
+    return 'seviye $level/5';
+  }
+
+  @override
+  String get st2Upkeep => 'Bakım / döngü';
+
+  @override
+  String get st2UpkeepNote => 'yaşla artar';
+
+  @override
+  String get st2Rebuild => 'Yenile ve geliştir';
+
+  @override
+  String st2RepairCost(String cost) {
+    return 'Onar · $cost';
+  }
+
+  @override
+  String st2RepairAsk(String cost) {
+    return '$cost karşılığında onarılsın mı? Serbest fondan ödenir.';
+  }
+
+  @override
+  String get st2RepairGo => 'Onar';
+
+  @override
+  String get st2Repaired => 'Bu döngüde onarıldı';
+
+  @override
+  String get st2Last6 => 'Burada son 6 maç';
+
+  @override
+  String get st2NoMatchesHere => 'Burada henüz iç saha maçı yok.';
+
+  @override
+  String st2HomeRecord(int won, int drawn, int lost) {
+    return 'Buradaki iç saha karnesi: $won galibiyet, $drawn beraberlik, $lost mağlubiyet.';
+  }
+
+  @override
+  String get st2FullBoost =>
+      'Dolu ve gürültülü bir stat takıma daha güçlü bir iç saha avantajı verir.';
+
+  @override
+  String st2CycleN(int n) {
+    return 'Döngü $n';
+  }
+
+  @override
+  String st2HistoryModule(String module) {
+    return 'Sipariş edildi: $module';
+  }
+
+  @override
+  String get st2HistoryBuilt => 'Stat inşa edildi';
+
+  @override
+  String st2HistoryEnlarged(String seats) {
+    return '$seats koltuğa genişletildi';
+  }
+
+  @override
+  String st2HistoryReduced(String seats) {
+    return '$seats koltuğa küçültüldü';
+  }
+
+  @override
+  String st2HistoryRecord(String crowd, String opponent) {
+    return 'Seyirci rekoru $crowd (rakip: $opponent)';
+  }
+
+  @override
+  String get st2NoHistory => 'Burada henüz inşaat yapılmadı.';
+
+  @override
+  String get st2RebuildTitle => 'Stat yenilemesi';
+
+  @override
+  String get st2ModSecondTier => 'İkinci kat tribün';
+
+  @override
+  String get st2ModRoof => 'Tribünlere çatı';
+
+  @override
+  String get st2ModHybrid => 'Hibrit zemin ve ısıtma';
+
+  @override
+  String get st2ModLights => 'Yeni ışıklandırma';
+
+  @override
+  String get st2ModVip => 'VIP locaları ve tesisler';
+
+  @override
+  String get st2ModFanZone => 'Taraftar alanı ve ulaşım';
+
+  @override
+  String st2EffSecondTier(String seats) {
+    return '+$seats koltuk · inşaat kapasiteyi bir döngü düşürür';
+  }
+
+  @override
+  String get st2EffRoof => 'atmosfer +%6 · yağmur ve rüzgâr seyirciyi kaçırmaz';
+
+  @override
+  String get st2EffHybrid => 'zemin hemen 95 · yarı hızla aşınır';
+
+  @override
+  String get st2EffLights => 'akşam maçları · bilet geliri +%4';
+
+  @override
+  String get st2EffVip => 'bilet geliri +%12 · birkaç koltuk eksilir';
+
+  @override
+  String get st2EffFanZone => 'doluluk +%5 · bölgeden ulaşım kolaylaşır';
+
+  @override
+  String get st2ReadyNow => 'hemen hazır';
+
+  @override
+  String st2ReadyCycles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count döngü sonra hazır',
+      one: 'gelecek döngüde hazır',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get st2Built => 'yapıldı';
+
+  @override
+  String get st2Building => 'yapılıyor';
+
+  @override
+  String get st2Cost => 'Maliyet';
+
+  @override
+  String get st2NoteNothing => 'Ne inşa edileceğini seçin.';
+
+  @override
+  String get st2NoteOk =>
+      'Şimdi serbest fondan ödenir. Artan bakım stat gelirlerinden düşülür.';
+
+  @override
+  String st2NoteOver(String funds, String over) {
+    return 'Yalnızca $funds serbest: $over eksik.';
+  }
+
+  @override
+  String get st2NoteThisCycle =>
+      'Her döngüde stat başına bir yenileme: burada zaten inşaat var.';
+
+  @override
+  String get st2NoteUnder => 'Bu stat hâlâ inşa ediliyor.';
+
+  @override
+  String get st2Order => 'İnşaatı sipariş et';
+
+  @override
+  String get st2OverBudget => 'Bütçe aşıldı';
+
+  @override
+  String get st2Ordered => 'İnşaat sipariş edildi.';
+
+  @override
+  String get st2VenueTitle => 'Stat seç';
+
+  @override
+  String st2VenueQuestion(String opponent) {
+    return '$opponent ile nerede oynuyoruz?';
+  }
+
+  @override
+  String get st2FanInterest => 'Taraftar ilgisi';
+
+  @override
+  String get st2InterestHigh => 'yüksek';
+
+  @override
+  String get st2InterestMid => 'orta';
+
+  @override
+  String get st2InterestLow => 'düşük';
+
+  @override
+  String get st2Form => 'Form';
+
+  @override
+  String get st2FormW => 'G';
+
+  @override
+  String get st2FormD => 'B';
+
+  @override
+  String get st2FormL => 'M';
+
+  @override
+  String get st2Opponent => 'Rakip';
+
+  @override
+  String st2VenueSub(String city, String seats) {
+    return '$city · $seats';
+  }
+
+  @override
+  String st2VenueSubNational(String city, String seats) {
+    return '$city · $seats · ulusal';
+  }
+
+  @override
+  String st2VenueSubSoldOut(String city, String seats, String interest) {
+    return '$city · $seats · kapalı gişe, talep $interest';
+  }
+
+  @override
+  String st2VenueSubCondition(String city, String seats, int value) {
+    return '$city · $seats · durum $value';
+  }
+
+  @override
+  String st2VenueSubNew(String city, String seats) {
+    return '$city · $seats · takım uzun süredir burada oynamadı';
+  }
+
+  @override
+  String get st2Crowd => 'seyirci';
+
+  @override
+  String get st2Atmosphere => 'atmosfer';
+
+  @override
+  String get st2Gate => 'hasılat';
+
+  @override
+  String get st2Board => 'Yönetim:';
+
+  @override
+  String get st2BoardUsual => 'Olağan seçim. Kimse soru sormaz.';
+
+  @override
+  String get st2BoardKotel =>
+      'Küçük, dolu ve gürültülü bir stat. Burada bir galibiyet yönetimi memnun eder.';
+
+  @override
+  String get st2BoardRisk =>
+      'Stat kötü durumda. Burada kaybedilen puanlar size yazılır.';
+
+  @override
+  String get st2BoardExperiment =>
+      'Yeni bir bölge. Galibiyet itibar kazandırır; mağlubiyet her zamankinden pahalıya patlar.';
+
+  @override
+  String st2Confirm(String ground) {
+    return '$ground statında oyna';
+  }
+
+  @override
+  String get st2NoVenue => 'Şu anda yer seçilecek bir iç saha maçı yok.';
+
+  @override
+  String get st2ChooseGround => 'Stat seç';
+
+  @override
+  String get st2AttTitle => 'Seyirci';
+
+  @override
+  String get st2FillAndForm => 'Doluluk ve form';
+
+  @override
+  String get st2LegendFill => 'doluluk';
+
+  @override
+  String get st2LegendForm => 'form';
+
+  @override
+  String get st2NoRows => 'Bu döngüde henüz iç saha seyircisi yok.';
+
+  @override
+  String get st2LagNote =>
+      'Seyirci sonuçlara yaklaşık iki maç geç tepki verir. Kaybedilen güven, gittiğinden daha yavaş geri gelir.';
+
+  @override
+  String get st2Factors => 'Talebi ne belirliyor';
+
+  @override
+  String get st2FactorsNone => 'Bir iç saha maçı yaklaştığında gösterilir.';
+
+  @override
+  String get st2FacForm => 'Takımın formu';
+
+  @override
+  String get st2FacAppeal => 'Rakibin cazibesi';
+
+  @override
+  String get st2FacOccasion => 'Maçın önemi';
+
+  @override
+  String get st2FacMood => 'Taraftar havası';
+
+  @override
+  String get st2FacCondition => 'Statın durumu';
+
+  @override
+  String get st2FacPrice => 'Bilet fiyatları';
+
+  @override
+  String get st2FacNovelty => 'Yeni bölge';
+
+  @override
+  String get st2FacWeather => 'Hava';
+
+  @override
+  String get st2Record => 'Döngü rekoru';
+
+  @override
+  String get st2Lowest => 'En düşük';
+
+  @override
+  String st2RecordSub(String opponent, String ground) {
+    return '$opponent · $ground';
+  }
+
+  @override
+  String st2LowestSub(String opponent, String city, int percent) {
+    return '$opponent · $city (%$percent)';
+  }
+
+  @override
+  String get st2Prices => 'Bilet fiyatları';
+
+  @override
+  String get st2PriceNote => 'yüksek = daha çok para, daha az seyirci';
+
+  @override
+  String get st2PriceLow => 'Düşük';
+
+  @override
+  String get st2PriceNormal => 'Normal';
+
+  @override
+  String get st2PriceHigh => 'Yüksek';
+
+  @override
+  String get youthDevTitle => 'Altyapı gelişimi';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$age yaşında $start, şimdi $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps maç, $goals gol';
+  }
+
+  @override
+  String get youthDevNone => 'Henüz altyapı maçı yok';
+
+  @override
+  String get youthDevForm => 'Son altyapı notları';
+
+  @override
+  String get youthDevPotential => 'Potansiyel aralığı';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low ile $high arası';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'Altyapı sakatlıkları: $count ($matches maç kaçırdı)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'Bu yılki altyapı maçları: $count, gelecek aralıktan itibaren gelişimine sayılır';
+  }
+
+  @override
+  String get youthPromoteAction => 'A takım havuzuna al';
+
+  @override
+  String get youthPromoteDone => 'A takım havuzunda';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name kalıcı olarak A takım havuzuna katılır. Uygun olduğu sürece altyapı takımlarında da oynayabilir.';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle => 'Akademi mezunları A takım havuzunda';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'Altyapı yılları bitti ve A takım havuzunda yeri hak edenler: $names.';
+  }
+
+  @override
+  String get youthHistoryTitle => 'Altyapı tarihi';
+
+  @override
+  String get youthHistoryEmpty => 'Henüz altyapı maçı oynanmadı.';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'Oynanan $played: galibiyet $won, beraberlik $drawn, mağlubiyet $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'Atılan gol $scored, yenilen $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'Şampiyonluk: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'En çok maça çıkanlar';
+
+  @override
+  String get youthHistoryTopScorers => 'Gol krallığı';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps maç, $goals gol';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'A milli takıma yükselenler';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'Milli maç: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'Şampiyonlar listesi';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'Şampiyon $champion, finalist $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'ŞAMPİYON. $side takımımız $competition şampiyonu oldu.';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'Gelecek parlak. $side $competition kupasını kaldırdı ve hayır, ağlamıyorum.';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'Bu isimleri şimdiden ezberleyin. $competition şampiyonu $side takımı yakında A milli takım olacak.';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'Güzel, $side takımı $competition kazandı. Bakalım kaçı A milli takımda forma giyecek.';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name A milli takımda ilk maçına çıktı';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name altyapı milli takımlarımızdan geldi, toplam $apps maç, ve artık A milli takımda da oynadı.';
+  }
 }

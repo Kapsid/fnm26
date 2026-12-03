@@ -18,6 +18,7 @@ import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
+import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 
 part 'app_database.g.dart';
@@ -80,6 +81,15 @@ const int _newgenIdBase = 1000000000;
     PackVersionImages,
     DrawSlots,
     PositionStarts,
+    YouthTeams,
+    YouthPlayerMarks,
+    YouthFixtures,
+    YouthPlayerStats,
+    YouthHonours,
+    StadiumConditions,
+    HomeAttendances,
+    YouthDevCredits,
+    YouthWatchlist,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -100,7 +110,7 @@ class AppDatabase extends _$AppDatabase {
   /// full set of upgrade paths from it — see `schema_migration_test.dart`.
   /// A hand-written list of paths is a step somebody forgets on the bump that
   /// matters.
-  static const int currentSchemaVersion = 60;
+  static const int currentSchemaVersion = 64;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -405,7 +415,119 @@ class AppDatabase extends _$AppDatabase {
           await m.addColumn(schema.fixtures, schema.fixtures.homeWorldRank);
           await m.addColumn(schema.fixtures, schema.fixtures.awayWorldRank);
         },
+        // 60 -> 61: youth teams (1.2.0). Manager state is per team: five
+        // tables gain `team_id` in their primary key, and player_absences
+        // too, as bans are per team (injuries stay per player, on team 0).
+        // Every existing row becomes team 0, the senior side, which is what
+        // it always meant; `alterTable` rebuilds each table with the new key
+        // and copies every row across. Two new empty tables (who runs each
+        // youth side; priority and released players) are additive. The
+        // youth notification choices are cycle-0 marks, not careers columns,
+        // so `careers` keeps its shape.
+        from60To61: (m, schema) async {
+          for (final (table, teamId) in [
+            (schema.tactics, schema.tactics.teamId),
+            (schema.lineupSlots, schema.lineupSlots.teamId),
+            (schema.callUps, schema.callUps.teamId),
+            (schema.callUpDrafts, schema.callUpDrafts.teamId),
+            (schema.tacticFamiliarities, schema.tacticFamiliarities.teamId),
+            (schema.playerAbsences, schema.playerAbsences.teamId),
+          ]) {
+            await m.alterTable(
+              TableMigration(
+                table,
+                newColumns: [teamId],
+                columnTransformer: {teamId: const Constant(0)},
+              ),
+            );
+          }
+          await m.createTable(schema.youthTeams);
+          await m.createTable(schema.youthPlayerMarks);
+          // Every save from before 1.2.0 owes the youth setup: the hub
+          // offers it once (`youthSetupDue`, a cycle-0 mark). A new career
+          // gets the mark from its budget confirm instead.
+          await m.database.customStatement(
+            "INSERT OR IGNORE INTO draws_watched (career_id, cycle, kind) "
+            "SELECT id, 0, 'youthSetupDue' FROM careers",
+          );
+        },
+        // 61 → 62 (youth teams stage 2): the youth championships' fixtures,
+        // the players' records by youth side and the youth roll of honour,
+        // in tables of their own (see `YouthFixtures` for why not in
+        // `fixtures`). Nothing existing changes.
+        from61To62: (m, schema) async {
+          await m.createTable(schema.youthFixtures);
+          await m.createTable(schema.youthPlayerStats);
+          await m.createTable(schema.youthHonours);
+        },
+        // 62 → 63 (the stadiums of 1.2.0): each ground's condition and the
+        // crowd at each home match, in tables of their own. Nothing
+        // existing changes; a ground without a row reads its seed.
+        from62To63: (m, schema) async {
+          await m.createTable(schema.stadiumConditions);
+          await m.createTable(schema.homeAttendances);
+        },
+        // 63 → 64 (youth teams stage 3): what youth matches earn a player
+        // toward his development, and the youth watchlist moved out of the
+        // preferences (imported on its first read). Nothing existing
+        // changes.
+        from63To64: (m, schema) async {
+          await m.createTable(schema.youthDevCredits);
+          await m.createTable(schema.youthWatchlist);
+        },
       )(m, from, to);
+    },
+    // Every open: a save whose youth setup has never been done (no
+    // `youthSetup` mark, no youth_teams row) owes it, however it reached
+    // schema 61 — the migration marks the saves it upgrades, but a save
+    // already at 61 or 62 (a development build) never ran it. A database
+    // just created holds no career, so a new save or a test's database is
+    // untouched; a new career is marked by its budget confirm as before.
+    beforeOpen: (details) async {
+      // Not below 61 either (a migration test stopping on an older schema
+      // has no youth_teams).
+      if (details.versionNow < 61) return;
+      for (final ddl in lookupIndexes) {
+        await customStatement(ddl);
+      }
+      if (details.wasCreated) return;
+      await customStatement(youthSetupOwedRepair);
     },
   );
 }
+
+/// Lookup indexes created on every open (idempotent), outside the recorded
+/// schema so no save needs a version bump for them.
+///
+/// Each is single-column, so an equality lookup through it visits the rows in
+/// rowid order, exactly as the full scan it replaces did: every read keeps
+/// its row order, ties included. (The reads that filter one of these columns
+/// by a list of several values either order by `id` or keep only a date, a
+/// count or a set, so the index's walk order never shows.) The nation columns of `fixtures` are left
+/// unindexed on purpose: a `home = ? OR away = ?` read would union two index
+/// walks and hand its date ties back in a different order.
+const List<String> lookupIndexes = [
+  'CREATE INDEX IF NOT EXISTS perf_fixtures_career ON fixtures (career_id)',
+  'CREATE INDEX IF NOT EXISTS perf_fixtures_competition '
+      'ON fixtures (competition_id)',
+  'CREATE INDEX IF NOT EXISTS perf_fixtures_group ON fixtures (group_id)',
+  'CREATE INDEX IF NOT EXISTS perf_goal_events_fixture '
+      'ON goal_events (fixture_id)',
+  'CREATE INDEX IF NOT EXISTS perf_match_incidents_fixture '
+      'ON match_incidents (fixture_id)',
+  'CREATE INDEX IF NOT EXISTS perf_competitions_career '
+      'ON competitions (career_id)',
+  'CREATE INDEX IF NOT EXISTS perf_players_nation ON players (nation_id)',
+  'CREATE INDEX IF NOT EXISTS perf_player_ratings_player '
+      'ON player_ratings (player_id)',
+];
+
+/// Marks `youthSetupDue` (cycle 0) on every career whose youth setup has
+/// never been done: neither the `youthSetup` mark nor a youth_teams row.
+/// Idempotent (see [AppDatabase.migration]'s `beforeOpen`).
+const String youthSetupOwedRepair =
+    "INSERT OR IGNORE INTO draws_watched (career_id, cycle, kind) "
+    "SELECT c.id, 0, 'youthSetupDue' FROM careers c "
+    "WHERE NOT EXISTS (SELECT 1 FROM draws_watched d "
+    "WHERE d.career_id = c.id AND d.cycle = 0 AND d.kind = 'youthSetup') "
+    "AND NOT EXISTS (SELECT 1 FROM youth_teams y WHERE y.career_id = c.id)";

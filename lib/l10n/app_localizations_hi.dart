@@ -19424,7 +19424,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get paywallBenefitClassicCups =>
-      'हर क्लासिक कप: 1982, 1986, 1990, 2002 और 2010 की विश्व चैंपियनशिप भी उनके असली ड्रॉ के साथ फिर से खेलें।';
+      'हर क्लासिक कप: 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 और 2010 की विश्व चैंपियनशिप भी उनके असली ड्रॉ के साथ फिर से खेलें।';
 
   @override
   String get editorClassicBlurb =>
@@ -19573,4 +19573,1181 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get matchScoutTraitInjuryProne =>
       'उनका एक शुरुआती खिलाड़ी अक्सर चोटिल रहता है।';
+
+  @override
+  String get teamU21Label => 'अंडर-21';
+
+  @override
+  String get teamU19Label => 'अंडर-19';
+
+  @override
+  String get youthTeamsTitle => 'युवा टीमें';
+
+  @override
+  String get youthTeamRunByYou => 'यह टीम आप चलाते हैं';
+
+  @override
+  String youthTeamEligibility(String year) {
+    return '$year या उसके बाद जन्मे';
+  }
+
+  @override
+  String get youthTeamSquad => 'दल';
+
+  @override
+  String get youthTeamShortSquad =>
+      'योग्य खिलाड़ी कम हैं: छोटे आयु वर्ग से पूरा किया गया';
+
+  @override
+  String get youthTeamReleasedToSenior => 'सीनियर टीम को दिया गया';
+
+  @override
+  String get youthTacticFollowSenior => 'सीनियर टीम की तरह खेलें';
+
+  @override
+  String get youthPhilosophyTitle => 'सोच';
+
+  @override
+  String get youthPhilosophyResults => 'पहले नतीजे';
+
+  @override
+  String get youthPhilosophyBalanced => 'संतुलित';
+
+  @override
+  String get youthPhilosophyDevelopment => 'सबसे युवाओं को मौका';
+
+  @override
+  String get youthSetupIntro =>
+      'हर टीम फेडरेशन के कोच को सौंपें या खुद चलाएं। आप इसे कभी भी बदल सकते हैं।';
+
+  @override
+  String get youthSetupRunMyself => 'मैं खुद संभालूंगा';
+
+  @override
+  String get youthSetupCoach => 'कोच';
+
+  @override
+  String get youthSetupCoachSub =>
+      'फेडरेशन का कोच टीम चुनता है और मैच खेलता है';
+
+  @override
+  String youthCoachQuality(String tier) {
+    return 'कोच का स्तर: $tier, यूथ एकेडमी के स्तर के अनुसार';
+  }
+
+  @override
+  String get youthTeamRunByCoach => 'यह टीम फेडरेशन का कोच चलाता है';
+
+  @override
+  String get youthCoachReadOnly =>
+      'यह टीम फेडरेशन का कोच चलाता है। इसकी रणनीति और चयन बदलने के लिए इसे खुद चलाएं।';
+
+  @override
+  String get teamSeniorLabel => 'सीनियर';
+
+  @override
+  String get hubEventYouthSetupSub =>
+      'चुनें कि अंडर-21 और अंडर-19 टीमें कौन चलाएगा';
+
+  @override
+  String get tourYouthBody =>
+      'हर युवा टीम फेडरेशन के कोच को सौंपें या खुद चलाएं। आप इसे कभी भी बदल सकते हैं।';
+
+  @override
+  String get youthUseOwnTactic => 'अपनी रणनीति अपनाएं';
+
+  @override
+  String get youthSetupFollow => 'युवा नतीजों पर नज़र';
+
+  @override
+  String get youthSetupFollowSub =>
+      'युवा नतीजे आपके शेड्यूल और नतीजों में दिखते हैं';
+
+  @override
+  String get youthSetupPopups => 'पॉप-अप और संदेश';
+
+  @override
+  String get youthSetupPopupsSub => 'हर युवा मैच के बाद छोटी रिपोर्ट';
+
+  @override
+  String youthPoolCount(int count, int max) {
+    return 'पूल $count / $max';
+  }
+
+  @override
+  String youthPoolReleaseTitle(String team) {
+    return '$team पूल से हटाएं';
+  }
+
+  @override
+  String youthPoolReleaseConfirm(int count) {
+    return '$count हटाएं';
+  }
+
+  @override
+  String msgYouthPoolOverTitle(String team) {
+    return '$team: पूल में बहुत खिलाड़ी';
+  }
+
+  @override
+  String msgYouthPoolOverBody(String team, int count, int max) {
+    return '$team पूल में $count खिलाड़ी हैं और जगह $max की है। जिनकी ज़रूरत नहीं, उन्हें युवा टीमों की स्क्रीन से हटाएं।';
+  }
+
+  @override
+  String msgYouthCoachCutTitle(String team) {
+    return 'कोच ने $team पूल छोटा किया';
+  }
+
+  @override
+  String msgYouthCoachCutBody(int max, String names) {
+    return 'पूल को $max पर रखने के लिए कोच ने इन्हें हटाया: $names।';
+  }
+
+  @override
+  String get youthSetupStepTitle => 'युवा टीमें कौन चलाएगा?';
+
+  @override
+  String get youthSetupBack => 'वापस';
+
+  @override
+  String get youthSetupContinue => 'आगे बढ़ें';
+
+  @override
+  String get youthHubTitle => 'युवा केंद्र';
+
+  @override
+  String get youthTabOverview => 'अवलोकन';
+
+  @override
+  String get youthTabPyramid => 'पिरामिड';
+
+  @override
+  String get youthBadgeCoach => 'कोच';
+
+  @override
+  String get youthBadgeMine => 'मैं चलाता हूं';
+
+  @override
+  String get youthNoForm => 'अभी कोई मैच नहीं';
+
+  @override
+  String youthPoolOverWarning(String team, int count) {
+    return '$team पूल सीमा से $count ज़्यादा है। खिलाड़ी हटाने के लिए टैप करें';
+  }
+
+  @override
+  String get youthNextMatchesTitle => 'अगले मैच';
+
+  @override
+  String get youthNextMatchesEmpty =>
+      'युवा चैंपियनशिप जल्द शुरू होंगी: उनके मैच यहां दिखेंगे।';
+
+  @override
+  String get youthKnockingTitle => 'सीनियर टीम के दरवाज़े पर दस्तक';
+
+  @override
+  String youthYearGain(int count) {
+    return 'इस साल +$count';
+  }
+
+  @override
+  String get youthCompetitionsTitle => 'प्रतियोगिताएं';
+
+  @override
+  String get youthCompetitionsEmpty => 'अभी कोई युवा चैंपियनशिप नहीं चल रही।';
+
+  @override
+  String get youthInstructionsTitle => 'कोच के लिए आपके निर्देश';
+
+  @override
+  String youthSeniorSystem(String system) {
+    return 'सीनियर टीम: $system';
+  }
+
+  @override
+  String get youthFamiliarityNote =>
+      'खिलाड़ी सिस्टम की समझ सीनियर टीम तक ले जाते हैं।';
+
+  @override
+  String get youthPriorityTitle => 'प्राथमिकता वाले खिलाड़ी';
+
+  @override
+  String get youthPriorityAdd => 'जोड़ें';
+
+  @override
+  String get youthReleaseForSenior => 'सीनियर टीम के लिए छोड़ना: हमेशा';
+
+  @override
+  String youthPoolOverBanner(int count) {
+    return 'आप सीमा से $count ऊपर हैं। सीमा में लौटने के लिए खिलाड़ी हटाएं।';
+  }
+
+  @override
+  String get youthFilterSuggested => 'हटाने का सुझाव';
+
+  @override
+  String get youthFilterAll => 'सभी';
+
+  @override
+  String get youthFilterMovingUp => 'अंडर-21 में जा रहे';
+
+  @override
+  String get youthRelease => 'हटाएं';
+
+  @override
+  String get youthUndo => 'वापस लें';
+
+  @override
+  String youthReleaseMore(int count) {
+    return '$count और हटाएं';
+  }
+
+  @override
+  String youthRowAge(int age) {
+    return 'उम्र $age';
+  }
+
+  @override
+  String get compYouthU21 => 'महाद्वीपीय U-21 चैंपियनशिप';
+
+  @override
+  String get compYouthU19 => 'महाद्वीपीय U-19 चैंपियनशिप';
+
+  @override
+  String get compWorldU20 => 'विश्व U-20 चैंपियनशिप';
+
+  @override
+  String msgYouthReportTitle(String team, String score, String opponent) {
+    return '$team: $opponent के ख़िलाफ़ $score';
+  }
+
+  @override
+  String msgYouthReportBody(
+    String competition,
+    String scorers,
+    String best,
+    String injuries,
+  ) {
+    return '$competition। गोल: $scorers। सर्वश्रेष्ठ खिलाड़ी: $best। चोटें: $injuries।';
+  }
+
+  @override
+  String get youthReportNone => 'कोई नहीं';
+
+  @override
+  String youthRecPromote(String name) {
+    return 'सुझाव: $name सीनियर टीम के लिए तैयार है।';
+  }
+
+  @override
+  String youthRecRest(String name) {
+    return 'सुझाव: चोट के बाद $name को आराम दें।';
+  }
+
+  @override
+  String get youthRecRethink =>
+      'सुझाव: इस हार के बाद योजना पर फिर से नज़र डालनी होगी।';
+
+  @override
+  String get youthRecKeepGoing => 'सुझाव: कोई बदलाव नहीं, ऐसे ही चलते रहें।';
+
+  @override
+  String get youthTakeOverMatch => 'मैच ख़ुद संभालें';
+
+  @override
+  String get youthLetAssistantPlay => 'सहायक को खेलने दें';
+
+  @override
+  String get compSouthernAfricanCup => 'दक्षिणी अफ़्रीका कप';
+
+  @override
+  String get matchTinySouthernAfrica => 'दक्षिणी';
+
+  @override
+  String get tourZoneSouthernAfrica => 'दक्षिणी अफ़्रीका';
+
+  @override
+  String regionalCupNextSummer(int year) {
+    return 'अगला संस्करण जून और जुलाई $year में खेला जाएगा।';
+  }
+
+  @override
+  String newsRegionalDrawBodySummer(String cup, String rivals, String host) {
+    return '$cup का ड्रॉ हो गया। जून के आख़िर में आपका सामना $rivals से होगा, मेज़बान $host है।';
+  }
+
+  @override
+  String newsRegionalSeededTitle(String cup) {
+    return '$cup: सीधे क्वार्टर-फ़ाइनल में';
+  }
+
+  @override
+  String newsRegionalSeededBody(String cup, String host) {
+    return '$cup का ड्रॉ हो गया। छह वरीय टीमों में से एक होने के नाते आप ग्रुप स्टेज छोड़कर जुलाई में सीधे क्वार्टर-फ़ाइनल खेलेंगे, मेज़बान $host है।';
+  }
+
+  @override
+  String get achTitleSouthern => 'दक्षिणी अफ़्रीका कप विजेता';
+
+  @override
+  String get achTitleSouthernDesc => 'दक्षिणी अफ़्रीका कप जीतें।';
+
+  @override
+  String newsBiennialQualDrawTitle(String cup) {
+    return '$cup क्वालिफ़ाइंग ड्रॉ';
+  }
+
+  @override
+  String newsBiennialQualDrawBody(String cup, int year, String rivals) {
+    return '$cup $year के क्वालिफ़ाइंग का ड्रॉ हो गया। आपका ग्रुप: $rivals। ग्रुप विजेता और सर्वश्रेष्ठ उपविजेता आगे जाएँगे।';
+  }
+
+  @override
+  String objectiveSecondEdition(String cup) {
+    return '$cup, दूसरा संस्करण';
+  }
+
+  @override
+  String get resultsStageFirstRound => 'पहला दौर';
+
+  @override
+  String newsAfcFirstRoundTitle(String opponent) {
+    return 'एशियाई पहला दौर: $opponent से दो लेग';
+  }
+
+  @override
+  String get newsAfcFirstRoundBody =>
+      'सितंबर में घर और बाहर। कुल स्कोर में जीतने वाला दूसरे दौर के ग्रुपों में जाएगा; हारने वाला विश्व चैंपियनशिप क्वालिफ़ाइंग से बाहर होगा, पर महाद्वीपीय चैंपियनशिप में जगह के लिए खेलता रहेगा।';
+
+  @override
+  String newsAfcSecondRoundBody(String rivals, String cup) {
+    return 'दूसरे दौर का ड्रॉ हो गया। आपका ग्रुप: $rivals। हर ग्रुप की शीर्ष दो टीमें विश्व चैंपियनशिप क्वालिफ़ाइंग के तीसरे दौर में और सीधे $cup में जाएँगी; बाकी $cup के लिए खेलती रहेंगी।';
+  }
+
+  @override
+  String newsAfcAcPlayoffTitle(String opponent) {
+    return 'प्ले-ऑफ़ दौर: $opponent से दो लेग';
+  }
+
+  @override
+  String newsAfcAcPlayoffBody(String cup) {
+    return 'सितंबर में घर और बाहर, $cup क्वालिफ़ाइंग के आख़िरी दौर में जगह के लिए। कुल स्कोर बराबर रहा तो अतिरिक्त समय और पेनल्टी।';
+  }
+
+  @override
+  String newsAfcAcGroupsBody(String cup, String rivals) {
+    return '$cup क्वालिफ़ाइंग के आख़िरी दौर का ड्रॉ हो गया। आपका ग्रुप: $rivals। सिर्फ़ ग्रुप विजेता आगे जाएँगे।';
+  }
+
+  @override
+  String get newsAfcWcOutTitle => 'विश्व चैंपियनशिप की उम्मीदें खत्म';
+
+  @override
+  String newsAfcWcOutBody(int year, String cup) {
+    return 'विश्व चैंपियनशिप $year के क्वालिफ़ाइंग से बाहर। $cup के लिए अब भी खेलना बाकी है।';
+  }
+
+  @override
+  String get campaignFallenGiantTitle => 'गिरा हुआ दिग्गज';
+
+  @override
+  String get campaignFallenGiantTwist =>
+      'स्पेन, 40वें स्थान से, सिर्फ़ अंडर-22 खिलाड़ियों के साथ, दो चक्रों के लिए';
+
+  @override
+  String get campaignFallenGiantIntro =>
+      'महासंघ के एक घोटाले ने पुराने दिग्गजों को गिरा दिया है: सभी अनुभवी खिलाड़ी प्रतिबंधित हैं, और जो देश कभी दुनिया पर राज करता था, वह रैंकिंग में 40वें स्थान से शुरू करता है। बोर्ड ने जर्सी युवाओं को सौंप दी है। दो चक्रों तक आप सिर्फ़ 22 साल से कम उम्र के खिलाड़ी चुन सकते हैं, और प्रेस इसे पहले ही महान पुनर्निर्माण कह रहा है। उन्हें विश्व चैंपियनशिप तक, फिर सेमीफ़ाइनल तक और, अगर लड़के तैयार हों, ख़िताब तक ले जाएँ।';
+
+  @override
+  String get campaignFallenGiantGoal => 'दो चक्रों में विश्व चैंपियनशिप जीतें';
+
+  @override
+  String get campaignStars1FallenGiant =>
+      'विश्व चैंपियनशिप के लिए क्वालिफ़ाई करें';
+
+  @override
+  String get campaignStars2FallenGiant =>
+      'विश्व चैंपियनशिप के सेमीफ़ाइनल तक पहुँचें';
+
+  @override
+  String get campaignStars3FallenGiant => 'विश्व चैंपियनशिप जीतें';
+
+  @override
+  String campaignRuleUnderAge(int age) {
+    return 'नियम: सिर्फ़ $age साल से कम उम्र के खिलाड़ी चुने जा सकते हैं, चाहे आप चुनें या आपकी ओर से कोई और। खिलाड़ी उस सीज़न में बाहर हो जाता है जब वह $age का होता है।';
+  }
+
+  @override
+  String callUpsAgeCap(int age) {
+    return 'सिर्फ़ अंडर-$age: पुराने दिग्गज प्रतिबंधित हैं, और $age साल या उससे ज़्यादा उम्र का कोई भी नहीं बुलाया जा सकता।';
+  }
+
+  @override
+  String get campaignVerdictFallenGiantWon =>
+      'बोर्ड इसे सदी का पुनर्निर्माण कहता है, और प्रेस ने घोटाले के बारे में पूछना बंद कर दिया है।';
+
+  @override
+  String get campaignVerdictFallenGiantLost =>
+      'पुनर्निर्माण पूरा नहीं हुआ। बोर्ड आपके धैर्य के लिए धन्यवाद देता है, और जिन युवाओं पर आपने भरोसा किया, वे इसे नहीं भूलेंगे।';
+
+  @override
+  String get campaignAntarcticaTitle => 'अंटार्कटिका XI';
+
+  @override
+  String get campaignAntarcticaTwist =>
+      'अंटार्कटिका शोध केंद्रों के कर्मचारियों की टीम के साथ ओशिनिया में शामिल होता है, पचास चक्रों के लिए';
+
+  @override
+  String get campaignAntarcticaIntro =>
+      'ओशिनिया के सबसे नए सदस्य के पास न शहर हैं, न क्लब, न फ़ुटबॉल का इतिहास। उसकी टीम शोध केंद्रों के वैज्ञानिक, इंजीनियर, रसोइए और पायलट हैं, और उसके घरेलू मैच दुनिया के छोर पर जमे हुए मैदानों पर होते हैं। हर अंक एक सफलता है। उन्हें जितना दूर हो सके ले जाएँ: पहला अंक, पहली जीत और एक दिन ओशिनिया क्वालिफ़ाइंग का अंतिम दौर।';
+
+  @override
+  String get campaignAntarcticaGoal => 'अंटार्कटिका को उसका पहला अंक दिलाएँ';
+
+  @override
+  String get campaignStars1Antarctica => 'किसी प्रतिस्पर्धी मैच में पहला अंक';
+
+  @override
+  String get campaignStars2Antarctica => 'पहला प्रतिस्पर्धी मैच जीतें';
+
+  @override
+  String get campaignStars3Antarctica =>
+      'विश्व चैंपियनशिप के ओशिनिया क्वालिफ़ाइंग के अंतिम दौर तक पहुँचें';
+
+  @override
+  String get campaignVerdictAntarcticaWon =>
+      'केंद्रों ने यह रेडियो पर सुना। बर्फ़ पर कहीं एक रसोइया अब भी जश्न मना रहा है।';
+
+  @override
+  String get campaignVerdictAntarcticaLost =>
+      'इस बार बर्फ़ जीती। केंद्रों को फिर भी आप पर गर्व है।';
+
+  @override
+  String get campaignFirstGoal => 'पहला प्रतिस्पर्धी गोल';
+
+  @override
+  String get campaignFirstPoint => 'पहला अंक';
+
+  @override
+  String get campaignFirstWin => 'पहली जीत';
+
+  @override
+  String get campaignFirstFinalRound => 'ओशिनिया का अंतिम दौर';
+
+  @override
+  String campaignFirstNext(String milestone) {
+    return 'अगला: $milestone';
+  }
+
+  @override
+  String get classicNationEastGermany => 'पूर्वी जर्मनी';
+
+  @override
+  String get classicNationZaire => 'ज़ायर';
+
+  @override
+  String get classicNationDutchEastIndies => 'डच ईस्ट इंडीज़';
+
+  @override
+  String get classicFinalRound => 'अंतिम दौर';
+
+  @override
+  String get classicReplay => 'दोबारा मैच';
+
+  @override
+  String get classicRuleKnockout => 'पहले दौर से सीधा नॉकआउट';
+
+  @override
+  String get classicRuleReplays =>
+      'अतिरिक्त समय के बाद बराबरी पर मैच दोबारा खेला जाता है';
+
+  @override
+  String get classicRuleSeeded =>
+      'हर ग्रुप में दो वरीय टीमें, जो सिर्फ़ गैर-वरीय टीमों से खेलती हैं';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'फ़ाइनल नहीं: चार टीमों का अंतिम ग्रुप ख़िताब तय करता है';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'दूसरा ग्रुप चरण: उसके दोनों विजेता फ़ाइनल में भिड़ते हैं';
+
+  @override
+  String get classicRuleNoThirdPlace => 'तीसरे स्थान का मैच नहीं';
+
+  @override
+  String youthInjuryTitle(String name, String team) {
+    return '$name ($team) चोटिल';
+  }
+
+  @override
+  String youthInjuryBody(String name, String team, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches मैच',
+      one: '$matches मैच',
+    );
+    return '$name ($team) को चोट लगी है और वह $_temp0 के लिए बाहर है। वह सीनियर टीम से भी बाहर है।';
+  }
+
+  @override
+  String absenceInjuredWith(String team) {
+    return 'चोटिल ($team)';
+  }
+
+  @override
+  String get pitchViewClassic => 'क्लासिक दृश्य';
+
+  @override
+  String get pitchViewImmersive => 'इमर्सिव दृश्य';
+
+  @override
+  String msgStadiumEmptyTitle(String stadium) {
+    return '$stadium में खाली सीटें';
+  }
+
+  @override
+  String msgStadiumEmptyBody(String stadium, int percent) {
+    return 'अख़बार खाली जगहें गिन रहे हैं: $stadium सिर्फ़ $percent% भरा था। आधा खाली स्टेडियम टीम की कम मदद करता है, और देश ने यह देखा।';
+  }
+
+  @override
+  String msgStadiumMovedTitle(String stadium) {
+    return 'मैच $stadium से हटाया गया';
+  }
+
+  @override
+  String msgStadiumMovedBody(String from, String to) {
+    return '$from की पिच खेलने लायक नहीं थी, इसलिए मैच $to में हुआ। पिच को स्टेडियम के पेज से ठीक कराएँ।';
+  }
+
+  @override
+  String get st2Title => 'स्टेडियम';
+
+  @override
+  String st2Overline(String nation) {
+    return 'महासंघ · $nation';
+  }
+
+  @override
+  String get st2Attendance => 'दर्शक संख्या';
+
+  @override
+  String st2FillChange(String change) {
+    return 'पिछले चक्र से $change';
+  }
+
+  @override
+  String get st2NoCrowdYet => 'अभी कोई घरेलू मैच नहीं';
+
+  @override
+  String get st2GatePerMatch => 'टिकट/मैच';
+
+  @override
+  String get st2ForWorks => 'निर्माण के लिए';
+
+  @override
+  String get st2FreeFunds => 'उपलब्ध राशि';
+
+  @override
+  String get st2AttendanceLink => 'दर्शक और टिकट दाम';
+
+  @override
+  String get st2National => 'राष्ट्रीय';
+
+  @override
+  String st2CityLevel(String city, int level) {
+    return '$city · स्तर $level';
+  }
+
+  @override
+  String get st2Seats => 'सीटें';
+
+  @override
+  String get st2Filled => 'भराव';
+
+  @override
+  String get st2Condition => 'हालत';
+
+  @override
+  String st2OtherGrounds(int count) {
+    return 'अन्य स्टेडियम · $count';
+  }
+
+  @override
+  String get st2BuildNew => '+ नया बनाएँ';
+
+  @override
+  String st2GroundSub(String city, String seats, int percent) {
+    return '$city · $seats · $percent% भरा';
+  }
+
+  @override
+  String st2GroundSubNone(String city, String seats) {
+    return '$city · $seats · अभी कोई मैच नहीं';
+  }
+
+  @override
+  String get st2TagKotel => 'कड़ाहा';
+
+  @override
+  String st2TagRebuild(int percent) {
+    return 'पुनर्निर्माण $percent%';
+  }
+
+  @override
+  String st2TagCondition(int value) {
+    return 'हालत $value';
+  }
+
+  @override
+  String get st2TagNewRegion => 'नया क्षेत्र';
+
+  @override
+  String get st2TagUsual => 'सामान्य';
+
+  @override
+  String get st2TagRisk => 'जोखिम';
+
+  @override
+  String get st2TagExperiment => 'प्रयोग';
+
+  @override
+  String st2ArtLabel(String ground) {
+    return '$ground का चित्र';
+  }
+
+  @override
+  String get st2FanZoneSign => 'फ़ैन ज़ोन';
+
+  @override
+  String get st2DetailTitle => 'स्टेडियम विवरण';
+
+  @override
+  String st2NationalSub(String city) {
+    return 'राष्ट्रीय स्टेडियम · $city';
+  }
+
+  @override
+  String get st2Day => 'दिन';
+
+  @override
+  String get st2Night => 'रात';
+
+  @override
+  String get st2TabCondition => 'हालत';
+
+  @override
+  String get st2TabAttendance => 'दर्शक';
+
+  @override
+  String get st2TabHistory => 'इतिहास';
+
+  @override
+  String get st2TotalCondition => 'कुल हालत';
+
+  @override
+  String get st2PartPitch => 'पिच';
+
+  @override
+  String get st2PartStands => 'स्टैंड';
+
+  @override
+  String get st2PartRoof => 'छत';
+
+  @override
+  String get st2PartFacilities => 'सुविधाएँ और VIP';
+
+  @override
+  String get st2PartAccess => 'पहुँच और परिवहन';
+
+  @override
+  String get st2PitchNote =>
+      'हर मैच से पिच घिसती है। 50 से नीचे खेल बिगड़ता है; 25 से नीचे मैच कहीं और ले जाया जाता है।';
+
+  @override
+  String get st2Capacity => 'क्षमता';
+
+  @override
+  String st2LevelOfFive(int level) {
+    return '5 में से स्तर $level';
+  }
+
+  @override
+  String get st2Upkeep => 'रखरखाव / चक्र';
+
+  @override
+  String get st2UpkeepNote => 'उम्र के साथ बढ़ता है';
+
+  @override
+  String get st2Rebuild => 'पुनर्निर्माण और सुधार';
+
+  @override
+  String st2RepairCost(String cost) {
+    return 'मरम्मत · $cost';
+  }
+
+  @override
+  String st2RepairAsk(String cost) {
+    return '$cost में मरम्मत करें? यह उपलब्ध राशि से जाएगा।';
+  }
+
+  @override
+  String get st2RepairGo => 'मरम्मत';
+
+  @override
+  String get st2Repaired => 'इस चक्र में मरम्मत हुई';
+
+  @override
+  String get st2Last6 => 'यहाँ पिछले 6 मैच';
+
+  @override
+  String get st2NoMatchesHere => 'यहाँ अभी कोई घरेलू मैच नहीं हुआ।';
+
+  @override
+  String st2HomeRecord(int won, int drawn, int lost) {
+    return 'यहाँ घरेलू रिकॉर्ड: $won जीत, $drawn ड्रॉ, $lost हार।';
+  }
+
+  @override
+  String get st2FullBoost =>
+      'भरा और शोरगुल वाला स्टेडियम टीम को ज़्यादा घरेलू बढ़त देता है।';
+
+  @override
+  String st2CycleN(int n) {
+    return 'चक्र $n';
+  }
+
+  @override
+  String st2HistoryModule(String module) {
+    return 'ऑर्डर किया: $module';
+  }
+
+  @override
+  String get st2HistoryBuilt => 'स्टेडियम बना';
+
+  @override
+  String st2HistoryEnlarged(String seats) {
+    return '$seats सीटों तक बढ़ाया';
+  }
+
+  @override
+  String st2HistoryReduced(String seats) {
+    return '$seats सीटों तक घटाया';
+  }
+
+  @override
+  String st2HistoryRecord(String crowd, String opponent) {
+    return 'रिकॉर्ड दर्शक $crowd ($opponent के ख़िलाफ़)';
+  }
+
+  @override
+  String get st2NoHistory => 'यहाँ अभी कोई निर्माण नहीं हुआ।';
+
+  @override
+  String get st2RebuildTitle => 'स्टेडियम पुनर्निर्माण';
+
+  @override
+  String get st2ModSecondTier => 'दूसरी मंज़िल के स्टैंड';
+
+  @override
+  String get st2ModRoof => 'स्टैंड पर छत';
+
+  @override
+  String get st2ModHybrid => 'हाइब्रिड पिच और हीटिंग';
+
+  @override
+  String get st2ModLights => 'नई फ़्लडलाइट';
+
+  @override
+  String get st2ModVip => 'VIP बॉक्स और सुविधाएँ';
+
+  @override
+  String get st2ModFanZone => 'फ़ैन ज़ोन और परिवहन';
+
+  @override
+  String st2EffSecondTier(String seats) {
+    return '+$seats सीटें · निर्माण से एक चक्र क्षमता घटेगी';
+  }
+
+  @override
+  String get st2EffRoof => 'माहौल +6% · बारिश और हवा दर्शकों को नहीं रोकते';
+
+  @override
+  String get st2EffHybrid => 'पिच तुरंत 95 · आधी रफ़्तार से घिसती है';
+
+  @override
+  String get st2EffLights => 'शाम के मैच · टिकट आय +4%';
+
+  @override
+  String get st2EffVip => 'टिकट आय +12% · कुछ सीटें कम';
+
+  @override
+  String get st2EffFanZone => 'भराव +5% · क्षेत्र से पहुँच आसान';
+
+  @override
+  String get st2ReadyNow => 'तुरंत तैयार';
+
+  @override
+  String st2ReadyCycles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चक्र में तैयार',
+      one: 'अगले चक्र में तैयार',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get st2Built => 'बना हुआ';
+
+  @override
+  String get st2Building => 'निर्माणाधीन';
+
+  @override
+  String get st2Cost => 'लागत';
+
+  @override
+  String get st2NoteNothing => 'चुनें कि क्या बनाना है।';
+
+  @override
+  String get st2NoteOk =>
+      'अभी उपलब्ध राशि से भुगतान। बढ़ा रखरखाव स्टेडियम आय से कटेगा।';
+
+  @override
+  String st2NoteOver(String funds, String over) {
+    return 'सिर्फ़ $funds उपलब्ध: $over कम हैं।';
+  }
+
+  @override
+  String get st2NoteThisCycle =>
+      'हर चक्र में एक स्टेडियम का एक पुनर्निर्माण: यहाँ काम पहले से चल रहा है।';
+
+  @override
+  String get st2NoteUnder => 'यह स्टेडियम अभी बन रहा है।';
+
+  @override
+  String get st2Order => 'काम का ऑर्डर दें';
+
+  @override
+  String get st2OverBudget => 'बजट से ज़्यादा';
+
+  @override
+  String get st2Ordered => 'काम का ऑर्डर दिया गया।';
+
+  @override
+  String get st2VenueTitle => 'स्टेडियम चुनें';
+
+  @override
+  String st2VenueQuestion(String opponent) {
+    return '$opponent के ख़िलाफ़ कहाँ खेलें?';
+  }
+
+  @override
+  String get st2FanInterest => 'प्रशंसकों की रुचि';
+
+  @override
+  String get st2InterestHigh => 'ऊँची';
+
+  @override
+  String get st2InterestMid => 'मध्यम';
+
+  @override
+  String get st2InterestLow => 'कम';
+
+  @override
+  String get st2Form => 'फ़ॉर्म';
+
+  @override
+  String get st2FormW => 'जी';
+
+  @override
+  String get st2FormD => 'ड्रॉ';
+
+  @override
+  String get st2FormL => 'हा';
+
+  @override
+  String get st2Opponent => 'विरोधी';
+
+  @override
+  String st2VenueSub(String city, String seats) {
+    return '$city · $seats';
+  }
+
+  @override
+  String st2VenueSubNational(String city, String seats) {
+    return '$city · $seats · राष्ट्रीय';
+  }
+
+  @override
+  String st2VenueSubSoldOut(String city, String seats, String interest) {
+    return '$city · $seats · हाउसफ़ुल, माँग $interest';
+  }
+
+  @override
+  String st2VenueSubCondition(String city, String seats, int value) {
+    return '$city · $seats · हालत $value';
+  }
+
+  @override
+  String st2VenueSubNew(String city, String seats) {
+    return '$city · $seats · टीम यहाँ लंबे समय से नहीं खेली';
+  }
+
+  @override
+  String get st2Crowd => 'दर्शक';
+
+  @override
+  String get st2Atmosphere => 'माहौल';
+
+  @override
+  String get st2Gate => 'टिकट आय';
+
+  @override
+  String get st2Board => 'प्रबंधन:';
+
+  @override
+  String get st2BoardUsual => 'सामान्य चुनाव। कोई सवाल नहीं पूछेगा।';
+
+  @override
+  String get st2BoardKotel =>
+      'छोटा, भरा और शोरगुल वाला स्टेडियम। यहाँ जीत प्रबंधन को ख़ुश करेगी।';
+
+  @override
+  String get st2BoardRisk =>
+      'स्टेडियम ख़राब हालत में है। यहाँ गँवाए अंक आपके ख़िलाफ़ गिने जाएँगे।';
+
+  @override
+  String get st2BoardExperiment =>
+      'नया क्षेत्र। जीत से साख बढ़ेगी; हार सामान्य से महँगी पड़ेगी।';
+
+  @override
+  String st2Confirm(String ground) {
+    return '$ground में खेलें';
+  }
+
+  @override
+  String get st2NoVenue => 'अभी तय करने के लिए कोई घरेलू मैच नहीं है।';
+
+  @override
+  String get st2ChooseGround => 'स्टेडियम चुनें';
+
+  @override
+  String get st2AttTitle => 'दर्शक संख्या';
+
+  @override
+  String get st2FillAndForm => 'भराव और फ़ॉर्म';
+
+  @override
+  String get st2LegendFill => 'भराव';
+
+  @override
+  String get st2LegendForm => 'फ़ॉर्म';
+
+  @override
+  String get st2NoRows => 'इस चक्र में अभी कोई घरेलू दर्शक नहीं।';
+
+  @override
+  String get st2LagNote =>
+      'दर्शक नतीजों पर लगभग दो मैच देर से प्रतिक्रिया देते हैं। खोया भरोसा जाने से धीमे लौटता है।';
+
+  @override
+  String get st2Factors => 'माँग किससे बदलती है';
+
+  @override
+  String get st2FactorsNone => 'घरेलू मैच पास आने पर दिखेगा।';
+
+  @override
+  String get st2FacForm => 'टीम का फ़ॉर्म';
+
+  @override
+  String get st2FacAppeal => 'विरोधी का आकर्षण';
+
+  @override
+  String get st2FacOccasion => 'मैच का महत्व';
+
+  @override
+  String get st2FacMood => 'प्रशंसकों का मूड';
+
+  @override
+  String get st2FacCondition => 'स्टेडियम की हालत';
+
+  @override
+  String get st2FacPrice => 'टिकट दाम';
+
+  @override
+  String get st2FacNovelty => 'नया क्षेत्र';
+
+  @override
+  String get st2FacWeather => 'मौसम';
+
+  @override
+  String get st2Record => 'चक्र का रिकॉर्ड';
+
+  @override
+  String get st2Lowest => 'सबसे कम';
+
+  @override
+  String st2RecordSub(String opponent, String ground) {
+    return '$opponent · $ground';
+  }
+
+  @override
+  String st2LowestSub(String opponent, String city, int percent) {
+    return '$opponent · $city ($percent%)';
+  }
+
+  @override
+  String get st2Prices => 'टिकट दाम';
+
+  @override
+  String get st2PriceNote => 'ऊँचे = ज़्यादा पैसा, कम दर्शक';
+
+  @override
+  String get st2PriceLow => 'कम';
+
+  @override
+  String get st2PriceNormal => 'सामान्य';
+
+  @override
+  String get st2PriceHigh => 'ऊँचे';
+
+  @override
+  String get youthDevTitle => 'युवा विकास';
+
+  @override
+  String youthDevTrend(int start, int age, int now) {
+    return '$age की उम्र में $start, अब $now';
+  }
+
+  @override
+  String youthDevSide(String team, int apps, int goals) {
+    return '$team: $apps मैच, $goals गोल';
+  }
+
+  @override
+  String get youthDevNone => 'अभी तक कोई युवा मैच नहीं';
+
+  @override
+  String get youthDevForm => 'हाल की युवा रेटिंग';
+
+  @override
+  String get youthDevPotential => 'संभावना का दायरा';
+
+  @override
+  String youthDevBand(String low, String high) {
+    return '$low से $high';
+  }
+
+  @override
+  String youthDevInjuries(int count, int matches) {
+    return 'युवा चोटें: $count ($matches मैच छूटे)';
+  }
+
+  @override
+  String youthDevUnbanked(int count) {
+    return 'इस साल युवा मैच: $count, अगले दिसंबर से उसके विकास में गिने जाएंगे';
+  }
+
+  @override
+  String get youthPromoteAction => 'सीनियर पूल में भेजें';
+
+  @override
+  String get youthPromoteDone => 'सीनियर पूल में';
+
+  @override
+  String youthPromoteConfirm(String name) {
+    return '$name हमेशा के लिए सीनियर पूल में शामिल होगा। योग्य रहने तक वह युवा टीमों के लिए भी खेल सकता है।';
+  }
+
+  @override
+  String get msgYouthGraduatesTitle => 'अकादमी के स्नातक सीनियर पूल में';
+
+  @override
+  String msgYouthGraduatesBody(String names) {
+    return 'उनके युवा वर्ष पूरे हुए और उन्होंने सीनियर पूल में जगह कमाई: $names.';
+  }
+
+  @override
+  String get youthHistoryTitle => 'युवा टीमों का इतिहास';
+
+  @override
+  String get youthHistoryEmpty => 'अभी तक कोई युवा मैच नहीं खेला गया।';
+
+  @override
+  String youthHistoryRecord(int played, int won, int drawn, int lost) {
+    return 'खेले $played: जीते $won, ड्रॉ $drawn, हारे $lost';
+  }
+
+  @override
+  String youthHistoryGoals(int scored, int conceded) {
+    return 'गोल किए $scored, खाए $conceded';
+  }
+
+  @override
+  String youthHistoryTitles(int count) {
+    return 'खिताब: $count';
+  }
+
+  @override
+  String get youthHistoryMostApps => 'सबसे ज़्यादा मैच';
+
+  @override
+  String get youthHistoryTopScorers => 'शीर्ष स्कोरर';
+
+  @override
+  String youthHistoryApps(int apps, int goals) {
+    return '$apps मैच, $goals गोल';
+  }
+
+  @override
+  String get youthHistoryGraduates => 'सीनियर टीम तक';
+
+  @override
+  String youthHistoryCaps(int caps) {
+    return 'कैप: $caps';
+  }
+
+  @override
+  String get youthHistoryHonours => 'विजेताओं की सूची';
+
+  @override
+  String youthHistoryFinal(String champion, String runnerUp) {
+    return 'विजेता $champion, उपविजेता $runnerUp';
+  }
+
+  @override
+  String yYouthTitle0(String side, String competition) {
+    return 'चैंपियन। हमारी $side ने $competition जीत ली।';
+  }
+
+  @override
+  String yYouthTitle1(String side, String competition) {
+    return 'भविष्य उज्ज्वल है। $side ने $competition उठाई और मैं रो नहीं रहा, आप रो रहे हैं।';
+  }
+
+  @override
+  String yYouthTitle2(String side, String competition) {
+    return 'ये नाम अभी याद कर लीजिए। $competition जीतने वाली $side जल्द ही सीनियर टीम होगी।';
+  }
+
+  @override
+  String yYouthTitle3(String side, String competition) {
+    return 'बढ़िया, $side ने $competition जीत ली। अब देखते हैं कितने सीनियर टीम तक पहुँचते हैं।';
+  }
+
+  @override
+  String msgYouthDebutTitle(String name) {
+    return '$name ने सीनियर टीम के लिए पहला मैच खेला';
+  }
+
+  @override
+  String msgYouthDebutBody(String name, int apps) {
+    return '$name हमारी युवा टीमों से निकले, कुल $apps युवा मैच, और अब सीनियर टीम के लिए खेल चुके हैं।';
+  }
 }

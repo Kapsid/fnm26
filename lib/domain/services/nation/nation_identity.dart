@@ -461,6 +461,13 @@ abstract final class NationIdentity {
     'FIJ': (nickname: 'Bula Boys', style: NationStyle.balanced, pedigree: 3),
     'NCL': (nickname: 'Les Cagous', style: NationStyle.balanced, pedigree: 3),
     'NZL': (nickname: 'Kiwi Whites', style: NationStyle.balanced, pedigree: 3),
+    // Antarctica, a dormant nation: research-station staff in borrowed
+    // boots, who dig in and hope the wind is on their side.
+    'ATA': (
+      nickname: 'The Penguins',
+      style: NationStyle.defensive,
+      pedigree: 5,
+    ),
     'PNG': (nickname: 'Kapuls', style: NationStyle.balanced, pedigree: 3),
     'SOL': (nickname: 'Bonitos', style: NationStyle.balanced, pedigree: 3),
     'TAH': (nickname: 'Toa Aito', style: NationStyle.balanced, pedigree: 3),

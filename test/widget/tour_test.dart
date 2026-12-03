@@ -23,6 +23,8 @@ void main() {
         Routes.callUps,
         Routes.careers,
         Routes.tournaments,
+        // Who runs the youth teams (1.2.0, while youth teams are on).
+        Routes.youthSetup,
       };
       for (final step in kTourSteps) {
         expect(known, contains(step.route), reason: step.route);

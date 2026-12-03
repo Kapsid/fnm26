@@ -190,7 +190,11 @@ void main() {
       final n = world.years.length;
       final mixed = overall([
         ...brazil.take(n - 1),
-        ClassicRecord(year: 1982, nationId: id('GER'), champion: true),
+        ClassicRecord(
+          year: world.years.last,
+          nationId: id('GER'),
+          champion: true,
+        ),
       ]);
       expect(mixed[OverallMedal.grandSlam]!.earned, isTrue);
       expect(mixed[OverallMedal.oneNation], (progress: n - 1, target: n));

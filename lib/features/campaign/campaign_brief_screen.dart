@@ -282,6 +282,10 @@ class _CampaignBriefScreenState extends ConsumerState<CampaignBriefScreen> {
         ),
         const SizedBox(height: AppSpacing.md),
         Text(words.intro, style: AppTypography.bodyMedium),
+        if (campaignRuleText(l, def) case final rule?) ...[
+          const SizedBox(height: AppSpacing.md),
+          CampaignRuleNote(text: rule),
+        ],
         const SizedBox(height: AppSpacing.md),
         Text(
           l.campaignGoalLabel.capsIn(l.localeName),
