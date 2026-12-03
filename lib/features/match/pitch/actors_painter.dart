@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_view_geometry.dart';
 import 'package:fnm/domain/services/match/stadium/daylight.dart';
+import 'package:fnm/features/match/pitch/immersive_detail.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
 import 'package:fnm/features/match/pitch/stadium_looks.dart';
@@ -124,6 +125,7 @@ class ActorsPainter extends CustomPainter {
     this.isPlaying = _always,
     this.breath = false,
     this.nets = const [],
+    this.detail,
   }) : r0 = tokenRadiusFor(projection.viewport),
        super(repaint: clock) {
     _towers = [
@@ -163,6 +165,11 @@ class ActorsPainter extends CustomPainter {
   /// the net is carried with the bulge and settles ([NetRipples.ballSettle]).
   /// Empty: the ball lies where the script leaves it (reduced motion).
   final List<NetHit> nets;
+
+  /// The immersive camera's extra detail (a running man's stride, the
+  /// names round the ball, the ball's spin, turf kicked up); null in the
+  /// classic view, which draws none of it.
+  final ImmersiveDetail? detail;
 
   /// The token's half-width at the near touchline.
   final double r0;
@@ -354,6 +361,8 @@ class ActorsPainter extends CustomPainter {
     final at = Duration(microseconds: (t * 1e6).round());
     final f = script.sample(at);
     final shadows = _shadowsAt(at);
+    final detail = this.detail;
+    detail?.advance(f, t);
     final men = <_Token>[];
     // Where each man is drawn: eased off anybody he would stand on top of
     // on screen (the man on the ball stays at it).
@@ -361,7 +370,7 @@ class ActorsPainter extends CustomPainter {
     for (final e in drawn.entries) {
       final i = script.actorIndexOf(e.key)!;
       final p = e.value;
-      final c = projection.toScreenOpen(p.x, p.y);
+      var c = projection.toScreenOpen(p.x, p.y);
       final face = f.facing[e.key] ?? 0;
       final ahead = projection.toScreenOpen(
         p.x + math.cos(face),
@@ -369,6 +378,8 @@ class ActorsPainter extends CustomPainter {
       );
       final screenFacing = math.atan2(ahead.dy - c.dy, ahead.dx - c.dx);
       final r = r0 * projection.scaleAt(p.y);
+      // Up close, a running man's stride: a bob each time a foot lands.
+      if (detail != null) c = c.translate(0, -detail.bobOf(i) * r);
       men.add(
         _Token(
           id: e.key,
@@ -390,6 +401,7 @@ class ActorsPainter extends CustomPainter {
       PlayerToken.paintShadow(canvas, m.c, m.r, shadows, _towers);
     }
     _offsideLine(canvas, t);
+    detail?.paintTurf(canvas, projection, t, r0);
     final dive = _dives(f, at);
     var ball = f.ball;
     var height = f.ballHeight;
@@ -441,9 +453,12 @@ class ActorsPainter extends CustomPainter {
       }
     }
     drawBall(canvas, lifted, br);
+    detail?.paintSpin(canvas, lifted, br);
 
-    // Names last, clear of every token, the ball and each other.
-    if (f.tagged.isEmpty) return;
+    // Names last, clear of every token, the ball and each other (and up
+    // close, the men round the ball too).
+    final tagged = detail == null ? f.tagged : detail.namedIn(f);
+    if (tagged.isEmpty) return;
     final ballBox = Rect.fromCircle(center: lifted, radius: br + 1);
     final avoid = [for (final m in men) m.box, ballBox];
     final hard = [
@@ -451,10 +466,11 @@ class ActorsPainter extends CustomPainter {
       for (final m in men)
         if (f.keepers.contains(m.id)) m.box,
     ];
-    final fontSize = nameSizeFor(projection.viewport);
+    final fontSize =
+        nameSizeFor(projection.viewport) * (detail?.labelScale ?? 1);
     final labels = <Rect>[];
     final chosen = <int, int>{};
-    for (final id in f.tagged) {
+    for (final id in tagged) {
       final name = names[id];
       if (name == null) continue;
       final m = men.firstWhere((m) => m.id == id, orElse: () => _Token.none);
@@ -472,7 +488,7 @@ class ActorsPainter extends CustomPainter {
             if (!identical(b, m.box)) b,
         ],
         own: m.box,
-        bounds: Offset.zero & projection.viewport,
+        bounds: detail?.visible ?? Offset.zero & projection.viewport,
         labels: labels,
         hard: [
           for (final b in hard)
@@ -546,7 +562,8 @@ class ActorsPainter extends CustomPainter {
       old.projection.viewport != projection.viewport ||
       !mapEquals(old.names, names) ||
       old.kits != kits ||
-      !identical(old.nets, nets);
+      !identical(old.nets, nets) ||
+      !identical(old.detail, detail);
 }
 
 /// A kit's shirt fill, trim and name accent.
