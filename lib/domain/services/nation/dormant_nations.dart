@@ -155,7 +155,7 @@ abstract final class DormantNations {
     confederation: Confederation.oceania,
     ranking: 210,
     primaryColor: '#FFFFFF',
-    secondaryColor: '#6FB7E0',
+    secondaryColor: '#3A7DCE',
   );
 
   static const List<Nation> all = [
