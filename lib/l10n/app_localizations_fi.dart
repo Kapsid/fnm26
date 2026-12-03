@@ -19577,8 +19577,46 @@ class AppLocalizationsFi extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Kultainen maali jatkoajalla';
 
   @override
+  String get classicNationEastGermany => 'Itä-Saksa';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Alankomaiden Itä-Intia';
+
+  @override
+  String get classicFinalRound => 'Loppusarja';
+
+  @override
+  String get classicReplay => 'Uusintaottelu';
+
+  @override
+  String get classicRuleKnockout =>
+      'Suora pudotuspeli ensimmäisestä kierroksesta';
+
+  @override
+  String get classicRuleReplays =>
+      'Jatkoajan jälkeen tasan päättynyt ottelu pelataan uudelleen';
+
+  @override
+  String get classicRuleSeeded =>
+      'Kaksi sijoitettua joukkuetta lohkossa, jotka kohtaavat vain sijoittamattomat';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Ei finaalia: neljän joukkueen loppusarja ratkaisee mestaruuden';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Toinen lohkovaihe: sen kaksi voittajaa kohtaavat finaalissa';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Ei pronssiottelua';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Kaikki klassikkoturnaukset: pelaa myös vuosien 1982, 1986, 1990, 2002, 2010 ja 2022 MM-kisat uudelleen todellisilla arvonnoilla.';
+      'Kaikki klassikkoturnaukset: pelaa myös vuosien 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 ja 2022 MM-kisat uudelleen todellisilla arvonnoilla.';
 
   @override
   String get editorClassicBlurb =>

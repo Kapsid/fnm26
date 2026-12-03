@@ -18806,8 +18806,41 @@ class AppLocalizationsJa extends AppLocalizations {
   String get classicRuleGoldenGoal => '延長戦はゴールデンゴール方式';
 
   @override
+  String get classicNationEastGermany => '東ドイツ';
+
+  @override
+  String get classicNationZaire => 'ザイール';
+
+  @override
+  String get classicNationDutchEastIndies => 'オランダ領東インド';
+
+  @override
+  String get classicFinalRound => '決勝リーグ';
+
+  @override
+  String get classicReplay => '再試合';
+
+  @override
+  String get classicRuleKnockout => '1回戦からのノックアウト方式';
+
+  @override
+  String get classicRuleReplays => '延長戦でも同点なら再試合';
+
+  @override
+  String get classicRuleSeeded => '各組のシード2チームは非シードのチームとだけ対戦';
+
+  @override
+  String get classicRuleFinalGroup => '決勝戦なし: 4チームの決勝リーグで優勝を決定';
+
+  @override
+  String get classicRuleSecondStageFinal => '2次リーグ: 各組1位の2チームが決勝へ';
+
+  @override
+  String get classicRuleNoThirdPlace => '3位決定戦なし';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'すべてのクラシックカップ: 1982年、1986年、1990年、2002年、2010年、2022年の世界選手権も実際の組み合わせで再現してプレイできます。';
+      'すべてのクラシックカップ: 1930年、1958年、1962年、1970年、1982年、1986年、1990年、2002年、2010年、2022年の世界選手権も実際の組み合わせで再現してプレイできます。';
 
   @override
   String get editorClassicBlurb => '過去のすべての世界選手権の代表: 実力、ユニフォーム、選手。';

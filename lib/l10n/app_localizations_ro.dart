@@ -19932,8 +19932,44 @@ class AppLocalizationsRo extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Golul de aur în prelungiri';
 
   @override
+  String get classicNationEastGermany => 'RDG';
+
+  @override
+  String get classicNationZaire => 'Zair';
+
+  @override
+  String get classicNationDutchEastIndies => 'Indiile de Est Olandeze';
+
+  @override
+  String get classicFinalRound => 'Turneul final';
+
+  @override
+  String get classicReplay => 'Meci rejucat';
+
+  @override
+  String get classicRuleKnockout => 'Eliminare directă din primul tur';
+
+  @override
+  String get classicRuleReplays => 'Un meci egal după prelungiri se rejoacă';
+
+  @override
+  String get classicRuleSeeded =>
+      'Două capi de serie pe grupă, care joacă doar cu echipele necapi de serie';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Fără finală: o grupă finală de patru decide titlul';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'O a doua fază a grupelor: cele două câștigătoare joacă finala';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Fără meci pentru locul trei';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Toate cupele clasice: rejoacă și Campionatele Mondiale din 1982, 1986, 1990, 2002, 2010 și 2022, cu tragerile lor la sorți reale.';
+      'Toate cupele clasice: rejoacă și Campionatele Mondiale din 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 și 2022, cu tragerile lor la sorți reale.';
 
   @override
   String get editorClassicBlurb =>

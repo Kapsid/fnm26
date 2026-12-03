@@ -19657,8 +19657,45 @@ class AppLocalizationsDe extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Golden Goal in der Verlängerung';
 
   @override
+  String get classicNationEastGermany => 'DDR';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Niederländisch-Indien';
+
+  @override
+  String get classicFinalRound => 'Finalrunde';
+
+  @override
+  String get classicReplay => 'Wiederholungsspiel';
+
+  @override
+  String get classicRuleKnockout => 'K.-o.-System ab der ersten Runde';
+
+  @override
+  String get classicRuleReplays =>
+      'Ein Unentschieden nach Verlängerung wird wiederholt';
+
+  @override
+  String get classicRuleSeeded =>
+      'Zwei gesetzte Teams pro Gruppe, die nur gegen die ungesetzten spielen';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Kein Finale: Eine Finalrunde zu viert entscheidet über den Titel';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Eine zweite Gruppenphase: Ihre beiden Sieger bestreiten das Finale';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Kein Spiel um Platz drei';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Jedes klassische Turnier: Spiel auch die Weltmeisterschaften 1982, 1986, 1990, 2002, 2010 und 2022 nach, mit ihren echten Auslosungen.';
+      'Jedes klassische Turnier: Spiel auch die Weltmeisterschaften 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 und 2022 nach, mit ihren echten Auslosungen.';
 
   @override
   String get editorClassicBlurb =>

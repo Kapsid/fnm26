@@ -19408,8 +19408,45 @@ class AppLocalizationsId extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Gol emas di babak perpanjangan';
 
   @override
+  String get classicNationEastGermany => 'Jerman Timur';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Hindia Belanda';
+
+  @override
+  String get classicFinalRound => 'Babak final';
+
+  @override
+  String get classicReplay => 'Laga ulang';
+
+  @override
+  String get classicRuleKnockout => 'Sistem gugur sejak babak pertama';
+
+  @override
+  String get classicRuleReplays =>
+      'Laga yang masih imbang setelah perpanjangan waktu diulang';
+
+  @override
+  String get classicRuleSeeded =>
+      'Dua unggulan per grup, yang hanya melawan tim nonunggulan';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Tanpa final: grup final berisi empat tim menentukan juara';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Fase grup kedua: dua pemenangnya bertemu di final';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Tanpa perebutan tempat ketiga';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Setiap turnamen klasik: mainkan ulang juga Kejuaraan Dunia 1982, 1986, 1990, 2002, 2010, dan 2022, lengkap dengan undian aslinya.';
+      'Setiap turnamen klasik: mainkan ulang juga Kejuaraan Dunia 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010, dan 2022, lengkap dengan undian aslinya.';
 
   @override
   String get editorClassicBlurb =>

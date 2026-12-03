@@ -18856,8 +18856,41 @@ class AppLocalizationsKo extends AppLocalizations {
   String get classicRuleGoldenGoal => '연장전 골든골';
 
   @override
+  String get classicNationEastGermany => '동독';
+
+  @override
+  String get classicNationZaire => '자이르';
+
+  @override
+  String get classicNationDutchEastIndies => '네덜란드령 동인도';
+
+  @override
+  String get classicFinalRound => '결승 리그';
+
+  @override
+  String get classicReplay => '재경기';
+
+  @override
+  String get classicRuleKnockout => '1라운드부터 토너먼트';
+
+  @override
+  String get classicRuleReplays => '연장전 후에도 비기면 재경기';
+
+  @override
+  String get classicRuleSeeded => '조마다 시드 두 팀이 비시드 팀과만 경기';
+
+  @override
+  String get classicRuleFinalGroup => '결승전 없음: 네 팀의 결승 리그로 우승 결정';
+
+  @override
+  String get classicRuleSecondStageFinal => '2차 조별리그: 두 조 1위가 결승에서 맞대결';
+
+  @override
+  String get classicRuleNoThirdPlace => '3위 결정전 없음';
+
+  @override
   String get paywallBenefitClassicCups =>
-      '모든 클래식 컵: 1982년, 1986년, 1990년, 2002년, 2010년, 2022년 세계 선수권도 실제 조 추첨 그대로 다시 플레이하세요.';
+      '모든 클래식 컵: 1930년, 1958년, 1962년, 1970년, 1982년, 1986년, 1990년, 2002년, 2010년, 2022년 세계 선수권도 실제 조 추첨 그대로 다시 플레이하세요.';
 
   @override
   String get editorClassicBlurb => '지난 모든 세계 선수권의 대표팀: 전력, 유니폼, 선수.';

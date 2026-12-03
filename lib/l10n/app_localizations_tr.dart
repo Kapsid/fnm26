@@ -19414,8 +19414,45 @@ class AppLocalizationsTr extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Uzatmada altın gol';
 
   @override
+  String get classicNationEastGermany => 'Doğu Almanya';
+
+  @override
+  String get classicNationZaire => 'Zaire';
+
+  @override
+  String get classicNationDutchEastIndies => 'Hollanda Doğu Hint Adaları';
+
+  @override
+  String get classicFinalRound => 'Final grubu';
+
+  @override
+  String get classicReplay => 'Tekrar maçı';
+
+  @override
+  String get classicRuleKnockout => 'İlk turdan itibaren eleme usulü';
+
+  @override
+  String get classicRuleReplays =>
+      'Uzatmalardan sonra berabere biten maç tekrarlanır';
+
+  @override
+  String get classicRuleSeeded =>
+      'Her grupta iki seri başı, yalnızca seri başı olmayanlarla oynar';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Final yok: dört takımlı final grubu şampiyonu belirler';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'İkinci grup aşaması: iki galibi finalde karşılaşır';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Üçüncülük maçı yok';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Tüm klasik turnuvalar: 1982, 1986, 1990, 2002, 2010 ve 2022 Dünya Şampiyonalarını da gerçek kuralarıyla yeniden oyna.';
+      'Tüm klasik turnuvalar: 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 ve 2022 Dünya Şampiyonalarını da gerçek kuralarıyla yeniden oyna.';
 
   @override
   String get editorClassicBlurb =>

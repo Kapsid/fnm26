@@ -19,14 +19,18 @@ import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
-/// The Classic Cups home: the seven editions, newest first, each with its
-/// hosts, its field, the real champion, the medals earned and a lock where
-/// it needs Unlimited. A tap opens the edition (locked ones too: their
-/// hosts and draw can always be looked at).
+/// The Classic Cups home: every edition from 1930, newest first, each with
+/// its hosts, its field, the real champion, the medals earned and a lock
+/// where it needs Unlimited. A tap opens the edition (locked ones too: their
+/// hosts and draw can always be looked at). One column on a phone, two on
+/// a tablet.
 class ClassicCupsScreen extends ConsumerWidget {
   const ClassicCupsScreen({super.key});
 
   static Key editionKey(int year) => Key('classic.edition.$year');
+
+  /// From this width the editions go two a row (a tablet).
+  static const double twoColumnWidth = 600;
   static const Key medalsKey = Key('classic.medals');
 
   @override
@@ -65,16 +69,31 @@ class ClassicCupsScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
-                for (final y in value.years)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                    child: _EditionCard(
-                      key: editionKey(y),
-                      world: value,
-                      edition: value.edition(y),
-                      records: records,
-                    ),
-                  ),
+                LayoutBuilder(
+                  builder: (context, box) {
+                    final columns = box.maxWidth >= twoColumnWidth ? 2 : 1;
+                    final w =
+                        (box.maxWidth - AppSpacing.sm * (columns - 1)) /
+                        columns;
+                    return Wrap(
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.sm,
+                      children: [
+                        for (final y in value.years)
+                          SizedBox(
+                            width: w,
+                            child: _EditionCard(
+                              key: editionKey(y),
+                              world: value,
+                              edition: value.edition(y),
+                              records: records,
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(height: AppSpacing.sm),
               ],
             ),
           ),

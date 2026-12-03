@@ -19405,8 +19405,45 @@ class AppLocalizationsHi extends AppLocalizations {
   String get classicRuleGoldenGoal => 'अतिरिक्त समय में गोल्डन गोल';
 
   @override
+  String get classicNationEastGermany => 'पूर्वी जर्मनी';
+
+  @override
+  String get classicNationZaire => 'ज़ायर';
+
+  @override
+  String get classicNationDutchEastIndies => 'डच ईस्ट इंडीज़';
+
+  @override
+  String get classicFinalRound => 'अंतिम दौर';
+
+  @override
+  String get classicReplay => 'दोबारा मैच';
+
+  @override
+  String get classicRuleKnockout => 'पहले दौर से सीधा नॉकआउट';
+
+  @override
+  String get classicRuleReplays =>
+      'अतिरिक्त समय के बाद बराबरी पर मैच दोबारा खेला जाता है';
+
+  @override
+  String get classicRuleSeeded =>
+      'हर ग्रुप में दो वरीय टीमें, जो सिर्फ़ गैर-वरीय टीमों से खेलती हैं';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'फ़ाइनल नहीं: चार टीमों का अंतिम ग्रुप ख़िताब तय करता है';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'दूसरा ग्रुप चरण: उसके दोनों विजेता फ़ाइनल में भिड़ते हैं';
+
+  @override
+  String get classicRuleNoThirdPlace => 'तीसरे स्थान का मैच नहीं';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'हर क्लासिक कप: 1982, 1986, 1990, 2002, 2010 और 2022 की विश्व चैंपियनशिप भी उनके असली ड्रॉ के साथ फिर से खेलें।';
+      'हर क्लासिक कप: 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 और 2022 की विश्व चैंपियनशिप भी उनके असली ड्रॉ के साथ फिर से खेलें।';
 
   @override
   String get editorClassicBlurb =>

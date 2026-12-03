@@ -19884,8 +19884,44 @@ class AppLocalizationsCs extends AppLocalizations {
   String get classicRuleGoldenGoal => 'Zlatý gól v prodloužení';
 
   @override
+  String get classicNationEastGermany => 'NDR';
+
+  @override
+  String get classicNationZaire => 'Zair';
+
+  @override
+  String get classicNationDutchEastIndies => 'Nizozemská východní Indie';
+
+  @override
+  String get classicFinalRound => 'Finálová skupina';
+
+  @override
+  String get classicReplay => 'Opakovaný zápas';
+
+  @override
+  String get classicRuleKnockout => 'Vyřazovací systém od prvního kola';
+
+  @override
+  String get classicRuleReplays => 'Remíza po prodloužení se opakuje';
+
+  @override
+  String get classicRuleSeeded =>
+      'Dva nasazení týmy ve skupině hrají jen s nenasazenými';
+
+  @override
+  String get classicRuleFinalGroup =>
+      'Bez finále: o titulu rozhoduje finálová skupina čtyř týmů';
+
+  @override
+  String get classicRuleSecondStageFinal =>
+      'Druhá skupinová fáze: její dva vítězové se utkají ve finále';
+
+  @override
+  String get classicRuleNoThirdPlace => 'Bez zápasu o třetí místo';
+
+  @override
   String get paywallBenefitClassicCups =>
-      'Všechny klasické poháry: zahrajte si znovu i mistrovství světa 1982, 1986, 1990, 2002, 2010 a 2022 se skutečnými losy.';
+      'Všechny klasické poháry: zahrajte si znovu i mistrovství světa 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 a 2022 se skutečnými losy.';
 
   @override
   String get editorClassicBlurb =>

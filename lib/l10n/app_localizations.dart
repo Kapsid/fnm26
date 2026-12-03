@@ -29575,10 +29575,76 @@ abstract class AppLocalizations {
   /// **'Golden goal in extra time'**
   String get classicRuleGoldenGoal;
 
+  /// Name of the East Germany team (1974), shown only in Classic Cups.
+  ///
+  /// In en, this message translates to:
+  /// **'East Germany'**
+  String get classicNationEastGermany;
+
+  /// Name of the Zaire team (1974, today DR Congo), shown only in Classic Cups.
+  ///
+  /// In en, this message translates to:
+  /// **'Zaire'**
+  String get classicNationZaire;
+
+  /// Name of the Dutch East Indies team (1938, today Indonesia), shown only in Classic Cups.
+  ///
+  /// In en, this message translates to:
+  /// **'Dutch East Indies'**
+  String get classicNationDutchEastIndies;
+
+  /// The final group of four that decided the 1950 Classic Cup (no final match): a heading and a stage name.
+  ///
+  /// In en, this message translates to:
+  /// **'Final round'**
+  String get classicFinalRound;
+
+  /// Marks a knockout match replayed after a draw (Classic Cups 1934 and 1938), after the round name: "Quarter-final · Replay".
+  ///
+  /// In en, this message translates to:
+  /// **'Replay'**
+  String get classicReplay;
+
+  /// A Classic Cup edition's rule, on its page (1934, 1938): no groups, a knockout from the first round.
+  ///
+  /// In en, this message translates to:
+  /// **'A straight knockout from the first round'**
+  String get classicRuleKnockout;
+
+  /// A Classic Cup edition's rule, on its page (1934, 1938): a knockout match still level after extra time is played again.
+  ///
+  /// In en, this message translates to:
+  /// **'A tie level after extra time is replayed'**
+  String get classicRuleReplays;
+
+  /// A Classic Cup edition's rule, on its page (1954): two seeded teams per group, who play only the two unseeded teams.
+  ///
+  /// In en, this message translates to:
+  /// **'Two seeds per group, who play only the unseeded teams'**
+  String get classicRuleSeeded;
+
+  /// A Classic Cup edition's rule, on its page (1950): no final match; the four group winners play a final group that decides the champion.
+  ///
+  /// In en, this message translates to:
+  /// **'No final: a final group of four decides the title'**
+  String get classicRuleFinalGroup;
+
+  /// A Classic Cup edition's rule, on its page (1974, 1978): a second group stage of two groups; the two group winners play the final.
+  ///
+  /// In en, this message translates to:
+  /// **'A second group stage: its two winners meet in the final'**
+  String get classicRuleSecondStageFinal;
+
+  /// A Classic Cup edition's rule, on its page (1930): no match for third place.
+  ///
+  /// In en, this message translates to:
+  /// **'No match for third place'**
+  String get classicRuleNoThirdPlace;
+
   /// Paywall benefit line: the Classic Cups editions that need Unlimited (1982, 1986, 1990, 2002, 2010, 2022).
   ///
   /// In en, this message translates to:
-  /// **'Every Classic Cup: replay the 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.'**
+  /// **'Every Classic Cup: replay the 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010 and 2022 World Championships too, with their real draws.'**
   String get paywallBenefitClassicCups;
 
   /// Editor section blurb for Classic Cups.
