@@ -51,7 +51,11 @@ class YouthPoolScreen extends ConsumerStatefulWidget {
 
 class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
   final Set<int> _marked = {};
-  _PoolFilter _filter = _PoolFilter.suggested;
+
+  /// The filter he picked; until he picks one, Suggested while the pool is
+  /// over its maximum and All otherwise (Suggested is empty then, and a
+  /// pool within its maximum would show no one to release).
+  _PoolFilter? _picked;
   bool _busy = false;
 
   @override
@@ -73,13 +77,27 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
       );
     }
     final pool = YouthPools.of(pools.split, widget.level);
-    final remaining = pool.length - _marked.length;
+    final priority =
+        pools.priority[TeamId.of(pools.nationId, widget.level)] ??
+        const <int>{};
+    // Only marks on men still in the pool count: the pool can read again
+    // under him (the coach's cut, a release elsewhere).
+    final inPool = {for (final p in pool) p.id};
+    final marked = _marked.intersection(inPool);
+    final remaining = pool.length - marked.length;
     final overBy = remaining - max;
     final weakest = YouthPools.weakestFirst(pool);
     final over = pool.length - max;
+    // A priority player is never released, so never suggested either.
     final suggested = {
-      for (final p in weakest.take(over < 0 ? 0 : over)) p.id,
+      for (final p in [
+        for (final p in weakest)
+          if (!priority.contains(p.id)) p,
+      ].take(over < 0 ? 0 : over))
+        p.id,
     };
+    final filter =
+        _picked ?? (over > 0 ? _PoolFilter.suggested : _PoolFilter.all);
     // A U-19 player is too old for it next season when his birth year falls
     // below next season's cut.
     bool movingUp(Player p) =>
@@ -91,16 +109,13 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
             );
     final shown = [
       for (final p in weakest)
-        if (switch (_filter) {
+        if (switch (filter) {
           _PoolFilter.suggested => suggested.contains(p.id),
           _PoolFilter.all => true,
           _PoolFilter.movingUp => movingUp(p),
         })
           p,
     ];
-    final priority =
-        pools.priority[TeamId.of(pools.nationId, widget.level)] ??
-        const <int>{};
     final title = l.youthPoolReleaseTitle(label);
     final count = Text(
       '$remaining/$max',
@@ -132,8 +147,8 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
                 _PoolFilter.all => l.youthFilterAll,
                 _PoolFilter.movingUp => l.youthFilterMovingUp,
               }),
-              selected: _filter == f,
-              onSelected: (_) => setState(() => _filter = f),
+              selected: filter == f,
+              onSelected: (_) => setState(() => _picked = f),
             ),
       ],
     );
@@ -154,29 +169,28 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
       key: const Key('youthPool.confirm'),
       label: overBy > 0
           ? l.youthReleaseMore(overBy)
-          : l.youthPoolReleaseConfirm(_marked.length),
+          : l.youthPoolReleaseConfirm(marked.length),
       isLoading: _busy,
-      onPressed: overBy > 0 || _marked.isEmpty || _busy
+      onPressed: overBy > 0 || marked.isEmpty || _busy
           ? null
           : () async {
               setState(() => _busy = true);
-              await ref.read(youthPoolServiceProvider).release(
-                widget.careerId,
-                TeamId.of(pools.nationId, widget.level),
-                [
-                  for (final p in pool)
-                    if (_marked.contains(p.id)) p,
-                ],
-                agingYear: pools.agingYears,
-              );
+              try {
+                await ref.read(youthPoolServiceProvider).release(
+                  widget.careerId,
+                  TeamId.of(pools.nationId, widget.level),
+                  [
+                    for (final p in pool)
+                      if (marked.contains(p.id)) p,
+                  ],
+                  agingYear: pools.agingYears,
+                );
+              } finally {
+                if (mounted) setState(() => _busy = false);
+              }
               if (!context.mounted) return;
-              ref
-                ..invalidate(youthPoolsProvider(widget.careerId))
-                ..invalidate(youthSquadsProvider(widget.careerId));
-              setState(() {
-                _marked.clear();
-                _busy = false;
-              });
+              invalidateYouthPools(ref.invalidate, widget.careerId);
+              setState(_marked.clear);
               if (context.canPop()) context.pop();
             },
     );

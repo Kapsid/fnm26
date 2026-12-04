@@ -56,6 +56,23 @@ youthPrefsProvider = FutureProvider.autoDispose
       (ref, careerId) => ref.watch(youthTeamRepositoryProvider).prefs(careerId),
     );
 
+/// The players released from [careerId]'s youth pools (a `released` mark:
+/// the manager's release sheet or a coach's cut), each with the aging year
+/// he was let go in. Everything that leaves a released player out reads it:
+/// the pools (and the squads, the hub's over-cap card and the pool screen
+/// built on them), the pyramid and the watchlist. A release refreshes them
+/// all by invalidating it (`invalidateYouthPools`).
+final AutoDisposeFutureProviderFamily<Map<int, int>, int>
+youthReleasesProvider = FutureProvider.autoDispose.family<Map<int, int>, int>(
+  (ref, careerId) async => {
+    for (final m
+        in await ref
+            .watch(youthTeamRepositoryProvider)
+            .marks(careerId, kind: YouthMarkKind.released))
+      m.playerId: m.agingYear,
+  },
+);
+
 /// The manager's nation's youth pools, as they stand.
 typedef YouthPoolsState = ({
   YouthPoolSplit split,
@@ -107,11 +124,12 @@ youthPoolsProvider = FutureProvider.autoDispose.family<YouthPoolsState?, int>((
                   ))
             if (PlayerLifecycle.isDepthId(p.id)) p,
         ];
-  final marks = await ref.watch(youthTeamRepositoryProvider).marks(careerId);
-  final released = {
-    for (final m in marks)
-      if (m.kind == YouthMarkKind.released) m.playerId,
-  };
+  final released = (await ref.watch(
+    youthReleasesProvider(careerId).future,
+  )).keys.toSet();
+  final marks = await ref
+      .watch(youthTeamRepositoryProvider)
+      .marks(careerId, kind: YouthMarkKind.priority);
   final priority = <int, Set<int>>{};
   for (final m in marks) {
     if (m.kind != YouthMarkKind.priority) continue;
