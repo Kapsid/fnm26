@@ -342,6 +342,7 @@ VoidCallback? scheduleRowTap(
       : data.blocks[idx].fixtures.where((f) => !f.hasResult).firstOrNull;
   final route = next?.route;
   if (next?.kind == HubEventKind.match &&
+      next?.youthLevel == null &&
       route != null &&
       firstUnplayed?.id == fixture.id) {
     return () => context.go(route);

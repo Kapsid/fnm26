@@ -16,12 +16,19 @@ import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
+import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart'
+    show HomeVenueCard;
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/schedule_screen.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
+import 'package:fnm/features/match/live_match_season.dart';
+import 'package:fnm/features/match/match_preview_screen.dart';
+import 'package:fnm/features/match/match_providers.dart';
+import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/squad/youth_competition_screen.dart';
 import 'package:fnm/features/squad/youth_identity.dart';
+import 'package:fnm/features/squad/youth_match_host.dart';
 import 'package:fnm/features/squad/youth_side_hub_screen.dart';
 import 'package:fnm/features/squad/youth_window_card.dart';
 
@@ -335,7 +342,10 @@ void main() {
     expect(find.byKey(YouthWindowHubCard.cardKey), findsOneWidget);
     // The top bar's "Next" shows the youth match waiting today, not the
     // senior fixture.
-    expect(find.byKey(const ValueKey('tabletTopBar.youthNext')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('tabletTopBar.youthNext')),
+      findsOneWidget,
+    );
     await shot(tester, 'tablet_01_hub');
     await pumpRoute(
       tester,
@@ -365,6 +375,151 @@ void main() {
     await closePopups(tester);
     expect(find.byKey(YouthCompetitionScreen.tabletLayoutKey), findsOneWidget);
     await shot(tester, 'tablet_04_u21_competition');
+    await finish(tester, save);
+  });
+
+  // Owner, 2026-12-04: "it should be another event like a normal one, not
+  // separate UI". The hub's main button opens the youth match's pre-match
+  // preview (both youth sides), Kick off opens the live match with the
+  // youth players, and full time comes back to the main hub.
+  for (final tablet in [false, true]) {
+    testWidgets('${tablet ? 'tablet' : 'phone'}: the youth match is a normal '
+        'match: hub, preview, kick off', (tester) async {
+      final save = await seedSave(
+        tester,
+        formFactor: tablet ? FormFactor.tablet : FormFactor.phone,
+      );
+      final id = save.careerId;
+      final size = tablet ? kTabletSize : kPhoneSize;
+      final prefix = tablet ? 'tablet' : 'phone';
+      final pending = await toFirstYouthWindow(tester, save);
+      final mine = TeamId.of(save.nationId, TeamLevel.u21);
+      final oppTeam = pending.home == mine ? pending.away : pending.home;
+      final me = save.nations.firstWhere((n) => n.id == save.nationId);
+      final opp = save.nations.firstWhere(
+        (n) => n.id == TeamId.nationOf(oppTeam),
+      );
+
+      // The event is a match, played through its preview.
+      final event = (await tester.runAsync(
+        () => save.container.read(nextEventProvider(id).future),
+      ))!;
+      expect(event.kind, HubEventKind.match);
+      expect(event.youthLevel, TeamLevel.u21);
+      expect(event.icon, Icons.play_arrow_rounded);
+      expect(event.route, youthMatchPreviewRoute(id, pending.id));
+
+      await pumpRoute(tester, save, '${Routes.hub}?careerId=$id', size: size);
+      await closePopups(tester);
+      if (tablet) {
+        // The top bar's Next chip, drawn as the senior one, the side named
+        // before the teams; it opens nothing, as the senior one does.
+        final chip = find.byKey(const ValueKey('tabletTopBar.youthNext'));
+        expect(chip, findsOneWidget);
+        expect(
+          find.descendant(of: chip, matching: find.byType(InkWell)),
+          findsNothing,
+        );
+        expect(
+          find.descendant(
+            of: chip,
+            matching: find.textContaining('U-21 ', findRichText: true),
+          ),
+          findsOneWidget,
+        );
+      }
+      await shot(tester, '${prefix}_20_hub_button');
+      await tester.tap(find.textContaining('Play U-21 against').first);
+      await settle(tester);
+      final router = save.container.read(routerProvider);
+      expect(
+        router.routeInformationProvider.value.uri.path,
+        Routes.youthMatchPreview,
+      );
+
+      // The preview: both youth sides, his eleven, the opponent, the head to
+      // head, the ground; no venue or ticket price.
+      expect(find.byType(MatchPreviewScreen), findsOneWidget);
+      if (tablet) {
+        expect(find.byKey(MatchPreviewScreen.tabletLayoutKey), findsOneWidget);
+      }
+      expect(find.byKey(MatchPreviewScreen.opponentKey), findsOneWidget);
+      expect(find.byKey(MatchPreviewScreen.headToHeadKey), findsOneWidget);
+      expect(find.byType(HomeVenueCard), findsNothing);
+      expect(find.textContaining('${opp.name} U-21'), findsWidgets);
+      final scope = ProviderScope.containerOf(
+        tester.element(find.byType(MatchPreviewScreen)),
+      );
+      final preview = (await tester.runAsync(
+        () => scope.read(matchPreviewProvider(id).future),
+      ))!;
+      expect(preview.playerNationId, mine);
+      expect(
+        {preview.homeTeam.nationId, preview.awayTeam.nationId},
+        {mine, oppTeam},
+      );
+      expect(preview.nations[mine]!.name, '${me.name} U-21');
+      expect(preview.nations[oppTeam]!.name, '${opp.name} U-21');
+      await shot(tester, '${prefix}_21_youth_preview');
+
+      // Kick off: the live match, with the youth players.
+      await tester.ensureVisible(find.byKey(MatchPreviewScreen.kickOffKey));
+      await tester.tap(find.byKey(MatchPreviewScreen.kickOffKey));
+      await settle(tester, allowSpinner: true);
+      expect(router.routeInformationProvider.value.uri.path, Routes.youthMatch);
+      expect(find.byType(MatchScreen), findsOneWidget);
+      final live = ProviderScope.containerOf(
+        tester.element(find.byType(MatchScreen)),
+      );
+      expect(live.read(liveMatchSeasonProvider), isA<YouthLiveSeason>());
+      expect(
+        live.read(matchFullTimeRouteProvider)(id),
+        '${Routes.hub}?careerId=$id',
+      );
+      final played = (await tester.runAsync(
+        () => live.read(matchPreviewProvider(id).future),
+      ))!;
+      final xi = played.playerIsHome ? played.homeTeam.xi : played.awayTeam.xi;
+      expect(xi, isNotEmpty);
+      // Boys of the U-21's age (its oldest cut is 23), not the senior side.
+      expect(xi.every((p) => p.age <= 23), isTrue, reason: '$xi');
+      await shot(tester, '${prefix}_22_match_start');
+
+      // Full time records it once, as his.
+      await tester.runAsync(() async {
+        final season = live.read(liveMatchSeasonProvider);
+        await season.playPlayerMatch(id, played.fixture, played.result);
+        await season.playPlayerMatch(id, played.fixture, played.result);
+        final f = await save.container
+            .read(youthCompetitionRepositoryProvider)
+            .byId(pending.id);
+        expect(f!.played, isTrue);
+        expect(f.playedBy, YouthPlayedBy.manager);
+        expect(f.homeScore, played.result.homeScore);
+        expect(f.awayScore, played.result.awayScore);
+      });
+      await finish(tester, save);
+    });
+  }
+
+  testWidgets("the side hub's Play opens the same preview", (tester) async {
+    final save = await seedSave(tester);
+    final id = save.careerId;
+    final pending = await toFirstYouthWindow(tester, save);
+    await pumpRoute(tester, save, youthSideRoute(id, TeamLevel.u21));
+    await closePopups(tester);
+    await tester.ensureVisible(find.byKey(YouthSideHubScreen.playKey));
+    await tester.tap(find.byKey(YouthSideHubScreen.playKey));
+    await settle(tester);
+    final uri = save.container
+        .read(routerProvider)
+        .routeInformationProvider
+        .value
+        .uri;
+    expect(uri.path, Routes.youthMatchPreview);
+    expect(uri.queryParameters['fixtureId'], '${pending.id}');
+    expect(find.byType(MatchPreviewScreen), findsOneWidget);
+    expect(find.byKey(MatchPreviewScreen.kickOffKey), findsOneWidget);
     await finish(tester, save);
   });
 }

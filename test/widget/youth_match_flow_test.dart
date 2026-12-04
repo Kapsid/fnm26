@@ -90,6 +90,13 @@ void main() {
     );
     final season = scope.read(liveMatchSeasonProvider);
     expect(season, isA<YouthLiveSeason>());
+    // Full time goes back to the main hub, as after a senior match, and the
+    // top bar names the championship and round.
+    expect(
+      scope.read(matchFullTimeRouteProvider)(save.careerId),
+      '${Routes.hub}?careerId=${save.careerId}',
+    );
+    expect(scope.read(matchOccasionLabelProvider), contains('U-21'));
     final preview = (await tester.runAsync(
       () => scope.read(matchPreviewProvider(save.careerId).future),
     ))!;
@@ -107,6 +114,17 @@ void main() {
           .byId(first.id);
       expect(f!.played, isTrue);
       expect(f.playedBy, YouthPlayedBy.manager);
+      // Recorded once: a second full time changes nothing.
+      await season.playPlayerMatch(
+        save.careerId,
+        preview.fixture,
+        preview.result,
+      );
+      final again = await save.container
+          .read(youthCompetitionRepositoryProvider)
+          .byId(first.id);
+      expect(again!.homeScore, f.homeScore);
+      expect(again.awayScore, f.awayScore);
     });
     await tester.pumpWidget(const SizedBox());
   });

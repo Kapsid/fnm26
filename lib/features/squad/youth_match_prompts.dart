@@ -6,7 +6,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
@@ -150,10 +149,8 @@ class YouthPendingMatchCard extends ConsumerWidget {
                     key: takeOverKey,
                     label: l.tourSharedPlay,
                     icon: Icons.play_arrow_rounded,
-                    onPressed: () => context.go(
-                      '${Routes.youthMatch}?careerId=$careerId'
-                      '&fixtureId=${f.id}',
-                    ),
+                    onPressed: () =>
+                        context.go(youthMatchPreviewRoute(careerId, f.id)),
                   ),
                 ),
               ],

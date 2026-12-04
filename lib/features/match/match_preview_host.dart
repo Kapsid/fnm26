@@ -15,6 +15,8 @@ class MatchPreviewHost {
     this.exitRoute,
     this.tacticsRoute,
     this.kickOffRoute,
+    this.headToHead = false,
+    this.stageLabel,
   });
 
   /// A career's pre-match screen.
@@ -33,6 +35,16 @@ class MatchPreviewHost {
 
   /// The live match Kick off opens (a career opens its own).
   final String? kickOffRoute;
+
+  /// Whether a host without a career's briefing still shows the
+  /// head-to-head under the opponent (a youth match: the two youth sides'
+  /// meetings, read through its own `headToHeadProvider`). Without a page
+  /// of every meeting: that is a career's.
+  final bool headToHead;
+
+  /// The banner over the match in place of the fixture's own stage label
+  /// (a youth match names its championship and round).
+  final String? stageLabel;
 }
 
 /// The host of the pre-match screen in scope; a career unless overridden.

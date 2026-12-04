@@ -67,6 +67,8 @@ Future<void> _sweepShell(WidgetTester tester, Size size) async {
     Routes.youthPool: '&team=u19',
     Routes.youthHistory: '',
     Routes.youthSide: '&team=u21',
+    // No youth match waits in the fresh save: its "no match" state.
+    Routes.youthMatchPreview: '&fixtureId=0',
     Routes.youthCompetition: '&team=u19',
     Routes.y: '',
     Routes.boardObjectives: '',

@@ -626,6 +626,12 @@ class TacticsPitch extends StatelessWidget {
                 : (_nodeHeight(m.disc) - m.disc / 2) / height;
             final span = (1 - top - bottom).clamp(0.05, 1.0);
             double place(double y) => top + y * span;
+            // Eleven slots, a short side's missing ones empty: a youth side
+            // with fewer than eleven fit boys fields what it has.
+            final lineup = [
+              ...this.lineup,
+              for (var i = this.lineup.length; i < 11; i++) null,
+            ];
 
             // Whether a name needs its initial is a question about the OTHER
             // ten, so it is answered once for the whole eleven rather than per

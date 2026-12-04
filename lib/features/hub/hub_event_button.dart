@@ -129,6 +129,7 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
     final assistant =
         !failed &&
         event?.kind == HubEventKind.match &&
+        event?.youthLevel == null &&
         hubNext?.round == Rounds.friendly;
     void delegate() => _delegate(context);
     // Before a home match (1.2.0 stadiums): where it is set, and the way to
@@ -137,6 +138,7 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
     final venue =
         !failed &&
             event?.kind == HubEventKind.match &&
+            event?.youthLevel == null &&
             hubNext != null &&
             hubNext.homeNationId == hub?.career.nationId
         ? HubVenuePrompt(
@@ -514,9 +516,6 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
           ref.invalidate(nextEventProvider(careerId));
         });
         // Pushed: the page leaves by popping itself (Back or Continue).
-        if (event.route != null) context.push(event.route!);
-      case HubEventKind.youthMatch:
-        // The side's own hub, pushed so its back arrow returns here.
         if (event.route != null) context.push(event.route!);
       case HubEventKind.cycleRollover:
       case HubEventKind.campaignVerdict:

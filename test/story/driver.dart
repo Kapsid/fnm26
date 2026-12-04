@@ -432,19 +432,6 @@ class StoryDriver {
         await c
             .read(competitionRepositoryProvider)
             .markDrawWatched(careerId, 0, youthSetupOfferedKind);
-      case HubEventKind.youthMatch:
-        // A youth match waiting for him: his assistant (or the coach)
-        // plays it.
-        final id = int.tryParse(uri!.queryParameters['fixtureId'] ?? '');
-        final pending =
-            id ??
-            (await c
-                    .read(youthSeasonServiceProvider)
-                    .pendingManagerMatch(careerId))
-                ?.id;
-        if (pending != null) {
-          await c.read(youthSeasonServiceProvider).quickSim(careerId, pending);
-        }
       case HubEventKind.sponsor:
         await c.read(sponsorServiceProvider).decline(careerId);
       case HubEventKind.naturalization:
@@ -492,6 +479,19 @@ class StoryDriver {
         await c
             .read(trainingCampServiceProvider)
             .choose(careerId, plan, plan.options.first);
+      case HubEventKind.match when e.youthLevel != null:
+        // A youth match waiting for him: his assistant (or the coach)
+        // plays it.
+        final id = int.tryParse(uri!.queryParameters['fixtureId'] ?? '');
+        final pending =
+            id ??
+            (await c
+                    .read(youthSeasonServiceProvider)
+                    .pendingManagerMatch(careerId))
+                ?.id;
+        if (pending != null) {
+          await c.read(youthSeasonServiceProvider).quickSim(careerId, pending);
+        }
       case HubEventKind.match:
         await _match();
       case HubEventKind.watchTournament:

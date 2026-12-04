@@ -24,6 +24,7 @@ const Set<String> tabletReadyPaths = <String>{
   Routes.matchPreview,
   Routes.match,
   Routes.youthMatch,
+  Routes.youthMatchPreview,
   Routes.roundResults,
   Routes.messages,
   Routes.tactics,

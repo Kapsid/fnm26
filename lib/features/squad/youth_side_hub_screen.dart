@@ -521,10 +521,10 @@ class _NextMatchCard extends ConsumerWidget {
                     key: YouthSideHubScreen.playKey,
                     label: l.tourSharedPlay,
                     icon: Icons.play_arrow_rounded,
-                    onPressed: () => context.go(
-                      '${Routes.youthMatch}?careerId=$careerId'
-                      '&fixtureId=${f.id}',
-                    ),
+                    // The pre-match preview, as the hub's main button opens
+                    // it: the same flow as a senior match.
+                    onPressed: () =>
+                        context.go(youthMatchPreviewRoute(careerId, f.id)),
                   ),
                 ),
               ],

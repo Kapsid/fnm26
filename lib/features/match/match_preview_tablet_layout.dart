@@ -87,14 +87,15 @@ class _MatchPreviewTabletLayout extends ConsumerWidget {
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Text(
-                        MatchStage.label(
-                          l10n,
-                          p.fixture,
-                          conf: p
-                              .preview
-                              .nations[p.preview.playerNationId]
-                              ?.confederation,
-                        ),
+                        screenHost.stageLabel ??
+                            MatchStage.label(
+                              l10n,
+                              p.fixture,
+                              conf: p
+                                  .preview
+                                  .nations[p.preview.playerNationId]
+                                  ?.confederation,
+                            ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TabletText.barMeta.copyWith(
@@ -139,6 +140,10 @@ class _MatchPreviewTabletLayout extends ConsumerWidget {
                                     p.briefing(capitals: true)
                                   else
                                     p.opponent(),
+                                  if (!p.career && screenHost.headToHead) ...[
+                                    const SizedBox(height: AppSpacing.lg),
+                                    p.headToHead(),
+                                  ],
                                   const SizedBox(height: AppSpacing.lg),
                                   p.groundTitle(),
                                   const SizedBox(height: AppSpacing.sm),

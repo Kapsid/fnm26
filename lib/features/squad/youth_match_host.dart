@@ -8,11 +8,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/core/routing/app_router.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/repositories/competition_repository.dart'
+    show HeadToHead;
+import 'package:fnm/domain/repositories/youth_competition_repository.dart';
 import 'package:fnm/domain/services/achievements/achievements.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/match/ai_substitutions.dart';
@@ -28,10 +32,16 @@ import 'package:fnm/features/match/live_match_season.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/match/same_day_providers.dart';
+import 'package:fnm/features/match/match_preview_host.dart';
+import 'package:fnm/features/match/match_preview_screen.dart';
+import 'package:fnm/features/records/head_to_head_providers.dart';
+import 'package:fnm/features/squad/youth_competition_cards.dart'
+    show youthEditionLabel, youthStageLabel;
 import 'package:fnm/features/squad/youth_competition_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/widgets/team_switcher.dart' show teamRoute;
 import 'package:go_router/go_router.dart';
 
 /// The round code a youth stage plays under on the live screen: a knockout
@@ -165,19 +175,23 @@ class _YouthAchievements extends AchievementService {
 /// Every override that lets the career's live match screen play a youth
 /// match the manager took over, in one place: the match and where it is
 /// recorded, the side's own set-piece takers, no senior achievements, and
-/// full time back to the youth hub.
+/// full time back to the main hub, as after a senior match (the youth
+/// championships' other results are on the side's hub, not a round's
+/// results screen).
 List<Override> youthMatchOverrides({
   required int careerId,
   required int teamId,
   required MatchPreview preview,
   required YouthSeasonService service,
+  String? occasion,
 }) => [
+  matchOccasionLabelProvider.overrideWithValue(occasion),
   matchPreviewProvider(careerId).overrideWith((ref) async => preview),
   liveMatchSeasonProvider.overrideWithValue(YouthLiveSeason(service)),
   sameDayResultsProvider.overrideWith((ref, ours) async => const []),
   groupBeforeProvider.overrideWith((ref, ours) async => null),
   matchFullTimeRouteProvider.overrideWithValue(
-    (id) => '${Routes.youthHub}?careerId=$id',
+    (id) => '${Routes.hub}?careerId=$id',
   ),
   achievementServiceProvider.overrideWith(_YouthAchievements.new),
   setPieceTakersStoreProvider.overrideWith(
@@ -188,10 +202,262 @@ List<Override> youthMatchOverrides({
   ),
 ];
 
+/// Reads a provider, as `ref.read` of a widget or of a provider does.
+typedef YouthMatchRead = T Function<T>(ProviderListenable<T> provider);
+
+/// A youth match of the manager's as the career's match screens play it:
+/// the [preview] and his side's team id.
+typedef YouthMatchLoad = ({MatchPreview preview, int mine, String occasion});
+
+/// Builds [fixtureId]'s [MatchPreview] as it stands now (his tactic and
+/// eleven read afresh), with each side named as its nation plus the side's
+/// label; null when it is not his or already played.
+Future<YouthMatchLoad?> loadYouthMatch(
+  YouthMatchRead read, {
+  required int careerId,
+  required int fixtureId,
+  required AppLocalizations l,
+}) async {
+  final service = read(youthSeasonServiceProvider);
+  final setup = await service.matchSetup(careerId, fixtureId);
+  final career = await read(careerRepositoryProvider).byId(careerId);
+  if (setup == null || career == null) return null;
+  final f = setup.fixture;
+  final mine = TeamId.nationOf(f.home) == career.nationId ? f.home : f.away;
+  final all = {
+    for (final n in await read(nationRepositoryProvider).forCareer(careerId))
+      n.id: n,
+  };
+  final nations = {
+    for (final t in [f.home, f.away])
+      if (all[TeamId.nationOf(t)] case final n?)
+        t: n.copyWith(id: t, name: '${n.name} ${youthTeamLabel(l, t)}'),
+  };
+  final squads = await read(youthSquadsProvider(careerId).future);
+  final bench =
+      squads.where((s) => s.teamId == mine).firstOrNull?.players ??
+      const <Player>[];
+  return (
+    preview: youthMatchPreview(
+      setup: setup,
+      careerId: careerId,
+      mine: mine,
+      nations: nations,
+      bench: bench,
+    ),
+    mine: mine,
+    occasion: youthOccasionLabel(l, f),
+  );
+}
+
+/// A youth match's championship and round, in capitals, as the pre-match
+/// and live screens' banners write a senior match's stage.
+String youthOccasionLabel(AppLocalizations l, YouthMatch f) =>
+    '${youthEditionLabel(l, f.edition)} · ${youthStageLabel(l, f)}'.capsIn(
+      l.localeName,
+    );
+
+/// "U-21" or "U-19" for a youth team id; empty for a senior side.
+String youthTeamLabel(AppLocalizations l, int teamId) =>
+    switch (TeamId.levelOf(teamId)) {
+      TeamLevel.u21 => l.teamU21Label,
+      TeamLevel.u19 => l.teamU19Label,
+      TeamLevel.senior => '',
+    };
+
+/// The pre-match screen of [fixtureId]: `/youth-match-preview`.
+String youthMatchPreviewRoute(int careerId, int fixtureId) =>
+    '${Routes.youthMatchPreview}?careerId=$careerId&fixtureId=$fixtureId';
+
+/// The all-time record between two youth sides (team ids), from A's point
+/// of view, over the youth championships' played matches.
+Future<HeadToHead> youthHeadToHead(
+  YouthCompetitionRepository repo,
+  int careerId,
+  int teamA,
+  int teamB,
+) async {
+  var played = 0;
+  var winsA = 0;
+  var draws = 0;
+  var winsB = 0;
+  var goalsA = 0;
+  var goalsB = 0;
+  var bestA = 0;
+  var bestB = 0;
+  for (final f in await repo.fixturesForTeam(careerId, teamA)) {
+    final hs = f.homeScore;
+    final as = f.awayScore;
+    if (hs == null || as == null || !f.involves(teamB)) continue;
+    final aHome = f.home == teamA;
+    final sa = aHome ? hs : as;
+    final sb = aHome ? as : hs;
+    played++;
+    goalsA += sa;
+    goalsB += sb;
+    if (sa > sb) {
+      winsA++;
+      if (sa - sb > bestA) bestA = sa - sb;
+    } else if (sa < sb) {
+      winsB++;
+      if (sb - sa > bestB) bestB = sb - sa;
+    } else {
+      draws++;
+    }
+  }
+  return (
+    played: played,
+    winsA: winsA,
+    draws: draws,
+    winsB: winsB,
+    goalsA: goalsA,
+    goalsB: goalsB,
+    biggestWinMarginA: bestA,
+    biggestWinMarginB: bestB,
+  );
+}
+
+/// Every override that lets the career's pre-match screen show a youth
+/// match of the manager's, as `classicPreMatchOverrides` does for a Classic
+/// run: the match ([preview], read afresh each time the screen refreshes,
+/// so a change made on Tactics shows on return), the youth side's Tactics,
+/// Kick off into [YouthMatchHost], back to the hub as a senior preview
+/// goes, and the head-to-head of the two youth sides. The career's own
+/// senior parts (the squad-setup strip, the scouting briefing, the strength
+/// panel, the venue and ticket price, the finals skin) are hidden.
+List<Override> youthPreMatchOverrides({
+  required int careerId,
+  required YouthMatch fixture,
+  required int teamId,
+  required Future<MatchPreview?> Function() preview,
+  required String stageLabel,
+}) => [
+  matchPreviewProvider(careerId).overrideWith((ref) => preview()),
+  matchPreviewHostProvider.overrideWithValue(
+    MatchPreviewHost(
+      career: false,
+      headToHead: true,
+      stageLabel: stageLabel,
+      exitRoute: '${Routes.hub}?careerId=$careerId',
+      tacticsRoute: teamRoute(
+        Routes.tactics,
+        careerId,
+        TeamId.levelOf(teamId),
+      ),
+      kickOffRoute:
+          '${Routes.youthMatch}?careerId=$careerId&fixtureId=${fixture.id}',
+    ),
+  ),
+  headToHeadProvider.overrideWith(
+    (ref, key) => youthHeadToHead(
+      ref.watch(youthCompetitionRepositoryProvider),
+      key.careerId,
+      key.nationA,
+      key.nationB,
+    ),
+  ),
+];
+
+/// A youth match of the manager's before kick-off
+/// (`/youth-match-preview?careerId=&fixtureId=`): the career's own
+/// pre-match screen, fed the youth match through [youthPreMatchOverrides]
+/// in a scope of its own. The opponent and its danger men, the head to
+/// head, the ground and its conditions, his eleven, Tactics and Kick off,
+/// exactly as before a senior match.
+class YouthPreMatchHost extends ConsumerStatefulWidget {
+  const YouthPreMatchHost({
+    required this.careerId,
+    required this.fixtureId,
+    super.key,
+  });
+
+  final int careerId;
+  final int fixtureId;
+
+  @override
+  ConsumerState<YouthPreMatchHost> createState() => _YouthPreMatchHostState();
+}
+
+class _YouthPreMatchHostState extends ConsumerState<YouthPreMatchHost> {
+  List<Override>? _overrides;
+  bool _missing = false;
+  bool _loading = false;
+
+  Future<void> _load(AppLocalizations l) async {
+    _loading = true;
+    final read = ref.read;
+    final careerId = widget.careerId;
+    final fixtureId = widget.fixtureId;
+    final first = await loadYouthMatch(
+      read,
+      careerId: careerId,
+      fixtureId: fixtureId,
+      l: l,
+    );
+    final fixture = await read(
+      youthCompetitionRepositoryProvider,
+    ).byId(fixtureId);
+    if (!mounted) return;
+    if (first == null || fixture == null) {
+      setState(() => _missing = true);
+      return;
+    }
+    var fresh = true;
+    setState(() {
+      _overrides = youthPreMatchOverrides(
+        careerId: careerId,
+        fixture: fixture,
+        teamId: first.mine,
+        // The first read serves the first build; every refresh (back from
+        // Tactics) reads the match again.
+        preview: () async {
+          if (fresh) {
+            fresh = false;
+            return first.preview;
+          }
+          final now = await loadYouthMatch(
+            read,
+            careerId: careerId,
+            fixtureId: fixtureId,
+            l: l,
+          );
+          return now?.preview;
+        },
+        stageLabel: first.occasion,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    if (!_loading) unawaited(_load(l));
+    final overrides = _overrides;
+    if (overrides == null) {
+      return Scaffold(
+        body: Center(
+          child: _missing
+              ? TextButton(
+                  onPressed: () =>
+                      context.go('${Routes.hub}?careerId=${widget.careerId}'),
+                  child: Text(l.matchNoUpcoming),
+                )
+              : const CircularProgressIndicator(),
+        ),
+      );
+    }
+    return ProviderScope(
+      overrides: overrides,
+      child: MatchPreviewScreen(careerId: widget.careerId),
+    );
+  }
+}
+
 /// A youth match the manager takes over (`/youth-match?careerId=&fixtureId=`),
 /// played on the career's live match screen in a scope of its own
-/// ([youthMatchOverrides]). The take-over is recorded first, so the match
-/// waits for him if he leaves before kick-off.
+/// ([youthMatchOverrides]). Its pre-match screen is [YouthPreMatchHost], as
+/// a senior match's is the preview. The take-over is recorded first, so the
+/// match waits for him if he leaves before kick-off.
 class YouthMatchHost extends ConsumerStatefulWidget {
   const YouthMatchHost({
     required this.careerId,
@@ -215,52 +481,25 @@ class _YouthMatchHostState extends ConsumerState<YouthMatchHost> {
     _loading = true;
     final service = ref.read(youthSeasonServiceProvider);
     await service.setTakeOver(widget.fixtureId, takeOver: true);
-    final setup = await service.matchSetup(widget.careerId, widget.fixtureId);
-    final career = await ref
-        .read(careerRepositoryProvider)
-        .byId(widget.careerId);
     if (!mounted) return;
-    if (setup == null || career == null) {
+    final loaded = await loadYouthMatch(
+      ref.read,
+      careerId: widget.careerId,
+      fixtureId: widget.fixtureId,
+      l: l,
+    );
+    if (!mounted) return;
+    if (loaded == null) {
       setState(() => _missing = true);
       return;
     }
-    final f = setup.fixture;
-    final mine = TeamId.nationOf(f.home) == career.nationId ? f.home : f.away;
-    final all = {
-      for (final n
-          in await ref
-              .read(nationRepositoryProvider)
-              .forCareer(widget.careerId))
-        n.id: n,
-    };
-    String label(int teamId) => switch (TeamId.levelOf(teamId)) {
-      TeamLevel.u21 => l.teamU21Label,
-      TeamLevel.u19 => l.teamU19Label,
-      TeamLevel.senior => '',
-    };
-    final nations = {
-      for (final t in [f.home, f.away])
-        if (all[TeamId.nationOf(t)] case final n?)
-          t: n.copyWith(id: t, name: '${n.name} ${label(t)}'),
-    };
-    final squads = await ref.read(youthSquadsProvider(widget.careerId).future);
-    final bench =
-        squads.where((s) => s.teamId == mine).firstOrNull?.players ??
-        const <Player>[];
-    if (!mounted) return;
-    final preview = youthMatchPreview(
-      setup: setup,
-      careerId: widget.careerId,
-      mine: mine,
-      nations: nations,
-      bench: bench,
-    );
     setState(() {
       _overrides = youthMatchOverrides(
         careerId: widget.careerId,
-        teamId: mine,
-        preview: preview,
+        teamId: loaded.mine,
+        preview: loaded.preview,
         service: service,
+        occasion: loaded.occasion,
       );
     });
     ref
@@ -281,9 +520,9 @@ class _YouthMatchHostState extends ConsumerState<YouthMatchHost> {
             child: _missing
                 ? TextButton(
                     onPressed: () => context.go(
-                      '${Routes.youthHub}?careerId=${widget.careerId}',
+                      '${Routes.hub}?careerId=${widget.careerId}',
                     ),
-                    child: Text(l.youthHubTitle),
+                    child: Text(l.matchNoUpcoming),
                   )
                 : const CircularProgressIndicator(),
           ),

@@ -21,7 +21,6 @@ import 'package:fnm/features/squad/youth_competition_cards.dart'
     show youthEditionLabel;
 import 'package:fnm/features/squad/youth_competition_providers.dart'
     show youthPendingMatchProvider;
-import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet_text.dart';
 import 'package:fnm/shared/widgets/flag_disc.dart';
@@ -172,11 +171,7 @@ class TabletTopBar extends ConsumerWidget {
             Expanded(
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: _YouthNextChip(
-                  hub: hub,
-                  match: youth,
-                  careerId: careerId,
-                ),
+                child: _YouthNextChip(hub: hub, match: youth),
               ),
             ),
           ] else if (hub != null && next != null) ...[
@@ -257,21 +252,19 @@ class _NextChip extends StatelessWidget {
   }
 }
 
-/// The "Next" chip for a youth match waiting today: the side's badge, the
-/// two teams, the championship and the day. Tapping it opens the side's hub.
+/// The "Next" chip for a youth match waiting today, drawn as [_NextChip]
+/// draws the senior fixture (owner, 2026-12-04: "another event like a
+/// normal one, not separate UI"): the side's label before the two teams,
+/// the championship and the day. Like the senior chip it opens nothing; the
+/// main button beside it plays the match.
 class _YouthNextChip extends StatelessWidget {
-  const _YouthNextChip({
-    required this.hub,
-    required this.match,
-    required this.careerId,
-  });
+  const _YouthNextChip({required this.hub, required this.match});
 
   /// The chip's key, for tests.
   static const Key chipKey = ValueKey('tabletTopBar.youthNext');
 
   final HubData hub;
   final YouthMatch match;
-  final int careerId;
 
   @override
   Widget build(BuildContext context) {
@@ -279,52 +272,40 @@ class _YouthNextChip extends StatelessWidget {
     final mine = TeamId.nationOf(match.home) == hub.career.nationId
         ? match.home
         : match.away;
-    final level = TeamId.levelOf(mine);
+    final side = TeamId.levelOf(mine) == TeamLevel.u19
+        ? l.teamU19Label
+        : l.teamU21Label;
     String name(int team) =>
         hub.nations[TeamId.nationOf(team)]?.name ?? l.hubUnknown;
-    return InkWell(
+    return Container(
       key: chipKey,
-      borderRadius: AppRadii.lgAll,
-      onTap: () => context.go(
-        '${Routes.youthSide}?careerId=$careerId&team=${level.name}',
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainerLow,
+        borderRadius: AppRadii.lgAll,
+        border: Border.all(color: AppColors.outlineVariant),
       ),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceContainerLow,
-          borderRadius: AppRadii.lgAll,
-          border: Border.all(color: youthAccent(level)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
+      child: Text.rich(
+        TextSpan(
           children: [
-            Text('${l.topBarNext}  ', style: TabletText.barMeta),
-            YouthLevelBadge(level, dense: true),
-            const SizedBox(width: AppSpacing.sm),
-            Flexible(
-              child: Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text:
-                          '${name(match.home)} ${l.hubVs.toLowerCase()} '
-                          '${name(match.away)}',
-                      style: TabletText.barStrong,
-                    ),
-                    TextSpan(
-                      text:
-                          '  ${youthEditionLabel(l, match.edition)}, '
-                          '${AppDate.dayMonth(context, match.date)}',
-                      style: TabletText.barMeta,
-                    ),
-                  ],
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+            TextSpan(text: '${l.topBarNext}  ', style: TabletText.barMeta),
+            TextSpan(text: '$side ', style: TabletText.barMeta),
+            TextSpan(
+              text:
+                  '${name(match.home)} ${l.hubVs.toLowerCase()} '
+                  '${name(match.away)}',
+              style: TabletText.barStrong,
+            ),
+            TextSpan(
+              text:
+                  '  ${youthEditionLabel(l, match.edition)}, '
+                  '${AppDate.dayMonth(context, match.date)}',
+              style: TabletText.barMeta,
             ),
           ],
         ),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
     );
   }
