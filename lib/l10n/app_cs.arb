@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "Odehraj {team} proti {opponent}",
   "youthNoGoals": "Zatím bez gólů",
   "youthRunChangedCoach": "Trenér vede {team} od příštího zápasu",
-  "youthRunChangedMine": "Od příštího zápasu vedeš {team} ty"
+  "youthRunChangedMine": "Od příštího zápasu vedeš {team} ty",
+  "matchYouthGround": "Mládežnický stadion"
 }

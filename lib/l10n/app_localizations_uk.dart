@@ -21342,4 +21342,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String youthRunChangedMine(String team) {
     return 'Ви ведете $team з наступного матчу';
   }
+
+  @override
+  String get matchYouthGround => 'Молодіжний стадіон';
 }

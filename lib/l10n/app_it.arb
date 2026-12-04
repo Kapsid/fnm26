@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "Gioca {team} contro {opponent}",
   "youthNoGoals": "Ancora nessun gol",
   "youthRunChangedCoach": "L’allenatore guida l’{team} dalla prossima partita",
-  "youthRunChangedMine": "Guidi tu l’{team} dalla prossima partita"
+  "youthRunChangedMine": "Guidi tu l’{team} dalla prossima partita",
+  "matchYouthGround": "Stadio giovanile"
 }

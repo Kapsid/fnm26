@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "คุมเกม {team} พบ {opponent}",
   "youthNoGoals": "ยังไม่มีประตู",
   "youthRunChangedCoach": "โค้ชคุม {team} ตั้งแต่นัดถัดไป",
-  "youthRunChangedMine": "คุณคุม {team} ตั้งแต่นัดถัดไป"
+  "youthRunChangedMine": "คุณคุม {team} ตั้งแต่นัดถัดไป",
+  "matchYouthGround": "สนามเยาวชน"
 }

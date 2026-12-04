@@ -1265,6 +1265,24 @@ Where the build differs from the sections above, and why.
   assistant on (the default) are played in the catch-up; a manager-run side
   with the assistant off, or a match taken over, stops the advance on its
   day; advancing again lets the assistant (or coach) play it.
+- **Day-one depth backfill (fix, 2026-12-04)**: the depth intake was
+  backfilled only as far as the core (`backfillYears = 6`), so on day one
+  no generated boy was older than 17 and the U-21 pool (20 to 22 in 2026)
+  held only the nation's few seeded players of that age, most of them in
+  the senior side's best 23. Spain's U-21 fielded 5 boys of 15 to 17
+  borrowed from the U-19 pool (U-21 pool 7, U-19 squad 16). The depth
+  intake is now backfilled `PlayerLifecycle.depthBackfillYears` (12) years,
+  so a depth boy of every age up to `depthMaxAge` is there on day one; the
+  intakes older than the core's (`isElderDepthId`, ids with a wrapped
+  born-year index, 996 to 999) are youth players only and never graduate
+  (`YouthPools.graduates`), so the senior fingerprint is unchanged. New
+  careers now field U-21 / U-19 squads of 18 / 18 (Spain), 21 / 18
+  (Czechia), 19 / 18 (San Marino), 16 / 18 (Liechtenstein); the short
+  rule (U-19 floor 16) remains the fallback and no nation tried needs it.
+- **Youth ground (2026-12-04)**: a youth match is played at one of the
+  home nation's smaller static grounds (the lower half of its six biggest,
+  never the national stadium), picked by fixture id; a neutral youth
+  match is at "Youth ground" (`matchYouthGround`) with no city or flag.
 
 ## Open questions: answered
 

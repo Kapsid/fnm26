@@ -19,7 +19,9 @@ import 'package:fnm/domain/repositories/competition_repository.dart'
 import 'package:fnm/domain/repositories/youth_competition_repository.dart';
 import 'package:fnm/domain/services/achievements/achievements.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
+import 'package:fnm/domain/services/competition/venues.dart';
 import 'package:fnm/domain/services/match/ai_substitutions.dart';
+import 'package:fnm/domain/services/match/attendance.dart' show MatchGround;
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/same_day_results.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
@@ -40,6 +42,7 @@ import 'package:fnm/features/squad/youth_competition_cards.dart'
 import 'package:fnm/features/squad/youth_competition_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
+import 'package:fnm/features/tournaments/city_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/team_switcher.dart' show teamRoute;
 import 'package:go_router/go_router.dart';
@@ -65,6 +68,7 @@ MatchPreview youthMatchPreview({
   required int mine,
   required Map<int, Nation> nations,
   required List<Player> bench,
+  required MatchGround ground,
 }) {
   final f = setup.fixture;
   final fixture = Fixture(
@@ -85,7 +89,6 @@ MatchPreview youthMatchPreview({
     bench: const [],
     rng: SeededRng.forFixture(setup.rngSeed, f.id ^ 0x5195),
   );
-  final host = TeamId.nationOf(f.home);
   MatchPreview build(MatchResult result) => MatchPreview(
     fixture: fixture,
     result: result,
@@ -101,15 +104,7 @@ MatchPreview youthMatchPreview({
     opponentSubs: opponentSubs,
     neutralVenue: setup.neutral,
     bigMatch: setup.knockout,
-    // A youth ground: a small crowd at the home nation's.
-    ground: (
-      stadium: '',
-      city: '',
-      groundNationId: setup.neutral ? 0 : host,
-      capacity: 8000,
-      attendance: setup.knockout ? 6000 : 2500,
-      soldOut: false,
-    ),
+    ground: ground,
   );
   const none = MatchResult(
     homeScore: 0,
@@ -121,6 +116,55 @@ MatchPreview youthMatchPreview({
   );
   return build(classicLivePlay(build(none), salt: 0));
 }
+
+/// The ground a youth match is played at, with its small crowd.
+///
+/// A home match is at one of the home nation's smaller grounds (the lower
+/// half of its static grounds, [VenueGenerator.forHost], biggest first, the
+/// national stadium never), picked by the fixture id so the same match is
+/// always at the same place. A neutral match (a youth finals, which has no
+/// host), or a nation with no ground listed, is at [youthGroundName] with no
+/// city and no flag. No draw: nothing here touches a random stream.
+MatchGround youthMatchGround({
+  required YouthMatch fixture,
+  required bool neutral,
+  required bool knockout,
+  required Map<int, List<String>> citiesByNation,
+  required String youthGroundName,
+}) {
+  final host = TeamId.nationOf(fixture.home);
+  final venues = neutral
+      ? const <Venue>[]
+      : VenueGenerator.forHost(
+          hostId: host,
+          cities: citiesByNation[host],
+          count: _youthGroundsListed,
+        );
+  final smaller = venues.length > 1
+      ? venues.sublist(venues.length ~/ 2)
+      : venues;
+  final venue = smaller.isEmpty
+      ? null
+      : smaller[fixture.id.abs() % smaller.length];
+  final capacity = venue?.capacity ?? _youthGroundSeats;
+  final crowd = knockout ? 6000 : 2500;
+  final attendance = crowd < capacity ? crowd : capacity;
+  return (
+    stadium: venue?.stadium ?? youthGroundName,
+    city: venue?.city ?? '',
+    groundNationId: venue == null ? 0 : host,
+    capacity: capacity,
+    attendance: attendance,
+    soldOut: attendance >= capacity,
+  );
+}
+
+/// How many of a nation's grounds a youth match may be played at: the
+/// smaller half of these.
+const int _youthGroundsListed = 6;
+
+/// The seats of a youth ground that is no listed stadium.
+const int _youthGroundSeats = 8000;
 
 /// The season a taken-over youth match is played in: the youth
 /// championships. Full time records it as the manager's
@@ -233,6 +277,7 @@ Future<YouthMatchLoad?> loadYouthMatch(
       if (all[TeamId.nationOf(t)] case final n?)
         t: n.copyWith(id: t, name: '${n.name} ${youthTeamLabel(l, t)}'),
   };
+  final cities = await read(countryCitiesProvider.future);
   final squads = await read(youthSquadsProvider(careerId).future);
   final bench =
       squads.where((s) => s.teamId == mine).firstOrNull?.players ??
@@ -244,6 +289,13 @@ Future<YouthMatchLoad?> loadYouthMatch(
       mine: mine,
       nations: nations,
       bench: bench,
+      ground: youthMatchGround(
+        fixture: f,
+        neutral: setup.neutral,
+        knockout: setup.knockout,
+        citiesByNation: cities,
+        youthGroundName: l.matchYouthGround,
+      ),
     ),
     mine: mine,
     occasion: youthOccasionLabel(l, f),

@@ -103,6 +103,13 @@ void main() {
     // The sides are the youth TEAM ids, each drawn as its nation.
     expect(preview.playerNationId, TeamId.of(save.nationId, TeamLevel.u21));
     expect(preview.nations[preview.playerNationId], isNotNull);
+    // The live match is at a named ground of the home nation.
+    expect(preview.ground.stadium, isNotEmpty);
+    expect(preview.ground.city, isNotEmpty);
+    expect(
+      preview.ground.attendance,
+      lessThanOrEqualTo(preview.ground.capacity),
+    );
     await tester.runAsync(() async {
       await season.playPlayerMatch(
         save.careerId,

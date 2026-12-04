@@ -20946,4 +20946,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String youthRunChangedMine(String team) {
     return 'A következő meccstől te irányítod a(z) $team csapatot';
   }
+
+  @override
+  String get matchYouthGround => 'Utánpótlás-stadion';
 }

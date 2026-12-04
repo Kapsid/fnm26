@@ -21036,4 +21036,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String youthRunChangedMine(String team) {
     return 'Ikaw ang hahawak sa $team mula sa susunod na laban';
   }
+
+  @override
+  String get matchYouthGround => 'Palaruan ng kabataan';
 }

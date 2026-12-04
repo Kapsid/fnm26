@@ -21076,4 +21076,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String youthRunChangedMine(String team) {
     return 'Johdat $team-joukkuetta seuraavasta ottelusta';
   }
+
+  @override
+  String get matchYouthGround => 'Nuorten kenttä';
 }

@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "Pelaa {team} vastaan {opponent}",
   "youthNoGoals": "Ei vielä maaleja",
   "youthRunChangedCoach": "Valmentaja johtaa {team}-joukkuetta seuraavasta ottelusta",
-  "youthRunChangedMine": "Johdat {team}-joukkuetta seuraavasta ottelusta"
+  "youthRunChangedMine": "Johdat {team}-joukkuetta seuraavasta ottelusta",
+  "matchYouthGround": "Nuorten kenttä"
 }

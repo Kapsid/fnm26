@@ -32380,5 +32380,9 @@
         "type": "String"
       }
     }
+  },
+  "matchYouthGround": "Youth ground",
+  "@matchYouthGround": {
+    "description": "Name shown for the ground of a youth (U-21 or U-19) match when it has no stadium of its own, such as a match on neutral ground."
   }
 }

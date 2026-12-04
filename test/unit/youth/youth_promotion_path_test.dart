@@ -139,8 +139,9 @@ void main() {
     // Aging year 5 is 2031: the U-21 edition with finals in 2031 takes those
     // born in 2008 or later; in 2032 (finals 2033) the cut is 2010.
     const years = 5;
+    // Taken in at eleven in 2020 (intake year -6, born-year index 2).
     final last = player(
-      id: 1000000000 + nation * 1000000 + 1 * 1000 + 500,
+      id: 1000000000 + nation * 1000000 + 2 * 1000 + 500,
       nationId: nation,
       age: 22, // born 2009
     );
@@ -161,5 +162,14 @@ void main() {
       YouthPools.graduates([last], years, promoted: {last.id}),
       isEmpty,
     );
+    // A depth boy of the elder backfill (an intake before the core's first,
+    // here 2019) fills the youth sides only and never graduates.
+    final elder = player(
+      id: 1000000000 + nation * 1000000 + 1 * 1000 + 501,
+      nationId: nation,
+      age: 22,
+    );
+    expect(PlayerLifecycle.isElderDepthId(elder.id), isTrue);
+    expect(YouthPools.graduates([elder], years), isEmpty);
   });
 }

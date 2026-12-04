@@ -21439,4 +21439,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String youthRunChangedMine(String team) {
     return 'Tu conduci $team de la următorul meci';
   }
+
+  @override
+  String get matchYouthGround => 'Stadion de tineret';
 }

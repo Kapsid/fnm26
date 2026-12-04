@@ -73,8 +73,10 @@ const String kSeniorCycleFingerprintWithYouthInjuries = '102048_33d4b95303746ac4
 // leaves `youthDevelopmentProvider` at its default, on): the world simulation
 // builds its pools without career development, so the credits reach only the
 // manager's own screens and the matches he plays himself, and no depth boy
-// is old enough to graduate in a first cycle (the oldest backfilled one is 21
-// at its end). With the youth teams off altogether (a release build before
+// is old enough to graduate in a first cycle (the oldest of the core-age
+// backfill is 21 at its end; the elder depth backfill, there since
+// 2026-12-04 so a new career's U-21 has players of its age, never
+// graduates). With the youth teams off altogether (a release build before
 // 1.2.0) the cycle is the original one, `youth teams off` below.
 
 void main() {

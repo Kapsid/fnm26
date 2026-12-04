@@ -460,6 +460,19 @@ void main() {
       );
       expect(preview.nations[mine]!.name, '${me.name} U-21');
       expect(preview.nations[oppTeam]!.name, '${opp.name} U-21');
+      // A ground with a name and a place, never a lone "·" (owner,
+      // 2026-12-04): one of the home nation's smaller grounds.
+      expect(preview.ground.stadium, isNotEmpty);
+      expect(preview.ground.city, isNotEmpty);
+      expect(
+        preview.ground.groundNationId,
+        TeamId.nationOf(preview.fixture.homeNationId),
+      );
+      expect(
+        find.textContaining('${preview.ground.stadium} · '),
+        findsWidgets,
+      );
+      expect(find.text(' · '), findsNothing);
       await shot(tester, '${prefix}_21_youth_preview');
 
       // Kick off: the live match, with the youth players.

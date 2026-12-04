@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "Main {team} menentang {opponent}",
   "youthNoGoals": "Belum ada gol",
   "youthRunChangedCoach": "Jurulatih mengendalikan {team} mulai perlawanan seterusnya",
-  "youthRunChangedMine": "Anda mengendalikan {team} mulai perlawanan seterusnya"
+  "youthRunChangedMine": "Anda mengendalikan {team} mulai perlawanan seterusnya",
+  "matchYouthGround": "Stadium belia"
 }

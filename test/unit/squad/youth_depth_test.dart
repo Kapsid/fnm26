@@ -55,8 +55,13 @@ void main() {
 
   tearDown(() => db.close());
 
-  test('depth is the backfill with the flag on, none with it off', () {
-    expect(YouthDepth.depthFrom(true), -PlayerLifecycle.backfillYears);
+  test('depth is the depth backfill with the flag on, none with it off', () {
+    // Back to every youth age, past the core's backfill (owner, 2026-12-04).
+    expect(YouthDepth.depthFrom(true), -PlayerLifecycle.depthBackfillYears);
+    expect(
+      PlayerLifecycle.intakeAge + PlayerLifecycle.depthBackfillYears,
+      PlayerLifecycle.depthMaxAge,
+    );
     expect(YouthDepth.depthFrom(false), isNull);
   });
 

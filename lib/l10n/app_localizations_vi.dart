@@ -20842,4 +20842,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String youthRunChangedMine(String team) {
     return 'Bạn dẫn dắt $team từ trận tiếp theo';
   }
+
+  @override
+  String get matchYouthGround => 'Sân đội trẻ';
 }

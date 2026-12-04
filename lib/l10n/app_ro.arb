@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "Joacă {team} contra {opponent}",
   "youthNoGoals": "Încă niciun gol",
   "youthRunChangedCoach": "Antrenorul conduce {team} de la următorul meci",
-  "youthRunChangedMine": "Tu conduci {team} de la următorul meci"
+  "youthRunChangedMine": "Tu conduci {team} de la următorul meci",
+  "matchYouthGround": "Stadion de tineret"
 }

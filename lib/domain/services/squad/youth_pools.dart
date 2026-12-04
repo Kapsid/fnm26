@@ -121,6 +121,11 @@ abstract final class YouthPools {
   /// one after which no U-21 edition can pick him and, as a depth boy, he
   /// would leave the game. [promoted] are already in it. Best first. No
   /// draw: the cuts already decided who is good enough.
+  ///
+  /// The elder backfill (`PlayerLifecycle.isElderDepthId`: depth boys from
+  /// before the core backfill, there so a new career's U-21 has players of
+  /// its age) never graduates: it fills the youth sides only, so the senior
+  /// world is exactly what it was without it.
   static List<Player> graduates(
     List<Player> u21Pool,
     int agingYears, {
@@ -128,6 +133,7 @@ abstract final class YouthPools {
   }) => [
     for (final p in u21Pool)
       if (PlayerLifecycle.isDepthId(p.id) &&
+          !PlayerLifecycle.isElderDepthId(p.id) &&
           !promoted.contains(p.id) &&
           YouthEligibility.birthYear(p, agingYears) <
               YouthEligibility.currentCutYear(TeamLevel.u21, agingYears + 1))

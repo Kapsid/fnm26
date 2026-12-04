@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "Chỉ đạo {team} gặp {opponent}",
   "youthNoGoals": "Chưa có bàn thắng",
   "youthRunChangedCoach": "HLV dẫn dắt {team} từ trận tiếp theo",
-  "youthRunChangedMine": "Bạn dẫn dắt {team} từ trận tiếp theo"
+  "youthRunChangedMine": "Bạn dẫn dắt {team} từ trận tiếp theo",
+  "matchYouthGround": "Sân đội trẻ"
 }

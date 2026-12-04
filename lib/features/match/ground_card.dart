@@ -101,7 +101,7 @@ class GroundCard extends StatelessWidget {
           // Ground and city together run long, and half a stadium name is not
           // a place. It gives way by shrinking, not by being cut.
           child: WholeText(
-            '${ground.stadium} · ${ground.city}',
+            GroundCard.placeLine(ground),
             maxLines: 1,
             style: AppTypography.labelMedium,
           ),
@@ -265,6 +265,13 @@ class GroundCard extends StatelessWidget {
   /// `62431` → `62,431`.
   static String thousands(int v) => _thousands(v);
 
+  /// "Stadium · City", leaving out a part the ground does not have (a youth
+  /// ground on neutral soil has no city), so the line is never a lone "·".
+  static String placeLine(MatchGround ground) => [
+    ground.stadium,
+    ground.city,
+  ].where((s) => s.trim().isNotEmpty).join(' · ');
+
   static String _thousands(int v) {
     final s = '$v';
     final out = StringBuffer();
@@ -310,7 +317,7 @@ class GroundStrip extends StatelessWidget {
     final kickOff = this.kickOff;
     final weather = this.weather;
     final place = [
-      '${ground.stadium} · ${ground.city}',
+      GroundCard.placeLine(ground),
       if (neutral) l.matchNeutralGround,
       if (kickOff != null) '${l.matchConditionsKickOff} ${kickOff.label}',
       if (weather != null) GroundCard.weatherLabel(l, weather),

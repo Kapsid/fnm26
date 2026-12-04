@@ -131,8 +131,10 @@ const int seededManagerAge = 45;
 /// [withoutManagerAge] for a save from before ages (no birth year, so the hub
 /// asks for one). [salt] is the match attempt's salt (0: the fixture's own
 /// seed), for a test that needs its match to have something in it.
+/// [nationId] starts the career with another nation than [seededNationId].
 Future<SeededSave> seedSave(
   WidgetTester tester, {
+  int? nationId,
   FormFactor formFactor = FormFactor.phone,
   List<Override> overrides = const [],
   bool managerStyle = false,
@@ -170,7 +172,7 @@ Future<SeededSave> seedSave(
         (await container
                 .read(careerServiceProvider)
                 .create(
-                  nationId: seededNationId,
+                  nationId: nationId ?? seededNationId,
                   managerName: 'M',
                   managerAge: withoutManagerAge ? null : seededManagerAge,
                   rngSeed: 20260922,

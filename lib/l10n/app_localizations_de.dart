@@ -21159,4 +21159,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String youthRunChangedMine(String team) {
     return 'Du führst die $team ab dem nächsten Spiel';
   }
+
+  @override
+  String get matchYouthGround => 'Jugendstadion';
 }

@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "Spela {team} mot {opponent}",
   "youthNoGoals": "Inga mål än",
   "youthRunChangedCoach": "Tränaren leder {team} från nästa match",
-  "youthRunChangedMine": "Du leder {team} från nästa match"
+  "youthRunChangedMine": "Du leder {team} från nästa match",
+  "matchYouthGround": "Ungdomsarena"
 }

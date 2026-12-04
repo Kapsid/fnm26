@@ -20908,4 +20908,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String youthRunChangedMine(String team) {
     return '$team takımını sıradaki maçtan itibaren sen yönetiyorsun';
   }
+
+  @override
+  String get matchYouthGround => 'Genç takım sahası';
 }

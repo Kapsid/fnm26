@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "Laruin ang {team} laban sa {opponent}",
   "youthNoGoals": "Wala pang gol",
   "youthRunChangedCoach": "Ang coach ang hahawak sa {team} mula sa susunod na laban",
-  "youthRunChangedMine": "Ikaw ang hahawak sa {team} mula sa susunod na laban"
+  "youthRunChangedMine": "Ikaw ang hahawak sa {team} mula sa susunod na laban",
+  "matchYouthGround": "Palaruan ng kabataan"
 }

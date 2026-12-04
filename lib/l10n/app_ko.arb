@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "{team} 대 {opponent} 경기 지휘",
   "youthNoGoals": "아직 득점 없음",
   "youthRunChangedCoach": "다음 경기부터 {team}는 코치가 지휘합니다",
-  "youthRunChangedMine": "다음 경기부터 {team}를 직접 지휘합니다"
+  "youthRunChangedMine": "다음 경기부터 {team}를 직접 지휘합니다",
+  "matchYouthGround": "유소년 경기장"
 }

@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "Odigraj {team} protiv {opponent}",
   "youthNoGoals": "Još nema golova",
   "youthRunChangedCoach": "Trener vodi {team} od sledeće utakmice",
-  "youthRunChangedMine": "Ti vodiš {team} od sledeće utakmice"
+  "youthRunChangedMine": "Ti vodiš {team} od sledeće utakmice",
+  "matchYouthGround": "Омладински стадион"
 }

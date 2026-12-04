@@ -219,6 +219,49 @@ abstract final class PlayerLifecycle {
   /// as he never joins the senior pool he leaves the game.
   static const int depthMaxAge = 23;
 
+  /// How many depth intake years before the save opens are generated: enough
+  /// that a depth boy of every age up to [depthMaxAge] is there on day one
+  /// (the core intake's [backfillYears] reach only seventeen). Without them a
+  /// new career's U-21 pool held only the few seeded players of 18 to 22, most
+  /// of them claimed by the senior side, and its U-21 fielded a handful of
+  /// borrowed 15 to 17-year-olds.
+  ///
+  /// The intakes older than [backfillYears] ([isElderDepthId]) are youth
+  /// players only: they never graduate into the senior pool
+  /// (`YouthPools.graduates`), so no senior match changes because they exist.
+  static const int depthBackfillYears = depthMaxAge - intakeAge;
+
+  /// Born-year indices from here up encode the elder depth intakes (intake
+  /// years `-depthBackfillYears .. -backfillYears - 1`), whose index would
+  /// otherwise be negative: `_cycleStride + intakeYear + _bornYearOffset`.
+  /// An index this high is a year no save reaches (980-odd seasons in).
+  static const int _elderIndexFrom = _cycleStride - 16;
+
+  /// The born-year index the id of a boy taken in at [intakeYear] carries.
+  static int _bornYearIndexOf(int intakeYear) {
+    final i = intakeYear + _bornYearOffset;
+    return i >= 0 ? i : _cycleStride + i;
+  }
+
+  /// The intake year a born-year [index] encodes (see [_bornYearIndexOf]).
+  static int _intakeYearOfIndex(int index) => index >= _elderIndexFrom
+      ? index - _cycleStride - _bornYearOffset
+      : index - _bornYearOffset;
+
+  /// The intake year newgen [id] was taken in at.
+  static int intakeYearOf(int id) =>
+      _intakeYearOfIndex(((id - _idBase) % _nationStride) ~/ _cycleStride);
+
+  /// Whether [id] is a depth boy of the elder backfill (see
+  /// [depthBackfillYears]): in the youth pools from day one, never in the
+  /// senior pool.
+  static bool isElderDepthId(int id) =>
+      isDepthId(id) && intakeYearOf(id) < -backfillYears;
+
+  /// The first intake year [id]'s kind of newgen is generated from.
+  static int _firstIntakeFor(int id) =>
+      isDepthId(id) ? -depthBackfillYears : -backfillYears;
+
   static const int _depthSequenceBase = 1000000;
 
   /// Whether [id] is a depth boy (see [depthPerYear]).
@@ -774,9 +817,10 @@ abstract final class PlayerLifecycle {
   }) {
     if (!isNewgenId(id)) return null;
     final rem = id - _idBase;
-    final bornYearIndex = (rem % _nationStride) ~/ _cycleStride;
-    final intakeYear = bornYearIndex - _bornYearOffset;
-    if (intakeYear < -backfillYears || intakeYear > agingYears) return null;
+    final intakeYear = intakeYearOf(id);
+    if (intakeYear < _firstIntakeFor(id) || intakeYear > agingYears) {
+      return null;
+    }
     final nationId = rem ~/ _nationStride;
     final bonus = youthBonusByCycle[cycleOfIntake(intakeYear)] ?? 0.0;
     final intake = isDepthId(id)
@@ -828,9 +872,8 @@ abstract final class PlayerLifecycle {
     for (final MapEntry(key: id, value: season) in seasonById.entries) {
       if (!isNewgenId(id)) continue;
       final rem = id - _idBase;
-      final intakeYear =
-          (rem % _nationStride) ~/ _cycleStride - _bornYearOffset;
-      if (intakeYear < -backfillYears || intakeYear > season) continue;
+      final intakeYear = intakeYearOf(id);
+      if (intakeYear < _firstIntakeFor(id) || intakeYear > season) continue;
       final nationId = rem ~/ _nationStride;
       final depth = isDepthId(id);
       final bonus = youthBonusByCycle[cycleOfIntake(intakeYear)] ?? 0.0;
@@ -949,7 +992,7 @@ abstract final class PlayerLifecycle {
       count: depthPerYear,
       salt: intakeYear + 0x40000,
     );
-    final bornYearIndex = intakeYear + _bornYearOffset;
+    final bornYearIndex = _bornYearIndexOf(intakeYear);
     return [
       for (var i = 0; i < depthPerYear; i++)
         () {

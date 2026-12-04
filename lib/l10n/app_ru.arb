@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "Сыграть {team} против {opponent}",
   "youthNoGoals": "Голов пока нет",
   "youthRunChangedCoach": "Тренер ведёт {team} со следующего матча",
-  "youthRunChangedMine": "Вы ведёте {team} со следующего матча"
+  "youthRunChangedMine": "Вы ведёте {team} со следующего матча",
+  "matchYouthGround": "Молодёжный стадион"
 }

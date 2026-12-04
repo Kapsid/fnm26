@@ -12,9 +12,11 @@ import 'package:fnm/domain/services/player/player_lifecycle.dart';
 /// core intake, so no marker is stored. Old saves' existing players are
 /// untouched: the depth boys are new ids no save has ever stored.
 abstract final class YouthDepth {
-  /// The first intake year whose depth boys are read: the backfill's first
-  /// when youth teams are [enabled], none (null) when they are not, so a
-  /// release build before the youth competitions shows today's pyramid.
+  /// The first intake year whose depth boys are read: the depth backfill's
+  /// first ([PlayerLifecycle.depthBackfillYears], so a depth boy of every
+  /// youth age, up to 23, is there on day one) when youth teams are
+  /// [enabled], none (null) when they are not, so a release build before the
+  /// youth competitions shows today's pyramid.
   static int? depthFrom(bool enabled) =>
-      enabled ? -PlayerLifecycle.backfillYears : null;
+      enabled ? -PlayerLifecycle.depthBackfillYears : null;
 }

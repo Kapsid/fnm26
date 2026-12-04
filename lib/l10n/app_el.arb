@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "Παίξε {team} απέναντι σε {opponent}",
   "youthNoGoals": "Κανένα γκολ ακόμα",
   "youthRunChangedCoach": "Ο προπονητής αναλαμβάνει την {team} από τον επόμενο αγώνα",
-  "youthRunChangedMine": "Αναλαμβάνεις την {team} από τον επόμενο αγώνα"
+  "youthRunChangedMine": "Αναλαμβάνεις την {team} από τον επόμενο αγώνα",
+  "matchYouthGround": "Γήπεδο νέων"
 }

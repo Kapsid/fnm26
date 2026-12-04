@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "Mainkan {team} melawan {opponent}",
   "youthNoGoals": "Belum ada gol",
   "youthRunChangedCoach": "Pelatih memimpin {team} mulai laga berikutnya",
-  "youthRunChangedMine": "Kamu memimpin {team} mulai laga berikutnya"
+  "youthRunChangedMine": "Kamu memimpin {team} mulai laga berikutnya",
+  "matchYouthGround": "Stadion junior"
 }

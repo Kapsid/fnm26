@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "{team} meccs {opponent} ellen",
   "youthNoGoals": "Még nincs gól",
   "youthRunChangedCoach": "Az edző irányítja a(z) {team} csapatot a következő meccstől",
-  "youthRunChangedMine": "A következő meccstől te irányítod a(z) {team} csapatot"
+  "youthRunChangedMine": "A következő meccstől te irányítod a(z) {team} csapatot",
+  "matchYouthGround": "Utánpótlás-stadion"
 }

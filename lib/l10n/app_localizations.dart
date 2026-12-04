@@ -31943,6 +31943,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You run the {team} from its next match'**
   String youthRunChangedMine(String team);
+
+  /// Name shown for the ground of a youth (U-21 or U-19) match when it has no stadium of its own, such as a match on neutral ground.
+  ///
+  /// In en, this message translates to:
+  /// **'Youth ground'**
+  String get matchYouthGround;
 }
 
 class _AppLocalizationsDelegate

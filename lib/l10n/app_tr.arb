@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "{team}, {opponent} karşısında: maçı oyna",
   "youthNoGoals": "Henüz gol yok",
   "youthRunChangedCoach": "Antrenör {team} takımını sıradaki maçtan itibaren yönetiyor",
-  "youthRunChangedMine": "{team} takımını sıradaki maçtan itibaren sen yönetiyorsun"
+  "youthRunChangedMine": "{team} takımını sıradaki maçtan itibaren sen yönetiyorsun",
+  "matchYouthGround": "Genç takım sahası"
 }

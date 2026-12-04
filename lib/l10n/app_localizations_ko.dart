@@ -20302,4 +20302,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String youthRunChangedMine(String team) {
     return '다음 경기부터 $team를 직접 지휘합니다';
   }
+
+  @override
+  String get matchYouthGround => '유소년 경기장';
 }

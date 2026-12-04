@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "Speel {team} tegen {opponent}",
   "youthNoGoals": "Nog geen doelpunten",
   "youthRunChangedCoach": "De coach leidt {team} vanaf de volgende wedstrijd",
-  "youthRunChangedMine": "Jij leidt {team} vanaf de volgende wedstrijd"
+  "youthRunChangedMine": "Jij leidt {team} vanaf de volgende wedstrijd",
+  "matchYouthGround": "Jeugdstadion"
 }

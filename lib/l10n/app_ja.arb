@@ -5279,5 +5279,6 @@
   "hubEventYouthMatch": "{team}対{opponent}を指揮",
   "youthNoGoals": "まだ得点なし",
   "youthRunChangedCoach": "次の試合から{team}はコーチが指揮します",
-  "youthRunChangedMine": "次の試合から{team}はあなたが指揮します"
+  "youthRunChangedMine": "次の試合から{team}はあなたが指揮します",
+  "matchYouthGround": "ユース用グラウンド"
 }
