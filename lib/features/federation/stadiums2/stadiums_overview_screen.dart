@@ -12,6 +12,8 @@ import 'package:fnm/domain/services/federation/stadiums2/stadium_condition.dart'
 import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_illustration.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_widgets.dart';
+import 'package:fnm/features/federation/stadiums2/ticket_price_controls.dart';
+import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart';
 import 'package:fnm/features/federation/stadiums2_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -104,7 +106,7 @@ class StadiumsOverviewScreen extends ConsumerWidget {
                           Text(
                             '${l.st2National.toUpperCase()} · '
                             '${l.st2CityLevel(g.stadium.city, level)}',
-                            maxLines: 1,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: stadiumOverline,
                           ),
@@ -153,42 +155,52 @@ class StadiumsOverviewScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: StadiumTile(
-                label: l.st2Attendance,
-                value: v.fill == null ? '–' : '${percentOf(v.fill!)} %',
-                note: v.fillChange == null
-                    ? l.st2NoCrowdYet
-                    : l.st2FillChange(_signed(v.fillChange!)),
-                noteColor: v.fillChange == null
-                    ? null
-                    : v.fillChange! >= 0
-                    ? StadiumColors.positive
-                    : StadiumColors.warning,
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: StadiumTile(
+                  label: l.st2Attendance,
+                  value: v.fill == null ? '–' : '${percentOf(v.fill!)} %',
+                  note: v.fillChange == null
+                      ? l.st2NoCrowdYet
+                      : l.st2FillChange(_signed(v.fillChange!)),
+                  noteColor: v.fillChange == null
+                      ? null
+                      : v.fillChange! >= 0
+                      ? StadiumColors.positive
+                      : StadiumColors.warning,
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: StadiumTile(
-                label: l.st2GatePerMatch,
-                value: v.gatePerMatch == null
-                    ? '–'
-                    : formatEuros(v.gatePerMatch!),
-                note: priceLabel(l, v.price),
+              const SizedBox(width: 8),
+              Expanded(
+                child: StadiumTile(
+                  label: l.st2GatePerMatch,
+                  value: v.gatePerMatch == null
+                      ? '–'
+                      : formatEuros(v.gatePerMatch!),
+                  note: priceLabel(l, v.price),
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: StadiumTile(
-                label: l.st2ForWorks,
-                value: formatEuros(v.freeFunds),
-                note: l.st2FreeFunds,
+              const SizedBox(width: 8),
+              Expanded(
+                child: StadiumTile(
+                  label: l.st2ForWorks,
+                  value: formatEuros(v.freeFunds),
+                  note: l.st2FreeFunds,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
+        const SizedBox(height: 12),
+        // The next home match's ground and the ticket price, each one tap
+        // from here: both used to sit a screen deeper (the price only on the
+        // attendance page, the venue only under the phone preview).
+        HomeVenueCard(careerId: careerId, withOpponent: true),
+        const SizedBox(height: 12),
+        TicketPriceCard(careerId: careerId),
         const SizedBox(height: 8),
         Align(
           alignment: AlignmentDirectional.centerStart,

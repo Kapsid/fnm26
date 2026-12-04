@@ -20,6 +20,7 @@ import 'package:fnm/features/federation/investment_editor.dart'
 import 'package:fnm/features/federation/national_stadium_providers.dart';
 import 'package:fnm/features/federation/stadium_map/nation_geo.dart';
 import 'package:fnm/features/federation/stadium_map/stadium_map.dart';
+import 'package:fnm/features/federation/stadiums2/ticket_price_controls.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -1243,7 +1244,7 @@ class NationalStadiumsEntry extends ConsumerWidget {
                       Text(l.stadiumsTitle, style: AppTypography.labelLarge),
                       const SizedBox(height: 2),
                       Text(
-                        closed ? l.stadiumsEntrySubClosed : l.stadiumsEntrySub,
+                        stadiumsEntrySub(l, ref, careerId, closed: closed),
                         style: AppTypography.labelSmall.copyWith(
                           color: AppColors.onSurfaceVariant,
                         ),

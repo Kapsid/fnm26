@@ -20750,6 +20750,52 @@ class AppLocalizationsPt extends AppLocalizations {
   String get st2ChooseGround => 'Escolher o estádio';
 
   @override
+  String get st2VenueCardTitle => 'Estádio da casa';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'Público previsto $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'Bilhetes: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'Mudar de estádio';
+
+  @override
+  String get st2VenueCardHint =>
+      'Você escolhe o estádio de cada jogo em casa, amistosos incluídos.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'Em casa no $stadium, público previsto $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow =>
+      'Mais torcedores e melhor clima, menos por bilhete';
+
+  @override
+  String get st2PriceEffectNormal => 'Os preços de sempre, sem outro efeito';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'Mais por bilhete, cerca de 15 % menos torcedores, e eles reclamam';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'Estádios, público e local de cada jogo em casa. Bilhetes: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'Próximo jogo em casa: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'Assistência';
 
   @override

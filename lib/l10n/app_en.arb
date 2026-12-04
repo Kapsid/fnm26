@@ -31787,6 +31787,81 @@
   "@st2ChooseGround": {
     "description": "Stadiums 1.2.0: match preview button to the venue picker."
   },
+  "st2VenueCardTitle": "Home ground",
+  "@st2VenueCardTitle": {
+    "description": "Stadiums 1.2.0: overline of the match preview card for a home match's ground."
+  },
+  "st2VenueCardExpected": "Expected crowd {crowd} ({percent} %)",
+  "@st2VenueCardExpected": {
+    "description": "Stadiums 1.2.0: the predicted crowd at the chosen ground, with its fill in percent.",
+    "placeholders": {
+      "crowd": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "st2TicketsValue": "Tickets: {price}",
+  "@st2TicketsValue": {
+    "description": "Stadiums 1.2.0: the federation's current ticket price level (Low/Normal/High).",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "st2ChangeVenue": "Change venue",
+  "@st2ChangeVenue": {
+    "description": "Stadiums 1.2.0: button to the venue picker from the match preview, the hub and the stadiums overview."
+  },
+  "st2VenueCardHint": "You choose the ground for every home match, friendlies included.",
+  "@st2VenueCardHint": {
+    "description": "Stadiums 1.2.0: note under the venue card: the choice is offered before friendlies too."
+  },
+  "st2HubVenue": "Home at {stadium}, expected crowd {crowd}",
+  "@st2HubVenue": {
+    "description": "Stadiums 1.2.0: hub line under the play button before a home match.",
+    "placeholders": {
+      "stadium": {
+        "type": "String"
+      },
+      "crowd": {
+        "type": "String"
+      }
+    }
+  },
+  "st2PriceEffectLow": "More fans and a warmer mood, less per ticket",
+  "@st2PriceEffectLow": {
+    "description": "Stadiums 1.2.0: what the Low ticket price does."
+  },
+  "st2PriceEffectNormal": "The usual prices, no extra effect",
+  "@st2PriceEffectNormal": {
+    "description": "Stadiums 1.2.0: what the Normal ticket price does."
+  },
+  "st2PriceEffectHigh": "More per ticket, about 15 % fewer fans, and they grumble",
+  "@st2PriceEffectHigh": {
+    "description": "Stadiums 1.2.0: what the High ticket price does."
+  },
+  "st2EntrySub": "Grounds, crowds and the venue of each home match. Tickets: {price}",
+  "@st2EntrySub": {
+    "description": "Stadiums 1.2.0: subtitle of the stadiums entry on the finances and budget screens, with the ticket price.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "st2NextHome": "Next home match: {opponent}",
+  "@st2NextHome": {
+    "description": "Stadiums 1.2.0: stadiums overview card heading for the next home match; opponent is a nation name.",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
   "st2AttTitle": "Attendance",
   "@st2AttTitle": {
     "description": "Stadiums 1.2.0: title of the attendance screen."

@@ -20585,6 +20585,52 @@ class AppLocalizationsHu extends AppLocalizations {
   String get st2ChooseGround => 'Helyszín kiválasztása';
 
   @override
+  String get st2VenueCardTitle => 'Hazai stadion';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'Várható nézőszám $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'Jegyek: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'Stadion módosítása';
+
+  @override
+  String get st2VenueCardHint =>
+      'Minden hazai meccs előtt te választod a stadiont, a barátságosak előtt is.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'Hazai pályán: $stadium, várható nézőszám $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow =>
+      'Több szurkoló és jobb hangulat, kevesebb jegyenként';
+
+  @override
+  String get st2PriceEffectNormal => 'A szokásos árak, más hatás nélkül';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'Több jegyenként, kb. 15 %-kal kevesebb szurkoló, és morognak';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'Stadionok, nézők és minden hazai meccs helyszíne. Jegyek: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'Következő hazai meccs: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'Nézőszám';
 
   @override

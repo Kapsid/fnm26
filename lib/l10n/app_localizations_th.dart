@@ -20284,6 +20284,52 @@ class AppLocalizationsTh extends AppLocalizations {
   String get st2ChooseGround => 'เลือกสนาม';
 
   @override
+  String get st2VenueCardTitle => 'สนามเหย้า';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'ผู้ชมที่คาด $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'ตั๋ว: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'เปลี่ยนสนาม';
+
+  @override
+  String get st2VenueCardHint =>
+      'คุณเลือกสนามก่อนเกมเหย้าทุกนัด รวมถึงนัดกระชับมิตร';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'เหย้าที่ $stadium ผู้ชมที่คาด $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow =>
+      'แฟนมากขึ้นและบรรยากาศดีขึ้น รายได้ต่อใบน้อยลง';
+
+  @override
+  String get st2PriceEffectNormal => 'ราคาปกติ ไม่มีผลอื่น';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'รายได้ต่อใบมากขึ้น แฟนน้อยลงราว 15 % และบ่น';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'สนาม ผู้ชม และที่เตะเกมเหย้าแต่ละนัด ตั๋ว: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'เกมเหย้านัดถัดไป: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'ผู้ชม';
 
   @override

@@ -20550,6 +20550,52 @@ class AppLocalizationsTr extends AppLocalizations {
   String get st2ChooseGround => 'Stat seç';
 
   @override
+  String get st2VenueCardTitle => 'İç saha stadı';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'Beklenen seyirci $crowd (%$percent)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'Biletler: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'Stadı değiştir';
+
+  @override
+  String get st2VenueCardHint =>
+      'Her iç saha maçından önce stadı sen seçersin, hazırlık maçları dahil.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'İç sahada $stadium, beklenen seyirci $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow =>
+      'Daha çok taraftar ve daha iyi hava, bilet başına daha az';
+
+  @override
+  String get st2PriceEffectNormal => 'Olağan fiyatlar, başka etkisi yok';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'Bilet başına daha fazla, yaklaşık %15 daha az taraftar, ve söyleniyorlar';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'Statlar, seyirci ve her iç saha maçının yeri. Biletler: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'Sonraki iç saha maçı: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'Seyirci';
 
   @override

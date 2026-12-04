@@ -20634,6 +20634,52 @@ class AppLocalizationsDa extends AppLocalizations {
   String get st2ChooseGround => 'Vælg stadion';
 
   @override
+  String get st2VenueCardTitle => 'Hjemmebane';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'Forventet publikum $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'Billetter: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'Skift stadion';
+
+  @override
+  String get st2VenueCardHint =>
+      'Du vælger stadion før hver hjemmekamp, også venskabskampe.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'Hjemme på $stadium, forventet publikum $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow =>
+      'Flere fans og bedre stemning, mindre pr. billet';
+
+  @override
+  String get st2PriceEffectNormal => 'De sædvanlige priser, ingen anden effekt';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'Mere pr. billet, omkring 15 % færre fans, og de brokker sig';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'Stadioner, publikum og stedet for hver hjemmekamp. Billetter: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'Næste hjemmekamp: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'Tilskuere';
 
   @override

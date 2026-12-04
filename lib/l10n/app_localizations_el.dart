@@ -20749,6 +20749,52 @@ class AppLocalizationsEl extends AppLocalizations {
   String get st2ChooseGround => 'Επιλογή γηπέδου';
 
   @override
+  String get st2VenueCardTitle => 'Γήπεδο έδρας';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'Αναμενόμενοι θεατές $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'Εισιτήρια: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'Αλλαγή γηπέδου';
+
+  @override
+  String get st2VenueCardHint =>
+      'Επιλέγεις το γήπεδο πριν από κάθε εντός έδρας αγώνα, και τα φιλικά.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'Εντός έδρας στο $stadium, αναμενόμενοι θεατές $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow =>
+      'Περισσότεροι οπαδοί και καλύτερη διάθεση, λιγότερα ανά εισιτήριο';
+
+  @override
+  String get st2PriceEffectNormal => 'Οι συνήθεις τιμές, χωρίς άλλη επίδραση';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'Περισσότερα ανά εισιτήριο, περίπου 15 % λιγότεροι οπαδοί, και γκρινιάζουν';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'Γήπεδα, θεατές και ο τόπος κάθε εντός έδρας αγώνα. Εισιτήρια: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'Επόμενος εντός έδρας αγώνας: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'Προσέλευση';
 
   @override

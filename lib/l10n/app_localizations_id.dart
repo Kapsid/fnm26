@@ -20545,6 +20545,52 @@ class AppLocalizationsId extends AppLocalizations {
   String get st2ChooseGround => 'Pilih stadion';
 
   @override
+  String get st2VenueCardTitle => 'Stadion kandang';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'Perkiraan penonton $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'Tiket: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'Ganti stadion';
+
+  @override
+  String get st2VenueCardHint =>
+      'Kamu memilih stadion sebelum setiap laga kandang, termasuk laga persahabatan.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'Kandang di $stadium, perkiraan penonton $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow =>
+      'Lebih banyak suporter dan suasana lebih baik, lebih sedikit per tiket';
+
+  @override
+  String get st2PriceEffectNormal => 'Harga biasa, tanpa efek lain';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'Lebih banyak per tiket, sekitar 15 % suporter lebih sedikit, dan mereka menggerutu';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'Stadion, penonton, dan tempat setiap laga kandang. Tiket: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'Laga kandang berikutnya: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'Penonton';
 
   @override

@@ -20672,6 +20672,52 @@ class AppLocalizationsFil extends AppLocalizations {
   String get st2ChooseGround => 'Pumili ng istadyum';
 
   @override
+  String get st2VenueCardTitle => 'Home na istadyum';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'Inaasahang manonood $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'Tiket: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'Palitan ang venue';
+
+  @override
+  String get st2VenueCardHint =>
+      'Ikaw ang pipili ng istadyum bago ang bawat home match, kasama ang friendly.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'Home sa $stadium, inaasahang manonood $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow =>
+      'Mas maraming fan at mas magandang mood, mas mababa bawat tiket';
+
+  @override
+  String get st2PriceEffectNormal => 'Karaniwang presyo, walang ibang epekto';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'Mas mataas bawat tiket, mga 15 % na mas kaunting fan, at nagrereklamo sila';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'Mga istadyum, manonood at venue ng bawat home match. Tiket: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'Susunod na home match: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'Dumalo';
 
   @override

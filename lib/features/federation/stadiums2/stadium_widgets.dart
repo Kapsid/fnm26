@@ -201,11 +201,13 @@ class StadiumTile extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label.toUpperCase(),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: stadiumOverline,
+        // On a 320 phone three tiles share the row: the label shrinks
+        // rather than being cut ("ATTENDA…") or broken mid-word, and the
+        // note takes a second line.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(label.toUpperCase(), maxLines: 1, style: stadiumOverline),
         ),
         FittedBox(
           fit: BoxFit.scaleDown,
@@ -214,7 +216,7 @@ class StadiumTile extends StatelessWidget {
         ),
         Text(
           note,
-          maxLines: 1,
+          maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: AppTypography.labelSmall.copyWith(
             color: noteColor ?? AppColors.onSurfaceVariant,

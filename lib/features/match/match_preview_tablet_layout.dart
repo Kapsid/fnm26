@@ -71,6 +71,7 @@ class _MatchPreviewTabletLayout extends ConsumerWidget {
             l10n: l10n,
             host: host,
             themedRounds: themedRounds,
+            venueChoice: ref.watch(stadiums2EnabledProvider),
           );
           return Padding(
             padding: const EdgeInsets.all(AppSpacing.md),
@@ -133,6 +134,7 @@ class _MatchPreviewTabletLayout extends ConsumerWidget {
                             Expanded(
                               child: ListView(
                                 children: [
+                                  ...p.venue(),
                                   if (p.career)
                                     p.briefing(capitals: true)
                                   else

@@ -21073,6 +21073,52 @@ class AppLocalizationsRo extends AppLocalizations {
   String get st2ChooseGround => 'Alege stadionul';
 
   @override
+  String get st2VenueCardTitle => 'Stadion propriu';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'Spectatori estimați $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'Bilete: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'Schimbă stadionul';
+
+  @override
+  String get st2VenueCardHint =>
+      'Alegi stadionul înaintea fiecărui meci de acasă, inclusiv amicale.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'Acasă pe $stadium, spectatori estimați $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow =>
+      'Mai mulți fani și o atmosferă mai bună, mai puțin pe bilet';
+
+  @override
+  String get st2PriceEffectNormal => 'Prețurile obișnuite, fără alt efect';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'Mai mult pe bilet, cu circa 15 % mai puțini fani, și bombăne';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'Stadioane, spectatori și locul fiecărui meci de acasă. Bilete: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'Următorul meci acasă: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'Spectatori';
 
   @override
