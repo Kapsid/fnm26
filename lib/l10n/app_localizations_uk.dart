@@ -20973,6 +20973,52 @@ class AppLocalizationsUk extends AppLocalizations {
   String get st2ChooseGround => 'Вибрати стадіон';
 
   @override
+  String get st2VenueCardTitle => 'Домашній стадіон';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'Очікувано глядачів $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'Квитки: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'Змінити стадіон';
+
+  @override
+  String get st2VenueCardHint =>
+      'Ви обираєте стадіон перед кожним домашнім матчем, зокрема товариським.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'Удома на стадіоні $stadium, очікувано глядачів $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow =>
+      'Більше вболівальників і кращий настрій, менше за квиток';
+
+  @override
+  String get st2PriceEffectNormal => 'Звичайні ціни, без іншого впливу';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'Більше за квиток, приблизно на 15 % менше вболівальників, і вони бурчать';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'Стадіони, глядачі й місце кожного домашнього матчу. Квитки: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'Наступний домашній матч: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'Відвідуваність';
 
   @override

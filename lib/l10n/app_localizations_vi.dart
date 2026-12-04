@@ -20483,6 +20483,52 @@ class AppLocalizationsVi extends AppLocalizations {
   String get st2ChooseGround => 'Chọn sân';
 
   @override
+  String get st2VenueCardTitle => 'Sân nhà';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'Khán giả dự kiến $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'Vé: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'Đổi sân';
+
+  @override
+  String get st2VenueCardHint =>
+      'Bạn chọn sân trước mỗi trận sân nhà, kể cả giao hữu.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'Sân nhà tại $stadium, khán giả dự kiến $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow =>
+      'Thêm cổ động viên và không khí tốt hơn, ít tiền hơn mỗi vé';
+
+  @override
+  String get st2PriceEffectNormal => 'Giá thông thường, không có tác động khác';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'Nhiều tiền hơn mỗi vé, ít hơn khoảng 15 % cổ động viên, và họ phàn nàn';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'Sân, khán giả và nơi diễn ra mỗi trận sân nhà. Vé: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'Trận sân nhà tới: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'Khán giả';
 
   @override

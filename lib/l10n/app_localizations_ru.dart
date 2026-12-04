@@ -20906,6 +20906,52 @@ class AppLocalizationsRu extends AppLocalizations {
   String get st2ChooseGround => 'Выбрать стадион';
 
   @override
+  String get st2VenueCardTitle => 'Домашний стадион';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'Ожидается зрителей $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'Билеты: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'Сменить стадион';
+
+  @override
+  String get st2VenueCardHint =>
+      'Вы выбираете стадион перед каждым домашним матчем, включая товарищеские.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'Дома на стадионе $stadium, ожидается зрителей $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow =>
+      'Больше болельщиков и лучше настроение, меньше за билет';
+
+  @override
+  String get st2PriceEffectNormal => 'Обычные цены, без другого влияния';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'Больше за билет, примерно на 15 % меньше болельщиков, и они ворчат';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'Стадионы, зрители и место каждого домашнего матча. Билеты: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'Следующий домашний матч: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'Посещаемость';
 
   @override

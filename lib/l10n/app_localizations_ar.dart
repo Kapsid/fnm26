@@ -20953,6 +20953,51 @@ class AppLocalizationsAr extends AppLocalizations {
   String get st2ChooseGround => 'اختر الملعب';
 
   @override
+  String get st2VenueCardTitle => 'ملعب الأرض';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'الحضور المتوقع $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'التذاكر: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'تغيير الملعب';
+
+  @override
+  String get st2VenueCardHint =>
+      'تختار الملعب قبل كل مباراة على أرضك، بما فيها الودية.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'على أرضنا في $stadium، الحضور المتوقع $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow => 'جماهير أكثر ومزاج أفضل، دخل أقل لكل تذكرة';
+
+  @override
+  String get st2PriceEffectNormal => 'الأسعار المعتادة، بلا أثر إضافي';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'دخل أكثر لكل تذكرة، جماهير أقل بنحو 15 %، وتتذمر';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'الملاعب والحضور ومكان كل مباراة على أرضنا. التذاكر: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'المباراة التالية على أرضنا: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'الحضور';
 
   @override

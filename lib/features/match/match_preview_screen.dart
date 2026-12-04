@@ -199,6 +199,7 @@ class MatchPreviewScreen extends ConsumerWidget {
               if (p.career) SquadSetupWarning(careerId: careerId),
               p.headline(),
               const SizedBox(height: AppSpacing.lg),
+              ...p.venue(),
               if (p.career) p.briefing() else p.opponent(),
               const SizedBox(height: AppSpacing.lg),
               p.groundTitle(),
@@ -414,14 +415,29 @@ class _PreviewParts {
         conditions: preview.conditions,
         playerIsHome: preview.playerIsHome,
       ),
-      if (venueChoice &&
-          career &&
-          preview.playerIsHome &&
-          !preview.neutralGround &&
-          !preview.fixture.hasResult)
-        VenueChoiceButton(careerId: careerId, fixtureId: preview.fixture.id),
     ],
   );
+
+  /// Whether this is a home match whose ground the manager picks (the 1.2.0
+  /// stadiums): his side at home, not a neutral finals, not yet played.
+  /// Friendlies included, as the spec has it.
+  bool get choosesVenue =>
+      venueChoice &&
+      career &&
+      preview.playerIsHome &&
+      !preview.neutralGround &&
+      !preview.fixture.hasResult;
+
+  /// The venue decision near the top of the preview: where the match is
+  /// set, the crowd expected there, the ticket price, and "Change venue".
+  /// Before, a small button under the ground (phone only) was the one way
+  /// to the picker, and nobody found it.
+  List<Widget> venue() => choosesVenue
+      ? [
+          HomeVenueCard(careerId: careerId, fixtureId: preview.fixture.id),
+          const SizedBox(height: AppSpacing.lg),
+        ]
+      : const [];
 
   // What is helping and what is hurting, before he picks. Every line of it
   // already moved the result and none of it was ever said out loud.

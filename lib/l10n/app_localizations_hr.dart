@@ -20975,6 +20975,52 @@ class AppLocalizationsHr extends AppLocalizations {
   String get st2ChooseGround => 'Odaberi stadion';
 
   @override
+  String get st2VenueCardTitle => 'Domaći stadion';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'Očekivana posjeta $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'Ulaznice: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'Promijeni stadion';
+
+  @override
+  String get st2VenueCardHint =>
+      'Stadion biraš prije svake domaće utakmice, i prijateljske.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'Doma na stadionu $stadium, očekuje se $crowd gledatelja';
+  }
+
+  @override
+  String get st2PriceEffectLow =>
+      'Više navijača i bolje raspoloženje, manje po ulaznici';
+
+  @override
+  String get st2PriceEffectNormal => 'Uobičajene cijene, bez drugog učinka';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'Više po ulaznici, oko 15 % manje navijača, i gunđaju';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'Stadioni, posjeta i mjesto svake domaće utakmice. Ulaznice: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'Sljedeća domaća utakmica: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'Posjećenost';
 
   @override

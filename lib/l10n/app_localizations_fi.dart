@@ -20714,6 +20714,52 @@ class AppLocalizationsFi extends AppLocalizations {
   String get st2ChooseGround => 'Valitse stadion';
 
   @override
+  String get st2VenueCardTitle => 'Kotistadion';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return 'Odotettu yleisö $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return 'Liput: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => 'Vaihda stadionia';
+
+  @override
+  String get st2VenueCardHint =>
+      'Valitset stadionin ennen jokaista kotiottelua, myös harjoitusotteluita.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return 'Kotona: $stadium, odotettu yleisö $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow =>
+      'Enemmän faneja ja parempi tunnelma, vähemmän lipulta';
+
+  @override
+  String get st2PriceEffectNormal => 'Tavalliset hinnat, ei muuta vaikutusta';
+
+  @override
+  String get st2PriceEffectHigh =>
+      'Enemmän lipulta, noin 15 % vähemmän faneja, ja he nurisevat';
+
+  @override
+  String st2EntrySub(String price) {
+    return 'Stadionit, yleisö ja jokaisen kotiottelun paikka. Liput: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return 'Seuraava kotiottelu: $opponent';
+  }
+
+  @override
   String get st2AttTitle => 'Yleisö';
 
   @override

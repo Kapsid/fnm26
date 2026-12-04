@@ -19,6 +19,7 @@ import 'package:fnm/features/federation/hosting_card.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/features/federation/national_stadium_providers.dart';
 import 'package:fnm/features/federation/sponsor_card.dart';
+import 'package:fnm/features/federation/stadiums2/ticket_price_controls.dart';
 import 'package:fnm/features/federation/youth_teams_card.dart';
 import 'package:fnm/features/y/fan_mood_text.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -569,7 +570,7 @@ class _StadiumsTile extends ConsumerWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            closed ? l.stadiumsEntrySubClosed : l.stadiumsEntrySub,
+            stadiumsEntrySub(l, ref, careerId, closed: closed),
             style: AppTypography.labelSmall.copyWith(
               color: AppColors.onSurfaceVariant,
             ),

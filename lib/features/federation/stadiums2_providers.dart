@@ -492,6 +492,20 @@ Future<List<HomeMatchStadium>> venueOptions(
   ];
 }
 
+/// The ticket price [careerId]'s federation charges now (Normal when never
+/// set): the stadiums overview, the match preview's venue card and the
+/// finances tile all show it.
+final AutoDisposeFutureProviderFamily<TicketPrice, int> ticketPriceProvider =
+    FutureProvider.autoDispose.family<TicketPrice, int>((ref, careerId) async {
+      final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+      if (career == null) return TicketPrice.normal;
+      return ticketPriceOf(
+        ref.read(competitionRepositoryProvider),
+        careerId,
+        career.nationId,
+      );
+    });
+
 /// What one closing cycle's stadiums earned and cost.
 typedef CycleMoney = ({int gates, int matchday, int upkeep, int matches});
 
@@ -901,6 +915,7 @@ class Stadiums2Service {
       ..invalidate(stadiums2OverviewProvider(careerId))
       ..invalidate(nationalStadiumsViewProvider(careerId))
       ..invalidate(stadiumAttendanceViewProvider(careerId))
+      ..invalidate(ticketPriceProvider(careerId))
       ..invalidate(venueOptionsProvider);
   }
 }

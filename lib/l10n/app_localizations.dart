@@ -31404,6 +31404,72 @@ abstract class AppLocalizations {
   /// **'Choose the ground'**
   String get st2ChooseGround;
 
+  /// Stadiums 1.2.0: overline of the match preview card for a home match's ground.
+  ///
+  /// In en, this message translates to:
+  /// **'Home ground'**
+  String get st2VenueCardTitle;
+
+  /// Stadiums 1.2.0: the predicted crowd at the chosen ground, with its fill in percent.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected crowd {crowd} ({percent} %)'**
+  String st2VenueCardExpected(String crowd, int percent);
+
+  /// Stadiums 1.2.0: the federation's current ticket price level (Low/Normal/High).
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets: {price}'**
+  String st2TicketsValue(String price);
+
+  /// Stadiums 1.2.0: button to the venue picker from the match preview, the hub and the stadiums overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Change venue'**
+  String get st2ChangeVenue;
+
+  /// Stadiums 1.2.0: note under the venue card: the choice is offered before friendlies too.
+  ///
+  /// In en, this message translates to:
+  /// **'You choose the ground for every home match, friendlies included.'**
+  String get st2VenueCardHint;
+
+  /// Stadiums 1.2.0: hub line under the play button before a home match.
+  ///
+  /// In en, this message translates to:
+  /// **'Home at {stadium}, expected crowd {crowd}'**
+  String st2HubVenue(String stadium, String crowd);
+
+  /// Stadiums 1.2.0: what the Low ticket price does.
+  ///
+  /// In en, this message translates to:
+  /// **'More fans and a warmer mood, less per ticket'**
+  String get st2PriceEffectLow;
+
+  /// Stadiums 1.2.0: what the Normal ticket price does.
+  ///
+  /// In en, this message translates to:
+  /// **'The usual prices, no extra effect'**
+  String get st2PriceEffectNormal;
+
+  /// Stadiums 1.2.0: what the High ticket price does.
+  ///
+  /// In en, this message translates to:
+  /// **'More per ticket, about 15 % fewer fans, and they grumble'**
+  String get st2PriceEffectHigh;
+
+  /// Stadiums 1.2.0: subtitle of the stadiums entry on the finances and budget screens, with the ticket price.
+  ///
+  /// In en, this message translates to:
+  /// **'Grounds, crowds and the venue of each home match. Tickets: {price}'**
+  String st2EntrySub(String price);
+
+  /// Stadiums 1.2.0: stadiums overview card heading for the next home match; opponent is a nation name.
+  ///
+  /// In en, this message translates to:
+  /// **'Next home match: {opponent}'**
+  String st2NextHome(String opponent);
+
   /// Stadiums 1.2.0: title of the attendance screen.
   ///
   /// In en, this message translates to:

@@ -19951,6 +19951,49 @@ class AppLocalizationsKo extends AppLocalizations {
   String get st2ChooseGround => '경기장 선택';
 
   @override
+  String get st2VenueCardTitle => '홈 경기장';
+
+  @override
+  String st2VenueCardExpected(String crowd, int percent) {
+    return '예상 관중 $crowd ($percent %)';
+  }
+
+  @override
+  String st2TicketsValue(String price) {
+    return '티켓: $price';
+  }
+
+  @override
+  String get st2ChangeVenue => '경기장 변경';
+
+  @override
+  String get st2VenueCardHint => '모든 홈 경기의 경기장을 직접 고릅니다. 친선 경기도 포함됩니다.';
+
+  @override
+  String st2HubVenue(String stadium, String crowd) {
+    return '홈 경기, $stadium, 예상 관중 $crowd';
+  }
+
+  @override
+  String get st2PriceEffectLow => '팬이 늘고 분위기가 좋아지지만 티켓당 수입은 줄어요';
+
+  @override
+  String get st2PriceEffectNormal => '평소 가격, 다른 영향 없음';
+
+  @override
+  String get st2PriceEffectHigh => '티켓당 수입은 늘지만 팬이 약 15 % 줄고 불만이 생겨요';
+
+  @override
+  String st2EntrySub(String price) {
+    return '경기장, 관중, 홈 경기마다의 장소. 티켓: $price';
+  }
+
+  @override
+  String st2NextHome(String opponent) {
+    return '다음 홈 경기: $opponent';
+  }
+
+  @override
   String get st2AttTitle => '관중';
 
   @override

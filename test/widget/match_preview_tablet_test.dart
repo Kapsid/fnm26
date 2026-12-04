@@ -134,7 +134,10 @@ void main() {
     );
     expect(scaffold.bottomNavigationBar, isNull);
     final column = tester.getRect(find.byType(OpponentBriefing));
-    final tacticsBox = tester.getRect(find.byType(OutlinedButton));
+    // By key: the venue card's "Change venue" is an outlined button too.
+    final tacticsBox = tester.getRect(
+      find.byKey(MatchPreviewScreen.tacticsKey),
+    );
     final kickOff = tester.getRect(
       find.ancestor(
         of: find.text(enL.matchKickOff),
