@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "Speelt {position} bijna even goed als zijn eigen positie",
   "playerLearningPosition": "Leert {position}:",
   "playerLearnedPosition": "{position} geleerd",
+  "playerLearningAbout": "Een wedstrijd telt alleen als hij minstens {minutes} minuten op deze positie heeft gespeeld.",
   "tacticsSecondBadge": "2e",
   "editorPlayerSecondaries": "Speelt ook",
   "editorPlayerSecondariesDerived": "Afgeleid",

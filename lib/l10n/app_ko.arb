@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "{position}도 본 포지션만큼 거의 잘 소화한다",
   "playerLearningPosition": "{position} 적응 중:",
   "playerLearnedPosition": "{position} 적응 완료",
+  "playerLearningAbout": "이 포지션에서 {minutes}분 이상 뛴 경기만 집계됩니다.",
   "tacticsSecondBadge": "2nd",
   "editorPlayerSecondaries": "추가 포지션",
   "editorPlayerSecondariesDerived": "자동",

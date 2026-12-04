@@ -15870,6 +15870,11 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Een wedstrijd telt alleen als hij minstens $minutes minuten op deze positie heeft gespeeld.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2e';
 
   @override

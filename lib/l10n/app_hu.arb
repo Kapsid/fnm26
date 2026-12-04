@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "Majdnem olyan jól játszik {position} poszton, mint a sajátján",
   "playerLearningPosition": "Tanulja: {position}",
   "playerLearnedPosition": "Megtanulta: {position}",
+  "playerLearningAbout": "Egy meccs csak akkor számít, ha legalább {minutes} percet játszott ezen a poszton.",
   "tacticsSecondBadge": "2.",
   "editorPlayerSecondaries": "Még játszik",
   "editorPlayerSecondariesDerived": "Számított",

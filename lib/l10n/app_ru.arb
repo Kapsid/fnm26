@@ -3951,6 +3951,7 @@
   "playerSecondaryAbout": "Играет {position} почти так же хорошо, как на своей позиции",
   "playerLearningPosition": "Осваивает {position}:",
   "playerLearnedPosition": "Освоил {position}",
+  "playerLearningAbout": "Матч засчитывается, только если он отыграл на этой позиции не меньше {minutes} минут.",
   "tacticsSecondBadge": "2-я",
   "editorPlayerSecondaries": "Играет также",
   "editorPlayerSecondariesDerived": "Расчётные",

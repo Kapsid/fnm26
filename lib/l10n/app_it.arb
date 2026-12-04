@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "Gioca da {position} quasi come nel suo ruolo",
   "playerLearningPosition": "Sta imparando {position}:",
   "playerLearnedPosition": "Ha imparato {position}",
+  "playerLearningAbout": "Una partita conta solo se ha giocato almeno {minutes} minuti in questo ruolo.",
   "tacticsSecondBadge": "2°",
   "editorPlayerSecondaries": "Gioca anche",
   "editorPlayerSecondariesDerived": "Derivati",

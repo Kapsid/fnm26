@@ -15801,6 +15801,11 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Binibilang lang ang laro kung naglaro siya nang hindi bababa sa $minutes minuto sa posisyong ito.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2nd';
 
   @override

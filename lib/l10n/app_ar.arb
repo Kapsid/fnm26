@@ -3929,6 +3929,7 @@
   "playerSecondaryAbout": "يلعب في مركز ⁨{position}⁩ بمستوى قريب من مركزه الأصلي",
   "playerLearningPosition": "يتعلّم ⁨{position}⁩:",
   "playerLearnedPosition": "أتقن ⁨{position}⁩",
+  "playerLearningAbout": "لا تُحتسب المباراة إلا إذا لعب ⁨{minutes}⁩ دقيقة على الأقل في هذا المركز.",
   "tacticsSecondBadge": "ثانٍ",
   "editorPlayerSecondaries": "يلعب أيضًا",
   "editorPlayerSecondariesDerived": "تلقائي",

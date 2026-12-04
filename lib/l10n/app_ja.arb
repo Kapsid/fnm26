@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "{position}も本職とほぼ同じようにこなせる",
   "playerLearningPosition": "{position}習得中:",
   "playerLearnedPosition": "{position}習得済み",
+  "playerLearningAbout": "このポジションで{minutes}分以上プレーした試合のみカウントされます。",
   "tacticsSecondBadge": "第2",
   "editorPlayerSecondaries": "ほかのポジション",
   "editorPlayerSecondariesDerived": "自動",

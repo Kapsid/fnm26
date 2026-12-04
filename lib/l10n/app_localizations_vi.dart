@@ -15634,6 +15634,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Một trận chỉ được tính nếu anh ấy chơi ít nhất $minutes phút ở vị trí này.';
+  }
+
+  @override
   String get tacticsSecondBadge => 'Phụ';
 
   @override

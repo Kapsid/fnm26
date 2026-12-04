@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "Gra na {position} prawie tak dobrze jak na swojej pozycji",
   "playerLearningPosition": "Uczy się {position}:",
   "playerLearnedPosition": "Opanował {position}",
+  "playerLearningAbout": "Mecz liczy się tylko wtedy, gdy rozegrał na tej pozycji co najmniej {minutes} minut.",
   "tacticsSecondBadge": "2.",
   "editorPlayerSecondaries": "Gra też",
   "editorPlayerSecondariesDerived": "Wyliczone",

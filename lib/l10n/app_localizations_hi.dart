@@ -15701,6 +15701,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'मैच तभी गिना जाता है जब उसने इस पोज़िशन पर कम से कम $minutes मिनट खेले हों।';
+  }
+
+  @override
   String get tacticsSecondBadge => '2रा';
 
   @override

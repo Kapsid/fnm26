@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "Halos kasinghusay maglaro sa {position} gaya ng sariling puwesto",
   "playerLearningPosition": "Natututo ng {position}:",
   "playerLearnedPosition": "Natutunan ang {position}",
+  "playerLearningAbout": "Binibilang lang ang laro kung naglaro siya nang hindi bababa sa {minutes} minuto sa posisyong ito.",
   "tacticsSecondBadge": "2nd",
   "editorPlayerSecondaries": "Naglalaro rin",
   "editorPlayerSecondariesDerived": "Kinalkula",

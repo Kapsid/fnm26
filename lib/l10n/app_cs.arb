@@ -3920,6 +3920,7 @@
   "playerSecondaryAbout": "Hraje {position} skoro stejně dobře jako svůj post",
   "playerLearningPosition": "Učí se {position}:",
   "playerLearnedPosition": "Naučil se {position}",
+  "playerLearningAbout": "Zápas se počítá, jen pokud na tomto postu odehrál alespoň {minutes} minut.",
   "tacticsSecondBadge": "2.",
   "editorPlayerSecondaries": "Hraje také",
   "editorPlayerSecondariesDerived": "Odvozené",

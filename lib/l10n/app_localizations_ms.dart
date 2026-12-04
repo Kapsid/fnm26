@@ -15748,6 +15748,11 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Perlawanan hanya dikira jika dia bermain sekurang-kurangnya $minutes minit di posisi ini.';
+  }
+
+  @override
   String get tacticsSecondBadge => 'ke-2';
 
   @override

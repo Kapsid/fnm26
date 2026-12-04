@@ -16120,6 +16120,11 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Utakmica se računa samo ako je na ovoj poziciji odigrao najmanje $minutes minuta.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2.';
 
   @override

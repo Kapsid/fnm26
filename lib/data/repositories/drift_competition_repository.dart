@@ -2566,16 +2566,36 @@ class DriftCompetitionRepository implements CompetitionRepository {
     final notExcluded = excluded.isEmpty
         ? ''
         : ' AND competition_id NOT IN (${_sqlIntList(excluded)})';
+    // A naturalised man's starts for the nation he LEFT never count. While he
+    // played for it he was a foreign player, read the way the world reads
+    // every foreign pool (no development inputs at all), and that is the
+    // rating his offer was made on. Counting those starts the day he switched
+    // re-rated him on the spot: the same footballer, the same attributes the
+    // day before, and suddenly several points better (the owner, 2026-12-04:
+    // "naturalization changes overall"). Only his game time for the nation he
+    // joined develops him, from the day he joined it.
+    final leftBehind = [
+      for (final n
+          in await (_db.select(_db.naturalizedPlayers)..where(
+                (t) =>
+                    t.careerId.equals(careerId) & t.status.equals('accepted'),
+              ))
+              .get())
+        '(player_id = ${n.playerId} AND nation_id = ${n.sourceNationId})',
+    ];
+    final notLeftBehind = leftBehind.isEmpty
+        ? ''
+        : ' AND NOT (${leftBehind.join(' OR ')})';
     final rows = await _db
         .customSelect(
           'SELECT player_id, SUM(starts) AS s, MIN(competition_id) AS c, '
           'SUM(CASE WHEN $isMarked THEN starts ELSE 0 END) AS ms, '
           'MIN(CASE WHEN $isMarked THEN competition_id END) AS mc '
           'FROM tournament_appearances '
-          'WHERE career_id = ? AND starts > 0$notExcluded '
+          'WHERE career_id = ? AND starts > 0$notExcluded$notLeftBehind '
           'GROUP BY player_id',
           variables: [Variable<int>(careerId)],
-          readsFrom: {_db.tournamentAppearances},
+          readsFrom: {_db.tournamentAppearances, _db.naturalizedPlayers},
         )
         .get();
     final all = [

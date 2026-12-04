@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "Παίζει {position} σχεδόν όσο καλά και στη θέση του",
   "playerLearningPosition": "Μαθαίνει {position}:",
   "playerLearnedPosition": "Έμαθε {position}",
+  "playerLearningAbout": "Ένας αγώνας μετράει μόνο αν έπαιξε τουλάχιστον {minutes} λεπτά σε αυτή τη θέση.",
   "tacticsSecondBadge": "2η",
   "editorPlayerSecondaries": "Παίζει και",
   "editorPlayerSecondariesDerived": "Υπολογισμένες",

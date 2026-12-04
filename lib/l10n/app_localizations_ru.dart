@@ -16023,6 +16023,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Матч засчитывается, только если он отыграл на этой позиции не меньше $minutes минут.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2-я';
 
   @override

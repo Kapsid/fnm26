@@ -15737,6 +15737,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Egy meccs csak akkor számít, ha legalább $minutes percet játszott ezen a poszton.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2.';
 
   @override

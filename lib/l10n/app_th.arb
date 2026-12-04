@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "เล่น {position} ได้เกือบดีเท่าตำแหน่งหลัก",
   "playerLearningPosition": "กำลังเรียนรู้ {position}:",
   "playerLearnedPosition": "เรียนรู้ {position} แล้ว",
+  "playerLearningAbout": "นับเฉพาะนัดที่เขาลงเล่นในตำแหน่งนี้อย่างน้อย {minutes} นาที",
   "tacticsSecondBadge": "รอง",
   "editorPlayerSecondaries": "เล่นได้อีก",
   "editorPlayerSecondariesDerived": "คำนวณ",

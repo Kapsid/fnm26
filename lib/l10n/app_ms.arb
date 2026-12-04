@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "Bermain di {position} hampir sebaik di posisinya sendiri",
   "playerLearningPosition": "Belajar {position}:",
   "playerLearnedPosition": "Sudah menguasai {position}",
+  "playerLearningAbout": "Perlawanan hanya dikira jika dia bermain sekurang-kurangnya {minutes} minit di posisi ini.",
   "tacticsSecondBadge": "ke-2",
   "editorPlayerSecondaries": "Juga bermain",
   "editorPlayerSecondariesDerived": "Dikira",

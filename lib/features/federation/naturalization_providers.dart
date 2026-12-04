@@ -61,11 +61,16 @@ pendingNaturalizationProvider = FutureProvider.autoDispose
         career,
       );
       if (link == null) return null;
-      // The SAME four development inputs the squad pool is built from — see
-      // [naturalizedPlayersFor]. Reconstructing him from a subset showed the
-      // manager a base rating on the offer screen and the developed one the
-      // moment he signed: one footballer reading two ratings, and the decision
-      // taken on the wrong one.
+      // Read exactly as he will be the day he signs (see
+      // [resolveNaturalized]), which is exactly as the world reads him now,
+      // and as the offer was made on: the youth bonus is never his (the
+      // identity read applies it to the manager's nation's own intakes only),
+      // and none of his starts count yet. Once naturalised, only his starts
+      // for the nation he joined develop him (`careerStartsByPlayer` leaves
+      // out the ones for the nation he left), and on the day he joins he has
+      // none. Reading him with the save's whole start count showed him
+      // developed by game time for his old nation the world never credited
+      // him with, and the manager decided on a rating he did not have.
       final player = await ref
           .watch(playerRepositoryProvider)
           .byId(
@@ -75,9 +80,6 @@ pendingNaturalizationProvider = FutureProvider.autoDispose
             careerId: career.id,
             youthBonusByCycle: await ref.watch(
               youthBonusByCycleProvider(careerId).future,
-            ),
-            careerStartsByPlayer: await ref.watch(
-              careerDevBonusProvider(careerId).future,
             ),
           );
       if (player == null) return null;

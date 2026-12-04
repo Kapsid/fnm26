@@ -15487,6 +15487,11 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'นับเฉพาะนัดที่เขาลงเล่นในตำแหน่งนี้อย่างน้อย $minutes นาที';
+  }
+
+  @override
   String get tacticsSecondBadge => 'รอง';
 
   @override

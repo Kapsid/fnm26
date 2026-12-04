@@ -23965,6 +23965,12 @@ abstract class AppLocalizations {
   /// **'Learned {position}'**
   String playerLearnedPosition(String position);
 
+  /// Tooltip on a position the player is learning, on the player page: which matches count towards learning it. {minutes} is the least he must play there in one match (60).
+  ///
+  /// In en, this message translates to:
+  /// **'A match counts only if he played at least {minutes} minutes in this position.'**
+  String playerLearningAbout(int minutes);
+
   /// Tiny badge in the slot picker: this slot is one of the player's secondary positions. Keep it very short (about 3 characters).
   ///
   /// In en, this message translates to:

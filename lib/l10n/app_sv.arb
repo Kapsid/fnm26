@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "Spelar {position} nästan lika bra som sin egen position",
   "playerLearningPosition": "Lär sig {position}:",
   "playerLearnedPosition": "Har lärt sig {position}",
+  "playerLearningAbout": "En match räknas bara om han spelade minst {minutes} minuter på den här positionen.",
   "tacticsSecondBadge": "2:a",
   "editorPlayerSecondaries": "Spelar även",
   "editorPlayerSecondariesDerived": "Härledda",

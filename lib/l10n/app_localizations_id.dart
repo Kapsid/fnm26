@@ -15694,6 +15694,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Pertandingan hanya dihitung jika ia bermain setidaknya $minutes menit di posisi ini.';
+  }
+
+  @override
   String get tacticsSecondBadge => 'ke-2';
 
   @override
