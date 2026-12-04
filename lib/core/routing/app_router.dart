@@ -46,6 +46,7 @@ import 'package:fnm/features/federation/stadiums2/stadium_detail_screen.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_rebuild_screen.dart';
 import 'package:fnm/features/federation/stadiums2/stadiums_overview_screen.dart';
 import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart';
+import 'package:fnm/features/federation/stadiums2/venue_planner_screen.dart';
 import 'package:fnm/features/federation/youth_setup_screen.dart';
 import 'package:fnm/features/friendlies/friendlies_screen.dart';
 import 'package:fnm/features/friendlies/warm_up_offer_screen.dart';
@@ -334,6 +335,11 @@ abstract final class Routes {
   static const stadiumRebuild = '/stadiums/rebuild';
   static const stadiumVenue = '/stadiums/venue';
   static const stadiumAttendance = '/stadiums/attendance';
+
+  /// The venue planner: every home match ahead with its ground, crowd and
+  /// the board's view, the ticket price, the last home crowds
+  /// (`&fixtureId=` outlines one match).
+  static const stadiumVenues = '/stadiums/venues';
 
   /// Replace a squad player injured mid-window.
   static const injuryCover = '/injury-cover';
@@ -1092,6 +1098,14 @@ final routerProvider = Provider<GoRouter>((ref) {
     GoRoute(
       path: Routes.stadiumVenue,
       builder: (context, state) => VenueChoiceScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        fixtureId: int.tryParse(state.uri.queryParameters['fixtureId'] ?? ''),
+      ),
+    ),
+    GoRoute(
+      path: Routes.stadiumVenues,
+      builder: (context, state) => VenuePlannerScreen(
         careerId:
             int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
         fixtureId: int.tryParse(state.uri.queryParameters['fixtureId'] ?? ''),

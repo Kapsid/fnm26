@@ -13,7 +13,7 @@ import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_illustration.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_widgets.dart';
 import 'package:fnm/features/federation/stadiums2/ticket_price_controls.dart';
-import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart';
+import 'package:fnm/features/federation/stadiums2/venue_planner_screen.dart';
 import 'package:fnm/features/federation/stadiums2_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -195,10 +195,9 @@ class StadiumsOverviewScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 12),
-        // The next home match's ground and the ticket price, each one tap
-        // from here: both used to sit a screen deeper (the price only on the
-        // attendance page, the venue only under the phone preview).
-        HomeVenueCard(careerId: careerId, withOpponent: true),
+        // The way to the venue planner, with the next home match's ground,
+        // and the ticket price: the venue is decided there, not on the hub.
+        VenuePlannerEntryCard(careerId: careerId),
         const SizedBox(height: 12),
         TicketPriceCard(careerId: careerId),
         const SizedBox(height: 8),

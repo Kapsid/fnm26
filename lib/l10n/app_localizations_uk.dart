@@ -21011,11 +21011,6 @@ class AppLocalizationsUk extends AppLocalizations {
       'Ви обираєте стадіон перед кожним домашнім матчем, зокрема товариським.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'Удома на стадіоні $stadium, очікувано глядачів $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'Більше вболівальників і кращий настрій, менше за квиток';
 
@@ -21035,6 +21030,35 @@ class AppLocalizationsUk extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Наступний домашній матч: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'Домашні стадіони';
+
+  @override
+  String get st2VenuesUpcoming => 'Найближчі домашні матчі';
+
+  @override
+  String get st2VenuesRecent => 'Останні домашні матчі';
+
+  @override
+  String get st2VenuesNoRecent => 'Домашніх матчів ще не було.';
+
+  @override
+  String get st2VenueChosen => 'ваш вибір';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Керівництво в цьому циклі: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Товариський';
+
+  @override
+  String get st2Competitive => 'Офіційний';
+
+  @override
+  String get st2Change => 'Змінити';
 
   @override
   String get st2AttTitle => 'Відвідуваність';

@@ -68,6 +68,7 @@ const Set<String> tabletReadyPaths = <String>{
   Routes.stadiumRebuild,
   Routes.stadiumVenue,
   Routes.stadiumAttendance,
+  Routes.stadiumVenues,
   Routes.records,
   Routes.player,
   Routes.allTimeRecords,

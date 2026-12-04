@@ -19,7 +19,6 @@ import 'package:fnm/features/awards/awards_ceremony_screen.dart';
 import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart'
     show sponsorRoundProvider;
-import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart';
 import 'package:fnm/features/hub/assistant_match.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
@@ -132,28 +131,11 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
         event?.youthLevel == null &&
         hubNext?.round == Rounds.friendly;
     void delegate() => _delegate(context);
-    // Before a home match (1.2.0 stadiums): where it is set, and the way to
-    // change it. Draws nothing for an away match or with the flag off.
-    final hub = ref.watch(hubDataProvider(careerId)).valueOrNull;
-    final venue =
-        !failed &&
-            event?.kind == HubEventKind.match &&
-            event?.youthLevel == null &&
-            hubNext != null &&
-            hubNext.homeNationId == hub?.career.nationId
-        ? HubVenuePrompt(
-            careerId: careerId,
-            fixtureId: hubNext.id,
-            compact: widget.compact,
-            enabled: !busy,
-          )
-        : null;
     if (widget.compact) {
       if (assistant) {
         return Row(
           children: [
             Expanded(child: button),
-            ?venue,
             IconButton(
               key: HubEventButton.assistantKey,
               tooltip: l.hubAssistantFriendly,
@@ -163,14 +145,6 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
                 color: AppColors.primary,
               ),
             ),
-          ],
-        );
-      }
-      if (venue != null) {
-        return Row(
-          children: [
-            Expanded(child: button),
-            venue,
           ],
         );
       }
@@ -201,7 +175,6 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
             ),
           ),
         ],
-        ?venue,
         if (assistant) ...[
           const SizedBox(height: AppSpacing.xs),
           TextButton.icon(

@@ -20583,11 +20583,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Kamu memilih stadion sebelum setiap laga kandang, termasuk laga persahabatan.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'Kandang di $stadium, perkiraan penonton $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'Lebih banyak suporter dan suasana lebih baik, lebih sedikit per tiket';
 
@@ -20607,6 +20602,35 @@ class AppLocalizationsId extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Laga kandang berikutnya: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'Stadion kandang';
+
+  @override
+  String get st2VenuesUpcoming => 'Laga kandang berikutnya';
+
+  @override
+  String get st2VenuesRecent => 'Laga kandang terakhir';
+
+  @override
+  String get st2VenuesNoRecent => 'Belum ada laga kandang yang dimainkan.';
+
+  @override
+  String get st2VenueChosen => 'pilihan Anda';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Pengurus siklus ini: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Uji coba';
+
+  @override
+  String get st2Competitive => 'Kompetitif';
+
+  @override
+  String get st2Change => 'Ganti';
 
   @override
   String get st2AttTitle => 'Penonton';

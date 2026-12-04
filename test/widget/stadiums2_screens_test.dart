@@ -233,6 +233,7 @@ void main() {
       Routes.stadiumRebuild,
       Routes.stadiumVenue,
       Routes.stadiumAttendance,
+      Routes.stadiumVenues,
     ]) {
       await pumpRoute(
         tester,

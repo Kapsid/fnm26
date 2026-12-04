@@ -20774,11 +20774,6 @@ class AppLocalizationsNl extends AppLocalizations {
       'Je kiest het stadion voor elke thuiswedstrijd, oefenduels inbegrepen.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'Thuis in $stadium, verwacht publiek $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'Meer fans en een betere sfeer, minder per kaartje';
 
@@ -20798,6 +20793,35 @@ class AppLocalizationsNl extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Volgende thuiswedstrijd: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'Thuisstadions';
+
+  @override
+  String get st2VenuesUpcoming => 'Komende thuiswedstrijden';
+
+  @override
+  String get st2VenuesRecent => 'Laatste thuiswedstrijden';
+
+  @override
+  String get st2VenuesNoRecent => 'Nog geen thuiswedstrijd gespeeld.';
+
+  @override
+  String get st2VenueChosen => 'jouw keuze';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Bestuur deze cyclus: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Oefenwedstrijd';
+
+  @override
+  String get st2Competitive => 'Officieel';
+
+  @override
+  String get st2Change => 'Wijzigen';
 
   @override
   String get st2AttTitle => 'Toeschouwers';

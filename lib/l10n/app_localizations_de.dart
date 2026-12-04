@@ -20834,11 +20834,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Du wählst das Stadion vor jedem Heimspiel, auch vor Freundschaftsspielen.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'Heimspiel in $stadium, erwartet $crowd Zuschauer';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'Mehr Fans und bessere Stimmung, weniger pro Ticket';
 
@@ -20859,6 +20854,35 @@ class AppLocalizationsDe extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Nächstes Heimspiel: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'Heimspielstätten';
+
+  @override
+  String get st2VenuesUpcoming => 'Kommende Heimspiele';
+
+  @override
+  String get st2VenuesRecent => 'Letzte Heimspiele';
+
+  @override
+  String get st2VenuesNoRecent => 'Noch kein Heimspiel ausgetragen.';
+
+  @override
+  String get st2VenueChosen => 'Ihre Wahl';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Vorstand in diesem Zyklus: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Testspiel';
+
+  @override
+  String get st2Competitive => 'Pflichtspiel';
+
+  @override
+  String get st2Change => 'Ändern';
 
   @override
   String get st2AttTitle => 'Zuschauer';

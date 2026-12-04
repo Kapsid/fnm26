@@ -34,7 +34,8 @@ Future<void> setTicketPrice(
 }
 
 /// The ticket price as a card of its own: the three levels as chips and what
-/// the chosen one does. The stadiums overview's quick control.
+/// the chosen one does: the stadiums overview's and the venue planner's
+/// control.
 class TicketPriceCard extends ConsumerWidget {
   const TicketPriceCard({required this.careerId, super.key});
 
@@ -89,103 +90,6 @@ class TicketPriceCard extends ConsumerWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// The ticket price as a small tappable chip ("Tickets: Normal") that opens
-/// the three levels: the match preview's venue card. [onChanged] runs after
-/// a new price is stored.
-class TicketPriceChip extends ConsumerWidget {
-  const TicketPriceChip({
-    required this.careerId,
-    this.onChanged,
-    super.key,
-  });
-
-  static const Key chipKey = Key('stadiums2.price.chip');
-  static Key itemKey(TicketPrice p) => Key('stadiums2.price.item.${p.name}');
-
-  final int careerId;
-  final VoidCallback? onChanged;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    final price =
-        ref.watch(ticketPriceProvider(careerId)).valueOrNull ??
-        TicketPrice.normal;
-    return PopupMenuButton<TicketPrice>(
-      key: chipKey,
-      tooltip: l.st2Prices,
-      initialValue: price,
-      onSelected: (p) => unawaited(
-        setTicketPrice(ref, careerId, p, after: onChanged),
-      ),
-      itemBuilder: (_) => [
-        for (final p in TicketPrice.values)
-          PopupMenuItem<TicketPrice>(
-            key: itemKey(p),
-            value: p,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  priceLabel(l, p),
-                  style: AppTypography.labelLarge.copyWith(
-                    fontWeight: p == price ? FontWeight.w800 : null,
-                  ),
-                ),
-                Text(
-                  priceEffect(l, p),
-                  style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-      ],
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 32),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: ShapeDecoration(
-          shape: StadiumBorder(
-            side: BorderSide(
-              color: price == TicketPrice.normal
-                  ? AppColors.outlineVariant
-                  : AppColors.primary,
-            ),
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.confirmation_number_outlined,
-              size: 16,
-              color: AppColors.primary,
-            ),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(
-                l.st2TicketsValue(priceLabel(l, price)),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTypography.labelMedium.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            const Icon(
-              Icons.arrow_drop_down_rounded,
-              size: 18,
-              color: AppColors.onSurfaceVariant,
-            ),
-          ],
-        ),
       ),
     );
   }

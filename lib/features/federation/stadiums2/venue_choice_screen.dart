@@ -13,9 +13,8 @@ import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_condition.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_widgets.dart';
-import 'package:fnm/features/federation/stadiums2/ticket_price_controls.dart';
+import 'package:fnm/features/federation/stadiums2/venue_planner_screen.dart';
 import 'package:fnm/features/federation/stadiums2_providers.dart';
-import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -340,20 +339,18 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
   );
 }
 
-/// A home match's ground as a decision of its own: where it is set to be
-/// played, its seats, the crowd expected there at the current ticket price,
-/// the price itself (tap to change), and "Change venue" to the picker.
+/// A home match's ground in the match preview, compact and read-only: where
+/// it is set to be played and the crowd expected there, with a small
+/// "Change" to the venue planner (the one place the venue is decided).
 ///
-/// The match preview draws it (phone and tablet) for every home match of the
-/// manager's nation that is not a neutral finals, friendlies included; the
-/// stadiums overview draws it for the next such match ([fixtureId] null,
-/// headed with the opponent). Nothing is drawn while it loads, with the
-/// flag off, or when there is no home match to place.
+/// Drawn for every home match of the manager's nation that is not a neutral
+/// finals, friendlies included; never for a youth side. Nothing is drawn
+/// while it loads, with the flag off, or when there is no home match to
+/// place.
 class HomeVenueCard extends ConsumerWidget {
   const HomeVenueCard({
     required this.careerId,
     this.fixtureId,
-    this.withOpponent = false,
     this.onChanged,
     super.key,
   });
@@ -366,11 +363,7 @@ class HomeVenueCard extends ConsumerWidget {
   /// The fixture, or null for the next home match.
   final int? fixtureId;
 
-  /// Heads the card with the opponent ("Next home match: X").
-  final bool withOpponent;
-
-  /// Runs after the venue or the price changed (the match preview re-reads
-  /// its crowd). The card's own numbers follow by themselves.
+  /// Runs once the manager is back from the planner.
   final VoidCallback? onChanged;
 
   @override
@@ -383,201 +376,61 @@ class HomeVenueCard extends ConsumerWidget {
     final o =
         v.options.where((o) => o.ground.ref == v.current).firstOrNull ??
         v.options.first;
-    final g = o.ground;
-    final d = o.demand;
-    final fill = d.fill;
+    final fill = o.demand.fill;
     Future<void> change() async {
-      final container = ProviderScope.containerOf(context, listen: false);
-      await context.push(
-        '${Routes.stadiumVenue}?careerId=$careerId&fixtureId=${v.fixture.id}',
-      );
-      container
-        ..invalidate(venueOptionsProvider)
-        ..invalidate(matchPreviewProvider(careerId));
+      await openVenuePlanner(context, careerId, fixtureId: v.fixture.id);
       onChanged?.call();
     }
 
-    void priceChanged() {
-      ref.invalidate(matchPreviewProvider(careerId));
-      onChanged?.call();
-    }
-
-    final heading = withOpponent
-        ? l.st2NextHome(v.opponent?.name ?? '?')
-        : l.st2VenueCardTitle;
     return StadiumCard(
       key: cardKey,
-      border: AppColors.primary.withValues(alpha: 0.45),
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 8),
+      child: Row(
         children: [
-          Row(
-            children: [
-              const Icon(
-                Icons.stadium_rounded,
-                size: 18,
-                color: AppColors.primary,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  heading.toUpperCase(),
-                  maxLines: 2,
+          const Icon(
+            Icons.stadium_rounded,
+            size: 20,
+            color: AppColors.primary,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.st2VenueCardTitle.toUpperCase(),
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: stadiumOverline.copyWith(color: AppColors.primary),
+                  style: stadiumOverline,
                 ),
-              ),
-              const SizedBox(width: 8),
-              StadiumTag.venue(l, o.tag),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            g.stadium.name,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: AppTypography.titleMedium.copyWith(
-              fontSize: 17,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          Text(
-            '${l.st2VenueSub(g.stadium.city, formatSeats(l, d.seats))} '
-            '${l.st2Seats}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 10),
-          StadiumBar(value: fill, colour: StadiumColors.ofFill(fill)),
-          const SizedBox(height: 6),
-          Text(
-            l.st2VenueCardExpected(formatSeats(l, d.crowd), percentOf(fill)),
-            style: AppTypography.labelMedium.copyWith(
-              fontWeight: FontWeight.w700,
-              color: StadiumColors.ofFill(fill),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              TicketPriceChip(careerId: careerId, onChanged: priceChanged),
-              Text(
-                '${l.st2Gate} ${formatEuros(o.gate)}',
-                style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.onSurfaceVariant,
+                Text(
+                  o.ground.stadium.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.titleMedium.copyWith(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-            ],
+                Text(
+                  l.st2VenueCardExpected(
+                    formatSeats(l, o.demand.crowd),
+                    percentOf(fill),
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.labelSmall.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: StadiumColors.ofFill(fill),
+                  ),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 10),
-          OutlinedButton.icon(
+          TextButton(
             key: changeKey,
             onPressed: () => unawaited(change()),
-            icon: const Icon(Icons.swap_horiz_rounded, size: 18),
-            label: Text(
-              l.st2ChangeVenue,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size.fromHeight(44),
-              foregroundColor: AppColors.primary,
-              side: const BorderSide(color: AppColors.primary),
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            l.st2VenueCardHint,
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// The hub's word on the venue before a home match of the manager's nation:
-/// under the play button, where the match is set and the crowd expected, and
-/// "Change venue" (the full card is in the match preview). [compact] is the
-/// tablet top bar's: an icon beside the button. Nothing for an away match,
-/// a neutral finals or with the flag off.
-class HubVenuePrompt extends ConsumerWidget {
-  const HubVenuePrompt({
-    required this.careerId,
-    required this.fixtureId,
-    this.compact = false,
-    this.enabled = true,
-    super.key,
-  });
-
-  static const Key changeKey = Key('hub.changeVenue');
-
-  final int careerId;
-  final int fixtureId;
-  final bool compact;
-  final bool enabled;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    final v = ref
-        .watch(venueOptionsProvider((careerId: careerId, fixtureId: fixtureId)))
-        .valueOrNull;
-    if (v == null || v.options.isEmpty) return const SizedBox.shrink();
-    final o =
-        v.options.where((o) => o.ground.ref == v.current).firstOrNull ??
-        v.options.first;
-    Future<void> change() async {
-      final container = ProviderScope.containerOf(context, listen: false);
-      await context.push(
-        '${Routes.stadiumVenue}?careerId=$careerId&fixtureId=$fixtureId',
-      );
-      container
-        ..invalidate(venueOptionsProvider)
-        ..invalidate(matchPreviewProvider(careerId));
-    }
-
-    if (compact) {
-      return IconButton(
-        key: changeKey,
-        tooltip: l.st2ChangeVenue,
-        onPressed: enabled ? () => unawaited(change()) : null,
-        icon: const Icon(Icons.stadium_rounded, color: AppColors.primary),
-      );
-    }
-    return Padding(
-      padding: const EdgeInsets.only(top: 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l.st2HubVenue(
-              o.ground.stadium.name,
-              formatSeats(l, o.demand.crowd),
-            ),
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
-          ),
-          Center(
-            child: TextButton.icon(
-              key: changeKey,
-              onPressed: enabled ? () => unawaited(change()) : null,
-              icon: const Icon(Icons.stadium_rounded),
-              label: Text(l.st2ChangeVenue),
-            ),
+            child: Text(l.st2Change),
           ),
         ],
       ),

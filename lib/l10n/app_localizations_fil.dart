@@ -20710,11 +20710,6 @@ class AppLocalizationsFil extends AppLocalizations {
       'Ikaw ang pipili ng istadyum bago ang bawat home match, kasama ang friendly.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'Home sa $stadium, inaasahang manonood $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'Mas maraming fan at mas magandang mood, mas mababa bawat tiket';
 
@@ -20734,6 +20729,35 @@ class AppLocalizationsFil extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Susunod na home match: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'Mga home venue';
+
+  @override
+  String get st2VenuesUpcoming => 'Mga paparating na home match';
+
+  @override
+  String get st2VenuesRecent => 'Mga huling home match';
+
+  @override
+  String get st2VenuesNoRecent => 'Wala pang nalalarong home match.';
+
+  @override
+  String get st2VenueChosen => 'pinili mo';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Pamunuan ngayong cycle: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Friendly';
+
+  @override
+  String get st2Competitive => 'Opisyal';
+
+  @override
+  String get st2Change => 'Palitan';
 
   @override
   String get st2AttTitle => 'Dumalo';

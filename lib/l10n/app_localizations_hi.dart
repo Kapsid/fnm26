@@ -20576,11 +20576,6 @@ class AppLocalizationsHi extends AppLocalizations {
       'हर घरेलू मैच से पहले आप मैदान चुनते हैं, दोस्ताना मैच भी।';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return '$stadium में घरेलू मैच, अपेक्षित दर्शक $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'ज़्यादा प्रशंसक और बेहतर माहौल, प्रति टिकट कम';
 
@@ -20600,6 +20595,35 @@ class AppLocalizationsHi extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'अगला घरेलू मैच: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'घरेलू मैदान';
+
+  @override
+  String get st2VenuesUpcoming => 'आने वाले घरेलू मैच';
+
+  @override
+  String get st2VenuesRecent => 'पिछले घरेलू मैच';
+
+  @override
+  String get st2VenuesNoRecent => 'अभी तक कोई घरेलू मैच नहीं खेला गया।';
+
+  @override
+  String get st2VenueChosen => 'आपकी पसंद';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'इस चक्र में प्रबंधन: $value';
+  }
+
+  @override
+  String get st2Friendly => 'दोस्ताना';
+
+  @override
+  String get st2Competitive => 'प्रतिस्पर्धी';
+
+  @override
+  String get st2Change => 'बदलें';
 
   @override
   String get st2AttTitle => 'दर्शक संख्या';

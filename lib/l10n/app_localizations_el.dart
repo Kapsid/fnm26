@@ -20787,11 +20787,6 @@ class AppLocalizationsEl extends AppLocalizations {
       'Επιλέγεις το γήπεδο πριν από κάθε εντός έδρας αγώνα, και τα φιλικά.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'Εντός έδρας στο $stadium, αναμενόμενοι θεατές $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'Περισσότεροι οπαδοί και καλύτερη διάθεση, λιγότερα ανά εισιτήριο';
 
@@ -20811,6 +20806,35 @@ class AppLocalizationsEl extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Επόμενος εντός έδρας αγώνας: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'Γήπεδα έδρας';
+
+  @override
+  String get st2VenuesUpcoming => 'Επόμενοι αγώνες εντός έδρας';
+
+  @override
+  String get st2VenuesRecent => 'Τελευταίοι αγώνες εντός έδρας';
+
+  @override
+  String get st2VenuesNoRecent => 'Δεν έχει γίνει ακόμη αγώνας εντός έδρας.';
+
+  @override
+  String get st2VenueChosen => 'δική σας επιλογή';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Διοίκηση σε αυτόν τον κύκλο: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Φιλικό';
+
+  @override
+  String get st2Competitive => 'Επίσημο';
+
+  @override
+  String get st2Change => 'Αλλαγή';
 
   @override
   String get st2AttTitle => 'Προσέλευση';

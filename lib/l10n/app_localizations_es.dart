@@ -20789,11 +20789,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Eliges el estadio de cada partido en casa, amistosos incluidos.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'En casa en $stadium, público previsto $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'Más aficionados y mejor ambiente, menos por entrada';
 
@@ -20813,6 +20808,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Próximo partido en casa: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'Estadios locales';
+
+  @override
+  String get st2VenuesUpcoming => 'Próximos partidos en casa';
+
+  @override
+  String get st2VenuesRecent => 'Últimos partidos en casa';
+
+  @override
+  String get st2VenuesNoRecent => 'Aún no se ha jugado ningún partido en casa.';
+
+  @override
+  String get st2VenueChosen => 'tu elección';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Directiva este ciclo: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Amistoso';
+
+  @override
+  String get st2Competitive => 'Oficial';
+
+  @override
+  String get st2Change => 'Cambiar';
 
   @override
   String get st2AttTitle => 'Asistencia';

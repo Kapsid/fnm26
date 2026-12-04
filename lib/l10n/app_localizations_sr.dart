@@ -21031,11 +21031,6 @@ class AppLocalizationsSr extends AppLocalizations {
       'Stadion biraš pre svake domaće utakmice, i prijateljske.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'Kod kuće na stadionu $stadium, očekuje se $crowd gledalaca';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'Više navijača i bolje raspoloženje, manje po ulaznici';
 
@@ -21055,6 +21050,35 @@ class AppLocalizationsSr extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Sledeća domaća utakmica: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'Домаћи стадиони';
+
+  @override
+  String get st2VenuesUpcoming => 'Предстојеће домаће утакмице';
+
+  @override
+  String get st2VenuesRecent => 'Последње домаће утакмице';
+
+  @override
+  String get st2VenuesNoRecent => 'Још није одиграна ниједна домаћа утакмица.';
+
+  @override
+  String get st2VenueChosen => 'ваш избор';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Управа у овом циклусу: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Пријатељска';
+
+  @override
+  String get st2Competitive => 'Званична';
+
+  @override
+  String get st2Change => 'Промени';
 
   @override
   String get st2AttTitle => 'Посећеност';

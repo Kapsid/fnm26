@@ -20672,11 +20672,6 @@ class AppLocalizationsDa extends AppLocalizations {
       'Du vælger stadion før hver hjemmekamp, også venskabskampe.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'Hjemme på $stadium, forventet publikum $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'Flere fans og bedre stemning, mindre pr. billet';
 
@@ -20696,6 +20691,35 @@ class AppLocalizationsDa extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Næste hjemmekamp: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'Hjemmebaner';
+
+  @override
+  String get st2VenuesUpcoming => 'Kommende hjemmekampe';
+
+  @override
+  String get st2VenuesRecent => 'Seneste hjemmekampe';
+
+  @override
+  String get st2VenuesNoRecent => 'Ingen hjemmekamp spillet endnu.';
+
+  @override
+  String get st2VenueChosen => 'dit valg';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Ledelsen i denne cyklus: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Venskabskamp';
+
+  @override
+  String get st2Competitive => 'Turneringskamp';
+
+  @override
+  String get st2Change => 'Skift';
 
   @override
   String get st2AttTitle => 'Tilskuere';

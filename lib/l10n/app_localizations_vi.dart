@@ -20521,11 +20521,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Bạn chọn sân trước mỗi trận sân nhà, kể cả giao hữu.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'Sân nhà tại $stadium, khán giả dự kiến $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'Thêm cổ động viên và không khí tốt hơn, ít tiền hơn mỗi vé';
 
@@ -20545,6 +20540,35 @@ class AppLocalizationsVi extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Trận sân nhà tới: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'Sân nhà';
+
+  @override
+  String get st2VenuesUpcoming => 'Các trận sân nhà sắp tới';
+
+  @override
+  String get st2VenuesRecent => 'Các trận sân nhà gần đây';
+
+  @override
+  String get st2VenuesNoRecent => 'Chưa có trận sân nhà nào.';
+
+  @override
+  String get st2VenueChosen => 'bạn chọn';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Ban lãnh đạo chu kỳ này: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Giao hữu';
+
+  @override
+  String get st2Competitive => 'Chính thức';
+
+  @override
+  String get st2Change => 'Đổi';
 
   @override
   String get st2AttTitle => 'Khán giả';

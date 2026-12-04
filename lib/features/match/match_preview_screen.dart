@@ -462,14 +462,13 @@ class _PreviewParts {
       !preview.neutralGround &&
       !preview.fixture.hasResult;
 
-  /// The venue decision near the top of the preview: where the match is
-  /// set, the crowd expected there, the ticket price, and "Change venue".
-  /// Before, a small button under the ground (phone only) was the one way
-  /// to the picker, and nobody found it.
+  /// Where the match is set and the crowd expected there, in one compact
+  /// line near the top, with "Change" to the venue planner (where the venue
+  /// and the ticket price are decided).
   List<Widget> venue() => choosesVenue
       ? [
           HomeVenueCard(careerId: careerId, fixtureId: preview.fixture.id),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.md),
         ]
       : const [];
 

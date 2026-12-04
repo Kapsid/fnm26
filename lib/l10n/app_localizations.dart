@@ -31464,12 +31464,6 @@ abstract class AppLocalizations {
   /// **'You choose the ground for every home match, friendlies included.'**
   String get st2VenueCardHint;
 
-  /// Stadiums 1.2.0: hub line under the play button before a home match.
-  ///
-  /// In en, this message translates to:
-  /// **'Home at {stadium}, expected crowd {crowd}'**
-  String st2HubVenue(String stadium, String crowd);
-
   /// Stadiums 1.2.0: what the Low ticket price does.
   ///
   /// In en, this message translates to:
@@ -31499,6 +31493,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next home match: {opponent}'**
   String st2NextHome(String opponent);
+
+  /// Stadiums 1.2.0: title of the venue planner screen (the ground of each home match) and of its entry card on the stadiums overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Home venues'**
+  String get st2VenuesTitle;
+
+  /// Stadiums 1.2.0: venue planner section heading listing the home matches still to play.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming home matches'**
+  String get st2VenuesUpcoming;
+
+  /// Stadiums 1.2.0: venue planner section heading listing the last home matches with their crowds.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent home matches'**
+  String get st2VenuesRecent;
+
+  /// Stadiums 1.2.0: venue planner, no home match has been played yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No home match played yet.'**
+  String get st2VenuesNoRecent;
+
+  /// Stadiums 1.2.0: venue planner, after a ground's city and seats: the manager picked this ground himself (not the automatic one).
+  ///
+  /// In en, this message translates to:
+  /// **'your choice'**
+  String get st2VenueChosen;
+
+  /// Stadiums 1.2.0: venue planner, the board's stadium term so far this cycle; value is a signed number such as +2.
+  ///
+  /// In en, this message translates to:
+  /// **'Board this cycle: {value}'**
+  String st2VenuesBoardTerm(String value);
+
+  /// Stadiums 1.2.0: venue planner tag on a home match that is a friendly.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendly'**
+  String get st2Friendly;
+
+  /// Stadiums 1.2.0: venue planner tag on a home match that counts (qualifier, finals, cup).
+  ///
+  /// In en, this message translates to:
+  /// **'Competitive'**
+  String get st2Competitive;
+
+  /// Stadiums 1.2.0: small link on the match preview's home ground line, to the venue planner.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get st2Change;
 
   /// Stadiums 1.2.0: title of the attendance screen.
   ///

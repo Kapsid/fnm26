@@ -68,10 +68,15 @@ class StadiumPage extends StatelessWidget {
     required this.child,
     this.overline,
     this.action,
+    this.tabletMaxWidth = 760,
     super.key,
   });
 
   final Key pageKey;
+
+  /// The widest the content runs in the tablet shell: one readable column
+  /// by default, wider for a page that lays out two.
+  final double tabletMaxWidth;
   final String title;
   final String? overline;
   final VoidCallback onBack;
@@ -89,7 +94,7 @@ class StadiumPage extends StatelessWidget {
         child: Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760),
+            constraints: BoxConstraints(maxWidth: tabletMaxWidth),
             child: child,
           ),
         ),

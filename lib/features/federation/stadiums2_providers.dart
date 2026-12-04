@@ -13,6 +13,7 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/repositories/stadium_repository.dart';
+import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/competition/venues.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_condition.dart';
@@ -916,6 +917,7 @@ class Stadiums2Service {
       ..invalidate(nationalStadiumsViewProvider(careerId))
       ..invalidate(stadiumAttendanceViewProvider(careerId))
       ..invalidate(ticketPriceProvider(careerId))
+      ..invalidate(venuePlanProvider(careerId))
       ..invalidate(venueOptionsProvider);
   }
 }
@@ -1295,6 +1297,95 @@ venueOptionsProvider = FutureProvider.autoDispose
                   : 'L';
             }(),
         ],
+      );
+    });
+
+/// One home match still to come on the venue planner: the fixture, the
+/// ground it is set for (the manager's choice or the automatic one) with
+/// its crowd and board tag, and whether it is a friendly.
+typedef PlannedHomeMatch = ({
+  Fixture fixture,
+  Nation? opponent,
+  HomeMatchStadium stadium,
+  bool friendly,
+});
+
+/// The venue planner's read: the home matches ahead, the last ones played,
+/// the ticket price.
+class VenuePlanView {
+  const VenuePlanView({
+    required this.careerId,
+    required this.upcoming,
+    required this.recent,
+    required this.nations,
+    required this.price,
+    this.nation,
+  });
+
+  /// How many home matches ahead the planner lists, and how many played.
+  static const int maxUpcoming = 8;
+  static const int maxRecent = 5;
+
+  final int careerId;
+
+  /// The home matches still to play this cycle, soonest first.
+  final List<PlannedHomeMatch> upcoming;
+
+  /// The last home crowds (any cycle), newest first.
+  final List<HomeAttendance> recent;
+  final Map<int, Nation> nations;
+  final TicketPrice price;
+
+  /// The manager's nation.
+  final Nation? nation;
+}
+
+final AutoDisposeFutureProviderFamily<VenuePlanView?, int> venuePlanProvider =
+    FutureProvider.autoDispose.family<VenuePlanView?, int>((
+      ref,
+      careerId,
+    ) async {
+      final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+      if (career == null) return null;
+      final comp = ref.read(competitionRepositoryProvider);
+      final nations = await ref
+          .read(nationRepositoryProvider)
+          .forCareer(careerId);
+      final byId = {for (final n in nations) n.id: n};
+      final fixtures = await comp.cycleFixturesForNation(
+        careerId,
+        career.nationId,
+      );
+      final upcoming = <PlannedHomeMatch>[];
+      for (final f in fixtures) {
+        if (upcoming.length >= VenuePlanView.maxUpcoming) break;
+        if (f.hasResult || !isManagedHome(career, f, nations)) continue;
+        final stadium = await resolveHomeStadium(
+          ref,
+          career: career,
+          fixture: f,
+          nations: nations,
+        );
+        if (stadium == null) continue;
+        upcoming.add((
+          fixture: f,
+          opponent: byId[f.awayNationId],
+          stadium: stadium,
+          friendly: f.round == Rounds.friendly,
+        ));
+      }
+      final rows = [
+        ...await ref
+            .read(stadiumRepositoryProvider)
+            .attendances(careerId, nationId: career.nationId),
+      ]..sort((a, b) => b.date.compareTo(a.date));
+      return VenuePlanView(
+        careerId: careerId,
+        upcoming: upcoming,
+        recent: rows.take(VenuePlanView.maxRecent).toList(),
+        nations: byId,
+        price: await ticketPriceOf(comp, careerId, career.nationId),
+        nation: byId[career.nationId],
       );
     });
 

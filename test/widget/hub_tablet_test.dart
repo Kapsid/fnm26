@@ -63,6 +63,15 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(TourKeys.hubBoard), findsOneWidget);
+    // The venue is decided on the stadiums' venue planner: no stadium
+    // shortcut beside the top bar's button.
+    expect(
+      find.descendant(
+        of: find.byType(TabletTopBar),
+        matching: find.byIcon(Icons.stadium_rounded),
+      ),
+      findsNothing,
+    );
     await tester.pumpWidget(const SizedBox());
   });
 

@@ -31846,18 +31846,6 @@
   "@st2VenueCardHint": {
     "description": "Stadiums 1.2.0: note under the venue card: the choice is offered before friendlies too."
   },
-  "st2HubVenue": "Home at {stadium}, expected crowd {crowd}",
-  "@st2HubVenue": {
-    "description": "Stadiums 1.2.0: hub line under the play button before a home match.",
-    "placeholders": {
-      "stadium": {
-        "type": "String"
-      },
-      "crowd": {
-        "type": "String"
-      }
-    }
-  },
   "st2PriceEffectLow": "More fans and a warmer mood, less per ticket",
   "@st2PriceEffectLow": {
     "description": "Stadiums 1.2.0: what the Low ticket price does."
@@ -31887,6 +31875,47 @@
         "type": "String"
       }
     }
+  },
+  "st2VenuesTitle": "Home venues",
+  "@st2VenuesTitle": {
+    "description": "Stadiums 1.2.0: title of the venue planner screen (the ground of each home match) and of its entry card on the stadiums overview."
+  },
+  "st2VenuesUpcoming": "Upcoming home matches",
+  "@st2VenuesUpcoming": {
+    "description": "Stadiums 1.2.0: venue planner section heading listing the home matches still to play."
+  },
+  "st2VenuesRecent": "Recent home matches",
+  "@st2VenuesRecent": {
+    "description": "Stadiums 1.2.0: venue planner section heading listing the last home matches with their crowds."
+  },
+  "st2VenuesNoRecent": "No home match played yet.",
+  "@st2VenuesNoRecent": {
+    "description": "Stadiums 1.2.0: venue planner, no home match has been played yet."
+  },
+  "st2VenueChosen": "your choice",
+  "@st2VenueChosen": {
+    "description": "Stadiums 1.2.0: venue planner, after a ground's city and seats: the manager picked this ground himself (not the automatic one)."
+  },
+  "st2VenuesBoardTerm": "Board this cycle: {value}",
+  "@st2VenuesBoardTerm": {
+    "description": "Stadiums 1.2.0: venue planner, the board's stadium term so far this cycle; value is a signed number such as +2.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "st2Friendly": "Friendly",
+  "@st2Friendly": {
+    "description": "Stadiums 1.2.0: venue planner tag on a home match that is a friendly."
+  },
+  "st2Competitive": "Competitive",
+  "@st2Competitive": {
+    "description": "Stadiums 1.2.0: venue planner tag on a home match that counts (qualifier, finals, cup)."
+  },
+  "st2Change": "Change",
+  "@st2Change": {
+    "description": "Stadiums 1.2.0: small link on the match preview's home ground line, to the venue planner."
   },
   "st2AttTitle": "Attendance",
   "@st2AttTitle": {

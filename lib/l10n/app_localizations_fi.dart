@@ -20752,11 +20752,6 @@ class AppLocalizationsFi extends AppLocalizations {
       'Valitset stadionin ennen jokaista kotiottelua, myös harjoitusotteluita.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'Kotona: $stadium, odotettu yleisö $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'Enemmän faneja ja parempi tunnelma, vähemmän lipulta';
 
@@ -20776,6 +20771,35 @@ class AppLocalizationsFi extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Seuraava kotiottelu: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'Kotistadionit';
+
+  @override
+  String get st2VenuesUpcoming => 'Tulevat kotiottelut';
+
+  @override
+  String get st2VenuesRecent => 'Viimeisimmät kotiottelut';
+
+  @override
+  String get st2VenuesNoRecent => 'Kotiottelua ei ole vielä pelattu.';
+
+  @override
+  String get st2VenueChosen => 'oma valintasi';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Johto tässä syklissä: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Harjoitusottelu';
+
+  @override
+  String get st2Competitive => 'Kilpaottelu';
+
+  @override
+  String get st2Change => 'Vaihda';
 
   @override
   String get st2AttTitle => 'Yleisö';

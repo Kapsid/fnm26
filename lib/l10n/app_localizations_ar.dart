@@ -20991,11 +20991,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'تختار الملعب قبل كل مباراة على أرضك، بما فيها الودية.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'على أرضنا في $stadium، الحضور المتوقع $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow => 'جماهير أكثر ومزاج أفضل، دخل أقل لكل تذكرة';
 
   @override
@@ -21014,6 +21009,35 @@ class AppLocalizationsAr extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'المباراة التالية على أرضنا: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'ملاعب الأرض';
+
+  @override
+  String get st2VenuesUpcoming => 'المباريات القادمة على أرضنا';
+
+  @override
+  String get st2VenuesRecent => 'آخر المباريات على أرضنا';
+
+  @override
+  String get st2VenuesNoRecent => 'لم تُلعب أي مباراة على أرضنا بعد.';
+
+  @override
+  String get st2VenueChosen => 'اختيارك';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'الإدارة في هذه الدورة: $value';
+  }
+
+  @override
+  String get st2Friendly => 'ودية';
+
+  @override
+  String get st2Competitive => 'رسمية';
+
+  @override
+  String get st2Change => 'تغيير';
 
   @override
   String get st2AttTitle => 'الحضور';

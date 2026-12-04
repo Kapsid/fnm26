@@ -20588,11 +20588,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Her iç saha maçından önce stadı sen seçersin, hazırlık maçları dahil.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'İç sahada $stadium, beklenen seyirci $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'Daha çok taraftar ve daha iyi hava, bilet başına daha az';
 
@@ -20612,6 +20607,35 @@ class AppLocalizationsTr extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Sonraki iç saha maçı: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'İç saha statları';
+
+  @override
+  String get st2VenuesUpcoming => 'Yaklaşan iç saha maçları';
+
+  @override
+  String get st2VenuesRecent => 'Son iç saha maçları';
+
+  @override
+  String get st2VenuesNoRecent => 'Henüz iç sahada maç oynanmadı.';
+
+  @override
+  String get st2VenueChosen => 'sizin seçiminiz';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Bu döngüde yönetim: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Hazırlık';
+
+  @override
+  String get st2Competitive => 'Resmi';
+
+  @override
+  String get st2Change => 'Değiştir';
 
   @override
   String get st2AttTitle => 'Seyirci';

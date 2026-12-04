@@ -19934,11 +19934,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get st2VenueCardHint => 'ホーム戦の会場は毎試合あなたが選びます。親善試合も含みます。';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'ホーム、$stadium、予想観客数 $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow => 'ファンが増え雰囲気も良くなるが、1枚あたりの収入は減る';
 
   @override
@@ -19956,6 +19951,35 @@ class AppLocalizationsJa extends AppLocalizations {
   String st2NextHome(String opponent) {
     return '次のホーム戦: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'ホーム会場';
+
+  @override
+  String get st2VenuesUpcoming => '今後のホーム試合';
+
+  @override
+  String get st2VenuesRecent => '最近のホーム試合';
+
+  @override
+  String get st2VenuesNoRecent => 'ホーム試合はまだない。';
+
+  @override
+  String get st2VenueChosen => 'あなたの選択';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'このサイクルの首脳陣: $value';
+  }
+
+  @override
+  String get st2Friendly => '親善試合';
+
+  @override
+  String get st2Competitive => '公式戦';
+
+  @override
+  String get st2Change => '変更';
 
   @override
   String get st2AttTitle => '観客動員';

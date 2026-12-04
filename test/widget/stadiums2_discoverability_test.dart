@@ -13,14 +13,19 @@ import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/repositories/stadium_repository.dart';
 import 'package:fnm/domain/services/federation/stadiums2/ticket_price.dart';
+import 'package:fnm/domain/services/federation/stadiums2/venue_choice.dart';
 import 'package:fnm/features/federation/finances_screen.dart';
+import 'package:fnm/features/federation/stadiums2/stadium_widgets.dart';
 import 'package:fnm/features/federation/stadiums2/stadiums_overview_screen.dart';
 import 'package:fnm/features/federation/stadiums2/ticket_price_controls.dart';
 import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart';
+import 'package:fnm/features/federation/stadiums2/venue_planner_screen.dart';
 import 'package:fnm/features/federation/stadiums2_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/match/match_preview_screen.dart';
+import 'package:fnm/features/shell/tablet_top_bar.dart';
 
 import '../helpers/seeded_save.dart';
 
@@ -57,8 +62,45 @@ Future<void> _loadIcons() async {
 
 const List<Size> _phones = [Size(320, 640), Size(390, 844), Size(430, 932)];
 
+/// In the venue picker: picks the third ground (never the automatic one,
+/// which is listed first) and confirms. Returns the ground's name.
+Future<String> _pickThirdGround(WidgetTester tester) async {
+  expect(find.byKey(VenueChoiceScreen.pageKey), findsOneWidget);
+  final options = find.byWidgetPredicate(
+    (w) =>
+        w.key is ValueKey<String> &&
+        (w.key! as ValueKey<String>).value.startsWith(
+          'stadiums2.venue.option.',
+        ),
+  );
+  expect(options.evaluate().length, greaterThan(2));
+  final third = options.at(2);
+  final picked = tester
+      .widgetList<Text>(
+        find.descendant(of: third, matching: find.byType(Text)),
+      )
+      .first
+      .data!;
+  await tester.ensureVisible(third);
+  await tester.tap(third);
+  await tester.pump();
+  await tester.tap(find.byKey(VenueChoiceScreen.confirmKey));
+  await settle(tester);
+  return picked;
+}
+
+/// The planner's read of [save], as the screen gets it.
+Future<VenuePlanView> _plan(WidgetTester tester, SeededSave save) async =>
+    (await tester.runAsync(
+      () => save.container.read(venuePlanProvider(save.careerId).future),
+    ))!;
+
 /// A fresh career with the 1.2.0 stadiums on (as every build has them now):
 /// its first match is a home qualifier, so the venue choice must be there.
+///
+/// The venue is decided on the venue planner (/stadiums/venues), reached
+/// from the stadiums overview and from the match preview's compact ground
+/// line; the hub carries no venue prompt.
 void main() {
   setUpAll(() async {
     if (_shotsDir != null) await _loadIcons();
@@ -66,9 +108,7 @@ void main() {
 
   for (final size in _phones) {
     testWidgets('phone ${size.width.toInt()}: the first home match preview '
-        'shows the venue card near the top, with the crowd and the price', (
-      tester,
-    ) async {
+        'names the ground and the crowd in one compact line', (tester) async {
       final save = await seedSave(tester);
       await pumpRoute(
         tester,
@@ -79,28 +119,24 @@ void main() {
       final card = find.byKey(HomeVenueCard.cardKey);
       expect(card, findsOneWidget);
       expect(find.byKey(HomeVenueCard.changeKey), findsOneWidget);
-      expect(find.byKey(TicketPriceChip.chipKey), findsOneWidget);
-      expect(find.text(enL.st2TicketsValue(enL.st2PriceNormal)), findsWidgets);
+      expect(find.text(enL.st2Change), findsOneWidget);
       expect(find.textContaining('Expected crowd'), findsOneWidget);
-      expect(find.text(enL.st2VenueCardHint), findsOneWidget);
+      // Compact and read-only: no price control, no big button, no hint.
+      expect(find.text(enL.st2ChangeVenue), findsNothing);
+      expect(find.text(enL.st2VenueCardHint), findsNothing);
+      expect(find.byKey(TicketPriceCard.cardKey), findsNothing);
+      expect(tester.getSize(card).height, lessThan(96));
       expect(tester.takeException(), isNull);
-      // Above the fold on a 390 phone: no scrolling to find it.
       if (size.width >= 390) {
         expect(tester.getRect(card).top, lessThan(size.height * 0.6));
       }
       await _shot(tester, 'preview_phone_${size.width.toInt()}');
-      if (size.width == 390) {
-        tester.view.physicalSize = const Size(390, 1900);
-        await tester.pump();
-        await settle(tester);
-        await _shot(tester, 'preview_phone_390_full');
-      }
       await tester.pumpWidget(const SizedBox());
     });
   }
 
-  testWidgets('phone: change venue from the preview, and the preview '
-      'follows the new ground', (tester) async {
+  testWidgets('phone: the preview\'s Change opens the planner on its match; '
+      'a venue changed there shows in the preview', (tester) async {
     final save = await seedSave(tester);
     final fixtures = await tester.runAsync(
       () => save.container
@@ -109,7 +145,6 @@ void main() {
     );
     final first = fixtures!.firstWhere((f) => !f.hasResult);
     expect(first.homeNationId, save.nationId, reason: 'a home match first');
-    final firstFixture = first.id;
     await pumpRoute(
       tester,
       save,
@@ -117,44 +152,41 @@ void main() {
     );
     await tester.tap(find.byKey(HomeVenueCard.changeKey));
     await settle(tester);
-    expect(find.byKey(VenueChoiceScreen.pageKey), findsOneWidget);
-    await _shot(tester, 'venue_picker_phone_390');
-    final options = find.byWidgetPredicate(
-      (w) =>
-          w.key is ValueKey<String> &&
-          (w.key! as ValueKey<String>).value.startsWith(
-            'stadiums2.venue.option.',
-          ),
-    );
-    expect(options.evaluate().length, greaterThan(2));
-    final third = options.at(2);
-    final pickedKey = (third.evaluate().single.widget.key! as ValueKey<String>)
-        .value
-        .substring('stadiums2.venue.option.'.length);
-    final picked = tester
-        .widgetList<Text>(
-          find.descendant(of: third, matching: find.byType(Text)),
-        )
-        .first
-        .data!;
-    expect(pickedKey, isNotEmpty);
-    await tester.ensureVisible(third);
-    await tester.tap(third);
-    await tester.pump();
-    await tester.tap(find.byKey(VenueChoiceScreen.confirmKey));
+    expect(find.byKey(VenuePlannerScreen.pageKey), findsOneWidget);
+    final match = find.byKey(VenuePlannerScreen.matchKey(first.id));
+    expect(match, findsOneWidget);
+    // The match he came from is outlined.
+    final card = tester.widget<StadiumCard>(match);
+    expect(card.border, isNotNull);
+    final change = find.byKey(VenuePlannerScreen.changeKey(first.id));
+    await tester.ensureVisible(change);
+    await tester.tap(change);
     await settle(tester);
-    expect(find.byType(MatchPreviewScreen), findsOneWidget);
-    // The choice is stored ...
+    final picked = await _pickThirdGround(tester);
+    // Back on the planner, the match names the new ground.
+    expect(find.byKey(VenuePlannerScreen.pageKey), findsOneWidget);
+    expect(
+      find.descendant(of: match, matching: find.text(picked)),
+      findsOneWidget,
+    );
     final mark = await tester.runAsync(
       () => venueChoiceOf(
         save.container.read(competitionRepositoryProvider),
         save.careerId,
-        firstFixture,
+        first.id,
       ),
     );
     expect(mark, isNotNull);
-    // ... and the card and the ground below it both name the new ground.
-    expect(find.text(picked), findsOneWidget);
+    save.container.read(routerProvider).pop();
+    await settle(tester);
+    expect(find.byType(MatchPreviewScreen), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(HomeVenueCard.cardKey),
+        matching: find.text(picked),
+      ),
+      findsOneWidget,
+    );
     tester.view.physicalSize = const Size(390, 2000);
     await tester.pump();
     await settle(tester);
@@ -162,23 +194,207 @@ void main() {
       find.textContaining(picked).evaluate().length,
       greaterThanOrEqualTo(2),
     );
-    await _shot(tester, 'preview_phone_390_after_change');
+    expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('phone: the ticket price changes from the preview card', (
-    tester,
-  ) async {
+  testWidgets('planner: a venue changed for the second home match is stored, '
+      'shown there, and in that match\'s preview', (tester) async {
     final save = await seedSave(tester);
+    final plan = await _plan(tester, save);
+    expect(plan.upcoming.length, greaterThanOrEqualTo(2));
+    final first = plan.upcoming[0].fixture;
+    final second = plan.upcoming[1].fixture;
+    await pumpRoute(
+      tester,
+      save,
+      '${Routes.stadiumVenues}?careerId=${save.careerId}',
+    );
+    final match = find.byKey(VenuePlannerScreen.matchKey(second.id));
+    final change = find.byKey(VenuePlannerScreen.changeKey(second.id));
+    await tester.ensureVisible(change);
+    await tester.pumpAndSettle();
+    await tester.tap(change);
+    await settle(tester);
+    final picked = await _pickThirdGround(tester);
+    expect(find.byKey(VenuePlannerScreen.pageKey), findsOneWidget);
+    await tester.ensureVisible(match);
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: match, matching: find.text(picked)),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: match,
+        matching: find.textContaining(enL.st2VenueChosen),
+      ),
+      findsOneWidget,
+    );
+    await _shot(tester, 'planner_phone_390_after_change');
+    final comp = save.container.read(competitionRepositoryProvider);
+    final marks = await tester.runAsync(
+      () async => (
+        await venueChoiceOf(comp, save.careerId, first.id),
+        await venueChoiceOf(comp, save.careerId, second.id),
+      ),
+    );
+    expect(marks!.$1, isNull, reason: 'the first match keeps its ground');
+    expect(marks.$2, isNotNull);
+    // Play everything before the second home match: its preview is next.
+    await tester.runAsync(() async {
+      final all = await comp.cycleFixturesForNation(
+        save.careerId,
+        save.nationId,
+      );
+      for (final f in all) {
+        if (f.hasResult || !f.date.isBefore(second.date)) continue;
+        await comp.recordResult(fixtureId: f.id, homeScore: 1, awayScore: 0);
+      }
+    });
     await pumpRoute(
       tester,
       save,
       '${Routes.matchPreview}?careerId=${save.careerId}',
     );
-    await tester.tap(find.byKey(TicketPriceChip.chipKey));
+    final line = find.byKey(HomeVenueCard.cardKey);
+    expect(line, findsOneWidget);
+    expect(
+      tester.widget<HomeVenueCard>(find.byType(HomeVenueCard)).fixtureId,
+      second.id,
+    );
+    expect(
+      find.descendant(of: line, matching: find.text(picked)),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  for (final size in [const Size(320, 640), kPhoneSize]) {
+    testWidgets('planner, phone ${size.width.toInt()}: the matches, the '
+        'price and the last crowds, no overflow', (tester) async {
+      final save = await seedSave(tester);
+      final plan = await _plan(tester, save);
+      final ground = plan.upcoming.first.stadium.ground;
+      final opponent = plan.upcoming.first.opponent!.id;
+      // Two home crowds already in, for the "recent" list.
+      await tester.runAsync(() async {
+        final repo = save.container.read(stadiumRepositoryProvider);
+        for (final (i, crowd) in [(1, 41200), (2, 30500)]) {
+          await repo.saveAttendance(
+            HomeAttendance(
+              careerId: save.careerId,
+              fixtureId: 900000 + i,
+              nationId: save.nationId,
+              opponentId: opponent,
+              cycle: save.career.cyclePointer,
+              date: plan.upcoming.first.fixture.date.subtract(
+                Duration(days: 40 * i),
+              ),
+              stadium: ground.ref,
+              name: ground.stadium.name,
+              city: ground.stadium.city,
+              seats: ground.seats,
+              crowd: crowd.clamp(0, ground.seats),
+              interest: crowd,
+              gate: 900000,
+              price: TicketPrice.normal,
+              tag: VenueTag.usual,
+              chosen: false,
+              atmosphere: 0.8,
+              homeScore: i,
+              awayScore: 1,
+            ),
+          );
+        }
+      });
+      save.container.invalidate(venuePlanProvider(save.careerId));
+      await pumpRoute(
+        tester,
+        save,
+        '${Routes.stadiumVenues}?careerId=${save.careerId}',
+        size: size,
+      );
+      expect(find.byKey(VenuePlannerScreen.pageKey), findsOneWidget);
+      expect(
+        find.byKey(VenuePlannerScreen.matchKey(plan.upcoming.first.fixture.id)),
+        findsOneWidget,
+      );
+      expect(find.text(enL.st2VenuesTitle), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      if (size == kPhoneSize) await _shot(tester, 'planner_phone_390');
+      // The whole column, as a tall window shows it.
+      tester.view.physicalSize = Size(size.width, 3600);
+      await tester.pump();
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+      for (final m in plan.upcoming) {
+        expect(
+          find.byKey(VenuePlannerScreen.matchKey(m.fixture.id)),
+          findsOneWidget,
+        );
+      }
+      expect(
+        find.text(enL.st2Friendly).evaluate().length +
+            find.text(enL.st2Competitive).evaluate().length,
+        plan.upcoming.length,
+      );
+      expect(find.byKey(TicketPriceCard.cardKey), findsOneWidget);
+      expect(find.text(enL.st2VenuesRecent), findsOneWidget);
+      expect(find.byKey(VenuePlannerScreen.recentKey(900001)), findsOneWidget);
+      expect(find.byKey(VenuePlannerScreen.recentKey(900002)), findsOneWidget);
+      if (size == kPhoneSize) await _shot(tester, 'planner_phone_390_full');
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
+  testWidgets('planner, tablet: two columns at every size, no overflow', (
+    tester,
+  ) async {
+    final save = await seedSave(tester, formFactor: FormFactor.tablet);
+    final plan = await _plan(tester, save);
+    for (final size in kTabletSizes) {
+      await pumpRoute(
+        tester,
+        save,
+        '${Routes.stadiumVenues}?careerId=${save.careerId}',
+        size: size,
+      );
+      expect(find.byKey(VenuePlannerScreen.pageKey), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: '$size');
+      final match = find.byKey(
+        VenuePlannerScreen.matchKey(plan.upcoming.first.fixture.id),
+      );
+      final price = find.byKey(TicketPriceCard.cardKey);
+      expect(match, findsOneWidget);
+      expect(price, findsOneWidget);
+      expect(
+        tester.getRect(price).left,
+        greaterThan(tester.getRect(match).right),
+        reason: 'the price stands beside the matches at $size',
+      );
+      if (size == kTabletSizes.first) await _shot(tester, 'planner_tablet');
+    }
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('planner: the ticket price changes there', (tester) async {
+    final save = await seedSave(tester);
+    await pumpRoute(
+      tester,
+      save,
+      '${Routes.stadiumVenues}?careerId=${save.careerId}',
+    );
+    final high = find.byKey(TicketPriceCard.chipKey(TicketPrice.high));
+    // Below the matches on a phone.
+    await tester.scrollUntilVisible(
+      high,
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
-    await _shot(tester, 'preview_phone_390_price_menu');
-    await tester.tap(find.byKey(TicketPriceChip.itemKey(TicketPrice.high)));
+    await tester.tap(high);
     await settle(tester);
     final price = await tester.runAsync(
       () => ticketPriceOf(
@@ -188,14 +404,13 @@ void main() {
       ),
     );
     expect(price, TicketPrice.high);
-    expect(find.text(enL.st2TicketsValue(enL.st2PriceHigh)), findsOneWidget);
+    expect(find.text(enL.st2PriceEffectHigh), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('tablet: the preview carries the venue card too', (
-    tester,
-  ) async {
+  testWidgets('tablet: the preview carries the compact ground line, and its '
+      'Change opens the planner', (tester) async {
     final save = await seedSave(tester, formFactor: FormFactor.tablet);
     for (final size in kTabletSizes) {
       await pumpRoute(
@@ -212,15 +427,14 @@ void main() {
     }
     await tester.tap(find.byKey(HomeVenueCard.changeKey));
     await settle(tester);
-    expect(find.byKey(VenueChoiceScreen.pageKey), findsOneWidget);
-    await _shot(tester, 'venue_picker_tablet');
+    expect(find.byKey(VenuePlannerScreen.pageKey), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 
   for (final size in [..._phones, kTabletSize]) {
     final tablet = size.width > 600;
     testWidgets('${tablet ? 'tablet' : 'phone ${size.width.toInt()}'}: the '
-        'stadiums overview shows the next home match and the ticket price, '
+        'stadiums overview leads to the planner with the next home match, '
         'and the price changes there', (tester) async {
       final save = await seedSave(
         tester,
@@ -235,12 +449,24 @@ void main() {
       expect(find.byKey(StadiumsOverviewScreen.pageKey), findsOneWidget);
       if (tablet) {
         await _shot(tester, 'stadiums_tablet_top');
-        // The whole column, as a taller window shows it.
         tester.view.physicalSize = Size(size.width, 1700);
         await tester.pump();
         await settle(tester);
       }
-      expect(find.byKey(HomeVenueCard.cardKey), findsOneWidget);
+      final entry = find.byKey(VenuePlannerEntryCard.cardKey);
+      expect(entry, findsOneWidget);
+      expect(
+        find.descendant(of: entry, matching: find.textContaining('Next home')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: entry,
+          matching: find.textContaining('Expected crowd'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.byKey(HomeVenueCard.cardKey), findsNothing);
       expect(find.byKey(TicketPriceCard.cardKey), findsOneWidget);
       expect(tester.takeException(), isNull);
       await _shot(
@@ -260,6 +486,11 @@ void main() {
       );
       expect(price, TicketPrice.low);
       expect(find.text(enL.st2PriceEffectLow), findsOneWidget);
+      await tester.ensureVisible(entry);
+      await tester.pumpAndSettle();
+      await tester.tap(entry);
+      await settle(tester);
+      expect(find.byKey(VenuePlannerScreen.pageKey), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     });
@@ -312,8 +543,8 @@ void main() {
   }
 
   for (final formFactor in FormFactor.values) {
-    testWidgets('the hub before the first home match names the ground and '
-        'offers the change ($formFactor)', (tester) async {
+    testWidgets('the hub before the first home match carries no venue '
+        'prompt ($formFactor)', (tester) async {
       final save = await seedSave(
         tester,
         formFactor: formFactor,
@@ -334,23 +565,25 @@ void main() {
         '${Routes.hub}?careerId=${save.careerId}',
         size: formFactor == FormFactor.tablet ? kTabletSize : kPhoneSize,
       );
-      final change = find.byKey(HubVenuePrompt.changeKey);
-      expect(change, findsOneWidget);
-      if (formFactor == FormFactor.phone) {
-        expect(find.textContaining('Home at '), findsOneWidget);
+      expect(find.text('Play'), findsWidgets);
+      expect(find.text(enL.st2ChangeVenue), findsNothing);
+      expect(find.textContaining('Home at '), findsNothing);
+      expect(find.byTooltip(enL.st2ChangeVenue), findsNothing);
+      if (formFactor == FormFactor.tablet) {
+        expect(
+          find.descendant(
+            of: find.byType(TabletTopBar),
+            matching: find.byIcon(Icons.stadium_rounded),
+          ),
+          findsNothing,
+        );
       }
-      await tester.ensureVisible(change);
-      await tester.pumpAndSettle();
-      await _shot(tester, 'hub_${formFactor.name}');
-      await tester.tap(change);
-      await settle(tester);
-      expect(find.byKey(VenueChoiceScreen.pageKey), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     });
   }
 
-  testWidgets('with the flag off there is no venue card or hub prompt', (
+  testWidgets('with the flag off there is no venue line in the preview', (
     tester,
   ) async {
     final save = await seedSave(

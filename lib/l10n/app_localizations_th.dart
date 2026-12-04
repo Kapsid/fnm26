@@ -20322,11 +20322,6 @@ class AppLocalizationsTh extends AppLocalizations {
       'คุณเลือกสนามก่อนเกมเหย้าทุกนัด รวมถึงนัดกระชับมิตร';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'เหย้าที่ $stadium ผู้ชมที่คาด $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'แฟนมากขึ้นและบรรยากาศดีขึ้น รายได้ต่อใบน้อยลง';
 
@@ -20346,6 +20341,35 @@ class AppLocalizationsTh extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'เกมเหย้านัดถัดไป: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'สนามเหย้า';
+
+  @override
+  String get st2VenuesUpcoming => 'นัดเหย้าที่จะมาถึง';
+
+  @override
+  String get st2VenuesRecent => 'นัดเหย้าล่าสุด';
+
+  @override
+  String get st2VenuesNoRecent => 'ยังไม่ได้ลงเล่นนัดเหย้า';
+
+  @override
+  String get st2VenueChosen => 'คุณเลือกเอง';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'ผู้บริหารในรอบนี้: $value';
+  }
+
+  @override
+  String get st2Friendly => 'กระชับมิตร';
+
+  @override
+  String get st2Competitive => 'เกมทางการ';
+
+  @override
+  String get st2Change => 'เปลี่ยน';
 
   @override
   String get st2AttTitle => 'ผู้ชม';

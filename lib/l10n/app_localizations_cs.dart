@@ -21053,11 +21053,6 @@ class AppLocalizationsCs extends AppLocalizations {
       'Stadion volíte před každým domácím zápasem, i před přátelákem.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'Doma na stadionu $stadium, očekává se $crowd diváků';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'Více fanoušků a lepší nálada, méně za vstupenku';
 
@@ -21077,6 +21072,35 @@ class AppLocalizationsCs extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Příští domácí zápas: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'Domácí stadiony';
+
+  @override
+  String get st2VenuesUpcoming => 'Nadcházející domácí zápasy';
+
+  @override
+  String get st2VenuesRecent => 'Poslední domácí zápasy';
+
+  @override
+  String get st2VenuesNoRecent => 'Zatím se nehrál žádný domácí zápas.';
+
+  @override
+  String get st2VenueChosen => 'vaše volba';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Vedení v tomto cyklu: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Přátelský';
+
+  @override
+  String get st2Competitive => 'Soutěžní';
+
+  @override
+  String get st2Change => 'Změnit';
 
   @override
   String get st2AttTitle => 'Návštěvnost';

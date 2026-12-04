@@ -208,6 +208,30 @@ void main() {
     },
   );
 
+  testWidgets('a match event is the button alone: no venue prompt on '
+      'either layout', (tester) async {
+    const match = HubEvent(
+      kind: HubEventKind.match,
+      label: 'Play',
+      icon: Icons.play_arrow_rounded,
+    );
+    await tester.pumpApp(
+      const Scaffold(
+        body: Column(
+          children: [
+            HubEventButton(careerId: 1, compact: true),
+            HubEventButton(careerId: 1),
+          ],
+        ),
+      ),
+      overrides: [nextEventProvider(1).overrideWith((ref) async => match)],
+    );
+    await tester.pump();
+    expect(find.text('Play'), findsNWidgets(2));
+    expect(find.byIcon(Icons.stadium_rounded), findsNothing);
+    expect(find.text('Change venue'), findsNothing);
+  });
+
   testWidgets('no such choice on any other event', (tester) async {
     await tester.pumpApp(
       const Scaffold(body: HubEventButton(careerId: 1)),

@@ -20667,11 +20667,6 @@ class AppLocalizationsSv extends AppLocalizations {
       'Du väljer arena före varje hemmamatch, även träningsmatcher.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'Hemma på $stadium, väntad publik $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'Fler fans och bättre stämning, mindre per biljett';
 
@@ -20691,6 +20686,35 @@ class AppLocalizationsSv extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Nästa hemmamatch: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'Hemmaarenor';
+
+  @override
+  String get st2VenuesUpcoming => 'Kommande hemmamatcher';
+
+  @override
+  String get st2VenuesRecent => 'Senaste hemmamatcher';
+
+  @override
+  String get st2VenuesNoRecent => 'Ingen hemmamatch spelad än.';
+
+  @override
+  String get st2VenueChosen => 'ditt val';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Ledningen denna cykel: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Träningsmatch';
+
+  @override
+  String get st2Competitive => 'Tävlingsmatch';
+
+  @override
+  String get st2Change => 'Byt';
 
   @override
   String get st2AttTitle => 'Publik';

@@ -20707,11 +20707,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'You choose the ground for every home match, friendlies included.';
 
   @override
-  String st2HubVenue(String stadium, String crowd) {
-    return 'Home at $stadium, expected crowd $crowd';
-  }
-
-  @override
   String get st2PriceEffectLow =>
       'More fans and a warmer mood, less per ticket';
 
@@ -20731,6 +20726,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String st2NextHome(String opponent) {
     return 'Next home match: $opponent';
   }
+
+  @override
+  String get st2VenuesTitle => 'Home venues';
+
+  @override
+  String get st2VenuesUpcoming => 'Upcoming home matches';
+
+  @override
+  String get st2VenuesRecent => 'Recent home matches';
+
+  @override
+  String get st2VenuesNoRecent => 'No home match played yet.';
+
+  @override
+  String get st2VenueChosen => 'your choice';
+
+  @override
+  String st2VenuesBoardTerm(String value) {
+    return 'Board this cycle: $value';
+  }
+
+  @override
+  String get st2Friendly => 'Friendly';
+
+  @override
+  String get st2Competitive => 'Competitive';
+
+  @override
+  String get st2Change => 'Change';
 
   @override
   String get st2AttTitle => 'Attendance';
