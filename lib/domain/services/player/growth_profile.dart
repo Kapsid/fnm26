@@ -222,14 +222,6 @@ abstract final class GrowthProfile {
   /// from his national-team starts.
   static double driveFactor(int id) => 0.6 + 0.8 * drive(id);
 
-  /// The most growth points can add to [id] over his career, in attribute
-  /// points: 2 to 6 by talent. His ceiling for training.
-  static int trainingRoom(int id) {
-    final t = talent(id);
-    final room = 2 + (4 * ((t - 0.35) / 1.4)).round();
-    return room.clamp(2, 6);
-  }
-
   /// The truth behind the read.
   static GrowthRead trueRead(int id, {int age = 99}) {
     if (age < PlayerLifecycle.lateBloomAge && PlayerLifecycle.bloomsLate(id)) {

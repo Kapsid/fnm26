@@ -1,5 +1,14 @@
 # Player growth (growth profiles and growth points) design
 
+> **Growth points were dropped (owner, 2026-12-04).** The earning and
+> spending rules, the Development screen (`/development`) and its links,
+> and the boosts applied at the December aging step are gone. Section 3
+> stays below as a record only. Everything else here stands: the growth
+> profiles, the season rolls, the national-team drive multiplier, the
+> club-move `grownFrom` fix and the fuzzy read on the player page and the
+> youth rows and pool. Schema 65's `growth_boosts` table stays (saves are
+> already on it) but is unused, and its upgrade only creates it, empty.
+
 Date: 2026-12-05. Owner request, from a tester's feedback:
 
 > "There should be some way to grow players ... collect growth points and
@@ -109,7 +118,9 @@ draw is pinned (`club_legacy_fingerprint_test`, never edited). On day one
 every deal predates `grownFrom`, so no player's club or club history moves
 (`clubs_test`).
 
-## 3. Growth points (the manager's nation)
+## 3. Growth points (the manager's nation), dropped
+
+Dropped (owner, 2026-12-04); kept as a record of what was built.
 
 `GrowthPoints` (rules), `GrowthRepository` and the `growth_boosts` table
 (schema 65).
@@ -156,7 +167,7 @@ existing scout mechanism, exactly like the stars: settled once he has
 `Staff.exactReadShare` of players right and the rest are one step either
 way (or right) on the drive scale, by a hash of the id. An unsettled read
 says "(scout's view)". Shown on the player page (overview facts, up to 31),
-the Development screen, the youth pyramid rows and the youth pool cut.
+the youth pyramid rows and the youth pool cut.
 
 ## 5. Balance
 
@@ -183,7 +194,25 @@ grafter 51.4 (max 79), normal 48.9, lazy talent 45.6, stagnant 42.8.
 
 - This changes development for every nation, so the senior results move.
   See the fingerprint tests for the re-pinned values and why.
-- Schema 65 (`from64To65`) creates `growth_boosts` and writes one opening
-  row per career (player id -1, cost = what its results had earned), so an
-  old save opens at a balance of 0. The career bundle carries the table.
+- Schema 65 (`from64To65`) creates `growth_boosts`, empty. The table is
+  unused since growth points were dropped; it stays so saves already on 65
+  match, and the career bundle still carries it. Dropping growth points
+  moves no result: boosts only ever applied to the manager's nation and the
+  AI never spent them.
 - Profiles need no storage: an old save's players read them at once.
+
+## 7. Development history (owner, 2026-12-04)
+
+The player page's Career tab shows his overall season by season: a small
+step chart and a compact list (year, club, age, caps that season, change,
+overall), newest first, from two seasons on. Nothing is stored and there is
+no schema change: `growthHistoryProvider` reads him with
+`PlayerRepository.byId` at each aging year with the save's youth bonus and
+the game time banked by the end of that season
+(`careerStartsByPlayer(asOfAgingYear:)`: competitions finished before the
+next December step, youth credit of earlier aging years). The season under
+way is today's read, the number in the page header. It works for old saves
+and follows what happened: growth profile, season rolls, national-team
+starts, youth credit and the intake's youth bonus. A naturalised man's
+starts for the nation he left never count, so his line runs on unbroken
+through the switch. Read-only, so no result or fingerprint moves.

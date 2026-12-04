@@ -8,16 +8,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/db/career_bundle.dart';
 import 'package:fnm/data/repositories/drift_competition_repository.dart';
-import 'package:fnm/data/repositories/drift_growth_repository.dart';
 import 'package:fnm/domain/services/player/growth_difficulty.dart';
-import 'package:fnm/domain/services/player/growth_points.dart';
 
 import '../../generated_migrations/schema.dart';
 import '../../generated_migrations/schema_v64.dart' as v64;
 
 /// Schema 65 (player growth) adds `growth_boosts` and changes nothing
-/// existing. An old save opens with a balance of nought: what its results
-/// earned before the feature existed goes on an opening row.
+/// existing. The table is unused since growth points were dropped (owner,
+/// 2026-12-04): the upgrade only creates it, empty.
 void main() {
   final verifier = SchemaVerifier(GeneratedHelper());
 
@@ -61,11 +59,7 @@ void main() {
     );
   }
 
-  // 2 qualifying wins + 1 finals knockout win (a win, and progress) = 3
-  // wins; 1 finals; 1 knockout win; 1 title; 1 youth title; 1 youth final.
-  const expected = 3 * 1 + 3 + 1 + 5 + 3 + 1;
-
-  test('a v64 save migrates to 65 unchanged, opening at nought', () async {
+  test('a v64 save migrates to 65 unchanged, the table empty', () async {
     expect(AppDatabase.currentSchemaVersion, greaterThanOrEqualTo(65));
     final schema = await verifier.schemaAt(64);
     final old = v64.DatabaseAtV64(schema.newConnection());
@@ -80,66 +74,15 @@ void main() {
     expect((career.nationId, career.budget), (37, 5000000));
     expect((await db.select(db.fixtures).get()).length, 7);
 
-    final growth = DriftGrowthRepository(db);
-    final earned = GrowthPoints.earned(await growth.earnings(1, 37));
-    expect(earned, expected);
-    final rows = await growth.boosts(1);
-    expect(rows.single.playerId, GrowthPoints.openingRowPlayerId);
-    expect(rows.single.gain, 0);
-    // The balance the Development screen shows: nought.
-    expect(earned - rows.fold<int>(0, (s, r) => s + r.cost), 0);
-    // And nobody is any better for it.
+    expect(await db.select(db.growthBoosts).get(), isEmpty);
+    // And nobody's development reads it.
     final starts = await DriftCompetitionRepository(db).careerStartsByPlayer(1);
-    expect((starts as CareerStarts).boosts, isEmpty);
+    expect(starts, isA<CareerStarts>());
   });
 
   test('a career bundle carries the new table', () {
     final db = AppDatabase.forTesting(NativeDatabase.memory());
     addTearDown(db.close);
     expect(CareerBundle.tablesOf(db), contains('growth_boosts'));
-  });
-
-  test('training banks at the next aging step and adds up per year', () async {
-    final db = AppDatabase.forTesting(NativeDatabase.memory());
-    addTearDown(db.close);
-    await results(db.customStatement);
-    final growth = DriftGrowthRepository(db);
-    expect(GrowthPoints.earned(await growth.earnings(1, 37)), expected);
-    // 2030-08 is aging year 4. Last year's training is banked, this
-    // year's waits for December.
-    await growth.addBoost(
-      careerId: 1,
-      playerId: 501,
-      agingYear: 3,
-      cycle: 0,
-      gain: 1,
-      cost: 4,
-    );
-    await growth.addBoost(
-      careerId: 1,
-      playerId: 501,
-      agingYear: 3,
-      cycle: 0,
-      gain: 1,
-      cost: 3,
-    );
-    await growth.addBoost(
-      careerId: 1,
-      playerId: 502,
-      agingYear: 4,
-      cycle: 1,
-      gain: 1,
-      cost: 5,
-    );
-    final rows = await growth.boosts(1);
-    expect(
-      [for (final r in rows) (r.playerId, r.agingYear, r.gain, r.cost)],
-      [
-        (501, 3, 2, 7),
-        (502, 4, 1, 5),
-      ],
-    );
-    final starts = await DriftCompetitionRepository(db).careerStartsByPlayer(1);
-    expect((starts as CareerStarts).boosts, {501: 2});
   });
 }

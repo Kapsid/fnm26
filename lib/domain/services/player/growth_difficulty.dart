@@ -95,13 +95,8 @@ abstract final class GrowthDifficulty {
 /// that only counts starts; `PlayerLifecycle.withCareerDev` reads [marked]
 /// through `PlayerLifecycle.markedStartsOf`.
 class CareerStarts extends MapView<int, int> {
-  CareerStarts(super.all, {this.marked = const {}, this.boosts = const {}});
+  CareerStarts(super.all, {this.marked = const {}});
 
   /// The part of each player's starts banked in a `difficulty2` cycle.
   final Map<int, int> marked;
-
-  /// The attribute points the manager's growth points have bought each
-  /// player, banked (`GrowthPoints`); read through
-  /// `PlayerLifecycle.boostOf`.
-  final Map<int, int> boosts;
 }

@@ -19,7 +19,7 @@ import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/career/career_providers.dart';
-import 'package:fnm/features/player/development_screen.dart';
+import 'package:fnm/features/player/growth_read.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart';
 import 'package:fnm/features/squad/youth_competition_providers.dart';

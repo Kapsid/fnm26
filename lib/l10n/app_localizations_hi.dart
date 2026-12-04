@@ -20958,89 +20958,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get developmentTitle => 'विकास';
 
   @override
-  String get developmentBalance => 'विकास अंक';
-
-  @override
-  String get developmentPlayers => 'प्रशिक्षण के लिए खिलाड़ी';
-
-  @override
-  String developmentEarnedSpent(int earned, int spent) {
-    return 'अर्जित $earned, खर्च $spent';
-  }
-
-  @override
-  String developmentCycleSlots(int used, int max) {
-    return 'इस चक्र में प्रशिक्षित $used/$max';
-  }
-
-  @override
-  String get developmentRulesTitle => 'विकास अंक कैसे काम करते हैं';
-
-  @override
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  ) {
-    return 'ये नतीजों से मिलते हैं। हर प्रतिस्पर्धी जीत पर $win, हर फ़ाइनल टूर्नामेंट पर $finals, वहाँ हर नॉकआउट जीत पर $knockout और, हर खिताब पर $title, हर युवा खिताब पर $youthTitle और हर हारे युवा फ़ाइनल पर $youthFinal।';
-  }
-
-  @override
-  String developmentRulesSpend(int players, int perPlayer) {
-    return 'हर चक्र में आप अधिकतम $players खिलाड़ियों को प्रशिक्षित कर सकते हैं, हर एक को अधिकतम +$perPlayer। प्रशिक्षण अगले दिसंबर से हर गुण में 1 जोड़ता है।';
-  }
-
-  @override
-  String developmentRulesCost(int age) {
-    return 'युवा, मेहनती खिलाड़ी सबसे सस्ते हैं। $age से अधिक उम्र का कोई प्रशिक्षित नहीं हो सकता, और हर खिलाड़ी की एक सीमा है।';
-  }
-
-  @override
-  String get developmentRulesRead =>
-      'हर नाम के पास का आकलन उसके विकास पर आपके स्काउट की राय है। आपके लिए खेलने के बाद यह पक्का होता है।';
-
-  @override
-  String developmentTrain(int cost) {
-    return '$cost में +1';
-  }
-
-  @override
-  String developmentPending(int gain) {
-    return 'दिसंबर से +$gain';
-  }
-
-  @override
-  String developmentThisCycle(int gain, int max) {
-    return 'इस चक्र में $gain/$max';
-  }
-
-  @override
-  String get developmentTooOld => 'प्रशिक्षण के लिए बहुत उम्रदराज़';
-
-  @override
-  String get developmentAtCeiling => 'अपनी सीमा पर';
-
-  @override
-  String get developmentPlayerDone => 'इस चक्र के लिए पूरा';
-
-  @override
-  String get developmentSquadFull => 'चक्र की जगहें भरीं';
-
-  @override
-  String get developmentTooExpensive => 'अंक कम हैं';
-
-  @override
-  String developmentTrained(String name) {
-    return '$name को दिसंबर से +1';
-  }
-
-  @override
-  String get developmentEmpty => 'प्रशिक्षण के लिए कोई खिलाड़ी नहीं।';
-
-  @override
   String get growthReadCoasting => 'प्रतिभा के भरोसे';
 
   @override
@@ -21067,5 +20984,14 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get playerTrainGrowth => 'विकास अंकों से प्रशिक्षण';
+  String get playerGrowthHistoryTitle => 'साल-दर-साल विकास';
+
+  @override
+  String playerGrowthHistoryAgeCaps(int age, int caps) {
+    return 'उम्र $age · $caps कैप';
+  }
+
+  @override
+  String get playerGrowthHistoryNote =>
+      'हर सीज़न के अंत की ओवरऑल रेटिंग; इस सीज़न की आज की है।';
 }

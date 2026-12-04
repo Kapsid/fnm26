@@ -20964,89 +20964,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get developmentTitle => 'Perkembangan';
 
   @override
-  String get developmentBalance => 'Poin perkembangan';
-
-  @override
-  String get developmentPlayers => 'Pemain untuk dilatih';
-
-  @override
-  String developmentEarnedSpent(int earned, int spent) {
-    return 'Didapat $earned, dipakai $spent';
-  }
-
-  @override
-  String developmentCycleSlots(int used, int max) {
-    return 'Dilatih siklus ini $used dari $max';
-  }
-
-  @override
-  String get developmentRulesTitle => 'Cara kerja poin perkembangan';
-
-  @override
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  ) {
-    return 'Didapat dari hasil. $win per kemenangan resmi, $finals per turnamen final, $knockout lagi per kemenangan gugur di sana, $title per gelar, $youthTitle per gelar junior, dan $youthFinal per final junior yang kalah.';
-  }
-
-  @override
-  String developmentRulesSpend(int players, int perPlayer) {
-    return 'Tiap siklus kamu bisa melatih hingga $players pemain, masing-masing paling banyak +$perPlayer. Latihan menambah 1 ke setiap atribut mulai Desember berikutnya.';
-  }
-
-  @override
-  String developmentRulesCost(int age) {
-    return 'Pemain muda yang rajin paling murah. Tak ada yang di atas $age bisa dilatih, dan tiap pemain punya batas.';
-  }
-
-  @override
-  String get developmentRulesRead =>
-      'Penilaian di samping tiap nama adalah pendapat pemandu bakatmu tentang perkembangannya. Makin pasti setelah ia bermain untukmu.';
-
-  @override
-  String developmentTrain(int cost) {
-    return '+1 seharga $cost';
-  }
-
-  @override
-  String developmentPending(int gain) {
-    return '+$gain mulai Desember';
-  }
-
-  @override
-  String developmentThisCycle(int gain, int max) {
-    return '$gain dari $max siklus ini';
-  }
-
-  @override
-  String get developmentTooOld => 'Terlalu tua untuk dilatih';
-
-  @override
-  String get developmentAtCeiling => 'Di batasnya';
-
-  @override
-  String get developmentPlayerDone => 'Selesai siklus ini';
-
-  @override
-  String get developmentSquadFull => 'Tempat siklus sudah terisi';
-
-  @override
-  String get developmentTooExpensive => 'Poin tidak cukup';
-
-  @override
-  String developmentTrained(String name) {
-    return '$name dapat +1 mulai Desember';
-  }
-
-  @override
-  String get developmentEmpty => 'Tidak ada pemain untuk dilatih.';
-
-  @override
   String get growthReadCoasting => 'Mengandalkan bakat';
 
   @override
@@ -21073,5 +20990,14 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get playerTrainGrowth => 'Latih dengan poin perkembangan';
+  String get playerGrowthHistoryTitle => 'Perkembangan per tahun';
+
+  @override
+  String playerGrowthHistoryAgeCaps(int age, int caps) {
+    return 'Usia $age · $caps caps';
+  }
+
+  @override
+  String get playerGrowthHistoryNote =>
+      'Overall di akhir setiap musim; untuk musim ini, yang hari ini.';
 }

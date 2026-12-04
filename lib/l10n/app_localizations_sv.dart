@@ -21050,89 +21050,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get developmentTitle => 'Utveckling';
 
   @override
-  String get developmentBalance => 'Utvecklingspoäng';
-
-  @override
-  String get developmentPlayers => 'Spelare att träna';
-
-  @override
-  String developmentEarnedSpent(int earned, int spent) {
-    return 'Intjänat $earned, använt $spent';
-  }
-
-  @override
-  String developmentCycleSlots(int used, int max) {
-    return 'Tränade denna cykel $used av $max';
-  }
-
-  @override
-  String get developmentRulesTitle => 'Så fungerar utvecklingspoäng';
-
-  @override
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  ) {
-    return 'Du tjänar dem med resultat. $win per tävlingsseger, $finals per slutturnering, $knockout extra per utslagsseger där, $title per titel, $youthTitle per ungdomstitel och $youthFinal per förlorad ungdomsfinal.';
-  }
-
-  @override
-  String developmentRulesSpend(int players, int perPlayer) {
-    return 'Varje cykel kan du träna upp till $players spelare, var och en med högst +$perPlayer. Träning ger +1 på varje egenskap från nästa december.';
-  }
-
-  @override
-  String developmentRulesCost(int age) {
-    return 'Unga, flitiga spelare kostar minst. Ingen över $age kan tränas, och varje spelare har ett tak.';
-  }
-
-  @override
-  String get developmentRulesRead =>
-      'Bedömningen vid varje namn är din scouts syn på hans utveckling. Den blir säkrare när han har spelat för dig.';
-
-  @override
-  String developmentTrain(int cost) {
-    return '+1 för $cost';
-  }
-
-  @override
-  String developmentPending(int gain) {
-    return '+$gain från december';
-  }
-
-  @override
-  String developmentThisCycle(int gain, int max) {
-    return '$gain av $max denna cykel';
-  }
-
-  @override
-  String get developmentTooOld => 'För gammal för att träna';
-
-  @override
-  String get developmentAtCeiling => 'Vid sitt tak';
-
-  @override
-  String get developmentPlayerDone => 'Klar denna cykel';
-
-  @override
-  String get developmentSquadFull => 'Cykelns platser är tagna';
-
-  @override
-  String get developmentTooExpensive => 'För få poäng';
-
-  @override
-  String developmentTrained(String name) {
-    return '$name får +1 från december';
-  }
-
-  @override
-  String get developmentEmpty => 'Inga spelare att träna.';
-
-  @override
   String get growthReadCoasting => 'Vilar på talangen';
 
   @override
@@ -21159,5 +21076,20 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get playerTrainGrowth => 'Träna med utvecklingspoäng';
+  String get playerGrowthHistoryTitle => 'Utveckling år för år';
+
+  @override
+  String playerGrowthHistoryAgeCaps(int age, int caps) {
+    String _temp0 = intl.Intl.pluralLogic(
+      caps,
+      locale: localeName,
+      other: '$caps landskamper',
+      one: '1 landskamp',
+    );
+    return 'Ålder $age · $_temp0';
+  }
+
+  @override
+  String get playerGrowthHistoryNote =>
+      'Totalbetyg i slutet av varje säsong; för den här säsongen dagens.';
 }

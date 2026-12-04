@@ -21096,90 +21096,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get developmentTitle => 'Pag-unlad';
 
   @override
-  String get developmentBalance => 'Mga puntos sa pag-unlad';
-
-  @override
-  String get developmentPlayers => 'Mga manlalarong sasanayin';
-
-  @override
-  String developmentEarnedSpent(int earned, int spent) {
-    return 'Nakuha $earned, nagastos $spent';
-  }
-
-  @override
-  String developmentCycleSlots(int used, int max) {
-    return 'Nasanay ngayong cycle $used sa $max';
-  }
-
-  @override
-  String get developmentRulesTitle =>
-      'Paano gumagana ang mga puntos sa pag-unlad';
-
-  @override
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  ) {
-    return 'Nakukuha ito sa resulta. $win bawat opisyal na panalo, $finals bawat final tournament, $knockout pa bawat panalo sa knockout doon, $title bawat titulo, $youthTitle bawat titulo ng kabataan at $youthFinal bawat talong final ng kabataan.';
-  }
-
-  @override
-  String developmentRulesSpend(int players, int perPlayer) {
-    return 'Bawat cycle, puwede kang magsanay ng hanggang $players manlalaro, bawat isa hanggang +$perPlayer. Nagdadagdag ang pagsasanay ng 1 sa bawat katangian mula sa susunod na Disyembre.';
-  }
-
-  @override
-  String developmentRulesCost(int age) {
-    return 'Pinakamura ang mga batang masipag. Walang lampas $age ang puwedeng sanayin, at may hangganan ang bawat manlalaro.';
-  }
-
-  @override
-  String get developmentRulesRead =>
-      'Ang pagtatasa sa tabi ng bawat pangalan ay pananaw ng iyong scout sa pag-unlad niya. Tumitibay ito kapag naglaro na siya para sa iyo.';
-
-  @override
-  String developmentTrain(int cost) {
-    return '+1 sa $cost';
-  }
-
-  @override
-  String developmentPending(int gain) {
-    return '+$gain mula Disyembre';
-  }
-
-  @override
-  String developmentThisCycle(int gain, int max) {
-    return '$gain sa $max ngayong cycle';
-  }
-
-  @override
-  String get developmentTooOld => 'Masyadong matanda para sanayin';
-
-  @override
-  String get developmentAtCeiling => 'Nasa hangganan niya';
-
-  @override
-  String get developmentPlayerDone => 'Tapos ngayong cycle';
-
-  @override
-  String get developmentSquadFull => 'Puno na ang puwesto ng cycle';
-
-  @override
-  String get developmentTooExpensive => 'Kulang ang puntos';
-
-  @override
-  String developmentTrained(String name) {
-    return '$name may +1 mula Disyembre';
-  }
-
-  @override
-  String get developmentEmpty => 'Walang manlalarong sasanayin.';
-
-  @override
   String get growthReadCoasting => 'Umaasa sa talento';
 
   @override
@@ -21206,5 +21122,14 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get playerTrainGrowth => 'Sanayin gamit ang puntos';
+  String get playerGrowthHistoryTitle => 'Pag-unlad bawat taon';
+
+  @override
+  String playerGrowthHistoryAgeCaps(int age, int caps) {
+    return 'Edad $age · $caps caps';
+  }
+
+  @override
+  String get playerGrowthHistoryNote =>
+      'Overall sa dulo ng bawat season; ngayong season, ang sa ngayon.';
 }

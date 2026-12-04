@@ -32046,132 +32046,11 @@ abstract class AppLocalizations {
   /// **'Youth ground'**
   String get matchYouthGround;
 
-  /// Player growth: the Development screen title, and the player page fact label for how a player develops.
+  /// Player growth: the player page fact label for how a player develops.
   ///
   /// In en, this message translates to:
   /// **'Development'**
   String get developmentTitle;
-
-  /// Player growth: label of the growth points balance.
-  ///
-  /// In en, this message translates to:
-  /// **'Growth points'**
-  String get developmentBalance;
-
-  /// Player growth: heading of the list of players who can be trained.
-  ///
-  /// In en, this message translates to:
-  /// **'Players to train'**
-  String get developmentPlayers;
-
-  /// Player growth: growth points earned and spent in the save.
-  ///
-  /// In en, this message translates to:
-  /// **'Earned {earned}, spent {spent}'**
-  String developmentEarnedSpent(int earned, int spent);
-
-  /// Player growth: how many players have been trained this cycle, of the most allowed.
-  ///
-  /// In en, this message translates to:
-  /// **'Trained this cycle {used} of {max}'**
-  String developmentCycleSlots(int used, int max);
-
-  /// Player growth: heading of the rules card.
-  ///
-  /// In en, this message translates to:
-  /// **'How growth points work'**
-  String get developmentRulesTitle;
-
-  /// Player growth: how growth points are earned, with the points per event.
-  ///
-  /// In en, this message translates to:
-  /// **'Earn them with results. {win} per competitive win, {finals} per finals tournament, {knockout} more per knockout win there, {title} per title, {youthTitle} per youth title and {youthFinal} per youth final lost.'**
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  );
-
-  /// Player growth: how many players can be trained per cycle and by how much.
-  ///
-  /// In en, this message translates to:
-  /// **'Each cycle you can train up to {players} players, each by up to +{perPlayer}. Training adds 1 to every attribute from the next December.'**
-  String developmentRulesSpend(int players, int perPlayer);
-
-  /// Player growth: what makes training cheap, the age limit and the ceiling.
-  ///
-  /// In en, this message translates to:
-  /// **'Young, hard-working players cost the least. Nobody over {age} can be trained, and every player has a ceiling.'**
-  String developmentRulesCost(int age);
-
-  /// Player growth: what the development read beside each name means.
-  ///
-  /// In en, this message translates to:
-  /// **'The read beside each name is your scout\'s view of how he develops. It firms up once he has played for you.'**
-  String get developmentRulesRead;
-
-  /// Player growth: button that buys +1 for a player, with its cost in growth points.
-  ///
-  /// In en, this message translates to:
-  /// **'+1 for {cost}'**
-  String developmentTrain(int cost);
-
-  /// Player growth: training bought this year, which counts from the next December.
-  ///
-  /// In en, this message translates to:
-  /// **'+{gain} from December'**
-  String developmentPending(int gain);
-
-  /// Player growth: training a player has had this cycle, of the most allowed.
-  ///
-  /// In en, this message translates to:
-  /// **'{gain} of {max} this cycle'**
-  String developmentThisCycle(int gain, int max);
-
-  /// Player growth: why a player cannot be trained (too old).
-  ///
-  /// In en, this message translates to:
-  /// **'Too old to train'**
-  String get developmentTooOld;
-
-  /// Player growth: why a player cannot be trained (he has reached his ceiling).
-  ///
-  /// In en, this message translates to:
-  /// **'At his ceiling'**
-  String get developmentAtCeiling;
-
-  /// Player growth: why a player cannot be trained (he has had the most this cycle).
-  ///
-  /// In en, this message translates to:
-  /// **'Done this cycle'**
-  String get developmentPlayerDone;
-
-  /// Player growth: why a player cannot be trained (the cycle's places are taken by other players).
-  ///
-  /// In en, this message translates to:
-  /// **'Cycle places taken'**
-  String get developmentSquadFull;
-
-  /// Player growth: why a player cannot be trained (not enough growth points).
-  ///
-  /// In en, this message translates to:
-  /// **'Not enough points'**
-  String get developmentTooExpensive;
-
-  /// Player growth: confirmation after training a player.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} gains +1 from December'**
-  String developmentTrained(String name);
-
-  /// Player growth: the Development screen with nobody to train.
-  ///
-  /// In en, this message translates to:
-  /// **'No players to train.'**
-  String get developmentEmpty;
 
   /// Player growth read: talented but does not work at it.
   ///
@@ -32221,11 +32100,23 @@ abstract class AppLocalizations {
   /// **'{read} (scout\'s view)'**
   String growthReadUnsure(String read);
 
-  /// Player growth: player page button that opens the Development screen.
+  /// Player page, Career tab: heading of the player's overall season by season (a small chart and a list).
   ///
   /// In en, this message translates to:
-  /// **'Train with growth points'**
-  String get playerTrainGrowth;
+  /// **'Development by year'**
+  String get playerGrowthHistoryTitle;
+
+  /// Player page development history: one season's line under the club, his age that season and his international matches that season.
+  ///
+  /// In en, this message translates to:
+  /// **'Age {age} · {caps, plural, one{1 cap} other{{caps} caps}}'**
+  String playerGrowthHistoryAgeCaps(int age, int caps);
+
+  /// Player page development history: what each number is (the overall at the end of each season, and today for the season under way).
+  ///
+  /// In en, this message translates to:
+  /// **'Overall at the end of each season; this season\'s is today\'s.'**
+  String get playerGrowthHistoryNote;
 }
 
 class _AppLocalizationsDelegate

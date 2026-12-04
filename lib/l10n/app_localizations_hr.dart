@@ -21400,89 +21400,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get developmentTitle => 'Razvoj';
 
   @override
-  String get developmentBalance => 'Bodovi razvoja';
-
-  @override
-  String get developmentPlayers => 'Igrači za trening';
-
-  @override
-  String developmentEarnedSpent(int earned, int spent) {
-    return 'Zarađeno $earned, potrošeno $spent';
-  }
-
-  @override
-  String developmentCycleSlots(int used, int max) {
-    return 'Trenirano ovog ciklusa $used od $max';
-  }
-
-  @override
-  String get developmentRulesTitle => 'Kako rade bodovi razvoja';
-
-  @override
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  ) {
-    return 'Zarađuju se rezultatima. $win za službenu pobjedu, $finals za završni turnir, još $knockout za pobjedu u nokaut fazi ondje, $title za naslov, $youthTitle za mladi naslov i $youthFinal za izgubljeno finale mladih.';
-  }
-
-  @override
-  String developmentRulesSpend(int players, int perPlayer) {
-    return 'Svakog ciklusa možete trenirati do $players igrača, svakog najviše za +$perPlayer. Trening dodaje 1 svakom atributu od sljedećeg prosinca.';
-  }
-
-  @override
-  String developmentRulesCost(int age) {
-    return 'Najjeftiniji su mladi marljivi igrači. Nitko stariji od $age ne može trenirati, a svaki igrač ima strop.';
-  }
-
-  @override
-  String get developmentRulesRead =>
-      'Ocjena pokraj svakog imena mišljenje je vašeg skauta o njegovu razvoju. Postaje sigurnija kad zaigra za vas.';
-
-  @override
-  String developmentTrain(int cost) {
-    return '+1 za $cost';
-  }
-
-  @override
-  String developmentPending(int gain) {
-    return '+$gain od prosinca';
-  }
-
-  @override
-  String developmentThisCycle(int gain, int max) {
-    return '$gain od $max ovog ciklusa';
-  }
-
-  @override
-  String get developmentTooOld => 'Prestar za trening';
-
-  @override
-  String get developmentAtCeiling => 'Na svom stropu';
-
-  @override
-  String get developmentPlayerDone => 'Gotovo za ovaj ciklus';
-
-  @override
-  String get developmentSquadFull => 'Mjesta ciklusa popunjena';
-
-  @override
-  String get developmentTooExpensive => 'Nema dovoljno bodova';
-
-  @override
-  String developmentTrained(String name) {
-    return '$name dobiva +1 od prosinca';
-  }
-
-  @override
-  String get developmentEmpty => 'Nema igrača za trening.';
-
-  @override
   String get growthReadCoasting => 'Živi od talenta';
 
   @override
@@ -21509,5 +21426,21 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get playerTrainGrowth => 'Treniraj bodovima razvoja';
+  String get playerGrowthHistoryTitle => 'Razvoj po godinama';
+
+  @override
+  String playerGrowthHistoryAgeCaps(int age, int caps) {
+    String _temp0 = intl.Intl.pluralLogic(
+      caps,
+      locale: localeName,
+      other: '$caps nastupa',
+      few: '$caps nastupa',
+      one: '$caps nastup',
+    );
+    return 'Dob $age · $_temp0';
+  }
+
+  @override
+  String get playerGrowthHistoryNote =>
+      'Ukupna ocjena na kraju svake sezone; za ovu sezonu današnja.';
 }

@@ -1453,12 +1453,8 @@ class YouthWatchlist extends Table {
   Set<Column> get primaryKey => {careerId, playerId};
 }
 
-/// The manager's growth points spent (schema 65; spec:
-/// docs/superpowers/specs/2026-12-05-player-growth-design.md): one row per
-/// player per aging year, the attribute points bought and what they cost.
-/// A row counts from the next aging year (banked at the December step,
-/// like youth credits), so nobody's rating moves mid-tournament. The
-/// balance is derived: points earned from the results minus [cost] summed.
+/// Unused since growth points were dropped (owner, 2026-12-04); kept so
+/// saves already on schema 65 still match. Nothing reads or writes it.
 @DataClassName('GrowthBoostRow')
 class GrowthBoosts extends Table {
   IntColumn get careerId =>

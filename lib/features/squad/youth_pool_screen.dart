@@ -17,7 +17,7 @@ import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/features/career/career_providers.dart';
-import 'package:fnm/features/player/development_screen.dart';
+import 'package:fnm/features/player/growth_read.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';

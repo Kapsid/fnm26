@@ -21033,89 +21033,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get developmentTitle => 'Perkembangan';
 
   @override
-  String get developmentBalance => 'Mata perkembangan';
-
-  @override
-  String get developmentPlayers => 'Pemain untuk dilatih';
-
-  @override
-  String developmentEarnedSpent(int earned, int spent) {
-    return 'Diperoleh $earned, dibelanjakan $spent';
-  }
-
-  @override
-  String developmentCycleSlots(int used, int max) {
-    return 'Dilatih kitaran ini $used daripada $max';
-  }
-
-  @override
-  String get developmentRulesTitle => 'Cara mata perkembangan berfungsi';
-
-  @override
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  ) {
-    return 'Diperoleh melalui keputusan. $win bagi setiap kemenangan rasmi, $finals bagi setiap kejohanan akhir, $knockout lagi bagi setiap kemenangan kalah mati di sana, $title bagi setiap gelaran, $youthTitle bagi setiap gelaran belia dan $youthFinal bagi setiap final belia yang tewas.';
-  }
-
-  @override
-  String developmentRulesSpend(int players, int perPlayer) {
-    return 'Setiap kitaran anda boleh melatih sehingga $players pemain, setiap seorang paling banyak +$perPlayer. Latihan menambah 1 kepada setiap atribut mulai Disember berikutnya.';
-  }
-
-  @override
-  String developmentRulesCost(int age) {
-    return 'Pemain muda yang rajin paling murah. Tiada sesiapa melebihi $age boleh dilatih, dan setiap pemain ada had.';
-  }
-
-  @override
-  String get developmentRulesRead =>
-      'Penilaian di sebelah setiap nama ialah pandangan peninjau bakat anda tentang perkembangannya. Ia lebih pasti selepas dia bermain untuk anda.';
-
-  @override
-  String developmentTrain(int cost) {
-    return '+1 dengan $cost';
-  }
-
-  @override
-  String developmentPending(int gain) {
-    return '+$gain mulai Disember';
-  }
-
-  @override
-  String developmentThisCycle(int gain, int max) {
-    return '$gain daripada $max kitaran ini';
-  }
-
-  @override
-  String get developmentTooOld => 'Terlalu tua untuk dilatih';
-
-  @override
-  String get developmentAtCeiling => 'Di hadnya';
-
-  @override
-  String get developmentPlayerDone => 'Selesai kitaran ini';
-
-  @override
-  String get developmentSquadFull => 'Tempat kitaran sudah penuh';
-
-  @override
-  String get developmentTooExpensive => 'Mata tidak cukup';
-
-  @override
-  String developmentTrained(String name) {
-    return '$name dapat +1 mulai Disember';
-  }
-
-  @override
-  String get developmentEmpty => 'Tiada pemain untuk dilatih.';
-
-  @override
   String get growthReadCoasting => 'Bergantung pada bakat';
 
   @override
@@ -21142,5 +21059,14 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get playerTrainGrowth => 'Latih dengan mata perkembangan';
+  String get playerGrowthHistoryTitle => 'Perkembangan mengikut tahun';
+
+  @override
+  String playerGrowthHistoryAgeCaps(int age, int caps) {
+    return 'Umur $age · $caps penampilan';
+  }
+
+  @override
+  String get playerGrowthHistoryNote =>
+      'Keseluruhan pada akhir setiap musim; musim ini ialah hari ini.';
 }

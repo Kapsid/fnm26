@@ -20361,89 +20361,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get developmentTitle => '성장';
 
   @override
-  String get developmentBalance => '성장 포인트';
-
-  @override
-  String get developmentPlayers => '훈련할 선수';
-
-  @override
-  String developmentEarnedSpent(int earned, int spent) {
-    return '획득 $earned, 사용 $spent';
-  }
-
-  @override
-  String developmentCycleSlots(int used, int max) {
-    return '이번 사이클 훈련 $used/$max';
-  }
-
-  @override
-  String get developmentRulesTitle => '성장 포인트 사용법';
-
-  @override
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  ) {
-    return '결과로 얻습니다. 공식전 승리마다 $win, 본선 진출마다 $finals, 본선 토너먼트 승리마다 $knockout 추가, 우승마다 $title, 유소년 우승마다 $youthTitle, 유소년 결승 패배마다 $youthFinal.';
-  }
-
-  @override
-  String developmentRulesSpend(int players, int perPlayer) {
-    return '사이클마다 최대 $players명을 훈련할 수 있고, 한 명당 최대 +$perPlayer입니다. 훈련은 다음 12월부터 모든 능력치에 1을 더합니다.';
-  }
-
-  @override
-  String developmentRulesCost(int age) {
-    return '젊고 성실한 선수가 가장 저렴합니다. $age세를 넘은 선수는 훈련할 수 없고, 모든 선수에게는 한계가 있습니다.';
-  }
-
-  @override
-  String get developmentRulesRead =>
-      '이름 옆의 평가는 스카우트가 본 성장 전망입니다. 대표팀에서 뛰고 나면 더 확실해집니다.';
-
-  @override
-  String developmentTrain(int cost) {
-    return '$cost로 +1';
-  }
-
-  @override
-  String developmentPending(int gain) {
-    return '12월부터 +$gain';
-  }
-
-  @override
-  String developmentThisCycle(int gain, int max) {
-    return '이번 사이클 $gain/$max';
-  }
-
-  @override
-  String get developmentTooOld => '훈련하기엔 나이가 많음';
-
-  @override
-  String get developmentAtCeiling => '한계 도달';
-
-  @override
-  String get developmentPlayerDone => '이번 사이클 완료';
-
-  @override
-  String get developmentSquadFull => '사이클 자리 마감';
-
-  @override
-  String get developmentTooExpensive => '포인트 부족';
-
-  @override
-  String developmentTrained(String name) {
-    return '$name 12월부터 +1';
-  }
-
-  @override
-  String get developmentEmpty => '훈련할 선수가 없습니다.';
-
-  @override
   String get growthReadCoasting => '재능에 기댐';
 
   @override
@@ -20470,5 +20387,14 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get playerTrainGrowth => '성장 포인트로 훈련';
+  String get playerGrowthHistoryTitle => '연도별 성장';
+
+  @override
+  String playerGrowthHistoryAgeCaps(int age, int caps) {
+    return '$age세 · $caps경기 출전';
+  }
+
+  @override
+  String get playerGrowthHistoryNote =>
+      '각 시즌 종료 시점의 종합 능력치입니다. 이번 시즌은 현재 값입니다.';
 }

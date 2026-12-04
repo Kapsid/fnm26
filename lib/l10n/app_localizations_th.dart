@@ -20700,89 +20700,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get developmentTitle => 'พัฒนาการ';
 
   @override
-  String get developmentBalance => 'แต้มพัฒนา';
-
-  @override
-  String get developmentPlayers => 'นักเตะที่จะฝึก';
-
-  @override
-  String developmentEarnedSpent(int earned, int spent) {
-    return 'ได้รับ $earned ใช้ไป $spent';
-  }
-
-  @override
-  String developmentCycleSlots(int used, int max) {
-    return 'ฝึกในรอบนี้ $used/$max';
-  }
-
-  @override
-  String get developmentRulesTitle => 'แต้มพัฒนาทำงานอย่างไร';
-
-  @override
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  ) {
-    return 'ได้จากผลงาน $win ต่อชัยชนะนัดทางการ $finals ต่อทัวร์นาเมนต์รอบสุดท้าย เพิ่มอีก $knockout ต่อชัยชนะรอบน็อกเอาต์ที่นั่น $title ต่อแชมป์ $youthTitle ต่อแชมป์เยาวชน และ $youthFinal ต่อนัดชิงเยาวชนที่แพ้';
-  }
-
-  @override
-  String developmentRulesSpend(int players, int perPlayer) {
-    return 'ในแต่ละรอบคุณฝึกได้สูงสุด $players คน คนละไม่เกิน +$perPlayer การฝึกเพิ่ม 1 ให้ทุกค่าตั้งแต่ธันวาคมถัดไป';
-  }
-
-  @override
-  String developmentRulesCost(int age) {
-    return 'นักเตะอายุน้อยที่ขยันถูกที่สุด ไม่มีใครอายุเกิน $age ที่ฝึกได้ และนักเตะทุกคนมีเพดาน';
-  }
-
-  @override
-  String get developmentRulesRead =>
-      'การประเมินข้างชื่อคือความเห็นของแมวมองต่อพัฒนาการของเขา จะชัดขึ้นเมื่อเขาได้ลงเล่นให้คุณ';
-
-  @override
-  String developmentTrain(int cost) {
-    return '+1 ด้วย $cost';
-  }
-
-  @override
-  String developmentPending(int gain) {
-    return '+$gain ตั้งแต่ธันวาคม';
-  }
-
-  @override
-  String developmentThisCycle(int gain, int max) {
-    return '$gain/$max ในรอบนี้';
-  }
-
-  @override
-  String get developmentTooOld => 'อายุมากเกินจะฝึก';
-
-  @override
-  String get developmentAtCeiling => 'ถึงเพดานแล้ว';
-
-  @override
-  String get developmentPlayerDone => 'ครบแล้วในรอบนี้';
-
-  @override
-  String get developmentSquadFull => 'โควตารอบนี้เต็ม';
-
-  @override
-  String get developmentTooExpensive => 'แต้มไม่พอ';
-
-  @override
-  String developmentTrained(String name) {
-    return '$name ได้ +1 ตั้งแต่ธันวาคม';
-  }
-
-  @override
-  String get developmentEmpty => 'ไม่มีนักเตะให้ฝึก';
-
-  @override
   String get growthReadCoasting => 'พึ่งพรสวรรค์';
 
   @override
@@ -20809,5 +20726,14 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get playerTrainGrowth => 'ฝึกด้วยแต้มพัฒนา';
+  String get playerGrowthHistoryTitle => 'พัฒนาการรายปี';
+
+  @override
+  String playerGrowthHistoryAgeCaps(int age, int caps) {
+    return 'อายุ $age · ติดทีมชาติ $caps นัด';
+  }
+
+  @override
+  String get playerGrowthHistoryNote =>
+      'ค่าพลังรวมเมื่อจบแต่ละฤดูกาล ส่วนฤดูกาลนี้คือค่าวันนี้';
 }

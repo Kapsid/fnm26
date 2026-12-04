@@ -6,7 +6,6 @@ import 'package:drift/drift.dart';
 import 'package:fnm/data/db/connection.dart';
 import 'package:fnm/data/db/schema_versions.dart';
 import 'package:fnm/data/db/tables.dart';
-import 'package:fnm/data/repositories/drift_growth_repository.dart';
 // Imported so the generated part file can resolve the enum types used by
 // `textEnum` columns (Confederation, PlayerPosition, Formation, Playstyle,
 // TrainingFocus) AND the constants used as column defaults
@@ -21,7 +20,6 @@ import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
-import 'package:fnm/domain/services/player/growth_points.dart';
 
 part 'app_database.g.dart';
 
@@ -478,35 +476,11 @@ class AppDatabase extends _$AppDatabase {
           await m.createTable(schema.youthDevCredits);
           await m.createTable(schema.youthWatchlist);
         },
-        // 64 -> 65 (player growth): the growth points the manager has spent
-        // on his players. The balance is derived from results, so an old
-        // save starts at what its results have earned and nothing spent;
-        // the growth profiles derive from the player id and need no row.
+        // 64 -> 65 (player growth): `growth_boosts`, unused since growth
+        // points were dropped (owner, 2026-12-04); kept for saves already
+        // on 65. The growth profiles derive from the player id: no row.
         from64To65: (m, schema) async {
           await m.createTable(schema.growthBoosts);
-          // Every career opens at nought: what its results earned before
-          // the feature existed goes on an opening row that buys nobody
-          // anything (`GrowthPoints.openingRowPlayerId`).
-          final careers = await customSelect(
-            'SELECT id, nation_id FROM careers',
-          ).get();
-          for (final c in careers) {
-            final id = c.data['id']! as int;
-            final earned = GrowthPoints.earned(
-              await DriftGrowthRepository.earningsOf(
-                this,
-                id,
-                c.data['nation_id']! as int,
-              ),
-            );
-            if (earned <= 0) continue;
-            await customStatement(
-              'INSERT INTO growth_boosts '
-              '(career_id, player_id, aging_year, cycle, gain, cost) '
-              'VALUES (?, ?, -1, -1, 0, ?)',
-              [id, GrowthPoints.openingRowPlayerId, earned],
-            );
-          }
         },
       )(m, from, to);
     },

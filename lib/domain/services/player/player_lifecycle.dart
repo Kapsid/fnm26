@@ -382,7 +382,6 @@ abstract final class PlayerLifecycle {
             aged,
             careerStartsByPlayer[aged.id] ?? 0,
             markedStarts: markedStartsOf(careerStartsByPlayer, aged.id),
-            boost: boostOf(careerStartsByPlayer, aged.id),
             minutesFactor: minutesFactorFor(aged, agingYears, clubSeed),
           ),
         );
@@ -459,7 +458,6 @@ abstract final class PlayerLifecycle {
             aged,
             careerStartsByPlayer[aged.id] ?? 0,
             markedStarts: markedStartsOf(careerStartsByPlayer, aged.id),
-            boost: boostOf(careerStartsByPlayer, aged.id),
             minutesFactor: factorFor(aged),
           ),
         );
@@ -479,7 +477,6 @@ abstract final class PlayerLifecycle {
             aged,
             careerStartsByPlayer[aged.id] ?? 0,
             markedStarts: markedStartsOf(careerStartsByPlayer, aged.id),
-            boost: boostOf(careerStartsByPlayer, aged.id),
             minutesFactor: factorFor(aged),
           ),
         );
@@ -549,11 +546,6 @@ abstract final class PlayerLifecycle {
   static int markedStartsOf(Map<int, int> starts, int id) =>
       starts is CareerStarts ? starts.marked[id] ?? 0 : 0;
 
-  /// What the manager's growth points have added to player [id], banked
-  /// ([CareerStarts.boosts]); 0 for a plain map.
-  static int boostOf(Map<int, int> starts, int id) =>
-      starts is CareerStarts ? starts.boosts[id] ?? 0 : 0;
-
   /// The career-development bump: a player who has started many tournament
   /// matches grows, faster if they play in a strong club league AND have the
   /// hidden ceiling to kick on (see [developmentPotential]). A small, capped,
@@ -576,12 +568,8 @@ abstract final class PlayerLifecycle {
     int starts, {
     double minutesFactor = 1,
     int markedStarts = 0,
-
-    /// Attribute points bought with growth points (see `GrowthPoints`),
-    /// added on top of whatever game time earned him.
-    int boost = 0,
   }) {
-    if (starts <= 0 && boost <= 0) return aged;
+    if (starts <= 0) return aged;
     // A pack player in a career on a custom world grows toward the potential
     // the editor gave him and never past it (see [WorldZone]).
     final potential = WorldZone.potentialOf(aged.id);
@@ -609,9 +597,7 @@ abstract final class PlayerLifecycle {
     int bump(int n, double coefficient, double cap) =>
         (sqrt(n) * coefficient * grow).clamp(0.0, cap).round();
     final marked = markedStarts.clamp(0, starts);
-    final int earned = starts <= 0
-        ? 0
-        : marked == 0
+    final delta = marked == 0
         ? (sqrt(starts) *
                   0.30 *
                   tierWeight *
@@ -632,7 +618,6 @@ abstract final class PlayerLifecycle {
               GrowthDifficulty.devCap.toDouble(),
             ),
           );
-    final delta = earned + (boost > 0 ? boost : 0);
     if (delta == 0) return aged;
     if (target == null) {
       return aged.copyWith(attributes: _bumpAll(aged.attributes, delta));
@@ -867,7 +852,6 @@ abstract final class PlayerLifecycle {
         aged,
         careerStartsByPlayer[aged.id] ?? 0,
         markedStarts: markedStartsOf(careerStartsByPlayer, aged.id),
-        boost: boostOf(careerStartsByPlayer, aged.id),
         minutesFactor: minutesFactorFor(aged, agingYears, clubSeed),
       );
     }
@@ -896,7 +880,6 @@ abstract final class PlayerLifecycle {
       aged,
       careerStartsByPlayer[aged.id] ?? 0,
       markedStarts: markedStartsOf(careerStartsByPlayer, aged.id),
-      boost: boostOf(careerStartsByPlayer, aged.id),
       minutesFactor: minutesFactorFor(aged, season, clubSeed),
     );
     final intakes = <(int, int, bool), Map<int, Player>>{};

@@ -21172,90 +21172,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get developmentTitle => 'Desenvolvimento';
 
   @override
-  String get developmentBalance => 'Pontos de desenvolvimento';
-
-  @override
-  String get developmentPlayers => 'Jogadores para treinar';
-
-  @override
-  String developmentEarnedSpent(int earned, int spent) {
-    return 'Ganhos $earned, gastos $spent';
-  }
-
-  @override
-  String developmentCycleSlots(int used, int max) {
-    return 'Treinados neste ciclo $used de $max';
-  }
-
-  @override
-  String get developmentRulesTitle =>
-      'Como funcionam os pontos de desenvolvimento';
-
-  @override
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  ) {
-    return 'Ganham-se com resultados. $win por vitória oficial, $finals por fase final disputada, $knockout a mais por vitória no mata-mata, $title por título, $youthTitle por título de base e $youthFinal por final de base perdida.';
-  }
-
-  @override
-  String developmentRulesSpend(int players, int perPlayer) {
-    return 'Em cada ciclo pode treinar até $players jogadores, cada um até +$perPlayer. O treino soma 1 a cada atributo a partir do próximo dezembro.';
-  }
-
-  @override
-  String developmentRulesCost(int age) {
-    return 'Jovens esforçados custam menos. Ninguém acima de $age pode treinar, e cada jogador tem um teto.';
-  }
-
-  @override
-  String get developmentRulesRead =>
-      'A avaliação ao lado de cada nome é a opinião do seu olheiro sobre o desenvolvimento dele. Fica mais segura depois de ele jogar por você.';
-
-  @override
-  String developmentTrain(int cost) {
-    return '+1 por $cost';
-  }
-
-  @override
-  String developmentPending(int gain) {
-    return '+$gain a partir de dezembro';
-  }
-
-  @override
-  String developmentThisCycle(int gain, int max) {
-    return '$gain de $max neste ciclo';
-  }
-
-  @override
-  String get developmentTooOld => 'Velho demais para treinar';
-
-  @override
-  String get developmentAtCeiling => 'No seu teto';
-
-  @override
-  String get developmentPlayerDone => 'Concluído neste ciclo';
-
-  @override
-  String get developmentSquadFull => 'Vagas do ciclo ocupadas';
-
-  @override
-  String get developmentTooExpensive => 'Pontos insuficientes';
-
-  @override
-  String developmentTrained(String name) {
-    return '$name ganha +1 a partir de dezembro';
-  }
-
-  @override
-  String get developmentEmpty => 'Nenhum jogador para treinar.';
-
-  @override
   String get growthReadCoasting => 'Vive do talento';
 
   @override
@@ -21282,5 +21198,20 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get playerTrainGrowth => 'Treinar com pontos';
+  String get playerGrowthHistoryTitle => 'Evolução por ano';
+
+  @override
+  String playerGrowthHistoryAgeCaps(int age, int caps) {
+    String _temp0 = intl.Intl.pluralLogic(
+      caps,
+      locale: localeName,
+      other: '$caps jogos pela seleção',
+      one: '1 jogo pela seleção',
+    );
+    return '$age anos · $_temp0';
+  }
+
+  @override
+  String get playerGrowthHistoryNote =>
+      'Geral no fim de cada época; a desta época é a de hoje.';
 }

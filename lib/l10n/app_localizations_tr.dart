@@ -20967,89 +20967,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get developmentTitle => 'Gelişim';
 
   @override
-  String get developmentBalance => 'Gelişim puanları';
-
-  @override
-  String get developmentPlayers => 'Çalıştırılacak oyuncular';
-
-  @override
-  String developmentEarnedSpent(int earned, int spent) {
-    return 'Kazanılan $earned, harcanan $spent';
-  }
-
-  @override
-  String developmentCycleSlots(int used, int max) {
-    return 'Bu döngüde çalıştırılan $used/$max';
-  }
-
-  @override
-  String get developmentRulesTitle => 'Gelişim puanları nasıl çalışır';
-
-  @override
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  ) {
-    return 'Sonuçlarla kazanılır. Resmi galibiyet başına $win, final turnuvası başına $finals, oradaki eleme galibiyeti başına $knockout fazladan, şampiyonluk başına $title, gençler şampiyonluğu başına $youthTitle ve kaybedilen gençler finali başına $youthFinal.';
-  }
-
-  @override
-  String developmentRulesSpend(int players, int perPlayer) {
-    return 'Her döngüde en fazla $players oyuncu çalıştırabilirsin, her biri en çok +$perPlayer. Çalışma, sonraki aralıktan itibaren her özelliğe 1 ekler.';
-  }
-
-  @override
-  String developmentRulesCost(int age) {
-    return 'Genç ve çalışkan oyuncular en ucuzudur. $age yaşın üstünde kimse çalıştırılamaz ve her oyuncunun bir tavanı vardır.';
-  }
-
-  @override
-  String get developmentRulesRead =>
-      'Her ismin yanındaki değerlendirme, gözlemcinin onun gelişimi hakkındaki görüşüdür. Senin için oynadıkça netleşir.';
-
-  @override
-  String developmentTrain(int cost) {
-    return '$cost puana +1';
-  }
-
-  @override
-  String developmentPending(int gain) {
-    return 'Aralıktan itibaren +$gain';
-  }
-
-  @override
-  String developmentThisCycle(int gain, int max) {
-    return 'Bu döngüde $gain/$max';
-  }
-
-  @override
-  String get developmentTooOld => 'Çalışmak için çok yaşlı';
-
-  @override
-  String get developmentAtCeiling => 'Tavanında';
-
-  @override
-  String get developmentPlayerDone => 'Bu döngü tamam';
-
-  @override
-  String get developmentSquadFull => 'Döngünün yerleri dolu';
-
-  @override
-  String get developmentTooExpensive => 'Puan yetmiyor';
-
-  @override
-  String developmentTrained(String name) {
-    return '$name aralıktan itibaren +1 kazanır';
-  }
-
-  @override
-  String get developmentEmpty => 'Çalıştırılacak oyuncu yok.';
-
-  @override
   String get growthReadCoasting => 'Yeteneğine yaslanıyor';
 
   @override
@@ -21076,5 +20993,14 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get playerTrainGrowth => 'Gelişim puanlarıyla çalıştır';
+  String get playerGrowthHistoryTitle => 'Yıllara göre gelişim';
+
+  @override
+  String playerGrowthHistoryAgeCaps(int age, int caps) {
+    return 'Yaş $age · $caps milli maç';
+  }
+
+  @override
+  String get playerGrowthHistoryNote =>
+      'Her sezon sonundaki genel güç; bu sezonunki bugünkü.';
 }

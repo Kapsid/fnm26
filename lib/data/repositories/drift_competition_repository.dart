@@ -2505,7 +2505,10 @@ class DriftCompetitionRepository implements CompetitionRepository {
   }
 
   @override
-  Future<Map<int, int>> careerStartsByPlayer(int careerId) async {
+  Future<Map<int, int>> careerStartsByPlayer(
+    int careerId, {
+    int? asOfAgingYear,
+  }) async {
     // Only FINISHED competitions count. Tournament starts drive the
     // career-development bump, so counting them live meant a player's overall
     // ticked up in the middle of a tournament: the number on his shirt changed
@@ -2534,10 +2537,19 @@ class DriftCompetitionRepository implements CompetitionRepository {
     // (competition, player) — his first counted competition, then his id.
     final unfinished = await _unfinishedCompetitionIds(careerId);
     final freezeFrom = await _finalsInProgressSince(careerId, unfinished);
+    final asOf = asOfAgingYear == null
+        ? null
+        : YouthDevelopment.agingYearStart(asOfAgingYear + 1);
     final excluded = {
       ...unfinished,
       if (freezeFrom != null)
         ...await _competitionsEndingAfter(careerId, freezeFrom),
+      // Back then: only what had finished by the end of that year.
+      if (asOf != null)
+        ...await _competitionsEndingAfter(
+          careerId,
+          asOf.subtract(const Duration(seconds: 1)),
+        ),
     };
     // Which of them were banked in a cycle on the 1.1.2 difficulty (see
     // `GrowthDifficulty`): a competition's starts belong to its cycle. With
@@ -2620,39 +2632,14 @@ class DriftCompetitionRepository implements CompetitionRepository {
     final marked = <int, int>{
       for (final r in markedRows) r.player: r.markedStarts,
     };
-    await _addBankedYouthStarts(careerId, markedCycles, byPlayer, marked);
-    return CareerStarts(
+    await _addBankedYouthStarts(
+      careerId,
+      markedCycles,
       byPlayer,
-      marked: marked,
-      boosts: await _bankedGrowthBoosts(careerId),
+      marked,
+      asOfAgingYear: asOfAgingYear,
     );
-  }
-
-  /// What the manager's growth points have bought each player (schema 65),
-  /// banked like youth credits: a year's training counts from the next
-  /// aging year, so nobody's rating moves in the middle of a tournament.
-  /// The opening-balance row (`GrowthPoints.openingRowPlayerId`) buys
-  /// nobody anything.
-  Future<Map<int, int>> _bankedGrowthBoosts(int careerId) async {
-    final career = await (_db.select(
-      _db.careers,
-    )..where((t) => t.id.equals(careerId))).getSingleOrNull();
-    if (career == null) return const {};
-    final now = YouthDevelopment.agingYearOf(career.inGameDate);
-    final rows = await _db
-        .customSelect(
-          'SELECT player_id, SUM(gain) AS g FROM growth_boosts '
-          'WHERE career_id = ? AND aging_year < ? AND player_id > 0 '
-          'GROUP BY player_id ORDER BY player_id',
-          variables: [Variable<int>(careerId), Variable<int>(now)],
-          readsFrom: {_db.growthBoosts},
-        )
-        .get();
-    return {
-      for (final r in rows)
-        if (_sqlInt(r.data['g']) > 0)
-          _sqlInt(r.data['player_id']): _sqlInt(r.data['g']),
-    };
+    return CareerStarts(byPlayer, marked: marked);
   }
 
   /// Adds the youth game time of [careerId]'s players (youth teams stage
@@ -2668,13 +2655,17 @@ class DriftCompetitionRepository implements CompetitionRepository {
     int careerId,
     Set<int> markedCycles,
     Map<int, int> byPlayer,
-    Map<int, int> marked,
-  ) async {
+    Map<int, int> marked, {
+    int? asOfAgingYear,
+  }) async {
     final career = await (_db.select(
       _db.careers,
     )..where((t) => t.id.equals(careerId))).getSingleOrNull();
     if (career == null) return;
-    final now = YouthDevelopment.agingYearOf(career.inGameDate);
+    final today = YouthDevelopment.agingYearOf(career.inGameDate);
+    final now = asOfAgingYear == null || asOfAgingYear > today
+        ? today
+        : asOfAgingYear;
     final isMarked = markedCycles.isEmpty
         ? '0'
         : 'cycle IN (${_sqlIntList(markedCycles)})';

@@ -21439,89 +21439,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get developmentTitle => 'Rozvoj';
 
   @override
-  String get developmentBalance => 'Body rozvoje';
-
-  @override
-  String get developmentPlayers => 'Hráči k tréninku';
-
-  @override
-  String developmentEarnedSpent(int earned, int spent) {
-    return 'Získáno $earned, utraceno $spent';
-  }
-
-  @override
-  String developmentCycleSlots(int used, int max) {
-    return 'Trénováno v tomto cyklu $used z $max';
-  }
-
-  @override
-  String get developmentRulesTitle => 'Jak fungují body rozvoje';
-
-  @override
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  ) {
-    return 'Získáte je výsledky. $win za soutěžní výhru, $finals za závěrečný turnaj, $knockout navíc za výhru ve vyřazovací fázi, $title za titul, $youthTitle za titul mládeže a $youthFinal za prohrané finále mládeže.';
-  }
-
-  @override
-  String developmentRulesSpend(int players, int perPlayer) {
-    return 'Každý cyklus můžete trénovat až $players hráče, každého nejvýš o +$perPlayer. Trénink přidá 1 ke každé vlastnosti od příštího prosince.';
-  }
-
-  @override
-  String developmentRulesCost(int age) {
-    return 'Nejméně stojí mladí pracanti. Nikoho staršího než $age trénovat nelze a každý hráč má svůj strop.';
-  }
-
-  @override
-  String get developmentRulesRead =>
-      'Hodnocení u každého jména je názor vašeho skauta na jeho rozvoj. Zpřesní se, jakmile za vás odehraje zápasy.';
-
-  @override
-  String developmentTrain(int cost) {
-    return '+1 za $cost';
-  }
-
-  @override
-  String developmentPending(int gain) {
-    return '+$gain od prosince';
-  }
-
-  @override
-  String developmentThisCycle(int gain, int max) {
-    return '$gain z $max v tomto cyklu';
-  }
-
-  @override
-  String get developmentTooOld => 'Příliš starý na trénink';
-
-  @override
-  String get developmentAtCeiling => 'Na svém stropu';
-
-  @override
-  String get developmentPlayerDone => 'Pro tento cyklus hotovo';
-
-  @override
-  String get developmentSquadFull => 'Místa cyklu obsazena';
-
-  @override
-  String get developmentTooExpensive => 'Málo bodů';
-
-  @override
-  String developmentTrained(String name) {
-    return '$name získá +1 od prosince';
-  }
-
-  @override
-  String get developmentEmpty => 'Žádní hráči k tréninku.';
-
-  @override
   String get growthReadCoasting => 'Spoléhá na talent';
 
   @override
@@ -21548,5 +21465,21 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get playerTrainGrowth => 'Trénovat za body rozvoje';
+  String get playerGrowthHistoryTitle => 'Vývoj po letech';
+
+  @override
+  String playerGrowthHistoryAgeCaps(int age, int caps) {
+    String _temp0 = intl.Intl.pluralLogic(
+      caps,
+      locale: localeName,
+      other: '$caps startů',
+      few: '$caps starty',
+      one: '1 start',
+    );
+    return 'Věk $age · $_temp0';
+  }
+
+  @override
+  String get playerGrowthHistoryNote =>
+      'Hodnocení na konci každé sezóny; u této sezóny dnešní.';
 }

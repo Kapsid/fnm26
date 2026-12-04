@@ -20307,89 +20307,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get developmentTitle => '育成';
 
   @override
-  String get developmentBalance => '育成ポイント';
-
-  @override
-  String get developmentPlayers => '育成対象の選手';
-
-  @override
-  String developmentEarnedSpent(int earned, int spent) {
-    return '獲得 $earned、使用 $spent';
-  }
-
-  @override
-  String developmentCycleSlots(int used, int max) {
-    return 'このサイクルの育成 $used/$max';
-  }
-
-  @override
-  String get developmentRulesTitle => '育成ポイントの仕組み';
-
-  @override
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  ) {
-    return '結果で獲得します。公式戦の勝利ごとに$win、本大会出場ごとに$finals、そこでのノックアウト勝利ごとにさらに$knockout、タイトルごとに$title、ユースのタイトルごとに$youthTitle、ユース決勝の敗戦ごとに$youthFinal。';
-  }
-
-  @override
-  String developmentRulesSpend(int players, int perPlayer) {
-    return '各サイクルで最大$players人を育成でき、1人あたり最大+$perPlayerです。育成は次の12月から全能力に1を加えます。';
-  }
-
-  @override
-  String developmentRulesCost(int age) {
-    return '若くて努力家の選手ほど安く済みます。$age歳を超える選手は育成できず、どの選手にも上限があります。';
-  }
-
-  @override
-  String get developmentRulesRead =>
-      '名前の横の評価は、スカウトが見た成長の見込みです。代表でプレーすると確かになります。';
-
-  @override
-  String developmentTrain(int cost) {
-    return '$costで+1';
-  }
-
-  @override
-  String developmentPending(int gain) {
-    return '12月から+$gain';
-  }
-
-  @override
-  String developmentThisCycle(int gain, int max) {
-    return 'このサイクル $gain/$max';
-  }
-
-  @override
-  String get developmentTooOld => '育成には年齢が高すぎる';
-
-  @override
-  String get developmentAtCeiling => '上限に到達';
-
-  @override
-  String get developmentPlayerDone => 'このサイクルは完了';
-
-  @override
-  String get developmentSquadFull => 'サイクルの枠が埋まっています';
-
-  @override
-  String get developmentTooExpensive => 'ポイント不足';
-
-  @override
-  String developmentTrained(String name) {
-    return '$nameは12月から+1';
-  }
-
-  @override
-  String get developmentEmpty => '育成できる選手がいません。';
-
-  @override
   String get growthReadCoasting => '才能頼み';
 
   @override
@@ -20416,5 +20333,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get playerTrainGrowth => '育成ポイントで鍛える';
+  String get playerGrowthHistoryTitle => '年ごとの成長';
+
+  @override
+  String playerGrowthHistoryAgeCaps(int age, int caps) {
+    return '$age歳 · $capsキャップ';
+  }
+
+  @override
+  String get playerGrowthHistoryNote => '各シーズン終了時の総合値。今シーズンは現在の値です。';
 }

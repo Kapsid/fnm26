@@ -21006,89 +21006,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get developmentTitle => 'Fejlődés';
 
   @override
-  String get developmentBalance => 'Fejlődési pontok';
-
-  @override
-  String get developmentPlayers => 'Edzhető játékosok';
-
-  @override
-  String developmentEarnedSpent(int earned, int spent) {
-    return 'Szerzett $earned, elköltött $spent';
-  }
-
-  @override
-  String developmentCycleSlots(int used, int max) {
-    return 'Ebben a ciklusban edzett $used/$max';
-  }
-
-  @override
-  String get developmentRulesTitle => 'Így működnek a fejlődési pontok';
-
-  @override
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  ) {
-    return 'Eredményekkel szerzed őket. $win minden tétmeccs-győzelemért, $finals minden tornáért, további $knockout minden ottani egyenes kieséses győzelemért, $title minden címért, $youthTitle minden utánpótlás-címért és $youthFinal minden elvesztett utánpótlásdöntőért.';
-  }
-
-  @override
-  String developmentRulesSpend(int players, int perPlayer) {
-    return 'Ciklusonként legfeljebb $players játékost edzhetsz, mindegyiket legfeljebb +$perPlayer értékkel. Az edzés a következő decembertől 1-gyel növeli minden képességét.';
-  }
-
-  @override
-  String developmentRulesCost(int age) {
-    return 'A fiatal, szorgalmas játékosok a legolcsóbbak. $age év felett senki sem edzhető, és minden játékosnak van plafonja.';
-  }
-
-  @override
-  String get developmentRulesRead =>
-      'A nevek melletti értékelés a megfigyelőd véleménye a fejlődéséről. Pontosabb lesz, ha már játszott nálad.';
-
-  @override
-  String developmentTrain(int cost) {
-    return '+1 $cost pontért';
-  }
-
-  @override
-  String developmentPending(int gain) {
-    return '+$gain decembertől';
-  }
-
-  @override
-  String developmentThisCycle(int gain, int max) {
-    return '$gain/$max ebben a ciklusban';
-  }
-
-  @override
-  String get developmentTooOld => 'Túl idős az edzéshez';
-
-  @override
-  String get developmentAtCeiling => 'Elérte a plafonját';
-
-  @override
-  String get developmentPlayerDone => 'Ebben a ciklusban kész';
-
-  @override
-  String get developmentSquadFull => 'A ciklus helyei beteltek';
-
-  @override
-  String get developmentTooExpensive => 'Nincs elég pont';
-
-  @override
-  String developmentTrained(String name) {
-    return '$name decembertől +1-et kap';
-  }
-
-  @override
-  String get developmentEmpty => 'Nincs edzhető játékos.';
-
-  @override
   String get growthReadCoasting => 'A tehetségéből él';
 
   @override
@@ -21115,5 +21032,14 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get playerTrainGrowth => 'Edzés fejlődési pontokkal';
+  String get playerGrowthHistoryTitle => 'Fejlődés évről évre';
+
+  @override
+  String playerGrowthHistoryAgeCaps(int age, int caps) {
+    return '$age éves · $caps válogatottság';
+  }
+
+  @override
+  String get playerGrowthHistoryNote =>
+      'Összesített érték minden szezon végén; az ideinél a mai.';
 }

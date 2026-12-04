@@ -22,7 +22,6 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/club/club_form.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
-import 'package:fnm/domain/services/player/growth_points.dart';
 import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/domain/services/player/international_retirement.dart';
 import 'package:fnm/domain/services/player/learned_positions.dart';
@@ -37,7 +36,8 @@ import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/player/club_history_card.dart';
 import 'package:fnm/features/player/club_history_providers.dart';
-import 'package:fnm/features/player/development_screen.dart';
+import 'package:fnm/features/player/growth_history.dart';
+import 'package:fnm/features/player/growth_read.dart';
 import 'package:fnm/features/squad/youth_development_card.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart'
     show clubStandingLabel;
@@ -81,9 +81,6 @@ typedef _PlayerView = ({
 
   /// The save's custom world, if any, for the potential read.
   WorldZoneData? world,
-
-  /// The manager's nation: its players can be trained with growth points.
-  int? myNationId,
 });
 typedef _PlayerArg = ({int careerId, int playerId});
 
@@ -167,7 +164,6 @@ _playerDetailProvider = FutureProvider.autoDispose
           ? null
           : await ref.watch(careerWorldZoneProvider(career.id).future);
       return (
-        myNationId: career?.nationId,
         world: world,
         intlRetirement: retirement,
         saveSeed: career?.rngSeed ?? 0,
@@ -194,6 +190,7 @@ void invalidatePlayerDetails(Ref ref) {
   ref
     ..invalidate(_playerDetailProvider)
     ..invalidate(clubHistoryProvider)
+    ..invalidate(growthHistoryProvider)
     ..invalidate(clubCareerEndProvider)
     ..invalidate(playerAwardsProvider);
 }
@@ -247,9 +244,6 @@ class PlayerDetailScreen extends ConsumerWidget {
 
   /// The development read ("Hard worker", "Coasting").
   static const Key growthReadKey = Key('player.growthRead');
-
-  /// The link to the Development screen, for the manager's own players.
-  static const Key trainKey = Key('player.train');
   static const Key headerKey = Key('player.header');
   static const Key tabOverviewKey = Key('player.tab.overview');
   static const Key tabStatsKey = Key('player.tab.stats');
@@ -371,7 +365,8 @@ List<Widget> _spaced(List<Widget> blocks) => [
 /// - Overview: abilities, recent form, form and fitness now, traits, and his
 ///   club with the facts about him (position, age, potential, value).
 /// - Stats: his international record.
-/// - Career: honours, club history and every international match.
+/// - Career: honours, development by year, club history and every
+///   international match.
 ({
   Widget header,
   List<Widget> overview,
@@ -534,24 +529,12 @@ _playerSections(
               ),
             // How he develops: the scout's read of his drive and ceiling
             // (spec 2026-12-05-player-growth-design), never a number.
-            if (p.age <= GrowthPoints.maxAge)
+            if (p.age <= growthReadMaxAge)
               KeyedSubtree(
                 key: PlayerDetailScreen.growthReadKey,
                 child: _growthFact(l, view, p),
               ),
             _fact(l.playerValue, PlayerDetailScreen.money(p.value)),
-            if (p.nationId == view.myNationId && p.age <= GrowthPoints.maxAge)
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: TextButton.icon(
-                  key: PlayerDetailScreen.trainKey,
-                  icon: const Icon(Icons.trending_up_rounded, size: 18),
-                  label: Text(l.playerTrainGrowth),
-                  onPressed: () => context.push(
-                    '${Routes.development}?careerId=$careerId',
-                  ),
-                ),
-              ),
           ],
         ),
       ),
@@ -585,6 +568,8 @@ _playerSections(
     ],
     career: [
       _TrophyCabinet(careerId: careerId, playerId: p.id),
+      // His overall season by season, derived from the save (no storage).
+      GrowthHistoryCard(careerId: careerId, playerId: p.id),
       ClubHistoryCard(careerId: careerId, playerId: p.id),
       if (view.history.isNotEmpty)
         ProfileBlock(

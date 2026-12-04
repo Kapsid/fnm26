@@ -32454,155 +32454,7 @@
   },
   "developmentTitle": "Development",
   "@developmentTitle": {
-    "description": "Player growth: the Development screen title, and the player page fact label for how a player develops."
-  },
-  "developmentBalance": "Growth points",
-  "@developmentBalance": {
-    "description": "Player growth: label of the growth points balance."
-  },
-  "developmentPlayers": "Players to train",
-  "@developmentPlayers": {
-    "description": "Player growth: heading of the list of players who can be trained."
-  },
-  "developmentEarnedSpent": "Earned {earned}, spent {spent}",
-  "@developmentEarnedSpent": {
-    "description": "Player growth: growth points earned and spent in the save.",
-    "placeholders": {
-      "earned": {
-        "type": "int"
-      },
-      "spent": {
-        "type": "int"
-      }
-    }
-  },
-  "developmentCycleSlots": "Trained this cycle {used} of {max}",
-  "@developmentCycleSlots": {
-    "description": "Player growth: how many players have been trained this cycle, of the most allowed.",
-    "placeholders": {
-      "used": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "developmentRulesTitle": "How growth points work",
-  "@developmentRulesTitle": {
-    "description": "Player growth: heading of the rules card."
-  },
-  "developmentRulesEarn": "Earn them with results. {win} per competitive win, {finals} per finals tournament, {knockout} more per knockout win there, {title} per title, {youthTitle} per youth title and {youthFinal} per youth final lost.",
-  "@developmentRulesEarn": {
-    "description": "Player growth: how growth points are earned, with the points per event.",
-    "placeholders": {
-      "win": {
-        "type": "int"
-      },
-      "finals": {
-        "type": "int"
-      },
-      "knockout": {
-        "type": "int"
-      },
-      "title": {
-        "type": "int"
-      },
-      "youthTitle": {
-        "type": "int"
-      },
-      "youthFinal": {
-        "type": "int"
-      }
-    }
-  },
-  "developmentRulesSpend": "Each cycle you can train up to {players} players, each by up to +{perPlayer}. Training adds 1 to every attribute from the next December.",
-  "@developmentRulesSpend": {
-    "description": "Player growth: how many players can be trained per cycle and by how much.",
-    "placeholders": {
-      "players": {
-        "type": "int"
-      },
-      "perPlayer": {
-        "type": "int"
-      }
-    }
-  },
-  "developmentRulesCost": "Young, hard-working players cost the least. Nobody over {age} can be trained, and every player has a ceiling.",
-  "@developmentRulesCost": {
-    "description": "Player growth: what makes training cheap, the age limit and the ceiling.",
-    "placeholders": {
-      "age": {
-        "type": "int"
-      }
-    }
-  },
-  "developmentRulesRead": "The read beside each name is your scout's view of how he develops. It firms up once he has played for you.",
-  "@developmentRulesRead": {
-    "description": "Player growth: what the development read beside each name means."
-  },
-  "developmentTrain": "+1 for {cost}",
-  "@developmentTrain": {
-    "description": "Player growth: button that buys +1 for a player, with its cost in growth points.",
-    "placeholders": {
-      "cost": {
-        "type": "int"
-      }
-    }
-  },
-  "developmentPending": "+{gain} from December",
-  "@developmentPending": {
-    "description": "Player growth: training bought this year, which counts from the next December.",
-    "placeholders": {
-      "gain": {
-        "type": "int"
-      }
-    }
-  },
-  "developmentThisCycle": "{gain} of {max} this cycle",
-  "@developmentThisCycle": {
-    "description": "Player growth: training a player has had this cycle, of the most allowed.",
-    "placeholders": {
-      "gain": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "developmentTooOld": "Too old to train",
-  "@developmentTooOld": {
-    "description": "Player growth: why a player cannot be trained (too old)."
-  },
-  "developmentAtCeiling": "At his ceiling",
-  "@developmentAtCeiling": {
-    "description": "Player growth: why a player cannot be trained (he has reached his ceiling)."
-  },
-  "developmentPlayerDone": "Done this cycle",
-  "@developmentPlayerDone": {
-    "description": "Player growth: why a player cannot be trained (he has had the most this cycle)."
-  },
-  "developmentSquadFull": "Cycle places taken",
-  "@developmentSquadFull": {
-    "description": "Player growth: why a player cannot be trained (the cycle's places are taken by other players)."
-  },
-  "developmentTooExpensive": "Not enough points",
-  "@developmentTooExpensive": {
-    "description": "Player growth: why a player cannot be trained (not enough growth points)."
-  },
-  "developmentTrained": "{name} gains +1 from December",
-  "@developmentTrained": {
-    "description": "Player growth: confirmation after training a player.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "developmentEmpty": "No players to train.",
-  "@developmentEmpty": {
-    "description": "Player growth: the Development screen with nobody to train."
+    "description": "Player growth: the player page fact label for how a player develops."
   },
   "growthReadCoasting": "Coasting",
   "@growthReadCoasting": {
@@ -32641,8 +32493,24 @@
       }
     }
   },
-  "playerTrainGrowth": "Train with growth points",
-  "@playerTrainGrowth": {
-    "description": "Player growth: player page button that opens the Development screen."
+  "playerGrowthHistoryTitle": "Development by year",
+  "@playerGrowthHistoryTitle": {
+    "description": "Player page, Career tab: heading of the player's overall season by season (a small chart and a list)."
+  },
+  "playerGrowthHistoryAgeCaps": "Age {age} · {caps, plural, one{1 cap} other{{caps} caps}}",
+  "@playerGrowthHistoryAgeCaps": {
+    "description": "Player page development history: one season's line under the club, his age that season and his international matches that season.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      },
+      "caps": {
+        "type": "int"
+      }
+    }
+  },
+  "playerGrowthHistoryNote": "Overall at the end of each season; this season's is today's.",
+  "@playerGrowthHistoryNote": {
+    "description": "Player page development history: what each number is (the overall at the end of each season, and today for the season under way)."
   }
 }

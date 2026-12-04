@@ -909,7 +909,17 @@ abstract interface class CompetitionRepository {
   /// Total tournament STARTS per player across the whole save (every nation),
   /// for the career-development bonus — a player who has started many matches
   /// grows a touch. Keyed by player id.
-  Future<Map<int, int>> careerStartsByPlayer(int careerId);
+  ///
+  /// With [asOfAgingYear], the game time that had banked by the end of that
+  /// aging year (just before the December step into the next): only
+  /// competitions finished before then, and youth credit of earlier aging
+  /// years (a year's own youth credit banks at that step). The player
+  /// page's development history reads each past year this way, so it shows
+  /// what the save actually did without storing it.
+  Future<Map<int, int>> careerStartsByPlayer(
+    int careerId, {
+    int? asOfAgingYear,
+  });
 
   /// All-time most STARTS in competitions of [kind] (e.g. World Cup finals),
   /// across every nation and edition (most starts first) — for the records

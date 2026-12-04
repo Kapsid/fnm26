@@ -61,4 +61,9 @@ abstract final class YouthDevelopment {
     final years = d.year - _startYear + (d.month >= _developmentMonth ? 1 : 0);
     return years.clamp(0, 600);
   }
+
+  /// When aging year [year] begins: the first of its December (the save's
+  /// first day, at the latest, for year 0), the inverse of [agingYearOf].
+  static DateTime agingYearStart(int year) =>
+      DateTime(_startYear + year - 1, _developmentMonth);
 }

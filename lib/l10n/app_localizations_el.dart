@@ -21174,89 +21174,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get developmentTitle => 'Εξέλιξη';
 
   @override
-  String get developmentBalance => 'Πόντοι εξέλιξης';
-
-  @override
-  String get developmentPlayers => 'Παίκτες για προπόνηση';
-
-  @override
-  String developmentEarnedSpent(int earned, int spent) {
-    return 'Κερδήθηκαν $earned, ξοδεύτηκαν $spent';
-  }
-
-  @override
-  String developmentCycleSlots(int used, int max) {
-    return 'Προπονήθηκαν σε αυτόν τον κύκλο $used από $max';
-  }
-
-  @override
-  String get developmentRulesTitle => 'Πώς λειτουργούν οι πόντοι εξέλιξης';
-
-  @override
-  String developmentRulesEarn(
-    int win,
-    int finals,
-    int knockout,
-    int title,
-    int youthTitle,
-    int youthFinal,
-  ) {
-    return 'Τους κερδίζεις με αποτελέσματα. $win ανά επίσημη νίκη, $finals ανά τελική φάση, $knockout επιπλέον ανά νίκη στα νοκ άουτ εκεί, $title ανά τίτλο, $youthTitle ανά τίτλο νέων και $youthFinal ανά χαμένο τελικό νέων.';
-  }
-
-  @override
-  String developmentRulesSpend(int players, int perPlayer) {
-    return 'Σε κάθε κύκλο μπορείς να προπονήσεις έως $players παίκτες, τον καθένα έως +$perPlayer. Η προπόνηση προσθέτει 1 σε κάθε χαρακτηριστικό από τον επόμενο Δεκέμβριο.';
-  }
-
-  @override
-  String developmentRulesCost(int age) {
-    return 'Οι νέοι εργατικοί κοστίζουν λιγότερο. Κανείς πάνω από $age δεν προπονείται, και κάθε παίκτης έχει ταβάνι.';
-  }
-
-  @override
-  String get developmentRulesRead =>
-      'Η εκτίμηση δίπλα σε κάθε όνομα είναι η γνώμη του σκάουτ σου για την εξέλιξή του. Γίνεται πιο σίγουρη όταν παίξει για σένα.';
-
-  @override
-  String developmentTrain(int cost) {
-    return '+1 για $cost';
-  }
-
-  @override
-  String developmentPending(int gain) {
-    return '+$gain από τον Δεκέμβριο';
-  }
-
-  @override
-  String developmentThisCycle(int gain, int max) {
-    return '$gain από $max σε αυτόν τον κύκλο';
-  }
-
-  @override
-  String get developmentTooOld => 'Πολύ μεγάλος για προπόνηση';
-
-  @override
-  String get developmentAtCeiling => 'Στο ταβάνι του';
-
-  @override
-  String get developmentPlayerDone => 'Τέλος για αυτόν τον κύκλο';
-
-  @override
-  String get developmentSquadFull => 'Οι θέσεις του κύκλου πιάστηκαν';
-
-  @override
-  String get developmentTooExpensive => 'Δεν φτάνουν οι πόντοι';
-
-  @override
-  String developmentTrained(String name) {
-    return 'Ο $name παίρνει +1 από τον Δεκέμβριο';
-  }
-
-  @override
-  String get developmentEmpty => 'Κανένας παίκτης για προπόνηση.';
-
-  @override
   String get growthReadCoasting => 'Ζει από το ταλέντο';
 
   @override
@@ -21283,5 +21200,20 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get playerTrainGrowth => 'Προπόνηση με πόντους εξέλιξης';
+  String get playerGrowthHistoryTitle => 'Εξέλιξη ανά έτος';
+
+  @override
+  String playerGrowthHistoryAgeCaps(int age, int caps) {
+    String _temp0 = intl.Intl.pluralLogic(
+      caps,
+      locale: localeName,
+      other: '$caps συμμετοχές',
+      one: '1 συμμετοχή',
+    );
+    return 'Ηλικία $age · $_temp0';
+  }
+
+  @override
+  String get playerGrowthHistoryNote =>
+      'Συνολική αξιολόγηση στο τέλος κάθε σεζόν· για αυτή τη σεζόν, η σημερινή.';
 }

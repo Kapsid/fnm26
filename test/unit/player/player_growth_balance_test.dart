@@ -9,7 +9,6 @@ import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
-import 'package:fnm/domain/services/player/growth_difficulty.dart';
 import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/domain/services/player/player_aging.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
@@ -292,21 +291,6 @@ void main() {
         idle += PlayerLifecycle.withCareerDev(lo, 30).overall - lo.overall;
       }
       expect(driven, greaterThan(idle));
-    });
-
-    test('growth points are added on top, banked or not at all', () {
-      final p = player(
-        id: 4242,
-        nationId: 1,
-        position: PlayerPosition.cm,
-        age: 20,
-        attributes: flatAttributes(60),
-      );
-      expect(PlayerLifecycle.withCareerDev(p, 0, boost: 2).overall, 62);
-      final starts = CareerStarts({4242: 0}, boosts: {4242: 2});
-      expect(PlayerLifecycle.boostOf(starts, 4242), 2);
-      expect(PlayerLifecycle.boostOf(const {4242: 3}, 4242), 0);
-      expect(PlayerLifecycle.withCareerDev(p, 0), p);
     });
   });
 }

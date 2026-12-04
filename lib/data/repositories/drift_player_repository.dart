@@ -1388,7 +1388,6 @@ class DriftPlayerRepository implements PlayerRepository {
       agedOnly,
       careerStartsByPlayer[id] ?? 0,
       markedStarts: PlayerLifecycle.markedStartsOf(careerStartsByPlayer, id),
-      boost: PlayerLifecycle.boostOf(careerStartsByPlayer, id),
       minutesFactor: PlayerLifecycle.minutesFactorFor(
         agedOnly,
         agingYears,
