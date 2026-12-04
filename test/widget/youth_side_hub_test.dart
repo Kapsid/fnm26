@@ -333,6 +333,9 @@ void main() {
     await closePopups(tester);
     expect(find.textContaining('Play U-21 against'), findsOneWidget);
     expect(find.byKey(YouthWindowHubCard.cardKey), findsOneWidget);
+    // The top bar's "Next" shows the youth match waiting today, not the
+    // senior fixture.
+    expect(find.byKey(const ValueKey('tabletTopBar.youthNext')), findsOneWidget);
     await shot(tester, 'tablet_01_hub');
     await pumpRoute(
       tester,

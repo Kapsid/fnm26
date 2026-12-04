@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -11,9 +12,16 @@ import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/domain/entities/fixture.dart';
+import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/hub/hub_event_button.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/messages/message_providers.dart';
+import 'package:fnm/features/squad/youth_competition_cards.dart'
+    show youthEditionLabel;
+import 'package:fnm/features/squad/youth_competition_providers.dart'
+    show youthPendingMatchProvider;
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet_text.dart';
 import 'package:fnm/shared/widgets/flag_disc.dart';
@@ -119,6 +127,12 @@ class TabletTopBar extends ConsumerWidget {
     final unread = ref.watch(unreadMessagesProvider(careerId)).valueOrNull ?? 0;
     final nation = hub?.nations[hub.career.nationId];
     final next = hub?.next;
+    // A youth match waiting for the manager today is what comes next: the
+    // clock stopped for it, and the main button already plays it (owner,
+    // 2026-12-04: the bar showed only the senior fixture).
+    final youth = ref.watch(youthTeamsEnabledProvider)
+        ? ref.watch(youthPendingMatchProvider(careerId)).valueOrNull
+        : null;
     final tint = nation == null
         ? TopBarTint.none
         : TopBarTint.of(nation.primaryColor, nation.secondaryColor);
@@ -153,7 +167,19 @@ class TabletTopBar extends ConsumerWidget {
           // The chip takes ALL the free space and sits at its left. Sharing
           // it with a Spacer gave it half, and it ellipsised long before the
           // bar was full.
-          if (hub != null && next != null) ...[
+          if (hub != null && youth != null) ...[
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: _YouthNextChip(
+                  hub: hub,
+                  match: youth,
+                  careerId: careerId,
+                ),
+              ),
+            ),
+          ] else if (hub != null && next != null) ...[
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Align(
@@ -226,6 +252,79 @@ class _NextChip extends StatelessWidget {
         ),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
+      ),
+    );
+  }
+}
+
+/// The "Next" chip for a youth match waiting today: the side's badge, the
+/// two teams, the championship and the day. Tapping it opens the side's hub.
+class _YouthNextChip extends StatelessWidget {
+  const _YouthNextChip({
+    required this.hub,
+    required this.match,
+    required this.careerId,
+  });
+
+  /// The chip's key, for tests.
+  static const Key chipKey = ValueKey('tabletTopBar.youthNext');
+
+  final HubData hub;
+  final YouthMatch match;
+  final int careerId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final mine = TeamId.nationOf(match.home) == hub.career.nationId
+        ? match.home
+        : match.away;
+    final level = TeamId.levelOf(mine);
+    String name(int team) =>
+        hub.nations[TeamId.nationOf(team)]?.name ?? l.hubUnknown;
+    return InkWell(
+      key: chipKey,
+      borderRadius: AppRadii.lgAll,
+      onTap: () => context.go(
+        '${Routes.youthSide}?careerId=$careerId&team=${level.name}',
+      ),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: AppColors.surfaceContainerLow,
+          borderRadius: AppRadii.lgAll,
+          border: Border.all(color: youthAccent(level)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('${l.topBarNext}  ', style: TabletText.barMeta),
+            YouthLevelBadge(level, dense: true),
+            const SizedBox(width: AppSpacing.sm),
+            Flexible(
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text:
+                          '${name(match.home)} ${l.hubVs.toLowerCase()} '
+                          '${name(match.away)}',
+                      style: TabletText.barStrong,
+                    ),
+                    TextSpan(
+                      text:
+                          '  ${youthEditionLabel(l, match.edition)}, '
+                          '${AppDate.dayMonth(context, match.date)}',
+                      style: TabletText.barMeta,
+                    ),
+                  ],
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
