@@ -324,8 +324,10 @@ Future<void> setYouthRunBy(
     return;
   }
   await repo.save(careerId, teamId, setup.runningBy(by));
-  if (by == YouthRunBy.coach) {
-    await ref.read(youthPoolServiceProvider).review(careerId, force: true);
+  if (by == YouthRunBy.coach &&
+      await ref.read(youthPoolServiceProvider).review(careerId, force: true)) {
+    // His cut is out of the pools, the pyramid and the watchlist too.
+    invalidateYouthPools(ref.invalidate, careerId);
   }
   invalidateYouthSide(ref, careerId);
 }

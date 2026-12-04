@@ -46,17 +46,20 @@ class YouthPoolService {
   }
 
   /// Reviews both of [careerId]'s youth sides, once per aging year each.
-  /// [force] reviews a side again (just handed to the coach). Callers that show
-  /// the pools refresh them afterwards from their own ref.
-  Future<void> review(int careerId, {bool force = false}) async {
+  /// [force] reviews a side again (just handed to the coach). Whether any
+  /// side was reviewed: its cut (or its nudge) changes what the pools and
+  /// the hub show, so callers that show them refresh them from their own ref
+  /// ([invalidateYouthPools]) when it is true.
+  Future<bool> review(int careerId, {bool force = false}) async {
     final comp = _ref.read(competitionRepositoryProvider);
     final pools = await _read(youthPoolsProvider(careerId).future);
-    if (pools == null) return;
+    if (pools == null) return false;
     final teams = await _read(youthTeamsProvider(careerId).future);
     final repo = _ref.read(youthTeamRepositoryProvider);
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
-    if (career == null) return;
+    if (career == null) return false;
     final l = _ref.read(appLocalizationsProvider);
+    var reviewed = false;
     final coachTier = await _read(youthCoachTierProvider(careerId).future);
     for (final team in teams) {
       final kind = reviewKind(team.teamId, pools.agingYears);
@@ -65,6 +68,7 @@ class YouthPoolService {
         reviewPrefix(team.teamId),
       )).where((k) => k.careerId == careerId).isEmpty;
       await comp.markDrawWatched(careerId, 0, kind);
+      reviewed = true;
       final pool = YouthPools.of(pools.split, team.level);
       final max = YouthPools.maxPool(team.level);
       if (pool.length <= max) {
@@ -131,6 +135,7 @@ class YouthPoolService {
         );
       }
     }
+    return reviewed;
   }
 
   /// Takes the depth boys of the U-21 [pool] in their last youth year into
@@ -189,6 +194,16 @@ class YouthPoolService {
     );
   }
 }
+
+/// Refreshes everything that reads the youth pools of [careerId] after a
+/// release (the manager's or a coach's cut) or a review: the releases, and
+/// through them the pools, the squads picked from them, the hub's over-cap
+/// card, the pyramid and the watchlist, which all leave released players
+/// out. Pass a ref's `invalidate` ([Ref] or [WidgetRef]).
+void invalidateYouthPools(
+  void Function(ProviderOrFamily provider) invalidate,
+  int careerId,
+) => invalidate(youthReleasesProvider(careerId));
 
 /// The youth pool review and the manager's releases.
 final Provider<YouthPoolService> youthPoolServiceProvider = Provider(

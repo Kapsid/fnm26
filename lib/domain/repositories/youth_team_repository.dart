@@ -51,7 +51,9 @@ abstract interface class YouthTeamRepository {
   });
 
   /// Releases [playerIds] from the youth pools, as [teamId]'s decision at
-  /// [agingYear]. Final: any priority mark of theirs goes.
+  /// [agingYear]. Final: any priority mark of theirs goes, and they leave
+  /// both youth sides' named squads and picked elevens (never the senior
+  /// side's).
   Future<void> release(
     int careerId,
     int teamId,

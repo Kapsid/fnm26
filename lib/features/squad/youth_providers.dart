@@ -13,6 +13,7 @@ import 'package:fnm/domain/services/player/youth_depth.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
+import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/squad/youth_watch_providers.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 
@@ -60,8 +61,21 @@ youthPyramidProvider = FutureProvider.autoDispose.family<YouthPyramid, int>((
     depthFrom: depthFrom,
   );
 
-  final now = await pyramidAt(years);
-  final before = years <= 0 ? const <Player>[] : await pyramidAt(years - 1);
+  // Released from the youth pools (the manager's release sheet or a
+  // coach's cut, `youth_player_marks`): out of youth football for good, so
+  // out of the pyramid too, or he would come back in its levels, in "Knocking
+  // on the door" and on the watchlist. By the aging year he was let go in.
+  final releasedIn = await ref.watch(youthReleasesProvider(careerId).future);
+  final now = [
+    for (final p in await pyramidAt(years))
+      if (!releasedIn.containsKey(p.id)) p,
+  ];
+  final before = years <= 0
+      ? const <Player>[]
+      : [
+          for (final p in await pyramidAt(years - 1))
+            if ((releasedIn[p.id] ?? years) >= years) p,
+        ];
   final caps = {
     for (final c
         in await ref
@@ -88,12 +102,16 @@ youthPyramidProvider = FutureProvider.autoDispose.family<YouthPyramid, int>((
   }
 
   // Released this year: in last year's pyramid, gone from this one, and gone
-  // because he was let go rather than because he turned twenty-one.
+  // because he was let go (by the academy, or from the youth pools this
+  // year) rather than because he turned twenty-one.
   final present = {for (final p in now) p.id};
   final releasedByLevel = <YouthLevel, List<String>>{};
   for (final p in before) {
     if (present.contains(p.id)) continue;
-    if (!PlayerLifecycle.isReleasedBy(p.id, p.age + 1)) continue;
+    if (!PlayerLifecycle.isReleasedBy(p.id, p.age + 1) &&
+        releasedIn[p.id] != years) {
+      continue;
+    }
     final level = YouthLevel.forAge(p.age);
     if (level == null) continue;
     (releasedByLevel[level] ??= []).add(p.name);
@@ -159,6 +177,9 @@ youthShortlistProvider = FutureProvider.autoDispose
       if (career == null) return const [];
       final years = CareerService.agingYears(career);
       final pyramid = await ref.watch(youthPyramidProvider(careerId).future);
+      final poolReleased = await ref.watch(
+        youthReleasesProvider(careerId).future,
+      );
       final inPyramid = <int, Prospect>{
         for (final level in pyramid.byLevel.values)
           for (final p in level) p.player.id: p,
@@ -238,7 +259,9 @@ youthShortlistProvider = FutureProvider.autoDispose
         }
         out.add((
           mark: m,
-          status: PlayerLifecycle.isReleasedBy(m.playerId, ageNow)
+          status:
+              PlayerLifecycle.isReleasedBy(m.playerId, ageNow) ||
+                  poolReleased.containsKey(m.playerId)
               ? WatchedStatus.released
               : WatchedStatus.gone,
           player: null,

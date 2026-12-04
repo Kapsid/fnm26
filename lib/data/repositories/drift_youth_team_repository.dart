@@ -123,30 +123,58 @@ class DriftYouthTeamRepository implements YouthTeamRepository {
     int teamId,
     Iterable<int> playerIds, {
     required int agingYear,
-  }) => _db.transaction(() async {
-    for (final id in playerIds) {
-      // A promotion to the senior pool stays: the senior pool is not the
-      // youth sides' to change.
-      await (_db.delete(_db.youthPlayerMarks)..where(
-            (t) =>
-                t.careerId.equals(careerId) &
-                t.playerId.equals(id) &
-                t.kind.equals(YouthMarkKind.promote).not(),
-          ))
-          .go();
-      await _db
-          .into(_db.youthPlayerMarks)
-          .insert(
-            YouthPlayerMarksCompanion.insert(
-              careerId: careerId,
-              teamId: teamId,
-              playerId: id,
-              kind: const Value(YouthMarkKind.released),
-              agingYear: Value(agingYear),
-            ),
-          );
+  }) async {
+    final ids = playerIds.toSet();
+    if (ids.isEmpty) return;
+    await _db.transaction(() async {
+      for (final id in ids) {
+        // A promotion to the senior pool stays: the senior pool is not the
+        // youth sides' to change.
+        await (_db.delete(_db.youthPlayerMarks)..where(
+              (t) =>
+                  t.careerId.equals(careerId) &
+                  t.playerId.equals(id) &
+                  t.kind.equals(YouthMarkKind.promote).not(),
+            ))
+            .go();
+        await _db
+            .into(_db.youthPlayerMarks)
+            .insert(
+              YouthPlayerMarksCompanion.insert(
+                careerId: careerId,
+                teamId: teamId,
+                playerId: id,
+                kind: const Value(YouthMarkKind.released),
+                agingYear: Value(agingYear),
+              ),
+            );
+      }
+    });
+    // Out of both youth sides: a released man leaves the squad the manager
+    // named and the eleven he picked, or both would name a player no youth
+    // pool holds any more. The senior side is not the youth sides' to change.
+    final nationId = TeamId.nationOf(teamId);
+    for (final level in const [TeamLevel.u21, TeamLevel.u19]) {
+      final team = TeamId.of(nationId, level);
+      final squad = DriftSquadRepository(_db, team: team);
+      final named = await squad.callUps(careerId);
+      if (named.any(ids.contains)) {
+        await squad.setCallUps(careerId, named.difference(ids));
+      }
+      final tactics = DriftTacticsRepository(_db, team: team);
+      final tactic = await tactics.tacticForCareer(careerId);
+      if (tactic != null && tactic.lineup.any(ids.contains)) {
+        await tactics.saveTactic(
+          careerId,
+          tactic.copyWith(
+            lineup: [
+              for (final id in tactic.lineup) ids.contains(id) ? null : id,
+            ],
+          ),
+        );
+      }
     }
-  });
+  }
 
   @override
   Future<void> promote(

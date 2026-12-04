@@ -94,7 +94,13 @@ class MessageService {
     // Never allowed to break the inbox.
     if (_ref.read(youthTeamsEnabledProvider)) {
       try {
-        await _ref.read(youthPoolServiceProvider).review(careerId);
+        // A review that ran cut (or nudged about) pools a screen may be
+        // showing: the hub's over-cap card, the youth hub's counts and the
+        // pool screen read them again, or they would keep showing men the
+        // cut has already released, and no card for a pool now over.
+        if (await _ref.read(youthPoolServiceProvider).review(careerId)) {
+          invalidateYouthPools(_ref.invalidate, careerId);
+        }
       } on Object catch (e, st) {
         AppLog.error('youth pool review', e, st);
       }

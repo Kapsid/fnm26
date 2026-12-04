@@ -1279,6 +1279,25 @@ Where the build differs from the sections above, and why.
   careers now field U-21 / U-19 squads of 18 / 18 (Spain), 21 / 18
   (Czechia), 19 / 18 (San Marino), 16 / 18 (Liechtenstein); the short
   rule (U-19 floor 16) remains the fallback and no nation tried needs it.
+- **Releasing (fix, 2026-12-04, owner: "vyřazení mladíků je bugged")**:
+  the release marks were only read by the pools. A released boy came back
+  in the pyramid's levels, "Knocking on the door" and the watchlist (which
+  read him as still following); the pyramid, the watchlist and the pools
+  now all read `youthReleasesProvider` (the marks with their aging year), so
+  a released player is gone everywhere, and one let go this year is listed
+  under "Released this year". The hub load's review (inbox sync) cut and
+  marked without any screen reading the pools again: the hub kept no
+  over-cap card for a pool that had just gone over, and the pool screen
+  still listed men the coach had cut. `review` now says whether it ran and
+  its callers refresh through `invalidateYouthPools` (which invalidates the
+  releases, and the pools, squads, card, pyramid and watchlist follow). A
+  pool within its maximum opened its release sheet on an empty Suggested
+  list: the sheet now opens on All unless the pool is over, never suggests
+  a priority player, and counts only marks on men still in the pool. A
+  released man also leaves both youth sides' named squads and picked
+  elevens (never the senior side's). The elder depth ids release, persist
+  and stay out across the aging step like any other
+  (`test/widget/youth_release_test.dart`).
 - **Youth ground (2026-12-04)**: a youth match is played at one of the
   home nation's smaller static grounds (the lower half of its six biggest,
   never the national stadium), picked by fixture id; a neutral youth

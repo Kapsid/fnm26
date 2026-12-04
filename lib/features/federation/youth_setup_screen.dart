@@ -291,9 +291,7 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
         .read(youthPoolServiceProvider)
         .review(widget.careerId, force: true);
     if (!mounted) return;
-    ref
-      ..invalidate(youthPoolsProvider(widget.careerId))
-      ..invalidate(youthSquadsProvider(widget.careerId));
+    invalidateYouthPools(ref.invalidate, widget.careerId);
     setState(() => _busy = false);
     if (widget.onboarding) {
       context.go('${Routes.hub}?careerId=${widget.careerId}');
