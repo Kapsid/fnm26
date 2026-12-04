@@ -366,6 +366,33 @@ class _BugFlag extends StatelessWidget {
   }
 }
 
+/// A banner's flag with, in a youth match, the side's level beside it (see
+/// [MatchLevelTag]); the flag alone in a senior match.
+class _BugFlagLevel extends StatelessWidget {
+  const _BugFlagLevel(
+    this.code, {
+    required this.width,
+    required this.height,
+    this.tag = 9,
+  });
+
+  final String code;
+  final double width;
+  final double height;
+
+  /// The level tag's type size.
+  final double tag;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      _BugFlag(code, width: width, height: height),
+      MatchLevelTag(fontSize: tag, before: 4),
+    ],
+  );
+}
+
 /// The key of a score bug side's label that shows a nation's full name
 /// (rather than its code).
 const Key matchBugSideNameKey = Key('match.bugSide.name');
@@ -409,10 +436,18 @@ class _BugSide extends StatelessWidget {
     final flag = _BugFlag(code);
     final align = alignEnd ? Alignment.centerRight : Alignment.centerLeft;
     // The code scales down before it is ever cut: a long one still fits.
+    // A youth match's level follows the code ("USA U-21"), on its own
+    // small solid tag; a senior match draws the code alone.
     final codeLabel = FittedBox(
       fit: BoxFit.scaleDown,
       alignment: align,
-      child: Text(code, maxLines: 1, softWrap: false, style: _style),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(code, maxLines: 1, softWrap: false, style: _style),
+          const MatchLevelTag(before: 4),
+        ],
+      ),
     );
     final name = this.name;
     final text = Flexible(
@@ -796,7 +831,7 @@ class _GoalBanner extends StatelessWidget {
             Container(width: 3, color: color),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6),
-              child: Center(child: _BugFlag(code, width: 18, height: 12)),
+              child: Center(child: _BugFlagLevel(code, width: 18, height: 12)),
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),

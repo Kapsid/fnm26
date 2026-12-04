@@ -980,7 +980,8 @@ class _Side extends StatelessWidget {
             label,
             maxLines: 1,
             textAlign: TextAlign.center,
-            shortText: nationCodeLabel(code),
+            // A youth side's code keeps its level: "USA U-21".
+            shortText: matchSideCode(context, nationCodeLabel(code)),
             shrinkBeforeShortening: 1,
             style: AppTypography.titleMedium,
           ),

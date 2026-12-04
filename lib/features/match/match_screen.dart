@@ -61,6 +61,7 @@ import 'package:fnm/features/match/live_momentum.dart';
 import 'package:fnm/features/match/match_feedback.dart';
 import 'package:fnm/features/match/match_flow_charts.dart';
 import 'package:fnm/features/match/match_providers.dart';
+import 'package:fnm/features/match/match_team_level.dart';
 import 'package:fnm/features/match/penalty_order_sheet.dart';
 import 'package:fnm/features/match/pitch/match_dressing.dart';
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
@@ -1346,6 +1347,14 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// Full time's Share: the result as an image (square or story). The card
   /// shows a shootout's LEVEL score with the kicks beside it, not the extra
   /// goal [_finalScore] credits the winner with.
+  /// [child] marked with the level of the match's sides (see
+  /// [MatchTeamLevel]): read after the body is built, which pins the
+  /// preview.
+  Widget _withLevel(Widget child) => MatchTeamLevel(
+    level: MatchTeamLevel.ofTeam(_livePreview?.homeTeam.nationId ?? 0),
+    child: child,
+  );
+
   Widget _shareButton(MatchPreview preview, MatchResult r) {
     final data = matchShareData(
       context,
@@ -2444,830 +2453,927 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       // the result on the floor. Full time's Continue is the only exit.
       canPop: false,
       child: Scaffold(
-        body: previewAsync.when(
-          // Never kick off from a preview being worked out again: during a
-          // refresh the provider goes on handing out the previous one, and
-          // whatever this screen is handed first it plays to the end. Back
-          // from tactics with Kick off pressed quickly, that was the old XI,
-          // the old shape and the old plan.
-          skipLoadingOnRefresh: false,
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(child: Text(l.matchCouldNotLoad('$e'))),
-          data: (preview) {
-            if (preview == null) {
-              return Center(child: Text(l.matchNoUpcoming));
-            }
-            // Played from this attempt's own seed. The preview's result is
-            // the bare fixture seed's match, so it only stands at salt 0.
-            _result ??= _attemptSalt == 0 ? preview.result : _resim(preview);
-            _livePreview = preview;
-            // Loaded ahead of kick-off for the Pitch view's ground.
-            ref
-              ..watch(_groundWorksOf(preview))
-              ..watch(matchCareerSponsorProvider(widget.careerId));
-            _ensureLiveSetup(preview);
-            final r = _result!;
-            _stoppage = r.stoppage;
-            _ensureKnockoutSetup(preview, r);
-            // The tablet watches the Timeline for now; a phone the way the
-            // manager last chose, or, never having chosen, the way he picks
-            // before kick-off.
-            // Never having chosen, the manager is asked before kick-off, on
-            // a tablet as on a phone; the match waits for him.
-            final wanted = remembered.valueOrNull;
-            if (wanted != null && _mode == null && !asking) {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (mounted) _applyMode(preview, wanted);
-              });
-            }
-            final choosing =
-                _mode == null &&
-                !remembered.isLoading &&
-                _firstAskRead &&
-                (_firstAsk || wanted == null);
-            if (!_started && _mode != null) {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (mounted && !_started) _begin();
-              });
-            }
+        body: _withLevel(
+          previewAsync.when(
+            // Never kick off from a preview being worked out again: during a
+            // refresh the provider goes on handing out the previous one, and
+            // whatever this screen is handed first it plays to the end. Back
+            // from tactics with Kick off pressed quickly, that was the old XI,
+            // the old shape and the old plan.
+            skipLoadingOnRefresh: false,
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(child: Text(l.matchCouldNotLoad('$e'))),
+            data: (preview) {
+              if (preview == null) {
+                return Center(child: Text(l.matchNoUpcoming));
+              }
+              // Played from this attempt's own seed. The preview's result is
+              // the bare fixture seed's match, so it only stands at salt 0.
+              _result ??= _attemptSalt == 0 ? preview.result : _resim(preview);
+              _livePreview = preview;
+              // Loaded ahead of kick-off for the Pitch view's ground.
+              ref
+                ..watch(_groundWorksOf(preview))
+                ..watch(matchCareerSponsorProvider(widget.careerId));
+              _ensureLiveSetup(preview);
+              final r = _result!;
+              _stoppage = r.stoppage;
+              _ensureKnockoutSetup(preview, r);
+              // The tablet watches the Timeline for now; a phone the way the
+              // manager last chose, or, never having chosen, the way he picks
+              // before kick-off.
+              // Never having chosen, the manager is asked before kick-off, on
+              // a tablet as on a phone; the match waits for him.
+              final wanted = remembered.valueOrNull;
+              if (wanted != null && _mode == null && !asking) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) _applyMode(preview, wanted);
+                });
+              }
+              final choosing =
+                  _mode == null &&
+                  !remembered.isLoading &&
+                  _firstAskRead &&
+                  (_firstAsk || wanted == null);
+              if (!_started && _mode != null) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted && !_started) _begin();
+                });
+              }
 
-            final homeId = preview.homeTeam.nationId;
-            final awayId = preview.awayTeam.nationId;
-            String code(int id) => preview.nations[id]?.code ?? '??';
-            String name(int id) => preview.nations[id]?.name ?? 'Unknown';
+              final homeId = preview.homeTeam.nationId;
+              final awayId = preview.awayTeam.nationId;
+              String code(int id) => preview.nations[id]?.code ?? '??';
+              String name(int id) => preview.nations[id]?.name ?? 'Unknown';
 
-            // Extra-time events are the engine's own, minutes 91-120, so the
-            // clock reveals them like the ninety's.
-            //
-            // A goal the video referee goes on to chalk off is shown as the
-            // goal it looks like until his call (see [_provisional]): on
-            // the score, the scorers and the Timeline alike.
-            final ftNow = _fullTime;
-            final shown = [
-              for (final e in r.events)
-                if (!ftNow && _provisional(e))
-                  e.reviewed(VarReview.confirmed)
-                else if (_reached(e))
-                  e,
-            ];
-            final timelineEvents = [...shown]
-              ..sort((a, b) {
-                final byMin = a.minute.compareTo(b.minute);
-                return byMin != 0 ? byMin : a.stoppage.compareTo(b.stoppage);
-              });
-            final ft = _fullTime;
-            // Penalties given in play, for the Timeline and the stats. A
-            // scored one comes in with its goal; a saved or missed one is
-            // no event, so it comes in by its minute: the Timeline shows
-            // the minute on the clock whole, the 2D TV may not have staged
-            // it yet, so there it waits for the next.
-            final timelineNames = {
-              for (final p in [
-                ...preview.homeTeam.xi,
-                ...preview.awayTeam.xi,
-                ...preview.bench,
-                ...preview.opponentBench,
-              ])
-                p.id: p.name,
-            };
-            bool momentReached(int minute, int stoppage) {
-              if (ft) return true;
-              if (minute != _minute) return minute < _minute;
-              return _onPitch ? stoppage < _added : stoppage <= _added;
-            }
+              // Extra-time events are the engine's own, minutes 91-120, so the
+              // clock reveals them like the ninety's.
+              //
+              // A goal the video referee goes on to chalk off is shown as the
+              // goal it looks like until his call (see [_provisional]): on
+              // the score, the scorers and the Timeline alike.
+              final ftNow = _fullTime;
+              final shown = [
+                for (final e in r.events)
+                  if (!ftNow && _provisional(e))
+                    e.reviewed(VarReview.confirmed)
+                  else if (_reached(e))
+                    e,
+              ];
+              final timelineEvents = [...shown]
+                ..sort((a, b) {
+                  final byMin = a.minute.compareTo(b.minute);
+                  return byMin != 0 ? byMin : a.stoppage.compareTo(b.stoppage);
+                });
+              final ft = _fullTime;
+              // Penalties given in play, for the Timeline and the stats. A
+              // scored one comes in with its goal; a saved or missed one is
+              // no event, so it comes in by its minute: the Timeline shows
+              // the minute on the clock whole, the 2D TV may not have staged
+              // it yet, so there it waits for the next.
+              final timelineNames = {
+                for (final p in [
+                  ...preview.homeTeam.xi,
+                  ...preview.awayTeam.xi,
+                  ...preview.bench,
+                  ...preview.opponentBench,
+                ])
+                  p.id: p.name,
+              };
+              bool momentReached(int minute, int stoppage) {
+                if (ft) return true;
+                if (minute != _minute) return minute < _minute;
+                return _onPitch ? stoppage < _added : stoppage <= _added;
+              }
 
-            final penalties = inPlayPenalties(
-              r,
-              names: timelineNames,
-              eventReached: _reached,
-              momentReached: momentReached,
-            );
-            // (The Pitch view plays the 120th while it is on the clock.)
-            final inExtraTime = _minute > 90 && !_clockDone;
-            final inStoppage = _minute == 90 && _added > 0 && !ft;
-            // While playing, the score is the running tally of shown goals,
-            // extra time included; at full time it is the score the result
-            // screens show for what gets saved: a level knockout settled by a
-            // shootout stays level (the kicks are shown beside it), never with
-            // the extra goal the stored result credits the winner with.
-            // [_finalScore] keeps that goal, for who won.
-            final (finalHome, finalAway) = _finalScore(preview, r);
-            final (shownHome, shownAway) = _shownScore(preview, r);
-            final liveHome = shown
-                .where((e) => e.type == MatchEventType.goal)
-                .where((e) => e.teamNationId == homeId)
-                .length;
-            final liveAway =
-                shown.where((e) => e.type == MatchEventType.goal).length -
-                liveHome;
-            final homeScore = ft ? shownHome : liveHome;
-            final awayScore = ft ? shownAway : liveAway;
-            _setSoundGround(preview);
-            _syncSound();
-            if (ft && _started) {
-              final mine = preview.playerNationId == homeId
-                  ? finalHome - finalAway
-                  : finalAway - finalHome;
-              _sound.matchOver(won: mine > 0);
-            }
-            // Red cards shown so far, marked on the 2D TV's bar for the
-            // rest of the match.
-            final homeReds = shown
-                .where((e) => e.type == MatchEventType.redCard)
-                .where((e) => e.teamNationId == homeId)
-                .length;
-            final awayReds =
-                shown.where((e) => e.type == MatchEventType.redCard).length -
-                homeReds;
-            final knockout = _koOutcome;
-            // Reveal the shootout as it plays out (or in full once decided).
-            final showingShootout = _isShootout && _clockDone;
-            final decidedByShootout = ft && (knockout?.wentToShootout ?? false);
-
-            // At a tournament's finals the header strip (and on the phone's
-            // 2D TV the score bug) wears its colours; elsewhere both stay
-            // plain.
-            final finalsTheme =
-                ref.watch(matchScoreBugThemeProvider) ??
-                ScoreBugTheme.forRound(
-                  preview.fixture.round,
-                  preview.nations[preview.playerNationId]?.confederation,
-                );
-            final topBar = _TopBar(
-              theme: finalsTheme,
-              occasion:
-                  ref.watch(matchOccasionLabelProvider) ??
-                  MatchStage.label(
-                    l,
-                    preview.fixture,
-                    conf:
-                        preview.nations[preview.playerNationId]?.confederation,
-                  ),
-            );
-            // The colours each side is WEARING on the pitch: the bar reads the
-            // same clash decision the 2D view dresses the players from, so it
-            // never shows one side blue while both run out in red.
-            final homeNation = preview.nations[homeId];
-            final awayNation = preview.nations[awayId];
-            final (homeC, awayC) = homeNation != null && awayNation != null
-                ? KitClash.barColours(homeNation, awayNation)
-                : (AppColors.primary, AppColors.secondary);
-            // The phone's Pitch mode: the score as a broadcast bug, whose
-            // banner stands for the goal flash's card over the picture.
-            final bug = !tablet && _onPitch;
-            final bugTheme = bug ? finalsTheme : null;
-            final clockLabel = ft
-                ? (decidedByShootout
-                      ? l.matchClockFullTimePenalties
-                      : knockout != null
-                      ? l.matchClockAfterExtraTime
-                      : l.matchClockFullTime)
-                : showingShootout
-                ? l.matchClockPenalties
-                : inExtraTime
-                // No trailing apostrophe: it adds right-side width that
-                // pushes the digits left of the plate's centre. The bare
-                // number reads as the minute and sits dead-centre.
-                ? 'ET $_minute'
-                : inStoppage
-                ? '90+$_added'
-                : '$_minute';
-            final halfTimeLabel = _minute > 45 || ft
-                ? l.matchHalfTimeScore(
-                    shown
-                        .where((e) => e.type == MatchEventType.goal)
-                        .where((e) => e.minute <= 45)
-                        .where((e) => e.teamNationId == homeId)
-                        .length,
-                    shown
-                        .where((e) => e.type == MatchEventType.goal)
-                        .where((e) => e.minute <= 45)
-                        .where((e) => e.teamNationId != homeId)
-                        .length,
-                  )
-                : null;
-            // Who scored so far, each side's in order ("Name 23'").
-            // The tablet's goals panel is narrow: surnames, which fit.
-            String goalLine(MatchEvent e) =>
-                '${tablet ? surnameOf(e.playerName) : e.playerName} '
-                "${e.stoppage > 0 ? '${e.minute}+${e.stoppage}' : '${e.minute}'}'";
-            final goalsSoFar = [
-              for (final e in shown)
-                if (e.type == MatchEventType.goal) e,
-            ];
-            final homeScorers = [
-              for (final e in goalsSoFar)
-                if (e.teamNationId == homeId) goalLine(e),
-            ];
-            final awayScorers = [
-              for (final e in goalsSoFar)
-                if (e.teamNationId != homeId) goalLine(e),
-            ];
-            final scoreboard = MatchScoreboard(
-              homeCode: code(homeId),
-              awayCode: code(awayId),
-              homeName: name(homeId),
-              awayName: name(awayId),
-              homeScore: homeScore,
-              awayScore: awayScore,
-              clock: clockLabel,
-              live: !ft,
-              halfTime: halfTimeLabel,
-              wholeNames: tablet,
-              compact: bug,
-              homeColor: homeC,
-              awayColor: awayC,
-              goal: bug ? _goalFlash : null,
-              goalForHome: _goalFlash?.teamNationId == homeId,
-              notice: bug && _redFlash == null ? _eventFlash : null,
-              noticeForHome: _eventFlash?.teamNationId == homeId,
-              bugTheme: bugTheme,
-              homeReds: homeReds,
-              awayReds: awayReds,
-              // The phone's Pitch scoreboard lists them; the Timeline lists
-              // every goal already, so its scoreboard stays as it was, and
-              // the tablet keeps them in its left column (see
-              // _MatchTabletLayout.goals).
-              homeScorers: tablet || !_onPitch ? const [] : homeScorers,
-              awayScorers: tablet || !_onPitch ? const [] : awayScorers,
-            );
-            final Widget? momentum = !ft && !showingShootout
-                ? _MomentumBar(
-                    homePercent: _homeMomentum(preview, homeId),
-                    homeCode: code(homeId),
-                    awayCode: code(awayId),
-                    homeColor: homeC,
-                    awayColor: awayC,
-                  )
-                : null;
-            // The kicks, said one by one under the pitch as they land: the
-            // match's own commentary has nothing more to say by then.
-            final shootoutLines = showingShootout || decidedByShootout
-                ? _shootoutLines(
-                    l,
-                    preview,
-                    knockout!,
-                    showingShootout ? _penRevealed : _penTotal,
-                  )
-                : null;
-            final Widget? shootout = showingShootout || decidedByShootout
-                ? _ShootoutStrip(
-                    outcome: knockout!,
-                    homeCode: code(homeId),
-                    awayCode: code(awayId),
-                    revealed: showingShootout ? _penRevealed : _penTotal,
-                    homeTakers: preview.playerIsHome
-                        ? _takerNames(preview)
-                        : const [],
-                    awayTakers: preview.playerIsHome
-                        ? const []
-                        : _takerNames(preview),
-                  )
-                : null;
-            final timeline = MatchTimeline(
-              events: timelineEvents,
-              penalties: penalties,
-              // Woodwork and big saves still happen (pitch, commentary,
-              // stats) but the owner wants the Timeline to keep to goals,
-              // cards, subs, injuries and missed penalties (1.1.1).
-              live: !ft,
-              homeId: homeId,
-            );
-            final conditionsShown = matchConditionsShown(
-              preview,
-              weather: ref.read(pitchForcedWeatherProvider),
-            );
-            final stats = MatchStatsPanel(
-              result: r,
-              homeCode: code(homeId),
-              awayCode: code(awayId),
-              homeNationId: homeId,
-              ground: preview.ground,
-              neutral: preview.neutralGround,
-              groundCode: code(preview.ground.groundNationId),
-              homeFans: preview.homeFans,
-              // The 2D TV's own kick-off and weather, whichever view.
-              kickOff: conditionsShown.kickOff,
-              weather: conditionsShown.weather,
-              // Read as of the clock, exactly like the timeline beside it, so
-              // the box score moves through the match instead of arriving
-              // whole at the whistle.
-              minute: _minute,
-              fullTime: ft,
-              events: timelineEvents,
-              penalties: penalties,
-              homeColor: homeC,
-              awayColor: awayC,
-              // The ground is the Summary's: the Stats are the figures only.
-              showGround: false,
-            );
-            List<MatchEvent> subsOf(int nationId) => shown
-                .where(
-                  (e) =>
-                      e.type == MatchEventType.substitution &&
-                      e.teamNationId == nationId,
-                )
-                .toList();
-            // The ratings: the stored marks at the whistle, and before it a
-            // running mark built from the clock's events alone, so the tab
-            // never shows a mark the match has not earned yet.
-            final Map<int, double> lineupRatings = ft
-                ? {for (final x in r.ratings) x.playerId: x.rating}
-                : _liveRatings(preview, r, shown);
-            final lineupList = MatchLineups(
-              home: preview.playerIsHome
-                  ? _currentXi(preview)
-                  : preview.homeTeam.xi,
-              away: preview.playerIsHome
-                  ? preview.awayTeam.xi
-                  : _currentXi(preview),
-              homeCode: code(homeId),
-              awayCode: code(awayId),
-              homeSubs: subsOf(homeId),
-              awaySubs: subsOf(awayId),
-              homeBench: preview.playerIsHome
-                  ? preview.bench
-                  : preview.opponentBench,
-              awayBench: preview.playerIsHome
-                  ? preview.opponentBench
-                  : preview.bench,
-              ratings: lineupRatings,
-              energy: _liveEnergy(r),
-              events: timelineEvents,
-              motmId: ft ? r.manOfTheMatch?.playerId : null,
-              live: !ft,
-            );
-            // After the whistle: each side on the pitch with its marks, the
-            // list a toggle away.
-            FullTimeSide side(MatchTeam team, List<Player> bench) {
-              final n = preview.nations[team.nationId];
-              final byId = {for (final p in bench) p.id: p};
-              return (
-                nationId: team.nationId,
-                code: code(team.nationId),
-                team: team,
-                cameOn: [
-                  for (final e in subsOf(team.nationId)) ?byId[e.playerId],
-                ],
-                kit: n == null
-                    ? null
-                    : KitColors.discFill(n.primaryColor, n.secondaryColor),
-                cards: cardStatusFor(
-                  r.events,
-                  nationId: team.nationId,
-                  upToMinute: 200,
-                ),
-                goals: goalsByPlayerOf(r.events, nationId: team.nationId),
-                ownGoals: ownGoalsByPlayerOf(
-                  r.events,
-                  nationId: team.nationId,
-                ),
+              final penalties = inPlayPenalties(
+                r,
+                names: timelineNames,
+                eventReached: _reached,
+                momentReached: momentReached,
               );
-            }
+              // (The Pitch view plays the 120th while it is on the clock.)
+              final inExtraTime = _minute > 90 && !_clockDone;
+              final inStoppage = _minute == 90 && _added > 0 && !ft;
+              // While playing, the score is the running tally of shown goals,
+              // extra time included; at full time it is the score the result
+              // screens show for what gets saved: a level knockout settled by a
+              // shootout stays level (the kicks are shown beside it), never with
+              // the extra goal the stored result credits the winner with.
+              // [_finalScore] keeps that goal, for who won.
+              final (finalHome, finalAway) = _finalScore(preview, r);
+              final (shownHome, shownAway) = _shownScore(preview, r);
+              final liveHome = shown
+                  .where((e) => e.type == MatchEventType.goal)
+                  .where((e) => e.teamNationId == homeId)
+                  .length;
+              final liveAway =
+                  shown.where((e) => e.type == MatchEventType.goal).length -
+                  liveHome;
+              final homeScore = ft ? shownHome : liveHome;
+              final awayScore = ft ? shownAway : liveAway;
+              _setSoundGround(preview);
+              _syncSound();
+              if (ft && _started) {
+                final mine = preview.playerNationId == homeId
+                    ? finalHome - finalAway
+                    : finalAway - finalHome;
+                _sound.matchOver(won: mine > 0);
+              }
+              // Red cards shown so far, marked on the 2D TV's bar for the
+              // rest of the match.
+              final homeReds = shown
+                  .where((e) => e.type == MatchEventType.redCard)
+                  .where((e) => e.teamNationId == homeId)
+                  .length;
+              final awayReds =
+                  shown.where((e) => e.type == MatchEventType.redCard).length -
+                  homeReds;
+              final knockout = _koOutcome;
+              // Reveal the shootout as it plays out (or in full once decided).
+              final showingShootout = _isShootout && _clockDone;
+              final decidedByShootout =
+                  ft && (knockout?.wentToShootout ?? false);
 
-            final Widget lineups = ft
-                ? MatchFullTimeLineups(
-                    home: side(
-                      preview.homeTeam,
-                      preview.playerIsHome
-                          ? preview.bench
-                          : preview.opponentBench,
-                    ),
-                    away: side(
-                      preview.awayTeam,
-                      preview.playerIsHome
-                          ? preview.opponentBench
-                          : preview.bench,
-                    ),
-                    ratings: lineupRatings,
-                    motmId: r.manOfTheMatch?.playerId,
-                    playerNationId: preview.playerNationId,
-                    list: lineupList,
-                    assists: assistsByPlayerOf(r.events),
-                  )
-                : lineupList;
-            // The Summary, the whole match through: the ground, the day's
-            // other matches, and at the whistle the player of the match
-            // (his card opens his page) and the headline figures. Pitch
-            // mode's first tab, the Timeline's second.
-            final motm = ft ? r.manOfTheMatch : null;
-            final who = _motmFacts(preview, r);
-            final groundId = preview.ground.groundNationId;
-            // The rest of the group (or round) that day, with the results
-            // the save will hold for them, revealed by our clock.
-            final sameDay =
-                ref
-                    .watch(sameDayResultsProvider(sameDayKey(preview.fixture)))
-                    .valueOrNull ??
-                const <SameDayResult>[];
-            // The group as it stands this minute, the day's other matches
-            // ticking along on our clock (a group match only).
-            final groupBase = ref
-                .watch(groupBeforeProvider(sameDayKey(preview.fixture)))
-                .valueOrNull;
-            Widget? liveTable;
-            if (groupBase != null) {
-              final kicked = _minute > 0 || ft;
-              final t = LiveGroupTable.compute(
-                members: groupBase.members,
-                before: groupBase.before,
-                sameDay: sameDay,
-                ours: preview.fixture,
-                ourScore: kicked ? (home: homeScore, away: awayScore) : null,
-                minute: ft ? null : _minute,
-                fullTime: ft,
-                winPoints: ref.watch(liveTableWinPointsProvider),
-              );
-              // The group's marks as the hub's table draws them: the hub
-              // reads them for the manager's current group, which is this
-              // match's.
-              final hub = ref
-                  .watch(hubDataProvider(widget.careerId))
-                  .valueOrNull;
-              final hubGroup = hub?.group;
-              final hostZones = ref.watch(liveTableZonesProvider);
-              liveTable = LiveGroupTableCard(
-                now: t.now,
-                placeBefore: t.placeBefore,
-                code: code,
-                // The tablet's live table is narrow beside the pitch: its
-                // sides by their codes, which always fit.
-                name: tablet ? code : name,
-                highlightId: preview.playerNationId,
-                zones: hostZones != null
-                    ? hostZones(t.now)
-                    : hub != null &&
-                          hubGroup != null &&
-                          hubGroup.groupId == preview.fixture.groupId
-                    ? LiveTableZones(
-                        direct: hub.groupDirectCount,
-                        relegate: hub.groupRelegateCount,
-                        playoffNations: hub.groupPlayoffNations,
-                        directNations: hub.groupDirectNations,
-                        undecided: hub.groupUndecided,
-                        zone: hub.groupZone,
-                      )
-                    : null,
-              );
-            }
-            final Widget summary = MatchSummaryTab(
-              result: ft ? r : null,
-              // After extra time, the score after it (the bar's), not the
-              // ninety minutes': the scorers listed include extra time's.
-              score: (home: shownHome, away: shownAway),
-              potm: motm == null
-                  ? null
-                  : PlayerOfMatchHeader(
-                      result: r,
-                      nationCode: who.code,
-                      nationName: who.name,
-                      age: who.age,
-                    ),
-              onOpenPlayer: motm == null || !ref.watch(matchPlayerPagesProvider)
-                  ? null
-                  : () => openPlayer(
-                      context,
-                      careerId: widget.careerId,
-                      playerId: motm.playerId,
-                    ),
-              ground: preview.ground,
-              groundNationName: preview.nations[groundId]?.name,
-              kickOff: conditionsShown.kickOff,
-              weather: conditionsShown.weather,
-              sameDay: sameDay,
-              // Our half-time whistle, the interval included.
-              sameDayPhase: SameDayPhase.of(
-                halfTime: _atHalfTime,
-                fullTime: ft,
-              ),
-              liveMinute: ft ? null : _minute,
-              liveTable: liveTable,
-              scoresFirst: tablet,
-              // The phone's shot map: in the Summary under the score and its
-              // scorers, not over the picture.
-              shotMap: ft && !tablet && !showingShootout
-                  ? LayoutBuilder(
-                      builder: (context, c) => SizedBox(
-                        // The pitch at its width, the caption, the totals
-                        // and the legend.
-                        height:
-                            (c.maxWidth - 2 * AppSpacing.sm) * 68 / 105 +
-                            96 * MediaQuery.textScalerOf(context).scale(1),
-                        child: ClipRRect(
-                          borderRadius: AppRadii.mdAll,
-                          child: ShotMapView(
-                            shots: [
-                              for (final m in r.moments)
-                                if (m is ShotMoment) m,
-                            ],
-                            homeId: homeId,
-                            homeCode: code(homeId),
-                            awayCode: code(awayId),
-                            homeColor: homeC,
-                            awayColor: awayC,
-                          ),
-                        ),
-                      ),
-                    )
-                  : null,
-              codeOf: code,
-              nameOf: name,
-              // The tablet's centre column already carries the score, so
-              // only the phone's Summary gets the scoreboard card.
-              homeId: tablet ? null : homeId,
-              awayId: tablet ? null : awayId,
-            );
-            // The tablet's 2D TV: its goal and every other moment take the
-            // header's strip in turn, never the picture (see [MatchTvHeader]).
-            final tabletTv = tablet && _onPitch;
-            final overlays = <Widget>[
-              // A substitution pops up on the 2D TV only: the phone shows it
-              // as the banner under the score bug, the tablet on its TV
-              // header's strip. The Timeline never pops it up.
-              if (_goalFlash != null && !bug && !tabletTv)
-                _GoalFlash(
-                  event: _goalFlash!,
-                  flagCode: code(_goalFlash!.teamNationId),
-                  goalNumber: homeScore + awayScore,
-                ),
-              // A goal in another match of the day, up from the foot of the
-              // screen, on the Pitch and the Timeline alike.
-              // (A phone only: the tablet's Summary column has the day's
-              // scores in view, and there a fresh goal lights its score.)
-              if (_elsewhere case final g? when !ft && !_atInterval && !tablet)
-                PositionedDirectional(
-                  start: AppSpacing.marginMobile,
-                  end: AppSpacing.marginMobile,
-                  bottom: AppSpacing.sm,
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 460),
-                      child: _ElsewhereBanner(
-                        key: ValueKey((
-                          'elsewhere',
-                          g.fixtureId,
-                          g.minute,
-                          g.homeScore,
-                          g.awayScore,
-                        )),
-                        goal: g,
-                        code: code,
-                        ourCode: code(preview.playerNationId),
-                        still:
-                            MediaQuery.maybeDisableAnimationsOf(context) ??
-                            false,
-                      ),
-                    ),
-                  ),
-                ),
-              // Half-time interval: play only resumes on Continue (the
-              // manager may reshape the side first).
-              if (_atHalfTime)
-                HalfTimePrompt(
-                  heading: l.matchHalfTime,
-                  homeCode: code(homeId),
-                  awayCode: code(awayId),
-                  homeScore: homeScore,
-                  awayScore: awayScore,
-                  playerIsHome: preview.playerIsHome,
-                  possession: preview.playerIsHome
-                      ? r.homePossession
-                      : 100 - r.homePossession,
-                  subsUsed: _subsUsed(preview),
-                  // A friendly's allowance is its bench, not the five.
-                  maxSubs: _maxSubsFor(preview),
-                  selectedTalk: _halfTimeTalk,
-                  options: offeredTalkTones(
-                    preview.saveSeed,
-                    preview.fixture.id,
-                  ),
-                  onTalk: (tone) => _applyTeamTalk(preview, tone),
-                  onTactics: () => _openTactics(preview),
-                  onContinue: _resumeFromHalfTime,
-                ),
-              // The two extra-time intervals of a level knockout: the huddle
-              // before the first period, and the turnaround at 105'.
-              if (_atExtraTimeStart || _atExtraTimeHalf)
-                HalfTimePrompt(
-                  heading: _atExtraTimeStart
-                      ? l.matchExtraTimeAhead
-                      : l.matchExtraTimeHalf,
-                  homeCode: code(homeId),
-                  awayCode: code(awayId),
-                  homeScore: homeScore,
-                  awayScore: awayScore,
-                  playerIsHome: preview.playerIsHome,
-                  possession: preview.playerIsHome
-                      ? r.homePossession
-                      : 100 - r.homePossession,
-                  subsUsed: _subsUsed(preview),
-                  maxSubs: _maxSubsFor(preview),
-                  selectedTalk: _atExtraTimeStart
-                      ? _extraTimeTalk
-                      : _extraTimeHalfTalk,
-                  // A different salt per interval, so the huddle and the
-                  // turnaround don't offer the identical three lines.
-                  options: offeredTalkTones(
-                    preview.saveSeed,
-                    preview.fixture.id ^ (_atExtraTimeStart ? 0x0E71 : 0x0E72),
-                  ),
-                  onTalk: (tone) => _applyExtraTimeTalk(
-                    preview,
-                    tone,
-                    atStart: _atExtraTimeStart,
-                  ),
-                  onTactics: () => _openTactics(preview),
-                  onContinue: _resumeFromExtraTimeBreak,
-                ),
-            ];
-
-            final pb = _pitch;
-            final clock = _pitchClock;
-            final stadium = _pc.stadium;
-            // While a picture told from kick-off is built (the first, or
-            // back from the Timeline after a change), the old one belongs to
-            // another moment: a spinner holds its place.
-            final picture =
-                pb != null &&
-                clock != null &&
-                stadium != null &&
-                !_pc.buildingFresh;
-            // The picture itself, or what stands in for it: the same on a
-            // phone and on a tablet.
-            final red = _redFlash;
-            final Widget pitchSurface = picture
-                ? Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      PitchMatchView(
-                        key: _pitchViewKey,
-                        script: pb.script,
-                        stadium: stadium,
-                        clock: clock,
-                        names: _pc.names,
-                        onReady: _syncPitchClock,
-                        shootout: _stage,
-                        // The fans follow the header's score.
-                        score: (home: homeScore, away: awayScore),
-                        viewStyle:
-                            ref.watch(pitchViewStyleProvider).value ??
-                            PitchViewStyle.classic,
-                      ),
-                      // A sending-off: its banner down from under the
-                      // score, unless a goal's is out.
-                      // (The tablet's TV has it on its header's strip.)
-                      if (red != null && _goalFlash == null && !tablet)
-                        PositionedDirectional(
-                          top: 0,
-                          start: AppSpacing.marginMobile + AppSpacing.sm,
-                          end: AppSpacing.marginMobile + AppSpacing.sm,
-                          child: _RedCardBanner(
-                            key: ValueKey(('red', red.minute, red.playerId)),
-                            event: red,
-                            code: code(red.teamNationId),
-                            color: red.teamNationId == homeId ? homeC : awayC,
-                            still:
-                                MediaQuery.maybeDisableAnimationsOf(context) ??
-                                false,
-                          ),
-                        ),
-                      // Full time on the tablet: the shot map over the
-                      // picture, which otherwise stands still on its last
-                      // frame (closable). The phone has it in the Summary.
-                      if (ft && tablet && !_shotMapClosed && !showingShootout)
-                        Positioned.fill(
-                          child: Stack(
-                            children: [
-                              Positioned.fill(
-                                child: ShotMapView(
-                                  shots: [
-                                    for (final m in r.moments)
-                                      if (m is ShotMoment) m,
-                                  ],
-                                  homeId: homeId,
-                                  homeCode: code(homeId),
-                                  awayCode: code(awayId),
-                                  homeColor: homeC,
-                                  awayColor: awayC,
-                                ),
-                              ),
-                              PositionedDirectional(
-                                top: 0,
-                                end: 0,
-                                child: IconButton(
-                                  tooltip: l.assistantClose,
-                                  icon: const Icon(Icons.close_rounded),
-                                  onPressed: () =>
-                                      setState(() => _shotMapClosed = true),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                    ],
-                  )
-                : _pc.failed
-                ? _PitchFailed(
-                    onTimeline: () =>
-                        _applyMode(preview, MatchViewMode.timeline),
-                  )
-                : const ColoredBox(
-                    color: AppColors.surfaceContainerLowest,
-                    child: Center(
-                      child: SizedBox.square(
-                        dimension: 22,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    ),
+              // At a tournament's finals the header strip (and on the phone's
+              // 2D TV the score bug) wears its colours; elsewhere both stay
+              // plain.
+              final finalsTheme =
+                  ref.watch(matchScoreBugThemeProvider) ??
+                  ScoreBugTheme.forRound(
+                    preview.fixture.round,
+                    preview.nations[preview.playerNationId]?.confederation,
                   );
-            if (tablet) {
-              return _MatchTabletLayout(
-                ft: ft,
-                topBar: topBar,
-                scoreboard: scoreboard,
-                momentum: momentum,
-                shootout: shootout,
-                // Before kick-off, never having chosen: Pitch or Timeline,
-                // here where the Timeline goes.
-                timeline: choosing
-                    ? MatchViewChooser(
-                        onChoose: (m) => _chooseMode(preview, m),
-                      )
-                    : timeline,
-                stats: stats,
-                lineups: lineups,
-                summary: summary,
-                goals: goalsSoFar.isEmpty
-                    ? null
-                    : _GoalsPanel(
-                        homeCode: code(homeId),
-                        awayCode: code(awayId),
-                        home: homeScorers,
-                        away: awayScorers,
-                      ),
-                pitch: _livePitch(preview, r),
-                pitchView: _onPitch ? pitchSurface : null,
-                feed: _onPitch && picture
-                    ? PitchCommentaryFeed(
-                        clock: clock,
-                        kickOffLine: pitchKickOffLine(
-                          l,
-                          conditionsShown.weather,
-                        ),
-                        countAt: pb.lineCountAt,
-                        linesAt: (t) =>
-                            pb.linesUpTo(l, t, _pc.names, _seed(preview)),
-                        shootoutLines: shootoutLines ?? const [],
-                      )
-                    : null,
-                overlays: overlays,
-                tvHeader: tabletTv
-                    ? MatchTvHeader(
-                        homeCode: code(homeId),
-                        awayCode: code(awayId),
-                        homeName: name(homeId),
-                        awayName: name(awayId),
-                        homeScore: homeScore,
-                        awayScore: awayScore,
-                        clock: clockLabel,
-                        live: !ft,
-                        homeColor: homeC,
-                        awayColor: awayC,
-                        goal: _goalFlash,
-                        goalForHome: _goalFlash?.teamNationId == homeId,
-                        theme: finalsTheme,
-                        homeNationId: homeId,
-                        homeReds: homeReds,
-                        awayReds: awayReds,
-                        ground: GroundStrip(
-                          ground: preview.ground,
-                          neutral: preview.neutralGround,
-                          groundNationCode: code(
-                            preview.ground.groundNationId,
-                          ),
-                          fans: preview.homeFans,
-                          kickOff: conditionsShown.kickOff,
-                          weather: conditionsShown.weather,
-                        ),
-                        moments: TvMoment.of(timelineEvents, penalties),
-                        stats: tvStatsOf(
-                          r,
-                          homeNationId: homeId,
-                          events: timelineEvents,
-                          minute: _minute,
-                          fullTime: ft,
-                        ),
-                      )
-                    : null,
+              final topBar = _TopBar(
+                theme: finalsTheme,
+                occasion:
+                    ref.watch(matchOccasionLabelProvider) ??
+                    MatchStage.label(
+                      l,
+                      preview.fixture,
+                      conf: preview
+                          .nations[preview.playerNationId]
+                          ?.confederation,
+                    ),
               );
-            }
-            if (_onPitch && ft) {
-              // Pitch mode at the whistle: the picture has done its work.
-              // The score and the Summary, Stats and Line-ups take the
-              // screen, as on the Timeline (the shot map is in the Summary).
+              // The colours each side is WEARING on the pitch: the bar reads the
+              // same clash decision the 2D view dresses the players from, so it
+              // never shows one side blue while both run out in red.
+              final homeNation = preview.nations[homeId];
+              final awayNation = preview.nations[awayId];
+              final (homeC, awayC) = homeNation != null && awayNation != null
+                  ? KitClash.barColours(homeNation, awayNation)
+                  : (AppColors.primary, AppColors.secondary);
+              // The phone's Pitch mode: the score as a broadcast bug, whose
+              // banner stands for the goal flash's card over the picture.
+              final bug = !tablet && _onPitch;
+              final bugTheme = bug ? finalsTheme : null;
+              final clockLabel = ft
+                  ? (decidedByShootout
+                        ? l.matchClockFullTimePenalties
+                        : knockout != null
+                        ? l.matchClockAfterExtraTime
+                        : l.matchClockFullTime)
+                  : showingShootout
+                  ? l.matchClockPenalties
+                  : inExtraTime
+                  // No trailing apostrophe: it adds right-side width that
+                  // pushes the digits left of the plate's centre. The bare
+                  // number reads as the minute and sits dead-centre.
+                  ? 'ET $_minute'
+                  : inStoppage
+                  ? '90+$_added'
+                  : '$_minute';
+              final halfTimeLabel = _minute > 45 || ft
+                  ? l.matchHalfTimeScore(
+                      shown
+                          .where((e) => e.type == MatchEventType.goal)
+                          .where((e) => e.minute <= 45)
+                          .where((e) => e.teamNationId == homeId)
+                          .length,
+                      shown
+                          .where((e) => e.type == MatchEventType.goal)
+                          .where((e) => e.minute <= 45)
+                          .where((e) => e.teamNationId != homeId)
+                          .length,
+                    )
+                  : null;
+              // Who scored so far, each side's in order ("Name 23'").
+              // The tablet's goals panel is narrow: surnames, which fit.
+              String goalLine(MatchEvent e) =>
+                  '${tablet ? surnameOf(e.playerName) : e.playerName} '
+                  "${e.stoppage > 0 ? '${e.minute}+${e.stoppage}' : '${e.minute}'}'";
+              final goalsSoFar = [
+                for (final e in shown)
+                  if (e.type == MatchEventType.goal) e,
+              ];
+              final homeScorers = [
+                for (final e in goalsSoFar)
+                  if (e.teamNationId == homeId) goalLine(e),
+              ];
+              final awayScorers = [
+                for (final e in goalsSoFar)
+                  if (e.teamNationId != homeId) goalLine(e),
+              ];
+              final scoreboard = MatchScoreboard(
+                homeCode: code(homeId),
+                awayCode: code(awayId),
+                homeName: name(homeId),
+                awayName: name(awayId),
+                homeScore: homeScore,
+                awayScore: awayScore,
+                clock: clockLabel,
+                live: !ft,
+                halfTime: halfTimeLabel,
+                wholeNames: tablet,
+                compact: bug,
+                homeColor: homeC,
+                awayColor: awayC,
+                goal: bug ? _goalFlash : null,
+                goalForHome: _goalFlash?.teamNationId == homeId,
+                notice: bug && _redFlash == null ? _eventFlash : null,
+                noticeForHome: _eventFlash?.teamNationId == homeId,
+                bugTheme: bugTheme,
+                homeReds: homeReds,
+                awayReds: awayReds,
+                // The phone's Pitch scoreboard lists them; the Timeline lists
+                // every goal already, so its scoreboard stays as it was, and
+                // the tablet keeps them in its left column (see
+                // _MatchTabletLayout.goals).
+                homeScorers: tablet || !_onPitch ? const [] : homeScorers,
+                awayScorers: tablet || !_onPitch ? const [] : awayScorers,
+              );
+              final Widget? momentum = !ft && !showingShootout
+                  ? _MomentumBar(
+                      homePercent: _homeMomentum(preview, homeId),
+                      homeCode: code(homeId),
+                      awayCode: code(awayId),
+                      homeColor: homeC,
+                      awayColor: awayC,
+                    )
+                  : null;
+              // The kicks, said one by one under the pitch as they land: the
+              // match's own commentary has nothing more to say by then.
+              final shootoutLines = showingShootout || decidedByShootout
+                  ? _shootoutLines(
+                      l,
+                      preview,
+                      knockout!,
+                      showingShootout ? _penRevealed : _penTotal,
+                    )
+                  : null;
+              final Widget? shootout = showingShootout || decidedByShootout
+                  ? _ShootoutStrip(
+                      outcome: knockout!,
+                      homeCode: code(homeId),
+                      awayCode: code(awayId),
+                      revealed: showingShootout ? _penRevealed : _penTotal,
+                      homeTakers: preview.playerIsHome
+                          ? _takerNames(preview)
+                          : const [],
+                      awayTakers: preview.playerIsHome
+                          ? const []
+                          : _takerNames(preview),
+                    )
+                  : null;
+              final timeline = MatchTimeline(
+                events: timelineEvents,
+                penalties: penalties,
+                // Woodwork and big saves still happen (pitch, commentary,
+                // stats) but the owner wants the Timeline to keep to goals,
+                // cards, subs, injuries and missed penalties (1.1.1).
+                live: !ft,
+                homeId: homeId,
+              );
+              final conditionsShown = matchConditionsShown(
+                preview,
+                weather: ref.read(pitchForcedWeatherProvider),
+              );
+              final stats = MatchStatsPanel(
+                result: r,
+                homeCode: code(homeId),
+                awayCode: code(awayId),
+                homeNationId: homeId,
+                ground: preview.ground,
+                neutral: preview.neutralGround,
+                groundCode: code(preview.ground.groundNationId),
+                homeFans: preview.homeFans,
+                // The 2D TV's own kick-off and weather, whichever view.
+                kickOff: conditionsShown.kickOff,
+                weather: conditionsShown.weather,
+                // Read as of the clock, exactly like the timeline beside it, so
+                // the box score moves through the match instead of arriving
+                // whole at the whistle.
+                minute: _minute,
+                fullTime: ft,
+                events: timelineEvents,
+                penalties: penalties,
+                homeColor: homeC,
+                awayColor: awayC,
+                // The ground is the Summary's: the Stats are the figures only.
+                showGround: false,
+              );
+              List<MatchEvent> subsOf(int nationId) => shown
+                  .where(
+                    (e) =>
+                        e.type == MatchEventType.substitution &&
+                        e.teamNationId == nationId,
+                  )
+                  .toList();
+              // The ratings: the stored marks at the whistle, and before it a
+              // running mark built from the clock's events alone, so the tab
+              // never shows a mark the match has not earned yet.
+              final Map<int, double> lineupRatings = ft
+                  ? {for (final x in r.ratings) x.playerId: x.rating}
+                  : _liveRatings(preview, r, shown);
+              final lineupList = MatchLineups(
+                home: preview.playerIsHome
+                    ? _currentXi(preview)
+                    : preview.homeTeam.xi,
+                away: preview.playerIsHome
+                    ? preview.awayTeam.xi
+                    : _currentXi(preview),
+                homeCode: code(homeId),
+                awayCode: code(awayId),
+                homeSubs: subsOf(homeId),
+                awaySubs: subsOf(awayId),
+                homeBench: preview.playerIsHome
+                    ? preview.bench
+                    : preview.opponentBench,
+                awayBench: preview.playerIsHome
+                    ? preview.opponentBench
+                    : preview.bench,
+                ratings: lineupRatings,
+                energy: _liveEnergy(r),
+                events: timelineEvents,
+                motmId: ft ? r.manOfTheMatch?.playerId : null,
+                live: !ft,
+              );
+              // After the whistle: each side on the pitch with its marks, the
+              // list a toggle away.
+              FullTimeSide side(MatchTeam team, List<Player> bench) {
+                final n = preview.nations[team.nationId];
+                final byId = {for (final p in bench) p.id: p};
+                return (
+                  nationId: team.nationId,
+                  code: code(team.nationId),
+                  team: team,
+                  cameOn: [
+                    for (final e in subsOf(team.nationId)) ?byId[e.playerId],
+                  ],
+                  kit: n == null
+                      ? null
+                      : KitColors.discFill(n.primaryColor, n.secondaryColor),
+                  cards: cardStatusFor(
+                    r.events,
+                    nationId: team.nationId,
+                    upToMinute: 200,
+                  ),
+                  goals: goalsByPlayerOf(r.events, nationId: team.nationId),
+                  ownGoals: ownGoalsByPlayerOf(
+                    r.events,
+                    nationId: team.nationId,
+                  ),
+                );
+              }
+
+              final Widget lineups = ft
+                  ? MatchFullTimeLineups(
+                      home: side(
+                        preview.homeTeam,
+                        preview.playerIsHome
+                            ? preview.bench
+                            : preview.opponentBench,
+                      ),
+                      away: side(
+                        preview.awayTeam,
+                        preview.playerIsHome
+                            ? preview.opponentBench
+                            : preview.bench,
+                      ),
+                      ratings: lineupRatings,
+                      motmId: r.manOfTheMatch?.playerId,
+                      playerNationId: preview.playerNationId,
+                      list: lineupList,
+                      assists: assistsByPlayerOf(r.events),
+                    )
+                  : lineupList;
+              // The Summary, the whole match through: the ground, the day's
+              // other matches, and at the whistle the player of the match
+              // (his card opens his page) and the headline figures. Pitch
+              // mode's first tab, the Timeline's second.
+              final motm = ft ? r.manOfTheMatch : null;
+              final who = _motmFacts(preview, r);
+              final groundId = preview.ground.groundNationId;
+              // The rest of the group (or round) that day, with the results
+              // the save will hold for them, revealed by our clock.
+              final sameDay =
+                  ref
+                      .watch(
+                        sameDayResultsProvider(sameDayKey(preview.fixture)),
+                      )
+                      .valueOrNull ??
+                  const <SameDayResult>[];
+              // The group as it stands this minute, the day's other matches
+              // ticking along on our clock (a group match only).
+              final groupBase = ref
+                  .watch(groupBeforeProvider(sameDayKey(preview.fixture)))
+                  .valueOrNull;
+              Widget? liveTable;
+              if (groupBase != null) {
+                final kicked = _minute > 0 || ft;
+                final t = LiveGroupTable.compute(
+                  members: groupBase.members,
+                  before: groupBase.before,
+                  sameDay: sameDay,
+                  ours: preview.fixture,
+                  ourScore: kicked ? (home: homeScore, away: awayScore) : null,
+                  minute: ft ? null : _minute,
+                  fullTime: ft,
+                  winPoints: ref.watch(liveTableWinPointsProvider),
+                );
+                // The group's marks as the hub's table draws them: the hub
+                // reads them for the manager's current group, which is this
+                // match's.
+                final hub = ref
+                    .watch(hubDataProvider(widget.careerId))
+                    .valueOrNull;
+                final hubGroup = hub?.group;
+                final hostZones = ref.watch(liveTableZonesProvider);
+                liveTable = LiveGroupTableCard(
+                  now: t.now,
+                  placeBefore: t.placeBefore,
+                  code: code,
+                  // The tablet's live table is narrow beside the pitch: its
+                  // sides by their codes, which always fit.
+                  name: tablet ? code : name,
+                  highlightId: preview.playerNationId,
+                  zones: hostZones != null
+                      ? hostZones(t.now)
+                      : hub != null &&
+                            hubGroup != null &&
+                            hubGroup.groupId == preview.fixture.groupId
+                      ? LiveTableZones(
+                          direct: hub.groupDirectCount,
+                          relegate: hub.groupRelegateCount,
+                          playoffNations: hub.groupPlayoffNations,
+                          directNations: hub.groupDirectNations,
+                          undecided: hub.groupUndecided,
+                          zone: hub.groupZone,
+                        )
+                      : null,
+                );
+              }
+              final Widget summary = MatchSummaryTab(
+                result: ft ? r : null,
+                // After extra time, the score after it (the bar's), not the
+                // ninety minutes': the scorers listed include extra time's.
+                score: (home: shownHome, away: shownAway),
+                potm: motm == null
+                    ? null
+                    : PlayerOfMatchHeader(
+                        result: r,
+                        nationCode: who.code,
+                        nationName: who.name,
+                        age: who.age,
+                      ),
+                onOpenPlayer:
+                    motm == null || !ref.watch(matchPlayerPagesProvider)
+                    ? null
+                    : () => openPlayer(
+                        context,
+                        careerId: widget.careerId,
+                        playerId: motm.playerId,
+                      ),
+                ground: preview.ground,
+                groundNationName: preview.nations[groundId]?.name,
+                kickOff: conditionsShown.kickOff,
+                weather: conditionsShown.weather,
+                sameDay: sameDay,
+                // Our half-time whistle, the interval included.
+                sameDayPhase: SameDayPhase.of(
+                  halfTime: _atHalfTime,
+                  fullTime: ft,
+                ),
+                liveMinute: ft ? null : _minute,
+                liveTable: liveTable,
+                scoresFirst: tablet,
+                // The phone's shot map: in the Summary under the score and its
+                // scorers, not over the picture.
+                shotMap: ft && !tablet && !showingShootout
+                    ? LayoutBuilder(
+                        builder: (context, c) => SizedBox(
+                          // The pitch at its width, the caption, the totals
+                          // and the legend.
+                          height:
+                              (c.maxWidth - 2 * AppSpacing.sm) * 68 / 105 +
+                              96 * MediaQuery.textScalerOf(context).scale(1),
+                          child: ClipRRect(
+                            borderRadius: AppRadii.mdAll,
+                            child: ShotMapView(
+                              shots: [
+                                for (final m in r.moments)
+                                  if (m is ShotMoment) m,
+                              ],
+                              homeId: homeId,
+                              homeCode: code(homeId),
+                              awayCode: code(awayId),
+                              homeColor: homeC,
+                              awayColor: awayC,
+                            ),
+                          ),
+                        ),
+                      )
+                    : null,
+                codeOf: code,
+                nameOf: name,
+                // The tablet's centre column already carries the score, so
+                // only the phone's Summary gets the scoreboard card.
+                homeId: tablet ? null : homeId,
+                awayId: tablet ? null : awayId,
+              );
+              // The tablet's 2D TV: its goal and every other moment take the
+              // header's strip in turn, never the picture (see [MatchTvHeader]).
+              final tabletTv = tablet && _onPitch;
+              final overlays = <Widget>[
+                // A substitution pops up on the 2D TV only: the phone shows it
+                // as the banner under the score bug, the tablet on its TV
+                // header's strip. The Timeline never pops it up.
+                if (_goalFlash != null && !bug && !tabletTv)
+                  _GoalFlash(
+                    event: _goalFlash!,
+                    flagCode: code(_goalFlash!.teamNationId),
+                    goalNumber: homeScore + awayScore,
+                  ),
+                // A goal in another match of the day, up from the foot of the
+                // screen, on the Pitch and the Timeline alike.
+                // (A phone only: the tablet's Summary column has the day's
+                // scores in view, and there a fresh goal lights its score.)
+                if (_elsewhere case final g?
+                    when !ft && !_atInterval && !tablet)
+                  PositionedDirectional(
+                    start: AppSpacing.marginMobile,
+                    end: AppSpacing.marginMobile,
+                    bottom: AppSpacing.sm,
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 460),
+                        child: _ElsewhereBanner(
+                          key: ValueKey((
+                            'elsewhere',
+                            g.fixtureId,
+                            g.minute,
+                            g.homeScore,
+                            g.awayScore,
+                          )),
+                          goal: g,
+                          code: code,
+                          ourCode: code(preview.playerNationId),
+                          still:
+                              MediaQuery.maybeDisableAnimationsOf(context) ??
+                              false,
+                        ),
+                      ),
+                    ),
+                  ),
+                // Half-time interval: play only resumes on Continue (the
+                // manager may reshape the side first).
+                if (_atHalfTime)
+                  HalfTimePrompt(
+                    heading: l.matchHalfTime,
+                    homeCode: code(homeId),
+                    awayCode: code(awayId),
+                    homeScore: homeScore,
+                    awayScore: awayScore,
+                    playerIsHome: preview.playerIsHome,
+                    possession: preview.playerIsHome
+                        ? r.homePossession
+                        : 100 - r.homePossession,
+                    subsUsed: _subsUsed(preview),
+                    // A friendly's allowance is its bench, not the five.
+                    maxSubs: _maxSubsFor(preview),
+                    selectedTalk: _halfTimeTalk,
+                    options: offeredTalkTones(
+                      preview.saveSeed,
+                      preview.fixture.id,
+                    ),
+                    onTalk: (tone) => _applyTeamTalk(preview, tone),
+                    onTactics: () => _openTactics(preview),
+                    onContinue: _resumeFromHalfTime,
+                  ),
+                // The two extra-time intervals of a level knockout: the huddle
+                // before the first period, and the turnaround at 105'.
+                if (_atExtraTimeStart || _atExtraTimeHalf)
+                  HalfTimePrompt(
+                    heading: _atExtraTimeStart
+                        ? l.matchExtraTimeAhead
+                        : l.matchExtraTimeHalf,
+                    homeCode: code(homeId),
+                    awayCode: code(awayId),
+                    homeScore: homeScore,
+                    awayScore: awayScore,
+                    playerIsHome: preview.playerIsHome,
+                    possession: preview.playerIsHome
+                        ? r.homePossession
+                        : 100 - r.homePossession,
+                    subsUsed: _subsUsed(preview),
+                    maxSubs: _maxSubsFor(preview),
+                    selectedTalk: _atExtraTimeStart
+                        ? _extraTimeTalk
+                        : _extraTimeHalfTalk,
+                    // A different salt per interval, so the huddle and the
+                    // turnaround don't offer the identical three lines.
+                    options: offeredTalkTones(
+                      preview.saveSeed,
+                      preview.fixture.id ^
+                          (_atExtraTimeStart ? 0x0E71 : 0x0E72),
+                    ),
+                    onTalk: (tone) => _applyExtraTimeTalk(
+                      preview,
+                      tone,
+                      atStart: _atExtraTimeStart,
+                    ),
+                    onTactics: () => _openTactics(preview),
+                    onContinue: _resumeFromExtraTimeBreak,
+                  ),
+              ];
+
+              final pb = _pitch;
+              final clock = _pitchClock;
+              final stadium = _pc.stadium;
+              // While a picture told from kick-off is built (the first, or
+              // back from the Timeline after a change), the old one belongs to
+              // another moment: a spinner holds its place.
+              final picture =
+                  pb != null &&
+                  clock != null &&
+                  stadium != null &&
+                  !_pc.buildingFresh;
+              // The picture itself, or what stands in for it: the same on a
+              // phone and on a tablet.
+              final red = _redFlash;
+              final Widget pitchSurface = picture
+                  ? Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        PitchMatchView(
+                          key: _pitchViewKey,
+                          script: pb.script,
+                          stadium: stadium,
+                          clock: clock,
+                          names: _pc.names,
+                          onReady: _syncPitchClock,
+                          shootout: _stage,
+                          // The fans follow the header's score.
+                          score: (home: homeScore, away: awayScore),
+                          viewStyle:
+                              ref.watch(pitchViewStyleProvider).value ??
+                              PitchViewStyle.classic,
+                        ),
+                        // A sending-off: its banner down from under the
+                        // score, unless a goal's is out.
+                        // (The tablet's TV has it on its header's strip.)
+                        if (red != null && _goalFlash == null && !tablet)
+                          PositionedDirectional(
+                            top: 0,
+                            start: AppSpacing.marginMobile + AppSpacing.sm,
+                            end: AppSpacing.marginMobile + AppSpacing.sm,
+                            child: _RedCardBanner(
+                              key: ValueKey(('red', red.minute, red.playerId)),
+                              event: red,
+                              code: code(red.teamNationId),
+                              color: red.teamNationId == homeId ? homeC : awayC,
+                              still:
+                                  MediaQuery.maybeDisableAnimationsOf(
+                                    context,
+                                  ) ??
+                                  false,
+                            ),
+                          ),
+                        // Full time on the tablet: the shot map over the
+                        // picture, which otherwise stands still on its last
+                        // frame (closable). The phone has it in the Summary.
+                        if (ft && tablet && !_shotMapClosed && !showingShootout)
+                          Positioned.fill(
+                            child: Stack(
+                              children: [
+                                Positioned.fill(
+                                  child: ShotMapView(
+                                    shots: [
+                                      for (final m in r.moments)
+                                        if (m is ShotMoment) m,
+                                    ],
+                                    homeId: homeId,
+                                    homeCode: code(homeId),
+                                    awayCode: code(awayId),
+                                    homeColor: homeC,
+                                    awayColor: awayC,
+                                  ),
+                                ),
+                                PositionedDirectional(
+                                  top: 0,
+                                  end: 0,
+                                  child: IconButton(
+                                    tooltip: l.assistantClose,
+                                    icon: const Icon(Icons.close_rounded),
+                                    onPressed: () =>
+                                        setState(() => _shotMapClosed = true),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    )
+                  : _pc.failed
+                  ? _PitchFailed(
+                      onTimeline: () =>
+                          _applyMode(preview, MatchViewMode.timeline),
+                    )
+                  : const ColoredBox(
+                      color: AppColors.surfaceContainerLowest,
+                      child: Center(
+                        child: SizedBox.square(
+                          dimension: 22,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      ),
+                    );
+              if (tablet) {
+                return _MatchTabletLayout(
+                  ft: ft,
+                  topBar: topBar,
+                  scoreboard: scoreboard,
+                  momentum: momentum,
+                  shootout: shootout,
+                  // Before kick-off, never having chosen: Pitch or Timeline,
+                  // here where the Timeline goes.
+                  timeline: choosing
+                      ? MatchViewChooser(
+                          onChoose: (m) => _chooseMode(preview, m),
+                        )
+                      : timeline,
+                  stats: stats,
+                  lineups: lineups,
+                  summary: summary,
+                  goals: goalsSoFar.isEmpty
+                      ? null
+                      : _GoalsPanel(
+                          homeCode: code(homeId),
+                          awayCode: code(awayId),
+                          home: homeScorers,
+                          away: awayScorers,
+                        ),
+                  pitch: _livePitch(preview, r),
+                  pitchView: _onPitch ? pitchSurface : null,
+                  feed: _onPitch && picture
+                      ? PitchCommentaryFeed(
+                          clock: clock,
+                          kickOffLine: pitchKickOffLine(
+                            l,
+                            conditionsShown.weather,
+                          ),
+                          countAt: pb.lineCountAt,
+                          linesAt: (t) =>
+                              pb.linesUpTo(l, t, _pc.names, _seed(preview)),
+                          shootoutLines: shootoutLines ?? const [],
+                        )
+                      : null,
+                  overlays: overlays,
+                  tvHeader: tabletTv
+                      ? MatchTvHeader(
+                          homeCode: code(homeId),
+                          awayCode: code(awayId),
+                          homeName: name(homeId),
+                          awayName: name(awayId),
+                          homeScore: homeScore,
+                          awayScore: awayScore,
+                          clock: clockLabel,
+                          live: !ft,
+                          homeColor: homeC,
+                          awayColor: awayC,
+                          goal: _goalFlash,
+                          goalForHome: _goalFlash?.teamNationId == homeId,
+                          theme: finalsTheme,
+                          homeNationId: homeId,
+                          homeReds: homeReds,
+                          awayReds: awayReds,
+                          ground: GroundStrip(
+                            ground: preview.ground,
+                            neutral: preview.neutralGround,
+                            groundNationCode: code(
+                              preview.ground.groundNationId,
+                            ),
+                            fans: preview.homeFans,
+                            kickOff: conditionsShown.kickOff,
+                            weather: conditionsShown.weather,
+                          ),
+                          moments: TvMoment.of(timelineEvents, penalties),
+                          stats: tvStatsOf(
+                            r,
+                            homeNationId: homeId,
+                            events: timelineEvents,
+                            minute: _minute,
+                            fullTime: ft,
+                          ),
+                        )
+                      : null,
+                );
+              }
+              if (_onPitch && ft) {
+                // Pitch mode at the whistle: the picture has done its work.
+                // The score and the Summary, Stats and Line-ups take the
+                // screen, as on the Timeline (the shot map is in the Summary).
+                return DefaultTabController(
+                  length: 3,
+                  key: const ValueKey(('pitch', true)),
+                  child: SafeArea(
+                    child: Stack(
+                      children: [
+                        Column(
+                          children: [
+                            topBar,
+                            scoreboard,
+                            // A shootout's kicks stay in view, as on the
+                            // Timeline.
+                            ?shootout,
+                            const MatchDetailTabs(withTimeline: false),
+                            Expanded(
+                              child: TabBarView(
+                                children: [summary, stats, lineups],
+                              ),
+                            ),
+                          ],
+                        ),
+                        ...overlays,
+                      ],
+                    ),
+                  ),
+                );
+              }
+              if (_onPitch) {
+                // Pitch mode: the match on the pitch under the score, one line
+                // of commentary under it, then the momentum and the details.
+                return DefaultTabController(
+                  length: 3,
+                  // Opens on the Summary, from kick-off and again at the
+                  // whistle: the key recreates the controller there, so the
+                  // manager lands on the result and its player of the match.
+                  key: ValueKey(('pitch', ft)),
+                  child: SafeArea(
+                    child: Stack(
+                      children: [
+                        PitchModeColumn(
+                          head: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [topBar, scoreboard],
+                          ),
+                          pitch: pitchSurface,
+                          under: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (picture)
+                                PitchCommentaryLine(
+                                  clock: clock,
+                                  kickOffLine: pitchKickOffLine(
+                                    l,
+                                    conditionsShown.weather,
+                                  ),
+                                  countAt: pb.lineCountAt,
+                                  lineAt: (t) => pb.lineAt(
+                                    l,
+                                    t,
+                                    _pc.names,
+                                    _seed(preview),
+                                  ),
+                                  shootoutLine: shootoutLines == null
+                                      ? null
+                                      : shootoutLines.lastOrNull ?? '',
+                                )
+                              else
+                                const SizedBox(height: kPitchCommentaryHeight),
+                              ?momentum,
+                              ?shootout,
+                            ],
+                          ),
+                          tabBar: const MatchDetailTabs(withTimeline: false),
+                          tabs: TabBarView(
+                            children: [summary, stats, lineups],
+                          ),
+                        ),
+                        ...overlays,
+                      ],
+                    ),
+                  ),
+                );
+              }
               return DefaultTabController(
-                length: 3,
-                key: const ValueKey(('pitch', true)),
+                length: 4,
+                // Timeline, Summary, Stats, Line-ups. Jump to the Summary (the
+                // player of the match, the figures) at full time; the key
+                // recreates the controller so the switch takes effect.
+                initialIndex: ft ? 1 : 0,
+                key: ValueKey(ft),
                 child: SafeArea(
                   child: Stack(
                     children: [
@@ -3275,13 +3381,24 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                         children: [
                           topBar,
                           scoreboard,
-                          // A shootout's kicks stay in view, as on the
-                          // Timeline.
+                          ?momentum,
                           ?shootout,
-                          const MatchDetailTabs(withTimeline: false),
+                          const MatchDetailTabs(),
                           Expanded(
                             child: TabBarView(
-                              children: [summary, stats, lineups],
+                              children: [
+                                // Before kick-off, never having chosen: Pitch
+                                // or Timeline, here where the Timeline goes.
+                                if (choosing)
+                                  MatchViewChooser(
+                                    onChoose: (m) => _chooseMode(preview, m),
+                                  )
+                                else
+                                  timeline,
+                                summary,
+                                stats,
+                                lineups,
+                              ],
                             ),
                           ),
                         ],
@@ -3291,101 +3408,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   ),
                 ),
               );
-            }
-            if (_onPitch) {
-              // Pitch mode: the match on the pitch under the score, one line
-              // of commentary under it, then the momentum and the details.
-              return DefaultTabController(
-                length: 3,
-                // Opens on the Summary, from kick-off and again at the
-                // whistle: the key recreates the controller there, so the
-                // manager lands on the result and its player of the match.
-                key: ValueKey(('pitch', ft)),
-                child: SafeArea(
-                  child: Stack(
-                    children: [
-                      PitchModeColumn(
-                        head: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [topBar, scoreboard],
-                        ),
-                        pitch: pitchSurface,
-                        under: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (picture)
-                              PitchCommentaryLine(
-                                clock: clock,
-                                kickOffLine: pitchKickOffLine(
-                                  l,
-                                  conditionsShown.weather,
-                                ),
-                                countAt: pb.lineCountAt,
-                                lineAt: (t) =>
-                                    pb.lineAt(l, t, _pc.names, _seed(preview)),
-                                shootoutLine: shootoutLines == null
-                                    ? null
-                                    : shootoutLines.lastOrNull ?? '',
-                              )
-                            else
-                              const SizedBox(height: kPitchCommentaryHeight),
-                            ?momentum,
-                            ?shootout,
-                          ],
-                        ),
-                        tabBar: const MatchDetailTabs(withTimeline: false),
-                        tabs: TabBarView(
-                          children: [summary, stats, lineups],
-                        ),
-                      ),
-                      ...overlays,
-                    ],
-                  ),
-                ),
-              );
-            }
-            return DefaultTabController(
-              length: 4,
-              // Timeline, Summary, Stats, Line-ups. Jump to the Summary (the
-              // player of the match, the figures) at full time; the key
-              // recreates the controller so the switch takes effect.
-              initialIndex: ft ? 1 : 0,
-              key: ValueKey(ft),
-              child: SafeArea(
-                child: Stack(
-                  children: [
-                    Column(
-                      children: [
-                        topBar,
-                        scoreboard,
-                        ?momentum,
-                        ?shootout,
-                        const MatchDetailTabs(),
-                        Expanded(
-                          child: TabBarView(
-                            children: [
-                              // Before kick-off, never having chosen: Pitch
-                              // or Timeline, here where the Timeline goes.
-                              if (choosing)
-                                MatchViewChooser(
-                                  onChoose: (m) => _chooseMode(preview, m),
-                                )
-                              else
-                                timeline,
-                              summary,
-                              stats,
-                              lineups,
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    ...overlays,
-                  ],
-                ),
-              ),
-            );
-          },
+            },
+          ),
         ),
         // A single pinned bottom bar: the live transport/tactics controls while
         // the match plays, and the full-time Continue action once it ends. Pinned

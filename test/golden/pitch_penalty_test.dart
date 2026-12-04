@@ -4,6 +4,7 @@ import 'package:fnm/domain/services/match/pitch/moment_staging.dart';
 import 'package:fnm/features/match/pitch/actors_painter.dart';
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
+import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/match/pitch/shootout_stage.dart';
 
 import '../helpers/pitch_view_fixture.dart';
@@ -30,8 +31,9 @@ void main() {
 
   Future<PitchMatchViewState> pump(
     WidgetTester tester,
-    PitchClock clock,
-  ) async {
+    PitchClock clock, {
+    PitchPlayers? players,
+  }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(780, 560);
     addTearDown(tester.view.reset);
@@ -53,6 +55,7 @@ void main() {
                     stadium: pitchStadiumFor(m),
                     clock: clock,
                     names: m.names,
+                    players: players,
                   ),
                 ),
               ),
@@ -108,23 +111,30 @@ void main() {
     expect((closeUp(tester), pitch(tester)), (false, true));
   });
 
-  for (final (name, seconds) in [
-    ('run_up', 2.4),
-    ('strike', 2.85),
-    ('result', 3.5),
-  ]) {
-    testWidgets('in-match penalty frame: $name', (tester) async {
-      final clock = PitchClock(vsync: const TestVSync(), pacer: m.script.pacer)
-        ..seek(at(pen.strike - ShootoutStaging.strikeAt + seconds));
-      addTearDown(clock.dispose);
-      await pump(tester, clock);
-      await tester.pump();
-      await tester.pump(const Duration(seconds: 2));
-      expect(closeUp(tester), isTrue);
-      await expectLater(
-        find.byKey(const ValueKey('penalty')),
-        matchesGoldenFile('goldens/pitch_penalty_$name.png'),
-      );
-    });
+  for (final players in PitchPlayers.values) {
+    for (final (name, seconds) in [
+      ('run_up', 2.4),
+      ('strike', 2.85),
+      ('result', 3.5),
+    ]) {
+      // The shirts keep the goldens they always had; the figures (the
+      // players' look set to figures) have their own.
+      final file = players == PitchPlayers.shirts ? name : '${name}_figures';
+      testWidgets('in-match penalty frame: $file', (tester) async {
+        final clock = PitchClock(
+          vsync: const TestVSync(),
+          pacer: m.script.pacer,
+        )..seek(at(pen.strike - ShootoutStaging.strikeAt + seconds));
+        addTearDown(clock.dispose);
+        await pump(tester, clock, players: players);
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 2));
+        expect(closeUp(tester), isTrue);
+        await expectLater(
+          find.byKey(const ValueKey('penalty')),
+          matchesGoldenFile('goldens/pitch_penalty_$file.png'),
+        );
+      });
+    }
   }
 }

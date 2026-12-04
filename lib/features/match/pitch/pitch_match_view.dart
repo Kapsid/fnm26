@@ -631,7 +631,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
         identical(p.stage, stage) &&
         mapEquals(p.names, widget.names) &&
         p.kits == widget.stadium.kits &&
-        p.minute == m.minute) {
+        p.minute == m.minute &&
+        p.figures == _figures) {
       return p;
     }
     return _shootoutPainter = ShootoutPainter(
@@ -640,6 +641,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       names: widget.names,
       lightAt: widget.stadium.lightAt,
       minute: m.minute,
+      figures: _figures,
     );
   }
 
@@ -650,16 +652,47 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
         identical(p.stage, penalty) &&
         mapEquals(p.names, widget.names) &&
         p.kits == widget.stadium.kits &&
-        p.minute == m.minute) {
+        p.minute == m.minute &&
+        p.figures == _figures) {
       return p;
     }
+    final figures = _figures;
     return _penaltyPainter = ShootoutPainter(
       stage: penalty,
       kits: widget.stadium.kits,
       names: widget.names,
       lightAt: widget.stadium.lightAt,
       minute: m.minute,
+      figures: figures,
+      bystanders: figures ? () => _penaltyBystanders(penalty) : null,
     );
+  }
+
+  /// The men of the match around a penalty on show, in its close-up's
+  /// frame: where the script has them on the clock now, and how fast they
+  /// move.
+  List<CloseUpMan> _penaltyBystanders(PenaltyCloseUp penalty) {
+    final on = penalty.on;
+    if (on == null) return const [];
+    final script = widget.script;
+    final now = widget.clock.value;
+    final f = script.sample(now);
+    final b = script.sample(now - const Duration(milliseconds: 100));
+    return [
+      for (final e in f.players.entries)
+        if (script.actorIndexOf(e.key) case final i?)
+          (
+            id: e.key,
+            at: on.toCloseUp(e.value),
+            face: on.faceToCloseUp(f.facing[e.key] ?? 0),
+            speed: math.min(
+              9.0,
+              e.value.distanceTo(b.players[e.key] ?? e.value) * 10,
+            ),
+            home: script.actorList[i].teamNationId == script.homeNationId,
+            keeper: f.keepers.contains(e.key),
+          ),
+    ];
   }
 
   /// The players of the match, or the shootout's two men and the ball (a
@@ -758,6 +791,10 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   );
 
   Widget _buildLtr(BuildContext context) {
+    // The players' look, watched here in the build itself: the painters
+    // read it from inside the layout's builders, where a change of setting
+    // (or the setting loading after the first frame) would not rebuild them.
+    if (widget.players == null) ref.watch(pitchPlayersProvider);
     final dpr = MediaQuery.devicePixelRatioOf(context);
     // Reduced motion: the nets hang still and the ball lies where it went.
     _live.still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;

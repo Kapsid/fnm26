@@ -13,6 +13,9 @@ import 'package:fnm/shared/widgets/widgets.dart';
 /// The youth sides' own look (owner, 2026-12-04: "it should be visually
 /// separate"): an accent per level inside the app's dark palette, a filled
 /// level badge, and a header band over a side's hub and its next match.
+/// Every fill in the accent is one solid colour, never a gradient (owner,
+/// 2026-12: "don't use the gradients, use a full colour"), with
+/// [AppColors.onYouth] type on it.
 
 /// [level]'s accent: teal for the U-21, violet for the U-19; the app's
 /// primary for the senior side.
@@ -29,32 +32,43 @@ String teamLevelLabel(AppLocalizations l, TeamLevel level) => switch (level) {
   TeamLevel.senior => l.teamSeniorLabel,
 };
 
-/// A filled "U-21" / "U-19" badge in the side's accent.
+/// A filled "U-21" / "U-19" badge in the side's accent: solid, dark type.
+/// [onAccent]: set on a fill of the accent itself (the header band), the
+/// badge turns over, dark with the accent's type, so it still stands out.
 class YouthLevelBadge extends StatelessWidget {
-  const YouthLevelBadge(this.level, {this.dense = false, super.key});
+  const YouthLevelBadge(
+    this.level, {
+    this.dense = false,
+    this.onAccent = false,
+    super.key,
+  });
 
   final TeamLevel level;
 
   /// Smaller, for a list row.
   final bool dense;
 
+  /// Drawn on a fill of the side's own accent.
+  final bool onAccent;
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final accent = youthAccent(level);
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: dense ? 5 : AppSpacing.sm,
         vertical: dense ? 1 : 2,
       ),
       decoration: BoxDecoration(
-        color: youthAccent(level),
+        color: onAccent ? AppColors.onYouth : accent,
         borderRadius: BorderRadius.circular(AppRadii.sm),
       ),
       child: Text(
         teamLevelLabel(l, level),
         maxLines: 1,
         style: AppTypography.labelSmall.copyWith(
-          color: AppColors.onYouth,
+          color: onAccent ? accent : AppColors.onYouth,
           fontWeight: FontWeight.w700,
           fontSize: dense ? 10 : null,
         ),
@@ -64,9 +78,10 @@ class YouthLevelBadge extends StatelessWidget {
 }
 
 /// The band across the top of a youth side's hub and its next match: the
-/// nation's flag, its name and the level badge on a wash of the side's
-/// accent, with [trailing] (the coach / I run it switch) under them on a
-/// phone and beside them on a wide screen.
+/// nation's flag, its name and the level badge on a solid fill of the
+/// side's accent (dark type on it), with [trailing] (the coach / I run it
+/// switch) on the app's own surface under it, beside the band's end on a
+/// wide screen.
 class YouthHeaderBand extends StatelessWidget {
   const YouthHeaderBand({
     required this.level,
@@ -78,6 +93,9 @@ class YouthHeaderBand extends StatelessWidget {
   });
 
   static const Key bandKey = Key('youth.headerBand');
+
+  /// The key of the band's solid accent block (for tests).
+  static const Key fillKey = Key('youth.headerBand.fill');
 
   final TeamLevel level;
   final String nationName;
@@ -99,81 +117,69 @@ class YouthHeaderBand extends StatelessWidget {
             nationName,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppTypography.titleMedium,
+            style: AppTypography.titleMedium.copyWith(
+              color: AppColors.onYouth,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
-        YouthLevelBadge(level),
+        YouthLevelBadge(level, onAccent: true),
       ],
     );
+    final head = Container(
+      key: fillKey,
+      color: accent,
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          title,
+          if (subtitle != null) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              subtitle!,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.onYouth,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+    final trailing = this.trailing;
     return Container(
       key: bandKey,
       decoration: BoxDecoration(
+        color: AppColors.surfaceContainer,
         borderRadius: AppRadii.mdAll,
-        border: Border.all(color: accent.withValues(alpha: 0.55)),
-        gradient: LinearGradient(
-          begin: AlignmentDirectional.centerStart,
-          end: AlignmentDirectional.centerEnd,
-          colors: [
-            accent.withValues(alpha: 0.28),
-            accent.withValues(alpha: 0.06),
-          ],
-        ),
+        border: Border.all(color: accent),
       ),
-      child: Stack(
-        children: [
-          // The accent stripe down the leading edge.
-          PositionedDirectional(
-            start: 0,
-            top: 0,
-            bottom: 0,
-            child: Container(
-              width: 5,
-              decoration: BoxDecoration(
-                color: accent,
-                borderRadius: const BorderRadiusDirectional.horizontal(
-                  start: Radius.circular(AppRadii.md),
-                ).resolve(Directionality.of(context)),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              AppSpacing.md + 4,
-              AppSpacing.md,
-              AppSpacing.md,
-              AppSpacing.md,
-            ),
-            child: LayoutBuilder(
+      clipBehavior: Clip.antiAlias,
+      child: trailing == null
+          ? head
+          : LayoutBuilder(
               builder: (context, c) {
-                final wide = c.maxWidth >= 560 && trailing != null;
-                final head = Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    title,
-                    if (subtitle != null) ...[
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        subtitle!,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ],
-                );
-                if (trailing == null) return head;
+                final wide = c.maxWidth >= 560;
                 if (wide) {
-                  return Row(
-                    children: [
-                      Expanded(child: head),
-                      const SizedBox(width: AppSpacing.md),
-                      // A bounded width: the trailing control may stretch.
-                      SizedBox(width: c.maxWidth * 0.42, child: trailing),
-                    ],
+                  return IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: head),
+                        // A bounded width: the trailing control may stretch.
+                        Container(
+                          width: c.maxWidth * 0.42,
+                          padding: const EdgeInsets.all(AppSpacing.md),
+                          alignment: Alignment.center,
+                          child: trailing,
+                        ),
+                      ],
+                    ),
                   );
                 }
                 return Column(
@@ -181,15 +187,14 @@ class YouthHeaderBand extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     head,
-                    const SizedBox(height: AppSpacing.sm),
-                    trailing!,
+                    Padding(
+                      padding: const EdgeInsets.all(AppSpacing.sm),
+                      child: trailing,
+                    ),
                   ],
                 );
               },
             ),
-          ),
-        ],
-      ),
     );
   }
 }

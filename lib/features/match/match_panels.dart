@@ -492,8 +492,14 @@ class MatchStatsPanel extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(nationCodeLabel(homeCode), style: AppTypography.labelMedium),
-            Text(nationCodeLabel(awayCode), style: AppTypography.labelMedium),
+            Text(
+              matchSideCode(context, nationCodeLabel(homeCode)),
+              style: AppTypography.labelMedium,
+            ),
+            Text(
+              matchSideCode(context, nationCodeLabel(awayCode)),
+              style: AppTypography.labelMedium,
+            ),
           ],
         ),
         const SizedBox(height: AppSpacing.md),
@@ -987,7 +993,7 @@ class MatchLineups extends StatelessWidget {
         Row(
           children: [
             Text(
-              nationCodeLabel(teamCode),
+              matchSideCode(context, nationCodeLabel(teamCode)),
               style: AppTypography.labelMedium.copyWith(
                 color: AppColors.primary,
               ),
@@ -1315,7 +1321,7 @@ class _MomentumBar extends StatelessWidget {
           Row(
             children: [
               Text(
-                nationCodeLabel(homeCode),
+                matchSideCode(context, nationCodeLabel(homeCode)),
                 style: AppTypography.labelMedium.copyWith(color: homeC),
               ),
               const SizedBox(width: AppSpacing.xs),
@@ -1336,7 +1342,7 @@ class _MomentumBar extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.xs),
               Text(
-                nationCodeLabel(awayCode),
+                matchSideCode(context, nationCodeLabel(awayCode)),
                 style: AppTypography.labelMedium.copyWith(color: awayC),
               ),
             ],
@@ -1759,6 +1765,9 @@ class HalfTimePrompt extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
+                          // A youth match: each side's level outside its
+                          // flag.
+                          const MatchLevelTag(after: AppSpacing.sm),
                           FlagDisc(homeCode, size: 24),
                           const SizedBox(width: AppSpacing.sm),
                           Text('$homeScore', style: _scoreStyle),
@@ -1772,6 +1781,7 @@ class HalfTimePrompt extends StatelessWidget {
                           Text('$awayScore', style: _scoreStyle),
                           const SizedBox(width: AppSpacing.sm),
                           FlagDisc(awayCode, size: 24),
+                          const MatchLevelTag(before: AppSpacing.sm),
                         ],
                       ),
                     ),
@@ -2506,7 +2516,7 @@ class _MatchFullTimeLineupsState extends State<MatchFullTimeLineups> {
             for (final s in [widget.home, widget.away]) ...[
               _Toggle(
                 key: MatchFullTimeLineups.sideKey(s.nationId),
-                label: nationCodeLabel(s.code),
+                label: matchSideCode(context, nationCodeLabel(s.code)),
                 selected: s.nationId == _side,
                 onTap: () => setState(() => _side = s.nationId),
               ),
