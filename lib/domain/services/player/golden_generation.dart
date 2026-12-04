@@ -145,6 +145,7 @@ abstract final class GoldenGeneration {
       aged,
       careerStartsByPlayer[g.id] ?? 0,
       markedStarts: PlayerLifecycle.markedStartsOf(careerStartsByPlayer, g.id),
+      boost: PlayerLifecycle.boostOf(careerStartsByPlayer, g.id),
       minutesFactor: PlayerLifecycle.minutesFactorFor(aged, years, clubSeed),
     );
   }

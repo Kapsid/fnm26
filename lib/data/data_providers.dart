@@ -16,6 +16,7 @@ import 'package:fnm/data/repositories/drift_ranking_release_repository.dart';
 import 'package:fnm/data/repositories/drift_ranking_repository.dart';
 import 'package:fnm/data/repositories/drift_seed_ranking_repository.dart';
 import 'package:fnm/data/repositories/drift_squad_repository.dart';
+import 'package:fnm/data/repositories/drift_growth_repository.dart';
 import 'package:fnm/data/repositories/drift_stadium_repository.dart';
 import 'package:fnm/data/repositories/drift_tactic_familiarity_repository.dart';
 import 'package:fnm/data/repositories/drift_tactic_library_repository.dart';
@@ -35,6 +36,7 @@ import 'package:fnm/domain/repositories/ranking_release_repository.dart';
 import 'package:fnm/domain/repositories/ranking_repository.dart';
 import 'package:fnm/domain/repositories/seed_ranking_repository.dart';
 import 'package:fnm/domain/repositories/squad_repository.dart';
+import 'package:fnm/domain/repositories/growth_repository.dart';
 import 'package:fnm/domain/repositories/stadium_repository.dart';
 import 'package:fnm/domain/repositories/tactic_familiarity_repository.dart';
 import 'package:fnm/domain/repositories/tactic_library_repository.dart';
@@ -189,6 +191,11 @@ final youthCompetitionRepositoryProvider = Provider<YouthCompetitionRepository>(
 /// The stadiums of 1.2.0 (schema 63): conditions and home crowds.
 final stadiumRepositoryProvider = Provider<StadiumRepository>(
   (ref) => DriftStadiumRepository(ref.watch(appDatabaseProvider)),
+);
+
+/// The manager's growth points (schema 65).
+final growthRepositoryProvider = Provider<GrowthRepository>(
+  (ref) => DriftGrowthRepository(ref.watch(appDatabaseProvider)),
 );
 
 final rankingRepositoryProvider = Provider<RankingRepository>(

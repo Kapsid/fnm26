@@ -1452,3 +1452,31 @@ class YouthWatchlist extends Table {
   @override
   Set<Column> get primaryKey => {careerId, playerId};
 }
+
+/// The manager's growth points spent (schema 65; spec:
+/// docs/superpowers/specs/2026-12-05-player-growth-design.md): one row per
+/// player per aging year, the attribute points bought and what they cost.
+/// A row counts from the next aging year (banked at the December step,
+/// like youth credits), so nobody's rating moves mid-tournament. The
+/// balance is derived: points earned from the results minus [cost] summed.
+@DataClassName('GrowthBoostRow')
+class GrowthBoosts extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+  IntColumn get playerId => integer()();
+
+  /// The aging year the points were spent in.
+  IntColumn get agingYear => integer()();
+
+  /// The four-year cycle they were spent in (the per-cycle limits).
+  IntColumn get cycle => integer()();
+
+  /// Attribute points bought (added to every attribute).
+  IntColumn get gain => integer().withDefault(const Constant(0))();
+
+  /// Growth points spent.
+  IntColumn get cost => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {careerId, playerId, agingYear};
+}

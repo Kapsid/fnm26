@@ -20897,4 +20897,119 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get matchYouthGround => 'Sân đội trẻ';
+
+  @override
+  String get developmentTitle => 'Phát triển';
+
+  @override
+  String get developmentBalance => 'Điểm phát triển';
+
+  @override
+  String get developmentPlayers => 'Cầu thủ để rèn luyện';
+
+  @override
+  String developmentEarnedSpent(int earned, int spent) {
+    return 'Đã kiếm $earned, đã dùng $spent';
+  }
+
+  @override
+  String developmentCycleSlots(int used, int max) {
+    return 'Đã rèn luyện chu kỳ này $used/$max';
+  }
+
+  @override
+  String get developmentRulesTitle => 'Điểm phát triển hoạt động thế nào';
+
+  @override
+  String developmentRulesEarn(
+    int win,
+    int finals,
+    int knockout,
+    int title,
+    int youthTitle,
+    int youthFinal,
+  ) {
+    return 'Kiếm được nhờ kết quả. $win mỗi trận thắng chính thức, $finals mỗi vòng chung kết, thêm $knockout mỗi trận thắng loại trực tiếp ở đó, $title mỗi danh hiệu, $youthTitle mỗi danh hiệu trẻ và $youthFinal mỗi trận chung kết trẻ thua.';
+  }
+
+  @override
+  String developmentRulesSpend(int players, int perPlayer) {
+    return 'Mỗi chu kỳ bạn có thể rèn luyện tối đa $players cầu thủ, mỗi người tối đa +$perPlayer. Rèn luyện cộng 1 vào mọi chỉ số từ tháng Mười Hai kế tiếp.';
+  }
+
+  @override
+  String developmentRulesCost(int age) {
+    return 'Cầu thủ trẻ chăm chỉ rẻ nhất. Không ai trên $age tuổi được rèn luyện, và mỗi cầu thủ có giới hạn.';
+  }
+
+  @override
+  String get developmentRulesRead =>
+      'Nhận định cạnh mỗi tên là ý kiến của tuyển trạch viên về sự phát triển của anh ấy. Nó chắc chắn hơn khi anh ấy đã chơi cho bạn.';
+
+  @override
+  String developmentTrain(int cost) {
+    return '+1 với $cost';
+  }
+
+  @override
+  String developmentPending(int gain) {
+    return '+$gain từ tháng Mười Hai';
+  }
+
+  @override
+  String developmentThisCycle(int gain, int max) {
+    return '$gain/$max chu kỳ này';
+  }
+
+  @override
+  String get developmentTooOld => 'Quá tuổi để rèn luyện';
+
+  @override
+  String get developmentAtCeiling => 'Đã chạm giới hạn';
+
+  @override
+  String get developmentPlayerDone => 'Xong chu kỳ này';
+
+  @override
+  String get developmentSquadFull => 'Hết suất của chu kỳ';
+
+  @override
+  String get developmentTooExpensive => 'Không đủ điểm';
+
+  @override
+  String developmentTrained(String name) {
+    return '$name được +1 từ tháng Mười Hai';
+  }
+
+  @override
+  String get developmentEmpty => 'Không có cầu thủ để rèn luyện.';
+
+  @override
+  String get growthReadCoasting => 'Ỷ vào tài năng';
+
+  @override
+  String get growthReadSlowDeveloper => 'Tiến bộ chậm';
+
+  @override
+  String get growthReadSteady => 'Ổn định';
+
+  @override
+  String get growthReadQuickLearner => 'Học nhanh';
+
+  @override
+  String get growthReadHardWorker => 'Chăm chỉ';
+
+  @override
+  String get growthReadCouldBeSpecial => 'Có thể đặc biệt';
+
+  @override
+  String get growthReadLateBloomer => 'Nở muộn?';
+
+  @override
+  String growthReadUnsure(String read) {
+    return '$read (ý kiến tuyển trạch viên)';
+  }
+
+  @override
+  String get playerTrainGrowth => 'Rèn luyện bằng điểm phát triển';
 }

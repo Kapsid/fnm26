@@ -54,6 +54,7 @@ const Set<String> tabletReadyPaths = <String>{
   Routes.youthSetup,
   Routes.youthPool,
   Routes.youthHistory,
+  Routes.development,
   Routes.youthSide,
   Routes.youthCompetition,
   Routes.y,

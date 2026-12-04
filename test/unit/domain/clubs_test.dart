@@ -207,6 +207,8 @@ void main() {
           5,
           homeCode: 'cze',
           homeCities: const ['Alpha', 'Beta'],
+          // As a career reads him: he has grown, profile and all, since 17.
+          grownFrom: 17,
         );
         for (var year = 1; year <= 18; year++) {
           final before = PlayerAging.agedYears(base, year - 1);
@@ -256,6 +258,8 @@ void main() {
           11,
           homeCode: 'cze',
           homeCities: const ['Alpha', 'Beta'],
+          // As a career reads him: he has grown, profile and all, since 17.
+          grownFrom: 17,
         );
         for (var year = 1; year <= 10; year++) {
           final before = PlayerAging.agedYears(base, year - 1);
@@ -301,6 +305,39 @@ void main() {
       expect(r.mid, lessThan(15), reason: 'mid-contract moves ${r.mid}%');
       expect(r.moved, inInclusiveRange(10, 30), reason: 'moved ${r.moved}%');
     });
+  });
+
+  test('on day one a career reads the legacy draw, growth profile or not', () {
+    // grownFrom only takes out growth from the career's first season on: a
+    // seeded player's deals, all signed before it, read as they always did.
+    for (var i = 0; i < 400; i++) {
+      final p = player(
+        id: 2000 + i * 31,
+        nationId: 7,
+        position: PlayerPosition.cm,
+        age: 16 + i % 20,
+        attributes: flatAttributes(50 + (i * 7) % 40),
+      );
+      for (final strength in [false, true]) {
+        expect(
+          ClubService.clubForSeed(
+            p,
+            42,
+            homeCode: 'cze',
+            homeCities: const ['Alpha', 'Beta'],
+            strength: strength,
+            grownFrom: p.age,
+          ),
+          ClubService.clubForSeed(
+            p,
+            42,
+            homeCode: 'cze',
+            homeCities: const ['Alpha', 'Beta'],
+            strength: strength,
+          ),
+        );
+      }
+    }
   });
 
   test('standing bands span five rating points', () {

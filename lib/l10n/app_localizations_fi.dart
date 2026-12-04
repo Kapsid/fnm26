@@ -21131,4 +21131,119 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get matchYouthGround => 'Nuorten kenttä';
+
+  @override
+  String get developmentTitle => 'Kehitys';
+
+  @override
+  String get developmentBalance => 'Kehityspisteet';
+
+  @override
+  String get developmentPlayers => 'Valmennettavat pelaajat';
+
+  @override
+  String developmentEarnedSpent(int earned, int spent) {
+    return 'Ansaittu $earned, käytetty $spent';
+  }
+
+  @override
+  String developmentCycleSlots(int used, int max) {
+    return 'Valmennettu tällä jaksolla $used/$max';
+  }
+
+  @override
+  String get developmentRulesTitle => 'Näin kehityspisteet toimivat';
+
+  @override
+  String developmentRulesEarn(
+    int win,
+    int finals,
+    int knockout,
+    int title,
+    int youthTitle,
+    int youthFinal,
+  ) {
+    return 'Ansaitset niitä tuloksilla. $win jokaisesta kilpailuvoitosta, $finals jokaisesta lopputurnauksesta, $knockout lisää jokaisesta pudotuspelivoitosta siellä, $title jokaisesta mestaruudesta, $youthTitle jokaisesta nuorten mestaruudesta ja $youthFinal jokaisesta hävitystä nuorten finaalista.';
+  }
+
+  @override
+  String developmentRulesSpend(int players, int perPlayer) {
+    return 'Joka jaksolla voit valmentaa enintään $players pelaajaa, kutakin enintään +$perPlayer. Valmennus lisää 1 jokaiseen ominaisuuteen seuraavasta joulukuusta alkaen.';
+  }
+
+  @override
+  String developmentRulesCost(int age) {
+    return 'Nuoret ahkerat pelaajat ovat halvimpia. Yli $age-vuotiaita ei voi valmentaa, ja jokaisella pelaajalla on kattonsa.';
+  }
+
+  @override
+  String get developmentRulesRead =>
+      'Arvio nimen vieressä on kykyjenetsijäsi näkemys hänen kehityksestään. Se tarkentuu, kun hän on pelannut sinulle.';
+
+  @override
+  String developmentTrain(int cost) {
+    return '+1 hintaan $cost';
+  }
+
+  @override
+  String developmentPending(int gain) {
+    return '+$gain joulukuusta';
+  }
+
+  @override
+  String developmentThisCycle(int gain, int max) {
+    return '$gain/$max tällä jaksolla';
+  }
+
+  @override
+  String get developmentTooOld => 'Liian vanha valmennettavaksi';
+
+  @override
+  String get developmentAtCeiling => 'Kattonsa tasolla';
+
+  @override
+  String get developmentPlayerDone => 'Valmis tällä jaksolla';
+
+  @override
+  String get developmentSquadFull => 'Jakson paikat täynnä';
+
+  @override
+  String get developmentTooExpensive => 'Pisteet eivät riitä';
+
+  @override
+  String developmentTrained(String name) {
+    return '$name saa +1 joulukuusta';
+  }
+
+  @override
+  String get developmentEmpty => 'Ei valmennettavia pelaajia.';
+
+  @override
+  String get growthReadCoasting => 'Lepää lahjojensa varassa';
+
+  @override
+  String get growthReadSlowDeveloper => 'Kehittyy hitaasti';
+
+  @override
+  String get growthReadSteady => 'Tasainen';
+
+  @override
+  String get growthReadQuickLearner => 'Oppii nopeasti';
+
+  @override
+  String get growthReadHardWorker => 'Ahkera työmyyrä';
+
+  @override
+  String get growthReadCouldBeSpecial => 'Voi olla erityinen';
+
+  @override
+  String get growthReadLateBloomer => 'Myöhäinen kehittyjä?';
+
+  @override
+  String growthReadUnsure(String read) {
+    return '$read (kykyjenetsijän näkemys)';
+  }
+
+  @override
+  String get playerTrainGrowth => 'Valmenna kehityspisteillä';
 }

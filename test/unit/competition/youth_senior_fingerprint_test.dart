@@ -50,7 +50,16 @@ import '../../helpers/test_database.dart';
 /// championships twice a cycle, each edition with its own qualifying;
 /// Asia's five-round qualifying), which moves the senior world by design:
 /// before it, both were 102076_3570d9c5ecc592e7.
-const String kSeniorCycleFingerprint = '102048_33d4b95303746ac4';
+///
+/// Both re-pinned again on 2026-12-05 for player growth
+/// (docs/superpowers/specs/2026-12-05-player-growth-design.md): every
+/// player of every nation now grows by his own growth profile and a season
+/// roll from 15 to 23, so the world's squads in this cycle differ from the
+/// first December on and every result after it can. Youth football still
+/// changes nothing: youth teams on, off, with coaches and reports, and with
+/// youth injuries carrying over all give the same new value, as before.
+/// Before it, both were 102048_33d4b95303746ac4.
+const String kSeniorCycleFingerprint = '102071_5277e2e4e4c96cbc';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -64,7 +73,7 @@ const String kSeniorCycleFingerprint = '102048_33d4b95303746ac4';
 /// a man the senior side has claimed (its best 23 here, nobody being named),
 /// so the knocks land on the 24th man and below, who start no senior match
 /// and sit on no senior bench before they heal.
-const String kSeniorCycleFingerprintWithYouthInjuries = '102048_33d4b95303746ac4';
+const String kSeniorCycleFingerprintWithYouthInjuries = '102071_5277e2e4e4c96cbc';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

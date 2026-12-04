@@ -21085,4 +21085,119 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get matchYouthGround => 'Youth ground';
+
+  @override
+  String get developmentTitle => 'Development';
+
+  @override
+  String get developmentBalance => 'Growth points';
+
+  @override
+  String get developmentPlayers => 'Players to train';
+
+  @override
+  String developmentEarnedSpent(int earned, int spent) {
+    return 'Earned $earned, spent $spent';
+  }
+
+  @override
+  String developmentCycleSlots(int used, int max) {
+    return 'Trained this cycle $used of $max';
+  }
+
+  @override
+  String get developmentRulesTitle => 'How growth points work';
+
+  @override
+  String developmentRulesEarn(
+    int win,
+    int finals,
+    int knockout,
+    int title,
+    int youthTitle,
+    int youthFinal,
+  ) {
+    return 'Earn them with results. $win per competitive win, $finals per finals tournament, $knockout more per knockout win there, $title per title, $youthTitle per youth title and $youthFinal per youth final lost.';
+  }
+
+  @override
+  String developmentRulesSpend(int players, int perPlayer) {
+    return 'Each cycle you can train up to $players players, each by up to +$perPlayer. Training adds 1 to every attribute from the next December.';
+  }
+
+  @override
+  String developmentRulesCost(int age) {
+    return 'Young, hard-working players cost the least. Nobody over $age can be trained, and every player has a ceiling.';
+  }
+
+  @override
+  String get developmentRulesRead =>
+      'The read beside each name is your scout\'s view of how he develops. It firms up once he has played for you.';
+
+  @override
+  String developmentTrain(int cost) {
+    return '+1 for $cost';
+  }
+
+  @override
+  String developmentPending(int gain) {
+    return '+$gain from December';
+  }
+
+  @override
+  String developmentThisCycle(int gain, int max) {
+    return '$gain of $max this cycle';
+  }
+
+  @override
+  String get developmentTooOld => 'Too old to train';
+
+  @override
+  String get developmentAtCeiling => 'At his ceiling';
+
+  @override
+  String get developmentPlayerDone => 'Done this cycle';
+
+  @override
+  String get developmentSquadFull => 'Cycle places taken';
+
+  @override
+  String get developmentTooExpensive => 'Not enough points';
+
+  @override
+  String developmentTrained(String name) {
+    return '$name gains +1 from December';
+  }
+
+  @override
+  String get developmentEmpty => 'No players to train.';
+
+  @override
+  String get growthReadCoasting => 'Coasting';
+
+  @override
+  String get growthReadSlowDeveloper => 'Slow developer';
+
+  @override
+  String get growthReadSteady => 'Steady';
+
+  @override
+  String get growthReadQuickLearner => 'Quick learner';
+
+  @override
+  String get growthReadHardWorker => 'Hard worker';
+
+  @override
+  String get growthReadCouldBeSpecial => 'Could be special';
+
+  @override
+  String get growthReadLateBloomer => 'Late bloomer?';
+
+  @override
+  String growthReadUnsure(String read) {
+    return '$read (scout\'s view)';
+  }
+
+  @override
+  String get playerTrainGrowth => 'Train with growth points';
 }

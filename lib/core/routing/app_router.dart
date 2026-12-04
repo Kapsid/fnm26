@@ -62,6 +62,7 @@ import 'package:fnm/features/messages/messages_screen.dart';
 import 'package:fnm/features/nations/nation_select_screen.dart';
 import 'package:fnm/features/nations/nation_vitrine_screen.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
+import 'package:fnm/features/player/development_screen.dart';
 import 'package:fnm/features/player/player_detail_screen.dart';
 import 'package:fnm/features/ranking/world_ranking_screen.dart';
 import 'package:fnm/features/records/all_time_records_screen.dart';
@@ -277,6 +278,10 @@ abstract final class Routes {
   /// The youth sides' history: records, titles, best players, graduates
   /// and the roll of honour. Expects `?careerId=`.
   static const youthHistory = '/youth-history';
+
+  /// The growth points screen: the balance, how points are earned and
+  /// spent, and the players they can train. Expects `?careerId=`.
+  static const development = '/development';
 
   /// One youth side's own hub: its next match, group, results, squad
   /// status and the coach / I run it switch. Expects `?careerId=` and
@@ -899,6 +904,13 @@ final routerProvider = Provider<GoRouter>((ref) {
     GoRoute(
       path: Routes.youthHistory,
       builder: (context, state) => YouthHistoryScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+      ),
+    ),
+    GoRoute(
+      path: Routes.development,
+      builder: (context, state) => DevelopmentScreen(
         careerId:
             int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
       ),

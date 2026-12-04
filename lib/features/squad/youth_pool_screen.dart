@@ -12,10 +12,12 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
+import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/player/development_screen.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
@@ -320,6 +322,30 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
                   YouthStars(
                     Prospects.scoutedStars(p.id, age: p.age, scout: scout),
                     size: 12,
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  // How he develops, as the scout reads it before he has
+                  // played for the senior side (player growth, 1.2.0).
+                  Flexible(
+                    child: Builder(
+                      builder: (context) {
+                        final r = GrowthProfile.read(
+                          p.id,
+                          age: p.age,
+                          caps: 0,
+                          scout: scout,
+                        );
+                        return Text(
+                          growthReadText(l, r.read, certain: r.certain),
+                          key: Key('youthPool.growthRead.${p.id}'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.labelSmall.copyWith(
+                            color: growthReadColor(r.read),
+                          ),
+                        );
+                      },
+                    ),
                   ),
                 ],
               ),

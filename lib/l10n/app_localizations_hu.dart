@@ -21001,4 +21001,119 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get matchYouthGround => 'Utánpótlás-stadion';
+
+  @override
+  String get developmentTitle => 'Fejlődés';
+
+  @override
+  String get developmentBalance => 'Fejlődési pontok';
+
+  @override
+  String get developmentPlayers => 'Edzhető játékosok';
+
+  @override
+  String developmentEarnedSpent(int earned, int spent) {
+    return 'Szerzett $earned, elköltött $spent';
+  }
+
+  @override
+  String developmentCycleSlots(int used, int max) {
+    return 'Ebben a ciklusban edzett $used/$max';
+  }
+
+  @override
+  String get developmentRulesTitle => 'Így működnek a fejlődési pontok';
+
+  @override
+  String developmentRulesEarn(
+    int win,
+    int finals,
+    int knockout,
+    int title,
+    int youthTitle,
+    int youthFinal,
+  ) {
+    return 'Eredményekkel szerzed őket. $win minden tétmeccs-győzelemért, $finals minden tornáért, további $knockout minden ottani egyenes kieséses győzelemért, $title minden címért, $youthTitle minden utánpótlás-címért és $youthFinal minden elvesztett utánpótlásdöntőért.';
+  }
+
+  @override
+  String developmentRulesSpend(int players, int perPlayer) {
+    return 'Ciklusonként legfeljebb $players játékost edzhetsz, mindegyiket legfeljebb +$perPlayer értékkel. Az edzés a következő decembertől 1-gyel növeli minden képességét.';
+  }
+
+  @override
+  String developmentRulesCost(int age) {
+    return 'A fiatal, szorgalmas játékosok a legolcsóbbak. $age év felett senki sem edzhető, és minden játékosnak van plafonja.';
+  }
+
+  @override
+  String get developmentRulesRead =>
+      'A nevek melletti értékelés a megfigyelőd véleménye a fejlődéséről. Pontosabb lesz, ha már játszott nálad.';
+
+  @override
+  String developmentTrain(int cost) {
+    return '+1 $cost pontért';
+  }
+
+  @override
+  String developmentPending(int gain) {
+    return '+$gain decembertől';
+  }
+
+  @override
+  String developmentThisCycle(int gain, int max) {
+    return '$gain/$max ebben a ciklusban';
+  }
+
+  @override
+  String get developmentTooOld => 'Túl idős az edzéshez';
+
+  @override
+  String get developmentAtCeiling => 'Elérte a plafonját';
+
+  @override
+  String get developmentPlayerDone => 'Ebben a ciklusban kész';
+
+  @override
+  String get developmentSquadFull => 'A ciklus helyei beteltek';
+
+  @override
+  String get developmentTooExpensive => 'Nincs elég pont';
+
+  @override
+  String developmentTrained(String name) {
+    return '$name decembertől +1-et kap';
+  }
+
+  @override
+  String get developmentEmpty => 'Nincs edzhető játékos.';
+
+  @override
+  String get growthReadCoasting => 'A tehetségéből él';
+
+  @override
+  String get growthReadSlowDeveloper => 'Lassan fejlődik';
+
+  @override
+  String get growthReadSteady => 'Kiegyensúlyozott';
+
+  @override
+  String get growthReadQuickLearner => 'Gyorsan tanul';
+
+  @override
+  String get growthReadHardWorker => 'Szorgalmas';
+
+  @override
+  String get growthReadCouldBeSpecial => 'Különleges lehet';
+
+  @override
+  String get growthReadLateBloomer => 'Későn érő?';
+
+  @override
+  String growthReadUnsure(String read) {
+    return '$read (a megfigyelő véleménye)';
+  }
+
+  @override
+  String get playerTrainGrowth => 'Edzés fejlődési pontokkal';
 }

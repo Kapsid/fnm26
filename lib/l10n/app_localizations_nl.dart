@@ -21154,4 +21154,119 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get matchYouthGround => 'Jeugdstadion';
+
+  @override
+  String get developmentTitle => 'Ontwikkeling';
+
+  @override
+  String get developmentBalance => 'Groeipunten';
+
+  @override
+  String get developmentPlayers => 'Spelers om te trainen';
+
+  @override
+  String developmentEarnedSpent(int earned, int spent) {
+    return 'Verdiend $earned, uitgegeven $spent';
+  }
+
+  @override
+  String developmentCycleSlots(int used, int max) {
+    return 'Deze cyclus getraind $used van $max';
+  }
+
+  @override
+  String get developmentRulesTitle => 'Zo werken groeipunten';
+
+  @override
+  String developmentRulesEarn(
+    int win,
+    int finals,
+    int knockout,
+    int title,
+    int youthTitle,
+    int youthFinal,
+  ) {
+    return 'Je verdient ze met resultaten. $win per officiële zege, $finals per eindtoernooi, $knockout extra per knock-outzege daar, $title per titel, $youthTitle per jeugdtitel en $youthFinal per verloren jeugdfinale.';
+  }
+
+  @override
+  String developmentRulesSpend(int players, int perPlayer) {
+    return 'Per cyclus kun je tot $players spelers trainen, elk met hoogstens +$perPlayer. Training geeft vanaf de volgende december +1 op elke eigenschap.';
+  }
+
+  @override
+  String developmentRulesCost(int age) {
+    return 'Jonge harde werkers zijn het goedkoopst. Niemand ouder dan $age kan trainen, en elke speler heeft een plafond.';
+  }
+
+  @override
+  String get developmentRulesRead =>
+      'Het oordeel naast elke naam is wat je scout van zijn ontwikkeling denkt. Het wordt zekerder zodra hij voor je heeft gespeeld.';
+
+  @override
+  String developmentTrain(int cost) {
+    return '+1 voor $cost';
+  }
+
+  @override
+  String developmentPending(int gain) {
+    return '+$gain vanaf december';
+  }
+
+  @override
+  String developmentThisCycle(int gain, int max) {
+    return '$gain van $max deze cyclus';
+  }
+
+  @override
+  String get developmentTooOld => 'Te oud om te trainen';
+
+  @override
+  String get developmentAtCeiling => 'Op zijn plafond';
+
+  @override
+  String get developmentPlayerDone => 'Klaar deze cyclus';
+
+  @override
+  String get developmentSquadFull => 'Plaatsen van de cyclus bezet';
+
+  @override
+  String get developmentTooExpensive => 'Te weinig punten';
+
+  @override
+  String developmentTrained(String name) {
+    return '$name krijgt +1 vanaf december';
+  }
+
+  @override
+  String get developmentEmpty => 'Geen spelers om te trainen.';
+
+  @override
+  String get growthReadCoasting => 'Teert op talent';
+
+  @override
+  String get growthReadSlowDeveloper => 'Ontwikkelt traag';
+
+  @override
+  String get growthReadSteady => 'Degelijk';
+
+  @override
+  String get growthReadQuickLearner => 'Leert snel';
+
+  @override
+  String get growthReadHardWorker => 'Harde werker';
+
+  @override
+  String get growthReadCouldBeSpecial => 'Kan bijzonder worden';
+
+  @override
+  String get growthReadLateBloomer => 'Laatbloeier?';
+
+  @override
+  String growthReadUnsure(String read) {
+    return '$read (oordeel van de scout)';
+  }
+
+  @override
+  String get playerTrainGrowth => 'Trainen met groeipunten';
 }

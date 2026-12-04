@@ -21158,4 +21158,119 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get matchYouthGround => 'Stadio giovanile';
+
+  @override
+  String get developmentTitle => 'Crescita';
+
+  @override
+  String get developmentBalance => 'Punti crescita';
+
+  @override
+  String get developmentPlayers => 'Giocatori da allenare';
+
+  @override
+  String developmentEarnedSpent(int earned, int spent) {
+    return 'Guadagnati $earned, spesi $spent';
+  }
+
+  @override
+  String developmentCycleSlots(int used, int max) {
+    return 'Allenati in questo ciclo $used su $max';
+  }
+
+  @override
+  String get developmentRulesTitle => 'Come funzionano i punti crescita';
+
+  @override
+  String developmentRulesEarn(
+    int win,
+    int finals,
+    int knockout,
+    int title,
+    int youthTitle,
+    int youthFinal,
+  ) {
+    return 'Si guadagnano con i risultati. $win per vittoria ufficiale, $finals per fase finale disputata, $knockout in più per vittoria a eliminazione diretta, $title per titolo, $youthTitle per titolo giovanile e $youthFinal per finale giovanile persa.';
+  }
+
+  @override
+  String developmentRulesSpend(int players, int perPlayer) {
+    return 'Ogni ciclo puoi allenare fino a $players giocatori, ciascuno fino a +$perPlayer. L\'allenamento aggiunge 1 a ogni attributo dal dicembre successivo.';
+  }
+
+  @override
+  String developmentRulesCost(int age) {
+    return 'I giovani gran lavoratori costano meno. Nessuno oltre i $age anni può essere allenato, e ogni giocatore ha un tetto.';
+  }
+
+  @override
+  String get developmentRulesRead =>
+      'Il giudizio accanto a ogni nome è il parere del tuo osservatore sulla sua crescita. Diventa più sicuro quando ha giocato per te.';
+
+  @override
+  String developmentTrain(int cost) {
+    return '+1 per $cost';
+  }
+
+  @override
+  String developmentPending(int gain) {
+    return '+$gain da dicembre';
+  }
+
+  @override
+  String developmentThisCycle(int gain, int max) {
+    return '$gain su $max in questo ciclo';
+  }
+
+  @override
+  String get developmentTooOld => 'Troppo vecchio per allenarsi';
+
+  @override
+  String get developmentAtCeiling => 'Al suo tetto';
+
+  @override
+  String get developmentPlayerDone => 'Finito per questo ciclo';
+
+  @override
+  String get developmentSquadFull => 'Posti del ciclo esauriti';
+
+  @override
+  String get developmentTooExpensive => 'Punti insufficienti';
+
+  @override
+  String developmentTrained(String name) {
+    return '$name guadagna +1 da dicembre';
+  }
+
+  @override
+  String get developmentEmpty => 'Nessun giocatore da allenare.';
+
+  @override
+  String get growthReadCoasting => 'Vive di talento';
+
+  @override
+  String get growthReadSlowDeveloper => 'Cresce piano';
+
+  @override
+  String get growthReadSteady => 'Regolare';
+
+  @override
+  String get growthReadQuickLearner => 'Impara in fretta';
+
+  @override
+  String get growthReadHardWorker => 'Gran lavoratore';
+
+  @override
+  String get growthReadCouldBeSpecial => 'Potrebbe essere speciale';
+
+  @override
+  String get growthReadLateBloomer => 'Sboccerà tardi?';
+
+  @override
+  String growthReadUnsure(String read) {
+    return '$read (parere dell\'osservatore)';
+  }
+
+  @override
+  String get playerTrainGrowth => 'Allena con i punti crescita';
 }

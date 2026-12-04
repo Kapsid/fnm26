@@ -27468,6 +27468,422 @@ class YouthWatchlistCompanion extends UpdateCompanion<YouthWatchRow> {
   }
 }
 
+class $GrowthBoostsTable extends GrowthBoosts
+    with TableInfo<$GrowthBoostsTable, GrowthBoostRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GrowthBoostsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _careerIdMeta = const VerificationMeta(
+    'careerId',
+  );
+  @override
+  late final GeneratedColumn<int> careerId = GeneratedColumn<int>(
+    'career_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES careers (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _playerIdMeta = const VerificationMeta(
+    'playerId',
+  );
+  @override
+  late final GeneratedColumn<int> playerId = GeneratedColumn<int>(
+    'player_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _agingYearMeta = const VerificationMeta(
+    'agingYear',
+  );
+  @override
+  late final GeneratedColumn<int> agingYear = GeneratedColumn<int>(
+    'aging_year',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cycleMeta = const VerificationMeta('cycle');
+  @override
+  late final GeneratedColumn<int> cycle = GeneratedColumn<int>(
+    'cycle',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _gainMeta = const VerificationMeta('gain');
+  @override
+  late final GeneratedColumn<int> gain = GeneratedColumn<int>(
+    'gain',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _costMeta = const VerificationMeta('cost');
+  @override
+  late final GeneratedColumn<int> cost = GeneratedColumn<int>(
+    'cost',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    careerId,
+    playerId,
+    agingYear,
+    cycle,
+    gain,
+    cost,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'growth_boosts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GrowthBoostRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('career_id')) {
+      context.handle(
+        _careerIdMeta,
+        careerId.isAcceptableOrUnknown(data['career_id']!, _careerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_careerIdMeta);
+    }
+    if (data.containsKey('player_id')) {
+      context.handle(
+        _playerIdMeta,
+        playerId.isAcceptableOrUnknown(data['player_id']!, _playerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_playerIdMeta);
+    }
+    if (data.containsKey('aging_year')) {
+      context.handle(
+        _agingYearMeta,
+        agingYear.isAcceptableOrUnknown(data['aging_year']!, _agingYearMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_agingYearMeta);
+    }
+    if (data.containsKey('cycle')) {
+      context.handle(
+        _cycleMeta,
+        cycle.isAcceptableOrUnknown(data['cycle']!, _cycleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cycleMeta);
+    }
+    if (data.containsKey('gain')) {
+      context.handle(
+        _gainMeta,
+        gain.isAcceptableOrUnknown(data['gain']!, _gainMeta),
+      );
+    }
+    if (data.containsKey('cost')) {
+      context.handle(
+        _costMeta,
+        cost.isAcceptableOrUnknown(data['cost']!, _costMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {careerId, playerId, agingYear};
+  @override
+  GrowthBoostRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GrowthBoostRow(
+      careerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}career_id'],
+      )!,
+      playerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}player_id'],
+      )!,
+      agingYear: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}aging_year'],
+      )!,
+      cycle: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cycle'],
+      )!,
+      gain: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}gain'],
+      )!,
+      cost: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cost'],
+      )!,
+    );
+  }
+
+  @override
+  $GrowthBoostsTable createAlias(String alias) {
+    return $GrowthBoostsTable(attachedDatabase, alias);
+  }
+}
+
+class GrowthBoostRow extends DataClass implements Insertable<GrowthBoostRow> {
+  final int careerId;
+  final int playerId;
+
+  /// The aging year the points were spent in.
+  final int agingYear;
+
+  /// The four-year cycle they were spent in (the per-cycle limits).
+  final int cycle;
+
+  /// Attribute points bought (added to every attribute).
+  final int gain;
+
+  /// Growth points spent.
+  final int cost;
+  const GrowthBoostRow({
+    required this.careerId,
+    required this.playerId,
+    required this.agingYear,
+    required this.cycle,
+    required this.gain,
+    required this.cost,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['career_id'] = Variable<int>(careerId);
+    map['player_id'] = Variable<int>(playerId);
+    map['aging_year'] = Variable<int>(agingYear);
+    map['cycle'] = Variable<int>(cycle);
+    map['gain'] = Variable<int>(gain);
+    map['cost'] = Variable<int>(cost);
+    return map;
+  }
+
+  GrowthBoostsCompanion toCompanion(bool nullToAbsent) {
+    return GrowthBoostsCompanion(
+      careerId: Value(careerId),
+      playerId: Value(playerId),
+      agingYear: Value(agingYear),
+      cycle: Value(cycle),
+      gain: Value(gain),
+      cost: Value(cost),
+    );
+  }
+
+  factory GrowthBoostRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GrowthBoostRow(
+      careerId: serializer.fromJson<int>(json['careerId']),
+      playerId: serializer.fromJson<int>(json['playerId']),
+      agingYear: serializer.fromJson<int>(json['agingYear']),
+      cycle: serializer.fromJson<int>(json['cycle']),
+      gain: serializer.fromJson<int>(json['gain']),
+      cost: serializer.fromJson<int>(json['cost']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'careerId': serializer.toJson<int>(careerId),
+      'playerId': serializer.toJson<int>(playerId),
+      'agingYear': serializer.toJson<int>(agingYear),
+      'cycle': serializer.toJson<int>(cycle),
+      'gain': serializer.toJson<int>(gain),
+      'cost': serializer.toJson<int>(cost),
+    };
+  }
+
+  GrowthBoostRow copyWith({
+    int? careerId,
+    int? playerId,
+    int? agingYear,
+    int? cycle,
+    int? gain,
+    int? cost,
+  }) => GrowthBoostRow(
+    careerId: careerId ?? this.careerId,
+    playerId: playerId ?? this.playerId,
+    agingYear: agingYear ?? this.agingYear,
+    cycle: cycle ?? this.cycle,
+    gain: gain ?? this.gain,
+    cost: cost ?? this.cost,
+  );
+  GrowthBoostRow copyWithCompanion(GrowthBoostsCompanion data) {
+    return GrowthBoostRow(
+      careerId: data.careerId.present ? data.careerId.value : this.careerId,
+      playerId: data.playerId.present ? data.playerId.value : this.playerId,
+      agingYear: data.agingYear.present ? data.agingYear.value : this.agingYear,
+      cycle: data.cycle.present ? data.cycle.value : this.cycle,
+      gain: data.gain.present ? data.gain.value : this.gain,
+      cost: data.cost.present ? data.cost.value : this.cost,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GrowthBoostRow(')
+          ..write('careerId: $careerId, ')
+          ..write('playerId: $playerId, ')
+          ..write('agingYear: $agingYear, ')
+          ..write('cycle: $cycle, ')
+          ..write('gain: $gain, ')
+          ..write('cost: $cost')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(careerId, playerId, agingYear, cycle, gain, cost);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GrowthBoostRow &&
+          other.careerId == this.careerId &&
+          other.playerId == this.playerId &&
+          other.agingYear == this.agingYear &&
+          other.cycle == this.cycle &&
+          other.gain == this.gain &&
+          other.cost == this.cost);
+}
+
+class GrowthBoostsCompanion extends UpdateCompanion<GrowthBoostRow> {
+  final Value<int> careerId;
+  final Value<int> playerId;
+  final Value<int> agingYear;
+  final Value<int> cycle;
+  final Value<int> gain;
+  final Value<int> cost;
+  final Value<int> rowid;
+  const GrowthBoostsCompanion({
+    this.careerId = const Value.absent(),
+    this.playerId = const Value.absent(),
+    this.agingYear = const Value.absent(),
+    this.cycle = const Value.absent(),
+    this.gain = const Value.absent(),
+    this.cost = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GrowthBoostsCompanion.insert({
+    required int careerId,
+    required int playerId,
+    required int agingYear,
+    required int cycle,
+    this.gain = const Value.absent(),
+    this.cost = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : careerId = Value(careerId),
+       playerId = Value(playerId),
+       agingYear = Value(agingYear),
+       cycle = Value(cycle);
+  static Insertable<GrowthBoostRow> custom({
+    Expression<int>? careerId,
+    Expression<int>? playerId,
+    Expression<int>? agingYear,
+    Expression<int>? cycle,
+    Expression<int>? gain,
+    Expression<int>? cost,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (careerId != null) 'career_id': careerId,
+      if (playerId != null) 'player_id': playerId,
+      if (agingYear != null) 'aging_year': agingYear,
+      if (cycle != null) 'cycle': cycle,
+      if (gain != null) 'gain': gain,
+      if (cost != null) 'cost': cost,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GrowthBoostsCompanion copyWith({
+    Value<int>? careerId,
+    Value<int>? playerId,
+    Value<int>? agingYear,
+    Value<int>? cycle,
+    Value<int>? gain,
+    Value<int>? cost,
+    Value<int>? rowid,
+  }) {
+    return GrowthBoostsCompanion(
+      careerId: careerId ?? this.careerId,
+      playerId: playerId ?? this.playerId,
+      agingYear: agingYear ?? this.agingYear,
+      cycle: cycle ?? this.cycle,
+      gain: gain ?? this.gain,
+      cost: cost ?? this.cost,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (careerId.present) {
+      map['career_id'] = Variable<int>(careerId.value);
+    }
+    if (playerId.present) {
+      map['player_id'] = Variable<int>(playerId.value);
+    }
+    if (agingYear.present) {
+      map['aging_year'] = Variable<int>(agingYear.value);
+    }
+    if (cycle.present) {
+      map['cycle'] = Variable<int>(cycle.value);
+    }
+    if (gain.present) {
+      map['gain'] = Variable<int>(gain.value);
+    }
+    if (cost.present) {
+      map['cost'] = Variable<int>(cost.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GrowthBoostsCompanion(')
+          ..write('careerId: $careerId, ')
+          ..write('playerId: $playerId, ')
+          ..write('agingYear: $agingYear, ')
+          ..write('cycle: $cycle, ')
+          ..write('gain: $gain, ')
+          ..write('cost: $cost, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -27554,6 +27970,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $YouthWatchlistTable youthWatchlist = $YouthWatchlistTable(this);
+  late final $GrowthBoostsTable growthBoosts = $GrowthBoostsTable(this);
   late final Index managerSpellsNation = Index(
     'manager_spells_nation',
     'CREATE INDEX manager_spells_nation ON manager_spells (career_id, nation_id)',
@@ -27619,6 +28036,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     homeAttendances,
     youthDevCredits,
     youthWatchlist,
+    growthBoosts,
     managerSpellsNation,
   ];
   @override
@@ -27986,6 +28404,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('youth_watchlist', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'careers',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('growth_boosts', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -29788,6 +30213,24 @@ final class $$CareersTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$GrowthBoostsTable, List<GrowthBoostRow>>
+  _growthBoostsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.growthBoosts,
+    aliasName: 'careers__id__growth_boosts__career_id',
+  );
+
+  $$GrowthBoostsTableProcessedTableManager get growthBoostsRefs {
+    final manager = $$GrowthBoostsTableTableManager(
+      $_db,
+      $_db.growthBoosts,
+    ).filter((f) => f.careerId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_growthBoostsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$CareersTableFilterComposer
@@ -31090,6 +31533,31 @@ class $$CareersTableFilterComposer
           }) => $$YouthWatchlistTableFilterComposer(
             $db: $db,
             $table: $db.youthWatchlist,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> growthBoostsRefs(
+    Expression<bool> Function($$GrowthBoostsTableFilterComposer f) f,
+  ) {
+    final $$GrowthBoostsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.growthBoosts,
+      getReferencedColumn: (t) => t.careerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GrowthBoostsTableFilterComposer(
+            $db: $db,
+            $table: $db.growthBoosts,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -32561,6 +33029,31 @@ class $$CareersTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> growthBoostsRefs<T extends Object>(
+    Expression<T> Function($$GrowthBoostsTableAnnotationComposer a) f,
+  ) {
+    final $$GrowthBoostsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.growthBoosts,
+      getReferencedColumn: (t) => t.careerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GrowthBoostsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.growthBoosts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CareersTableTableManager
@@ -32624,6 +33117,7 @@ class $$CareersTableTableManager
             bool homeAttendancesRefs,
             bool youthDevCreditsRefs,
             bool youthWatchlistRefs,
+            bool growthBoostsRefs,
           })
         > {
   $$CareersTableTableManager(_$AppDatabase db, $CareersTable table)
@@ -32806,6 +33300,7 @@ class $$CareersTableTableManager
                 homeAttendancesRefs = false,
                 youthDevCreditsRefs = false,
                 youthWatchlistRefs = false,
+                growthBoostsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -32856,6 +33351,7 @@ class $$CareersTableTableManager
                     if (homeAttendancesRefs) db.homeAttendances,
                     if (youthDevCreditsRefs) db.youthDevCredits,
                     if (youthWatchlistRefs) db.youthWatchlist,
+                    if (growthBoostsRefs) db.growthBoosts,
                   ],
                   addJoins:
                       <
@@ -33857,6 +34353,27 @@ class $$CareersTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (growthBoostsRefs)
+                        await $_getPrefetchedData<
+                          CareerRow,
+                          $CareersTable,
+                          GrowthBoostRow
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CareersTableReferences
+                              ._growthBoostsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CareersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).growthBoostsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.careerId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -33925,6 +34442,7 @@ typedef $$CareersTableProcessedTableManager =
         bool homeAttendancesRefs,
         bool youthDevCreditsRefs,
         bool youthWatchlistRefs,
+        bool growthBoostsRefs,
       })
     >;
 typedef $$CompetitionsTableCreateCompanionBuilder =
@@ -54671,6 +55189,342 @@ typedef $$YouthWatchlistTableProcessedTableManager =
       YouthWatchRow,
       PrefetchHooks Function({bool careerId})
     >;
+typedef $$GrowthBoostsTableCreateCompanionBuilder =
+    GrowthBoostsCompanion Function({
+      required int careerId,
+      required int playerId,
+      required int agingYear,
+      required int cycle,
+      Value<int> gain,
+      Value<int> cost,
+      Value<int> rowid,
+    });
+typedef $$GrowthBoostsTableUpdateCompanionBuilder =
+    GrowthBoostsCompanion Function({
+      Value<int> careerId,
+      Value<int> playerId,
+      Value<int> agingYear,
+      Value<int> cycle,
+      Value<int> gain,
+      Value<int> cost,
+      Value<int> rowid,
+    });
+
+final class $$GrowthBoostsTableReferences
+    extends BaseReferences<_$AppDatabase, $GrowthBoostsTable, GrowthBoostRow> {
+  $$GrowthBoostsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $CareersTable _careerIdTable(_$AppDatabase db) =>
+      db.careers.createAlias('growth_boosts__career_id__careers__id');
+
+  $$CareersTableProcessedTableManager get careerId {
+    final $_column = $_itemColumn<int>('career_id')!;
+
+    final manager = $$CareersTableTableManager(
+      $_db,
+      $_db.careers,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_careerIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$GrowthBoostsTableFilterComposer
+    extends Composer<_$AppDatabase, $GrowthBoostsTable> {
+  $$GrowthBoostsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get playerId => $composableBuilder(
+    column: $table.playerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get agingYear => $composableBuilder(
+    column: $table.agingYear,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get gain => $composableBuilder(
+    column: $table.gain,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cost => $composableBuilder(
+    column: $table.cost,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CareersTableFilterComposer get careerId {
+    final $$CareersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableFilterComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GrowthBoostsTableOrderingComposer
+    extends Composer<_$AppDatabase, $GrowthBoostsTable> {
+  $$GrowthBoostsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get playerId => $composableBuilder(
+    column: $table.playerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get agingYear => $composableBuilder(
+    column: $table.agingYear,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get gain => $composableBuilder(
+    column: $table.gain,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cost => $composableBuilder(
+    column: $table.cost,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CareersTableOrderingComposer get careerId {
+    final $$CareersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableOrderingComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GrowthBoostsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $GrowthBoostsTable> {
+  $$GrowthBoostsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get playerId =>
+      $composableBuilder(column: $table.playerId, builder: (column) => column);
+
+  GeneratedColumn<int> get agingYear =>
+      $composableBuilder(column: $table.agingYear, builder: (column) => column);
+
+  GeneratedColumn<int> get cycle =>
+      $composableBuilder(column: $table.cycle, builder: (column) => column);
+
+  GeneratedColumn<int> get gain =>
+      $composableBuilder(column: $table.gain, builder: (column) => column);
+
+  GeneratedColumn<int> get cost =>
+      $composableBuilder(column: $table.cost, builder: (column) => column);
+
+  $$CareersTableAnnotationComposer get careerId {
+    final $$CareersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GrowthBoostsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $GrowthBoostsTable,
+          GrowthBoostRow,
+          $$GrowthBoostsTableFilterComposer,
+          $$GrowthBoostsTableOrderingComposer,
+          $$GrowthBoostsTableAnnotationComposer,
+          $$GrowthBoostsTableCreateCompanionBuilder,
+          $$GrowthBoostsTableUpdateCompanionBuilder,
+          (GrowthBoostRow, $$GrowthBoostsTableReferences),
+          GrowthBoostRow,
+          PrefetchHooks Function({bool careerId})
+        > {
+  $$GrowthBoostsTableTableManager(_$AppDatabase db, $GrowthBoostsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GrowthBoostsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GrowthBoostsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GrowthBoostsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> careerId = const Value.absent(),
+                Value<int> playerId = const Value.absent(),
+                Value<int> agingYear = const Value.absent(),
+                Value<int> cycle = const Value.absent(),
+                Value<int> gain = const Value.absent(),
+                Value<int> cost = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GrowthBoostsCompanion(
+                careerId: careerId,
+                playerId: playerId,
+                agingYear: agingYear,
+                cycle: cycle,
+                gain: gain,
+                cost: cost,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int careerId,
+                required int playerId,
+                required int agingYear,
+                required int cycle,
+                Value<int> gain = const Value.absent(),
+                Value<int> cost = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GrowthBoostsCompanion.insert(
+                careerId: careerId,
+                playerId: playerId,
+                agingYear: agingYear,
+                cycle: cycle,
+                gain: gain,
+                cost: cost,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$GrowthBoostsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({careerId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (careerId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.careerId,
+                                referencedTable: $$GrowthBoostsTableReferences
+                                    ._careerIdTable(db),
+                                referencedColumn: $$GrowthBoostsTableReferences
+                                    ._careerIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$GrowthBoostsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $GrowthBoostsTable,
+      GrowthBoostRow,
+      $$GrowthBoostsTableFilterComposer,
+      $$GrowthBoostsTableOrderingComposer,
+      $$GrowthBoostsTableAnnotationComposer,
+      $$GrowthBoostsTableCreateCompanionBuilder,
+      $$GrowthBoostsTableUpdateCompanionBuilder,
+      (GrowthBoostRow, $$GrowthBoostsTableReferences),
+      GrowthBoostRow,
+      PrefetchHooks Function({bool careerId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -54787,4 +55641,6 @@ class $AppDatabaseManager {
       $$YouthDevCreditsTableTableManager(_db, _db.youthDevCredits);
   $$YouthWatchlistTableTableManager get youthWatchlist =>
       $$YouthWatchlistTableTableManager(_db, _db.youthWatchlist);
+  $$GrowthBoostsTableTableManager get growthBoosts =>
+      $$GrowthBoostsTableTableManager(_db, _db.growthBoosts);
 }

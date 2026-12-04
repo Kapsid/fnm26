@@ -13,9 +13,13 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/manager/staff.dart';
+import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
+import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/player/development_screen.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart';
 import 'package:fnm/features/squad/youth_competition_providers.dart';
@@ -228,7 +232,7 @@ class _LevelTab extends StatelessWidget {
   }
 }
 
-class _ProspectRow extends StatelessWidget {
+class _ProspectRow extends ConsumerWidget {
   const _ProspectRow({
     required this.prospect,
     required this.careerId,
@@ -242,9 +246,18 @@ class _ProspectRow extends StatelessWidget {
   final bool marked;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final p = prospect.player;
+    // How he develops, as the scout reads it (player growth, 1.2.0).
+    final growth = GrowthProfile.read(
+      p.id,
+      age: p.age,
+      caps: prospect.caps,
+      scout:
+          ref.watch(careerByIdProvider(careerId)).valueOrNull?.staffScout ??
+          StaffTier.none,
+    );
     return AppCard(
       onTap: () => context.push(
         '${Routes.player}?careerId=$careerId&playerId=${p.id}',
@@ -287,6 +300,15 @@ class _ProspectRow extends StatelessWidget {
                       : l.u21AgeUncapped(p.age),
                   style: AppTypography.labelSmall.copyWith(
                     color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+                Text(
+                  growthReadText(l, growth.read, certain: growth.certain),
+                  key: Key('youth.growthRead.${p.id}'),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.labelSmall.copyWith(
+                    color: growthReadColor(growth.read),
                   ),
                 ),
               ],

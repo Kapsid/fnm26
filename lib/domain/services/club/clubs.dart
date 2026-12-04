@@ -95,6 +95,13 @@ abstract final class ClubService {
   /// ([contractAt]); and, for a deal he signs this season, whether it
   /// steers clear of the clubs he has left. Both off, every result is the
   /// draw a career from before the rule has always read.
+  ///
+  /// [grownFrom] is the age he started growing at in this career
+  /// ([PlayerLifecycle.grownFromAge]): from it on, the level he signed a deal
+  /// at also takes his own growth profile back out
+  /// ([PlayerAging.profileGain]), so a breakout season waits for the deal to
+  /// run out like any other rise. Null (the legacy draw) reads the plain
+  /// curve alone, exactly as before player growth (1.2.0).
   static ClubSide clubForSeed(
     Player p,
     int saveSeed, {
@@ -107,6 +114,7 @@ abstract final class ClubService {
     bool exports = false,
     bool avoidReturns = false,
     int? settledAge,
+    int? grownFrom,
   }) {
     final clubs =
         world ?? (added.isEmpty ? ClubWorld.none : ClubWorld(added: added));
@@ -116,6 +124,7 @@ abstract final class ClubService {
       redraw: redraw,
       age: age,
       settledAge: settledAge,
+      grownFrom: grownFrom,
       homeCode: homeCode,
       homeCities: homeCities,
       clubs: clubs,
@@ -182,6 +191,7 @@ abstract final class ClubService {
     required int redraw,
     required int age,
     required int? settledAge,
+    int? grownFrom,
     required String homeCode,
     required List<String> homeCities,
     required ClubWorld clubs,
@@ -202,7 +212,15 @@ abstract final class ClubService {
     int levelAt(int then) {
       final signed = PlayerLifecycle.isSuperstar(p.id)
           ? PlayerLifecycle.superstarLevel(p.id, then).toDouble()
-          : p.overall - PlayerAging.expectedGain(p.id, then, p.age);
+          : p.overall -
+                PlayerAging.expectedGain(p.id, then, p.age) -
+                (grownFrom == null
+                    ? 0
+                    : PlayerAging.profileGain(
+                        p.id,
+                        then > grownFrom ? then : grownFrom,
+                        p.age,
+                      ));
       return clubLevel(signed.round(), then, signedAt: then);
     }
 

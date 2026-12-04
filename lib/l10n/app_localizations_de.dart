@@ -21214,4 +21214,119 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matchYouthGround => 'Jugendstadion';
+
+  @override
+  String get developmentTitle => 'Entwicklung';
+
+  @override
+  String get developmentBalance => 'Entwicklungspunkte';
+
+  @override
+  String get developmentPlayers => 'Spieler zum Fördern';
+
+  @override
+  String developmentEarnedSpent(int earned, int spent) {
+    return 'Verdient $earned, ausgegeben $spent';
+  }
+
+  @override
+  String developmentCycleSlots(int used, int max) {
+    return 'In diesem Zyklus gefördert $used von $max';
+  }
+
+  @override
+  String get developmentRulesTitle => 'So funktionieren Entwicklungspunkte';
+
+  @override
+  String developmentRulesEarn(
+    int win,
+    int finals,
+    int knockout,
+    int title,
+    int youthTitle,
+    int youthFinal,
+  ) {
+    return 'Du verdienst sie mit Ergebnissen. $win pro Pflichtspielsieg, $finals pro Endrunde, $knockout mehr pro K.-o.-Sieg dort, $title pro Titel, $youthTitle pro Jugendtitel und $youthFinal pro verlorenem Jugendfinale.';
+  }
+
+  @override
+  String developmentRulesSpend(int players, int perPlayer) {
+    return 'Pro Zyklus kannst du bis zu $players Spieler fördern, jeden um höchstens +$perPlayer. Das Training bringt ab dem nächsten Dezember +1 auf jeden Wert.';
+  }
+
+  @override
+  String developmentRulesCost(int age) {
+    return 'Junge, fleißige Spieler kosten am wenigsten. Niemand über $age kann gefördert werden, und jeder Spieler hat eine Obergrenze.';
+  }
+
+  @override
+  String get developmentRulesRead =>
+      'Die Einschätzung neben jedem Namen ist die Sicht deines Scouts auf seine Entwicklung. Sie wird sicherer, sobald er für dich gespielt hat.';
+
+  @override
+  String developmentTrain(int cost) {
+    return '+1 für $cost';
+  }
+
+  @override
+  String developmentPending(int gain) {
+    return '+$gain ab Dezember';
+  }
+
+  @override
+  String developmentThisCycle(int gain, int max) {
+    return '$gain von $max in diesem Zyklus';
+  }
+
+  @override
+  String get developmentTooOld => 'Zu alt zum Fördern';
+
+  @override
+  String get developmentAtCeiling => 'An seiner Grenze';
+
+  @override
+  String get developmentPlayerDone => 'Für diesen Zyklus fertig';
+
+  @override
+  String get developmentSquadFull => 'Plätze des Zyklus vergeben';
+
+  @override
+  String get developmentTooExpensive => 'Nicht genug Punkte';
+
+  @override
+  String developmentTrained(String name) {
+    return '$name erhält ab Dezember +1';
+  }
+
+  @override
+  String get developmentEmpty => 'Keine Spieler zum Fördern.';
+
+  @override
+  String get growthReadCoasting => 'Ruht sich aus';
+
+  @override
+  String get growthReadSlowDeveloper => 'Entwickelt sich langsam';
+
+  @override
+  String get growthReadSteady => 'Solide';
+
+  @override
+  String get growthReadQuickLearner => 'Lernt schnell';
+
+  @override
+  String get growthReadHardWorker => 'Arbeitstier';
+
+  @override
+  String get growthReadCouldBeSpecial => 'Könnte besonders werden';
+
+  @override
+  String get growthReadLateBloomer => 'Spätzünder?';
+
+  @override
+  String growthReadUnsure(String read) {
+    return '$read (Sicht des Scouts)';
+  }
+
+  @override
+  String get playerTrainGrowth => 'Mit Entwicklungspunkten fördern';
 }

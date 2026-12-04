@@ -275,6 +275,18 @@ class TacticsScreen extends ConsumerWidget {
                 onPressed: () =>
                     context.push('${Routes.youth}?careerId=$careerId'),
               ),
+            // Growth points: who to push on this cycle.
+            if (host.career)
+              IconButton(
+                key: const Key('tactics.development'),
+                icon: const Icon(
+                  Icons.trending_up_rounded,
+                  color: AppColors.primary,
+                ),
+                tooltip: l.developmentTitle,
+                onPressed: () =>
+                    context.push('${Routes.development}?careerId=$careerId'),
+              ),
           ],
         ),
         extendBody: host.career,

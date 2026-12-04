@@ -21396,4 +21396,119 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get matchYouthGround => 'Молодіжний стадіон';
+
+  @override
+  String get developmentTitle => 'Розвиток';
+
+  @override
+  String get developmentBalance => 'Очки розвитку';
+
+  @override
+  String get developmentPlayers => 'Гравці для тренування';
+
+  @override
+  String developmentEarnedSpent(int earned, int spent) {
+    return 'Здобуто $earned, витрачено $spent';
+  }
+
+  @override
+  String developmentCycleSlots(int used, int max) {
+    return 'Тренувалися в цьому циклі $used з $max';
+  }
+
+  @override
+  String get developmentRulesTitle => 'Як працюють очки розвитку';
+
+  @override
+  String developmentRulesEarn(
+    int win,
+    int finals,
+    int knockout,
+    int title,
+    int youthTitle,
+    int youthFinal,
+  ) {
+    return 'Їх дають результати. $win за офіційну перемогу, $finals за фінальний турнір, ще $knockout за перемогу в плей-оф там, $title за титул, $youthTitle за молодіжний титул і $youthFinal за програний молодіжний фінал.';
+  }
+
+  @override
+  String developmentRulesSpend(int players, int perPlayer) {
+    return 'За цикл можна тренувати до $players гравців, кожного щонайбільше на +$perPlayer. Тренування додає 1 до кожного параметра з наступного грудня.';
+  }
+
+  @override
+  String developmentRulesCost(int age) {
+    return 'Найдешевші молоді трудівники. Нікого старшого за $age тренувати не можна, і кожен гравець має стелю.';
+  }
+
+  @override
+  String get developmentRulesRead =>
+      'Оцінка біля імені це думка вашого скаута про його розвиток. Вона уточниться, коли він зіграє за вас.';
+
+  @override
+  String developmentTrain(int cost) {
+    return '+1 за $cost';
+  }
+
+  @override
+  String developmentPending(int gain) {
+    return '+$gain з грудня';
+  }
+
+  @override
+  String developmentThisCycle(int gain, int max) {
+    return '$gain з $max у цьому циклі';
+  }
+
+  @override
+  String get developmentTooOld => 'Застарий для тренувань';
+
+  @override
+  String get developmentAtCeiling => 'На своїй стелі';
+
+  @override
+  String get developmentPlayerDone => 'У цьому циклі все';
+
+  @override
+  String get developmentSquadFull => 'Місця циклу зайняті';
+
+  @override
+  String get developmentTooExpensive => 'Бракує очок';
+
+  @override
+  String developmentTrained(String name) {
+    return '$name отримає +1 з грудня';
+  }
+
+  @override
+  String get developmentEmpty => 'Нікого тренувати.';
+
+  @override
+  String get growthReadCoasting => 'Живе талантом';
+
+  @override
+  String get growthReadSlowDeveloper => 'Росте повільно';
+
+  @override
+  String get growthReadSteady => 'Стабільний';
+
+  @override
+  String get growthReadQuickLearner => 'Швидко вчиться';
+
+  @override
+  String get growthReadHardWorker => 'Трудівник';
+
+  @override
+  String get growthReadCouldBeSpecial => 'Може стати особливим';
+
+  @override
+  String get growthReadLateBloomer => 'Пізній розквіт?';
+
+  @override
+  String growthReadUnsure(String read) {
+    return '$read (думка скаута)';
+  }
+
+  @override
+  String get playerTrainGrowth => 'Тренувати за очки розвитку';
 }

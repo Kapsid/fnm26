@@ -21051,4 +21051,119 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get matchYouthGround => 'Ungdomsstadion';
+
+  @override
+  String get developmentTitle => 'Udvikling';
+
+  @override
+  String get developmentBalance => 'Udviklingspoint';
+
+  @override
+  String get developmentPlayers => 'Spillere at træne';
+
+  @override
+  String developmentEarnedSpent(int earned, int spent) {
+    return 'Optjent $earned, brugt $spent';
+  }
+
+  @override
+  String developmentCycleSlots(int used, int max) {
+    return 'Trænet i denne cyklus $used af $max';
+  }
+
+  @override
+  String get developmentRulesTitle => 'Sådan virker udviklingspoint';
+
+  @override
+  String developmentRulesEarn(
+    int win,
+    int finals,
+    int knockout,
+    int title,
+    int youthTitle,
+    int youthFinal,
+  ) {
+    return 'Du tjener dem med resultater. $win pr. tællende sejr, $finals pr. slutrunde, $knockout ekstra pr. knockoutsejr der, $title pr. titel, $youthTitle pr. ungdomstitel og $youthFinal pr. tabt ungdomsfinale.';
+  }
+
+  @override
+  String developmentRulesSpend(int players, int perPlayer) {
+    return 'Hver cyklus kan du træne op til $players spillere, hver med højst +$perPlayer. Træning giver +1 på alle egenskaber fra næste december.';
+  }
+
+  @override
+  String developmentRulesCost(int age) {
+    return 'Unge, flittige spillere er billigst. Ingen over $age kan trænes, og alle spillere har et loft.';
+  }
+
+  @override
+  String get developmentRulesRead =>
+      'Vurderingen ved hvert navn er din spejders syn på hans udvikling. Den bliver sikrere, når han har spillet for dig.';
+
+  @override
+  String developmentTrain(int cost) {
+    return '+1 for $cost';
+  }
+
+  @override
+  String developmentPending(int gain) {
+    return '+$gain fra december';
+  }
+
+  @override
+  String developmentThisCycle(int gain, int max) {
+    return '$gain af $max i denne cyklus';
+  }
+
+  @override
+  String get developmentTooOld => 'For gammel til at træne';
+
+  @override
+  String get developmentAtCeiling => 'Ved sit loft';
+
+  @override
+  String get developmentPlayerDone => 'Færdig i denne cyklus';
+
+  @override
+  String get developmentSquadFull => 'Cyklens pladser er taget';
+
+  @override
+  String get developmentTooExpensive => 'Ikke nok point';
+
+  @override
+  String developmentTrained(String name) {
+    return '$name får +1 fra december';
+  }
+
+  @override
+  String get developmentEmpty => 'Ingen spillere at træne.';
+
+  @override
+  String get growthReadCoasting => 'Hviler på talentet';
+
+  @override
+  String get growthReadSlowDeveloper => 'Udvikler sig langsomt';
+
+  @override
+  String get growthReadSteady => 'Stabil';
+
+  @override
+  String get growthReadQuickLearner => 'Lærer hurtigt';
+
+  @override
+  String get growthReadHardWorker => 'Slider';
+
+  @override
+  String get growthReadCouldBeSpecial => 'Kan blive noget særligt';
+
+  @override
+  String get growthReadLateBloomer => 'Sen udvikler?';
+
+  @override
+  String growthReadUnsure(String read) {
+    return '$read (spejderens syn)';
+  }
+
+  @override
+  String get playerTrainGrowth => 'Træn med udviklingspoint';
 }

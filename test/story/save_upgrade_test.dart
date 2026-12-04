@@ -14,6 +14,8 @@ import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
+import 'package:fnm/domain/services/player/growth_points.dart';
+import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/host_bid_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
@@ -646,6 +648,50 @@ void main() {
             timeout: const Timeout(Duration(minutes: 5)),
           );
         }
+
+        test(
+          'growth points open at nought and every profile applies at once',
+          () async {
+            final (db, c) = await open(await unpackFixture(build, save));
+            addTearDown(() => close(db, c));
+            final career = (await c
+                .read(careerRepositoryProvider)
+                .byId(manifest.careerId))!;
+            final growth = c.read(growthRepositoryProvider);
+            final earned = GrowthPoints.earned(
+              await growth.earnings(career.id, career.nationId),
+            );
+            final spent = (await growth.boosts(
+              career.id,
+            )).fold<int>(0, (s, b) => s + b.cost);
+            // Whatever the save's results were, it starts with nothing to
+            // spend and nobody trained.
+            expect(earned - spent, 0);
+            expect(
+              (await growth.boosts(career.id)).where(
+                (b) => b.playerId != GrowthPoints.openingRowPlayerId,
+              ),
+              isEmpty,
+            );
+            // The profiles derive from the id: the squad reads them today.
+            final pool = await c
+                .read(playerRepositoryProvider)
+                .byNation(
+                  career.nationId,
+                  agingYears: CareerService.agingYears(career),
+                  saveSeed: career.rngSeed,
+                  careerId: career.id,
+                );
+            expect(pool, isNotEmpty);
+            for (final p in pool.take(20)) {
+              expect(
+                GrowthProfile.archetypeOf(p.id),
+                isA<GrowthArchetype>(),
+              );
+            }
+          },
+          timeout: const Timeout(Duration(minutes: 5)),
+        );
 
         test(
           'the pre-upgrade copy opens at the old version with the same '

@@ -21378,4 +21378,119 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get matchYouthGround => 'ملعب الشباب';
+
+  @override
+  String get developmentTitle => 'التطوير';
+
+  @override
+  String get developmentBalance => 'نقاط التطوير';
+
+  @override
+  String get developmentPlayers => 'لاعبون للتدريب';
+
+  @override
+  String developmentEarnedSpent(int earned, int spent) {
+    return 'المكتسب $earned، المصروف $spent';
+  }
+
+  @override
+  String developmentCycleSlots(int used, int max) {
+    return 'دُرّب في هذه الدورة $used من $max';
+  }
+
+  @override
+  String get developmentRulesTitle => 'كيف تعمل نقاط التطوير';
+
+  @override
+  String developmentRulesEarn(
+    int win,
+    int finals,
+    int knockout,
+    int title,
+    int youthTitle,
+    int youthFinal,
+  ) {
+    return 'تكسبها بالنتائج. $win لكل فوز رسمي، و$finals لكل بطولة نهائية، و$knockout إضافية لكل فوز في الأدوار الإقصائية هناك، و$title لكل لقب، و$youthTitle لكل لقب للشباب، و$youthFinal لكل نهائي شباب خاسر.';
+  }
+
+  @override
+  String developmentRulesSpend(int players, int perPlayer) {
+    return 'في كل دورة يمكنك تدريب حتى $players لاعبين، كل واحد بما لا يزيد على +$perPlayer. يضيف التدريب 1 إلى كل صفة ابتداء من ديسمبر التالي.';
+  }
+
+  @override
+  String developmentRulesCost(int age) {
+    return 'اللاعبون الشباب المجتهدون هم الأرخص. لا يمكن تدريب من تجاوز $age عاما، ولكل لاعب سقف.';
+  }
+
+  @override
+  String get developmentRulesRead =>
+      'التقييم بجانب كل اسم هو رأي كشافك في تطوره. يصبح أدق بعد أن يلعب معك.';
+
+  @override
+  String developmentTrain(int cost) {
+    return '+1 مقابل $cost';
+  }
+
+  @override
+  String developmentPending(int gain) {
+    return '+$gain ابتداء من ديسمبر';
+  }
+
+  @override
+  String developmentThisCycle(int gain, int max) {
+    return '$gain من $max في هذه الدورة';
+  }
+
+  @override
+  String get developmentTooOld => 'أكبر من أن يتدرب';
+
+  @override
+  String get developmentAtCeiling => 'بلغ سقفه';
+
+  @override
+  String get developmentPlayerDone => 'انتهى في هذه الدورة';
+
+  @override
+  String get developmentSquadFull => 'أماكن الدورة مشغولة';
+
+  @override
+  String get developmentTooExpensive => 'النقاط غير كافية';
+
+  @override
+  String developmentTrained(String name) {
+    return '$name يكسب +1 ابتداء من ديسمبر';
+  }
+
+  @override
+  String get developmentEmpty => 'لا يوجد لاعبون للتدريب.';
+
+  @override
+  String get growthReadCoasting => 'يتكئ على موهبته';
+
+  @override
+  String get growthReadSlowDeveloper => 'يتطور ببطء';
+
+  @override
+  String get growthReadSteady => 'ثابت';
+
+  @override
+  String get growthReadQuickLearner => 'سريع التعلم';
+
+  @override
+  String get growthReadHardWorker => 'مجتهد';
+
+  @override
+  String get growthReadCouldBeSpecial => 'قد يكون مميزا';
+
+  @override
+  String get growthReadLateBloomer => 'تفتح متأخر؟';
+
+  @override
+  String growthReadUnsure(String read) {
+    return '$read (رأي الكشاف)';
+  }
+
+  @override
+  String get playerTrainGrowth => 'درّب بنقاط التطوير';
 }

@@ -375,9 +375,11 @@ class DriftPlayerRepository implements PlayerRepository {
       Player p, {
       int? settledAge,
       bool avoidReturns = false,
+      int? atYears,
     }) => _finish(
       p,
       saveSeed,
+      agingYears: atYears ?? agingYears,
       settledAge: settledAge,
       homeCode: home.code,
       homeCities: home.cities,
@@ -611,9 +613,11 @@ class DriftPlayerRepository implements PlayerRepository {
       Player p, {
       int? settledAge,
       bool avoidReturns = false,
+      int? atYears,
     }) => _finish(
       p,
       saveSeed,
+      agingYears: atYears ?? agingYears,
       settledAge: settledAge,
       homeCode: home.code,
       homeCities: home.cities,
@@ -653,7 +657,12 @@ class DriftPlayerRepository implements PlayerRepository {
     required int saveSeed,
     required Map<int, double> youthBonusByCycle,
     required Map<int, int> careerStartsByPlayer,
-    required Player Function(Player, {int? settledAge, bool avoidReturns})
+    required Player Function(
+      Player, {
+      int? settledAge,
+      bool avoidReturns,
+      int? atYears,
+    })
     finish,
   }) async {
     final from = await _clubsSettledFrom(careerId);
@@ -699,7 +708,12 @@ class DriftPlayerRepository implements PlayerRepository {
           final avoid = _signsIn(at.id, at.age, season, from);
           return _withClubOf(
             p,
-            finish(at, settledAge: settledAge, avoidReturns: avoid),
+            finish(
+              at,
+              settledAge: settledAge,
+              avoidReturns: avoid,
+              atYears: season,
+            ),
           );
         }(),
     ];
@@ -794,6 +808,7 @@ class DriftPlayerRepository implements PlayerRepository {
   Player _finish(
     Player p,
     int saveSeed, {
+    int? agingYears,
     String homeCode = '',
     List<String> homeCities = const [],
     _CareerWorld? world,
@@ -815,6 +830,9 @@ class DriftPlayerRepository implements PlayerRepository {
       exports: exports,
       avoidReturns: avoidReturns,
       settledAge: settledAge,
+      grownFrom: agingYears == null
+          ? null
+          : PlayerLifecycle.grownFromAge(p.id, p.age, agingYears),
     );
     final dayOne = world?.packPlayer(p.id);
     if (dayOne != null &&
@@ -1024,6 +1042,7 @@ class DriftPlayerRepository implements PlayerRepository {
           _finish(
             name(PlayerAging.agedYears(p, 0)),
             saveSeed,
+            agingYears: 0,
             homeCode: home.code,
             homeCities: home.cities,
             homeRegion: home.region,
@@ -1061,6 +1080,7 @@ class DriftPlayerRepository implements PlayerRepository {
           _finish(
             name(PlayerAging.agedYears(p, 0)),
             saveSeed,
+            agingYears: 0,
             homeCode: home.code,
             homeCities: home.cities,
             homeRegion: home.region,
@@ -1288,6 +1308,7 @@ class DriftPlayerRepository implements PlayerRepository {
           newCareerNames: newCareerNames,
         ))(p),
         saveSeed,
+        agingYears: agingYears,
         settledAge: settledAge(p),
         homeCode: home.code,
         homeCities: home.cities,
@@ -1325,6 +1346,7 @@ class DriftPlayerRepository implements PlayerRepository {
           newCareerNames: newCareerNames,
         ))(p),
         saveSeed,
+        agingYears: agingYears,
         settledAge: settledAge(p),
         homeCode: home.code,
         homeCities: home.cities,
@@ -1366,6 +1388,7 @@ class DriftPlayerRepository implements PlayerRepository {
       agedOnly,
       careerStartsByPlayer[id] ?? 0,
       markedStarts: PlayerLifecycle.markedStartsOf(careerStartsByPlayer, id),
+      boost: PlayerLifecycle.boostOf(careerStartsByPlayer, id),
       minutesFactor: PlayerLifecycle.minutesFactorFor(
         agedOnly,
         agingYears,
@@ -1383,6 +1406,7 @@ class DriftPlayerRepository implements PlayerRepository {
         newCareerNames: newCareerNames,
       ))(aged),
       saveSeed,
+      agingYears: agingYears,
       settledAge: settledAge(aged),
       homeCode: home.code,
       homeCities: home.cities,

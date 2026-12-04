@@ -21493,4 +21493,119 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get matchYouthGround => 'Stadion de tineret';
+
+  @override
+  String get developmentTitle => 'Dezvoltare';
+
+  @override
+  String get developmentBalance => 'Puncte de dezvoltare';
+
+  @override
+  String get developmentPlayers => 'Jucători de antrenat';
+
+  @override
+  String developmentEarnedSpent(int earned, int spent) {
+    return 'Câștigate $earned, cheltuite $spent';
+  }
+
+  @override
+  String developmentCycleSlots(int used, int max) {
+    return 'Antrenați în acest ciclu $used din $max';
+  }
+
+  @override
+  String get developmentRulesTitle => 'Cum funcționează punctele de dezvoltare';
+
+  @override
+  String developmentRulesEarn(
+    int win,
+    int finals,
+    int knockout,
+    int title,
+    int youthTitle,
+    int youthFinal,
+  ) {
+    return 'Le câștigi prin rezultate. $win pentru fiecare victorie oficială, $finals pentru fiecare turneu final, încă $knockout pentru fiecare victorie în eliminatorii acolo, $title pentru fiecare titlu, $youthTitle pentru fiecare titlu de juniori și $youthFinal pentru fiecare finală de juniori pierdută.';
+  }
+
+  @override
+  String developmentRulesSpend(int players, int perPlayer) {
+    return 'În fiecare ciclu poți antrena până la $players jucători, fiecare cu cel mult +$perPlayer. Antrenamentul adaugă 1 la fiecare atribut din decembrie următor.';
+  }
+
+  @override
+  String developmentRulesCost(int age) {
+    return 'Tinerii muncitori costă cel mai puțin. Nimeni peste $age ani nu poate fi antrenat, iar fiecare jucător are un plafon.';
+  }
+
+  @override
+  String get developmentRulesRead =>
+      'Aprecierea de lângă fiecare nume este părerea scoutului tău despre dezvoltarea lui. Devine mai sigură după ce joacă pentru tine.';
+
+  @override
+  String developmentTrain(int cost) {
+    return '+1 pentru $cost';
+  }
+
+  @override
+  String developmentPending(int gain) {
+    return '+$gain din decembrie';
+  }
+
+  @override
+  String developmentThisCycle(int gain, int max) {
+    return '$gain din $max în acest ciclu';
+  }
+
+  @override
+  String get developmentTooOld => 'Prea în vârstă pentru antrenament';
+
+  @override
+  String get developmentAtCeiling => 'La plafonul lui';
+
+  @override
+  String get developmentPlayerDone => 'Gata în acest ciclu';
+
+  @override
+  String get developmentSquadFull => 'Locurile ciclului ocupate';
+
+  @override
+  String get developmentTooExpensive => 'Puncte insuficiente';
+
+  @override
+  String developmentTrained(String name) {
+    return '$name primește +1 din decembrie';
+  }
+
+  @override
+  String get developmentEmpty => 'Niciun jucător de antrenat.';
+
+  @override
+  String get growthReadCoasting => 'Trăiește din talent';
+
+  @override
+  String get growthReadSlowDeveloper => 'Progresează încet';
+
+  @override
+  String get growthReadSteady => 'Constant';
+
+  @override
+  String get growthReadQuickLearner => 'Învață repede';
+
+  @override
+  String get growthReadHardWorker => 'Muncitor';
+
+  @override
+  String get growthReadCouldBeSpecial => 'Ar putea fi special';
+
+  @override
+  String get growthReadLateBloomer => 'Se va coace târziu?';
+
+  @override
+  String growthReadUnsure(String read) {
+    return '$read (părerea scoutului)';
+  }
+
+  @override
+  String get playerTrainGrowth => 'Antrenează cu puncte de dezvoltare';
 }

@@ -5,6 +5,7 @@
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_attributes.dart';
+import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/rating/overall_rating.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
@@ -25,15 +26,39 @@ abstract final class PlayerAging {
     final target = WorldZone.potentialOf(p.id);
     if (target != null) return _packAged(p, years, target);
     final grown = years <= 0 ? p.age : p.age + years;
-    final attrs = years <= 0 ? p.attributes : _age(p.attributes, p.age, grown);
-    return p.copyWith(
-      age: grown,
-      attributes: _superstarLift(
-        _youthDiscount(attrs, grown, p.id),
-        grown,
-        p.id,
-      ),
-    );
+    if (years <= 0) {
+      return p.copyWith(
+        age: grown,
+        attributes: _superstarLift(
+          _youthDiscount(p.attributes, grown, p.id),
+          grown,
+          p.id,
+        ),
+      );
+    }
+    final archetype = GrowthProfile.archetypeOf(p.id);
+    PlayerAttributes finish(PlayerAttributes a) =>
+        _superstarLift(_youthDiscount(a, grown, p.id), grown, p.id);
+    var attrs = finish(_age(p.attributes, p.age, grown, p.id, archetype));
+    // A grafter is good, never a star: his own growth stops at
+    // [GrowthProfile.grafterCeiling], unless the plain curve alone would
+    // have taken him past it (a seeded player who already was that good).
+    if (archetype == GrowthArchetype.grafter &&
+        OverallRating.forPosition(p.position, attrs) >
+            GrowthProfile.grafterCeiling) {
+      final plain = OverallRating.forPosition(
+        p.position,
+        finish(_age(p.attributes, p.age, grown, p.id, null)),
+      );
+      attrs = capAt(
+        p.position,
+        attrs,
+        plain > GrowthProfile.grafterCeiling
+            ? plain
+            : GrowthProfile.grafterCeiling,
+      );
+    }
+    return p.copyWith(age: grown, attributes: attrs);
   }
 
   /// How far short of his edited potential a pack player peaks on the age
@@ -213,20 +238,39 @@ abstract final class PlayerAging {
     return (base * (1 - relief)).round();
   }
 
-  static PlayerAttributes _age(PlayerAttributes a, int from, int to) =>
-      PlayerAttributes(
-        physical: _grow(a.physical, from, to, physical: true),
-        technical: _grow(a.technical, from, to, physical: false),
-        stamina: _grow(a.stamina, from, to, physical: true),
-      );
-
-  /// Walks a single attribute year by year through the age curve.
-  static int _grow(int base, int from, int to, {required bool physical}) {
-    var v = base.toDouble();
+  /// Walks the attributes year by year through the age curve, each season
+  /// scaled by [id]'s growth profile and rolled ([GrowthProfile]); a null
+  /// [archetype] walks the plain curve, as every player grew before 1.2.0.
+  static PlayerAttributes _age(
+    PlayerAttributes a,
+    int from,
+    int to,
+    int id,
+    GrowthArchetype? archetype,
+  ) {
+    var phys = a.physical.toDouble();
+    var tech = a.technical.toDouble();
+    var stam = a.stamina.toDouble();
     for (var age = from; age < to; age++) {
-      v += _yearlyDelta(age, physical: physical);
+      final dp = _yearlyDelta(age, physical: true);
+      final dt = _yearlyDelta(age, physical: false);
+      if (archetype == null) {
+        phys += dp;
+        tech += dt;
+        stam += dp;
+        continue;
+      }
+      final f = GrowthProfile.factorAt(id, age, archetype);
+      final shock = GrowthProfile.seasonShock(id, age, archetype);
+      phys += (dp > 0 ? dp * f : dp) + shock;
+      tech += (dt > 0 ? dt * f : dt) + shock;
+      stam += (dp > 0 ? dp * f : dp) + shock;
     }
-    return v.round().clamp(20, 95);
+    return PlayerAttributes(
+      physical: phys.round().clamp(20, 95),
+      technical: tech.round().clamp(20, 95),
+      stamina: stam.round().clamp(20, 95),
+    );
   }
 
   /// The per-year change to an attribute at a given [age].
@@ -283,6 +327,10 @@ abstract final class PlayerAging {
   /// seven points a season in his late teens, changed club every year.
   static double expectedGain(int playerId, int from, int to) {
     if (to == from) return 0;
+    // The plain curve, not the player's growth profile: a club deal is read
+    // off this, and every running career's club draw is pinned
+    // (`club_legacy_fingerprint_test`), so a profile must not move a
+    // player to another club or rewrite his club history.
     double mean(int a) =>
         (_yearlyDelta(a, physical: true) * 2 +
             _yearlyDelta(a, physical: false)) /
@@ -308,6 +356,29 @@ abstract final class PlayerAging {
         );
     double markdown(int age) => _plainYouthDiscount(age) * (1 - relief);
     return curve + markdown(from) - markdown(to);
+  }
+
+  /// What [playerId]'s growth profile adds to [expectedGain] between ages
+  /// [from] and [to] (nothing when [to] is not past [from]): his own rate
+  /// and his season rolls ([GrowthProfile]), as [agedYears] walks them. A
+  /// pack player, who keeps the plain curve, adds nothing.
+  ///
+  /// Kept apart from [expectedGain] so the legacy club draw, which reads that
+  /// alone, is exactly what it was; a career that knows when its players
+  /// started growing takes this out too (`ClubService.clubForSeed`'s
+  /// `grownFrom`), so a breakout season does not sell a player mid-contract.
+  static double profileGain(int playerId, int from, int to) {
+    if (to <= from || WorldZone.potentialOf(playerId) != null) return 0;
+    final archetype = GrowthProfile.archetypeOf(playerId);
+    var gain = 0.0;
+    for (var a = from; a < to; a++) {
+      final f = GrowthProfile.factorAt(playerId, a, archetype) - 1;
+      final shock = GrowthProfile.seasonShock(playerId, a, archetype);
+      final dp = _yearlyDelta(a, physical: true);
+      final dt = _yearlyDelta(a, physical: false);
+      gain += ((dp > 0 ? dp * f : 0) * 2 + (dt > 0 ? dt * f : 0)) / 3 + shock;
+    }
+    return gain;
   }
 
   /// The share of [_packAged]'s pull a pack player takes between ages [from]

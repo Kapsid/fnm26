@@ -2621,7 +2621,38 @@ class DriftCompetitionRepository implements CompetitionRepository {
       for (final r in markedRows) r.player: r.markedStarts,
     };
     await _addBankedYouthStarts(careerId, markedCycles, byPlayer, marked);
-    return CareerStarts(byPlayer, marked: marked);
+    return CareerStarts(
+      byPlayer,
+      marked: marked,
+      boosts: await _bankedGrowthBoosts(careerId),
+    );
+  }
+
+  /// What the manager's growth points have bought each player (schema 65),
+  /// banked like youth credits: a year's training counts from the next
+  /// aging year, so nobody's rating moves in the middle of a tournament.
+  /// The opening-balance row (`GrowthPoints.openingRowPlayerId`) buys
+  /// nobody anything.
+  Future<Map<int, int>> _bankedGrowthBoosts(int careerId) async {
+    final career = await (_db.select(
+      _db.careers,
+    )..where((t) => t.id.equals(careerId))).getSingleOrNull();
+    if (career == null) return const {};
+    final now = YouthDevelopment.agingYearOf(career.inGameDate);
+    final rows = await _db
+        .customSelect(
+          'SELECT player_id, SUM(gain) AS g FROM growth_boosts '
+          'WHERE career_id = ? AND aging_year < ? AND player_id > 0 '
+          'GROUP BY player_id ORDER BY player_id',
+          variables: [Variable<int>(careerId), Variable<int>(now)],
+          readsFrom: {_db.growthBoosts},
+        )
+        .get();
+    return {
+      for (final r in rows)
+        if (_sqlInt(r.data['g']) > 0)
+          _sqlInt(r.data['player_id']): _sqlInt(r.data['g']),
+    };
   }
 
   /// Adds the youth game time of [careerId]'s players (youth teams stage
