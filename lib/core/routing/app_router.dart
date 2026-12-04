@@ -268,6 +268,11 @@ abstract final class Routes {
   /// Expects `?careerId=` and `&fixtureId=` (a youth fixture).
   static const youthMatch = '/youth-match';
 
+  /// A youth match's pre-match screen: the senior preview under the youth
+  /// side's overrides, whose Kick off opens [youthMatch]. Expects
+  /// `?careerId=` and `&fixtureId=` (a youth fixture).
+  static const youthMatchPreview = '/youth-match-preview';
+
   /// The youth sides' history: records, titles, best players, graduates
   /// and the roll of honour. Expects `?careerId=`.
   static const youthHistory = '/youth-history';
@@ -686,6 +691,15 @@ final routerProvider = Provider<GoRouter>((ref) {
             0;
         return MatchScreen(careerId: id);
       },
+    ),
+    GoRoute(
+      path: Routes.youthMatchPreview,
+      builder: (context, state) => YouthPreMatchHost(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        fixtureId:
+            int.tryParse(state.uri.queryParameters['fixtureId'] ?? '') ?? 0,
+      ),
     ),
     GoRoute(
       path: Routes.youthMatch,

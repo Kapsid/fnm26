@@ -49,6 +49,13 @@ final Provider<String Function(int careerId)> matchFullTimeRouteProvider =
           (careerId) => '${Routes.roundResults}?careerId=$careerId',
     );
 
+/// The occasion the live match's top bar names, in place of the fixture's
+/// own stage label: null for a career's or a Classic run's match (a youth
+/// match names its championship and round).
+final Provider<String?> matchOccasionLabelProvider = Provider<String?>(
+  (ref) => null,
+);
+
 /// Whether the live match may open a player's page (the player of the
 /// match's card). A career's players live in its save; a Classic Cup's are
 /// generated for the run and have no page.

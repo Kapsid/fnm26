@@ -83,6 +83,9 @@ class MatchPreviewScreen extends ConsumerWidget {
   /// The opponent card a host without a career's briefing shows instead.
   static const Key opponentKey = Key('matchPreview.opponent');
 
+  /// The head-to-head card such a host may show under it.
+  static const Key headToHeadKey = Key('matchPreview.headToHead');
+
   /// Height of both buttons in the bottom bar, the outlined button's own
   /// minimum, so Kick-off and Tactics read as a matched pair.
   static const double _barButtonHeight = 48;
@@ -179,14 +182,15 @@ class MatchPreviewScreen extends ConsumerWidget {
               ],
               Center(
                 child: Text(
-                  MatchStage.label(
-                    l10n,
-                    p.fixture,
-                    conf: p
-                        .preview
-                        .nations[p.preview.playerNationId]
-                        ?.confederation,
-                  ),
+                  screenHost.stageLabel ??
+                      MatchStage.label(
+                        l10n,
+                        p.fixture,
+                        conf: p
+                            .preview
+                            .nations[p.preview.playerNationId]
+                            ?.confederation,
+                      ),
                   style: AppTypography.labelSmall.copyWith(
                     color: p.hosted ? accent : AppColors.primary,
                   ),
@@ -201,6 +205,10 @@ class MatchPreviewScreen extends ConsumerWidget {
               const SizedBox(height: AppSpacing.lg),
               ...p.venue(),
               if (p.career) p.briefing() else p.opponent(),
+              if (!p.career && screenHost.headToHead) ...[
+                const SizedBox(height: AppSpacing.lg),
+                p.headToHead(),
+              ],
               const SizedBox(height: AppSpacing.lg),
               p.groundTitle(),
               const SizedBox(height: AppSpacing.sm),
@@ -393,6 +401,32 @@ class _PreviewParts {
       ),
     );
   }
+
+  /// The head-to-head alone, for a host without a career's briefing that
+  /// keeps it (see [MatchPreviewHost.headToHead]).
+  Widget headToHead() => AppCard(
+    key: MatchPreviewScreen.headToHeadKey,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.matchHeadToHead,
+          style: AppTypography.labelSmall.copyWith(
+            color: AppColors.onSurfaceVariant,
+            letterSpacing: 1,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        _H2HBody(
+          careerId: careerId,
+          myNationId: myNationId,
+          oppNationId: oppNationId,
+          oppName: name(oppNationId),
+          allMeetings: false,
+        ),
+      ],
+    ),
+  );
 
   Widget groundTitle() => Text(
     l10n.matchGroundTitle,
@@ -644,12 +678,16 @@ class _H2HBody extends ConsumerWidget {
     required this.myNationId,
     required this.oppNationId,
     required this.oppName,
+    this.allMeetings = true,
   });
 
   final int careerId;
   final int myNationId;
   final int oppNationId;
   final String oppName;
+
+  /// Whether the way through to every past meeting is offered.
+  final bool allMeetings;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -723,7 +761,7 @@ class _H2HBody extends ConsumerWidget {
                     ),
                   ),
                 ),
-                if (h.played > 0)
+                if (h.played > 0 && allMeetings)
                   // The card is no longer tappable as a whole (its tabs are),
                   // so the way through to every past meeting is explicit.
                   //

@@ -103,10 +103,6 @@ enum HubEventKind {
   /// save that owes the choice, right after the budget.
   youthSetup,
 
-  /// A youth match waiting for the manager today (1.2.0): opens the side's
-  /// own hub, to play it or let the coach (or the assistant) play it.
-  youthMatch,
-
   /// The cycle's general sponsor offers, left open after the budget: sign
   /// one or none. Only a save from before the sponsor existed, caught
   /// mid-cycle, meets it; every cycle opens on the round as [budget], just
@@ -121,7 +117,9 @@ enum HubEventKind {
   /// opening ceremony.
   trainingCamp,
 
-  /// The player's own next match (opens the match, via its preview).
+  /// The player's own next match (opens the match, via its preview). A
+  /// youth match waiting for him today is one too ([HubEvent.youthLevel]):
+  /// the same preview under the youth side, then the same match screen.
   match,
 
   /// A tournament the player isn't in is under way — watch or skip it.
@@ -145,9 +143,16 @@ class HubEvent {
     required this.icon,
     this.route,
     this.subtitle,
+    this.youthLevel,
   });
 
   final HubEventKind kind;
+
+  /// The youth side a [HubEventKind.match] is for (1.2.0); null for the
+  /// senior side's. What goes with the senior fixture (its venue, handing a
+  /// friendly to the assistant, the calendar's next row) is not offered for
+  /// it.
+  final TeamLevel? youthLevel;
   final String label;
   final IconData icon;
 
@@ -499,9 +504,10 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
   //         stopped on its day for it, so it is the main action, not a card
   //         under some other step that would carry the clock past it and
   //         leave it to the assistant (owner, 2026-12-04: "I don't see the
-  //         next match"). It opens the side's own hub, where he plays it or
-  //         lets the coach (or the assistant) play it; the card under the
-  //         button offers the same.
+  //         next match"). A match like a senior one (owner, 2026-12-04: "it
+  //         should be another event like a normal one, not separate UI"):
+  //         its pre-match preview under the youth side, then kick off. The
+  //         card under the button offers letting the coach play it.
   if (ref.watch(youthTeamsEnabledProvider)) {
     final youth = await ref.watch(youthPendingMatchProvider(careerId).future);
     if (youth != null) {
@@ -514,14 +520,17 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
             mine == youth.home ? youth.away : youth.home,
           )];
       return HubEvent(
-        kind: HubEventKind.youthMatch,
+        kind: HubEventKind.match,
         label: l.hubEventYouthMatch(
           level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label,
           opponent?.name ?? '',
         ),
-        icon: Icons.sports_soccer_rounded,
-        route: '${Routes.youthSide}?careerId=$careerId&team=${level.name}',
+        icon: Icons.play_arrow_rounded,
+        route:
+            '${Routes.youthMatchPreview}?careerId=$careerId'
+            '&fixtureId=${youth.id}',
         subtitle: youthEditionLabel(l, youth.edition),
+        youthLevel: level,
       );
     }
   }

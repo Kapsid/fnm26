@@ -69,7 +69,11 @@ const List<ShellDestination> shellDestinations = [
     section: ShellSection.home,
     icon: Icons.grid_view,
     path: Routes.hub,
-    alsoActiveOn: {Routes.matchPreview, Routes.roundResults},
+    alsoActiveOn: {
+      Routes.matchPreview,
+      Routes.youthMatchPreview,
+      Routes.roundResults,
+    },
   ),
   ShellDestination(
     id: ShellDestinationId.inbox,
