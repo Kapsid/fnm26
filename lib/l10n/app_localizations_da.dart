@@ -20206,17 +20206,26 @@ class AppLocalizationsDa extends AppLocalizations {
   String get pitchViewImmersive => 'Indlevende visning';
 
   @override
-  String get settingsPitchPlayersTitle => 'Spillere som figurer';
+  String get settingsMatchViewTitle => 'Kampvisning';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'Vis spillerne på banen som løbende fodboldspillere i stedet for trøjer.';
+  String get settingsMatchViewBlurb => 'Sådan ser 2D-kampen ud, i alle kampe.';
 
   @override
-  String get pitchPlayersFigures => 'Vis spillere som figurer';
+  String get settingsPitchViewLabel => 'Zoom';
 
   @override
-  String get pitchPlayersShirts => 'Vis spillere som trøjer';
+  String get settingsPitchViewHint =>
+      'Klassisk viser hele banen. Indlevende følger bolden tæt på.';
+
+  @override
+  String get settingsPitchPlayersLabel => 'Spillere';
+
+  @override
+  String get settingsPitchPlayersFigures => 'Figurer';
+
+  @override
+  String get settingsPitchPlayersShirts => 'Trøjer';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

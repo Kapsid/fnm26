@@ -20317,17 +20317,27 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pitchViewImmersive => 'Καθηλωτική προβολή';
 
   @override
-  String get settingsPitchPlayersTitle => 'Παίκτες ως φιγούρες';
+  String get settingsMatchViewTitle => 'Προβολή αγώνα';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'Εμφανίζει τους παίκτες στο γήπεδο ως ποδοσφαιριστές που τρέχουν αντί για φανέλες.';
+  String get settingsMatchViewBlurb =>
+      'Πώς φαίνεται ο αγώνας σε 2D, σε κάθε αγώνα.';
 
   @override
-  String get pitchPlayersFigures => 'Εμφάνιση παικτών ως φιγούρες';
+  String get settingsPitchViewLabel => 'Ζουμ';
 
   @override
-  String get pitchPlayersShirts => 'Εμφάνιση παικτών ως φανέλες';
+  String get settingsPitchViewHint =>
+      'Η κλασική δείχνει όλο το γήπεδο. Η καθηλωτική ακολουθεί την μπάλα από κοντά.';
+
+  @override
+  String get settingsPitchPlayersLabel => 'Παίκτες';
+
+  @override
+  String get settingsPitchPlayersFigures => 'Φιγούρες';
+
+  @override
+  String get settingsPitchPlayersShirts => 'Φανέλες';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

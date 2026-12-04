@@ -398,6 +398,10 @@ void main() {
     }
     expect(find.byType(PitchMatchView), findsOneWidget);
     expect(find.text(enL.matchTabTimeline.toUpperCase()), findsNothing);
+    // The zoom and the players' look are Settings' alone (owner,
+    // 2026-12-04): no key for either on the bar.
+    expect(find.byKey(const Key('match.pitchViewStyle')), findsNothing);
+    expect(find.byKey(const Key('match.pitchPlayers')), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
 

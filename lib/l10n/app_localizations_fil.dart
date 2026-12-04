@@ -20242,17 +20242,27 @@ class AppLocalizationsFil extends AppLocalizations {
   String get pitchViewImmersive => 'Immersive na view';
 
   @override
-  String get settingsPitchPlayersTitle => 'Mga manlalaro bilang pigura';
+  String get settingsMatchViewTitle => 'View ng laban';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'Ipakita ang mga manlalaro sa pitch bilang tumatakbong footballer sa halip na mga jersey.';
+  String get settingsMatchViewBlurb =>
+      'Kung paano lumalabas ang 2D na laban, sa bawat laban.';
 
   @override
-  String get pitchPlayersFigures => 'Ipakita ang mga manlalaro bilang pigura';
+  String get settingsPitchViewLabel => 'Zoom';
 
   @override
-  String get pitchPlayersShirts => 'Ipakita ang mga manlalaro bilang jersey';
+  String get settingsPitchViewHint =>
+      'Ipinapakita ng Klasiko ang buong pitch. Sinusundan ng Immersive ang bola nang malapitan.';
+
+  @override
+  String get settingsPitchPlayersLabel => 'Mga manlalaro';
+
+  @override
+  String get settingsPitchPlayersFigures => 'Pigura';
+
+  @override
+  String get settingsPitchPlayersShirts => 'Jersey';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

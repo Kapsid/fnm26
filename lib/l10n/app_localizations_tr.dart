@@ -20122,17 +20122,26 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pitchViewImmersive => 'Sürükleyici görünüm';
 
   @override
-  String get settingsPitchPlayersTitle => 'Oyuncular figür olarak';
+  String get settingsMatchViewTitle => 'Maç görünümü';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'Oyuncuları sahada forma yerine koşan futbolcular olarak gösterir.';
+  String get settingsMatchViewBlurb => 'Her maçta 2D maçın görünüşü.';
 
   @override
-  String get pitchPlayersFigures => 'Oyuncuları figür olarak göster';
+  String get settingsPitchViewLabel => 'Yakınlaştırma';
 
   @override
-  String get pitchPlayersShirts => 'Oyuncuları forma olarak göster';
+  String get settingsPitchViewHint =>
+      'Klasik tüm sahayı gösterir. Sürükleyici topu yakından izler.';
+
+  @override
+  String get settingsPitchPlayersLabel => 'Oyuncular';
+
+  @override
+  String get settingsPitchPlayersFigures => 'Figürler';
+
+  @override
+  String get settingsPitchPlayersShirts => 'Formalar';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

@@ -267,6 +267,17 @@ abstract class _Plan implements StagedPlan {
     if (tp == null || now.walking.contains(to)) return null;
     if (needOnside && !onside(now, to)) return null;
     final car = now.carrierId;
+    if (car != null &&
+        now.keepers.contains(car) &&
+        now.teams[car] != now.teams[to]) {
+      // Never the other side's keeper giving it straight to the man: he
+      // plays it out to the team-mate nearest that man, who loses it to
+      // him next. (2D, 2026-12-04: "the goalkeeper often passes to the
+      // opponent": a moment's lead-in fetched the ball out of his hands,
+      // and drawn as figures he rolled it out to the other side.)
+      final out = _keeperOutlet(t, now, car, tp);
+      if (out != null) return out;
+    }
     final d = now.ball.distanceTo(tp);
     final mates = car != null && now.teams[car] == now.teams[to];
     final v = cross
@@ -282,6 +293,42 @@ abstract class _Plan implements StagedPlan {
       peak: cross ? math.min(1.5 + 0.12 * d, 6).toDouble() : 0,
       toHeight: toHeight,
       pass: mates && d >= 9,
+    );
+  }
+
+  /// A keeper [keeper] who holds the ball the other side's man at [toward]
+  /// needs: his ball out to his own outfield man nearest that man (a pass
+  /// of at least 9 m), for the man to win it off him next. Null with
+  /// nobody to play it to.
+  KickAction? _keeperOutlet(
+    double t,
+    ScriptState now,
+    int keeper,
+    Offset2 toward,
+  ) {
+    final kp = now.players[keeper];
+    final side = now.teams[keeper];
+    if (kp == null || side == null) return null;
+    int? best;
+    var bestD = double.infinity;
+    for (final id in available(now, side, except: {keeper})) {
+      if (now.keepers.contains(id)) continue;
+      final q = now.players[id]!;
+      if (q.distanceTo(kp) < 9) continue;
+      final d = q.distanceTo(toward);
+      if (d < bestD) {
+        bestD = d;
+        best = id;
+      }
+    }
+    if (best == null) return null;
+    final d = now.ball.distanceTo(now.players[best]!);
+    final v = (12 + 0.45 * d).clamp(12.0, d > 35 ? 31.0 : 26.0);
+    return KickAction(
+      toPlayerId: best,
+      arriveAt: t + math.max(d / v, 0.2),
+      peak: d > 30 ? math.min(1.5 + 0.1 * d, 6).toDouble() : 0,
+      pass: true,
     );
   }
 

@@ -423,6 +423,11 @@ class FigureDirector {
     final dist = p.from.distanceTo(p.to);
     final foot = footOf(kicker);
     final keeper = _keeperAt(kicker, t);
+    // A ball that leaves a spot nobody stands at (one lying loose, fetched
+    // for the next moment) names the last man to touch it as its kicker:
+    // he is somewhere else by now, and kicks nothing.
+    final at = _at(kicker, t);
+    if (at != null && at.distanceTo(p.from) > _kickReach) return;
     void kick(FigureMotion m, double strike, double dur, {int prio = 3}) {
       final from = t - strike * dur;
       _add(
@@ -490,6 +495,16 @@ class FigureDirector {
       }
     }
 
+    // A keeper's ball straight to the other side, not as a pass, is a save
+    // pushed away to a man following up: his hands to it (under the dive,
+    // when he went down), never a ball rolled, thrown or struck out to an
+    // opponent (2D, 2026-12-04: "the goalkeeper often passes to the
+    // opponent").
+    final to = _idOf(p.toActor);
+    if (keeper && !p.pass && to != null && _teamOf(to) != _teamOf(kicker)) {
+      kick(FigureMotion.punch, 0.4, 0.5, prio: 4);
+      return;
+    }
     // A keeper with the ball in his hands: punted, thrown or rolled out.
     if (keeper && _inHands(kicker, t)) {
       if (dist > 32) {
@@ -553,6 +568,10 @@ class FigureDirector {
       kick(FigureMotion.passShort, 0.45, 0.42);
     }
   }
+
+  /// How far from the ball a man may stand and still be the one who
+  /// kicked it.
+  static const double _kickReach = 3;
 
   bool _inHands(int id, double t) {
     for (final (a, b) in _holding[id] ?? const <(double, double)>[]) {

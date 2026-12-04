@@ -20476,17 +20476,26 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pitchViewImmersive => 'Иммерсивный вид';
 
   @override
-  String get settingsPitchPlayersTitle => 'Игроки фигурками';
+  String get settingsMatchViewTitle => 'Вид матча';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'Показывать игроков на поле бегущими футболистами вместо футболок.';
+  String get settingsMatchViewBlurb => 'Как выглядит 2D-матч, в каждом матче.';
 
   @override
-  String get pitchPlayersFigures => 'Показать игроков фигурками';
+  String get settingsPitchViewLabel => 'Масштаб';
 
   @override
-  String get pitchPlayersShirts => 'Показать игроков футболками';
+  String get settingsPitchViewHint =>
+      'Классический показывает всё поле. Иммерсивный следит за мячом вблизи.';
+
+  @override
+  String get settingsPitchPlayersLabel => 'Игроки';
+
+  @override
+  String get settingsPitchPlayersFigures => 'Фигурки';
+
+  @override
+  String get settingsPitchPlayersShirts => 'Футболки';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

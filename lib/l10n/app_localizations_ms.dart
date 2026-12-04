@@ -20180,17 +20180,27 @@ class AppLocalizationsMs extends AppLocalizations {
   String get pitchViewImmersive => 'Paparan imersif';
 
   @override
-  String get settingsPitchPlayersTitle => 'Pemain sebagai figura';
+  String get settingsMatchViewTitle => 'Paparan perlawanan';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'Paparkan pemain di padang sebagai pemain bola sepak yang berlari, bukan jersi.';
+  String get settingsMatchViewBlurb =>
+      'Cara perlawanan 2D dipaparkan, dalam setiap perlawanan.';
 
   @override
-  String get pitchPlayersFigures => 'Paparkan pemain sebagai figura';
+  String get settingsPitchViewLabel => 'Zum';
 
   @override
-  String get pitchPlayersShirts => 'Paparkan pemain sebagai jersi';
+  String get settingsPitchViewHint =>
+      'Klasik memaparkan seluruh padang. Imersif mengikut bola dari dekat.';
+
+  @override
+  String get settingsPitchPlayersLabel => 'Pemain';
+
+  @override
+  String get settingsPitchPlayersFigures => 'Figura';
+
+  @override
+  String get settingsPitchPlayersShirts => 'Jersi';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

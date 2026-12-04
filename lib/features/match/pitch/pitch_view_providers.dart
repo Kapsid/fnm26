@@ -437,13 +437,7 @@ pitchViewStyleProvider =
 /// How the players are drawn on the Pitch view: as little running
 /// footballers ([figures], the default) or as shirt tokens ([shirts]).
 /// Picture only, in Classic and Immersive alike.
-enum PitchPlayers {
-  figures,
-  shirts;
-
-  /// The other one: the match screen's key toggles between the two.
-  PitchPlayers get toggled => this == figures ? shirts : figures;
-}
+enum PitchPlayers { figures, shirts }
 
 /// Prefs key for [PitchPlayersStore]: per device, beside
 /// [kPitchViewStylePrefsKey].

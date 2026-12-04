@@ -70,7 +70,6 @@ import 'package:fnm/features/match/pitch/pitch_mode_controller.dart';
 import 'package:fnm/features/match/pitch/pitch_playback.dart';
 import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
-import 'package:fnm/features/match/pitch/pitch_view_toggle.dart';
 import 'package:fnm/features/match/pitch/shootout_stage.dart';
 import 'package:fnm/features/match/same_day_providers.dart';
 import 'package:fnm/features/match/score_bug_theme.dart';
@@ -3114,22 +3113,6 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                             ref.watch(pitchViewStyleProvider).value ??
                             PitchViewStyle.classic,
                       ),
-                      // Classic or Immersive, and figures or shirts, over
-                      // the picture's corner
-                      // (the tablet's is on its bar: nothing but the game
-                      // over its TV).
-                      if (!tablet)
-                        const PositionedDirectional(
-                          top: AppSpacing.xs,
-                          end: AppSpacing.xs,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              PitchViewToggle(),
-                              PitchPlayersToggle(),
-                            ],
-                          ),
-                        ),
                       // A sending-off: its banner down from under the
                       // score, unless a goal's is out.
                       // (The tablet's TV has it on its header's strip.)
@@ -3416,30 +3399,17 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
             final ft = _fullTime;
             final r = _result ?? preview.result;
             // Pitch or Timeline from the bar, once chosen: the one control
-            // for it, on a phone (compact) as on a tablet.
+            // for it, on a phone (compact) as on a tablet. Classic or
+            // Immersive, and figures or shirts, are chosen in Settings only
+            // (owner, 2026-12-04): the match reads them, with no key here.
             final mode = _mode;
-            final Widget? viewToggle = mode != null
+            final Widget? toggle = mode != null
                 ? MatchViewToggle(
                     current: mode,
                     compact: !tablet,
                     onChoose: (m) => _chooseMode(preview, m),
                   )
                 : null;
-            // A tablet's Classic / Immersive and figures / shirts keys,
-            // beside it on the bar
-            // while the picture is up.
-            final Widget? toggle = viewToggle != null && tablet && _onPitch
-                ? Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      viewToggle,
-                      const SizedBox(width: AppSpacing.sm),
-                      const PitchViewToggle(silver: true),
-                      const SizedBox(width: AppSpacing.xs),
-                      const PitchPlayersToggle(silver: true),
-                    ],
-                  )
-                : viewToggle;
             final bar = ft
                 ? Row(
                     children: [

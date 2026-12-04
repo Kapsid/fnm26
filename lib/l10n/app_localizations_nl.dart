@@ -20308,17 +20308,27 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pitchViewImmersive => 'Meeslepende weergave';
 
   @override
-  String get settingsPitchPlayersTitle => 'Spelers als poppetjes';
+  String get settingsMatchViewTitle => 'Wedstrijdweergave';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'Toon de spelers op het veld als rennende voetballers in plaats van shirts.';
+  String get settingsMatchViewBlurb =>
+      'Hoe de 2D-wedstrijd eruitziet, in elke wedstrijd.';
 
   @override
-  String get pitchPlayersFigures => 'Spelers als poppetjes tonen';
+  String get settingsPitchViewLabel => 'Zoom';
 
   @override
-  String get pitchPlayersShirts => 'Spelers als shirts tonen';
+  String get settingsPitchViewHint =>
+      'Klassiek toont het hele veld. Meeslepend volgt de bal van dichtbij.';
+
+  @override
+  String get settingsPitchPlayersLabel => 'Spelers';
+
+  @override
+  String get settingsPitchPlayersFigures => 'Poppetjes';
+
+  @override
+  String get settingsPitchPlayersShirts => 'Shirts';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

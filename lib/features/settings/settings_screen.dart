@@ -19,6 +19,7 @@ import 'package:fnm/core/theme/text_size.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/match/pitch/pitch_camera.dart' show PitchViewStyle;
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/onboarding/tour_providers.dart';
 import 'package:fnm/features/paywall/paywall_sheet.dart';
@@ -189,7 +190,7 @@ class SettingsScreen extends ConsumerWidget {
           SizedBox(height: AppSpacing.md),
           _FreeScopeCard(),
           SizedBox(height: AppSpacing.md),
-          PitchPlayersCard(),
+          MatchViewCard(),
           SizedBox(height: AppSpacing.md),
           _FromDeveloperCard(),
           SizedBox(height: AppSpacing.md),
@@ -335,41 +336,125 @@ class MatchSoundCard extends ConsumerWidget {
   }
 }
 
-/// How the players are drawn on the match pitch: as running footballers
-/// (on, the default) or as shirts (off). Also on the match screen's key.
-class PitchPlayersCard extends ConsumerWidget {
-  const PitchPlayersCard({super.key});
+/// The Match view section: how the 2D match is drawn. The zoom
+/// ([PitchViewStyle]: the whole pitch, or the close camera that follows
+/// the ball) and the players' look ([PitchPlayers]: running figures or
+/// shirts). Chosen here only (owner, 2026-12-04): the match screen has no
+/// keys for them and reads what is remembered on this device.
+class MatchViewCard extends ConsumerWidget {
+  const MatchViewCard({super.key});
 
-  static const Key toggleKey = Key('settings.pitchPlayers');
+  static const Key cardKey = Key('settings.matchView');
+
+  /// The zoom's choices, by [PitchViewStyle].
+  static Key viewKey(PitchViewStyle s) => Key('settings.pitchView.${s.name}');
+
+  /// The players' look's choices, by [PitchPlayers].
+  static Key playersKey(PitchPlayers p) =>
+      Key('settings.pitchPlayers.${p.name}');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final style =
+        ref.watch(pitchViewStyleProvider).value ?? PitchViewStyle.classic;
     final players =
         ref.watch(pitchPlayersProvider).value ?? PitchPlayers.figures;
+    final caption = AppTypography.labelSmall.copyWith(
+      color: AppColors.onSurfaceVariant,
+    );
+    Widget label(String text) => Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+      child: Text(text, style: AppTypography.labelMedium),
+    );
+    Widget chip({
+      required Key key,
+      required IconData icon,
+      required String text,
+      required bool selected,
+      required VoidCallback onSelected,
+    }) => ChoiceChip(
+      key: key,
+      // Selected, the tick takes the icon's place (as Text size's chips).
+      avatar: selected ? null : Icon(icon, size: 18, color: AppColors.primary),
+      label: Text(text),
+      selected: selected,
+      onSelected: (_) => onSelected(),
+    );
     return AppCard(
+      key: cardKey,
       padding: EdgeInsets.zero,
-      child: SwitchListTile(
-        key: toggleKey,
-        value: players == PitchPlayers.figures,
-        onChanged: (v) => ref
-            .read(pitchPlayersProvider.notifier)
-            .choose(v ? PitchPlayers.figures : PitchPlayers.shirts),
-        activeColor: AppColors.primary,
-        title: Text(
-          l.settingsPitchPlayersTitle,
-          style: AppTypography.bodyMedium,
-        ),
-        subtitle: Text(
-          l.settingsPitchPlayersBlurb,
-          style: AppTypography.labelSmall.copyWith(
-            color: AppColors.onSurfaceVariant,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ListTile(
+            leading: const Icon(
+              Icons.sports_soccer_rounded,
+              color: AppColors.primary,
+            ),
+            title: Text(
+              l.settingsMatchViewTitle,
+              style: AppTypography.bodyMedium,
+            ),
+            subtitle: Text(l.settingsMatchViewBlurb, style: caption),
           ),
-        ),
-        secondary: const Icon(
-          Icons.directions_run_rounded,
-          color: AppColors.primary,
-        ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              0,
+              AppSpacing.md,
+              AppSpacing.md,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                label(l.settingsPitchViewLabel),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs,
+                  children: [
+                    for (final s in PitchViewStyle.values)
+                      chip(
+                        key: viewKey(s),
+                        icon: s == PitchViewStyle.classic
+                            ? Icons.zoom_out_map_rounded
+                            : Icons.zoom_in_rounded,
+                        text: s == PitchViewStyle.classic
+                            ? l.pitchViewClassic
+                            : l.pitchViewImmersive,
+                        selected: style == s,
+                        onSelected: () =>
+                            ref.read(pitchViewStyleProvider.notifier).choose(s),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(l.settingsPitchViewHint, style: caption),
+                const SizedBox(height: AppSpacing.md),
+                label(l.settingsPitchPlayersLabel),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs,
+                  children: [
+                    for (final p in PitchPlayers.values)
+                      chip(
+                        key: playersKey(p),
+                        icon: p == PitchPlayers.figures
+                            ? Icons.directions_run_rounded
+                            : Icons.checkroom_rounded,
+                        text: p == PitchPlayers.figures
+                            ? l.settingsPitchPlayersFigures
+                            : l.settingsPitchPlayersShirts,
+                        selected: players == p,
+                        onSelected: () =>
+                            ref.read(pitchPlayersProvider.notifier).choose(p),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

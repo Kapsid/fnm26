@@ -17,13 +17,7 @@ import 'package:fnm/features/match/pitch/pitch_projection.dart';
 /// [immersive] is a broadcast-style camera of our own: in close on the
 /// action and following it, with the detail that only pays off up close
 /// (see `ImmersiveDetail`).
-enum PitchViewStyle {
-  classic,
-  immersive;
-
-  /// The other one: the match screen's key toggles between the two.
-  PitchViewStyle get toggled => this == classic ? immersive : classic;
-}
+enum PitchViewStyle { classic, immersive }
 
 /// The Pitch view's zoom camera: a magnification ([scale]) about a point
 /// of the standard framing ([focus], in its pixels) that the view draws at

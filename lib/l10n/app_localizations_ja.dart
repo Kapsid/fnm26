@@ -19477,16 +19477,25 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pitchViewImmersive => 'イマーシブ表示';
 
   @override
-  String get settingsPitchPlayersTitle => '選手を人形で表示';
+  String get settingsMatchViewTitle => '試合の表示';
 
   @override
-  String get settingsPitchPlayersBlurb => '試合のピッチで選手をユニフォームではなく走る選手の姿で表示します。';
+  String get settingsMatchViewBlurb => 'すべての試合での2D試合の見え方です。';
 
   @override
-  String get pitchPlayersFigures => '選手を人形で表示';
+  String get settingsPitchViewLabel => 'ズーム';
 
   @override
-  String get pitchPlayersShirts => '選手をユニフォームで表示';
+  String get settingsPitchViewHint => 'クラシックはピッチ全体を表示します。イマーシブはボールを間近で追います。';
+
+  @override
+  String get settingsPitchPlayersLabel => '選手';
+
+  @override
+  String get settingsPitchPlayersFigures => '人形';
+
+  @override
+  String get settingsPitchPlayersShirts => 'ユニフォーム';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {
