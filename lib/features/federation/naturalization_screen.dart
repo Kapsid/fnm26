@@ -12,6 +12,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/messages/message_providers.dart';
@@ -66,8 +67,11 @@ class _NaturalizationScreenState extends ConsumerState<NaturalizationScreen> {
     );
     if (accept) {
       // The squad pool now includes the new player — refresh the caches.
+      // His starts for the nation he left stop counting from now on (see
+      // `careerStartsByPlayer`), so the start counts are read afresh too.
       container
         ..invalidate(squadDataProvider)
+        ..invalidate(careerDevBonusProvider(careerId))
         ..invalidate(naturalizedCountProvider(careerId));
       await messages.addTextMessage(
         l: l,

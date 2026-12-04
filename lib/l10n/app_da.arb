@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "Spiller {position} næsten lige så godt som sin egen position",
   "playerLearningPosition": "Lærer {position}:",
   "playerLearnedPosition": "Har lært {position}",
+  "playerLearningAbout": "En kamp tæller kun, hvis han har spillet mindst {minutes} minutter på denne position.",
   "tacticsSecondBadge": "2.",
   "editorPlayerSecondaries": "Spiller også",
   "editorPlayerSecondariesDerived": "Udledt",

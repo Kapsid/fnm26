@@ -16078,6 +16078,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'لا تُحتسب المباراة إلا إذا لعب ⁨$minutes⁩ دقيقة على الأقل في هذا المركز.';
+  }
+
+  @override
   String get tacticsSecondBadge => 'ثانٍ';
 
   @override

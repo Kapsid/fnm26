@@ -1211,6 +1211,36 @@ class DriftPlayerRepository implements PlayerRepository {
     );
   }
 
+  /// [youthBonusByCycle] for a newgen born to [birthNationId] in [careerId]:
+  /// the bonus itself for one of the manager's nation's own intakes, nothing
+  /// for anyone else's.
+  ///
+  /// The bonus is the manager's academy and the manager's hand (see
+  /// `youthBonusByCycleProvider`), and the pools apply it to his nation's
+  /// intakes alone: every other nation's pool is read without it. The identity
+  /// read used to apply it to whoever it was asked for, so a young foreign
+  /// player read by id was rebuilt from a boosted intake: his offer was made on
+  /// one rating, and the moment he was naturalised (always resolved here) he
+  /// read another, several points higher, for a youth academy he never went
+  /// to. Without a career there is no manager's nation, and the bonus stands
+  /// as given.
+  Future<Map<int, double>> _ownIntakeBonus(
+    int? careerId,
+    int birthNationId,
+    Map<int, double> youthBonusByCycle,
+  ) async {
+    if (careerId == null || youthBonusByCycle.isEmpty) {
+      return youthBonusByCycle;
+    }
+    final career = await (_db.select(
+      _db.careers,
+    )..where((t) => t.id.equals(careerId))).getSingleOrNull();
+    if (career == null || career.nationId == birthNationId) {
+      return youthBonusByCycle;
+    }
+    return const {};
+  }
+
   /// [byId] before any naturalisation: the player as his nation seeded him.
   Future<Player?> _byIdAsBorn(
     int id, {
@@ -1275,7 +1305,11 @@ class DriftPlayerRepository implements PlayerRepository {
         seeded,
         id,
         agingYears,
-        youthBonusByCycle: youthBonusByCycle,
+        youthBonusByCycle: await _ownIntakeBonus(
+          careerId,
+          nationId,
+          youthBonusByCycle,
+        ),
         careerStartsByPlayer: careerStartsByPlayer,
         // Same club-minutes weight the nation pool applies — see below.
         clubSeed: saveSeed,

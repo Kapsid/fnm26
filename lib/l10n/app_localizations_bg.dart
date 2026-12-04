@@ -15874,6 +15874,11 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Мачът се брои само ако е изиграл поне $minutes минути на този пост.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2-ри';
 
   @override

@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_attributes.dart';
+import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/player/secondary_positions.dart';
 
 /// How a player learns a position by playing it.
@@ -27,7 +28,92 @@ import 'package:fnm/domain/services/player/secondary_positions.dart';
 /// in the world alike, a friendly counting half, and fade once he stops
 /// playing there ([fade]). Never better than his own position, and never
 /// worse than he plays the slot without it.
+///
+/// A match counts only when he played at least [minMinutes] in the position
+/// ([countedSlots]): a man taken off after twenty minutes at left-back has
+/// not learned anything of left-back. Background matches carry no timeline:
+/// the world's sides play their eleven the whole match (their bench is a
+/// late change, as `BackgroundMatch` reads it), so their starts count as
+/// before.
 abstract final class LearnedPositions {
+  /// The least a man must play in a position, in one match, for that match
+  /// to count towards learning it.
+  static const int minMinutes = 60;
+
+  /// The slot each man of side [nationId] played in a match, and for how
+  /// many minutes, read off its [events]: a starter in his [startingSlots]
+  /// place from kick-off, a substitute in the place of the man he replaced
+  /// from the minute he came on; each until he went off (substituted, sent
+  /// off or injured) or the match ended at [lastMinute]. A substitute who
+  /// replaced nobody known has no place and is left out.
+  static Map<int, ({PlayerPosition slot, int minutes})> timeInSlots({
+    required Map<int, PlayerPosition> startingSlots,
+    required Iterable<MatchEvent> events,
+    required int nationId,
+    required int lastMinute,
+  }) {
+    final slot = {...startingSlots};
+    final from = {for (final id in startingSlots.keys) id: 0};
+    final until = <int, int>{};
+    final own = [
+      for (final e in events)
+        if (e.teamNationId == nationId) e,
+    ];
+    // In match order; events of one minute keep the order they were logged.
+    final order = List<int>.generate(own.length, (i) => i)
+      ..sort((a, b) {
+        final m = own[a].minute.compareTo(own[b].minute);
+        return m != 0 ? m : a.compareTo(b);
+      });
+    void leaves(int id, int minute) {
+      if (from.containsKey(id) && !until.containsKey(id)) until[id] = minute;
+    }
+
+    for (final i in order) {
+      final e = own[i];
+      switch (e.type) {
+        case MatchEventType.substitution:
+          final off = e.secondaryPlayerId;
+          if (off != null) leaves(off, e.minute);
+          final place = off == null ? null : slot[off];
+          if (place != null && !from.containsKey(e.playerId)) {
+            slot[e.playerId] = place;
+            from[e.playerId] = e.minute;
+          }
+        case MatchEventType.redCard || MatchEventType.injury:
+          leaves(e.playerId, e.minute);
+        case MatchEventType.goal ||
+            MatchEventType.yellowCard ||
+            MatchEventType.disallowedGoal:
+          break;
+      }
+    }
+    return {
+      for (final MapEntry(key: id, value: start) in from.entries)
+        id: (
+          slot: slot[id]!,
+          minutes: math.max(0, (until[id] ?? lastMinute) - start),
+        ),
+    };
+  }
+
+  /// The players of side [nationId] whose match counts towards learning the
+  /// place they played (see [timeInSlots]): at least [minMinutes] there.
+  static Map<int, PlayerPosition> countedSlots({
+    required Map<int, PlayerPosition> startingSlots,
+    required Iterable<MatchEvent> events,
+    required int nationId,
+    required int lastMinute,
+  }) => {
+    for (final MapEntry(key: id, value: t) in timeInSlots(
+      startingSlots: startingSlots,
+      events: events,
+      nationId: nationId,
+      lastMinute: lastMinute,
+    ).entries)
+      if (t.minutes >= minMinutes) id: t.slot,
+  };
+
   /// The starts before anything changes.
   static const double startsAfter = 5;
 

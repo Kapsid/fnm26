@@ -15701,6 +15701,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Bir maç, ancak bu mevkide en az $minutes dakika oynadıysa sayılır.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2.';
 
   @override

@@ -630,7 +630,8 @@ String _dots(int filled) =>
 
 /// Under the position fact: each secondary position with how close to his
 /// own he plays it ("LB ●●●●○"), and each position he is learning by
-/// playing it ("Learning LB: ●●○○○ (7 matches)", "Learned LB").
+/// playing it ("Learning LB: ●●○○○ (7 matches)", "Learned LB"), its
+/// tooltip saying which matches count (60 minutes there or more).
 class _PositionFits extends StatelessWidget {
   const _PositionFits({required this.player});
 
@@ -679,29 +680,34 @@ class _PositionFits extends StatelessWidget {
                 ),
               ),
             for (final x in learning)
-              Text.rich(
-                key: PlayerDetailScreen.learningKey(x.pos),
-                x.s.learned
-                    ? TextSpan(
-                        text: l.playerLearnedPosition(x.pos.label),
-                        style: muted,
-                      )
-                    : TextSpan(
-                        children: [
-                          TextSpan(
-                            text: '${l.playerLearningPosition(x.pos.label)} ',
-                            style: muted,
-                          ),
-                          TextSpan(text: _dots(x.s.dots), style: dotsStyle),
-                          TextSpan(
-                            text:
-                                ' (${l.recordsMatchesCount(
-                                  x.s.starts.floor(),
-                                )})',
-                            style: muted,
-                          ),
-                        ],
-                      ),
+              Tooltip(
+                // Which matches the count is of: only those he played at
+                // least LearnedPositions.minMinutes there.
+                message: l.playerLearningAbout(LearnedPositions.minMinutes),
+                child: Text.rich(
+                  key: PlayerDetailScreen.learningKey(x.pos),
+                  x.s.learned
+                      ? TextSpan(
+                          text: l.playerLearnedPosition(x.pos.label),
+                          style: muted,
+                        )
+                      : TextSpan(
+                          children: [
+                            TextSpan(
+                              text: '${l.playerLearningPosition(x.pos.label)} ',
+                              style: muted,
+                            ),
+                            TextSpan(text: _dots(x.s.dots), style: dotsStyle),
+                            TextSpan(
+                              text:
+                                  ' (${l.recordsMatchesCount(
+                                    x.s.starts.floor(),
+                                  )})',
+                              style: muted,
+                            ),
+                          ],
+                        ),
+                ),
               ),
           ],
         ),

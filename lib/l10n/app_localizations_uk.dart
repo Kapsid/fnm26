@@ -16105,6 +16105,11 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Матч зараховується, лише якщо він зіграв на цій позиції щонайменше $minutes хвилин.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2-га';
 
   @override

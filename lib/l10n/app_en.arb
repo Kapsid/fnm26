@@ -24236,6 +24236,16 @@
       }
     }
   },
+  "playerLearningAbout": "A match counts only if he played at least {minutes} minutes in this position.",
+  "@playerLearningAbout": {
+    "description": "Tooltip on a position the player is learning, on the player page: which matches count towards learning it. {minutes} is the least he must play there in one match (60).",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "60"
+      }
+    }
+  },
   "tacticsSecondBadge": "2nd",
   "@tacticsSecondBadge": {
     "description": "Tiny badge in the slot picker: this slot is one of the player's secondary positions. Keep it very short (about 3 characters)."

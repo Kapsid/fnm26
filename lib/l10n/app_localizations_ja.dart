@@ -15193,6 +15193,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'このポジションで$minutes分以上プレーした試合のみカウントされます。';
+  }
+
+  @override
   String get tacticsSecondBadge => '第2';
 
   @override

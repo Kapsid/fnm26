@@ -15880,6 +15880,11 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Ένας αγώνας μετράει μόνο αν έπαιξε τουλάχιστον $minutes λεπτά σε αυτή τη θέση.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2η';
 
   @override

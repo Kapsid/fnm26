@@ -15236,6 +15236,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return '이 포지션에서 $minutes분 이상 뛴 경기만 집계됩니다.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2nd';
 
   @override

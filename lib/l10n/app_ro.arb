@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "Joacă {position} aproape la fel de bine ca pe postul lui",
   "playerLearningPosition": "Învață {position}:",
   "playerLearnedPosition": "A învățat {position}",
+  "playerLearningAbout": "Un meci contează doar dacă a jucat cel puțin {minutes} de minute pe acest post.",
   "tacticsSecondBadge": "al 2-lea",
   "editorPlayerSecondaries": "Mai joacă",
   "editorPlayerSecondariesDerived": "Deduse",

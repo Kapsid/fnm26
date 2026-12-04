@@ -77,6 +77,7 @@ import 'package:fnm/domain/services/match/same_day_results.dart';
 import 'package:fnm/domain/services/match/venue.dart';
 import 'package:fnm/domain/services/nation/nation_identity.dart';
 import 'package:fnm/domain/services/player/discipline.dart';
+import 'package:fnm/domain/services/player/learned_positions.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/press/playoff_draw_note.dart';
 import 'package:fnm/domain/services/ranking/elo.dart';
@@ -687,7 +688,9 @@ class SeasonService implements LiveMatchSeason {
 
   /// The position each man [_fieldedXi] last fielded starts in, by id: what
   /// [_recordStarts] counts once the match is recorded, so a player learns
-  /// a position by starting there (`LearnedPositions`).
+  /// a position by playing there (`LearnedPositions`). A match the manager
+  /// played out holds only the men who played at least
+  /// [LearnedPositions.minMinutes] in their place.
   final Map<int, PlayerPosition> _fieldedSlots = {};
 
   /// Counts the starts of [xi] in fixture [f] at the positions they were
@@ -3763,8 +3766,11 @@ class SeasonService implements LiveMatchSeason {
       for (final e in result.events)
         if (e.type == MatchEventType.substitution) e.playerId,
     };
-    // The manager's starters, each at the place his team sheet gave him: a
-    // man started out of position learns it (`LearnedPositions`).
+    // The manager's men, each at the place his team sheet gave him (a
+    // substitute at the place of the man he replaced): a man played out of
+    // position learns it (`LearnedPositions`), but only from a match in which
+    // he played at least [LearnedPositions.minMinutes] there. A man taken off
+    // after twenty minutes has learned nothing of the place.
     final sheet = await _ref
         .read(tacticsRepositoryProvider)
         .tacticForCareer(careerId);
@@ -3776,13 +3782,22 @@ class SeasonService implements LiveMatchSeason {
             r.playerId,
       };
       final places = sheet.positions;
+      final startingSlots = <int, PlayerPosition>{};
       for (var i = 0; i < sheet.lineup.length && i < places.length; i++) {
         final id = sheet.lineup[i];
-        if (id != null && started.contains(id)) _fieldedSlots[id] = places[i];
+        if (id != null && started.contains(id)) startingSlots[id] = places[i];
       }
+      _fieldedSlots.addAll(
+        LearnedPositions.countedSlots(
+          startingSlots: startingSlots,
+          events: result.events,
+          nationId: career.nationId,
+          lastMinute: result.lastMinute,
+        ),
+      );
       await _recordStarts(fixture, [
         for (final p in await _pool(career.nationId))
-          if (started.contains(p.id)) p,
+          if (_fieldedSlots.containsKey(p.id)) p,
       ]);
     }
     await _comp.recordTournamentAppearances(

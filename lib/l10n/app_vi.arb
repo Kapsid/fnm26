@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "Chơi {position} gần tốt như vị trí sở trường",
   "playerLearningPosition": "Đang học {position}:",
   "playerLearnedPosition": "Đã quen {position}",
+  "playerLearningAbout": "Một trận chỉ được tính nếu anh ấy chơi ít nhất {minutes} phút ở vị trí này.",
   "tacticsSecondBadge": "Phụ",
   "editorPlayerSecondaries": "Còn chơi",
   "editorPlayerSecondariesDerived": "Tự tính",

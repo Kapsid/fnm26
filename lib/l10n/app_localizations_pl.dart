@@ -15963,6 +15963,11 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Mecz liczy się tylko wtedy, gdy rozegrał na tej pozycji co najmniej $minutes minut.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2.';
 
   @override

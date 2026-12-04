@@ -16207,6 +16207,11 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Un meci contează doar dacă a jucat cel puțin $minutes de minute pe acest post.';
+  }
+
+  @override
   String get tacticsSecondBadge => 'al 2-lea';
 
   @override

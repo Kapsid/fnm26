@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "Pelaa paikkaa {position} lähes yhtä hyvin kuin omaansa",
   "playerLearningPosition": "Opettelee: {position}",
   "playerLearnedPosition": "Oppinut: {position}",
+  "playerLearningAbout": "Ottelu lasketaan vain, jos hän pelasi tällä paikalla vähintään {minutes} minuuttia.",
   "tacticsSecondBadge": "2.",
   "editorPlayerSecondaries": "Pelaa myös",
   "editorPlayerSecondariesDerived": "Johdettu",

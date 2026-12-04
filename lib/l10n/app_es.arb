@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "Juega de {position} casi tan bien como en su puesto",
   "playerLearningPosition": "Aprendiendo {position}:",
   "playerLearnedPosition": "Aprendió {position}",
+  "playerLearningAbout": "Un partido solo cuenta si jugó al menos {minutes} minutos en esta posición.",
   "tacticsSecondBadge": "2.ª",
   "editorPlayerSecondaries": "También juega",
   "editorPlayerSecondariesDerived": "Calculadas",

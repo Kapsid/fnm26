@@ -3951,6 +3951,7 @@
   "playerSecondaryAbout": "Игра {position} готово једнако добро као своју позицију",
   "playerLearningPosition": "Учи {position}:",
   "playerLearnedPosition": "Научио {position}",
+  "playerLearningAbout": "Утакмица се рачуна само ако је на овој позицији одиграо најмање {minutes} минута.",
   "tacticsSecondBadge": "2.",
   "editorPlayerSecondaries": "Игра и",
   "editorPlayerSecondariesDerived": "Изведено",

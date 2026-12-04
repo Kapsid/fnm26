@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "{position} पर लगभग अपनी पोज़िशन जितना अच्छा खेलता है",
   "playerLearningPosition": "{position} सीख रहा है:",
   "playerLearnedPosition": "{position} सीख ली",
+  "playerLearningAbout": "मैच तभी गिना जाता है जब उसने इस पोज़िशन पर कम से कम {minutes} मिनट खेले हों।",
   "tacticsSecondBadge": "2रा",
   "editorPlayerSecondaries": "यह भी खेलता है",
   "editorPlayerSecondariesDerived": "गणना से",

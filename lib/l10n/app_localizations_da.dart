@@ -15796,6 +15796,11 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'En kamp tæller kun, hvis han har spillet mindst $minutes minutter på denne position.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2.';
 
   @override

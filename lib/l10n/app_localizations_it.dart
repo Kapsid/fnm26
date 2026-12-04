@@ -15873,6 +15873,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Una partita conta solo se ha giocato almeno $minutes minuti in questo ruolo.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2°';
 
   @override

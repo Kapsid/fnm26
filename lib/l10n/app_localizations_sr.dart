@@ -16137,6 +16137,11 @@ class AppLocalizationsSr extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Утакмица се рачуна само ако је на овој позицији одиграо најмање $minutes минута.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2.';
 
   @override

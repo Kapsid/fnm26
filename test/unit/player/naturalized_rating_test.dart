@@ -102,9 +102,25 @@ void main() {
   });
 
   test('a naturalised player has one rating, wherever he is read', () async {
+    // The offer shows him exactly as the world reads him (his nation's pool
+    // takes no development input), which is the rating the offer was made
+    // on and the one he joins with: on the day he signs he has banked no
+    // start for his new nation, and the ones for his old nation never count
+    // for him (`careerStartsByPlayer`; see naturalised_same_rating_test).
+    // The starts pinned here stand for game time banked AFTER he joined.
+    final world =
+        (await container
+                .read(playerRepositoryProvider)
+                .byNation(
+                  2,
+                  saveSeed: career.rngSeed,
+                  careerId: career.id,
+                ))
+            .singleWhere((p) => p.id == naturalizedId);
     final offer = await fromOffer();
+    expect(offer, world.overall);
     final squad = await fromSquad();
-    expect(offer, squad);
+    expect(squad, greaterThan(offer), reason: 'his new game time counts');
   });
 
   test('an identity lookup rebuilds the same man as the nation pool', () async {

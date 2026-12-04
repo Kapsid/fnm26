@@ -16166,6 +16166,11 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Zápas se počítá, jen pokud na tomto postu odehrál alespoň $minutes minut.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2.';
 
   @override

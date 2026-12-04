@@ -15785,6 +15785,11 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'En match räknas bara om han spelade minst $minutes minuter på den här positionen.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2:a';
 
   @override

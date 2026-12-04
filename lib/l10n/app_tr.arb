@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "{position} mevkiinde neredeyse kendi mevkii kadar iyi oynar",
   "playerLearningPosition": "{position} öğreniyor:",
   "playerLearnedPosition": "{position} öğrendi",
+  "playerLearningAbout": "Bir maç, ancak bu mevkide en az {minutes} dakika oynadıysa sayılır.",
   "tacticsSecondBadge": "2.",
   "editorPlayerSecondaries": "Ayrıca oynar",
   "editorPlayerSecondariesDerived": "Hesaplanan",

@@ -3971,6 +3971,7 @@
   "playerSecondaryAbout": "Играе {position} почти толкова добре, колкото на своя пост",
   "playerLearningPosition": "Усвоява {position}:",
   "playerLearnedPosition": "Усвоил {position}",
+  "playerLearningAbout": "Мачът се брои само ако е изиграл поне {minutes} минути на този пост.",
   "tacticsSecondBadge": "2-ри",
   "editorPlayerSecondaries": "Играе и",
   "editorPlayerSecondariesDerived": "Изчислени",

@@ -15864,6 +15864,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String playerLearningAbout(int minutes) {
+    return 'Ottelu lasketaan vain, jos hän pelasi tällä paikalla vähintään $minutes minuuttia.';
+  }
+
+  @override
   String get tacticsSecondBadge => '2.';
 
   @override
