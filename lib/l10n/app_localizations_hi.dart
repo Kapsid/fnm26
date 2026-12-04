@@ -20750,4 +20750,107 @@ class AppLocalizationsHi extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$name हमारी युवा टीमों से निकले, कुल $apps युवा मैच, और अब सीनियर टीम के लिए खेल चुके हैं।';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return '$team केंद्र';
+  }
+
+  @override
+  String get youthSideNextMatch => 'अगला मैच';
+
+  @override
+  String get youthLetCoachPlay => 'कोच को खेलने दें';
+
+  @override
+  String get youthMatchWaiting => 'आज आपका इंतज़ार है';
+
+  @override
+  String get youthMatchYouPlay => 'यह मैच आप संभालेंगे';
+
+  @override
+  String get youthMatchCoachPlays => 'यह मैच कोच संभालेंगे';
+
+  @override
+  String get youthMatchAssistantPlays => 'यह मैच आपका सहायक संभालेगा';
+
+  @override
+  String get youthLastResults => 'पिछले नतीजे';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चोटिल',
+      one: '1 चोटिल',
+      zero: 'कोई चोटिल नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count मैचों से बाहर',
+      one: '1 मैच से बाहर',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'कोच की रिपोर्ट';
+
+  @override
+  String get youthNoReport =>
+      'अभी कोई रिपोर्ट नहीं। यह टीम के अगले मैच के बाद आएगी।';
+
+  @override
+  String get youthFullTable => 'तालिका और नॉकआउट';
+
+  @override
+  String get youthRunChangeNote =>
+      'कभी भी बदलें। यह अगले बिना खेले मैच से लागू होगा।';
+
+  @override
+  String get youthAssistantPlaysToggle => 'मेरे मैच मेरा सहायक संभाले';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'बंद: हर मैच के दिन कैलेंडर रुकेगा ताकि आप खेल सकें';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिनों में',
+      one: '1 दिन में',
+      zero: 'आज',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'अगली युवा विंडो';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return '$opponent के ख़िलाफ़ $team का मैच खेलें';
+  }
+
+  @override
+  String get youthNoGoals => 'अभी कोई गोल नहीं';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'अगले मैच से $team को कोच संभालेंगे';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return 'अगले मैच से $team आप संभालेंगे';
+  }
 }

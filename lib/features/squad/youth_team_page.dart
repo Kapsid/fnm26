@@ -16,8 +16,8 @@ import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
 import 'package:fnm/features/federation/staff_card.dart';
-import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
+import 'package:fnm/features/squad/youth_side_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -117,19 +117,32 @@ class YouthTeamPage extends ConsumerWidget {
                   ),
                 ],
                 selected: {s.runBy},
-                onSelectionChanged: (v) async {
-                  await save(s.copyWith(runBy: v.first));
-                  if (v.first != YouthRunBy.coach) return;
-                  // Handed to the coach with the pool over its maximum: he
-                  // trims it now.
-                  await ref
-                      .read(youthPoolServiceProvider)
-                      .review(careerId, force: true);
-                  ref
-                    ..invalidate(youthPoolsProvider(careerId))
-                    ..invalidate(youthSquadsProvider(careerId));
-                },
+                // At any time (owner, 2026-12-04): counts from the side's
+                // next unplayed match. Run himself, its matches wait for
+                // him; handed to the coach with the pool over its maximum,
+                // he trims it now.
+                onSelectionChanged: (v) =>
+                    setYouthRunBy(ref, careerId, level, v.first),
               ),
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.xs),
+                child: Text(l.youthRunChangeNote, style: muted),
+              ),
+              if (!s.hasCoach)
+                SwitchListTile(
+                  key: Key('youthTeam.assistantPlays.${level.name}'),
+                  contentPadding: EdgeInsets.zero,
+                  value: s.assistantPlays,
+                  onChanged: (on) async {
+                    await save(s.copyWith(assistantPlays: on));
+                    invalidateYouthSide(ref, careerId);
+                  },
+                  title: Text(
+                    l.youthAssistantPlaysToggle,
+                    style: AppTypography.bodyMedium,
+                  ),
+                  subtitle: Text(l.youthAssistantPlaysSub, style: muted),
+                ),
               const SizedBox(height: AppSpacing.sm),
               // The side's own tactics and call-ups: the manager's to change
               // when he runs it, the coach's to look at when he does not.

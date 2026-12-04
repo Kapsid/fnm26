@@ -145,6 +145,18 @@ class YouthSeasonService {
   /// today and on or before [by]: the advance stops on its day.
   Future<YouthMatch?> nextManagerStop(Career career, DateTime by) async {
     if (!await isOn(career.id, career.cyclePointer)) return null;
+    // The cycle's youth championships drawn first: a new career's first
+    // step ran past the opening youth window before any catch-up had drawn
+    // it, and a match that was not there yet could not stop the clock (the
+    // assistant then played the manager's first matches behind his back).
+    // The draw reads the cycle and the save's seed, not the day.
+    try {
+      if (!await _repo.hasCycle(career.id, career.cyclePointer)) {
+        await _ensureDrawn(career, await _world(career.id));
+      }
+    } on Object catch (e, st) {
+      AppLog.error('youth draw', e, st);
+    }
     final today = _day(career.inGameDate);
     YouthMatch? first;
     for (final f in await _repo.unplayedDueBy(career.id, by)) {
@@ -403,7 +415,7 @@ class YouthSeasonService {
     final setup = await _ref
         .read(youthTeamRepositoryProvider)
         .setup(career.id, mine);
-    return setup.runBy == YouthRunBy.manager && !setup.assistantPlays;
+    return setup.managerPlays;
   }
 
   int _strength(_World world, int teamId, YouthEdition e, int seed) {

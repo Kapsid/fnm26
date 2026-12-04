@@ -41,6 +41,20 @@ class YouthTeamSetup {
   /// Whether the federation's coach runs the side.
   bool get hasCoach => runBy == YouthRunBy.coach;
 
+  /// Whether the side's matches wait for the manager on their day: he runs
+  /// it and plays them himself (his assistant off). A one-off take-over
+  /// (`YouthMatch.takeOver`) waits whoever runs the side.
+  bool get managerPlays => runBy == YouthRunBy.manager && !assistantPlays;
+
+  /// This setup with the side handed to [by], as the manager chooses it on
+  /// the setup step, the team page or the side's hub (owner, 2026-12-04):
+  /// "I'll run it myself" means he plays its matches, so they wait for him
+  /// on their day (the assistant can be given them again on the team page);
+  /// handed to the coach, nothing waits. Read at every match, so a change
+  /// counts from the side's next unplayed match.
+  YouthTeamSetup runningBy(YouthRunBy by) =>
+      copyWith(runBy: by, assistantPlays: by == YouthRunBy.coach);
+
   YouthTeamSetup copyWith({
     YouthRunBy? runBy,
     bool? assistantPlays,

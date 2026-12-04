@@ -32179,5 +32179,131 @@
         "type": "int"
       }
     }
+  },
+  "youthSideHubTitle": "{team} hub",
+  "@youthSideHubTitle": {
+    "description": "Title of one youth side's own hub, e.g. 'U-21 hub'.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "youthSideNextMatch": "Next match",
+  "@youthSideNextMatch": {
+    "description": "Youth side hub: heading over the side's next match."
+  },
+  "youthLetCoachPlay": "Let the coach play it",
+  "@youthLetCoachPlay": {
+    "description": "Button: a youth match the manager took over is handed back to the federation's coach, who plays it now."
+  },
+  "youthMatchWaiting": "Waiting for you today",
+  "@youthMatchWaiting": {
+    "description": "Youth side hub: the next match is today and waits for the manager."
+  },
+  "youthMatchYouPlay": "You play this one",
+  "@youthMatchYouPlay": {
+    "description": "Youth side hub: the manager will play this coming youth match himself."
+  },
+  "youthMatchCoachPlays": "The coach plays this one",
+  "@youthMatchCoachPlays": {
+    "description": "Youth side hub: the federation's coach will play this coming youth match."
+  },
+  "youthMatchAssistantPlays": "Your assistant plays this one",
+  "@youthMatchAssistantPlays": {
+    "description": "Youth side hub: the manager's assistant will play this coming youth match."
+  },
+  "youthLastResults": "Last results",
+  "@youthLastResults": {
+    "description": "Youth side hub: heading over the side's latest results."
+  },
+  "youthInjuredCount": "{count, plural, =0{No injuries} one{1 injured} other{{count} injured}}",
+  "@youthInjuredCount": {
+    "description": "Youth side hub, squad status: how many of the side's players are injured.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthInjuredRow": "Out for {count, plural, one{1 match} other{{count} matches}}",
+  "@youthInjuredRow": {
+    "description": "Youth side hub, squad status: an injured player's line, how many matches he misses.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthCoachReportTitle": "Coach's report",
+  "@youthCoachReportTitle": {
+    "description": "Youth side hub: heading over the coach's report on the side's latest match."
+  },
+  "youthNoReport": "No report yet. It arrives after the side's next match.",
+  "@youthNoReport": {
+    "description": "Youth side hub: no coach's report yet."
+  },
+  "youthFullTable": "Table and bracket",
+  "@youthFullTable": {
+    "description": "Youth side hub: link to the youth championship's full tables and knockout bracket."
+  },
+  "youthRunChangeNote": "Switch any time. It counts from the side's next unplayed match.",
+  "@youthRunChangeNote": {
+    "description": "Youth side hub and team page: under the coach / I run it switch."
+  },
+  "youthAssistantPlaysToggle": "My assistant plays my matches",
+  "@youthAssistantPlaysToggle": {
+    "description": "Youth team page switch: the manager's assistant plays the matches of a side the manager runs."
+  },
+  "youthAssistantPlaysSub": "Off: the calendar stops on each match day so you can play it",
+  "@youthAssistantPlaysSub": {
+    "description": "Youth team page: under the assistant switch."
+  },
+  "youthNextWindowDays": "{count, plural, =0{Today} one{In 1 day} other{In {count} days}}",
+  "@youthNextWindowDays": {
+    "description": "Senior hub, youth strip: how long until the next youth match.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthNextWindowTitle": "Next youth window",
+  "@youthNextWindowTitle": {
+    "description": "Senior hub: the card of the youth sides' next matches and the countdown to them."
+  },
+  "hubEventYouthMatch": "Play {team} against {opponent}",
+  "@hubEventYouthMatch": {
+    "description": "Hub main action: a youth match waiting for the manager today, e.g. 'Play U-21 against Spain'.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      },
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "youthNoGoals": "No goals yet",
+  "@youthNoGoals": {
+    "description": "Youth side hub, top scorers: nobody has scored yet."
+  },
+  "youthRunChangedCoach": "The coach runs the {team} from its next match",
+  "@youthRunChangedCoach": {
+    "description": "Snack bar: the manager handed a youth side to the federation's coach.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "youthRunChangedMine": "You run the {team} from its next match",
+  "@youthRunChangedMine": {
+    "description": "Snack bar: the manager took charge of a youth side himself.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
   }
 }

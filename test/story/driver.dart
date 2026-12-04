@@ -42,6 +42,7 @@ import 'package:fnm/features/friendlies/friendlies_providers.dart';
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
+import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
@@ -431,6 +432,19 @@ class StoryDriver {
         await c
             .read(competitionRepositoryProvider)
             .markDrawWatched(careerId, 0, youthSetupOfferedKind);
+      case HubEventKind.youthMatch:
+        // A youth match waiting for him: his assistant (or the coach)
+        // plays it.
+        final id = int.tryParse(uri!.queryParameters['fixtureId'] ?? '');
+        final pending =
+            id ??
+            (await c
+                    .read(youthSeasonServiceProvider)
+                    .pendingManagerMatch(careerId))
+                ?.id;
+        if (pending != null) {
+          await c.read(youthSeasonServiceProvider).quickSim(careerId, pending);
+        }
       case HubEventKind.sponsor:
         await c.read(sponsorServiceProvider).decline(careerId);
       case HubEventKind.naturalization:

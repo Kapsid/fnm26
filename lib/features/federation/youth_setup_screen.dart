@@ -272,7 +272,9 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
       await repo.save(
         widget.careerId,
         t.teamId,
-        t.setup.copyWith(runBy: _choice[t.level] ?? t.setup.runBy),
+        // "I'll run it myself" means he plays the side's matches: they
+        // wait for him on their day (see [YouthTeamSetup.runningBy]).
+        t.setup.runningBy(_choice[t.level] ?? t.setup.runBy),
       );
     }
     await repo.setPrefs(widget.careerId, follow: follow, popups: popups);

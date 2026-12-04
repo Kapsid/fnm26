@@ -20963,4 +20963,107 @@ class AppLocalizationsPt extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$name formou-se nas nossas seleções jovens, $apps jogos ao todo, e já jogou pela seleção principal.';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return 'Central $team';
+  }
+
+  @override
+  String get youthSideNextMatch => 'Próximo jogo';
+
+  @override
+  String get youthLetCoachPlay => 'Deixar o treinador jogar';
+
+  @override
+  String get youthMatchWaiting => 'Espera por você hoje';
+
+  @override
+  String get youthMatchYouPlay => 'Este é com você';
+
+  @override
+  String get youthMatchCoachPlays => 'Este é com o treinador';
+
+  @override
+  String get youthMatchAssistantPlays => 'Este é com o seu assistente';
+
+  @override
+  String get youthLastResults => 'Últimos resultados';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lesionados',
+      one: '1 lesionado',
+      zero: 'Sem lesionados',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Fora $count jogos',
+      one: 'Fora 1 jogo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'Relatório do treinador';
+
+  @override
+  String get youthNoReport =>
+      'Ainda não há relatório. Ele chega depois do próximo jogo da equipe.';
+
+  @override
+  String get youthFullTable => 'Classificação e chave';
+
+  @override
+  String get youthRunChangeNote =>
+      'Troque quando quiser. Vale a partir do próximo jogo.';
+
+  @override
+  String get youthAssistantPlaysToggle => 'Meu assistente comanda meus jogos';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'Desligado: o calendário para em cada dia de jogo para você jogar';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Em $count dias',
+      one: 'Em 1 dia',
+      zero: 'Hoje',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'Próxima janela da base';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return 'Jogar $team contra $opponent';
+  }
+
+  @override
+  String get youthNoGoals => 'Ainda sem gols';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'O treinador comanda o $team a partir do próximo jogo';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return 'Você comanda o $team a partir do próximo jogo';
+  }
 }

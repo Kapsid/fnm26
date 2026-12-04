@@ -21228,4 +21228,110 @@ class AppLocalizationsCs extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$name prošel našimi mládežnickými týmy, celkem zápasy $apps, a teď nastoupil za áčko.';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return 'Centrum $team';
+  }
+
+  @override
+  String get youthSideNextMatch => 'Příští zápas';
+
+  @override
+  String get youthLetCoachPlay => 'Ať ho odehraje trenér';
+
+  @override
+  String get youthMatchWaiting => 'Čeká na tebe dnes';
+
+  @override
+  String get youthMatchYouPlay => 'Tenhle odkoučuješ ty';
+
+  @override
+  String get youthMatchCoachPlays => 'Tenhle odkouči trenér';
+
+  @override
+  String get youthMatchAssistantPlays => 'Tenhle odkouči tvůj asistent';
+
+  @override
+  String get youthLastResults => 'Poslední výsledky';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zraněných',
+      few: '$count zranění',
+      one: '1 zraněný',
+      zero: 'Bez zranění',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Chybí $count zápasů',
+      few: 'Chybí $count zápasy',
+      one: 'Chybí 1 zápas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'Zpráva trenéra';
+
+  @override
+  String get youthNoReport =>
+      'Zatím žádná zpráva. Přijde po příštím zápase týmu.';
+
+  @override
+  String get youthFullTable => 'Tabulka a pavouk';
+
+  @override
+  String get youthRunChangeNote =>
+      'Přepni kdykoli. Platí od příštího neodehraného zápasu.';
+
+  @override
+  String get youthAssistantPlaysToggle => 'Moje zápasy odkouči asistent';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'Vypnuto: kalendář se zastaví v každý zápasový den, abys ho odehrál';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Za $count dní',
+      few: 'Za $count dny',
+      one: 'Za 1 den',
+      zero: 'Dnes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'Příští okno mládeže';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return 'Odehraj $team proti $opponent';
+  }
+
+  @override
+  String get youthNoGoals => 'Zatím bez gólů';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'Trenér vede $team od příštího zápasu';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return 'Od příštího zápasu vedeš $team ty';
+  }
 }

@@ -489,6 +489,9 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
         });
         // Pushed: the page leaves by popping itself (Back or Continue).
         if (event.route != null) context.push(event.route!);
+      case HubEventKind.youthMatch:
+        // The side's own hub, pushed so its back arrow returns here.
+        if (event.route != null) context.push(event.route!);
       case HubEventKind.cycleRollover:
       case HubEventKind.campaignVerdict:
       case HubEventKind.draw:

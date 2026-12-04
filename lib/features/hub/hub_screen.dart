@@ -52,6 +52,7 @@ import 'package:fnm/features/y/y_providers.dart';
 import 'package:fnm/features/y/y_screen.dart' show yPostBody;
 import 'package:fnm/features/squad/youth_match_prompts.dart';
 import 'package:fnm/features/squad/youth_pool_hub_card.dart';
+import 'package:fnm/features/squad/youth_window_card.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -443,6 +444,8 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                     const SizedBox(height: AppSpacing.md),
                     _Upcoming(careerId: careerId),
                   ],
+                  // The youth sides' next matches and the days to them.
+                  YouthWindowHubCard(careerId: careerId, gapAbove: true),
                   const SizedBox(height: AppSpacing.md),
                   // Always show the next group — but only reveal the table once its
                   // own draw has been watched; before then it's "to be drawn".
