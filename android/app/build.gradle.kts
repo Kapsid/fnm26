@@ -75,6 +75,19 @@ android {
             } else {
                 signingConfigs.getByName("debug")
             }
+            // R8 with the OPTIMIZING default rules (Play Console, 2026-12-04:
+            // "your R8 configuration may cause higher memory use and lower
+            // performance"). Flutter's own default is the non-optimizing
+            // proguard-android.txt; the optimizing one inlines and merges
+            // classes, so the Java side starts faster and takes less memory
+            // on 3-4 GB phones. Plugins bring their own consumer rules; ours
+            // are in proguard-rules.pro.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 }
