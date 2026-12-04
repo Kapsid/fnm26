@@ -57,7 +57,7 @@ class _RedCardBanner extends StatelessWidget {
             Container(width: 3, color: color),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6),
-              child: Center(child: _BugFlag(code, width: 18, height: 12)),
+              child: Center(child: _BugFlagLevel(code, width: 18, height: 12)),
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),

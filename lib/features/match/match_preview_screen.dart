@@ -19,6 +19,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/match/match_engine.dart' show MatchTeam;
 import 'package:fnm/domain/services/match/stadium/kick_off.dart';
 import 'package:fnm/domain/services/match/stadium/match_weather.dart';
@@ -32,6 +33,7 @@ import 'package:fnm/features/match/conditions_note.dart';
 import 'package:fnm/features/match/ground_card.dart';
 import 'package:fnm/features/match/match_preview_host.dart';
 import 'package:fnm/features/match/match_providers.dart';
+import 'package:fnm/features/match/match_team_level.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/match/scout_report_view.dart';
 import 'package:fnm/features/match/setup_warning.dart';
@@ -39,6 +41,7 @@ import 'package:fnm/features/match/strength_panel.dart';
 import 'package:fnm/features/player/player_detail_screen.dart'
     show PlayerTraitGlyphs;
 import 'package:fnm/features/records/head_to_head_providers.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
 import 'package:fnm/features/tournaments/wc_host_theme.dart';
 import 'package:fnm/features/world_managers/manager_row.dart';
@@ -1197,15 +1200,28 @@ class _Side extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    // A youth side's level beside its code: "USA [U-21]".
+    final level = MatchTeamLevel.ofTeam(nationId ?? 0);
+    final codeText = Text(
+      nationCodeLabel(code),
+      maxLines: 1,
+      style: AppTypography.labelMedium,
+    );
     final block = Column(
       children: [
         FlagDisc(code, size: 48),
         const SizedBox(height: AppSpacing.xs),
-        Text(
-          nationCodeLabel(code),
-          maxLines: 1,
-          style: AppTypography.labelMedium,
-        ),
+        if (level == TeamLevel.senior)
+          codeText
+        else
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(child: codeText),
+              const SizedBox(width: AppSpacing.xs),
+              YouthLevelBadge(level, dense: true),
+            ],
+          ),
         const SizedBox(height: 2),
         Text(
           '${l10n.teamOverall} $overall',

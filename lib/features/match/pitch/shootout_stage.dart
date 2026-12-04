@@ -26,7 +26,24 @@ import 'package:fnm/domain/services/match/pitch/moment_staging.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/stadium/daylight.dart';
 import 'package:fnm/features/match/pitch/actors_painter.dart';
+import 'package:fnm/features/match/pitch/figure_director.dart';
+import 'package:fnm/features/match/pitch/figure_painter.dart';
+import 'package:fnm/features/match/pitch/referee_painter.dart';
 import 'package:fnm/features/match/pitch/token_painter.dart';
+
+/// A man in the close-up other than the taker and the keeper (a penalty in
+/// the match: the men waiting on the edge of the area, rushing in on a live
+/// ball), in the close-up's own frame: [at] with the goal at
+/// [ShootoutStaging.goalX], lateral as the taker faces it; [face] the way
+/// he faces in that frame; [speed] in metres a second.
+typedef CloseUpMan = ({
+  int id,
+  Offset2 at,
+  double face,
+  double speed,
+  bool home,
+  bool keeper,
+});
 
 /// What the shootout's close-up draws: one kick, how far into it, and its
 /// men. A shootout's own kicks ([ShootoutStageController]) and a penalty in
@@ -228,9 +245,29 @@ class ShootoutPainter extends CustomPainter {
     required this.names,
     required this.lightAt,
     required this.minute,
+    this.figures = false,
+    this.bystanders,
   }) : super(repaint: stage) {
     _home = ActorsPainter.dressOf(kits.home);
     _away = ActorsPainter.dressOf(kits.away);
+    if (figures) {
+      KitPair dressed(KitPair k) => (
+        primary: ActorsPainter.shirtFill(k.primary),
+        secondary: ActorsPainter.shirtFill(k.secondary),
+      );
+      _homeKit = FigureKit.ofPair(dressed(kits.home));
+      _awayKit = FigureKit.ofPair(dressed(kits.away));
+      final ref = RefereePainter.kitFor(kits);
+      final k = FigureKit.keeperShirts(
+        _homeKit.shirt,
+        _awayKit.shirt,
+        ref: ref.shirt,
+      );
+      Color num(Color c) =>
+          c.computeLuminance() > 0.4 ? const Color(0xFF15171A) : Colors.white;
+      _homeKeeperKit = FigureKit.keeper(k.home, number: num(k.home));
+      _awayKeeperKit = FigureKit.keeper(k.away, number: num(k.away));
+    }
   }
 
   final ShootoutView stage;
@@ -244,8 +281,24 @@ class ShootoutPainter extends CustomPainter {
   late final ActorDress _home;
   late final ActorDress _away;
 
+  /// Whether the men are drawn as footballer figures (the players' look
+  /// set to figures) rather than as shirts.
+  final bool figures;
+
+  /// With [figures]: the other men on the pitch as the frame is drawn (a
+  /// penalty in the match); those in the picture and far enough off the
+  /// camera are drawn too. Null for a shootout, whose sides wait in the
+  /// centre circle, behind the camera.
+  final List<CloseUpMan> Function()? bystanders;
+
+  late final FigureKit _homeKit, _awayKit, _homeKeeperKit, _awayKeeperKit;
+
   /// The name drawn in the last frame (for tests).
   String? lastName;
+
+  /// What the last frame drew each man as, by player id (for tests): the
+  /// figure's motion, or null for a shirt.
+  final Map<int, FigureMotion?> lastDrawn = {};
 
   /// The camera stands this far behind the penalty spot, in metres; the
   /// goal is then 25 m from it.
@@ -308,66 +361,73 @@ class ShootoutPainter extends CustomPainter {
       post,
     );
 
-    // The keeper, diving into his lane.
     final keeperId = cast.keeperFacing(home: kick.home);
-    final kd = dist(f.keeper.x);
-    final lat = f.keeper.y - ShootoutStaging.goalY;
-    final kr = 0.62 * px(kd);
-    final kc = Offset(
-      cx + lat * px(kd),
-      ground(kd) - (0.55 + f.keeperHeight) * px(kd),
-    );
-    final tilt = (lat / 2.5).clamp(-1.0, 1.0) * 1.05;
-    canvas
-      ..save()
-      ..translate(kc.dx, kc.dy)
-      ..rotate(tilt);
-    PlayerToken.paintShirt(
-      canvas,
-      Offset.zero,
-      kr,
-      fill: kick.home ? PlayerToken.awayKeeper : PlayerToken.homeKeeper,
-      trim: AppColors.surfaceContainerLowest,
-      number: cast.shirts[keeperId] ?? 1,
-      facing: math.pi / 2 * 3,
-      chevron: false,
-    );
-    canvas.restore();
-
-    // The taker, from behind: in from the left, behind the ball, the run-up.
     final takerId = k.takerId;
     final dress = kick.home ? _home : _away;
-    final walkU = (s / ShootoutStaging.walkEnd).clamp(0.0, 1.0);
-    final entering = s < ShootoutStaging.walkEnd;
-    final td = math.max(dist(f.taker.x), 6.0);
-    final takerLat = entering
-        ? -9 + (f.taker.y - ShootoutStaging.goalY + 9) * walkU * walkU
-        : f.taker.y - ShootoutStaging.goalY;
-    final tdist = entering ? 9.8 : td;
-    final tr = 0.4 * px(tdist);
-    final tc = Offset(
-      cx + takerLat * px(tdist),
-      ground(tdist) - 0.95 * px(tdist),
-    );
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(tc.dx, ground(tdist)),
-        width: tr * 2.2,
-        height: tr * 0.5,
-      ),
-      Paint()..color = Colors.black.withValues(alpha: 0.28),
-    );
-    PlayerToken.paintShirt(
-      canvas,
-      tc,
-      tr,
-      fill: dress.fill,
-      trim: dress.trim,
-      number: cast.shirts[takerId] ?? 0,
-      facing: math.pi / 2 * 3,
-      chevron: false,
-      cachedNumber: true,
-    );
+    lastDrawn.clear();
+    if (figures) {
+      _figures(canvas, size, kick, f, s, ground, px, dist, cx);
+    } else {
+      // The keeper, diving into his lane.
+      final kd = dist(f.keeper.x);
+      final lat = f.keeper.y - ShootoutStaging.goalY;
+      final kr = 0.62 * px(kd);
+      final kc = Offset(
+        cx + lat * px(kd),
+        ground(kd) - (0.55 + f.keeperHeight) * px(kd),
+      );
+      final tilt = (lat / 2.5).clamp(-1.0, 1.0) * 1.05;
+      canvas
+        ..save()
+        ..translate(kc.dx, kc.dy)
+        ..rotate(tilt);
+      PlayerToken.paintShirt(
+        canvas,
+        Offset.zero,
+        kr,
+        fill: kick.home ? PlayerToken.awayKeeper : PlayerToken.homeKeeper,
+        trim: AppColors.surfaceContainerLowest,
+        number: cast.shirts[keeperId] ?? 1,
+        facing: math.pi / 2 * 3,
+        chevron: false,
+      );
+      canvas.restore();
+
+      // The taker, from behind: in from the left, behind the ball, the run-up.
+      final walkU = (s / ShootoutStaging.walkEnd).clamp(0.0, 1.0);
+      final entering = s < ShootoutStaging.walkEnd;
+      final td = math.max(dist(f.taker.x), 6.0);
+      final takerLat = entering
+          ? -9 + (f.taker.y - ShootoutStaging.goalY + 9) * walkU * walkU
+          : f.taker.y - ShootoutStaging.goalY;
+      final tdist = entering ? 9.8 : td;
+      final tr = 0.4 * px(tdist);
+      final tc = Offset(
+        cx + takerLat * px(tdist),
+        ground(tdist) - 0.95 * px(tdist),
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(tc.dx, ground(tdist)),
+          width: tr * 2.2,
+          height: tr * 0.5,
+        ),
+        Paint()..color = Colors.black.withValues(alpha: 0.28),
+      );
+      PlayerToken.paintShirt(
+        canvas,
+        tc,
+        tr,
+        fill: dress.fill,
+        trim: dress.trim,
+        number: cast.shirts[takerId] ?? 0,
+        facing: math.pi / 2 * 3,
+        chevron: false,
+        cachedNumber: true,
+      );
+      lastDrawn[keeperId] = null;
+      lastDrawn[takerId] = null;
+    }
 
     // The ball, over everybody.
     final bd = dist(f.ball.x);
@@ -407,6 +467,217 @@ class ShootoutPainter extends CustomPainter {
           ..color = dress.accent,
       );
       lastName = label;
+    }
+  }
+
+  /// A footballer's height in the close-up, metres: the close-up is a
+  /// true perspective (the goal at its real size), so the men stand at
+  /// theirs, not at the pitch views' classic or immersive token ratio.
+  static const double _manHeight = 1.82;
+
+  /// Nobody nearer the camera than this (metres) is drawn among the
+  /// bystanders: he would fill the picture.
+  static const double _nearest = 8;
+
+  /// The keeper and the taker (and, for a penalty in the match, whoever
+  /// else is in the picture) as figures, the far ones first.
+  void _figures(
+    Canvas canvas,
+    Size size,
+    StagedShootoutKick kick,
+    ShootoutFrame f,
+    double s,
+    double Function(double) ground,
+    double Function(double) px,
+    double Function(double) dist,
+    double cx,
+  ) {
+    final k = kick.kick;
+    final cast = stage.cast;
+    final men = <_CloseUpFigure>[];
+
+    // The keeper, square to the camera: set on his line, then into his
+    // dive (or up for the ball in the middle) as it is struck.
+    final keeperId = cast.keeperFacing(home: kick.home);
+    final kd = dist(f.keeper.x);
+    final lat = f.keeper.y - ShootoutStaging.goalY;
+    final col = k.diveLane % 3;
+    final high = k.diveLane ~/ 3 == 1;
+    final saved = k.result == KickResult.saved;
+    final goes = s - (ShootoutStaging.strikeAt - 0.03);
+    final FigureMotion kMotion;
+    var kPhase = 0.0;
+    var kSide = 1;
+    if (goes < 0) {
+      kMotion = FigureMotion.keeperSet;
+      kPhase = s * 0.7;
+    } else if (col == 1) {
+      // The middle: he stays up, takes it if it comes at him.
+      kMotion = saved
+          ? (high ? FigureMotion.catchHigh : FigureMotion.catchLow)
+          : FigureMotion.keeperSet;
+      kPhase = (goes / (ShootoutStaging.flight + 0.3)).clamp(0.0, 1.0);
+    } else {
+      kMotion = high ? FigureMotion.diveHigh : FigureMotion.diveLow;
+      kPhase = (goes / (ShootoutStaging.flight + 0.35)).clamp(0.0, 1.0);
+      // Lane 0 is the taker's left: the keeper's right as he faces him.
+      kSide = col == 0 ? 1 : -1;
+    }
+    final kp = FigurePoses.of(kMotion, kPhase, side: kSide);
+    final kh = _manHeight * px(kd);
+    // In a dive his body (not his feet) lands in his lane: the pose rolls
+    // him over and across, so his feet go the other way by as much.
+    final dive =
+        kMotion == FigureMotion.diveLow || kMotion == FigureMotion.diveHigh;
+    final lift = dive
+        ? math.max(0.0, f.keeperHeight - (high ? 0.55 : 0.15))
+        : 0.0;
+    men.add(
+      _CloseUpFigure(
+        id: keeperId,
+        d: kd,
+        feet: Offset(
+          cx +
+              lat * px(kd) -
+              (dive
+                  ? FigurePainter.shadowOf(kp, math.pi / 2, kh).centre.dx
+                  : 0),
+          ground(kd) - lift * px(kd),
+        ),
+        h: kh,
+        pose: kp,
+        motion: kMotion,
+        facing: math.pi / 2,
+        kit: kick.home ? _awayKeeperKit : _homeKeeperKit,
+        number: cast.shirts[keeperId] ?? 1,
+        ground: ground(kd),
+      ),
+    );
+
+    // The taker, from behind: in from the left at a walk, a moment behind
+    // the ball, the run-up, the strike off his stronger foot and, once it
+    // has landed, a fist pumped or his hands on his head.
+    final takerId = k.takerId;
+    final walkU = (s / ShootoutStaging.walkEnd).clamp(0.0, 1.0);
+    final entering = s < ShootoutStaging.walkEnd;
+    final td = math.max(dist(f.taker.x), 6.0);
+    final takerLat = entering
+        ? -9 + (f.taker.y - ShootoutStaging.goalY + 9) * walkU * walkU
+        : f.taker.y - ShootoutStaging.goalY;
+    final tdist = entering ? 9.8 : td;
+    // The strike's pose meets the ball [contact] of the way through it.
+    const contact = 0.4, kickDur = 0.55;
+    const kickFrom = ShootoutStaging.strikeAt - contact * kickDur;
+    final FigureMotion tMotion;
+    final double tPhase;
+    var tFacing = -math.pi / 2;
+    if (entering) {
+      tMotion = FigureMotion.walk;
+      tPhase = s * 0.9;
+      // Walking in across the picture: turned toward the ball.
+      tFacing = -math.pi / 2 + 0.9 * (1 - walkU);
+    } else if (s < ShootoutStaging.runUpAt) {
+      tMotion = FigureMotion.idle;
+      tPhase = s * 0.5;
+    } else if (s < kickFrom) {
+      tMotion = FigureMotion.runUp;
+      tPhase = (s - ShootoutStaging.runUpAt) * 1.6;
+    } else if (s < ShootoutStaging.resultAt + 0.35) {
+      tMotion = FigureMotion.shot;
+      tPhase = ((s - kickFrom) / kickDur).clamp(0.0, 1.0);
+    } else {
+      tMotion = k.result == KickResult.scored
+          ? FigureMotion.fistPump
+          : FigureMotion.handsOnHead;
+      tPhase = (s - ShootoutStaging.resultAt) * 0.9;
+    }
+    men.add(
+      _CloseUpFigure(
+        id: takerId,
+        d: tdist,
+        feet: Offset(cx + takerLat * px(tdist), ground(tdist)),
+        h: _manHeight * px(tdist),
+        pose: FigurePoses.of(
+          tMotion,
+          tPhase,
+          side: tMotion == FigureMotion.shot
+              ? FigureDirector.footOf(takerId)
+              : 1,
+        ),
+        motion: tMotion,
+        facing: tFacing,
+        kit: kick.home ? _homeKit : _awayKit,
+        number: cast.shirts[takerId] ?? 0,
+        ground: ground(tdist),
+      ),
+    );
+
+    // Everybody else in the picture: a penalty in the match's men waiting
+    // on the edge of the area and the arc, running in on a live ball.
+    final others = bystanders?.call() ?? const <CloseUpMan>[];
+    final w = size.width;
+    for (final o in others) {
+      if (o.id == takerId || o.id == keeperId) continue;
+      final d = dist(o.at.x);
+      if (d < _nearest) continue;
+      final p = px(d);
+      final x = cx + (o.at.y - ShootoutStaging.goalY) * p;
+      final h = _manHeight * p;
+      if (x < -h || x > w + h) continue;
+      final m = switch (o.speed) {
+        < 0.5 => FigureMotion.idle,
+        < 1.8 => FigureMotion.walk,
+        < 4.2 => FigureMotion.jog,
+        < 6.5 => FigureMotion.run,
+        _ => FigureMotion.sprint,
+      };
+      men.add(
+        _CloseUpFigure(
+          id: o.id,
+          d: d,
+          feet: Offset(x, ground(d)),
+          h: h,
+          pose: FigurePoses.of(m, s * (0.6 + o.speed * 0.12) + o.id * 0.37),
+          motion: m,
+          // In the close-up's frame +x runs away from the camera and +y to
+          // the right of the picture.
+          facing: math.atan2(-math.cos(o.face), math.sin(o.face)),
+          kit: o.keeper
+              ? (o.home ? _homeKeeperKit : _awayKeeperKit)
+              : (o.home ? _homeKit : _awayKit),
+          number: cast.shirts[o.id] ?? 0,
+          ground: ground(d),
+        ),
+      );
+    }
+
+    men.sort((a, b) => b.d.compareTo(a.d));
+    for (final m in men) {
+      final sh = FigurePainter.shadowOf(m.pose, m.facing, m.h);
+      final up = (1 - sh.lift * 1.6).clamp(0.45, 1.0);
+      FigurePainter.paintShadow(
+        canvas,
+        Offset(m.feet.dx + sh.centre.dx, m.ground),
+        m.h,
+        alpha: 0.32 * up,
+        spread: sh.spread,
+      );
+    }
+    for (final m in men) {
+      canvas
+        ..save()
+        ..translate(m.feet.dx, m.feet.dy);
+      FigurePainter.paintFigure(
+        canvas,
+        m.h,
+        p: m.pose,
+        kit: m.kit,
+        look: FigureLook.forId(m.id),
+        number: m.number,
+        facing: m.facing,
+      );
+      canvas.restore();
+      lastDrawn[m.id] = m.motion;
     }
   }
 
@@ -585,5 +856,37 @@ class ShootoutPainter extends CustomPainter {
       !identical(old.stage, stage) ||
       !mapEquals(old.names, names) ||
       old.kits != kits ||
-      old.minute != minute;
+      old.minute != minute ||
+      old.figures != figures;
+}
+
+/// One man of the close-up's figures, ready to draw.
+class _CloseUpFigure {
+  _CloseUpFigure({
+    required this.id,
+    required this.d,
+    required this.feet,
+    required this.h,
+    required this.pose,
+    required this.motion,
+    required this.facing,
+    required this.kit,
+    required this.number,
+    required this.ground,
+  });
+
+  final int id;
+
+  /// How far off the camera he stands, metres.
+  final double d;
+  final Offset feet;
+  final double h;
+  final FigureSkeleton pose;
+  final FigureMotion motion;
+  final double facing;
+  final FigureKit kit;
+  final int number;
+
+  /// The grass under him, on the screen (his shadow, in a dive too).
+  final double ground;
 }

@@ -357,7 +357,7 @@ class _GoalsPanel extends StatelessWidget {
             ? CrossAxisAlignment.end
             : CrossAxisAlignment.start,
         children: [
-          Text(code, style: head),
+          Text(matchSideCode(context, code), style: head),
           for (final g in goals)
             Text(
               g,

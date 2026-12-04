@@ -560,7 +560,9 @@ class _TvEventStrip extends StatelessWidget {
             Container(width: 4, color: color),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: Center(child: _BugFlag(code, width: 24, height: 16)),
+              child: Center(
+                child: _BugFlagLevel(code, width: 24, height: 16, tag: 11),
+              ),
             ),
             lead,
             const SizedBox(width: AppSpacing.md - 4),

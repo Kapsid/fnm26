@@ -390,7 +390,22 @@ class InMatchPenalty {
     required this.cast,
     this.spill,
     this.spillEnd,
+    this.dir = 1,
   });
+
+  /// The way the taker attacks on the pitch (1 toward x = 105, -1 toward
+  /// x = 0): the pitch read into the close-up's frame (see [toCloseUp]).
+  final int dir;
+
+  /// Pitch point [p] in the close-up's frame: the goal at
+  /// [ShootoutStaging.goalX], lateral as the taker faces it.
+  Offset2 toCloseUp(Offset2 p) => Offset2(
+    xToDepth(p.x, dir),
+    ShootoutStaging.goalY + (p.y - PitchDims.width / 2) * dir,
+  );
+
+  /// Pitch facing [face] in the close-up's frame.
+  double faceToCloseUp(double face) => dir > 0 ? face : face + math.pi;
 
   /// The screen second the ball is struck from the spot.
   final double strike;
@@ -570,6 +585,7 @@ class InMatchPenalty {
       ),
       spill: spill,
       spillEnd: spillEnd,
+      dir: dir,
     );
   }
 }
