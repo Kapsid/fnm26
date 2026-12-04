@@ -31103,27 +31103,39 @@
   },
   "pitchViewClassic": "Classic view",
   "@pitchViewClassic": {
-    "description": "Tooltip of the match screen key that switches the 2D pitch back to its classic whole-ground framing."
+    "description": "Settings choice: the 2D match in its classic whole-pitch framing."
   },
   "pitchViewImmersive": "Immersive view",
   "@pitchViewImmersive": {
-    "description": "Tooltip of the match screen key that switches the 2D pitch to the close, ball-following broadcast camera."
+    "description": "Settings choice: the 2D match through the close, ball-following broadcast camera."
   },
-  "settingsPitchPlayersTitle": "Players as figures",
-  "@settingsPitchPlayersTitle": {
-    "description": "Settings toggle title: draw the players on the 2D match pitch as little running footballers (on) or as shirt tokens (off)."
+  "settingsMatchViewTitle": "Match view",
+  "@settingsMatchViewTitle": {
+    "description": "Settings section title: how the 2D match is drawn (the zoom and the players' look)."
   },
-  "settingsPitchPlayersBlurb": "Show the players on the match pitch as running footballers instead of shirts.",
-  "@settingsPitchPlayersBlurb": {
-    "description": "Settings toggle description for drawing the players as running figures on the 2D match pitch."
+  "settingsMatchViewBlurb": "How the 2D match looks, in every match.",
+  "@settingsMatchViewBlurb": {
+    "description": "Settings section description under the match view title: the zoom and the players' look chosen here apply to every 2D match (the match screen has no keys for them)."
   },
-  "pitchPlayersFigures": "Show players as figures",
-  "@pitchPlayersFigures": {
-    "description": "Tooltip of the match screen key that switches the 2D pitch players to running figures."
+  "settingsPitchViewLabel": "Zoom",
+  "@settingsPitchViewLabel": {
+    "description": "Settings label over the choice between the classic whole-pitch framing and the close, ball-following immersive camera of the 2D match."
   },
-  "pitchPlayersShirts": "Show players as shirts",
-  "@pitchPlayersShirts": {
-    "description": "Tooltip of the match screen key that switches the 2D pitch players to shirt tokens."
+  "settingsPitchViewHint": "Classic shows the whole pitch. Immersive follows the ball up close.",
+  "@settingsPitchViewHint": {
+    "description": "Settings hint explaining the two 2D match framings (classic and immersive)."
+  },
+  "settingsPitchPlayersLabel": "Players",
+  "@settingsPitchPlayersLabel": {
+    "description": "Settings label over the choice of how the players are drawn on the 2D match pitch."
+  },
+  "settingsPitchPlayersFigures": "Figures",
+  "@settingsPitchPlayersFigures": {
+    "description": "Settings choice: draw the players on the 2D match pitch as little running footballers."
+  },
+  "settingsPitchPlayersShirts": "Shirts",
+  "@settingsPitchPlayersShirts": {
+    "description": "Settings choice: draw the players on the 2D match pitch as shirt tokens."
   },
   "msgStadiumEmptyTitle": "Empty seats at {stadium}",
   "@msgStadiumEmptyTitle": {

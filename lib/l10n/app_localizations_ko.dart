@@ -19529,16 +19529,26 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pitchViewImmersive => '몰입형 보기';
 
   @override
-  String get settingsPitchPlayersTitle => '선수를 인물로 표시';
+  String get settingsMatchViewTitle => '경기 화면';
 
   @override
-  String get settingsPitchPlayersBlurb => '경기장에서 선수를 유니폼 대신 달리는 선수 모습으로 표시합니다.';
+  String get settingsMatchViewBlurb => '모든 경기에서 2D 경기가 보이는 방식입니다.';
 
   @override
-  String get pitchPlayersFigures => '선수를 인물로 표시';
+  String get settingsPitchViewLabel => '확대';
 
   @override
-  String get pitchPlayersShirts => '선수를 유니폼으로 표시';
+  String get settingsPitchViewHint =>
+      '클래식은 경기장 전체를 보여 줍니다. 몰입형은 공을 가까이서 따라갑니다.';
+
+  @override
+  String get settingsPitchPlayersLabel => '선수';
+
+  @override
+  String get settingsPitchPlayersFigures => '인물';
+
+  @override
+  String get settingsPitchPlayersShirts => '유니폼';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

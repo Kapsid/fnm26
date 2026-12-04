@@ -20054,17 +20054,27 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pitchViewImmersive => 'Chế độ xem nhập vai';
 
   @override
-  String get settingsPitchPlayersTitle => 'Cầu thủ dạng hình người';
+  String get settingsMatchViewTitle => 'Chế độ xem trận đấu';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'Hiển thị cầu thủ trên sân là những cầu thủ đang chạy thay vì áo đấu.';
+  String get settingsMatchViewBlurb =>
+      'Cách trận đấu 2D hiển thị, trong mọi trận.';
 
   @override
-  String get pitchPlayersFigures => 'Hiển thị cầu thủ dạng hình người';
+  String get settingsPitchViewLabel => 'Thu phóng';
 
   @override
-  String get pitchPlayersShirts => 'Hiển thị cầu thủ dạng áo đấu';
+  String get settingsPitchViewHint =>
+      'Cổ điển hiển thị toàn bộ sân. Nhập vai bám theo bóng ở cự ly gần.';
+
+  @override
+  String get settingsPitchPlayersLabel => 'Cầu thủ';
+
+  @override
+  String get settingsPitchPlayersFigures => 'Hình người';
+
+  @override
+  String get settingsPitchPlayersShirts => 'Áo đấu';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

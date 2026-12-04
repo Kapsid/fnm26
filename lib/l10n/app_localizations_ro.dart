@@ -20642,17 +20642,26 @@ class AppLocalizationsRo extends AppLocalizations {
   String get pitchViewImmersive => 'Vizualizare imersivă';
 
   @override
-  String get settingsPitchPlayersTitle => 'Jucători ca figurine';
+  String get settingsMatchViewTitle => 'Vizualizarea meciului';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'Arată jucătorii pe teren ca fotbaliști care aleargă, în loc de tricouri.';
+  String get settingsMatchViewBlurb => 'Cum arată meciul 2D, în fiecare meci.';
 
   @override
-  String get pitchPlayersFigures => 'Arată jucătorii ca figurine';
+  String get settingsPitchViewLabel => 'Zoom';
 
   @override
-  String get pitchPlayersShirts => 'Arată jucătorii ca tricouri';
+  String get settingsPitchViewHint =>
+      'Cea clasică arată tot terenul. Cea imersivă urmărește mingea de aproape.';
+
+  @override
+  String get settingsPitchPlayersLabel => 'Jucători';
+
+  @override
+  String get settingsPitchPlayersFigures => 'Figurine';
+
+  @override
+  String get settingsPitchPlayersShirts => 'Tricouri';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

@@ -19856,17 +19856,26 @@ class AppLocalizationsTh extends AppLocalizations {
   String get pitchViewImmersive => 'มุมมองแบบสมจริง';
 
   @override
-  String get settingsPitchPlayersTitle => 'แสดงผู้เล่นเป็นตัวคน';
+  String get settingsMatchViewTitle => 'มุมมองการแข่งขัน';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'แสดงผู้เล่นบนสนามเป็นนักฟุตบอลที่กำลังวิ่งแทนเสื้อ';
+  String get settingsMatchViewBlurb => 'รูปแบบการแสดงผลการแข่งขัน 2D ในทุกนัด';
 
   @override
-  String get pitchPlayersFigures => 'แสดงผู้เล่นเป็นตัวคน';
+  String get settingsPitchViewLabel => 'ซูม';
 
   @override
-  String get pitchPlayersShirts => 'แสดงผู้เล่นเป็นเสื้อ';
+  String get settingsPitchViewHint =>
+      'คลาสสิกแสดงทั้งสนาม แบบสมจริงติดตามลูกบอลในระยะใกล้';
+
+  @override
+  String get settingsPitchPlayersLabel => 'ผู้เล่น';
+
+  @override
+  String get settingsPitchPlayersFigures => 'ตัวคน';
+
+  @override
+  String get settingsPitchPlayersShirts => 'เสื้อ';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

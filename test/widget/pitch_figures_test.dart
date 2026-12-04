@@ -20,8 +20,6 @@ import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
-import 'package:fnm/features/match/pitch/pitch_view_toggle.dart';
-import 'package:fnm/features/settings/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fixtures.dart';
@@ -177,7 +175,7 @@ void main() {
       );
       await again
           .read(pitchPlayersProvider.notifier)
-          .choose(PitchPlayers.shirts.toggled);
+          .choose(PitchPlayers.figures);
       expect(prefs.getString(kPitchPlayersPrefsKey), 'figures');
     });
 
@@ -187,29 +185,6 @@ void main() {
       addTearDown(c.dispose);
       expect(await c.read(pitchPlayersProvider.future), PitchPlayers.figures);
     });
-  });
-
-  testWidgets('the Settings switch and the match key both flip it, and it '
-      'is remembered', (tester) async {
-    SharedPreferences.setMockInitialValues({});
-    await tester.pumpApp(
-      const Scaffold(
-        body: Column(children: [PitchPlayersCard(), PitchPlayersToggle()]),
-      ),
-    );
-    await tester.pumpAndSettle();
-    SwitchListTile tile() =>
-        tester.widget<SwitchListTile>(find.byKey(PitchPlayersCard.toggleKey));
-    expect(tile().value, isTrue);
-    await tester.tap(find.byKey(PitchPlayersCard.toggleKey));
-    await tester.pumpAndSettle();
-    expect(tile().value, isFalse);
-    final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getString(kPitchPlayersPrefsKey), 'shirts');
-    await tester.tap(find.byKey(PitchPlayersToggle.toggleKey));
-    await tester.pumpAndSettle();
-    expect(tile().value, isTrue);
-    expect(prefs.getString(kPitchPlayersPrefsKey), 'figures');
   });
 
   for (final (device, size) in [('phone', _phone), ('tablet', _tablet)]) {

@@ -20526,17 +20526,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pitchViewImmersive => 'العرض الغامر';
 
   @override
-  String get settingsPitchPlayersTitle => 'اللاعبون كمجسمات';
+  String get settingsMatchViewTitle => 'عرض المباراة';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'عرض اللاعبين على أرض الملعب كلاعبين يركضون بدلًا من القمصان.';
+  String get settingsMatchViewBlurb =>
+      'شكل المباراة ثنائية الأبعاد في كل مباراة.';
 
   @override
-  String get pitchPlayersFigures => 'عرض اللاعبين كمجسمات';
+  String get settingsPitchViewLabel => 'التكبير';
 
   @override
-  String get pitchPlayersShirts => 'عرض اللاعبين كقمصان';
+  String get settingsPitchViewHint =>
+      'العرض الكلاسيكي يُظهر الملعب كله. العرض الغامر يتابع الكرة عن قرب.';
+
+  @override
+  String get settingsPitchPlayersLabel => 'اللاعبون';
+
+  @override
+  String get settingsPitchPlayersFigures => 'مجسمات';
+
+  @override
+  String get settingsPitchPlayersShirts => 'قمصان';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

@@ -2317,6 +2317,10 @@ void _ownerFeedbackTests() {
         final r = tester.getRect(toggle);
         expect(r.left, greaterThanOrEqualTo(0), reason: mode);
         expect(r.right, lessThanOrEqualTo(width), reason: mode);
+        // The zoom and the players' look are Settings' alone (owner,
+        // 2026-12-04): no key for either over the picture or on the bar.
+        expect(find.byKey(const Key('match.pitchViewStyle')), findsNothing);
+        expect(find.byKey(const Key('match.pitchPlayers')), findsNothing);
         expect(tester.takeException(), isNull, reason: mode);
         await _switch(tester);
       }

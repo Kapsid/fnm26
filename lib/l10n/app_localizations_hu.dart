@@ -20155,17 +20155,27 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pitchViewImmersive => 'Magával ragadó nézet';
 
   @override
-  String get settingsPitchPlayersTitle => 'Játékosok figurákként';
+  String get settingsMatchViewTitle => 'Meccsnézet';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'A játékosokat a pályán futó focistákként mutatja mezek helyett.';
+  String get settingsMatchViewBlurb =>
+      'Így néz ki a 2D-s meccs, minden meccsen.';
 
   @override
-  String get pitchPlayersFigures => 'Játékosok mutatása figurákként';
+  String get settingsPitchViewLabel => 'Nagyítás';
 
   @override
-  String get pitchPlayersShirts => 'Játékosok mutatása mezekként';
+  String get settingsPitchViewHint =>
+      'A klasszikus az egész pályát mutatja. A magával ragadó közelről követi a labdát.';
+
+  @override
+  String get settingsPitchPlayersLabel => 'Játékosok';
+
+  @override
+  String get settingsPitchPlayersFigures => 'Figurák';
+
+  @override
+  String get settingsPitchPlayersShirts => 'Mezek';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

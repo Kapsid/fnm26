@@ -20114,17 +20114,27 @@ class AppLocalizationsId extends AppLocalizations {
   String get pitchViewImmersive => 'Tampilan imersif';
 
   @override
-  String get settingsPitchPlayersTitle => 'Pemain sebagai figur';
+  String get settingsMatchViewTitle => 'Tampilan pertandingan';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'Tampilkan pemain di lapangan sebagai pesepak bola yang berlari, bukan kaus.';
+  String get settingsMatchViewBlurb =>
+      'Cara pertandingan 2D ditampilkan, di setiap pertandingan.';
 
   @override
-  String get pitchPlayersFigures => 'Tampilkan pemain sebagai figur';
+  String get settingsPitchViewLabel => 'Zoom';
 
   @override
-  String get pitchPlayersShirts => 'Tampilkan pemain sebagai kaus';
+  String get settingsPitchViewHint =>
+      'Klasik menampilkan seluruh lapangan. Imersif mengikuti bola dari dekat.';
+
+  @override
+  String get settingsPitchPlayersLabel => 'Pemain';
+
+  @override
+  String get settingsPitchPlayersFigures => 'Figur';
+
+  @override
+  String get settingsPitchPlayersShirts => 'Kaus';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

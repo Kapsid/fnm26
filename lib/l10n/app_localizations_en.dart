@@ -20240,17 +20240,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pitchViewImmersive => 'Immersive view';
 
   @override
-  String get settingsPitchPlayersTitle => 'Players as figures';
+  String get settingsMatchViewTitle => 'Match view';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'Show the players on the match pitch as running footballers instead of shirts.';
+  String get settingsMatchViewBlurb =>
+      'How the 2D match looks, in every match.';
 
   @override
-  String get pitchPlayersFigures => 'Show players as figures';
+  String get settingsPitchViewLabel => 'Zoom';
 
   @override
-  String get pitchPlayersShirts => 'Show players as shirts';
+  String get settingsPitchViewHint =>
+      'Classic shows the whole pitch. Immersive follows the ball up close.';
+
+  @override
+  String get settingsPitchPlayersLabel => 'Players';
+
+  @override
+  String get settingsPitchPlayersFigures => 'Figures';
+
+  @override
+  String get settingsPitchPlayersShirts => 'Shirts';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

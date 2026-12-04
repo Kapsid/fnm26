@@ -20585,17 +20585,26 @@ class AppLocalizationsCs extends AppLocalizations {
   String get pitchViewImmersive => 'Pohlcující pohled';
 
   @override
-  String get settingsPitchPlayersTitle => 'Hráči jako postavičky';
+  String get settingsMatchViewTitle => 'Pohled na zápas';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'Zobrazí hráče na hřišti jako běžící fotbalisty místo dresů.';
+  String get settingsMatchViewBlurb => 'Jak vypadá 2D zápas, v každém zápase.';
 
   @override
-  String get pitchPlayersFigures => 'Zobrazit hráče jako postavičky';
+  String get settingsPitchViewLabel => 'Přiblížení';
 
   @override
-  String get pitchPlayersShirts => 'Zobrazit hráče jako dresy';
+  String get settingsPitchViewHint =>
+      'Klasický ukazuje celé hřiště. Pohlcující sleduje míč zblízka.';
+
+  @override
+  String get settingsPitchPlayersLabel => 'Hráči';
+
+  @override
+  String get settingsPitchPlayersFigures => 'Postavičky';
+
+  @override
+  String get settingsPitchPlayersShirts => 'Dresy';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

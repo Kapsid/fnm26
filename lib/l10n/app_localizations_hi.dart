@@ -20110,17 +20110,26 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pitchViewImmersive => 'इमर्सिव दृश्य';
 
   @override
-  String get settingsPitchPlayersTitle => 'खिलाड़ी आकृतियों के रूप में';
+  String get settingsMatchViewTitle => 'मैच दृश्य';
 
   @override
-  String get settingsPitchPlayersBlurb =>
-      'मैदान पर खिलाड़ियों को शर्ट की जगह दौड़ते फ़ुटबॉलरों के रूप में दिखाएँ।';
+  String get settingsMatchViewBlurb => 'हर मैच में 2D मैच कैसा दिखता है।';
 
   @override
-  String get pitchPlayersFigures => 'खिलाड़ियों को आकृतियों के रूप में दिखाएँ';
+  String get settingsPitchViewLabel => 'ज़ूम';
 
   @override
-  String get pitchPlayersShirts => 'खिलाड़ियों को शर्ट के रूप में दिखाएँ';
+  String get settingsPitchViewHint =>
+      'क्लासिक पूरा मैदान दिखाता है। इमर्सिव गेंद को पास से दिखाता है।';
+
+  @override
+  String get settingsPitchPlayersLabel => 'खिलाड़ी';
+
+  @override
+  String get settingsPitchPlayersFigures => 'आकृतियाँ';
+
+  @override
+  String get settingsPitchPlayersShirts => 'शर्ट';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {

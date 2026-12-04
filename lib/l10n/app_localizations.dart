@@ -30690,41 +30690,59 @@ abstract class AppLocalizations {
   /// **'Injured with {team}'**
   String absenceInjuredWith(String team);
 
-  /// Tooltip of the match screen key that switches the 2D pitch back to its classic whole-ground framing.
+  /// Settings choice: the 2D match in its classic whole-pitch framing.
   ///
   /// In en, this message translates to:
   /// **'Classic view'**
   String get pitchViewClassic;
 
-  /// Tooltip of the match screen key that switches the 2D pitch to the close, ball-following broadcast camera.
+  /// Settings choice: the 2D match through the close, ball-following broadcast camera.
   ///
   /// In en, this message translates to:
   /// **'Immersive view'**
   String get pitchViewImmersive;
 
-  /// Settings toggle title: draw the players on the 2D match pitch as little running footballers (on) or as shirt tokens (off).
+  /// Settings section title: how the 2D match is drawn (the zoom and the players' look).
   ///
   /// In en, this message translates to:
-  /// **'Players as figures'**
-  String get settingsPitchPlayersTitle;
+  /// **'Match view'**
+  String get settingsMatchViewTitle;
 
-  /// Settings toggle description for drawing the players as running figures on the 2D match pitch.
+  /// Settings section description under the match view title: the zoom and the players' look chosen here apply to every 2D match (the match screen has no keys for them).
   ///
   /// In en, this message translates to:
-  /// **'Show the players on the match pitch as running footballers instead of shirts.'**
-  String get settingsPitchPlayersBlurb;
+  /// **'How the 2D match looks, in every match.'**
+  String get settingsMatchViewBlurb;
 
-  /// Tooltip of the match screen key that switches the 2D pitch players to running figures.
+  /// Settings label over the choice between the classic whole-pitch framing and the close, ball-following immersive camera of the 2D match.
   ///
   /// In en, this message translates to:
-  /// **'Show players as figures'**
-  String get pitchPlayersFigures;
+  /// **'Zoom'**
+  String get settingsPitchViewLabel;
 
-  /// Tooltip of the match screen key that switches the 2D pitch players to shirt tokens.
+  /// Settings hint explaining the two 2D match framings (classic and immersive).
   ///
   /// In en, this message translates to:
-  /// **'Show players as shirts'**
-  String get pitchPlayersShirts;
+  /// **'Classic shows the whole pitch. Immersive follows the ball up close.'**
+  String get settingsPitchViewHint;
+
+  /// Settings label over the choice of how the players are drawn on the 2D match pitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Players'**
+  String get settingsPitchPlayersLabel;
+
+  /// Settings choice: draw the players on the 2D match pitch as little running footballers.
+  ///
+  /// In en, this message translates to:
+  /// **'Figures'**
+  String get settingsPitchPlayersFigures;
+
+  /// Settings choice: draw the players on the 2D match pitch as shirt tokens.
+  ///
+  /// In en, this message translates to:
+  /// **'Shirts'**
+  String get settingsPitchPlayersShirts;
 
   /// Inbox title: the press after a home match played in a ground less than three quarters full.
   ///
