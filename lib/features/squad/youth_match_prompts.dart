@@ -175,8 +175,9 @@ class YouthPendingMatchCard extends ConsumerWidget {
 
 /// The coach's report on a youth match, for the manager who asked for youth
 /// pop-ups: shown once per match, over the hub, then marked seen. The coach
-/// is the federation's and has no name; a match the manager played himself
-/// is reported the same way.
+/// is the federation's and has no name. Never for a match the manager
+/// played himself, nor for a side he runs and plays
+/// (`YouthTeamSetup.mutesReportOf`): he was there.
 class YouthReportPopup extends ConsumerStatefulWidget {
   const YouthReportPopup({required this.careerId, super.key});
 

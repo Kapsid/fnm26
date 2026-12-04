@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "Följ ungdomsresultat",
   "youthSetupFollowSub": "Ungdomsresultat visas i schemat och resultaten",
   "youthSetupPopups": "Notiser och meddelanden",
-  "youthSetupPopupsSub": "En kort rapport efter varje ungdomsmatch",
+  "youthSetupPopupsSub": "En kort rapport efter varje match som tränaren eller din assistent spelar. Inget om ett lag du spelar själv",
   "youthPoolCount": "Trupp {count} / {max}",
   "youthPoolReleaseTitle": "Släpp från {team}-truppen",
   "youthPoolReleaseConfirm": "Släpp {count}",

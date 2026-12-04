@@ -19103,7 +19103,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get youthSetupPopups => '팝업과 메시지';
 
   @override
-  String get youthSetupPopupsSub => '연령별 경기마다 짧은 보고';
+  String get youthSetupPopupsSub => '코치나 어시스턴트가 치른 경기마다 짧은 보고. 직접 치르는 팀은 제외';
 
   @override
   String youthPoolCount(int count, int max) {

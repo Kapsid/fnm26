@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "Παρακολούθηση αποτελεσμάτων",
   "youthSetupFollowSub": "Τα αποτελέσματα εμφανίζονται στο πρόγραμμα και στα αποτελέσματα",
   "youthSetupPopups": "Αναδυόμενα και μηνύματα",
-  "youthSetupPopupsSub": "Σύντομη αναφορά μετά από κάθε αγώνα",
+  "youthSetupPopupsSub": "Σύντομη αναφορά μετά από κάθε αγώνα που παίζει ο προπονητής ή ο βοηθός σου. Τίποτα για ομάδα που παίζεις μόνος σου",
   "youthPoolCount": "Ομάδα {count} / {max}",
   "youthPoolReleaseTitle": "Αποδέσμευση από την ομάδα {team}",
   "youthPoolReleaseConfirm": "Αποδέσμευση {count}",

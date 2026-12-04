@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "Seuraa nuorten tuloksia",
   "youthSetupFollowSub": "Nuorten tulokset näkyvät ohjelmassa ja tuloksissa",
   "youthSetupPopups": "Ilmoitukset ja viestit",
-  "youthSetupPopupsSub": "Lyhyt raportti jokaisen nuorten ottelun jälkeen",
+  "youthSetupPopupsSub": "Lyhyt raportti jokaisen valmentajan tai avustajasi pelaaman ottelun jälkeen. Ei mitään joukkueesta, jota pelaat itse",
   "youthPoolCount": "Ryhmä {count} / {max}",
   "youthPoolReleaseTitle": "Vapauta {team}-ryhmästä",
   "youthPoolReleaseConfirm": "Vapauta {count}",

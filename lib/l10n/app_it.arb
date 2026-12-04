@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "Segui i risultati giovanili",
   "youthSetupFollowSub": "I risultati giovanili compaiono nel calendario e nei risultati",
   "youthSetupPopups": "Avvisi e messaggi",
-  "youthSetupPopupsSub": "Un breve resoconto dopo ogni partita giovanile",
+  "youthSetupPopupsSub": "Un breve resoconto dopo ogni partita giocata dall'allenatore o dal tuo vice. Niente per una squadra che giochi tu",
   "youthPoolCount": "Gruppo {count} / {max}",
   "youthPoolReleaseTitle": "Libera dal gruppo {team}",
   "youthPoolReleaseConfirm": "Libera {count}",

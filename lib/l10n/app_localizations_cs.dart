@@ -20146,7 +20146,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get youthSetupPopups => 'Oznámení a zprávy';
 
   @override
-  String get youthSetupPopupsSub => 'Krátká zpráva po každém zápase mládeže';
+  String get youthSetupPopupsSub =>
+      'Krátká zpráva po každém zápase, který odehraje trenér nebo váš asistent. Nic o týmu, který hrajete sami';
 
   @override
   String youthPoolCount(int count, int max) {

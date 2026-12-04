@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "ติดตามผลทีมเยาวชน",
   "youthSetupFollowSub": "ผลทีมเยาวชนจะแสดงในตารางและผลการแข่งขัน",
   "youthSetupPopups": "ป๊อปอัปและข้อความ",
-  "youthSetupPopupsSub": "รายงานสั้นๆ หลังทุกเกมของทีมเยาวชน",
+  "youthSetupPopupsSub": "รายงานสั้นๆ หลังทุกเกมที่โค้ชหรือผู้ช่วยของคุณคุม ไม่มีสำหรับทีมที่คุณคุมเอง",
   "youthPoolCount": "กลุ่มผู้เล่น {count} / {max}",
   "youthPoolReleaseTitle": "ปล่อยออกจากกลุ่ม {team}",
   "youthPoolReleaseConfirm": "ปล่อย {count} คน",

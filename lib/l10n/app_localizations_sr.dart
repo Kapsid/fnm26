@@ -20124,7 +20124,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get youthSetupPopupsSub =>
-      'Кратак извештај после сваке утакмице млађих';
+      'Кратак извештај после сваке утакмице коју одигра тренер или твој помоћник. Ништа о тиму који играш сам';
 
   @override
   String youthPoolCount(int count, int max) {

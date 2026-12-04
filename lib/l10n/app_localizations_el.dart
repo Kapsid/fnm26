@@ -19878,7 +19878,8 @@ class AppLocalizationsEl extends AppLocalizations {
   String get youthSetupPopups => 'Αναδυόμενα και μηνύματα';
 
   @override
-  String get youthSetupPopupsSub => 'Σύντομη αναφορά μετά από κάθε αγώνα';
+  String get youthSetupPopupsSub =>
+      'Σύντομη αναφορά μετά από κάθε αγώνα που παίζει ο προπονητής ή ο βοηθός σου. Τίποτα για ομάδα που παίζεις μόνος σου';
 
   @override
   String youthPoolCount(int count, int max) {

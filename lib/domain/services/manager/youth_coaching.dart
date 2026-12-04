@@ -4,6 +4,8 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/foundation.dart' show immutable;
 import 'package:fnm/domain/services/manager/staff.dart';
+import 'package:fnm/domain/services/youth/youth_competitions.dart'
+    show YouthPlayedBy;
 
 /// Who runs a youth side: the federation's coach, or the manager himself.
 ///
@@ -45,6 +47,21 @@ class YouthTeamSetup {
   /// it and plays them himself (his assistant off). A one-off take-over
   /// (`YouthMatch.takeOver`) waits whoever runs the side.
   bool get managerPlays => runBy == YouthRunBy.manager && !assistantPlays;
+
+  /// Whether the routine notice of a match of this side played by
+  /// [playedBy] (a [YouthPlayedBy]) is muted: the report pop-up and its
+  /// inbox item. Owner, 2026-12-04: "when I run the youth teams myself,
+  /// don't send me notifications about them, even though I selected that".
+  /// A match he played himself is his to have seen; so is every match of a
+  /// side he runs and plays ([managerPlays]), the ones he hands his
+  /// assistant on the day included. The youth pop-ups setting governs only
+  /// the matches the coach plays, or his assistant plays for him
+  /// ([assistantPlays] on), which he did not see. Per side: the U-21 and
+  /// the U-19 each by their own setup. Rare or actionable news (a title, a
+  /// senior player hurt, a pool to trim) is never routine.
+  bool mutesReportOf(String? playedBy) =>
+      playedBy == YouthPlayedBy.manager ||
+      (managerPlays && playedBy != YouthPlayedBy.coach);
 
   /// This setup with the side handed to [by], as the manager chooses it on
   /// the setup step, the team page or the side's hub (owner, 2026-12-04):

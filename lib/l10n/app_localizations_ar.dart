@@ -20087,7 +20087,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get youthSetupPopups => 'النوافذ والرسائل';
 
   @override
-  String get youthSetupPopupsSub => 'تقرير قصير بعد كل مباراة للشباب';
+  String get youthSetupPopupsSub =>
+      'تقرير قصير بعد كل مباراة يلعبها المدرب أو مساعدك. لا شيء عن فريق تلعب مبارياته بنفسك';
 
   @override
   String youthPoolCount(int count, int max) {

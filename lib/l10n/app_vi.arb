@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "Theo dõi kết quả đội trẻ",
   "youthSetupFollowSub": "Kết quả đội trẻ hiện trong lịch và kết quả",
   "youthSetupPopups": "Thông báo và tin nhắn",
-  "youthSetupPopupsSub": "Báo cáo ngắn sau mỗi trận đội trẻ",
+  "youthSetupPopupsSub": "Báo cáo ngắn sau mỗi trận do HLV hoặc trợ lý của bạn chơi. Không có cho đội bạn tự chơi",
   "youthPoolCount": "Nhóm {count} / {max}",
   "youthPoolReleaseTitle": "Loại khỏi nhóm {team}",
   "youthPoolReleaseConfirm": "Loại {count}",

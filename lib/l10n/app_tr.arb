@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "Genç takım sonuçlarını takip et",
   "youthSetupFollowSub": "Genç takım sonuçları fikstürde ve sonuçlarda görünür",
   "youthSetupPopups": "Bildirimler ve mesajlar",
-  "youthSetupPopupsSub": "Her genç takım maçından sonra kısa bir rapor",
+  "youthSetupPopupsSub": "Antrenörün ya da yardımcının oynattığı her maçtan sonra kısa bir rapor. Kendin oynattığın takım için yok",
   "youthPoolCount": "Havuz {count} / {max}",
   "youthPoolReleaseTitle": "{team} havuzundan bırak",
   "youthPoolReleaseConfirm": "{count} oyuncu bırak",

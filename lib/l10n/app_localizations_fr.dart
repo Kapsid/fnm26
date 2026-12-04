@@ -19959,7 +19959,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get youthSetupPopupsSub =>
-      'Un court rapport après chaque match des jeunes';
+      'Un court rapport après chaque match joué par l\'entraîneur ou ton adjoint. Rien pour une équipe que tu joues toi-même';
 
   @override
   String youthPoolCount(int count, int max) {

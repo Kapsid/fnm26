@@ -19762,7 +19762,8 @@ class AppLocalizationsSv extends AppLocalizations {
   String get youthSetupPopups => 'Notiser och meddelanden';
 
   @override
-  String get youthSetupPopupsSub => 'En kort rapport efter varje ungdomsmatch';
+  String get youthSetupPopupsSub =>
+      'En kort rapport efter varje match som tränaren eller din assistent spelar. Inget om ett lag du spelar själv';
 
   @override
   String youthPoolCount(int count, int max) {

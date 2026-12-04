@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "Utánpótlás-eredmények követése",
   "youthSetupFollowSub": "Az utánpótlás eredményei megjelennek a programban és az eredményeknél",
   "youthSetupPopups": "Felugró ablakok és üzenetek",
-  "youthSetupPopupsSub": "Rövid jelentés minden utánpótlásmeccs után",
+  "youthSetupPopupsSub": "Rövid jelentés minden meccs után, amelyet az edző vagy a segítőd játszik. Semmi arról a csapatról, amelyet te játszol",
   "youthPoolCount": "Keret {count} / {max}",
   "youthPoolReleaseTitle": "Elengedés a(z) {team} keretből",
   "youthPoolReleaseConfirm": "{count} elengedése",

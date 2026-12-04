@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "연령별 결과 보기",
   "youthSetupFollowSub": "연령별 결과가 일정과 결과에 표시됩니다",
   "youthSetupPopups": "팝업과 메시지",
-  "youthSetupPopupsSub": "연령별 경기마다 짧은 보고",
+  "youthSetupPopupsSub": "코치나 어시스턴트가 치른 경기마다 짧은 보고. 직접 치르는 팀은 제외",
   "youthPoolCount": "풀 {count} / {max}",
   "youthPoolReleaseTitle": "{team} 풀에서 방출",
   "youthPoolReleaseConfirm": "{count}명 방출",

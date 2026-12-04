@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "ユースの結果を追う",
   "youthSetupFollowSub": "ユースの結果が日程と結果に表示される",
   "youthSetupPopups": "通知とメッセージ",
-  "youthSetupPopupsSub": "ユースの試合ごとに短い報告",
+  "youthSetupPopupsSub": "監督かアシスタントが戦った試合ごとに短い報告。自分で戦うチームの分はなし",
   "youthPoolCount": "プール {count} / {max}",
   "youthPoolReleaseTitle": "{team}プールから外す",
   "youthPoolReleaseConfirm": "{count}人を外す",

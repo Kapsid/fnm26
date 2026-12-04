@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "Prati rezultate mladih",
   "youthSetupFollowSub": "Rezultati mladih pojavljuju se u rasporedu i rezultatima",
   "youthSetupPopups": "Obavijesti i poruke",
-  "youthSetupPopupsSub": "Kratko izvješće nakon svake utakmice mladih",
+  "youthSetupPopupsSub": "Kratko izvješće nakon svake utakmice koju odigra trener ili tvoj pomoćnik. Ništa o momčadi koju igraš sam",
   "youthPoolCount": "Skupina {count} / {max}",
   "youthPoolReleaseTitle": "Otpusti iz skupine {team}",
   "youthPoolReleaseConfirm": "Otpusti {count}",

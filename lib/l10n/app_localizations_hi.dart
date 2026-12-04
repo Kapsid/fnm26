@@ -19672,7 +19672,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get youthSetupPopups => 'पॉप-अप और संदेश';
 
   @override
-  String get youthSetupPopupsSub => 'हर युवा मैच के बाद छोटी रिपोर्ट';
+  String get youthSetupPopupsSub =>
+      'कोच या आपके सहायक के हर मैच के बाद छोटी रिपोर्ट। जिस टीम के मैच आप ख़ुद खेलते हैं, उसकी नहीं';
 
   @override
   String youthPoolCount(int count, int max) {

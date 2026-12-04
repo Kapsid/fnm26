@@ -379,16 +379,29 @@ class YouthSeasonService {
   }
 
   /// The reports the manager has not seen, oldest first: none unless he
-  /// asked for youth pop-ups (`youthPopupsOn`).
+  /// asked for youth pop-ups (`youthPopupsOn`), and none of a match whose
+  /// notice is muted (`YouthTeamSetup.mutesReportOf`: he played it, or runs
+  /// its side and plays it), as its side is run now.
   Future<List<(YouthMatch, YouthMatchReport)>> unseenReports(
     int careerId,
   ) async {
-    final prefs = await _ref.read(youthTeamRepositoryProvider).prefs(careerId);
+    final teams = _ref.read(youthTeamRepositoryProvider);
+    final prefs = await teams.prefs(careerId);
     if (!prefs.popups) return const [];
-    return [
-      for (final f in await _repo.unseenReports(careerId))
-        if (f.report case final r?) (f, YouthMatchReport.fromJson(r)),
-    ];
+    final setups = <int, YouthTeamSetup>{};
+    final out = <(YouthMatch, YouthMatchReport)>[];
+    for (final f in await _repo.unseenReports(careerId)) {
+      final raw = f.report;
+      if (raw == null) continue;
+      final r = YouthMatchReport.fromJson(raw);
+      final setup = setups[r.teamId] ??= await teams.setup(
+        careerId,
+        r.teamId,
+      );
+      if (setup.mutesReportOf(f.playedBy)) continue;
+      out.add((f, r));
+    }
+    return out;
   }
 
   // ---------------------------------------------------------------- world
@@ -796,7 +809,7 @@ class YouthSeasonService {
     await _recordStats(career, report);
     await _recordDevelopment(career, f, report, devMultiplier);
     await _applyDiscipline(career, report);
-    await _fileReport(career, world, f, report);
+    await _fileReport(career, world, f, report, playedBy: playedBy);
   }
 
   Future<void> _recordStats(Career career, YouthMatchReport r) async {
@@ -938,13 +951,26 @@ class YouthSeasonService {
   /// The coach's report in the inbox: only when the manager asked for youth
   /// pop-ups and notifications (`youthPopupsOn`, off by default). Without it
   /// the report is kept on the fixture, for the youth hub to show.
+  ///
+  /// Never for a match whose notice is muted
+  /// (`YouthTeamSetup.mutesReportOf`): he played it himself, or runs its
+  /// side and plays its matches (owner, 2026-12-04). Its report is kept for
+  /// the side's hub and marked seen, so no pop-up shows it either, now or
+  /// after the side changes hands.
   Future<void> _fileReport(
     Career career,
     _World world,
     YouthMatch f,
-    YouthMatchReport r,
-  ) async {
-    final prefs = await _ref.read(youthTeamRepositoryProvider).prefs(career.id);
+    YouthMatchReport r, {
+    required String playedBy,
+  }) async {
+    final teams = _ref.read(youthTeamRepositoryProvider);
+    final setup = await teams.setup(career.id, r.teamId);
+    if (setup.mutesReportOf(playedBy)) {
+      await _repo.markReportSeen(f.id);
+      return;
+    }
+    final prefs = await teams.prefs(career.id);
     if (!prefs.popups) return;
     final l = _ref.read(appLocalizationsProvider);
     final names = await _names(career, r);

@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "Следи младежките резултати",
   "youthSetupFollowSub": "Младежките резултати се появяват в програмата и резултатите",
   "youthSetupPopups": "Изскачащи прозорци и съобщения",
-  "youthSetupPopupsSub": "Кратък отчет след всеки младежки мач",
+  "youthSetupPopupsSub": "Кратък отчет след всеки мач, воден от треньора или от помощника ви. Нищо за отбор, който играете сами",
   "youthPoolCount": "Група {count} / {max}",
   "youthPoolReleaseTitle": "Освобождаване от групата {team}",
   "youthPoolReleaseConfirm": "Освободи {count}",

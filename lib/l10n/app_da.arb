@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "Følg ungdomsresultater",
   "youthSetupFollowSub": "Ungdomsresultater vises i programmet og resultaterne",
   "youthSetupPopups": "Pop-ups og beskeder",
-  "youthSetupPopupsSub": "En kort rapport efter hver ungdomskamp",
+  "youthSetupPopupsSub": "En kort rapport efter hver kamp, træneren eller din assistent spiller. Intet om et hold, du selv spiller",
   "youthPoolCount": "Trup {count} / {max}",
   "youthPoolReleaseTitle": "Afgiv fra {team}-truppen",
   "youthPoolReleaseConfirm": "Afgiv {count}",

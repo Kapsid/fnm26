@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "Sledovat výsledky mládeže",
   "youthSetupFollowSub": "Výsledky mládeže se objeví v programu a výsledcích",
   "youthSetupPopups": "Oznámení a zprávy",
-  "youthSetupPopupsSub": "Krátká zpráva po každém zápase mládeže",
+  "youthSetupPopupsSub": "Krátká zpráva po každém zápase, který odehraje trenér nebo váš asistent. Nic o týmu, který hrajete sami",
   "youthPoolCount": "Širší kádr {count} / {max}",
   "youthPoolReleaseTitle": "Propustit ze širšího kádru {team}",
   "youthPoolReleaseConfirm": "Propustit ({count})",

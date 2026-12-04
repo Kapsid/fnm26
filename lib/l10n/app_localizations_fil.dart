@@ -19799,7 +19799,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get youthSetupPopupsSub =>
-      'Maikling ulat pagkatapos ng bawat laro ng youth';
+      'Maikling ulat pagkatapos ng bawat laro ng coach o ng assistant mo. Wala para sa koponang ikaw mismo ang naglalaro';
 
   @override
   String youthPoolCount(int count, int max) {

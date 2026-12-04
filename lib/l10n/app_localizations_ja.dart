@@ -19052,7 +19052,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get youthSetupPopups => '通知とメッセージ';
 
   @override
-  String get youthSetupPopupsSub => 'ユースの試合ごとに短い報告';
+  String get youthSetupPopupsSub => '監督かアシスタントが戦った試合ごとに短い報告。自分で戦うチームの分はなし';
 
   @override
   String youthPoolCount(int count, int max) {

@@ -19845,7 +19845,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get youthSetupPopupsSub =>
-      'Lyhyt raportti jokaisen nuorten ottelun jälkeen';
+      'Lyhyt raportti jokaisen valmentajan tai avustajasi pelaaman ottelun jälkeen. Ei mitään joukkueesta, jota pelaat itse';
 
   @override
   String youthPoolCount(int count, int max) {

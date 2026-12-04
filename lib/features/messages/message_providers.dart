@@ -10,6 +10,7 @@ import 'package:fnm/core/util/text_variety.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/achievements/achievements.dart';
 import 'package:fnm/domain/services/cloud/cloud_backup_policy.dart';
@@ -1082,6 +1083,22 @@ class MessageService {
         ...await _ref.read(squadRepositoryProvider).callUps(careerId),
       };
       final featured = recentlyFeatured(existing);
+      // A side the manager runs and plays himself (youth teams on): he saw
+      // its matches, so no academy story about one of its boys.
+      final quietBands = <YouthLevel>{};
+      if (_ref.read(youthTeamsEnabledProvider)) {
+        final teams = _ref.read(youthTeamRepositoryProvider);
+        for (final (level, band) in const [
+          (TeamLevel.u21, YouthLevel.u21),
+          (TeamLevel.u19, YouthLevel.u19),
+        ]) {
+          final setup = await teams.setup(
+            careerId,
+            TeamId.of(career.nationId, level),
+          );
+          if (setup.managerPlays) quietBands.add(band);
+        }
+      }
       for (final w in dueWindows) {
         final story = youthStandout(
           windowKey: w.key,
@@ -1091,6 +1108,7 @@ class MessageService {
           opponent: nameOf(w.opponentId),
           excluded: {...senior, ...featured},
           marked: {for (final m in marks) m.playerId},
+          quietBands: quietBands,
         );
         if (story == null) continue;
         featured.add(story.playerId);

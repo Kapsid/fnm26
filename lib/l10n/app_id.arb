@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "Ikuti hasil tim muda",
   "youthSetupFollowSub": "Hasil tim muda muncul di jadwal dan hasil Anda",
   "youthSetupPopups": "Popup dan pesan",
-  "youthSetupPopupsSub": "Laporan singkat setelah setiap laga tim muda",
+  "youthSetupPopupsSub": "Laporan singkat setelah setiap laga yang dimainkan pelatih atau asisten Anda. Tidak ada untuk tim yang Anda mainkan sendiri",
   "youthPoolCount": "Kelompok {count} / {max}",
   "youthPoolReleaseTitle": "Lepas dari kelompok {team}",
   "youthPoolReleaseConfirm": "Lepas {count}",

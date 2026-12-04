@@ -19677,7 +19677,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get youthSetupPopupsSub =>
-      'Laporan singkat setelah setiap laga tim muda';
+      'Laporan singkat setelah setiap laga yang dimainkan pelatih atau asisten Anda. Tidak ada untuk tim yang Anda mainkan sendiri';
 
   @override
   String youthPoolCount(int count, int max) {

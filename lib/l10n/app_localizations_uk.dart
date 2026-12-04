@@ -20105,7 +20105,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get youthSetupPopupsSub =>
-      'Короткий звіт після кожного молодіжного матчу';
+      'Короткий звіт після кожного матчу, який проводить тренер або ваш асистент. Нічого про команду, яку ви ведете самі';
 
   @override
   String youthPoolCount(int count, int max) {

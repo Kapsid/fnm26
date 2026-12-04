@@ -141,6 +141,34 @@ void main() {
       excluded: excluded,
     );
 
+    test('never about a boy of a side the manager runs and plays', () {
+      final youth = _pyramid();
+      for (var i = 0; i < 40; i++) {
+        final quiet = youthStandout(
+          windowKey: 'w$i',
+          saveSeed: i,
+          youth: youth,
+          squadBar: 70,
+          opponent: 'Greece',
+          quietBands: const {YouthLevel.u21},
+        );
+        if (quiet == null) continue;
+        final boy = youth.firstWhere((p) => p.id == quiet.playerId);
+        expect(YouthLevel.forAge(boy.age), isNot(YouthLevel.u21));
+      }
+      // Both sides his: the U-17s may still have a story.
+      final both = youthStandout(
+        windowKey: 'w0',
+        saveSeed: 0,
+        youth: youth,
+        squadBar: 70,
+        opponent: 'Greece',
+        quietBands: const {YouthLevel.u21, YouthLevel.u19},
+      );
+      final boy = youth.firstWhere((p) => p.id == both!.playerId);
+      expect(YouthLevel.forAge(boy.age), YouthLevel.u17);
+    });
+
     test('is deterministic for the same save and window', () {
       final a = story()!;
       final b = story()!;

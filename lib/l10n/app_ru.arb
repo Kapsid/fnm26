@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "Следить за молодёжными результатами",
   "youthSetupFollowSub": "Молодёжные результаты появятся в расписании и результатах",
   "youthSetupPopups": "Уведомления и сообщения",
-  "youthSetupPopupsSub": "Краткий отчёт после каждого молодёжного матча",
+  "youthSetupPopupsSub": "Краткий отчёт после каждого матча, который проводит тренер или ваш ассистент. Ничего о команде, которую вы ведёте сами",
   "youthPoolCount": "Резерв {count} / {max}",
   "youthPoolReleaseTitle": "Отпустить из резерва {team}",
   "youthPoolReleaseConfirm": "Отпустить ({count})",

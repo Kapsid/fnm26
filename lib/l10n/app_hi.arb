@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "युवा नतीजों पर नज़र",
   "youthSetupFollowSub": "युवा नतीजे आपके शेड्यूल और नतीजों में दिखते हैं",
   "youthSetupPopups": "पॉप-अप और संदेश",
-  "youthSetupPopupsSub": "हर युवा मैच के बाद छोटी रिपोर्ट",
+  "youthSetupPopupsSub": "कोच या आपके सहायक के हर मैच के बाद छोटी रिपोर्ट। जिस टीम के मैच आप ख़ुद खेलते हैं, उसकी नहीं",
   "youthPoolCount": "पूल {count} / {max}",
   "youthPoolReleaseTitle": "{team} पूल से हटाएं",
   "youthPoolReleaseConfirm": "{count} हटाएं",

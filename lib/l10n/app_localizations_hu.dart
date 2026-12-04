@@ -19716,7 +19716,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get youthSetupPopupsSub =>
-      'Rövid jelentés minden utánpótlásmeccs után';
+      'Rövid jelentés minden meccs után, amelyet az edző vagy a segítőd játszik. Semmi arról a csapatról, amelyet te játszol';
 
   @override
   String youthPoolCount(int count, int max) {

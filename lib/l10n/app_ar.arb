@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "متابعة نتائج الشباب",
   "youthSetupFollowSub": "تظهر نتائج الشباب في جدولك ونتائجك",
   "youthSetupPopups": "النوافذ والرسائل",
-  "youthSetupPopupsSub": "تقرير قصير بعد كل مباراة للشباب",
+  "youthSetupPopupsSub": "تقرير قصير بعد كل مباراة يلعبها المدرب أو مساعدك. لا شيء عن فريق تلعب مبارياته بنفسك",
   "youthPoolCount": "المجموعة {count} / {max}",
   "youthPoolReleaseTitle": "استغناء من مجموعة {team}",
   "youthPoolReleaseConfirm": "استغناء عن {count}",

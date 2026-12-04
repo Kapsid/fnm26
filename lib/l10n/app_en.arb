@@ -30418,9 +30418,9 @@
   "@youthSetupPopups": {
     "description": "Youth setup switch: youth popups and inbox items."
   },
-  "youthSetupPopupsSub": "A short report after every youth match",
+  "youthSetupPopupsSub": "A short report after each match the coach or your assistant plays. None for a side you play yourself",
   "@youthSetupPopupsSub": {
-    "description": "Youth setup switch subtitle."
+    "description": "Youth setup switch subtitle: youth reports come only for matches the federation's coach or the manager's assistant plays, never for a side the manager plays himself."
   },
   "youthPoolCount": "Pool {count} / {max}",
   "@youthPoolCount": {

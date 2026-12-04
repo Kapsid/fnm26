@@ -19615,7 +19615,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get youthSetupPopups => 'Thông báo và tin nhắn';
 
   @override
-  String get youthSetupPopupsSub => 'Báo cáo ngắn sau mỗi trận đội trẻ';
+  String get youthSetupPopupsSub =>
+      'Báo cáo ngắn sau mỗi trận do HLV hoặc trợ lý của bạn chơi. Không có cho đội bạn tự chơi';
 
   @override
   String youthPoolCount(int count, int max) {

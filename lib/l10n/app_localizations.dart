@@ -30025,10 +30025,10 @@ abstract class AppLocalizations {
   /// **'Pop-ups and messages'**
   String get youthSetupPopups;
 
-  /// Youth setup switch subtitle.
+  /// Youth setup switch subtitle: youth reports come only for matches the federation's coach or the manager's assistant plays, never for a side the manager plays himself.
   ///
   /// In en, this message translates to:
-  /// **'A short report after every youth match'**
+  /// **'A short report after each match the coach or your assistant plays. None for a side you play yourself'**
   String get youthSetupPopupsSub;
 
   /// Youth team card: players in the pool and its maximum.

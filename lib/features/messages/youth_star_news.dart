@@ -174,7 +174,9 @@ const int kYouthNewsMinAge = 15;
 /// academy news, plus the ones featured lately; [marked] the manager's
 /// watchlist, whose boys are always in the running. [opponent] is the name of
 /// the side met in the window, [squadBar] the senior squad's rating bar (see
-/// [seniorSquadBar]).
+/// [seniorSquadBar]). [quietBands] are the age groups whose side the
+/// manager runs and plays himself (youth teams on): he saw its matches, so
+/// no story is told about one of its boys (owner, 2026-12-04).
 YouthStandout? youthStandout({
   required String windowKey,
   required int saveSeed,
@@ -183,11 +185,13 @@ YouthStandout? youthStandout({
   required String opponent,
   Set<int> excluded = const {},
   Set<int> marked = const {},
+  Set<YouthLevel> quietBands = const {},
 }) {
   final pool = [
     for (final p in youth)
       if (p.age >= kYouthNewsMinAge &&
           YouthLevel.forAge(p.age) != null &&
+          !quietBands.contains(YouthLevel.forAge(p.age)) &&
           !excluded.contains(p.id))
         p,
   ];

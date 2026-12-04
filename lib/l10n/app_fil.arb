@@ -4961,7 +4961,7 @@
   "youthSetupFollow": "Sundan ang resulta ng youth",
   "youthSetupFollowSub": "Lalabas ang resulta ng youth sa iskedyul at resulta mo",
   "youthSetupPopups": "Mga pop-up at mensahe",
-  "youthSetupPopupsSub": "Maikling ulat pagkatapos ng bawat laro ng youth",
+  "youthSetupPopupsSub": "Maikling ulat pagkatapos ng bawat laro ng coach o ng assistant mo. Wala para sa koponang ikaw mismo ang naglalaro",
   "youthPoolCount": "Pool {count} / {max}",
   "youthPoolReleaseTitle": "Magpakawala mula sa {team} pool",
   "youthPoolReleaseConfirm": "Pakawalan ang {count}",

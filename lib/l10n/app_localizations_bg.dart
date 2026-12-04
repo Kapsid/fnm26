@@ -19845,7 +19845,8 @@ class AppLocalizationsBg extends AppLocalizations {
   String get youthSetupPopups => 'Изскачащи прозорци и съобщения';
 
   @override
-  String get youthSetupPopupsSub => 'Кратък отчет след всеки младежки мач';
+  String get youthSetupPopupsSub =>
+      'Кратък отчет след всеки мач, воден от треньора или от помощника ви. Нищо за отбор, който играете сами';
 
   @override
   String youthPoolCount(int count, int max) {
