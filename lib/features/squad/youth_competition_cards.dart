@@ -72,12 +72,13 @@ class YouthNextMatchesCard extends ConsumerWidget {
       );
     }
     final ml = MaterialLocalizations.of(context);
-    // The sides the manager runs himself.
+    // The sides whose matches do not wait for him (run by the coach, or
+    // played by his assistant): a coming one can be taken over, once.
     final manual = {
       for (final t
           in ref.watch(youthTeamsProvider(careerId)).valueOrNull ??
               const <YouthTeam>[])
-        if (!t.setup.hasCoach) t.teamId,
+        if (!t.setup.managerPlays) t.teamId,
     };
     return AppCard(
       key: const Key('youthHub.nextMatches'),

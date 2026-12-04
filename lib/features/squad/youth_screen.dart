@@ -21,6 +21,8 @@ import 'package:fnm/features/squad/youth_competition_cards.dart';
 import 'package:fnm/features/squad/youth_competition_providers.dart';
 import 'package:fnm/features/squad/youth_match_prompts.dart';
 import 'package:fnm/features/squad/youth_providers.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
+import 'package:fnm/features/squad/youth_side_hub_screen.dart';
 import 'package:fnm/features/squad/youth_team_page.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/squad/youth_watch_providers.dart';

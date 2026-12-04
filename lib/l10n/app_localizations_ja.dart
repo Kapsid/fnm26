@@ -20152,4 +20152,101 @@ class AppLocalizationsJa extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$nameはユース代表で計$apps試合を戦い、ついにA代表のピッチに立った。';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return '$teamハブ';
+  }
+
+  @override
+  String get youthSideNextMatch => '次の試合';
+
+  @override
+  String get youthLetCoachPlay => 'コーチに任せる';
+
+  @override
+  String get youthMatchWaiting => '今日あなたの采配を待っています';
+
+  @override
+  String get youthMatchYouPlay => 'この試合はあなたが指揮';
+
+  @override
+  String get youthMatchCoachPlays => 'この試合はコーチが指揮';
+
+  @override
+  String get youthMatchAssistantPlays => 'この試合はアシスタントが指揮';
+
+  @override
+  String get youthLastResults => '直近の結果';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '負傷者$count人',
+      zero: '負傷者なし',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count試合欠場',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'コーチのレポート';
+
+  @override
+  String get youthNoReport => 'まだレポートはありません。次の試合の後に届きます。';
+
+  @override
+  String get youthFullTable => '順位表とトーナメント表';
+
+  @override
+  String get youthRunChangeNote => 'いつでも切り替えられます。次の未消化の試合から適用されます。';
+
+  @override
+  String get youthAssistantPlaysToggle => '自分の試合をアシスタントに任せる';
+
+  @override
+  String get youthAssistantPlaysSub => 'オフ: 試合日ごとにカレンダーが止まり、自分で指揮できます';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count日後',
+      zero: '今日',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => '次のユース期間';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return '$team対$opponentを指揮';
+  }
+
+  @override
+  String get youthNoGoals => 'まだ得点なし';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return '次の試合から$teamはコーチが指揮します';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return '次の試合から$teamはあなたが指揮します';
+  }
 }

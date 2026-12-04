@@ -12,15 +12,23 @@ import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/domain/entities/fixture.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/competition/match_schedule.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
+import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/features/hub/draw_reveal.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/schedule_providers.dart';
 import 'package:fnm/features/hub/schedule_widgets.dart';
+import 'package:fnm/features/squad/youth_competition_cards.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
+import 'package:fnm/features/squad/youth_side_hub_screen.dart'
+    show youthSideRoute;
+import 'package:fnm/features/squad/youth_side_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/app_card.dart';
+import 'package:fnm/shared/widgets/flag_disc.dart';
 import 'package:go_router/go_router.dart';
 
 /// What the schedule's chips show.
@@ -35,6 +43,10 @@ enum ScheduleFilter {
   draws,
 }
 
+/// Whose matches the schedule shows (1.2.0 youth teams): every side's, or
+/// one side's.
+enum ScheduleTeam { all, senior, u21, u19 }
+
 /// A draw ceremony still to be watched, placed in the month of the first
 /// match it decides.
 typedef _Draw = ({String title, Fixture before});
@@ -45,6 +57,7 @@ typedef _Month = ({
   int month,
   List<_Draw> draws,
   List<Fixture> fixtures,
+  List<YouthCalendarEntry> youth,
   SchedulePending? pending,
 });
 
@@ -60,6 +73,8 @@ class ScheduleScreen extends ConsumerStatefulWidget {
   static const Key tabletLayoutKey = Key('schedule.tabletLayout');
   static const Key todayKey = Key('schedule.today');
   static Key filterKey(ScheduleFilter f) => Key('schedule.filter.${f.name}');
+  static Key teamKey(ScheduleTeam t) => Key('schedule.team.${t.name}');
+  static Key youthRowKey(int fixtureId) => Key('schedule.youth.$fixtureId');
 
   final int careerId;
 
@@ -71,6 +86,10 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
   static const Key _centerKey = Key('schedule.center');
 
   ScheduleFilter _filter = ScheduleFilter.mine;
+  ScheduleTeam _team = ScheduleTeam.all;
+
+  /// The youth sides' matches of the cycle; null while youth teams are off.
+  YouthCalendarView? _youth;
 
   int get careerId => widget.careerId;
 
@@ -81,6 +100,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     final data = schedule.valueOrNull;
     final next = ref.watch(nextEventProvider(careerId)).valueOrNull;
     final groups = ref.watch(scheduleGroupNamesProvider(careerId)).valueOrNull;
+    _youth = ref.watch(youthCalendarProvider(careerId)).valueOrNull;
     // A load that failed (or found no career) ends in the empty line, not a
     // spinner that never stops.
     final list = data != null
@@ -88,10 +108,12 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
         : schedule.isLoading
         ? const Center(child: CircularProgressIndicator())
         : Center(child: _emptyLine(l.hubNoMoreFixtures));
+    final hasYouth = _youth?.matches.isNotEmpty ?? false;
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _chips(l),
+        if (hasYouth) _teamChips(l),
         Expanded(child: list),
       ],
     );
@@ -178,6 +200,87 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     );
   }
 
+  /// All / Senior / U-21 / U-19: whose matches the schedule shows, each
+  /// youth chip in its side's accent.
+  Widget _teamChips(AppLocalizations l) {
+    Widget chip(ScheduleTeam t, String label, Color accent) {
+      final active = _team == t;
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+        child: Semantics(
+          button: true,
+          selected: active,
+          child: InkWell(
+            key: ScheduleScreen.teamKey(t),
+            onTap: () => setState(() => _team = t),
+            borderRadius: AppRadii.smAll,
+            child: Container(
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm + 2,
+              ),
+              decoration: BoxDecoration(
+                color: active ? accent : Colors.transparent,
+                borderRadius: AppRadii.smAll,
+                border: Border.all(
+                  color: active ? accent : accent.withValues(alpha: 0.5),
+                ),
+              ),
+              child: Text(
+                label,
+                maxLines: 1,
+                style: AppTypography.labelSmall.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: active ? AppColors.onYouth : accent,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: SizedBox(
+        height: MediaQuery.textScalerOf(context).scale(28),
+        child: ListView(
+          key: const Key('schedule.teams'),
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          children: [
+            chip(ScheduleTeam.all, l.youthFilterAll, AppColors.onSurface),
+            chip(ScheduleTeam.senior, l.teamSeniorLabel, AppColors.primary),
+            chip(ScheduleTeam.u21, l.teamU21Label, AppColors.youthU21),
+            chip(ScheduleTeam.u19, l.teamU19Label, AppColors.youthU19),
+          ],
+        ),
+      ),
+    );
+  }
+
+  bool get _showSenior =>
+      _team == ScheduleTeam.all || _team == ScheduleTeam.senior;
+
+  /// The youth matches the chips let through (none under Draws: a youth
+  /// draw is not a ceremony).
+  List<YouthCalendarEntry> get _youthShown {
+    if (_filter == ScheduleFilter.draws) return const [];
+    final all = _youth?.matches ?? const <YouthCalendarEntry>[];
+    return switch (_team) {
+      ScheduleTeam.all => all,
+      ScheduleTeam.senior => const [],
+      ScheduleTeam.u21 => [
+        for (final e in all)
+          if (e.level == TeamLevel.u21) e,
+      ],
+      ScheduleTeam.u19 => [
+        for (final e in all)
+          if (e.level == TeamLevel.u19) e,
+      ],
+    };
+  }
+
   /// The draws still to be watched: one per ceremony, before the first match
   /// whose opponent it decides.
   List<_Draw> _draws(AppLocalizations l, ScheduleData data) {
@@ -198,8 +301,8 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
   }
 
   List<_Month> _months(AppLocalizations l, ScheduleData data) {
-    final showMatches = _filter != ScheduleFilter.draws;
-    final draws = _draws(l, data);
+    final showMatches = _filter != ScheduleFilter.draws && _showSenior;
+    final draws = _showSenior ? _draws(l, data) : const <_Draw>[];
     final fixtures = [
       for (final b in data.blocks)
         for (final f in b.fixtures)
@@ -208,7 +311,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
                   f.round == Rounds.friendly))
             f,
     ]..sort((a, b) => a.date.compareTo(b.date));
-    final pending = data.blocks.lastOrNull?.pending;
+    final pending = _showSenior ? data.blocks.lastOrNull?.pending : null;
     final byMonth = <int, _Month>{};
     _Month at(DateTime d) => byMonth.putIfAbsent(
       d.year * 12 + d.month,
@@ -217,6 +320,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
         month: d.month,
         draws: <_Draw>[],
         fixtures: <Fixture>[],
+        youth: <YouthCalendarEntry>[],
         pending: null,
       ),
     );
@@ -227,6 +331,9 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     for (final f in fixtures) {
       at(f.date).fixtures.add(f);
     }
+    for (final y in _youthShown) {
+      at(y.match.date).youth.add(y);
+    }
     if (pending != null) {
       final m = at(pending.from);
       byMonth[pending.from.year * 12 + pending.from.month] = (
@@ -234,6 +341,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
         month: m.month,
         draws: m.draws,
         fixtures: m.fixtures,
+        youth: m.youth,
         pending: pending,
       );
     }
@@ -268,7 +376,13 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
                   .where((f) => !f.hasResult)
                   .firstOrNull ??
               data.blocks[current].fixtures.first;
-    final nowKey = now == null ? null : now.date.year * 12 + now.date.month;
+    var nowKeyAt = now == null ? null : now.date.year * 12 + now.date.month;
+    // One youth side alone: the month of its next match.
+    if (!_showSenior) {
+      final y = _youthShown.where((e) => !e.match.played).firstOrNull;
+      nowKeyAt = y == null ? null : y.match.date.year * 12 + y.match.date.month;
+    }
+    final nowKey = nowKeyAt;
     int keyOf(_Month m) => m.year * 12 + m.month;
     // With nothing current (cycle over, eliminated, champion) the last month
     // is the origin, so the screen opens on the latest fixtures with the
@@ -320,26 +434,49 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
               ScheduleDrawRow(title: d.title, subtitle: l.scheduleDrawCeremony),
               const SizedBox(height: AppSpacing.sm),
             ],
-            if (m.fixtures.isNotEmpty)
+            if (m.fixtures.isNotEmpty || m.youth.isNotEmpty)
               AppCard(
                 padding: EdgeInsets.zero,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (var i = 0; i < m.fixtures.length; i++) ...[
-                      if (i > 0)
-                        const Divider(
-                          height: 1,
-                          thickness: 1,
-                          color: AppColors.surfaceContainerHighest,
-                        ),
-                      _row(context, data, m.fixtures[i], next, groups),
-                    ],
-                  ],
+                child: Builder(
+                  builder: (context) {
+                    // The senior side's and the youth sides' matches of the
+                    // month in one list, by date (a senior match first on
+                    // a shared day).
+                    final rows =
+                        <(DateTime, int, Widget)>[
+                          for (final f in m.fixtures)
+                            (
+                              f.date,
+                              0,
+                              _row(context, data, f, next, groups),
+                            ),
+                          for (final y in m.youth)
+                            (y.match.date, 1, _youthRow(context, y)),
+                        ]..sort((a, b) {
+                          final c = a.$1.compareTo(b.$1);
+                          return c != 0 ? c : a.$2.compareTo(b.$2);
+                        });
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (var i = 0; i < rows.length; i++) ...[
+                          if (i > 0)
+                            const Divider(
+                              height: 1,
+                              thickness: 1,
+                              color: AppColors.surfaceContainerHighest,
+                            ),
+                          rows[i].$3,
+                        ],
+                      ],
+                    );
+                  },
                 ),
               ),
             if (m.pending != null) ...[
-              if (m.fixtures.isNotEmpty || m.draws.isNotEmpty)
+              if (m.fixtures.isNotEmpty ||
+                  m.youth.isNotEmpty ||
+                  m.draws.isNotEmpty)
                 const SizedBox(height: AppSpacing.sm),
               SchedulePendingRow(pending: m.pending!),
             ],
@@ -348,7 +485,9 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
       );
     }
 
-    final finished = current < 0 && data.blocks.lastOrNull?.pending == null;
+    final finished = _showSenior
+        ? current < 0 && data.blocks.lastOrNull?.pending == null
+        : _youthShown.every((e) => e.match.played);
     return CustomScrollView(
       center: _centerKey,
       slivers: [
@@ -395,6 +534,97 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
         data: data,
         fixture: f,
         next: next,
+      ),
+    );
+  }
+
+  /// A youth side's match: the date, its U-21 / U-19 badge, the opponent,
+  /// the championship and stage, the score once played; an accent stripe
+  /// down its edge. Opens the side's own hub.
+  Widget _youthRow(BuildContext context, YouthCalendarEntry e) {
+    final l = AppLocalizations.of(context);
+    final f = e.match;
+    final home = f.home == e.teamId;
+    final opp = _youth?.nations[TeamId.nationOf(home ? f.away : f.home)];
+    final accent = youthAccent(e.level);
+    final dateStyle = AppTypography.labelSmall.copyWith(
+      color: AppColors.onSurfaceVariant,
+    );
+    final mine = home ? f.homeScore : f.awayScore;
+    final theirs = home ? f.awayScore : f.homeScore;
+    return InkWell(
+      key: ScheduleScreen.youthRowKey(f.id),
+      onTap: () => context.push(youthSideRoute(careerId, e.level)),
+      child: Container(
+        decoration: BoxDecoration(
+          border: BorderDirectional(start: BorderSide(color: accent, width: 3)),
+        ),
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          AppSpacing.md - 3,
+          AppSpacing.sm + 4,
+          AppSpacing.md,
+          AppSpacing.sm + 4,
+        ),
+        child: Row(
+          children: [
+            SizedBox(
+              width: MediaQuery.textScalerOf(context).scale(44),
+              child: Text(
+                '${AppDate.weekdayCaps(context, f.date)} ${f.date.day}',
+                maxLines: 1,
+                style: dateStyle,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            if (opp != null)
+              FlagDisc(opp.code, size: 20)
+            else
+              const SizedBox(width: 20, height: 20),
+            const SizedBox(width: AppSpacing.sm + 4),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      YouthLevelBadge(e.level, dense: true),
+                      const SizedBox(width: AppSpacing.xs + 2),
+                      Expanded(
+                        child: Text(
+                          opp?.name ?? '',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.bodyMedium,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    [
+                      youthEditionLabel(l, f.edition),
+                      youthStageLabel(l, f),
+                      if (f.stage == YouthStage.qualifying)
+                        home ? l.scheduleHome : l.scheduleAway,
+                    ].join(' · '),
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.labelSmall.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (f.played) ...[
+              const SizedBox(width: AppSpacing.sm),
+              Text(
+                '$mine–$theirs',
+                maxLines: 1,
+                style: AppTypography.labelLarge,
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }

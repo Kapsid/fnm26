@@ -13,21 +13,32 @@ part of 'youth_screen.dart';
 /// Matches and competitions arrive with stage 2; until then their cards say
 /// so.
 class YouthHubScreen extends ConsumerWidget {
-  const YouthHubScreen({required this.careerId, super.key});
+  const YouthHubScreen({
+    required this.careerId,
+    this.initialTab = 0,
+    super.key,
+  });
 
   static const Key tabletLayoutKey = Key('youthHub.tabletLayout');
 
   final int careerId;
 
+  /// The tab it opens on (`?tab=`): 0 the overview, 1 the U-21, 2 the U-19.
+  final int initialTab;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (TabletShellScope.isActive(context)) {
-      return _YouthHubTabletLayout(careerId: careerId);
+      return _YouthHubTabletLayout(
+        careerId: careerId,
+        initialTab: initialTab.clamp(0, 4),
+      );
     }
     final l = AppLocalizations.of(context);
     final pyramid = ref.watch(youthPyramidProvider(careerId));
     return DefaultTabController(
       length: 5,
+      initialIndex: initialTab.clamp(0, 4),
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
@@ -353,13 +364,22 @@ class _TeamCard extends StatelessWidget {
     return AppCard(
       key: Key('youthHub.team.${team.level.name}'),
       border: over ? Border.all(color: AppColors.warning, width: 1.5) : null,
-      onTap: () => DefaultTabController.of(
-        context,
-      ).animateTo(team.level == TeamLevel.u21 ? 1 : 2),
+      // The side's own hub (its next match, group, results and squad).
+      onTap: () => context.push(youthSideRoute(careerId, team.level)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(_teamLabel(l, team.level), style: AppTypography.titleMedium),
+          Row(
+            children: [
+              YouthLevelBadge(team.level),
+              const Spacer(),
+              Icon(
+                DirectionalIcons.onward,
+                size: 18,
+                color: youthAccent(team.level),
+              ),
+            ],
+          ),
           const SizedBox(height: AppSpacing.xs),
           YouthBadge(s.hasCoach ? l.youthBadgeCoach : l.youthBadgeMine),
           const SizedBox(height: AppSpacing.sm),

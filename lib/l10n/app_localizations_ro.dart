@@ -21333,4 +21333,110 @@ class AppLocalizationsRo extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$name a trecut prin echipele noastre de tineret, în total meciuri $apps, și acum a jucat pentru prima reprezentativă.';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return 'Centrul $team';
+  }
+
+  @override
+  String get youthSideNextMatch => 'Următorul meci';
+
+  @override
+  String get youthLetCoachPlay => 'Lasă antrenorul să-l joace';
+
+  @override
+  String get youthMatchWaiting => 'Te așteaptă azi';
+
+  @override
+  String get youthMatchYouPlay => 'Pe acesta îl conduci tu';
+
+  @override
+  String get youthMatchCoachPlays => 'Pe acesta îl conduce antrenorul';
+
+  @override
+  String get youthMatchAssistantPlays => 'Pe acesta îl conduce secundul tău';
+
+  @override
+  String get youthLastResults => 'Ultimele rezultate';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de accidentați',
+      few: '$count accidentați',
+      one: '1 accidentat',
+      zero: 'Niciun accidentat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Absent $count de meciuri',
+      few: 'Absent $count meciuri',
+      one: 'Absent 1 meci',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'Raportul antrenorului';
+
+  @override
+  String get youthNoReport =>
+      'Încă nu există raport. Vine după următorul meci al echipei.';
+
+  @override
+  String get youthFullTable => 'Clasament și tablou';
+
+  @override
+  String get youthRunChangeNote =>
+      'Schimbă oricând. Contează de la următorul meci nejucat.';
+
+  @override
+  String get youthAssistantPlaysToggle => 'Secundul meu conduce meciurile mele';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'Oprit: calendarul se oprește în fiecare zi de meci ca să-l joci';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Peste $count de zile',
+      few: 'Peste $count zile',
+      one: 'Peste 1 zi',
+      zero: 'Azi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'Următoarea fereastră de tineret';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return 'Joacă $team contra $opponent';
+  }
+
+  @override
+  String get youthNoGoals => 'Încă niciun gol';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'Antrenorul conduce $team de la următorul meci';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return 'Tu conduci $team de la următorul meci';
+  }
 }

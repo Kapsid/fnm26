@@ -76,6 +76,11 @@ class _HubTabletLayout extends ConsumerWidget {
                   careerId: careerId,
                   gapBelow: AppSpacing.md,
                 ),
+                // The youth sides' next matches and the days to them.
+                YouthWindowHubCard(
+                  careerId: careerId,
+                  gapBelow: AppSpacing.md,
+                ),
                 YouthReportPopup(careerId: careerId),
                 // Every tile must report an intrinsic height: no lists, no
                 // LayoutBuilder, no WholeText (see DashboardGrid).

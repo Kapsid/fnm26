@@ -31811,6 +31811,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} came through our youth sides, {apps} youth matches in all, and has now played for the senior team.'**
   String msgYouthDebutBody(String name, int apps);
+
+  /// Title of one youth side's own hub, e.g. 'U-21 hub'.
+  ///
+  /// In en, this message translates to:
+  /// **'{team} hub'**
+  String youthSideHubTitle(String team);
+
+  /// Youth side hub: heading over the side's next match.
+  ///
+  /// In en, this message translates to:
+  /// **'Next match'**
+  String get youthSideNextMatch;
+
+  /// Button: a youth match the manager took over is handed back to the federation's coach, who plays it now.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the coach play it'**
+  String get youthLetCoachPlay;
+
+  /// Youth side hub: the next match is today and waits for the manager.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you today'**
+  String get youthMatchWaiting;
+
+  /// Youth side hub: the manager will play this coming youth match himself.
+  ///
+  /// In en, this message translates to:
+  /// **'You play this one'**
+  String get youthMatchYouPlay;
+
+  /// Youth side hub: the federation's coach will play this coming youth match.
+  ///
+  /// In en, this message translates to:
+  /// **'The coach plays this one'**
+  String get youthMatchCoachPlays;
+
+  /// Youth side hub: the manager's assistant will play this coming youth match.
+  ///
+  /// In en, this message translates to:
+  /// **'Your assistant plays this one'**
+  String get youthMatchAssistantPlays;
+
+  /// Youth side hub: heading over the side's latest results.
+  ///
+  /// In en, this message translates to:
+  /// **'Last results'**
+  String get youthLastResults;
+
+  /// Youth side hub, squad status: how many of the side's players are injured.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No injuries} one{1 injured} other{{count} injured}}'**
+  String youthInjuredCount(int count);
+
+  /// Youth side hub, squad status: an injured player's line, how many matches he misses.
+  ///
+  /// In en, this message translates to:
+  /// **'Out for {count, plural, one{1 match} other{{count} matches}}'**
+  String youthInjuredRow(int count);
+
+  /// Youth side hub: heading over the coach's report on the side's latest match.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach\'s report'**
+  String get youthCoachReportTitle;
+
+  /// Youth side hub: no coach's report yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No report yet. It arrives after the side\'s next match.'**
+  String get youthNoReport;
+
+  /// Youth side hub: link to the youth championship's full tables and knockout bracket.
+  ///
+  /// In en, this message translates to:
+  /// **'Table and bracket'**
+  String get youthFullTable;
+
+  /// Youth side hub and team page: under the coach / I run it switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch any time. It counts from the side\'s next unplayed match.'**
+  String get youthRunChangeNote;
+
+  /// Youth team page switch: the manager's assistant plays the matches of a side the manager runs.
+  ///
+  /// In en, this message translates to:
+  /// **'My assistant plays my matches'**
+  String get youthAssistantPlaysToggle;
+
+  /// Youth team page: under the assistant switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: the calendar stops on each match day so you can play it'**
+  String get youthAssistantPlaysSub;
+
+  /// Senior hub, youth strip: how long until the next youth match.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Today} one{In 1 day} other{In {count} days}}'**
+  String youthNextWindowDays(int count);
+
+  /// Senior hub: the card of the youth sides' next matches and the countdown to them.
+  ///
+  /// In en, this message translates to:
+  /// **'Next youth window'**
+  String get youthNextWindowTitle;
+
+  /// Hub main action: a youth match waiting for the manager today, e.g. 'Play U-21 against Spain'.
+  ///
+  /// In en, this message translates to:
+  /// **'Play {team} against {opponent}'**
+  String hubEventYouthMatch(String team, String opponent);
+
+  /// Youth side hub, top scorers: nobody has scored yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet'**
+  String get youthNoGoals;
+
+  /// Snack bar: the manager handed a youth side to the federation's coach.
+  ///
+  /// In en, this message translates to:
+  /// **'The coach runs the {team} from its next match'**
+  String youthRunChangedCoach(String team);
+
+  /// Snack bar: the manager took charge of a youth side himself.
+  ///
+  /// In en, this message translates to:
+  /// **'You run the {team} from its next match'**
+  String youthRunChangedMine(String team);
 }
 
 class _AppLocalizationsDelegate

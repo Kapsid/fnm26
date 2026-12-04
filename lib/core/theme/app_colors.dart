@@ -91,6 +91,17 @@ abstract final class AppColors {
   /// finals without having qualified, so neither green nor yellow.
   static const hostPlace = Color(0xFF6FA8FF);
 
+  // --- Youth sides (1.2.0) ---------------------------------------------------
+  /// The U-21 side's accent: a cool teal, its badge, header band and
+  /// calendar marks. Apart from [positive] green and the blues above.
+  static const youthU21 = Color(0xFF45C4C9);
+
+  /// The U-19 side's accent: a soft violet, nothing else in the app uses it.
+  static const youthU19 = Color(0xFFB39CF5);
+
+  /// Text on a youth accent fill.
+  static const onYouth = Color(0xFF10181C);
+
   // --- Rating / performance marks (match & player ratings) -----------------
   // One scale, used app-wide. Previously these three hexes were copy-pasted
   // into every screen that drew a rating pill; read [ratingColor] instead.

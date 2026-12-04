@@ -21101,4 +21101,113 @@ class AppLocalizationsPl extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$name przeszedł przez nasze młodzieżówki, łącznie mecze $apps, a teraz zagrał w pierwszej reprezentacji.';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return 'Centrum $team';
+  }
+
+  @override
+  String get youthSideNextMatch => 'Następny mecz';
+
+  @override
+  String get youthLetCoachPlay => 'Niech zagra trener';
+
+  @override
+  String get youthMatchWaiting => 'Czeka na ciebie dziś';
+
+  @override
+  String get youthMatchYouPlay => 'Ten mecz prowadzisz ty';
+
+  @override
+  String get youthMatchCoachPlays => 'Ten mecz prowadzi trener';
+
+  @override
+  String get youthMatchAssistantPlays => 'Ten mecz prowadzi twój asystent';
+
+  @override
+  String get youthLastResults => 'Ostatnie wyniki';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kontuzjowanych',
+      many: '$count kontuzjowanych',
+      few: '$count kontuzjowanych',
+      one: '1 kontuzjowany',
+      zero: 'Brak kontuzji',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pauzuje $count meczu',
+      many: 'Pauzuje $count meczów',
+      few: 'Pauzuje $count mecze',
+      one: 'Pauzuje 1 mecz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'Raport trenera';
+
+  @override
+  String get youthNoReport =>
+      'Na razie brak raportu. Przyjdzie po następnym meczu drużyny.';
+
+  @override
+  String get youthFullTable => 'Tabela i drabinka';
+
+  @override
+  String get youthRunChangeNote =>
+      'Zmieniaj w dowolnej chwili. Liczy się od następnego meczu.';
+
+  @override
+  String get youthAssistantPlaysToggle => 'Mój asystent prowadzi moje mecze';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'Wyłączone: kalendarz staje w każdy dzień meczowy, żebyś go rozegrał';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Za $count dnia',
+      many: 'Za $count dni',
+      few: 'Za $count dni',
+      one: 'Za 1 dzień',
+      zero: 'Dziś',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'Następne okno młodzieżowe';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return 'Zagraj $team przeciw $opponent';
+  }
+
+  @override
+  String get youthNoGoals => 'Na razie bez goli';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'Trener prowadzi $team od następnego meczu';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return 'Prowadzisz $team od następnego meczu';
+  }
 }

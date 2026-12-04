@@ -20,7 +20,10 @@ import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart';
 import 'package:fnm/features/squad/youth_competition_providers.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/squad/youth_match_host.dart';
+import 'package:fnm/features/squad/youth_side_hub_screen.dart';
+import 'package:fnm/features/squad/youth_side_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
@@ -62,6 +65,19 @@ class YouthPendingMatchCard extends ConsumerWidget {
     final opponent =
         view?.nations[TeamId.nationOf(f.home == mine ? f.away : f.home)];
     final ml = MaterialLocalizations.of(context);
+    final level = TeamId.levelOf(mine);
+    final accent = youthAccent(level);
+    // A coach-run side's match he took over once goes back to the coach;
+    // a side he runs, to his assistant.
+    final coachRuns =
+        ref
+            .watch(youthTeamsProvider(careerId))
+            .valueOrNull
+            ?.where((t) => t.teamId == mine)
+            .firstOrNull
+            ?.setup
+            .hasCoach ??
+        false;
     return Padding(
       padding: EdgeInsets.only(
         top: gapAbove ? AppSpacing.md : 0,
@@ -69,12 +85,19 @@ class YouthPendingMatchCard extends ConsumerWidget {
       ),
       child: AppCard(
         key: cardKey,
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.6)),
+        border: Border.all(color: accent, width: 1.5),
+        color: Color.alphaBlend(
+          accent.withValues(alpha: 0.08),
+          AppColors.surfaceContainer,
+        ),
+        onTap: () => context.push(youthSideRoute(careerId, level)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
               children: [
+                YouthLevelBadge(level),
+                const SizedBox(width: AppSpacing.sm),
                 if (opponent != null) ...[
                   SizedBox(
                     width: 28,
@@ -85,7 +108,7 @@ class YouthPendingMatchCard extends ConsumerWidget {
                 ],
                 Expanded(
                   child: Text(
-                    '${_side(l, mine)} · ${opponent?.name ?? ''}',
+                    opponent?.name ?? '',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.titleMedium,
@@ -116,7 +139,7 @@ class YouthPendingMatchCard extends ConsumerWidget {
                     key: assistantKey,
                     onPressed: () => unawaited(_letAssistantPlay(ref, f)),
                     child: Text(
-                      l.youthLetAssistantPlay,
+                      coachRuns ? l.youthLetCoachPlay : l.youthLetAssistantPlay,
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -125,7 +148,8 @@ class YouthPendingMatchCard extends ConsumerWidget {
                 Expanded(
                   child: PrimaryButton(
                     key: takeOverKey,
-                    label: l.youthTakeOverMatch,
+                    label: l.tourSharedPlay,
+                    icon: Icons.play_arrow_rounded,
                     onPressed: () => context.go(
                       '${Routes.youthMatch}?careerId=$careerId'
                       '&fixtureId=${f.id}',
@@ -142,6 +166,7 @@ class YouthPendingMatchCard extends ConsumerWidget {
 
   Future<void> _letAssistantPlay(WidgetRef ref, YouthMatch f) async {
     await ref.read(youthSeasonServiceProvider).quickSim(careerId, f.id);
+    invalidateYouthSide(ref, careerId);
     ref
       ..invalidate(youthPendingMatchProvider(careerId))
       ..invalidate(youthCompetitionsViewProvider(careerId))

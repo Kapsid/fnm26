@@ -16,6 +16,7 @@ import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/features/federation/youth_teams_card.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
+import 'package:fnm/shared/widgets/app_segmented_tabs.dart';
 
 import '../helpers/seeded_save.dart';
 
@@ -42,7 +43,13 @@ void main() {
     expect(find.text(enL.youthNextMatchesEmpty), findsOneWidget);
     expect(tester.takeException(), isNull);
     // The U-21 page: who runs it and the instructions.
-    await tester.tap(find.text(enL.teamU21Label).first);
+    // The U-21 tab (its card opens the side's own hub).
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AppSegmentedTabBar),
+        matching: find.text(enL.teamU21Label),
+      ),
+    );
     await settle(tester);
     expect(find.text(enL.youthInstructionsTitle), findsOneWidget);
     expect(find.text(enL.youthTacticFollowSenior), findsOneWidget);
@@ -151,7 +158,12 @@ void main() {
     final save = await seedSave(tester);
     final id = save.careerId;
     await open(tester, save, '${Routes.youthHub}?careerId=$id');
-    await tester.tap(find.text(enL.teamU19Label).first);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AppSegmentedTabBar),
+        matching: find.text(enL.teamU19Label),
+      ),
+    );
     await settle(tester);
     expect(find.text(enL.youthTeamRunByYou), findsOneWidget);
     await tester.tap(

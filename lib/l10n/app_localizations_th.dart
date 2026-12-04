@@ -20542,4 +20542,103 @@ class AppLocalizationsTh extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$name ผ่านทีมเยาวชนของเรามา รวม $apps นัด และตอนนี้ได้ลงเล่นให้ทีมชุดใหญ่แล้ว';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return 'ศูนย์ $team';
+  }
+
+  @override
+  String get youthSideNextMatch => 'นัดถัดไป';
+
+  @override
+  String get youthLetCoachPlay => 'ให้โค้ชคุมเกมนี้';
+
+  @override
+  String get youthMatchWaiting => 'รอคุณอยู่วันนี้';
+
+  @override
+  String get youthMatchYouPlay => 'นัดนี้คุณคุมเอง';
+
+  @override
+  String get youthMatchCoachPlays => 'นัดนี้โค้ชคุม';
+
+  @override
+  String get youthMatchAssistantPlays => 'นัดนี้ผู้ช่วยของคุณคุม';
+
+  @override
+  String get youthLastResults => 'ผลการแข่งขันล่าสุด';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'บาดเจ็บ $count คน',
+      zero: 'ไม่มีผู้บาดเจ็บ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'พัก $count นัด',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'รายงานของโค้ช';
+
+  @override
+  String get youthNoReport => 'ยังไม่มีรายงาน จะมาหลังนัดถัดไปของทีม';
+
+  @override
+  String get youthFullTable => 'ตารางคะแนนและสายการแข่งขัน';
+
+  @override
+  String get youthRunChangeNote =>
+      'เปลี่ยนได้ทุกเมื่อ มีผลตั้งแต่นัดถัดไปที่ยังไม่ได้เล่น';
+
+  @override
+  String get youthAssistantPlaysToggle => 'ให้ผู้ช่วยคุมเกมของฉัน';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'ปิด: ปฏิทินจะหยุดทุกวันแข่งเพื่อให้คุณคุมเกมเอง';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'อีก $count วัน',
+      zero: 'วันนี้',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'ช่วงแข่งเยาวชนถัดไป';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return 'คุมเกม $team พบ $opponent';
+  }
+
+  @override
+  String get youthNoGoals => 'ยังไม่มีประตู';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'โค้ชคุม $team ตั้งแต่นัดถัดไป';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return 'คุณคุม $team ตั้งแต่นัดถัดไป';
+  }
 }

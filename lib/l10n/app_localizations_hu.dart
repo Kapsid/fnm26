@@ -20843,4 +20843,107 @@ class AppLocalizationsHu extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$name a mi utánpótlás-válogatottjainkon nőtt fel, összesen $apps meccsel, és most a felnőtt válogatottban is pályára lépett.';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return '$team központ';
+  }
+
+  @override
+  String get youthSideNextMatch => 'Következő meccs';
+
+  @override
+  String get youthLetCoachPlay => 'Játssza le az edző';
+
+  @override
+  String get youthMatchWaiting => 'Ma rád vár';
+
+  @override
+  String get youthMatchYouPlay => 'Ezt te irányítod';
+
+  @override
+  String get youthMatchCoachPlays => 'Ezt az edző irányítja';
+
+  @override
+  String get youthMatchAssistantPlays => 'Ezt a segítőd irányítja';
+
+  @override
+  String get youthLastResults => 'Legutóbbi eredmények';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sérült',
+      one: '1 sérült',
+      zero: 'Nincs sérült',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meccset kihagy',
+      one: '1 meccset kihagy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'Az edző jelentése';
+
+  @override
+  String get youthNoReport =>
+      'Még nincs jelentés. A csapat következő meccse után érkezik.';
+
+  @override
+  String get youthFullTable => 'Tabella és ágrajz';
+
+  @override
+  String get youthRunChangeNote =>
+      'Bármikor válthatsz. A következő lejátszatlan meccstől számít.';
+
+  @override
+  String get youthAssistantPlaysToggle => 'A segítőm irányítja a meccseimet';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'Kikapcsolva: a naptár minden meccsnapon megáll, hogy lejátszhasd';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nap múlva',
+      one: '1 nap múlva',
+      zero: 'Ma',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'Következő utánpótlás-ablak';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return '$team meccs $opponent ellen';
+  }
+
+  @override
+  String get youthNoGoals => 'Még nincs gól';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'Az edző irányítja a(z) $team csapatot a következő meccstől';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return 'A következő meccstől te irányítod a(z) $team csapatot';
+  }
 }

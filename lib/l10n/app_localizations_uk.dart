@@ -21233,4 +21233,113 @@ class AppLocalizationsUk extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$name пройшов наші молодіжні збірні, усього матчів $apps, і тепер зіграв за першу збірну.';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return 'Центр $team';
+  }
+
+  @override
+  String get youthSideNextMatch => 'Наступний матч';
+
+  @override
+  String get youthLetCoachPlay => 'Хай зіграє тренер';
+
+  @override
+  String get youthMatchWaiting => 'Чекає на вас сьогодні';
+
+  @override
+  String get youthMatchYouPlay => 'Цей матч ведете ви';
+
+  @override
+  String get youthMatchCoachPlays => 'Цей матч веде тренер';
+
+  @override
+  String get youthMatchAssistantPlays => 'Цей матч веде ваш асистент';
+
+  @override
+  String get youthLastResults => 'Останні результати';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count травмованих',
+      many: '$count травмованих',
+      few: '$count травмовані',
+      one: '$count травмований',
+      zero: 'Травмованих немає',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Пропустить $count матчу',
+      many: 'Пропустить $count матчів',
+      few: 'Пропустить $count матчі',
+      one: 'Пропустить $count матч',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'Звіт тренера';
+
+  @override
+  String get youthNoReport =>
+      'Звіту поки немає. Він прийде після наступного матчу команди.';
+
+  @override
+  String get youthFullTable => 'Таблиця і сітка';
+
+  @override
+  String get youthRunChangeNote =>
+      'Змінюйте будь-коли. Діє з наступного незіграного матчу.';
+
+  @override
+  String get youthAssistantPlaysToggle => 'Мої матчі веде асистент';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'Вимкнено: календар зупиняється в кожен матчевий день, щоб ви зіграли';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Через $count дня',
+      many: 'Через $count днів',
+      few: 'Через $count дні',
+      one: 'Через $count день',
+      zero: 'Сьогодні',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'Наступне молодіжне вікно';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return 'Зіграти $team проти $opponent';
+  }
+
+  @override
+  String get youthNoGoals => 'Голів поки немає';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'Тренер веде $team з наступного матчу';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return 'Ви ведете $team з наступного матчу';
+  }
 }

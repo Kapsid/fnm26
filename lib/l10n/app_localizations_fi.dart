@@ -20973,4 +20973,107 @@ class AppLocalizationsFi extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$name nousi nuorisojoukkueidemme kautta, yhteensä $apps ottelua, ja on nyt pelannut A-maajoukkueessa.';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return '$team-keskus';
+  }
+
+  @override
+  String get youthSideNextMatch => 'Seuraava ottelu';
+
+  @override
+  String get youthLetCoachPlay => 'Anna valmentajan pelata se';
+
+  @override
+  String get youthMatchWaiting => 'Odottaa sinua tänään';
+
+  @override
+  String get youthMatchYouPlay => 'Tämän valmennat sinä';
+
+  @override
+  String get youthMatchCoachPlays => 'Tämän valmentaa valmentaja';
+
+  @override
+  String get youthMatchAssistantPlays => 'Tämän valmentaa apulaisesi';
+
+  @override
+  String get youthLastResults => 'Viimeisimmät tulokset';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count loukkaantunutta',
+      one: '1 loukkaantunut',
+      zero: 'Ei loukkaantuneita',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sivussa $count ottelua',
+      one: 'Sivussa 1 ottelun',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'Valmentajan raportti';
+
+  @override
+  String get youthNoReport =>
+      'Ei vielä raporttia. Se tulee joukkueen seuraavan ottelun jälkeen.';
+
+  @override
+  String get youthFullTable => 'Sarjataulukko ja pudotuspelit';
+
+  @override
+  String get youthRunChangeNote =>
+      'Vaihda milloin vain. Muutos koskee seuraavaa pelaamatonta ottelua.';
+
+  @override
+  String get youthAssistantPlaysToggle => 'Apulaiseni valmentaa otteluni';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'Pois: kalenteri pysähtyy jokaisena ottelupäivänä, jotta pelaat itse';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count päivän päästä',
+      one: '1 päivän päästä',
+      zero: 'Tänään',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'Seuraava nuorten ikkuna';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return 'Pelaa $team vastaan $opponent';
+  }
+
+  @override
+  String get youthNoGoals => 'Ei vielä maaleja';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'Valmentaja johtaa $team-joukkuetta seuraavasta ottelusta';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return 'Johdat $team-joukkuetta seuraavasta ottelusta';
+  }
 }

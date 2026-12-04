@@ -76,10 +76,12 @@ import 'package:fnm/features/shell/tablet_shell.dart';
 import 'package:fnm/features/squad/camp_scandal_screen.dart';
 import 'package:fnm/features/squad/injury_cover_screen.dart';
 import 'package:fnm/features/squad/training_camp_screen.dart';
+import 'package:fnm/features/squad/youth_competition_screen.dart';
 import 'package:fnm/features/squad/youth_history_screen.dart';
 import 'package:fnm/features/squad/youth_match_host.dart';
 import 'package:fnm/features/squad/youth_pool_screen.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
+import 'package:fnm/features/squad/youth_side_hub_screen.dart';
 import 'package:fnm/features/squad/youth_team_overrides.dart';
 import 'package:fnm/features/stats/team_stats_screen.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart';
@@ -269,6 +271,15 @@ abstract final class Routes {
   /// The youth sides' history: records, titles, best players, graduates
   /// and the roll of honour. Expects `?careerId=`.
   static const youthHistory = '/youth-history';
+
+  /// One youth side's own hub: its next match, group, results, squad
+  /// status and the coach / I run it switch. Expects `?careerId=` and
+  /// `&team=u21|u19`.
+  static const youthSide = '/youth-side';
+
+  /// The youth championship a side is playing: every group and the
+  /// knockout rounds. Expects `?careerId=` and `&team=u21|u19`.
+  static const youthCompetition = '/youth-competition';
 
   /// The social feed.
   static const y = '/y';
@@ -834,6 +845,27 @@ final routerProvider = Provider<GoRouter>((ref) {
       builder: (context, state) => YouthHubScreen(
         careerId:
             int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        initialTab: int.tryParse(state.uri.queryParameters['tab'] ?? '') ?? 0,
+      ),
+    ),
+    GoRoute(
+      path: Routes.youthSide,
+      builder: (context, state) => YouthSideHubScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        level: state.uri.queryParameters[teamQueryParam] == 'u19'
+            ? TeamLevel.u19
+            : TeamLevel.u21,
+      ),
+    ),
+    GoRoute(
+      path: Routes.youthCompetition,
+      builder: (context, state) => YouthCompetitionScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        level: state.uri.queryParameters[teamQueryParam] == 'u19'
+            ? TeamLevel.u19
+            : TeamLevel.u21,
       ),
     ),
     GoRoute(

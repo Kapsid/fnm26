@@ -20808,4 +20808,104 @@ class AppLocalizationsTr extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$name altyapı milli takımlarımızdan geldi, toplam $apps maç, ve artık A milli takımda da oynadı.';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return '$team merkezi';
+  }
+
+  @override
+  String get youthSideNextMatch => 'Sıradaki maç';
+
+  @override
+  String get youthLetCoachPlay => 'Antrenör oynatsın';
+
+  @override
+  String get youthMatchWaiting => 'Bugün seni bekliyor';
+
+  @override
+  String get youthMatchYouPlay => 'Bu maçı sen yönetiyorsun';
+
+  @override
+  String get youthMatchCoachPlays => 'Bu maçı antrenör yönetiyor';
+
+  @override
+  String get youthMatchAssistantPlays => 'Bu maçı yardımcın yönetiyor';
+
+  @override
+  String get youthLastResults => 'Son sonuçlar';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sakat',
+      zero: 'Sakat yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count maç yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'Antrenör raporu';
+
+  @override
+  String get youthNoReport =>
+      'Henüz rapor yok. Takımın sıradaki maçından sonra gelir.';
+
+  @override
+  String get youthFullTable => 'Puan durumu ve eşleşmeler';
+
+  @override
+  String get youthRunChangeNote =>
+      'İstediğin zaman değiştir. Oynanmamış sıradaki maçtan itibaren geçerli.';
+
+  @override
+  String get youthAssistantPlaysToggle => 'Maçlarımı yardımcım yönetsin';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'Kapalı: takvim her maç gününde durur, maçı sen oynarsın';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün sonra',
+      zero: 'Bugün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'Sıradaki genç takım dönemi';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return '$team, $opponent karşısında: maçı oyna';
+  }
+
+  @override
+  String get youthNoGoals => 'Henüz gol yok';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'Antrenör $team takımını sıradaki maçtan itibaren yönetiyor';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return '$team takımını sıradaki maçtan itibaren sen yönetiyorsun';
+  }
 }

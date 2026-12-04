@@ -13,6 +13,7 @@ import 'package:fnm/core/util/nation_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
@@ -42,6 +43,10 @@ import 'package:fnm/features/manager/manager_providers.dart';
 import 'package:fnm/features/press/press_copy.dart';
 import 'package:fnm/features/press/press_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
+import 'package:fnm/features/squad/youth_competition_cards.dart'
+    show youthEditionLabel;
+import 'package:fnm/features/squad/youth_competition_providers.dart'
+    show youthPendingMatchProvider;
 import 'package:fnm/features/squad/camp_scandal_providers.dart';
 import 'package:fnm/features/squad/grievance_providers.dart';
 import 'package:fnm/features/squad/injury_cover_providers.dart';
@@ -97,6 +102,10 @@ enum HubEventKind {
   /// Who runs the youth teams (1.2.0, behind its flag): offered once to a
   /// save that owes the choice, right after the budget.
   youthSetup,
+
+  /// A youth match waiting for the manager today (1.2.0): opens the side's
+  /// own hub, to play it or let the coach (or the assistant) play it.
+  youthMatch,
 
   /// The cycle's general sponsor offers, left open after the budget: sign
   /// one or none. Only a save from before the sponsor existed, caught
@@ -483,6 +492,38 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
       icon: Icons.stadium_rounded,
       route: '${Routes.budgetSetup}?careerId=$careerId&grant=1',
     );
+  }
+
+  // 1b-iii. A youth match waiting for the manager today (1.2.0): a side he
+  //         runs and plays himself, or a match he took over. The clock
+  //         stopped on its day for it, so it is the main action, not a card
+  //         under some other step that would carry the clock past it and
+  //         leave it to the assistant (owner, 2026-12-04: "I don't see the
+  //         next match"). It opens the side's own hub, where he plays it or
+  //         lets the coach (or the assistant) play it; the card under the
+  //         button offers the same.
+  if (ref.watch(youthTeamsEnabledProvider)) {
+    final youth = await ref.watch(youthPendingMatchProvider(careerId).future);
+    if (youth != null) {
+      final mine = TeamId.nationOf(youth.home) == hub.career.nationId
+          ? youth.home
+          : youth.away;
+      final level = TeamId.levelOf(mine);
+      final opponent =
+          hub.nations[TeamId.nationOf(
+            mine == youth.home ? youth.away : youth.home,
+          )];
+      return HubEvent(
+        kind: HubEventKind.youthMatch,
+        label: l.hubEventYouthMatch(
+          level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label,
+          opponent?.name ?? '',
+        ),
+        icon: Icons.sports_soccer_rounded,
+        route: '${Routes.youthSide}?careerId=$careerId&team=${level.name}',
+        subtitle: youthEditionLabel(l, youth.edition),
+      );
+    }
   }
 
   // 1c. A campaign's goal is settled: its verdict, once, as soon as it is in

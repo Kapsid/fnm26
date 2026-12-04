@@ -20804,4 +20804,104 @@ class AppLocalizationsId extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$name lahir dari tim muda kita, $apps laga semuanya, dan kini sudah bermain untuk tim senior.';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return 'Pusat $team';
+  }
+
+  @override
+  String get youthSideNextMatch => 'Laga berikutnya';
+
+  @override
+  String get youthLetCoachPlay => 'Biarkan pelatih memainkannya';
+
+  @override
+  String get youthMatchWaiting => 'Menunggumu hari ini';
+
+  @override
+  String get youthMatchYouPlay => 'Kamu yang memimpin laga ini';
+
+  @override
+  String get youthMatchCoachPlays => 'Pelatih yang memimpin laga ini';
+
+  @override
+  String get youthMatchAssistantPlays => 'Asistenmu yang memimpin laga ini';
+
+  @override
+  String get youthLastResults => 'Hasil terakhir';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cedera',
+      zero: 'Tidak ada cedera',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Absen $count laga',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'Laporan pelatih';
+
+  @override
+  String get youthNoReport =>
+      'Belum ada laporan. Laporan datang setelah laga tim berikutnya.';
+
+  @override
+  String get youthFullTable => 'Klasemen dan bagan';
+
+  @override
+  String get youthRunChangeNote =>
+      'Ganti kapan saja. Berlaku mulai laga berikutnya yang belum dimainkan.';
+
+  @override
+  String get youthAssistantPlaysToggle => 'Asistenku memimpin laga-lagaku';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'Mati: kalender berhenti di setiap hari laga agar kamu bisa memainkannya';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hari lagi',
+      zero: 'Hari ini',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'Jendela usia muda berikutnya';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return 'Mainkan $team melawan $opponent';
+  }
+
+  @override
+  String get youthNoGoals => 'Belum ada gol';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'Pelatih memimpin $team mulai laga berikutnya';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return 'Kamu memimpin $team mulai laga berikutnya';
+  }
 }

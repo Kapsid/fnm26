@@ -9,9 +9,10 @@ part of 'youth_screen.dart';
 /// sortable grids), the picked boy's card in the pane beside them, the way
 /// to the youth setup in the heading.
 class _YouthHubTabletLayout extends ConsumerStatefulWidget {
-  const _YouthHubTabletLayout({required this.careerId});
+  const _YouthHubTabletLayout({required this.careerId, this.initialTab = 0});
 
   final int careerId;
+  final int initialTab;
 
   @override
   ConsumerState<_YouthHubTabletLayout> createState() =>
@@ -40,6 +41,7 @@ class _YouthHubTabletLayoutState extends ConsumerState<_YouthHubTabletLayout> {
     };
     return DefaultTabController(
       length: 5,
+      initialIndex: widget.initialTab,
       child: TabletPage(
         scaffoldKey: YouthHubScreen.tabletLayoutKey,
         title: l.youthHubTitle,

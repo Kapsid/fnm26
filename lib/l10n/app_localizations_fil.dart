@@ -20932,4 +20932,108 @@ class AppLocalizationsFil extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return 'Dumaan si $name sa ating mga koponang pangkabataan, $apps laro lahat, at naglaro na siya para sa senior na koponan.';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return 'Hub ng $team';
+  }
+
+  @override
+  String get youthSideNextMatch => 'Susunod na laban';
+
+  @override
+  String get youthLetCoachPlay => 'Hayaang ang coach ang maglaro';
+
+  @override
+  String get youthMatchWaiting => 'Naghihintay sa iyo ngayon';
+
+  @override
+  String get youthMatchYouPlay => 'Ikaw ang hahawak nito';
+
+  @override
+  String get youthMatchCoachPlays => 'Ang coach ang hahawak nito';
+
+  @override
+  String get youthMatchAssistantPlays => 'Ang assistant mo ang hahawak nito';
+
+  @override
+  String get youthLastResults => 'Mga huling resulta';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count injured',
+      one: '1 injured',
+      zero: 'Walang injured',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Wala sa $count laban',
+      one: 'Wala sa 1 laban',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'Ulat ng coach';
+
+  @override
+  String get youthNoReport =>
+      'Wala pang ulat. Darating ito pagkatapos ng susunod na laban ng koponan.';
+
+  @override
+  String get youthFullTable => 'Talaan at bracket';
+
+  @override
+  String get youthRunChangeNote =>
+      'Palitan kahit kailan. Bibilang ito mula sa susunod na laban.';
+
+  @override
+  String get youthAssistantPlaysToggle =>
+      'Ang assistant ko ang hahawak ng mga laban ko';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'Off: hihinto ang kalendaryo sa bawat araw ng laban para malaro mo';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sa loob ng $count araw',
+      one: 'Sa loob ng 1 araw',
+      zero: 'Ngayon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'Susunod na youth window';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return 'Laruin ang $team laban sa $opponent';
+  }
+
+  @override
+  String get youthNoGoals => 'Wala pang gol';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'Ang coach ang hahawak sa $team mula sa susunod na laban';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return 'Ikaw ang hahawak sa $team mula sa susunod na laban';
+  }
 }

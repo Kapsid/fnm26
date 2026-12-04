@@ -441,4 +441,80 @@ void main() {
     expect(u21.edition, isNotNull);
     expect(u21.table, isNotEmpty);
   }, timeout: const Timeout(Duration(minutes: 3)));
+
+  test(
+    'who runs a side switches both ways mid-tournament, from the next '
+    'unplayed match',
+    () async {
+      final s = await _save();
+      final id = s.career.id;
+      final team = TeamId.of(s.career.nationId, TeamLevel.u21);
+      final teams = s.c.read(youthTeamRepositoryProvider);
+      final repo = s.c.read(youthCompetitionRepositoryProvider);
+      final youth = s.c.read(youthSeasonServiceProvider);
+      Future<void> runBy(YouthRunBy by) async =>
+          teams.save(id, team, (await teams.setup(id, team)).runningBy(by));
+      Future<List<YouthMatch>> played() async => [
+        for (final f in await repo.fixturesForTeam(id, team))
+          if (f.played) f,
+      ];
+
+      // "I'll run it myself": his first qualifier waits for him on its day.
+      await runBy(YouthRunBy.manager);
+      expect((await teams.setup(id, team)).managerPlays, isTrue);
+      var career = await _advanceUntil(
+        s,
+        (c) async => await youth.pendingManagerMatch(c.id) != null,
+        max: 40,
+      );
+      final first = (await youth.pendingManagerMatch(career.id))!;
+      expect(first.involves(team), isTrue);
+      expect(await played(), isEmpty);
+
+      // Handed to the coach with that match waiting: it is no longer his,
+      // and the coach plays it and the next one; nothing waits.
+      await runBy(YouthRunBy.coach);
+      expect(await youth.pendingManagerMatch(id), isNull);
+      career = await _advanceUntil(
+        s,
+        (c) async => (await played()).length >= 2,
+        max: 40,
+      );
+      final byCoach = await played();
+      expect(byCoach.first.id, first.id);
+      expect(
+        byCoach.every((f) => f.playedBy == YouthPlayedBy.coach),
+        isTrue,
+      );
+
+      // The one-off take-over stays: the coach's next match waits for him.
+      final next = (await repo.fixturesForTeam(
+        id,
+        team,
+      )).firstWhere((f) => !f.played);
+      await youth.setTakeOver(next.id, takeOver: true);
+      career = await _advanceUntil(
+        s,
+        (c) async => await youth.pendingManagerMatch(c.id) != null,
+        max: 40,
+      );
+      expect((await youth.pendingManagerMatch(career.id))!.id, next.id);
+      await youth.quickSim(career.id, next.id);
+      expect((await repo.byId(next.id))!.playedBy, YouthPlayedBy.coach);
+
+      // And back to him: the side's next unplayed match waits again.
+      await runBy(YouthRunBy.manager);
+      final before = (await played()).length;
+      career = await _advanceUntil(
+        s,
+        (c) async => await youth.pendingManagerMatch(c.id) != null,
+        max: 60,
+      );
+      final again = await youth.pendingManagerMatch(career.id);
+      expect(again, isNotNull);
+      expect(again!.involves(team), isTrue);
+      expect((await played()).length, before);
+    },
+    timeout: const Timeout(Duration(minutes: 4)),
+  );
 }

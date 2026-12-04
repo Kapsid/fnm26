@@ -20742,4 +20742,104 @@ class AppLocalizationsVi extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$name trưởng thành từ các đội trẻ của chúng ta, tổng cộng $apps trận, và nay đã khoác áo đội tuyển quốc gia.';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return 'Trung tâm $team';
+  }
+
+  @override
+  String get youthSideNextMatch => 'Trận tiếp theo';
+
+  @override
+  String get youthLetCoachPlay => 'Để HLV chỉ đạo trận này';
+
+  @override
+  String get youthMatchWaiting => 'Đang chờ bạn hôm nay';
+
+  @override
+  String get youthMatchYouPlay => 'Trận này bạn chỉ đạo';
+
+  @override
+  String get youthMatchCoachPlays => 'Trận này HLV chỉ đạo';
+
+  @override
+  String get youthMatchAssistantPlays => 'Trận này trợ lý của bạn chỉ đạo';
+
+  @override
+  String get youthLastResults => 'Kết quả gần đây';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chấn thương',
+      zero: 'Không có chấn thương',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nghỉ $count trận',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'Báo cáo của HLV';
+
+  @override
+  String get youthNoReport =>
+      'Chưa có báo cáo. Báo cáo đến sau trận tiếp theo của đội.';
+
+  @override
+  String get youthFullTable => 'Bảng xếp hạng và nhánh đấu';
+
+  @override
+  String get youthRunChangeNote =>
+      'Đổi bất cứ lúc nào. Áp dụng từ trận chưa đá tiếp theo.';
+
+  @override
+  String get youthAssistantPlaysToggle => 'Trợ lý chỉ đạo các trận của tôi';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'Tắt: lịch dừng ở mỗi ngày thi đấu để bạn tự chỉ đạo';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Còn $count ngày',
+      zero: 'Hôm nay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'Đợt thi đấu trẻ tiếp theo';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return 'Chỉ đạo $team gặp $opponent';
+  }
+
+  @override
+  String get youthNoGoals => 'Chưa có bàn thắng';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'HLV dẫn dắt $team từ trận tiếp theo';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return 'Bạn dẫn dắt $team từ trận tiếp theo';
+  }
 }

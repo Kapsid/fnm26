@@ -20894,4 +20894,107 @@ class AppLocalizationsDa extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$name kom op gennem vores ungdomshold, $apps ungdomskampe i alt, og har nu spillet for A-landsholdet.';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return '$team-centralen';
+  }
+
+  @override
+  String get youthSideNextMatch => 'Næste kamp';
+
+  @override
+  String get youthLetCoachPlay => 'Lad træneren spille den';
+
+  @override
+  String get youthMatchWaiting => 'Venter på dig i dag';
+
+  @override
+  String get youthMatchYouPlay => 'Du står for denne';
+
+  @override
+  String get youthMatchCoachPlays => 'Træneren står for denne';
+
+  @override
+  String get youthMatchAssistantPlays => 'Din assistent står for denne';
+
+  @override
+  String get youthLastResults => 'Seneste resultater';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count skadede',
+      one: '1 skadet',
+      zero: 'Ingen skader',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ude i $count kampe',
+      one: 'Ude i 1 kamp',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'Trænerens rapport';
+
+  @override
+  String get youthNoReport =>
+      'Ingen rapport endnu. Den kommer efter holdets næste kamp.';
+
+  @override
+  String get youthFullTable => 'Stilling og knockout';
+
+  @override
+  String get youthRunChangeNote =>
+      'Skift når som helst. Det gælder fra holdets næste kamp.';
+
+  @override
+  String get youthAssistantPlaysToggle => 'Min assistent står for mine kampe';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'Fra: kalenderen stopper på hver kampdag, så du kan spille den';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Om $count dage',
+      one: 'Om 1 dag',
+      zero: 'I dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'Næste ungdomsvindue';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return 'Spil $team mod $opponent';
+  }
+
+  @override
+  String get youthNoGoals => 'Ingen mål endnu';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'Træneren leder $team fra næste kamp';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return 'Du leder $team fra næste kamp';
+  }
 }

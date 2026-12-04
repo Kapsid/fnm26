@@ -20971,4 +20971,107 @@ class AppLocalizationsBg extends AppLocalizations {
   String msgYouthDebutBody(String name, int apps) {
     return '$name мина през младежките ни отбори, общо $apps мача, и вече игра за първия отбор.';
   }
+
+  @override
+  String youthSideHubTitle(String team) {
+    return 'Център $team';
+  }
+
+  @override
+  String get youthSideNextMatch => 'Следващ мач';
+
+  @override
+  String get youthLetCoachPlay => 'Нека треньорът я изиграе';
+
+  @override
+  String get youthMatchWaiting => 'Чака те днес';
+
+  @override
+  String get youthMatchYouPlay => 'Този мач го водиш ти';
+
+  @override
+  String get youthMatchCoachPlays => 'Този мач го води треньорът';
+
+  @override
+  String get youthMatchAssistantPlays => 'Този мач го води помощникът ти';
+
+  @override
+  String get youthLastResults => 'Последни резултати';
+
+  @override
+  String youthInjuredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count контузени',
+      one: '1 контузен',
+      zero: 'Няма контузени',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String youthInjuredRow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Отсъства $count мача',
+      one: 'Отсъства 1 мач',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthCoachReportTitle => 'Доклад на треньора';
+
+  @override
+  String get youthNoReport =>
+      'Още няма доклад. Ще дойде след следващия мач на отбора.';
+
+  @override
+  String get youthFullTable => 'Класиране и елиминации';
+
+  @override
+  String get youthRunChangeNote =>
+      'Сменяй по всяко време. Важи от следващия неизигран мач.';
+
+  @override
+  String get youthAssistantPlaysToggle => 'Помощникът ми води моите мачове';
+
+  @override
+  String get youthAssistantPlaysSub =>
+      'Изключено: календарът спира на всеки мачов ден, за да го изиграеш';
+
+  @override
+  String youthNextWindowDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'След $count дни',
+      one: 'След 1 ден',
+      zero: 'Днес',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get youthNextWindowTitle => 'Следващ младежки прозорец';
+
+  @override
+  String hubEventYouthMatch(String team, String opponent) {
+    return 'Изиграй $team срещу $opponent';
+  }
+
+  @override
+  String get youthNoGoals => 'Още няма голове';
+
+  @override
+  String youthRunChangedCoach(String team) {
+    return 'Треньорът поема $team от следващия мач';
+  }
+
+  @override
+  String youthRunChangedMine(String team) {
+    return 'Ти поемаш $team от следващия мач';
+  }
 }
