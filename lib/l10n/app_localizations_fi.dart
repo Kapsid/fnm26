@@ -20280,6 +20280,19 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pitchViewImmersive => 'Mukaansatempaava näkymä';
 
   @override
+  String get settingsPitchPlayersTitle => 'Pelaajat hahmoina';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'Näytä pelaajat kentällä juoksevina jalkapalloilijoina paitojen sijaan.';
+
+  @override
+  String get pitchPlayersFigures => 'Näytä pelaajat hahmoina';
+
+  @override
+  String get pitchPlayersShirts => 'Näytä pelaajat paitoina';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Tyhjiä paikkoja: $stadium';
   }

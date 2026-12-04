@@ -20194,6 +20194,19 @@ class AppLocalizationsSv extends AppLocalizations {
   String get pitchViewImmersive => 'Uppslukande vy';
 
   @override
+  String get settingsPitchPlayersTitle => 'Spelare som figurer';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'Visa spelarna på planen som springande fotbollsspelare i stället för tröjor.';
+
+  @override
+  String get pitchPlayersFigures => 'Visa spelare som figurer';
+
+  @override
+  String get pitchPlayersShirts => 'Visa spelare som tröjor';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Tomma platser på $stadium';
   }

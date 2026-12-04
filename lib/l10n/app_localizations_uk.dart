@@ -20538,6 +20538,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String get pitchViewImmersive => 'Занурювальний вигляд';
 
   @override
+  String get settingsPitchPlayersTitle => 'Гравці фігурками';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'Показувати гравців на полі як футболістів, що біжать, замість футболок.';
+
+  @override
+  String get pitchPlayersFigures => 'Показати гравців фігурками';
+
+  @override
+  String get pitchPlayersShirts => 'Показати гравців футболками';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Порожні місця на стадіоні $stadium';
   }

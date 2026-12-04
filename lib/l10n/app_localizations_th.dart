@@ -19851,6 +19851,19 @@ class AppLocalizationsTh extends AppLocalizations {
   String get pitchViewImmersive => 'มุมมองแบบสมจริง';
 
   @override
+  String get settingsPitchPlayersTitle => 'แสดงผู้เล่นเป็นตัวคน';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'แสดงผู้เล่นบนสนามเป็นนักฟุตบอลที่กำลังวิ่งแทนเสื้อ';
+
+  @override
+  String get pitchPlayersFigures => 'แสดงผู้เล่นเป็นตัวคน';
+
+  @override
+  String get pitchPlayersShirts => 'แสดงผู้เล่นเป็นเสื้อ';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'ที่นั่งว่างที่ $stadium';
   }

@@ -30696,6 +30696,30 @@ abstract class AppLocalizations {
   /// **'Immersive view'**
   String get pitchViewImmersive;
 
+  /// Settings toggle title: draw the players on the 2D match pitch as little running footballers (on) or as shirt tokens (off).
+  ///
+  /// In en, this message translates to:
+  /// **'Players as figures'**
+  String get settingsPitchPlayersTitle;
+
+  /// Settings toggle description for drawing the players as running figures on the 2D match pitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the players on the match pitch as running footballers instead of shirts.'**
+  String get settingsPitchPlayersBlurb;
+
+  /// Tooltip of the match screen key that switches the 2D pitch players to running figures.
+  ///
+  /// In en, this message translates to:
+  /// **'Show players as figures'**
+  String get pitchPlayersFigures;
+
+  /// Tooltip of the match screen key that switches the 2D pitch players to shirt tokens.
+  ///
+  /// In en, this message translates to:
+  /// **'Show players as shirts'**
+  String get pitchPlayersShirts;
+
   /// Inbox title: the press after a home match played in a ground less than three quarters full.
   ///
   /// In en, this message translates to:

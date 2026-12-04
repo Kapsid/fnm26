@@ -20049,6 +20049,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pitchViewImmersive => 'Chế độ xem nhập vai';
 
   @override
+  String get settingsPitchPlayersTitle => 'Cầu thủ dạng hình người';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'Hiển thị cầu thủ trên sân là những cầu thủ đang chạy thay vì áo đấu.';
+
+  @override
+  String get pitchPlayersFigures => 'Hiển thị cầu thủ dạng hình người';
+
+  @override
+  String get pitchPlayersShirts => 'Hiển thị cầu thủ dạng áo đấu';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Ghế trống tại $stadium';
   }

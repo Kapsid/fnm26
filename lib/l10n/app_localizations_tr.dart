@@ -20117,6 +20117,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pitchViewImmersive => 'Sürükleyici görünüm';
 
   @override
+  String get settingsPitchPlayersTitle => 'Oyuncular figür olarak';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'Oyuncuları sahada forma yerine koşan futbolcular olarak gösterir.';
+
+  @override
+  String get pitchPlayersFigures => 'Oyuncuları figür olarak göster';
+
+  @override
+  String get pitchPlayersShirts => 'Oyuncuları forma olarak göster';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return '$stadium içinde boş koltuklar';
   }

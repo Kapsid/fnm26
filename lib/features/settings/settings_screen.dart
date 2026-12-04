@@ -19,6 +19,7 @@ import 'package:fnm/core/theme/text_size.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/onboarding/tour_providers.dart';
 import 'package:fnm/features/paywall/paywall_sheet.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
@@ -188,6 +189,8 @@ class SettingsScreen extends ConsumerWidget {
           SizedBox(height: AppSpacing.md),
           _FreeScopeCard(),
           SizedBox(height: AppSpacing.md),
+          PitchPlayersCard(),
+          SizedBox(height: AppSpacing.md),
           _FromDeveloperCard(),
           SizedBox(height: AppSpacing.md),
           _TourCard(),
@@ -327,6 +330,46 @@ class MatchSoundCard extends ConsumerWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// How the players are drawn on the match pitch: as running footballers
+/// (on, the default) or as shirts (off). Also on the match screen's key.
+class PitchPlayersCard extends ConsumerWidget {
+  const PitchPlayersCard({super.key});
+
+  static const Key toggleKey = Key('settings.pitchPlayers');
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final players =
+        ref.watch(pitchPlayersProvider).value ?? PitchPlayers.figures;
+    return AppCard(
+      padding: EdgeInsets.zero,
+      child: SwitchListTile(
+        key: toggleKey,
+        value: players == PitchPlayers.figures,
+        onChanged: (v) => ref
+            .read(pitchPlayersProvider.notifier)
+            .choose(v ? PitchPlayers.figures : PitchPlayers.shirts),
+        activeColor: AppColors.primary,
+        title: Text(
+          l.settingsPitchPlayersTitle,
+          style: AppTypography.bodyMedium,
+        ),
+        subtitle: Text(
+          l.settingsPitchPlayersBlurb,
+          style: AppTypography.labelSmall.copyWith(
+            color: AppColors.onSurfaceVariant,
+          ),
+        ),
+        secondary: const Icon(
+          Icons.directions_run_rounded,
+          color: AppColors.primary,
+        ),
       ),
     );
   }

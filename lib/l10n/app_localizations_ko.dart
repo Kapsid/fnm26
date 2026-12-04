@@ -19524,6 +19524,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pitchViewImmersive => '몰입형 보기';
 
   @override
+  String get settingsPitchPlayersTitle => '선수를 인물로 표시';
+
+  @override
+  String get settingsPitchPlayersBlurb => '경기장에서 선수를 유니폼 대신 달리는 선수 모습으로 표시합니다.';
+
+  @override
+  String get pitchPlayersFigures => '선수를 인물로 표시';
+
+  @override
+  String get pitchPlayersShirts => '선수를 유니폼으로 표시';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return '$stadium의 빈자리';
   }

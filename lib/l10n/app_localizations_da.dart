@@ -20201,6 +20201,19 @@ class AppLocalizationsDa extends AppLocalizations {
   String get pitchViewImmersive => 'Indlevende visning';
 
   @override
+  String get settingsPitchPlayersTitle => 'Spillere som figurer';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'Vis spillerne på banen som løbende fodboldspillere i stedet for trøjer.';
+
+  @override
+  String get pitchPlayersFigures => 'Vis spillere som figurer';
+
+  @override
+  String get pitchPlayersShirts => 'Vis spillere som trøjer';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Tomme pladser på $stadium';
   }

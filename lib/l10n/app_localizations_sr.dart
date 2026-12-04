@@ -20559,6 +20559,19 @@ class AppLocalizationsSr extends AppLocalizations {
   String get pitchViewImmersive => 'Имерзивни приказ';
 
   @override
+  String get settingsPitchPlayersTitle => 'Играчи као фигуре';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'Приказује играче на терену као фудбалере који трче уместо дресова.';
+
+  @override
+  String get pitchPlayersFigures => 'Прикажи играче као фигуре';
+
+  @override
+  String get pitchPlayersShirts => 'Прикажи играче као дресове';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Празна места на стадиону $stadium';
   }

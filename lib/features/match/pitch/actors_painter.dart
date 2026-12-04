@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_view_geometry.dart';
 import 'package:fnm/domain/services/match/stadium/daylight.dart';
+import 'package:fnm/features/match/pitch/figure_layer.dart';
 import 'package:fnm/features/match/pitch/immersive_detail.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
@@ -106,8 +107,9 @@ class CutTransition {
 }
 
 /// The moving part of the Pitch view: every player as a shirt token in his
-/// kit, his shadow, the ball and its shadow, and the names of the men the
-/// script tags, over the stadium image the view has already baked.
+/// kit (or, with [figures], as a running footballer: [FigureLayer]), his
+/// shadow, the ball and its shadow, and the names of the men the script
+/// tags, over the stadium image the view has already baked.
 ///
 /// Repaints on every tick of [clock]; nothing it draws is cached between
 /// frames except the text of numbers and names.
@@ -126,8 +128,17 @@ class ActorsPainter extends CustomPainter {
     this.breath = false,
     this.nets = const [],
     this.detail,
+    this.figures = false,
   }) : r0 = tokenRadiusFor(projection.viewport),
        super(repaint: clock) {
+    if (figures) {
+      figureLayer = FigureLayer(
+        script: script,
+        projection: projection,
+        r0: r0,
+        kits: kits,
+      );
+    }
     _towers = [
       for (final (x, y) in StadiumPainter.towers) projection.toScreenOpen(x, y),
     ];
@@ -173,6 +184,13 @@ class ActorsPainter extends CustomPainter {
 
   /// The token's half-width at the near touchline.
   final double r0;
+
+  /// Whether the men are drawn as footballer figures (with the officials:
+  /// the view then drops its own referee painter) instead of shirts.
+  final bool figures;
+
+  /// The figures, when [figures].
+  FigureLayer? figureLayer;
 
   late final List<Offset> _towers;
   late final List<ActorDress> _dressOf;
@@ -367,6 +385,11 @@ class ActorsPainter extends CustomPainter {
     // Where each man is drawn: eased off anybody he would stand on top of
     // on screen (the man on the ball stays at it).
     final drawn = _easing.frame(script, f, t);
+    final layer = figureLayer;
+    if (layer != null) {
+      _figureFrame(canvas, t, f, drawn, shadows, layer);
+      return;
+    }
     for (final e in drawn.entries) {
       final i = script.actorIndexOf(e.key)!;
       final p = e.value;
@@ -455,8 +478,19 @@ class ActorsPainter extends CustomPainter {
     drawBall(canvas, lifted, br);
     detail?.paintSpin(canvas, lifted, br);
 
-    // Names last, clear of every token, the ball and each other (and up
-    // close, the men round the ball too).
+    _names(canvas, f, men, lifted, br);
+  }
+
+  /// The names: last, clear of every man, the ball and each other (and up
+  /// close, the men round the ball too).
+  void _names(
+    Canvas canvas,
+    PitchFrame f,
+    List<_Token> men,
+    Offset lifted,
+    double br,
+  ) {
+    final detail = this.detail;
     final tagged = detail == null ? f.tagged : detail.namedIn(f);
     if (tagged.isEmpty) return;
     final ballBox = Rect.fromCircle(center: lifted, radius: br + 1);
@@ -505,6 +539,62 @@ class ActorsPainter extends CustomPainter {
     _labelChoice
       ..clear()
       ..addAll(chosen);
+  }
+
+  /// [_frame] with the men as figures: the same ball, offside line, turf
+  /// and names, the men posed and drawn by [layer].
+  void _figureFrame(
+    Canvas canvas,
+    double t,
+    PitchFrame f,
+    Map<int, Offset2> drawn,
+    TokenShadows shadows,
+    FigureLayer layer,
+  ) {
+    final detail = this.detail;
+    _offsideLine(canvas, t);
+    detail?.paintTurf(canvas, projection, t, r0);
+    final placed = layer.paint(
+      canvas,
+      t,
+      f,
+      drawn,
+      shadows,
+      _towers,
+      breath: breath,
+      view: detail?.visible ?? Offset.zero & projection.viewport,
+      zoom: detail?.camera.scale ?? 1,
+      immersive: detail != null,
+    );
+    // The ball over the men (in a keeper's hands where he holds it).
+    final held = layer.ballOverride(t, f);
+    var (ball, height) = held ?? (f.ball, f.ballHeight);
+    if (held == null && nets.isNotEmpty) {
+      final (dx, dz) = NetRipples.ballSettle(nets, t);
+      if (dx != 0 || dz != 0) {
+        ball = Offset2(ball.x + dx, ball.y);
+        height += dz;
+      }
+    }
+    final ground = projection.toScreenOpen(ball.x, ball.y);
+    final lifted = projection.toScreenOpen(ball.x, ball.y, height);
+    final br = r0 * 0.34 * projection.scaleAt(ball.y);
+    if (held == null) ballShadow(canvas, ground, br, height, shadows);
+    drawBall(canvas, lifted, br);
+    detail?.paintSpin(canvas, lifted, br);
+    final men = [
+      for (final m in placed)
+        _Token(
+          id: m.id,
+          index: m.index,
+          y: 0,
+          c: m.c,
+          r: m.r,
+          facing: 0,
+          box: m.box,
+        ),
+    ];
+    _names(canvas, f, men, lifted, br);
   }
 
   /// The ball's shadow under it at [height] metres.
@@ -563,7 +653,8 @@ class ActorsPainter extends CustomPainter {
       !mapEquals(old.names, names) ||
       old.kits != kits ||
       !identical(old.nets, nets) ||
-      !identical(old.detail, detail);
+      !identical(old.detail, detail) ||
+      old.figures != figures;
 }
 
 /// A kit's shirt fill, trim and name accent.

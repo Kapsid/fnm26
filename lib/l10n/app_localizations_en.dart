@@ -20235,6 +20235,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pitchViewImmersive => 'Immersive view';
 
   @override
+  String get settingsPitchPlayersTitle => 'Players as figures';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'Show the players on the match pitch as running footballers instead of shirts.';
+
+  @override
+  String get pitchPlayersFigures => 'Show players as figures';
+
+  @override
+  String get pitchPlayersShirts => 'Show players as shirts';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Empty seats at $stadium';
   }

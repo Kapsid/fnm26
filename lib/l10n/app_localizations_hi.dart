@@ -20105,6 +20105,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pitchViewImmersive => 'इमर्सिव दृश्य';
 
   @override
+  String get settingsPitchPlayersTitle => 'खिलाड़ी आकृतियों के रूप में';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'मैदान पर खिलाड़ियों को शर्ट की जगह दौड़ते फ़ुटबॉलरों के रूप में दिखाएँ।';
+
+  @override
+  String get pitchPlayersFigures => 'खिलाड़ियों को आकृतियों के रूप में दिखाएँ';
+
+  @override
+  String get pitchPlayersShirts => 'खिलाड़ियों को शर्ट के रूप में दिखाएँ';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return '$stadium में खाली सीटें';
   }

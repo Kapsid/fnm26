@@ -434,6 +434,62 @@ pitchViewStyleProvider =
       PitchViewStyleNotifier.new,
     );
 
+/// How the players are drawn on the Pitch view: as little running
+/// footballers ([figures], the default) or as shirt tokens ([shirts]).
+/// Picture only, in Classic and Immersive alike.
+enum PitchPlayers {
+  figures,
+  shirts;
+
+  /// The other one: the match screen's key toggles between the two.
+  PitchPlayers get toggled => this == figures ? shirts : figures;
+}
+
+/// Prefs key for [PitchPlayersStore]: per device, beside
+/// [kPitchViewStylePrefsKey].
+const String kPitchPlayersPrefsKey = 'match_pitch_players_v1';
+
+/// Remembers how the manager likes the players drawn, on this device:
+/// [PitchPlayers.figures] until he chooses otherwise.
+class PitchPlayersStore {
+  const PitchPlayersStore();
+
+  Future<PitchPlayers> load() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString(kPitchPlayersPrefsKey);
+    for (final p in PitchPlayers.values) {
+      if (p.name == saved) return p;
+    }
+    return PitchPlayers.figures;
+  }
+
+  Future<void> save(PitchPlayers players) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(kPitchPlayersPrefsKey, players.name);
+  }
+}
+
+final Provider<PitchPlayersStore> pitchPlayersStoreProvider =
+    Provider<PitchPlayersStore>((ref) => const PitchPlayersStore());
+
+/// The players' look on the Pitch view (see [PitchPlayers]), loaded from
+/// [PitchPlayersStore]; [choose] sets it and remembers it.
+class PitchPlayersNotifier extends AsyncNotifier<PitchPlayers> {
+  @override
+  Future<PitchPlayers> build() => ref.read(pitchPlayersStoreProvider).load();
+
+  Future<void> choose(PitchPlayers players) async {
+    state = AsyncData(players);
+    await ref.read(pitchPlayersStoreProvider).save(players);
+  }
+}
+
+final AsyncNotifierProvider<PitchPlayersNotifier, PitchPlayers>
+pitchPlayersProvider =
+    AsyncNotifierProvider<PitchPlayersNotifier, PitchPlayers>(
+      PitchPlayersNotifier.new,
+    );
+
 /// The Pitch view's pacing for the match screen's speed step [index]
 /// (the 1, 2, 3 of its speed button): slow, then fast for both 2 and 3.
 ///

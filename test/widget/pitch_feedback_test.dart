@@ -802,7 +802,12 @@ void main() {
         tester,
         preview: preview,
         salt: salt,
-        prefs: {kMatchViewModePrefsKey: 'pitch'},
+        // The players as shirts: the referee is then drawn by his own
+        // painter, read here (the figures draw him among the players).
+        prefs: {
+          kMatchViewModePrefsKey: 'pitch',
+          kPitchPlayersPrefsKey: 'shirts',
+        },
       );
       await _until(tester, () => _ready(tester) && _clock(tester).playing);
       final r = _result(tester);

@@ -20521,6 +20521,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pitchViewImmersive => 'العرض الغامر';
 
   @override
+  String get settingsPitchPlayersTitle => 'اللاعبون كمجسمات';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'عرض اللاعبين على أرض الملعب كلاعبين يركضون بدلًا من القمصان.';
+
+  @override
+  String get pitchPlayersFigures => 'عرض اللاعبين كمجسمات';
+
+  @override
+  String get pitchPlayersShirts => 'عرض اللاعبين كقمصان';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'مقاعد فارغة في $stadium';
   }

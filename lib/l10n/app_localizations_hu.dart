@@ -20150,6 +20150,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pitchViewImmersive => 'Magával ragadó nézet';
 
   @override
+  String get settingsPitchPlayersTitle => 'Játékosok figurákként';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'A játékosokat a pályán futó focistákként mutatja mezek helyett.';
+
+  @override
+  String get pitchPlayersFigures => 'Játékosok mutatása figurákként';
+
+  @override
+  String get pitchPlayersShirts => 'Játékosok mutatása mezekként';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Üres helyek: $stadium';
   }

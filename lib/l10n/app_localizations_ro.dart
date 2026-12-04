@@ -20637,6 +20637,19 @@ class AppLocalizationsRo extends AppLocalizations {
   String get pitchViewImmersive => 'Vizualizare imersivă';
 
   @override
+  String get settingsPitchPlayersTitle => 'Jucători ca figurine';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'Arată jucătorii pe teren ca fotbaliști care aleargă, în loc de tricouri.';
+
+  @override
+  String get pitchPlayersFigures => 'Arată jucătorii ca figurine';
+
+  @override
+  String get pitchPlayersShirts => 'Arată jucătorii ca tricouri';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Locuri goale pe $stadium';
   }

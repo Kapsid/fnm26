@@ -19472,6 +19472,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pitchViewImmersive => 'イマーシブ表示';
 
   @override
+  String get settingsPitchPlayersTitle => '選手を人形で表示';
+
+  @override
+  String get settingsPitchPlayersBlurb => '試合のピッチで選手をユニフォームではなく走る選手の姿で表示します。';
+
+  @override
+  String get pitchPlayersFigures => '選手を人形で表示';
+
+  @override
+  String get pitchPlayersShirts => '選手をユニフォームで表示';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return '$stadiumに空席';
   }

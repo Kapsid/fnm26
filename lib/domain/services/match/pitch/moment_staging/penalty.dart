@@ -374,7 +374,13 @@ class _PenaltyPlan extends _Plan {
     }
 
     for (final id in order) {
-      final p = e.players[id]!;
+      // The men standing off the edge of the area come up to it, where
+      // they line up for a penalty, ready to follow it in.
+      final p0 = e.players[id]!;
+      final d0 = depthOf(p0);
+      final p = d0 >= _boxEdge - 14 && d0 < _boxEdge - 2 && latOf(p0).abs() < 26
+          ? at(_boxEdge - 2, latOf(p0))
+          : p0;
       var q = p;
       if (!clear(q)) {
         // The nearest clear point: back to the edge of the area, out of

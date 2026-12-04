@@ -3114,14 +3114,21 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                             ref.watch(pitchViewStyleProvider).value ??
                             PitchViewStyle.classic,
                       ),
-                      // Classic or Immersive, over the picture's corner
+                      // Classic or Immersive, and figures or shirts, over
+                      // the picture's corner
                       // (the tablet's is on its bar: nothing but the game
                       // over its TV).
                       if (!tablet)
                         const PositionedDirectional(
                           top: AppSpacing.xs,
                           end: AppSpacing.xs,
-                          child: PitchViewToggle(),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              PitchViewToggle(),
+                              PitchPlayersToggle(),
+                            ],
+                          ),
                         ),
                       // A sending-off: its banner down from under the
                       // score, unless a goal's is out.
@@ -3418,7 +3425,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                     onChoose: (m) => _chooseMode(preview, m),
                   )
                 : null;
-            // A tablet's Classic / Immersive key, beside it on the bar
+            // A tablet's Classic / Immersive and figures / shirts keys,
+            // beside it on the bar
             // while the picture is up.
             final Widget? toggle = viewToggle != null && tablet && _onPitch
                 ? Row(
@@ -3427,6 +3435,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                       viewToggle,
                       const SizedBox(width: AppSpacing.sm),
                       const PitchViewToggle(silver: true),
+                      const SizedBox(width: AppSpacing.xs),
+                      const PitchPlayersToggle(silver: true),
                     ],
                   )
                 : viewToggle;

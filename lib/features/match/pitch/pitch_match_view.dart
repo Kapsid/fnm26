@@ -78,8 +78,13 @@ class PitchMatchView extends ConsumerStatefulWidget {
     this.shootout,
     this.score,
     this.viewStyle = PitchViewStyle.classic,
+    this.players,
     super.key,
   });
+
+  /// How the players are drawn (figures or shirts); null follows the
+  /// manager's choice ([pitchPlayersProvider]).
+  final PitchPlayers? players;
 
   /// How the picture is framed: the whole ground ([PitchViewStyle.classic])
   /// or the immersive camera.
@@ -537,9 +542,18 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     widget.onReady?.call();
   }
 
+  /// Whether the players are drawn as figures now.
+  bool get _figures =>
+      (widget.players ??
+          ref.watch(pitchPlayersProvider).value ??
+          PitchPlayers.figures) ==
+      PitchPlayers.figures;
+
   ActorsPainter _actorsFor(Size size) {
     final a = _actors;
+    final figures = _figures;
     if (a != null &&
+        a.figures == figures &&
         identical(a.script, widget.script) &&
         identical(a.clock, widget.clock) &&
         mapEquals(a.names, widget.names) &&
@@ -561,6 +575,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       breath: _breath,
       nets: _netsShown,
       detail: _detailNow,
+      figures: figures,
     );
   }
 
@@ -675,13 +690,17 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     );
   }
 
-  Widget _actorsPainted(Size drawSize) => RepaintBoundary(
-    child: CustomPaint(
-      painter: _actorsFor(drawSize),
-      // The referee and his assistants, over the players.
-      foregroundPainter: _refereeFor(drawSize),
-    ),
-  );
+  Widget _actorsPainted(Size drawSize) {
+    final actors = _actorsFor(drawSize);
+    return RepaintBoundary(
+      child: CustomPaint(
+        painter: actors,
+        // The referee and his assistants, over the players (the figures
+        // draw their own, among the players by depth).
+        foregroundPainter: actors.figures ? null : _refereeFor(drawSize),
+      ),
+    );
+  }
 
   RefereePainter? _referee;
 

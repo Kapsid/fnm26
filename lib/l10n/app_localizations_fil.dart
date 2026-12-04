@@ -20237,6 +20237,19 @@ class AppLocalizationsFil extends AppLocalizations {
   String get pitchViewImmersive => 'Immersive na view';
 
   @override
+  String get settingsPitchPlayersTitle => 'Mga manlalaro bilang pigura';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'Ipakita ang mga manlalaro sa pitch bilang tumatakbong footballer sa halip na mga jersey.';
+
+  @override
+  String get pitchPlayersFigures => 'Ipakita ang mga manlalaro bilang pigura';
+
+  @override
+  String get pitchPlayersShirts => 'Ipakita ang mga manlalaro bilang jersey';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Mga bakanteng upuan sa $stadium';
   }

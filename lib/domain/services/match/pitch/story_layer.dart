@@ -2857,15 +2857,19 @@ class _Builder {
     final ballDepth = xToDepth(ball.x, dir);
     final ballLat = (ball.y - PitchDims.width / 2) * dir;
     final opp = sides[1 - s];
-    final lineAdj = (instr.defensiveLine - 50) / 50 * 6;
+    final lineAdj = (instr.defensiveLine - 50) / 50 * _lineReach;
     final press = instr.pressing / 100;
+    // Out of possession a high press stretches the block up to the ball
+    // and across it; a low block stays short and narrow in front of its
+    // box. The width dial pulls the shape in or out either way. Every
+    // dial at 50 gives the shape it always had.
     final length = inPossession
         ? 38 + instr.mentality * 0.08
-        : 23 + instr.pressing * 0.09;
+        : 19.5 + instr.pressing * 0.16;
     final width =
-        ((inPossession ? 60 : 44 * (0.9 + 0.2 * press)) *
-                (0.85 + 0.3 * instr.width / 100))
-            .clamp(30.0, 64.0);
+        ((inPossession ? 60 : 44 * (0.8 + 0.4 * press)) *
+                (0.75 + 0.5 * instr.width / 100))
+            .clamp(28.0, 64.0);
     final shift = inPossession ? 0.2 : 0.35;
     final offsideLine = PitchDims.length - opp.backLine + 1.0;
     final cap = math.max(offsideLine, side.backLine + 4);
@@ -3171,20 +3175,25 @@ class _Builder {
     return (math.min(d, cap - 0.5), l.clamp(-32.0, 32.0));
   }
 
+  /// How far the defensive line dial moves a side's back line, either way
+  /// from the middle of the dial (metres): far enough to see on the
+  /// pitch, a deep line on the edge of its box, a high one near halfway.
+  static const double _lineReach = 8;
+
   void _updateBackLines(int minute, Offset2 ball) {
     for (var s = 0; s < 2; s++) {
       final side = sides[s];
       final dir = _dir(s, minute);
       final ballDepth = xToDepth(ball.x, dir);
       final instr = side.instr;
-      final lineAdj = (instr.defensiveLine - 50) / 50 * 6;
+      final lineAdj = (instr.defensiveLine - 50) / 50 * _lineReach;
       var line = 8 + 0.48 * ballDepth + lineAdj + (possession == s ? 5 : -1);
       if (possession != s) {
         // Out of possession the press sets the block's height: a high press
         // squeezes up behind its hunters, a low block drops off and never
         // follows the ball far out of its own half.
-        line += (instr.pressing - 50) / 50 * 4;
-        line = math.min(line, 26 + 0.5 * instr.pressing);
+        line += (instr.pressing - 50) / 50 * 5;
+        line = math.min(line, 21 + 0.6 * instr.pressing);
       }
       side.backLine = line.clamp(9.0, 54.0);
     }
@@ -3238,7 +3247,12 @@ class _Builder {
         agents[c].slot == sides[agents[c].side].gkSlot &&
         xToDepth(agents[c].pos.x, _dir(agents[c].side, minute)) <= _area;
     if (!inWindow && engage && !keeperHolds) {
-      final n = defPress >= 65 ? 2 : 1;
+      // A high press hunts in twos and threes; anything less sends one.
+      final n = defPress >= 85
+          ? 3
+          : defPress >= 60
+          ? 2
+          : 1;
       final cand =
           [
             for (final a in agents)

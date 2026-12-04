@@ -31099,6 +31099,22 @@
   "@pitchViewImmersive": {
     "description": "Tooltip of the match screen key that switches the 2D pitch to the close, ball-following broadcast camera."
   },
+  "settingsPitchPlayersTitle": "Players as figures",
+  "@settingsPitchPlayersTitle": {
+    "description": "Settings toggle title: draw the players on the 2D match pitch as little running footballers (on) or as shirt tokens (off)."
+  },
+  "settingsPitchPlayersBlurb": "Show the players on the match pitch as running footballers instead of shirts.",
+  "@settingsPitchPlayersBlurb": {
+    "description": "Settings toggle description for drawing the players as running figures on the 2D match pitch."
+  },
+  "pitchPlayersFigures": "Show players as figures",
+  "@pitchPlayersFigures": {
+    "description": "Tooltip of the match screen key that switches the 2D pitch players to running figures."
+  },
+  "pitchPlayersShirts": "Show players as shirts",
+  "@pitchPlayersShirts": {
+    "description": "Tooltip of the match screen key that switches the 2D pitch players to shirt tokens."
+  },
   "msgStadiumEmptyTitle": "Empty seats at {stadium}",
   "@msgStadiumEmptyTitle": {
     "description": "Inbox title: the press after a home match played in a ground less than three quarters full.",

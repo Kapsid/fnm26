@@ -20303,6 +20303,19 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pitchViewImmersive => 'Meeslepende weergave';
 
   @override
+  String get settingsPitchPlayersTitle => 'Spelers als poppetjes';
+
+  @override
+  String get settingsPitchPlayersBlurb =>
+      'Toon de spelers op het veld als rennende voetballers in plaats van shirts.';
+
+  @override
+  String get pitchPlayersFigures => 'Spelers als poppetjes tonen';
+
+  @override
+  String get pitchPlayersShirts => 'Spelers als shirts tonen';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Lege stoelen in $stadium';
   }
