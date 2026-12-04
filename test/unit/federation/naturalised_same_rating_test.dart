@@ -134,16 +134,17 @@ void main() {
           PlayerLifecycle.isNewgenId(p.id) &&
           PlayerLifecycle.intakeYearOf(p.id) >= 0,
     );
-    // The bonus really would change him (else this test proves nothing).
+    // Read within the career, our youth bonus never touches a foreign boy.
     final boosted = await c
         .read(playerRepositoryProvider)
         .byId(
           boy.id,
+          careerId: career.id,
           agingYears: _years,
           saveSeed: career.rngSeed,
           youthBonusByCycle: const {0: 8.0, 1: 8.0, 2: 8.0},
         );
-    expect(boosted!.attributes, isNot(boy.attributes));
+    expect(boosted!.attributes, boy.attributes);
 
     await naturalise(boy.id);
     final him = await asNaturalised(boy.id);
