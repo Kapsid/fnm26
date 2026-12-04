@@ -11652,6 +11652,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String get friendliesYourGames => 'مبارياتك الودية';
 
   @override
+  String get friendliesInviteAny => 'ادعُ أي منتخب';
+
+  @override
+  String get friendliesInviteSearchHint => 'ابحث بالاسم أو الرمز';
+
+  @override
+  String get friendliesInviteAvailable => 'متاح';
+
+  @override
+  String get friendliesInviteBusyCompetitive =>
+      'يلعب مباراة رسمية في ذلك الموعد';
+
+  @override
+  String get friendliesInviteBusyFriendly =>
+      'لديه مباراة ودية في ذلك الموعد بالفعل';
+
+  @override
+  String get friendliesInviteNoMatch => 'لا يوجد منتخب يطابق بحثك.';
+
+  @override
+  String get friendliesInvitePicked => 'تم اختياره';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'عوّض المصاب ⁨$player⁩';
   }

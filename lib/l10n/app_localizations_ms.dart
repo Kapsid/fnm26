@@ -11390,6 +11390,30 @@ class AppLocalizationsMs extends AppLocalizations {
   String get friendliesYourGames => 'Perlawanan persahabatan anda';
 
   @override
+  String get friendliesInviteAny => 'Jemput mana-mana pasukan';
+
+  @override
+  String get friendliesInviteSearchHint => 'Cari mengikut nama atau kod';
+
+  @override
+  String get friendliesInviteAvailable => 'Tersedia';
+
+  @override
+  String get friendliesInviteBusyCompetitive =>
+      'Bermain perlawanan kompetitif ketika itu';
+
+  @override
+  String get friendliesInviteBusyFriendly =>
+      'Sudah ada perlawanan persahabatan ketika itu';
+
+  @override
+  String get friendliesInviteNoMatch =>
+      'Tiada pasukan sepadan dengan carian anda.';
+
+  @override
+  String get friendliesInvitePicked => 'Dipilih';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Gantikan $player yang cedera';
   }

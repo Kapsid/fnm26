@@ -11376,6 +11376,28 @@ class AppLocalizationsHu extends AppLocalizations {
   String get friendliesYourGames => 'Barátságos meccseid';
 
   @override
+  String get friendliesInviteAny => 'Bármely csapat meghívása';
+
+  @override
+  String get friendliesInviteSearchHint => 'Keresés név vagy kód alapján';
+
+  @override
+  String get friendliesInviteAvailable => 'Elérhető';
+
+  @override
+  String get friendliesInviteBusyCompetitive => 'Akkor tétmérkőzést játszik';
+
+  @override
+  String get friendliesInviteBusyFriendly => 'Akkor már van barátságos meccse';
+
+  @override
+  String get friendliesInviteNoMatch =>
+      'Egy csapat sem felel meg a keresésnek.';
+
+  @override
+  String get friendliesInvitePicked => 'Kiválasztva';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Sérült játékos pótlása: $player';
   }

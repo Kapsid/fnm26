@@ -11801,6 +11801,28 @@ class AppLocalizationsCs extends AppLocalizations {
   String get friendliesYourGames => 'Vaše přátelská utkání';
 
   @override
+  String get friendliesInviteAny => 'Pozvat jakýkoli tým';
+
+  @override
+  String get friendliesInviteSearchHint => 'Hledat podle názvu nebo kódu';
+
+  @override
+  String get friendliesInviteAvailable => 'K dispozici';
+
+  @override
+  String get friendliesInviteBusyCompetitive =>
+      'V tu dobu hraje soutěžní zápas';
+
+  @override
+  String get friendliesInviteBusyFriendly => 'V tu dobu už má přátelák';
+
+  @override
+  String get friendliesInviteNoMatch => 'Hledání neodpovídá žádný tým.';
+
+  @override
+  String get friendliesInvitePicked => 'Vybráno';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Náhrada za zraněného: $player';
   }

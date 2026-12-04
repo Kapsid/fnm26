@@ -11553,6 +11553,28 @@ class AppLocalizationsPl extends AppLocalizations {
   String get friendliesYourGames => 'Twoje sparingi';
 
   @override
+  String get friendliesInviteAny => 'Zaproś dowolną drużynę';
+
+  @override
+  String get friendliesInviteSearchHint => 'Szukaj po nazwie lub kodzie';
+
+  @override
+  String get friendliesInviteAvailable => 'Dostępna';
+
+  @override
+  String get friendliesInviteBusyCompetitive => 'Gra wtedy mecz o punkty';
+
+  @override
+  String get friendliesInviteBusyFriendly => 'Ma już wtedy mecz towarzyski';
+
+  @override
+  String get friendliesInviteNoMatch =>
+      'Żadna drużyna nie pasuje do wyszukiwania.';
+
+  @override
+  String get friendliesInvitePicked => 'Wybrana';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Zastąp kontuzjowanego: $player';
   }

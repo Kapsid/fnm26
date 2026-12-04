@@ -11338,6 +11338,30 @@ class AppLocalizationsId extends AppLocalizations {
   String get friendliesYourGames => 'Laga uji coba Anda';
 
   @override
+  String get friendliesInviteAny => 'Undang tim mana pun';
+
+  @override
+  String get friendliesInviteSearchHint => 'Cari berdasarkan nama atau kode';
+
+  @override
+  String get friendliesInviteAvailable => 'Tersedia';
+
+  @override
+  String get friendliesInviteBusyCompetitive =>
+      'Sedang memainkan laga resmi saat itu';
+
+  @override
+  String get friendliesInviteBusyFriendly =>
+      'Sudah punya laga persahabatan saat itu';
+
+  @override
+  String get friendliesInviteNoMatch =>
+      'Tidak ada tim yang cocok dengan pencarian Anda.';
+
+  @override
+  String get friendliesInvitePicked => 'Dipilih';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Gantikan $player yang cedera';
   }

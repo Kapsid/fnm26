@@ -11425,6 +11425,29 @@ class AppLocalizationsDa extends AppLocalizations {
   String get friendliesYourGames => 'Dine venskabskampe';
 
   @override
+  String get friendliesInviteAny => 'Inviter et vilkårligt hold';
+
+  @override
+  String get friendliesInviteSearchHint => 'Søg på navn eller kode';
+
+  @override
+  String get friendliesInviteAvailable => 'Ledig';
+
+  @override
+  String get friendliesInviteBusyCompetitive =>
+      'Spiller en pointgivende kamp på det tidspunkt';
+
+  @override
+  String get friendliesInviteBusyFriendly =>
+      'Har allerede en venskabskamp på det tidspunkt';
+
+  @override
+  String get friendliesInviteNoMatch => 'Intet hold matcher din søgning.';
+
+  @override
+  String get friendliesInvitePicked => 'Valgt';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Erstat den skadede $player';
   }

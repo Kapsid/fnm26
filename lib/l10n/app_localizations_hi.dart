@@ -11348,6 +11348,29 @@ class AppLocalizationsHi extends AppLocalizations {
   String get friendliesYourGames => 'आपके दोस्ताना मैच';
 
   @override
+  String get friendliesInviteAny => 'किसी भी टीम को आमंत्रित करें';
+
+  @override
+  String get friendliesInviteSearchHint => 'नाम या कोड से खोजें';
+
+  @override
+  String get friendliesInviteAvailable => 'उपलब्ध';
+
+  @override
+  String get friendliesInviteBusyCompetitive =>
+      'उस समय प्रतिस्पर्धी मैच खेल रही है';
+
+  @override
+  String get friendliesInviteBusyFriendly =>
+      'उस समय पहले से एक दोस्ताना मैच है';
+
+  @override
+  String get friendliesInviteNoMatch => 'आपकी खोज से कोई टीम मेल नहीं खाती।';
+
+  @override
+  String get friendliesInvitePicked => 'चुनी गई';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'चोटिल $player की जगह बदलें';
   }

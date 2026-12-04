@@ -11301,6 +11301,28 @@ class AppLocalizationsVi extends AppLocalizations {
   String get friendliesYourGames => 'Các trận giao hữu của bạn';
 
   @override
+  String get friendliesInviteAny => 'Mời bất kỳ đội nào';
+
+  @override
+  String get friendliesInviteSearchHint => 'Tìm theo tên hoặc mã';
+
+  @override
+  String get friendliesInviteAvailable => 'Còn trống';
+
+  @override
+  String get friendliesInviteBusyCompetitive =>
+      'Đang đá trận chính thức vào lúc đó';
+
+  @override
+  String get friendliesInviteBusyFriendly => 'Đã có trận giao hữu vào lúc đó';
+
+  @override
+  String get friendliesInviteNoMatch => 'Không có đội nào khớp với tìm kiếm.';
+
+  @override
+  String get friendliesInvitePicked => 'Đã chọn';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Thay thế $player bị chấn thương';
   }

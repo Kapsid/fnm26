@@ -11513,6 +11513,28 @@ class AppLocalizationsBg extends AppLocalizations {
   String get friendliesYourGames => 'Твоите контролни мачове';
 
   @override
+  String get friendliesInviteAny => 'Покани който и да е отбор';
+
+  @override
+  String get friendliesInviteSearchHint => 'Търси по име или код';
+
+  @override
+  String get friendliesInviteAvailable => 'Свободен';
+
+  @override
+  String get friendliesInviteBusyCompetitive => 'Тогава играе официален мач';
+
+  @override
+  String get friendliesInviteBusyFriendly => 'Тогава вече има приятелски мач';
+
+  @override
+  String get friendliesInviteNoMatch =>
+      'Няма отбор, който да отговаря на търсенето.';
+
+  @override
+  String get friendliesInvitePicked => 'Избран';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Замести контузения $player';
   }

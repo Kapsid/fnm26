@@ -11424,6 +11424,28 @@ class AppLocalizationsSv extends AppLocalizations {
   String get friendliesYourGames => 'Dina träningsmatcher';
 
   @override
+  String get friendliesInviteAny => 'Bjud in valfritt lag';
+
+  @override
+  String get friendliesInviteSearchHint => 'Sök på namn eller kod';
+
+  @override
+  String get friendliesInviteAvailable => 'Ledig';
+
+  @override
+  String get friendliesInviteBusyCompetitive => 'Spelar en tävlingsmatch då';
+
+  @override
+  String get friendliesInviteBusyFriendly =>
+      'Har redan en träningslandskamp då';
+
+  @override
+  String get friendliesInviteNoMatch => 'Inget lag matchar din sökning.';
+
+  @override
+  String get friendliesInvitePicked => 'Vald';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Ersätt den skadade $player';
   }

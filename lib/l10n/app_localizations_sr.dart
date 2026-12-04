@@ -11772,6 +11772,30 @@ class AppLocalizationsSr extends AppLocalizations {
   String get friendliesYourGames => 'Твоје пријатељске';
 
   @override
+  String get friendliesInviteAny => 'Pozovi bilo koju reprezentaciju';
+
+  @override
+  String get friendliesInviteSearchHint => 'Pretraži po imenu ili kodu';
+
+  @override
+  String get friendliesInviteAvailable => 'Dostupna';
+
+  @override
+  String get friendliesInviteBusyCompetitive =>
+      'Tada igra takmičarsku utakmicu';
+
+  @override
+  String get friendliesInviteBusyFriendly =>
+      'Tada već ima prijateljsku utakmicu';
+
+  @override
+  String get friendliesInviteNoMatch =>
+      'Nijedna reprezentacija ne odgovara pretrazi.';
+
+  @override
+  String get friendliesInvitePicked => 'Izabrana';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Замени повређеног играча $player';
   }

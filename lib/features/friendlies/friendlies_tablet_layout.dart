@@ -60,6 +60,8 @@ class _FriendliesTabletLayout extends ConsumerWidget {
               code: (id) => plan.nations[id]?.code ?? '??',
               name: (id) => plan.nations[id]?.name ?? l.hubUnknown,
               onPick: (id) => state._pick(window, id),
+              inviteKey: FriendliesScreen.inviteKey(i),
+              onInvite: () => unawaited(state._invite(plan, i)),
             );
           }
 

@@ -11541,6 +11541,29 @@ class AppLocalizationsFr extends AppLocalizations {
   String get friendliesYourGames => 'Vos matchs amicaux';
 
   @override
+  String get friendliesInviteAny => 'Inviter une équipe';
+
+  @override
+  String get friendliesInviteSearchHint => 'Chercher par nom ou code';
+
+  @override
+  String get friendliesInviteAvailable => 'Disponible';
+
+  @override
+  String get friendliesInviteBusyCompetitive =>
+      'Joue un match officiel à cette date';
+
+  @override
+  String get friendliesInviteBusyFriendly => 'A déjà un amical à cette date';
+
+  @override
+  String get friendliesInviteNoMatch =>
+      'Aucune équipe ne correspond à votre recherche.';
+
+  @override
+  String get friendliesInvitePicked => 'Choisie';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Remplacer $player, blessé';
   }

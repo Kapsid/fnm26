@@ -11705,6 +11705,28 @@ class AppLocalizationsUk extends AppLocalizations {
   String get friendliesYourGames => 'Твої товариські матчі';
 
   @override
+  String get friendliesInviteAny => 'Запросити будь-яку команду';
+
+  @override
+  String get friendliesInviteSearchHint => 'Пошук за назвою або кодом';
+
+  @override
+  String get friendliesInviteAvailable => 'Вільна';
+
+  @override
+  String get friendliesInviteBusyCompetitive => 'У цей час грає офіційний матч';
+
+  @override
+  String get friendliesInviteBusyFriendly =>
+      'У цей час уже має товариський матч';
+
+  @override
+  String get friendliesInviteNoMatch => 'Жодна команда не відповідає пошуку.';
+
+  @override
+  String get friendliesInvitePicked => 'Обрана';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Заміна травмованого: $player';
   }

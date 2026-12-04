@@ -11338,6 +11338,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String get friendliesYourGames => 'Hazırlık maçların';
 
   @override
+  String get friendliesInviteAny => 'Herhangi bir takımı davet et';
+
+  @override
+  String get friendliesInviteSearchHint => 'Ada veya koda göre ara';
+
+  @override
+  String get friendliesInviteAvailable => 'Müsait';
+
+  @override
+  String get friendliesInviteBusyCompetitive => 'O tarihte resmi maçı var';
+
+  @override
+  String get friendliesInviteBusyFriendly =>
+      'O tarihte zaten hazırlık maçı var';
+
+  @override
+  String get friendliesInviteNoMatch => 'Aramanızla eşleşen takım yok.';
+
+  @override
+  String get friendliesInvitePicked => 'Seçildi';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Sakat $player yerine yedek çağır';
   }

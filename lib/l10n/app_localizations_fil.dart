@@ -11424,6 +11424,28 @@ class AppLocalizationsFil extends AppLocalizations {
   String get friendliesYourGames => 'Mga friendly mo';
 
   @override
+  String get friendliesInviteAny => 'Mag-imbita ng kahit anong koponan';
+
+  @override
+  String get friendliesInviteSearchHint => 'Maghanap ayon sa pangalan o code';
+
+  @override
+  String get friendliesInviteAvailable => 'Bakante';
+
+  @override
+  String get friendliesInviteBusyCompetitive =>
+      'May opisyal na laban sa panahong iyon';
+
+  @override
+  String get friendliesInviteBusyFriendly => 'May friendly na sa panahong iyon';
+
+  @override
+  String get friendliesInviteNoMatch => 'Walang koponang tugma sa hinanap mo.';
+
+  @override
+  String get friendliesInvitePicked => 'Napili';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Palitan ang injured na si $player';
   }

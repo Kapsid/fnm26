@@ -11459,6 +11459,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get friendliesYourGames => 'Your friendlies';
 
   @override
+  String get friendliesInviteAny => 'Invite any team';
+
+  @override
+  String get friendliesInviteSearchHint => 'Search by name or code';
+
+  @override
+  String get friendliesInviteAvailable => 'Available';
+
+  @override
+  String get friendliesInviteBusyCompetitive =>
+      'Playing a competitive match then';
+
+  @override
+  String get friendliesInviteBusyFriendly => 'Already has a friendly then';
+
+  @override
+  String get friendliesInviteNoMatch => 'No team matches your search.';
+
+  @override
+  String get friendliesInvitePicked => 'Picked';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Replace the injured $player';
   }

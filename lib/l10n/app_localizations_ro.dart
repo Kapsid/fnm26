@@ -11783,6 +11783,27 @@ class AppLocalizationsRo extends AppLocalizations {
   String get friendliesYourGames => 'Amicalele dvs.';
 
   @override
+  String get friendliesInviteAny => 'Invită orice echipă';
+
+  @override
+  String get friendliesInviteSearchHint => 'Caută după nume sau cod';
+
+  @override
+  String get friendliesInviteAvailable => 'Disponibilă';
+
+  @override
+  String get friendliesInviteBusyCompetitive => 'Joacă atunci un meci oficial';
+
+  @override
+  String get friendliesInviteBusyFriendly => 'Are deja un amical atunci';
+
+  @override
+  String get friendliesInviteNoMatch => 'Nicio echipă nu corespunde căutării.';
+
+  @override
+  String get friendliesInvitePicked => 'Aleasă';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Înlocuiți accidentatul: $player';
   }

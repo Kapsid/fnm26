@@ -11216,6 +11216,28 @@ class AppLocalizationsTh extends AppLocalizations {
   String get friendliesYourGames => 'เกมกระชับมิตรของคุณ';
 
   @override
+  String get friendliesInviteAny => 'เชิญทีมใดก็ได้';
+
+  @override
+  String get friendliesInviteSearchHint => 'ค้นหาตามชื่อหรือรหัส';
+
+  @override
+  String get friendliesInviteAvailable => 'ว่าง';
+
+  @override
+  String get friendliesInviteBusyCompetitive =>
+      'มีเกมการแข่งขันอย่างเป็นทางการในช่วงนั้น';
+
+  @override
+  String get friendliesInviteBusyFriendly => 'มีนัดกระชับมิตรแล้วในช่วงนั้น';
+
+  @override
+  String get friendliesInviteNoMatch => 'ไม่มีทีมที่ตรงกับการค้นหา';
+
+  @override
+  String get friendliesInvitePicked => 'เลือกแล้ว';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'หาตัวแทน $player ที่บาดเจ็บ';
   }

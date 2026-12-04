@@ -11497,6 +11497,28 @@ class AppLocalizationsEl extends AppLocalizations {
   String get friendliesYourGames => 'Τα φιλικά σου';
 
   @override
+  String get friendliesInviteAny => 'Πρόσκληση οποιασδήποτε ομάδας';
+
+  @override
+  String get friendliesInviteSearchHint => 'Αναζήτηση με όνομα ή κωδικό';
+
+  @override
+  String get friendliesInviteAvailable => 'Διαθέσιμη';
+
+  @override
+  String get friendliesInviteBusyCompetitive => 'Παίζει τότε επίσημο αγώνα';
+
+  @override
+  String get friendliesInviteBusyFriendly => 'Έχει ήδη φιλικό τότε';
+
+  @override
+  String get friendliesInviteNoMatch =>
+      'Καμία ομάδα δεν ταιριάζει στην αναζήτηση.';
+
+  @override
+  String get friendliesInvitePicked => 'Επιλεγμένη';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Αντικατάσταση τραυματία: $player';
   }

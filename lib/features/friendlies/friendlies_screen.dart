@@ -12,6 +12,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/nation_label.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/competition/friendly_invites.dart';
 import 'package:fnm/features/friendlies/friendlies_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -19,6 +20,7 @@ import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 part 'friendlies_tablet_layout.dart';
+part 'friendly_invite_sheet.dart';
 
 /// Arrange up to three friendlies in the gap before the next competitive block.
 /// Pick an opponent for each window (or leave it free); confirming schedules
@@ -30,6 +32,9 @@ class FriendliesScreen extends ConsumerStatefulWidget {
 
   static const Key tabletLayoutKey = Key('friendlies.tabletLayout');
   static const Key confirmKey = Key('friendlies.confirm');
+
+  /// The "invite any team" button on the window card at [index].
+  static Key inviteKey(int index) => Key('friendlies.invite.$index');
 
   @override
   ConsumerState<FriendliesScreen> createState() => _FriendliesScreenState();
@@ -49,6 +54,26 @@ class _FriendliesScreenState extends ConsumerState<FriendliesScreen> {
       _picks[window] = nationId;
     }
   });
+
+  /// Opens the search for [window] (the card at [index]) and, when a free
+  /// side is chosen there, makes him the window's pick: the same pick a
+  /// chip makes, booked by the same Confirm.
+  Future<void> _invite(FriendliesPlan plan, int index) async {
+    final window = plan.windows[index];
+    final l = AppLocalizations.of(context);
+    final id = await showFriendlyInviteSearch(
+      context,
+      plan: plan,
+      window: window,
+      windowLabel: _label(l, window),
+      selected: _picks[window],
+    );
+    if (id == null || !mounted) return;
+    // The plan may have moved on while the search was open.
+    if (!plan.windows.contains(window)) return;
+    if (plan.unavailable[window]?.containsKey(id) ?? false) return;
+    setState(() => _picks[window] = id);
+  }
 
   Future<void> _confirm(FriendliesPlan plan) async {
     // A second tap landing before the button has redrawn disabled would
@@ -197,6 +222,8 @@ class _FriendliesScreenState extends ConsumerState<FriendliesScreen> {
                         code: (id) => plan.nations[id]?.code ?? '??',
                         name: (id) => plan.nations[id]?.name ?? '—',
                         onPick: (id) => _pick(plan.windows[i], id),
+                        inviteKey: FriendliesScreen.inviteKey(i),
+                        onInvite: () => unawaited(_invite(plan, i)),
                       ),
                     const SizedBox(height: AppSpacing.xl),
                   ],
@@ -302,6 +329,8 @@ class _WindowCard extends StatelessWidget {
     required this.code,
     required this.name,
     required this.onPick,
+    required this.onInvite,
+    this.inviteKey,
   });
 
   final String label;
@@ -320,8 +349,17 @@ class _WindowCard extends StatelessWidget {
   final String Function(int) name;
   final ValueChanged<int> onPick;
 
+  /// Opens the search that invites any side, not only those offered here.
+  final VoidCallback onInvite;
+  final Key? inviteKey;
+
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final pick = selected;
+    // A side invited through the search is not among the chips: he is shown
+    // first, picked, so the card says who is coming.
+    final invited = pick != null && !opponents.any((o) => o.id == pick);
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: AppCard(
@@ -379,6 +417,13 @@ class _WindowCard extends StatelessWidget {
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.sm,
               children: [
+                if (invited)
+                  _OppChip(
+                    code: code(pick),
+                    selected: true,
+                    recommended: false,
+                    onTap: () => onPick(pick),
+                  ),
                 for (final o in opponents)
                   _OppChip(
                     code: code(o.id),
@@ -387,6 +432,32 @@ class _WindowCard extends StatelessWidget {
                     onTap: () => onPick(o.id),
                   ),
               ],
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: inviteKey,
+                onPressed: onInvite,
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sm,
+                  ),
+                  minimumSize: const Size(0, 36),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                icon: const Icon(
+                  Icons.search_rounded,
+                  size: 16,
+                  color: AppColors.primary,
+                ),
+                label: Text(
+                  l.friendliesInviteAny,
+                  style: AppTypography.labelSmall.copyWith(
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
             ),
           ],
         ),

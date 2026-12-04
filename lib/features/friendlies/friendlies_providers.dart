@@ -11,6 +11,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/friendly_invites.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/competition/warm_ups.dart';
@@ -66,6 +67,7 @@ class FriendliesPlan {
     required this.nations,
     required this.playerNationId,
     required this.cycle,
+    this.unavailable = const {},
   });
 
   final List<DateTime> windows;
@@ -79,6 +81,11 @@ class FriendliesPlan {
   final Map<int, Nation> nations;
   final int playerNationId;
   final int cycle;
+
+  /// Per window, the sides that cannot be invited to it and why: busy with a
+  /// competitive match then, or already booked for a friendly. Only the
+  /// "invite any team" search reads it; the shortlist is as it always was.
+  final Map<DateTime, Map<int, FriendlyInviteBlock>> unavailable;
 }
 
 final AutoDisposeFutureProviderFamily<FriendliesPlan?, int>
@@ -264,8 +271,21 @@ friendliesPlanProvider = FutureProvider.autoDispose.family<FriendliesPlan?, int>
               if (!field.contains(n.id)) n,
           ];
 
+    // Who is busy in each window, for the search that invites any side.
+    final unavailable = <DateTime, Map<int, FriendlyInviteBlock>>{};
+    for (final w in windows) {
+      final (from, until) = FriendlyInvites.span(
+        w,
+        monthly: w.day == friendlyWindowDay,
+      );
+      unavailable[w] = FriendlyInvites.blocked(
+        await comp.fixturesBetween(careerId, from, until),
+      );
+    }
+
     return FriendliesPlan(
       windows: windows,
+      unavailable: unavailable,
       // Enough for every window to be dealt a slice off the TOP of the
       // ordering — see [FriendliesScreen._opponentsFor]. Twenty-four was the
       // whole shortlist for one window and the leftovers for the rest, so only

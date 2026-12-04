@@ -17593,6 +17593,48 @@ abstract class AppLocalizations {
   /// **'Your friendlies'**
   String get friendliesYourGames;
 
+  /// Friendlies: button on a window card (and the search heading) that opens a search to invite any national team, not only the suggested ones.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite any team'**
+  String get friendliesInviteAny;
+
+  /// Friendlies invite search: hint in the search field (finds a national team by its name or 3-letter code).
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or code'**
+  String get friendliesInviteSearchHint;
+
+  /// Friendlies invite search: a national team is free to play a friendly in this window.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get friendliesInviteAvailable;
+
+  /// Friendlies invite search: a national team cannot be invited because it plays a competitive match in this window.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing a competitive match then'**
+  String get friendliesInviteBusyCompetitive;
+
+  /// Friendlies invite search: a national team cannot be invited because it already has a friendly in this window.
+  ///
+  /// In en, this message translates to:
+  /// **'Already has a friendly then'**
+  String get friendliesInviteBusyFriendly;
+
+  /// Friendlies invite search: no national team matches what was typed.
+  ///
+  /// In en, this message translates to:
+  /// **'No team matches your search.'**
+  String get friendliesInviteNoMatch;
+
+  /// Friendlies invite search: this national team is the one already picked for this window.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked'**
+  String get friendliesInvitePicked;
+
   /// Hub action: call up a replacement for a squad player injured mid-window.
   ///
   /// In en, this message translates to:

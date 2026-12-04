@@ -11067,6 +11067,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String get friendliesYourGames => '우리 친선 경기';
 
   @override
+  String get friendliesInviteAny => '아무 팀이나 초청';
+
+  @override
+  String get friendliesInviteSearchHint => '이름 또는 코드로 검색';
+
+  @override
+  String get friendliesInviteAvailable => '초청 가능';
+
+  @override
+  String get friendliesInviteBusyCompetitive => '그 시기에 공식 경기가 있음';
+
+  @override
+  String get friendliesInviteBusyFriendly => '그 시기에 이미 친선 경기가 있음';
+
+  @override
+  String get friendliesInviteNoMatch => '검색과 일치하는 팀이 없습니다.';
+
+  @override
+  String get friendliesInvitePicked => '선택됨';
+
+  @override
   String hubEventInjuryCover(String player) {
     return '부상당한 $player 선수 대체';
   }

@@ -17658,6 +17658,34 @@
   "@friendliesYourGames": {
     "description": "Tablet friendlies: heading of the panel listing each open window and the opponent picked for it."
   },
+  "friendliesInviteAny": "Invite any team",
+  "@friendliesInviteAny": {
+    "description": "Friendlies: button on a window card (and the search heading) that opens a search to invite any national team, not only the suggested ones."
+  },
+  "friendliesInviteSearchHint": "Search by name or code",
+  "@friendliesInviteSearchHint": {
+    "description": "Friendlies invite search: hint in the search field (finds a national team by its name or 3-letter code)."
+  },
+  "friendliesInviteAvailable": "Available",
+  "@friendliesInviteAvailable": {
+    "description": "Friendlies invite search: a national team is free to play a friendly in this window."
+  },
+  "friendliesInviteBusyCompetitive": "Playing a competitive match then",
+  "@friendliesInviteBusyCompetitive": {
+    "description": "Friendlies invite search: a national team cannot be invited because it plays a competitive match in this window."
+  },
+  "friendliesInviteBusyFriendly": "Already has a friendly then",
+  "@friendliesInviteBusyFriendly": {
+    "description": "Friendlies invite search: a national team cannot be invited because it already has a friendly in this window."
+  },
+  "friendliesInviteNoMatch": "No team matches your search.",
+  "@friendliesInviteNoMatch": {
+    "description": "Friendlies invite search: no national team matches what was typed."
+  },
+  "friendliesInvitePicked": "Picked",
+  "@friendliesInvitePicked": {
+    "description": "Friendlies invite search: this national team is the one already picked for this window."
+  },
   "hubEventInjuryCover": "Replace the injured {player}",
   "@hubEventInjuryCover": {
     "description": "Hub action: call up a replacement for a squad player injured mid-window.",

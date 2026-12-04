@@ -11488,6 +11488,28 @@ class AppLocalizationsNl extends AppLocalizations {
   String get friendliesYourGames => 'Jouw oefenwedstrijden';
 
   @override
+  String get friendliesInviteAny => 'Elk team uitnodigen';
+
+  @override
+  String get friendliesInviteSearchHint => 'Zoek op naam of code';
+
+  @override
+  String get friendliesInviteAvailable => 'Beschikbaar';
+
+  @override
+  String get friendliesInviteBusyCompetitive =>
+      'Speelt dan een officiële wedstrijd';
+
+  @override
+  String get friendliesInviteBusyFriendly => 'Heeft dan al een oefeninterland';
+
+  @override
+  String get friendliesInviteNoMatch => 'Geen team past bij je zoekopdracht.';
+
+  @override
+  String get friendliesInvitePicked => 'Gekozen';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Vervang de geblesseerde $player';
   }

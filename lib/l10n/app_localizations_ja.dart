@@ -11043,6 +11043,27 @@ class AppLocalizationsJa extends AppLocalizations {
   String get friendliesYourGames => '親善試合の予定';
 
   @override
+  String get friendliesInviteAny => '任意のチームを招待';
+
+  @override
+  String get friendliesInviteSearchHint => '名前またはコードで検索';
+
+  @override
+  String get friendliesInviteAvailable => '招待可能';
+
+  @override
+  String get friendliesInviteBusyCompetitive => 'その時期は公式戦がある';
+
+  @override
+  String get friendliesInviteBusyFriendly => 'その時期は既に親善試合がある';
+
+  @override
+  String get friendliesInviteNoMatch => '検索に一致するチームはありません。';
+
+  @override
+  String get friendliesInvitePicked => '選択済み';
+
+  @override
   String hubEventInjuryCover(String player) {
     return '負傷した$playerの代わりを招集';
   }

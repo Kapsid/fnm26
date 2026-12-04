@@ -11428,6 +11428,28 @@ class AppLocalizationsNb extends AppLocalizations {
   String get friendliesYourGames => 'Dine treningskamper';
 
   @override
+  String get friendliesInviteAny => 'Inviter et hvilket som helst lag';
+
+  @override
+  String get friendliesInviteSearchHint => 'Søk etter navn eller kode';
+
+  @override
+  String get friendliesInviteAvailable => 'Ledig';
+
+  @override
+  String get friendliesInviteBusyCompetitive => 'Spiller en tellende kamp da';
+
+  @override
+  String get friendliesInviteBusyFriendly =>
+      'Har allerede en privatlandskamp da';
+
+  @override
+  String get friendliesInviteNoMatch => 'Ingen lag passer til søket ditt.';
+
+  @override
+  String get friendliesInvitePicked => 'Valgt';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Erstatt den skadde spilleren $player';
   }

@@ -11504,6 +11504,28 @@ class AppLocalizationsFi extends AppLocalizations {
   String get friendliesYourGames => 'Harjoitusottelusi';
 
   @override
+  String get friendliesInviteAny => 'Kutsu mikä tahansa joukkue';
+
+  @override
+  String get friendliesInviteSearchHint => 'Hae nimellä tai koodilla';
+
+  @override
+  String get friendliesInviteAvailable => 'Vapaana';
+
+  @override
+  String get friendliesInviteBusyCompetitive => 'Pelaa silloin arvo-ottelun';
+
+  @override
+  String get friendliesInviteBusyFriendly =>
+      'Sillä on silloin jo ystävyysottelu';
+
+  @override
+  String get friendliesInviteNoMatch => 'Mikään joukkue ei vastaa hakuasi.';
+
+  @override
+  String get friendliesInvitePicked => 'Valittu';
+
+  @override
   String hubEventInjuryCover(String player) {
     return 'Korvaa loukkaantunut pelaaja: $player';
   }
