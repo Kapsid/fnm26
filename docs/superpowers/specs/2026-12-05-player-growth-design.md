@@ -216,3 +216,49 @@ and follows what happened: growth profile, season rolls, national-team
 starts, youth credit and the intake's youth bonus. A naturalised man's
 starts for the nation he left never count, so his line runs on unbroken
 through the switch. Read-only, so no result or fingerprint moves.
+
+## 8. The child view: an intake is not flat (owner, 2026-12-05)
+
+Tester report: in a Chinese Taipei save every boy of 11 to 14 read 20, and
+most of 15 and 16 too, where Germany's spread from the 20s to the 50s. The
+boys were never equal inside: a weak nation's intake is drawn low (its
+seventeen-year-old level follows the nation's top-30 average, about 44 for
+Taipei), the sub-17 markdown and the six years of growth still to come take
+it far under 20, and every displayed attribute was floored at 20.
+
+Under seventeen (`PlayerAging.childViewBelow`, the senior pool's floor) a boy
+now reads on the **child view** (`PlayerAging._childAged`):
+
+- the same walk and markdown, unfloored, so he keeps the order and the gaps
+  he was drawn with;
+- a value under 20 is compressed smoothly towards 1 (`20·e^((v−20)/20)`:
+  10 reads 12, 0 reads 7, −20 reads 3), never cut off; a value of 20 or more
+  is exactly what it was, so a strong nation's boys read as before;
+- the lift the senior floor gives his seventeen-year-old self (a weak boy
+  whose drawn level is under 20 at seventeen still reads 20 there) is eased
+  in on `t²` over the six years from eleven, so he grows into his
+  seventeen-year-old number with no jump at the handover (every year-on-year
+  step stays 0 to 7, as Germany's normal growth does).
+
+From seventeen on nothing changes: the senior scale, its floor of 20 and
+every senior number are as they were. The intake draw itself (`_scale`'s
+clamp at 20 before `_asChild`) is kept: it bites only on depth boys and the
+odd core boy of the very weakest nations (about 2.5% of Taipei's depth
+attributes, by at most 3 points), and lifting it would change those boys
+from 23 on, when the markdown has gone, so it is not a child-view-only fix.
+A career-development bump on a boy under seventeen no longer lifts him onto
+the floor of 20 either. Scouted stars read off his id, not his rating, so
+they do not move.
+
+Chinese Taipei, intakes at save years 0 and 4, no academy money: 13-year-olds
+read 5 to 14 (sd ≈ 2.4, was all 20), 14: 8 to 16, 15: 11 to 26 (sd ≈ 4, was
+nine in twelve at 20), 16: 14 to 27. With full academy money (+0.18) each
+age's mean rises by 3 to 5. Germany is unchanged above 20.
+
+Fingerprints: the youth/senior cycle (`102071_5277e2e4e4c96cbc`, youth on,
+off and with injuries carried), `club_legacy` and every `/17` entry of
+`senior_pool_fingerprint` are unchanged; the cycle's youth results and
+reports hash identically too (15/16-year-olds rarely play a U-19 match and
+the 17+ boys are untouched). The `/11` and `/15` entries of
+`senior_pool_fingerprint`, pools that read down to the boys, are re-pinned.
+Lab: `test/unit/youth/youth_intake_spread_test.dart`.
