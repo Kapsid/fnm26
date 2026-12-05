@@ -20301,12 +20301,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Klassinen näkymä';
-
-  @override
-  String get pitchViewImmersive => 'Mukaansatempaava näkymä';
-
-  @override
   String get settingsMatchViewTitle => 'Ottelunäkymä';
 
   @override
@@ -20315,10 +20309,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Zoomaus';
-
-  @override
-  String get settingsPitchViewHint =>
-      'Klassinen näyttää koko kentän. Mukaansatempaava seuraa palloa läheltä.';
 
   @override
   String get settingsPitchPlayersLabel => 'Pelaajat';

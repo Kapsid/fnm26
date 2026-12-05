@@ -20544,12 +20544,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'العرض الكلاسيكي';
-
-  @override
-  String get pitchViewImmersive => 'العرض الغامر';
-
-  @override
   String get settingsMatchViewTitle => 'عرض المباراة';
 
   @override
@@ -20558,10 +20552,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'التكبير';
-
-  @override
-  String get settingsPitchViewHint =>
-      'العرض الكلاسيكي يُظهر الملعب كله. العرض الغامر يتابع الكرة عن قرب.';
 
   @override
   String get settingsPitchPlayersLabel => 'اللاعبون';

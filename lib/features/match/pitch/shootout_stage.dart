@@ -27,6 +27,7 @@ import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/stadium/daylight.dart';
 import 'package:fnm/features/match/pitch/actors_painter.dart';
 import 'package:fnm/features/match/pitch/figure_director.dart';
+import 'package:fnm/features/match/pitch/figure_layer.dart';
 import 'package:fnm/features/match/pitch/figure_painter.dart';
 import 'package:fnm/features/match/pitch/referee_painter.dart';
 import 'package:fnm/features/match/pitch/token_painter.dart';
@@ -436,7 +437,11 @@ class ShootoutPainter extends CustomPainter {
       cx + (f.ball.y - ShootoutStaging.goalY) * bpx,
       ground(bd) - f.ballHeight * bpx,
     );
-    final br = math.max(2.5, 0.2 * bpx);
+    // To the men's scale, as on the pitch view.
+    final br = math.max(
+      2.5,
+      FigureLayer.manHeight * FigureLayer.ballToHeight * bpx,
+    );
     canvas.drawOval(
       Rect.fromCenter(
         center: Offset(bc.dx, ground(bd)),
@@ -472,8 +477,9 @@ class ShootoutPainter extends CustomPainter {
 
   /// A footballer's height in the close-up, metres: the close-up is a
   /// true perspective (the goal at its real size), so the men stand at
-  /// theirs, not at the pitch views' classic or immersive token ratio.
-  static const double _manHeight = 1.82;
+  /// theirs, as on the pitch view (`FigureLayer.manHeight`: about three
+  /// quarters of the crossbar's height).
+  static const double _manHeight = FigureLayer.manHeight;
 
   /// Nobody nearer the camera than this (metres) is drawn among the
   /// bystanders: he would fill the picture.

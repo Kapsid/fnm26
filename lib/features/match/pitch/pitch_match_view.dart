@@ -23,7 +23,6 @@ import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/features/match/pitch/actors_painter.dart';
 import 'package:fnm/features/match/pitch/confetti_painter.dart';
 import 'package:fnm/features/match/pitch/ground_live.dart';
-import 'package:fnm/features/match/pitch/immersive_detail.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
@@ -55,13 +54,14 @@ import 'package:fnm/features/match/pitch/weather_painter.dart';
 /// not follow the script's camera pan. The ground is baked for a centred
 /// camera; at this zoom the whole pitch, its run-off and both end stands
 /// are in frame, so no pan is needed to follow play and no unbaked edge can
-/// ever show. That is the [PitchViewStyle.classic] view, and it is drawn
-/// exactly so. The [PitchViewStyle.immersive] view moves and enlarges that
-/// same picture ([ZoomCamera], directed by [CameraDirector]), its window
-/// always inside the baked frame, the ground baked sharper for it, and
-/// adds the detail only a close camera shows ([ImmersiveDetail]). The
-/// weather, the video referee's caption and the confetti stay on the
-/// screen, outside the camera.
+/// ever show. That is the 1x view ([PitchZoom.x1]), and it is drawn
+/// exactly so. The 1.5x and 2x levels move and enlarge that same picture
+/// ([ZoomCamera], directed by [CameraDirector]) after the ball, its window
+/// always inside the baked frame and the ground baked sharper for it; at
+/// any level the camera pushes in a touch on a dangerous attack. The men
+/// are drawn to the goals' scale; their numbers and names keep their size
+/// on the screen at any zoom. The weather, the video referee's caption and
+/// the confetti stay on the screen, outside the camera.
 ///
 /// **Bake.** Before kick-off the ground is baked once per size: the flag,
 /// then the look the kick-off's light needs, a frame let through, then the
@@ -77,7 +77,7 @@ class PitchMatchView extends ConsumerStatefulWidget {
     this.onReady,
     this.shootout,
     this.score,
-    this.viewStyle = PitchViewStyle.classic,
+    this.zoom,
     this.players,
     super.key,
   });
@@ -86,9 +86,9 @@ class PitchMatchView extends ConsumerStatefulWidget {
   /// manager's choice ([pitchPlayersProvider]).
   final PitchPlayers? players;
 
-  /// How the picture is framed: the whole ground ([PitchViewStyle.classic])
-  /// or the immersive camera.
-  final PitchViewStyle viewStyle;
+  /// How close the camera sits (see [PitchZoom]); null follows the
+  /// manager's choice ([pitchZoomProvider]).
+  final PitchZoom? zoom;
 
   final PitchScript script;
   final PitchStadium stadium;
@@ -174,16 +174,15 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   @visibleForTesting
   GroundLive get debugLive => _live;
 
-  /// The immersive camera: the identity in the classic view.
+  /// The camera: the identity at 1x between attacks.
   final ZoomCamera _camera = ZoomCamera();
   late final Ticker _cameraTicker;
   Duration _cameraLast = Duration.zero;
   double _cameraClock = double.nan;
   CameraDirector? _director;
-  ImmersiveDetail? _detail;
 
   /// Reduced motion (the platform's setting): the camera changes scale at
-  /// once, never zooming.
+  /// once, never zooming, and never pushes in by itself.
   bool _still = false;
 
   /// The camera (for tests).
@@ -194,7 +193,13 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   @visibleForTesting
   bool get debugCameraRunning => _cameraTicker.isActive;
 
-  bool get _immersive => widget.viewStyle == PitchViewStyle.immersive;
+  /// The zoom level now: the widget's, else the manager's.
+  PitchZoom get _zoom =>
+      widget.zoom ?? ref.read(pitchZoomProvider).value ?? PitchZoom.x1;
+
+  /// Whether the camera follows play by itself: above 1x always, at 1x to
+  /// push in on an attack (not with reduced motion).
+  bool get _follows => _zoom != PitchZoom.x1 || !_still;
 
   /// A penalty shootout or a match penalty's close-up: framed by its own
   /// painter, so the camera stands back to the whole picture.
@@ -269,10 +274,9 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       old.shootout?.active.removeListener(_kickCamera);
       widget.shootout?.active.addListener(_kickCamera);
     }
-    if (old.viewStyle != widget.viewStyle) _kickCamera();
+    if (old.zoom != widget.zoom) _kickCamera();
     if (!identical(old.script, widget.script)) {
       _director = null;
-      _detail = null;
       _cameraClock = double.nan;
       _live.nets = NetRipples.of(widget.script);
       _penalty?.dispose();
@@ -357,12 +361,13 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     }
   }
 
-  /// Runs the camera's ticker while it has work: always in the immersive
-  /// view, and in the classic one until it is back at the identity. The
-  /// classic view at rest never runs it.
+  /// Runs the camera's ticker while it has work: while the clock runs (it
+  /// follows play, or waits at 1x for an attack to push in on), and after
+  /// until it settles. At rest at 1x it never runs.
   void _kickCamera() {
     if (!mounted || _cameraTicker.isActive) return;
-    if (!_immersive && _camera.isIdentity) return;
+    final playing = widget.clock.playing && _follows;
+    if (!playing && _camera.isIdentity && _zoom == PitchZoom.x1) return;
     if (_camera.viewport.isEmpty) return;
     _cameraLast = Duration.zero;
     _cameraTicker.start();
@@ -377,9 +382,11 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     var scale = 1.0;
     var target = size.center(Offset.zero);
     final closeUp = _closeUp;
-    if (_immersive && !closeUp) {
-      final shot = director.shotAt(t);
-      scale = shot.scale;
+    final level = _zoom.magFor(size);
+    if (!closeUp && (_follows || level > 1)) {
+      final shot = director.shotAt(t, level: level);
+      // Reduced motion: the level alone, never a push.
+      scale = _still ? level : shot.scale;
       target = PitchMatchView.projectionFor(
         size,
       ).toScreen(shot.aim.x, shot.aim.y);
@@ -396,13 +403,11 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       snap: jump || last.isNaN,
       instantZoom: _still || closeUp,
     );
-    if (!moving && (!widget.clock.playing || !_immersive)) {
-      _cameraTicker.stop();
-    }
+    if (!moving && !widget.clock.playing) _cameraTicker.stop();
   }
 
   /// The camera, framed for [drawSize] (the ticker kicked after the frame
-  /// when the view is immersive).
+  /// when the level is above 1x, or the camera is off the identity).
   ZoomCamera _cameraFor(Size drawSize) {
     if (_camera.viewport != drawSize) {
       _camera.configure(
@@ -411,16 +416,22 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       );
       _cameraClock = double.nan;
     }
-    if (_immersive && !_cameraTicker.isActive) {
+    final level = _zoom.magFor(drawSize);
+    if (!_cameraTicker.isActive &&
+        (level != _camera.scale || (widget.clock.playing && _follows))) {
       SchedulerBinding.instance.addPostFrameCallback((_) => _kickCamera());
     }
     return _camera;
   }
 
-  /// The pixel ratio the ground is baked at: the screen's, and in the
-  /// immersive view as much sharper as its camera enlarges it, up to 3.
-  double _bakeRatio(double dpr) =>
-      _immersive ? math.min(dpr * CameraDirector.close, math.max(dpr, 3)) : dpr;
+  /// The pixel ratio the ground is baked at for a [size] picture: the
+  /// screen's at 1x, and above it as much sharper as the camera enlarges
+  /// it (its push-in too), up to 3.
+  double _bakeRatio(double dpr, Size size) {
+    final level = _zoom.magFor(size);
+    if (level <= 1) return dpr;
+    return math.min(dpr * (level + CameraDirector.maxPush), math.max(dpr, 3));
+  }
 
   /// Starts a bake for [size] if the ground is not baked for it yet.
   /// Returns false when one is needed but must wait for a pause.
@@ -560,7 +571,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
         a.kits == widget.stadium.kits &&
         a.breath == _breath &&
         identical(a.nets, _netsShown) &&
-        identical(a.detail, _detailNow) &&
+        a.netDepth == _netDepth &&
         a.projection.viewport == size) {
       return a;
     }
@@ -574,18 +585,16 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       isPlaying: () => widget.clock.playing,
       breath: _breath,
       nets: _netsShown,
-      detail: _detailNow,
+      camera: _camera,
       figures: figures,
+      netDepth: _netDepth,
     );
   }
 
-  /// The immersive detail, made once per script; null in the classic view.
-  ImmersiveDetail? get _detailNow {
-    if (!_immersive) return null;
-    final d = _detail;
-    if (d != null && identical(d.script, widget.script)) return d;
-    return _detail = ImmersiveDetail(widget.script, _camera);
-  }
+  /// How deep the ground's goals are on the ground (metres).
+  double get _netDepth => StadiumPainter.profileOf(
+    widget.stadium.spec.goalStyle,
+  ).map((p) => p.$1).reduce(math.max);
 
   /// The nets the ball settles in: none with reduced motion on.
   List<NetHit> get _netsShown => _live.still ? const [] : _live.nets;
@@ -795,6 +804,11 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     // read it from inside the layout's builders, where a change of setting
     // (or the setting loading after the first frame) would not rebuild them.
     if (widget.players == null) ref.watch(pitchPlayersProvider);
+    // The zoom level likewise: a change eases the camera there.
+    if (widget.zoom == null) {
+      ref.listen(pitchZoomProvider, (_, _) => _kickCamera());
+      ref.watch(pitchZoomProvider);
+    }
     final dpr = MediaQuery.devicePixelRatioOf(context);
     // Reduced motion: the nets hang still and the ball lies where it went.
     _live.still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -803,7 +817,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       builder: (context, constraints) {
         final size = constraints.biggest;
         if (!size.isFinite || size.isEmpty) return const SizedBox.shrink();
-        final current = _ensureBaked(size, _bakeRatio(dpr));
+        final current = _ensureBaked(size, _bakeRatio(dpr, size));
         final looks = _looks;
         // Waiting to re-bake: the picture as baked, scaled to the new size.
         final drawSize = current || looks == null ? size : looks.size;

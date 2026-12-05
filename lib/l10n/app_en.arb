@@ -31129,29 +31129,17 @@
       }
     }
   },
-  "pitchViewClassic": "Classic view",
-  "@pitchViewClassic": {
-    "description": "Settings choice: the 2D match in its classic whole-pitch framing."
-  },
-  "pitchViewImmersive": "Immersive view",
-  "@pitchViewImmersive": {
-    "description": "Settings choice: the 2D match through the close, ball-following broadcast camera."
-  },
   "settingsMatchViewTitle": "Match view",
   "@settingsMatchViewTitle": {
-    "description": "Settings section title: how the 2D match is drawn (the zoom and the players' look)."
+    "description": "Settings section title, and the title of the match screen's view panel: how the 2D match is drawn (the zoom and the players' look)."
   },
   "settingsMatchViewBlurb": "How the 2D match looks, in every match.",
   "@settingsMatchViewBlurb": {
-    "description": "Settings section description under the match view title: the zoom and the players' look chosen here apply to every 2D match (the match screen has no keys for them)."
+    "description": "Settings section description under the match view title: the zoom and the players' look chosen here apply to every 2D match (the match screen's view panel sets the same)."
   },
   "settingsPitchViewLabel": "Zoom",
   "@settingsPitchViewLabel": {
-    "description": "Settings label over the choice between the classic whole-pitch framing and the close, ball-following immersive camera of the 2D match."
-  },
-  "settingsPitchViewHint": "Classic shows the whole pitch. Immersive follows the ball up close.",
-  "@settingsPitchViewHint": {
-    "description": "Settings hint explaining the two 2D match framings (classic and immersive)."
+    "description": "Label over the 2D match's zoom levels (1x, 1.5x, 2x), in Settings and in the match screen's view panel."
   },
   "settingsPitchPlayersLabel": "Players",
   "@settingsPitchPlayersLabel": {

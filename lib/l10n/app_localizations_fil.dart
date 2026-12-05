@@ -20258,12 +20258,6 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Klasikong view';
-
-  @override
-  String get pitchViewImmersive => 'Immersive na view';
-
-  @override
   String get settingsMatchViewTitle => 'View ng laban';
 
   @override
@@ -20272,10 +20266,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Zoom';
-
-  @override
-  String get settingsPitchViewHint =>
-      'Ipinapakita ng Klasiko ang buong pitch. Sinusundan ng Immersive ang bola nang malapitan.';
 
   @override
   String get settingsPitchPlayersLabel => 'Mga manlalaro';

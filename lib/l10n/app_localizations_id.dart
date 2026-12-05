@@ -20132,12 +20132,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Tampilan klasik';
-
-  @override
-  String get pitchViewImmersive => 'Tampilan imersif';
-
-  @override
   String get settingsMatchViewTitle => 'Tampilan pertandingan';
 
   @override
@@ -20146,10 +20140,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Zoom';
-
-  @override
-  String get settingsPitchViewHint =>
-      'Klasik menampilkan seluruh lapangan. Imersif mengikuti bola dari dekat.';
 
   @override
   String get settingsPitchPlayersLabel => 'Pemain';

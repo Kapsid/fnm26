@@ -20602,12 +20602,6 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Klasický pohled';
-
-  @override
-  String get pitchViewImmersive => 'Pohlcující pohled';
-
-  @override
   String get settingsMatchViewTitle => 'Pohled na zápas';
 
   @override
@@ -20615,10 +20609,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Přiblížení';
-
-  @override
-  String get settingsPitchViewHint =>
-      'Klasický ukazuje celé hřiště. Pohlcující sleduje míč zblízka.';
 
   @override
   String get settingsPitchPlayersLabel => 'Hráči';

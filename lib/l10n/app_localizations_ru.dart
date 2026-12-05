@@ -20494,12 +20494,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Классический вид';
-
-  @override
-  String get pitchViewImmersive => 'Иммерсивный вид';
-
-  @override
   String get settingsMatchViewTitle => 'Вид матча';
 
   @override
@@ -20507,10 +20501,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Масштаб';
-
-  @override
-  String get settingsPitchViewHint =>
-      'Классический показывает всё поле. Иммерсивный следит за мячом вблизи.';
 
   @override
   String get settingsPitchPlayersLabel => 'Игроки';

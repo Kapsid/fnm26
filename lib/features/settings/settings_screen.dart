@@ -19,7 +19,7 @@ import 'package:fnm/core/theme/text_size.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/career/career_providers.dart';
-import 'package:fnm/features/match/pitch/pitch_camera.dart' show PitchViewStyle;
+import 'package:fnm/features/match/pitch/pitch_camera.dart' show PitchZoom;
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/onboarding/tour_providers.dart';
 import 'package:fnm/features/paywall/paywall_sheet.dart';
@@ -339,17 +339,17 @@ class MatchSoundCard extends ConsumerWidget {
 }
 
 /// The Match view section: how the 2D match is drawn. The zoom
-/// ([PitchViewStyle]: the whole pitch, or the close camera that follows
-/// the ball) and the players' look ([PitchPlayers]: running figures or
-/// shirts). Chosen here only (owner, 2026-12-04): the match screen has no
-/// keys for them and reads what is remembered on this device.
+/// ([PitchZoom]: 1x the whole pitch, 1.5x or 2x following the ball) and
+/// the players' look ([PitchPlayers]: running figures or shirts). The
+/// match screen's view panel (`PitchViewButton`) sets the same two, and
+/// both read what is remembered on this device.
 class MatchViewCard extends ConsumerWidget {
   const MatchViewCard({super.key});
 
   static const Key cardKey = Key('settings.matchView');
 
-  /// The zoom's choices, by [PitchViewStyle].
-  static Key viewKey(PitchViewStyle s) => Key('settings.pitchView.${s.name}');
+  /// The zoom's choices, by [PitchZoom].
+  static Key zoomKey(PitchZoom z) => Key('settings.pitchZoom.${z.name}');
 
   /// The players' look's choices, by [PitchPlayers].
   static Key playersKey(PitchPlayers p) =>
@@ -358,8 +358,8 @@ class MatchViewCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final style =
-        ref.watch(pitchViewStyleProvider).value ?? PitchViewStyle.classic;
+    final zoom = ref.watch(pitchZoomProvider).value ?? PitchZoom.x1;
+    final lang = Localizations.localeOf(context).languageCode;
     final players =
         ref.watch(pitchPlayersProvider).value ?? PitchPlayers.figures;
     final caption = AppTypography.labelSmall.copyWith(
@@ -415,23 +415,19 @@ class MatchViewCard extends ConsumerWidget {
                   spacing: AppSpacing.sm,
                   runSpacing: AppSpacing.xs,
                   children: [
-                    for (final s in PitchViewStyle.values)
+                    for (final z in PitchZoom.values)
                       chip(
-                        key: viewKey(s),
-                        icon: s == PitchViewStyle.classic
+                        key: zoomKey(z),
+                        icon: z == PitchZoom.x1
                             ? Icons.zoom_out_map_rounded
                             : Icons.zoom_in_rounded,
-                        text: s == PitchViewStyle.classic
-                            ? l.pitchViewClassic
-                            : l.pitchViewImmersive,
-                        selected: style == s,
+                        text: z.label(lang),
+                        selected: zoom == z,
                         onSelected: () =>
-                            ref.read(pitchViewStyleProvider.notifier).choose(s),
+                            ref.read(pitchZoomProvider.notifier).choose(z),
                       ),
                   ],
                 ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(l.settingsPitchViewHint, style: caption),
                 const SizedBox(height: AppSpacing.md),
                 label(l.settingsPitchPlayersLabel),
                 Wrap(

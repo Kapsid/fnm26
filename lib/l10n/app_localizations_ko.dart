@@ -19544,12 +19544,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => '클래식 보기';
-
-  @override
-  String get pitchViewImmersive => '몰입형 보기';
-
-  @override
   String get settingsMatchViewTitle => '경기 화면';
 
   @override
@@ -19557,10 +19551,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => '확대';
-
-  @override
-  String get settingsPitchViewHint =>
-      '클래식은 경기장 전체를 보여 줍니다. 몰입형은 공을 가까이서 따라갑니다.';
 
   @override
   String get settingsPitchPlayersLabel => '선수';

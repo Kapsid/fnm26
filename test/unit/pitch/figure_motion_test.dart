@@ -255,12 +255,11 @@ _Report _read(Map<int, List<_Sample>> rec, double strideScale) {
 
 void main() {
   late PitchScript script;
-  late FigureLayer Function() layerOf;
+  late FigureLayer Function({Size size}) layerOf;
   setUpAll(() {
     final m = pitchMatch();
     script = m.script;
-    const size = Size(390, 280);
-    layerOf = () => FigureLayer(
+    layerOf = ({Size size = const Size(390, 280)}) => FigureLayer(
       script: script,
       projection: PitchMatchView.projectionFor(size),
       r0: ActorsPainter.tokenRadiusFor(size),
@@ -350,30 +349,59 @@ void main() {
     expect(c.face, a.face);
   });
 
-  test('figures, ball and pitch in proportion', () {
+  test('figures, ball and pitch in proportion: true to the goals', () {
     final layer = layerOf()..beginFrame(0);
-    // Classic on a 390 phone: 18 to 24 px tall in the middle and near.
-    expect(layer.heightAt(PitchDims.width / 2), inInclusiveRange(17, 21));
-    expect(layer.heightAt(PitchDims.width), inInclusiveRange(20, 25));
-    // The ball an eighth to a sixth of a man (or its floor on a phone).
+    // At true scale: a man three quarters of the crossbar's height,
+    // wherever he stands; on a 390 phone at 1x 3.5 to 5.5 px tall.
     for (final y in [0.0, PitchDims.width / 2, PitchDims.width]) {
-      final ratio = layer.ballRadiusAt(y) * 2 / layer.heightAt(y);
-      expect(ratio, inInclusiveRange(1 / 8.5, 1 / 4.5), reason: 'at $y');
+      final bar =
+          PitchDims.crossbarHeight *
+          layer.projection.pxPerMetreAt(y) *
+          layer.projection.tilt;
+      expect(layer.heightAt(y) / bar, closeTo(1.8 / 2.44, 0.01));
     }
+    expect(layer.overdrawn, closeTo(1, 1e-9));
+    expect(layer.heightAt(PitchDims.width / 2), inInclusiveRange(3.5, 5.5));
+    // The ball to his scale (0.14 of him), never under its floor on the
+    // screen, which holds at every zoom.
+    for (final zoom in [1.0, 1.5, 2.0, 2.25]) {
+      layer.beginFrame(1, zoom: zoom);
+      for (final y in [0.0, PitchDims.width / 2, PitchDims.width]) {
+        final r = layer.ballRadiusAt(y);
+        expect(
+          r * zoom,
+          greaterThanOrEqualTo(FigureLayer.ballMinRadius - 1e-9),
+        );
+        expect(r, greaterThanOrEqualTo(layer.heightAt(y) * 0.07 - 1e-9));
+      }
+    }
+    // On a tablet the ball is its true share of a man.
+    final tablet = layerOf(size: const Size(1194, 834))..beginFrame(0, zoom: 2);
+    final y = PitchDims.width;
     expect(
-      layer.ballRadiusAt(PitchDims.width) * 2 / layer.heightAt(PitchDims.width),
-      inInclusiveRange(1 / 8, 1 / 6),
+      tablet.ballRadiusAt(y) * 2 / tablet.heightAt(y),
+      closeTo(FigureLayer.ballToHeight * 2, 1e-9),
     );
-    // Immersive: bigger on the screen than classic, at the usual zoom.
-    final classic = layer.heightAt(PitchDims.width / 2);
-    layer.beginFrame(1, immersive: true, zoom: 1.7);
-    expect(
-      layer.heightAt(PitchDims.width / 2) * 1.7,
-      greaterThan(classic * 1.2),
-    );
-    // A ball at head height drawn about at his head.
-    final head = layer.liftOf(1.9) * 0.75; // tilt
-    final man = FigureLayer.manHeight * layer.overdrawn * 0.75;
-    expect(head / man, inInclusiveRange(0.7, 1.05));
+    // A ball at head height drawn at his head; a lofted one lifted more.
+    expect(layer.liftOf(1.9), 1.9);
+    expect(layer.liftOf(8), greaterThan(8));
+  });
+
+  test('the number pills keep their size on the screen at any zoom', () {
+    for (final size in const [Size(390, 280), Size(1194, 834)]) {
+      final r0 = ActorsPainter.tokenRadiusFor(size);
+      final pill = FigureLayer.pillSizeFor(r0);
+      expect(pill, inInclusiveRange(7, 12));
+      // The names: the same on the screen at 1x, 1.5x and 2x, whatever the
+      // men's size.
+      final at1 = ActorsPainter.nameSizeAt(size, 1);
+      for (final z in [1.25, 1.5, 2.0, 2.25]) {
+        expect(
+          ActorsPainter.nameSizeAt(size, z) * z,
+          closeTo(at1, 0.1),
+          reason: '$size at $z',
+        );
+      }
+    }
   });
 }

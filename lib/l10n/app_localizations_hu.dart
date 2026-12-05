@@ -20171,12 +20171,6 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Klasszikus nézet';
-
-  @override
-  String get pitchViewImmersive => 'Magával ragadó nézet';
-
-  @override
   String get settingsMatchViewTitle => 'Meccsnézet';
 
   @override
@@ -20185,10 +20179,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Nagyítás';
-
-  @override
-  String get settingsPitchViewHint =>
-      'A klasszikus az egész pályát mutatja. A magával ragadó közelről követi a labdát.';
 
   @override
   String get settingsPitchPlayersLabel => 'Játékosok';

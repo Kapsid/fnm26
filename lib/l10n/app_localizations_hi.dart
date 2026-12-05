@@ -20128,12 +20128,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'क्लासिक दृश्य';
-
-  @override
-  String get pitchViewImmersive => 'इमर्सिव दृश्य';
-
-  @override
   String get settingsMatchViewTitle => 'मैच दृश्य';
 
   @override
@@ -20141,10 +20135,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'ज़ूम';
-
-  @override
-  String get settingsPitchViewHint =>
-      'क्लासिक पूरा मैदान दिखाता है। इमर्सिव गेंद को पास से दिखाता है।';
 
   @override
   String get settingsPitchPlayersLabel => 'खिलाड़ी';

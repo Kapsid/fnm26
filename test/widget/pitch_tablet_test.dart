@@ -7,6 +7,7 @@ import 'package:fnm/features/match/ground_card.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
+import 'package:fnm/features/match/pitch/pitch_view_button.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -398,10 +399,24 @@ void main() {
     }
     expect(find.byType(PitchMatchView), findsOneWidget);
     expect(find.text(enL.matchTabTimeline.toUpperCase()), findsNothing);
-    // The zoom and the players' look are Settings' alone (owner,
-    // 2026-12-04): no key for either on the bar.
-    expect(find.byKey(const Key('match.pitchViewStyle')), findsNothing);
-    expect(find.byKey(const Key('match.pitchPlayers')), findsNothing);
+    // The zoom and the players' look: one small view key on the picture
+    // itself, none on the bar.
+    expect(find.byKey(PitchViewButton.buttonKey), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(MatchBarDock),
+        matching: find.byKey(PitchViewButton.buttonKey),
+      ),
+      findsNothing,
+    );
+    expect(
+      tester.getRect(find.byKey(PitchViewButton.buttonKey)).center,
+      isA<Offset>().having(
+        (c) => tester.getRect(find.byType(PitchMatchView)).contains(c),
+        'over the picture',
+        isTrue,
+      ),
+    );
     await tester.pumpWidget(const SizedBox());
   });
 

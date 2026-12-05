@@ -20334,12 +20334,6 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Κλασική προβολή';
-
-  @override
-  String get pitchViewImmersive => 'Καθηλωτική προβολή';
-
-  @override
   String get settingsMatchViewTitle => 'Προβολή αγώνα';
 
   @override
@@ -20348,10 +20342,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Ζουμ';
-
-  @override
-  String get settingsPitchViewHint =>
-      'Η κλασική δείχνει όλο το γήπεδο. Η καθηλωτική ακολουθεί την μπάλα από κοντά.';
 
   @override
   String get settingsPitchPlayersLabel => 'Παίκτες';

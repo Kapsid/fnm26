@@ -352,6 +352,33 @@ class FigureDirector {
     return script.keyframes[_frameAt(t)].keeper(i);
   }
 
+  /// The furthest across (metres from where he stands) a keeper's dive
+  /// takes him: about a man's height and an arm.
+  static const double diveReach = 3.2;
+
+  /// Whether a shot's [flight] is on the frame of the goal the keeper at
+  /// [keeper] guards: where it crosses his goal line (or would, carried on
+  /// along its line), inside the posts and under the bar, give or take
+  /// [margin] metres. A flight stopped short of the line (saved, blocked,
+  /// off the woodwork) is judged on where it was going.
+  static bool onFrame(
+    FlightPhase flight,
+    Offset2 keeper, {
+    double margin = 0.3,
+  }) {
+    const l = PitchDims.length, mid = PitchDims.width / 2;
+    final line = keeper.x < l / 2 ? 0.0 : l;
+    final a = flight.from, b = flight.to;
+    final dx = b.x - a.x;
+    if (dx.abs() < 1e-6) return false;
+    final u = (line - a.x) / dx;
+    if (u <= 0) return false;
+    final y = a.y + (b.y - a.y) * u;
+    final z = u <= 1 ? flight.heightAt(u) : flight.toHeight;
+    return (y - mid).abs() <= PitchDims.goalHalfWidth + margin &&
+        z <= PitchDims.crossbarHeight + margin;
+  }
+
   /// Which of his sides [target] is on for a man at [at] facing [face]:
   /// 1 his right, -1 his left; and how far off his line it is.
   static (int, double) sideOf(Offset2 at, double face, Offset2 target) {
@@ -996,11 +1023,28 @@ class FigureDirector {
       final (side, off) = sideOf(_at(k, t0) ?? keeper, face, flight.to);
       final h = flight.toHeight;
       final close = keeper.distanceTo(flight.from) < 7;
+      // He goes only for a ball on target (or off the woodwork, inside
+      // the frame): one going wide or over he watches go, set, at most a
+      // step across. Never a dive further than a keeper reaches.
       final reach = switch (m.outcome) {
         ShotOutcome.saved || ShotOutcome.goal || ShotOutcome.disallowed => true,
-        ShotOutcome.woodwork || ShotOutcome.wide => off < 5,
-        ShotOutcome.blocked => false,
+        ShotOutcome.woodwork => onFrame(flight, keeper) && off < diveReach,
+        ShotOutcome.wide || ShotOutcome.blocked => false,
       };
+      if (!reach && m.outcome == ShotOutcome.wide) {
+        _add(
+          k,
+          _Act(
+            t0 + 0.05,
+            arrive + 0.5,
+            off < 2.5 ? FigureMotion.keeperShuffle : FigureMotion.keeperSet,
+            side: side,
+            face: face,
+            prio: 4,
+            rate: 1.2,
+          ),
+        );
+      }
       if (reach) {
         final FigureMotion dive;
         if (close && h < 0.8 && m.outcome == ShotOutcome.saved) {

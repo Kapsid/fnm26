@@ -20216,12 +20216,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Klassisk vy';
-
-  @override
-  String get pitchViewImmersive => 'Uppslukande vy';
-
-  @override
   String get settingsMatchViewTitle => 'Matchvy';
 
   @override
@@ -20229,10 +20223,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Zoom';
-
-  @override
-  String get settingsPitchViewHint =>
-      'Klassisk visar hela planen. Uppslukande följer bollen på nära håll.';
 
   @override
   String get settingsPitchPlayersLabel => 'Spelare';

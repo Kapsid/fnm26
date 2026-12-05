@@ -20138,12 +20138,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Klasik görünüm';
-
-  @override
-  String get pitchViewImmersive => 'Sürükleyici görünüm';
-
-  @override
   String get settingsMatchViewTitle => 'Maç görünümü';
 
   @override
@@ -20151,10 +20145,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Yakınlaştırma';
-
-  @override
-  String get settingsPitchViewHint =>
-      'Klasik tüm sahayı gösterir. Sürükleyici topu yakından izler.';
 
   @override
   String get settingsPitchPlayersLabel => 'Oyuncular';

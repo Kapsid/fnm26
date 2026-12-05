@@ -20561,12 +20561,6 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Klasični prikaz';
-
-  @override
-  String get pitchViewImmersive => 'Imerzivni prikaz';
-
-  @override
   String get settingsMatchViewTitle => 'Prikaz utakmice';
 
   @override
@@ -20575,10 +20569,6 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Zumiranje';
-
-  @override
-  String get settingsPitchViewHint =>
-      'Klasični prikazuje cijeli teren. Imerzivni prati loptu izbliza.';
 
   @override
   String get settingsPitchPlayersLabel => 'Igrači';

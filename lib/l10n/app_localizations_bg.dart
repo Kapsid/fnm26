@@ -20299,12 +20299,6 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Класически изглед';
-
-  @override
-  String get pitchViewImmersive => 'Потапящ изглед';
-
-  @override
   String get settingsMatchViewTitle => 'Изглед на мача';
 
   @override
@@ -20312,10 +20306,6 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Мащаб';
-
-  @override
-  String get settingsPitchViewHint =>
-      'Класическият показва цялото игрище. Потапящият следва топката отблизо.';
 
   @override
   String get settingsPitchPlayersLabel => 'Играчи';

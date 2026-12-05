@@ -30732,41 +30732,23 @@ abstract class AppLocalizations {
   /// **'Injured with {team}'**
   String absenceInjuredWith(String team);
 
-  /// Settings choice: the 2D match in its classic whole-pitch framing.
-  ///
-  /// In en, this message translates to:
-  /// **'Classic view'**
-  String get pitchViewClassic;
-
-  /// Settings choice: the 2D match through the close, ball-following broadcast camera.
-  ///
-  /// In en, this message translates to:
-  /// **'Immersive view'**
-  String get pitchViewImmersive;
-
-  /// Settings section title: how the 2D match is drawn (the zoom and the players' look).
+  /// Settings section title, and the title of the match screen's view panel: how the 2D match is drawn (the zoom and the players' look).
   ///
   /// In en, this message translates to:
   /// **'Match view'**
   String get settingsMatchViewTitle;
 
-  /// Settings section description under the match view title: the zoom and the players' look chosen here apply to every 2D match (the match screen has no keys for them).
+  /// Settings section description under the match view title: the zoom and the players' look chosen here apply to every 2D match (the match screen's view panel sets the same).
   ///
   /// In en, this message translates to:
   /// **'How the 2D match looks, in every match.'**
   String get settingsMatchViewBlurb;
 
-  /// Settings label over the choice between the classic whole-pitch framing and the close, ball-following immersive camera of the 2D match.
+  /// Label over the 2D match's zoom levels (1x, 1.5x, 2x), in Settings and in the match screen's view panel.
   ///
   /// In en, this message translates to:
   /// **'Zoom'**
   String get settingsPitchViewLabel;
-
-  /// Settings hint explaining the two 2D match framings (classic and immersive).
-  ///
-  /// In en, this message translates to:
-  /// **'Classic shows the whole pitch. Immersive follows the ball up close.'**
-  String get settingsPitchViewHint;
 
   /// Settings label over the choice of how the players are drawn on the 2D match pitch.
   ///

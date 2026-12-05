@@ -388,59 +388,67 @@ matchViewModeProvider =
       MatchViewModeNotifier.new,
     );
 
-/// Prefs key for [PitchViewStyleStore]: per device, beside the
-/// [MatchViewMode] (outside the save database, so no schema bump).
-const String kPitchViewStylePrefsKey = 'match_pitch_view_style_v1';
+/// Prefs key for [PitchZoomStore]: per device, beside the [MatchViewMode]
+/// (outside the save database, so no schema bump).
+const String kPitchZoomPrefsKey = 'match_pitch_zoom_v1';
 
-/// Remembers how the manager last chose to frame the Pitch view, on this
-/// device: [PitchViewStyle.classic] until he chooses otherwise.
-class PitchViewStyleStore {
-  const PitchViewStyleStore();
+/// Prefs key of the old framing choice (Classic or Immersive), retired
+/// 2026-12 for the zoom levels: read once, to move it over, then dropped.
+const String kLegacyPitchViewStylePrefsKey = 'match_pitch_view_style_v1';
 
-  Future<PitchViewStyle> load() async {
+/// Remembers how close the manager likes the Pitch view's camera, on this
+/// device: [PitchZoom.x1] (the whole ground) until he chooses otherwise.
+///
+/// A device that remembered the retired Immersive view (or Classic) is
+/// moved to 1x, silently: the old key is dropped the first time it is
+/// read.
+class PitchZoomStore {
+  const PitchZoomStore();
+
+  Future<PitchZoom> load() async {
     final prefs = await SharedPreferences.getInstance();
-    final saved = prefs.getString(kPitchViewStylePrefsKey);
-    for (final s in PitchViewStyle.values) {
-      if (s.name == saved) return s;
+    if (prefs.containsKey(kLegacyPitchViewStylePrefsKey)) {
+      await prefs.remove(kLegacyPitchViewStylePrefsKey);
     }
-    return PitchViewStyle.classic;
+    final saved = prefs.getString(kPitchZoomPrefsKey);
+    for (final z in PitchZoom.values) {
+      if (z.name == saved) return z;
+    }
+    return PitchZoom.x1;
   }
 
-  Future<void> save(PitchViewStyle style) async {
+  Future<void> save(PitchZoom zoom) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(kPitchViewStylePrefsKey, style.name);
+    await prefs.setString(kPitchZoomPrefsKey, zoom.name);
   }
 }
 
-final Provider<PitchViewStyleStore> pitchViewStyleStoreProvider =
-    Provider<PitchViewStyleStore>((ref) => const PitchViewStyleStore());
+final Provider<PitchZoomStore> pitchZoomStoreProvider =
+    Provider<PitchZoomStore>((ref) => const PitchZoomStore());
 
-/// The Pitch view's framing on this device (see [PitchViewStyle]), loaded
-/// from [PitchViewStyleStore]; [choose] sets it and remembers it.
-class PitchViewStyleNotifier extends AsyncNotifier<PitchViewStyle> {
+/// The Pitch view's zoom level on this device (see [PitchZoom]), loaded
+/// from [PitchZoomStore]; [choose] sets it and remembers it. Settings and
+/// the match screen's view panel both set it.
+class PitchZoomNotifier extends AsyncNotifier<PitchZoom> {
   @override
-  Future<PitchViewStyle> build() =>
-      ref.read(pitchViewStyleStoreProvider).load();
+  Future<PitchZoom> build() => ref.read(pitchZoomStoreProvider).load();
 
-  Future<void> choose(PitchViewStyle style) async {
-    state = AsyncData(style);
-    await ref.read(pitchViewStyleStoreProvider).save(style);
+  Future<void> choose(PitchZoom zoom) async {
+    state = AsyncData(zoom);
+    await ref.read(pitchZoomStoreProvider).save(zoom);
   }
 }
 
-final AsyncNotifierProvider<PitchViewStyleNotifier, PitchViewStyle>
-pitchViewStyleProvider =
-    AsyncNotifierProvider<PitchViewStyleNotifier, PitchViewStyle>(
-      PitchViewStyleNotifier.new,
-    );
+final AsyncNotifierProvider<PitchZoomNotifier, PitchZoom> pitchZoomProvider =
+    AsyncNotifierProvider<PitchZoomNotifier, PitchZoom>(PitchZoomNotifier.new);
 
 /// How the players are drawn on the Pitch view: as little running
 /// footballers ([figures], the default) or as shirt tokens ([shirts]).
-/// Picture only, in Classic and Immersive alike.
+/// Picture only, at every zoom level.
 enum PitchPlayers { figures, shirts }
 
 /// Prefs key for [PitchPlayersStore]: per device, beside
-/// [kPitchViewStylePrefsKey].
+/// [kPitchZoomPrefsKey].
 const String kPitchPlayersPrefsKey = 'match_pitch_players_v1';
 
 /// Remembers how the manager likes the players drawn, on this device:

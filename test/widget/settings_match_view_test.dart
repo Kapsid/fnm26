@@ -4,10 +4,10 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 
 /// The Settings Match view section (owner, 2026-12-04: "zoom and
-/// players/shirts directly in Settings"): the 2D match's zoom (Classic or
-/// Immersive) and its players (figures or shirts) side by side, on the
-/// phone and the tablet, and only there (the match screen has no keys for
-/// them): each choice remembered on the device for every match. With `SETTINGS_SHOTS` naming a folder the section
+/// players/shirts directly in Settings"): the 2D match's zoom (1x, 1.5x,
+/// 2x) and its players (figures or shirts) side by side, on the phone and
+/// the tablet, in step with the match screen's own view panel: each
+/// choice remembered on the device for every match. With `SETTINGS_SHOTS` naming a folder the section
 /// is saved there as a screenshot.
 library;
 
@@ -101,37 +101,37 @@ void main() {
       expect(rect.right, lessThanOrEqualTo(screen.right));
       expect(tester.takeException(), isNull);
 
-      final classic = MatchViewCard.viewKey(PitchViewStyle.classic);
-      final immersive = MatchViewCard.viewKey(PitchViewStyle.immersive);
+      final x1 = MatchViewCard.zoomKey(PitchZoom.x1);
+      final x2 = MatchViewCard.zoomKey(PitchZoom.x2);
       final figures = MatchViewCard.playersKey(PitchPlayers.figures);
       final shirts = MatchViewCard.playersKey(PitchPlayers.shirts);
-      expect(on(tester, classic), isTrue);
+      expect(on(tester, x1), isTrue);
       expect(on(tester, figures), isTrue);
 
-      await tester.tap(find.byKey(immersive));
+      await tester.tap(find.byKey(x2));
       await settle(tester);
       await tester.tap(find.byKey(shirts));
       await settle(tester);
-      expect(on(tester, immersive), isTrue);
+      expect(on(tester, x2), isTrue);
       expect(on(tester, shirts), isTrue);
       expect(
-        save.container.read(pitchViewStyleProvider).value,
-        PitchViewStyle.immersive,
+        save.container.read(pitchZoomProvider).value,
+        PitchZoom.x2,
       );
       expect(
         save.container.read(pitchPlayersProvider).value,
         PitchPlayers.shirts,
       );
       final p = await prefs(tester);
-      expect(p.getString(kPitchViewStylePrefsKey), 'immersive');
+      expect(p.getString(kPitchZoomPrefsKey), 'x2');
       expect(p.getString(kPitchPlayersPrefsKey), 'shirts');
 
       // A choice remembered elsewhere shows here too.
       await save.container
-          .read(pitchViewStyleProvider.notifier)
-          .choose(PitchViewStyle.classic);
+          .read(pitchZoomProvider.notifier)
+          .choose(PitchZoom.x1);
       await settle(tester);
-      expect(on(tester, classic), isTrue);
+      expect(on(tester, x1), isTrue);
 
       await _shot(tester, 'settings_match_view_$name');
       await tester.pumpWidget(const SizedBox());
