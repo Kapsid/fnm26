@@ -19888,10 +19888,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'L’un de leurs titulaires est souvent blessé.';
 
   @override
-  String get teamU21Label => 'Espoirs';
+  String get teamU21Label => 'U-21';
 
   @override
-  String get teamU19Label => 'U19';
+  String get teamU19Label => 'U-19';
 
   @override
   String get youthTeamsTitle => 'Équipes de jeunes';

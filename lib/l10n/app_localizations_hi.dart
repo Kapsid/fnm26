@@ -19603,10 +19603,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'उनका एक शुरुआती खिलाड़ी अक्सर चोटिल रहता है।';
 
   @override
-  String get teamU21Label => 'अंडर-21';
+  String get teamU21Label => 'U-21';
 
   @override
-  String get teamU19Label => 'अंडर-19';
+  String get teamU19Label => 'U-19';
 
   @override
   String get youthTeamsTitle => 'युवा टीमें';

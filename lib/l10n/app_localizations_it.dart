@@ -19795,10 +19795,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Uno dei loro titolari si infortuna spesso.';
 
   @override
-  String get teamU21Label => 'Under 21';
+  String get teamU21Label => 'U-21';
 
   @override
-  String get teamU19Label => 'Under 19';
+  String get teamU19Label => 'U-19';
 
   @override
   String get youthTeamsTitle => 'Nazionali giovanili';

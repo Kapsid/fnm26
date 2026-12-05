@@ -19807,10 +19807,10 @@ class AppLocalizationsEl extends AppLocalizations {
       'Ένας από τους βασικούς τους τραυματίζεται συχνά.';
 
   @override
-  String get teamU21Label => 'Κ-21';
+  String get teamU21Label => 'U-21';
 
   @override
-  String get teamU19Label => 'Κ-19';
+  String get teamU19Label => 'U-19';
 
   @override
   String get youthTeamsTitle => 'Μικρές εθνικές';

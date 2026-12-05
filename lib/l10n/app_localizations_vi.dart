@@ -19546,10 +19546,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Một cầu thủ đá chính của họ hay dính chấn thương.';
 
   @override
-  String get teamU21Label => 'U21';
+  String get teamU21Label => 'U-21';
 
   @override
-  String get teamU19Label => 'U19';
+  String get teamU19Label => 'U-19';
 
   @override
   String get youthTeamsTitle => 'Các đội trẻ';

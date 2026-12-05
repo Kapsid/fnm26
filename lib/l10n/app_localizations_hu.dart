@@ -19645,10 +19645,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get matchScoutTraitInjuryProne => 'Az egyik kezdőjük gyakran sérült.';
 
   @override
-  String get teamU21Label => 'U21';
+  String get teamU21Label => 'U-21';
 
   @override
-  String get teamU19Label => 'U19';
+  String get teamU19Label => 'U-19';
 
   @override
   String get youthTeamsTitle => 'Utánpótlás-válogatottak';

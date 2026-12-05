@@ -19671,10 +19671,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Salah seorang pemain kesebelasan utama mereka kerap cedera.';
 
   @override
-  String get teamU21Label => 'B-21';
+  String get teamU21Label => 'U-21';
 
   @override
-  String get teamU19Label => 'B-19';
+  String get teamU19Label => 'U-19';
 
   @override
   String get youthTeamsTitle => 'Pasukan remaja';

@@ -19800,10 +19800,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Een van hun basisspelers is vaak geblesseerd.';
 
   @override
-  String get teamU21Label => 'Jong';
+  String get teamU21Label => 'U-21';
 
   @override
-  String get teamU19Label => 'Onder 19';
+  String get teamU19Label => 'U-19';
 
   @override
   String get youthTeamsTitle => 'Jeugdteams';

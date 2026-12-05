@@ -20129,10 +20129,10 @@ class AppLocalizationsRo extends AppLocalizations {
       'Unul dintre titularii lor se accidentează des.';
 
   @override
-  String get teamU21Label => 'U21';
+  String get teamU21Label => 'U-21';
 
   @override
-  String get teamU19Label => 'U19';
+  String get teamU19Label => 'U-19';
 
   @override
   String get youthTeamsTitle => 'Echipele de tineret';

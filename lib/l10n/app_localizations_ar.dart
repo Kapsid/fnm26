@@ -20020,10 +20020,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'أحد لاعبيهم الأساسيين يتعرض للإصابة كثيرًا.';
 
   @override
-  String get teamU21Label => 'تحت 21';
+  String get teamU21Label => 'U-21';
 
   @override
-  String get teamU19Label => 'تحت 19';
+  String get teamU19Label => 'U-19';
 
   @override
   String get youthTeamsTitle => 'منتخبات الشباب';

@@ -20057,10 +20057,10 @@ class AppLocalizationsSr extends AppLocalizations {
       'Један од њихових првотимаца је често повређен.';
 
   @override
-  String get teamU21Label => 'У-21';
+  String get teamU21Label => 'U-21';
 
   @override
-  String get teamU19Label => 'У-19';
+  String get teamU19Label => 'U-19';
 
   @override
   String get youthTeamsTitle => 'Млађе селекције';
