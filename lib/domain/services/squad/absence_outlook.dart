@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
+import 'package:fnm/domain/services/competition/rounds.dart';
 
 /// How long a player is actually out for, in the terms a manager thinks in.
 ///
@@ -31,38 +32,76 @@ typedef AbsenceOutlook = ({
   /// The youth side (team id) the injury was picked up with when it carried
   /// over from a youth match ([PlayerAbsence.injuryTeam]); 0 otherwise.
   int injuryTeam,
+
+  /// The competition (its stored name, from the `competitionNames` handed to
+  /// [AbsenceOutlooks.forAbsence]) of the next match a SUSPENSION keeps him
+  /// out of: what he is banned for. Null for an injury, or when unknown.
+  String? banCompetition,
 });
 
 abstract final class AbsenceOutlooks {
   /// The outlook for [absence] against [upcoming] (the nation's unplayed
-  /// fixtures, any order), as of [from]. Null when the player is available.
+  /// fixtures, any order), as of [from]. Null when the player is available
+  /// for the next match, which includes a man whose only absence is a ban
+  /// when that next match is a friendly.
   ///
   /// A ban and an injury run CONCURRENTLY — [Discipline] serves a match off
-  /// both every game — so the player is out for the longer of the two, not
-  /// their sum.
+  /// both every competitive game, the injury alone in a friendly — so the
+  /// player is out until both are done with, not for their sum.
   static AbsenceOutlook? forAbsence(
     PlayerAbsence? absence, {
     required List<Fixture> upcoming,
     required DateTime from,
     required int nationId,
+    Map<int, String> competitionNames = const {},
   }) {
     if (absence == null || absence.isAvailable) return null;
-    final misses = absence.injuryMatches > absence.banMatches
+    final fixtures = [...upcoming]..sort((a, b) => a.date.compareTo(b.date));
+    // A ban is served only by COMPETITIVE matches and does not apply to a
+    // friendly (`absencesForFriendly`): he may play a friendly while banned,
+    // and the friendly takes nothing off the ban. An injury heals with every
+    // match. So the first match back is the first one that the knock no
+    // longer rules out and the ban does not cover: a friendly, or a
+    // competitive match after the ban is served.
+    var served = 0;
+    var back = -1;
+    int? banCompetitionId;
+    for (var i = 0; i < fixtures.length; i++) {
+      final friendly = fixtures[i].round == Rounds.friendly;
+      final banned = !friendly && served < absence.banMatches;
+      if (i >= absence.injuryMatches && !banned) {
+        back = i;
+        break;
+      }
+      if (banned) {
+        banCompetitionId ??= fixtures[i].competitionId;
+        served++;
+      }
+    }
+    // Nothing on the calendar that far ahead: the bare match count.
+    final misses = back >= 0
+        ? back
+        : absence.injuryMatches > absence.banMatches
         ? absence.injuryMatches
         : absence.banMatches;
-    final fixtures = [...upcoming]..sort((a, b) => a.date.compareTo(b.date));
-    final back = misses < fixtures.length ? fixtures[misses] : null;
-    final weeks = back == null
+    // Available for the very next match (only a ban, and a friendly next):
+    // nothing to show. He serves it in the next competitive game.
+    if (back == 0) return null;
+    final ret = back >= 0 ? fixtures[back] : null;
+    final weeks = ret == null
         ? 0
-        : ((back.date.difference(from).inDays) / 7).ceil().clamp(0, 520);
+        : ((ret.date.difference(from).inDays) / 7).ceil().clamp(0, 520);
     return (
       injured: absence.injuryMatches > 0,
       matches: misses,
       weeks: weeks,
-      returnDate: back?.date,
-      returnOpponentId: back == null ? null : opponentOf(back, nationId),
-      returnRound: back?.round,
+      returnDate: ret?.date,
+      returnOpponentId: ret == null ? null : opponentOf(ret, nationId),
+      returnRound: ret?.round,
       injuryTeam: absence.injuryMatches > 0 ? absence.injuryTeam : 0,
+      banCompetition: absence.injuryMatches > 0 || banCompetitionId == null
+          ? null
+          : competitionNames[banCompetitionId],
     );
   }
 

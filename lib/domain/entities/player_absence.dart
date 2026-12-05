@@ -4,14 +4,17 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 /// A player's disciplinary and fitness standing within a save.
 ///
-/// [yellows] accumulate toward a suspension across the cycle; [banMatches] and
-/// [injuryMatches] count the national-team games the player must still sit out.
+/// [yellows] accumulate toward a suspension within ONE competition
+/// ([yellowsCompetition]): a booking in another competition starts a new
+/// tally, as in real football. [banMatches] and [injuryMatches] count the
+/// national-team games the player must still sit out.
 /// A player with no ban, no injury, and no pending yellows has no row at all —
 /// only players with something to track are stored.
 class PlayerAbsence {
   const PlayerAbsence({
     required this.playerId,
     this.yellows = 0,
+    this.yellowsCompetition = 0,
     this.banMatches = 0,
     this.injuryMatches = 0,
     this.injuryTeam = 0,
@@ -19,6 +22,12 @@ class PlayerAbsence {
 
   final int playerId;
   final int yellows;
+
+  /// The competition (its id) [yellows] were picked up in; 0 when unknown (a
+  /// row from before 1.2.0, or a youth side's, which keeps one tally). Stored
+  /// packed into the `yellows` column ([packYellows]), so no migration.
+  final int yellowsCompetition;
+
   final int banMatches;
   final int injuryMatches;
 
@@ -44,17 +53,38 @@ class PlayerAbsence {
 
   PlayerAbsence copyWith({
     int? yellows,
+    int? yellowsCompetition,
     int? banMatches,
     int? injuryMatches,
     int? injuryTeam,
   }) => PlayerAbsence(
     playerId: playerId,
     yellows: yellows ?? this.yellows,
+    yellowsCompetition: yellowsCompetition ?? this.yellowsCompetition,
     banMatches: banMatches ?? this.banMatches,
     injuryMatches: injuryMatches ?? this.injuryMatches,
     injuryTeam: injuryTeam ?? this.injuryTeam,
   );
 }
+
+/// The `player_absences.yellows` column holds a pending tally and the
+/// competition it belongs to as one number: `competition * 1000 + count`
+/// (a tally never reaches 1000). A row written before 1.2.0 holds the bare
+/// count and so reads as competition 0, unknown: the next booking in a known
+/// competition starts afresh, so an old cross-competition tally never earns a
+/// ban. Packed rather than given a column of its own so no migration is
+/// needed.
+const int _yellowsPack = 1000;
+
+/// [a]'s yellows as the column stores them (see [_yellowsPack]).
+int packYellows(PlayerAbsence a) =>
+    a.yellows <= 0 ? 0 : a.yellowsCompetition * _yellowsPack + a.yellows;
+
+/// The (count, competition) a stored `yellows` column value holds.
+({int yellows, int competition}) unpackYellows(int stored) => (
+  yellows: stored % _yellowsPack,
+  competition: stored ~/ _yellowsPack,
+);
 
 /// [own] (one side's absences: its bans, its yellows, its injuries) with the
 /// injuries picked up on other sides laid over it, [carried] keyed by player

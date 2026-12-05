@@ -3,16 +3,23 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/services/squad/absence_outlook.dart';
 
-Fixture fx(int id, DateTime date, {int home = 1, int away = 2}) => Fixture(
+Fixture fx(
+  int id,
+  DateTime date, {
+  int home = 1,
+  int away = 2,
+  String round = 'CQ',
+  int competition = 1,
+}) => Fixture(
   id: id,
   careerId: 1,
-  competitionId: 1,
+  competitionId: competition,
   groupId: null,
   matchday: id,
   date: date,
   homeNationId: home,
   awayNationId: away,
-  round: 'CQ',
+  round: round,
 );
 
 void main() {
@@ -106,5 +113,69 @@ void main() {
       nationId: 1,
     )!;
     expect(o.returnDate, DateTime(2026, 3, 29));
+  });
+
+  group('a ban and friendlies', () {
+    final mixed = [
+      fx(1, DateTime(2026, 3, 25), round: 'FRIENDLY', competition: 9),
+      fx(2, DateTime(2026, 3, 29), round: 'FRIENDLY', competition: 9),
+      fx(3, DateTime(2026, 6, 6), competition: 4),
+      fx(4, DateTime(2026, 6, 10), competition: 4),
+    ];
+
+    test('a banned man is not out of a friendly next', () {
+      expect(
+        AbsenceOutlooks.forAbsence(
+          const PlayerAbsence(playerId: 9, banMatches: 1),
+          upcoming: mixed,
+          from: now,
+          nationId: 1,
+        ),
+        isNull,
+      );
+    });
+
+    test('a ban names the competition it is served in', () {
+      final o = AbsenceOutlooks.forAbsence(
+        const PlayerAbsence(playerId: 9, banMatches: 1),
+        upcoming: mixed.skip(2).toList(),
+        from: now,
+        nationId: 1,
+        competitionNames: const {4: 'Nations Cup', 9: 'Friendlies'},
+      )!;
+      expect(o.injured, isFalse);
+      expect(o.matches, 1);
+      expect(o.banCompetition, 'Nations Cup');
+      expect(o.returnDate, DateTime(2026, 6, 10));
+    });
+
+    test('a friendly between does not serve the ban', () {
+      final o = AbsenceOutlooks.forAbsence(
+        const PlayerAbsence(playerId: 9, banMatches: 2),
+        upcoming: [
+          fx(1, DateTime(2026, 3, 25)),
+          fx(2, DateTime(2026, 3, 29), round: 'FRIENDLY'),
+          fx(3, DateTime(2026, 6, 6)),
+          fx(4, DateTime(2026, 6, 10)),
+        ],
+        from: now,
+        nationId: 1,
+      )!;
+      // Out of the first qualifier, free for the friendly: one match.
+      expect(o.matches, 1);
+      expect(o.returnDate, DateTime(2026, 3, 29));
+    });
+
+    test('a knock still keeps him out of a friendly', () {
+      final o = AbsenceOutlooks.forAbsence(
+        const PlayerAbsence(playerId: 9, injuryMatches: 1, banMatches: 1),
+        upcoming: mixed,
+        from: now,
+        nationId: 1,
+      )!;
+      expect(o.injured, isTrue);
+      expect(o.matches, 1);
+      expect(o.banCompetition, isNull);
+    });
   });
 }

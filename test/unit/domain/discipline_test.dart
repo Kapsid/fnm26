@@ -87,4 +87,84 @@ void main() {
     );
     expect(after, isEmpty);
   });
+
+  test('yellow cards accumulate per competition', () {
+    var a = const <int, PlayerAbsence>{};
+    Map<int, PlayerAbsence> booked(int competition) => Discipline.applyMatch(
+      before: a,
+      events: [_event(MatchEventType.yellowCard)],
+      nationId: 10,
+      rng: rng(),
+      competitionId: competition,
+    );
+    // Two in the qualifiers…
+    a = booked(7);
+    a = booked(7);
+    expect(a[1]!.yellows, 2);
+    expect(a[1]!.yellowsCompetition, 7);
+    // …and one in the Nations Cup is no ban: a new tally starts there.
+    a = booked(8);
+    expect(a[1]!.banMatches, 0);
+    expect(a[1]!.yellows, 1);
+    expect(a[1]!.yellowsCompetition, 8);
+    // Three in one competition are.
+    a = booked(8);
+    a = booked(8);
+    expect(a[1]!.banMatches, 1);
+  });
+
+  test('a tally of unknown competition (an old save) starts afresh', () {
+    final after = Discipline.applyMatch(
+      before: const {1: PlayerAbsence(playerId: 1, yellows: 2)},
+      events: [_event(MatchEventType.yellowCard)],
+      nationId: 10,
+      rng: rng(),
+      competitionId: 5,
+    );
+    expect(after[1]!.banMatches, 0);
+    expect(after[1]!.yellows, 1);
+  });
+
+  test('cards in a friendly earn no ban and add to no tally', () {
+    final after = Discipline.applyMatch(
+      before: const {
+        1: PlayerAbsence(playerId: 1, yellows: 2, yellowsCompetition: 7),
+      },
+      events: [
+        _event(MatchEventType.yellowCard),
+        _event(MatchEventType.redCard, player: 2),
+      ],
+      nationId: 10,
+      rng: rng(),
+      competitive: false,
+      competitionId: 99,
+    );
+    expect(after[1]!.banMatches, 0);
+    expect(after[1]!.yellows, 2);
+    expect(after[1]!.yellowsCompetition, 7);
+    expect(after[2], isNull);
+  });
+
+  test('a friendly neither serves a ban nor is kept from one', () {
+    const banned = {1: PlayerAbsence(playerId: 1, banMatches: 1)};
+    final after = Discipline.applyMatch(
+      before: banned,
+      events: const [],
+      nationId: 10,
+      rng: rng(),
+      competitive: false,
+    );
+    expect(after[1]!.banMatches, 1);
+    expect(absencesForFriendly(after)[1]!.isAvailable, isTrue);
+  });
+
+  test('the yellows column packs the tally with its competition', () {
+    const a = PlayerAbsence(playerId: 1, yellows: 2, yellowsCompetition: 42);
+    final back = unpackYellows(packYellows(a));
+    expect(back.yellows, 2);
+    expect(back.competition, 42);
+    // A row from before holds the bare count: competition unknown.
+    expect(unpackYellows(2), (yellows: 2, competition: 0));
+    expect(packYellows(const PlayerAbsence(playerId: 1)), 0);
+  });
 }

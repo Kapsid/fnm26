@@ -38,6 +38,7 @@ import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/cross_group.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
@@ -211,7 +212,17 @@ class HubData {
     this.groupDirectNations = const {},
     this.groupRelegateCount = 0,
     this.groupUndecided = const {},
+    this.groupMarksFor,
   });
+
+  /// [groupDirectNations], [groupPlayoffNations] and [groupUndecided] worked
+  /// out again with [group]'s table replaced by [now] (the group as it stands
+  /// this minute of a live match), every other group as stored. The live
+  /// table's marks must follow its live order: read from the stored tables,
+  /// a best third who had just dropped to fourth stayed green while the
+  /// side that overtook him was not (a tester's 48-team finals group). Null
+  /// where those sets are always empty.
+  final GroupLiveMarks Function(List<GroupStanding> now)? groupMarksFor;
 
   final Career career;
   final GroupTable? group;
@@ -337,6 +348,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
   var groupDirectNations = const <int>{};
   var groupRelegate = 0;
   var groupUndecided = const <int>{};
+  GroupLiveMarks Function(List<GroupStanding> now)? groupMarksFor;
   var groupDrawWatched = true;
   if (group != null) {
     final conf =
@@ -355,9 +367,21 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
         confederation: conf,
         confederationOf: (id) => nations[id]?.confederation,
       );
-      groupUndecided = NationsCup.ladderUndecidedOf(
-        await compRepo.siblingGroupTables(group.groupId),
-      );
+      final siblings = await compRepo.siblingGroupTables(group.groupId);
+      final names = [for (final t in siblings) t.name];
+      groupMarksFor = (now) {
+        final live = CrossGroup.withGroup([
+          for (final t in siblings) t.standings,
+        ], now);
+        return (
+          direct: const <int>{},
+          playoff: const <int>{},
+          undecided: NationsCup.ladderUndecidedOf([
+            for (final (i, t) in live.indexed) (name: names[i], standings: t),
+          ]),
+        );
+      };
+      groupUndecided = groupMarksFor(group.standings).undecided;
     }
     // World Cup hosts' places come out of their own confederation's
     // allocation, so qualifying sends that many fewer through.
@@ -423,53 +447,72 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
     );
     groupRelegate = adv.relegate;
     if (group.kind == CompetitionKind.worldCupQualifying) {
-      final tables = [
+      final stored = [
         for (final t in await compRepo.allGroupTablesByConfederation(
           careerId,
           confederation: conf,
         ))
           if (t.confederation == conf) t.standings,
       ];
-      groupPlayoff = GroupAdvancement.worldCupPlayoffNations(
-        conf,
-        tables,
-        hosts: wcHosts,
-        playoffPaths: wcPaths,
-        confedSteps: wcCal2,
-        allRunnersUp: wcAllRunnersUp,
-      );
-      groupDirectNations = GroupAdvancement.worldCupDirectNations(
-        conf,
-        tables,
-        hosts: wcHosts,
-        playoffPaths: wcPaths,
-        confedSteps: wcCal2,
-      );
+      groupMarksFor = (now) {
+        final tables = CrossGroup.withGroup(stored, now);
+        return (
+          direct: GroupAdvancement.worldCupDirectNations(
+            conf,
+            tables,
+            hosts: wcHosts,
+            playoffPaths: wcPaths,
+            confedSteps: wcCal2,
+          ),
+          playoff: GroupAdvancement.worldCupPlayoffNations(
+            conf,
+            tables,
+            hosts: wcHosts,
+            playoffPaths: wcPaths,
+            confedSteps: wcCal2,
+            allRunnersUp: wcAllRunnersUp,
+          ),
+          undecided: groupUndecided,
+        );
+      };
     } else {
       // Best thirds and the like: the sides holding the ladder's places now
       // are green, exactly as the ladder card under the full tables.
       final siblings = await compRepo.siblingGroupTables(group.groupId);
-      final tables = [for (final t in siblings) t.standings];
-      groupDirectNations = GroupAdvancement.ladderNations(
-        kind: group.kind,
-        confederation: conf,
-        groupCount: group.groupCount,
-        continentalSize: size,
-        groups: tables,
-        continentalHosts: contShape?.hosts ?? 0,
-        continentalPlayoffRoute: contShape?.playoffRoute ?? false,
-        continentalEuro28: contShape?.euro28 ?? false,
-        euro28Hosts: contShape?.hostIds ?? const [],
-      );
-      // The EURO 2028 shape: the runners-up the ladder leaves out are
-      // headed for the play-offs.
-      if (contShape?.euro28 ?? false) {
-        groupPlayoff = GroupAdvancement.euro28PlayoffNations(
-          tables,
-          hosts: contShape!.hostIds,
+      final stored = [for (final t in siblings) t.standings];
+      // The Nations Cup's "may move" sides, live too (set above).
+      final ladder = groupMarksFor;
+      groupMarksFor = (now) {
+        final tables = CrossGroup.withGroup(stored, now);
+        return (
+          direct: GroupAdvancement.ladderNations(
+            kind: group.kind,
+            confederation: conf,
+            groupCount: group.groupCount,
+            continentalSize: size,
+            groups: tables,
+            continentalHosts: contShape?.hosts ?? 0,
+            continentalPlayoffRoute: contShape?.playoffRoute ?? false,
+            continentalEuro28: contShape?.euro28 ?? false,
+            euro28Hosts: contShape?.hostIds ?? const [],
+          ),
+          // The EURO 2028 shape: the runners-up the ladder leaves out are
+          // headed for the play-offs.
+          playoff: contShape?.euro28 ?? false
+              ? GroupAdvancement.euro28PlayoffNations(
+                  tables,
+                  hosts: contShape!.hostIds,
+                )
+              : const <int>{},
+          undecided: ladder?.call(now).undecided ?? const <int>{},
         );
-      }
+      };
     }
+    // The hub's own marks: the same sums over the stored tables.
+    final marks = groupMarksFor(group.standings);
+    groupDirectNations = marks.direct;
+    groupPlayoff = marks.playoff;
+    groupUndecided = marks.undecided;
     final gk = groupDrawKind(group.kind);
     if (gk != null) {
       groupDrawWatched = await compRepo.hasWatchedDraw(
@@ -498,7 +541,16 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
     groupDirectNations: groupDirectNations,
     groupRelegateCount: groupRelegate,
     groupUndecided: groupUndecided,
+    groupMarksFor: groupMarksFor,
   );
+});
+
+/// The marks of a group that depend on the other groups too, as of one
+/// version of its table (see [HubData.groupMarksFor]).
+typedef GroupLiveMarks = ({
+  Set<int> direct,
+  Set<int> playoff,
+  Set<int> undecided,
 });
 
 /// How a transfer's destination is written in the feed.
@@ -1079,6 +1131,7 @@ class SeasonService implements LiveMatchSeason {
     required List<MatchEvent> events,
     required SeededRng rng,
     required bool competitive,
+    required int competitionId,
   }) async {
     final all = await _ensureAbsences(careerId);
     if (_carryYouthInjuries) {
@@ -1097,6 +1150,7 @@ class SeasonService implements LiveMatchSeason {
       nationId: nationId,
       rng: rng,
       competitive: competitive,
+      competitionId: competitionId,
     );
     all
       ..removeWhere((id, _) => mine.contains(id))
@@ -2226,6 +2280,7 @@ class SeasonService implements LiveMatchSeason {
         events: detail.events,
         rng: SeededRng.forFixture(rngSeed, f.id ^ 0x0AB5 ^ nationId),
         competitive: competitive,
+        competitionId: f.competitionId,
       );
     }
   }
@@ -3700,6 +3755,7 @@ class SeasonService implements LiveMatchSeason {
       events: result.events,
       rng: SeededRng.forFixture(career.rngSeed, fixture.id ^ 0x0AB5),
       competitive: fixture.round != Rounds.friendly,
+      competitionId: fixture.competitionId,
     );
     // A base camp with a proper medical set-up turns knocks round faster (see
     // `TrainingCamps`), so a knee picked up in the group stage can cost a

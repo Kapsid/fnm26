@@ -23,6 +23,24 @@ import 'package:fnm/domain/entities/group_standing.dart';
 /// it, who finished third — is always the full, real record; a discarded result
 /// never changes a nation's position in its own group.
 abstract final class CrossGroup {
+  /// [tables] with the one holding [now]'s sides (the same set of nations)
+  /// replaced by [now]; as they are when none does. How a live group table
+  /// (the group at this minute of a match) is compared with the others: the
+  /// best thirds as things stand are worked out on the live order, not on
+  /// the places the sides held at kick-off.
+  static List<List<GroupStanding>> withGroup(
+    List<List<GroupStanding>> tables,
+    List<GroupStanding> now,
+  ) {
+    final ids = {for (final s in now) s.nationId};
+    return [
+      for (final t in tables)
+        t.length == ids.length && t.every((s) => ids.contains(s.nationId))
+            ? now
+            : t,
+    ];
+  }
+
   /// The number of teams whose results count when comparing across [groups]:
   /// the size of the smallest group. Groups already this size are untouched.
   static int comparableSize(Iterable<List<GroupStanding>> groups) {

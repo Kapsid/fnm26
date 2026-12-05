@@ -10,7 +10,10 @@ import 'package:fnm/domain/services/match/match_engine.dart';
 /// standings for a nation.
 ///
 /// The model is deterministic and mirrors how real bans work:
-/// * two accumulated yellow cards earn a one-match ban;
+/// * accumulated yellow cards earn a one-match ban ([_yellowsPerBan]), counted
+///   PER COMPETITION: a booking in another competition than the pending
+///   tally's starts a new tally (the old one is dropped), so cautions in the
+///   qualifiers never add up with ones in the finals or the Nations Cup;
 /// * a second booking (two yellows in one game) is a one-match ban;
 /// * a straight red is a **one-to-three-match** ban by severity — most are a
 ///   single game (serious foul play), some two (violent conduct), a few three
@@ -20,7 +23,13 @@ import 'package:fnm/domain/services/match/match_engine.dart';
 /// Bans **carry** until served: [banMatches] counts national-team games the
 /// player must still sit out, whatever competition they fall in, so a red in a
 /// qualifier is served in the next fixture even if that is a finals match — as
-/// a real suspension carries across stages.
+/// a real suspension carries across stages (FIFA's rule: a ban not served in
+/// its own competition is served in the next official match).
+///
+/// FRIENDLIES are outside all of it: a card in a friendly earns no ban and
+/// adds nothing to a tally, and a friendly neither serves a ban nor is one
+/// kept out of (`absencesForFriendly`). A banned man may play the friendly
+/// and still sits out the next competitive match.
 ///
 /// Before new events are applied, every existing ban and injury is served down
 /// by one match — the players who sat out the game just played have now missed
@@ -47,12 +56,17 @@ abstract final class Discipline {
   /// nor counts toward serving an existing one (real bans are served only in
   /// competitive games), but injuries still happen and still heal, so a knock
   /// picked up in a friendly is real and recovery ticks on regardless.
+  ///
+  /// [competitionId] is the match's competition: a booking adds to a pending
+  /// tally from the same competition and starts a new one otherwise. Null
+  /// keeps a single tally (a caller that knows no competition).
   static Map<int, PlayerAbsence> applyMatch({
     required Map<int, PlayerAbsence> before,
     required List<MatchEvent> events,
     required int nationId,
     required SeededRng rng,
     bool competitive = true,
+    int? competitionId,
   }) {
     final next = <int, PlayerAbsence>{
       for (final a in before.values)
@@ -78,14 +92,23 @@ abstract final class Discipline {
       switch (e.type) {
         case MatchEventType.yellowCard:
           final a = current(e.playerId);
-          final yellows = a.yellows + 1;
+          // A tally from another competition does not count toward this
+          // one's ban.
+          final sameCompetition =
+              competitionId == null || a.yellowsCompetition == competitionId;
+          final yellows = (sameCompetition ? a.yellows : 0) + 1;
+          final comp = competitionId ?? a.yellowsCompetition;
           if (yellows >= _yellowsPerBan) {
             next[e.playerId] = a.copyWith(
               yellows: yellows - _yellowsPerBan,
+              yellowsCompetition: comp,
               banMatches: a.banMatches + 1,
             );
           } else {
-            next[e.playerId] = a.copyWith(yellows: yellows);
+            next[e.playerId] = a.copyWith(
+              yellows: yellows,
+              yellowsCompetition: comp,
+            );
           }
         case MatchEventType.redCard:
           final a = current(e.playerId);
