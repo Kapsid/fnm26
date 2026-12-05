@@ -88,6 +88,7 @@ const Set<String> tabletReadyPaths = <String>{
   Routes.startFromBottom,
   Routes.cycleRollover,
   Routes.settings,
+  Routes.studio,
   Routes.diagnostics,
   Routes.friendlies,
   Routes.teamStats,

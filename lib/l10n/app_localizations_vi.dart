@@ -21006,4 +21006,127 @@ class AppLocalizationsVi extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation vô địch Giải vô địch châu Âu $year.';
   }
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Vé cổ động viên. Chỉ thay đổi giao diện của game, không gì hơn.';
+
+  @override
+  String get studioTabSupport => 'Ủng hộ';
+
+  @override
+  String get studioTabTheme => 'Giao diện';
+
+  @override
+  String get studioTabBroadcast => 'Truyền hình';
+
+  @override
+  String get studioTabKits => 'Áo đấu';
+
+  @override
+  String get studioTabCards => 'Thẻ';
+
+  @override
+  String get studioComingSoon => 'Sắp ra mắt';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Phần này của Studio sẽ có trong một bản cập nhật sau.';
+
+  @override
+  String get studioSupportIntro =>
+      'Bạn đã có Unlimited. Nếu vẫn muốn góp thêm một chút, những tấm vé này dành cho bạn. Chúng chỉ thay đổi giao diện của game, không gì hơn.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Chỉ có mình tôi làm game này. Cảm ơn bạn đã có mặt trên khán đài.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Cổ động viên';
+
+  @override
+  String get supporterTierFan => 'Người hâm mộ';
+
+  @override
+  String get supporterTierLegend => 'Huyền thoại';
+
+  @override
+  String get studioTicketSeatSupporter => 'Khán đài C · Hàng 1';
+
+  @override
+  String get studioTicketSeatFan => 'Khán đài B · Hàng 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Khán đài chính · Lô VIP';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'huy hiệu · Thẻ huyền thoại · Màu sắc đội tuyển của bạn · Màu áo đấu';
+
+  @override
+  String get studioTicketPerksFan =>
+      'huy hiệu · Khung thẻ cho danh hiệu · Màu sắc của mọi đội tuyển · Phong cách truyền hình · Họa tiết áo đấu';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'huy hiệu · Thẻ ánh kim và thẻ vàng · Hình ảnh TV cũ · Bảng tỉ số cổ điển · Mọi kiểu cắt áo đấu';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Bao gồm $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'Số $serial · Của bạn';
+  }
+
+  @override
+  String get studioTicketOwned => 'Đã sở hữu';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Mua $tier với giá $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Hiện chưa có giá. Hãy kiểm tra kết nối hoặc thử lại sau.';
+
+  @override
+  String get studioRestore => 'Khôi phục';
+
+  @override
+  String get studioPayOnce => 'Trả một lần · Giữ mãi mãi';
+
+  @override
+  String get studioThanksTitle => 'Cảm ơn bạn';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Vé $tier đã là của bạn. Huy hiệu giờ nằm cạnh tên bạn và trên các thẻ bạn chia sẻ.';
+  }
+
+  @override
+  String get studioThanksDone => 'Xong';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Cửa hàng hiện không khả dụng. Hãy thử lại sau.';
+
+  @override
+  String get studioErrorFailed => 'Giao dịch mua không thành công.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Không có vé nào để khôi phục cho tài khoản này.';
+
+  @override
+  String get studioWaiting => 'Đang chờ cửa hàng…';
 }

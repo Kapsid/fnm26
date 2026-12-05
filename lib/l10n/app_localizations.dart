@@ -32231,6 +32231,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{nation} win the {year} European Championship.'**
   String classicEuropeChampionBody(String nation, String year);
+
+  /// Title of the Supporter Studio screen and its Settings row.
+  ///
+  /// In en, this message translates to:
+  /// **'Studio'**
+  String get studioTitle;
+
+  /// Settings: the line under the Studio row (only shown to Unlimited owners).
+  ///
+  /// In en, this message translates to:
+  /// **'Supporter tickets. They change how the game looks, nothing more.'**
+  String get studioSettingsBlurb;
+
+  /// Studio tab: the supporter tickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get studioTabSupport;
+
+  /// Studio tab: colour themes (coming in a later update).
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get studioTabTheme;
+
+  /// Studio tab: broadcast styles (coming in a later update).
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcast'**
+  String get studioTabBroadcast;
+
+  /// Studio tab: the kit designer (coming in a later update).
+  ///
+  /// In en, this message translates to:
+  /// **'Kits'**
+  String get studioTabKits;
+
+  /// Studio tab: legend cards (coming in a later update).
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get studioTabCards;
+
+  /// Studio: heading of a tab that is not built yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get studioComingSoon;
+
+  /// Studio: line under Coming soon.
+  ///
+  /// In en, this message translates to:
+  /// **'This part of the Studio arrives in a later update.'**
+  String get studioComingSoonBlurb;
+
+  /// Studio Support tab: the developer's personal note, first paragraph.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have Unlimited. If you\'d still like to chip in, these are for you. They change how the game looks, nothing more.'**
+  String get studioSupportIntro;
+
+  /// Studio Support tab: the developer's personal note, second paragraph.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s just me making this. Thanks for being in the stands.'**
+  String get studioSupportPersonal;
+
+  /// Studio Support tab: the developer's signature under his note (his first name).
+  ///
+  /// In en, this message translates to:
+  /// **'Martin'**
+  String get studioSignature;
+
+  /// Name of the cheapest supporter ticket, and its tag beside the manager's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporter'**
+  String get supporterTierSupporter;
+
+  /// Name of the middle supporter ticket, and its tag.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan'**
+  String get supporterTierFan;
+
+  /// Name of the top supporter ticket, and its tag.
+  ///
+  /// In en, this message translates to:
+  /// **'Legend'**
+  String get supporterTierLegend;
+
+  /// Supporter ticket: its printed seat line, flavour text like a stadium ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand C · Row 1'**
+  String get studioTicketSeatSupporter;
+
+  /// Fan ticket: its printed seat line.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand B · Row 12'**
+  String get studioTicketSeatFan;
+
+  /// Legend ticket: its printed seat line.
+  ///
+  /// In en, this message translates to:
+  /// **'Main stand · Box'**
+  String get studioTicketSeatLegend;
+
+  /// Supporter ticket: what it unlocks. Follows the tag chip, so it starts with the word for badge.
+  ///
+  /// In en, this message translates to:
+  /// **'badge · Legend cards · Your nation\'s colours · Kit colours'**
+  String get studioTicketPerksSupporter;
+
+  /// Fan ticket: what it unlocks. Follows the tag chip.
+  ///
+  /// In en, this message translates to:
+  /// **'badge · Card frames for titles · Every nation\'s colours · Broadcast styles · Kit patterns'**
+  String get studioTicketPerksFan;
+
+  /// Legend ticket: what it unlocks. Follows the tag chip.
+  ///
+  /// In en, this message translates to:
+  /// **'badge · Foil and gold cards · Old TV picture · Vintage scoreboards · Every kit cut'**
+  String get studioTicketPerksLegend;
+
+  /// A ticket's footer: it includes the tier below.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {tier}'**
+  String studioTicketIncludes(String tier);
+
+  /// An owned ticket's footer: its serial number.
+  ///
+  /// In en, this message translates to:
+  /// **'No. {serial} · Yours'**
+  String studioTicketSerial(String serial);
+
+  /// An owned ticket's stub.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get studioTicketOwned;
+
+  /// Screen-reader label of a ticket's price stub.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy {tier} for {price}'**
+  String studioTicketBuy(String tier, String price);
+
+  /// Studio: note when the store gave no prices.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices aren\'t available right now. Check your connection, or try again later.'**
+  String get studioPricesUnavailable;
+
+  /// Studio: button that restores earlier ticket purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get studioRestore;
+
+  /// Studio: footer line, one-time purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay once · Keep forever'**
+  String get studioPayOnce;
+
+  /// Studio: heading of the thank-you after a ticket is bought.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you'**
+  String get studioThanksTitle;
+
+  /// Studio: thank-you text after buying a ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {tier} ticket is in. The tag now sits beside your name and on the cards you share.'**
+  String studioThanksBody(String tier);
+
+  /// Studio: button that closes the thank-you.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get studioThanksDone;
+
+  /// Studio: the store could not be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'The store isn\'t available right now. Try again later.'**
+  String get studioErrorUnavailable;
+
+  /// Studio: a purchase failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase didn\'t go through.'**
+  String get studioErrorFailed;
+
+  /// Studio: restore found nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No tickets to restore for this store account.'**
+  String get studioErrorNothingToRestore;
+
+  /// Studio: a purchase or restore is waiting on the store.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the store…'**
+  String get studioWaiting;
 }
 
 class _AppLocalizationsDelegate

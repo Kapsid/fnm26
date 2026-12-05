@@ -21160,4 +21160,127 @@ class AppLocalizationsSv extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation vinner Europamästerskapet $year.';
   }
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Supporterbiljetter. De ändrar bara hur spelet ser ut, inget annat.';
+
+  @override
+  String get studioTabSupport => 'Stöd';
+
+  @override
+  String get studioTabTheme => 'Tema';
+
+  @override
+  String get studioTabBroadcast => 'Sändning';
+
+  @override
+  String get studioTabKits => 'Matchställ';
+
+  @override
+  String get studioTabCards => 'Kort';
+
+  @override
+  String get studioComingSoon => 'Kommer snart';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Den här delen av Studion kommer i en senare uppdatering.';
+
+  @override
+  String get studioSupportIntro =>
+      'Du har redan Unlimited. Om du ändå vill bidra är de här för dig. De ändrar bara hur spelet ser ut, inget annat.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Det är bara jag som gör det här. Tack för att du står på läktaren.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Supporter';
+
+  @override
+  String get supporterTierFan => 'Fan';
+
+  @override
+  String get supporterTierLegend => 'Legend';
+
+  @override
+  String get studioTicketSeatSupporter => 'Läktare C · Rad 1';
+
+  @override
+  String get studioTicketSeatFan => 'Läktare B · Rad 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Huvudläktaren · Loge';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'märke · Legendkort · Ditt lands färger · Färger på matchställ';
+
+  @override
+  String get studioTicketPerksFan =>
+      'märke · Kortramar för titlar · Alla länders färger · Sändningsstilar · Mönster på matchställ';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'märke · Folie- och guldkort · Gammal tv-bild · Retroresultattavlor · Alla snitt på matchställ';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Inkluderar $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'Nr $serial · Din';
+  }
+
+  @override
+  String get studioTicketOwned => 'Köpt';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Köp $tier för $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Priserna är inte tillgängliga just nu. Kontrollera anslutningen eller försök igen senare.';
+
+  @override
+  String get studioRestore => 'Återställ';
+
+  @override
+  String get studioPayOnce => 'Betala en gång · Behåll för alltid';
+
+  @override
+  String get studioThanksTitle => 'Tack';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Din $tier-biljett är klar. Märket syns nu bredvid ditt namn och på korten du delar.';
+  }
+
+  @override
+  String get studioThanksDone => 'Klar';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Butiken är inte tillgänglig just nu. Försök igen senare.';
+
+  @override
+  String get studioErrorFailed => 'Köpet gick inte igenom.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Inga biljetter att återställa för det här butikskontot.';
+
+  @override
+  String get studioWaiting => 'Väntar på butiken…';
 }

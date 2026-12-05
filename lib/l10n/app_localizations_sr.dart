@@ -21531,4 +21531,127 @@ class AppLocalizationsSr extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation: европски шампион $year.';
   }
+
+  @override
+  String get studioTitle => 'Студио';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Навијачке улазнице. Мењају само изглед игре, ништа више.';
+
+  @override
+  String get studioTabSupport => 'Подршка';
+
+  @override
+  String get studioTabTheme => 'Тема';
+
+  @override
+  String get studioTabBroadcast => 'Пренос';
+
+  @override
+  String get studioTabKits => 'Дресови';
+
+  @override
+  String get studioTabCards => 'Картице';
+
+  @override
+  String get studioComingSoon => 'Ускоро';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Овај део Студија стиже у неком од следећих ажурирања.';
+
+  @override
+  String get studioSupportIntro =>
+      'Већ имаш Unlimited. Ако ипак желиш да допринесеш, ове су за тебе. Мењају само изглед игре, ништа више.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Све радим сам. Хвала што си на трибинама.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Присталица';
+
+  @override
+  String get supporterTierFan => 'Навијач';
+
+  @override
+  String get supporterTierLegend => 'Легенда';
+
+  @override
+  String get studioTicketSeatSupporter => 'Трибина Ц · Ред 1';
+
+  @override
+  String get studioTicketSeatFan => 'Трибина Б · Ред 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Главна трибина · Ложа';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'значка · Картице легенди · Боје твоје репрезентације · Боје дресова';
+
+  @override
+  String get studioTicketPerksFan =>
+      'значка · Оквири картица за титуле · Боје сваке репрезентације · Стилови преноса · Шаре дресова';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'значка · Фолијске и златне картице · Слика старог телевизора · Ретро семафори · Сви кројеви дресова';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Укључује $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'Бр. $serial · Твоја';
+  }
+
+  @override
+  String get studioTicketOwned => 'Купљено';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Купи $tier за $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Цене тренутно нису доступне. Провери везу или покушај касније.';
+
+  @override
+  String get studioRestore => 'Врати';
+
+  @override
+  String get studioPayOnce => 'Платиш једном · Твоје заувек';
+
+  @override
+  String get studioThanksTitle => 'Хвала';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Улазница $tier је твоја. Значка сада стоји поред твог имена и на картицама које делиш.';
+  }
+
+  @override
+  String get studioThanksDone => 'Готово';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Продавница тренутно није доступна. Покушај касније.';
+
+  @override
+  String get studioErrorFailed => 'Куповина није успела.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'За овај налог продавнице нема улазница за враћање.';
+
+  @override
+  String get studioWaiting => 'Чекам продавницу…';
 }

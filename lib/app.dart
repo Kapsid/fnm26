@@ -14,6 +14,7 @@ import 'package:fnm/core/theme/app_theme.dart';
 import 'package:fnm/core/theme/text_size.dart';
 import 'package:fnm/domain/services/cloud/cloud_backup_policy.dart';
 import 'package:fnm/domain/services/entitlement/entitlement_service.dart';
+import 'package:fnm/domain/services/entitlement/supporter_service.dart';
 import 'package:fnm/features/career/play_time.dart';
 import 'package:fnm/features/cloud/cloud_backup_providers.dart';
 import 'package:fnm/features/editor/save_failure_listener.dart';
@@ -48,6 +49,8 @@ class _FnmAppState extends ConsumerState<FnmApp> {
     // Load the cached premium grant and start listening to the store's
     // purchase stream (buys/restores land there) — safe when offline.
     unawaited(ref.read(entitlementServiceProvider).init());
+    // The Supporter Studio's tickets, by the same rules.
+    unawaited(ref.read(supporterServiceProvider).init());
     // Load persisted settings (sound & haptics) into their providers.
     unawaited(loadSettings(ref));
     // Whether the walk through has ever been offered — see [loadTourOffered],

@@ -21138,4 +21138,127 @@ class AppLocalizationsMs extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation menjuarai Kejohanan Eropah $year.';
   }
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Tiket penyokong. Ia hanya mengubah rupa permainan, tidak lebih.';
+
+  @override
+  String get studioTabSupport => 'Sokongan';
+
+  @override
+  String get studioTabTheme => 'Tema';
+
+  @override
+  String get studioTabBroadcast => 'Siaran';
+
+  @override
+  String get studioTabKits => 'Jersi';
+
+  @override
+  String get studioTabCards => 'Kad';
+
+  @override
+  String get studioComingSoon => 'Akan datang';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Bahagian Studio ini akan tiba dalam kemas kini akan datang.';
+
+  @override
+  String get studioSupportIntro =>
+      'Anda sudah ada Tanpa Had. Jika masih mahu menyumbang, tiket ini untuk anda. Ia hanya mengubah rupa permainan, tidak lebih.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Saya seorang sahaja yang membuat permainan ini. Terima kasih kerana berada di stadium.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Penyokong';
+
+  @override
+  String get supporterTierFan => 'Peminat';
+
+  @override
+  String get supporterTierLegend => 'Legenda';
+
+  @override
+  String get studioTicketSeatSupporter => 'Astaka C · Baris 1';
+
+  @override
+  String get studioTicketSeatFan => 'Astaka B · Baris 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Astaka utama · Petak';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'lencana · Kad legenda · Warna negara anda · Warna jersi';
+
+  @override
+  String get studioTicketPerksFan =>
+      'lencana · Bingkai kad untuk gelaran · Warna setiap negara · Gaya siaran · Corak jersi';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'lencana · Kad kerajang dan emas · Gambar TV lama · Papan skor retro · Semua potongan jersi';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Termasuk $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'No. $serial · Milik anda';
+  }
+
+  @override
+  String get studioTicketOwned => 'Dimiliki';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Beli $tier pada harga $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Harga tidak tersedia sekarang. Semak sambungan anda atau cuba lagi nanti.';
+
+  @override
+  String get studioRestore => 'Pulihkan';
+
+  @override
+  String get studioPayOnce => 'Bayar sekali · Milik anda selamanya';
+
+  @override
+  String get studioThanksTitle => 'Terima kasih';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Tiket $tier anda sudah tiba. Lencana kini berada di sebelah nama anda dan pada kad yang anda kongsi.';
+  }
+
+  @override
+  String get studioThanksDone => 'Selesai';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Kedai tidak tersedia sekarang. Cuba lagi nanti.';
+
+  @override
+  String get studioErrorFailed => 'Pembelian tidak berjaya.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Tiada tiket untuk dipulihkan bagi akaun kedai ini.';
+
+  @override
+  String get studioWaiting => 'Menunggu kedai…';
 }

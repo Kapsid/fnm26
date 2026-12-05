@@ -20404,4 +20404,120 @@ class AppLocalizationsJa extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nationが欧州選手権$yearを制覇。';
   }
+
+  @override
+  String get studioTitle => 'スタジオ';
+
+  @override
+  String get studioSettingsBlurb => 'サポーターチケット。変わるのはゲームの見た目だけです。';
+
+  @override
+  String get studioTabSupport => 'サポート';
+
+  @override
+  String get studioTabTheme => 'テーマ';
+
+  @override
+  String get studioTabBroadcast => '中継';
+
+  @override
+  String get studioTabKits => 'ユニフォーム';
+
+  @override
+  String get studioTabCards => 'カード';
+
+  @override
+  String get studioComingSoon => '近日公開';
+
+  @override
+  String get studioComingSoonBlurb => 'スタジオのこの部分は今後のアップデートで追加されます。';
+
+  @override
+  String get studioSupportIntro =>
+      '無制限版はもうお持ちです。それでも応援したいという方へ、こちらをどうぞ。変わるのはゲームの見た目だけです。';
+
+  @override
+  String get studioSupportPersonal => 'このゲームはひとりで作っています。スタンドにいてくれてありがとう。';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'サポーター';
+
+  @override
+  String get supporterTierFan => 'ファン';
+
+  @override
+  String get supporterTierLegend => 'レジェンド';
+
+  @override
+  String get studioTicketSeatSupporter => 'Cスタンド · 1列';
+
+  @override
+  String get studioTicketSeatFan => 'Bスタンド · 12列';
+
+  @override
+  String get studioTicketSeatLegend => 'メインスタンド · ボックス席';
+
+  @override
+  String get studioTicketPerksSupporter => 'バッジ · レジェンドカード · 自国のカラー · ユニフォームの色';
+
+  @override
+  String get studioTicketPerksFan =>
+      'バッジ · タイトル用カードフレーム · 全代表のカラー · 中継スタイル · ユニフォームの柄';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'バッジ · ホイル&ゴールドカード · 昔のテレビ画面 · レトロなスコアボード · すべてのユニフォーム型';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return '$tierを含む';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'No. $serial · あなたのもの';
+  }
+
+  @override
+  String get studioTicketOwned => '購入済み';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return '$tierを$priceで購入';
+  }
+
+  @override
+  String get studioPricesUnavailable => '現在、価格を表示できません。接続を確認するか、後でもう一度お試しください。';
+
+  @override
+  String get studioRestore => '復元';
+
+  @override
+  String get studioPayOnce => '一度の支払い · ずっとあなたのもの';
+
+  @override
+  String get studioThanksTitle => 'ありがとう';
+
+  @override
+  String studioThanksBody(String tier) {
+    return '$tierチケットが届きました。バッジが名前の横と共有するカードに表示されます。';
+  }
+
+  @override
+  String get studioThanksDone => '完了';
+
+  @override
+  String get studioErrorUnavailable => '現在ストアを利用できません。後でもう一度お試しください。';
+
+  @override
+  String get studioErrorFailed => '購入は完了しませんでした。';
+
+  @override
+  String get studioErrorNothingToRestore => 'このストアアカウントに復元できるチケットはありません。';
+
+  @override
+  String get studioWaiting => 'ストアの応答を待っています…';
 }

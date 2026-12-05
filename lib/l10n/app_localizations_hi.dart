@@ -21063,4 +21063,127 @@ class AppLocalizationsHi extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation ने यूरोपीय चैंपियनशिप $year जीती।';
   }
+
+  @override
+  String get studioTitle => 'स्टूडियो';
+
+  @override
+  String get studioSettingsBlurb =>
+      'समर्थक टिकट। ये सिर्फ़ गेम का रूप बदलते हैं, और कुछ नहीं।';
+
+  @override
+  String get studioTabSupport => 'समर्थन';
+
+  @override
+  String get studioTabTheme => 'थीम';
+
+  @override
+  String get studioTabBroadcast => 'प्रसारण';
+
+  @override
+  String get studioTabKits => 'किट';
+
+  @override
+  String get studioTabCards => 'कार्ड';
+
+  @override
+  String get studioComingSoon => 'जल्द आ रहा है';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'स्टूडियो का यह हिस्सा किसी अगले अपडेट में आएगा।';
+
+  @override
+  String get studioSupportIntro =>
+      'आपके पास पहले से अनलिमिटेड है। अगर फिर भी आप थोड़ा योगदान देना चाहें, तो ये आपके लिए हैं। ये सिर्फ़ गेम का रूप बदलते हैं, और कुछ नहीं।';
+
+  @override
+  String get studioSupportPersonal =>
+      'इसे मैं अकेला बनाता हूँ। स्टैंड में होने के लिए शुक्रिया।';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'समर्थक';
+
+  @override
+  String get supporterTierFan => 'फ़ैन';
+
+  @override
+  String get supporterTierLegend => 'लीजेंड';
+
+  @override
+  String get studioTicketSeatSupporter => 'स्टैंड C · पंक्ति 1';
+
+  @override
+  String get studioTicketSeatFan => 'स्टैंड B · पंक्ति 12';
+
+  @override
+  String get studioTicketSeatLegend => 'मुख्य स्टैंड · बॉक्स';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'बैज · लीजेंड कार्ड · आपके देश के रंग · किट के रंग';
+
+  @override
+  String get studioTicketPerksFan =>
+      'बैज · खिताबों के लिए कार्ड फ़्रेम · हर देश के रंग · प्रसारण शैलियाँ · किट पैटर्न';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'बैज · फ़ॉइल और गोल्ड कार्ड · पुराने टीवी की तस्वीर · पुराने ज़माने के स्कोरबोर्ड · हर किट कट';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return '$tier शामिल';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'नं. $serial · आपका';
+  }
+
+  @override
+  String get studioTicketOwned => 'आपके पास है';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return '$tier $price में खरीदें';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'अभी कीमतें उपलब्ध नहीं हैं। अपना कनेक्शन जाँचें या बाद में फिर कोशिश करें।';
+
+  @override
+  String get studioRestore => 'रीस्टोर करें';
+
+  @override
+  String get studioPayOnce => 'एक बार भुगतान · हमेशा के लिए आपका';
+
+  @override
+  String get studioThanksTitle => 'शुक्रिया';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'आपका $tier टिकट आ गया। बैज अब आपके नाम के पास और आपके शेयर किए कार्ड पर दिखता है।';
+  }
+
+  @override
+  String get studioThanksDone => 'हो गया';
+
+  @override
+  String get studioErrorUnavailable =>
+      'स्टोर अभी उपलब्ध नहीं है। बाद में फिर कोशिश करें।';
+
+  @override
+  String get studioErrorFailed => 'खरीदारी पूरी नहीं हुई।';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'इस स्टोर खाते में रीस्टोर करने के लिए कोई टिकट नहीं है।';
+
+  @override
+  String get studioWaiting => 'स्टोर का इंतज़ार…';
 }

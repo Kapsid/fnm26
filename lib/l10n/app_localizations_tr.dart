@@ -21070,4 +21070,127 @@ class AppLocalizationsTr extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation: $year Avrupa şampiyonu.';
   }
+
+  @override
+  String get studioTitle => 'Stüdyo';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Taraftar biletleri. Yalnızca oyunun görünümünü değiştirir, başka hiçbir şeyi değil.';
+
+  @override
+  String get studioTabSupport => 'Destek';
+
+  @override
+  String get studioTabTheme => 'Tema';
+
+  @override
+  String get studioTabBroadcast => 'Yayın';
+
+  @override
+  String get studioTabKits => 'Formalar';
+
+  @override
+  String get studioTabCards => 'Kartlar';
+
+  @override
+  String get studioComingSoon => 'Yakında';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Stüdyo\'nun bu bölümü sonraki bir güncellemeyle gelecek.';
+
+  @override
+  String get studioSupportIntro =>
+      'Unlimited zaten sende. Yine de katkıda bulunmak istersen bunlar senin için. Yalnızca oyunun görünümünü değiştirir, başka hiçbir şeyi değil.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Bu oyunu tek başıma yapıyorum. Tribünde olduğun için teşekkürler.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Destekçi';
+
+  @override
+  String get supporterTierFan => 'Taraftar';
+
+  @override
+  String get supporterTierLegend => 'Efsane';
+
+  @override
+  String get studioTicketSeatSupporter => 'C Tribünü · Sıra 1';
+
+  @override
+  String get studioTicketSeatFan => 'B Tribünü · Sıra 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Ana tribün · Loca';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'rozeti · Efsane kartları · Milli takımının renkleri · Forma renkleri';
+
+  @override
+  String get studioTicketPerksFan =>
+      'rozeti · Kupalar için kart çerçeveleri · Tüm milli takımların renkleri · Yayın stilleri · Forma desenleri';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'rozeti · Folyo ve altın kartlar · Eski TV görüntüsü · Retro skorbordlar · Tüm forma kesimleri';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return '$tier dahil';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'No. $serial · Senin';
+  }
+
+  @override
+  String get studioTicketOwned => 'Alındı';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return '$tier satın al, $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Fiyatlar şu anda görüntülenemiyor. Bağlantını kontrol et ya da daha sonra tekrar dene.';
+
+  @override
+  String get studioRestore => 'Geri yükle';
+
+  @override
+  String get studioPayOnce => 'Bir kez öde · Sonsuza dek senin';
+
+  @override
+  String get studioThanksTitle => 'Teşekkürler';
+
+  @override
+  String studioThanksBody(String tier) {
+    return '$tier biletin hazır. Rozet artık adının yanında ve paylaştığın kartlarda.';
+  }
+
+  @override
+  String get studioThanksDone => 'Tamam';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Mağaza şu anda kullanılamıyor. Daha sonra tekrar dene.';
+
+  @override
+  String get studioErrorFailed => 'Satın alma tamamlanmadı.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Bu mağaza hesabında geri yüklenecek bilet yok.';
+
+  @override
+  String get studioWaiting => 'Mağaza bekleniyor…';
 }

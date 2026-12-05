@@ -21283,4 +21283,127 @@ class AppLocalizationsPt extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation vence o Campeonato Europeu de $year.';
   }
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Ingressos de torcedor. Mudam a aparência do jogo, nada mais.';
+
+  @override
+  String get studioTabSupport => 'Apoio';
+
+  @override
+  String get studioTabTheme => 'Tema';
+
+  @override
+  String get studioTabBroadcast => 'Transmissão';
+
+  @override
+  String get studioTabKits => 'Uniformes';
+
+  @override
+  String get studioTabCards => 'Cartas';
+
+  @override
+  String get studioComingSoon => 'Em breve';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Esta parte do Studio chega numa próxima atualização.';
+
+  @override
+  String get studioSupportIntro =>
+      'Você já tem o modo sem limites. Se ainda quiser dar uma força, estes são para você. Mudam a aparência do jogo, nada mais.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Faço tudo isto sozinho. Obrigado por estar na arquibancada.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Apoiador';
+
+  @override
+  String get supporterTierFan => 'Torcedor';
+
+  @override
+  String get supporterTierLegend => 'Lenda';
+
+  @override
+  String get studioTicketSeatSupporter => 'Setor C · Fila 1';
+
+  @override
+  String get studioTicketSeatFan => 'Setor B · Fila 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Tribuna principal · Camarote';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'selo · Cartas de lenda · As cores da sua seleção · Cores de uniforme';
+
+  @override
+  String get studioTicketPerksFan =>
+      'selo · Molduras de carta para títulos · As cores de todas as seleções · Estilos de transmissão · Padrões de uniforme';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'selo · Cartas holográficas e douradas · Imagem de TV antiga · Placares retrô · Todos os cortes de uniforme';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Inclui $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'Nº $serial · Seu';
+  }
+
+  @override
+  String get studioTicketOwned => 'Comprado';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Comprar $tier por $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Os preços não estão disponíveis agora. Verifique sua conexão ou tente mais tarde.';
+
+  @override
+  String get studioRestore => 'Restaurar';
+
+  @override
+  String get studioPayOnce => 'Pague uma vez · Seu para sempre';
+
+  @override
+  String get studioThanksTitle => 'Obrigado';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Seu ingresso $tier chegou. O selo agora aparece ao lado do seu nome e nas cartas que você compartilha.';
+  }
+
+  @override
+  String get studioThanksDone => 'Pronto';
+
+  @override
+  String get studioErrorUnavailable =>
+      'A loja não está disponível agora. Tente mais tarde.';
+
+  @override
+  String get studioErrorFailed => 'A compra não foi concluída.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Nenhum ingresso para restaurar nesta conta.';
+
+  @override
+  String get studioWaiting => 'Aguardando a loja…';
 }

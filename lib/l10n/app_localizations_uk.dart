@@ -21504,4 +21504,127 @@ class AppLocalizationsUk extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation: чемпіон Європи $year.';
   }
+
+  @override
+  String get studioTitle => 'Студія';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Вболівальницькі квитки. Змінюють лише вигляд гри, нічого більше.';
+
+  @override
+  String get studioTabSupport => 'Підтримка';
+
+  @override
+  String get studioTabTheme => 'Тема';
+
+  @override
+  String get studioTabBroadcast => 'Трансляція';
+
+  @override
+  String get studioTabKits => 'Форма';
+
+  @override
+  String get studioTabCards => 'Картки';
+
+  @override
+  String get studioComingSoon => 'Незабаром';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Ця частина Студії з\'явиться в одному з наступних оновлень.';
+
+  @override
+  String get studioSupportIntro =>
+      'У тебе вже є Unlimited. Якщо все ж хочеш підтримати, ці квитки для тебе. Вони змінюють лише вигляд гри, нічого більше.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Я роблю все це сам. Дякую, що ти на трибунах.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Прихильник';
+
+  @override
+  String get supporterTierFan => 'Фан';
+
+  @override
+  String get supporterTierLegend => 'Легенда';
+
+  @override
+  String get studioTicketSeatSupporter => 'Трибуна В · Ряд 1';
+
+  @override
+  String get studioTicketSeatFan => 'Трибуна Б · Ряд 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Центральна трибуна · Ложа';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'значок · Картки легенд · Кольори твоєї збірної · Кольори форми';
+
+  @override
+  String get studioTicketPerksFan =>
+      'значок · Рамки карток за титули · Кольори кожної збірної · Стилі трансляції · Візерунки форми';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'значок · Фольговані й золоті картки · Картинка старого телевізора · Ретро табло · Усі крої форми';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Містить $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return '№ $serial · Твій';
+  }
+
+  @override
+  String get studioTicketOwned => 'Придбано';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Купити $tier за $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Ціни зараз недоступні. Перевір з\'єднання або спробуй пізніше.';
+
+  @override
+  String get studioRestore => 'Відновити';
+
+  @override
+  String get studioPayOnce => 'Плати раз · Твоє назавжди';
+
+  @override
+  String get studioThanksTitle => 'Дякую';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Квиток $tier твій. Значок тепер стоїть біля твого імені та на картках, якими ти ділишся.';
+  }
+
+  @override
+  String get studioThanksDone => 'Готово';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Магазин зараз недоступний. Спробуй пізніше.';
+
+  @override
+  String get studioErrorFailed => 'Покупка не вдалася.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Для цього облікового запису немає квитків для відновлення.';
+
+  @override
+  String get studioWaiting => 'Очікування магазину…';
 }

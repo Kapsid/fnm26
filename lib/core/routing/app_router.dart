@@ -85,6 +85,7 @@ import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/squad/youth_side_hub_screen.dart';
 import 'package:fnm/features/squad/youth_team_overrides.dart';
 import 'package:fnm/features/stats/team_stats_screen.dart';
+import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart';
 import 'package:fnm/features/tactics/tactics_screen.dart';
 import 'package:fnm/features/tournaments/continental_clash_screen.dart';
@@ -117,6 +118,11 @@ abstract final class Routes {
   /// National-team selection.
   static const nations = '/nations';
   static const settings = '/settings';
+
+  /// The Supporter Studio (supporter tickets, later themes, broadcast
+  /// styles, kits and cards). Reached from Settings, by Unlimited owners
+  /// only.
+  static const studio = '/studio';
 
   /// Save-game list.
   static const saves = '/saves';
@@ -469,6 +475,7 @@ abstract final class Routes {
     nations,
     saves,
     settings,
+    studio,
     diagnostics,
     startFromBottom,
     newGame,
@@ -592,6 +599,10 @@ final routerProvider = Provider<GoRouter>((ref) {
     GoRoute(
       path: Routes.settings,
       builder: (context, state) => const SettingsScreen(),
+    ),
+    GoRoute(
+      path: Routes.studio,
+      builder: (context, state) => const StudioScreen(),
     ),
     GoRoute(
       path: Routes.diagnostics,

@@ -13,8 +13,10 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/share_origin.dart';
+import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/features/share/share_capture.dart';
 import 'package:fnm/features/share/share_card_kit.dart';
+import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/primary_button.dart';
@@ -51,6 +53,10 @@ Future<void> shareCard(
   final l = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.maybeOf(context);
   final container = ProviderScope.containerOf(context, listen: false);
+  // The card is drawn off screen, outside any provider scope: the sharer's
+  // supporter tag reaches its watermark through an inherited scope instead.
+  final tier = container.read(supporterTierProvider);
+  Widget tagged(ShareFormat f) => SupporterTagScope(tier: tier, child: card(f));
   final sink = container.read(shareImageSinkProvider);
   final saver = container.read(shareImageSaverProvider);
   final choice = await showAdaptiveSheet<(ShareFormat, ShareAction)>(
@@ -59,7 +65,7 @@ Future<void> shareCard(
     // rest and keeps its buttons pinned.
     isScrollControlled: true,
     builder: (sheetContext) => _FormatSheet(
-      card: card,
+      card: tagged,
       flagCodes: flagCodes,
       images: images,
       onPick: (f, a) => Navigator.of(sheetContext).pop((f, a)),
@@ -72,7 +78,7 @@ Future<void> shareCard(
   try {
     final png = await renderShareCard(
       context,
-      card: card(format),
+      card: tagged(format),
       format: format,
       flagCodes: flagCodes,
       images: images,

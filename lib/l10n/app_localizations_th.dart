@@ -20804,4 +20804,126 @@ class AppLocalizationsTh extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation คว้าแชมป์ชิงแชมป์ยุโรป $year';
   }
+
+  @override
+  String get studioTitle => 'สตูดิโอ';
+
+  @override
+  String get studioSettingsBlurb =>
+      'ตั๋วผู้สนับสนุน เปลี่ยนแค่หน้าตาของเกม ไม่มีอะไรมากกว่านั้น';
+
+  @override
+  String get studioTabSupport => 'สนับสนุน';
+
+  @override
+  String get studioTabTheme => 'ธีม';
+
+  @override
+  String get studioTabBroadcast => 'ถ่ายทอดสด';
+
+  @override
+  String get studioTabKits => 'ชุดแข่ง';
+
+  @override
+  String get studioTabCards => 'การ์ด';
+
+  @override
+  String get studioComingSoon => 'เร็ว ๆ นี้';
+
+  @override
+  String get studioComingSoonBlurb => 'ส่วนนี้ของสตูดิโอจะมาในอัปเดตถัดไป';
+
+  @override
+  String get studioSupportIntro =>
+      'คุณมี Unlimited อยู่แล้ว ถ้ายังอยากช่วยสนับสนุน ตั๋วเหล่านี้มีไว้ให้คุณ เปลี่ยนแค่หน้าตาของเกม ไม่มีอะไรมากกว่านั้น';
+
+  @override
+  String get studioSupportPersonal =>
+      'ผมทำเกมนี้คนเดียว ขอบคุณที่มาอยู่บนอัฒจันทร์';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'ผู้สนับสนุน';
+
+  @override
+  String get supporterTierFan => 'แฟนบอล';
+
+  @override
+  String get supporterTierLegend => 'ตำนาน';
+
+  @override
+  String get studioTicketSeatSupporter => 'อัฒจันทร์ C · แถว 1';
+
+  @override
+  String get studioTicketSeatFan => 'อัฒจันทร์ B · แถว 12';
+
+  @override
+  String get studioTicketSeatLegend => 'อัฒจันทร์หลัก · ห้อง VIP';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'ป้าย · การ์ดตำนาน · สีของชาติคุณ · สีชุดแข่ง';
+
+  @override
+  String get studioTicketPerksFan =>
+      'ป้าย · กรอบการ์ดสำหรับแชมป์ · สีของทุกชาติ · สไตล์ถ่ายทอดสด · ลายชุดแข่ง';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'ป้าย · การ์ดฟอยล์และทอง · ภาพทีวีเก่า · สกอร์บอร์ดย้อนยุค · ทุกทรงชุดแข่ง';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'รวม $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'เลขที่ $serial · ของคุณ';
+  }
+
+  @override
+  String get studioTicketOwned => 'เป็นเจ้าของแล้ว';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'ซื้อ $tier ราคา $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'ยังแสดงราคาไม่ได้ในตอนนี้ ตรวจสอบการเชื่อมต่อหรือลองใหม่ภายหลัง';
+
+  @override
+  String get studioRestore => 'กู้คืน';
+
+  @override
+  String get studioPayOnce => 'จ่ายครั้งเดียว · เป็นของคุณตลอดไป';
+
+  @override
+  String get studioThanksTitle => 'ขอบคุณ';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'ตั๋ว $tier เป็นของคุณแล้ว ป้ายจะแสดงข้างชื่อคุณและบนการ์ดที่คุณแชร์';
+  }
+
+  @override
+  String get studioThanksDone => 'เสร็จ';
+
+  @override
+  String get studioErrorUnavailable =>
+      'ร้านค้าไม่พร้อมใช้งานในตอนนี้ ลองใหม่ภายหลัง';
+
+  @override
+  String get studioErrorFailed => 'การซื้อไม่สำเร็จ';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'ไม่มีตั๋วให้กู้คืนสำหรับบัญชีร้านค้านี้';
+
+  @override
+  String get studioWaiting => 'กำลังรอร้านค้า…';
 }

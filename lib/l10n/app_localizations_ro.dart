@@ -21607,4 +21607,127 @@ class AppLocalizationsRo extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation câștigă Campionatul European $year.';
   }
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Bilete de suporter. Schimbă doar felul în care arată jocul, nimic mai mult.';
+
+  @override
+  String get studioTabSupport => 'Sprijin';
+
+  @override
+  String get studioTabTheme => 'Temă';
+
+  @override
+  String get studioTabBroadcast => 'Transmisie';
+
+  @override
+  String get studioTabKits => 'Echipamente';
+
+  @override
+  String get studioTabCards => 'Cărți';
+
+  @override
+  String get studioComingSoon => 'În curând';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Această parte a Studioului vine într-o actualizare viitoare.';
+
+  @override
+  String get studioSupportIntro =>
+      'Ai deja Unlimited. Dacă tot vrei să contribui, acestea sunt pentru tine. Schimbă doar felul în care arată jocul, nimic mai mult.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Fac totul singur. Mulțumesc că ești în tribune.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Suporter';
+
+  @override
+  String get supporterTierFan => 'Fan';
+
+  @override
+  String get supporterTierLegend => 'Legendă';
+
+  @override
+  String get studioTicketSeatSupporter => 'Peluza C · Rândul 1';
+
+  @override
+  String get studioTicketSeatFan => 'Peluza B · Rândul 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Tribuna oficială · Lojă';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'insignă · Cărți de legendă · Culorile națiunii tale · Culorile echipamentului';
+
+  @override
+  String get studioTicketPerksFan =>
+      'insignă · Rame de carte pentru titluri · Culorile fiecărei națiuni · Stiluri de transmisie · Modele de echipament';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'insignă · Cărți folie și aurii · Imagine de televizor vechi · Tabele de marcaj retro · Toate croielile de echipament';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Include $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'Nr. $serial · Al tău';
+  }
+
+  @override
+  String get studioTicketOwned => 'Deținut';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Cumpără $tier cu $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Prețurile nu sunt disponibile acum. Verifică conexiunea sau încearcă mai târziu.';
+
+  @override
+  String get studioRestore => 'Restaurează';
+
+  @override
+  String get studioPayOnce => 'Plătești o dată · Al tău pentru totdeauna';
+
+  @override
+  String get studioThanksTitle => 'Mulțumesc';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Biletul tău $tier a sosit. Insigna apare acum lângă numele tău și pe cărțile pe care le distribui.';
+  }
+
+  @override
+  String get studioThanksDone => 'Gata';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Magazinul nu este disponibil acum. Încearcă mai târziu.';
+
+  @override
+  String get studioErrorFailed => 'Achiziția nu a reușit.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Nu există bilete de restaurat pentru acest cont.';
+
+  @override
+  String get studioWaiting => 'Se așteaptă magazinul…';
 }

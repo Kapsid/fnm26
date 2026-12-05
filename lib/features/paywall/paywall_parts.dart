@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/config/testing_flags.dart';
+import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
@@ -14,6 +15,7 @@ import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/entitlement/entitlement_service.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
+import 'package:go_router/go_router.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
 /// The two halves of the wall that must never differ between the places it is
@@ -72,6 +74,9 @@ class PaywallBenefits extends StatelessWidget {
 class PaywallActions extends ConsumerStatefulWidget {
   const PaywallActions({this.prominentPrice = false, super.key});
 
+  /// The owner's quiet link on to the Studio.
+  static const Key studioKey = Key('paywall.studio');
+
   /// The full page prints the price large, above the buttons, because on that
   /// screen the price is the point. The sheet has no room for that and folds
   /// it into the button label instead.
@@ -118,10 +123,28 @@ class _PaywallActionsState extends ConsumerState<PaywallActions> {
     final service = ref.read(entitlementServiceProvider);
 
     if (premium) {
-      return Text(
-        l.paywallUnlocked,
-        textAlign: TextAlign.center,
-        style: AppTypography.titleMedium.copyWith(color: AppColors.positive),
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l.paywallUnlocked,
+            textAlign: TextAlign.center,
+            style: AppTypography.titleMedium.copyWith(
+              color: AppColors.positive,
+            ),
+          ),
+          // A quiet way on to the Studio, for owners only.
+          TextButton(
+            key: PaywallActions.studioKey,
+            onPressed: () {
+              final router = GoRouter.of(context);
+              Navigator.of(context).maybePop();
+              unawaited(router.push(Routes.studio));
+            },
+            child: Text(l.studioTitle),
+          ),
+        ],
       );
     }
 

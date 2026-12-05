@@ -21446,4 +21446,127 @@ class AppLocalizationsRu extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation выигрывает чемпионат Европы $year.';
   }
+
+  @override
+  String get studioTitle => 'Студия';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Билеты болельщика. Меняют только внешний вид игры, ничего больше.';
+
+  @override
+  String get studioTabSupport => 'Поддержка';
+
+  @override
+  String get studioTabTheme => 'Тема';
+
+  @override
+  String get studioTabBroadcast => 'Трансляция';
+
+  @override
+  String get studioTabKits => 'Форма';
+
+  @override
+  String get studioTabCards => 'Карточки';
+
+  @override
+  String get studioComingSoon => 'Скоро';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Эта часть Студии появится в одном из следующих обновлений.';
+
+  @override
+  String get studioSupportIntro =>
+      'У тебя уже есть Unlimited. Если всё же хочешь поддержать, эти билеты для тебя. Они меняют только внешний вид игры, ничего больше.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Я делаю всё это один. Спасибо, что ты на трибунах.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Сторонник';
+
+  @override
+  String get supporterTierFan => 'Фанат';
+
+  @override
+  String get supporterTierLegend => 'Легенда';
+
+  @override
+  String get studioTicketSeatSupporter => 'Трибуна C · Ряд 1';
+
+  @override
+  String get studioTicketSeatFan => 'Трибуна B · Ряд 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Центральная трибуна · Ложа';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'значок · Карточки легенд · Цвета твоей сборной · Цвета формы';
+
+  @override
+  String get studioTicketPerksFan =>
+      'значок · Рамки карточек за титулы · Цвета любой сборной · Стили трансляции · Узоры формы';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'значок · Фольгированные и золотые карточки · Картинка старого телевизора · Ретро-табло · Любой крой формы';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Включает $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return '№ $serial · Твой';
+  }
+
+  @override
+  String get studioTicketOwned => 'Куплено';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Купить $tier за $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Цены сейчас недоступны. Проверь подключение или попробуй позже.';
+
+  @override
+  String get studioRestore => 'Восстановить';
+
+  @override
+  String get studioPayOnce => 'Платишь раз · Твоё навсегда';
+
+  @override
+  String get studioThanksTitle => 'Спасибо';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Билет $tier твой. Значок теперь стоит рядом с твоим именем и на карточках, которыми ты делишься.';
+  }
+
+  @override
+  String get studioThanksDone => 'Готово';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Магазин сейчас недоступен. Попробуй позже.';
+
+  @override
+  String get studioErrorFailed => 'Покупка не прошла.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Для этого аккаунта нет билетов для восстановления.';
+
+  @override
+  String get studioWaiting => 'Ожидание магазина…';
 }

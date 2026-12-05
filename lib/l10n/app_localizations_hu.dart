@@ -21109,4 +21109,127 @@ class AppLocalizationsHu extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation: Európa-bajnok, $year.';
   }
+
+  @override
+  String get studioTitle => 'Stúdió';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Szurkolói jegyek. Csak a játék kinézetét változtatják meg, semmi mást.';
+
+  @override
+  String get studioTabSupport => 'Támogatás';
+
+  @override
+  String get studioTabTheme => 'Téma';
+
+  @override
+  String get studioTabBroadcast => 'Közvetítés';
+
+  @override
+  String get studioTabKits => 'Mezek';
+
+  @override
+  String get studioTabCards => 'Kártyák';
+
+  @override
+  String get studioComingSoon => 'Hamarosan';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'A Stúdiónak ez a része egy későbbi frissítéssel érkezik.';
+
+  @override
+  String get studioSupportIntro =>
+      'Már megvan az Unlimited. Ha ennek ellenére szeretnél még hozzájárulni, ezek neked szólnak. Csak a játék kinézetét változtatják meg, semmi mást.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Egyedül készítem az egészet. Köszönöm, hogy ott vagy a lelátón.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Támogató';
+
+  @override
+  String get supporterTierFan => 'Szurkoló';
+
+  @override
+  String get supporterTierLegend => 'Legenda';
+
+  @override
+  String get studioTicketSeatSupporter => 'C lelátó · 1. sor';
+
+  @override
+  String get studioTicketSeatFan => 'B lelátó · 12. sor';
+
+  @override
+  String get studioTicketSeatLegend => 'Főlelátó · Páholy';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'jelvény · Legendakártyák · A nemzeted színei · Mezszínek';
+
+  @override
+  String get studioTicketPerksFan =>
+      'jelvény · Kártyakeretek címekért · Minden nemzet színei · Közvetítési stílusok · Mezminták';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'jelvény · Fólia- és aranykártyák · Régi tévékép · Retró eredményjelzők · Minden mezszabás';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Tartalmazza: $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return '$serial. sz. · A tiéd';
+  }
+
+  @override
+  String get studioTicketOwned => 'Megvásárolva';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return '$tier megvásárlása: $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Az árak most nem érhetők el. Ellenőrizd a kapcsolatot, vagy próbáld újra később.';
+
+  @override
+  String get studioRestore => 'Visszaállítás';
+
+  @override
+  String get studioPayOnce => 'Egyszer fizetsz · Örökre a tiéd';
+
+  @override
+  String get studioThanksTitle => 'Köszönöm';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'A(z) $tier jegyed megérkezett. A jelvény mostantól a neved mellett és a megosztott kártyáidon látszik.';
+  }
+
+  @override
+  String get studioThanksDone => 'Kész';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Az áruház most nem érhető el. Próbáld újra később.';
+
+  @override
+  String get studioErrorFailed => 'A vásárlás nem sikerült.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Ehhez az áruházfiókhoz nincs visszaállítható jegy.';
+
+  @override
+  String get studioWaiting => 'Várakozás az áruházra…';
 }

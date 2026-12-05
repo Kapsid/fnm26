@@ -21284,4 +21284,127 @@ class AppLocalizationsEl extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation: πρωταθλητής Ευρώπης $year.';
   }
+
+  @override
+  String get studioTitle => 'Στούντιο';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Εισιτήρια φιλάθλου. Αλλάζουν μόνο την εμφάνιση του παιχνιδιού, τίποτα άλλο.';
+
+  @override
+  String get studioTabSupport => 'Στήριξη';
+
+  @override
+  String get studioTabTheme => 'Θέμα';
+
+  @override
+  String get studioTabBroadcast => 'Μετάδοση';
+
+  @override
+  String get studioTabKits => 'Φανέλες';
+
+  @override
+  String get studioTabCards => 'Κάρτες';
+
+  @override
+  String get studioComingSoon => 'Σύντομα';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Αυτό το κομμάτι του Στούντιο έρχεται σε επόμενη ενημέρωση.';
+
+  @override
+  String get studioSupportIntro =>
+      'Έχεις ήδη το Απεριόριστο. Αν θέλεις παρ\' όλα αυτά να βάλεις ένα χεράκι, αυτά είναι για σένα. Αλλάζουν μόνο την εμφάνιση του παιχνιδιού, τίποτα άλλο.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Το φτιάχνω μόνος μου. Ευχαριστώ που είσαι στην κερκίδα.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Υποστηρικτής';
+
+  @override
+  String get supporterTierFan => 'Φίλαθλος';
+
+  @override
+  String get supporterTierLegend => 'Θρύλος';
+
+  @override
+  String get studioTicketSeatSupporter => 'Θύρα Γ · Σειρά 1';
+
+  @override
+  String get studioTicketSeatFan => 'Θύρα Β · Σειρά 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Κεντρική κερκίδα · Θεωρείο';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'σήμα · Κάρτες θρύλων · Τα χρώματα της χώρας σου · Χρώματα φανέλας';
+
+  @override
+  String get studioTicketPerksFan =>
+      'σήμα · Πλαίσια καρτών για τίτλους · Τα χρώματα κάθε χώρας · Στιλ μετάδοσης · Μοτίβα φανέλας';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'σήμα · Κάρτες φόιλ και χρυσές · Εικόνα παλιάς τηλεόρασης · Ρετρό πίνακες σκορ · Κάθε κόψιμο φανέλας';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Περιλαμβάνει $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'Αρ. $serial · Δικό σου';
+  }
+
+  @override
+  String get studioTicketOwned => 'Αγοράστηκε';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Αγορά $tier για $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Οι τιμές δεν είναι διαθέσιμες τώρα. Έλεγξε τη σύνδεσή σου ή δοκίμασε αργότερα.';
+
+  @override
+  String get studioRestore => 'Επαναφορά';
+
+  @override
+  String get studioPayOnce => 'Πληρώνεις μία φορά · Δικό σου για πάντα';
+
+  @override
+  String get studioThanksTitle => 'Ευχαριστώ';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Το εισιτήριο $tier είναι δικό σου. Το σήμα εμφανίζεται πλέον δίπλα στο όνομά σου και στις κάρτες που μοιράζεσαι.';
+  }
+
+  @override
+  String get studioThanksDone => 'Τέλος';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Το κατάστημα δεν είναι διαθέσιμο τώρα. Δοκίμασε αργότερα.';
+
+  @override
+  String get studioErrorFailed => 'Η αγορά δεν ολοκληρώθηκε.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Δεν υπάρχουν εισιτήρια για επαναφορά σε αυτόν τον λογαριασμό.';
+
+  @override
+  String get studioWaiting => 'Αναμονή για το κατάστημα…';
 }

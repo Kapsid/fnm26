@@ -8,6 +8,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/domain/services/entitlement/supporter.dart';
+import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/features/world_pack/trophy_image.dart';
 import 'package:fnm/shared/widgets/country_flag.dart';
 
@@ -466,6 +468,7 @@ class ShareWatermark extends StatelessWidget {
   Widget build(BuildContext context) {
     final story = format.isStory;
     final logo = story ? 84.0 : 72.0;
+    final tier = SupporterTagScope.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -495,14 +498,24 @@ class ShareWatermark extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 6),
-                Text(
-                  ShareBrand.handle,
-                  style: AppTypography.labelMedium.copyWith(
-                    fontSize: story ? 25 : 23,
-                    height: 1.1,
-                    letterSpacing: 1.2,
-                    color: AppColors.primaryContainer,
-                  ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      ShareBrand.handle,
+                      style: AppTypography.labelMedium.copyWith(
+                        fontSize: story ? 25 : 23,
+                        height: 1.1,
+                        letterSpacing: 1.2,
+                        color: AppColors.primaryContainer,
+                      ),
+                    ),
+                    // The sharer's supporter tag, when he has one.
+                    if (tier != SupporterTier.none) ...[
+                      const SizedBox(width: 18),
+                      SupporterTag(tier, fontSize: story ? 21 : 19),
+                    ],
+                  ],
                 ),
               ],
             ),

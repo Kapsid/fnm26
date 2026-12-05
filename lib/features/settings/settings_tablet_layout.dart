@@ -49,6 +49,7 @@ class _SettingsTabletLayout extends StatelessWidget {
                           _DefaultWorldCard(),
                           SizedBox(height: AppSpacing.md),
                           _FreeScopeCard(),
+                          StudioSettingsRow(),
                         ],
                       ),
                     ),

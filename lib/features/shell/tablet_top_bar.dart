@@ -13,6 +13,7 @@ import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/hub/hub_event_button.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
@@ -21,6 +22,7 @@ import 'package:fnm/features/squad/youth_competition_cards.dart'
     show youthEditionLabel;
 import 'package:fnm/features/squad/youth_competition_providers.dart'
     show youthPendingMatchProvider;
+import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet_text.dart';
 import 'package:fnm/shared/widgets/flag_disc.dart';
@@ -125,6 +127,7 @@ class TabletTopBar extends ConsumerWidget {
     final hub = ref.watch(hubDataProvider(careerId)).valueOrNull;
     final unread = ref.watch(unreadMessagesProvider(careerId)).valueOrNull ?? 0;
     final nation = hub?.nations[hub.career.nationId];
+    final tier = ref.watch(supporterTierProvider);
     final next = hub?.next;
     // A youth match waiting for the manager today is what comes next: the
     // clock stopped for it, and the main button already plays it (owner,
@@ -156,6 +159,10 @@ class TabletTopBar extends ConsumerWidget {
                 style: TabletText.barTitle,
               ),
             ),
+            if (tier != SupporterTier.none) ...[
+              const SizedBox(width: AppSpacing.sm),
+              SupporterTag(tier, dense: true),
+            ],
             const SizedBox(width: AppSpacing.lg),
           ],
           if (hub != null)

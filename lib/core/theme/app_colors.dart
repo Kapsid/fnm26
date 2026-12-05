@@ -139,6 +139,30 @@ abstract final class AppColors {
   static const medalBronze = Color(0xFFCD8B62);
   static const medalPlatinum = Color(0xFF8AD9D2);
 
+  // --- Ink on a medal fill (the supporter tags) -----------------------------
+  // A dark ink tinted toward each metal; every pair clears 4.5:1 by far.
+  /// Text on [medalBronze].
+  static const onMedalBronze = Color(0xFF1B120C);
+
+  /// Text on [medalSilver].
+  static const onMedalSilver = Color(0xFF14181C);
+
+  /// Text on [medalGold].
+  static const onMedalGold = Color(0xFF231C04);
+
+  // --- Supporter tickets (the Studio) ---------------------------------------
+  /// A ticket's cream paper.
+  static const ticketPaper = Color(0xFFE9E2CF);
+
+  /// Print on the ticket paper.
+  static const ticketInk = Color(0xFF1B1A17);
+
+  /// The ticket's fainter print (footers, perforation).
+  static const ticketInkMuted = Color(0xFF5B5547);
+
+  /// The dashed line between a ticket and its stub.
+  static const ticketPerforation = Color(0xFF8A8270);
+
   // --- Silver boxes (the record podium's leader) ----------------------------
   /// The bright end of a silver box's sheen.
   static const silverHigh = Color(0xFFEEF1F5);

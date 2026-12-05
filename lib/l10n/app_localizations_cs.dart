@@ -21550,4 +21550,127 @@ class AppLocalizationsCs extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation: mistři Evropy $year.';
   }
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Fanouškovské vstupenky. Mění jen vzhled hry, nic víc.';
+
+  @override
+  String get studioTabSupport => 'Podpora';
+
+  @override
+  String get studioTabTheme => 'Motiv';
+
+  @override
+  String get studioTabBroadcast => 'Přenos';
+
+  @override
+  String get studioTabKits => 'Dresy';
+
+  @override
+  String get studioTabCards => 'Karty';
+
+  @override
+  String get studioComingSoon => 'Již brzy';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Tahle část Studia přijde v některé z dalších aktualizací.';
+
+  @override
+  String get studioSupportIntro =>
+      'Neomezené FNM už máte. Pokud byste přesto chtěli přispět, tyhle jsou pro vás. Mění jen vzhled hry, nic víc.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Dělám to celé sám. Díky, že jste v hledišti.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Podporovatel';
+
+  @override
+  String get supporterTierFan => 'Fanoušek';
+
+  @override
+  String get supporterTierLegend => 'Legenda';
+
+  @override
+  String get studioTicketSeatSupporter => 'Tribuna C · Řada 1';
+
+  @override
+  String get studioTicketSeatFan => 'Tribuna B · Řada 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Hlavní tribuna · Lóže';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'odznak · Karty legend · Barvy vašeho národa · Barvy dresů';
+
+  @override
+  String get studioTicketPerksFan =>
+      'odznak · Rámečky karet za tituly · Barvy všech národů · Styly přenosu · Vzory dresů';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'odznak · Fóliové a zlaté karty · Starý televizní obraz · Retro výsledkové tabule · Všechny střihy dresů';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Obsahuje $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'Č. $serial · Vaše';
+  }
+
+  @override
+  String get studioTicketOwned => 'Zakoupeno';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Koupit $tier za $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Ceny teď nejsou k dispozici. Zkontrolujte připojení nebo to zkuste později.';
+
+  @override
+  String get studioRestore => 'Obnovit';
+
+  @override
+  String get studioPayOnce => 'Zaplaťte jednou · Navždy vaše';
+
+  @override
+  String get studioThanksTitle => 'Děkuji';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Vstupenka $tier je vaše. Odznak teď uvidíte u svého jména a na kartách, které sdílíte.';
+  }
+
+  @override
+  String get studioThanksDone => 'Hotovo';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Obchod teď není dostupný. Zkuste to později.';
+
+  @override
+  String get studioErrorFailed => 'Nákup se nepodařil.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Pro tento účet obchodu není co obnovit.';
+
+  @override
+  String get studioWaiting => 'Čekám na obchod…';
 }

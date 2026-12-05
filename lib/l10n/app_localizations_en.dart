@@ -21200,4 +21200,127 @@ class AppLocalizationsEn extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation win the $year European Championship.';
   }
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Supporter tickets. They change how the game looks, nothing more.';
+
+  @override
+  String get studioTabSupport => 'Support';
+
+  @override
+  String get studioTabTheme => 'Theme';
+
+  @override
+  String get studioTabBroadcast => 'Broadcast';
+
+  @override
+  String get studioTabKits => 'Kits';
+
+  @override
+  String get studioTabCards => 'Cards';
+
+  @override
+  String get studioComingSoon => 'Coming soon';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'This part of the Studio arrives in a later update.';
+
+  @override
+  String get studioSupportIntro =>
+      'You already have Unlimited. If you\'d still like to chip in, these are for you. They change how the game looks, nothing more.';
+
+  @override
+  String get studioSupportPersonal =>
+      'It\'s just me making this. Thanks for being in the stands.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Supporter';
+
+  @override
+  String get supporterTierFan => 'Fan';
+
+  @override
+  String get supporterTierLegend => 'Legend';
+
+  @override
+  String get studioTicketSeatSupporter => 'Stand C · Row 1';
+
+  @override
+  String get studioTicketSeatFan => 'Stand B · Row 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Main stand · Box';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'badge · Legend cards · Your nation\'s colours · Kit colours';
+
+  @override
+  String get studioTicketPerksFan =>
+      'badge · Card frames for titles · Every nation\'s colours · Broadcast styles · Kit patterns';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'badge · Foil and gold cards · Old TV picture · Vintage scoreboards · Every kit cut';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Includes $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'No. $serial · Yours';
+  }
+
+  @override
+  String get studioTicketOwned => 'Owned';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Buy $tier for $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Prices aren\'t available right now. Check your connection, or try again later.';
+
+  @override
+  String get studioRestore => 'Restore';
+
+  @override
+  String get studioPayOnce => 'Pay once · Keep forever';
+
+  @override
+  String get studioThanksTitle => 'Thank you';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Your $tier ticket is in. The tag now sits beside your name and on the cards you share.';
+  }
+
+  @override
+  String get studioThanksDone => 'Done';
+
+  @override
+  String get studioErrorUnavailable =>
+      'The store isn\'t available right now. Try again later.';
+
+  @override
+  String get studioErrorFailed => 'The purchase didn\'t go through.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'No tickets to restore for this store account.';
+
+  @override
+  String get studioWaiting => 'Waiting for the store…';
 }

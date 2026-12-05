@@ -21274,4 +21274,127 @@ class AppLocalizationsIt extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation vince il Campionato europeo $year.';
   }
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Biglietti da tifoso. Cambiano l\'aspetto del gioco, niente di più.';
+
+  @override
+  String get studioTabSupport => 'Sostegno';
+
+  @override
+  String get studioTabTheme => 'Tema';
+
+  @override
+  String get studioTabBroadcast => 'Diretta';
+
+  @override
+  String get studioTabKits => 'Divise';
+
+  @override
+  String get studioTabCards => 'Carte';
+
+  @override
+  String get studioComingSoon => 'Presto disponibile';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Questa parte dello Studio arriverà con un prossimo aggiornamento.';
+
+  @override
+  String get studioSupportIntro =>
+      'Hai già Illimitato. Se vuoi comunque dare una mano, questi sono per te. Cambiano l\'aspetto del gioco, niente di più.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Faccio tutto da solo. Grazie di essere sugli spalti.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Sostenitore';
+
+  @override
+  String get supporterTierFan => 'Tifoso';
+
+  @override
+  String get supporterTierLegend => 'Leggenda';
+
+  @override
+  String get studioTicketSeatSupporter => 'Settore C · Fila 1';
+
+  @override
+  String get studioTicketSeatFan => 'Settore B · Fila 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Tribuna centrale · Palco';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'badge · Carte leggenda · I colori della tua nazionale · Colori delle divise';
+
+  @override
+  String get studioTicketPerksFan =>
+      'badge · Cornici per i titoli · I colori di ogni nazionale · Stili di diretta · Motivi delle divise';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'badge · Carte olografiche e d\'oro · Immagine da vecchia TV · Tabelloni d\'epoca · Ogni taglio di divisa';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Include $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'N. $serial · Tuo';
+  }
+
+  @override
+  String get studioTicketOwned => 'Acquistato';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Acquista $tier a $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'I prezzi non sono disponibili al momento. Controlla la connessione o riprova più tardi.';
+
+  @override
+  String get studioRestore => 'Ripristina';
+
+  @override
+  String get studioPayOnce => 'Paghi una volta · Tuo per sempre';
+
+  @override
+  String get studioThanksTitle => 'Grazie';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Il tuo biglietto $tier è arrivato. Il badge ora compare accanto al tuo nome e sulle carte che condividi.';
+  }
+
+  @override
+  String get studioThanksDone => 'Fatto';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Lo store non è disponibile al momento. Riprova più tardi.';
+
+  @override
+  String get studioErrorFailed => 'L\'acquisto non è andato a buon fine.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Nessun biglietto da ripristinare per questo account.';
+
+  @override
+  String get studioWaiting => 'In attesa dello store…';
 }

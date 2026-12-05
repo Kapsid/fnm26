@@ -21498,4 +21498,126 @@ class AppLocalizationsAr extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation يفوز ببطولة أوروبا $year.';
   }
+
+  @override
+  String get studioTitle => 'الاستوديو';
+
+  @override
+  String get studioSettingsBlurb =>
+      'تذاكر المشجعين. تغيّر شكل اللعبة فقط، لا أكثر.';
+
+  @override
+  String get studioTabSupport => 'الدعم';
+
+  @override
+  String get studioTabTheme => 'المظهر';
+
+  @override
+  String get studioTabBroadcast => 'البث';
+
+  @override
+  String get studioTabKits => 'الأطقم';
+
+  @override
+  String get studioTabCards => 'البطاقات';
+
+  @override
+  String get studioComingSoon => 'قريبًا';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'يصل هذا الجزء من الاستوديو في تحديث لاحق.';
+
+  @override
+  String get studioSupportIntro =>
+      'لديك الإصدار غير المحدود بالفعل. إن كنت لا تزال ترغب في المساهمة، فهذه لك. تغيّر شكل اللعبة فقط، لا أكثر.';
+
+  @override
+  String get studioSupportPersonal =>
+      'أصنع هذه اللعبة وحدي. شكرًا لوجودك في المدرجات.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'مناصر';
+
+  @override
+  String get supporterTierFan => 'مشجع';
+
+  @override
+  String get supporterTierLegend => 'أسطورة';
+
+  @override
+  String get studioTicketSeatSupporter => 'المدرج C · الصف 1';
+
+  @override
+  String get studioTicketSeatFan => 'المدرج B · الصف 12';
+
+  @override
+  String get studioTicketSeatLegend => 'المنصة الرئيسية · مقصورة';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'شارة · بطاقات الأساطير · ألوان منتخبك · ألوان الأطقم';
+
+  @override
+  String get studioTicketPerksFan =>
+      'شارة · إطارات بطاقات للألقاب · ألوان كل المنتخبات · أنماط البث · نقوش الأطقم';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'شارة · بطاقات لامعة وذهبية · صورة تلفاز قديم · لوحات نتائج كلاسيكية · كل قصّات الأطقم';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'تشمل $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'رقم $serial · لك';
+  }
+
+  @override
+  String get studioTicketOwned => 'مملوكة';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'اشترِ $tier مقابل $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'الأسعار غير متاحة الآن. تحقّق من اتصالك أو حاول لاحقًا.';
+
+  @override
+  String get studioRestore => 'استعادة';
+
+  @override
+  String get studioPayOnce => 'ادفع مرة واحدة · لك إلى الأبد';
+
+  @override
+  String get studioThanksTitle => 'شكرًا';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'تذكرة $tier أصبحت لك. تظهر الشارة الآن بجانب اسمك وعلى البطاقات التي تشاركها.';
+  }
+
+  @override
+  String get studioThanksDone => 'تم';
+
+  @override
+  String get studioErrorUnavailable => 'المتجر غير متاح الآن. حاول لاحقًا.';
+
+  @override
+  String get studioErrorFailed => 'لم تكتمل عملية الشراء.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'لا توجد تذاكر لاستعادتها في حساب المتجر هذا.';
+
+  @override
+  String get studioWaiting => 'بانتظار المتجر…';
 }

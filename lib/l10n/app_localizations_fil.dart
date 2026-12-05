@@ -21199,4 +21199,127 @@ class AppLocalizationsFil extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return 'Nanalo ang $nation sa Kampeonato ng Europa $year.';
   }
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Mga tiket ng supporter. Binabago lang nila ang itsura ng laro, wala nang iba.';
+
+  @override
+  String get studioTabSupport => 'Suporta';
+
+  @override
+  String get studioTabTheme => 'Tema';
+
+  @override
+  String get studioTabBroadcast => 'Broadcast';
+
+  @override
+  String get studioTabKits => 'Uniporme';
+
+  @override
+  String get studioTabCards => 'Kard';
+
+  @override
+  String get studioComingSoon => 'Malapit na';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Darating ang bahaging ito ng Studio sa susunod na update.';
+
+  @override
+  String get studioSupportIntro =>
+      'Mayroon ka nang Unlimited. Kung gusto mo pa ring tumulong, para sa iyo ang mga ito. Binabago lang nila ang itsura ng laro, wala nang iba.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Ako lang ang gumagawa nito. Salamat sa pagpunta sa stands.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Supporter';
+
+  @override
+  String get supporterTierFan => 'Fan';
+
+  @override
+  String get supporterTierLegend => 'Alamat';
+
+  @override
+  String get studioTicketSeatSupporter => 'Stand C · Hanay 1';
+
+  @override
+  String get studioTicketSeatFan => 'Stand B · Hanay 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Main stand · Box';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'badge · Mga legend card · Kulay ng bansa mo · Kulay ng uniporme';
+
+  @override
+  String get studioTicketPerksFan =>
+      'badge · Frame ng card para sa mga titulo · Kulay ng bawat bansa · Mga istilo ng broadcast · Disenyo ng uniporme';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'badge · Foil at gintong card · Larawang lumang TV · Retro na scoreboard · Lahat ng hiwa ng uniporme';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Kasama ang $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'Blg. $serial · Iyo';
+  }
+
+  @override
+  String get studioTicketOwned => 'Pag-aari mo na';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Bilhin ang $tier sa $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Wala pang presyo sa ngayon. Tingnan ang koneksyon mo o subukan ulit mamaya.';
+
+  @override
+  String get studioRestore => 'I-restore';
+
+  @override
+  String get studioPayOnce => 'Magbayad nang isang beses · Iyo habambuhay';
+
+  @override
+  String get studioThanksTitle => 'Salamat';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Nasa iyo na ang $tier na tiket. Nasa tabi na ng pangalan mo ang badge at sa mga card na ibinabahagi mo.';
+  }
+
+  @override
+  String get studioThanksDone => 'Tapos';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Hindi available ang store ngayon. Subukan ulit mamaya.';
+
+  @override
+  String get studioErrorFailed => 'Hindi natuloy ang pagbili.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Walang tiket na maire-restore para sa account na ito.';
+
+  @override
+  String get studioWaiting => 'Hinihintay ang store…';
 }

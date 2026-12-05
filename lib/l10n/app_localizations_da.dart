@@ -21167,4 +21167,127 @@ class AppLocalizationsDa extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation vinder Europamesterskabet $year.';
   }
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Supporterbilletter. De ændrer kun, hvordan spillet ser ud, intet andet.';
+
+  @override
+  String get studioTabSupport => 'Støtte';
+
+  @override
+  String get studioTabTheme => 'Tema';
+
+  @override
+  String get studioTabBroadcast => 'Transmission';
+
+  @override
+  String get studioTabKits => 'Spilledragter';
+
+  @override
+  String get studioTabCards => 'Kort';
+
+  @override
+  String get studioComingSoon => 'Kommer snart';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Denne del af Studiet kommer i en senere opdatering.';
+
+  @override
+  String get studioSupportIntro =>
+      'Du har allerede Unlimited. Vil du alligevel give et bidrag, er disse til dig. De ændrer kun, hvordan spillet ser ud, intet andet.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Det er kun mig, der laver det her. Tak, fordi du står på lægterne.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Supporter';
+
+  @override
+  String get supporterTierFan => 'Fan';
+
+  @override
+  String get supporterTierLegend => 'Legende';
+
+  @override
+  String get studioTicketSeatSupporter => 'Tribune C · Række 1';
+
+  @override
+  String get studioTicketSeatFan => 'Tribune B · Række 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Hovedtribunen · Loge';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'mærke · Legendekort · Din nations farver · Farver på spilledragter';
+
+  @override
+  String get studioTicketPerksFan =>
+      'mærke · Kortrammer til titler · Alle nationers farver · Transmissionsstile · Mønstre på spilledragter';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'mærke · Folie- og guldkort · Gammelt tv-billede · Retro resultattavler · Alle snit af spilledragter';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Inkluderer $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'Nr. $serial · Din';
+  }
+
+  @override
+  String get studioTicketOwned => 'Købt';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Køb $tier for $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Priserne er ikke tilgængelige lige nu. Tjek din forbindelse, eller prøv igen senere.';
+
+  @override
+  String get studioRestore => 'Gendan';
+
+  @override
+  String get studioPayOnce => 'Betal én gang · Behold for altid';
+
+  @override
+  String get studioThanksTitle => 'Tak';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Din $tier-billet er klar. Mærket står nu ved dit navn og på de kort, du deler.';
+  }
+
+  @override
+  String get studioThanksDone => 'Færdig';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Butikken er ikke tilgængelig lige nu. Prøv igen senere.';
+
+  @override
+  String get studioErrorFailed => 'Købet gik ikke igennem.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Ingen billetter at gendanne for denne butikskonto.';
+
+  @override
+  String get studioWaiting => 'Venter på butikken…';
 }

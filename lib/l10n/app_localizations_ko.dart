@@ -20459,4 +20459,122 @@ class AppLocalizationsKo extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation, 유럽 선수권 $year 우승.';
   }
+
+  @override
+  String get studioTitle => '스튜디오';
+
+  @override
+  String get studioSettingsBlurb => '서포터 티켓. 게임의 겉모습만 바뀝니다. 그 이상은 없습니다.';
+
+  @override
+  String get studioTabSupport => '후원';
+
+  @override
+  String get studioTabTheme => '테마';
+
+  @override
+  String get studioTabBroadcast => '중계';
+
+  @override
+  String get studioTabKits => '유니폼';
+
+  @override
+  String get studioTabCards => '카드';
+
+  @override
+  String get studioComingSoon => '곧 공개';
+
+  @override
+  String get studioComingSoonBlurb => '스튜디오의 이 부분은 이후 업데이트에서 추가됩니다.';
+
+  @override
+  String get studioSupportIntro =>
+      '이미 무제한을 갖고 계십니다. 그래도 조금 보태고 싶으시다면 이 티켓들이 준비되어 있습니다. 게임의 겉모습만 바뀝니다. 그 이상은 없습니다.';
+
+  @override
+  String get studioSupportPersonal =>
+      '이 게임은 저 혼자 만들고 있습니다. 관중석에 함께해 주셔서 고맙습니다.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => '서포터';
+
+  @override
+  String get supporterTierFan => '팬';
+
+  @override
+  String get supporterTierLegend => '레전드';
+
+  @override
+  String get studioTicketSeatSupporter => 'C 스탠드 · 1열';
+
+  @override
+  String get studioTicketSeatFan => 'B 스탠드 · 12열';
+
+  @override
+  String get studioTicketSeatLegend => '메인 스탠드 · 박스석';
+
+  @override
+  String get studioTicketPerksSupporter => '배지 · 레전드 카드 · 내 나라의 색 · 유니폼 색상';
+
+  @override
+  String get studioTicketPerksFan =>
+      '배지 · 타이틀 카드 프레임 · 모든 나라의 색 · 중계 스타일 · 유니폼 패턴';
+
+  @override
+  String get studioTicketPerksLegend =>
+      '배지 · 포일 및 골드 카드 · 옛날 TV 화면 · 레트로 전광판 · 모든 유니폼 재단';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return '$tier 포함';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'No. $serial · 내 티켓';
+  }
+
+  @override
+  String get studioTicketOwned => '보유 중';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return '$tier, $price에 구매';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      '지금은 가격을 불러올 수 없습니다. 연결을 확인하거나 나중에 다시 시도하세요.';
+
+  @override
+  String get studioRestore => '복원';
+
+  @override
+  String get studioPayOnce => '한 번 결제 · 영원히 소장';
+
+  @override
+  String get studioThanksTitle => '감사합니다';
+
+  @override
+  String studioThanksBody(String tier) {
+    return '$tier 티켓이 도착했습니다. 이제 이름 옆과 공유하는 카드에 배지가 표시됩니다.';
+  }
+
+  @override
+  String get studioThanksDone => '완료';
+
+  @override
+  String get studioErrorUnavailable => '지금은 스토어를 사용할 수 없습니다. 나중에 다시 시도하세요.';
+
+  @override
+  String get studioErrorFailed => '구매가 완료되지 않았습니다.';
+
+  @override
+  String get studioErrorNothingToRestore => '이 스토어 계정에는 복원할 티켓이 없습니다.';
+
+  @override
+  String get studioWaiting => '스토어 응답을 기다리는 중…';
 }

@@ -32604,5 +32604,168 @@
         "type": "String"
       }
     }
+  },
+  "studioTitle": "Studio",
+  "@studioTitle": {
+    "description": "Title of the Supporter Studio screen and its Settings row."
+  },
+  "studioSettingsBlurb": "Supporter tickets. They change how the game looks, nothing more.",
+  "@studioSettingsBlurb": {
+    "description": "Settings: the line under the Studio row (only shown to Unlimited owners)."
+  },
+  "studioTabSupport": "Support",
+  "@studioTabSupport": {
+    "description": "Studio tab: the supporter tickets."
+  },
+  "studioTabTheme": "Theme",
+  "@studioTabTheme": {
+    "description": "Studio tab: colour themes (coming in a later update)."
+  },
+  "studioTabBroadcast": "Broadcast",
+  "@studioTabBroadcast": {
+    "description": "Studio tab: broadcast styles (coming in a later update)."
+  },
+  "studioTabKits": "Kits",
+  "@studioTabKits": {
+    "description": "Studio tab: the kit designer (coming in a later update)."
+  },
+  "studioTabCards": "Cards",
+  "@studioTabCards": {
+    "description": "Studio tab: legend cards (coming in a later update)."
+  },
+  "studioComingSoon": "Coming soon",
+  "@studioComingSoon": {
+    "description": "Studio: heading of a tab that is not built yet."
+  },
+  "studioComingSoonBlurb": "This part of the Studio arrives in a later update.",
+  "@studioComingSoonBlurb": {
+    "description": "Studio: line under Coming soon."
+  },
+  "studioSupportIntro": "You already have Unlimited. If you'd still like to chip in, these are for you. They change how the game looks, nothing more.",
+  "@studioSupportIntro": {
+    "description": "Studio Support tab: the developer's personal note, first paragraph."
+  },
+  "studioSupportPersonal": "It's just me making this. Thanks for being in the stands.",
+  "@studioSupportPersonal": {
+    "description": "Studio Support tab: the developer's personal note, second paragraph."
+  },
+  "studioSignature": "Martin",
+  "@studioSignature": {
+    "description": "Studio Support tab: the developer's signature under his note (his first name)."
+  },
+  "supporterTierSupporter": "Supporter",
+  "@supporterTierSupporter": {
+    "description": "Name of the cheapest supporter ticket, and its tag beside the manager's name."
+  },
+  "supporterTierFan": "Fan",
+  "@supporterTierFan": {
+    "description": "Name of the middle supporter ticket, and its tag."
+  },
+  "supporterTierLegend": "Legend",
+  "@supporterTierLegend": {
+    "description": "Name of the top supporter ticket, and its tag."
+  },
+  "studioTicketSeatSupporter": "Stand C · Row 1",
+  "@studioTicketSeatSupporter": {
+    "description": "Supporter ticket: its printed seat line, flavour text like a stadium ticket."
+  },
+  "studioTicketSeatFan": "Stand B · Row 12",
+  "@studioTicketSeatFan": {
+    "description": "Fan ticket: its printed seat line."
+  },
+  "studioTicketSeatLegend": "Main stand · Box",
+  "@studioTicketSeatLegend": {
+    "description": "Legend ticket: its printed seat line."
+  },
+  "studioTicketPerksSupporter": "badge · Legend cards · Your nation's colours · Kit colours",
+  "@studioTicketPerksSupporter": {
+    "description": "Supporter ticket: what it unlocks. Follows the tag chip, so it starts with the word for badge."
+  },
+  "studioTicketPerksFan": "badge · Card frames for titles · Every nation's colours · Broadcast styles · Kit patterns",
+  "@studioTicketPerksFan": {
+    "description": "Fan ticket: what it unlocks. Follows the tag chip."
+  },
+  "studioTicketPerksLegend": "badge · Foil and gold cards · Old TV picture · Vintage scoreboards · Every kit cut",
+  "@studioTicketPerksLegend": {
+    "description": "Legend ticket: what it unlocks. Follows the tag chip."
+  },
+  "studioTicketIncludes": "Includes {tier}",
+  "@studioTicketIncludes": {
+    "description": "A ticket's footer: it includes the tier below.",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "studioTicketSerial": "No. {serial} · Yours",
+  "@studioTicketSerial": {
+    "description": "An owned ticket's footer: its serial number.",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+  "studioTicketOwned": "Owned",
+  "@studioTicketOwned": {
+    "description": "An owned ticket's stub."
+  },
+  "studioTicketBuy": "Buy {tier} for {price}",
+  "@studioTicketBuy": {
+    "description": "Screen-reader label of a ticket's price stub.",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "studioPricesUnavailable": "Prices aren't available right now. Check your connection, or try again later.",
+  "@studioPricesUnavailable": {
+    "description": "Studio: note when the store gave no prices."
+  },
+  "studioRestore": "Restore",
+  "@studioRestore": {
+    "description": "Studio: button that restores earlier ticket purchases."
+  },
+  "studioPayOnce": "Pay once · Keep forever",
+  "@studioPayOnce": {
+    "description": "Studio: footer line, one-time purchases."
+  },
+  "studioThanksTitle": "Thank you",
+  "@studioThanksTitle": {
+    "description": "Studio: heading of the thank-you after a ticket is bought."
+  },
+  "studioThanksBody": "Your {tier} ticket is in. The tag now sits beside your name and on the cards you share.",
+  "@studioThanksBody": {
+    "description": "Studio: thank-you text after buying a ticket.",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "studioThanksDone": "Done",
+  "@studioThanksDone": {
+    "description": "Studio: button that closes the thank-you."
+  },
+  "studioErrorUnavailable": "The store isn't available right now. Try again later.",
+  "@studioErrorUnavailable": {
+    "description": "Studio: the store could not be reached."
+  },
+  "studioErrorFailed": "The purchase didn't go through.",
+  "@studioErrorFailed": {
+    "description": "Studio: a purchase failed."
+  },
+  "studioErrorNothingToRestore": "No tickets to restore for this store account.",
+  "@studioErrorNothingToRestore": {
+    "description": "Studio: restore found nothing."
+  },
+  "studioWaiting": "Waiting for the store…",
+  "@studioWaiting": {
+    "description": "Studio: a purchase or restore is waiting on the store."
   }
 }

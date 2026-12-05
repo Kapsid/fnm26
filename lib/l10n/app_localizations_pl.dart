@@ -21372,4 +21372,127 @@ class AppLocalizationsPl extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation: mistrzostwo Europy $year.';
   }
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Bilety kibica. Zmieniają tylko wygląd gry, nic więcej.';
+
+  @override
+  String get studioTabSupport => 'Wsparcie';
+
+  @override
+  String get studioTabTheme => 'Motyw';
+
+  @override
+  String get studioTabBroadcast => 'Transmisja';
+
+  @override
+  String get studioTabKits => 'Stroje';
+
+  @override
+  String get studioTabCards => 'Karty';
+
+  @override
+  String get studioComingSoon => 'Wkrótce';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Ta część Studia pojawi się w jednej z kolejnych aktualizacji.';
+
+  @override
+  String get studioSupportIntro =>
+      'Masz już Unlimited. Jeśli mimo to chcesz się dorzucić, te bilety są dla ciebie. Zmieniają tylko wygląd gry, nic więcej.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Robię to wszystko sam. Dzięki, że jesteś na trybunach.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Kibic';
+
+  @override
+  String get supporterTierFan => 'Fan';
+
+  @override
+  String get supporterTierLegend => 'Legenda';
+
+  @override
+  String get studioTicketSeatSupporter => 'Trybuna C · Rząd 1';
+
+  @override
+  String get studioTicketSeatFan => 'Trybuna B · Rząd 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Trybuna główna · Loża';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'odznaka · Karty legend · Barwy twojej reprezentacji · Kolory strojów';
+
+  @override
+  String get studioTicketPerksFan =>
+      'odznaka · Ramki kart za tytuły · Barwy każdej reprezentacji · Style transmisji · Wzory strojów';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'odznaka · Karty foliowe i złote · Obraz starego telewizora · Retro tablice wyników · Każdy krój stroju';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Zawiera $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'Nr $serial · Twój';
+  }
+
+  @override
+  String get studioTicketOwned => 'Kupiony';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Kup $tier za $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Ceny są teraz niedostępne. Sprawdź połączenie lub spróbuj później.';
+
+  @override
+  String get studioRestore => 'Przywróć';
+
+  @override
+  String get studioPayOnce => 'Płacisz raz · Masz na zawsze';
+
+  @override
+  String get studioThanksTitle => 'Dziękuję';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Bilet $tier jest już twój. Odznaka jest teraz przy twoim nazwisku i na kartach, które udostępniasz.';
+  }
+
+  @override
+  String get studioThanksDone => 'Gotowe';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Sklep jest teraz niedostępny. Spróbuj później.';
+
+  @override
+  String get studioErrorFailed => 'Zakup się nie udał.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Brak biletów do przywrócenia na tym koncie sklepu.';
+
+  @override
+  String get studioWaiting => 'Czekam na sklep…';
 }

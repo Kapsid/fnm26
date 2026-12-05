@@ -26,6 +26,7 @@ import 'package:fnm/features/paywall/paywall_sheet.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
 import 'package:fnm/features/settings/backups_card.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
+import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -189,6 +190,7 @@ class SettingsScreen extends ConsumerWidget {
           _DefaultWorldCard(),
           SizedBox(height: AppSpacing.md),
           _FreeScopeCard(),
+          StudioSettingsRow(),
           SizedBox(height: AppSpacing.md),
           MatchViewCard(),
           SizedBox(height: AppSpacing.md),
@@ -691,6 +693,53 @@ class _FreeScopeCard extends ConsumerWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The way into the Supporter Studio, with the owned tag beside it.
+///
+/// Only for a player who owns Unlimited: anyone else gets nothing at all
+/// here, not a row, not a teaser. It carries its own gap above it, so it
+/// leaves none behind when it is not there.
+class StudioSettingsRow extends ConsumerWidget {
+  const StudioSettingsRow({super.key});
+
+  static const Key rowKey = Key('settings.studio');
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(premiumUnlockedProvider)) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.md),
+      child: AppCard(
+        key: rowKey,
+        padding: EdgeInsets.zero,
+        child: ListTile(
+          onTap: () => unawaited(context.push(Routes.studio)),
+          leading: const Icon(
+            Icons.local_activity_outlined,
+            color: AppColors.primary,
+          ),
+          title: Row(
+            children: [
+              Flexible(
+                child: Text(l.studioTitle, style: AppTypography.bodyMedium),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              const OwnSupporterTag(dense: true),
+            ],
+          ),
+          subtitle: Text(
+            l.studioSettingsBlurb,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+          trailing: const Icon(Icons.chevron_right, color: AppColors.primary),
+        ),
       ),
     );
   }

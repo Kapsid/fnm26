@@ -23,6 +23,7 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
+import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/press/y_feed.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
@@ -45,14 +46,15 @@ import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/features/onboarding/tour_providers.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
+import 'package:fnm/features/squad/youth_match_prompts.dart';
+import 'package:fnm/features/squad/youth_pool_hub_card.dart';
+import 'package:fnm/features/squad/youth_window_card.dart';
+import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
 import 'package:fnm/features/tournaments/wc_host_theme.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/features/y/y_providers.dart';
 import 'package:fnm/features/y/y_screen.dart' show yPostBody;
-import 'package:fnm/features/squad/youth_match_prompts.dart';
-import 'package:fnm/features/squad/youth_pool_hub_card.dart';
-import 'package:fnm/features/squad/youth_window_card.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -384,6 +386,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                     code: nation?.code ?? '??',
                     nationName: nation?.name ?? '…',
                     managerName: hub.career.managerName,
+                    supporter: ref.watch(supporterTierProvider),
                     date: date,
                     rank: playerRank?.rank,
                     movement: playerRank?.movement ?? 0,
@@ -852,12 +855,17 @@ class HubHeader extends StatelessWidget {
     required this.date,
     required this.rank,
     required this.movement,
+    this.supporter = SupporterTier.none,
     super.key,
   });
 
   final String code;
   final String nationName;
   final String managerName;
+
+  /// The supporter tag beside the manager's name; none draws the line as it
+  /// always was.
+  final SupporterTier supporter;
 
   /// Today, already formatted.
   final String date;
@@ -891,16 +899,42 @@ class HubHeader extends StatelessWidget {
                   // carries a maxLines: one left free to wrap would make this
                   // row taller than the header, which reads as a squashed
                   // flag rather than as an overflow anyone can see.
-                  Flexible(
-                    child: Text(
-                      '${BidiRun.name(context, managerName)} · $date',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                  if (supporter == SupporterTier.none)
+                    Flexible(
+                      child: Text(
+                        '${BidiRun.name(context, managerName)} · $date',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.bodySmall.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
+                    )
+                  else ...[
+                    Flexible(
+                      child: Text(
+                        BidiRun.name(context, managerName),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.bodySmall.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
                       ),
                     ),
-                  ),
+                    const SizedBox(width: AppSpacing.sm),
+                    SupporterTag(supporter, dense: true),
+                    const SizedBox(width: AppSpacing.sm),
+                    Flexible(
+                      child: Text(
+                        '· $date',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.bodySmall.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ],
                   if (rank != null) ...[
                     const SizedBox(width: AppSpacing.sm),
                     HubRank(rank: rank!, movement: movement),

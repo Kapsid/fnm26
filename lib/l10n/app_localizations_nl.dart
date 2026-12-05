@@ -21269,4 +21269,127 @@ class AppLocalizationsNl extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation wint het Europees Kampioenschap $year.';
   }
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Supporterstickets. Ze veranderen alleen hoe het spel eruitziet, verder niets.';
+
+  @override
+  String get studioTabSupport => 'Steun';
+
+  @override
+  String get studioTabTheme => 'Thema';
+
+  @override
+  String get studioTabBroadcast => 'Uitzending';
+
+  @override
+  String get studioTabKits => 'Tenues';
+
+  @override
+  String get studioTabCards => 'Kaarten';
+
+  @override
+  String get studioComingSoon => 'Binnenkort';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Dit deel van de Studio komt in een volgende update.';
+
+  @override
+  String get studioSupportIntro =>
+      'Je hebt Unlimited al. Wil je toch een steentje bijdragen, dan zijn deze voor jou. Ze veranderen alleen hoe het spel eruitziet, verder niets.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Ik maak dit helemaal alleen. Bedankt dat je op de tribune zit.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Supporter';
+
+  @override
+  String get supporterTierFan => 'Fan';
+
+  @override
+  String get supporterTierLegend => 'Legende';
+
+  @override
+  String get studioTicketSeatSupporter => 'Tribune C · Rij 1';
+
+  @override
+  String get studioTicketSeatFan => 'Tribune B · Rij 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Hoofdtribune · Loge';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'badge · Legendekaarten · De kleuren van je land · Tenuekleuren';
+
+  @override
+  String get studioTicketPerksFan =>
+      'badge · Kaartranden voor titels · De kleuren van elk land · Uitzendstijlen · Tenuepatronen';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'badge · Folie- en goudkaarten · Oud tv-beeld · Retro scoreborden · Elke tenuesnit';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Inclusief $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'Nr. $serial · Van jou';
+  }
+
+  @override
+  String get studioTicketOwned => 'Gekocht';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return '$tier kopen voor $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Prijzen zijn nu niet beschikbaar. Controleer je verbinding of probeer het later opnieuw.';
+
+  @override
+  String get studioRestore => 'Herstellen';
+
+  @override
+  String get studioPayOnce => 'Eén keer betalen · Voor altijd van jou';
+
+  @override
+  String get studioThanksTitle => 'Bedankt';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Je $tier-ticket is binnen. De badge staat nu naast je naam en op de kaarten die je deelt.';
+  }
+
+  @override
+  String get studioThanksDone => 'Klaar';
+
+  @override
+  String get studioErrorUnavailable =>
+      'De winkel is nu niet beschikbaar. Probeer het later opnieuw.';
+
+  @override
+  String get studioErrorFailed => 'De aankoop is niet gelukt.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Geen tickets om te herstellen voor dit winkelaccount.';
+
+  @override
+  String get studioWaiting => 'Wachten op de winkel…';
 }

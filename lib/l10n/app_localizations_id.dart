@@ -21069,4 +21069,127 @@ class AppLocalizationsId extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation menjuarai Kejuaraan Eropa $year.';
   }
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Tiket suporter. Hanya mengubah tampilan game, tidak lebih.';
+
+  @override
+  String get studioTabSupport => 'Dukungan';
+
+  @override
+  String get studioTabTheme => 'Tema';
+
+  @override
+  String get studioTabBroadcast => 'Siaran';
+
+  @override
+  String get studioTabKits => 'Jersey';
+
+  @override
+  String get studioTabCards => 'Kartu';
+
+  @override
+  String get studioComingSoon => 'Segera hadir';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Bagian Studio ini hadir di pembaruan berikutnya.';
+
+  @override
+  String get studioSupportIntro =>
+      'Kamu sudah punya Unlimited. Kalau masih ingin ikut mendukung, tiket ini untukmu. Hanya mengubah tampilan game, tidak lebih.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Aku membuat game ini sendirian. Terima kasih sudah hadir di tribun.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Suporter';
+
+  @override
+  String get supporterTierFan => 'Fan';
+
+  @override
+  String get supporterTierLegend => 'Legenda';
+
+  @override
+  String get studioTicketSeatSupporter => 'Tribun C · Baris 1';
+
+  @override
+  String get studioTicketSeatFan => 'Tribun B · Baris 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Tribun utama · Boks';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'lencana · Kartu legenda · Warna negaramu · Warna jersey';
+
+  @override
+  String get studioTicketPerksFan =>
+      'lencana · Bingkai kartu untuk gelar · Warna semua negara · Gaya siaran · Motif jersey';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'lencana · Kartu foil dan emas · Gambar TV lawas · Papan skor retro · Semua potongan jersey';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Termasuk $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'No. $serial · Milikmu';
+  }
+
+  @override
+  String get studioTicketOwned => 'Dimiliki';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Beli $tier seharga $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Harga belum tersedia. Periksa koneksimu atau coba lagi nanti.';
+
+  @override
+  String get studioRestore => 'Pulihkan';
+
+  @override
+  String get studioPayOnce => 'Bayar sekali · Milikmu selamanya';
+
+  @override
+  String get studioThanksTitle => 'Terima kasih';
+
+  @override
+  String studioThanksBody(String tier) {
+    return 'Tiket $tier sudah jadi milikmu. Lencananya kini ada di samping namamu dan di kartu yang kamu bagikan.';
+  }
+
+  @override
+  String get studioThanksDone => 'Selesai';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Toko sedang tidak tersedia. Coba lagi nanti.';
+
+  @override
+  String get studioErrorFailed => 'Pembelian tidak berhasil.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Tidak ada tiket untuk dipulihkan di akun toko ini.';
+
+  @override
+  String get studioWaiting => 'Menunggu toko…';
 }

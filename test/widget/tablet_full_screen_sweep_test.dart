@@ -55,6 +55,7 @@ Future<void> _sweepFullScreen(WidgetTester tester, Size size) async {
     Routes.nations: '',
     Routes.saves: '',
     Routes.settings: '',
+    Routes.studio: '',
     Routes.diagnostics: '',
     Routes.startFromBottom: '',
     Routes.newGame: '?nationId=${me.id}',

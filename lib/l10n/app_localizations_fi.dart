@@ -21245,4 +21245,127 @@ class AppLocalizationsFi extends AppLocalizations {
   String classicEuropeChampionBody(String nation, String year) {
     return '$nation: EM-kisojen $year voittaja.';
   }
+
+  @override
+  String get studioTitle => 'Studio';
+
+  @override
+  String get studioSettingsBlurb =>
+      'Kannattajaliput. Ne muuttavat vain pelin ulkoasua, eivät mitään muuta.';
+
+  @override
+  String get studioTabSupport => 'Tuki';
+
+  @override
+  String get studioTabTheme => 'Teema';
+
+  @override
+  String get studioTabBroadcast => 'Lähetys';
+
+  @override
+  String get studioTabKits => 'Peliasut';
+
+  @override
+  String get studioTabCards => 'Kortit';
+
+  @override
+  String get studioComingSoon => 'Tulossa pian';
+
+  @override
+  String get studioComingSoonBlurb =>
+      'Tämä Studion osa tulee myöhemmässä päivityksessä.';
+
+  @override
+  String get studioSupportIntro =>
+      'Sinulla on jo Unlimited. Jos haluat silti tukea, nämä ovat sinulle. Ne muuttavat vain pelin ulkoasua, eivät mitään muuta.';
+
+  @override
+  String get studioSupportPersonal =>
+      'Teen tätä ihan yksin. Kiitos, että olet katsomossa.';
+
+  @override
+  String get studioSignature => 'Martin';
+
+  @override
+  String get supporterTierSupporter => 'Kannattaja';
+
+  @override
+  String get supporterTierFan => 'Fani';
+
+  @override
+  String get supporterTierLegend => 'Legenda';
+
+  @override
+  String get studioTicketSeatSupporter => 'Katsomo C · Rivi 1';
+
+  @override
+  String get studioTicketSeatFan => 'Katsomo B · Rivi 12';
+
+  @override
+  String get studioTicketSeatLegend => 'Pääkatsomo · Aitio';
+
+  @override
+  String get studioTicketPerksSupporter =>
+      'merkki · Legendakortit · Maasi värit · Peliasujen värit';
+
+  @override
+  String get studioTicketPerksFan =>
+      'merkki · Korttikehykset mestaruuksille · Kaikkien maiden värit · Lähetystyylit · Peliasujen kuviot';
+
+  @override
+  String get studioTicketPerksLegend =>
+      'merkki · Folio- ja kultakortit · Vanhan television kuva · Retrotulostaulut · Kaikki peliasujen leikkaukset';
+
+  @override
+  String studioTicketIncludes(String tier) {
+    return 'Sisältää: $tier';
+  }
+
+  @override
+  String studioTicketSerial(String serial) {
+    return 'Nro $serial · Sinun';
+  }
+
+  @override
+  String get studioTicketOwned => 'Omistettu';
+
+  @override
+  String studioTicketBuy(String tier, String price) {
+    return 'Osta $tier hintaan $price';
+  }
+
+  @override
+  String get studioPricesUnavailable =>
+      'Hinnat eivät ole juuri nyt saatavilla. Tarkista yhteys tai yritä myöhemmin uudelleen.';
+
+  @override
+  String get studioRestore => 'Palauta';
+
+  @override
+  String get studioPayOnce => 'Maksa kerran · Pidä ikuisesti';
+
+  @override
+  String get studioThanksTitle => 'Kiitos';
+
+  @override
+  String studioThanksBody(String tier) {
+    return '$tier-lippusi on perillä. Merkki näkyy nyt nimesi vieressä ja jakamissasi korteissa.';
+  }
+
+  @override
+  String get studioThanksDone => 'Valmis';
+
+  @override
+  String get studioErrorUnavailable =>
+      'Kauppa ei ole juuri nyt käytettävissä. Yritä myöhemmin uudelleen.';
+
+  @override
+  String get studioErrorFailed => 'Osto ei onnistunut.';
+
+  @override
+  String get studioErrorNothingToRestore =>
+      'Tällä kauppatilillä ei ole palautettavia lippuja.';
+
+  @override
+  String get studioWaiting => 'Odotetaan kauppaa…';
 }
