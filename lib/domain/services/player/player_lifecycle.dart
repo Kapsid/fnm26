@@ -620,7 +620,15 @@ abstract final class PlayerLifecycle {
           );
     if (delta == 0) return aged;
     if (target == null) {
-      return aged.copyWith(attributes: _bumpAll(aged.attributes, delta));
+      return aged.copyWith(
+        attributes: _bumpAll(
+          aged.attributes,
+          delta,
+          // A boy reads on the child view, under the senior floor (see
+          // [PlayerAging.childViewBelow]); a bump must not lift him onto it.
+          floor: aged.age < PlayerAging.childViewBelow ? 1 : 20,
+        ),
+      );
     }
     int up(int v) => (v + delta).clamp(1, superstarCeiling);
     return aged.copyWith(
@@ -809,9 +817,14 @@ abstract final class PlayerLifecycle {
     return (h ^ (h >> 16)) & 0x7fffffff;
   }
 
-  /// Adds [d] to every attribute, clamped to the same range aging uses.
-  static PlayerAttributes _bumpAll(PlayerAttributes a, int d) {
-    int up(int v) => (v + d).clamp(20, 95);
+  /// Adds [d] to every attribute, clamped to the same range aging uses
+  /// ([floor] is 20 on the senior scale, 1 on the child view).
+  static PlayerAttributes _bumpAll(
+    PlayerAttributes a,
+    int d, {
+    required int floor,
+  }) {
+    int up(int v) => (v + d).clamp(floor, 95);
     return a.copyWith(
       physical: up(a.physical),
       technical: up(a.technical),
