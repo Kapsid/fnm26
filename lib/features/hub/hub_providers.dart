@@ -2806,6 +2806,12 @@ class SeasonService implements LiveMatchSeason {
     // matchday pauses once it has gone a quarter from here (see
     // [stepStopBefore]).
     final stepStart = (await _careers.byId(careerId))?.inGameDate;
+    // The manager's next fixture as this step found it (see 2b below): a
+    // fixture of his that only turns up during the step, put on the
+    // calendar by the world's own matchdays, is handed back to be played,
+    // never quick-simmed with them.
+    var firstPass = true;
+    int? nextAtStart;
     while (true) {
       final career = await _careers.byId(careerId);
       if (career == null) break;
@@ -2871,6 +2877,10 @@ class SeasonService implements LiveMatchSeason {
         careerId,
         career.nationId,
       );
+      if (firstPass) {
+        firstPass = false;
+        nextAtStart = next?.id;
+      }
       final nextIsFinals = next != null && _isFinalsMatch(next);
       // A finals participant is never fast-forwarded past their own matches:
       // check ALL of the player's unplayed fixtures, not just the immediate one
@@ -3178,6 +3188,18 @@ class SeasonService implements LiveMatchSeason {
           break;
         }
         if (await stopForVote(next.date)) break;
+        // 2b. A match of his the world put on the calendar during this very
+        //     step, its call-up day already behind the clock (step 3 below
+        //     played somebody else's matchday and the progression drew a tie
+        //     of his off it: Oceania's final the day the last qualifying
+        //     group is played out, Africa's semi-final or Asia's fifth round
+        //     for a side whose group was done before the others'): the step
+        //     ends here and the hub offers it, call-up, preview and all.
+        //     Quick-simming it with the world's matches was what played
+        //     Oceania's final for a manager who never saw it. Only a match
+        //     that was already his next when the step was asked for is the
+        //     skip below.
+        if (next.id != nextAtStart) break;
         // A camp scandal nobody answered is about to be played past: doing
         // nothing about it is keeping him (see [CampScandalService]).
         await _ref.read(campScandalServiceProvider).settleUnanswered(careerId);
@@ -3197,7 +3219,16 @@ class SeasonService implements LiveMatchSeason {
       if (earliest == null) break; // cycle complete
       if (await stopForVote(earliest)) break;
       await _careers.updateInGameDate(careerId, earliest);
-      await _catchUp(careerId, earliest, career.rngSeed);
+      // He has no fixture of his own to play (`next` is null), so holding
+      // his back changes nothing the world plays; it only keeps a tie of his
+      // the progression puts on the calendar on this very day for him to
+      // play (see 2b above).
+      await _catchUp(
+        careerId,
+        earliest,
+        career.rngSeed,
+        excludeNationId: career.nationId,
+      );
       final wcFinalsLive =
           await _comp.hasFinals(careerId) &&
           await _comp.worldChampion(careerId) == null;
