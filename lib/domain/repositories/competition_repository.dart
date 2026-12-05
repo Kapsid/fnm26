@@ -496,6 +496,17 @@ abstract interface class CompetitionRepository {
     int? edition,
   });
 
+  /// The latest unplayed fixture date of the current cycle's tournament(s)
+  /// of [kind], read over the same competitions as [allPlayedForKind]: the
+  /// day that call turns true once everything before it is played, so a
+  /// draw made the day a qualifying is played out can be stopped on. Null
+  /// when nothing is left (or no such competition exists).
+  Future<DateTime?> latestUnplayedDateOfKind(
+    int careerId,
+    CompetitionKind kind, {
+    Confederation? confederation,
+  });
+
   /// Whether the finals competition has been created for this save.
   Future<bool> hasFinals(int careerId);
 

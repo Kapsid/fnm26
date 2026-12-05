@@ -411,6 +411,60 @@ void main() {
     );
   }
 
+  // A side whose qualifying was over before the others' has no fixture
+  // left and walks the world a matchday at a time. That walk once played
+  // straight through the day the play-offs were drawn (the call-up for its
+  // March tie, or 31 December, stopped it), so the draw's ceremony was held
+  // in the new year's eve. It stops on the draw's day.
+  test(
+    'an idle side sees the play-off draw on the day it is made',
+    () async {
+      final db = storyDb();
+      final c = storyContainer(db);
+      addTearDown(c.dispose);
+      final europeans = [
+        for (final n in storyNations)
+          if (n.confederation == europe) n,
+      ]..sort((a, b) => a.ranking.compareTo(b.ranking));
+      // Seed 46 and the 22nd European: its group is done in October,
+      // the last groups play on into November.
+      final me = europeans[22].id;
+      final d = await StoryDriver.start(c, 46, nationId: me, euro28: true);
+      final id = d.careerId;
+      final comp = c.read(competitionRepositoryProvider);
+      final careers = c.read(careerRepositoryProvider);
+      var steps = 0;
+      while ((await slotsOf(
+        comp,
+        id,
+        CompetitionKind.continentalPlayoff,
+      )).isEmpty) {
+        if (++steps > 4000) fail('no play-off draw');
+        await d.step(stopAtRollover: true);
+      }
+      final drawnOn = (await careers.byId(id))!.inGameDate;
+      // The day the last qualifier was played: the draw's own day.
+      final cycle = await comp.cycleFixtures(id, 0);
+      final lastQualifier = [
+        for (final f in cycle.fixtures)
+          if (cycle.competitions[f.competitionId]
+              case (
+                kind: CompetitionKind.continentalQualifying,
+                confederation: europe,
+              ))
+            f.date,
+      ].reduce((a, b) => a.isAfter(b) ? a : b);
+      expect(drawnOn, lastQualifier);
+      expect(drawnOn.year, 2027);
+      expect(drawnOn.month, 11);
+      // And its ceremony is the next thing the hub offers, on that day.
+      final e = await d.nextEvent();
+      expect(e.route, startsWith(Routes.euroPlayoffDraw));
+      expect((await careers.byId(id))!.inGameDate, drawnOn);
+    },
+    timeout: const Timeout(Duration(minutes: 30)),
+  );
+
   group('the Euro 2024 model (a cycle opened before the EURO 2028 shape)', () {
     test(
       'a side through a path takes its December slot',

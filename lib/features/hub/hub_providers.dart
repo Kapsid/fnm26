@@ -2812,6 +2812,10 @@ class SeasonService implements LiveMatchSeason {
     // never quick-simmed with them.
     var firstPass = true;
     int? nextAtStart;
+    // The stored draws the hub holds a ceremony for, as this step found them
+    // (see [_storedDrawsShown]): the idle world walk below stops the day one
+    // is made.
+    var drawsAtStart = 0;
     while (true) {
       final career = await _careers.byId(careerId);
       if (career == null) break;
@@ -2835,8 +2839,11 @@ class SeasonService implements LiveMatchSeason {
         );
         final regional = await _regionalDrawStopBefore(career, target);
         final biennial = _earlier(
-          await _biennialDrawStopBefore(career, target),
-          await _afcDrawStopBefore(career, target),
+          _earlier(
+            await _biennialDrawStopBefore(career, target),
+            await _afcDrawStopBefore(career, target),
+          ),
+          await _qualifyingDrawStopBefore(career, target),
         );
         final draw = regional == null
             ? biennial
@@ -2877,9 +2884,22 @@ class SeasonService implements LiveMatchSeason {
         careerId,
         career.nationId,
       );
+      final draws = await _storedDrawsShown(career);
       if (firstPass) {
         firstPass = false;
         nextAtStart = next?.id;
+        drawsAtStart = draws;
+      } else if (next?.id != nextAtStart || draws != drawsAtStart) {
+        // Only the idle world walk (step 3) comes round again, so this is a
+        // day it has just played: a draw made on it put a match of his on
+        // the calendar (Europe's or the World Championship's play-offs, the
+        // intercontinental play-off, a Nations Cup's finals or play-off,
+        // Africa's, Asia's or Oceania's play-off steps), or stored a draw
+        // the hub holds a ceremony for (the play-off paths, the finals'
+        // groups with their placeholders). The step ends on the draw's day,
+        // so its ceremony and its news are shown on it, never on 31
+        // December or at a call-up months away.
+        break;
       }
       final nextIsFinals = next != null && _isFinalsMatch(next);
       // A finals participant is never fast-forwarded past their own matches:
@@ -3304,8 +3324,23 @@ class SeasonService implements LiveMatchSeason {
   /// to the call-up day ran straight past it, leaving his match behind the
   /// clock; stepping re-reads the call-up day after every matchday, and the
   /// new match's own call-up comes first.
+  ///
+  /// A draw made on the way that concerns him stops the walk on its day, as
+  /// it stops the idle walk in [_advance]: one that puts a match of his on
+  /// the calendar ahead of the one he was walking to (Europe's play-offs,
+  /// drawn the day the last qualifying group is played out, for a side whose
+  /// own group was done weeks earlier), or stores a draw the hub holds a
+  /// ceremony for (see [_storedDrawsShown]). Walking on to the call-up held
+  /// that ceremony on 31 December, or in March.
   Future<void> _walkToCallUp(int careerId) async {
-    final start = (await _careers.byId(careerId))?.inGameDate;
+    final first = await _careers.byId(careerId);
+    if (first == null) return;
+    final start = first.inGameDate;
+    final nextAtStart = (await _comp.nextFixtureForNation(
+      careerId,
+      first.nationId,
+    ))?.id;
+    final drawsAtStart = await _storedDrawsShown(first);
     for (var guard = 0; guard < 400; guard++) {
       final career = await _careers.byId(careerId);
       if (career == null) return;
@@ -3327,6 +3362,11 @@ class SeasonService implements LiveMatchSeason {
         excludeNationId: career.nationId,
       );
       if (to == stop || vote != null) return;
+      final next = await _comp.nextFixtureForNation(careerId, career.nationId);
+      if (next?.id != nextAtStart ||
+          await _storedDrawsShown(career) != drawsAtStart) {
+        return;
+      }
     }
   }
 
@@ -4156,6 +4196,103 @@ class SeasonService implements LiveMatchSeason {
     ]);
     if (first == null || !first.hasResult) return null;
     return TwoLegged.levelMargin(first);
+  }
+
+  /// The day a draw the hub holds a ceremony for is made the day a
+  /// qualifying is played out, when a step of the clock from [career]'s
+  /// date to [target] would pass over it, or null: the World Championship's
+  /// (its play-off paths and finals' groups, stored on calendar2; the
+  /// intercontinental play-off and the finals on the legacy rhythm), which
+  /// every manager watches, and the manager's own continental
+  /// championship's (Europe's play-off paths with the EURO's groups on
+  /// calendar2), drawn the day its qualifying ends. Each is the last
+  /// unplayed day of that qualifying.
+  ///
+  /// Without it a manager whose own qualifying was done early, and whose
+  /// next match was months away, had the clock carried over the draw to
+  /// his call-up or to 31 December, and saw the November draw at New Year.
+  /// Asia's joint qualifying ([_afcDrawStopBefore]) and the biennial
+  /// editions ([_biennialDrawStopBefore]) have stops of their own.
+  Future<DateTime?> _qualifyingDrawStopBefore(
+    Career career,
+    DateTime target,
+  ) async {
+    final id = career.id;
+    final cycle = career.cyclePointer;
+    final clock = career.inGameDate;
+    bool passes(DateTime? d) =>
+        d != null && clock.isBefore(d) && target.isAfter(d);
+    DateTime? stop;
+    if (!await _comp.hasFinals(id) &&
+        (await _comp.drawSlots(
+          id,
+          cycle,
+          CompetitionKind.worldCupFinals,
+        )).isEmpty) {
+      final d = await _comp.latestUnplayedDateOfKind(
+        id,
+        CompetitionKind.worldCupQualifying,
+      );
+      if (passes(d)) stop = d;
+    }
+    final conf = await _managerConfederation(id);
+    if (conf != null &&
+        !(ContinentalBiennial.twoEditions(conf) &&
+            await ContinentalBiennial.isOn(_comp, id, cycle)) &&
+        !(conf == Confederation.asia &&
+            await isCalendar2(_comp, id, cycle) &&
+            await AfcQualifying.isOn(_comp, id, cycle)) &&
+        !await _comp.hasTournament(
+          id,
+          CompetitionKind.continentalFinals,
+          confederation: conf,
+        ) &&
+        (await _comp.drawSlots(
+          id,
+          cycle,
+          CompetitionKind.continentalFinals,
+          confederation: conf,
+        )).isEmpty) {
+      final d = await _comp.latestUnplayedDateOfKind(
+        id,
+        CompetitionKind.continentalQualifying,
+        confederation: conf,
+      );
+      if (passes(d)) stop = _earlier(stop, d);
+    }
+    return stop;
+  }
+
+  /// Which of the stored draws the hub holds a ceremony for (see
+  /// nextEventProvider) are made in [career]'s cycle, as a bit mask:
+  /// Europe's play-off paths and the EURO's groups for a European manager,
+  /// and for every manager the World Championship's play-off paths (Europe's
+  /// and the intercontinental) and its finals' groups. Each is stored the
+  /// day its qualifying is played out, with no fixture of the manager's to
+  /// show for it when he is not in the play-offs.
+  Future<int> _storedDrawsShown(Career career) async {
+    final conf = (await _nationsById(career.id))[career.nationId]
+        ?.confederation;
+    final draws = <(CompetitionKind, Confederation?)>[
+      if (conf == Confederation.europe)
+        (CompetitionKind.continentalPlayoff, Confederation.europe),
+      if (conf != null) (CompetitionKind.continentalFinals, conf),
+      (CompetitionKind.worldCupPlayoffEurope, Confederation.europe),
+      (CompetitionKind.worldCupPlayoff, null),
+      (CompetitionKind.worldCupFinals, null),
+    ];
+    var mask = 0;
+    for (final (i, (kind, confederation)) in draws.indexed) {
+      if ((await _comp.drawSlots(
+        career.id,
+        career.cyclePointer,
+        kind,
+        confederation: confederation,
+      )).isNotEmpty) {
+        mask |= 1 << i;
+      }
+    }
+    return mask;
   }
 
   static DateTime? _earlier(DateTime? a, DateTime? b) =>

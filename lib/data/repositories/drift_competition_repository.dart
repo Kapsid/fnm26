@@ -1104,6 +1104,45 @@ class DriftCompetitionRepository implements CompetitionRepository {
   }
 
   @override
+  Future<DateTime?> latestUnplayedDateOfKind(
+    int careerId,
+    CompetitionKind kind, {
+    Confederation? confederation,
+  }) async {
+    final cycle = await _cycle(careerId);
+    final comps = _latestEditions(
+      await (_db.select(_db.competitions)..where(
+            (t) =>
+                t.careerId.equals(careerId) &
+                t.cycle.equals(cycle) &
+                t.kind.equalsValue(kind) &
+                (confederation == null
+                    ? const Constant(true)
+                    : t.confederation.equalsValue(confederation)),
+          ))
+          .get(),
+      kind,
+      null,
+    );
+    if (comps.isEmpty) return null;
+    final ids = comps.map((c) => c.id).toList();
+    final row =
+        await (_db.select(_db.fixtures)
+              ..where(
+                (t) => t.competitionId.isIn(ids) & t.played.equals(false),
+              )
+              ..orderBy([
+                (t) => OrderingTerm(
+                  expression: t.date,
+                  mode: OrderingMode.desc,
+                ),
+              ])
+              ..limit(1))
+            .getSingleOrNull();
+    return row?.date;
+  }
+
+  @override
   Future<bool> hasFinals(int careerId) async =>
       (await _finals(careerId)) != null;
 
