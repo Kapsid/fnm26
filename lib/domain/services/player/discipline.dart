@@ -23,7 +23,7 @@ import 'package:fnm/domain/services/match/match_engine.dart';
 /// Bans **carry** until served: [banMatches] counts national-team games the
 /// player must still sit out, whatever competition they fall in, so a red in a
 /// qualifier is served in the next fixture even if that is a finals match — as
-/// a real suspension carries across stages (FIFA's rule: a ban not served in
+/// a real suspension carries across stages (the real-world rule: a ban not served in
 /// its own competition is served in the next official match).
 ///
 /// FRIENDLIES are outside all of it: a card in a friendly earns no ban and
