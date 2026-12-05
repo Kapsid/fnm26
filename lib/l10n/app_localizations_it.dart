@@ -21397,4 +21397,48 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get studioWaiting => 'In attesa dello store…';
+
+  @override
+  String get studioThemePreview => 'Anteprima dal vivo';
+
+  @override
+  String get studioThemeDefault => 'Predefinito';
+
+  @override
+  String get studioThemeDefaultBlurb => 'L\'argento del gioco';
+
+  @override
+  String get studioThemeYourNation => 'La tua nazione';
+
+  @override
+  String get studioThemeNoNation =>
+      'Inizia una carriera per indossare i colori della tua nazione.';
+
+  @override
+  String get studioThemeNations => 'Nazioni';
+
+  @override
+  String get studioThemeSearch => 'Cerca nazioni';
+
+  @override
+  String get studioThemeAll => 'Tutte';
+
+  @override
+  String get studioThemeNoResults => 'Nessuna nazione corrisponde.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Le bandiere sbiadite si sbloccano con il biglietto $tier.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'In uso: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Applica';
+
+  @override
+  String get studioThemeRevert => 'Annulla';
 }

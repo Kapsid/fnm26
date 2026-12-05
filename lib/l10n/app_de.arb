@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Der Store ist gerade nicht erreichbar. Versuchen Sie es später.",
   "studioErrorFailed": "Der Kauf ist nicht durchgegangen.",
   "studioErrorNothingToRestore": "Für dieses Store-Konto gibt es keine Tickets zum Wiederherstellen.",
-  "studioWaiting": "Warte auf den Store…"
+  "studioWaiting": "Warte auf den Store…",
+  "studioThemePreview": "Live-Vorschau",
+  "studioThemeDefault": "Standard",
+  "studioThemeDefaultBlurb": "Das Silber des Spiels",
+  "studioThemeYourNation": "Deine Nation",
+  "studioThemeNoNation": "Starte eine Karriere, um die Farben deiner Nation zu tragen.",
+  "studioThemeNations": "Nationen",
+  "studioThemeSearch": "Nationen suchen",
+  "studioThemeAll": "Alle",
+  "studioThemeNoResults": "Keine Nation passt dazu.",
+  "studioThemeLockedHint": "Blasse Flaggen schaltet das {tier}-Ticket frei.",
+  "studioThemeInUse": "Aktiv: {name}",
+  "studioThemeApply": "Anwenden",
+  "studioThemeRevert": "Zurücksetzen"
 }

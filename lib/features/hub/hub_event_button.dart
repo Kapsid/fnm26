@@ -11,6 +11,7 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
@@ -140,9 +141,9 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
               key: HubEventButton.assistantKey,
               tooltip: l.hubAssistantFriendly,
               onPressed: busy ? null : delegate,
-              icon: const Icon(
+              icon: Icon(
                 Icons.assignment_ind_outlined,
-                color: AppColors.primary,
+                color: accentOf(context),
               ),
             ),
           ],
@@ -155,7 +156,7 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
           IconButton(
             tooltip: l.hubSimToFinal,
             onPressed: busy ? null : simulate,
-            icon: const Icon(Icons.skip_next_rounded, color: AppColors.primary),
+            icon: Icon(Icons.skip_next_rounded, color: accentOf(context)),
           ),
         ],
       );

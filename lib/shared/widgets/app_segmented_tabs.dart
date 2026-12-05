@@ -10,6 +10,7 @@ import 'package:flutter/rendering.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/theme/nation_theme.dart';
 
 /// The app's one tab control: the player page's silver segments, one pill per
 /// tab, the selected one filled.
@@ -80,9 +81,11 @@ class AppTabSegment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fill = selectedColor ?? AppColors.primaryFixed;
+    // The nation theme's fill when one is applied (see NationPalette).
+    final nation = NationPalette.of(context);
+    final fill = selectedColor ?? nation?.fill ?? AppColors.primaryFixed;
     final onFill = selectedColor == null
-        ? AppColors.onPrimaryFixed
+        ? nation?.onAccent ?? AppColors.onPrimaryFixed
         : (ThemeData.estimateBrightnessForColor(fill) == Brightness.dark
               ? Colors.white
               : Colors.black);

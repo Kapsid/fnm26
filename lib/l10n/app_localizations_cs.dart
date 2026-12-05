@@ -21673,4 +21673,47 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Čekám na obchod…';
+
+  @override
+  String get studioThemePreview => 'Živý náhled';
+
+  @override
+  String get studioThemeDefault => 'Výchozí';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Stříbro hry';
+
+  @override
+  String get studioThemeYourNation => 'Tvůj národ';
+
+  @override
+  String get studioThemeNoNation => 'Začni kariéru a nos barvy svého národa.';
+
+  @override
+  String get studioThemeNations => 'Národy';
+
+  @override
+  String get studioThemeSearch => 'Hledat národ';
+
+  @override
+  String get studioThemeAll => 'Vše';
+
+  @override
+  String get studioThemeNoResults => 'Žádný národ neodpovídá.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Vybledlé vlajky odemkne vstupenka $tier.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'Používá se: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Použít';
+
+  @override
+  String get studioThemeRevert => 'Vrátit';
 }

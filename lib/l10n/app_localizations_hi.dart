@@ -21186,4 +21186,48 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioWaiting => 'स्टोर का इंतज़ार…';
+
+  @override
+  String get studioThemePreview => 'लाइव पूर्वावलोकन';
+
+  @override
+  String get studioThemeDefault => 'डिफ़ॉल्ट';
+
+  @override
+  String get studioThemeDefaultBlurb => 'गेम का अपना सिल्वर';
+
+  @override
+  String get studioThemeYourNation => 'आपका देश';
+
+  @override
+  String get studioThemeNoNation =>
+      'अपने देश के रंग पहनने के लिए करियर शुरू करें।';
+
+  @override
+  String get studioThemeNations => 'देश';
+
+  @override
+  String get studioThemeSearch => 'देश खोजें';
+
+  @override
+  String get studioThemeAll => 'सभी';
+
+  @override
+  String get studioThemeNoResults => 'कोई देश मेल नहीं खाता।';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'फीके झंडे $tier टिकट से खुलते हैं।';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'उपयोग में: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'लागू करें';
+
+  @override
+  String get studioThemeRevert => 'वापस लें';
 }

@@ -32767,5 +32767,67 @@
   "studioWaiting": "Waiting for the store…",
   "@studioWaiting": {
     "description": "Studio: a purchase or restore is waiting on the store."
+  },
+  "studioThemePreview": "Live preview",
+  "@studioThemePreview": {
+    "description": "Studio, Theme tab: label over the live preview of the theme."
+  },
+  "studioThemeDefault": "Default",
+  "@studioThemeDefault": {
+    "description": "Studio, Theme tab: the game's own look, always available."
+  },
+  "studioThemeDefaultBlurb": "The game's own silver",
+  "@studioThemeDefaultBlurb": {
+    "description": "Studio, Theme tab: one line under Default."
+  },
+  "studioThemeYourNation": "Your nation",
+  "@studioThemeYourNation": {
+    "description": "Studio, Theme tab: caption of the manager's own nation's theme."
+  },
+  "studioThemeNoNation": "Start a career to wear your nation's colours.",
+  "@studioThemeNoNation": {
+    "description": "Studio, Theme tab: no save yet, so no own nation."
+  },
+  "studioThemeNations": "Nations",
+  "@studioThemeNations": {
+    "description": "Studio, Theme tab: label over the list of every nation's theme."
+  },
+  "studioThemeSearch": "Search nations",
+  "@studioThemeSearch": {
+    "description": "Studio, Theme tab: hint in the nation search field."
+  },
+  "studioThemeAll": "All",
+  "@studioThemeAll": {
+    "description": "Studio, Theme tab: the continent filter that shows every nation."
+  },
+  "studioThemeNoResults": "No nation matches that.",
+  "@studioThemeNoResults": {
+    "description": "Studio, Theme tab: the search found nothing."
+  },
+  "studioThemeLockedHint": "Faded flags unlock with the {tier} ticket.",
+  "@studioThemeLockedHint": {
+    "description": "Studio, Theme tab: why some flags are faded. {tier} is a ticket name (Fan).",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "studioThemeInUse": "In use: {name}",
+  "@studioThemeInUse": {
+    "description": "Studio, Theme tab: the theme currently applied. {name} is a nation or Default.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "studioThemeApply": "Apply",
+  "@studioThemeApply": {
+    "description": "Studio, Theme tab: applies the previewed theme to the whole app."
+  },
+  "studioThemeRevert": "Revert",
+  "@studioThemeRevert": {
+    "description": "Studio, Theme tab: goes back to the theme in use."
   }
 }

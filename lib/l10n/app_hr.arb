@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Trgovina trenutačno nije dostupna. Pokušaj kasnije.",
   "studioErrorFailed": "Kupnja nije uspjela.",
   "studioErrorNothingToRestore": "Za ovaj račun trgovine nema ulaznica za vraćanje.",
-  "studioWaiting": "Čekam trgovinu…"
+  "studioWaiting": "Čekam trgovinu…",
+  "studioThemePreview": "Pregled uživo",
+  "studioThemeDefault": "Zadano",
+  "studioThemeDefaultBlurb": "Srebro igre",
+  "studioThemeYourNation": "Tvoja reprezentacija",
+  "studioThemeNoNation": "Započni karijeru i nosi boje svoje reprezentacije.",
+  "studioThemeNations": "Reprezentacije",
+  "studioThemeSearch": "Traži reprezentacije",
+  "studioThemeAll": "Sve",
+  "studioThemeNoResults": "Nijedna reprezentacija ne odgovara.",
+  "studioThemeLockedHint": "Izblijedjele zastave otključava ulaznica {tier}.",
+  "studioThemeInUse": "U upotrebi: {name}",
+  "studioThemeApply": "Primijeni",
+  "studioThemeRevert": "Vrati"
 }

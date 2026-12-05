@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "A loja não está disponível agora. Tente mais tarde.",
   "studioErrorFailed": "A compra não foi concluída.",
   "studioErrorNothingToRestore": "Nenhum ingresso para restaurar nesta conta.",
-  "studioWaiting": "Aguardando a loja…"
+  "studioWaiting": "Aguardando a loja…",
+  "studioThemePreview": "Pré-visualização",
+  "studioThemeDefault": "Padrão",
+  "studioThemeDefaultBlurb": "A prata do jogo",
+  "studioThemeYourNation": "Sua seleção",
+  "studioThemeNoNation": "Comece uma carreira para usar as cores da sua seleção.",
+  "studioThemeNations": "Seleções",
+  "studioThemeSearch": "Buscar seleções",
+  "studioThemeAll": "Todas",
+  "studioThemeNoResults": "Nenhuma seleção corresponde.",
+  "studioThemeLockedHint": "As bandeiras apagadas são liberadas com o ingresso {tier}.",
+  "studioThemeInUse": "Em uso: {name}",
+  "studioThemeApply": "Aplicar",
+  "studioThemeRevert": "Desfazer"
 }

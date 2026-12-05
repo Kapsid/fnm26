@@ -21278,4 +21278,48 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Venter på butikken…';
+
+  @override
+  String get studioThemePreview => 'Forhåndsvisning';
+
+  @override
+  String get studioThemeDefault => 'Standard';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Spillets eget sølv';
+
+  @override
+  String get studioThemeYourNation => 'Din nasjon';
+
+  @override
+  String get studioThemeNoNation =>
+      'Start en karriere for å bære nasjonens farger.';
+
+  @override
+  String get studioThemeNations => 'Nasjoner';
+
+  @override
+  String get studioThemeSearch => 'Søk etter nasjoner';
+
+  @override
+  String get studioThemeAll => 'Alle';
+
+  @override
+  String get studioThemeNoResults => 'Ingen nasjon passer.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Bleke flagg låses opp med $tier-billetten.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'I bruk: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Bruk';
+
+  @override
+  String get studioThemeRevert => 'Angre';
 }

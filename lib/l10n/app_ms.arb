@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Kedai tidak tersedia sekarang. Cuba lagi nanti.",
   "studioErrorFailed": "Pembelian tidak berjaya.",
   "studioErrorNothingToRestore": "Tiada tiket untuk dipulihkan bagi akaun kedai ini.",
-  "studioWaiting": "Menunggu kedai…"
+  "studioWaiting": "Menunggu kedai…",
+  "studioThemePreview": "Pratonton langsung",
+  "studioThemeDefault": "Lalai",
+  "studioThemeDefaultBlurb": "Perak asli permainan",
+  "studioThemeYourNation": "Negara anda",
+  "studioThemeNoNation": "Mulakan kerjaya untuk memakai warna negara anda.",
+  "studioThemeNations": "Negara",
+  "studioThemeSearch": "Cari negara",
+  "studioThemeAll": "Semua",
+  "studioThemeNoResults": "Tiada negara yang sepadan.",
+  "studioThemeLockedHint": "Bendera pudar dibuka dengan tiket {tier}.",
+  "studioThemeInUse": "Digunakan: {name}",
+  "studioThemeApply": "Guna",
+  "studioThemeRevert": "Batal"
 }

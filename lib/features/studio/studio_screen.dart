@@ -10,9 +10,11 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/features/studio/support_tab.dart';
+import 'package:fnm/features/studio/theme_tab.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:go_router/go_router.dart';
@@ -21,7 +23,7 @@ import 'package:go_router/go_router.dart';
 enum StudioTab { support, theme, broadcast, kits, cards }
 
 /// The tabs that are built. Each later stage adds its own here.
-const Set<StudioTab> kStudioLiveTabs = {StudioTab.support};
+const Set<StudioTab> kStudioLiveTabs = {StudioTab.support, StudioTab.theme};
 
 /// Whether tabs that are not built yet are listed, each with a short
 /// "Coming soon" page (true), or left out until they ship (false).
@@ -80,6 +82,9 @@ class _StudioScreenState extends ConsumerState<StudioScreen> {
   Widget _page() => kStudioLiveTabs.contains(_tab)
       ? switch (_tab) {
           StudioTab.support => const StudioSupportTab(),
+          StudioTab.theme => StudioThemeTab(
+            onOpenSupport: () => setState(() => _tab = StudioTab.support),
+          ),
           _ => const _ComingSoon(),
         }
       : const _ComingSoon();
@@ -273,7 +278,8 @@ class _TabStrip extends StatelessWidget {
                       bottom: BorderSide(
                         width: 2,
                         color: t == selected
-                            ? AppColors.onSurface
+                            ? NationPalette.of(context)?.accent ??
+                                  AppColors.onSurface
                             : Colors.transparent,
                       ),
                     ),
@@ -323,7 +329,9 @@ class _SideTab extends StatelessWidget {
           border: BorderDirectional(
             start: BorderSide(
               width: 2,
-              color: selected ? AppColors.activeBar : Colors.transparent,
+              color: selected
+                  ? NationPalette.of(context)?.accent ?? AppColors.activeBar
+                  : Colors.transparent,
             ),
             bottom: const BorderSide(color: AppColors.surfaceContainerHigh),
           ),

@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Butikken er ikke tilgjengelig akkurat nå. Prøv igjen senere.",
   "studioErrorFailed": "Kjøpet gikk ikke gjennom.",
   "studioErrorNothingToRestore": "Ingen billetter å gjenopprette for denne butikkontoen.",
-  "studioWaiting": "Venter på butikken…"
+  "studioWaiting": "Venter på butikken…",
+  "studioThemePreview": "Forhåndsvisning",
+  "studioThemeDefault": "Standard",
+  "studioThemeDefaultBlurb": "Spillets eget sølv",
+  "studioThemeYourNation": "Din nasjon",
+  "studioThemeNoNation": "Start en karriere for å bære nasjonens farger.",
+  "studioThemeNations": "Nasjoner",
+  "studioThemeSearch": "Søk etter nasjoner",
+  "studioThemeAll": "Alle",
+  "studioThemeNoResults": "Ingen nasjon passer.",
+  "studioThemeLockedHint": "Bleke flagg låses opp med {tier}-billetten.",
+  "studioThemeInUse": "I bruk: {name}",
+  "studioThemeApply": "Bruk",
+  "studioThemeRevert": "Angre"
 }

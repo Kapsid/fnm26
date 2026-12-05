@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Магазинът не е достъпен в момента. Опитай по-късно.",
   "studioErrorFailed": "Покупката не мина.",
   "studioErrorNothingToRestore": "Няма билети за възстановяване в този акаунт.",
-  "studioWaiting": "Изчакване на магазина…"
+  "studioWaiting": "Изчакване на магазина…",
+  "studioThemePreview": "Преглед на живо",
+  "studioThemeDefault": "По подразбиране",
+  "studioThemeDefaultBlurb": "Среброто на играта",
+  "studioThemeYourNation": "Твоят отбор",
+  "studioThemeNoNation": "Започни кариера, за да носиш цветовете на своя отбор.",
+  "studioThemeNations": "Отбори",
+  "studioThemeSearch": "Търси отбори",
+  "studioThemeAll": "Всички",
+  "studioThemeNoResults": "Няма такъв отбор.",
+  "studioThemeLockedHint": "Избледнелите знамена се отключват с билета {tier}.",
+  "studioThemeInUse": "Използва се: {name}",
+  "studioThemeApply": "Приложи",
+  "studioThemeRevert": "Върни"
 }

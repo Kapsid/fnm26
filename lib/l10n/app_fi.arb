@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Kauppa ei ole juuri nyt käytettävissä. Yritä myöhemmin uudelleen.",
   "studioErrorFailed": "Osto ei onnistunut.",
   "studioErrorNothingToRestore": "Tällä kauppatilillä ei ole palautettavia lippuja.",
-  "studioWaiting": "Odotetaan kauppaa…"
+  "studioWaiting": "Odotetaan kauppaa…",
+  "studioThemePreview": "Esikatselu",
+  "studioThemeDefault": "Oletus",
+  "studioThemeDefaultBlurb": "Pelin oma hopea",
+  "studioThemeYourNation": "Oma maasi",
+  "studioThemeNoNation": "Aloita ura, niin voit käyttää maasi värejä.",
+  "studioThemeNations": "Maat",
+  "studioThemeSearch": "Hae maita",
+  "studioThemeAll": "Kaikki",
+  "studioThemeNoResults": "Yksikään maa ei vastaa hakua.",
+  "studioThemeLockedHint": "Haalistetut liput avautuvat {tier}-lipulla.",
+  "studioThemeInUse": "Käytössä: {name}",
+  "studioThemeApply": "Käytä",
+  "studioThemeRevert": "Palauta"
 }

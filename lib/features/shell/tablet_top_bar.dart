@@ -9,6 +9,7 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
+import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/domain/entities/fixture.dart';
@@ -198,7 +199,7 @@ class TabletTopBar extends ConsumerWidget {
             icon: Badge(
               isLabelVisible: unread > 0,
               label: Text(unreadBadgeLabel(unread)),
-              child: const Icon(Icons.mail_outline, color: AppColors.primary),
+              child: Icon(Icons.mail_outline, color: accentOf(context)),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),

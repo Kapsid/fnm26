@@ -20520,4 +20520,47 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioWaiting => 'ストアの応答を待っています…';
+
+  @override
+  String get studioThemePreview => 'ライブプレビュー';
+
+  @override
+  String get studioThemeDefault => 'デフォルト';
+
+  @override
+  String get studioThemeDefaultBlurb => 'ゲーム本来のシルバー';
+
+  @override
+  String get studioThemeYourNation => 'あなたの代表';
+
+  @override
+  String get studioThemeNoNation => 'キャリアを始めると、代表チームのカラーを使えます。';
+
+  @override
+  String get studioThemeNations => '代表チーム';
+
+  @override
+  String get studioThemeSearch => '代表チームを検索';
+
+  @override
+  String get studioThemeAll => 'すべて';
+
+  @override
+  String get studioThemeNoResults => '該当する代表チームはありません。';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return '薄い国旗は$tierチケットで解放されます。';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return '使用中：$name';
+  }
+
+  @override
+  String get studioThemeApply => '適用';
+
+  @override
+  String get studioThemeRevert => '元に戻す';
 }

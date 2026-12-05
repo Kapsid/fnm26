@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Magazinul nu este disponibil acum. Încearcă mai târziu.",
   "studioErrorFailed": "Achiziția nu a reușit.",
   "studioErrorNothingToRestore": "Nu există bilete de restaurat pentru acest cont.",
-  "studioWaiting": "Se așteaptă magazinul…"
+  "studioWaiting": "Se așteaptă magazinul…",
+  "studioThemePreview": "Previzualizare live",
+  "studioThemeDefault": "Implicit",
+  "studioThemeDefaultBlurb": "Argintul jocului",
+  "studioThemeYourNation": "Națiunea ta",
+  "studioThemeNoNation": "Începe o carieră ca să porți culorile națiunii tale.",
+  "studioThemeNations": "Națiuni",
+  "studioThemeSearch": "Caută națiuni",
+  "studioThemeAll": "Toate",
+  "studioThemeNoResults": "Nicio națiune nu se potrivește.",
+  "studioThemeLockedHint": "Steagurile estompate se deblochează cu biletul {tier}.",
+  "studioThemeInUse": "În uz: {name}",
+  "studioThemeApply": "Aplică",
+  "studioThemeRevert": "Anulează"
 }

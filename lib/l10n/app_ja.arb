@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "現在ストアを利用できません。後でもう一度お試しください。",
   "studioErrorFailed": "購入は完了しませんでした。",
   "studioErrorNothingToRestore": "このストアアカウントに復元できるチケットはありません。",
-  "studioWaiting": "ストアの応答を待っています…"
+  "studioWaiting": "ストアの応答を待っています…",
+  "studioThemePreview": "ライブプレビュー",
+  "studioThemeDefault": "デフォルト",
+  "studioThemeDefaultBlurb": "ゲーム本来のシルバー",
+  "studioThemeYourNation": "あなたの代表",
+  "studioThemeNoNation": "キャリアを始めると、代表チームのカラーを使えます。",
+  "studioThemeNations": "代表チーム",
+  "studioThemeSearch": "代表チームを検索",
+  "studioThemeAll": "すべて",
+  "studioThemeNoResults": "該当する代表チームはありません。",
+  "studioThemeLockedHint": "薄い国旗は{tier}チケットで解放されます。",
+  "studioThemeInUse": "使用中：{name}",
+  "studioThemeApply": "適用",
+  "studioThemeRevert": "元に戻す"
 }

@@ -21323,4 +21323,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Waiting for the store…';
+
+  @override
+  String get studioThemePreview => 'Live preview';
+
+  @override
+  String get studioThemeDefault => 'Default';
+
+  @override
+  String get studioThemeDefaultBlurb => 'The game\'s own silver';
+
+  @override
+  String get studioThemeYourNation => 'Your nation';
+
+  @override
+  String get studioThemeNoNation =>
+      'Start a career to wear your nation\'s colours.';
+
+  @override
+  String get studioThemeNations => 'Nations';
+
+  @override
+  String get studioThemeSearch => 'Search nations';
+
+  @override
+  String get studioThemeAll => 'All';
+
+  @override
+  String get studioThemeNoResults => 'No nation matches that.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Faded flags unlock with the $tier ticket.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'In use: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Apply';
+
+  @override
+  String get studioThemeRevert => 'Revert';
 }

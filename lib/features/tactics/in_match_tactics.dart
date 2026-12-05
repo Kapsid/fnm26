@@ -10,6 +10,7 @@ import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/core/util/squad_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
@@ -2307,7 +2308,9 @@ class _OnPitchRow extends StatelessWidget {
           // else, so "this is the man I am taking off" needs no explaining.
           border: BorderDirectional(
             start: BorderSide(
-              color: selected ? AppColors.activeBar : Colors.transparent,
+              color: selected
+                  ? accentOf(context)
+                  : Colors.transparent,
               width: 3,
             ),
           ),

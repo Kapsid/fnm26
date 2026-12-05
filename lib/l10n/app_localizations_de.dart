@@ -21450,4 +21450,48 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Warte auf den Store…';
+
+  @override
+  String get studioThemePreview => 'Live-Vorschau';
+
+  @override
+  String get studioThemeDefault => 'Standard';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Das Silber des Spiels';
+
+  @override
+  String get studioThemeYourNation => 'Deine Nation';
+
+  @override
+  String get studioThemeNoNation =>
+      'Starte eine Karriere, um die Farben deiner Nation zu tragen.';
+
+  @override
+  String get studioThemeNations => 'Nationen';
+
+  @override
+  String get studioThemeSearch => 'Nationen suchen';
+
+  @override
+  String get studioThemeAll => 'Alle';
+
+  @override
+  String get studioThemeNoResults => 'Keine Nation passt dazu.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Blasse Flaggen schaltet das $tier-Ticket frei.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'Aktiv: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Anwenden';
+
+  @override
+  String get studioThemeRevert => 'Zurücksetzen';
 }

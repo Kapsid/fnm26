@@ -21129,4 +21129,48 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Đang chờ cửa hàng…';
+
+  @override
+  String get studioThemePreview => 'Xem trước trực tiếp';
+
+  @override
+  String get studioThemeDefault => 'Mặc định';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Màu bạc của trò chơi';
+
+  @override
+  String get studioThemeYourNation => 'Đội tuyển của bạn';
+
+  @override
+  String get studioThemeNoNation =>
+      'Bắt đầu sự nghiệp để dùng màu của đội tuyển bạn.';
+
+  @override
+  String get studioThemeNations => 'Đội tuyển';
+
+  @override
+  String get studioThemeSearch => 'Tìm đội tuyển';
+
+  @override
+  String get studioThemeAll => 'Tất cả';
+
+  @override
+  String get studioThemeNoResults => 'Không có đội tuyển nào khớp.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Cờ mờ được mở khóa bằng vé $tier.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'Đang dùng: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Áp dụng';
+
+  @override
+  String get studioThemeRevert => 'Hoàn tác';
 }

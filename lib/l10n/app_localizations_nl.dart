@@ -21392,4 +21392,48 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Wachten op de winkel…';
+
+  @override
+  String get studioThemePreview => 'Live voorbeeld';
+
+  @override
+  String get studioThemeDefault => 'Standaard';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Het zilver van de game';
+
+  @override
+  String get studioThemeYourNation => 'Jouw land';
+
+  @override
+  String get studioThemeNoNation =>
+      'Begin een carrière om de kleuren van je land te dragen.';
+
+  @override
+  String get studioThemeNations => 'Landen';
+
+  @override
+  String get studioThemeSearch => 'Landen zoeken';
+
+  @override
+  String get studioThemeAll => 'Alle';
+
+  @override
+  String get studioThemeNoResults => 'Geen land gevonden.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Vervaagde vlaggen ontgrendel je met het $tier-ticket.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'In gebruik: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Toepassen';
+
+  @override
+  String get studioThemeRevert => 'Terugzetten';
 }

@@ -21193,4 +21193,48 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Mağaza bekleniyor…';
+
+  @override
+  String get studioThemePreview => 'Canlı önizleme';
+
+  @override
+  String get studioThemeDefault => 'Varsayılan';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Oyunun kendi gümüşü';
+
+  @override
+  String get studioThemeYourNation => 'Milli takımın';
+
+  @override
+  String get studioThemeNoNation =>
+      'Milli takımının renklerini kullanmak için bir kariyer başlat.';
+
+  @override
+  String get studioThemeNations => 'Milli takımlar';
+
+  @override
+  String get studioThemeSearch => 'Milli takım ara';
+
+  @override
+  String get studioThemeAll => 'Tümü';
+
+  @override
+  String get studioThemeNoResults => 'Eşleşen milli takım yok.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Soluk bayrakların kilidi $tier biletiyle açılır.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'Kullanımda: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Uygula';
+
+  @override
+  String get studioThemeRevert => 'Geri al';
 }

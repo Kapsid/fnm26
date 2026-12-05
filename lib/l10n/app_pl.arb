@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Sklep jest teraz niedostępny. Spróbuj później.",
   "studioErrorFailed": "Zakup się nie udał.",
   "studioErrorNothingToRestore": "Brak biletów do przywrócenia na tym koncie sklepu.",
-  "studioWaiting": "Czekam na sklep…"
+  "studioWaiting": "Czekam na sklep…",
+  "studioThemePreview": "Podgląd na żywo",
+  "studioThemeDefault": "Domyślny",
+  "studioThemeDefaultBlurb": "Srebro gry",
+  "studioThemeYourNation": "Twoja reprezentacja",
+  "studioThemeNoNation": "Rozpocznij karierę, by nosić barwy swojej reprezentacji.",
+  "studioThemeNations": "Reprezentacje",
+  "studioThemeSearch": "Szukaj reprezentacji",
+  "studioThemeAll": "Wszystkie",
+  "studioThemeNoResults": "Żadna reprezentacja nie pasuje.",
+  "studioThemeLockedHint": "Wyblakłe flagi odblokowuje bilet {tier}.",
+  "studioThemeInUse": "W użyciu: {name}",
+  "studioThemeApply": "Zastosuj",
+  "studioThemeRevert": "Cofnij"
 }

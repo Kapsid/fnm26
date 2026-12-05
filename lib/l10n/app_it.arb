@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Lo store non è disponibile al momento. Riprova più tardi.",
   "studioErrorFailed": "L'acquisto non è andato a buon fine.",
   "studioErrorNothingToRestore": "Nessun biglietto da ripristinare per questo account.",
-  "studioWaiting": "In attesa dello store…"
+  "studioWaiting": "In attesa dello store…",
+  "studioThemePreview": "Anteprima dal vivo",
+  "studioThemeDefault": "Predefinito",
+  "studioThemeDefaultBlurb": "L'argento del gioco",
+  "studioThemeYourNation": "La tua nazione",
+  "studioThemeNoNation": "Inizia una carriera per indossare i colori della tua nazione.",
+  "studioThemeNations": "Nazioni",
+  "studioThemeSearch": "Cerca nazioni",
+  "studioThemeAll": "Tutte",
+  "studioThemeNoResults": "Nessuna nazione corrisponde.",
+  "studioThemeLockedHint": "Le bandiere sbiadite si sbloccano con il biglietto {tier}.",
+  "studioThemeInUse": "In uso: {name}",
+  "studioThemeApply": "Applica",
+  "studioThemeRevert": "Annulla"
 }

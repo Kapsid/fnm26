@@ -10,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/routing/back_navigation.dart';
-import 'package:fnm/core/theme/app_theme.dart';
 import 'package:fnm/core/theme/text_size.dart';
 import 'package:fnm/domain/services/cloud/cloud_backup_policy.dart';
 import 'package:fnm/domain/services/entitlement/entitlement_service.dart';
@@ -21,6 +20,7 @@ import 'package:fnm/features/editor/save_failure_listener.dart';
 import 'package:fnm/features/onboarding/tour_overlay.dart';
 import 'package:fnm/features/onboarding/tour_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
+import 'package:fnm/features/studio/studio_theme.dart';
 import 'package:fnm/features/world_pack/incoming_file.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -53,6 +53,8 @@ class _FnmAppState extends ConsumerState<FnmApp> {
     unawaited(ref.read(supporterServiceProvider).init());
     // Load persisted settings (sound & haptics) into their providers.
     unawaited(loadSettings(ref));
+    // The Studio theme the player applied, if any (see [appThemeProvider]).
+    unawaited(loadStudioTheme(ref));
     // Whether the walk through has ever been offered — see [loadTourOffered],
     // which defaults to "already offered" so a slow read cannot flash the
     // question at somebody who answered it long ago.
@@ -130,11 +132,13 @@ class _FnmAppState extends ConsumerState<FnmApp> {
     // A null override follows the device language; a chosen language wins.
     final locale = ref.watch(localeProvider);
     final textSize = ref.watch(textSizeProvider);
+    // The game's own look, or the nation theme applied in the Studio.
+    final theme = ref.watch(appThemeProvider);
 
     return MaterialApp.router(
       title: 'Football Nations Manager',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.theme,
+      theme: theme,
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,

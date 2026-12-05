@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "De winkel is nu niet beschikbaar. Probeer het later opnieuw.",
   "studioErrorFailed": "De aankoop is niet gelukt.",
   "studioErrorNothingToRestore": "Geen tickets om te herstellen voor dit winkelaccount.",
-  "studioWaiting": "Wachten op de winkel…"
+  "studioWaiting": "Wachten op de winkel…",
+  "studioThemePreview": "Live voorbeeld",
+  "studioThemeDefault": "Standaard",
+  "studioThemeDefaultBlurb": "Het zilver van de game",
+  "studioThemeYourNation": "Jouw land",
+  "studioThemeNoNation": "Begin een carrière om de kleuren van je land te dragen.",
+  "studioThemeNations": "Landen",
+  "studioThemeSearch": "Landen zoeken",
+  "studioThemeAll": "Alle",
+  "studioThemeNoResults": "Geen land gevonden.",
+  "studioThemeLockedHint": "Vervaagde vlaggen ontgrendel je met het {tier}-ticket.",
+  "studioThemeInUse": "In gebruik: {name}",
+  "studioThemeApply": "Toepassen",
+  "studioThemeRevert": "Terugzetten"
 }

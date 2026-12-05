@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Mağaza şu anda kullanılamıyor. Daha sonra tekrar dene.",
   "studioErrorFailed": "Satın alma tamamlanmadı.",
   "studioErrorNothingToRestore": "Bu mağaza hesabında geri yüklenecek bilet yok.",
-  "studioWaiting": "Mağaza bekleniyor…"
+  "studioWaiting": "Mağaza bekleniyor…",
+  "studioThemePreview": "Canlı önizleme",
+  "studioThemeDefault": "Varsayılan",
+  "studioThemeDefaultBlurb": "Oyunun kendi gümüşü",
+  "studioThemeYourNation": "Milli takımın",
+  "studioThemeNoNation": "Milli takımının renklerini kullanmak için bir kariyer başlat.",
+  "studioThemeNations": "Milli takımlar",
+  "studioThemeSearch": "Milli takım ara",
+  "studioThemeAll": "Tümü",
+  "studioThemeNoResults": "Eşleşen milli takım yok.",
+  "studioThemeLockedHint": "Soluk bayrakların kilidi {tier} biletiyle açılır.",
+  "studioThemeInUse": "Kullanımda: {name}",
+  "studioThemeApply": "Uygula",
+  "studioThemeRevert": "Geri al"
 }

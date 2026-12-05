@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "स्टोर अभी उपलब्ध नहीं है। बाद में फिर कोशिश करें।",
   "studioErrorFailed": "खरीदारी पूरी नहीं हुई।",
   "studioErrorNothingToRestore": "इस स्टोर खाते में रीस्टोर करने के लिए कोई टिकट नहीं है।",
-  "studioWaiting": "स्टोर का इंतज़ार…"
+  "studioWaiting": "स्टोर का इंतज़ार…",
+  "studioThemePreview": "लाइव पूर्वावलोकन",
+  "studioThemeDefault": "डिफ़ॉल्ट",
+  "studioThemeDefaultBlurb": "गेम का अपना सिल्वर",
+  "studioThemeYourNation": "आपका देश",
+  "studioThemeNoNation": "अपने देश के रंग पहनने के लिए करियर शुरू करें।",
+  "studioThemeNations": "देश",
+  "studioThemeSearch": "देश खोजें",
+  "studioThemeAll": "सभी",
+  "studioThemeNoResults": "कोई देश मेल नहीं खाता।",
+  "studioThemeLockedHint": "फीके झंडे {tier} टिकट से खुलते हैं।",
+  "studioThemeInUse": "उपयोग में: {name}",
+  "studioThemeApply": "लागू करें",
+  "studioThemeRevert": "वापस लें"
 }

@@ -21482,4 +21482,48 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get studioWaiting => 'En attente de la boutique…';
+
+  @override
+  String get studioThemePreview => 'Aperçu en direct';
+
+  @override
+  String get studioThemeDefault => 'Par défaut';
+
+  @override
+  String get studioThemeDefaultBlurb => 'L’argent du jeu';
+
+  @override
+  String get studioThemeYourNation => 'Votre nation';
+
+  @override
+  String get studioThemeNoNation =>
+      'Lancez une carrière pour porter les couleurs de votre nation.';
+
+  @override
+  String get studioThemeNations => 'Nations';
+
+  @override
+  String get studioThemeSearch => 'Rechercher une nation';
+
+  @override
+  String get studioThemeAll => 'Toutes';
+
+  @override
+  String get studioThemeNoResults => 'Aucune nation ne correspond.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Les drapeaux estompés se débloquent avec le billet $tier.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'Utilisé : $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Appliquer';
+
+  @override
+  String get studioThemeRevert => 'Annuler';
 }

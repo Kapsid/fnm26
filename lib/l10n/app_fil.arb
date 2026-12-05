@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Hindi available ang store ngayon. Subukan ulit mamaya.",
   "studioErrorFailed": "Hindi natuloy ang pagbili.",
   "studioErrorNothingToRestore": "Walang tiket na maire-restore para sa account na ito.",
-  "studioWaiting": "Hinihintay ang store…"
+  "studioWaiting": "Hinihintay ang store…",
+  "studioThemePreview": "Live preview",
+  "studioThemeDefault": "Default",
+  "studioThemeDefaultBlurb": "Ang sariling pilak ng laro",
+  "studioThemeYourNation": "Ang bansa mo",
+  "studioThemeNoNation": "Magsimula ng career para magamit ang kulay ng bansa mo.",
+  "studioThemeNations": "Mga bansa",
+  "studioThemeSearch": "Maghanap ng bansa",
+  "studioThemeAll": "Lahat",
+  "studioThemeNoResults": "Walang tugmang bansa.",
+  "studioThemeLockedHint": "Nabubuksan ang malalabong bandila gamit ang {tier} ticket.",
+  "studioThemeInUse": "Gamit: {name}",
+  "studioThemeApply": "Ilapat",
+  "studioThemeRevert": "Ibalik"
 }

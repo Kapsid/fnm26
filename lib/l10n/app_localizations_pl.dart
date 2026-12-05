@@ -21495,4 +21495,48 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Czekam na sklep…';
+
+  @override
+  String get studioThemePreview => 'Podgląd na żywo';
+
+  @override
+  String get studioThemeDefault => 'Domyślny';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Srebro gry';
+
+  @override
+  String get studioThemeYourNation => 'Twoja reprezentacja';
+
+  @override
+  String get studioThemeNoNation =>
+      'Rozpocznij karierę, by nosić barwy swojej reprezentacji.';
+
+  @override
+  String get studioThemeNations => 'Reprezentacje';
+
+  @override
+  String get studioThemeSearch => 'Szukaj reprezentacji';
+
+  @override
+  String get studioThemeAll => 'Wszystkie';
+
+  @override
+  String get studioThemeNoResults => 'Żadna reprezentacja nie pasuje.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Wyblakłe flagi odblokowuje bilet $tier.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'W użyciu: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Zastosuj';
+
+  @override
+  String get studioThemeRevert => 'Cofnij';
 }

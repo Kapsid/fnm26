@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "La tienda no está disponible ahora mismo. Inténtalo más tarde.",
   "studioErrorFailed": "La compra no se ha completado.",
   "studioErrorNothingToRestore": "No hay entradas que restaurar en esta cuenta.",
-  "studioWaiting": "Esperando a la tienda…"
+  "studioWaiting": "Esperando a la tienda…",
+  "studioThemePreview": "Vista previa",
+  "studioThemeDefault": "Predeterminado",
+  "studioThemeDefaultBlurb": "La plata del juego",
+  "studioThemeYourNation": "Tu nación",
+  "studioThemeNoNation": "Empieza una carrera para lucir los colores de tu nación.",
+  "studioThemeNations": "Naciones",
+  "studioThemeSearch": "Buscar naciones",
+  "studioThemeAll": "Todas",
+  "studioThemeNoResults": "Ninguna nación coincide.",
+  "studioThemeLockedHint": "Las banderas atenuadas se desbloquean con la entrada {tier}.",
+  "studioThemeInUse": "En uso: {name}",
+  "studioThemeApply": "Aplicar",
+  "studioThemeRevert": "Deshacer"
 }

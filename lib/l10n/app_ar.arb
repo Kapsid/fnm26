@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "المتجر غير متاح الآن. حاول لاحقًا.",
   "studioErrorFailed": "لم تكتمل عملية الشراء.",
   "studioErrorNothingToRestore": "لا توجد تذاكر لاستعادتها في حساب المتجر هذا.",
-  "studioWaiting": "بانتظار المتجر…"
+  "studioWaiting": "بانتظار المتجر…",
+  "studioThemePreview": "معاينة مباشرة",
+  "studioThemeDefault": "الافتراضي",
+  "studioThemeDefaultBlurb": "فضة اللعبة",
+  "studioThemeYourNation": "منتخبك",
+  "studioThemeNoNation": "ابدأ مسيرة لترتدي ألوان منتخبك.",
+  "studioThemeNations": "المنتخبات",
+  "studioThemeSearch": "ابحث عن منتخب",
+  "studioThemeAll": "الكل",
+  "studioThemeNoResults": "لا يوجد منتخب مطابق.",
+  "studioThemeLockedHint": "تُفتح الأعلام الباهتة بتذكرة {tier}.",
+  "studioThemeInUse": "المستخدم: {name}",
+  "studioThemeApply": "تطبيق",
+  "studioThemeRevert": "تراجع"
 }

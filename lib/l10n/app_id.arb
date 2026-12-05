@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Toko sedang tidak tersedia. Coba lagi nanti.",
   "studioErrorFailed": "Pembelian tidak berhasil.",
   "studioErrorNothingToRestore": "Tidak ada tiket untuk dipulihkan di akun toko ini.",
-  "studioWaiting": "Menunggu toko…"
+  "studioWaiting": "Menunggu toko…",
+  "studioThemePreview": "Pratinjau langsung",
+  "studioThemeDefault": "Bawaan",
+  "studioThemeDefaultBlurb": "Perak khas game",
+  "studioThemeYourNation": "Negaramu",
+  "studioThemeNoNation": "Mulai karier untuk memakai warna negaramu.",
+  "studioThemeNations": "Negara",
+  "studioThemeSearch": "Cari negara",
+  "studioThemeAll": "Semua",
+  "studioThemeNoResults": "Tidak ada negara yang cocok.",
+  "studioThemeLockedHint": "Bendera pudar terbuka dengan tiket {tier}.",
+  "studioThemeInUse": "Dipakai: {name}",
+  "studioThemeApply": "Terapkan",
+  "studioThemeRevert": "Kembalikan"
 }

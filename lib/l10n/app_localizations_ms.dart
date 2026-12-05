@@ -21261,4 +21261,48 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Menunggu kedai…';
+
+  @override
+  String get studioThemePreview => 'Pratonton langsung';
+
+  @override
+  String get studioThemeDefault => 'Lalai';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Perak asli permainan';
+
+  @override
+  String get studioThemeYourNation => 'Negara anda';
+
+  @override
+  String get studioThemeNoNation =>
+      'Mulakan kerjaya untuk memakai warna negara anda.';
+
+  @override
+  String get studioThemeNations => 'Negara';
+
+  @override
+  String get studioThemeSearch => 'Cari negara';
+
+  @override
+  String get studioThemeAll => 'Semua';
+
+  @override
+  String get studioThemeNoResults => 'Tiada negara yang sepadan.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Bendera pudar dibuka dengan tiket $tier.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'Digunakan: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Guna';
+
+  @override
+  String get studioThemeRevert => 'Batal';
 }

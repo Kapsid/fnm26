@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "La boutique n’est pas disponible pour le moment. Réessayez plus tard.",
   "studioErrorFailed": "L’achat n’a pas abouti.",
   "studioErrorNothingToRestore": "Aucun billet à restaurer pour ce compte.",
-  "studioWaiting": "En attente de la boutique…"
+  "studioWaiting": "En attente de la boutique…",
+  "studioThemePreview": "Aperçu en direct",
+  "studioThemeDefault": "Par défaut",
+  "studioThemeDefaultBlurb": "L’argent du jeu",
+  "studioThemeYourNation": "Votre nation",
+  "studioThemeNoNation": "Lancez une carrière pour porter les couleurs de votre nation.",
+  "studioThemeNations": "Nations",
+  "studioThemeSearch": "Rechercher une nation",
+  "studioThemeAll": "Toutes",
+  "studioThemeNoResults": "Aucune nation ne correspond.",
+  "studioThemeLockedHint": "Les drapeaux estompés se débloquent avec le billet {tier}.",
+  "studioThemeInUse": "Utilisé : {name}",
+  "studioThemeApply": "Appliquer",
+  "studioThemeRevert": "Annuler"
 }

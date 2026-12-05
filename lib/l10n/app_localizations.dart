@@ -32441,6 +32441,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waiting for the store…'**
   String get studioWaiting;
+
+  /// Studio, Theme tab: label over the live preview of the theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Live preview'**
+  String get studioThemePreview;
+
+  /// Studio, Theme tab: the game's own look, always available.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get studioThemeDefault;
+
+  /// Studio, Theme tab: one line under Default.
+  ///
+  /// In en, this message translates to:
+  /// **'The game\'s own silver'**
+  String get studioThemeDefaultBlurb;
+
+  /// Studio, Theme tab: caption of the manager's own nation's theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Your nation'**
+  String get studioThemeYourNation;
+
+  /// Studio, Theme tab: no save yet, so no own nation.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a career to wear your nation\'s colours.'**
+  String get studioThemeNoNation;
+
+  /// Studio, Theme tab: label over the list of every nation's theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Nations'**
+  String get studioThemeNations;
+
+  /// Studio, Theme tab: hint in the nation search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search nations'**
+  String get studioThemeSearch;
+
+  /// Studio, Theme tab: the continent filter that shows every nation.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get studioThemeAll;
+
+  /// Studio, Theme tab: the search found nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No nation matches that.'**
+  String get studioThemeNoResults;
+
+  /// Studio, Theme tab: why some flags are faded. {tier} is a ticket name (Fan).
+  ///
+  /// In en, this message translates to:
+  /// **'Faded flags unlock with the {tier} ticket.'**
+  String studioThemeLockedHint(String tier);
+
+  /// Studio, Theme tab: the theme currently applied. {name} is a nation or Default.
+  ///
+  /// In en, this message translates to:
+  /// **'In use: {name}'**
+  String studioThemeInUse(String name);
+
+  /// Studio, Theme tab: applies the previewed theme to the whole app.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get studioThemeApply;
+
+  /// Studio, Theme tab: goes back to the theme in use.
+  ///
+  /// In en, this message translates to:
+  /// **'Revert'**
+  String get studioThemeRevert;
 }
 
 class _AppLocalizationsDelegate

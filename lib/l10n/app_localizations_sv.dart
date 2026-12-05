@@ -21283,4 +21283,48 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Väntar på butiken…';
+
+  @override
+  String get studioThemePreview => 'Förhandsvisning';
+
+  @override
+  String get studioThemeDefault => 'Standard';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Spelets eget silver';
+
+  @override
+  String get studioThemeYourNation => 'Din nation';
+
+  @override
+  String get studioThemeNoNation =>
+      'Starta en karriär för att bära din nations färger.';
+
+  @override
+  String get studioThemeNations => 'Nationer';
+
+  @override
+  String get studioThemeSearch => 'Sök nationer';
+
+  @override
+  String get studioThemeAll => 'Alla';
+
+  @override
+  String get studioThemeNoResults => 'Ingen nation matchar.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Bleka flaggor låses upp med $tier-biljetten.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'Används: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Använd';
+
+  @override
+  String get studioThemeRevert => 'Ångra';
 }

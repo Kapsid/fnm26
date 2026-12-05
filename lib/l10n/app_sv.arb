@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Butiken är inte tillgänglig just nu. Försök igen senare.",
   "studioErrorFailed": "Köpet gick inte igenom.",
   "studioErrorNothingToRestore": "Inga biljetter att återställa för det här butikskontot.",
-  "studioWaiting": "Väntar på butiken…"
+  "studioWaiting": "Väntar på butiken…",
+  "studioThemePreview": "Förhandsvisning",
+  "studioThemeDefault": "Standard",
+  "studioThemeDefaultBlurb": "Spelets eget silver",
+  "studioThemeYourNation": "Din nation",
+  "studioThemeNoNation": "Starta en karriär för att bära din nations färger.",
+  "studioThemeNations": "Nationer",
+  "studioThemeSearch": "Sök nationer",
+  "studioThemeAll": "Alla",
+  "studioThemeNoResults": "Ingen nation matchar.",
+  "studioThemeLockedHint": "Bleka flaggor låses upp med {tier}-biljetten.",
+  "studioThemeInUse": "Används: {name}",
+  "studioThemeApply": "Använd",
+  "studioThemeRevert": "Ångra"
 }

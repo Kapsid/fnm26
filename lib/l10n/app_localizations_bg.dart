@@ -21366,4 +21366,48 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Изчакване на магазина…';
+
+  @override
+  String get studioThemePreview => 'Преглед на живо';
+
+  @override
+  String get studioThemeDefault => 'По подразбиране';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Среброто на играта';
+
+  @override
+  String get studioThemeYourNation => 'Твоят отбор';
+
+  @override
+  String get studioThemeNoNation =>
+      'Започни кариера, за да носиш цветовете на своя отбор.';
+
+  @override
+  String get studioThemeNations => 'Отбори';
+
+  @override
+  String get studioThemeSearch => 'Търси отбори';
+
+  @override
+  String get studioThemeAll => 'Всички';
+
+  @override
+  String get studioThemeNoResults => 'Няма такъв отбор.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Избледнелите знамена се отключват с билета $tier.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'Използва се: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Приложи';
+
+  @override
+  String get studioThemeRevert => 'Върни';
 }

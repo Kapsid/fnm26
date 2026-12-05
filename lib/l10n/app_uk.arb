@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Магазин зараз недоступний. Спробуй пізніше.",
   "studioErrorFailed": "Покупка не вдалася.",
   "studioErrorNothingToRestore": "Для цього облікового запису немає квитків для відновлення.",
-  "studioWaiting": "Очікування магазину…"
+  "studioWaiting": "Очікування магазину…",
+  "studioThemePreview": "Попередній перегляд",
+  "studioThemeDefault": "Типово",
+  "studioThemeDefaultBlurb": "Фірмове срібло гри",
+  "studioThemeYourNation": "Ваша збірна",
+  "studioThemeNoNation": "Почніть кар'єру, щоб носити кольори своєї збірної.",
+  "studioThemeNations": "Збірні",
+  "studioThemeSearch": "Пошук збірних",
+  "studioThemeAll": "Усі",
+  "studioThemeNoResults": "Жодна збірна не підходить.",
+  "studioThemeLockedHint": "Бліді прапори відкриває квиток {tier}.",
+  "studioThemeInUse": "Зараз: {name}",
+  "studioThemeApply": "Застосувати",
+  "studioThemeRevert": "Скасувати"
 }

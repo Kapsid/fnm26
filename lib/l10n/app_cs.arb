@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Obchod teď není dostupný. Zkuste to později.",
   "studioErrorFailed": "Nákup se nepodařil.",
   "studioErrorNothingToRestore": "Pro tento účet obchodu není co obnovit.",
-  "studioWaiting": "Čekám na obchod…"
+  "studioWaiting": "Čekám na obchod…",
+  "studioThemePreview": "Živý náhled",
+  "studioThemeDefault": "Výchozí",
+  "studioThemeDefaultBlurb": "Stříbro hry",
+  "studioThemeYourNation": "Tvůj národ",
+  "studioThemeNoNation": "Začni kariéru a nos barvy svého národa.",
+  "studioThemeNations": "Národy",
+  "studioThemeSearch": "Hledat národ",
+  "studioThemeAll": "Vše",
+  "studioThemeNoResults": "Žádný národ neodpovídá.",
+  "studioThemeLockedHint": "Vybledlé vlajky odemkne vstupenka {tier}.",
+  "studioThemeInUse": "Používá se: {name}",
+  "studioThemeApply": "Použít",
+  "studioThemeRevert": "Vrátit"
 }

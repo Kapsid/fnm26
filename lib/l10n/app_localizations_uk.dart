@@ -21627,4 +21627,48 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Очікування магазину…';
+
+  @override
+  String get studioThemePreview => 'Попередній перегляд';
+
+  @override
+  String get studioThemeDefault => 'Типово';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Фірмове срібло гри';
+
+  @override
+  String get studioThemeYourNation => 'Ваша збірна';
+
+  @override
+  String get studioThemeNoNation =>
+      'Почніть кар\'єру, щоб носити кольори своєї збірної.';
+
+  @override
+  String get studioThemeNations => 'Збірні';
+
+  @override
+  String get studioThemeSearch => 'Пошук збірних';
+
+  @override
+  String get studioThemeAll => 'Усі';
+
+  @override
+  String get studioThemeNoResults => 'Жодна збірна не підходить.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Бліді прапори відкриває квиток $tier.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'Зараз: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Застосувати';
+
+  @override
+  String get studioThemeRevert => 'Скасувати';
 }

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/theme/nation_theme.dart';
 
 /// A row in a data list: optional leading widget, a title (+ optional
 /// subtitle), an optional trailing widget, a 1px silver-tinted bottom divider,
@@ -79,7 +80,7 @@ class AppListRow extends StatelessWidget {
         Container(
           width: 3,
           height: AppSpacing.minHitArea + 4,
-          color: selected ? AppColors.activeBar : Colors.transparent,
+          color: selected ? accentOf(context) : Colors.transparent,
         ),
         Expanded(child: row),
       ],

@@ -21407,4 +21407,48 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Αναμονή για το κατάστημα…';
+
+  @override
+  String get studioThemePreview => 'Ζωντανή προεπισκόπηση';
+
+  @override
+  String get studioThemeDefault => 'Προεπιλογή';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Το ασήμι του παιχνιδιού';
+
+  @override
+  String get studioThemeYourNation => 'Η εθνική σου';
+
+  @override
+  String get studioThemeNoNation =>
+      'Ξεκίνα μια καριέρα για να φορέσεις τα χρώματα της εθνικής σου.';
+
+  @override
+  String get studioThemeNations => 'Εθνικές';
+
+  @override
+  String get studioThemeSearch => 'Αναζήτηση εθνικών';
+
+  @override
+  String get studioThemeAll => 'Όλες';
+
+  @override
+  String get studioThemeNoResults => 'Καμία εθνική δεν ταιριάζει.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Οι ξεθωριασμένες σημαίες ξεκλειδώνουν με το εισιτήριο $tier.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'Σε χρήση: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Εφαρμογή';
+
+  @override
+  String get studioThemeRevert => 'Επαναφορά';
 }

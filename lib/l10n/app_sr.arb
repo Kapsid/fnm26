@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Продавница тренутно није доступна. Покушај касније.",
   "studioErrorFailed": "Куповина није успела.",
   "studioErrorNothingToRestore": "За овај налог продавнице нема улазница за враћање.",
-  "studioWaiting": "Чекам продавницу…"
+  "studioWaiting": "Чекам продавницу…",
+  "studioThemePreview": "Преглед уживо",
+  "studioThemeDefault": "Подразумевано",
+  "studioThemeDefaultBlurb": "Сребро игре",
+  "studioThemeYourNation": "Твоја репрезентација",
+  "studioThemeNoNation": "Започни каријеру и носи боје своје репрезентације.",
+  "studioThemeNations": "Репрезентације",
+  "studioThemeSearch": "Претражи репрезентације",
+  "studioThemeAll": "Све",
+  "studioThemeNoResults": "Ниједна репрезентација не одговара.",
+  "studioThemeLockedHint": "Избледеле заставе откључава улазница {tier}.",
+  "studioThemeInUse": "У употреби: {name}",
+  "studioThemeApply": "Примени",
+  "studioThemeRevert": "Врати"
 }

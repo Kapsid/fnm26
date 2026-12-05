@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Cửa hàng hiện không khả dụng. Hãy thử lại sau.",
   "studioErrorFailed": "Giao dịch mua không thành công.",
   "studioErrorNothingToRestore": "Không có vé nào để khôi phục cho tài khoản này.",
-  "studioWaiting": "Đang chờ cửa hàng…"
+  "studioWaiting": "Đang chờ cửa hàng…",
+  "studioThemePreview": "Xem trước trực tiếp",
+  "studioThemeDefault": "Mặc định",
+  "studioThemeDefaultBlurb": "Màu bạc của trò chơi",
+  "studioThemeYourNation": "Đội tuyển của bạn",
+  "studioThemeNoNation": "Bắt đầu sự nghiệp để dùng màu của đội tuyển bạn.",
+  "studioThemeNations": "Đội tuyển",
+  "studioThemeSearch": "Tìm đội tuyển",
+  "studioThemeAll": "Tất cả",
+  "studioThemeNoResults": "Không có đội tuyển nào khớp.",
+  "studioThemeLockedHint": "Cờ mờ được mở khóa bằng vé {tier}.",
+  "studioThemeInUse": "Đang dùng: {name}",
+  "studioThemeApply": "Áp dụng",
+  "studioThemeRevert": "Hoàn tác"
 }

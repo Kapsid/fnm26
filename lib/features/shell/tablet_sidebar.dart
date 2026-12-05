@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
@@ -213,7 +214,11 @@ class _Item extends StatelessWidget {
           child: Row(
             children: [
               const SizedBox(width: 10),
-              Icon(icon, size: 18, color: color),
+              Icon(
+                icon,
+                size: 18,
+                color: active ? accentOf(context, color) : color,
+              ),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(

@@ -11,6 +11,7 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/bidi.dart';
 import 'package:fnm/core/util/caps.dart';
@@ -286,10 +287,11 @@ class _HubScreenState extends ConsumerState<HubScreen> {
       );
     }
 
+    final accent = accentOf(context);
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.primary),
+          icon: Icon(Icons.arrow_back, color: accent),
           onPressed: () => context.go(Routes.home),
         ),
         // One line, shrunk to fit rather than wrapped. The title shares the bar
@@ -304,7 +306,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
             l.hubNationalHub,
             maxLines: 1,
             softWrap: false,
-            style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
+            style: AppTypography.labelMedium.copyWith(color: accent),
           ),
         ),
         centerTitle: true,
@@ -314,7 +316,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
             icon: Badge(
               isLabelVisible: unread > 0,
               label: Text('$unread'),
-              child: const Icon(Icons.mail_outline, color: AppColors.primary),
+              child: Icon(Icons.mail_outline, color: accent),
             ),
             onPressed: () =>
                 context.go('${Routes.messages}?careerId=$careerId'),
@@ -324,22 +326,19 @@ class _HubScreenState extends ConsumerState<HubScreen> {
             icon: Badge(
               isLabelVisible: yUnread > 0,
               label: Text('$yUnread'),
-              child: const Icon(Icons.tag, color: AppColors.primary),
+              child: Icon(Icons.tag, color: accent),
             ),
             onPressed: () => context.push('${Routes.y}?careerId=$careerId'),
           ),
           IconButton(
             tooltip: l.managerTitle,
-            icon: const Icon(
-              Icons.badge_outlined,
-              color: AppColors.primary,
-            ),
+            icon: Icon(Icons.badge_outlined, color: accent),
             onPressed: () =>
                 context.push('${Routes.manager}?careerId=$careerId'),
           ),
           IconButton(
             tooltip: l.homeSettings,
-            icon: const Icon(Icons.settings_outlined, color: AppColors.primary),
+            icon: Icon(Icons.settings_outlined, color: accent),
             // push (not go) so Settings' back button returns to the hub.
             onPressed: () => context.push(Routes.settings),
           ),

@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Το κατάστημα δεν είναι διαθέσιμο τώρα. Δοκίμασε αργότερα.",
   "studioErrorFailed": "Η αγορά δεν ολοκληρώθηκε.",
   "studioErrorNothingToRestore": "Δεν υπάρχουν εισιτήρια για επαναφορά σε αυτόν τον λογαριασμό.",
-  "studioWaiting": "Αναμονή για το κατάστημα…"
+  "studioWaiting": "Αναμονή για το κατάστημα…",
+  "studioThemePreview": "Ζωντανή προεπισκόπηση",
+  "studioThemeDefault": "Προεπιλογή",
+  "studioThemeDefaultBlurb": "Το ασήμι του παιχνιδιού",
+  "studioThemeYourNation": "Η εθνική σου",
+  "studioThemeNoNation": "Ξεκίνα μια καριέρα για να φορέσεις τα χρώματα της εθνικής σου.",
+  "studioThemeNations": "Εθνικές",
+  "studioThemeSearch": "Αναζήτηση εθνικών",
+  "studioThemeAll": "Όλες",
+  "studioThemeNoResults": "Καμία εθνική δεν ταιριάζει.",
+  "studioThemeLockedHint": "Οι ξεθωριασμένες σημαίες ξεκλειδώνουν με το εισιτήριο {tier}.",
+  "studioThemeInUse": "Σε χρήση: {name}",
+  "studioThemeApply": "Εφαρμογή",
+  "studioThemeRevert": "Επαναφορά"
 }

@@ -21322,4 +21322,48 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Hinihintay ang store…';
+
+  @override
+  String get studioThemePreview => 'Live preview';
+
+  @override
+  String get studioThemeDefault => 'Default';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Ang sariling pilak ng laro';
+
+  @override
+  String get studioThemeYourNation => 'Ang bansa mo';
+
+  @override
+  String get studioThemeNoNation =>
+      'Magsimula ng career para magamit ang kulay ng bansa mo.';
+
+  @override
+  String get studioThemeNations => 'Mga bansa';
+
+  @override
+  String get studioThemeSearch => 'Maghanap ng bansa';
+
+  @override
+  String get studioThemeAll => 'Lahat';
+
+  @override
+  String get studioThemeNoResults => 'Walang tugmang bansa.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Nabubuksan ang malalabong bandila gamit ang $tier ticket.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'Gamit: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Ilapat';
+
+  @override
+  String get studioThemeRevert => 'Ibalik';
 }

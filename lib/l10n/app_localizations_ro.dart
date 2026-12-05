@@ -21730,4 +21730,48 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Se așteaptă magazinul…';
+
+  @override
+  String get studioThemePreview => 'Previzualizare live';
+
+  @override
+  String get studioThemeDefault => 'Implicit';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Argintul jocului';
+
+  @override
+  String get studioThemeYourNation => 'Națiunea ta';
+
+  @override
+  String get studioThemeNoNation =>
+      'Începe o carieră ca să porți culorile națiunii tale.';
+
+  @override
+  String get studioThemeNations => 'Națiuni';
+
+  @override
+  String get studioThemeSearch => 'Caută națiuni';
+
+  @override
+  String get studioThemeAll => 'Toate';
+
+  @override
+  String get studioThemeNoResults => 'Nicio națiune nu se potrivește.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Steagurile estompate se deblochează cu biletul $tier.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'În uz: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Aplică';
+
+  @override
+  String get studioThemeRevert => 'Anulează';
 }

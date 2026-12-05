@@ -20926,4 +20926,47 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioWaiting => 'กำลังรอร้านค้า…';
+
+  @override
+  String get studioThemePreview => 'ตัวอย่างสด';
+
+  @override
+  String get studioThemeDefault => 'ค่าเริ่มต้น';
+
+  @override
+  String get studioThemeDefaultBlurb => 'สีเงินของเกม';
+
+  @override
+  String get studioThemeYourNation => 'ทีมชาติของคุณ';
+
+  @override
+  String get studioThemeNoNation => 'เริ่มอาชีพเพื่อใช้สีของทีมชาติคุณ';
+
+  @override
+  String get studioThemeNations => 'ทีมชาติ';
+
+  @override
+  String get studioThemeSearch => 'ค้นหาทีมชาติ';
+
+  @override
+  String get studioThemeAll => 'ทั้งหมด';
+
+  @override
+  String get studioThemeNoResults => 'ไม่พบทีมชาติที่ตรงกัน';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'ธงสีจางปลดล็อกได้ด้วยตั๋ว $tier';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'ใช้อยู่: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'ใช้';
+
+  @override
+  String get studioThemeRevert => 'ย้อนกลับ';
 }

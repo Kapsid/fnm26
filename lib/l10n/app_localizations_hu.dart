@@ -21232,4 +21232,48 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Várakozás az áruházra…';
+
+  @override
+  String get studioThemePreview => 'Élő előnézet';
+
+  @override
+  String get studioThemeDefault => 'Alapértelmezett';
+
+  @override
+  String get studioThemeDefaultBlurb => 'A játék saját ezüstje';
+
+  @override
+  String get studioThemeYourNation => 'A nemzeted';
+
+  @override
+  String get studioThemeNoNation =>
+      'Kezdj karriert, hogy nemzeted színeit viseld.';
+
+  @override
+  String get studioThemeNations => 'Nemzetek';
+
+  @override
+  String get studioThemeSearch => 'Nemzetek keresése';
+
+  @override
+  String get studioThemeAll => 'Mind';
+
+  @override
+  String get studioThemeNoResults => 'Nincs ilyen nemzet.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'A halvány zászlókat a(z) $tier jegy oldja fel.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'Használatban: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Alkalmaz';
+
+  @override
+  String get studioThemeRevert => 'Visszaállít';
 }

@@ -21368,4 +21368,48 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Odotetaan kauppaa…';
+
+  @override
+  String get studioThemePreview => 'Esikatselu';
+
+  @override
+  String get studioThemeDefault => 'Oletus';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Pelin oma hopea';
+
+  @override
+  String get studioThemeYourNation => 'Oma maasi';
+
+  @override
+  String get studioThemeNoNation =>
+      'Aloita ura, niin voit käyttää maasi värejä.';
+
+  @override
+  String get studioThemeNations => 'Maat';
+
+  @override
+  String get studioThemeSearch => 'Hae maita';
+
+  @override
+  String get studioThemeAll => 'Kaikki';
+
+  @override
+  String get studioThemeNoResults => 'Yksikään maa ei vastaa hakua.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Haalistetut liput avautuvat $tier-lipulla.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'Käytössä: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Käytä';
+
+  @override
+  String get studioThemeRevert => 'Palauta';
 }

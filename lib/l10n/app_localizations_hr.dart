@@ -21634,4 +21634,48 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Čekam trgovinu…';
+
+  @override
+  String get studioThemePreview => 'Pregled uživo';
+
+  @override
+  String get studioThemeDefault => 'Zadano';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Srebro igre';
+
+  @override
+  String get studioThemeYourNation => 'Tvoja reprezentacija';
+
+  @override
+  String get studioThemeNoNation =>
+      'Započni karijeru i nosi boje svoje reprezentacije.';
+
+  @override
+  String get studioThemeNations => 'Reprezentacije';
+
+  @override
+  String get studioThemeSearch => 'Traži reprezentacije';
+
+  @override
+  String get studioThemeAll => 'Sve';
+
+  @override
+  String get studioThemeNoResults => 'Nijedna reprezentacija ne odgovara.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Izblijedjele zastave otključava ulaznica $tier.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'U upotrebi: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Primijeni';
+
+  @override
+  String get studioThemeRevert => 'Vrati';
 }

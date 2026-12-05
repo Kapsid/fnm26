@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "ร้านค้าไม่พร้อมใช้งานในตอนนี้ ลองใหม่ภายหลัง",
   "studioErrorFailed": "การซื้อไม่สำเร็จ",
   "studioErrorNothingToRestore": "ไม่มีตั๋วให้กู้คืนสำหรับบัญชีร้านค้านี้",
-  "studioWaiting": "กำลังรอร้านค้า…"
+  "studioWaiting": "กำลังรอร้านค้า…",
+  "studioThemePreview": "ตัวอย่างสด",
+  "studioThemeDefault": "ค่าเริ่มต้น",
+  "studioThemeDefaultBlurb": "สีเงินของเกม",
+  "studioThemeYourNation": "ทีมชาติของคุณ",
+  "studioThemeNoNation": "เริ่มอาชีพเพื่อใช้สีของทีมชาติคุณ",
+  "studioThemeNations": "ทีมชาติ",
+  "studioThemeSearch": "ค้นหาทีมชาติ",
+  "studioThemeAll": "ทั้งหมด",
+  "studioThemeNoResults": "ไม่พบทีมชาติที่ตรงกัน",
+  "studioThemeLockedHint": "ธงสีจางปลดล็อกได้ด้วยตั๋ว {tier}",
+  "studioThemeInUse": "ใช้อยู่: {name}",
+  "studioThemeApply": "ใช้",
+  "studioThemeRevert": "ย้อนกลับ"
 }

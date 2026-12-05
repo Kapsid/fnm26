@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "지금은 스토어를 사용할 수 없습니다. 나중에 다시 시도하세요.",
   "studioErrorFailed": "구매가 완료되지 않았습니다.",
   "studioErrorNothingToRestore": "이 스토어 계정에는 복원할 티켓이 없습니다.",
-  "studioWaiting": "스토어 응답을 기다리는 중…"
+  "studioWaiting": "스토어 응답을 기다리는 중…",
+  "studioThemePreview": "실시간 미리보기",
+  "studioThemeDefault": "기본",
+  "studioThemeDefaultBlurb": "게임 고유의 실버",
+  "studioThemeYourNation": "내 대표팀",
+  "studioThemeNoNation": "커리어를 시작하면 대표팀 색상을 쓸 수 있습니다.",
+  "studioThemeNations": "대표팀",
+  "studioThemeSearch": "대표팀 검색",
+  "studioThemeAll": "전체",
+  "studioThemeNoResults": "일치하는 대표팀이 없습니다.",
+  "studioThemeLockedHint": "흐린 국기는 {tier} 티켓으로 잠금 해제됩니다.",
+  "studioThemeInUse": "사용 중: {name}",
+  "studioThemeApply": "적용",
+  "studioThemeRevert": "되돌리기"
 }

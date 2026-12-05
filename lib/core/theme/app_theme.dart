@@ -6,12 +6,18 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/core/theme/rating_colors.dart';
 
 /// Assembles the "Pro Pitch Executive" [ThemeData].
 ///
 /// The app is dark-only by design, so a single [theme] is exposed.
 abstract final class AppTheme {
+  /// [theme] with a nation's colour theme laid over it (the Studio's Theme
+  /// tab); [theme] itself for null, the default look.
+  static ThemeData themed(NationPalette? palette) =>
+      palette == null ? theme : applyNationPalette(theme, palette);
+
   static ThemeData get theme {
     const scheme = AppColors.scheme;
 

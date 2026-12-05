@@ -686,7 +686,7 @@ class _Figure extends StatelessWidget {
       ),
       if (fraction != null) ...[
         const SizedBox(height: AppSpacing.xs),
-        _Bar(fraction: fraction!, color: AppColors.primary, height: 4),
+        _Bar(fraction: fraction!, color: accentOf(context), height: 4),
       ],
     ],
   );

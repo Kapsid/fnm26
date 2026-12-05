@@ -21408,4 +21408,48 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Esperando a la tienda…';
+
+  @override
+  String get studioThemePreview => 'Vista previa';
+
+  @override
+  String get studioThemeDefault => 'Predeterminado';
+
+  @override
+  String get studioThemeDefaultBlurb => 'La plata del juego';
+
+  @override
+  String get studioThemeYourNation => 'Tu nación';
+
+  @override
+  String get studioThemeNoNation =>
+      'Empieza una carrera para lucir los colores de tu nación.';
+
+  @override
+  String get studioThemeNations => 'Naciones';
+
+  @override
+  String get studioThemeSearch => 'Buscar naciones';
+
+  @override
+  String get studioThemeAll => 'Todas';
+
+  @override
+  String get studioThemeNoResults => 'Ninguna nación coincide.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Las banderas atenuadas se desbloquean con la entrada $tier.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'En uso: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Aplicar';
+
+  @override
+  String get studioThemeRevert => 'Deshacer';
 }

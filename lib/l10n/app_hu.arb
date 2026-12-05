@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Az áruház most nem érhető el. Próbáld újra később.",
   "studioErrorFailed": "A vásárlás nem sikerült.",
   "studioErrorNothingToRestore": "Ehhez az áruházfiókhoz nincs visszaállítható jegy.",
-  "studioWaiting": "Várakozás az áruházra…"
+  "studioWaiting": "Várakozás az áruházra…",
+  "studioThemePreview": "Élő előnézet",
+  "studioThemeDefault": "Alapértelmezett",
+  "studioThemeDefaultBlurb": "A játék saját ezüstje",
+  "studioThemeYourNation": "A nemzeted",
+  "studioThemeNoNation": "Kezdj karriert, hogy nemzeted színeit viseld.",
+  "studioThemeNations": "Nemzetek",
+  "studioThemeSearch": "Nemzetek keresése",
+  "studioThemeAll": "Mind",
+  "studioThemeNoResults": "Nincs ilyen nemzet.",
+  "studioThemeLockedHint": "A halvány zászlókat a(z) {tier} jegy oldja fel.",
+  "studioThemeInUse": "Használatban: {name}",
+  "studioThemeApply": "Alkalmaz",
+  "studioThemeRevert": "Visszaállít"
 }

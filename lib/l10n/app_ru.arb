@@ -5362,5 +5362,18 @@
   "studioErrorUnavailable": "Магазин сейчас недоступен. Попробуй позже.",
   "studioErrorFailed": "Покупка не прошла.",
   "studioErrorNothingToRestore": "Для этого аккаунта нет билетов для восстановления.",
-  "studioWaiting": "Ожидание магазина…"
+  "studioWaiting": "Ожидание магазина…",
+  "studioThemePreview": "Предпросмотр",
+  "studioThemeDefault": "По умолчанию",
+  "studioThemeDefaultBlurb": "Фирменное серебро игры",
+  "studioThemeYourNation": "Ваша сборная",
+  "studioThemeNoNation": "Начните карьеру, чтобы носить цвета своей сборной.",
+  "studioThemeNations": "Сборные",
+  "studioThemeSearch": "Поиск сборных",
+  "studioThemeAll": "Все",
+  "studioThemeNoResults": "Ни одна сборная не подходит.",
+  "studioThemeLockedHint": "Бледные флаги открывает билет {tier}.",
+  "studioThemeInUse": "Сейчас: {name}",
+  "studioThemeApply": "Применить",
+  "studioThemeRevert": "Отменить"
 }

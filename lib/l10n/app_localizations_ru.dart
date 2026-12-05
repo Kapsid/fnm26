@@ -21569,4 +21569,48 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get studioWaiting => 'Ожидание магазина…';
+
+  @override
+  String get studioThemePreview => 'Предпросмотр';
+
+  @override
+  String get studioThemeDefault => 'По умолчанию';
+
+  @override
+  String get studioThemeDefaultBlurb => 'Фирменное серебро игры';
+
+  @override
+  String get studioThemeYourNation => 'Ваша сборная';
+
+  @override
+  String get studioThemeNoNation =>
+      'Начните карьеру, чтобы носить цвета своей сборной.';
+
+  @override
+  String get studioThemeNations => 'Сборные';
+
+  @override
+  String get studioThemeSearch => 'Поиск сборных';
+
+  @override
+  String get studioThemeAll => 'Все';
+
+  @override
+  String get studioThemeNoResults => 'Ни одна сборная не подходит.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'Бледные флаги открывает билет $tier.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'Сейчас: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'Применить';
+
+  @override
+  String get studioThemeRevert => 'Отменить';
 }

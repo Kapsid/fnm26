@@ -21620,4 +21620,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studioWaiting => 'بانتظار المتجر…';
+
+  @override
+  String get studioThemePreview => 'معاينة مباشرة';
+
+  @override
+  String get studioThemeDefault => 'الافتراضي';
+
+  @override
+  String get studioThemeDefaultBlurb => 'فضة اللعبة';
+
+  @override
+  String get studioThemeYourNation => 'منتخبك';
+
+  @override
+  String get studioThemeNoNation => 'ابدأ مسيرة لترتدي ألوان منتخبك.';
+
+  @override
+  String get studioThemeNations => 'المنتخبات';
+
+  @override
+  String get studioThemeSearch => 'ابحث عن منتخب';
+
+  @override
+  String get studioThemeAll => 'الكل';
+
+  @override
+  String get studioThemeNoResults => 'لا يوجد منتخب مطابق.';
+
+  @override
+  String studioThemeLockedHint(String tier) {
+    return 'تُفتح الأعلام الباهتة بتذكرة $tier.';
+  }
+
+  @override
+  String studioThemeInUse(String name) {
+    return 'المستخدم: $name';
+  }
+
+  @override
+  String get studioThemeApply => 'تطبيق';
+
+  @override
+  String get studioThemeRevert => 'تراجع';
 }
