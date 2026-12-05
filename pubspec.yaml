@@ -129,6 +129,7 @@ flutter:
     - assets/images/
     - assets/data/
     - assets/data/classic/
+    - assets/data/classic/europe/
     - assets/geo/
     - assets/flags/
     - assets/trophies/

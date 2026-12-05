@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Fase grup kedua: empat juaranya melaju ke semifinal",
   "classicRuleGoldenGoal": "Gol emas di babak perpanjangan",
   "paywallBenefitClassicCups": "Setiap turnamen klasik: mainkan ulang juga Kejuaraan Dunia 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, dan 2010, lengkap dengan undian aslinya.",
-  "editorClassicBlurb": "Tim dari setiap Kejuaraan Dunia masa lalu: kekuatan, seragam, dan pemain.",
+  "editorClassicBlurb": "Tim dari setiap Kejuaraan Dunia dan Kejuaraan Eropa masa lalu: kekuatan, seragam, dan pemain.",
   "editorClassicStar": "Pemain terbaik",
   "editorClassicDepth": "Cadangan",
   "editorClassicKit": "Warna seragam",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (pendapat pemandu bakat)",
   "playerGrowthHistoryTitle": "Perkembangan per tahun",
   "playerGrowthHistoryAgeCaps": "Usia {age} · {caps} caps",
-  "playerGrowthHistoryNote": "Overall di akhir setiap musim; untuk musim ini, yang hari ini."
+  "playerGrowthHistoryNote": "Overall di akhir setiap musim; untuk musim ini, yang hari ini.",
+  "classicTabWorld": "Dunia",
+  "classicTabEurope": "Eropa",
+  "classicEuropeIntro": "Mainkan ulang Kejuaraan Eropa sungguhan: tuan rumahnya, undiannya, formatnya. Pilih tim nasional mana pun dan bawa sampai puncak.",
+  "classicEuropeEditionLabel": "Kejuaraan Eropa {year} · {hosts}",
+  "classicHostsAcrossEurope": "Di seluruh Eropa",
+  "classicNationCis": "CIS",
+  "classicRuleFourTeams": "Empat tim di putaran final: semifinal, lalu final",
+  "classicRuleGroupsToFinal": "Dua juara grup bertemu di final, runner-up memperebutkan tempat ketiga",
+  "classicRuleReplayFinal": "Final yang masih imbang setelah perpanjangan waktu diulang",
+  "classicRuleSilverGoal": "Gol perak: tim yang unggul setelah babak pertama perpanjangan menang",
+  "classicEuropeChampionTitle": "Juara Eropa!",
+  "classicEuropeChampionBody": "{nation} menjuarai Kejuaraan Eropa {year}."
 }

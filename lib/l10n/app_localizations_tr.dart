@@ -19465,7 +19465,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Geçmiş tüm Dünya Şampiyonalarının takımları: güç, formalar ve oyuncular.';
+      'Geçmiş tüm Dünya ve Avrupa Şampiyonalarının takımları: güç, formalar ve oyuncular.';
 
   @override
   String get editorClassicStar => 'En iyi oyuncu';
@@ -21025,4 +21025,49 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Her sezon sonundaki genel güç; bu sezonunki bugünkü.';
+
+  @override
+  String get classicTabWorld => 'Dünya';
+
+  @override
+  String get classicTabEurope => 'Avrupa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Gerçek bir Avrupa Şampiyonası\'nı yeniden oyna: ev sahipleri, kura ve format aynen. Dilediğin milli takımı seç ve onu sonuna kadar götür.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Avrupa Şampiyonası $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Avrupa\'nın dört bir yanında';
+
+  @override
+  String get classicNationCis => 'BDT';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Finallerde dört takım: yarı finaller, ardından final';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'İki grup birincisi finalde karşılaşır, ikinciler üçüncülük için oynar';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Uzatmalardan sonra berabere biten final tekrarlanır';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Gümüş gol: uzatmanın ilk yarısı sonunda önde olan kazanır';
+
+  @override
+  String get classicEuropeChampionTitle => 'Avrupa şampiyonu!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation: $year Avrupa şampiyonu.';
+  }
 }

@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "2次リーグ: 各組1位の4チームが準決勝へ",
   "classicRuleGoldenGoal": "延長戦はゴールデンゴール方式",
   "paywallBenefitClassicCups": "すべてのクラシックカップ: 1930年、1958年、1962年、1970年、1982年、1986年、1990年、2002年、2010年の世界選手権も実際の組み合わせで再現してプレイできます。",
-  "editorClassicBlurb": "過去のすべての世界選手権の代表: 実力、ユニフォーム、選手。",
+  "editorClassicBlurb": "過去のすべての世界選手権と欧州選手権の代表: 実力、ユニフォーム、選手。",
   "editorClassicStar": "最高の選手",
   "editorClassicDepth": "控え",
   "editorClassicKit": "ユニフォームの色",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read}(スカウトの見立て)",
   "playerGrowthHistoryTitle": "年ごとの成長",
   "playerGrowthHistoryAgeCaps": "{age}歳 · {caps}キャップ",
-  "playerGrowthHistoryNote": "各シーズン終了時の総合値。今シーズンは現在の値です。"
+  "playerGrowthHistoryNote": "各シーズン終了時の総合値。今シーズンは現在の値です。",
+  "classicTabWorld": "世界",
+  "classicTabEurope": "欧州",
+  "classicEuropeIntro": "実際の欧州選手権をもう一度。開催国も組み合わせ抽選も大会方式もそのまま。好きな代表を選んで頂点まで導こう。",
+  "classicEuropeEditionLabel": "欧州選手権 {year} · {hosts}",
+  "classicHostsAcrossEurope": "欧州各地",
+  "classicNationCis": "独立国家共同体",
+  "classicRuleFourTeams": "本大会は4チーム: 準決勝、そして決勝",
+  "classicRuleGroupsToFinal": "各組1位が決勝、2位が3位決定戦へ",
+  "classicRuleReplayFinal": "延長戦でも同点の決勝は再試合",
+  "classicRuleSilverGoal": "シルバーゴール: 延長前半終了時にリードしていれば勝利",
+  "classicEuropeChampionTitle": "欧州王者!",
+  "classicEuropeChampionBody": "{nation}が欧州選手権{year}を制覇。"
 }

@@ -34,10 +34,28 @@ void main() {
     2018,
     2022,
     2026,
+    // The European Championship's editions.
+    1960,
+    1964,
+    1968,
+    1972,
+    1976,
+    1980,
+    1984,
+    1988,
+    1992,
+    1996,
+    2000,
+    2004,
+    2008,
+    2012,
+    2016,
+    2020,
+    2024,
   ];
 
-  test('every edition from 1930 to 2026 has its own scene; any other year '
-      'the neutral one', () {
+  test('every edition of both championships has its own scene; any other '
+      'year the neutral one', () {
     expect(ClassicScene.years, all);
     for (final y in all) {
       final s = ClassicScene.forYear(y);

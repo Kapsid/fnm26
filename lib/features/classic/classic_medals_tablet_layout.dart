@@ -9,9 +9,10 @@ part of 'classic_medals_screen.dart';
 /// medals in a grid under its night scene. One edition's: that edition alone,
 /// across the width.
 class _MedalsTabletLayout extends ConsumerWidget {
-  const _MedalsTabletLayout({this.year});
+  const _MedalsTabletLayout({this.year, this.series});
 
   final int? year;
+  final ClassicSeries? series;
 
   static const double _overallWidth = 360;
 
@@ -21,13 +22,14 @@ class _MedalsTabletLayout extends ConsumerWidget {
     final world = ref.watch(classicWorldProvider).valueOrNull;
     final records = ref.watch(classicRecordsProvider).valueOrNull;
     final year = this.year;
+    final series = ClassicMedalsScreen.seriesFor(ref, year, this.series);
     Widget body;
     if (world == null || records == null) {
       body = const Center(child: CircularProgressIndicator());
     } else {
       final editions = ListView(
         children: [
-          for (final y in world.years)
+          for (final y in world.yearsOf(series))
             if (year == null || y == year)
               _EditionMedals(
                 world: world,
@@ -42,7 +44,7 @@ class _MedalsTabletLayout extends ConsumerWidget {
         body = editions;
       } else {
         final overall = ClassicMedals.overall(
-          [for (final y in world.years) world.edition(y)],
+          [for (final y in world.yearsOf(series)) world.edition(y)],
           records,
           world.confederationOf,
         );
@@ -52,13 +54,13 @@ class _MedalsTabletLayout extends ConsumerWidget {
             SizedBox(
               width: _overallWidth,
               child: Panel(
-                title: l.classicMedalsAll,
+                title: ClassicMedalsScreen.overallHeading(l, series),
                 expand: true,
                 padding: EdgeInsets.zero,
                 child: ListView(
                   padding: const EdgeInsets.all(AppSpacing.sm),
                   children: [
-                    for (final m in OverallMedal.values)
+                    for (final m in ClassicMedals.overallOf(series))
                       _MedalRow(
                         key: ClassicMedalsScreen.overallMedalKey(m),
                         words: overallMedalWords(l, m),

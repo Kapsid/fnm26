@@ -19399,7 +19399,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Các đội tuyển của mọi Giải vô địch thế giới đã qua: sức mạnh, áo đấu và cầu thủ.';
+      'Các đội tuyển của mọi Giải vô địch thế giới và châu Âu đã qua: sức mạnh, áo đấu và cầu thủ.';
 
   @override
   String get editorClassicStar => 'Cầu thủ hay nhất';
@@ -20961,4 +20961,49 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Chỉ số tổng ở cuối mỗi mùa; mùa này là chỉ số hôm nay.';
+
+  @override
+  String get classicTabWorld => 'Thế giới';
+
+  @override
+  String get classicTabEurope => 'Châu Âu';
+
+  @override
+  String get classicEuropeIntro =>
+      'Chơi lại một Giải vô địch châu Âu có thật: nước chủ nhà, lễ bốc thăm và thể thức. Chọn bất kỳ đội tuyển nào và đưa họ đi đến cùng.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Giải vô địch châu Âu $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Khắp châu Âu';
+
+  @override
+  String get classicNationCis => 'SNG';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Bốn đội ở vòng chung kết: bán kết, rồi chung kết';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Hai đội nhất bảng gặp nhau ở chung kết, hai đội nhì tranh hạng ba';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Trận chung kết hòa sau hiệp phụ sẽ được đá lại';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Bàn thắng bạc: đội dẫn trước sau hiệp phụ thứ nhất giành chiến thắng';
+
+  @override
+  String get classicEuropeChampionTitle => 'Vô địch châu Âu!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation vô địch Giải vô địch châu Âu $year.';
+  }
 }

@@ -27,9 +27,9 @@ class _EditionsTablet extends StatefulWidget {
 }
 
 class _EditionsTabletState extends State<_EditionsTablet> {
-  late int _year = widget.world.years.contains(widget.year)
+  late int _year = widget.world.allYears.contains(widget.year)
       ? widget.year!
-      : widget.world.years.first;
+      : widget.world.allYears.first;
 
   bool _edited(int y) =>
       widget.world.edits.venues.containsKey(y) ||
@@ -43,7 +43,7 @@ class _EditionsTabletState extends State<_EditionsTablet> {
     final l = AppLocalizations.of(context);
     final world = widget.world;
     // A save may have dropped the picked edition from a reloaded world.
-    final y = world.years.contains(_year) ? _year : world.years.first;
+    final y = world.allYears.contains(_year) ? _year : world.allYears.first;
     final edition = world.edition(y);
     final teams = [...edition.teams]
       ..sort(
@@ -72,7 +72,7 @@ class _EditionsTabletState extends State<_EditionsTablet> {
                 child: PanelBox(
                   child: ListView(
                     children: [
-                      for (final e in world.years)
+                      for (final e in world.allYears)
                         ListTile(
                           key: ClassicEditorScreen.editionKey(e),
                           dense: true,

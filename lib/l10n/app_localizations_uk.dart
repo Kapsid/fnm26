@@ -19890,7 +19890,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Команди всіх минулих чемпіонатів світу: сила, форма та гравці.';
+      'Команди всіх минулих чемпіонатів світу та Європи: сила, форма та гравці.';
 
   @override
   String get editorClassicStar => 'Найкращий гравець';
@@ -21459,4 +21459,49 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Загальний рейтинг наприкінці кожного сезону; за цей сезон сьогоднішній.';
+
+  @override
+  String get classicTabWorld => 'Світ';
+
+  @override
+  String get classicTabEurope => 'Європа';
+
+  @override
+  String get classicEuropeIntro =>
+      'Зіграй заново справжній Чемпіонат Європи: господарів, жеребкування, формат. Обери будь-яку збірну й доведи її до кінця.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Чемпіонат Європи $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'По всій Європі';
+
+  @override
+  String get classicNationCis => 'СНД';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Чотири команди у фінальному турнірі: півфінали, потім фінал';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Переможці двох груп грають у фіналі, другі команди розігрують третє місце';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Фінал, що завершився нічиєю після додаткового часу, переграється';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Срібний гол: команда, що веде після першого тайму додаткового часу, перемагає';
+
+  @override
+  String get classicEuropeChampionTitle => 'Чемпіони Європи!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation: чемпіон Європи $year.';
+  }
 }

@@ -180,6 +180,20 @@ typedef ThirdSlot = ({String winnerOf, Set<String> from});
 ///   1998 decides a level extra time by the golden goal.
 /// * 2026: 48 teams in twelve groups, the top two and the eight best thirds
 ///   into a round of 32.
+///
+/// The European Championship's, 1960 to 2024:
+///
+/// * 1960 to 1976: four teams in the finals, semi-finals, the match for
+///   third place and the final (1968's final replayed, see
+///   [ClassicEdition.replayRounds]).
+/// * 1980: two groups of four, the winners into the final and the
+///   runners-up into the match for third place.
+/// * 1984 to 1992: two groups of four, the top two into the semi-finals;
+///   no match for third place from here on.
+/// * 1996 to 2012: four groups of four, the top two into the
+///   quarter-finals; golden goal in 1996 and 2000, silver goal in 2004.
+/// * 2016 to 2024: six groups of four, the top two and the four best
+///   thirds into a round of 16 ([europeRoundOf16]).
 abstract final class ClassicFormat {
   static const String groupRound = 'G';
 
@@ -199,7 +213,11 @@ abstract final class ClassicFormat {
   /// semi-finals), after the quarter-finals from 2010, and after both in
   /// 2026's longer knockout. The pre-2002 values are as recalled, not
   /// checked against the regulations.
-  static Set<String> yellowWipes(ClassicEdition edition) => edition.year <= 2006
+  /// The European Championship wiped them after the group stage up to 2004
+  /// and after the quarter-finals from 2008, also as recalled.
+  static Set<String> yellowWipes(ClassicEdition edition) => edition.isEurope
+      ? (edition.year <= 2004 ? const {groupRound} : const {qf})
+      : edition.year <= 2006
       ? const {groupRound}
       : edition.year >= 2026
       ? const {groupRound, qf}
@@ -212,7 +230,7 @@ abstract final class ClassicFormat {
   static List<String> knockoutRounds(ClassicEdition edition) {
     if (edition.hasFinalGroup) return const [];
     final ladder = [
-      if (!edition.secondStageToFinal) ...[r32, r16, qf, sf],
+      if (!edition.groupWinnersToFinal) ...[r32, r16, qf, sf],
       if (edition.thirdPlace) third,
       finalRound,
     ];
@@ -231,6 +249,7 @@ abstract final class ClassicFormat {
   /// 32), 8, 4 or 2; 0 where a second group stage leads straight to the
   /// final (or decides the title).
   static int firstRoundTies(ClassicEdition edition) {
+    if (edition.groupsToFinal) return 0;
     if (edition.bracket case final b?) return b.length ~/ 2;
     if (edition.knockout case final k? when k.isNotEmpty) return k.length;
     if (edition.secondRound case final s?) return s.length == 4 ? 2 : 0;
@@ -385,7 +404,7 @@ abstract final class ClassicFormat {
     int seed = 0,
   }) {
     final fx = [for (final f in fixtures) f.toFixture()];
-    if (edition.year >= 2002) return GroupStanding.table(members, fx);
+    if (edition.modernTables) return GroupStanding.table(members, fx);
     return eraTable(
       edition,
       GroupStanding.table(members, fx, winPoints: edition.winPoints),
@@ -425,7 +444,7 @@ abstract final class ClassicFormat {
       }
       if (j - i > 1) {
         final level = out.sublist(i, j);
-        final mini = edition.year >= 1994
+        final mini = edition.eraHeadToHead
             ? _miniTable(level, fixtures, edition.winPoints)
             : const <int, (int, int, int)>{};
         level.sort((a, b) {
@@ -703,6 +722,93 @@ abstract final class ClassicFormat {
     return [for (final k in order) ties[k]!];
   }
 
+  /// The groups whose thirds the winners of A, B, C and D meet in Europe's
+  /// 2016 round of 16: the same rule as 1986 to 1994's ([thirdPlanOfSix]):
+  /// BCEF, 2016's real draw, is that table's row.
+  ///
+  /// From 2020 the winners of B, C, E and F meet the thirds, each from its
+  /// own set ([europeThirdSlots]); [europeSlotThirds] places them.
+  static const List<ThirdSlot> europeThirdSlots = [
+    (winnerOf: 'F', from: {'A', 'B', 'C'}),
+    (winnerOf: 'E', from: {'A', 'B', 'C', 'D'}),
+    (winnerOf: 'C', from: {'D', 'E', 'F'}),
+    (winnerOf: 'B', from: {'A', 'D', 'E', 'F'}),
+  ];
+
+  /// Which qualified third (by group letter) each winner of
+  /// [europeThirdSlots] meets, for the four groups in [thirdsFrom]: found by
+  /// a fixed-order search (the slots in their order, the groups
+  /// alphabetically), which gives 2020's (ACDF) and 2024's (CDEF) real
+  /// pairings; the other rows are the search's, not checked against the
+  /// regulations. Null only if no plan exists, which no four groups give.
+  static Map<String, String>? europeSlotThirds(Set<String> thirdsFrom) {
+    if (thirdsFrom.length != europeThirdSlots.length) return null;
+    final groups = thirdsFrom.toList()..sort();
+    final used = <String>{};
+    final out = <String, String>{};
+    bool place(int k) {
+      if (k == europeThirdSlots.length) return true;
+      final slot = europeThirdSlots[k];
+      for (final g in groups) {
+        if (used.contains(g) || !slot.from.contains(g)) continue;
+        used.add(g);
+        out[slot.winnerOf] = g;
+        if (place(k + 1)) return true;
+        used.remove(g);
+        out.remove(slot.winnerOf);
+      }
+      return false;
+    }
+
+    return place(0) ? out : null;
+  }
+
+  /// The round of 16 of a 24-team European Championship (2016 to 2024), in
+  /// bracket order.
+  ///
+  /// 2016: 2A-2C, 1D-3, 1B-3, 1F-2E, 1C-3, 1E-2D, 1A-3, 2B-2F, the thirds
+  /// placed by [thirdPlanOfSix] (1A, 1B, 1C, 1D in turn).
+  ///
+  /// 2020 and 2024: 1B-3, 1A-2C, 1F-3, 2D-2E, 1E-3, 1D-2F, 1C-3, 2A-2B, the
+  /// thirds placed by [europeSlotThirds].
+  static List<(int, int)> europeRoundOf16(
+    ClassicEdition edition,
+    List<List<GroupStanding>> tables, {
+    int seed = 0,
+  }) {
+    final names = edition.groupNames;
+    int pos(String g, int p) => tables[names.indexOf(g)][p].nationId;
+    int w(String g) => pos(g, 0);
+    int r(String g) => pos(g, 1);
+    final thirds = bestThirdsOfSix(edition, tables, seed: seed);
+    if (edition.year <= 2016) {
+      final plan = thirdPlanOfSix[(thirds.keys.toList()..sort()).join()]!;
+      int t(int slot) => thirds[plan[slot]]!;
+      return [
+        (r('A'), r('C')),
+        (w('D'), t(3)),
+        (w('B'), t(1)),
+        (w('F'), r('E')),
+        (w('C'), t(2)),
+        (w('E'), r('D')),
+        (w('A'), t(0)),
+        (r('B'), r('F')),
+      ];
+    }
+    final plan = europeSlotThirds(thirds.keys.toSet())!;
+    int t(String winnerOf) => thirds[plan[winnerOf]!]!;
+    return [
+      (w('B'), t('B')),
+      (w('A'), r('C')),
+      (w('F'), t('F')),
+      (r('D'), r('E')),
+      (w('E'), t('E')),
+      (w('D'), r('F')),
+      (w('C'), t('C')),
+      (r('A'), r('B')),
+    ];
+  }
+
   /// The second-stage groups of 1982 from the first-round [tables] (Group 1
   /// first): each group's teams in its order of play.
   static Map<String, List<int>> secondRoundGroups(
@@ -882,6 +988,8 @@ abstract final class ClassicFormat {
     }
     return edition.hasRoundOf32
         ? roundOf32(edition, tables)
+        : edition.hasBestThirds && edition.isEurope
+        ? europeRoundOf16(edition, tables, seed: seed)
         : edition.hasBestThirds
         ? roundOf16OfSix(edition, tables, seed: seed)
         : roundOf16(edition.year, tables);
@@ -908,9 +1016,10 @@ abstract final class ClassicFormat {
     return null;
   }
 
-  /// The day a replay of [f] is played: the next day, as in 1934.
-  static DateTime replayDate(ClassicFixture f) =>
-      DateTime(f.date.year, f.date.month, f.date.day + 1);
+  /// The day a replay of [f] is played: [gap] days on (the next day, as in
+  /// 1934; two days on for Europe's 1968 final).
+  static DateTime replayDate(ClassicFixture f, {int gap = 1}) =>
+      DateTime(f.date.year, f.date.month, f.date.day + gap);
 
   /// The next round's ties: consecutive winners meet, in bracket order.
   static List<(int, int)> pairWinners(List<int> winners) =>
@@ -933,7 +1042,7 @@ abstract final class ClassicFormat {
       }
       if (f.date.isAfter(latest)) latest = f.date;
     }
-    if (edition.year < 2002) {
+    if (!edition.modernTables) {
       return _eraKnockoutDates(
         edition,
         round,

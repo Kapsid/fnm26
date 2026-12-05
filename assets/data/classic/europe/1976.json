@@ -1,0 +1,95 @@
+{
+ "year": 1976,
+ "free": true,
+ "hosts": [
+  47
+ ],
+ "hostLabel": "yugoslavia",
+ "opener": "1976-06-16",
+ "calendar": {
+  "gaps": [
+   1
+  ],
+  "knockouts": {
+   "SF": [
+    0,
+    1
+   ],
+   "3RD": [
+    3,
+    3
+   ],
+   "FINAL": [
+    4,
+    4
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 47,
+   "city": "Belgrade",
+   "seats": 70000
+  },
+  {
+   "host": 47,
+   "city": "Zagreb",
+   "seats": 55000
+  }
+ ],
+ "openingCity": "Zagreb",
+ "finalCity": "Belgrade",
+ "groups": {},
+ "teams": [
+  {
+   "nation": 215,
+   "code": "TCH",
+   "overall": 85,
+   "star": 90,
+   "depth": 78,
+   "style": "possession"
+  },
+  {
+   "nation": 36,
+   "code": "NED",
+   "overall": 88,
+   "star": 93,
+   "depth": 81,
+   "style": "highPress"
+  },
+  {
+   "nation": 47,
+   "code": "SRB",
+   "overall": 83,
+   "star": 88,
+   "depth": 76,
+   "style": "possession",
+   "display": "yugoslavia",
+   "primary": "#1C3F94",
+   "secondary": "#FFFFFF"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 88,
+   "star": 93,
+   "depth": 81,
+   "style": "direct",
+   "display": "westGermany"
+  }
+ ],
+ "result": {
+  "champion": 215,
+  "runnerUp": 20,
+  "third": 36,
+  "fourth": 47
+ },
+ "winPoints": 2,
+ "bracket": [
+  215,
+  36,
+  47,
+  20
+ ],
+ "series": "europe"
+}

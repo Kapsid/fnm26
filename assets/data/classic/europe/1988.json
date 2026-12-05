@@ -1,0 +1,170 @@
+{
+ "year": 1988,
+ "free": true,
+ "hosts": [
+  20
+ ],
+ "hostLabel": "westGermany",
+ "opener": "1988-06-10",
+ "calendar": {
+  "gaps": [
+   4,
+   3
+  ],
+  "knockouts": {
+   "SF": [
+    11,
+    12
+   ],
+   "FINAL": [
+    15,
+    15
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 20,
+   "city": "Munich",
+   "seats": 69000
+  },
+  {
+   "host": 20,
+   "city": "Stuttgart",
+   "seats": 70000
+  },
+  {
+   "host": 20,
+   "city": "Hamburg",
+   "seats": 60000
+  },
+  {
+   "host": 20,
+   "city": "Düsseldorf",
+   "seats": 68000
+  },
+  {
+   "host": 20,
+   "city": "Gelsenkirchen",
+   "seats": 70000
+  },
+  {
+   "host": 20,
+   "city": "Cologne",
+   "seats": 60000
+  },
+  {
+   "host": 20,
+   "city": "Frankfurt",
+   "seats": 62000
+  },
+  {
+   "host": 20,
+   "city": "Hanover",
+   "seats": 60000
+  }
+ ],
+ "openingCity": "Düsseldorf",
+ "finalCity": "Munich",
+ "groups": {
+  "1": [
+   20,
+   26,
+   13,
+   50
+  ],
+  "2": [
+   14,
+   42,
+   36,
+   44
+  ]
+ },
+ "teams": [
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 86,
+   "star": 91,
+   "depth": 79,
+   "style": "direct",
+   "display": "westGermany"
+  },
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 85,
+   "star": 90,
+   "depth": 78,
+   "style": "defensive"
+  },
+  {
+   "nation": 13,
+   "code": "DEN",
+   "overall": 80,
+   "star": 85,
+   "depth": 73,
+   "style": "balanced"
+  },
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 81,
+   "star": 86,
+   "depth": 74,
+   "style": "possession"
+  },
+  {
+   "nation": 14,
+   "code": "ENG",
+   "overall": 83,
+   "star": 88,
+   "depth": 76,
+   "style": "direct"
+  },
+  {
+   "nation": 42,
+   "code": "IRL",
+   "overall": 77,
+   "star": 82,
+   "depth": 70,
+   "style": "direct"
+  },
+  {
+   "nation": 36,
+   "code": "NED",
+   "overall": 88,
+   "star": 93,
+   "depth": 81,
+   "style": "highPress"
+  },
+  {
+   "nation": 44,
+   "code": "RUS",
+   "overall": 85,
+   "star": 90,
+   "depth": 78,
+   "style": "highPress",
+   "display": "sovietUnion"
+  }
+ ],
+ "result": {
+  "champion": 36,
+  "runnerUp": 44,
+  "third": 20,
+  "fourth": 26
+ },
+ "winPoints": 2,
+ "thirdPlace": false,
+ "knockout": [
+  [
+   "1:1",
+   "2:2"
+  ],
+  [
+   "1:2",
+   "2:1"
+  ]
+ ],
+ "series": "europe"
+}

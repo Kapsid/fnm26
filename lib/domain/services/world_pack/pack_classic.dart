@@ -22,8 +22,9 @@ import 'package:fnm/domain/services/world_pack/pack_rules.dart';
 /// takes. Anything else refuses the file ([read] gives null).
 abstract final class PackClassic {
   /// The most teams and editions a section edits: every edition's every
-  /// team (48 at most) and its stadiums, with room to spare.
-  static const maxEntries = 600;
+  /// team (48 at most) and its stadiums, the World Championship's and the
+  /// European's, with room to spare.
+  static const maxEntries = 1000;
 
   /// The most players one team's edit holds: its generated squad and as
   /// many added again.
@@ -76,7 +77,7 @@ abstract final class PackClassic {
 
   static int? _year(String s) {
     final y = int.tryParse(s);
-    return y != null && ClassicEdition.years.contains(y) ? y : null;
+    return y != null && ClassicEdition.allYears.contains(y) ? y : null;
   }
 
   static bool _int(Object? v, int min, int max) =>

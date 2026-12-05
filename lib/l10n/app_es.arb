@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Una segunda fase de grupos: sus cuatro ganadores pasan a semifinales",
   "classicRuleGoldenGoal": "Gol de oro en la prórroga",
   "paywallBenefitClassicCups": "Todas las copas clásicas: revive también los Campeonatos del Mundo de 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 y 2010, con sus sorteos reales.",
-  "editorClassicBlurb": "Las selecciones de todos los Campeonatos del Mundo pasados: nivel, equipación y jugadores.",
+  "editorClassicBlurb": "Las selecciones de todos los Campeonatos del Mundo y de Europa pasados: nivel, equipación y jugadores.",
   "editorClassicStar": "Mejor jugador",
   "editorClassicDepth": "Banquillo",
   "editorClassicKit": "Colores de la equipación",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (opinión del ojeador)",
   "playerGrowthHistoryTitle": "Evolución por año",
   "playerGrowthHistoryAgeCaps": "{age} años · {caps, plural, one{1 internacionalidad} other{{caps} internacionalidades}}",
-  "playerGrowthHistoryNote": "Media al final de cada temporada; la de esta temporada es la de hoy."
+  "playerGrowthHistoryNote": "Media al final de cada temporada; la de esta temporada es la de hoy.",
+  "classicTabWorld": "Mundo",
+  "classicTabEurope": "Europa",
+  "classicEuropeIntro": "Revive un Campeonato de Europa real: sus anfitriones, su sorteo, su formato. Elige cualquier selección y llévala hasta el final.",
+  "classicEuropeEditionLabel": "Campeonato de Europa {year} · {hosts}",
+  "classicHostsAcrossEurope": "Por toda Europa",
+  "classicNationCis": "CEI",
+  "classicRuleFourTeams": "Cuatro selecciones en la fase final: semifinales y luego la final",
+  "classicRuleGroupsToFinal": "Los dos ganadores de grupo juegan la final y los segundos, el tercer puesto",
+  "classicRuleReplayFinal": "Una final empatada tras la prórroga se vuelve a jugar",
+  "classicRuleSilverGoal": "Gol de plata: quien vaya por delante tras la primera parte de la prórroga gana",
+  "classicEuropeChampionTitle": "¡Campeones de Europa!",
+  "classicEuropeChampionBody": "{nation} gana el Campeonato de Europa {year}."
 }

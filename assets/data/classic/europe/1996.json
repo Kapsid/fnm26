@@ -1,0 +1,257 @@
+{
+ "year": 1996,
+ "free": true,
+ "hosts": [
+  14
+ ],
+ "hostLabel": "england",
+ "opener": "1996-06-08",
+ "calendar": {
+  "gaps": [
+   5,
+   4
+  ],
+  "knockouts": {
+   "QF": [
+    14,
+    15
+   ],
+   "SF": [
+    18,
+    18
+   ],
+   "FINAL": [
+    22,
+    22
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 14,
+   "city": "London",
+   "seats": 76000
+  },
+  {
+   "host": 14,
+   "city": "Manchester",
+   "seats": 55000
+  },
+  {
+   "host": 14,
+   "city": "Liverpool",
+   "seats": 40000
+  },
+  {
+   "host": 14,
+   "city": "Birmingham",
+   "seats": 40000
+  },
+  {
+   "host": 14,
+   "city": "Leeds",
+   "seats": 40000
+  },
+  {
+   "host": 14,
+   "city": "Newcastle",
+   "seats": 36000
+  },
+  {
+   "host": 14,
+   "city": "Sheffield",
+   "seats": 40000
+  },
+  {
+   "host": 14,
+   "city": "Nottingham",
+   "seats": 30000
+  }
+ ],
+ "openingCity": "London",
+ "finalCity": "London",
+ "groups": {
+  "A": [
+   14,
+   52,
+   46,
+   36
+  ],
+  "B": [
+   50,
+   9,
+   18,
+   43
+  ],
+  "C": [
+   20,
+   12,
+   44,
+   26
+  ],
+  "D": [
+   13,
+   41,
+   10,
+   53
+  ]
+ },
+ "teams": [
+  {
+   "nation": 14,
+   "code": "ENG",
+   "overall": 85,
+   "star": 90,
+   "depth": 78,
+   "style": "direct"
+  },
+  {
+   "nation": 52,
+   "code": "SUI",
+   "overall": 76,
+   "star": 81,
+   "depth": 69,
+   "style": "defensive"
+  },
+  {
+   "nation": 46,
+   "code": "SCO",
+   "overall": 77,
+   "star": 82,
+   "depth": 70,
+   "style": "direct"
+  },
+  {
+   "nation": 36,
+   "code": "NED",
+   "overall": 85,
+   "star": 90,
+   "depth": 78,
+   "style": "possession"
+  },
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 84,
+   "star": 89,
+   "depth": 77,
+   "style": "possession"
+  },
+  {
+   "nation": 9,
+   "code": "BUL",
+   "overall": 80,
+   "star": 85,
+   "depth": 73,
+   "style": "counter"
+  },
+  {
+   "nation": 18,
+   "code": "FRA",
+   "overall": 85,
+   "star": 90,
+   "depth": 78,
+   "style": "possession"
+  },
+  {
+   "nation": 43,
+   "code": "ROU",
+   "overall": 80,
+   "star": 85,
+   "depth": 73,
+   "style": "balanced"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 87,
+   "star": 92,
+   "depth": 80,
+   "style": "direct"
+  },
+  {
+   "nation": 12,
+   "code": "CZE",
+   "overall": 81,
+   "star": 86,
+   "depth": 74,
+   "style": "balanced"
+  },
+  {
+   "nation": 44,
+   "code": "RUS",
+   "overall": 80,
+   "star": 85,
+   "depth": 73,
+   "style": "balanced"
+  },
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 86,
+   "star": 91,
+   "depth": 79,
+   "style": "defensive"
+  },
+  {
+   "nation": 13,
+   "code": "DEN",
+   "overall": 80,
+   "star": 85,
+   "depth": 73,
+   "style": "balanced"
+  },
+  {
+   "nation": 41,
+   "code": "POR",
+   "overall": 82,
+   "star": 87,
+   "depth": 75,
+   "style": "flair"
+  },
+  {
+   "nation": 10,
+   "code": "CRO",
+   "overall": 82,
+   "star": 87,
+   "depth": 75,
+   "style": "possession"
+  },
+  {
+   "nation": 53,
+   "code": "TUR",
+   "overall": 74,
+   "star": 79,
+   "depth": 67,
+   "style": "flair"
+  }
+ ],
+ "result": {
+  "champion": 20,
+  "runnerUp": 12,
+  "third": 14,
+  "fourth": 18
+ },
+ "winPoints": 3,
+ "thirdPlace": false,
+ "knockout": [
+  [
+   "1:A",
+   "2:B"
+  ],
+  [
+   "1:C",
+   "2:D"
+  ],
+  [
+   "1:B",
+   "2:A"
+  ],
+  [
+   "1:D",
+   "2:C"
+  ]
+ ],
+ "goldenGoal": true,
+ "series": "europe"
+}

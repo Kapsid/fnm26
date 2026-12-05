@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "दूसरा ग्रुप चरण: इसके चार विजेता सेमीफ़ाइनल में पहुँचते हैं",
   "classicRuleGoldenGoal": "अतिरिक्त समय में गोल्डन गोल",
   "paywallBenefitClassicCups": "हर क्लासिक कप: 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 और 2010 की विश्व चैंपियनशिप भी उनके असली ड्रॉ के साथ फिर से खेलें।",
-  "editorClassicBlurb": "पिछली सभी विश्व चैंपियनशिप की टीमें: ताक़त, किट और खिलाड़ी।",
+  "editorClassicBlurb": "पिछली सभी विश्व और यूरोपीय चैंपियनशिप की टीमें: ताक़त, किट और खिलाड़ी।",
   "editorClassicStar": "सर्वश्रेष्ठ खिलाड़ी",
   "editorClassicDepth": "बेंच",
   "editorClassicKit": "किट के रंग",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (स्काउट की राय)",
   "playerGrowthHistoryTitle": "साल-दर-साल विकास",
   "playerGrowthHistoryAgeCaps": "उम्र {age} · {caps} कैप",
-  "playerGrowthHistoryNote": "हर सीज़न के अंत की ओवरऑल रेटिंग; इस सीज़न की आज की है।"
+  "playerGrowthHistoryNote": "हर सीज़न के अंत की ओवरऑल रेटिंग; इस सीज़न की आज की है।",
+  "classicTabWorld": "विश्व",
+  "classicTabEurope": "यूरोप",
+  "classicEuropeIntro": "एक असली यूरोपीय चैंपियनशिप फिर से खेलें: उसके मेज़बान, उसका ड्रॉ, उसका प्रारूप। कोई भी राष्ट्रीय टीम चुनें और उसे आख़िर तक ले जाएँ।",
+  "classicEuropeEditionLabel": "यूरोपीय चैंपियनशिप {year} · {hosts}",
+  "classicHostsAcrossEurope": "पूरे यूरोप में",
+  "classicNationCis": "सीआईएस",
+  "classicRuleFourTeams": "फ़ाइनल दौर में चार टीमें: सेमीफ़ाइनल, फिर फ़ाइनल",
+  "classicRuleGroupsToFinal": "दोनों ग्रुप विजेता फ़ाइनल में भिड़ते हैं, उपविजेता तीसरे स्थान के लिए खेलते हैं",
+  "classicRuleReplayFinal": "अतिरिक्त समय के बाद बराबरी पर रहा फ़ाइनल दोबारा खेला जाता है",
+  "classicRuleSilverGoal": "सिल्वर गोल: अतिरिक्त समय के पहले हाफ़ के बाद आगे रहने वाली टीम जीतती है",
+  "classicEuropeChampionTitle": "यूरोपीय चैंपियन!",
+  "classicEuropeChampionBody": "{nation} ने यूरोपीय चैंपियनशिप {year} जीती।"
 }

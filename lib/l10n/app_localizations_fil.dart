@@ -19579,7 +19579,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Ang mga koponan ng bawat nakaraang Kampeonato ng Mundo: lakas, uniporme at mga manlalaro.';
+      'Ang mga koponan ng bawat nakaraang Kampeonato ng Mundo at ng Europa: lakas, uniporme at mga manlalaro.';
 
   @override
   String get editorClassicStar => 'Pinakamahusay na manlalaro';
@@ -21154,4 +21154,49 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Overall sa dulo ng bawat season; ngayong season, ang sa ngayon.';
+
+  @override
+  String get classicTabWorld => 'Mundo';
+
+  @override
+  String get classicTabEurope => 'Europa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Laruing muli ang isang tunay na Kampeonato ng Europa: ang mga host, ang draw, ang format. Pumili ng kahit anong pambansang koponan at dalhin ito hanggang dulo.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Kampeonato ng Europa $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Sa buong Europa';
+
+  @override
+  String get classicNationCis => 'CIS';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Apat na koponan sa finals: semi-finals, saka ang final';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Maghaharap sa final ang dalawang nanguna sa grupo, at sa ikatlong puwesto ang mga pumangalawa';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Inuulit ang final na tabla pa rin pagkatapos ng extra time';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Silver goal: panalo ang nangunguna pagkatapos ng unang hati ng extra time';
+
+  @override
+  String get classicEuropeChampionTitle => 'Mga kampeon ng Europa!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return 'Nanalo ang $nation sa Kampeonato ng Europa $year.';
+  }
 }

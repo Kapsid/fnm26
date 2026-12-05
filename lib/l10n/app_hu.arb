@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Második csoportkör: a négy csoportgyőztes jut az elődöntőbe",
   "classicRuleGoldenGoal": "Aranygól a hosszabbításban",
   "paywallBenefitClassicCups": "Minden klasszikus torna: játszd újra az 1930-as, az 1958-as, az 1962-es, az 1970-es, az 1982-es, az 1986-os, az 1990-es, a 2002-es és a 2010-es világbajnokságot is, a valódi sorsolásokkal.",
-  "editorClassicBlurb": "Az összes korábbi világbajnokság csapatai: erő, mezek és játékosok.",
+  "editorClassicBlurb": "Az összes korábbi világ- és Európa-bajnokság csapatai: erő, mezek és játékosok.",
   "editorClassicStar": "Legjobb játékos",
   "editorClassicDepth": "Kispad",
   "editorClassicKit": "Mezszínek",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (a megfigyelő véleménye)",
   "playerGrowthHistoryTitle": "Fejlődés évről évre",
   "playerGrowthHistoryAgeCaps": "{age} éves · {caps} válogatottság",
-  "playerGrowthHistoryNote": "Összesített érték minden szezon végén; az ideinél a mai."
+  "playerGrowthHistoryNote": "Összesített érték minden szezon végén; az ideinél a mai.",
+  "classicTabWorld": "Világ",
+  "classicTabEurope": "Európa",
+  "classicEuropeIntro": "Játssz újra egy valódi Európa-bajnokságot: a rendezőivel, a sorsolásával, a lebonyolításával. Válassz bármelyik válogatottat, és vidd el egészen a csúcsig.",
+  "classicEuropeEditionLabel": "Európa-bajnokság {year} · {hosts}",
+  "classicHostsAcrossEurope": "Európa-szerte",
+  "classicNationCis": "FÁK",
+  "classicRuleFourTeams": "Négy csapat a zárótornán: elődöntők, majd a döntő",
+  "classicRuleGroupsToFinal": "A két csoportgyőztes játssza a döntőt, a másodikok a harmadik helyért játszanak",
+  "classicRuleReplayFinal": "A hosszabbítás után döntetlen döntőt újrajátsszák",
+  "classicRuleSilverGoal": "Ezüstgól: aki a hosszabbítás első félideje után vezet, nyer",
+  "classicEuropeChampionTitle": "Európa-bajnokok!",
+  "classicEuropeChampionBody": "{nation}: Európa-bajnok, {year}."
 }

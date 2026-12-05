@@ -19659,7 +19659,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Οι ομάδες όλων των περασμένων Παγκόσμιων Πρωταθλημάτων: δύναμη, εμφανίσεις και παίκτες.';
+      'Οι ομάδες όλων των περασμένων Παγκόσμιων και Ευρωπαϊκών Πρωταθλημάτων: δύναμη, εμφανίσεις και παίκτες.';
 
   @override
   String get editorClassicStar => 'Καλύτερος παίκτης';
@@ -21239,4 +21239,49 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Συνολική αξιολόγηση στο τέλος κάθε σεζόν· για αυτή τη σεζόν, η σημερινή.';
+
+  @override
+  String get classicTabWorld => 'Κόσμος';
+
+  @override
+  String get classicTabEurope => 'Ευρώπη';
+
+  @override
+  String get classicEuropeIntro =>
+      'Ξαναπαίξε ένα πραγματικό Ευρωπαϊκό Πρωτάθλημα: τις διοργανώτριες, την κλήρωση, τη μορφή του. Διάλεξε όποια εθνική θέλεις και πήγαινέ την μέχρι το τέλος.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Ευρωπαϊκό Πρωτάθλημα $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Σε όλη την Ευρώπη';
+
+  @override
+  String get classicNationCis => 'ΚΑΚ';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Τέσσερις ομάδες στα τελικά: ημιτελικοί και μετά ο τελικός';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Οι δύο πρώτοι των ομίλων παίζουν στον τελικό, οι δεύτεροι για την τρίτη θέση';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Ο τελικός που μένει ισόπαλος μετά την παράταση επαναλαμβάνεται';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Ασημένιο γκολ: όποιος προηγείται μετά το πρώτο μέρος της παράτασης κερδίζει';
+
+  @override
+  String get classicEuropeChampionTitle => 'Πρωταθλητές Ευρώπης!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation: πρωταθλητής Ευρώπης $year.';
+  }
 }

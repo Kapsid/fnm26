@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Peringkat kumpulan kedua: empat juaranya mara ke separuh akhir",
   "classicRuleGoldenGoal": "Gol emas pada masa tambahan",
   "paywallBenefitClassicCups": "Setiap kejohanan klasik: main semula juga Kejohanan Dunia 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 dan 2010, dengan cabutan undi sebenar.",
-  "editorClassicBlurb": "Pasukan setiap Kejohanan Dunia yang lalu: kekuatan, jersi dan pemain.",
+  "editorClassicBlurb": "Pasukan setiap Kejohanan Dunia dan Kejohanan Eropah yang lalu: kekuatan, jersi dan pemain.",
   "editorClassicStar": "Pemain terbaik",
   "editorClassicDepth": "Simpanan",
   "editorClassicKit": "Warna jersi",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (pandangan peninjau)",
   "playerGrowthHistoryTitle": "Perkembangan mengikut tahun",
   "playerGrowthHistoryAgeCaps": "Umur {age} · {caps} penampilan",
-  "playerGrowthHistoryNote": "Keseluruhan pada akhir setiap musim; musim ini ialah hari ini."
+  "playerGrowthHistoryNote": "Keseluruhan pada akhir setiap musim; musim ini ialah hari ini.",
+  "classicTabWorld": "Dunia",
+  "classicTabEurope": "Eropah",
+  "classicEuropeIntro": "Main semula Kejohanan Eropah yang sebenar: tuan rumahnya, cabutan undinya, formatnya. Pilih mana-mana pasukan kebangsaan dan bawanya hingga ke puncak.",
+  "classicEuropeEditionLabel": "Kejohanan Eropah {year} · {hosts}",
+  "classicHostsAcrossEurope": "Di seluruh Eropah",
+  "classicNationCis": "CIS",
+  "classicRuleFourTeams": "Empat pasukan di pusingan akhir: separuh akhir, kemudian final",
+  "classicRuleGroupsToFinal": "Dua juara kumpulan bertemu di final, naib juara merebut tempat ketiga",
+  "classicRuleReplayFinal": "Final yang seri selepas masa tambahan diulang",
+  "classicRuleSilverGoal": "Gol perak: pasukan yang mendahului selepas separuh pertama masa tambahan menang",
+  "classicEuropeChampionTitle": "Juara Eropah!",
+  "classicEuropeChampionBody": "{nation} menjuarai Kejohanan Eropah {year}."
 }

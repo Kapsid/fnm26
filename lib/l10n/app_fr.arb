@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Une deuxième phase de groupes : ses quatre vainqueurs vont en demi-finale",
   "classicRuleGoldenGoal": "But en or en prolongation",
   "paywallBenefitClassicCups": "Toutes les coupes classiques : rejouez aussi les Championnats du monde 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 et 2010, avec leurs vrais tirages.",
-  "editorClassicBlurb": "Les équipes de tous les Championnats du monde passés : force, maillots et joueurs.",
+  "editorClassicBlurb": "Les équipes de tous les Championnats du monde et d’Europe passés : force, maillots et joueurs.",
   "editorClassicStar": "Meilleur joueur",
   "editorClassicDepth": "Banc",
   "editorClassicKit": "Couleurs du maillot",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (avis du recruteur)",
   "playerGrowthHistoryTitle": "Progression par année",
   "playerGrowthHistoryAgeCaps": "{age} ans · {caps} sél.",
-  "playerGrowthHistoryNote": "Note globale en fin de saison ; pour cette saison, celle d'aujourd'hui."
+  "playerGrowthHistoryNote": "Note globale en fin de saison ; pour cette saison, celle d'aujourd'hui.",
+  "classicTabWorld": "Monde",
+  "classicTabEurope": "Europe",
+  "classicEuropeIntro": "Rejouez un vrai Championnat d’Europe : ses pays hôtes, son tirage, son format. Choisissez n'importe quelle nation et menez-la jusqu'au bout.",
+  "classicEuropeEditionLabel": "Championnat d’Europe {year} · {hosts}",
+  "classicHostsAcrossEurope": "À travers l’Europe",
+  "classicNationCis": "CEI",
+  "classicRuleFourTeams": "Quatre équipes en phase finale : demi-finales, puis la finale",
+  "classicRuleGroupsToFinal": "Les deux vainqueurs de groupe jouent la finale, les deuxièmes la troisième place",
+  "classicRuleReplayFinal": "Une finale à égalité après prolongation est rejouée",
+  "classicRuleSilverGoal": "But en argent : l’équipe qui mène après la première période de la prolongation gagne",
+  "classicEuropeChampionTitle": "Champions d’Europe !",
+  "classicEuropeChampionBody": "{nation} remporte le Championnat d’Europe {year}."
 }

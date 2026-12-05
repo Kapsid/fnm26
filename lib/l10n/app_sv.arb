@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Ett andra gruppspel: de fyra gruppvinnarna går till semifinal",
   "classicRuleGoldenGoal": "Golden goal i förlängningen",
   "paywallBenefitClassicCups": "Alla klassiska turneringar: spela också om världsmästerskapen 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 och 2010, med de riktiga lottningarna.",
-  "editorClassicBlurb": "Lagen från alla tidigare världsmästerskap: styrka, matchställ och spelare.",
+  "editorClassicBlurb": "Lagen från alla tidigare världs- och europamästerskap: styrka, matchställ och spelare.",
   "editorClassicStar": "Bästa spelare",
   "editorClassicDepth": "Bänk",
   "editorClassicKit": "Matchställets färger",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (scoutens syn)",
   "playerGrowthHistoryTitle": "Utveckling år för år",
   "playerGrowthHistoryAgeCaps": "Ålder {age} · {caps, plural, one{1 landskamp} other{{caps} landskamper}}",
-  "playerGrowthHistoryNote": "Totalbetyg i slutet av varje säsong; för den här säsongen dagens."
+  "playerGrowthHistoryNote": "Totalbetyg i slutet av varje säsong; för den här säsongen dagens.",
+  "classicTabWorld": "Världen",
+  "classicTabEurope": "Europa",
+  "classicEuropeIntro": "Spela om ett riktigt europamästerskap: värdländerna, lottningen, formatet. Välj vilken nation du vill och ta den hela vägen.",
+  "classicEuropeEditionLabel": "Europamästerskapet {year} · {hosts}",
+  "classicHostsAcrossEurope": "Över hela Europa",
+  "classicNationCis": "OSS",
+  "classicRuleFourTeams": "Fyra lag i slutspelet: semifinaler, sedan finalen",
+  "classicRuleGroupsToFinal": "De två gruppvinnarna möts i finalen, tvåorna spelar om tredjeplatsen",
+  "classicRuleReplayFinal": "En final som är oavgjord efter förlängning spelas om",
+  "classicRuleSilverGoal": "Silver goal: laget som leder efter första förlängningsperioden vinner",
+  "classicEuropeChampionTitle": "Europamästare!",
+  "classicEuropeChampionBody": "{nation} vinner Europamästerskapet {year}."
 }

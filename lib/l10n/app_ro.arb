@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "O a doua fază a grupelor: cele patru câștigătoare ajung în semifinale",
   "classicRuleGoldenGoal": "Golul de aur în prelungiri",
   "paywallBenefitClassicCups": "Toate cupele clasice: rejoacă și Campionatele Mondiale din 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 și 2010, cu tragerile lor la sorți reale.",
-  "editorClassicBlurb": "Echipele tuturor Campionatelor Mondiale trecute: forță, echipamente și jucători.",
+  "editorClassicBlurb": "Echipele tuturor Campionatelor Mondiale și Europene trecute: forță, echipamente și jucători.",
   "editorClassicStar": "Cel mai bun jucător",
   "editorClassicDepth": "Banca de rezerve",
   "editorClassicKit": "Culorile echipamentului",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (părerea scoutului)",
   "playerGrowthHistoryTitle": "Evoluția pe ani",
   "playerGrowthHistoryAgeCaps": "{age} ani · {caps, plural, one{1 selecție} few{{caps} selecții} other{{caps} de selecții}}",
-  "playerGrowthHistoryNote": "Nota generală la finalul fiecărui sezon; pentru sezonul acesta, cea de azi."
+  "playerGrowthHistoryNote": "Nota generală la finalul fiecărui sezon; pentru sezonul acesta, cea de azi.",
+  "classicTabWorld": "Lume",
+  "classicTabEurope": "Europa",
+  "classicEuropeIntro": "Rejoacă un Campionat European real: gazdele, tragerea la sorți, formatul. Alege orice națională și du-o până la capăt.",
+  "classicEuropeEditionLabel": "Campionatul European {year} · {hosts}",
+  "classicHostsAcrossEurope": "În toată Europa",
+  "classicNationCis": "CSI",
+  "classicRuleFourTeams": "Patru echipe la turneul final: semifinale, apoi finala",
+  "classicRuleGroupsToFinal": "Câștigătoarele celor două grupe joacă finala, ocupantele locului doi joacă pentru locul trei",
+  "classicRuleReplayFinal": "O finală egală după prelungiri se rejoacă",
+  "classicRuleSilverGoal": "Golul de argint: echipa aflată în avantaj după prima repriză de prelungiri câștigă",
+  "classicEuropeChampionTitle": "Campioni europeni!",
+  "classicEuropeChampionBody": "{nation} câștigă Campionatul European {year}."
 }

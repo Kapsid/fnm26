@@ -106,7 +106,7 @@ class _ClassicEditionScreenState extends ConsumerState<ClassicEditionScreen> {
       body: SafeArea(
         top: false,
         child: switch (world) {
-          AsyncData(:final value) when value.years.contains(year) =>
+          AsyncData(:final value) when value.allYears.contains(year) =>
             _EditionBody(world: value, edition: value.edition(year)),
           AsyncData() => Center(child: Text(l.classicNoRun)),
           AsyncError(:final error) => AppErrorState(message: '$error'),

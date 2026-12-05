@@ -23,13 +23,30 @@ import 'package:go_router/go_router.dart';
 
 part 'classic_medals_tablet_layout.dart';
 
-/// Every medal: the medals across all editions, then each edition's own
-/// (only [year]'s when one is given), each with its progress count. An
-/// edition that needs Unlimited shows its medals locked.
+/// Every medal of one championship ([series]: the World's or Europe's): the
+/// medals across its editions, then each edition's own (only [year]'s when
+/// one is given), each with its progress count. An edition that needs
+/// Unlimited shows its medals locked.
 class ClassicMedalsScreen extends ConsumerWidget {
-  const ClassicMedalsScreen({this.year, super.key});
+  const ClassicMedalsScreen({this.year, this.series, super.key});
 
   final int? year;
+
+  /// The championship whose medals are shown: [year]'s when one is given,
+  /// else this, else the one the Classic Cups list was last on.
+  final ClassicSeries? series;
+
+  /// The championship the screen shows.
+  static ClassicSeries seriesFor(WidgetRef ref, int? year, ClassicSeries? s) =>
+      year != null
+      ? ClassicEdition.seriesOf(year)
+      : s ?? ref.watch(classicSeriesProvider);
+
+  /// The heading of the medals across [series]' editions.
+  static String overallHeading(AppLocalizations l, ClassicSeries series) =>
+      series == ClassicSeries.world
+      ? l.classicMedalsAll
+      : '${l.classicMedalsAll} · ${classicSeriesLabel(l, series)}';
 
   static Key editionMedalKey(int year, EditionMedal m) =>
       Key('classicMedal.$year.${m.name}');
@@ -41,8 +58,11 @@ class ClassicMedalsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (useTabletLayout(context, ref)) return _MedalsTabletLayout(year: year);
+    if (useTabletLayout(context, ref)) {
+      return _MedalsTabletLayout(year: year, series: this.series);
+    }
     final l = AppLocalizations.of(context);
+    final series = seriesFor(ref, year, this.series);
     final world = ref.watch(classicWorldProvider).valueOrNull;
     final records = ref.watch(classicRecordsProvider).valueOrNull;
     Widget body;
@@ -50,11 +70,11 @@ class ClassicMedalsScreen extends ConsumerWidget {
       body = const Center(child: CircularProgressIndicator());
     } else {
       final years = [
-        for (final y in world.years)
+        for (final y in world.yearsOf(series))
           if (year == null || y == year) y,
       ];
       final overall = ClassicMedals.overall(
-        [for (final y in world.years) world.edition(y)],
+        [for (final y in world.yearsOf(series)) world.edition(y)],
         records,
         world.confederationOf,
       );
@@ -63,8 +83,8 @@ class ClassicMedalsScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(AppSpacing.marginMobile),
           children: [
             if (year == null) ...[
-              _Heading(l.classicMedalsAll),
-              for (final m in OverallMedal.values)
+              _Heading(overallHeading(l, series)),
+              for (final m in ClassicMedals.overallOf(series))
                 _MedalRow(
                   key: overallMedalKey(m),
                   words: overallMedalWords(l, m),
@@ -148,7 +168,8 @@ class _EditionMedals extends ConsumerWidget {
       records,
       world.confederationOf,
     );
-    final earned = locked ? 0 : medals.values.where((m) => m.earned).length;
+    final awarded = ClassicMedals.medalsOf(edition);
+    final earned = locked ? 0 : awarded.where((m) => medals[m]!.earned).length;
     List<Widget> rows(List<Widget> medalRows) => wide
         ? [ClassicTileWrap(minTileWidth: 300, children: medalRows)]
         : medalRows;
@@ -174,7 +195,7 @@ class _EditionMedals extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                   child: Text(
-                    l.classicMedalsProgress(earned, medals.length),
+                    l.classicMedalsProgress(earned, awarded.length),
                     style: AppTypography.labelSmall.copyWith(
                       color: Colors.white,
                     ),
@@ -185,7 +206,7 @@ class _EditionMedals extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.xs),
           ...rows([
-            for (final m in EditionMedal.values)
+            for (final m in awarded)
               _MedalRow(
                 key: ClassicMedalsScreen.editionMedalKey(edition.year, m),
                 words: editionMedalWords(

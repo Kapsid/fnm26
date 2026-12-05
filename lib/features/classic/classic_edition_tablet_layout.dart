@@ -34,11 +34,12 @@ class _EditionTabletLayout extends ConsumerWidget {
         onPressed: () => context.go('${Routes.classicMedals}?year=$year'),
       ),
       child: switch (world) {
-        AsyncData(:final value) when value.years.contains(year) => _EditionBody(
-          world: value,
-          edition: value.edition(year),
-          wide: true,
-        ),
+        AsyncData(:final value) when value.allYears.contains(year) =>
+          _EditionBody(
+            world: value,
+            edition: value.edition(year),
+            wide: true,
+          ),
         AsyncData() => Center(child: Text(l.classicNoRun)),
         AsyncError(:final error) => AppErrorState(message: '$error'),
         _ => const Center(child: CircularProgressIndicator()),

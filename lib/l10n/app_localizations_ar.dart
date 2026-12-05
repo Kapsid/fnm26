@@ -19875,7 +19875,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'منتخبات كل بطولات العالم السابقة: القوة، والأطقم، واللاعبون.';
+      'منتخبات كل بطولات العالم وأوروبا السابقة: القوة، والأطقم، واللاعبون.';
 
   @override
   String get editorClassicStar => 'أفضل لاعب';
@@ -21453,4 +21453,49 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'التقييم في نهاية كل موسم، وتقييم هذا الموسم هو تقييم اليوم.';
+
+  @override
+  String get classicTabWorld => 'العالم';
+
+  @override
+  String get classicTabEurope => 'أوروبا';
+
+  @override
+  String get classicEuropeIntro =>
+      'أعد خوض بطولة أوروبا حقيقية: مستضيفوها، وقرعتها، ونظامها. اختر أي منتخب وامضِ به حتى النهاية.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'بطولة أوروبا $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'في أنحاء أوروبا';
+
+  @override
+  String get classicNationCis => 'رابطة الدول المستقلة';
+
+  @override
+  String get classicRuleFourTeams =>
+      'أربعة منتخبات في النهائيات: نصف النهائي ثم النهائي';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'يلتقي متصدرا المجموعتين في النهائي، ويتنافس الوصيفان على المركز الثالث';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'يُعاد النهائي إذا انتهى الوقت الإضافي بالتعادل';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'الهدف الفضي: يفوز المتقدم بعد الشوط الأول من الوقت الإضافي';
+
+  @override
+  String get classicEuropeChampionTitle => 'أبطال أوروبا!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation يفوز ببطولة أوروبا $year.';
+  }
 }

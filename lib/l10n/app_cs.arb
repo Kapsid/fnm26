@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Druhá skupinová fáze: její čtyři vítězové jdou do semifinále",
   "classicRuleGoldenGoal": "Zlatý gól v prodloužení",
   "paywallBenefitClassicCups": "Všechny klasické poháry: zahrajte si znovu i mistrovství světa 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 a 2010 se skutečnými losy.",
-  "editorClassicBlurb": "Týmy všech minulých mistrovství světa: síla, dresy a hráči.",
+  "editorClassicBlurb": "Týmy všech minulých mistrovství světa a Evropy: síla, dresy a hráči.",
   "editorClassicStar": "Nejlepší hráč",
   "editorClassicDepth": "Lavička",
   "editorClassicKit": "Barvy dresů",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (názor skauta)",
   "playerGrowthHistoryTitle": "Vývoj po letech",
   "playerGrowthHistoryAgeCaps": "Věk {age} · {caps, plural, one{1 start} few{{caps} starty} other{{caps} startů}}",
-  "playerGrowthHistoryNote": "Hodnocení na konci každé sezóny; u této sezóny dnešní."
+  "playerGrowthHistoryNote": "Hodnocení na konci každé sezóny; u této sezóny dnešní.",
+  "classicTabWorld": "Svět",
+  "classicTabEurope": "Evropa",
+  "classicEuropeIntro": "Zahrajte si znovu skutečné mistrovství Evropy: jeho pořadatele, los i formát. Vyberte si jakýkoli tým a dotáhněte ho až na vrchol.",
+  "classicEuropeEditionLabel": "Mistrovství Evropy {year} · {hosts}",
+  "classicHostsAcrossEurope": "Napříč Evropou",
+  "classicNationCis": "SNS",
+  "classicRuleFourTeams": "Čtyři týmy na závěrečném turnaji: semifinále, pak finále",
+  "classicRuleGroupsToFinal": "Vítězové obou skupin hrají finále, druzí hrají o třetí místo",
+  "classicRuleReplayFinal": "Finále nerozhodnuté ani po prodloužení se opakuje",
+  "classicRuleSilverGoal": "Stříbrný gól: kdo vede po první půli prodloužení, vyhrává",
+  "classicEuropeChampionTitle": "Mistři Evropy!",
+  "classicEuropeChampionBody": "{nation}: mistři Evropy {year}."
 }

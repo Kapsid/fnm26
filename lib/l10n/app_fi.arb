@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Toinen alkulohkovaihe: sen neljä voittajaa pääsevät välieriin",
   "classicRuleGoldenGoal": "Kultainen maali jatkoajalla",
   "paywallBenefitClassicCups": "Kaikki klassikkoturnaukset: pelaa myös vuosien 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 ja 2010 MM-kisat uudelleen todellisilla arvonnoilla.",
-  "editorClassicBlurb": "Kaikkien menneiden MM-kisojen joukkueet: vahvuus, peliasut ja pelaajat.",
+  "editorClassicBlurb": "Kaikkien menneiden MM- ja EM-kisojen joukkueet: vahvuus, peliasut ja pelaajat.",
   "editorClassicStar": "Paras pelaaja",
   "editorClassicDepth": "Penkki",
   "editorClassicKit": "Peliasun värit",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (kykyjenetsijän näkemys)",
   "playerGrowthHistoryTitle": "Kehitys vuosittain",
   "playerGrowthHistoryAgeCaps": "Ikä {age} · {caps, plural, one{1 maaottelu} other{{caps} maaottelua}}",
-  "playerGrowthHistoryNote": "Kokonaistaso kunkin kauden lopussa; tämän kauden kohdalla tämän päivän."
+  "playerGrowthHistoryNote": "Kokonaistaso kunkin kauden lopussa; tämän kauden kohdalla tämän päivän.",
+  "classicTabWorld": "Maailma",
+  "classicTabEurope": "Eurooppa",
+  "classicEuropeIntro": "Pelaa todellinen EM-turnaus uudelleen: isännät, arvonta ja formaatti. Valitse mikä tahansa maa ja vie se loppuun asti.",
+  "classicEuropeEditionLabel": "EM-kisat {year} · {hosts}",
+  "classicHostsAcrossEurope": "Ympäri Euroopan",
+  "classicNationCis": "IVY",
+  "classicRuleFourTeams": "Neljä joukkuetta lopputurnauksessa: välierät ja sitten finaali",
+  "classicRuleGroupsToFinal": "Lohkovoittajat kohtaavat finaalissa, kakkoset pelaavat pronssista",
+  "classicRuleReplayFinal": "Jatkoajan jälkeen tasan päättynyt finaali pelataan uudelleen",
+  "classicRuleSilverGoal": "Hopeinen maali: jatkoajan ensimmäisen puoliajan jälkeen johtava voittaa",
+  "classicEuropeChampionTitle": "Euroopan mestarit!",
+  "classicEuropeChampionBody": "{nation}: EM-kisojen {year} voittaja."
 }

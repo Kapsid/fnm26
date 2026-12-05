@@ -19653,7 +19653,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'De teams van alle vorige Wereldkampioenschappen: sterkte, tenues en spelers.';
+      'De teams van alle vorige Wereld- en Europese Kampioenschappen: sterkte, tenues en spelers.';
 
   @override
   String get editorClassicStar => 'Beste speler';
@@ -21224,4 +21224,49 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Totaal aan het eind van elk seizoen; voor dit seizoen dat van vandaag.';
+
+  @override
+  String get classicTabWorld => 'Wereld';
+
+  @override
+  String get classicTabEurope => 'Europa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Speel een echt Europees Kampioenschap opnieuw: de gastlanden, de loting, het format. Kies elk land dat je wilt en leid het helemaal naar de top.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Europees Kampioenschap $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Door heel Europa';
+
+  @override
+  String get classicNationCis => 'GOS';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Vier teams in de eindronde: halve finales, dan de finale';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'De twee groepswinnaars spelen de finale, de nummers twee om de derde plaats';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Een finale die na verlenging gelijk is, wordt overgespeeld';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Silver goal: wie na de eerste helft van de verlenging voorstaat, wint';
+
+  @override
+  String get classicEuropeChampionTitle => 'Europees kampioen!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation wint het Europees Kampioenschap $year.';
+  }
 }

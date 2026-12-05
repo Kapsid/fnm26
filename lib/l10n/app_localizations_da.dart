@@ -19553,7 +19553,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Holdene fra alle tidligere verdensmesterskaber: styrke, dragter og spillere.';
+      'Holdene fra alle tidligere verdens- og europamesterskaber: styrke, dragter og spillere.';
 
   @override
   String get editorClassicStar => 'Bedste spiller';
@@ -21122,4 +21122,49 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Samlet vurdering ved hver sæsons afslutning; denne sæsons er dagens.';
+
+  @override
+  String get classicTabWorld => 'Verden';
+
+  @override
+  String get classicTabEurope => 'Europa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Spil et rigtigt europamesterskab igen: værterne, lodtrækningen, formatet. Vælg en hvilken som helst nation, og før den hele vejen.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Europamesterskabet $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'På tværs af Europa';
+
+  @override
+  String get classicNationCis => 'SNG';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Fire hold ved slutrunden: semifinaler, så finalen';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'De to gruppevindere mødes i finalen, toerne spiller om tredjepladsen';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'En finale uafgjort efter forlænget spilletid spilles om';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Silver goal: fører et hold efter første halvleg af forlængelsen, vinder det';
+
+  @override
+  String get classicEuropeChampionTitle => 'Europamestre!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation vinder Europamesterskabet $year.';
+  }
 }

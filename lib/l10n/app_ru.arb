@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Второй групповой этап: четыре победителя выходят в полуфинал",
   "classicRuleGoldenGoal": "Золотой гол в дополнительное время",
   "paywallBenefitClassicCups": "Все классические кубки: переиграй также чемпионаты мира 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 и 2010 годов с их настоящими жеребьёвками.",
-  "editorClassicBlurb": "Команды всех прошлых чемпионатов мира: сила, форма и игроки.",
+  "editorClassicBlurb": "Команды всех прошлых чемпионатов мира и Европы: сила, форма и игроки.",
   "editorClassicStar": "Лучший игрок",
   "editorClassicDepth": "Скамейка",
   "editorClassicKit": "Цвета формы",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (мнение скаута)",
   "playerGrowthHistoryTitle": "Развитие по годам",
   "playerGrowthHistoryAgeCaps": "Возраст {age} · {caps, plural, one{{caps} матч} few{{caps} матча} many{{caps} матчей} other{{caps} матча}}",
-  "playerGrowthHistoryNote": "Общий рейтинг в конце каждого сезона; за этот сезон сегодняшний."
+  "playerGrowthHistoryNote": "Общий рейтинг в конце каждого сезона; за этот сезон сегодняшний.",
+  "classicTabWorld": "Мир",
+  "classicTabEurope": "Европа",
+  "classicEuropeIntro": "Переиграй настоящий чемпионат Европы: его хозяев, его жеребьёвку, его формат. Выбери любую сборную и пройди с ней до конца.",
+  "classicEuropeEditionLabel": "Чемпионат Европы {year} · {hosts}",
+  "classicHostsAcrossEurope": "По всей Европе",
+  "classicNationCis": "СНГ",
+  "classicRuleFourTeams": "Четыре команды в финальном турнире: полуфиналы, затем финал",
+  "classicRuleGroupsToFinal": "Победители двух групп играют в финале, вторые команды разыгрывают третье место",
+  "classicRuleReplayFinal": "Финал, закончившийся вничью после дополнительного времени, переигрывается",
+  "classicRuleSilverGoal": "Серебряный гол: команда, ведущая после первого тайма дополнительного времени, побеждает",
+  "classicEuropeChampionTitle": "Чемпионы Европы!",
+  "classicEuropeChampionBody": "{nation} выигрывает чемпионат Европы {year}."
 }

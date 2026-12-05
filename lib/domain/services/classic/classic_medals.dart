@@ -103,9 +103,32 @@ abstract final class ClassicMedals {
   }
 
   /// How many different nations the collection medal of [edition] needs
-  /// to win it with: ten, or twelve in a field of 48.
-  static int collectionTarget(ClassicEdition edition) =>
-      edition.hasRoundOf32 ? 12 : 10;
+  /// to win it with: ten, or twelve in a field of 48; every one of a field
+  /// of four and six of a field of eight (Europe's early finals).
+  static int collectionTarget(ClassicEdition edition) => edition.hasRoundOf32
+      ? 12
+      : edition.fieldSize <= 4
+      ? edition.fieldSize
+      : edition.fieldSize <= 8
+      ? 6
+      : 10;
+
+  /// The medals [edition] awards: all of them, but for a field from one
+  /// confederation (every European edition), whose "every continent" is
+  /// the champion medal over again.
+  static List<EditionMedal> medalsOf(ClassicEdition edition) => [
+    for (final m in EditionMedal.values)
+      if (m != EditionMedal.continents || !edition.isEurope) m,
+  ];
+
+  /// The medals across the editions of [series]: all of them for the World
+  /// Championship; Europe's leave out the six confederations.
+  static List<OverallMedal> overallOf(ClassicSeries series) => [
+    for (final m in OverallMedal.values)
+      if (m != OverallMedal.everyConfederation ||
+          series == ClassicSeries.world)
+        m,
+  ];
 
   /// The confederations [edition]'s field comes from.
   static Set<Confederation> confederationsOf(
@@ -168,26 +191,30 @@ abstract final class ClassicMedals {
     };
   }
 
-  /// How many of [edition]'s medals are earned.
+  /// How many of [edition]'s medals ([medalsOf]) are earned.
   static int earnedIn(
     ClassicEdition edition,
     List<ClassicRecord> records,
     Confederation? Function(int nationId) confederationOf,
-  ) => ClassicMedals.edition(
-    edition,
-    records,
-    confederationOf,
-  ).values.where((m) => m.earned).length;
+  ) {
+    final all = ClassicMedals.edition(edition, records, confederationOf);
+    return [
+      for (final m in medalsOf(edition))
+        if (all[m]!.earned) m,
+    ].length;
+  }
 
-  /// The medals across every edition in [editions].
+  /// The medals across every edition in [editions]: the runs of those
+  /// editions only (a World Championship's never counts towards Europe's).
   static Map<OverallMedal, MedalProgress> overall(
     List<ClassicEdition> editions,
     List<ClassicRecord> records,
     Confederation? Function(int nationId) confederationOf,
   ) {
+    final years = {for (final e in editions) e.year};
     final wins = [
       for (final r in records)
-        if (r.champion) r,
+        if (r.champion && years.contains(r.year)) r,
     ];
     final yearsWon = {for (final r in wins) r.year};
     final nationsWon = {for (final r in wins) r.nationId};
@@ -206,7 +233,7 @@ abstract final class ClassicMedals {
     final perfect = editions.any(
       (e) =>
           ClassicMedals.earnedIn(e, records, confederationOf) ==
-          EditionMedal.values.length,
+          medalsOf(e).length,
     );
     final n = editions.length;
     return {

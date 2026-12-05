@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/widgets.dart';
 import 'package:fnm/core/routing/app_router.dart';
+import 'package:fnm/domain/services/classic/classic_edition.dart';
 import 'package:fnm/features/classic/classic_cups_screen.dart';
 import 'package:fnm/features/classic/classic_edition_screen.dart';
 import 'package:fnm/features/classic/classic_editor_screen.dart';
@@ -60,7 +61,11 @@ List<GoRoute> classicGoRoutes() {
       path: Routes.classicMedals,
       builder: (context, state) {
         final y = int.tryParse(state.uri.queryParameters['year'] ?? '');
-        final screen = ClassicMedalsScreen(year: y);
+        final s = state.uri.queryParameters['series'];
+        final screen = ClassicMedalsScreen(
+          year: y,
+          series: ClassicSeries.values.where((v) => v.name == s).firstOrNull,
+        );
         // One edition's medals in its colours; all of them in the app's.
         return y == null ? screen : themed(state, screen);
       },

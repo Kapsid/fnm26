@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "รอบแบ่งกลุ่มรอบสอง: แชมป์กลุ่มทั้งสี่เข้ารอบรองชนะเลิศ",
   "classicRuleGoldenGoal": "โกลเดนโกลในช่วงต่อเวลา",
   "paywallBenefitClassicCups": "ทัวร์นาเมนต์คลาสสิกทุกรายการ: เล่นชิงแชมป์โลกปี 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 และ 2010 อีกครั้งด้วยผลจับสลากจริง",
-  "editorClassicBlurb": "ทีมจากชิงแชมป์โลกทุกครั้งที่ผ่านมา: ความแข็งแกร่ง ชุดแข่ง และผู้เล่น",
+  "editorClassicBlurb": "ทีมจากชิงแชมป์โลกและชิงแชมป์ยุโรปทุกครั้งที่ผ่านมา: ความแข็งแกร่ง ชุดแข่ง และผู้เล่น",
   "editorClassicStar": "ผู้เล่นที่ดีที่สุด",
   "editorClassicDepth": "ม้านั่งสำรอง",
   "editorClassicKit": "สีชุดแข่ง",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (ความเห็นแมวมอง)",
   "playerGrowthHistoryTitle": "พัฒนาการรายปี",
   "playerGrowthHistoryAgeCaps": "อายุ {age} · ติดทีมชาติ {caps} นัด",
-  "playerGrowthHistoryNote": "ค่าพลังรวมเมื่อจบแต่ละฤดูกาล ส่วนฤดูกาลนี้คือค่าวันนี้"
+  "playerGrowthHistoryNote": "ค่าพลังรวมเมื่อจบแต่ละฤดูกาล ส่วนฤดูกาลนี้คือค่าวันนี้",
+  "classicTabWorld": "โลก",
+  "classicTabEurope": "ยุโรป",
+  "classicEuropeIntro": "เล่นชิงแชมป์ยุโรปของจริงอีกครั้ง ทั้งเจ้าภาพ การจับสลาก และรูปแบบการแข่งขัน เลือกทีมชาติใดก็ได้แล้วพาไปให้ถึงที่สุด",
+  "classicEuropeEditionLabel": "ชิงแชมป์ยุโรป {year} · {hosts}",
+  "classicHostsAcrossEurope": "ทั่วยุโรป",
+  "classicNationCis": "เครือรัฐเอกราช",
+  "classicRuleFourTeams": "สี่ทีมในรอบสุดท้าย: รอบรองชนะเลิศ แล้วนัดชิง",
+  "classicRuleGroupsToFinal": "แชมป์กลุ่มทั้งสองพบกันในนัดชิง ทีมอันดับสองชิงอันดับสาม",
+  "classicRuleReplayFinal": "นัดชิงที่เสมอหลังต่อเวลาพิเศษต้องแข่งใหม่",
+  "classicRuleSilverGoal": "ซิลเวอร์โกล: ทีมที่นำหลังครึ่งแรกของช่วงต่อเวลาเป็นฝ่ายชนะ",
+  "classicEuropeChampionTitle": "แชมป์ยุโรป!",
+  "classicEuropeChampionBody": "{nation} คว้าแชมป์ชิงแชมป์ยุโรป {year}"
 }

@@ -4876,7 +4876,7 @@
   "classicRuleSecondStage": "دور مجموعات ثانٍ: يتأهل الفائزون الأربعة إلى نصف النهائي",
   "classicRuleGoldenGoal": "الهدف الذهبي في الوقت الإضافي",
   "paywallBenefitClassicCups": "كل الكؤوس الكلاسيكية: أعد خوض بطولات العالم 1930 و1958 و1962 و1970 و1982 و1986 و1990 و2002 و2010 أيضًا، بقرعاتها الحقيقية.",
-  "editorClassicBlurb": "منتخبات كل بطولات العالم السابقة: القوة، والأطقم، واللاعبون.",
+  "editorClassicBlurb": "منتخبات كل بطولات العالم وأوروبا السابقة: القوة، والأطقم، واللاعبون.",
   "editorClassicStar": "أفضل لاعب",
   "editorClassicDepth": "الدكة",
   "editorClassicKit": "ألوان الطقم",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (رأي الكشاف)",
   "playerGrowthHistoryTitle": "التطور عامًا بعد عام",
   "playerGrowthHistoryAgeCaps": "العمر {age} · {caps, plural, zero{{caps} مباراة دولية} one{مباراة دولية واحدة} two{مباراتان دوليتان} few{{caps} مباريات دولية} many{{caps} مباراة دولية} other{{caps} مباراة دولية}}",
-  "playerGrowthHistoryNote": "التقييم في نهاية كل موسم، وتقييم هذا الموسم هو تقييم اليوم."
+  "playerGrowthHistoryNote": "التقييم في نهاية كل موسم، وتقييم هذا الموسم هو تقييم اليوم.",
+  "classicTabWorld": "العالم",
+  "classicTabEurope": "أوروبا",
+  "classicEuropeIntro": "أعد خوض بطولة أوروبا حقيقية: مستضيفوها، وقرعتها، ونظامها. اختر أي منتخب وامضِ به حتى النهاية.",
+  "classicEuropeEditionLabel": "بطولة أوروبا {year} · {hosts}",
+  "classicHostsAcrossEurope": "في أنحاء أوروبا",
+  "classicNationCis": "رابطة الدول المستقلة",
+  "classicRuleFourTeams": "أربعة منتخبات في النهائيات: نصف النهائي ثم النهائي",
+  "classicRuleGroupsToFinal": "يلتقي متصدرا المجموعتين في النهائي، ويتنافس الوصيفان على المركز الثالث",
+  "classicRuleReplayFinal": "يُعاد النهائي إذا انتهى الوقت الإضافي بالتعادل",
+  "classicRuleSilverGoal": "الهدف الفضي: يفوز المتقدم بعد الشوط الأول من الوقت الإضافي",
+  "classicEuropeChampionTitle": "أبطال أوروبا!",
+  "classicEuropeChampionBody": "{nation} يفوز ببطولة أوروبا {year}."
 }

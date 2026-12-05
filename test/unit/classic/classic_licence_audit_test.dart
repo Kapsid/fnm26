@@ -52,6 +52,10 @@ void main() {
     'مونديال',
     'فيفا',
     'mascot',
+    // The European organiser and its tournament's trademarked short names.
+    'uefa',
+    'eurocopa',
+    'eurocup',
     '™',
     '®',
   ];
@@ -67,6 +71,14 @@ void main() {
     return true;
   }
 
+  /// "Euro" (or "Евро", "Ευρώ") as a word of its own, the European
+  /// tournament's trademarked short name; inside "European", "Europe",
+  /// "Europameisterschaft" or "Европы" it is the generic word and allowed.
+  final euroWord = RegExp(
+    r'(^|[^\p{L}])(euro|евро|ευρώ|ευρω)($|[^\p{L}])',
+    unicode: true,
+  );
+
   List<File> files(String dir, String ext) => [
     for (final f in Directory(dir).listSync(recursive: true))
       if (f is File && f.path.endsWith(ext)) f,
@@ -74,13 +86,15 @@ void main() {
 
   test('the edition files carry no trademark and no person', () {
     final assets = files('assets/data/classic', '.json');
-    expect(assets, hasLength(23));
+    // The World Championship's 23 editions and the European's 17.
+    expect(assets, hasLength(40));
     for (final f in assets) {
       final text = f.readAsStringSync();
       final lower = text.toLowerCase();
       for (final w in forbiddenEverywhere) {
         expect(lower.contains(w), isFalse, reason: '${f.path}: "$w"');
       }
+      expect(euroWord.hasMatch(lower), isFalse, reason: f.path);
       // Nations, hosts, cities and numbers only: no player and no ground
       // names (the grounds' names are the game's own, made at runtime).
       expect(text.contains('"name"'), isFalse, reason: f.path);
@@ -91,8 +105,8 @@ void main() {
     }
   });
 
-  test('the new copy in every language says World Championship, never '
-      'the trademark', () {
+  test('the new copy in every language says World Championship or '
+      'European Championship, never the trademark', () {
     final arbs = files('lib/l10n', '.arb');
     expect(arbs, hasLength(supportedLanguageCodes.length));
     for (final f in arbs) {
@@ -114,6 +128,7 @@ void main() {
           expect(lower.contains(w), isFalse, reason: '$lang $k: "$w"');
         }
         expect(mundialAbuse(lang, v), isFalse, reason: '$lang $k');
+        expect(euroWord.hasMatch(lower), isFalse, reason: '$lang $k: euro');
         expect(v.contains('—'), isFalse, reason: '$lang $k: em dash');
       }
       // The edition label names the tournament as the game does elsewhere.
@@ -121,6 +136,14 @@ void main() {
         ours['classicEditionLabel'],
         contains(arb['compWorldCup']! as String),
         reason: lang,
+      );
+      // So does Europe's, with the game's own generic name for it.
+      final europe = ours['classicEuropeEditionLabel']!;
+      expect(
+        europe.contains(arb['compEuropeanChampionship']! as String) ||
+            europe.contains(arb['tourCupCompEurope']! as String),
+        isTrue,
+        reason: '$lang: $europe',
       );
     }
   });
@@ -139,9 +162,17 @@ void main() {
           .readAsStringSync()
           .replaceAll('WorldCupFinals', '')
           .toLowerCase();
-      for (final w in ['fifa', 'world cup', 'worldcup', 'mascot']) {
+      for (final w in [
+        'fifa',
+        'world cup',
+        'worldcup',
+        'mascot',
+        'uefa',
+        'eurocopa',
+      ]) {
         expect(lower.contains(w), isFalse, reason: '${f.path}: "$w"');
       }
+      expect(euroWord.hasMatch(lower), isFalse, reason: f.path);
     }
   });
 }

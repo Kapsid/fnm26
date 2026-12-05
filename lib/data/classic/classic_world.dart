@@ -25,7 +25,7 @@ final Set<String> classicRealNameGuard = {
   for (final names in guardedNamesPoolsV7ByNation.values) ...names,
 };
 
-/// Everything Classic Cups reads: the twelve editions (through the editor's
+/// Everything Classic Cups reads: the editions (through the editor's
 /// overlay), the nations, the name pools, and the squads they generate.
 class ClassicWorld {
   ClassicWorld({
@@ -103,9 +103,18 @@ class ClassicWorld {
   /// The editions as generated, before the editor's overlay.
   Map<int, ClassicEdition> get baseEditions => _base;
 
-  /// The editions available, newest first.
-  List<int> get years => [
-    for (final y in ClassicEdition.years)
+  /// The World Championship editions available, newest first.
+  List<int> get years => yearsOf(ClassicSeries.world);
+
+  /// The European Championship editions available, newest first.
+  List<int> get europeYears => yearsOf(ClassicSeries.europe);
+
+  /// Every edition available: the world's, then Europe's.
+  List<int> get allYears => [...years, ...europeYears];
+
+  /// [series]'s editions available, newest first.
+  List<int> yearsOf(ClassicSeries series) => [
+    for (final y in ClassicEdition.yearsOf(series))
       if (_base.containsKey(y)) y,
   ];
 

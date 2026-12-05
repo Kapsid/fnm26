@@ -19545,7 +19545,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Lagen från alla tidigare världsmästerskap: styrka, matchställ och spelare.';
+      'Lagen från alla tidigare världs- och europamästerskap: styrka, matchställ och spelare.';
 
   @override
   String get editorClassicStar => 'Bästa spelare';
@@ -21115,4 +21115,49 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Totalbetyg i slutet av varje säsong; för den här säsongen dagens.';
+
+  @override
+  String get classicTabWorld => 'Världen';
+
+  @override
+  String get classicTabEurope => 'Europa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Spela om ett riktigt europamästerskap: värdländerna, lottningen, formatet. Välj vilken nation du vill och ta den hela vägen.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Europamästerskapet $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Över hela Europa';
+
+  @override
+  String get classicNationCis => 'OSS';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Fyra lag i slutspelet: semifinaler, sedan finalen';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'De två gruppvinnarna möts i finalen, tvåorna spelar om tredjeplatsen';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'En final som är oavgjord efter förlängning spelas om';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Silver goal: laget som leder efter första förlängningsperioden vinner';
+
+  @override
+  String get classicEuropeChampionTitle => 'Europamästare!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation vinner Europamästerskapet $year.';
+  }
 }

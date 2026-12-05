@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/domain/services/classic/classic_run.dart';
+import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/features/classic/classic_match_host.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_tactics_host.dart';
@@ -39,6 +40,7 @@ List<Override> classicPreMatchOverrides({
   required ClassicPlayService play,
   required Future<MatchPreview?> Function() preview,
   List<Color>? teamColors,
+  String? stageLabel,
 }) {
   final year = t.edition.year;
   final run = '${Routes.classicRun}?year=$year';
@@ -60,6 +62,7 @@ List<Override> classicPreMatchOverrides({
             '${Routes.classicTactics}?year=$year'
             '&${ClassicTacticsHost.fromPreMatchParam}',
         kickOffRoute: '${Routes.classicMatch}?year=$year',
+        stageLabel: stageLabel,
       ),
     ),
     // The run's players are generated: they have no page in any save.
@@ -136,6 +139,10 @@ class _ClassicPreMatchHostState extends ConsumerState<ClassicPreMatchHost> {
         play: play,
         preview: preview,
         teamColors: KitColors.discFill(kit.primary, kit.secondary),
+        stageLabel: switch (t.nextMatch) {
+          final f? => classicOccasionLabel(l, t.edition, f),
+          null => null,
+        },
       );
     });
   }

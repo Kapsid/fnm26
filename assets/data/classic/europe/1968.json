@@ -1,0 +1,105 @@
+{
+ "year": 1968,
+ "free": true,
+ "hosts": [
+  26
+ ],
+ "hostLabel": "italy",
+ "opener": "1968-06-05",
+ "calendar": {
+  "gaps": [
+   1
+  ],
+  "knockouts": {
+   "SF": [
+    0,
+    0
+   ],
+   "3RD": [
+    3,
+    3
+   ],
+   "FINAL": [
+    3,
+    3
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 26,
+   "city": "Rome",
+   "seats": 85000
+  },
+  {
+   "host": 26,
+   "city": "Naples",
+   "seats": 70000
+  },
+  {
+   "host": 26,
+   "city": "Florence",
+   "seats": 50000
+  }
+ ],
+ "openingCity": "Naples",
+ "finalCity": "Rome",
+ "groups": {},
+ "teams": [
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 86,
+   "star": 91,
+   "depth": 79,
+   "style": "defensive"
+  },
+  {
+   "nation": 44,
+   "code": "RUS",
+   "overall": 84,
+   "star": 89,
+   "depth": 77,
+   "style": "highPress",
+   "display": "sovietUnion"
+  },
+  {
+   "nation": 47,
+   "code": "SRB",
+   "overall": 84,
+   "star": 89,
+   "depth": 77,
+   "style": "possession",
+   "display": "yugoslavia",
+   "primary": "#1C3F94",
+   "secondary": "#FFFFFF"
+  },
+  {
+   "nation": 14,
+   "code": "ENG",
+   "overall": 87,
+   "star": 92,
+   "depth": 80,
+   "style": "direct"
+  }
+ ],
+ "result": {
+  "champion": 26,
+  "runnerUp": 47,
+  "third": 14,
+  "fourth": 44
+ },
+ "winPoints": 2,
+ "bracket": [
+  26,
+  44,
+  47,
+  14
+ ],
+ "replays": true,
+ "replayRounds": [
+  "FINAL"
+ ],
+ "replayGap": 2,
+ "series": "europe"
+}

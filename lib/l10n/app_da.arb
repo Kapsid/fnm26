@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Et andet gruppespil: de fire gruppevindere går i semifinalen",
   "classicRuleGoldenGoal": "Golden goal i forlængelsen",
   "paywallBenefitClassicCups": "Alle klassiske turneringer: spil også verdensmesterskaberne i 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 og 2010 igen, med de rigtige lodtrækninger.",
-  "editorClassicBlurb": "Holdene fra alle tidligere verdensmesterskaber: styrke, dragter og spillere.",
+  "editorClassicBlurb": "Holdene fra alle tidligere verdens- og europamesterskaber: styrke, dragter og spillere.",
   "editorClassicStar": "Bedste spiller",
   "editorClassicDepth": "Bænk",
   "editorClassicKit": "Dragtfarver",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (spejderens syn)",
   "playerGrowthHistoryTitle": "Udvikling år for år",
   "playerGrowthHistoryAgeCaps": "Alder {age} · {caps, plural, one{1 landskamp} other{{caps} landskampe}}",
-  "playerGrowthHistoryNote": "Samlet vurdering ved hver sæsons afslutning; denne sæsons er dagens."
+  "playerGrowthHistoryNote": "Samlet vurdering ved hver sæsons afslutning; denne sæsons er dagens.",
+  "classicTabWorld": "Verden",
+  "classicTabEurope": "Europa",
+  "classicEuropeIntro": "Spil et rigtigt europamesterskab igen: værterne, lodtrækningen, formatet. Vælg en hvilken som helst nation, og før den hele vejen.",
+  "classicEuropeEditionLabel": "Europamesterskabet {year} · {hosts}",
+  "classicHostsAcrossEurope": "På tværs af Europa",
+  "classicNationCis": "SNG",
+  "classicRuleFourTeams": "Fire hold ved slutrunden: semifinaler, så finalen",
+  "classicRuleGroupsToFinal": "De to gruppevindere mødes i finalen, toerne spiller om tredjepladsen",
+  "classicRuleReplayFinal": "En finale uafgjort efter forlænget spilletid spilles om",
+  "classicRuleSilverGoal": "Silver goal: fører et hold efter første halvleg af forlængelsen, vinder det",
+  "classicEuropeChampionTitle": "Europamestre!",
+  "classicEuropeChampionBody": "{nation} vinder Europamesterskabet {year}."
 }

@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Ikalawang yugto ng grupo: aabante sa semifinal ang apat na nanalo",
   "classicRuleGoldenGoal": "Golden goal sa extra time",
   "paywallBenefitClassicCups": "Bawat klasikong torneo: laruin muli pati ang Kampeonato ng Mundo ng 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 at 2010, kasama ang tunay nilang mga draw.",
-  "editorClassicBlurb": "Ang mga koponan ng bawat nakaraang Kampeonato ng Mundo: lakas, uniporme at mga manlalaro.",
+  "editorClassicBlurb": "Ang mga koponan ng bawat nakaraang Kampeonato ng Mundo at ng Europa: lakas, uniporme at mga manlalaro.",
   "editorClassicStar": "Pinakamahusay na manlalaro",
   "editorClassicDepth": "Bangko",
   "editorClassicKit": "Mga kulay ng uniporme",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (pananaw ng scout)",
   "playerGrowthHistoryTitle": "Pag-unlad bawat taon",
   "playerGrowthHistoryAgeCaps": "Edad {age} · {caps} caps",
-  "playerGrowthHistoryNote": "Overall sa dulo ng bawat season; ngayong season, ang sa ngayon."
+  "playerGrowthHistoryNote": "Overall sa dulo ng bawat season; ngayong season, ang sa ngayon.",
+  "classicTabWorld": "Mundo",
+  "classicTabEurope": "Europa",
+  "classicEuropeIntro": "Laruing muli ang isang tunay na Kampeonato ng Europa: ang mga host, ang draw, ang format. Pumili ng kahit anong pambansang koponan at dalhin ito hanggang dulo.",
+  "classicEuropeEditionLabel": "Kampeonato ng Europa {year} · {hosts}",
+  "classicHostsAcrossEurope": "Sa buong Europa",
+  "classicNationCis": "CIS",
+  "classicRuleFourTeams": "Apat na koponan sa finals: semi-finals, saka ang final",
+  "classicRuleGroupsToFinal": "Maghaharap sa final ang dalawang nanguna sa grupo, at sa ikatlong puwesto ang mga pumangalawa",
+  "classicRuleReplayFinal": "Inuulit ang final na tabla pa rin pagkatapos ng extra time",
+  "classicRuleSilverGoal": "Silver goal: panalo ang nangunguna pagkatapos ng unang hati ng extra time",
+  "classicEuropeChampionTitle": "Mga kampeon ng Europa!",
+  "classicEuropeChampionBody": "Nanalo ang {nation} sa Kampeonato ng Europa {year}."
 }

@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Uma segunda fase de grupos: os quatro vencedores vão às semifinais",
   "classicRuleGoldenGoal": "Gol de ouro na prorrogação",
   "paywallBenefitClassicCups": "Todas as taças clássicas: reviva também os Campeonatos Mundiais de 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 e 2010, com os sorteios reais.",
-  "editorClassicBlurb": "As seleções de todos os Campeonatos Mundiais passados: força, uniformes e jogadores.",
+  "editorClassicBlurb": "As seleções de todos os Campeonatos Mundiais e Europeus passados: força, uniformes e jogadores.",
   "editorClassicStar": "Melhor jogador",
   "editorClassicDepth": "Banco",
   "editorClassicKit": "Cores do uniforme",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (opinião do olheiro)",
   "playerGrowthHistoryTitle": "Evolução por ano",
   "playerGrowthHistoryAgeCaps": "{age} anos · {caps, plural, one{1 jogo pela seleção} other{{caps} jogos pela seleção}}",
-  "playerGrowthHistoryNote": "Geral no fim de cada época; a desta época é a de hoje."
+  "playerGrowthHistoryNote": "Geral no fim de cada época; a desta época é a de hoje.",
+  "classicTabWorld": "Mundo",
+  "classicTabEurope": "Europa",
+  "classicEuropeIntro": "Reviva um Campeonato Europeu real: os anfitriões, o sorteio, o formato. Escolha qualquer seleção e leve-a até o fim.",
+  "classicEuropeEditionLabel": "Campeonato Europeu {year} · {hosts}",
+  "classicHostsAcrossEurope": "Por toda a Europa",
+  "classicNationCis": "CEI",
+  "classicRuleFourTeams": "Quatro seleções na fase final: semifinais e depois a final",
+  "classicRuleGroupsToFinal": "Os dois vencedores de grupo fazem a final, os segundos disputam o terceiro lugar",
+  "classicRuleReplayFinal": "Uma final empatada após a prorrogação é jogada de novo",
+  "classicRuleSilverGoal": "Gol de prata: quem estiver à frente após o primeiro tempo da prorrogação vence",
+  "classicEuropeChampionTitle": "Campeões europeus!",
+  "classicEuropeChampionBody": "{nation} vence o Campeonato Europeu de {year}."
 }

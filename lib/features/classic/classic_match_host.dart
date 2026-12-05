@@ -160,7 +160,8 @@ MatchPreview classicMatchPreview({
     bigMatch: knockout,
     ground: ground,
     goldenGoal: knockout && t.edition.goldenGoal,
-    replayIfLevel: knockout && t.edition.replays && !f.replay,
+    silverGoal: knockout && t.edition.silverGoal,
+    replayIfLevel: knockout && t.edition.replaysRound(f.round) && !f.replay,
   );
   // The bare seed's match: what the screen plays at salt 0.
   const none = MatchResult(
@@ -183,6 +184,8 @@ MatchResult classicLivePlay(MatchPreview preview, {required int salt}) {
   final r = _livePlay(preview, salt: salt);
   return preview.goldenGoal
       ? GoldenGoal.apply(r, homeNationId: preview.homeTeam.nationId)
+      : preview.silverGoal
+      ? SilverGoal.apply(r, homeNationId: preview.homeTeam.nationId)
       : r;
 }
 
@@ -353,7 +356,11 @@ List<Override> classicMatchOverrides({
   required String fullTimeRoute,
   required int Function() salt,
   required int sessionSpeed,
+  String? occasion,
 }) => [
+  // A European edition's banner (see [classicOccasionLabel]); the world's
+  // fixtures name themselves.
+  matchOccasionLabelProvider.overrideWithValue(occasion),
   // The match, and the season it commits to.
   matchPreviewProvider(kClassicCareerId).overrideWith((ref) async => preview),
   liveMatchSeasonProvider.overrideWithValue(season),
@@ -507,6 +514,7 @@ class _ClassicMatchHostState extends ConsumerState<ClassicMatchHost> {
         fullTimeRoute: '${Routes.classicRun}?year=${widget.year}',
         salt: ref.read(classicMatchSaltProvider),
         sessionSpeed: ref.read(matchSpeedProvider),
+        occasion: classicOccasionLabel(l, t.edition, f),
       );
     });
   }

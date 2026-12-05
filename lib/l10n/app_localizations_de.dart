@@ -19707,7 +19707,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Die Teams aller vergangenen Weltmeisterschaften: Stärke, Trikots und Spieler.';
+      'Die Teams aller vergangenen Welt- und Europameisterschaften: Stärke, Trikots und Spieler.';
 
   @override
   String get editorClassicStar => 'Bester Spieler';
@@ -21282,4 +21282,49 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Gesamtwertung am Ende jeder Saison; für diese Saison die heutige.';
+
+  @override
+  String get classicTabWorld => 'Welt';
+
+  @override
+  String get classicTabEurope => 'Europa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Spiel eine echte Europameisterschaft nach: ihre Gastgeber, ihre Auslosung, ihr Format. Wähle eine beliebige Nation und führe sie bis ganz nach oben.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Europameisterschaft $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Quer durch Europa';
+
+  @override
+  String get classicNationCis => 'GUS';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Vier Teams in der Endrunde: Halbfinale, dann das Finale';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Die beiden Gruppensieger bestreiten das Finale, die Zweiten spielen um Platz drei';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Ein Finale, das nach Verlängerung unentschieden steht, wird wiederholt';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Silver Goal: Wer nach der ersten Hälfte der Verlängerung führt, gewinnt';
+
+  @override
+  String get classicEuropeChampionTitle => 'Europameister!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation gewinnt die Europameisterschaft $year.';
+  }
 }

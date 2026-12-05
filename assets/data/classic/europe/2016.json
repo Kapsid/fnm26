@@ -1,0 +1,352 @@
+{
+ "year": 2016,
+ "free": false,
+ "hosts": [
+  18
+ ],
+ "hostLabel": "france",
+ "opener": "2016-06-10",
+ "calendar": {
+  "gaps": [
+   5,
+   4
+  ],
+  "knockouts": {
+   "R16": [
+    15,
+    18
+   ],
+   "QF": [
+    20,
+    23
+   ],
+   "SF": [
+    26,
+    27
+   ],
+   "FINAL": [
+    30,
+    30
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 18,
+   "city": "Saint-Denis",
+   "seats": 80000
+  },
+  {
+   "host": 18,
+   "city": "Marseille",
+   "seats": 67000
+  },
+  {
+   "host": 18,
+   "city": "Lyon",
+   "seats": 59000
+  },
+  {
+   "host": 18,
+   "city": "Lille",
+   "seats": 50000
+  },
+  {
+   "host": 18,
+   "city": "Paris",
+   "seats": 48000
+  },
+  {
+   "host": 18,
+   "city": "Bordeaux",
+   "seats": 42000
+  },
+  {
+   "host": 18,
+   "city": "Saint-Étienne",
+   "seats": 42000
+  },
+  {
+   "host": 18,
+   "city": "Nice",
+   "seats": 35000
+  },
+  {
+   "host": 18,
+   "city": "Lens",
+   "seats": 38000
+  },
+  {
+   "host": 18,
+   "city": "Toulouse",
+   "seats": 33000
+  }
+ ],
+ "openingCity": "Saint-Denis",
+ "finalCity": "Saint-Denis",
+ "groups": {
+  "A": [
+   18,
+   43,
+   1,
+   52
+  ],
+  "B": [
+   55,
+   48,
+   14,
+   44
+  ],
+  "C": [
+   20,
+   54,
+   40,
+   38
+  ],
+  "D": [
+   50,
+   12,
+   53,
+   10
+  ],
+  "E": [
+   7,
+   26,
+   42,
+   51
+  ],
+  "F": [
+   41,
+   24,
+   4,
+   23
+  ]
+ },
+ "teams": [
+  {
+   "nation": 18,
+   "code": "FRA",
+   "overall": 88,
+   "star": 93,
+   "depth": 81,
+   "style": "possession",
+   "pot": 1
+  },
+  {
+   "nation": 43,
+   "code": "ROU",
+   "overall": 74,
+   "star": 79,
+   "depth": 67,
+   "style": "balanced",
+   "pot": 3
+  },
+  {
+   "nation": 1,
+   "code": "ALB",
+   "overall": 70,
+   "star": 75,
+   "depth": 63,
+   "style": "defensive",
+   "pot": 4
+  },
+  {
+   "nation": 52,
+   "code": "SUI",
+   "overall": 79,
+   "star": 84,
+   "depth": 72,
+   "style": "defensive",
+   "pot": 2
+  },
+  {
+   "nation": 55,
+   "code": "WAL",
+   "overall": 79,
+   "star": 84,
+   "depth": 72,
+   "style": "counter",
+   "pot": 4
+  },
+  {
+   "nation": 48,
+   "code": "SVK",
+   "overall": 76,
+   "star": 81,
+   "depth": 69,
+   "style": "balanced",
+   "pot": 3
+  },
+  {
+   "nation": 14,
+   "code": "ENG",
+   "overall": 84,
+   "star": 89,
+   "depth": 77,
+   "style": "direct",
+   "pot": 1
+  },
+  {
+   "nation": 44,
+   "code": "RUS",
+   "overall": 77,
+   "star": 82,
+   "depth": 70,
+   "style": "balanced",
+   "pot": 2
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 88,
+   "star": 93,
+   "depth": 81,
+   "style": "direct",
+   "pot": 1
+  },
+  {
+   "nation": 54,
+   "code": "UKR",
+   "overall": 77,
+   "star": 82,
+   "depth": 70,
+   "style": "balanced",
+   "pot": 2
+  },
+  {
+   "nation": 40,
+   "code": "POL",
+   "overall": 80,
+   "star": 85,
+   "depth": 73,
+   "style": "counter",
+   "pot": 3
+  },
+  {
+   "nation": 38,
+   "code": "NIR",
+   "overall": 71,
+   "star": 76,
+   "depth": 64,
+   "style": "direct",
+   "pot": 4
+  },
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 87,
+   "star": 92,
+   "depth": 80,
+   "style": "possession",
+   "pot": 1
+  },
+  {
+   "nation": 12,
+   "code": "CZE",
+   "overall": 77,
+   "star": 82,
+   "depth": 70,
+   "style": "balanced",
+   "pot": 3
+  },
+  {
+   "nation": 53,
+   "code": "TUR",
+   "overall": 77,
+   "star": 82,
+   "depth": 70,
+   "style": "flair",
+   "pot": 4
+  },
+  {
+   "nation": 10,
+   "code": "CRO",
+   "overall": 83,
+   "star": 88,
+   "depth": 76,
+   "style": "possession",
+   "pot": 2
+  },
+  {
+   "nation": 7,
+   "code": "BEL",
+   "overall": 86,
+   "star": 91,
+   "depth": 79,
+   "style": "counter",
+   "pot": 1
+  },
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 84,
+   "star": 89,
+   "depth": 77,
+   "style": "defensive",
+   "pot": 2
+  },
+  {
+   "nation": 42,
+   "code": "IRL",
+   "overall": 73,
+   "star": 78,
+   "depth": 66,
+   "style": "direct",
+   "pot": 4
+  },
+  {
+   "nation": 51,
+   "code": "SWE",
+   "overall": 78,
+   "star": 83,
+   "depth": 71,
+   "style": "direct",
+   "pot": 3
+  },
+  {
+   "nation": 41,
+   "code": "POR",
+   "overall": 85,
+   "star": 90,
+   "depth": 78,
+   "style": "counter",
+   "pot": 1
+  },
+  {
+   "nation": 24,
+   "code": "ISL",
+   "overall": 74,
+   "star": 79,
+   "depth": 67,
+   "style": "defensive",
+   "pot": 4
+  },
+  {
+   "nation": 4,
+   "code": "AUT",
+   "overall": 79,
+   "star": 84,
+   "depth": 72,
+   "style": "balanced",
+   "pot": 2
+  },
+  {
+   "nation": 23,
+   "code": "HUN",
+   "overall": 73,
+   "star": 78,
+   "depth": 66,
+   "style": "possession",
+   "pot": 3
+  }
+ ],
+ "result": {
+  "champion": 41,
+  "runnerUp": 18,
+  "third": 20,
+  "fourth": 55
+ },
+ "winPoints": 3,
+ "thirdPlace": false,
+ "series": "europe"
+}

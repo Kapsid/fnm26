@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "İkinci grup aşaması: dört grup birincisi yarı finale çıkar",
   "classicRuleGoldenGoal": "Uzatmada altın gol",
   "paywallBenefitClassicCups": "Tüm klasik turnuvalar: 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 ve 2010 Dünya Şampiyonalarını da gerçek kuralarıyla yeniden oyna.",
-  "editorClassicBlurb": "Geçmiş tüm Dünya Şampiyonalarının takımları: güç, formalar ve oyuncular.",
+  "editorClassicBlurb": "Geçmiş tüm Dünya ve Avrupa Şampiyonalarının takımları: güç, formalar ve oyuncular.",
   "editorClassicStar": "En iyi oyuncu",
   "editorClassicDepth": "Yedek kulübesi",
   "editorClassicKit": "Forma renkleri",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (gözlemcinin görüşü)",
   "playerGrowthHistoryTitle": "Yıllara göre gelişim",
   "playerGrowthHistoryAgeCaps": "Yaş {age} · {caps} milli maç",
-  "playerGrowthHistoryNote": "Her sezon sonundaki genel güç; bu sezonunki bugünkü."
+  "playerGrowthHistoryNote": "Her sezon sonundaki genel güç; bu sezonunki bugünkü.",
+  "classicTabWorld": "Dünya",
+  "classicTabEurope": "Avrupa",
+  "classicEuropeIntro": "Gerçek bir Avrupa Şampiyonası'nı yeniden oyna: ev sahipleri, kura ve format aynen. Dilediğin milli takımı seç ve onu sonuna kadar götür.",
+  "classicEuropeEditionLabel": "Avrupa Şampiyonası {year} · {hosts}",
+  "classicHostsAcrossEurope": "Avrupa'nın dört bir yanında",
+  "classicNationCis": "BDT",
+  "classicRuleFourTeams": "Finallerde dört takım: yarı finaller, ardından final",
+  "classicRuleGroupsToFinal": "İki grup birincisi finalde karşılaşır, ikinciler üçüncülük için oynar",
+  "classicRuleReplayFinal": "Uzatmalardan sonra berabere biten final tekrarlanır",
+  "classicRuleSilverGoal": "Gümüş gol: uzatmanın ilk yarısı sonunda önde olan kazanır",
+  "classicEuropeChampionTitle": "Avrupa şampiyonu!",
+  "classicEuropeChampionBody": "{nation}: {year} Avrupa şampiyonu."
 }

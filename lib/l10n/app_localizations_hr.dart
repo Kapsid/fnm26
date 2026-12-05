@@ -19890,7 +19890,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Momčadi svih prošlih svjetskih prvenstava: snaga, dresovi i igrači.';
+      'Momčadi svih prošlih svjetskih i europskih prvenstava: snaga, dresovi i igrači.';
 
   @override
   String get editorClassicStar => 'Najbolji igrač';
@@ -21466,4 +21466,49 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Ukupna ocjena na kraju svake sezone; za ovu sezonu današnja.';
+
+  @override
+  String get classicTabWorld => 'Svijet';
+
+  @override
+  String get classicTabEurope => 'Europa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Odigraj ponovno pravo Europsko prvenstvo: domaćine, ždrijeb i format. Odaberi bilo koju reprezentaciju i odvedi je do kraja.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Europsko prvenstvo $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Diljem Europe';
+
+  @override
+  String get classicNationCis => 'ZND';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Četiri momčadi na završnom turniru: polufinala, zatim finale';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Pobjednici skupina igraju finale, drugoplasirani igraju za treće mjesto';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Finale neriješeno nakon produžetaka se ponavlja';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Srebrni gol: tko vodi nakon prvog produžetka, pobjeđuje';
+
+  @override
+  String get classicEuropeChampionTitle => 'Europski prvaci!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation: europski prvak $year.';
+  }
 }

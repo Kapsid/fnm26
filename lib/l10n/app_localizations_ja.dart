@@ -18853,7 +18853,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'すべてのクラシックカップ: 1930年、1958年、1962年、1970年、1982年、1986年、1990年、2002年、2010年の世界選手権も実際の組み合わせで再現してプレイできます。';
 
   @override
-  String get editorClassicBlurb => '過去のすべての世界選手権の代表: 実力、ユニフォーム、選手。';
+  String get editorClassicBlurb => '過去のすべての世界選手権と欧州選手権の代表: 実力、ユニフォーム、選手。';
 
   @override
   String get editorClassicStar => '最高の選手';
@@ -20363,4 +20363,45 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get playerGrowthHistoryNote => '各シーズン終了時の総合値。今シーズンは現在の値です。';
+
+  @override
+  String get classicTabWorld => '世界';
+
+  @override
+  String get classicTabEurope => '欧州';
+
+  @override
+  String get classicEuropeIntro =>
+      '実際の欧州選手権をもう一度。開催国も組み合わせ抽選も大会方式もそのまま。好きな代表を選んで頂点まで導こう。';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return '欧州選手権 $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => '欧州各地';
+
+  @override
+  String get classicNationCis => '独立国家共同体';
+
+  @override
+  String get classicRuleFourTeams => '本大会は4チーム: 準決勝、そして決勝';
+
+  @override
+  String get classicRuleGroupsToFinal => '各組1位が決勝、2位が3位決定戦へ';
+
+  @override
+  String get classicRuleReplayFinal => '延長戦でも同点の決勝は再試合';
+
+  @override
+  String get classicRuleSilverGoal => 'シルバーゴール: 延長前半終了時にリードしていれば勝利';
+
+  @override
+  String get classicEuropeChampionTitle => '欧州王者!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nationが欧州選手権$yearを制覇。';
+  }
 }

@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Una seconda fase a gironi: le quattro vincitrici vanno in semifinale",
   "classicRuleGoldenGoal": "Golden gol nei supplementari",
   "paywallBenefitClassicCups": "Tutte le coppe classiche: rivivi anche i Campionati del mondo 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 e 2010, con i loro veri sorteggi.",
-  "editorClassicBlurb": "Le squadre di tutti i Campionati del mondo passati: forza, maglie e giocatori.",
+  "editorClassicBlurb": "Le squadre di tutti i Campionati del mondo ed europei passati: forza, maglie e giocatori.",
   "editorClassicStar": "Miglior giocatore",
   "editorClassicDepth": "Panchina",
   "editorClassicKit": "Colori della maglia",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (parere dell'osservatore)",
   "playerGrowthHistoryTitle": "Crescita anno per anno",
   "playerGrowthHistoryAgeCaps": "Età {age} · {caps, plural, one{1 presenza} other{{caps} presenze}}",
-  "playerGrowthHistoryNote": "Valutazione a fine stagione; per questa stagione, quella di oggi."
+  "playerGrowthHistoryNote": "Valutazione a fine stagione; per questa stagione, quella di oggi.",
+  "classicTabWorld": "Mondo",
+  "classicTabEurope": "Europa",
+  "classicEuropeIntro": "Rivivi un vero Campionato europeo: i suoi paesi ospitanti, il suo sorteggio, la sua formula. Scegli una nazionale qualsiasi e portala fino in fondo.",
+  "classicEuropeEditionLabel": "Campionato europeo {year} · {hosts}",
+  "classicHostsAcrossEurope": "In tutta Europa",
+  "classicNationCis": "CSI",
+  "classicRuleFourTeams": "Quattro squadre nella fase finale: semifinali, poi la finale",
+  "classicRuleGroupsToFinal": "Le due vincitrici dei gironi giocano la finale, le seconde il terzo posto",
+  "classicRuleReplayFinal": "Una finale in parità dopo i supplementari si rigioca",
+  "classicRuleSilverGoal": "Silver gol: chi è in vantaggio dopo il primo tempo supplementare vince",
+  "classicEuropeChampionTitle": "Campioni d'Europa!",
+  "classicEuropeChampionBody": "{nation} vince il Campionato europeo {year}."
 }

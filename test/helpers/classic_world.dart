@@ -13,7 +13,7 @@ import 'package:fnm/domain/services/classic/classic_edits.dart';
 ClassicWorld loadClassicWorld({ClassicEdits edits = const ClassicEdits()}) =>
     ClassicWorld.fromAssets(
       editionJson: {
-        for (final y in ClassicEdition.years)
+        for (final y in ClassicEdition.allYears)
           y: File(ClassicEdition.assetFor(y)).readAsStringSync(),
       },
       nationsJson: File('assets/data/nations.json').readAsStringSync(),

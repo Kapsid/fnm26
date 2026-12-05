@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
+import 'package:fnm/domain/services/classic/classic_edition.dart';
 import 'package:fnm/domain/services/classic/classic_medals.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
@@ -154,6 +155,58 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.byKey(ClassicRunScreen.tabletLayoutKey), findsOneWidget);
       expect(find.byKey(ClassicRunScreen.noRunKey), findsOneWidget);
+    });
+
+    testWidgets('Europe: the list, an edition, a run and the medals, $at', (
+      tester,
+    ) async {
+      final save = await seed(tester);
+      save.container.read(classicSeriesProvider.notifier).state =
+          ClassicSeries.europe;
+      await expectTablet(
+        tester,
+        save,
+        Routes.classic,
+        ClassicCupsScreen.tabletLayoutKey,
+        size,
+      );
+      expect(find.byKey(ClassicCupsScreen.editionKey(2024)), findsOneWidget);
+      expect(find.byKey(ClassicCupsScreen.editionKey(2026)), findsNothing);
+      for (final y in [1960, 1980, 2004]) {
+        await expectTablet(
+          tester,
+          save,
+          '${Routes.classicEdition}?year=$y',
+          ClassicEditionScreen.tabletLayoutKey,
+          size,
+        );
+      }
+      await tester.runAsync(
+        () => save.container
+            .read(classicPlayServiceProvider)
+            .start(1984, id('FRA')),
+      );
+      await expectTablet(
+        tester,
+        save,
+        '${Routes.classicRun}?year=1984',
+        ClassicRunScreen.tabletLayoutKey,
+        size,
+      );
+      await expectTablet(
+        tester,
+        save,
+        '${Routes.classicMedals}?series=europe',
+        ClassicMedalsScreen.tabletLayoutKey,
+        size,
+      );
+      await expectTablet(
+        tester,
+        save,
+        '${Routes.classicMedals}?year=1984',
+        ClassicMedalsScreen.tabletLayoutKey,
+        size,
+      );
     });
 
     testWidgets('the medals, all and one edition, $at', (tester) async {

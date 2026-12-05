@@ -19935,7 +19935,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Týmy všech minulých mistrovství světa: síla, dresy a hráči.';
+      'Týmy všech minulých mistrovství světa a Evropy: síla, dresy a hráči.';
 
   @override
   String get editorClassicStar => 'Nejlepší hráč';
@@ -21505,4 +21505,49 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Hodnocení na konci každé sezóny; u této sezóny dnešní.';
+
+  @override
+  String get classicTabWorld => 'Svět';
+
+  @override
+  String get classicTabEurope => 'Evropa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Zahrajte si znovu skutečné mistrovství Evropy: jeho pořadatele, los i formát. Vyberte si jakýkoli tým a dotáhněte ho až na vrchol.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Mistrovství Evropy $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Napříč Evropou';
+
+  @override
+  String get classicNationCis => 'SNS';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Čtyři týmy na závěrečném turnaji: semifinále, pak finále';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Vítězové obou skupin hrají finále, druzí hrají o třetí místo';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Finále nerozhodnuté ani po prodloužení se opakuje';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Stříbrný gól: kdo vede po první půli prodloužení, vyhrává';
+
+  @override
+  String get classicEuropeChampionTitle => 'Mistři Evropy!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation: mistři Evropy $year.';
+  }
 }

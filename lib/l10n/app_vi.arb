@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Vòng bảng thứ hai: bốn đội nhất bảng vào bán kết",
   "classicRuleGoldenGoal": "Bàn thắng vàng trong hiệp phụ",
   "paywallBenefitClassicCups": "Mọi giải đấu kinh điển: chơi lại cả các Giải vô địch thế giới 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 và 2010 với lễ bốc thăm thật.",
-  "editorClassicBlurb": "Các đội tuyển của mọi Giải vô địch thế giới đã qua: sức mạnh, áo đấu và cầu thủ.",
+  "editorClassicBlurb": "Các đội tuyển của mọi Giải vô địch thế giới và châu Âu đã qua: sức mạnh, áo đấu và cầu thủ.",
   "editorClassicStar": "Cầu thủ hay nhất",
   "editorClassicDepth": "Dự bị",
   "editorClassicKit": "Màu áo đấu",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (ý kiến tuyển trạch viên)",
   "playerGrowthHistoryTitle": "Phát triển theo năm",
   "playerGrowthHistoryAgeCaps": "Tuổi {age} · {caps} trận ĐT",
-  "playerGrowthHistoryNote": "Chỉ số tổng ở cuối mỗi mùa; mùa này là chỉ số hôm nay."
+  "playerGrowthHistoryNote": "Chỉ số tổng ở cuối mỗi mùa; mùa này là chỉ số hôm nay.",
+  "classicTabWorld": "Thế giới",
+  "classicTabEurope": "Châu Âu",
+  "classicEuropeIntro": "Chơi lại một Giải vô địch châu Âu có thật: nước chủ nhà, lễ bốc thăm và thể thức. Chọn bất kỳ đội tuyển nào và đưa họ đi đến cùng.",
+  "classicEuropeEditionLabel": "Giải vô địch châu Âu {year} · {hosts}",
+  "classicHostsAcrossEurope": "Khắp châu Âu",
+  "classicNationCis": "SNG",
+  "classicRuleFourTeams": "Bốn đội ở vòng chung kết: bán kết, rồi chung kết",
+  "classicRuleGroupsToFinal": "Hai đội nhất bảng gặp nhau ở chung kết, hai đội nhì tranh hạng ba",
+  "classicRuleReplayFinal": "Trận chung kết hòa sau hiệp phụ sẽ được đá lại",
+  "classicRuleSilverGoal": "Bàn thắng bạc: đội dẫn trước sau hiệp phụ thứ nhất giành chiến thắng",
+  "classicEuropeChampionTitle": "Vô địch châu Âu!",
+  "classicEuropeChampionBody": "{nation} vô địch Giải vô địch châu Âu {year}."
 }

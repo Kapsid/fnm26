@@ -1,0 +1,92 @@
+{
+ "year": 1964,
+ "free": true,
+ "hosts": [
+  50
+ ],
+ "hostLabel": "spain",
+ "opener": "1964-06-17",
+ "calendar": {
+  "gaps": [
+   1
+  ],
+  "knockouts": {
+   "SF": [
+    0,
+    0
+   ],
+   "3RD": [
+    3,
+    3
+   ],
+   "FINAL": [
+    4,
+    4
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 50,
+   "city": "Madrid",
+   "seats": 120000
+  },
+  {
+   "host": 50,
+   "city": "Barcelona",
+   "seats": 90000
+  }
+ ],
+ "openingCity": "Madrid",
+ "finalCity": "Madrid",
+ "groups": {},
+ "teams": [
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 85,
+   "star": 90,
+   "depth": 78,
+   "style": "possession"
+  },
+  {
+   "nation": 23,
+   "code": "HUN",
+   "overall": 83,
+   "star": 88,
+   "depth": 76,
+   "style": "possession"
+  },
+  {
+   "nation": 44,
+   "code": "RUS",
+   "overall": 85,
+   "star": 90,
+   "depth": 78,
+   "style": "highPress",
+   "display": "sovietUnion"
+  },
+  {
+   "nation": 13,
+   "code": "DEN",
+   "overall": 76,
+   "star": 81,
+   "depth": 69,
+   "style": "balanced"
+  }
+ ],
+ "result": {
+  "champion": 50,
+  "runnerUp": 44,
+  "third": 23,
+  "fourth": 13
+ },
+ "winPoints": 2,
+ "bracket": [
+  50,
+  23,
+  44,
+  13
+ ],
+ "series": "europe"
+}

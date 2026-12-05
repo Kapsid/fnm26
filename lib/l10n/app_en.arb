@@ -30130,7 +30130,7 @@
   "@paywallBenefitClassicCups": {
     "description": "Paywall benefit line: the Classic Cups editions that need Unlimited (1982, 1986, 1990, 2002, 2010)."
   },
-  "editorClassicBlurb": "The teams of every past World Championship: strength, kit and players.",
+  "editorClassicBlurb": "The teams of every past World and European Championship: strength, kit and players.",
   "@editorClassicBlurb": {
     "description": "Editor section blurb for Classic Cups."
   },
@@ -32540,5 +32540,69 @@
   "playerGrowthHistoryNote": "Overall at the end of each season; this season's is today's.",
   "@playerGrowthHistoryNote": {
     "description": "Player page development history: what each number is (the overall at the end of each season, and today for the season under way)."
+  },
+  "classicTabWorld": "World",
+  "@classicTabWorld": {
+    "description": "Classic Cups list: the tab with the World Championship editions."
+  },
+  "classicTabEurope": "Europe",
+  "@classicTabEurope": {
+    "description": "Classic Cups list: the tab with the European Championship editions."
+  },
+  "classicEuropeIntro": "Replay a real European Championship: its hosts, its draw, its format. Pick any nation and take it all the way.",
+  "@classicEuropeIntro": {
+    "description": "Intro line on the Classic Cups list, Europe tab."
+  },
+  "classicEuropeEditionLabel": "European Championship {year} · {hosts}",
+  "@classicEuropeEditionLabel": {
+    "description": "An edition of the European Championship. Always the generic European Championship, never a trademarked name or nickname.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "hosts": {
+        "type": "String"
+      }
+    }
+  },
+  "classicHostsAcrossEurope": "Across Europe",
+  "@classicHostsAcrossEurope": {
+    "description": "Hosts of an edition played in many countries at once (2020)."
+  },
+  "classicNationCis": "CIS",
+  "@classicNationCis": {
+    "description": "The Commonwealth of Independent States, the side that played the 1992 European Championship; its usual abbreviation."
+  },
+  "classicRuleFourTeams": "Four teams in the finals: semi-finals, then the final",
+  "@classicRuleFourTeams": {
+    "description": "A Classic Cup edition's rule, on its page (Europe 1960 to 1976): only four teams in the finals."
+  },
+  "classicRuleGroupsToFinal": "The two group winners meet in the final, the runners-up play for third place",
+  "@classicRuleGroupsToFinal": {
+    "description": "A Classic Cup edition's rule, on its page (Europe 1980): the group winners play the final."
+  },
+  "classicRuleReplayFinal": "A final level after extra time is replayed",
+  "@classicRuleReplayFinal": {
+    "description": "A Classic Cup edition's rule, on its page (Europe 1968): a level final is replayed."
+  },
+  "classicRuleSilverGoal": "Silver goal: a side ahead after the first half of extra time wins",
+  "@classicRuleSilverGoal": {
+    "description": "A Classic Cup edition's rule, on its page (Europe 2004): the silver goal."
+  },
+  "classicEuropeChampionTitle": "European champions!",
+  "@classicEuropeChampionTitle": {
+    "description": "Headline when the player wins a European edition."
+  },
+  "classicEuropeChampionBody": "{nation} win the {year} European Championship.",
+  "@classicEuropeChampionBody": {
+    "description": "Body when the player wins a European edition.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
   }
 }

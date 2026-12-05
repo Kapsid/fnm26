@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Een tweede groepsfase: de vier groepswinnaars halen de halve finale",
   "classicRuleGoldenGoal": "Golden goal in de verlenging",
   "paywallBenefitClassicCups": "Elk klassiek toernooi: speel ook de Wereldkampioenschappen van 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 en 2010 opnieuw, met hun echte lotingen.",
-  "editorClassicBlurb": "De teams van alle vorige Wereldkampioenschappen: sterkte, tenues en spelers.",
+  "editorClassicBlurb": "De teams van alle vorige Wereld- en Europese Kampioenschappen: sterkte, tenues en spelers.",
   "editorClassicStar": "Beste speler",
   "editorClassicDepth": "Bank",
   "editorClassicKit": "Tenuekleuren",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (oordeel van de scout)",
   "playerGrowthHistoryTitle": "Ontwikkeling per jaar",
   "playerGrowthHistoryAgeCaps": "Leeftijd {age} · {caps, plural, one{1 interland} other{{caps} interlands}}",
-  "playerGrowthHistoryNote": "Totaal aan het eind van elk seizoen; voor dit seizoen dat van vandaag."
+  "playerGrowthHistoryNote": "Totaal aan het eind van elk seizoen; voor dit seizoen dat van vandaag.",
+  "classicTabWorld": "Wereld",
+  "classicTabEurope": "Europa",
+  "classicEuropeIntro": "Speel een echt Europees Kampioenschap opnieuw: de gastlanden, de loting, het format. Kies elk land dat je wilt en leid het helemaal naar de top.",
+  "classicEuropeEditionLabel": "Europees Kampioenschap {year} · {hosts}",
+  "classicHostsAcrossEurope": "Door heel Europa",
+  "classicNationCis": "GOS",
+  "classicRuleFourTeams": "Vier teams in de eindronde: halve finales, dan de finale",
+  "classicRuleGroupsToFinal": "De twee groepswinnaars spelen de finale, de nummers twee om de derde plaats",
+  "classicRuleReplayFinal": "Een finale die na verlenging gelijk is, wordt overgespeeld",
+  "classicRuleSilverGoal": "Silver goal: wie na de eerste helft van de verlenging voorstaat, wint",
+  "classicEuropeChampionTitle": "Europees kampioen!",
+  "classicEuropeChampionBody": "{nation} wint het Europees Kampioenschap {year}."
 }

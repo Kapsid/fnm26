@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Друга групна фаза: четири победника иду у полуфинале",
   "classicRuleGoldenGoal": "Златни гол у продужецима",
   "paywallBenefitClassicCups": "Сви класични турнири: поново одиграј и светска првенства 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002. и 2010, са правим жребовима.",
-  "editorClassicBlurb": "Тимови свих прошлих светских првенстава: снага, дресови и играчи.",
+  "editorClassicBlurb": "Тимови свих прошлих светских и европских првенстава: снага, дресови и играчи.",
   "editorClassicStar": "Најбољи играч",
   "editorClassicDepth": "Клупа",
   "editorClassicKit": "Боје дреса",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (мишљење скаута)",
   "playerGrowthHistoryTitle": "Развој по годинама",
   "playerGrowthHistoryAgeCaps": "Узраст {age} · {caps, plural, one{{caps} наступ} few{{caps} наступа} other{{caps} наступа}}",
-  "playerGrowthHistoryNote": "Укупна оцена на крају сваке сезоне; за ову сезону данашња."
+  "playerGrowthHistoryNote": "Укупна оцена на крају сваке сезоне; за ову сезону данашња.",
+  "classicTabWorld": "Свет",
+  "classicTabEurope": "Европа",
+  "classicEuropeIntro": "Одиграј поново право Европско првенство: домаћине, жреб и формат. Изабери било коју репрезентацију и одведи је до краја.",
+  "classicEuropeEditionLabel": "Европско првенство {year} · {hosts}",
+  "classicHostsAcrossEurope": "Широм Европе",
+  "classicNationCis": "ЗНД",
+  "classicRuleFourTeams": "Четири тима на завршном турниру: полуфинала, затим финале",
+  "classicRuleGroupsToFinal": "Победници група играју финале, другопласирани играју за треће место",
+  "classicRuleReplayFinal": "Финале нерешено после продужетака се понавља",
+  "classicRuleSilverGoal": "Сребрни гол: ко води после првог продужетка, побеђује",
+  "classicEuropeChampionTitle": "Европски шампиони!",
+  "classicEuropeChampionBody": "{nation}: европски шампион {year}."
 }

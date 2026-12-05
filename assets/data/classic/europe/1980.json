@@ -1,0 +1,139 @@
+{
+ "year": 1980,
+ "free": true,
+ "hosts": [
+  26
+ ],
+ "hostLabel": "italy",
+ "opener": "1980-06-11",
+ "calendar": {
+  "gaps": [
+   3,
+   3
+  ],
+  "knockouts": {
+   "3RD": [
+    10,
+    10
+   ],
+   "FINAL": [
+    11,
+    11
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 26,
+   "city": "Rome",
+   "seats": 80000
+  },
+  {
+   "host": 26,
+   "city": "Milan",
+   "seats": 80000
+  },
+  {
+   "host": 26,
+   "city": "Turin",
+   "seats": 70000
+  },
+  {
+   "host": 26,
+   "city": "Naples",
+   "seats": 80000
+  }
+ ],
+ "openingCity": "Rome",
+ "finalCity": "Rome",
+ "groups": {
+  "1": [
+   20,
+   215,
+   36,
+   22
+  ],
+  "2": [
+   26,
+   50,
+   14,
+   7
+  ]
+ },
+ "teams": [
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 87,
+   "star": 92,
+   "depth": 80,
+   "style": "direct",
+   "display": "westGermany"
+  },
+  {
+   "nation": 215,
+   "code": "TCH",
+   "overall": 82,
+   "star": 87,
+   "depth": 75,
+   "style": "possession"
+  },
+  {
+   "nation": 36,
+   "code": "NED",
+   "overall": 84,
+   "star": 89,
+   "depth": 77,
+   "style": "possession"
+  },
+  {
+   "nation": 22,
+   "code": "GRE",
+   "overall": 72,
+   "star": 77,
+   "depth": 65,
+   "style": "defensive"
+  },
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 85,
+   "star": 90,
+   "depth": 78,
+   "style": "defensive"
+  },
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 80,
+   "star": 85,
+   "depth": 73,
+   "style": "possession"
+  },
+  {
+   "nation": 14,
+   "code": "ENG",
+   "overall": 82,
+   "star": 87,
+   "depth": 75,
+   "style": "direct"
+  },
+  {
+   "nation": 7,
+   "code": "BEL",
+   "overall": 81,
+   "star": 86,
+   "depth": 74,
+   "style": "counter"
+  }
+ ],
+ "result": {
+  "champion": 20,
+  "runnerUp": 7,
+  "third": 215,
+  "fourth": 26
+ },
+ "winPoints": 2,
+ "groupsToFinal": true,
+ "series": "europe"
+}

@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Druga faza grupowa: jej czterech zwycięzców gra w półfinałach",
   "classicRuleGoldenGoal": "Złoty gol w dogrywce",
   "paywallBenefitClassicCups": "Wszystkie klasyczne turnieje: rozegraj na nowo także Mistrzostwa Świata 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 i 2010, z prawdziwymi losowaniami.",
-  "editorClassicBlurb": "Drużyny wszystkich minionych Mistrzostw Świata: siła, stroje i zawodnicy.",
+  "editorClassicBlurb": "Drużyny wszystkich minionych Mistrzostw Świata i Europy: siła, stroje i zawodnicy.",
   "editorClassicStar": "Najlepszy zawodnik",
   "editorClassicDepth": "Ławka",
   "editorClassicKit": "Kolory strojów",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (zdanie skauta)",
   "playerGrowthHistoryTitle": "Rozwój rok po roku",
   "playerGrowthHistoryAgeCaps": "Wiek {age} · występy: {caps}",
-  "playerGrowthHistoryNote": "Ocena ogólna na koniec każdego sezonu; w tym sezonie – dzisiejsza."
+  "playerGrowthHistoryNote": "Ocena ogólna na koniec każdego sezonu; w tym sezonie – dzisiejsza.",
+  "classicTabWorld": "Świat",
+  "classicTabEurope": "Europa",
+  "classicEuropeIntro": "Rozegraj na nowo prawdziwe Mistrzostwa Europy: gospodarzy, losowanie i format. Wybierz dowolną reprezentację i poprowadź ją na sam szczyt.",
+  "classicEuropeEditionLabel": "Mistrzostwa Europy {year} · {hosts}",
+  "classicHostsAcrossEurope": "W całej Europie",
+  "classicNationCis": "WNP",
+  "classicRuleFourTeams": "Cztery drużyny w turnieju finałowym: półfinały, potem finał",
+  "classicRuleGroupsToFinal": "Zwycięzcy obu grup grają w finale, drugie drużyny o trzecie miejsce",
+  "classicRuleReplayFinal": "Finał nierozstrzygnięty po dogrywce jest powtarzany",
+  "classicRuleSilverGoal": "Srebrny gol: kto prowadzi po pierwszej połowie dogrywki, wygrywa",
+  "classicEuropeChampionTitle": "Mistrzowie Europy!",
+  "classicEuropeChampionBody": "{nation}: mistrzostwo Europy {year}."
 }

@@ -19627,7 +19627,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Kaikkien menneiden MM-kisojen joukkueet: vahvuus, peliasut ja pelaajat.';
+      'Kaikkien menneiden MM- ja EM-kisojen joukkueet: vahvuus, peliasut ja pelaajat.';
 
   @override
   String get editorClassicStar => 'Paras pelaaja';
@@ -21200,4 +21200,49 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Kokonaistaso kunkin kauden lopussa; tämän kauden kohdalla tämän päivän.';
+
+  @override
+  String get classicTabWorld => 'Maailma';
+
+  @override
+  String get classicTabEurope => 'Eurooppa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Pelaa todellinen EM-turnaus uudelleen: isännät, arvonta ja formaatti. Valitse mikä tahansa maa ja vie se loppuun asti.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'EM-kisat $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Ympäri Euroopan';
+
+  @override
+  String get classicNationCis => 'IVY';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Neljä joukkuetta lopputurnauksessa: välierät ja sitten finaali';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Lohkovoittajat kohtaavat finaalissa, kakkoset pelaavat pronssista';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Jatkoajan jälkeen tasan päättynyt finaali pelataan uudelleen';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Hopeinen maali: jatkoajan ensimmäisen puoliajan jälkeen johtava voittaa';
+
+  @override
+  String get classicEuropeChampionTitle => 'Euroopan mestarit!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation: EM-kisojen $year voittaja.';
+  }
 }

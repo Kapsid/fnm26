@@ -19753,7 +19753,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Drużyny wszystkich minionych Mistrzostw Świata: siła, stroje i zawodnicy.';
+      'Drużyny wszystkich minionych Mistrzostw Świata i Europy: siła, stroje i zawodnicy.';
 
   @override
   String get editorClassicStar => 'Najlepszy zawodnik';
@@ -21327,4 +21327,49 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Ocena ogólna na koniec każdego sezonu; w tym sezonie – dzisiejsza.';
+
+  @override
+  String get classicTabWorld => 'Świat';
+
+  @override
+  String get classicTabEurope => 'Europa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Rozegraj na nowo prawdziwe Mistrzostwa Europy: gospodarzy, losowanie i format. Wybierz dowolną reprezentację i poprowadź ją na sam szczyt.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Mistrzostwa Europy $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'W całej Europie';
+
+  @override
+  String get classicNationCis => 'WNP';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Cztery drużyny w turnieju finałowym: półfinały, potem finał';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Zwycięzcy obu grup grają w finale, drugie drużyny o trzecie miejsce';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Finał nierozstrzygnięty po dogrywce jest powtarzany';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Srebrny gol: kto prowadzi po pierwszej połowie dogrywki, wygrywa';
+
+  @override
+  String get classicEuropeChampionTitle => 'Mistrzowie Europy!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation: mistrzostwo Europy $year.';
+  }
 }

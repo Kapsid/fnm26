@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Δεύτερη φάση ομίλων: οι τέσσερις νικητές της πάνε στους ημιτελικούς",
   "classicRuleGoldenGoal": "Χρυσό γκολ στην παράταση",
   "paywallBenefitClassicCups": "Όλες οι κλασικές διοργανώσεις: ξαναπαίξε και τα Παγκόσμια Πρωταθλήματα του 1930, του 1958, του 1962, του 1970, του 1982, του 1986, του 1990, του 2002 και του 2010, με τις πραγματικές κληρώσεις.",
-  "editorClassicBlurb": "Οι ομάδες όλων των περασμένων Παγκόσμιων Πρωταθλημάτων: δύναμη, εμφανίσεις και παίκτες.",
+  "editorClassicBlurb": "Οι ομάδες όλων των περασμένων Παγκόσμιων και Ευρωπαϊκών Πρωταθλημάτων: δύναμη, εμφανίσεις και παίκτες.",
   "editorClassicStar": "Καλύτερος παίκτης",
   "editorClassicDepth": "Πάγκος",
   "editorClassicKit": "Χρώματα εμφάνισης",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (γνώμη του σκάουτ)",
   "playerGrowthHistoryTitle": "Εξέλιξη ανά έτος",
   "playerGrowthHistoryAgeCaps": "Ηλικία {age} · {caps, plural, one{1 συμμετοχή} other{{caps} συμμετοχές}}",
-  "playerGrowthHistoryNote": "Συνολική αξιολόγηση στο τέλος κάθε σεζόν· για αυτή τη σεζόν, η σημερινή."
+  "playerGrowthHistoryNote": "Συνολική αξιολόγηση στο τέλος κάθε σεζόν· για αυτή τη σεζόν, η σημερινή.",
+  "classicTabWorld": "Κόσμος",
+  "classicTabEurope": "Ευρώπη",
+  "classicEuropeIntro": "Ξαναπαίξε ένα πραγματικό Ευρωπαϊκό Πρωτάθλημα: τις διοργανώτριες, την κλήρωση, τη μορφή του. Διάλεξε όποια εθνική θέλεις και πήγαινέ την μέχρι το τέλος.",
+  "classicEuropeEditionLabel": "Ευρωπαϊκό Πρωτάθλημα {year} · {hosts}",
+  "classicHostsAcrossEurope": "Σε όλη την Ευρώπη",
+  "classicNationCis": "ΚΑΚ",
+  "classicRuleFourTeams": "Τέσσερις ομάδες στα τελικά: ημιτελικοί και μετά ο τελικός",
+  "classicRuleGroupsToFinal": "Οι δύο πρώτοι των ομίλων παίζουν στον τελικό, οι δεύτεροι για την τρίτη θέση",
+  "classicRuleReplayFinal": "Ο τελικός που μένει ισόπαλος μετά την παράταση επαναλαμβάνεται",
+  "classicRuleSilverGoal": "Ασημένιο γκολ: όποιος προηγείται μετά το πρώτο μέρος της παράτασης κερδίζει",
+  "classicEuropeChampionTitle": "Πρωταθλητές Ευρώπης!",
+  "classicEuropeChampionBody": "{nation}: πρωταθλητής Ευρώπης {year}."
 }

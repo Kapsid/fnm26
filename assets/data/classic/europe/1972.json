@@ -1,0 +1,98 @@
+{
+ "year": 1972,
+ "free": true,
+ "hosts": [
+  7
+ ],
+ "hostLabel": "belgium",
+ "opener": "1972-06-14",
+ "calendar": {
+  "gaps": [
+   1
+  ],
+  "knockouts": {
+   "SF": [
+    0,
+    0
+   ],
+   "3RD": [
+    3,
+    3
+   ],
+   "FINAL": [
+    4,
+    4
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 7,
+   "city": "Brussels",
+   "seats": 60000
+  },
+  {
+   "host": 7,
+   "city": "Antwerp",
+   "seats": 55000
+  },
+  {
+   "host": 7,
+   "city": "Liège",
+   "seats": 35000
+  }
+ ],
+ "openingCity": "Antwerp",
+ "finalCity": "Brussels",
+ "groups": {},
+ "teams": [
+  {
+   "nation": 7,
+   "code": "BEL",
+   "overall": 81,
+   "star": 86,
+   "depth": 74,
+   "style": "counter"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 90,
+   "star": 95,
+   "depth": 83,
+   "style": "possession",
+   "display": "westGermany"
+  },
+  {
+   "nation": 23,
+   "code": "HUN",
+   "overall": 80,
+   "star": 85,
+   "depth": 73,
+   "style": "possession"
+  },
+  {
+   "nation": 44,
+   "code": "RUS",
+   "overall": 84,
+   "star": 89,
+   "depth": 77,
+   "style": "highPress",
+   "display": "sovietUnion"
+  }
+ ],
+ "result": {
+  "champion": 20,
+  "runnerUp": 44,
+  "third": 7,
+  "fourth": 23
+ },
+ "winPoints": 2,
+ "bracket": [
+  7,
+  20,
+  23,
+  44
+ ],
+ "series": "europe"
+}

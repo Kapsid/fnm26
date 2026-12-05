@@ -2210,6 +2210,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     final r = _play(preview);
     return preview.goldenGoal
         ? GoldenGoal.apply(r, homeNationId: preview.homeTeam.nationId)
+        : preview.silverGoal
+        ? SilverGoal.apply(r, homeNationId: preview.homeTeam.nationId)
         : r;
   }
 

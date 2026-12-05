@@ -79,7 +79,7 @@ class ClassicRunScreen extends ConsumerWidget {
     // The world the run was started on (its database's edits as they were).
     final world = ref.watch(classicRunWorldProvider(year)).valueOrNull;
     final run = ref.watch(classicRunProvider(year));
-    final edition = world != null && world.years.contains(year)
+    final edition = world != null && world.allYears.contains(year)
         ? world.edition(year)
         : null;
     final title = edition == null || world == null
@@ -406,15 +406,24 @@ class _ResultCard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      won ? l.classicChampionTitle : l.classicOutTitle,
+                      !won
+                          ? l.classicOutTitle
+                          : t.edition.isEurope
+                          ? l.classicEuropeChampionTitle
+                          : l.classicChampionTitle,
                       style: AppTypography.titleMedium.copyWith(
                         fontWeight: FontWeight.w800,
                       ),
                     ),
                     Text(
-                      won
-                          ? l.classicChampionBody(name, '${t.edition.year}')
-                          : l.classicOutBody(stage, name),
+                      !won
+                          ? l.classicOutBody(stage, name)
+                          : t.edition.isEurope
+                          ? l.classicEuropeChampionBody(
+                              name,
+                              '${t.edition.year}',
+                            )
+                          : l.classicChampionBody(name, '${t.edition.year}'),
                       style: AppTypography.bodySmall,
                     ),
                   ],

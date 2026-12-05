@@ -19588,7 +19588,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'The teams of every past World Championship: strength, kit and players.';
+      'The teams of every past World and European Championship: strength, kit and players.';
 
   @override
   String get editorClassicStar => 'Best player';
@@ -21155,4 +21155,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Overall at the end of each season; this season\'s is today\'s.';
+
+  @override
+  String get classicTabWorld => 'World';
+
+  @override
+  String get classicTabEurope => 'Europe';
+
+  @override
+  String get classicEuropeIntro =>
+      'Replay a real European Championship: its hosts, its draw, its format. Pick any nation and take it all the way.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'European Championship $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Across Europe';
+
+  @override
+  String get classicNationCis => 'CIS';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Four teams in the finals: semi-finals, then the final';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'The two group winners meet in the final, the runners-up play for third place';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'A final level after extra time is replayed';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Silver goal: a side ahead after the first half of extra time wins';
+
+  @override
+  String get classicEuropeChampionTitle => 'European champions!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation win the $year European Championship.';
+  }
 }

@@ -126,7 +126,7 @@ final FutureProvider<ClassicWorld> classicBaseWorldProvider =
       }
 
       // Every file read at once; the editions keep their year order.
-      const years = ClassicEdition.years;
+      const years = ClassicEdition.allYears;
       final editionsRead = Future.wait([
         for (final y in years) load(ClassicEdition.assetFor(y)),
       ]);
@@ -233,6 +233,12 @@ final FutureProviderFamily<ClassicRun?, int> classicRunProvider =
     FutureProvider.family<ClassicRun?, int>(
       (ref, year) => ref.read(classicStoreProvider).run(year),
     );
+
+/// The championship the Classic Cups list shows: the World's tab or
+/// Europe's. Kept while the app runs, so coming back from an edition finds
+/// the list on the tab it was left on.
+final StateProvider<ClassicSeries> classicSeriesProvider =
+    StateProvider<ClassicSeries>((ref) => ClassicSeries.world);
 
 /// Every finished run.
 final FutureProvider<List<ClassicRecord>> classicRecordsProvider =

@@ -29650,7 +29650,7 @@ abstract class AppLocalizations {
   /// Editor section blurb for Classic Cups.
   ///
   /// In en, this message translates to:
-  /// **'The teams of every past World Championship: strength, kit and players.'**
+  /// **'The teams of every past World and European Championship: strength, kit and players.'**
   String get editorClassicBlurb;
 
   /// Editor: the rating of the team's best player.
@@ -32159,6 +32159,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Overall at the end of each season; this season\'s is today\'s.'**
   String get playerGrowthHistoryNote;
+
+  /// Classic Cups list: the tab with the World Championship editions.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get classicTabWorld;
+
+  /// Classic Cups list: the tab with the European Championship editions.
+  ///
+  /// In en, this message translates to:
+  /// **'Europe'**
+  String get classicTabEurope;
+
+  /// Intro line on the Classic Cups list, Europe tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay a real European Championship: its hosts, its draw, its format. Pick any nation and take it all the way.'**
+  String get classicEuropeIntro;
+
+  /// An edition of the European Championship. Always the generic European Championship, never a trademarked name or nickname.
+  ///
+  /// In en, this message translates to:
+  /// **'European Championship {year} · {hosts}'**
+  String classicEuropeEditionLabel(String year, String hosts);
+
+  /// Hosts of an edition played in many countries at once (2020).
+  ///
+  /// In en, this message translates to:
+  /// **'Across Europe'**
+  String get classicHostsAcrossEurope;
+
+  /// The Commonwealth of Independent States, the side that played the 1992 European Championship; its usual abbreviation.
+  ///
+  /// In en, this message translates to:
+  /// **'CIS'**
+  String get classicNationCis;
+
+  /// A Classic Cup edition's rule, on its page (Europe 1960 to 1976): only four teams in the finals.
+  ///
+  /// In en, this message translates to:
+  /// **'Four teams in the finals: semi-finals, then the final'**
+  String get classicRuleFourTeams;
+
+  /// A Classic Cup edition's rule, on its page (Europe 1980): the group winners play the final.
+  ///
+  /// In en, this message translates to:
+  /// **'The two group winners meet in the final, the runners-up play for third place'**
+  String get classicRuleGroupsToFinal;
+
+  /// A Classic Cup edition's rule, on its page (Europe 1968): a level final is replayed.
+  ///
+  /// In en, this message translates to:
+  /// **'A final level after extra time is replayed'**
+  String get classicRuleReplayFinal;
+
+  /// A Classic Cup edition's rule, on its page (Europe 2004): the silver goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver goal: a side ahead after the first half of extra time wins'**
+  String get classicRuleSilverGoal;
+
+  /// Headline when the player wins a European edition.
+  ///
+  /// In en, this message translates to:
+  /// **'European champions!'**
+  String get classicEuropeChampionTitle;
+
+  /// Body when the player wins a European edition.
+  ///
+  /// In en, this message translates to:
+  /// **'{nation} win the {year} European Championship.'**
+  String classicEuropeChampionBody(String nation, String year);
 }
 
 class _AppLocalizationsDelegate

@@ -19456,7 +19456,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'पिछली सभी विश्व चैंपियनशिप की टीमें: ताक़त, किट और खिलाड़ी।';
+      'पिछली सभी विश्व और यूरोपीय चैंपियनशिप की टीमें: ताक़त, किट और खिलाड़ी।';
 
   @override
   String get editorClassicStar => 'सर्वश्रेष्ठ खिलाड़ी';
@@ -21018,4 +21018,49 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'हर सीज़न के अंत की ओवरऑल रेटिंग; इस सीज़न की आज की है।';
+
+  @override
+  String get classicTabWorld => 'विश्व';
+
+  @override
+  String get classicTabEurope => 'यूरोप';
+
+  @override
+  String get classicEuropeIntro =>
+      'एक असली यूरोपीय चैंपियनशिप फिर से खेलें: उसके मेज़बान, उसका ड्रॉ, उसका प्रारूप। कोई भी राष्ट्रीय टीम चुनें और उसे आख़िर तक ले जाएँ।';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'यूरोपीय चैंपियनशिप $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'पूरे यूरोप में';
+
+  @override
+  String get classicNationCis => 'सीआईएस';
+
+  @override
+  String get classicRuleFourTeams =>
+      'फ़ाइनल दौर में चार टीमें: सेमीफ़ाइनल, फिर फ़ाइनल';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'दोनों ग्रुप विजेता फ़ाइनल में भिड़ते हैं, उपविजेता तीसरे स्थान के लिए खेलते हैं';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'अतिरिक्त समय के बाद बराबरी पर रहा फ़ाइनल दोबारा खेला जाता है';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'सिल्वर गोल: अतिरिक्त समय के पहले हाफ़ के बाद आगे रहने वाली टीम जीतती है';
+
+  @override
+  String get classicEuropeChampionTitle => 'यूरोपीय चैंपियन!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation ने यूरोपीय चैंपियनशिप $year जीती।';
+  }
 }

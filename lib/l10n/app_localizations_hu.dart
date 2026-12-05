@@ -19498,7 +19498,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Az összes korábbi világbajnokság csapatai: erő, mezek és játékosok.';
+      'Az összes korábbi világ- és Európa-bajnokság csapatai: erő, mezek és játékosok.';
 
   @override
   String get editorClassicStar => 'Legjobb játékos';
@@ -21064,4 +21064,49 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Összesített érték minden szezon végén; az ideinél a mai.';
+
+  @override
+  String get classicTabWorld => 'Világ';
+
+  @override
+  String get classicTabEurope => 'Európa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Játssz újra egy valódi Európa-bajnokságot: a rendezőivel, a sorsolásával, a lebonyolításával. Válassz bármelyik válogatottat, és vidd el egészen a csúcsig.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Európa-bajnokság $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Európa-szerte';
+
+  @override
+  String get classicNationCis => 'FÁK';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Négy csapat a zárótornán: elődöntők, majd a döntő';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'A két csoportgyőztes játssza a döntőt, a másodikok a harmadik helyért játszanak';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'A hosszabbítás után döntetlen döntőt újrajátsszák';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Ezüstgól: aki a hosszabbítás első félideje után vezet, nyer';
+
+  @override
+  String get classicEuropeChampionTitle => 'Európa-bajnokok!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation: Európa-bajnok, $year.';
+  }
 }

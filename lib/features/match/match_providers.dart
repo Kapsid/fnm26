@@ -238,6 +238,7 @@ class MatchPreview {
     this.shootoutWeights,
     this.composureCap = 1.08,
     this.goldenGoal = false,
+    this.silverGoal = false,
     this.balance = MatchBalance.classic,
     this.crowdAtmosphere,
     this.pitch = 100,
@@ -258,6 +259,11 @@ class MatchPreview {
   /// (re-)sim is cut at it (see `GoldenGoal.apply`) and the clock stops
   /// there. False everywhere a career plays.
   final bool goldenGoal;
+
+  /// Extra time ends at its half-time when a side leads then (a Classic Cup
+  /// of Europe's 2004): every (re-)sim is cut there (see `SilverGoal.apply`)
+  /// and the clock stops. False everywhere a career plays.
+  final bool silverGoal;
 
   /// How much of a team talk's lift each side gets (the manager's side 0.7 in
   /// a `difficulty2` cycle, see `BigGameDifficulty.talkScale`; empty, every

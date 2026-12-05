@@ -1,0 +1,149 @@
+{
+ "year": 1992,
+ "free": true,
+ "hosts": [
+  51
+ ],
+ "hostLabel": "sweden",
+ "opener": "1992-06-10",
+ "calendar": {
+  "gaps": [
+   4,
+   3
+  ],
+  "knockouts": {
+   "SF": [
+    11,
+    12
+   ],
+   "FINAL": [
+    16,
+    16
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 51,
+   "city": "Stockholm",
+   "seats": 30000
+  },
+  {
+   "host": 51,
+   "city": "Gothenburg",
+   "seats": 40000
+  },
+  {
+   "host": 51,
+   "city": "Malmö",
+   "seats": 26000
+  },
+  {
+   "host": 51,
+   "city": "Norrköping",
+   "seats": 19000
+  }
+ ],
+ "openingCity": "Stockholm",
+ "finalCity": "Gothenburg",
+ "groups": {
+  "1": [
+   51,
+   18,
+   13,
+   14
+  ],
+  "2": [
+   36,
+   46,
+   44,
+   20
+  ]
+ },
+ "teams": [
+  {
+   "nation": 51,
+   "code": "SWE",
+   "overall": 80,
+   "star": 85,
+   "depth": 73,
+   "style": "direct"
+  },
+  {
+   "nation": 18,
+   "code": "FRA",
+   "overall": 83,
+   "star": 88,
+   "depth": 76,
+   "style": "possession"
+  },
+  {
+   "nation": 13,
+   "code": "DEN",
+   "overall": 80,
+   "star": 85,
+   "depth": 73,
+   "style": "counter"
+  },
+  {
+   "nation": 14,
+   "code": "ENG",
+   "overall": 82,
+   "star": 87,
+   "depth": 75,
+   "style": "direct"
+  },
+  {
+   "nation": 36,
+   "code": "NED",
+   "overall": 88,
+   "star": 93,
+   "depth": 81,
+   "style": "possession"
+  },
+  {
+   "nation": 46,
+   "code": "SCO",
+   "overall": 76,
+   "star": 81,
+   "depth": 69,
+   "style": "direct"
+  },
+  {
+   "nation": 44,
+   "code": "RUS",
+   "overall": 81,
+   "star": 86,
+   "depth": 74,
+   "style": "balanced",
+   "display": "cis"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 87,
+   "star": 92,
+   "depth": 80,
+   "style": "direct"
+  }
+ ],
+ "result": {
+  "champion": 13,
+  "runnerUp": 20,
+  "third": 51,
+  "fourth": 36
+ },
+ "winPoints": 2,
+ "thirdPlace": false,
+ "knockout": [
+  [
+   "1:1",
+   "2:2"
+  ],
+  [
+   "1:2",
+   "2:1"
+  ]
+ ],
+ "series": "europe"
+}

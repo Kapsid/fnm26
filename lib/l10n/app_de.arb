@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Eine zweite Gruppenphase: Ihre vier Sieger erreichen das Halbfinale",
   "classicRuleGoldenGoal": "Golden Goal in der Verlängerung",
   "paywallBenefitClassicCups": "Jedes klassische Turnier: Spiel auch die Weltmeisterschaften 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 und 2010 nach, mit ihren echten Auslosungen.",
-  "editorClassicBlurb": "Die Teams aller vergangenen Weltmeisterschaften: Stärke, Trikots und Spieler.",
+  "editorClassicBlurb": "Die Teams aller vergangenen Welt- und Europameisterschaften: Stärke, Trikots und Spieler.",
   "editorClassicStar": "Bester Spieler",
   "editorClassicDepth": "Bank",
   "editorClassicKit": "Trikotfarben",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (Sicht des Scouts)",
   "playerGrowthHistoryTitle": "Entwicklung nach Jahren",
   "playerGrowthHistoryAgeCaps": "Alter {age} · {caps, plural, one{1 Länderspiel} other{{caps} Länderspiele}}",
-  "playerGrowthHistoryNote": "Gesamtwertung am Ende jeder Saison; für diese Saison die heutige."
+  "playerGrowthHistoryNote": "Gesamtwertung am Ende jeder Saison; für diese Saison die heutige.",
+  "classicTabWorld": "Welt",
+  "classicTabEurope": "Europa",
+  "classicEuropeIntro": "Spiel eine echte Europameisterschaft nach: ihre Gastgeber, ihre Auslosung, ihr Format. Wähle eine beliebige Nation und führe sie bis ganz nach oben.",
+  "classicEuropeEditionLabel": "Europameisterschaft {year} · {hosts}",
+  "classicHostsAcrossEurope": "Quer durch Europa",
+  "classicNationCis": "GUS",
+  "classicRuleFourTeams": "Vier Teams in der Endrunde: Halbfinale, dann das Finale",
+  "classicRuleGroupsToFinal": "Die beiden Gruppensieger bestreiten das Finale, die Zweiten spielen um Platz drei",
+  "classicRuleReplayFinal": "Ein Finale, das nach Verlängerung unentschieden steht, wird wiederholt",
+  "classicRuleSilverGoal": "Silver Goal: Wer nach der ersten Hälfte der Verlängerung führt, gewinnt",
+  "classicEuropeChampionTitle": "Europameister!",
+  "classicEuropeChampionBody": "{nation} gewinnt die Europameisterschaft {year}."
 }

@@ -19741,7 +19741,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Les équipes de tous les Championnats du monde passés : force, maillots et joueurs.';
+      'Les équipes de tous les Championnats du monde et d’Europe passés : force, maillots et joueurs.';
 
   @override
   String get editorClassicStar => 'Meilleur joueur';
@@ -21314,4 +21314,49 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Note globale en fin de saison ; pour cette saison, celle d\'aujourd\'hui.';
+
+  @override
+  String get classicTabWorld => 'Monde';
+
+  @override
+  String get classicTabEurope => 'Europe';
+
+  @override
+  String get classicEuropeIntro =>
+      'Rejouez un vrai Championnat d’Europe : ses pays hôtes, son tirage, son format. Choisissez n\'importe quelle nation et menez-la jusqu\'au bout.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Championnat d’Europe $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'À travers l’Europe';
+
+  @override
+  String get classicNationCis => 'CEI';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Quatre équipes en phase finale : demi-finales, puis la finale';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Les deux vainqueurs de groupe jouent la finale, les deuxièmes la troisième place';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Une finale à égalité après prolongation est rejouée';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'But en argent : l’équipe qui mène après la première période de la prolongation gagne';
+
+  @override
+  String get classicEuropeChampionTitle => 'Champions d’Europe !';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation remporte le Championnat d’Europe $year.';
+  }
 }

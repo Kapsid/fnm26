@@ -1,0 +1,257 @@
+{
+ "year": 2012,
+ "free": true,
+ "hosts": [
+  40,
+  54
+ ],
+ "hostLabel": "polandUkraine",
+ "opener": "2012-06-08",
+ "calendar": {
+  "gaps": [
+   4,
+   4
+  ],
+  "knockouts": {
+   "QF": [
+    13,
+    16
+   ],
+   "SF": [
+    19,
+    20
+   ],
+   "FINAL": [
+    23,
+    23
+   ]
+  }
+ },
+ "cities": [
+  {
+   "host": 40,
+   "city": "Warsaw",
+   "seats": 58000
+  },
+  {
+   "host": 40,
+   "city": "Gdańsk",
+   "seats": 44000
+  },
+  {
+   "host": 40,
+   "city": "Poznań",
+   "seats": 43000
+  },
+  {
+   "host": 40,
+   "city": "Wrocław",
+   "seats": 43000
+  },
+  {
+   "host": 54,
+   "city": "Kyiv",
+   "seats": 70000
+  },
+  {
+   "host": 54,
+   "city": "Donetsk",
+   "seats": 50000
+  },
+  {
+   "host": 54,
+   "city": "Kharkiv",
+   "seats": 40000
+  },
+  {
+   "host": 54,
+   "city": "Lviv",
+   "seats": 35000
+  }
+ ],
+ "openingCity": "Warsaw",
+ "finalCity": "Kyiv",
+ "groups": {
+  "A": [
+   40,
+   22,
+   44,
+   12
+  ],
+  "B": [
+   36,
+   13,
+   20,
+   41
+  ],
+  "C": [
+   50,
+   26,
+   42,
+   10
+  ],
+  "D": [
+   54,
+   51,
+   18,
+   14
+  ]
+ },
+ "teams": [
+  {
+   "nation": 40,
+   "code": "POL",
+   "overall": 75,
+   "star": 80,
+   "depth": 68,
+   "style": "counter"
+  },
+  {
+   "nation": 22,
+   "code": "GRE",
+   "overall": 76,
+   "star": 81,
+   "depth": 69,
+   "style": "defensive"
+  },
+  {
+   "nation": 44,
+   "code": "RUS",
+   "overall": 80,
+   "star": 85,
+   "depth": 73,
+   "style": "balanced"
+  },
+  {
+   "nation": 12,
+   "code": "CZE",
+   "overall": 77,
+   "star": 82,
+   "depth": 70,
+   "style": "balanced"
+  },
+  {
+   "nation": 36,
+   "code": "NED",
+   "overall": 85,
+   "star": 90,
+   "depth": 78,
+   "style": "possession"
+  },
+  {
+   "nation": 13,
+   "code": "DEN",
+   "overall": 78,
+   "star": 83,
+   "depth": 71,
+   "style": "balanced"
+  },
+  {
+   "nation": 20,
+   "code": "GER",
+   "overall": 88,
+   "star": 93,
+   "depth": 81,
+   "style": "direct"
+  },
+  {
+   "nation": 41,
+   "code": "POR",
+   "overall": 85,
+   "star": 90,
+   "depth": 78,
+   "style": "flair"
+  },
+  {
+   "nation": 50,
+   "code": "ESP",
+   "overall": 90,
+   "star": 95,
+   "depth": 83,
+   "style": "possession"
+  },
+  {
+   "nation": 26,
+   "code": "ITA",
+   "overall": 84,
+   "star": 89,
+   "depth": 77,
+   "style": "defensive"
+  },
+  {
+   "nation": 42,
+   "code": "IRL",
+   "overall": 74,
+   "star": 79,
+   "depth": 67,
+   "style": "direct"
+  },
+  {
+   "nation": 10,
+   "code": "CRO",
+   "overall": 81,
+   "star": 86,
+   "depth": 74,
+   "style": "possession"
+  },
+  {
+   "nation": 54,
+   "code": "UKR",
+   "overall": 77,
+   "star": 82,
+   "depth": 70,
+   "style": "balanced"
+  },
+  {
+   "nation": 51,
+   "code": "SWE",
+   "overall": 78,
+   "star": 83,
+   "depth": 71,
+   "style": "direct"
+  },
+  {
+   "nation": 18,
+   "code": "FRA",
+   "overall": 84,
+   "star": 89,
+   "depth": 77,
+   "style": "possession"
+  },
+  {
+   "nation": 14,
+   "code": "ENG",
+   "overall": 84,
+   "star": 89,
+   "depth": 77,
+   "style": "direct"
+  }
+ ],
+ "result": {
+  "champion": 50,
+  "runnerUp": 26,
+  "third": 41,
+  "fourth": 20
+ },
+ "winPoints": 3,
+ "thirdPlace": false,
+ "knockout": [
+  [
+   "1:A",
+   "2:B"
+  ],
+  [
+   "1:C",
+   "2:D"
+  ],
+  [
+   "1:B",
+   "2:A"
+  ],
+  [
+   "1:D",
+   "2:C"
+  ]
+ ],
+ "series": "europe"
+}

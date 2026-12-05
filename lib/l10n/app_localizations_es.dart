@@ -19662,7 +19662,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Las selecciones de todos los Campeonatos del Mundo pasados: nivel, equipación y jugadores.';
+      'Las selecciones de todos los Campeonatos del Mundo y de Europa pasados: nivel, equipación y jugadores.';
 
   @override
   String get editorClassicStar => 'Mejor jugador';
@@ -21240,4 +21240,49 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Media al final de cada temporada; la de esta temporada es la de hoy.';
+
+  @override
+  String get classicTabWorld => 'Mundo';
+
+  @override
+  String get classicTabEurope => 'Europa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Revive un Campeonato de Europa real: sus anfitriones, su sorteo, su formato. Elige cualquier selección y llévala hasta el final.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Campeonato de Europa $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Por toda Europa';
+
+  @override
+  String get classicNationCis => 'CEI';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Cuatro selecciones en la fase final: semifinales y luego la final';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Los dos ganadores de grupo juegan la final y los segundos, el tercer puesto';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Una final empatada tras la prórroga se vuelve a jugar';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Gol de plata: quien vaya por delante tras la primera parte de la prórroga gana';
+
+  @override
+  String get classicEuropeChampionTitle => '¡Campeones de Europa!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation gana el Campeonato de Europa $year.';
+  }
 }

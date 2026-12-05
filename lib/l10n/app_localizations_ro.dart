@@ -19983,7 +19983,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Echipele tuturor Campionatelor Mondiale trecute: forță, echipamente și jucători.';
+      'Echipele tuturor Campionatelor Mondiale și Europene trecute: forță, echipamente și jucători.';
 
   @override
   String get editorClassicStar => 'Cel mai bun jucător';
@@ -21562,4 +21562,49 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Nota generală la finalul fiecărui sezon; pentru sezonul acesta, cea de azi.';
+
+  @override
+  String get classicTabWorld => 'Lume';
+
+  @override
+  String get classicTabEurope => 'Europa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Rejoacă un Campionat European real: gazdele, tragerea la sorți, formatul. Alege orice națională și du-o până la capăt.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Campionatul European $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'În toată Europa';
+
+  @override
+  String get classicNationCis => 'CSI';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Patru echipe la turneul final: semifinale, apoi finala';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Câștigătoarele celor două grupe joacă finala, ocupantele locului doi joacă pentru locul trei';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'O finală egală după prelungiri se rejoacă';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Golul de argint: echipa aflată în avantaj după prima repriză de prelungiri câștigă';
+
+  @override
+  String get classicEuropeChampionTitle => 'Campioni europeni!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation câștigă Campionatul European $year.';
+  }
 }

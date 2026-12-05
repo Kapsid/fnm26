@@ -19215,7 +19215,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'ทีมจากชิงแชมป์โลกทุกครั้งที่ผ่านมา: ความแข็งแกร่ง ชุดแข่ง และผู้เล่น';
+      'ทีมจากชิงแชมป์โลกและชิงแชมป์ยุโรปทุกครั้งที่ผ่านมา: ความแข็งแกร่ง ชุดแข่ง และผู้เล่น';
 
   @override
   String get editorClassicStar => 'ผู้เล่นที่ดีที่สุด';
@@ -20759,4 +20759,49 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'ค่าพลังรวมเมื่อจบแต่ละฤดูกาล ส่วนฤดูกาลนี้คือค่าวันนี้';
+
+  @override
+  String get classicTabWorld => 'โลก';
+
+  @override
+  String get classicTabEurope => 'ยุโรป';
+
+  @override
+  String get classicEuropeIntro =>
+      'เล่นชิงแชมป์ยุโรปของจริงอีกครั้ง ทั้งเจ้าภาพ การจับสลาก และรูปแบบการแข่งขัน เลือกทีมชาติใดก็ได้แล้วพาไปให้ถึงที่สุด';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'ชิงแชมป์ยุโรป $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'ทั่วยุโรป';
+
+  @override
+  String get classicNationCis => 'เครือรัฐเอกราช';
+
+  @override
+  String get classicRuleFourTeams =>
+      'สี่ทีมในรอบสุดท้าย: รอบรองชนะเลิศ แล้วนัดชิง';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'แชมป์กลุ่มทั้งสองพบกันในนัดชิง ทีมอันดับสองชิงอันดับสาม';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'นัดชิงที่เสมอหลังต่อเวลาพิเศษต้องแข่งใหม่';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'ซิลเวอร์โกล: ทีมที่นำหลังครึ่งแรกของช่วงต่อเวลาเป็นฝ่ายชนะ';
+
+  @override
+  String get classicEuropeChampionTitle => 'แชมป์ยุโรป!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation คว้าแชมป์ชิงแชมป์ยุโรป $year';
+  }
 }

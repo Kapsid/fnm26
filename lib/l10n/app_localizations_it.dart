@@ -19648,7 +19648,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Le squadre di tutti i Campionati del mondo passati: forza, maglie e giocatori.';
+      'Le squadre di tutti i Campionati del mondo ed europei passati: forza, maglie e giocatori.';
 
   @override
   String get editorClassicStar => 'Miglior giocatore';
@@ -21229,4 +21229,49 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Valutazione a fine stagione; per questa stagione, quella di oggi.';
+
+  @override
+  String get classicTabWorld => 'Mondo';
+
+  @override
+  String get classicTabEurope => 'Europa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Rivivi un vero Campionato europeo: i suoi paesi ospitanti, il suo sorteggio, la sua formula. Scegli una nazionale qualsiasi e portala fino in fondo.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Campionato europeo $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'In tutta Europa';
+
+  @override
+  String get classicNationCis => 'CSI';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Quattro squadre nella fase finale: semifinali, poi la finale';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Le due vincitrici dei gironi giocano la finale, le seconde il terzo posto';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Una finale in parità dopo i supplementari si rigioca';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Silver gol: chi è in vantaggio dopo il primo tempo supplementare vince';
+
+  @override
+  String get classicEuropeChampionTitle => 'Campioni d\'Europa!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation vince il Campionato europeo $year.';
+  }
 }

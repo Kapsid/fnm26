@@ -99,9 +99,17 @@ String classicGroundName(ClassicCity c) =>
 /// What really happened, by nation: the medals' reference.
 typedef ClassicResult = ({int champion, int runnerUp, int third, int fourth});
 
-/// One World Championship finals as it really was: hosts, cities, the real
-/// draw, the field's strength and the real outcome. Loaded from
-/// `assets/data/classic/<year>.json`.
+/// Which championship an edition is of: the World Championship (1930 to
+/// 2026) or the European Championship (1960 to 2024). The two never share
+/// a year (the world's fall two years after a leap year, Europe's on one),
+/// so a year names an edition across both: its run, its medals and its
+/// edits are all keyed by it.
+enum ClassicSeries { world, europe }
+
+/// One World or European Championship finals as it really was: hosts,
+/// cities, the real draw, the field's strength and the real outcome. Loaded
+/// from `assets/data/classic/<year>.json` (the European ones from
+/// `assets/data/classic/europe/<year>.json`).
 class ClassicEdition {
   const ClassicEdition({
     required this.year,
@@ -125,7 +133,12 @@ class ClassicEdition {
     this.knockout,
     this.thirdPlace = true,
     this.replays = false,
+    this.replayRounds,
+    this.replayGap = 1,
     this.seeded = false,
+    this.series = ClassicSeries.world,
+    this.groupsToFinal = false,
+    this.silverGoal = false,
     int? openingVenue,
     int? finalVenue,
   }) : _openingVenue = openingVenue,
@@ -196,11 +209,18 @@ class ClassicEdition {
       },
       thirdPlace: (j['thirdPlace'] as bool?) ?? true,
       replays: (j['replays'] as bool?) ?? false,
+      replayRounds: (j['replayRounds'] as List?)?.cast<String>().toSet(),
+      replayGap: (j['replayGap'] as int?) ?? 1,
       seeded: (j['seeded'] as bool?) ?? false,
+      series: j['series'] == 'europe'
+          ? ClassicSeries.europe
+          : ClassicSeries.world,
+      groupsToFinal: (j['groupsToFinal'] as bool?) ?? false,
+      silverGoal: (j['silverGoal'] as bool?) ?? false,
     );
   }
 
-  /// Every edition, newest first.
+  /// Every World Championship edition, newest first.
   static const years = [
     2026,
     2022,
@@ -227,8 +247,43 @@ class ClassicEdition {
     1930,
   ];
 
+  /// Every European Championship edition, newest first (2020's, played a
+  /// year late, under its own name).
+  static const europeYears = [
+    2024,
+    2020,
+    2016,
+    2012,
+    2008,
+    2004,
+    2000,
+    1996,
+    1992,
+    1988,
+    1984,
+    1980,
+    1976,
+    1972,
+    1968,
+    1964,
+    1960,
+  ];
+
+  /// Every edition of both championships: the world's, then Europe's.
+  static const allYears = [...years, ...europeYears];
+
+  /// The championship [year]'s edition is of.
+  static ClassicSeries seriesOf(int year) =>
+      europeYears.contains(year) ? ClassicSeries.europe : ClassicSeries.world;
+
+  /// [series]'s editions, newest first.
+  static List<int> yearsOf(ClassicSeries series) =>
+      series == ClassicSeries.europe ? europeYears : years;
+
   /// The asset an edition is read from.
-  static String assetFor(int year) => 'assets/data/classic/$year.json';
+  static String assetFor(int year) => seriesOf(year) == ClassicSeries.europe
+      ? 'assets/data/classic/europe/$year.json'
+      : 'assets/data/classic/$year.json';
 
   final int year;
 
@@ -286,16 +341,52 @@ class ClassicEdition {
   /// A match for third place (none in 1930).
   final bool thirdPlace;
 
-  /// A knockout tie level after extra time is replayed (1934, 1938); a
-  /// replay still level after extra time goes to penalties (the era drew
-  /// lots or replayed again).
+  /// A knockout tie level after extra time is replayed (1934, 1938; only
+  /// the final in Europe's 1968, see [replayRounds]); a replay still level
+  /// after extra time goes to penalties (the era drew lots or replayed
+  /// again).
   final bool replays;
+
+  /// The rounds whose level ties are replayed, where not every knockout
+  /// round's are (null: every one's).
+  final Set<String>? replayRounds;
+
+  /// The days between a level tie and its replay: the next day in 1934, two
+  /// days on for Europe's 1968 final.
+  final int replayGap;
+
+  /// Which championship this is an edition of.
+  final ClassicSeries series;
+
+  /// Two groups whose winners meet in the final and whose runners-up play
+  /// for third place, with no semi-finals (Europe's 1980).
+  final bool groupsToFinal;
+
+  /// Extra time ends after its first half when a side is ahead then
+  /// (Europe's 2004): the silver goal.
+  final bool silverGoal;
+
+  /// Whether a tie of knockout [round] level after extra time is replayed.
+  bool replaysRound(String round) =>
+      replays && (replayRounds == null || replayRounds!.contains(round));
+
+  bool get isEurope => series == ClassicSeries.europe;
+
+  /// Whether the group tables follow the game's own rules (points, then the
+  /// head-to-head between the teams level): the World Championship from
+  /// 2002, the European from 1996. Before, the era's (see
+  /// `ClassicFormat.eraTable`).
+  bool get modernTables => isEurope ? year >= 1996 : year >= 2002;
+
+  /// Whether the era's tables split teams still level on goals by their own
+  /// meetings: the World Championship from 1994.
+  bool get eraHeadToHead => !isEurope && year >= 1994;
 
   /// Two seeds per group who meet only the two unseeded teams (1954): four
   /// matches a group over two matchdays. The seeds are drawn first.
   final bool seeded;
 
-  /// Extra time ends with its first goal (1998).
+  /// Extra time ends with its first goal (1998; Europe's 1996 and 2000).
   final bool goldenGoal;
 
   /// The group whose first match opens the finals (and takes the first day
@@ -326,6 +417,10 @@ class ClassicEdition {
   bool get secondStageToFinal =>
       secondRound != null && secondRound!.length == 2;
 
+  /// A group stage, first or second, whose two winners meet in the final
+  /// (1974, 1978; Europe's 1980).
+  bool get groupWinnersToFinal => secondStageToFinal || groupsToFinal;
+
   /// 48-team format with a round of 32.
   bool get hasRoundOf32 => groups.length == 12;
 
@@ -333,7 +428,7 @@ class ClassicEdition {
   bool get hasSecondGroupStage => secondRound != null;
 
   /// 24 teams in six groups whose four best thirds join the top two in the
-  /// round of 16 (1986 to 1994).
+  /// round of 16 (1986 to 1994; Europe's from 2016).
   bool get hasBestThirds => groups.length == 6 && !hasSecondGroupStage;
 
   List<String> get groupNames => groups.keys.toList()..sort();
@@ -442,7 +537,12 @@ class ClassicEdition {
     knockout: knockout,
     thirdPlace: thirdPlace,
     replays: replays,
+    replayRounds: replayRounds,
+    replayGap: replayGap,
     seeded: seeded,
+    series: series,
+    groupsToFinal: groupsToFinal,
+    silverGoal: silverGoal,
     openingVenue: openingVenue ?? _openingVenue,
     finalVenue: finalVenue ?? _finalVenue,
   );

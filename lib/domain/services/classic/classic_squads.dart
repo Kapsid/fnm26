@@ -26,17 +26,27 @@ abstract final class ClassicSquads {
   /// The editions from 2000 take 900 to 926 million; 1982 to 1998 take 932
   /// to 948 million. The editions before 1982 share the gap between, from
   /// 927 million: a quarter of a million each (256 places a nation, room
-  /// for the editor's added players), every nation id under 1000.
+  /// for the editor's added players), every nation id under 1000. The two
+  /// championships never share a year, so the European editions from 1984
+  /// take the millions between the world's; Europe's six before 1982 take
+  /// the quarter-millions after the world's thirteen (`[_oldEurope]`).
   static int idFor(int year, int nationId, int index) => year < 1982
       ? idBase +
             27000000 +
-            ((year - 1930) ~/ 4) * 256000 +
+            (ClassicEdition.seriesOf(year) == ClassicSeries.europe
+                    ? _oldEurope + (year - 1960) ~/ 4
+                    : (year - 1930) ~/ 4) *
+                256000 +
             nationId * 256 +
             index
       : idBase +
             (year >= 2000 ? year - 2000 : year - 1950) * 1000000 +
             nationId * 1000 +
             index;
+
+  /// The first quarter-million block of Europe's editions before 1982: just
+  /// past the world's 1978 (block 12), the last ending under 932 million.
+  static const int _oldEurope = 13;
 
   /// Whether [id] is a classic player's.
   static bool isClassicId(int id) => id >= idBase && id < 950000000;
@@ -96,12 +106,22 @@ abstract final class ClassicSquads {
     PlayerPosition.lw,
   ];
 
-  /// The squad size of [year]: 26 in 2026, 23 from 2002, 22 before.
-  static int sizeFor(int year) => year >= 2026
-      ? 26
-      : year >= 2002
-      ? 23
-      : 22;
+  /// The squad size of [year]: 26 in 2026, 23 from 2002, 22 before; in
+  /// Europe 26 from 2020, 23 from 2004, 22 before.
+  static int sizeFor(int year) {
+    if (ClassicEdition.seriesOf(year) == ClassicSeries.europe) {
+      return year >= 2020
+          ? 26
+          : year >= 2004
+          ? 23
+          : 22;
+    }
+    return year >= 2026
+        ? 26
+        : year >= 2002
+        ? 23
+        : 22;
+  }
 
   /// The fewest players an edited squad keeps: the call-up's floor, an XI
   /// and a bench to cover injuries and bans.

@@ -4898,7 +4898,7 @@
   "classicRuleSecondStage": "Другий груповий етап: чотири переможці виходять у півфінал",
   "classicRuleGoldenGoal": "Золотий гол у додатковий час",
   "paywallBenefitClassicCups": "Усі класичні турніри: зіграй заново й чемпіонати світу 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 і 2010 років зі справжніми жеребкуваннями.",
-  "editorClassicBlurb": "Команди всіх минулих чемпіонатів світу: сила, форма та гравці.",
+  "editorClassicBlurb": "Команди всіх минулих чемпіонатів світу та Європи: сила, форма та гравці.",
   "editorClassicStar": "Найкращий гравець",
   "editorClassicDepth": "Лава запасних",
   "editorClassicKit": "Кольори форми",
@@ -5315,5 +5315,17 @@
   "growthReadUnsure": "{read} (думка скаута)",
   "playerGrowthHistoryTitle": "Розвиток за роками",
   "playerGrowthHistoryAgeCaps": "Вік {age} · матчів: {caps}",
-  "playerGrowthHistoryNote": "Загальний рейтинг наприкінці кожного сезону; за цей сезон сьогоднішній."
+  "playerGrowthHistoryNote": "Загальний рейтинг наприкінці кожного сезону; за цей сезон сьогоднішній.",
+  "classicTabWorld": "Світ",
+  "classicTabEurope": "Європа",
+  "classicEuropeIntro": "Зіграй заново справжній Чемпіонат Європи: господарів, жеребкування, формат. Обери будь-яку збірну й доведи її до кінця.",
+  "classicEuropeEditionLabel": "Чемпіонат Європи {year} · {hosts}",
+  "classicHostsAcrossEurope": "По всій Європі",
+  "classicNationCis": "СНД",
+  "classicRuleFourTeams": "Чотири команди у фінальному турнірі: півфінали, потім фінал",
+  "classicRuleGroupsToFinal": "Переможці двох груп грають у фіналі, другі команди розігрують третє місце",
+  "classicRuleReplayFinal": "Фінал, що завершився нічиєю після додаткового часу, переграється",
+  "classicRuleSilverGoal": "Срібний гол: команда, що веде після першого тайму додаткового часу, перемагає",
+  "classicEuropeChampionTitle": "Чемпіони Європи!",
+  "classicEuropeChampionBody": "{nation}: чемпіон Європи {year}."
 }

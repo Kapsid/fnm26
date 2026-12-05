@@ -600,14 +600,19 @@ class ClassicTournament {
       bigMatch: knockout,
       extraTimeIfLevel: knockout,
     );
-    // 1998: extra time ends with its first goal.
-    final result = knockout && edition.goldenGoal
+    // 1998: extra time ends with its first goal; Europe's 2004 ends it
+    // after its first half when a side is ahead.
+    final result = !knockout
+        ? played
+        : edition.goldenGoal
         ? GoldenGoal.apply(played, homeNationId: f.home)
+        : edition.silverGoal
+        ? SilverGoal.apply(played, homeNationId: f.home)
         : played;
     KnockoutOutcome? shootout;
-    // 1934 and 1938 replay a tie level after extra time; a replay still
-    // level goes to penalties.
-    if (knockout && !(edition.replays && !f.replay)) {
+    // 1934 and 1938 replay a tie level after extra time (Europe's 1968 its
+    // final); a replay still level goes to penalties.
+    if (knockout && !(edition.replaysRound(f.round) && !f.replay)) {
       final et = result.extraTime;
       final hs = et?.homeScore ?? result.homeScore;
       final as = et?.awayScore ?? result.awayScore;
@@ -817,8 +822,10 @@ class ClassicTournament {
     _addReplays();
     if (rounds.isEmpty) return;
     if (!run.fixtures.any((f) => f.round == rounds.first)) {
-      if (edition.secondStageToFinal) {
-        final ties = ClassicFormat.finalsFromGroups(secondRoundTables()!);
+      if (edition.groupWinnersToFinal) {
+        final ties = ClassicFormat.finalsFromGroups(
+          edition.groupsToFinal ? tables() : secondRoundTables()!,
+        );
         if (edition.thirdPlace) {
           _addRound(ClassicFormat.third, [ties.thirdTie]);
         }
@@ -918,6 +925,7 @@ class ClassicTournament {
     if (!edition.replays) return;
     for (final f in [...run.fixtures]) {
       if (f.isGroup || f.replay || !f.played || f.winner != null) continue;
+      if (!edition.replaysRound(f.round)) continue;
       final has = run.fixtures.any(
         (r) =>
             r.replay &&
@@ -930,7 +938,7 @@ class ClassicTournament {
         ClassicFixture(
           id: id,
           round: f.round,
-          date: ClassicFormat.replayDate(f),
+          date: ClassicFormat.replayDate(f, gap: edition.replayGap),
           home: f.home,
           away: f.away,
           matchday: f.matchday,

@@ -204,10 +204,10 @@ void main() {
       'not a map': (j) => j
         ..clear()
         ..['x'] = 1,
-      'a year without an edition': (j) => j['1978:1'] = {'overall': 70},
+      'a year without an edition': (j) => j['1979:1'] = {'overall': 70},
       'a non-canonical team key': (j) => j['2002:07'] = {'overall': 70},
       'a nation id out of range': (j) => j['2002:999999'] = {'overall': 70},
-      'venues of an unknown year': (j) => j['venues:1978'] = venues(j),
+      'venues of an unknown year': (j) => j['venues:1979'] = venues(j),
       'an empty team edit': (j) => j['2002:9999'] = <String, Object?>{},
       'an unknown team field': (j) => team(j)['script'] = 'x',
       'an overall of 120': (j) => team(j)['overall'] = 120,

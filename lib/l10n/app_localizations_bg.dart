@@ -19632,7 +19632,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Отборите от всички минали световни първенства: сила, екипи и играчи.';
+      'Отборите от всички минали световни и европейски първенства: сила, екипи и играчи.';
 
   @override
   String get editorClassicStar => 'Най-добър играч';
@@ -21198,4 +21198,49 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Рейтинг в края на всеки сезон; за този сезон е днешният.';
+
+  @override
+  String get classicTabWorld => 'Свят';
+
+  @override
+  String get classicTabEurope => 'Европа';
+
+  @override
+  String get classicEuropeIntro =>
+      'Изиграй отново истинско Европейско първенство: домакините, жребият, форматът. Избери който и да е отбор и го изведи докрай.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Европейско първенство $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Из цяла Европа';
+
+  @override
+  String get classicNationCis => 'ОНД';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Четири отбора на финалите: полуфинали, после финал';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Двамата победители в групите играят финала, вторите играят за третото място';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Финал, завършил наравно след продълженията, се преиграва';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Сребърен гол: води ли отбор след първото продължение, той печели';
+
+  @override
+  String get classicEuropeChampionTitle => 'Европейски шампиони!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation: европейски шампион $year.';
+  }
 }

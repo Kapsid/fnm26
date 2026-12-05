@@ -18903,7 +18903,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '모든 클래식 컵: 1930년, 1958년, 1962년, 1970년, 1982년, 1986년, 1990년, 2002년, 2010년 세계 선수권도 실제 조 추첨 그대로 다시 플레이하세요.';
 
   @override
-  String get editorClassicBlurb => '지난 모든 세계 선수권의 대표팀: 전력, 유니폼, 선수.';
+  String get editorClassicBlurb => '지난 모든 세계 선수권과 유럽 선수권의 대표팀: 전력, 유니폼, 선수.';
 
   @override
   String get editorClassicStar => '최고의 선수';
@@ -20418,4 +20418,45 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       '각 시즌 종료 시점의 종합 능력치입니다. 이번 시즌은 현재 값입니다.';
+
+  @override
+  String get classicTabWorld => '세계';
+
+  @override
+  String get classicTabEurope => '유럽';
+
+  @override
+  String get classicEuropeIntro =>
+      '실제 유럽 선수권을 다시 플레이하세요. 개최국, 조 추첨, 대회 방식까지 그대로입니다. 원하는 대표팀을 골라 정상까지 이끌어 보세요.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return '유럽 선수권 $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => '유럽 전역';
+
+  @override
+  String get classicNationCis => '독립국가연합';
+
+  @override
+  String get classicRuleFourTeams => '본선 4개 팀: 준결승, 그리고 결승';
+
+  @override
+  String get classicRuleGroupsToFinal => '두 조 1위는 결승, 2위는 3위 결정전';
+
+  @override
+  String get classicRuleReplayFinal => '연장전 후에도 비긴 결승은 재경기';
+
+  @override
+  String get classicRuleSilverGoal => '실버골: 연장 전반 종료 시 앞선 팀이 승리';
+
+  @override
+  String get classicEuropeChampionTitle => '유럽 챔피언!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation, 유럽 선수권 $year 우승.';
+  }
 }

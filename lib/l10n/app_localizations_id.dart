@@ -19460,7 +19460,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get editorClassicBlurb =>
-      'Tim dari setiap Kejuaraan Dunia masa lalu: kekuatan, seragam, dan pemain.';
+      'Tim dari setiap Kejuaraan Dunia dan Kejuaraan Eropa masa lalu: kekuatan, seragam, dan pemain.';
 
   @override
   String get editorClassicStar => 'Pemain terbaik';
@@ -21024,4 +21024,49 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get playerGrowthHistoryNote =>
       'Overall di akhir setiap musim; untuk musim ini, yang hari ini.';
+
+  @override
+  String get classicTabWorld => 'Dunia';
+
+  @override
+  String get classicTabEurope => 'Eropa';
+
+  @override
+  String get classicEuropeIntro =>
+      'Mainkan ulang Kejuaraan Eropa sungguhan: tuan rumahnya, undiannya, formatnya. Pilih tim nasional mana pun dan bawa sampai puncak.';
+
+  @override
+  String classicEuropeEditionLabel(String year, String hosts) {
+    return 'Kejuaraan Eropa $year · $hosts';
+  }
+
+  @override
+  String get classicHostsAcrossEurope => 'Di seluruh Eropa';
+
+  @override
+  String get classicNationCis => 'CIS';
+
+  @override
+  String get classicRuleFourTeams =>
+      'Empat tim di putaran final: semifinal, lalu final';
+
+  @override
+  String get classicRuleGroupsToFinal =>
+      'Dua juara grup bertemu di final, runner-up memperebutkan tempat ketiga';
+
+  @override
+  String get classicRuleReplayFinal =>
+      'Final yang masih imbang setelah perpanjangan waktu diulang';
+
+  @override
+  String get classicRuleSilverGoal =>
+      'Gol perak: tim yang unggul setelah babak pertama perpanjangan menang';
+
+  @override
+  String get classicEuropeChampionTitle => 'Juara Eropa!';
+
+  @override
+  String classicEuropeChampionBody(String nation, String year) {
+    return '$nation menjuarai Kejuaraan Eropa $year.';
+  }
 }

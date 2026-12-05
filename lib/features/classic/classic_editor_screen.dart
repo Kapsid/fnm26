@@ -97,7 +97,8 @@ class ClassicEditorScreen extends ConsumerWidget {
     final pack = ref.watch(packEditorProvider(packId));
     final edits = pack.valueOrNull?.classic;
     final world = base == null || edits == null ? null : base.withEdits(edits);
-    final known = world != null && year != null && world.years.contains(year);
+    final known =
+        world != null && year != null && world.allYears.contains(year);
     final team = known && nationId != null;
     final venues = known && !team && stadiums;
     Widget body;
@@ -220,7 +221,7 @@ class _Editions extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-          for (final y in world.years)
+          for (final y in world.allYears)
             Card(
               color: AppColors.surfaceContainer,
               child: ExpansionTile(
