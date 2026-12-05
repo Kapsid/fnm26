@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -149,6 +150,48 @@ double _awayOnTheBall(PitchScript s) {
   return 60;
 }
 
+/// A second during a set piece being taken (a corner if there is one): the
+/// ball at rest, the taker in his run-up.
+double _setPieceAt(PitchScript s) {
+  FlightPhase? best;
+  for (final p in s.ballPhases) {
+    if (p is! FlightPhase || !p.resting || p.t0 < 20) continue;
+    if (p.t1 - p.t0 < 1.5) continue;
+    final b = p.from;
+    final centre = (b.x - PitchDims.length / 2).abs() < 2;
+    final touch = b.y < 1.5 || b.y > PitchDims.width - 1.5;
+    final corner = b.x < 1.5 || b.x > PitchDims.length - 1.5;
+    if (centre || (touch && !corner)) continue;
+    if (corner) return p.t1 - 0.35;
+    best ??= p;
+  }
+  return best == null ? 60 : best.t1 - 0.35;
+}
+
+/// A man running hard near the ball in open play for half a second, and
+/// from when.
+(int, double) _runnerOf(PitchScript s) {
+  final busy = [
+    for (final c in [...s.cuts, ...s.resets]) (c - 1, c + 2),
+  ];
+  for (var t = 40.0; t < s.totalSeconds - 2; t += 0.25) {
+    if (busy.any((b) => t >= b.$1 && t <= b.$2)) continue;
+    final (ball, _) = s.ballAt(t);
+    for (var i = 0; i < s.actorList.length; i++) {
+      final (p0, _) = s.actorAt(i, t);
+      final (p1, _) = s.actorAt(i, t + 0.25);
+      final (p2, _) = s.actorAt(i, t + 0.5);
+      if (p0.distanceTo(ball) > 14) continue;
+      final v0 = p0.distanceTo(p1) / 0.25, v1 = p1.distanceTo(p2) / 0.25;
+      final across = (p2.x - p0.x).abs() > (p2.y - p0.y).abs() * 1.5;
+      if (across && v0 > 4.5 && v1 > 4.5 && v0 < 8 && v1 < 8) {
+        return (s.actorList[i].playerId, t);
+      }
+    }
+  }
+  return (s.actorList.first.playerId, 60);
+}
+
 void main() {
   late PitchMatchFixture m;
   setUpAll(() async {
@@ -248,10 +291,10 @@ void main() {
     expect(actors.figureLayer, isNull);
   });
 
-  testWidgets('figures are drawn the size the tokens were', (tester) async {
-    // A man at the near touchline stands about as tall as the shirt
-    // token is wide, a touch taller, so the picture reads as it did
-    // with shirts.
+  testWidgets('figures are drawn a readable size', (tester) async {
+    // A man at the near touchline of a phone's classic view stands about
+    // 22 px tall (the shirt token is 20 wide): 1.45 token half-widths read
+    // too small, the first port's 2.7 far too big.
     final layer = FigureLayer(
       script: m.script,
       projection: PitchMatchView.projectionFor(_phone),
@@ -260,8 +303,9 @@ void main() {
     );
     final near = layer.heightAt(68);
     final r0 = ActorsPainter.tokenRadiusFor(_phone);
-    expect(near, greaterThan(r0 * 1.1));
-    expect(near, lessThan(r0 * 2));
+    expect(near, inInclusiveRange(20, 25));
+    expect(near, greaterThan(r0 * 1.8));
+    expect(near, lessThan(r0 * 2.6));
     expect(layer.heightAt(0), lessThan(near));
   });
 
@@ -294,6 +338,133 @@ void main() {
             await tester.pumpWidget(const SizedBox());
             clock.dispose();
           }
+        }
+      }
+    });
+  }
+
+  if (_shots != null) {
+    testWidgets('screenshots: a set piece, and a run frame by frame', (
+      tester,
+    ) async {
+      final s = m.script;
+      final setPiece = _setPieceAt(s);
+      final (runner, from) = _runnerOf(s);
+      for (final (device, size, ratio) in [
+        ('phone', _phone, 3.0),
+        ('tablet', _tablet, 2.0),
+      ]) {
+        for (final style in PitchViewStyle.values) {
+          final clock = PitchClock(vsync: const TestVSync(), pacer: s.pacer);
+          await _pump(
+            tester,
+            m: m,
+            clock: clock,
+            size: size,
+            style: style,
+            players: PitchPlayers.figures,
+          );
+          clock.seek(Duration(microseconds: (setPiece * 1e6).round()));
+          for (var i = 0; i < 90; i++) {
+            await tester.pump(const Duration(milliseconds: 16));
+          }
+          await _shot(tester, '${device}_${style.name}_set_piece');
+
+          // A run: eight frames a fifteenth of a second apart, cropped
+          // round the stretch of pitch he covers.
+          final i = s.actorIndexOf(runner)!;
+          const n = 8;
+          const step = 1 / 15;
+          final (a, _) = s.actorAt(i, from);
+          final (b, _) = s.actorAt(i, from + step * (n - 1));
+          final mid = Offset2((a.x + b.x) / 2, (a.y + b.y) / 2);
+          clock.seek(Duration(microseconds: ((from - 1.5) * 1e6).round()));
+          for (var k = 0; k < 90; k++) {
+            await tester.pump(const Duration(milliseconds: 16));
+          }
+          final crops = <ui.Image>[];
+          for (var k = 0; k < n; k++) {
+            final t = from + step * k;
+            clock.seek(Duration(microseconds: (t * 1e6).round()));
+            await tester.pump(const Duration(milliseconds: 66));
+            final actors = _actorsOf(tester);
+            final box = tester.renderObject<RenderBox>(
+              find.byWidgetPredicate(
+                (w) => w is CustomPaint && w.painter is ActorsPainter,
+              ),
+            );
+            final root =
+                _boundary.currentContext!.findRenderObject()! as RenderBox;
+            Offset toShot(Offset2 p) =>
+                box.localToGlobal(actors.projection.toScreenOpen(p.x, p.y)) -
+                root.localToGlobal(Offset.zero);
+            final c = toShot(mid);
+            final zoom = tester
+                .state<PitchMatchViewState>(find.byType(PitchMatchView))
+                .debugCamera
+                .scale;
+            final h = actors.figureLayer!.heightAt(mid.y) * zoom;
+            final span = (toShot(a) - toShot(b)).distance;
+            final side = math.max(h * 5, span + h * 3);
+            final rect = Rect.fromCenter(
+              center: c.translate(0, -side * 0.18),
+              width: side,
+              height: side,
+            );
+            await tester.runAsync(() async {
+              final rb =
+                  _boundary.currentContext!.findRenderObject()!
+                      as RenderRepaintBoundary;
+              final img = await rb.toImage(pixelRatio: ratio);
+              final rec = ui.PictureRecorder();
+              const out = 220.0;
+              Canvas(rec).drawImageRect(
+                img,
+                Rect.fromLTWH(
+                  rect.left * ratio,
+                  rect.top * ratio,
+                  rect.width * ratio,
+                  rect.height * ratio,
+                ),
+                const Rect.fromLTWH(0, 0, out, out),
+                Paint()..filterQuality = FilterQuality.high,
+              );
+              crops.add(
+                await rec.endRecording().toImage(out.toInt(), out.toInt()),
+              );
+              img.dispose();
+            });
+          }
+          await tester.runAsync(() async {
+            const out = 220.0;
+            final rec = ui.PictureRecorder();
+            final cv = Canvas(rec);
+            for (var k = 0; k < crops.length; k++) {
+              cv
+                ..drawImage(crops[k], Offset(k * (out + 4), 0), Paint())
+                ..drawRect(
+                  Rect.fromLTWH(k * (out + 4), 0, out, out),
+                  Paint()
+                    ..style = PaintingStyle.stroke
+                    ..color = const Color(0x55000000),
+                );
+            }
+            final strip = await rec.endRecording().toImage(
+              (crops.length * (out + 4)).toInt(),
+              out.toInt(),
+            );
+            final png = await strip.toByteData(format: ui.ImageByteFormat.png);
+            Directory(_shots!).createSync(recursive: true);
+            File(
+              '$_shots/strip_${device}_${style.name}.png',
+            ).writeAsBytesSync(png!.buffer.asUint8List());
+            strip.dispose();
+            for (final c in crops) {
+              c.dispose();
+            }
+          });
+          await tester.pumpWidget(const SizedBox());
+          clock.dispose();
         }
       }
     });

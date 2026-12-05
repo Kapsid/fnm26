@@ -577,8 +577,15 @@ class ActorsPainter extends CustomPainter {
       }
     }
     final ground = projection.toScreenOpen(ball.x, ball.y);
-    final lifted = projection.toScreenOpen(ball.x, ball.y, height);
-    final br = r0 * 0.34 * projection.scaleAt(ball.y);
+    // To the figures' scale: about a seventh of a man's height across
+    // (the shirts' ball was half his height), and lifted with him up to
+    // head height.
+    final lifted = projection.toScreenOpen(
+      ball.x,
+      ball.y,
+      layer.liftOf(height),
+    );
+    final br = layer.ballRadiusAt(ball.y);
     if (held == null) ballShadow(canvas, ground, br, height, shadows);
     drawBall(canvas, lifted, br);
     detail?.paintSpin(canvas, lifted, br);

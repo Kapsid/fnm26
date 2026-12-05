@@ -300,6 +300,9 @@ class FigureDirector {
     return false;
   }
 
+  /// Whether a cut or a reset falls after [a], up to and including [b].
+  bool cutBetween(double a, double b) => _cutBetween(a, b);
+
   /// Actor [i]'s velocity at [t], never measured across a cut.
   Offset2 velocity(int i, double t, [double dt = 0.1]) {
     var t0 = t - dt, t1 = t + dt;
@@ -309,7 +312,9 @@ class FigureDirector {
     final (a, _) = script.actorAt(i, t0);
     final (b, _) = script.actorAt(i, t1);
     final v = (b - a) * (1 / (t1 - t0));
-    return v.length > 14 ? Offset2.zero : v;
+    // Not a number: a man not yet on (a substitute) at one end.
+    final l = v.length;
+    return l > 14 || !l.isFinite ? Offset2.zero : v;
   }
 
   // --- Building the timelines ------------------------------------------------
@@ -1205,18 +1210,28 @@ class FigureDirector {
     return null;
   }
 
-  /// What [id] is doing at [t] in frame [f].
-  FigureCast castOf(int id, double t, PitchFrame f) {
+  /// Each man's stride cycle starts at his own point (a hash of his id),
+  /// so a line moving up together does not step in time like a squad on
+  /// parade.
+  static double strideOffset(int id) => hash(id, 0, 41);
+
+  /// Below this speed (m/s) a man's heading is too unsteady to face along.
+  static const double _headingFrom = 0.8;
+
+  /// What [id] is doing at [t] in frame [f]. [velocity], when given, is
+  /// the (smoothed) velocity his gait is chosen by instead of the
+  /// script's own at [t] (see [FigureMotionFilter]).
+  FigureCast castOf(int id, double t, PitchFrame f, {Offset2? velocity}) {
     final i = script.actorIndexOf(id);
     if (i == null) return const FigureCast(base: FigureMotion.idle);
     final p = f.players[id] ?? Offset2.zero;
     final face = f.facing[id] ?? 0;
-    final v = velocity(i, t);
+    final v = velocity ?? this.velocity(i, t);
     final speed = v.length;
     final keeper = f.keepers.contains(id);
     final team = script.actorList[i].teamNationId;
     var heavy = tiredness(id, t) > 0.45;
-    final stride = stridePhase(i, t);
+    final stride = stridePhase(i, t) + strideOffset(id);
     final idlePhase = t * 0.35 + hash(id, 0, 2);
 
     // The base: a gait or a stance.
@@ -1266,6 +1281,8 @@ class FigureDirector {
       } else if (f.ballCarrierId == id && speed > 1.0) {
         base = FigureMotion.dribble;
         basePhase = stride;
+        // With the ball at his feet he goes where he faces.
+        faceOver = math.atan2(v.y, v.x);
       } else if (sideways && speed < (keeper ? 4.5 : 3.2)) {
         base = keeper ? FigureMotion.keeperShuffle : FigureMotion.shuffle;
         basePhase = stride * 1.6;
@@ -1277,13 +1294,16 @@ class FigureDirector {
       } else {
         base = gaitFor(speed);
         basePhase = stride;
-        // Running hard across or away from where he faced: he turns to
-        // run.
-        if (dot < 0.6) faceOver = math.atan2(v.y, v.x);
+        // Walking or running forward he faces the way he goes: his legs
+        // are drawn along his body, so facing the script's way (up to 50
+        // degrees off his run) had him crabbing across the grass.
+        if (speed > _headingFrom || dot < 0.6) {
+          faceOver = math.atan2(v.y, v.x);
+        }
       }
       // Pulling up hard.
       if (!keeper && base.gait && speed < 3.2) {
-        final was = velocity(i, t - 0.25).length;
+        final was = this.velocity(i, t - 0.25).length;
         if (was - speed > 2.6) base = FigureMotion.brake;
       }
     }
@@ -1292,7 +1312,7 @@ class FigureDirector {
     // the turn against gravity).
     var bank = 0;
     if (speed > 3 && _banks.contains(base)) {
-      final a = velocity(i, t - 0.15), b = velocity(i, t + 0.15);
+      final a = this.velocity(i, t - 0.15), b = this.velocity(i, t + 0.15);
       if (a.length > 2 && b.length > 2) {
         var d = math.atan2(b.y, b.x) - math.atan2(a.y, a.x);
         while (d > math.pi) {
@@ -1457,7 +1477,9 @@ class FigureDirector {
     var baseSide = 1;
     double? faceOver;
     // The distance he has run stands in for a stride count: the officials
-    // have no script track of their own, so their phase is time by speed.
+    // have no script track of their own, so their phase is time by speed
+    // (which jumps as his speed changes: drawn frame after frame, the
+    // [FigureMotionFilter] counts his strides instead).
     final stride = t * speed / strideLength(speed) + stridePhaseSeed * 0.37;
     if (speed > 0.45) {
       final dot = (v.x * math.cos(face) + v.y * math.sin(face)) / speed;
@@ -1547,4 +1569,282 @@ class FigureDirector {
     }
     return out;
   }
+}
+
+/// What the Pitch view drew a figure doing last frame, carried to the
+/// next. The director reads each instant on its own, and read raw, frame
+/// by frame, a man flickered between gaits as his speed crossed a line,
+/// turned on the spot in one frame and slid his feet over the grass. The
+/// filter evens that out, for the picture only (where he stands is never
+/// touched):
+///
+/// - his velocity, which his gait is chosen by, eased ([speedLag]) and its
+///   change capped ([maxAccel]);
+/// - his gait held until a new one has lasted [gaitHold] (among idle,
+///   walk, jog, run, sprint, side-steps, backpedal; anything else shows at
+///   once);
+/// - his stride counted from the ground he covers, so the phase never
+///   jumps as one gait hands over to the next, at a stride `strideScale`
+///   times the director's: the figures are drawn bigger than the pitch,
+///   and their legs keep pace with the grass going by;
+/// - his turn capped at [turnRate] ([actTurnRate] for an action that
+///   turns him: a kick, a dive).
+///
+/// A seek, a cut, a jump in his place or a gap of more than [resetGap]
+/// starts him afresh from the director's own reading, so a paused or
+/// sought picture is always the same.
+class FigureMotionFilter {
+  /// How quickly the velocity follows the script's (seconds to close
+  /// about two thirds of the gap).
+  static const double speedLag = 0.08;
+
+  /// The most the eased velocity changes in a second (m/s²).
+  static const double maxAccel = 30;
+
+  /// How long a new gait has to last before it shows (seconds).
+  static const double gaitHold = 0.2;
+
+  /// The fastest a man turns (radians a second): half a turn in about a
+  /// third of a second.
+  static const double turnRate = 9;
+  static const double actTurnRate = 16;
+
+  /// A gap between two frames (seconds) past which he starts afresh.
+  static const double resetGap = 0.25;
+
+  /// Farther than this (metres) between two frames is a jump (a cut).
+  static const double jump = 3;
+
+  /// The fastest a man is eased aside off another he would stand on top
+  /// of on the screen (m/s), and back to his own place. The declutter is
+  /// tuned for the shirts, which glide; at its pace a figure slid sideways
+  /// at 30 m/s for a tenth of a second, legs still.
+  static const double nudgeOut = 2.5, nudgeBack = 6;
+
+  final Map<int, _Track> _tracks = {};
+  final Map<int, (double, Offset2)> _nudges = {};
+
+  /// Forgets everybody.
+  void reset() {
+    _tracks.clear();
+    _nudges.clear();
+  }
+
+  /// Where [id] is drawn at [t]: at [drawn], where the declutter wants him
+  /// ([script] his own place), eased there no faster than [nudgeOut].
+  Offset2 place(
+    int id,
+    double t,
+    Offset2 script,
+    Offset2 drawn, {
+    bool cut = false,
+  }) {
+    final want = drawn - script;
+    final had = _nudges[id];
+    var n = want;
+    if (had != null && !cut) {
+      final dt = t - had.$1;
+      if (dt >= 0 && dt <= resetGap) {
+        final rate = want.length < had.$2.length ? nudgeBack : nudgeOut;
+        n = had.$2 + (want - had.$2).capped(rate * dt);
+      }
+    }
+    _nudges[id] = (t, n);
+    return script + n;
+  }
+
+  /// The velocity [id]'s gait is chosen by at [t], from the script's own
+  /// [raw], with him drawn at [at]. Call it first for him in each frame:
+  /// it decides whether he carries on from the last frame ([cut]: a cut
+  /// or a reset since the last frame).
+  Offset2 velocityOf(
+    int id,
+    double t,
+    Offset2 raw,
+    Offset2 at, {
+    bool cut = false,
+  }) {
+    final tr = _tracks[id];
+    if (tr == null ||
+        cut ||
+        t < tr.t ||
+        t - tr.t > resetGap ||
+        at.distanceTo(tr.at) > jump) {
+      _tracks[id] = _Track(t, at, raw);
+      return raw;
+    }
+    final dt = t - tr.t;
+    if (dt <= 0) return tr.vel;
+    tr
+      ..moved = at.distanceTo(tr.at)
+      ..at = at
+      ..dt = dt
+      ..t = t;
+    final k = 1 - math.exp(-dt / speedLag);
+    tr.vel = tr.vel + ((raw - tr.vel) * k).capped(maxAccel * dt);
+    return tr.vel;
+  }
+
+  static const Set<FigureMotion> _locomotion = {
+    FigureMotion.idle,
+    FigureMotion.walk,
+    FigureMotion.jog,
+    FigureMotion.run,
+    FigureMotion.sprint,
+    FigureMotion.backpedal,
+    FigureMotion.shuffle,
+    FigureMotion.keeperShuffle,
+    FigureMotion.keeperReady,
+    FigureMotion.dribble,
+    FigureMotion.brake,
+  };
+
+  /// The gaits run facing the way he goes.
+  static const Set<FigureMotion> _runs = {
+    FigureMotion.walk,
+    FigureMotion.jog,
+    FigureMotion.run,
+    FigureMotion.sprint,
+    FigureMotion.dribble,
+  };
+
+  /// Cycles a stride for the gaits whose phase is the ground covered
+  /// (null: a stance, on the director's clock).
+  static double? _perStride(FigureMotion m) => switch (m) {
+    FigureMotion.shuffle || FigureMotion.keeperShuffle => 1.6,
+    FigureMotion.backpedal => 1.3,
+    FigureMotion.walk ||
+    FigureMotion.jog ||
+    FigureMotion.run ||
+    FigureMotion.sprint ||
+    FigureMotion.dribble ||
+    FigureMotion.limp ||
+    FigureMotion.walkClap ||
+    FigureMotion.celebRunWide ||
+    FigureMotion.celebRunPoint ||
+    FigureMotion.overlapRun ||
+    FigureMotion.holdBall => 1,
+    _ => null,
+  };
+
+  /// [raw], the director's cast for [id] this frame (facing [rawFace],
+  /// pitch radians; the script has him facing [ownFace]), as drawn: the
+  /// gait held, its phase counted, the turn capped. Returns the cast and
+  /// the facing to draw him at.
+  (FigureCast, double) settle(
+    int id,
+    FigureCast raw,
+    double rawFace, {
+    double? ownFace,
+    double strideScale = 1,
+  }) {
+    final tr = _tracks[id];
+    if (tr == null) return (raw, rawFace);
+    final last = tr.last;
+    if (last == null) {
+      final out = _with(raw, raw.base, raw.basePhase / strideScale, rawFace);
+      tr
+        ..shown = raw.base
+        ..side = raw.baseSide
+        ..phase = out.basePhase
+        ..face = rawFace
+        ..last = out;
+      return (out, rawFace);
+    }
+    final dt = tr.dt;
+    if (dt <= 0) return (last, tr.face);
+    tr.dt = 0;
+    // The gait, held.
+    final want = raw.base;
+    final was = tr.shown!;
+    var shown = was;
+    if (want == was) {
+      tr.pending = null;
+    } else if (!_locomotion.contains(want) || !_locomotion.contains(was)) {
+      shown = want;
+      tr.pending = null;
+    } else if (tr.pending != want) {
+      tr
+        ..pending = want
+        ..pendingFor = dt;
+    } else {
+      tr.pendingFor += dt;
+      if (tr.pendingFor >= gaitHold) {
+        shown = want;
+        tr.pending = null;
+      }
+    }
+    if (want == shown) tr.side = raw.baseSide;
+    tr.shown = shown;
+    // Its phase: strides covered on a gait, the director's clock on a
+    // stance (an idle, a celebration in place).
+    final per = _perStride(shown);
+    if (per != null) {
+      final speed = tr.vel.length;
+      final moved = math.min(tr.moved, speed * dt * 1.5 + 0.02);
+      tr.phase +=
+          moved / FigureDirector.strideLength(speed) * per / strideScale;
+    } else if (want == shown) {
+      tr.phase = raw.basePhase;
+    } else {
+      tr.phase += dt * 0.35;
+    }
+    // His turn, capped: to the way the director has him face, or, while
+    // a gait is held over the director's, the way that gait faces (a run
+    // along his run, a side-step or a backpedal the script's way).
+    final acting = raw.act != null && raw.weight > 0.3;
+    var target = rawFace;
+    if (shown != want && !(raw.act != null && raw.weight > 0.5)) {
+      final v = tr.vel;
+      if (_runs.contains(shown) && v.length > 0.8) {
+        target = math.atan2(v.y, v.x);
+      } else if (ownFace != null && !_runs.contains(shown)) {
+        target = ownFace;
+      }
+    }
+    final rate = (acting ? actTurnRate : turnRate) * dt;
+    var d = (target - tr.face) % (2 * math.pi);
+    if (d > math.pi) d -= 2 * math.pi;
+    tr.face += d.clamp(-rate, rate);
+    final out = _with(raw, shown, tr.phase, tr.face, side: tr.side);
+    tr.last = out;
+    return (out, tr.face);
+  }
+
+  static FigureCast _with(
+    FigureCast raw,
+    FigureMotion base,
+    double phase,
+    double face, {
+    int? side,
+  }) => FigureCast(
+    base: base,
+    basePhase: phase,
+    baseSide: side ?? raw.baseSide,
+    act: raw.act,
+    actPhase: raw.actPhase,
+    weight: raw.weight,
+    side: raw.side,
+    heavy: raw.heavy,
+    face: face,
+    prop: raw.prop,
+    at: raw.at,
+    bank: base.gait ? raw.bank : 0,
+  );
+}
+
+class _Track {
+  _Track(this.t, this.at, this.vel);
+  double t;
+  Offset2 at;
+  Offset2 vel;
+  double dt = 0;
+  double moved = 0;
+  FigureMotion? shown;
+  FigureMotion? pending;
+  double pendingFor = 0;
+  int side = 1;
+  double phase = 0;
+  double face = 0;
+  FigureCast? last;
 }
