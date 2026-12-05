@@ -60,6 +60,12 @@ void main() {
         euro28: Campaigns.grudge.euro28,
         // And its own matches on the 1.1.4 balance, as every new career's.
         balance3: true,
+        // And North America's and Africa's championships twice a cycle, and
+        // Asia's five-round qualifying, as every new career (a campaign run
+        // included) has them from cycle 0: without them the two worlds draw
+        // different qualifying and part ways at the first window's press.
+        continentalBiennial: true,
+        afcQualifying: true,
       );
       // Less the general sponsor's stops: a campaign run has no sponsor (it
       // is played on the money it was set), and declining one changes
