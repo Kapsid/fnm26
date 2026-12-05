@@ -118,11 +118,18 @@ void main() {
       }
 
       // Still unmarked, one Nations Cup a confederation, nothing of the new
-      // rhythm drawn.
+      // rhythm drawn. (The regional cups keep their own cup and slot in the
+      // edition column, `RegionalCups.editionOf`, and every cycle has them,
+      // an old save's included: the Southern African Cup's 2028 and 2029
+      // editions are drawn on the way. They are not a second edition of
+      // anything calendar2 makes.)
       expect(await comp.hasWatchedDraw(id, cycle, calendar2Kind), isFalse);
       final editions =
           await (db.select(db.competitions)..where(
-                (t) => t.careerId.equals(id) & t.edition.equals(0).not(),
+                (t) =>
+                    t.careerId.equals(id) &
+                    t.edition.equals(0).not() &
+                    t.kind.equalsValue(CompetitionKind.regionalCup).not(),
               ))
               .get();
       expect(editions, isEmpty);
