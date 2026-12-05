@@ -21763,4 +21763,121 @@ class AppLocalizationsCs extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'Používá se: $style, filtr: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Domácí';
+
+  @override
+  String get studioKitsAway => 'Venkovní';
+
+  @override
+  String get studioKitsKeeper => 'Brankář';
+
+  @override
+  String get studioKitsOnPitch => 'Na hřišti';
+
+  @override
+  String get studioKitsColours => 'Barvy';
+
+  @override
+  String get studioKitsBase => 'Základ';
+
+  @override
+  String get studioKitsDetail => 'Doplněk';
+
+  @override
+  String get studioKitsNumber => 'Číslo';
+
+  @override
+  String get studioKitsPattern => 'Vzor';
+
+  @override
+  String get studioKitsPatternPlain => 'Jednobarevný';
+
+  @override
+  String get studioKitsPatternStripes => 'Pruhy';
+
+  @override
+  String get studioKitsPatternHoops => 'Obruče';
+
+  @override
+  String get studioKitsPatternSash => 'Šerpa';
+
+  @override
+  String get studioKitsPatternHalves => 'Poloviny';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Proužek';
+
+  @override
+  String get studioKitsPatternChevron => 'Šipka';
+
+  @override
+  String get studioKitsCollar => 'Střih a límec';
+
+  @override
+  String get studioKitsCollarCrew => 'Kulatý výstřih';
+
+  @override
+  String get studioKitsCollarVNeck => 'Výstřih do V';
+
+  @override
+  String get studioKitsCollarPolo => 'Polo límec';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Šněrovaný';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Podobá se oblečení rozhodčího. Venkovní dres se oblékne vždy, když by tento splýval.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Venkovní dres se podobá domácímu, takže při střetu barev nepomůže.';
+
+  @override
+  String get studioKitsSavedSets => 'Uložené sady';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used z $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Název sady';
+
+  @override
+  String get studioKitsSave => 'Uložit';
+
+  @override
+  String get studioKitsLoad => 'Načíst';
+
+  @override
+  String get studioKitsDelete => 'Smazat';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Všechna místa jsou obsazená. Smažte sadu, abyste mohli uložit další.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Vybledlé možnosti odemkne vstupenka $tier.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'Používá se: vaše dresy';
+
+  @override
+  String get studioKitsInUseDefault => 'Používá se: vlastní dresy reprezentace';
+
+  @override
+  String get studioKitsReset => 'Vlastní dresy reprezentace';
+
+  @override
+  String get studioKitsNoNation =>
+      'Začněte kariéru a navrhněte dresy své reprezentace.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Nosí je vaše seniorská i mládežnické reprezentace ve 2D zápase, jen na tomto zařízení. Klasické poháry si nechávají historické dresy.';
 }

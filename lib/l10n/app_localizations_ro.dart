@@ -21821,4 +21821,122 @@ class AppLocalizationsRo extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'În uz: $style, filtru: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Acasă';
+
+  @override
+  String get studioKitsAway => 'Deplasare';
+
+  @override
+  String get studioKitsKeeper => 'Portar';
+
+  @override
+  String get studioKitsOnPitch => 'Pe teren';
+
+  @override
+  String get studioKitsColours => 'Culori';
+
+  @override
+  String get studioKitsBase => 'Bază';
+
+  @override
+  String get studioKitsDetail => 'Detaliu';
+
+  @override
+  String get studioKitsNumber => 'Număr';
+
+  @override
+  String get studioKitsPattern => 'Model';
+
+  @override
+  String get studioKitsPatternPlain => 'Uni';
+
+  @override
+  String get studioKitsPatternStripes => 'Dungi';
+
+  @override
+  String get studioKitsPatternHoops => 'Benzi orizontale';
+
+  @override
+  String get studioKitsPatternSash => 'Eșarfă';
+
+  @override
+  String get studioKitsPatternHalves => 'Jumătăți';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Dungi fine';
+
+  @override
+  String get studioKitsPatternChevron => 'Chevron';
+
+  @override
+  String get studioKitsCollar => 'Croială și guler';
+
+  @override
+  String get studioKitsCollarCrew => 'Rotund';
+
+  @override
+  String get studioKitsCollarVNeck => 'Decolteu în V';
+
+  @override
+  String get studioKitsCollarPolo => 'Guler polo';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Cu șiret';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Seamănă cu echipamentul arbitrului. Echipamentul de deplasare va fi purtat ori de câte ori acesta s-ar confunda.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Echipamentul de deplasare seamănă cu cel de acasă, așa că nu ajută când culorile se confundă.';
+
+  @override
+  String get studioKitsSavedSets => 'Seturi salvate';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used din $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Numele setului';
+
+  @override
+  String get studioKitsSave => 'Salvează';
+
+  @override
+  String get studioKitsLoad => 'Încarcă';
+
+  @override
+  String get studioKitsDelete => 'Șterge';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Toate locurile sunt ocupate. Șterge un set pentru a salva altul.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Opțiunile estompate se deblochează cu biletul $tier.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'În uz: echipamentele tale';
+
+  @override
+  String get studioKitsInUseDefault =>
+      'În uz: echipamentele proprii ale naționalei';
+
+  @override
+  String get studioKitsReset => 'Echipamentele naționalei';
+
+  @override
+  String get studioKitsNoNation =>
+      'Începe o carieră pentru a crea echipamentele naționalei tale.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Naționala mare și cele de tineret le poartă în meciul 2D, doar pe acest dispozitiv. Cupele clasice își păstrează echipamentele istorice.';
 }

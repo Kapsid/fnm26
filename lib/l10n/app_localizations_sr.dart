@@ -21745,4 +21745,122 @@ class AppLocalizationsSr extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'У употреби: $style, филтер: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Домаћи';
+
+  @override
+  String get studioKitsAway => 'Гостујући';
+
+  @override
+  String get studioKitsKeeper => 'Голман';
+
+  @override
+  String get studioKitsOnPitch => 'На терену';
+
+  @override
+  String get studioKitsColours => 'Боје';
+
+  @override
+  String get studioKitsBase => 'Основа';
+
+  @override
+  String get studioKitsDetail => 'Детаљ';
+
+  @override
+  String get studioKitsNumber => 'Број';
+
+  @override
+  String get studioKitsPattern => 'Шара';
+
+  @override
+  String get studioKitsPatternPlain => 'Једнобојни';
+
+  @override
+  String get studioKitsPatternStripes => 'Пруге';
+
+  @override
+  String get studioKitsPatternHoops => 'Водоравне пруге';
+
+  @override
+  String get studioKitsPatternSash => 'Лента';
+
+  @override
+  String get studioKitsPatternHalves => 'Половине';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Танке пруге';
+
+  @override
+  String get studioKitsPatternChevron => 'Шеврон';
+
+  @override
+  String get studioKitsCollar => 'Крој и крагна';
+
+  @override
+  String get studioKitsCollarCrew => 'Округли изрез';
+
+  @override
+  String get studioKitsCollarVNeck => 'В-изрез';
+
+  @override
+  String get studioKitsCollarPolo => 'Поло крагна';
+
+  @override
+  String get studioKitsCollarLaceUp => 'На везивање';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Слично опреми судије. Гостујући дрес се носи кад год би се овај стапао.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Гостујући дрес личи на домаћи, па неће помоћи када се боје поклопе.';
+
+  @override
+  String get studioKitsSavedSets => 'Сачувани комплети';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used од $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Назив комплета';
+
+  @override
+  String get studioKitsSave => 'Сачувај';
+
+  @override
+  String get studioKitsLoad => 'Учитај';
+
+  @override
+  String get studioKitsDelete => 'Обриши';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Сва места су заузета. Обришите комплет да бисте сачували нови.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Избледеле опције откључава улазница $tier.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'У употреби: ваши дресови';
+
+  @override
+  String get studioKitsInUseDefault =>
+      'У употреби: сопствени дресови репрезентације';
+
+  @override
+  String get studioKitsReset => 'Сопствени дресови репрезентације';
+
+  @override
+  String get studioKitsNoNation =>
+      'Започните каријеру да бисте дизајнирали дресове своје репрезентације.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Носе их ваша сениорска и млађе репрезентације у 2D утакмици, само на овом уређају. Класични купови задржавају историјске дресове.';
 }

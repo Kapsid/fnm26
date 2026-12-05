@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
+import 'package:fnm/core/theme/kit_design.dart';
 import 'package:fnm/domain/services/match/pitch/display_spacing.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
@@ -124,6 +125,7 @@ class ActorsPainter extends CustomPainter {
     required this.kits,
     required this.names,
     required this.lightAt,
+    this.designs = MatchKitDesigns.none,
     this.isPlaying = _always,
     this.breath = false,
     this.nets = const [],
@@ -137,13 +139,14 @@ class ActorsPainter extends CustomPainter {
         projection: projection,
         r0: r0,
         kits: kits,
+        designs: designs,
       );
     }
     _towers = [
       for (final (x, y) in StadiumPainter.towers) projection.toScreenOpen(x, y),
     ];
-    final home = dressOf(kits.home);
-    final away = dressOf(kits.away);
+    final home = dressOf(kits.home, designs.home);
+    final away = dressOf(kits.away, designs.away);
     _dressOf = [
       for (final a in script.actorList)
         a.teamNationId == script.homeNationId ? home : away,
@@ -157,6 +160,9 @@ class ActorsPainter extends CustomPainter {
   final ValueListenable<Duration> clock;
   final PitchProjection projection;
   final ({KitPair home, KitPair away}) kits;
+
+  /// The manager's side's Studio kit, drawn over its colours in [kits].
+  final MatchKitDesigns designs;
 
   /// Display names by player id. A tagged man with no name shows no label.
   final Map<int, String> names;
@@ -235,14 +241,16 @@ class ActorsPainter extends CustomPainter {
         : s;
   }
 
-  /// A kit as the shirts are dressed.
-  static ActorDress dressOf(KitPair kit) {
+  /// A kit as the shirts are dressed, with a Studio [design]'s pattern
+  /// when the side wears one.
+  static ActorDress dressOf(KitPair kit, [KitDesign? design]) {
     String hex(Color c) =>
         '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
     return (
       fill: shirtFill(kit.primary),
-      trim: trimFor(kit),
+      trim: design == null ? trimFor(kit) : shirtFill(design.detail),
       accent: KitColors.accent(hex(kit.primary), hex(kit.primary)),
+      pattern: design?.pattern ?? KitPattern.plain,
     );
   }
 
@@ -466,6 +474,7 @@ class ActorsPainter extends CustomPainter {
             ? (home ? PlayerToken.homeKeeper : PlayerToken.awayKeeper)
             : dress.fill,
         trim: keeper ? AppColors.surfaceContainerLowest : dress.trim,
+        pattern: keeper ? KitPattern.plain : dress.pattern,
         number: script.actorList[m.index].shirt,
         facing: m.facing,
         cachedNumber: true,
@@ -659,13 +668,20 @@ class ActorsPainter extends CustomPainter {
       old.projection.viewport != projection.viewport ||
       !mapEquals(old.names, names) ||
       old.kits != kits ||
+      old.designs != designs ||
       !identical(old.nets, nets) ||
       !identical(old.detail, detail) ||
       old.figures != figures;
 }
 
-/// A kit's shirt fill, trim and name accent.
-typedef ActorDress = ({Color fill, Color trim, Color accent});
+/// A kit's shirt fill, trim and name accent, and the pattern its shirt
+/// carries in the trim.
+typedef ActorDress = ({
+  Color fill,
+  Color trim,
+  Color accent,
+  KitPattern pattern,
+});
 
 class _Token {
   const _Token({

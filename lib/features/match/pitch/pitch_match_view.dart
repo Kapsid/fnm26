@@ -558,6 +558,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
         identical(a.clock, widget.clock) &&
         mapEquals(a.names, widget.names) &&
         a.kits == widget.stadium.kits &&
+        a.designs == widget.stadium.designs &&
         a.breath == _breath &&
         identical(a.nets, _netsShown) &&
         identical(a.detail, _detailNow) &&
@@ -569,6 +570,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       clock: widget.clock,
       projection: PitchMatchView.projectionFor(size),
       kits: widget.stadium.kits,
+      designs: widget.stadium.designs,
       names: widget.names,
       lightAt: widget.stadium.lightAt,
       isPlaying: () => widget.clock.playing,
@@ -631,6 +633,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
         identical(p.stage, stage) &&
         mapEquals(p.names, widget.names) &&
         p.kits == widget.stadium.kits &&
+        p.designs == widget.stadium.designs &&
         p.minute == m.minute &&
         p.figures == _figures) {
       return p;
@@ -638,6 +641,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     return _shootoutPainter = ShootoutPainter(
       stage: stage,
       kits: widget.stadium.kits,
+      designs: widget.stadium.designs,
       names: widget.names,
       lightAt: widget.stadium.lightAt,
       minute: m.minute,
@@ -652,6 +656,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
         identical(p.stage, penalty) &&
         mapEquals(p.names, widget.names) &&
         p.kits == widget.stadium.kits &&
+        p.designs == widget.stadium.designs &&
         p.minute == m.minute &&
         p.figures == _figures) {
       return p;
@@ -660,6 +665,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     return _penaltyPainter = ShootoutPainter(
       stage: penalty,
       kits: widget.stadium.kits,
+      designs: widget.stadium.designs,
       names: widget.names,
       lightAt: widget.stadium.lightAt,
       minute: m.minute,

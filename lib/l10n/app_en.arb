@@ -32898,5 +32898,162 @@
         "type": "String"
       }
     }
+  },
+  "studioKitsHome": "Home",
+  "@studioKitsHome": {
+    "description": "Studio, Kits tab: the home kit (chip)."
+  },
+  "studioKitsAway": "Away",
+  "@studioKitsAway": {
+    "description": "Studio, Kits tab: the away (change) kit (chip)."
+  },
+  "studioKitsKeeper": "Keeper",
+  "@studioKitsKeeper": {
+    "description": "Studio, Kits tab: the goalkeeper's kit (chip)."
+  },
+  "studioKitsOnPitch": "On pitch",
+  "@studioKitsOnPitch": {
+    "description": "Studio, Kits tab: caption under the small player figure wearing the kit as the 2D match draws it."
+  },
+  "studioKitsColours": "Colours",
+  "@studioKitsColours": {
+    "description": "Studio, Kits tab: heading over the kit's colour pickers."
+  },
+  "studioKitsBase": "Base",
+  "@studioKitsBase": {
+    "description": "Studio, Kits tab: the shirt's main colour."
+  },
+  "studioKitsDetail": "Detail",
+  "@studioKitsDetail": {
+    "description": "Studio, Kits tab: the second colour (collar, shorts, the pattern)."
+  },
+  "studioKitsNumber": "Number",
+  "@studioKitsNumber": {
+    "description": "Studio, Kits tab: the colour of the shirt number."
+  },
+  "studioKitsPattern": "Pattern",
+  "@studioKitsPattern": {
+    "description": "Studio, Kits tab: heading over the shirt patterns."
+  },
+  "studioKitsPatternPlain": "Plain",
+  "@studioKitsPatternPlain": {
+    "description": "Studio, Kits tab: shirt pattern, one colour."
+  },
+  "studioKitsPatternStripes": "Stripes",
+  "@studioKitsPatternStripes": {
+    "description": "Studio, Kits tab: shirt pattern, vertical stripes."
+  },
+  "studioKitsPatternHoops": "Hoops",
+  "@studioKitsPatternHoops": {
+    "description": "Studio, Kits tab: shirt pattern, horizontal hoops."
+  },
+  "studioKitsPatternSash": "Sash",
+  "@studioKitsPatternSash": {
+    "description": "Studio, Kits tab: shirt pattern, a diagonal band across the shirt."
+  },
+  "studioKitsPatternHalves": "Halves",
+  "@studioKitsPatternHalves": {
+    "description": "Studio, Kits tab: shirt pattern, each half a different colour."
+  },
+  "studioKitsPatternPinstripes": "Pinstripes",
+  "@studioKitsPatternPinstripes": {
+    "description": "Studio, Kits tab: shirt pattern, thin vertical lines."
+  },
+  "studioKitsPatternChevron": "Chevron",
+  "@studioKitsPatternChevron": {
+    "description": "Studio, Kits tab: shirt pattern, a V-shaped band across the chest."
+  },
+  "studioKitsCollar": "Cut and collar",
+  "@studioKitsCollar": {
+    "description": "Studio, Kits tab: heading over the shirt's neck styles."
+  },
+  "studioKitsCollarCrew": "Crew",
+  "@studioKitsCollarCrew": {
+    "description": "Studio, Kits tab: a round crew neck."
+  },
+  "studioKitsCollarVNeck": "V-neck",
+  "@studioKitsCollarVNeck": {
+    "description": "Studio, Kits tab: a V-shaped neck."
+  },
+  "studioKitsCollarPolo": "Polo collar",
+  "@studioKitsCollarPolo": {
+    "description": "Studio, Kits tab: a shirt collar with buttons."
+  },
+  "studioKitsCollarLaceUp": "Lace-up",
+  "@studioKitsCollarLaceUp": {
+    "description": "Studio, Kits tab: an old-fashioned neck closed with a lace."
+  },
+  "studioKitsRefereeWarning": "Close to the referee's kit. Your away kit is worn whenever this one would clash.",
+  "@studioKitsRefereeWarning": {
+    "description": "Studio, Kits tab: warning when the home shirt's colour is close to the referee's."
+  },
+  "studioKitsAwayLikeHome": "Your away kit is close to your home kit, so it will not help in a clash.",
+  "@studioKitsAwayLikeHome": {
+    "description": "Studio, Kits tab: warning when the away and home shirts look alike."
+  },
+  "studioKitsSavedSets": "Saved sets",
+  "@studioKitsSavedSets": {
+    "description": "Studio, Kits tab: heading over the named kit sets the player saved."
+  },
+  "studioKitsSlots": "{used} of {total}",
+  "@studioKitsSlots": {
+    "description": "Studio, Kits tab: saved sets used out of the slots the ticket gives.",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "studioKitsSetName": "Set name",
+  "@studioKitsSetName": {
+    "description": "Studio, Kits tab: hint in the field for a saved set's name."
+  },
+  "studioKitsSave": "Save",
+  "@studioKitsSave": {
+    "description": "Studio, Kits tab: saves the kits being designed as a named set."
+  },
+  "studioKitsLoad": "Load",
+  "@studioKitsLoad": {
+    "description": "Studio, Kits tab: loads a saved set into the designer."
+  },
+  "studioKitsDelete": "Delete",
+  "@studioKitsDelete": {
+    "description": "Studio, Kits tab: deletes a saved set (button tooltip)."
+  },
+  "studioKitsSlotsFull": "Every slot is in use. Delete a set to save another.",
+  "@studioKitsSlotsFull": {
+    "description": "Studio, Kits tab: every saved-set slot is taken."
+  },
+  "studioKitsLockedHint": "Faded options unlock with the {tier} ticket.",
+  "@studioKitsLockedHint": {
+    "description": "Studio, Kits tab: under the designer; {tier} is the ticket name (Supporter, Fan, Legend).",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "studioKitsInUseCustom": "In use: your kits",
+  "@studioKitsInUseCustom": {
+    "description": "Studio, Kits tab: the designed kits are worn."
+  },
+  "studioKitsInUseDefault": "In use: the nation's own kits",
+  "@studioKitsInUseDefault": {
+    "description": "Studio, Kits tab: the nation's own kits are worn."
+  },
+  "studioKitsReset": "Nation's own kits",
+  "@studioKitsReset": {
+    "description": "Studio, Kits tab: puts the nation's own kits back in the designer."
+  },
+  "studioKitsNoNation": "Start a career to design your nation's kits.",
+  "@studioKitsNoNation": {
+    "description": "Studio, Kits tab: shown when there is no save (no nation to design kits for)."
+  },
+  "studioKitsBlurb": "Your senior and youth sides wear these in the 2D match, on this device only. Classic Cups keep their historical kits.",
+  "@studioKitsBlurb": {
+    "description": "Studio, Kits tab: where the designed kits are worn."
   }
 }

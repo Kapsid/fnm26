@@ -21499,4 +21499,122 @@ class AppLocalizationsEs extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'En uso: $style, filtro: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Local';
+
+  @override
+  String get studioKitsAway => 'Visitante';
+
+  @override
+  String get studioKitsKeeper => 'Portero';
+
+  @override
+  String get studioKitsOnPitch => 'En el campo';
+
+  @override
+  String get studioKitsColours => 'Colores';
+
+  @override
+  String get studioKitsBase => 'Base';
+
+  @override
+  String get studioKitsDetail => 'Detalle';
+
+  @override
+  String get studioKitsNumber => 'Número';
+
+  @override
+  String get studioKitsPattern => 'Diseño';
+
+  @override
+  String get studioKitsPatternPlain => 'Liso';
+
+  @override
+  String get studioKitsPatternStripes => 'Rayas';
+
+  @override
+  String get studioKitsPatternHoops => 'Aros';
+
+  @override
+  String get studioKitsPatternSash => 'Banda';
+
+  @override
+  String get studioKitsPatternHalves => 'Mitades';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Raya diplomática';
+
+  @override
+  String get studioKitsPatternChevron => 'Galón';
+
+  @override
+  String get studioKitsCollar => 'Corte y cuello';
+
+  @override
+  String get studioKitsCollarCrew => 'Redondo';
+
+  @override
+  String get studioKitsCollarVNeck => 'Cuello en V';
+
+  @override
+  String get studioKitsCollarPolo => 'Cuello polo';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Con cordones';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Parecida a la del árbitro. Tu equipación visitante se usará siempre que esta coincida.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Tu equipación visitante se parece a la local, así que no ayudará si coinciden colores.';
+
+  @override
+  String get studioKitsSavedSets => 'Conjuntos guardados';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used de $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Nombre del conjunto';
+
+  @override
+  String get studioKitsSave => 'Guardar';
+
+  @override
+  String get studioKitsLoad => 'Cargar';
+
+  @override
+  String get studioKitsDelete => 'Eliminar';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Todas las ranuras están ocupadas. Elimina un conjunto para guardar otro.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Las opciones atenuadas se desbloquean con la entrada $tier.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'En uso: tus equipaciones';
+
+  @override
+  String get studioKitsInUseDefault =>
+      'En uso: las equipaciones de la selección';
+
+  @override
+  String get studioKitsReset => 'Equipaciones de la selección';
+
+  @override
+  String get studioKitsNoNation =>
+      'Empieza una carrera para diseñar las equipaciones de tu selección.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Tus selecciones absoluta y juveniles las llevan en el partido 2D, solo en este dispositivo. Las Copas clásicas conservan sus equipaciones históricas.';
 }

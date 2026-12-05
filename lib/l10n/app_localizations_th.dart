@@ -21016,4 +21016,119 @@ class AppLocalizationsTh extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'ใช้อยู่: $style ฟิลเตอร์: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'เหย้า';
+
+  @override
+  String get studioKitsAway => 'เยือน';
+
+  @override
+  String get studioKitsKeeper => 'ผู้รักษาประตู';
+
+  @override
+  String get studioKitsOnPitch => 'ในสนาม';
+
+  @override
+  String get studioKitsColours => 'สี';
+
+  @override
+  String get studioKitsBase => 'สีหลัก';
+
+  @override
+  String get studioKitsDetail => 'สีรอง';
+
+  @override
+  String get studioKitsNumber => 'หมายเลข';
+
+  @override
+  String get studioKitsPattern => 'ลวดลาย';
+
+  @override
+  String get studioKitsPatternPlain => 'สีพื้น';
+
+  @override
+  String get studioKitsPatternStripes => 'ลายทางตั้ง';
+
+  @override
+  String get studioKitsPatternHoops => 'ลายทางขวาง';
+
+  @override
+  String get studioKitsPatternSash => 'สายสะพาย';
+
+  @override
+  String get studioKitsPatternHalves => 'ครึ่งซีก';
+
+  @override
+  String get studioKitsPatternPinstripes => 'ลายเส้นเล็ก';
+
+  @override
+  String get studioKitsPatternChevron => 'ลายบั้ง';
+
+  @override
+  String get studioKitsCollar => 'ทรงและคอเสื้อ';
+
+  @override
+  String get studioKitsCollarCrew => 'คอกลม';
+
+  @override
+  String get studioKitsCollarVNeck => 'คอวี';
+
+  @override
+  String get studioKitsCollarPolo => 'คอปก';
+
+  @override
+  String get studioKitsCollarLaceUp => 'คอผูกเชือก';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'ใกล้เคียงชุดผู้ตัดสิน จะใช้ชุดเยือนทุกครั้งที่ชุดนี้สีซ้ำ';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'ชุดเยือนคล้ายชุดเหย้า จึงไม่ช่วยเมื่อสีชนกัน';
+
+  @override
+  String get studioKitsSavedSets => 'ชุดที่บันทึกไว้';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used จาก $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'ชื่อชุด';
+
+  @override
+  String get studioKitsSave => 'บันทึก';
+
+  @override
+  String get studioKitsLoad => 'โหลด';
+
+  @override
+  String get studioKitsDelete => 'ลบ';
+
+  @override
+  String get studioKitsSlotsFull => 'ช่องเต็มแล้ว ลบชุดหนึ่งเพื่อบันทึกชุดใหม่';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'ตัวเลือกที่จางจะปลดล็อกด้วยตั๋ว $tier';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'ใช้อยู่: ชุดของคุณ';
+
+  @override
+  String get studioKitsInUseDefault => 'ใช้อยู่: ชุดดั้งเดิมของทีมชาติ';
+
+  @override
+  String get studioKitsReset => 'ชุดดั้งเดิมของทีมชาติ';
+
+  @override
+  String get studioKitsNoNation => 'เริ่มอาชีพเพื่อออกแบบชุดแข่งของทีมชาติคุณ';
+
+  @override
+  String get studioKitsBlurb =>
+      'ทีมชาติชุดใหญ่และชุดเยาวชนของคุณจะใส่ในแมตช์ 2D เฉพาะในอุปกรณ์นี้ ส่วนถ้วยคลาสสิกยังคงใช้ชุดตามประวัติศาสตร์';
 }

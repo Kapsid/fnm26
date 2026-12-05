@@ -21586,4 +21586,121 @@ class AppLocalizationsPl extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'W użyciu: $style, filtr: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Domowy';
+
+  @override
+  String get studioKitsAway => 'Wyjazdowy';
+
+  @override
+  String get studioKitsKeeper => 'Bramkarz';
+
+  @override
+  String get studioKitsOnPitch => 'Na boisku';
+
+  @override
+  String get studioKitsColours => 'Kolory';
+
+  @override
+  String get studioKitsBase => 'Podstawa';
+
+  @override
+  String get studioKitsDetail => 'Detal';
+
+  @override
+  String get studioKitsNumber => 'Numer';
+
+  @override
+  String get studioKitsPattern => 'Wzór';
+
+  @override
+  String get studioKitsPatternPlain => 'Gładki';
+
+  @override
+  String get studioKitsPatternStripes => 'Pasy';
+
+  @override
+  String get studioKitsPatternHoops => 'Poprzeczne pasy';
+
+  @override
+  String get studioKitsPatternSash => 'Szarfa';
+
+  @override
+  String get studioKitsPatternHalves => 'Połówki';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Prążki';
+
+  @override
+  String get studioKitsPatternChevron => 'Szewron';
+
+  @override
+  String get studioKitsCollar => 'Krój i kołnierz';
+
+  @override
+  String get studioKitsCollarCrew => 'Okrągły dekolt';
+
+  @override
+  String get studioKitsCollarVNeck => 'Dekolt w szpic';
+
+  @override
+  String get studioKitsCollarPolo => 'Kołnierz polo';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Sznurowany';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Zbliżony do stroju sędziego. Strój wyjazdowy zostanie użyty, gdy ten by się zlewał.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Strój wyjazdowy przypomina domowy, więc nie pomoże przy zbieżności kolorów.';
+
+  @override
+  String get studioKitsSavedSets => 'Zapisane zestawy';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used z $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Nazwa zestawu';
+
+  @override
+  String get studioKitsSave => 'Zapisz';
+
+  @override
+  String get studioKitsLoad => 'Wczytaj';
+
+  @override
+  String get studioKitsDelete => 'Usuń';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Wszystkie miejsca są zajęte. Usuń zestaw, aby zapisać kolejny.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Wyblakłe opcje odblokowuje bilet $tier.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'W użyciu: twoje stroje';
+
+  @override
+  String get studioKitsInUseDefault => 'W użyciu: własne stroje reprezentacji';
+
+  @override
+  String get studioKitsReset => 'Własne stroje reprezentacji';
+
+  @override
+  String get studioKitsNoNation =>
+      'Rozpocznij karierę, aby zaprojektować stroje swojej reprezentacji.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Noszą je twoja pierwsza reprezentacja i młodzieżówki w meczu 2D, tylko na tym urządzeniu. Klasyczne puchary zachowują historyczne stroje.';
 }

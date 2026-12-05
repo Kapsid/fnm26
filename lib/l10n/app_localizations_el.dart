@@ -21498,4 +21498,121 @@ class AppLocalizationsEl extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'Σε χρήση: $style, φίλτρο: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Εντός';
+
+  @override
+  String get studioKitsAway => 'Εκτός';
+
+  @override
+  String get studioKitsKeeper => 'Τερματοφύλακας';
+
+  @override
+  String get studioKitsOnPitch => 'Στο γήπεδο';
+
+  @override
+  String get studioKitsColours => 'Χρώματα';
+
+  @override
+  String get studioKitsBase => 'Βάση';
+
+  @override
+  String get studioKitsDetail => 'Λεπτομέρεια';
+
+  @override
+  String get studioKitsNumber => 'Αριθμός';
+
+  @override
+  String get studioKitsPattern => 'Σχέδιο';
+
+  @override
+  String get studioKitsPatternPlain => 'Μονόχρωμη';
+
+  @override
+  String get studioKitsPatternStripes => 'Ρίγες';
+
+  @override
+  String get studioKitsPatternHoops => 'Οριζόντιες ρίγες';
+
+  @override
+  String get studioKitsPatternSash => 'Διαγώνια ταινία';
+
+  @override
+  String get studioKitsPatternHalves => 'Μισά';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Λεπτές ρίγες';
+
+  @override
+  String get studioKitsPatternChevron => 'Σιρίτι';
+
+  @override
+  String get studioKitsCollar => 'Κόψιμο και γιακάς';
+
+  @override
+  String get studioKitsCollarCrew => 'Στρογγυλή λαιμόκοψη';
+
+  @override
+  String get studioKitsCollarVNeck => 'Λαιμόκοψη V';
+
+  @override
+  String get studioKitsCollarPolo => 'Γιακάς πόλο';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Με κορδόνι';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Μοιάζει με τη στολή του διαιτητή. Η εκτός έδρας φανέλα φοριέται όποτε αυτή θα μπερδευόταν.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Η εκτός έδρας φανέλα μοιάζει με την εντός, οπότε δεν βοηθά όταν τα χρώματα μοιάζουν.';
+
+  @override
+  String get studioKitsSavedSets => 'Αποθηκευμένα σετ';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used από $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Όνομα σετ';
+
+  @override
+  String get studioKitsSave => 'Αποθήκευση';
+
+  @override
+  String get studioKitsLoad => 'Φόρτωση';
+
+  @override
+  String get studioKitsDelete => 'Διαγραφή';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Όλες οι θέσεις είναι πιασμένες. Διαγράψτε ένα σετ για να αποθηκεύσετε άλλο.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Οι αχνές επιλογές ξεκλειδώνουν με το εισιτήριο $tier.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'Σε χρήση: οι φανέλες σας';
+
+  @override
+  String get studioKitsInUseDefault => 'Σε χρήση: οι φανέλες της εθνικής';
+
+  @override
+  String get studioKitsReset => 'Οι φανέλες της εθνικής';
+
+  @override
+  String get studioKitsNoNation =>
+      'Ξεκινήστε καριέρα για να σχεδιάσετε τις φανέλες της εθνικής σας.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Τις φορούν η πρώτη και οι μικρές εθνικές σας στον αγώνα 2D, μόνο σε αυτή τη συσκευή. Τα Κλασικά Κύπελλα κρατούν τις ιστορικές φανέλες τους.';
 }

@@ -21541,4 +21541,121 @@ class AppLocalizationsDe extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'Aktiv: $style, Filter: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Heim';
+
+  @override
+  String get studioKitsAway => 'Auswärts';
+
+  @override
+  String get studioKitsKeeper => 'Torwart';
+
+  @override
+  String get studioKitsOnPitch => 'Auf dem Platz';
+
+  @override
+  String get studioKitsColours => 'Farben';
+
+  @override
+  String get studioKitsBase => 'Grundfarbe';
+
+  @override
+  String get studioKitsDetail => 'Akzent';
+
+  @override
+  String get studioKitsNumber => 'Nummer';
+
+  @override
+  String get studioKitsPattern => 'Muster';
+
+  @override
+  String get studioKitsPatternPlain => 'Einfarbig';
+
+  @override
+  String get studioKitsPatternStripes => 'Streifen';
+
+  @override
+  String get studioKitsPatternHoops => 'Ringel';
+
+  @override
+  String get studioKitsPatternSash => 'Schärpe';
+
+  @override
+  String get studioKitsPatternHalves => 'Hälften';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Nadelstreifen';
+
+  @override
+  String get studioKitsPatternChevron => 'Winkel';
+
+  @override
+  String get studioKitsCollar => 'Schnitt und Kragen';
+
+  @override
+  String get studioKitsCollarCrew => 'Rundhals';
+
+  @override
+  String get studioKitsCollarVNeck => 'V-Ausschnitt';
+
+  @override
+  String get studioKitsCollarPolo => 'Polokragen';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Schnürkragen';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Nah an der Kleidung des Schiedsrichters. Dein Auswärtstrikot wird getragen, sobald dieses kollidieren würde.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Dein Auswärtstrikot ähnelt dem Heimtrikot und hilft bei einer Farbkollision nicht.';
+
+  @override
+  String get studioKitsSavedSets => 'Gespeicherte Sets';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used von $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Name des Sets';
+
+  @override
+  String get studioKitsSave => 'Speichern';
+
+  @override
+  String get studioKitsLoad => 'Laden';
+
+  @override
+  String get studioKitsDelete => 'Löschen';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Alle Plätze sind belegt. Lösche ein Set, um ein neues zu speichern.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Ausgegraute Optionen schaltet das $tier-Ticket frei.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'Aktiv: deine Trikots';
+
+  @override
+  String get studioKitsInUseDefault => 'Aktiv: die Trikots der Nation';
+
+  @override
+  String get studioKitsReset => 'Trikots der Nation';
+
+  @override
+  String get studioKitsNoNation =>
+      'Starte eine Karriere, um die Trikots deiner Nation zu gestalten.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Deine A- und Jugendteams tragen sie im 2D-Spiel, nur auf diesem Gerät. Die Klassiker-Turniere behalten ihre historischen Trikots.';
 }

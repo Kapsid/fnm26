@@ -21277,4 +21277,121 @@ class AppLocalizationsHi extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'उपयोग में: $style, फ़िल्टर: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'होम';
+
+  @override
+  String get studioKitsAway => 'अवे';
+
+  @override
+  String get studioKitsKeeper => 'गोलकीपर';
+
+  @override
+  String get studioKitsOnPitch => 'मैदान पर';
+
+  @override
+  String get studioKitsColours => 'रंग';
+
+  @override
+  String get studioKitsBase => 'मुख्य';
+
+  @override
+  String get studioKitsDetail => 'डिटेल';
+
+  @override
+  String get studioKitsNumber => 'नंबर';
+
+  @override
+  String get studioKitsPattern => 'पैटर्न';
+
+  @override
+  String get studioKitsPatternPlain => 'सादा';
+
+  @override
+  String get studioKitsPatternStripes => 'धारियाँ';
+
+  @override
+  String get studioKitsPatternHoops => 'आड़ी पट्टियाँ';
+
+  @override
+  String get studioKitsPatternSash => 'सैश';
+
+  @override
+  String get studioKitsPatternHalves => 'आधा-आधा';
+
+  @override
+  String get studioKitsPatternPinstripes => 'पतली धारियाँ';
+
+  @override
+  String get studioKitsPatternChevron => 'शेवरॉन';
+
+  @override
+  String get studioKitsCollar => 'कट और कॉलर';
+
+  @override
+  String get studioKitsCollarCrew => 'गोल गला';
+
+  @override
+  String get studioKitsCollarVNeck => 'वी-गला';
+
+  @override
+  String get studioKitsCollarPolo => 'पोलो कॉलर';
+
+  @override
+  String get studioKitsCollarLaceUp => 'लेस वाला';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'रेफ़री की किट जैसा। जब भी यह मिलती-जुलती लगेगी, आपकी अवे किट पहनी जाएगी।';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'आपकी अवे किट होम किट जैसी है, इसलिए रंग टकराने पर मदद नहीं करेगी।';
+
+  @override
+  String get studioKitsSavedSets => 'सहेजे गए सेट';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$total में से $used';
+  }
+
+  @override
+  String get studioKitsSetName => 'सेट का नाम';
+
+  @override
+  String get studioKitsSave => 'सहेजें';
+
+  @override
+  String get studioKitsLoad => 'लोड करें';
+
+  @override
+  String get studioKitsDelete => 'हटाएँ';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'सभी स्लॉट भरे हैं। नया सेट सहेजने के लिए कोई सेट हटाएँ।';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'धुँधले विकल्प $tier टिकट से खुलते हैं।';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'उपयोग में: आपकी किट';
+
+  @override
+  String get studioKitsInUseDefault => 'उपयोग में: राष्ट्र की अपनी किट';
+
+  @override
+  String get studioKitsReset => 'राष्ट्र की अपनी किट';
+
+  @override
+  String get studioKitsNoNation =>
+      'अपने राष्ट्र की किट डिज़ाइन करने के लिए करियर शुरू करें।';
+
+  @override
+  String get studioKitsBlurb =>
+      'आपकी सीनियर और युवा टीमें इन्हें 2D मैच में पहनती हैं, केवल इस डिवाइस पर। क्लासिक कप अपनी ऐतिहासिक किट रखते हैं।';
 }

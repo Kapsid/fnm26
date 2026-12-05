@@ -271,7 +271,7 @@ void main() {
 
   testWidgets('the other tabs say Coming soon', (tester) async {
     await pumpStudio(tester, products: allProducts());
-    await tester.tap(find.byKey(StudioScreen.tabKey(StudioTab.kits)));
+    await tester.tap(find.byKey(StudioScreen.tabKey(StudioTab.cards)));
     await tester.pumpAndSettle();
     expect(find.byKey(StudioScreen.comingSoonKey), findsOneWidget);
     expect(find.byType(SupporterTicket), findsNothing);

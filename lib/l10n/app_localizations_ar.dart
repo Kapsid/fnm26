@@ -21710,4 +21710,120 @@ class AppLocalizationsAr extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'المستخدم: $style، الفلتر: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'أرض';
+
+  @override
+  String get studioKitsAway => 'خارج';
+
+  @override
+  String get studioKitsKeeper => 'حارس';
+
+  @override
+  String get studioKitsOnPitch => 'على الملعب';
+
+  @override
+  String get studioKitsColours => 'الألوان';
+
+  @override
+  String get studioKitsBase => 'الأساس';
+
+  @override
+  String get studioKitsDetail => 'التفاصيل';
+
+  @override
+  String get studioKitsNumber => 'الرقم';
+
+  @override
+  String get studioKitsPattern => 'النقش';
+
+  @override
+  String get studioKitsPatternPlain => 'سادة';
+
+  @override
+  String get studioKitsPatternStripes => 'خطوط طولية';
+
+  @override
+  String get studioKitsPatternHoops => 'خطوط عرضية';
+
+  @override
+  String get studioKitsPatternSash => 'وشاح';
+
+  @override
+  String get studioKitsPatternHalves => 'نصفان';
+
+  @override
+  String get studioKitsPatternPinstripes => 'خطوط رفيعة';
+
+  @override
+  String get studioKitsPatternChevron => 'شيفرون';
+
+  @override
+  String get studioKitsCollar => 'القصة والياقة';
+
+  @override
+  String get studioKitsCollarCrew => 'ياقة دائرية';
+
+  @override
+  String get studioKitsCollarVNeck => 'ياقة V';
+
+  @override
+  String get studioKitsCollarPolo => 'ياقة بولو';
+
+  @override
+  String get studioKitsCollarLaceUp => 'برباط';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'قريب من طقم الحكم. سيُرتدى طقمك الخارجي كلما تشابه هذا الطقم.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'طقمك الخارجي يشبه طقمك الأرضي، فلن يفيد عند تشابه الألوان.';
+
+  @override
+  String get studioKitsSavedSets => 'المجموعات المحفوظة';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used من $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'اسم المجموعة';
+
+  @override
+  String get studioKitsSave => 'حفظ';
+
+  @override
+  String get studioKitsLoad => 'تحميل';
+
+  @override
+  String get studioKitsDelete => 'حذف';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'كل الخانات مشغولة. احذف مجموعة لتحفظ أخرى.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'الخيارات الباهتة تُفتح بتذكرة $tier.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'قيد الاستخدام: أطقمك';
+
+  @override
+  String get studioKitsInUseDefault => 'قيد الاستخدام: أطقم المنتخب الأصلية';
+
+  @override
+  String get studioKitsReset => 'أطقم المنتخب الأصلية';
+
+  @override
+  String get studioKitsNoNation => 'ابدأ مسيرة لتصمم أطقم منتخبك.';
+
+  @override
+  String get studioKitsBlurb =>
+      'يرتديها منتخبك الأول ومنتخبات الشباب في مباراة 2D، على هذا الجهاز فقط. تحتفظ الكؤوس الكلاسيكية بأطقمها التاريخية.';
 }

@@ -21323,4 +21323,121 @@ class AppLocalizationsHu extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'Használatban: $style, szűrő: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Hazai';
+
+  @override
+  String get studioKitsAway => 'Idegenbeli';
+
+  @override
+  String get studioKitsKeeper => 'Kapus';
+
+  @override
+  String get studioKitsOnPitch => 'A pályán';
+
+  @override
+  String get studioKitsColours => 'Színek';
+
+  @override
+  String get studioKitsBase => 'Alap';
+
+  @override
+  String get studioKitsDetail => 'Díszítés';
+
+  @override
+  String get studioKitsNumber => 'Szám';
+
+  @override
+  String get studioKitsPattern => 'Minta';
+
+  @override
+  String get studioKitsPatternPlain => 'Egyszínű';
+
+  @override
+  String get studioKitsPatternStripes => 'Csíkok';
+
+  @override
+  String get studioKitsPatternHoops => 'Keresztcsíkok';
+
+  @override
+  String get studioKitsPatternSash => 'Szalag';
+
+  @override
+  String get studioKitsPatternHalves => 'Felek';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Tűcsík';
+
+  @override
+  String get studioKitsPatternChevron => 'Ék';
+
+  @override
+  String get studioKitsCollar => 'Szabás és gallér';
+
+  @override
+  String get studioKitsCollarCrew => 'Kereknyak';
+
+  @override
+  String get studioKitsCollarVNeck => 'V-nyak';
+
+  @override
+  String get studioKitsCollarPolo => 'Pólógallér';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Fűzős';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Hasonlít a játékvezető mezére. Az idegenbeli mez kerül elő, valahányszor ez összekeverhető lenne.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Az idegenbeli mez hasonlít a hazaira, így színütközésnél nem segít.';
+
+  @override
+  String get studioKitsSavedSets => 'Mentett szettek';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used/$total';
+  }
+
+  @override
+  String get studioKitsSetName => 'A szett neve';
+
+  @override
+  String get studioKitsSave => 'Mentés';
+
+  @override
+  String get studioKitsLoad => 'Betöltés';
+
+  @override
+  String get studioKitsDelete => 'Törlés';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Minden hely foglalt. Törölj egy szettet, hogy újat menthess.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'A halványított lehetőségeket a $tier jegy nyitja meg.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'Használatban: a saját mezeid';
+
+  @override
+  String get studioKitsInUseDefault => 'Használatban: a válogatott saját mezei';
+
+  @override
+  String get studioKitsReset => 'A válogatott saját mezei';
+
+  @override
+  String get studioKitsNoNation =>
+      'Kezdj egy karriert, hogy megtervezd a válogatottad mezeit.';
+
+  @override
+  String get studioKitsBlurb =>
+      'A felnőtt és az utánpótlás-válogatottad ezeket viseli a 2D-s meccsen, csak ezen az eszközön. A klasszikus kupák megtartják történelmi mezeiket.';
 }

@@ -10,6 +10,9 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
+import 'package:fnm/core/theme/kit_design.dart';
+import 'package:fnm/features/match/pitch/figure_painter.dart'
+    show paintKitPattern;
 import 'package:fnm/features/match/pitch/stadium_looks.dart';
 
 /// A player on the Pitch view: a shirt in his kit, his number on the chest
@@ -100,34 +103,53 @@ abstract final class PlayerToken {
     required Color trim,
     required int number,
     required double facing,
+    KitPattern pattern = KitPattern.plain,
     bool cachedNumber = false,
     bool chevron = true,
   }) {
     final shirt = _scaled(_shirt, c, r);
-    canvas
-      ..drawPath(
-        shirt,
-        Paint()
-          ..shader = ui.Gradient.linear(
-            c.translate(0, -r),
-            c.translate(0, r),
-            [KitColors.shade(fill, 0.05), KitColors.shade(fill, -0.12)],
-          ),
-      )
-      // Collar and cuffs in the trim colour.
-      ..drawPath(
-        _scaled(
-          Path()
-            ..moveTo(-0.3, -0.95)
-            ..quadraticBezierTo(0, -0.72, 0.3, -0.95),
-          c,
-          r,
+    canvas.drawPath(
+      shirt,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          c.translate(0, -r),
+          c.translate(0, r),
+          [KitColors.shade(fill, 0.05), KitColors.shade(fill, -0.12)],
         ),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = math.max(1.0, r * 0.16)
-          ..color = trim,
+    );
+    if (pattern != KitPattern.plain) {
+      // A Studio design's pattern in the trim, simplified to read at a
+      // token's size.
+      canvas
+        ..save()
+        ..clipPath(shirt);
+      paintKitPattern(
+        canvas,
+        pattern,
+        trim,
+        Rect.fromLTRB(
+          c.dx - r * 0.62,
+          c.dy - r * 0.95,
+          c.dx + r * 0.62,
+          c.dy + r,
+        ),
       );
+      canvas.restore();
+    }
+    // Collar and cuffs in the trim colour.
+    canvas.drawPath(
+      _scaled(
+        Path()
+          ..moveTo(-0.3, -0.95)
+          ..quadraticBezierTo(0, -0.72, 0.3, -0.95),
+        c,
+        r,
+      ),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1.0, r * 0.16)
+        ..color = trim,
+    );
     for (final s in [-1.0, 1.0]) {
       canvas.drawLine(
         c.translate(s * r * 1.0, -r * 0.5),

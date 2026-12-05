@@ -20667,4 +20667,118 @@ class AppLocalizationsKo extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return '사용 중: $style, 필터: $filter';
   }
+
+  @override
+  String get studioKitsHome => '홈';
+
+  @override
+  String get studioKitsAway => '원정';
+
+  @override
+  String get studioKitsKeeper => '골키퍼';
+
+  @override
+  String get studioKitsOnPitch => '경기장에서';
+
+  @override
+  String get studioKitsColours => '색상';
+
+  @override
+  String get studioKitsBase => '기본';
+
+  @override
+  String get studioKitsDetail => '디테일';
+
+  @override
+  String get studioKitsNumber => '등번호';
+
+  @override
+  String get studioKitsPattern => '무늬';
+
+  @override
+  String get studioKitsPatternPlain => '민무늬';
+
+  @override
+  String get studioKitsPatternStripes => '세로 줄무늬';
+
+  @override
+  String get studioKitsPatternHoops => '가로 줄무늬';
+
+  @override
+  String get studioKitsPatternSash => '띠';
+
+  @override
+  String get studioKitsPatternHalves => '반반';
+
+  @override
+  String get studioKitsPatternPinstripes => '핀스트라이프';
+
+  @override
+  String get studioKitsPatternChevron => '셰브런';
+
+  @override
+  String get studioKitsCollar => '재단과 칼라';
+
+  @override
+  String get studioKitsCollarCrew => '라운드넥';
+
+  @override
+  String get studioKitsCollarVNeck => 'V넥';
+
+  @override
+  String get studioKitsCollarPolo => '폴로 칼라';
+
+  @override
+  String get studioKitsCollarLaceUp => '레이스업';
+
+  @override
+  String get studioKitsRefereeWarning => '심판 유니폼과 비슷합니다. 겹칠 때마다 원정 유니폼을 입습니다.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      '원정 유니폼이 홈 유니폼과 비슷해서 색이 겹칠 때 도움이 되지 않습니다.';
+
+  @override
+  String get studioKitsSavedSets => '저장된 세트';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used/$total';
+  }
+
+  @override
+  String get studioKitsSetName => '세트 이름';
+
+  @override
+  String get studioKitsSave => '저장';
+
+  @override
+  String get studioKitsLoad => '불러오기';
+
+  @override
+  String get studioKitsDelete => '삭제';
+
+  @override
+  String get studioKitsSlotsFull => '모든 슬롯이 사용 중입니다. 새로 저장하려면 세트를 삭제하세요.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return '흐리게 표시된 항목은 $tier 티켓으로 열립니다.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => '사용 중: 내 유니폼';
+
+  @override
+  String get studioKitsInUseDefault => '사용 중: 대표팀 고유 유니폼';
+
+  @override
+  String get studioKitsReset => '대표팀 고유 유니폼';
+
+  @override
+  String get studioKitsNoNation => '대표팀 유니폼을 디자인하려면 커리어를 시작하세요.';
+
+  @override
+  String get studioKitsBlurb =>
+      '성인 대표팀과 연령별 대표팀이 2D 경기에서 입습니다(이 기기에서만). 클래식 컵은 역사적인 유니폼을 유지합니다.';
 }

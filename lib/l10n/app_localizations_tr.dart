@@ -21284,4 +21284,122 @@ class AppLocalizationsTr extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'Kullanımda: $style, filtre: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'İç saha';
+
+  @override
+  String get studioKitsAway => 'Deplasman';
+
+  @override
+  String get studioKitsKeeper => 'Kaleci';
+
+  @override
+  String get studioKitsOnPitch => 'Sahada';
+
+  @override
+  String get studioKitsColours => 'Renkler';
+
+  @override
+  String get studioKitsBase => 'Ana renk';
+
+  @override
+  String get studioKitsDetail => 'Detay';
+
+  @override
+  String get studioKitsNumber => 'Numara';
+
+  @override
+  String get studioKitsPattern => 'Desen';
+
+  @override
+  String get studioKitsPatternPlain => 'Düz';
+
+  @override
+  String get studioKitsPatternStripes => 'Çubuklu';
+
+  @override
+  String get studioKitsPatternHoops => 'Yatay çizgili';
+
+  @override
+  String get studioKitsPatternSash => 'Kuşak';
+
+  @override
+  String get studioKitsPatternHalves => 'Yarım yarım';
+
+  @override
+  String get studioKitsPatternPinstripes => 'İnce çizgili';
+
+  @override
+  String get studioKitsPatternChevron => 'Şerit';
+
+  @override
+  String get studioKitsCollar => 'Kesim ve yaka';
+
+  @override
+  String get studioKitsCollarCrew => 'Bisiklet yaka';
+
+  @override
+  String get studioKitsCollarVNeck => 'V yaka';
+
+  @override
+  String get studioKitsCollarPolo => 'Polo yaka';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Bağcıklı';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Hakemin formasına yakın. Bu forma karışacağı her maçta deplasman forman giyilir.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Deplasman forman iç saha formana benziyor, bu yüzden renkler çakıştığında işe yaramaz.';
+
+  @override
+  String get studioKitsSavedSets => 'Kayıtlı setler';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used/$total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Set adı';
+
+  @override
+  String get studioKitsSave => 'Kaydet';
+
+  @override
+  String get studioKitsLoad => 'Yükle';
+
+  @override
+  String get studioKitsDelete => 'Sil';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Tüm yuvalar dolu. Yenisini kaydetmek için bir seti sil.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Soluk seçeneklerin kilidini $tier bileti açar.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'Kullanımda: senin formaların';
+
+  @override
+  String get studioKitsInUseDefault =>
+      'Kullanımda: milli takımın kendi formaları';
+
+  @override
+  String get studioKitsReset => 'Milli takımın kendi formaları';
+
+  @override
+  String get studioKitsNoNation =>
+      'Milli takımının formalarını tasarlamak için bir kariyer başlat.';
+
+  @override
+  String get studioKitsBlurb =>
+      'A ve genç milli takımların bunları 2D maçta giyer, yalnızca bu cihazda. Klasik Kupalar tarihî formalarını korur.';
 }

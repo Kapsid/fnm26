@@ -21381,4 +21381,121 @@ class AppLocalizationsDa extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'I brug: $style, filter: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Hjemme';
+
+  @override
+  String get studioKitsAway => 'Ude';
+
+  @override
+  String get studioKitsKeeper => 'Målmand';
+
+  @override
+  String get studioKitsOnPitch => 'På banen';
+
+  @override
+  String get studioKitsColours => 'Farver';
+
+  @override
+  String get studioKitsBase => 'Grundfarve';
+
+  @override
+  String get studioKitsDetail => 'Detalje';
+
+  @override
+  String get studioKitsNumber => 'Nummer';
+
+  @override
+  String get studioKitsPattern => 'Mønster';
+
+  @override
+  String get studioKitsPatternPlain => 'Ensfarvet';
+
+  @override
+  String get studioKitsPatternStripes => 'Striber';
+
+  @override
+  String get studioKitsPatternHoops => 'Tværstriber';
+
+  @override
+  String get studioKitsPatternSash => 'Skærf';
+
+  @override
+  String get studioKitsPatternHalves => 'Halvdele';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Nålestriber';
+
+  @override
+  String get studioKitsPatternChevron => 'Chevron';
+
+  @override
+  String get studioKitsCollar => 'Snit og krave';
+
+  @override
+  String get studioKitsCollarCrew => 'Rund hals';
+
+  @override
+  String get studioKitsCollarVNeck => 'V-hals';
+
+  @override
+  String get studioKitsCollarPolo => 'Polokrave';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Snørekrave';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Ligner dommerens dragt. Din udebanedragt bruges, når denne ville støde sammen.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Din udebanedragt ligner hjemmebanedragten, så den hjælper ikke ved et farvesammenstød.';
+
+  @override
+  String get studioKitsSavedSets => 'Gemte sæt';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used af $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Sættets navn';
+
+  @override
+  String get studioKitsSave => 'Gem';
+
+  @override
+  String get studioKitsLoad => 'Hent';
+
+  @override
+  String get studioKitsDelete => 'Slet';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Alle pladser er brugt. Slet et sæt for at gemme et nyt.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Nedtonede muligheder låses op med $tier-billetten.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'I brug: dine dragter';
+
+  @override
+  String get studioKitsInUseDefault => 'I brug: landets egne dragter';
+
+  @override
+  String get studioKitsReset => 'Landets egne dragter';
+
+  @override
+  String get studioKitsNoNation =>
+      'Start en karriere for at designe dit lands dragter.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Dit A-hold og dine ungdomshold bærer dem i 2D-kampen, kun på denne enhed. Klassiske turneringer beholder deres historiske dragter.';
 }

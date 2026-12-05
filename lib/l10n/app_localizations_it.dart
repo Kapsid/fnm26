@@ -21488,4 +21488,121 @@ class AppLocalizationsIt extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'In uso: $style, filtro: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Casa';
+
+  @override
+  String get studioKitsAway => 'Trasferta';
+
+  @override
+  String get studioKitsKeeper => 'Portiere';
+
+  @override
+  String get studioKitsOnPitch => 'In campo';
+
+  @override
+  String get studioKitsColours => 'Colori';
+
+  @override
+  String get studioKitsBase => 'Base';
+
+  @override
+  String get studioKitsDetail => 'Dettaglio';
+
+  @override
+  String get studioKitsNumber => 'Numero';
+
+  @override
+  String get studioKitsPattern => 'Motivo';
+
+  @override
+  String get studioKitsPatternPlain => 'Tinta unita';
+
+  @override
+  String get studioKitsPatternStripes => 'Strisce';
+
+  @override
+  String get studioKitsPatternHoops => 'Bande orizzontali';
+
+  @override
+  String get studioKitsPatternSash => 'Fascia';
+
+  @override
+  String get studioKitsPatternHalves => 'Metà';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Gessato';
+
+  @override
+  String get studioKitsPatternChevron => 'Chevron';
+
+  @override
+  String get studioKitsCollar => 'Taglio e colletto';
+
+  @override
+  String get studioKitsCollarCrew => 'Girocollo';
+
+  @override
+  String get studioKitsCollarVNeck => 'Scollo a V';
+
+  @override
+  String get studioKitsCollarPolo => 'Colletto polo';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Con lacci';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Simile alla divisa dell\'arbitro. La tua divisa da trasferta verrà usata quando questa creerebbe confusione.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'La tua divisa da trasferta somiglia a quella di casa, quindi non aiuta in caso di colori simili.';
+
+  @override
+  String get studioKitsSavedSets => 'Set salvati';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used su $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Nome del set';
+
+  @override
+  String get studioKitsSave => 'Salva';
+
+  @override
+  String get studioKitsLoad => 'Carica';
+
+  @override
+  String get studioKitsDelete => 'Elimina';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Tutti gli slot sono occupati. Elimina un set per salvarne un altro.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Le opzioni sbiadite si sbloccano con il biglietto $tier.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'In uso: le tue divise';
+
+  @override
+  String get studioKitsInUseDefault => 'In uso: le divise della nazionale';
+
+  @override
+  String get studioKitsReset => 'Divise della nazionale';
+
+  @override
+  String get studioKitsNoNation =>
+      'Inizia una carriera per disegnare le divise della tua nazionale.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Le tue nazionali maggiore e giovanili le indossano nella partita 2D, solo su questo dispositivo. Le Coppe classiche mantengono le loro divise storiche.';
 }

@@ -21374,4 +21374,121 @@ class AppLocalizationsSv extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'Används: $style, filter: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Hemma';
+
+  @override
+  String get studioKitsAway => 'Borta';
+
+  @override
+  String get studioKitsKeeper => 'Målvakt';
+
+  @override
+  String get studioKitsOnPitch => 'På planen';
+
+  @override
+  String get studioKitsColours => 'Färger';
+
+  @override
+  String get studioKitsBase => 'Grundfärg';
+
+  @override
+  String get studioKitsDetail => 'Detalj';
+
+  @override
+  String get studioKitsNumber => 'Nummer';
+
+  @override
+  String get studioKitsPattern => 'Mönster';
+
+  @override
+  String get studioKitsPatternPlain => 'Enfärgad';
+
+  @override
+  String get studioKitsPatternStripes => 'Ränder';
+
+  @override
+  String get studioKitsPatternHoops => 'Tvärränder';
+
+  @override
+  String get studioKitsPatternSash => 'Skärp';
+
+  @override
+  String get studioKitsPatternHalves => 'Halvor';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Kritstreck';
+
+  @override
+  String get studioKitsPatternChevron => 'Chevron';
+
+  @override
+  String get studioKitsCollar => 'Skärning och krage';
+
+  @override
+  String get studioKitsCollarCrew => 'Rund hals';
+
+  @override
+  String get studioKitsCollarVNeck => 'V-ringning';
+
+  @override
+  String get studioKitsCollarPolo => 'Pikékrage';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Snörkrage';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Liknar domarens dräkt. Bortaställen används när detta skulle krocka.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Bortaställen liknar hemmaställen och hjälper därför inte vid en färgkrock.';
+
+  @override
+  String get studioKitsSavedSets => 'Sparade set';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used av $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Setets namn';
+
+  @override
+  String get studioKitsSave => 'Spara';
+
+  @override
+  String get studioKitsLoad => 'Läs in';
+
+  @override
+  String get studioKitsDelete => 'Radera';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Alla platser är upptagna. Radera ett set för att spara ett nytt.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Nedtonade val låses upp med $tier-biljetten.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'Används: dina matchställ';
+
+  @override
+  String get studioKitsInUseDefault => 'Används: landets egna matchställ';
+
+  @override
+  String get studioKitsReset => 'Landets egna matchställ';
+
+  @override
+  String get studioKitsNoNation =>
+      'Starta en karriär för att designa ditt lands matchställ.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Ditt A-lag och dina ungdomslag bär dem i 2D-matchen, bara på den här enheten. Klassiska turneringar behåller sina historiska matchställ.';
 }
