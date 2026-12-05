@@ -109,15 +109,21 @@ class FigureLayer {
   }
 
   /// How tall a man is drawn in the classic view, against the shirt
-  /// token's half-width at the same depth: about as tall as the token
-  /// is wide, a touch taller, so the men read like the tokens did (true
-  /// size would be a few pixels on a phone). Tune the classic size here.
-  static const double classicHeightToToken = 1.45;
+  /// token's half-width at the same depth (true size would be about 5
+  /// pixels on a phone). On a 390-wide phone: about 22 px at the near
+  /// touchline, 18 in the middle of the pitch, 14 at the far one; on a
+  /// 1024-wide tablet 36, 29 and 23. Tune the classic size here.
+  ///
+  /// (2026-12: 1.45 read too small, "even in zoom"; the first port's 2.7
+  /// far too big.)
+  static const double classicHeightToToken = 2.2;
 
-  /// The same in the immersive view, before the camera's zoom: tuned so
-  /// a man stands about 4 to 5 % of the visible frame's height at the
-  /// camera's usual magnification. Tune the immersive size here.
-  static const double immersiveHeightToToken = 0.85;
+  /// The same in the immersive view, before the camera's zoom (1.7 in
+  /// close, 1.3 wide): a touch less overdrawn than the classic view, as
+  /// the camera is nearer, but bigger on the screen: on a phone, in close,
+  /// about 31 px at the near touchline and 25 in the middle (a tablet 50
+  /// and 41). Tune the immersive size here.
+  static const double immersiveHeightToToken = 1.8;
 
   /// How tall (pixels, before any camera zoom) a man standing at pitch
   /// depth [y] is drawn.
@@ -125,6 +131,57 @@ class FigureLayer {
       r0 *
       (_immersive ? immersiveHeightToToken : classicHeightToToken) *
       projection.scaleAt(y);
+
+  /// A man's real height (metres) the figures stand for.
+  static const double manHeight = 1.8;
+
+  /// How many times bigger than the pitch a man is drawn: his height in
+  /// pixels against 1.8 m at the pitch's scale where he stands (heights are
+  /// drawn `PitchProjection.tilt` of a metre across). The same at any
+  /// depth.
+  double get overdrawn =>
+      heightAt(PitchDims.width / 2) /
+      (manHeight *
+          projection.pxPerMetreAt(PitchDims.width / 2) *
+          projection.tilt);
+
+  /// The ball's radius against a man's height: a ball 0.14 of his height
+  /// across (a 22 cm ball by a 1.8 m man is 0.12; a touch more, so it
+  /// reads).
+  static const double ballToHeight = 0.07;
+
+  /// The smallest the ball's radius is drawn on the screen (pixels, after
+  /// the camera's zoom), so it never vanishes on a phone.
+  static const double ballMinRadius = 1.35;
+
+  /// The ball's radius (pixels, before any camera zoom) at pitch depth [y],
+  /// to the figures' scale.
+  double ballRadiusAt(double y) =>
+      math.max(ballMinRadius / _zoom, heightAt(y) * ballToHeight);
+
+  /// The height (metres, at the pitch's scale) a ball [z] metres up is
+  /// drawn at, beside the overdrawn men: up to about head height it rises
+  /// with them (a header meets a head, a keeper holds it at his chest),
+  /// then at the pitch's own scale (a lob does not climb out of the
+  /// picture).
+  double liftOf(double z) {
+    if (z <= 0) return z;
+    final e = overdrawn - 1;
+    if (e <= 0) return z;
+    return z + e * _liftReach * (1 - math.exp(-z / _liftReach));
+  }
+
+  static const double _liftReach = 2.6;
+
+  /// How many times the director's stride a man's legs take on the
+  /// screen: the men are overdrawn, and at the director's stride their
+  /// feet swept back about twice as fast as the grass went by (a run's
+  /// foot sweeps about 0.6 of a man's height a stride; across the screen
+  /// the pitch is `tilt` of [overdrawn] smaller). Not all the way, so the
+  /// cadence never drags.
+  double get strideScale => math
+      .pow(math.max(1.0, 0.6 * overdrawn * projection.tilt), 0.75)
+      .toDouble();
 
   /// From this tall (pixels) a figure shows the number on his back too
   /// (his number over his head, on his side's colour, always shows).
@@ -167,6 +224,18 @@ class FigureLayer {
   /// Whether the frame being drawn is the immersive view.
   bool _immersive = false;
 
+  /// Whether a cut or a reset fell since the last frame drawn.
+  bool _cut = false;
+
+  /// [strideScale] for the frame being drawn.
+  double _strideScale = 1;
+
+  /// What each man was drawn doing in the last frame, carried on.
+  final FigureMotionFilter motion = FigureMotionFilter();
+
+  /// The screen second of the last frame drawn.
+  double? _lastT;
+
   /// The men of the frame being drawn, kept between frames so a frame
   /// builds no new lists.
   final List<_Man> _men = [];
@@ -201,6 +270,48 @@ class FigureLayer {
     return null;
   }
 
+  /// Starts the frame at screen second [t]: the camera's [zoom], whether
+  /// the view is [immersive], whether a cut fell since the last one.
+  void beginFrame(double t, {double zoom = 1, bool immersive = false}) {
+    _zoom = zoom;
+    if (immersive != _immersive) motion.reset();
+    _immersive = immersive;
+    final last = _lastT;
+    _lastT = t;
+    _cut = last != null && t > last && director.cutBetween(last, t);
+    _strideScale = strideScale;
+  }
+
+  /// What player [id] (actor [i]), where the declutter puts him at
+  /// [drawn], is doing in this frame (see [beginFrame]), the way (pitch
+  /// radians) he faces and where he is drawn.
+  ({FigureCast cast, double face, Offset2 at}) castFor(
+    int id,
+    int i,
+    double t,
+    PitchFrame f,
+    Offset2 drawn,
+  ) {
+    final own = f.players[id];
+    final at = own == null ? drawn : motion.place(id, t, own, drawn, cut: _cut);
+    final v = motion.velocityOf(
+      id,
+      t,
+      director.velocity(i, t),
+      at,
+      cut: _cut,
+    );
+    final raw = director.castOf(id, t, f, velocity: v);
+    final (cast, face) = motion.settle(
+      id,
+      raw,
+      raw.face ?? f.facing[id] ?? 0,
+      ownFace: f.facing[id],
+      strideScale: _strideScale,
+    );
+    return (cast: cast, face: face, at: at);
+  }
+
   /// Draws every figure of frame [f] at screen second [t] (the players at
   /// [drawn], the declutter's places) with their shadows in [shadows],
   /// cast from the floodlight [towers]; their breath on a frosty night.
@@ -218,21 +329,18 @@ class FigureLayer {
     double zoom = 1,
     bool immersive = false,
   }) {
-    _zoom = zoom;
-    _immersive = immersive;
+    beginFrame(t, zoom: zoom, immersive: immersive);
     final men = _men..clear();
     final placed = _placed..clear();
     for (final e in drawn.entries) {
       final id = e.key;
       final i = script.actorIndexOf(id);
       if (i == null) continue;
-      final cast = director.castOf(id, t, f);
-      final p = e.value;
+      final (:cast, :face, at: p) = castFor(id, i, t, f, e.value);
       final keeper = f.keepers.contains(id);
       final home = _homeOf[i];
       final c = projection.toScreenOpen(p.x, p.y);
       final h = heightAt(p.y);
-      final face = cast.face ?? f.facing[id] ?? 0;
       men.add(
         _Man(
           id: id,
@@ -301,19 +409,31 @@ class FigureLayer {
     final o = officials.frameAt(t);
     final b = officials.frameAt(t - 0.1);
     final a = officials.frameAt(t + 0.1);
-    Offset2 vel(Offset2 x, Offset2 y) {
+    Offset2 vel(int who, Offset2 at, Offset2 x, Offset2 y) {
       final v = (y - x) * 5;
-      return v.length > 12 ? Offset2.zero : v;
+      return motion.velocityOf(
+        who,
+        t,
+        v.length > 12 ? Offset2.zero : v,
+        at,
+        cut: _cut,
+      );
     }
 
     void add(
       int who,
       Offset2 at,
-      FigureCast cast,
+      FigureCast raw,
       FigureLook look,
       double scale,
-      double face,
+      double rawFace,
     ) {
+      final (cast, face) = motion.settle(
+        who,
+        raw,
+        raw.face ?? rawFace,
+        strideScale: _strideScale,
+      );
       men.add(
         _Man(
           id: who,
@@ -325,7 +445,7 @@ class FigureLayer {
           kit: referee,
           look: look,
           number: 0,
-          facing: screenFacing(at, cast.face ?? face),
+          facing: screenFacing(at, face),
           official: true,
         ),
       );
@@ -340,7 +460,7 @@ class FigureLayer {
       FigureOfficial.referee,
       t,
       o.referee,
-      vel(b.referee, a.referee),
+      vel(FigureOfficial.referee, o.referee, b.referee, a.referee),
       face,
     );
     final card = o.card;
@@ -383,7 +503,12 @@ class FigureLayer {
         FigureOfficial.assistantA,
         t,
         o.assistantA,
-        vel(b.assistantA, a.assistantA),
+        vel(
+          FigureOfficial.assistantA,
+          o.assistantA,
+          b.assistantA,
+          a.assistantA,
+        ),
         math.pi / 2,
         flag: o.flagA,
         stridePhaseSeed: 1,
@@ -399,7 +524,12 @@ class FigureLayer {
         FigureOfficial.assistantB,
         t,
         o.assistantB,
-        vel(b.assistantB, a.assistantB),
+        vel(
+          FigureOfficial.assistantB,
+          o.assistantB,
+          b.assistantB,
+          a.assistantB,
+        ),
         -math.pi / 2,
         flag: o.flagB,
         stridePhaseSeed: 2,
