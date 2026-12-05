@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Οι ξεθωριασμένες σημαίες ξεκλειδώνουν με το εισιτήριο {tier}.",
   "studioThemeInUse": "Σε χρήση: {name}",
   "studioThemeApply": "Εφαρμογή",
-  "studioThemeRevert": "Επαναφορά"
+  "studioThemeRevert": "Επαναφορά",
+  "studioBroadcastBugStyle": "Στυλ πίνακα σκορ",
+  "studioBroadcastModern": "Μοντέρνο",
+  "studioBroadcastNineties": "Δεκαετία του '90",
+  "studioBroadcastMinimal": "Μινιμαλιστικό",
+  "studioBroadcastSeventies": "Δεκαετία του '70",
+  "studioBroadcastApplied": "Σε χρήση",
+  "studioBroadcastFilter": "Ρετρό φίλτρο TV",
+  "studioBroadcastFilterOff": "Ανενεργό",
+  "studioBroadcastFilterSubtle": "Διακριτικό",
+  "studioBroadcastFilterClassic": "Κλασικό",
+  "studioBroadcastFilterOldSet": "Παλιά συσκευή",
+  "studioBroadcastFilterBlurb": "Γραμμές σάρωσης, ελαφρώς απλωμένα χρώματα και ξεθωριασμένη εικόνα πάνω από τον αγώνα 2D. Ταιριάζει με τον πίνακα της δεκαετίας του '70.",
+  "studioBroadcastLockedHint": "Τα ξεθωριασμένα στυλ ξεκλειδώνουν με το εισιτήριο {tier}.",
+  "studioBroadcastInUse": "Σε χρήση: {style}, φίλτρο: {filter}"
 }

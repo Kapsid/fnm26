@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Избледнелите знамена се отключват с билета {tier}.",
   "studioThemeInUse": "Използва се: {name}",
   "studioThemeApply": "Приложи",
-  "studioThemeRevert": "Върни"
+  "studioThemeRevert": "Върни",
+  "studioBroadcastBugStyle": "Стил на лентата с резултата",
+  "studioBroadcastModern": "Модерен",
+  "studioBroadcastNineties": "Деветдесетте",
+  "studioBroadcastMinimal": "Минимален",
+  "studioBroadcastSeventies": "Седемдесетте",
+  "studioBroadcastApplied": "Използва се",
+  "studioBroadcastFilter": "Ретро ТВ филтър",
+  "studioBroadcastFilterOff": "Изключен",
+  "studioBroadcastFilterSubtle": "Лек",
+  "studioBroadcastFilterClassic": "Класически",
+  "studioBroadcastFilterOldSet": "Стар телевизор",
+  "studioBroadcastFilterBlurb": "Редове, леко разлети цветове и избледняла картина върху 2D мача. Подхожда на лентата Седемдесетте.",
+  "studioBroadcastLockedHint": "Избледнелите стилове се отключват с билета {tier}.",
+  "studioBroadcastInUse": "Използва се: {style}, филтър: {filter}"
 }

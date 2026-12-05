@@ -21663,4 +21663,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'تراجع';
+
+  @override
+  String get studioBroadcastBugStyle => 'نمط شريط النتيجة';
+
+  @override
+  String get studioBroadcastModern => 'حديث';
+
+  @override
+  String get studioBroadcastNineties => 'التسعينيات';
+
+  @override
+  String get studioBroadcastMinimal => 'بسيط';
+
+  @override
+  String get studioBroadcastSeventies => 'السبعينيات';
+
+  @override
+  String get studioBroadcastApplied => 'المستخدم';
+
+  @override
+  String get studioBroadcastFilter => 'فلتر التلفاز القديم';
+
+  @override
+  String get studioBroadcastFilterOff => 'إيقاف';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'خفيف';
+
+  @override
+  String get studioBroadcastFilterClassic => 'كلاسيكي';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'جهاز قديم';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'خطوط مسح وألوان منسابة قليلًا وصورة باهتة فوق المباراة ثنائية الأبعاد. يناسب شريط السبعينيات.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'تُفتح الأنماط الباهتة بتذكرة $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'المستخدم: $style، الفلتر: $filter';
+  }
 }

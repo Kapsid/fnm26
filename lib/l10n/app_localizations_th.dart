@@ -20969,4 +20969,51 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'ย้อนกลับ';
+
+  @override
+  String get studioBroadcastBugStyle => 'รูปแบบแถบสกอร์';
+
+  @override
+  String get studioBroadcastModern => 'โมเดิร์น';
+
+  @override
+  String get studioBroadcastNineties => 'ยุค 90';
+
+  @override
+  String get studioBroadcastMinimal => 'มินิมอล';
+
+  @override
+  String get studioBroadcastSeventies => 'ยุค 70';
+
+  @override
+  String get studioBroadcastApplied => 'ใช้อยู่';
+
+  @override
+  String get studioBroadcastFilter => 'ฟิลเตอร์ทีวีย้อนยุค';
+
+  @override
+  String get studioBroadcastFilterOff => 'ปิด';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'อ่อน';
+
+  @override
+  String get studioBroadcastFilterClassic => 'คลาสสิก';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'ทีวีเก่า';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'เส้นสแกน สีเหลื่อมเล็กน้อย และภาพซีดจางบนแมตช์ 2D เข้ากับแถบสกอร์ยุค 70';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'รูปแบบสีจางปลดล็อกได้ด้วยตั๋ว $tier';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'ใช้อยู่: $style ฟิลเตอร์: $filter';
+  }
 }

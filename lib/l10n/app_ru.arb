@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Бледные флаги открывает билет {tier}.",
   "studioThemeInUse": "Сейчас: {name}",
   "studioThemeApply": "Применить",
-  "studioThemeRevert": "Отменить"
+  "studioThemeRevert": "Отменить",
+  "studioBroadcastBugStyle": "Стиль плашки счёта",
+  "studioBroadcastModern": "Современный",
+  "studioBroadcastNineties": "Девяностые",
+  "studioBroadcastMinimal": "Минимальный",
+  "studioBroadcastSeventies": "Семидесятые",
+  "studioBroadcastApplied": "Сейчас",
+  "studioBroadcastFilter": "Ретро-ТВ-фильтр",
+  "studioBroadcastFilterOff": "Выкл.",
+  "studioBroadcastFilterSubtle": "Лёгкий",
+  "studioBroadcastFilterClassic": "Классический",
+  "studioBroadcastFilterOldSet": "Старый телевизор",
+  "studioBroadcastFilterBlurb": "Строки развёртки, слегка расплывшиеся цвета и выцветшая картинка поверх 2D-матча. Подходит к плашке «Семидесятые».",
+  "studioBroadcastLockedHint": "Бледные стили открывает билет {tier}.",
+  "studioBroadcastInUse": "Сейчас: {style}, фильтр: {filter}"
 }

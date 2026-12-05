@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Избледеле заставе откључава улазница {tier}.",
   "studioThemeInUse": "У употреби: {name}",
   "studioThemeApply": "Примени",
-  "studioThemeRevert": "Врати"
+  "studioThemeRevert": "Врати",
+  "studioBroadcastBugStyle": "Стил траке резултата",
+  "studioBroadcastModern": "Модерни",
+  "studioBroadcastNineties": "Деведесете",
+  "studioBroadcastMinimal": "Минимални",
+  "studioBroadcastSeventies": "Седамдесете",
+  "studioBroadcastApplied": "У употреби",
+  "studioBroadcastFilter": "Ретро ТВ филтер",
+  "studioBroadcastFilterOff": "Искључено",
+  "studioBroadcastFilterSubtle": "Благо",
+  "studioBroadcastFilterClassic": "Класично",
+  "studioBroadcastFilterOldSet": "Стари телевизор",
+  "studioBroadcastFilterBlurb": "Линије слике, благо разливене боје и избледела слика преко 2Д утакмице. Пристаје уз траку Седамдесете.",
+  "studioBroadcastLockedHint": "Избледеле стилове откључава улазница {tier}.",
+  "studioBroadcastInUse": "У употреби: {style}, филтер: {filter}"
 }

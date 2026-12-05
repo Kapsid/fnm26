@@ -21436,4 +21436,51 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Terugzetten';
+
+  @override
+  String get studioBroadcastBugStyle => 'Stijl van de scorebalk';
+
+  @override
+  String get studioBroadcastModern => 'Modern';
+
+  @override
+  String get studioBroadcastNineties => 'Jaren 90';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimaal';
+
+  @override
+  String get studioBroadcastSeventies => 'Jaren 70';
+
+  @override
+  String get studioBroadcastApplied => 'In gebruik';
+
+  @override
+  String get studioBroadcastFilter => 'Retro-tv-filter';
+
+  @override
+  String get studioBroadcastFilterOff => 'Uit';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Subtiel';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Klassiek';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Oud toestel';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Beeldlijnen, licht uitlopende kleuren en een vervaagd beeld over de 2D-wedstrijd. Past bij de scorebalk Jaren 70.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Vervaagde stijlen ontgrendel je met het $tier-ticket.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'In gebruik: $style, filter: $filter';
+  }
 }

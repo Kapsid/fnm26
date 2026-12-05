@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Haalistetut liput avautuvat {tier}-lipulla.",
   "studioThemeInUse": "Käytössä: {name}",
   "studioThemeApply": "Käytä",
-  "studioThemeRevert": "Palauta"
+  "studioThemeRevert": "Palauta",
+  "studioBroadcastBugStyle": "Tulospalkin tyyli",
+  "studioBroadcastModern": "Moderni",
+  "studioBroadcastNineties": "90-luku",
+  "studioBroadcastMinimal": "Minimaalinen",
+  "studioBroadcastSeventies": "70-luku",
+  "studioBroadcastApplied": "Käytössä",
+  "studioBroadcastFilter": "Retro-TV-suodin",
+  "studioBroadcastFilterOff": "Pois",
+  "studioBroadcastFilterSubtle": "Hienovarainen",
+  "studioBroadcastFilterClassic": "Klassinen",
+  "studioBroadcastFilterOldSet": "Vanha vastaanotin",
+  "studioBroadcastFilterBlurb": "Juovat, hieman leviävät värit ja haalistunut kuva 2D-ottelun päällä. Sopii 70-luvun tulospalkkiin.",
+  "studioBroadcastLockedHint": "Haalistetut tyylit avautuvat {tier}-lipulla.",
+  "studioBroadcastInUse": "Käytössä: {style}, suodin: {filter}"
 }

@@ -21494,4 +21494,51 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Zurücksetzen';
+
+  @override
+  String get studioBroadcastBugStyle => 'Stil der Spielstandsanzeige';
+
+  @override
+  String get studioBroadcastModern => 'Modern';
+
+  @override
+  String get studioBroadcastNineties => 'Neunziger';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimal';
+
+  @override
+  String get studioBroadcastSeventies => 'Siebziger';
+
+  @override
+  String get studioBroadcastApplied => 'Aktiv';
+
+  @override
+  String get studioBroadcastFilter => 'Retro-TV-Filter';
+
+  @override
+  String get studioBroadcastFilterOff => 'Aus';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Dezent';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Klassisch';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Altes Gerät';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Bildzeilen, sanft verlaufende Farben und ein verblasstes Bild über dem 2D-Spiel. Passt zur Siebziger-Anzeige.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Blasse Stile schaltet das $tier-Ticket frei.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Aktiv: $style, Filter: $filter';
+  }
 }

@@ -21230,4 +21230,51 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'वापस लें';
+
+  @override
+  String get studioBroadcastBugStyle => 'स्कोर पट्टी की शैली';
+
+  @override
+  String get studioBroadcastModern => 'आधुनिक';
+
+  @override
+  String get studioBroadcastNineties => 'नब्बे का दशक';
+
+  @override
+  String get studioBroadcastMinimal => 'सादा';
+
+  @override
+  String get studioBroadcastSeventies => 'सत्तर का दशक';
+
+  @override
+  String get studioBroadcastApplied => 'उपयोग में';
+
+  @override
+  String get studioBroadcastFilter => 'रेट्रो टीवी फ़िल्टर';
+
+  @override
+  String get studioBroadcastFilterOff => 'बंद';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'हल्का';
+
+  @override
+  String get studioBroadcastFilterClassic => 'क्लासिक';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'पुराना सेट';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      '2D मैच पर स्कैन लाइनें, हल्के फैले रंग और फीकी तस्वीर। सत्तर के दशक की स्कोर पट्टी के साथ जंचता है।';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'फीकी शैलियाँ $tier टिकट से खुलती हैं।';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'उपयोग में: $style, फ़िल्टर: $filter';
+  }
 }

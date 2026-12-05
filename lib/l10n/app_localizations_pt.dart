@@ -21450,4 +21450,51 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Desfazer';
+
+  @override
+  String get studioBroadcastBugStyle => 'Estilo do placar';
+
+  @override
+  String get studioBroadcastModern => 'Moderno';
+
+  @override
+  String get studioBroadcastNineties => 'Anos 90';
+
+  @override
+  String get studioBroadcastMinimal => 'Mínimo';
+
+  @override
+  String get studioBroadcastSeventies => 'Anos 70';
+
+  @override
+  String get studioBroadcastApplied => 'Em uso';
+
+  @override
+  String get studioBroadcastFilter => 'Filtro de TV retrô';
+
+  @override
+  String get studioBroadcastFilterOff => 'Desligado';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Suave';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Clássico';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'TV antiga';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Linhas de varredura, cores levemente borradas e imagem desbotada sobre a partida em 2D. Combina com o placar Anos 70.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Os estilos apagados são liberados com o ingresso $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Em uso: $style, filtro: $filter';
+  }
 }

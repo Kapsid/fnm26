@@ -21276,4 +21276,51 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Visszaállít';
+
+  @override
+  String get studioBroadcastBugStyle => 'Eredményjelző stílusa';
+
+  @override
+  String get studioBroadcastModern => 'Modern';
+
+  @override
+  String get studioBroadcastNineties => 'Kilencvenes évek';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimál';
+
+  @override
+  String get studioBroadcastSeventies => 'Hetvenes évek';
+
+  @override
+  String get studioBroadcastApplied => 'Használatban';
+
+  @override
+  String get studioBroadcastFilter => 'Retró TV-szűrő';
+
+  @override
+  String get studioBroadcastFilterOff => 'Ki';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Finom';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Klasszikus';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Régi készülék';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Sorok, enyhén elfolyó színek és fakó kép a 2D-s meccs felett. A Hetvenes évek eredményjelzőhöz illik.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'A halvány stílusokat a(z) $tier jegy oldja fel.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Használatban: $style, szűrő: $filter';
+  }
 }

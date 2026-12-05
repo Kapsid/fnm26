@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "흐린 국기는 {tier} 티켓으로 잠금 해제됩니다.",
   "studioThemeInUse": "사용 중: {name}",
   "studioThemeApply": "적용",
-  "studioThemeRevert": "되돌리기"
+  "studioThemeRevert": "되돌리기",
+  "studioBroadcastBugStyle": "스코어 표시 스타일",
+  "studioBroadcastModern": "모던",
+  "studioBroadcastNineties": "90년대",
+  "studioBroadcastMinimal": "미니멀",
+  "studioBroadcastSeventies": "70년대",
+  "studioBroadcastApplied": "사용 중",
+  "studioBroadcastFilter": "레트로 TV 필터",
+  "studioBroadcastFilterOff": "끄기",
+  "studioBroadcastFilterSubtle": "약하게",
+  "studioBroadcastFilterClassic": "클래식",
+  "studioBroadcastFilterOldSet": "옛날 TV",
+  "studioBroadcastFilterBlurb": "2D 경기 위에 주사선, 살짝 번지는 색, 바랜 화면을 더합니다. 70년대 스코어 표시와 잘 어울립니다.",
+  "studioBroadcastLockedHint": "흐린 스타일은 {tier} 티켓으로 잠금 해제됩니다.",
+  "studioBroadcastInUse": "사용 중: {style}, 필터: {filter}"
 }

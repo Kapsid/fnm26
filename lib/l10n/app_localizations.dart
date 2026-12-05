@@ -32519,6 +32519,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Revert'**
   String get studioThemeRevert;
+
+  /// Studio, Broadcast tab: heading over the score bug styles (the score graphic on the live 2D match).
+  ///
+  /// In en, this message translates to:
+  /// **'Score bug style'**
+  String get studioBroadcastBugStyle;
+
+  /// Studio, Broadcast tab: the default, current score bug style.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern'**
+  String get studioBroadcastModern;
+
+  /// Studio, Broadcast tab: a score bug style in the look of the 1990s.
+  ///
+  /// In en, this message translates to:
+  /// **'Nineties'**
+  String get studioBroadcastNineties;
+
+  /// Studio, Broadcast tab: a plain, text-only score bug style.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal'**
+  String get studioBroadcastMinimal;
+
+  /// Studio, Broadcast tab: a vintage score bug style in the look of the 1970s.
+  ///
+  /// In en, this message translates to:
+  /// **'Seventies'**
+  String get studioBroadcastSeventies;
+
+  /// Studio, Broadcast tab: short mark on the style currently applied.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get studioBroadcastApplied;
+
+  /// Studio, Broadcast tab: heading of the retro TV picture filter over the 2D pitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Retro TV filter'**
+  String get studioBroadcastFilter;
+
+  /// Studio, Broadcast tab: retro filter strength, none.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get studioBroadcastFilterOff;
+
+  /// Studio, Broadcast tab: retro filter strength, light.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtle'**
+  String get studioBroadcastFilterSubtle;
+
+  /// Studio, Broadcast tab: retro filter strength, medium.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get studioBroadcastFilterClassic;
+
+  /// Studio, Broadcast tab: retro filter strength, strongest (like an old television set).
+  ///
+  /// In en, this message translates to:
+  /// **'Old set'**
+  String get studioBroadcastFilterOldSet;
+
+  /// Studio, Broadcast tab: explains the retro TV filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan lines, soft colour bleed and a faded picture over the 2D match. Pairs with the Seventies score bug.'**
+  String get studioBroadcastFilterBlurb;
+
+  /// Studio, Broadcast tab: under the styles; {tier} is the ticket name (Fan, Legend).
+  ///
+  /// In en, this message translates to:
+  /// **'Faded styles unlock with the {tier} ticket.'**
+  String studioBroadcastLockedHint(String tier);
+
+  /// Studio, Broadcast tab: the score bug style and the filter strength in use.
+  ///
+  /// In en, this message translates to:
+  /// **'In use: {style}, filter: {filter}'**
+  String studioBroadcastInUse(String style, String filter);
 }
 
 class _AppLocalizationsDelegate

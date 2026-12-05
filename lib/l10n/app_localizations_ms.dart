@@ -21305,4 +21305,51 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Batal';
+
+  @override
+  String get studioBroadcastBugStyle => 'Gaya papan skor';
+
+  @override
+  String get studioBroadcastModern => 'Moden';
+
+  @override
+  String get studioBroadcastNineties => 'Era 90-an';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimal';
+
+  @override
+  String get studioBroadcastSeventies => 'Era 70-an';
+
+  @override
+  String get studioBroadcastApplied => 'Digunakan';
+
+  @override
+  String get studioBroadcastFilter => 'Penapis TV retro';
+
+  @override
+  String get studioBroadcastFilterOff => 'Mati';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Halus';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Klasik';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'TV lama';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Garis imbasan, warna sedikit meleleh dan gambar pudar di atas perlawanan 2D. Sesuai dengan papan skor Era 70-an.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Gaya pudar dibuka dengan tiket $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Digunakan: $style, penapis: $filter';
+  }
 }

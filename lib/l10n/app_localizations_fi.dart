@@ -21412,4 +21412,51 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Palauta';
+
+  @override
+  String get studioBroadcastBugStyle => 'Tulospalkin tyyli';
+
+  @override
+  String get studioBroadcastModern => 'Moderni';
+
+  @override
+  String get studioBroadcastNineties => '90-luku';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimaalinen';
+
+  @override
+  String get studioBroadcastSeventies => '70-luku';
+
+  @override
+  String get studioBroadcastApplied => 'Käytössä';
+
+  @override
+  String get studioBroadcastFilter => 'Retro-TV-suodin';
+
+  @override
+  String get studioBroadcastFilterOff => 'Pois';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Hienovarainen';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Klassinen';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Vanha vastaanotin';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Juovat, hieman leviävät värit ja haalistunut kuva 2D-ottelun päällä. Sopii 70-luvun tulospalkkiin.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Haalistetut tyylit avautuvat $tier-lipulla.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Käytössä: $style, suodin: $filter';
+  }
 }

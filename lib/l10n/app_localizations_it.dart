@@ -21441,4 +21441,51 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Annulla';
+
+  @override
+  String get studioBroadcastBugStyle => 'Stile del tabellone';
+
+  @override
+  String get studioBroadcastModern => 'Moderno';
+
+  @override
+  String get studioBroadcastNineties => 'Anni 90';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimale';
+
+  @override
+  String get studioBroadcastSeventies => 'Anni 70';
+
+  @override
+  String get studioBroadcastApplied => 'In uso';
+
+  @override
+  String get studioBroadcastFilter => 'Filtro TV retrò';
+
+  @override
+  String get studioBroadcastFilterOff => 'Spento';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Leggero';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Classico';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Vecchio televisore';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Linee di scansione, colori un po\' sbavati e immagine sbiadita sulla partita in 2D. Si abbina al tabellone Anni 70.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Gli stili sbiaditi si sbloccano con il biglietto $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'In uso: $style, filtro: $filter';
+  }
 }

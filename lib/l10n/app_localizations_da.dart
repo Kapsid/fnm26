@@ -21334,4 +21334,51 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Fortryd';
+
+  @override
+  String get studioBroadcastBugStyle => 'Stil for scorebjælke';
+
+  @override
+  String get studioBroadcastModern => 'Moderne';
+
+  @override
+  String get studioBroadcastNineties => 'Halvfemserne';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimal';
+
+  @override
+  String get studioBroadcastSeventies => 'Halvfjerdserne';
+
+  @override
+  String get studioBroadcastApplied => 'I brug';
+
+  @override
+  String get studioBroadcastFilter => 'Retro-tv-filter';
+
+  @override
+  String get studioBroadcastFilterOff => 'Fra';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Diskret';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Klassisk';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Gammelt apparat';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Billedlinjer, let udflydende farver og et falmet billede over 2D-kampen. Passer til Halvfjerdserne-bjælken.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Blege stilarter låses op med $tier-billetten.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'I brug: $style, filter: $filter';
+  }
 }

@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Bleka flaggor låses upp med {tier}-biljetten.",
   "studioThemeInUse": "Används: {name}",
   "studioThemeApply": "Använd",
-  "studioThemeRevert": "Ångra"
+  "studioThemeRevert": "Ångra",
+  "studioBroadcastBugStyle": "Stil för resultatlist",
+  "studioBroadcastModern": "Modern",
+  "studioBroadcastNineties": "Nittiotal",
+  "studioBroadcastMinimal": "Minimal",
+  "studioBroadcastSeventies": "Sjuttiotal",
+  "studioBroadcastApplied": "Används",
+  "studioBroadcastFilter": "Retro-tv-filter",
+  "studioBroadcastFilterOff": "Av",
+  "studioBroadcastFilterSubtle": "Diskret",
+  "studioBroadcastFilterClassic": "Klassisk",
+  "studioBroadcastFilterOldSet": "Gammal apparat",
+  "studioBroadcastFilterBlurb": "Bildlinjer, lätt flytande färger och en blekt bild över 2D-matchen. Passar med Sjuttiotal-listen.",
+  "studioBroadcastLockedHint": "Bleka stilar låses upp med {tier}-biljetten.",
+  "studioBroadcastInUse": "Används: {style}, filter: {filter}"
 }

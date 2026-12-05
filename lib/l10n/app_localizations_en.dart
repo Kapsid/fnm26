@@ -21367,4 +21367,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Revert';
+
+  @override
+  String get studioBroadcastBugStyle => 'Score bug style';
+
+  @override
+  String get studioBroadcastModern => 'Modern';
+
+  @override
+  String get studioBroadcastNineties => 'Nineties';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimal';
+
+  @override
+  String get studioBroadcastSeventies => 'Seventies';
+
+  @override
+  String get studioBroadcastApplied => 'In use';
+
+  @override
+  String get studioBroadcastFilter => 'Retro TV filter';
+
+  @override
+  String get studioBroadcastFilterOff => 'Off';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Subtle';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Classic';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Old set';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Scan lines, soft colour bleed and a faded picture over the 2D match. Pairs with the Seventies score bug.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Faded styles unlock with the $tier ticket.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'In use: $style, filter: $filter';
+  }
 }

@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Blasse Flaggen schaltet das {tier}-Ticket frei.",
   "studioThemeInUse": "Aktiv: {name}",
   "studioThemeApply": "Anwenden",
-  "studioThemeRevert": "Zurücksetzen"
+  "studioThemeRevert": "Zurücksetzen",
+  "studioBroadcastBugStyle": "Stil der Spielstandsanzeige",
+  "studioBroadcastModern": "Modern",
+  "studioBroadcastNineties": "Neunziger",
+  "studioBroadcastMinimal": "Minimal",
+  "studioBroadcastSeventies": "Siebziger",
+  "studioBroadcastApplied": "Aktiv",
+  "studioBroadcastFilter": "Retro-TV-Filter",
+  "studioBroadcastFilterOff": "Aus",
+  "studioBroadcastFilterSubtle": "Dezent",
+  "studioBroadcastFilterClassic": "Klassisch",
+  "studioBroadcastFilterOldSet": "Altes Gerät",
+  "studioBroadcastFilterBlurb": "Bildzeilen, sanft verlaufende Farben und ein verblasstes Bild über dem 2D-Spiel. Passt zur Siebziger-Anzeige.",
+  "studioBroadcastLockedHint": "Blasse Stile schaltet das {tier}-Ticket frei.",
+  "studioBroadcastInUse": "Aktiv: {style}, Filter: {filter}"
 }

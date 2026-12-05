@@ -261,6 +261,25 @@ class _ScoreBugBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A Studio style other than Modern draws its own bar (see
+    // [BroadcastBugBar]); the banners under it stay the match's own.
+    final style = BroadcastLook.of(context);
+    if (style != BroadcastBugStyle.modern) {
+      return BroadcastBugBar(
+        style: style,
+        homeCode: homeCode,
+        awayCode: awayCode,
+        homeScore: homeScore,
+        awayScore: awayScore,
+        clock: clock,
+        live: live,
+        homeColor: homeColor,
+        awayColor: awayColor,
+        homeReds: homeReds,
+        awayReds: awayReds,
+        clockMaxWidth: clockMaxWidth,
+      );
+    }
     final theme = this.theme;
     final goal = this.goal;
     return Container(
@@ -321,6 +340,54 @@ class _ScoreBugBar extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A still score bug in [style], for the Studio's Broadcast tab: the very
+/// bar the live match draws, with a sample score and no goal. One line, 28
+/// px high, as wide as it is given.
+class MatchScoreBugSample extends StatelessWidget {
+  const MatchScoreBugSample({
+    required this.style,
+    required this.homeCode,
+    required this.awayCode,
+    this.homeScore = 2,
+    this.awayScore = 1,
+    this.clock = "67'",
+    this.homeColor,
+    this.awayColor,
+    super.key,
+  });
+
+  final BroadcastBugStyle style;
+  final String homeCode;
+  final String awayCode;
+  final int homeScore;
+  final int awayScore;
+  final String clock;
+  final Color? homeColor;
+  final Color? awayColor;
+
+  /// The bar's height.
+  static const double height = _ScoreBug.barHeight;
+
+  @override
+  Widget build(BuildContext context) => Directionality(
+    textDirection: TextDirection.ltr,
+    child: BroadcastLook(
+      style: style,
+      child: _ScoreBugBar(
+        homeCode: homeCode,
+        awayCode: awayCode,
+        homeScore: homeScore,
+        awayScore: awayScore,
+        clock: clock,
+        live: true,
+        still: true,
+        homeColor: homeColor,
+        awayColor: awayColor,
+      ),
+    ),
+  );
 }
 
 /// A themed bar's plates, top to bottom.

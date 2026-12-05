@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Steagurile estompate se deblochează cu biletul {tier}.",
   "studioThemeInUse": "În uz: {name}",
   "studioThemeApply": "Aplică",
-  "studioThemeRevert": "Anulează"
+  "studioThemeRevert": "Anulează",
+  "studioBroadcastBugStyle": "Stilul tabelei de scor",
+  "studioBroadcastModern": "Modern",
+  "studioBroadcastNineties": "Anii '90",
+  "studioBroadcastMinimal": "Minimal",
+  "studioBroadcastSeventies": "Anii '70",
+  "studioBroadcastApplied": "În uz",
+  "studioBroadcastFilter": "Filtru TV retro",
+  "studioBroadcastFilterOff": "Oprit",
+  "studioBroadcastFilterSubtle": "Discret",
+  "studioBroadcastFilterClassic": "Clasic",
+  "studioBroadcastFilterOldSet": "Televizor vechi",
+  "studioBroadcastFilterBlurb": "Linii de baleiaj, culori ușor scurse și o imagine decolorată peste meciul 2D. Se potrivește cu tabela Anii '70.",
+  "studioBroadcastLockedHint": "Stilurile estompate se deblochează cu biletul {tier}.",
+  "studioBroadcastInUse": "În uz: {style}, filtru: {filter}"
 }

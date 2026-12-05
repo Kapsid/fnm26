@@ -21322,4 +21322,51 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Angre';
+
+  @override
+  String get studioBroadcastBugStyle => 'Stil for poenglinje';
+
+  @override
+  String get studioBroadcastModern => 'Moderne';
+
+  @override
+  String get studioBroadcastNineties => 'Nittitallet';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimal';
+
+  @override
+  String get studioBroadcastSeventies => 'Syttitallet';
+
+  @override
+  String get studioBroadcastApplied => 'I bruk';
+
+  @override
+  String get studioBroadcastFilter => 'Retro-TV-filter';
+
+  @override
+  String get studioBroadcastFilterOff => 'Av';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Diskret';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Klassisk';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Gammelt apparat';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Bildelinjer, lett utflytende farger og et falmet bilde over 2D-kampen. Passer med Syttitallet-linjen.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Bleke stiler låses opp med $tier-billetten.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'I bruk: $style, filter: $filter';
+  }
 }

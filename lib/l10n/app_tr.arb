@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Soluk bayrakların kilidi {tier} biletiyle açılır.",
   "studioThemeInUse": "Kullanımda: {name}",
   "studioThemeApply": "Uygula",
-  "studioThemeRevert": "Geri al"
+  "studioThemeRevert": "Geri al",
+  "studioBroadcastBugStyle": "Skor bandı stili",
+  "studioBroadcastModern": "Modern",
+  "studioBroadcastNineties": "Doksanlar",
+  "studioBroadcastMinimal": "Minimal",
+  "studioBroadcastSeventies": "Yetmişler",
+  "studioBroadcastApplied": "Kullanımda",
+  "studioBroadcastFilter": "Retro TV filtresi",
+  "studioBroadcastFilterOff": "Kapalı",
+  "studioBroadcastFilterSubtle": "Hafif",
+  "studioBroadcastFilterClassic": "Klasik",
+  "studioBroadcastFilterOldSet": "Eski televizyon",
+  "studioBroadcastFilterBlurb": "2D maçın üzerinde tarama çizgileri, hafif dağılan renkler ve solmuş bir görüntü. Yetmişler skor bandıyla uyumludur.",
+  "studioBroadcastLockedHint": "Soluk stillerin kilidi {tier} biletiyle açılır.",
+  "studioBroadcastInUse": "Kullanımda: {style}, filtre: {filter}"
 }

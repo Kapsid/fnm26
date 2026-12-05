@@ -21539,4 +21539,51 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Cofnij';
+
+  @override
+  String get studioBroadcastBugStyle => 'Styl paska wyniku';
+
+  @override
+  String get studioBroadcastModern => 'Nowoczesny';
+
+  @override
+  String get studioBroadcastNineties => 'Lata 90';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimalny';
+
+  @override
+  String get studioBroadcastSeventies => 'Lata 70';
+
+  @override
+  String get studioBroadcastApplied => 'W użyciu';
+
+  @override
+  String get studioBroadcastFilter => 'Filtr retro TV';
+
+  @override
+  String get studioBroadcastFilterOff => 'Wyłączony';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Delikatny';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Klasyczny';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Stary odbiornik';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Linie obrazu, lekko rozmyte kolory i wyblakły obraz na meczu 2D. Pasuje do paska Lata 70.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Wyblakłe style odblokowuje bilet $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'W użyciu: $style, filtr: $filter';
+  }
 }

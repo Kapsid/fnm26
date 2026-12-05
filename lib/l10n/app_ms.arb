@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Bendera pudar dibuka dengan tiket {tier}.",
   "studioThemeInUse": "Digunakan: {name}",
   "studioThemeApply": "Guna",
-  "studioThemeRevert": "Batal"
+  "studioThemeRevert": "Batal",
+  "studioBroadcastBugStyle": "Gaya papan skor",
+  "studioBroadcastModern": "Moden",
+  "studioBroadcastNineties": "Era 90-an",
+  "studioBroadcastMinimal": "Minimal",
+  "studioBroadcastSeventies": "Era 70-an",
+  "studioBroadcastApplied": "Digunakan",
+  "studioBroadcastFilter": "Penapis TV retro",
+  "studioBroadcastFilterOff": "Mati",
+  "studioBroadcastFilterSubtle": "Halus",
+  "studioBroadcastFilterClassic": "Klasik",
+  "studioBroadcastFilterOldSet": "TV lama",
+  "studioBroadcastFilterBlurb": "Garis imbasan, warna sedikit meleleh dan gambar pudar di atas perlawanan 2D. Sesuai dengan papan skor Era 70-an.",
+  "studioBroadcastLockedHint": "Gaya pudar dibuka dengan tiket {tier}.",
+  "studioBroadcastInUse": "Digunakan: {style}, penapis: {filter}"
 }

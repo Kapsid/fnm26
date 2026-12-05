@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Cờ mờ được mở khóa bằng vé {tier}.",
   "studioThemeInUse": "Đang dùng: {name}",
   "studioThemeApply": "Áp dụng",
-  "studioThemeRevert": "Hoàn tác"
+  "studioThemeRevert": "Hoàn tác",
+  "studioBroadcastBugStyle": "Kiểu thanh tỉ số",
+  "studioBroadcastModern": "Hiện đại",
+  "studioBroadcastNineties": "Thập niên 90",
+  "studioBroadcastMinimal": "Tối giản",
+  "studioBroadcastSeventies": "Thập niên 70",
+  "studioBroadcastApplied": "Đang dùng",
+  "studioBroadcastFilter": "Bộ lọc TV cổ điển",
+  "studioBroadcastFilterOff": "Tắt",
+  "studioBroadcastFilterSubtle": "Nhẹ",
+  "studioBroadcastFilterClassic": "Cổ điển",
+  "studioBroadcastFilterOldSet": "TV cũ",
+  "studioBroadcastFilterBlurb": "Vạch quét, màu hơi nhòe và hình ảnh bạc màu trên trận đấu 2D. Hợp với thanh tỉ số Thập niên 70.",
+  "studioBroadcastLockedHint": "Kiểu mờ được mở khóa bằng vé {tier}.",
+  "studioBroadcastInUse": "Đang dùng: {style}, bộ lọc: {filter}"
 }

@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Wyblakłe flagi odblokowuje bilet {tier}.",
   "studioThemeInUse": "W użyciu: {name}",
   "studioThemeApply": "Zastosuj",
-  "studioThemeRevert": "Cofnij"
+  "studioThemeRevert": "Cofnij",
+  "studioBroadcastBugStyle": "Styl paska wyniku",
+  "studioBroadcastModern": "Nowoczesny",
+  "studioBroadcastNineties": "Lata 90",
+  "studioBroadcastMinimal": "Minimalny",
+  "studioBroadcastSeventies": "Lata 70",
+  "studioBroadcastApplied": "W użyciu",
+  "studioBroadcastFilter": "Filtr retro TV",
+  "studioBroadcastFilterOff": "Wyłączony",
+  "studioBroadcastFilterSubtle": "Delikatny",
+  "studioBroadcastFilterClassic": "Klasyczny",
+  "studioBroadcastFilterOldSet": "Stary odbiornik",
+  "studioBroadcastFilterBlurb": "Linie obrazu, lekko rozmyte kolory i wyblakły obraz na meczu 2D. Pasuje do paska Lata 70.",
+  "studioBroadcastLockedHint": "Wyblakłe style odblokowuje bilet {tier}.",
+  "studioBroadcastInUse": "W użyciu: {style}, filtr: {filter}"
 }

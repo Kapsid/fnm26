@@ -32829,5 +32829,74 @@
   "studioThemeRevert": "Revert",
   "@studioThemeRevert": {
     "description": "Studio, Theme tab: goes back to the theme in use."
+  },
+  "studioBroadcastBugStyle": "Score bug style",
+  "@studioBroadcastBugStyle": {
+    "description": "Studio, Broadcast tab: heading over the score bug styles (the score graphic on the live 2D match)."
+  },
+  "studioBroadcastModern": "Modern",
+  "@studioBroadcastModern": {
+    "description": "Studio, Broadcast tab: the default, current score bug style."
+  },
+  "studioBroadcastNineties": "Nineties",
+  "@studioBroadcastNineties": {
+    "description": "Studio, Broadcast tab: a score bug style in the look of the 1990s."
+  },
+  "studioBroadcastMinimal": "Minimal",
+  "@studioBroadcastMinimal": {
+    "description": "Studio, Broadcast tab: a plain, text-only score bug style."
+  },
+  "studioBroadcastSeventies": "Seventies",
+  "@studioBroadcastSeventies": {
+    "description": "Studio, Broadcast tab: a vintage score bug style in the look of the 1970s."
+  },
+  "studioBroadcastApplied": "In use",
+  "@studioBroadcastApplied": {
+    "description": "Studio, Broadcast tab: short mark on the style currently applied."
+  },
+  "studioBroadcastFilter": "Retro TV filter",
+  "@studioBroadcastFilter": {
+    "description": "Studio, Broadcast tab: heading of the retro TV picture filter over the 2D pitch."
+  },
+  "studioBroadcastFilterOff": "Off",
+  "@studioBroadcastFilterOff": {
+    "description": "Studio, Broadcast tab: retro filter strength, none."
+  },
+  "studioBroadcastFilterSubtle": "Subtle",
+  "@studioBroadcastFilterSubtle": {
+    "description": "Studio, Broadcast tab: retro filter strength, light."
+  },
+  "studioBroadcastFilterClassic": "Classic",
+  "@studioBroadcastFilterClassic": {
+    "description": "Studio, Broadcast tab: retro filter strength, medium."
+  },
+  "studioBroadcastFilterOldSet": "Old set",
+  "@studioBroadcastFilterOldSet": {
+    "description": "Studio, Broadcast tab: retro filter strength, strongest (like an old television set)."
+  },
+  "studioBroadcastFilterBlurb": "Scan lines, soft colour bleed and a faded picture over the 2D match. Pairs with the Seventies score bug.",
+  "@studioBroadcastFilterBlurb": {
+    "description": "Studio, Broadcast tab: explains the retro TV filter."
+  },
+  "studioBroadcastLockedHint": "Faded styles unlock with the {tier} ticket.",
+  "@studioBroadcastLockedHint": {
+    "description": "Studio, Broadcast tab: under the styles; {tier} is the ticket name (Fan, Legend).",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "studioBroadcastInUse": "In use: {style}, filter: {filter}",
+  "@studioBroadcastInUse": {
+    "description": "Studio, Broadcast tab: the score bug style and the filter strength in use.",
+    "placeholders": {
+      "style": {
+        "type": "String"
+      },
+      "filter": {
+        "type": "String"
+      }
+    }
   }
 }

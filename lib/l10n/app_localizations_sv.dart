@@ -21327,4 +21327,51 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Ångra';
+
+  @override
+  String get studioBroadcastBugStyle => 'Stil för resultatlist';
+
+  @override
+  String get studioBroadcastModern => 'Modern';
+
+  @override
+  String get studioBroadcastNineties => 'Nittiotal';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimal';
+
+  @override
+  String get studioBroadcastSeventies => 'Sjuttiotal';
+
+  @override
+  String get studioBroadcastApplied => 'Används';
+
+  @override
+  String get studioBroadcastFilter => 'Retro-tv-filter';
+
+  @override
+  String get studioBroadcastFilterOff => 'Av';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Diskret';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Klassisk';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Gammal apparat';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Bildlinjer, lätt flytande färger och en blekt bild över 2D-matchen. Passar med Sjuttiotal-listen.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Bleka stilar låses upp med $tier-biljetten.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Används: $style, filter: $filter';
+  }
 }

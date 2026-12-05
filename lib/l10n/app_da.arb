@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Blege flag låses op med {tier}-billetten.",
   "studioThemeInUse": "I brug: {name}",
   "studioThemeApply": "Anvend",
-  "studioThemeRevert": "Fortryd"
+  "studioThemeRevert": "Fortryd",
+  "studioBroadcastBugStyle": "Stil for scorebjælke",
+  "studioBroadcastModern": "Moderne",
+  "studioBroadcastNineties": "Halvfemserne",
+  "studioBroadcastMinimal": "Minimal",
+  "studioBroadcastSeventies": "Halvfjerdserne",
+  "studioBroadcastApplied": "I brug",
+  "studioBroadcastFilter": "Retro-tv-filter",
+  "studioBroadcastFilterOff": "Fra",
+  "studioBroadcastFilterSubtle": "Diskret",
+  "studioBroadcastFilterClassic": "Klassisk",
+  "studioBroadcastFilterOldSet": "Gammelt apparat",
+  "studioBroadcastFilterBlurb": "Billedlinjer, let udflydende farver og et falmet billede over 2D-kampen. Passer til Halvfjerdserne-bjælken.",
+  "studioBroadcastLockedHint": "Blege stilarter låses op med {tier}-billetten.",
+  "studioBroadcastInUse": "I brug: {style}, filter: {filter}"
 }

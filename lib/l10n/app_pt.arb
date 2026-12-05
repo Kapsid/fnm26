@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "As bandeiras apagadas são liberadas com o ingresso {tier}.",
   "studioThemeInUse": "Em uso: {name}",
   "studioThemeApply": "Aplicar",
-  "studioThemeRevert": "Desfazer"
+  "studioThemeRevert": "Desfazer",
+  "studioBroadcastBugStyle": "Estilo do placar",
+  "studioBroadcastModern": "Moderno",
+  "studioBroadcastNineties": "Anos 90",
+  "studioBroadcastMinimal": "Mínimo",
+  "studioBroadcastSeventies": "Anos 70",
+  "studioBroadcastApplied": "Em uso",
+  "studioBroadcastFilter": "Filtro de TV retrô",
+  "studioBroadcastFilterOff": "Desligado",
+  "studioBroadcastFilterSubtle": "Suave",
+  "studioBroadcastFilterClassic": "Clássico",
+  "studioBroadcastFilterOldSet": "TV antiga",
+  "studioBroadcastFilterBlurb": "Linhas de varredura, cores levemente borradas e imagem desbotada sobre a partida em 2D. Combina com o placar Anos 70.",
+  "studioBroadcastLockedHint": "Os estilos apagados são liberados com o ingresso {tier}.",
+  "studioBroadcastInUse": "Em uso: {style}, filtro: {filter}"
 }

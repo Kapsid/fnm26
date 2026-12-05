@@ -21671,4 +21671,51 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Скасувати';
+
+  @override
+  String get studioBroadcastBugStyle => 'Стиль плашки рахунку';
+
+  @override
+  String get studioBroadcastModern => 'Сучасний';
+
+  @override
+  String get studioBroadcastNineties => 'Дев\'яності';
+
+  @override
+  String get studioBroadcastMinimal => 'Мінімальний';
+
+  @override
+  String get studioBroadcastSeventies => 'Сімдесяті';
+
+  @override
+  String get studioBroadcastApplied => 'Зараз';
+
+  @override
+  String get studioBroadcastFilter => 'Ретро-ТБ-фільтр';
+
+  @override
+  String get studioBroadcastFilterOff => 'Вимк.';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Легкий';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Класичний';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Старий телевізор';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Рядки розгортки, трохи розпливлі кольори й вицвіла картинка поверх 2D-матчу. Пасує до плашки «Сімдесяті».';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Бліді стилі відкриває квиток $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Зараз: $style, фільтр: $filter';
+  }
 }

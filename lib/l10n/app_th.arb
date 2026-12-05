@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "ธงสีจางปลดล็อกได้ด้วยตั๋ว {tier}",
   "studioThemeInUse": "ใช้อยู่: {name}",
   "studioThemeApply": "ใช้",
-  "studioThemeRevert": "ย้อนกลับ"
+  "studioThemeRevert": "ย้อนกลับ",
+  "studioBroadcastBugStyle": "รูปแบบแถบสกอร์",
+  "studioBroadcastModern": "โมเดิร์น",
+  "studioBroadcastNineties": "ยุค 90",
+  "studioBroadcastMinimal": "มินิมอล",
+  "studioBroadcastSeventies": "ยุค 70",
+  "studioBroadcastApplied": "ใช้อยู่",
+  "studioBroadcastFilter": "ฟิลเตอร์ทีวีย้อนยุค",
+  "studioBroadcastFilterOff": "ปิด",
+  "studioBroadcastFilterSubtle": "อ่อน",
+  "studioBroadcastFilterClassic": "คลาสสิก",
+  "studioBroadcastFilterOldSet": "ทีวีเก่า",
+  "studioBroadcastFilterBlurb": "เส้นสแกน สีเหลื่อมเล็กน้อย และภาพซีดจางบนแมตช์ 2D เข้ากับแถบสกอร์ยุค 70",
+  "studioBroadcastLockedHint": "รูปแบบสีจางปลดล็อกได้ด้วยตั๋ว {tier}",
+  "studioBroadcastInUse": "ใช้อยู่: {style} ฟิลเตอร์: {filter}"
 }

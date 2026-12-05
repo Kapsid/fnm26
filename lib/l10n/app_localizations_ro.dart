@@ -21774,4 +21774,51 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Anulează';
+
+  @override
+  String get studioBroadcastBugStyle => 'Stilul tabelei de scor';
+
+  @override
+  String get studioBroadcastModern => 'Modern';
+
+  @override
+  String get studioBroadcastNineties => 'Anii \'90';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimal';
+
+  @override
+  String get studioBroadcastSeventies => 'Anii \'70';
+
+  @override
+  String get studioBroadcastApplied => 'În uz';
+
+  @override
+  String get studioBroadcastFilter => 'Filtru TV retro';
+
+  @override
+  String get studioBroadcastFilterOff => 'Oprit';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Discret';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Clasic';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Televizor vechi';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Linii de baleiaj, culori ușor scurse și o imagine decolorată peste meciul 2D. Se potrivește cu tabela Anii \'70.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Stilurile estompate se deblochează cu biletul $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'În uz: $style, filtru: $filter';
+  }
 }

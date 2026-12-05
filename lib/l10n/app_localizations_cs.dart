@@ -21716,4 +21716,51 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Vrátit';
+
+  @override
+  String get studioBroadcastBugStyle => 'Styl ukazatele skóre';
+
+  @override
+  String get studioBroadcastModern => 'Moderní';
+
+  @override
+  String get studioBroadcastNineties => 'Devadesátky';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimalistický';
+
+  @override
+  String get studioBroadcastSeventies => 'Sedmdesátky';
+
+  @override
+  String get studioBroadcastApplied => 'Používá se';
+
+  @override
+  String get studioBroadcastFilter => 'Retro TV filtr';
+
+  @override
+  String get studioBroadcastFilterOff => 'Vypnuto';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Jemný';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Klasický';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Stará televize';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Řádky obrazu, jemně rozpité barvy a vybledlý obraz přes 2D zápas. Hodí se k ukazateli Sedmdesátky.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Vybledlé styly odemkne vstupenka $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Používá se: $style, filtr: $filter';
+  }
 }

@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Vervaagde vlaggen ontgrendel je met het {tier}-ticket.",
   "studioThemeInUse": "In gebruik: {name}",
   "studioThemeApply": "Toepassen",
-  "studioThemeRevert": "Terugzetten"
+  "studioThemeRevert": "Terugzetten",
+  "studioBroadcastBugStyle": "Stijl van de scorebalk",
+  "studioBroadcastModern": "Modern",
+  "studioBroadcastNineties": "Jaren 90",
+  "studioBroadcastMinimal": "Minimaal",
+  "studioBroadcastSeventies": "Jaren 70",
+  "studioBroadcastApplied": "In gebruik",
+  "studioBroadcastFilter": "Retro-tv-filter",
+  "studioBroadcastFilterOff": "Uit",
+  "studioBroadcastFilterSubtle": "Subtiel",
+  "studioBroadcastFilterClassic": "Klassiek",
+  "studioBroadcastFilterOldSet": "Oud toestel",
+  "studioBroadcastFilterBlurb": "Beeldlijnen, licht uitlopende kleuren en een vervaagd beeld over de 2D-wedstrijd. Past bij de scorebalk Jaren 70.",
+  "studioBroadcastLockedHint": "Vervaagde stijlen ontgrendel je met het {tier}-ticket.",
+  "studioBroadcastInUse": "In gebruik: {style}, filter: {filter}"
 }

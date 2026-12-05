@@ -21173,4 +21173,51 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Hoàn tác';
+
+  @override
+  String get studioBroadcastBugStyle => 'Kiểu thanh tỉ số';
+
+  @override
+  String get studioBroadcastModern => 'Hiện đại';
+
+  @override
+  String get studioBroadcastNineties => 'Thập niên 90';
+
+  @override
+  String get studioBroadcastMinimal => 'Tối giản';
+
+  @override
+  String get studioBroadcastSeventies => 'Thập niên 70';
+
+  @override
+  String get studioBroadcastApplied => 'Đang dùng';
+
+  @override
+  String get studioBroadcastFilter => 'Bộ lọc TV cổ điển';
+
+  @override
+  String get studioBroadcastFilterOff => 'Tắt';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Nhẹ';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Cổ điển';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'TV cũ';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Vạch quét, màu hơi nhòe và hình ảnh bạc màu trên trận đấu 2D. Hợp với thanh tỉ số Thập niên 70.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Kiểu mờ được mở khóa bằng vé $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Đang dùng: $style, bộ lọc: $filter';
+  }
 }

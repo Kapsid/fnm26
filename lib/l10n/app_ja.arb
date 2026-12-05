@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "薄い国旗は{tier}チケットで解放されます。",
   "studioThemeInUse": "使用中：{name}",
   "studioThemeApply": "適用",
-  "studioThemeRevert": "元に戻す"
+  "studioThemeRevert": "元に戻す",
+  "studioBroadcastBugStyle": "スコア表示のスタイル",
+  "studioBroadcastModern": "モダン",
+  "studioBroadcastNineties": "90年代",
+  "studioBroadcastMinimal": "ミニマル",
+  "studioBroadcastSeventies": "70年代",
+  "studioBroadcastApplied": "使用中",
+  "studioBroadcastFilter": "レトロTVフィルター",
+  "studioBroadcastFilterOff": "オフ",
+  "studioBroadcastFilterSubtle": "控えめ",
+  "studioBroadcastFilterClassic": "クラシック",
+  "studioBroadcastFilterOldSet": "古いテレビ",
+  "studioBroadcastFilterBlurb": "2D試合の上に走査線、少しにじむ色、色あせた映像。70年代のスコア表示と好相性です。",
+  "studioBroadcastLockedHint": "薄いスタイルは{tier}チケットで解放されます。",
+  "studioBroadcastInUse": "使用中：{style}、フィルター：{filter}"
 }

@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "फीके झंडे {tier} टिकट से खुलते हैं।",
   "studioThemeInUse": "उपयोग में: {name}",
   "studioThemeApply": "लागू करें",
-  "studioThemeRevert": "वापस लें"
+  "studioThemeRevert": "वापस लें",
+  "studioBroadcastBugStyle": "स्कोर पट्टी की शैली",
+  "studioBroadcastModern": "आधुनिक",
+  "studioBroadcastNineties": "नब्बे का दशक",
+  "studioBroadcastMinimal": "सादा",
+  "studioBroadcastSeventies": "सत्तर का दशक",
+  "studioBroadcastApplied": "उपयोग में",
+  "studioBroadcastFilter": "रेट्रो टीवी फ़िल्टर",
+  "studioBroadcastFilterOff": "बंद",
+  "studioBroadcastFilterSubtle": "हल्का",
+  "studioBroadcastFilterClassic": "क्लासिक",
+  "studioBroadcastFilterOldSet": "पुराना सेट",
+  "studioBroadcastFilterBlurb": "2D मैच पर स्कैन लाइनें, हल्के फैले रंग और फीकी तस्वीर। सत्तर के दशक की स्कोर पट्टी के साथ जंचता है।",
+  "studioBroadcastLockedHint": "फीकी शैलियाँ {tier} टिकट से खुलती हैं।",
+  "studioBroadcastInUse": "उपयोग में: {style}, फ़िल्टर: {filter}"
 }

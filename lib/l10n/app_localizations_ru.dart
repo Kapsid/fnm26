@@ -21613,4 +21613,51 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Отменить';
+
+  @override
+  String get studioBroadcastBugStyle => 'Стиль плашки счёта';
+
+  @override
+  String get studioBroadcastModern => 'Современный';
+
+  @override
+  String get studioBroadcastNineties => 'Девяностые';
+
+  @override
+  String get studioBroadcastMinimal => 'Минимальный';
+
+  @override
+  String get studioBroadcastSeventies => 'Семидесятые';
+
+  @override
+  String get studioBroadcastApplied => 'Сейчас';
+
+  @override
+  String get studioBroadcastFilter => 'Ретро-ТВ-фильтр';
+
+  @override
+  String get studioBroadcastFilterOff => 'Выкл.';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Лёгкий';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Классический';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Старый телевизор';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Строки развёртки, слегка расплывшиеся цвета и выцветшая картинка поверх 2D-матча. Подходит к плашке «Семидесятые».';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Бледные стили открывает билет $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Сейчас: $style, фильтр: $filter';
+  }
 }

@@ -20620,4 +20620,51 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioThemeRevert => '되돌리기';
+
+  @override
+  String get studioBroadcastBugStyle => '스코어 표시 스타일';
+
+  @override
+  String get studioBroadcastModern => '모던';
+
+  @override
+  String get studioBroadcastNineties => '90년대';
+
+  @override
+  String get studioBroadcastMinimal => '미니멀';
+
+  @override
+  String get studioBroadcastSeventies => '70년대';
+
+  @override
+  String get studioBroadcastApplied => '사용 중';
+
+  @override
+  String get studioBroadcastFilter => '레트로 TV 필터';
+
+  @override
+  String get studioBroadcastFilterOff => '끄기';
+
+  @override
+  String get studioBroadcastFilterSubtle => '약하게';
+
+  @override
+  String get studioBroadcastFilterClassic => '클래식';
+
+  @override
+  String get studioBroadcastFilterOldSet => '옛날 TV';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      '2D 경기 위에 주사선, 살짝 번지는 색, 바랜 화면을 더합니다. 70년대 스코어 표시와 잘 어울립니다.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return '흐린 스타일은 $tier 티켓으로 잠금 해제됩니다.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return '사용 중: $style, 필터: $filter';
+  }
 }

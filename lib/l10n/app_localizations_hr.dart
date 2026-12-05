@@ -21678,4 +21678,51 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Vrati';
+
+  @override
+  String get studioBroadcastBugStyle => 'Stil trake rezultata';
+
+  @override
+  String get studioBroadcastModern => 'Moderni';
+
+  @override
+  String get studioBroadcastNineties => 'Devedesete';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimalni';
+
+  @override
+  String get studioBroadcastSeventies => 'Sedamdesete';
+
+  @override
+  String get studioBroadcastApplied => 'U upotrebi';
+
+  @override
+  String get studioBroadcastFilter => 'Retro TV filtar';
+
+  @override
+  String get studioBroadcastFilterOff => 'Isključeno';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Blago';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Klasično';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Stari televizor';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Linije slike, blago razlivene boje i izblijedjela slika preko 2D utakmice. Pristaje uz traku Sedamdesete.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Izblijedjele stilove otključava ulaznica $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'U upotrebi: $style, filtar: $filter';
+  }
 }

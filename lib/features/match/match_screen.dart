@@ -53,6 +53,7 @@ import 'package:fnm/features/federation/national_stadium_providers.dart'
 import 'package:fnm/features/federation/sponsor_providers.dart'
     show sponsorRoundProvider;
 import 'package:fnm/features/hub/hub_providers.dart';
+import 'package:fnm/features/match/broadcast_look.dart';
 import 'package:fnm/features/match/full_time_tabs.dart';
 import 'package:fnm/features/match/ground_card.dart';
 import 'package:fnm/features/match/live_group_table.dart';
@@ -82,6 +83,8 @@ import 'package:fnm/features/share/match_share_card.dart';
 import 'package:fnm/features/share/share_data.dart';
 import 'package:fnm/features/share/share_sheet.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart' show openPlayer;
+import 'package:fnm/features/studio/studio_broadcast.dart'
+    show broadcastBugStyleProvider, retroFilterProvider;
 import 'package:fnm/features/tactics/in_match_tactics.dart';
 import 'package:fnm/features/tactics/pitch_plan.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
@@ -1350,9 +1353,14 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// [child] marked with the level of the match's sides (see
   /// [MatchTeamLevel]): read after the body is built, which pins the
   /// preview.
+  ///
+  /// Also hands down the Studio's score bug style (see [BroadcastLook]).
   Widget _withLevel(Widget child) => MatchTeamLevel(
     level: MatchTeamLevel.ofTeam(_livePreview?.homeTeam.nationId ?? 0),
-    child: child,
+    child: BroadcastLook(
+      style: ref.watch(broadcastBugStyleProvider),
+      child: child,
+    ),
   );
 
   Widget _shareButton(MatchPreview preview, MatchResult r) {
@@ -3122,19 +3130,24 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   ? Stack(
                       fit: StackFit.expand,
                       children: [
-                        PitchMatchView(
-                          key: _pitchViewKey,
-                          script: pb.script,
-                          stadium: stadium,
-                          clock: clock,
-                          names: _pc.names,
-                          onReady: _syncPitchClock,
-                          shootout: _stage,
-                          // The fans follow the header's score.
-                          score: (home: homeScore, away: awayScore),
-                          viewStyle:
-                              ref.watch(pitchViewStyleProvider).value ??
-                              PitchViewStyle.classic,
+                        // The Studio's retro TV filter, over the picture
+                        // alone: never the banners or controls on it.
+                        RetroTvFilter(
+                          level: ref.watch(retroFilterProvider),
+                          child: PitchMatchView(
+                            key: _pitchViewKey,
+                            script: pb.script,
+                            stadium: stadium,
+                            clock: clock,
+                            names: _pc.names,
+                            onReady: _syncPitchClock,
+                            shootout: _stage,
+                            // The fans follow the header's score.
+                            score: (home: homeScore, away: awayScore),
+                            viewStyle:
+                                ref.watch(pitchViewStyleProvider).value ??
+                                PitchViewStyle.classic,
+                          ),
                         ),
                         // A sending-off: its banner down from under the
                         // score, unless a goal's is out.

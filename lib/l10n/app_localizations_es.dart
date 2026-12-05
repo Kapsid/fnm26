@@ -21452,4 +21452,51 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Deshacer';
+
+  @override
+  String get studioBroadcastBugStyle => 'Estilo del marcador';
+
+  @override
+  String get studioBroadcastModern => 'Moderno';
+
+  @override
+  String get studioBroadcastNineties => 'Años 90';
+
+  @override
+  String get studioBroadcastMinimal => 'Mínimo';
+
+  @override
+  String get studioBroadcastSeventies => 'Años 70';
+
+  @override
+  String get studioBroadcastApplied => 'En uso';
+
+  @override
+  String get studioBroadcastFilter => 'Filtro de TV retro';
+
+  @override
+  String get studioBroadcastFilterOff => 'Apagado';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Suave';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Clásico';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Tele antigua';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Líneas de barrido, colores algo corridos e imagen desvaída sobre el partido en 2D. Combina con el marcador Años 70.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Los estilos atenuados se desbloquean con la entrada $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'En uso: $style, filtro: $filter';
+  }
 }

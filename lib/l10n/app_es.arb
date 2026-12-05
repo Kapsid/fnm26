@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Las banderas atenuadas se desbloquean con la entrada {tier}.",
   "studioThemeInUse": "En uso: {name}",
   "studioThemeApply": "Aplicar",
-  "studioThemeRevert": "Deshacer"
+  "studioThemeRevert": "Deshacer",
+  "studioBroadcastBugStyle": "Estilo del marcador",
+  "studioBroadcastModern": "Moderno",
+  "studioBroadcastNineties": "Años 90",
+  "studioBroadcastMinimal": "Mínimo",
+  "studioBroadcastSeventies": "Años 70",
+  "studioBroadcastApplied": "En uso",
+  "studioBroadcastFilter": "Filtro de TV retro",
+  "studioBroadcastFilterOff": "Apagado",
+  "studioBroadcastFilterSubtle": "Suave",
+  "studioBroadcastFilterClassic": "Clásico",
+  "studioBroadcastFilterOldSet": "Tele antigua",
+  "studioBroadcastFilterBlurb": "Líneas de barrido, colores algo corridos e imagen desvaída sobre el partido en 2D. Combina con el marcador Años 70.",
+  "studioBroadcastLockedHint": "Los estilos atenuados se desbloquean con la entrada {tier}.",
+  "studioBroadcastInUse": "En uso: {style}, filtro: {filter}"
 }

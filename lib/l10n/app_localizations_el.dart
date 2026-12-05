@@ -21451,4 +21451,51 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Επαναφορά';
+
+  @override
+  String get studioBroadcastBugStyle => 'Στυλ πίνακα σκορ';
+
+  @override
+  String get studioBroadcastModern => 'Μοντέρνο';
+
+  @override
+  String get studioBroadcastNineties => 'Δεκαετία του \'90';
+
+  @override
+  String get studioBroadcastMinimal => 'Μινιμαλιστικό';
+
+  @override
+  String get studioBroadcastSeventies => 'Δεκαετία του \'70';
+
+  @override
+  String get studioBroadcastApplied => 'Σε χρήση';
+
+  @override
+  String get studioBroadcastFilter => 'Ρετρό φίλτρο TV';
+
+  @override
+  String get studioBroadcastFilterOff => 'Ανενεργό';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Διακριτικό';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Κλασικό';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Παλιά συσκευή';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Γραμμές σάρωσης, ελαφρώς απλωμένα χρώματα και ξεθωριασμένη εικόνα πάνω από τον αγώνα 2D. Ταιριάζει με τον πίνακα της δεκαετίας του \'70.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Τα ξεθωριασμένα στυλ ξεκλειδώνουν με το εισιτήριο $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Σε χρήση: $style, φίλτρο: $filter';
+  }
 }

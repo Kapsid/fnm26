@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Bleke flagg låses opp med {tier}-billetten.",
   "studioThemeInUse": "I bruk: {name}",
   "studioThemeApply": "Bruk",
-  "studioThemeRevert": "Angre"
+  "studioThemeRevert": "Angre",
+  "studioBroadcastBugStyle": "Stil for poenglinje",
+  "studioBroadcastModern": "Moderne",
+  "studioBroadcastNineties": "Nittitallet",
+  "studioBroadcastMinimal": "Minimal",
+  "studioBroadcastSeventies": "Syttitallet",
+  "studioBroadcastApplied": "I bruk",
+  "studioBroadcastFilter": "Retro-TV-filter",
+  "studioBroadcastFilterOff": "Av",
+  "studioBroadcastFilterSubtle": "Diskret",
+  "studioBroadcastFilterClassic": "Klassisk",
+  "studioBroadcastFilterOldSet": "Gammelt apparat",
+  "studioBroadcastFilterBlurb": "Bildelinjer, lett utflytende farger og et falmet bilde over 2D-kampen. Passer med Syttitallet-linjen.",
+  "studioBroadcastLockedHint": "Bleke stiler låses opp med {tier}-billetten.",
+  "studioBroadcastInUse": "I bruk: {style}, filter: {filter}"
 }

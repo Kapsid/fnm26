@@ -21237,4 +21237,51 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Geri al';
+
+  @override
+  String get studioBroadcastBugStyle => 'Skor bandı stili';
+
+  @override
+  String get studioBroadcastModern => 'Modern';
+
+  @override
+  String get studioBroadcastNineties => 'Doksanlar';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimal';
+
+  @override
+  String get studioBroadcastSeventies => 'Yetmişler';
+
+  @override
+  String get studioBroadcastApplied => 'Kullanımda';
+
+  @override
+  String get studioBroadcastFilter => 'Retro TV filtresi';
+
+  @override
+  String get studioBroadcastFilterOff => 'Kapalı';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Hafif';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Klasik';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Eski televizyon';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      '2D maçın üzerinde tarama çizgileri, hafif dağılan renkler ve solmuş bir görüntü. Yetmişler skor bandıyla uyumludur.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Soluk stillerin kilidi $tier biletiyle açılır.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Kullanımda: $style, filtre: $filter';
+  }
 }

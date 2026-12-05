@@ -21366,4 +21366,51 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Ibalik';
+
+  @override
+  String get studioBroadcastBugStyle => 'Estilo ng score bar';
+
+  @override
+  String get studioBroadcastModern => 'Moderno';
+
+  @override
+  String get studioBroadcastNineties => 'Dekada \'90';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimal';
+
+  @override
+  String get studioBroadcastSeventies => 'Dekada \'70';
+
+  @override
+  String get studioBroadcastApplied => 'Gamit';
+
+  @override
+  String get studioBroadcastFilter => 'Retro TV filter';
+
+  @override
+  String get studioBroadcastFilterOff => 'Off';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Banayad';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Klasiko';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Lumang TV';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Mga scan line, bahagyang kumakalat na kulay at kupas na larawan sa ibabaw ng 2D na laban. Bagay sa score bar na Dekada \'70.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Nabubuksan ang malalabong estilo gamit ang $tier ticket.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Gamit: $style, filter: $filter';
+  }
 }

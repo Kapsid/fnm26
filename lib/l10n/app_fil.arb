@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Nabubuksan ang malalabong bandila gamit ang {tier} ticket.",
   "studioThemeInUse": "Gamit: {name}",
   "studioThemeApply": "Ilapat",
-  "studioThemeRevert": "Ibalik"
+  "studioThemeRevert": "Ibalik",
+  "studioBroadcastBugStyle": "Estilo ng score bar",
+  "studioBroadcastModern": "Moderno",
+  "studioBroadcastNineties": "Dekada '90",
+  "studioBroadcastMinimal": "Minimal",
+  "studioBroadcastSeventies": "Dekada '70",
+  "studioBroadcastApplied": "Gamit",
+  "studioBroadcastFilter": "Retro TV filter",
+  "studioBroadcastFilterOff": "Off",
+  "studioBroadcastFilterSubtle": "Banayad",
+  "studioBroadcastFilterClassic": "Klasiko",
+  "studioBroadcastFilterOldSet": "Lumang TV",
+  "studioBroadcastFilterBlurb": "Mga scan line, bahagyang kumakalat na kulay at kupas na larawan sa ibabaw ng 2D na laban. Bagay sa score bar na Dekada '70.",
+  "studioBroadcastLockedHint": "Nabubuksan ang malalabong estilo gamit ang {tier} ticket.",
+  "studioBroadcastInUse": "Gamit: {style}, filter: {filter}"
 }

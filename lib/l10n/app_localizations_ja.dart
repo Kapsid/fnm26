@@ -20563,4 +20563,51 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioThemeRevert => '元に戻す';
+
+  @override
+  String get studioBroadcastBugStyle => 'スコア表示のスタイル';
+
+  @override
+  String get studioBroadcastModern => 'モダン';
+
+  @override
+  String get studioBroadcastNineties => '90年代';
+
+  @override
+  String get studioBroadcastMinimal => 'ミニマル';
+
+  @override
+  String get studioBroadcastSeventies => '70年代';
+
+  @override
+  String get studioBroadcastApplied => '使用中';
+
+  @override
+  String get studioBroadcastFilter => 'レトロTVフィルター';
+
+  @override
+  String get studioBroadcastFilterOff => 'オフ';
+
+  @override
+  String get studioBroadcastFilterSubtle => '控えめ';
+
+  @override
+  String get studioBroadcastFilterClassic => 'クラシック';
+
+  @override
+  String get studioBroadcastFilterOldSet => '古いテレビ';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      '2D試合の上に走査線、少しにじむ色、色あせた映像。70年代のスコア表示と好相性です。';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return '薄いスタイルは$tierチケットで解放されます。';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return '使用中：$style、フィルター：$filter';
+  }
 }

@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "A halvány zászlókat a(z) {tier} jegy oldja fel.",
   "studioThemeInUse": "Használatban: {name}",
   "studioThemeApply": "Alkalmaz",
-  "studioThemeRevert": "Visszaállít"
+  "studioThemeRevert": "Visszaállít",
+  "studioBroadcastBugStyle": "Eredményjelző stílusa",
+  "studioBroadcastModern": "Modern",
+  "studioBroadcastNineties": "Kilencvenes évek",
+  "studioBroadcastMinimal": "Minimál",
+  "studioBroadcastSeventies": "Hetvenes évek",
+  "studioBroadcastApplied": "Használatban",
+  "studioBroadcastFilter": "Retró TV-szűrő",
+  "studioBroadcastFilterOff": "Ki",
+  "studioBroadcastFilterSubtle": "Finom",
+  "studioBroadcastFilterClassic": "Klasszikus",
+  "studioBroadcastFilterOldSet": "Régi készülék",
+  "studioBroadcastFilterBlurb": "Sorok, enyhén elfolyó színek és fakó kép a 2D-s meccs felett. A Hetvenes évek eredményjelzőhöz illik.",
+  "studioBroadcastLockedHint": "A halvány stílusokat a(z) {tier} jegy oldja fel.",
+  "studioBroadcastInUse": "Használatban: {style}, szűrő: {filter}"
 }

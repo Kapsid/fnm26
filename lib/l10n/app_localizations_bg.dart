@@ -21410,4 +21410,51 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Върни';
+
+  @override
+  String get studioBroadcastBugStyle => 'Стил на лентата с резултата';
+
+  @override
+  String get studioBroadcastModern => 'Модерен';
+
+  @override
+  String get studioBroadcastNineties => 'Деветдесетте';
+
+  @override
+  String get studioBroadcastMinimal => 'Минимален';
+
+  @override
+  String get studioBroadcastSeventies => 'Седемдесетте';
+
+  @override
+  String get studioBroadcastApplied => 'Използва се';
+
+  @override
+  String get studioBroadcastFilter => 'Ретро ТВ филтър';
+
+  @override
+  String get studioBroadcastFilterOff => 'Изключен';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Лек';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Класически';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Стар телевизор';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Редове, леко разлети цветове и избледняла картина върху 2D мача. Подхожда на лентата Седемдесетте.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Избледнелите стилове се отключват с билета $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Използва се: $style, филтър: $filter';
+  }
 }

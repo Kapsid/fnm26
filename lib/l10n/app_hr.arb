@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Izblijedjele zastave otključava ulaznica {tier}.",
   "studioThemeInUse": "U upotrebi: {name}",
   "studioThemeApply": "Primijeni",
-  "studioThemeRevert": "Vrati"
+  "studioThemeRevert": "Vrati",
+  "studioBroadcastBugStyle": "Stil trake rezultata",
+  "studioBroadcastModern": "Moderni",
+  "studioBroadcastNineties": "Devedesete",
+  "studioBroadcastMinimal": "Minimalni",
+  "studioBroadcastSeventies": "Sedamdesete",
+  "studioBroadcastApplied": "U upotrebi",
+  "studioBroadcastFilter": "Retro TV filtar",
+  "studioBroadcastFilterOff": "Isključeno",
+  "studioBroadcastFilterSubtle": "Blago",
+  "studioBroadcastFilterClassic": "Klasično",
+  "studioBroadcastFilterOldSet": "Stari televizor",
+  "studioBroadcastFilterBlurb": "Linije slike, blago razlivene boje i izblijedjela slika preko 2D utakmice. Pristaje uz traku Sedamdesete.",
+  "studioBroadcastLockedHint": "Izblijedjele stilove otključava ulaznica {tier}.",
+  "studioBroadcastInUse": "U upotrebi: {style}, filtar: {filter}"
 }

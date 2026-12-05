@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Бліді прапори відкриває квиток {tier}.",
   "studioThemeInUse": "Зараз: {name}",
   "studioThemeApply": "Застосувати",
-  "studioThemeRevert": "Скасувати"
+  "studioThemeRevert": "Скасувати",
+  "studioBroadcastBugStyle": "Стиль плашки рахунку",
+  "studioBroadcastModern": "Сучасний",
+  "studioBroadcastNineties": "Дев'яності",
+  "studioBroadcastMinimal": "Мінімальний",
+  "studioBroadcastSeventies": "Сімдесяті",
+  "studioBroadcastApplied": "Зараз",
+  "studioBroadcastFilter": "Ретро-ТБ-фільтр",
+  "studioBroadcastFilterOff": "Вимк.",
+  "studioBroadcastFilterSubtle": "Легкий",
+  "studioBroadcastFilterClassic": "Класичний",
+  "studioBroadcastFilterOldSet": "Старий телевізор",
+  "studioBroadcastFilterBlurb": "Рядки розгортки, трохи розпливлі кольори й вицвіла картинка поверх 2D-матчу. Пасує до плашки «Сімдесяті».",
+  "studioBroadcastLockedHint": "Бліді стилі відкриває квиток {tier}.",
+  "studioBroadcastInUse": "Зараз: {style}, фільтр: {filter}"
 }

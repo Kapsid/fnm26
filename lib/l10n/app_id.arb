@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Bendera pudar terbuka dengan tiket {tier}.",
   "studioThemeInUse": "Dipakai: {name}",
   "studioThemeApply": "Terapkan",
-  "studioThemeRevert": "Kembalikan"
+  "studioThemeRevert": "Kembalikan",
+  "studioBroadcastBugStyle": "Gaya papan skor",
+  "studioBroadcastModern": "Modern",
+  "studioBroadcastNineties": "Era 90-an",
+  "studioBroadcastMinimal": "Minimal",
+  "studioBroadcastSeventies": "Era 70-an",
+  "studioBroadcastApplied": "Dipakai",
+  "studioBroadcastFilter": "Filter TV retro",
+  "studioBroadcastFilterOff": "Mati",
+  "studioBroadcastFilterSubtle": "Halus",
+  "studioBroadcastFilterClassic": "Klasik",
+  "studioBroadcastFilterOldSet": "TV lama",
+  "studioBroadcastFilterBlurb": "Garis pindai, warna sedikit luntur dan gambar pudar di atas laga 2D. Cocok dengan papan skor Era 70-an.",
+  "studioBroadcastLockedHint": "Gaya pudar terbuka dengan tiket {tier}.",
+  "studioBroadcastInUse": "Dipakai: {style}, filter: {filter}"
 }

@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Le bandiere sbiadite si sbloccano con il biglietto {tier}.",
   "studioThemeInUse": "In uso: {name}",
   "studioThemeApply": "Applica",
-  "studioThemeRevert": "Annulla"
+  "studioThemeRevert": "Annulla",
+  "studioBroadcastBugStyle": "Stile del tabellone",
+  "studioBroadcastModern": "Moderno",
+  "studioBroadcastNineties": "Anni 90",
+  "studioBroadcastMinimal": "Minimale",
+  "studioBroadcastSeventies": "Anni 70",
+  "studioBroadcastApplied": "In uso",
+  "studioBroadcastFilter": "Filtro TV retrò",
+  "studioBroadcastFilterOff": "Spento",
+  "studioBroadcastFilterSubtle": "Leggero",
+  "studioBroadcastFilterClassic": "Classico",
+  "studioBroadcastFilterOldSet": "Vecchio televisore",
+  "studioBroadcastFilterBlurb": "Linee di scansione, colori un po' sbavati e immagine sbiadita sulla partita in 2D. Si abbina al tabellone Anni 70.",
+  "studioBroadcastLockedHint": "Gli stili sbiaditi si sbloccano con il biglietto {tier}.",
+  "studioBroadcastInUse": "In uso: {style}, filtro: {filter}"
 }

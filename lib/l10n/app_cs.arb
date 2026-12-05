@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Vybledlé vlajky odemkne vstupenka {tier}.",
   "studioThemeInUse": "Používá se: {name}",
   "studioThemeApply": "Použít",
-  "studioThemeRevert": "Vrátit"
+  "studioThemeRevert": "Vrátit",
+  "studioBroadcastBugStyle": "Styl ukazatele skóre",
+  "studioBroadcastModern": "Moderní",
+  "studioBroadcastNineties": "Devadesátky",
+  "studioBroadcastMinimal": "Minimalistický",
+  "studioBroadcastSeventies": "Sedmdesátky",
+  "studioBroadcastApplied": "Používá se",
+  "studioBroadcastFilter": "Retro TV filtr",
+  "studioBroadcastFilterOff": "Vypnuto",
+  "studioBroadcastFilterSubtle": "Jemný",
+  "studioBroadcastFilterClassic": "Klasický",
+  "studioBroadcastFilterOldSet": "Stará televize",
+  "studioBroadcastFilterBlurb": "Řádky obrazu, jemně rozpité barvy a vybledlý obraz přes 2D zápas. Hodí se k ukazateli Sedmdesátky.",
+  "studioBroadcastLockedHint": "Vybledlé styly odemkne vstupenka {tier}.",
+  "studioBroadcastInUse": "Používá se: {style}, filtr: {filter}"
 }

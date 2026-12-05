@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "تُفتح الأعلام الباهتة بتذكرة {tier}.",
   "studioThemeInUse": "المستخدم: {name}",
   "studioThemeApply": "تطبيق",
-  "studioThemeRevert": "تراجع"
+  "studioThemeRevert": "تراجع",
+  "studioBroadcastBugStyle": "نمط شريط النتيجة",
+  "studioBroadcastModern": "حديث",
+  "studioBroadcastNineties": "التسعينيات",
+  "studioBroadcastMinimal": "بسيط",
+  "studioBroadcastSeventies": "السبعينيات",
+  "studioBroadcastApplied": "المستخدم",
+  "studioBroadcastFilter": "فلتر التلفاز القديم",
+  "studioBroadcastFilterOff": "إيقاف",
+  "studioBroadcastFilterSubtle": "خفيف",
+  "studioBroadcastFilterClassic": "كلاسيكي",
+  "studioBroadcastFilterOldSet": "جهاز قديم",
+  "studioBroadcastFilterBlurb": "خطوط مسح وألوان منسابة قليلًا وصورة باهتة فوق المباراة ثنائية الأبعاد. يناسب شريط السبعينيات.",
+  "studioBroadcastLockedHint": "تُفتح الأنماط الباهتة بتذكرة {tier}.",
+  "studioBroadcastInUse": "المستخدم: {style}، الفلتر: {filter}"
 }

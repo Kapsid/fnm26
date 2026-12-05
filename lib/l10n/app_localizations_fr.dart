@@ -21526,4 +21526,51 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get studioThemeRevert => 'Annuler';
+
+  @override
+  String get studioBroadcastBugStyle => 'Style du bandeau de score';
+
+  @override
+  String get studioBroadcastModern => 'Moderne';
+
+  @override
+  String get studioBroadcastNineties => 'Années 90';
+
+  @override
+  String get studioBroadcastMinimal => 'Minimal';
+
+  @override
+  String get studioBroadcastSeventies => 'Années 70';
+
+  @override
+  String get studioBroadcastApplied => 'Utilisé';
+
+  @override
+  String get studioBroadcastFilter => 'Filtre TV rétro';
+
+  @override
+  String get studioBroadcastFilterOff => 'Désactivé';
+
+  @override
+  String get studioBroadcastFilterSubtle => 'Léger';
+
+  @override
+  String get studioBroadcastFilterClassic => 'Classique';
+
+  @override
+  String get studioBroadcastFilterOldSet => 'Vieux poste';
+
+  @override
+  String get studioBroadcastFilterBlurb =>
+      'Lignes de balayage, couleurs qui bavent un peu et image délavée sur le match en 2D. Va bien avec le bandeau Années 70.';
+
+  @override
+  String studioBroadcastLockedHint(String tier) {
+    return 'Les styles estompés se débloquent avec le billet $tier.';
+  }
+
+  @override
+  String studioBroadcastInUse(String style, String filter) {
+    return 'Utilisé : $style, filtre : $filter';
+  }
 }

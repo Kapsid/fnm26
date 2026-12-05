@@ -5375,5 +5375,19 @@
   "studioThemeLockedHint": "Les drapeaux estompés se débloquent avec le billet {tier}.",
   "studioThemeInUse": "Utilisé : {name}",
   "studioThemeApply": "Appliquer",
-  "studioThemeRevert": "Annuler"
+  "studioThemeRevert": "Annuler",
+  "studioBroadcastBugStyle": "Style du bandeau de score",
+  "studioBroadcastModern": "Moderne",
+  "studioBroadcastNineties": "Années 90",
+  "studioBroadcastMinimal": "Minimal",
+  "studioBroadcastSeventies": "Années 70",
+  "studioBroadcastApplied": "Utilisé",
+  "studioBroadcastFilter": "Filtre TV rétro",
+  "studioBroadcastFilterOff": "Désactivé",
+  "studioBroadcastFilterSubtle": "Léger",
+  "studioBroadcastFilterClassic": "Classique",
+  "studioBroadcastFilterOldSet": "Vieux poste",
+  "studioBroadcastFilterBlurb": "Lignes de balayage, couleurs qui bavent un peu et image délavée sur le match en 2D. Va bien avec le bandeau Années 70.",
+  "studioBroadcastLockedHint": "Les styles estompés se débloquent avec le billet {tier}.",
+  "studioBroadcastInUse": "Utilisé : {style}, filtre : {filter}"
 }
