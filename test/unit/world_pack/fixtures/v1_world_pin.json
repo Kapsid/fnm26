@@ -806,7 +806,7 @@
    ],
    "1001002003": [
     "Arben Shtjefni",
-    53,
+    52,
     "Glasgow Green",
     "sco",
     [
@@ -820,18 +820,18 @@
     "sco",
     []
    ],
+   "1001002005": [
+    "Enis Kristo",
+    48,
+    "Klokani Praha",
+    "cze",
+    []
+   ],
    "1001002002": [
     "Fatjon Muça",
     45,
     "Brøndby Yellow",
     "den",
-    []
-   ],
-   "1001002005": [
-    "Enis Kristo",
-    45,
-    "Karviná City",
-    "cze",
     []
    ],
    "1001004001": [
@@ -885,8 +885,8 @@
    ],
    "1001003006": [
     "Nedim Tahiri",
-    32,
-    "Lucerne Blue-White",
+    31,
+    "St. Gallen Green-White",
     "sui",
     []
    ],
@@ -923,7 +923,7 @@
    ],
    "1001003002": [
     "Elton Luka",
-    25,
+    24,
     "Ticino Black-White",
     "sui",
     [
@@ -948,30 +948,21 @@
    ]
   },
   "1/6": {
+   "108": [
+    "Petrit Bushati",
+    80,
+    "Edinburgh Greens",
+    "sco",
+    [
+     "individualistic"
+    ]
+   ],
    "105": [
     "Agim Cara",
     78,
     "Vitoria Blue-White",
     "esp",
     []
-   ],
-   "103": [
-    "Rey Osmani",
-    76,
-    "Estoril Coast",
-    "por",
-    [
-     "hothead"
-    ]
-   ],
-   "108": [
-    "Petrit Bushati",
-    76,
-    "Limburg Smurfs",
-    "bel",
-    [
-     "poorUnderPressure"
-    ]
    ],
    "10000000": [
     "Muhamet Gashi",
@@ -984,15 +975,8 @@
    ],
    "10000002": [
     "Bekim Krasniqi",
-    75,
-    "Brentside Bees",
-    "eng",
-    []
-   ],
-   "10000020": [
-    "Blendi Dema",
-    75,
-    "Aston Vanilla",
+    76,
+    "Forest Reds",
     "eng",
     []
    ],
@@ -1012,22 +996,49 @@
      "poorUnderPressure"
     ]
    ],
+   "10000064": [
+    "Klevis Shtjefni",
+    74,
+    "Sivas Red-White",
+    "tur",
+    [
+     "hothead",
+     "poorUnderPressure"
+    ]
+   ],
+   "103": [
+    "Rey Osmani",
+    73,
+    "Rio Ave Green-White",
+    "por",
+    [
+     "hothead"
+    ]
+   ],
+   "10000020": [
+    "Blendi Dema",
+    73,
+    "Aston Vanilla",
+    "eng",
+    []
+   ],
    "10000024": [
     "Kristjan Çami",
-    74,
+    73,
     "Charleroi Zebras",
     "bel",
     [
      "easilyTired"
     ]
    ],
-   "10000033": [
-    "Bledar Çami",
-    74,
-    "Kadıköy Canaries",
-    "tur",
+   "1001002006": [
+    "Berat Hysi",
+    72,
+    "Crete Black-White",
+    "gre",
     [
-     "hothead"
+     "hothead",
+     "easilyTired"
     ]
    ],
    "107": [
@@ -1039,30 +1050,12 @@
      "individualistic"
     ]
    ],
-   "115": [
-    "Defrim Xhafa",
-    72,
-    "Limburg Smurfs",
-    "bel",
-    [
-     "poorUnderPressure"
-    ]
-   ],
    "10000015": [
     "Alket Cara",
     72,
     "Anatolia United",
     "tur",
     []
-   ],
-   "10000017": [
-    "Ylber Rexhepi",
-    72,
-    "Pretoria Brazilians",
-    "rsa",
-    [
-     "consistent"
-    ]
    ],
    "10000019": [
     "Florian Kola",
@@ -1071,12 +1064,39 @@
     "gre",
     []
    ],
+   "10000033": [
+    "Bledar Çami",
+    72,
+    "Istanbul Lions",
+    "tur",
+    [
+     "hothead"
+    ]
+   ],
    "109": [
     "Alket Rexhepi",
     71,
     "Lisbon Green",
     "por",
     []
+   ],
+   "115": [
+    "Defrim Xhafa",
+    71,
+    "Limburg Smurfs",
+    "bel",
+    [
+     "poorUnderPressure"
+    ]
+   ],
+   "10000017": [
+    "Ylber Rexhepi",
+    71,
+    "Pretoria Brazilians",
+    "rsa",
+    [
+     "consistent"
+    ]
    ],
    "10000022": [
     "Pandeli Cani",
@@ -1124,15 +1144,6 @@
     "gre",
     []
    ],
-   "1001002003": [
-    "Arben Shtjefni",
-    69,
-    "Thessaloniki Yellow",
-    "gre",
-    [
-     "inconsistent"
-    ]
-   ],
    "106": [
     "Enea Haxhiu",
     69,
@@ -1142,6 +1153,13 @@
      "setPiece",
      "inconsistent"
     ]
+   ],
+   "116": [
+    "Rei Çami",
+    69,
+    "Rio Ave Green-White",
+    "por",
+    []
    ],
    "117": [
     "Petrit Lami",
@@ -1153,18 +1171,9 @@
    "10000018": [
     "Orges Ndoja",
     69,
-    "Brussels Purple",
-    "bel",
+    "Ostrava Miners",
+    "cze",
     []
-   ],
-   "1001002006": [
-    "Berat Hysi",
-    69,
-    "Crete Black-White",
-    "gre",
-    [
-     "easilyTired"
-    ]
    ],
    "10000027": [
     "Kastriot Zeneli",
@@ -1177,13 +1186,6 @@
     "Amir Tahiri",
     68,
     "Geneva Purple",
-    "sui",
-    []
-   ],
-   "114": [
-    "Lorenc Cara",
-    68,
-    "Bern Young Lads",
     "sui",
     []
    ],
@@ -1201,15 +1203,6 @@
     "nor",
     []
    ],
-   "10000008": [
-    "Ansi Pashaj",
-    67,
-    "Lisbon Eagles",
-    "por",
-    [
-     "twelfthMan"
-    ]
-   ],
    "10000012": [
     "Orges Dushku",
     67,
@@ -1217,13 +1210,13 @@
     "sco",
     []
    ],
-   "120": [
-    "Gezim Vata",
+   "10000008": [
+    "Ansi Pashaj",
     67,
-    "Gothenburg Angels",
-    "swe",
+    "Lisbon Eagles",
+    "por",
     [
-     "poorUnderPressure"
+     "twelfthMan"
     ]
    ],
    "10000035": [
@@ -1235,25 +1228,11 @@
      "wasteful"
     ]
    ],
-   "10000043": [
-    "Myrto Peqini",
-    67,
-    "Hartberg Blue",
-    "aut",
-    []
-   ],
    "111": [
     "Petrit Berisha",
     66,
     "Suwon Blue Wings",
     "kor",
-    []
-   ],
-   "10000048": [
-    "Blendi Mici",
-    66,
-    "Anatolia United",
-    "tur",
     []
    ],
    "10000050": [
@@ -1279,27 +1258,50 @@
     "gre",
     []
    ],
-   "116": [
-    "Rei Çami",
+   "120": [
+    "Gezim Vata",
     65,
-    "Molde Blue",
-    "nor",
-    []
-   ],
-   "10000064": [
-    "Klevis Shtjefni",
-    64,
-    "Stockholm Blue-Stripes",
+    "Gothenburg Angels",
     "swe",
     [
      "easilyTired"
     ]
    ],
-   "10000054": [
-    "Albert Peqini",
-    64,
-    "Lillestrøm Yellow",
+   "114": [
+    "Lorenc Cara",
+    65,
+    "Athens Shamrock",
+    "gre",
+    []
+   ],
+   "10000048": [
+    "Blendi Mici",
+    65,
+    "Arctic Gold",
     "nor",
+    []
+   ],
+   "1001002003": [
+    "Arben Shtjefni",
+    65,
+    "Thessaloniki Black-White",
+    "gre",
+    [
+     "inconsistent"
+    ]
+   ],
+   "10000061": [
+    "Adrian Haxhiu",
+    64,
+    "Glasgow Blue",
+    "sco",
+    []
+   ],
+   "10000043": [
+    "Myrto Peqini",
+    64,
+    "Glasgow Green",
+    "sco",
     []
    ],
    "119": [
@@ -1314,6 +1316,13 @@
     63,
     "Edinburgh Greens",
     "sco",
+    []
+   ],
+   "1001002005": [
+    "Enis Kristo",
+    63,
+    "Copenhagen White-Blue",
+    "den",
     []
    ],
    "10000005": [
@@ -1348,13 +1357,6 @@
     "sui",
     []
    ],
-   "10000010": [
-    "Sabri Bega",
-    62,
-    "Zürich Blue-White",
-    "sui",
-    []
-   ],
    "10000052": [
     "Adrian Lala",
     62,
@@ -1371,10 +1373,24 @@
     "rsa",
     []
    ],
-   "10000063": [
-    "Klaus Nikolli",
+   "10000010": [
+    "Sabri Bega",
     62,
-    "Charleroi Zebras",
+    "Zürich Blue-White",
+    "sui",
+    []
+   ],
+   "10000011": [
+    "Alket Gjoka",
+    61,
+    "Lucerne Blue-White",
+    "sui",
+    []
+   ],
+   "1001006004": [
+    "Nedim Rrapaj",
+    61,
+    "Brussels Purple",
     "bel",
     []
    ],
@@ -1385,43 +1401,11 @@
     "fra",
     []
    ],
-   "10000011": [
-    "Alket Gjoka",
+   "10000054": [
+    "Albert Peqini",
     61,
-    "Lucerne Blue-White",
-    "sui",
-    []
-   ],
-   "10000068": [
-    "Rei Rrapaj",
-    61,
-    "Plzeň Brewers",
-    "cze",
-    [
-     "individualistic"
-    ]
-   ],
-   "1001002005": [
-    "Enis Kristo",
-    61,
-    "Copenhagen White-Blue",
-    "den",
-    []
-   ],
-   "10000066": [
-    "Besmir Sula",
-    61,
-    "Alpha Olomouc",
-    "cze",
-    [
-     "consistent"
-    ]
-   ],
-   "10000061": [
-    "Adrian Haxhiu",
-    61,
-    "Glasgow Blue",
-    "sco",
+    "Lillestrøm Yellow",
+    "nor",
     []
    ],
    "10000013": [
@@ -1429,20 +1413,6 @@
     60,
     "Vienna Green-White",
     "aut",
-    []
-   ],
-   "1001002002": [
-    "Fatjon Muça",
-    60,
-    "FC Club Zlín",
-    "cze",
-    []
-   ],
-   "1001006004": [
-    "Nedim Rrapaj",
-    60,
-    "Brussels Purple",
-    "bel",
     []
    ],
    "10000023": [
@@ -1461,11 +1431,20 @@
      "individualistic"
     ]
    ],
-   "10000071": [
-    "Kreshnik Zani",
+   "10000068": [
+    "Rei Rrapaj",
     60,
-    "Athens Eagles",
-    "gre",
+    "Plzeň Brewers",
+    "cze",
+    [
+     "individualistic"
+    ]
+   ],
+   "10000066": [
+    "Besmir Sula",
+    60,
+    "Alpha Olomouc",
+    "cze",
     [
      "consistent"
     ]
@@ -1477,14 +1456,12 @@
     "cze",
     []
    ],
-   "1001004001": [
-    "Renato Zeneli",
+   "10000074": [
+    "Fatjon Gjergji",
     59,
-    "Salzburg Bulls",
-    "aut",
-    [
-     "injuryProne"
-    ]
+    "Lillestrøm Yellow",
+    "nor",
+    []
    ],
    "10000057": [
     "Emiljano Rruka",
@@ -1502,11 +1479,11 @@
     "cze",
     []
    ],
-   "10000074": [
-    "Fatjon Gjergji",
+   "10000063": [
+    "Klaus Nikolli",
     59,
-    "Lillestrøm Yellow",
-    "nor",
+    "Mechelen Red-Yellow",
+    "bel",
     []
    ],
    "10000007": [
@@ -1518,6 +1495,22 @@
      "easilyTired"
     ]
    ],
+   "1001004000": [
+    "Marash Gashi",
+    57,
+    "Jablonec Glassmakers",
+    "cze",
+    [
+     "twelfthMan"
+    ]
+   ],
+   "10000053": [
+    "Taulant Çaushi",
+    57,
+    "Basel Red-Blue",
+    "sui",
+    []
+   ],
    "1001008004": [
     "Dashmir Tahiri",
     57,
@@ -1525,11 +1518,20 @@
     "aut",
     []
    ],
-   "10000053": [
-    "Taulant Çaushi",
-    57,
-    "Basel Red-Blue",
-    "sui",
+   "1001004001": [
+    "Renato Zeneli",
+    56,
+    "Salzburg Bulls",
+    "aut",
+    [
+     "injuryProne"
+    ]
+   ],
+   "10000025": [
+    "Pandeli Jashari",
+    56,
+    "Antwerp Red-White",
+    "bel",
     []
    ],
    "121": [
@@ -1541,20 +1543,6 @@
      "wasteful"
     ]
    ],
-   "1001003003": [
-    "Dritan Dema",
-    56,
-    "Glasgow Green",
-    "sco",
-    []
-   ],
-   "10000025": [
-    "Pandeli Jashari",
-    56,
-    "Antwerp Red-White",
-    "bel",
-    []
-   ],
    "1001007003": [
     "Berat Bega",
     56,
@@ -1562,20 +1550,13 @@
     "den",
     []
    ],
-   "1001006003": [
-    "Blerim Rama",
+   "10000071": [
+    "Kreshnik Zani",
     56,
-    "Crete Black-White",
+    "Athens Shamrock",
     "gre",
-    []
-   ],
-   "1001005003": [
-    "Berat Gjini",
-    55,
-    "Söder Green",
-    "swe",
     [
-     "poorUnderPressure"
+     "consistent"
     ]
    ],
    "1001006000": [
@@ -1612,16 +1593,6 @@
      "easilyTired"
     ]
    ],
-   "1001004002": [
-    "Rexhep Aliji",
-    55,
-    "Rabat Sky Blue",
-    "mar",
-    [
-     "wasteful",
-     "twelfthMan"
-    ]
-   ],
    "10000075": [
     "Odise Sula",
     55,
@@ -1638,27 +1609,11 @@
      "easilyTired"
     ]
    ],
-   "1001004000": [
-    "Marash Gashi",
-    54,
-    "Brno Shooters",
+   "1001002002": [
+    "Fatjon Muça",
+    55,
+    "Hradec Lions",
     "cze",
-    [
-     "twelfthMan"
-    ]
-   ],
-   "1001003000": [
-    "Gezim Jashari",
-    54,
-    "Vienna Green-White",
-    "aut",
-    []
-   ],
-   "10000021": [
-    "Muhamet Gjergji",
-    54,
-    "Edinburgh Greens",
-    "sco",
     []
    ],
    "10000062": [
@@ -1668,11 +1623,18 @@
     "kor",
     []
    ],
-   "1001005006": [
-    "Uran Deda",
-    53,
-    "Brno City",
-    "cze",
+   "1001004004": [
+    "Orges Basha",
+    54,
+    "Soweto Chiefs",
+    "rsa",
+    []
+   ],
+   "10000021": [
+    "Muhamet Gjergji",
+    54,
+    "Edinburgh Greens",
+    "sco",
     []
    ],
    "10000067": [
@@ -1702,12 +1664,21 @@
      "wasteful"
     ]
    ],
-   "1001004004": [
-    "Orges Basha",
-    52,
-    "Limpopo United",
-    "rsa",
+   "1001005006": [
+    "Uran Deda",
+    53,
+    "Brno City",
+    "cze",
     []
+   ],
+   "1001005003": [
+    "Berat Gjini",
+    52,
+    "Söder Green",
+    "swe",
+    [
+     "poorUnderPressure"
+    ]
    ],
    "10000051": [
     "Orges Gega",
@@ -1716,6 +1687,23 @@
     "cze",
     []
    ],
+   "1001006003": [
+    "Blerim Rama",
+    52,
+    "Crete Black-White",
+    "gre",
+    []
+   ],
+   "1001004002": [
+    "Rexhep Aliji",
+    52,
+    "Rabat Sky Blue",
+    "mar",
+    [
+     "wasteful",
+     "twelfthMan"
+    ]
+   ],
    "10000045": [
     "Mario Duka",
     52,
@@ -1723,27 +1711,34 @@
     "sco",
     []
    ],
+   "1001003003": [
+    "Dritan Dema",
+    52,
+    "Glasgow Green",
+    "sco",
+    []
+   ],
    "1001006002": [
     "Liridon Luka",
     52,
-    "Vienna Violets",
+    "Graz Storm",
     "aut",
     [
      "easilyTired"
     ]
-   ],
-   "1001007005": [
-    "Ylber Lami",
-    51,
-    "Trondheim White",
-    "nor",
-    []
    ],
    "10000065": [
     "Eriol Meta",
     51,
     "Karviná City",
     "cze",
+    []
+   ],
+   "1001003000": [
+    "Gezim Jashari",
+    51,
+    "Salzburg Bulls",
+    "aut",
     []
    ],
    "10000046": [
@@ -1753,13 +1748,6 @@
     "den",
     []
    ],
-   "1001006006": [
-    "Arben Gega",
-    51,
-    "Asunción Red-Blue",
-    "par",
-    []
-   ],
    "101": [
     "Saimir Lami",
     51,
@@ -1767,21 +1755,21 @@
     "sco",
     []
    ],
+   "1001006006": [
+    "Arben Gega",
+    51,
+    "Asunción Red-Blue",
+    "par",
+    []
+   ],
    "1001007004": [
     "Eltion Dosti",
-    51,
+    50,
     "Ayrshire Blue-White",
     "sco",
     [
      "easilyTired"
     ]
-   ],
-   "1001003006": [
-    "Nedim Tahiri",
-    50,
-    "Glasgow Green",
-    "sco",
-    []
    ],
    "10000059": [
     "Rei Kastrati",
@@ -1801,7 +1789,7 @@
    ],
    "1001007001": [
     "Migjen Dervishi",
-    50,
+    49,
     "Stavanger Vikings",
     "nor",
     []
@@ -1813,20 +1801,21 @@
     "sui",
     []
    ],
-   "1001005005": [
-    "Albert Cani",
-    49,
-    "Farum Tigers",
-    "den",
+   "1001007005": [
+    "Ylber Lami",
+    48,
+    "Trondheim White",
+    "nor",
     []
    ],
-   "1001008003": [
-    "Robert Shkreli",
-    49,
-    "Athens Shamrock",
-    "gre",
+   "1001002001": [
+    "Nedim Mema",
+    48,
+    "Glasgow Blue",
+    "sco",
     [
-     "inconsistent"
+     "wasteful",
+     "twelfthMan"
     ]
    ],
    "113": [
@@ -1836,21 +1825,20 @@
     "cze",
     []
    ],
-   "1001005002": [
-    "Ismail Qosja",
-    47,
-    "Edinburgh Maroon",
-    "sco",
+   "1001008003": [
+    "Robert Shkreli",
+    48,
+    "Athens Shamrock",
+    "gre",
     [
-     "wasteful",
      "inconsistent"
     ]
    ],
-   "10000058": [
-    "Elvis Deda",
+   "1001005001": [
+    "Rey Perolli",
     47,
-    "Thessaloniki Yellow",
-    "gre",
+    "Silkeborg Green",
+    "den",
     []
    ],
    "10000039": [
@@ -1860,29 +1848,26 @@
     "sco",
     []
    ],
-   "1001003004": [
-    "Albert Bajrami",
-    46,
-    "Arctic Gold",
-    "nor",
+   "10000058": [
+    "Elvis Deda",
+    47,
+    "Thessaloniki Yellow",
+    "gre",
     []
    ],
-   "1001005001": [
-    "Rey Perolli",
+   "1001003006": [
+    "Nedim Tahiri",
     46,
-    "Silkeborg Green",
-    "den",
-    []
-   ],
-   "1001002001": [
-    "Nedim Mema",
-    46,
-    "Glasgow Blue",
+    "Lanarkshire Steel",
     "sco",
-    [
-     "wasteful",
-     "twelfthMan"
-    ]
+    []
+   ],
+   "1001009004": [
+    "Elvis Gjoka",
+    45,
+    "Zürich Blue-White",
+    "sui",
+    []
    ],
    "10000073": [
     "Julian Sadiku",
@@ -1893,16 +1878,33 @@
      "injuryProne"
     ]
    ],
-   "1001009004": [
-    "Elvis Gjoka",
+   "1001005002": [
+    "Ismail Qosja",
     45,
-    "Zürich Blue-White",
-    "sui",
+    "Edinburgh Maroon",
+    "sco",
+    [
+     "wasteful",
+     "inconsistent"
+    ]
+   ],
+   "1001005005": [
+    "Albert Cani",
+    44,
+    "Farum Tigers",
+    "den",
+    []
+   ],
+   "10000076": [
+    "Albert Gashi",
+    44,
+    "Bosphorus Eagles",
+    "tur",
     []
    ],
    "1001008001": [
     "Bekim Islami",
-    45,
+    44,
     "Bern Young Lads",
     "sui",
     []
@@ -1914,36 +1916,6 @@
     "aut",
     []
    ],
-   "1001003002": [
-    "Elton Luka",
-    44,
-    "Bern Young Lads",
-    "sui",
-    [
-     "twelfthMan"
-    ]
-   ],
-   "10000076": [
-    "Albert Gashi",
-    44,
-    "Bosphorus Eagles",
-    "tur",
-    []
-   ],
-   "1001004003": [
-    "Taulant Balliu",
-    43,
-    "Glasgow Green",
-    "sco",
-    []
-   ],
-   "1001008005": [
-    "Kristjan Çela",
-    43,
-    "Port Harcourt United",
-    "nga",
-    []
-   ],
    "1001006005": [
     "Julian Deda",
     43,
@@ -1953,11 +1925,18 @@
      "twelfthMan"
     ]
    ],
-   "1001003005": [
-    "Valon Ibrahimi",
-    42,
-    "Graz Storm",
-    "aut",
+   "1001003004": [
+    "Albert Bajrami",
+    43,
+    "Arctic Gold",
+    "nor",
+    []
+   ],
+   "1001008005": [
+    "Kristjan Çela",
+    43,
+    "Port Harcourt United",
+    "nga",
     []
    ],
    "10000070": [
@@ -1985,11 +1964,36 @@
      "twelfthMan"
     ]
    ],
+   "1001004003": [
+    "Taulant Balliu",
+    41,
+    "Glasgow Green",
+    "sco",
+    []
+   ],
    "1001007002": [
     "Renato Lleshi",
-    40,
+    39,
     "Silkeborg Green",
     "den",
+    [
+     "wasteful"
+    ]
+   ],
+   "1001003002": [
+    "Elton Luka",
+    39,
+    "Basel Red-Blue",
+    "sui",
+    [
+     "twelfthMan"
+    ]
+   ],
+   "1001010002": [
+    "Edi Hysi",
+    39,
+    "Stockholm Blue-Stripes",
+    "swe",
     [
      "wasteful"
     ]
@@ -2001,20 +2005,25 @@
     "swe",
     []
    ],
-   "1001010002": [
-    "Edi Hysi",
-    39,
-    "Stockholm Blue-Stripes",
-    "swe",
-    [
-     "wasteful"
-    ]
+   "1001003005": [
+    "Valon Ibrahimi",
+    38,
+    "Vienna Violets",
+    "aut",
+    []
    ],
    "1001010001": [
     "Alket Peqini",
     37,
     "Geneva Purple",
     "sui",
+    []
+   ],
+   "1001009003": [
+    "Redon Elezi",
+    34,
+    "Prague Iron",
+    "cze",
     []
    ],
    "1001010000": [
@@ -2024,17 +2033,10 @@
     "ned",
     []
    ],
-   "1001009003": [
-    "Redon Elezi",
-    33,
-    "Prague Iron",
-    "cze",
-    []
-   ],
    "1001009000": [
     "Shpend Papa",
-    32,
-    "Rabat Army FC",
+    31,
+    "Casablanca Red",
     "mar",
     []
    ],
@@ -2756,6 +2758,13 @@
     "gre",
     []
    ],
+   "1023002005": [
+    "Lóránt Szabó",
+    61,
+    "Volos Argonauts",
+    "gre",
+    []
+   ],
    "10001739": [
     "Árpád Lukács",
     61,
@@ -2770,13 +2779,6 @@
     61,
     "Glasgow Blue",
     "sco",
-    []
-   ],
-   "1023002005": [
-    "Lóránt Szabó",
-    60,
-    "Thessaloniki Yellow",
-    "gre",
     []
    ],
    "10001740": [
@@ -2818,13 +2820,6 @@
     [
      "consistent"
     ]
-   ],
-   "1023002002": [
-    "Tibor Hegedűs",
-    59,
-    "Bern Young Lads",
-    "sui",
-    []
    ],
    "2312": [
     "Árpád Kiss",
@@ -2874,6 +2869,13 @@
      "inconsistent"
     ]
    ],
+   "1023002002": [
+    "Tibor Hegedűs",
+    57,
+    "Lisbon Green",
+    "por",
+    []
+   ],
    "10001753": [
     "Szilárd Balogh",
     56,
@@ -2911,6 +2913,13 @@
     "aut",
     []
    ],
+   "1023002001": [
+    "Barna Kiss",
+    50,
+    "Wolfsberg White-Black",
+    "aut",
+    []
+   ],
    "10001757": [
     "Martin Szél",
     50,
@@ -2932,16 +2941,9 @@
     "sui",
     []
    ],
-   "1023002001": [
-    "Barna Kiss",
-    49,
-    "Wolfsberg White-Black",
-    "aut",
-    []
-   ],
    "1023002003": [
     "Zsombor Vida",
-    48,
+    49,
     "Linz Black-White",
     "aut",
     []
@@ -2957,7 +2959,7 @@
    ],
    "1023003002": [
     "Kevin Bakos",
-    45,
+    44,
     "Ticino Black-White",
     "sui",
     []
@@ -2996,13 +2998,13 @@
      "wasteful"
     ]
    ],
-   "1023002004": [
-    "Kevin Botka",
+   "1023003000": [
+    "Áron Réti",
     31,
-    "Tayside Tangerines",
-    "sco",
+    "Liberec Lynxes",
+    "cze",
     [
-     "wasteful"
+     "easilyTired"
     ]
    ],
    "1023004000": [
@@ -3014,13 +3016,13 @@
      "injuryProne"
     ]
    ],
-   "1023003000": [
-    "Áron Réti",
+   "1023002004": [
+    "Kevin Botka",
     30,
-    "Liberec Lynxes",
-    "cze",
+    "Edinburgh Greens",
+    "sco",
     [
-     "easilyTired"
+     "wasteful"
     ]
    ],
    "1023004003": [
@@ -3036,7 +3038,7 @@
   "23/6": {
    "10001691": [
     "Bence Kis",
-    82,
+    83,
     "Fugger City FC",
     "ger",
     [
@@ -3052,16 +3054,9 @@
      "pacey"
     ]
    ],
-   "10001687": [
-    "Dorián Nagy",
-    81,
-    "Linz Black-White",
-    "aut",
-    []
-   ],
    "10001680": [
     "Gellért Váradi",
-    80,
+    81,
     "Alsace Blue-White",
     "fra",
     [
@@ -3069,23 +3064,13 @@
      "setPiece"
     ]
    ],
-   "10001711": [
-    "András Nyári",
+   "1023002005": [
+    "Lóránt Szabó",
     79,
-    "Arnhem Yellow-Black",
-    "ned",
+    "Wolfsberg White-Black",
+    "aut",
     [
-     "hothead"
-    ]
-   ],
-   "10001681": [
-    "Szabolcs Gyurcsó",
-    79,
-    "Thessaloniki Black-White",
-    "gre",
-    [
-     "hothead",
-     "consistent"
+     "shotStopper"
     ]
    ],
    "2306": [
@@ -3095,45 +3080,45 @@
     "sui",
     []
    ],
-   "10001693": [
-    "Henrik Bodnár",
-    79,
-    "Hartberg Blue",
-    "aut",
-    []
-   ],
-   "2309": [
-    "Pál Botka",
-    77,
-    "Sardinia Red-Blue",
-    "ita",
-    [
-     "setPiece",
-     "poorUnderPressure"
-    ]
-   ],
    "2310": [
     "Gergő Lang",
-    77,
-    "Volos Argonauts",
-    "gre",
+    79,
+    "Zürich Blue-White",
+    "sui",
     [
      "setPiece",
      "inconsistent"
     ]
    ],
-   "1023002005": [
-    "Lóránt Szabó",
-    76,
-    "Nijmegen Red",
+   "10001711": [
+    "András Nyári",
+    78,
+    "Arnhem Yellow-Black",
     "ned",
     [
-     "shotStopper"
+     "hothead"
+    ]
+   ],
+   "10001687": [
+    "Dorián Nagy",
+    78,
+    "Karviná City",
+    "cze",
+    []
+   ],
+   "10001681": [
+    "Szabolcs Gyurcsó",
+    77,
+    "Thessaloniki Black-White",
+    "gre",
+    [
+     "hothead",
+     "consistent"
     ]
    ],
    "10001701": [
     "Krisztián Pap",
-    76,
+    77,
     "Bruges Blue-Black",
     "bel",
     []
@@ -3147,37 +3132,12 @@
      "bigGame"
     ]
    ],
-   "10001712": [
-    "Tibor Kardos",
-    76,
-    "Minho Red",
-    "por",
-    [
-     "bigGame"
-    ]
-   ],
    "2308": [
     "Zente Szabados",
-    75,
+    76,
     "Volos Argonauts",
     "gre",
     []
-   ],
-   "2311": [
-    "Márk Veres",
-    75,
-    "Linz Black-White",
-    "aut",
-    []
-   ],
-   "1023002002": [
-    "Tibor Hegedűs",
-    75,
-    "Sivas Red-White",
-    "tur",
-    [
-     "bigGame"
-    ]
    ],
    "2305": [
     "Zétény Daróczi",
@@ -3188,30 +3148,30 @@
      "bigGame"
     ]
    ],
-   "10001709": [
-    "Nándor Fehér",
+   "2315": [
+    "Zalán Ádám",
     75,
-    "Limburg Smurfs",
-    "bel",
+    "Brøndby Yellow",
+    "den",
+    [
+     "bigGame"
+    ]
+   ],
+   "10001693": [
+    "Henrik Bodnár",
+    75,
+    "Hartberg Blue",
+    "aut",
     []
    ],
-   "10001708": [
-    "Dávid Vida",
+   "10001689": [
+    "Márton Bodnár",
     74,
     "Stockholm Blue-Stripes",
     "swe",
     [
-     "hothead",
-     "injuryProne"
-    ]
-   ],
-   "2314": [
-    "András Bencze",
-    74,
-    "Rabat Sky Blue",
-    "mar",
-    [
-     "bigGame"
+     "bigGame",
+     "consistent"
     ]
    ],
    "2319": [
@@ -3223,21 +3183,29 @@
      "consistent"
     ]
    ],
-   "10001722": [
-    "Henrik Kovács",
+   "10001704": [
+    "Tamás László",
     74,
-    "Zürich Hoppers",
-    "sui",
+    "Lisbon Eagles",
+    "por",
+    [
+     "bigGame"
+    ]
+   ],
+   "2311": [
+    "Márk Veres",
+    74,
+    "Linz Black-White",
+    "aut",
     []
    ],
-   "10001689": [
-    "Márton Bodnár",
+   "2314": [
+    "András Bencze",
     74,
-    "Stockholm Blue-Stripes",
-    "swe",
+    "Rabat Sky Blue",
+    "mar",
     [
-     "bigGame",
-     "consistent"
+     "bigGame"
     ]
    ],
    "10001696": [
@@ -3259,22 +3227,15 @@
      "leader"
     ]
    ],
-   "2315": [
-    "Zalán Ádám",
-    71,
-    "Brøndby Yellow",
-    "den",
+   "10001708": [
+    "Dávid Vida",
+    72,
+    "Stockholm Blue-Stripes",
+    "swe",
     [
-     "hothead",
-     "individualistic"
+     "setPiece",
+     "injuryProne"
     ]
-   ],
-   "2321": [
-    "Gellért Sipos",
-    71,
-    "Ayrshire Blue-White",
-    "sco",
-    []
    ],
    "10001692": [
     "Ádám Nagy",
@@ -3283,10 +3244,17 @@
     "cze",
     []
    ],
-   "10001704": [
-    "Tamás László",
+   "10001709": [
+    "Nándor Fehér",
     71,
-    "Lisbon Eagles",
+    "Estoril Coast",
+    "por",
+    []
+   ],
+   "10001712": [
+    "Tibor Kardos",
+    71,
+    "Minho Red",
     "por",
     [
      "hothead"
@@ -3309,13 +3277,6 @@
      "individualistic"
     ]
    ],
-   "2301": [
-    "Dávid Balázs",
-    70,
-    "FC Club Zlín",
-    "cze",
-    []
-   ],
    "10001707": [
     "Alex Gyurcsó",
     70,
@@ -3323,22 +3284,20 @@
     "gre",
     []
    ],
-   "10001695": [
-    "Bendegúz Dobos",
+   "10001722": [
+    "Henrik Kovács",
+    70,
+    "Alpha Olomouc",
+    "cze",
+    []
+   ],
+   "1023002002": [
+    "Tibor Hegedűs",
     69,
-    "Thessaloniki Yellow",
-    "gre",
+    "Rotterdam Legion",
+    "ned",
     [
      "hothead"
-    ]
-   ],
-   "1023004006": [
-    "Péter Daróczi",
-    69,
-    "Tyrol Green",
-    "aut",
-    [
-     "wonderkid"
     ]
    ],
    "2307": [
@@ -3359,30 +3318,46 @@
      "consistent"
     ]
    ],
-   "1023005005": [
-    "Gyula Boda",
+   "2309": [
+    "Pál Botka",
     69,
-    "Nantes Canaries",
-    "fra",
+    "Sardinia Red-Blue",
+    "ita",
     [
-     "wonderkid"
+     "poorUnderPressure"
     ]
    ],
-   "10001730": [
-    "Richárd Gyurcsó",
-    68,
-    "Thessaloniki Black-White",
+   "10001695": [
+    "Bendegúz Dobos",
+    69,
+    "Thessaloniki Yellow",
     "gre",
     [
-     "penaltyStopper",
-     "consistent"
+     "hothead"
     ]
    ],
-   "10001717": [
-    "Vince Magyar",
+   "2301": [
+    "Dávid Balázs",
+    69,
+    "FC Club Zlín",
+    "cze",
+    []
+   ],
+   "1023005006": [
+    "Csongor Szilágyi",
+    69,
+    "Prague Red-White",
+    "cze",
+    [
+     "wonderkid",
+     "hothead"
+    ]
+   ],
+   "10001728": [
+    "Ferenc Kovács",
     68,
-    "Malmö Sky Blue",
-    "swe",
+    "Copenhagen White-Blue",
+    "den",
     []
    ],
    "10001715": [
@@ -3394,45 +3369,51 @@
      "consistent"
     ]
    ],
-   "10001728": [
-    "Ferenc Kovács",
+   "2321": [
+    "Gellért Sipos",
     68,
-    "Copenhagen White-Blue",
-    "den",
+    "Ayrshire Blue-White",
+    "sco",
+    []
+   ],
+   "1023005005": [
+    "Gyula Boda",
+    67,
+    "Nantes Canaries",
+    "fra",
     []
    ],
    "10001736": [
     "Norbert Szabados",
-    68,
-    "Rio Ave Green-White",
+    67,
+    "Famalicão Blue-White",
     "por",
     [
      "consistent"
     ]
    ],
-   "10001743": [
-    "Gergely Győri",
+   "10001740": [
+    "Álmos Lengyel",
     67,
-    "Ticino Black-White",
-    "sui",
+    "Antalya Coast",
+    "tur",
     []
    ],
-   "1023003006": [
-    "Kende Pethő",
+   "1023004005": [
+    "Bendegúz Kondor",
     67,
-    "Athens Eagles",
-    "gre",
-    []
-   ],
-   "10001719": [
-    "Miklós Varga",
-    67,
-    "Trondheim White",
-    "nor",
+    "Tyrol Green",
+    "aut",
     [
-     "wasteful",
-     "individualistic"
+     "injuryProne"
     ]
+   ],
+   "1023002001": [
+    "Barna Kiss",
+    67,
+    "Wolfsberg White-Black",
+    "aut",
+    []
    ],
    "10001726": [
     "Ádám Budai",
@@ -3440,15 +3421,6 @@
     "Copenhagen White-Blue",
     "den",
     []
-   ],
-   "1023005006": [
-    "Csongor Szilágyi",
-    66,
-    "FC Blšany",
-    "cze",
-    [
-     "twelfthMan"
-    ]
    ],
    "10001720": [
     "László Dobos",
@@ -3460,41 +3432,11 @@
      "consistent"
     ]
    ],
-   "10001729": [
-    "Szilárd Szalai",
+   "10001743": [
+    "Gergely Győri",
     66,
-    "Athens Shamrock",
-    "gre",
-    []
-   ],
-   "10001698": [
-    "Zsolt Lengyel",
-    65,
-    "Elland Whites",
-    "eng",
-    []
-   ],
-   "1023003003": [
-    "István Mezei",
-    65,
-    "Graz Storm",
-    "aut",
-    [
-     "individualistic"
-    ]
-   ],
-   "1023002001": [
-    "Barna Kiss",
-    65,
-    "Wolfsberg White-Black",
-    "aut",
-    []
-   ],
-   "10001747": [
-    "Endre Fodor",
-    65,
-    "Stockholm Black-Gold",
-    "swe",
+    "Ticino Black-White",
+    "sui",
     []
    ],
    "10001706": [
@@ -3504,12 +3446,73 @@
     "nor",
     []
    ],
+   "10001719": [
+    "Miklós Varga",
+    65,
+    "Trondheim White",
+    "nor",
+    [
+     "wasteful",
+     "individualistic"
+    ]
+   ],
+   "2313": [
+    "Roland Orbán",
+    65,
+    "Prague Red-White",
+    "cze",
+    []
+   ],
+   "10001698": [
+    "Zsolt Lengyel",
+    65,
+    "Elland Whites",
+    "eng",
+    []
+   ],
+   "1023002003": [
+    "Zsombor Vida",
+    65,
+    "Linz Black-White",
+    "aut",
+    []
+   ],
    "10001752": [
     "István Orsós",
     65,
     "Molde Blue",
     "nor",
     []
+   ],
+   "10001747": [
+    "Endre Fodor",
+    65,
+    "Stockholm Black-Gold",
+    "swe",
+    []
+   ],
+   "10001757": [
+    "Martin Szél",
+    64,
+    "Stavanger Vikings",
+    "nor",
+    []
+   ],
+   "10001723": [
+    "Miklós Botka",
+    64,
+    "Bern Young Lads",
+    "sui",
+    []
+   ],
+   "10001730": [
+    "Richárd Gyurcsó",
+    64,
+    "Jutland Black-Red",
+    "den",
+    [
+     "consistent"
+    ]
    ],
    "10001688": [
     "Milos Szántó",
@@ -3520,39 +3523,18 @@
      "individualistic"
     ]
    ],
-   "10001723": [
-    "Miklós Botka",
-    64,
-    "Bern Young Lads",
-    "sui",
-    []
-   ],
-   "2313": [
-    "Roland Orbán",
-    64,
-    "Brno Shooters",
-    "cze",
-    []
-   ],
-   "10001740": [
-    "Álmos Lengyel",
-    64,
-    "Antalya Coast",
-    "tur",
-    []
-   ],
-   "1023002003": [
-    "Zsombor Vida",
-    64,
-    "Linz Black-White",
-    "aut",
-    []
-   ],
-   "10001699": [
-    "Benedek Zsigmond",
+   "2320": [
+    "Krisztián Lázár",
     63,
-    "Rhine Red-Black",
-    "ger",
+    "Aba Elephants",
+    "nga",
+    []
+   ],
+   "10001717": [
+    "Vince Magyar",
+    63,
+    "Malmö Sky Blue",
+    "swe",
     []
    ],
    "10001702": [
@@ -3560,13 +3542,6 @@
     63,
     "Millionaires FC",
     "arg",
-    []
-   ],
-   "1023007005": [
-    "Zalán Bakos",
-    63,
-    "Linz Black-White",
-    "aut",
     []
    ],
    "10001727": [
@@ -3579,11 +3554,11 @@
      "consistent"
     ]
    ],
-   "2320": [
-    "Krisztián Lázár",
+   "10001699": [
+    "Benedek Zsigmond",
     63,
-    "Aba Elephants",
-    "nga",
+    "Rhine Red-Black",
+    "ger",
     []
    ],
    "10001732": [
@@ -3595,18 +3570,25 @@
      "consistent"
     ]
    ],
-   "1023003002": [
-    "Kevin Bakos",
-    63,
-    "Piraeus Red-White",
-    "gre",
-    []
-   ],
    "1023005004": [
     "Willi Király",
     63,
     "Brussels Yellow-Blue",
     "bel",
+    []
+   ],
+   "1023007005": [
+    "Zalán Bakos",
+    62,
+    "Linz Black-White",
+    "aut",
+    []
+   ],
+   "10001731": [
+    "Lénárd Berki",
+    62,
+    "Karviná City",
+    "cze",
     []
    ],
    "10001710": [
@@ -3618,44 +3600,12 @@
      "inconsistent"
     ]
    ],
-   "10001731": [
-    "Lénárd Berki",
+   "1023004006": [
+    "Péter Daróczi",
     62,
-    "Karviná City",
-    "cze",
+    "Wolfsberg White-Black",
+    "aut",
     []
-   ],
-   "2312": [
-    "Árpád Kiss",
-    62,
-    "Copenhagen White-Blue",
-    "den",
-    [
-     "consistent"
-    ]
-   ],
-   "1023005000": [
-    "Dávid Gyurcsó",
-    62,
-    "Borås Yellow-Black",
-    "swe",
-    []
-   ],
-   "10001694": [
-    "Mátyás Orosz",
-    61,
-    "Zürich Blue-White",
-    "sui",
-    []
-   ],
-   "1023004005": [
-    "Bendegúz Kondor",
-    61,
-    "Antalya Coast",
-    "tur",
-    [
-     "injuryProne"
-    ]
    ],
    "10001718": [
     "Gyula Hegyi",
@@ -3664,39 +3614,34 @@
     "sco",
     []
    ],
-   "1023006004": [
-    "Noel Jakab",
+   "1023003003": [
+    "István Mezei",
     61,
-    "Agrinio Green",
-    "gre",
+    "Eindhoven Bulbs",
+    "ned",
+    [
+     "individualistic"
+    ]
+   ],
+   "10001694": [
+    "Mátyás Orosz",
+    61,
+    "Zürich Blue-White",
+    "sui",
+    []
+   ],
+   "1023006002": [
+    "Patrik Hegedűs",
+    61,
+    "Lanarkshire Steel",
+    "sco",
     []
    ],
    "1023006000": [
     "Vencel Balla",
-    60,
+    61,
     "Crete Black-White",
     "gre",
-    []
-   ],
-   "10001755": [
-    "Attila Szalai",
-    60,
-    "Rotterdam Legion",
-    "ned",
-    []
-   ],
-   "10001757": [
-    "Martin Szél",
-    60,
-    "Lillestrøm Yellow",
-    "nor",
-    []
-   ],
-   "10001745": [
-    "Lajos Hahn",
-    60,
-    "Vienna Violets",
-    "aut",
     []
    ],
    "2316": [
@@ -3706,11 +3651,28 @@
     "sui",
     []
    ],
-   "1023004001": [
-    "Dorián Fazekas",
+   "1023007004": [
+    "Barna Gyurcsó",
     60,
-    "Stockholm Blue-Stripes",
-    "swe",
+    "Wolfsberg White-Black",
+    "aut",
+    [
+     "wasteful",
+     "injuryProne"
+    ]
+   ],
+   "10001755": [
+    "Attila Szalai",
+    60,
+    "Rotterdam Legion",
+    "ned",
+    []
+   ],
+   "1023006004": [
+    "Noel Jakab",
+    60,
+    "Agrinio Green",
+    "gre",
     []
    ],
    "10001734": [
@@ -3722,15 +3684,19 @@
      "injuryProne"
     ]
    ],
-   "1023007004": [
-    "Barna Gyurcsó",
+   "10001729": [
+    "Szilárd Szalai",
     60,
-    "Wolfsberg White-Black",
+    "Athens Shamrock",
+    "gre",
+    []
+   ],
+   "10001745": [
+    "Lajos Hahn",
+    60,
+    "Vienna Violets",
     "aut",
-    [
-     "wasteful",
-     "injuryProne"
-    ]
+    []
    ],
    "10001705": [
     "Ferenc Botka",
@@ -3748,11 +3714,11 @@
     "cze",
     []
    ],
-   "10001754": [
-    "György Balázs",
+   "1023005000": [
+    "Dávid Gyurcsó",
     59,
-    "Plzeň Brewers",
-    "cze",
+    "Zürich Blue-White",
+    "sui",
     []
    ],
    "10001725": [
@@ -3769,6 +3735,13 @@
     "bel",
     []
    ],
+   "1023003006": [
+    "Kende Pethő",
+    59,
+    "Crete Black-White",
+    "gre",
+    []
+   ],
    "1023004002": [
     "Gyula Orbán",
     59,
@@ -3778,11 +3751,57 @@
      "wasteful"
     ]
    ],
-   "1023006002": [
-    "Patrik Hegedűs",
+   "10001754": [
+    "György Balázs",
+    59,
+    "Plzeň Brewers",
+    "cze",
+    []
+   ],
+   "1023006005": [
+    "Gábor Fodor",
+    58,
+    "Agrinio Green",
+    "gre",
+    []
+   ],
+   "1023006003": [
+    "Krisztián Bencze",
+    58,
+    "Athens Eagles",
+    "gre",
+    [
+     "twelfthMan"
+    ]
+   ],
+   "1023004001": [
+    "Dorián Fazekas",
+    58,
+    "Stockholm Blue-Stripes",
+    "swe",
+    []
+   ],
+   "1023003002": [
+    "Kevin Bakos",
+    58,
+    "Piraeus Red-White",
+    "gre",
+    []
+   ],
+   "2312": [
+    "Árpád Kiss",
+    58,
+    "Silkeborg Green",
+    "den",
+    [
+     "consistent"
+    ]
+   ],
+   "10001751": [
+    "Bulcsú Boda",
     57,
-    "Ayrshire Blue-White",
-    "sco",
+    "Plzeň Brewers",
+    "cze",
     []
    ],
    "10001759": [
@@ -3793,13 +3812,6 @@
     [
      "inconsistent"
     ]
-   ],
-   "1023007001": [
-    "Botond Bese",
-    57,
-    "Salzburg Bulls",
-    "aut",
-    []
    ],
    "2318": [
     "Simon Major",
@@ -3812,20 +3824,6 @@
     "Endre Pap",
     57,
     "Crete Black-White",
-    "gre",
-    []
-   ],
-   "10001751": [
-    "Bulcsú Boda",
-    57,
-    "Plzeň Brewers",
-    "cze",
-    []
-   ],
-   "1023006005": [
-    "Gábor Fodor",
-    57,
-    "Agrinio Green",
     "gre",
     []
    ],
@@ -3854,14 +3852,12 @@
      "consistent"
     ]
    ],
-   "1023006003": [
-    "Krisztián Bencze",
-    54,
-    "Athens Eagles",
-    "gre",
-    [
-     "twelfthMan"
-    ]
+   "1023007001": [
+    "Botond Bese",
+    55,
+    "Salzburg Bulls",
+    "aut",
+    []
    ],
    "10001756": [
     "Endre Kocsis",
@@ -3879,13 +3875,6 @@
      "inconsistent"
     ]
    ],
-   "1023008005": [
-    "Olivér Lengyel",
-    53,
-    "Vienna Green-White",
-    "aut",
-    []
-   ],
    "10001741": [
     "Imre Szekeres",
     52,
@@ -3893,12 +3882,14 @@
     "ned",
     []
    ],
-   "1023006006": [
-    "Ákos Bencze",
+   "1023006001": [
+    "Nándor Rácz",
     52,
-    "Zürich Blue-White",
-    "sui",
-    []
+    "Trondheim White",
+    "nor",
+    [
+     "easilyTired"
+    ]
    ],
    "10001739": [
     "Árpád Lukács",
@@ -3909,36 +3900,41 @@
      "injuryProne"
     ]
    ],
+   "1023008005": [
+    "Olivér Lengyel",
+    52,
+    "Vienna Green-White",
+    "aut",
+    []
+   ],
+   "1023006006": [
+    "Ákos Bencze",
+    51,
+    "Zürich Blue-White",
+    "sui",
+    []
+   ],
+   "1023004000": [
+    "Zsolt Szabados",
+    51,
+    "Molde Blue",
+    "nor",
+    [
+     "injuryProne"
+    ]
+   ],
    "1023003004": [
     "Kende Szabados",
-    51,
+    50,
     "Zürich Hoppers",
     "sui",
     [
      "wasteful"
     ]
    ],
-   "1023006001": [
-    "Nándor Rácz",
-    50,
-    "Trondheim White",
-    "nor",
-    [
-     "easilyTired"
-    ]
-   ],
-   "1023004000": [
-    "Zsolt Szabados",
-    50,
-    "Arctic Gold",
-    "nor",
-    [
-     "injuryProne"
-    ]
-   ],
    "1023003000": [
     "Áron Réti",
-    49,
+    50,
     "Tyrol Green",
     "aut",
     [
@@ -3950,6 +3946,13 @@
     49,
     "Amsterdam Red-White",
     "ned",
+    []
+   ],
+   "1023005001": [
+    "Viktor Németh",
+    49,
+    "Canton Red",
+    "chn",
     []
    ],
    "1023010000": [
@@ -3978,13 +3981,6 @@
      "poorUnderPressure"
     ]
    ],
-   "1023005001": [
-    "Viktor Németh",
-    48,
-    "Canton Red",
-    "chn",
-    []
-   ],
    "1023005003": [
     "Hunor Török",
     48,
@@ -3999,15 +3995,6 @@
     "gre",
     []
    ],
-   "1023002004": [
-    "Kevin Botka",
-    47,
-    "Tayside Tangerines",
-    "sco",
-    [
-     "wasteful"
-    ]
-   ],
    "1023010003": [
     "Zoltán Gál",
     47,
@@ -4015,6 +4002,22 @@
     "rsa",
     [
      "twelfthMan"
+    ]
+   ],
+   "1023008003": [
+    "Lénárd Nyári",
+    46,
+    "Aarhus White-Blue",
+    "den",
+    []
+   ],
+   "1023002004": [
+    "Kevin Botka",
+    46,
+    "Edinburgh Greens",
+    "sco",
+    [
+     "wasteful"
     ]
    ],
    "1023010005": [
@@ -4025,13 +4028,6 @@
     [
      "inconsistent"
     ]
-   ],
-   "1023008003": [
-    "Lénárd Nyári",
-    45,
-    "Jutland Black-Red",
-    "den",
-    []
    ],
    "1023004003": [
     "Martin Mezei",
@@ -4049,25 +4045,25 @@
     "aut",
     []
    ],
-   "1023007003": [
-    "Dorián Bognár",
-    43,
-    "Athens Shamrock",
-    "gre",
-    []
-   ],
    "1023009006": [
     "Sándor Mészáros",
-    40,
+    41,
     "Prague Red-White",
     "cze",
     [
      "twelfthMan"
     ]
    ],
+   "1023007003": [
+    "Dorián Bognár",
+    41,
+    "Athens Shamrock",
+    "gre",
+    []
+   ],
    "1023009003": [
     "Attila Bartha",
-    39,
+    40,
     "Bruges Blue-Black",
     "bel",
     []
@@ -4088,13 +4084,6 @@
     "nor",
     []
    ],
-   "1023007002": [
-    "Loïc Balázs",
-    38,
-    "Famalicão Blue-White",
-    "por",
-    []
-   ],
    "1023009001": [
     "Gergely Lakatos",
     37,
@@ -4106,9 +4095,16 @@
    ],
    "1023008001": [
     "Domonkos Kardos",
-    35,
-    "Stockholm Black-Gold",
+    36,
+    "Söder Green",
     "swe",
+    []
+   ],
+   "1023007002": [
+    "Loïc Balázs",
+    35,
+    "Famalicão Blue-White",
+    "por",
     []
    ],
    "1023009000": [
@@ -4899,18 +4895,18 @@
      "easilyTired"
     ]
    ],
-   "1140002002": [
-    "Yves Muhizi",
-    37,
-    "Enugu Antelopes",
-    "nga",
-    []
-   ],
    "14012": [
     "Callixte Ngabo",
     36,
     "Casablanca Red",
     "mar",
+    []
+   ],
+   "1140002002": [
+    "Yves Muhizi",
+    36,
+    "Enugu Antelopes",
+    "nga",
     []
    ],
    "10011021": [
@@ -4929,7 +4925,7 @@
    ],
    "1140002001": [
     "Gaspard Kayitare",
-    34,
+    32,
     "Cairo Ceramic",
     "egy",
     [
@@ -4945,7 +4941,7 @@
    ],
    "1140003003": [
     "Oscar Mugabo",
-    30,
+    29,
     "New Taipei Ships FC",
     "tpe",
     [
@@ -4961,8 +4957,8 @@
    ],
    "1140002006": [
     "Abdoul Uwizeye",
-    26,
-    "Basel Red-Blue",
+    25,
+    "Zürich Hoppers",
     "sui",
     []
    ],
@@ -4971,15 +4967,6 @@
     24,
     "Sagamu Stars",
     "nga",
-    [
-     "inconsistent"
-    ]
-   ],
-   "1140002005": [
-    "Gaspard Mucyo",
-    24,
-    "Cairo Ceramic",
-    "egy",
     [
      "inconsistent"
     ]
@@ -4999,6 +4986,15 @@
     "Melbourne Sky Blue",
     "aus",
     []
+   ],
+   "1140002005": [
+    "Gaspard Mucyo",
+    23,
+    "Cairo Ceramic",
+    "egy",
+    [
+     "inconsistent"
+    ]
    ],
    "1140002004": [
     "Protais Bagabo",
@@ -5025,7 +5021,7 @@
    ],
    "1140004004": [
     "Sylvain Ngoga",
-    21,
+    20,
     "Rabat Army FC",
     "mar",
     [
@@ -5034,14 +5030,23 @@
    ],
    "1140003000": [
     "Alexis Turatsinze",
-    20,
+    19,
     "Lillestrøm Yellow",
     "nor",
     []
    ],
+   "1140004002": [
+    "Martin Mukama",
+    19,
+    "Stockholm Blue-Stripes",
+    "swe",
+    [
+     "injuryProne"
+    ]
+   ],
    "1140003001": [
     "Wilson Cyubahiro",
-    20,
+    17,
     "Berkane Orange",
     "mar",
     [
@@ -5050,20 +5055,11 @@
    ],
    "1140003006": [
     "Hassan Rurangwa",
-    20,
+    17,
     "Pretoria Brazilians",
     "rsa",
     [
      "consistent"
-    ]
-   ],
-   "1140004002": [
-    "Martin Mukama",
-    20,
-    "Stockholm Blue-Stripes",
-    "swe",
-    [
-     "injuryProne"
     ]
    ]
   },
@@ -5078,6 +5074,20 @@
      "ironMan"
     ]
    ],
+   "10010978": [
+    "Eugène Ishimwe",
+    61,
+    "Ismailia Yellow",
+    "egy",
+    []
+   ],
+   "10010966": [
+    "Gaston Murenzi",
+    60,
+    "Limpopo United",
+    "rsa",
+    []
+   ],
    "10010972": [
     "Pascal Rwatubyaye",
     60,
@@ -5085,27 +5095,18 @@
     "ecu",
     []
    ],
-   "14010": [
-    "Bonheur Munana",
-    59,
-    "Port Harcourt United",
-    "nga",
-    [
-     "wasteful"
-    ]
-   ],
-   "10010966": [
-    "Gaston Murenzi",
-    59,
-    "Limpopo United",
-    "rsa",
+   "10010980": [
+    "Émile Kayitare",
+    60,
+    "Rabat Sky Blue",
+    "mar",
     []
    ],
-   "10010985": [
-    "Fiacre Zigirinshuti",
-    58,
-    "Asunción White",
-    "par",
+   "14008": [
+    "Gustave Mazimpaka",
+    57,
+    "Jos Plateau FC",
+    "nga",
     []
    ],
    "14009": [
@@ -5117,18 +5118,11 @@
      "wasteful"
     ]
    ],
-   "10010978": [
-    "Eugène Ishimwe",
+   "10010985": [
+    "Fiacre Zigirinshuti",
     57,
-    "Giza Pyramids FC",
-    "egy",
-    []
-   ],
-   "14008": [
-    "Gustave Mazimpaka",
-    56,
-    "Jos Plateau FC",
-    "nga",
+    "Asunción White",
+    "par",
     []
    ],
    "10010970": [
@@ -5140,27 +5134,13 @@
      "consistent"
     ]
    ],
-   "10010977": [
-    "Ildephonse Gashumba",
-    56,
-    "Jos Plateau FC",
+   "14010": [
+    "Bonheur Munana",
+    55,
+    "Aba Elephants",
     "nga",
-    []
-   ],
-   "10010980": [
-    "Émile Kayitare",
-    56,
-    "Fès Maroon",
-    "mar",
-    []
-   ],
-   "10010982": [
-    "Elie Dusabimana",
-    56,
-    "Gangwon Orange",
-    "kor",
     [
-     "individualistic"
+     "wasteful"
     ]
    ],
    "14014": [
@@ -5181,20 +5161,6 @@
      "wasteful",
      "easilyTired"
     ]
-   ],
-   "10010974": [
-    "Olivier Umutoni",
-    55,
-    "Aba Elephants",
-    "nga",
-    []
-   ],
-   "10011005": [
-    "Alphonse Mukama",
-    54,
-    "Luque Blue-White",
-    "par",
-    []
    ],
    "14005": [
     "Claude Maniraguha",
@@ -5226,6 +5192,13 @@
     "nga",
     []
    ],
+   "10011005": [
+    "Alphonse Mukama",
+    53,
+    "Luque Blue-White",
+    "par",
+    []
+   ],
    "10010971": [
     "Bonheur Uwimana",
     53,
@@ -5235,6 +5208,13 @@
      "easilyTired"
     ]
    ],
+   "10010974": [
+    "Olivier Umutoni",
+    53,
+    "Sagamu Stars",
+    "nga",
+    []
+   ],
    "1140002002": [
     "Yves Muhizi",
     53,
@@ -5242,20 +5222,18 @@
     "nor",
     []
    ],
-   "14022": [
-    "Danny Rwatubyaye",
+   "10010977": [
+    "Ildephonse Gashumba",
     52,
-    "Stellenbosch Wine",
-    "rsa",
-    [
-     "wasteful"
-    ]
-   ],
-   "1140005003": [
-    "Évariste Niyitegeka",
-    51,
-    "Jos Plateau FC",
+    "Enugu Antelopes",
     "nga",
+    []
+   ],
+   "10010982": [
+    "Elie Dusabimana",
+    52,
+    "Incheon Blue",
+    "kor",
     [
      "individualistic"
     ]
@@ -5277,13 +5255,27 @@
     "nga",
     []
    ],
-   "1140002001": [
-    "Gaspard Kayitare",
+   "1140006000": [
+    "Vedaste Hitimana",
     50,
-    "Stellenbosch Wine",
-    "rsa",
+    "Cairo White Knights",
+    "egy",
+    []
+   ],
+   "10011018": [
+    "Honoré Rukundo",
+    50,
+    "Kaohsiung Defenders FC",
+    "tpe",
+    []
+   ],
+   "1140005005": [
+    "Kamali Irakoze",
+    50,
+    "Cairo Red",
+    "egy",
     [
-     "individualistic"
+     "easilyTired"
     ]
    ],
    "14003": [
@@ -5300,25 +5292,18 @@
     "col",
     []
    ],
-   "10010973": [
-    "Théoneste Twagirayezu",
-    50,
-    "Casablanca Red",
-    "mar",
-    []
-   ],
-   "10011018": [
-    "Honoré Rukundo",
-    50,
-    "Kaohsiung Defenders FC",
-    "tpe",
-    []
-   ],
    "14021": [
     "Laurent Muhire",
     50,
     "Limpopo United",
     "rsa",
+    []
+   ],
+   "10010973": [
+    "Théoneste Twagirayezu",
+    50,
+    "Casablanca Red",
+    "mar",
     []
    ],
    "10010979": [
@@ -5330,6 +5315,15 @@
      "poorUnderPressure"
     ]
    ],
+   "14022": [
+    "Danny Rwatubyaye",
+    50,
+    "Stellenbosch Wine",
+    "rsa",
+    [
+     "wasteful"
+    ]
+   ],
    "10010983": [
     "Vincent Nsengimana",
     50,
@@ -5338,13 +5332,6 @@
     [
      "poorUnderPressure"
     ]
-   ],
-   "14012": [
-    "Callixte Ngabo",
-    50,
-    "Trondheim White",
-    "nor",
-    []
    ],
    "10010995": [
     "Thierry Tuyizere",
@@ -5362,20 +5349,6 @@
      "wasteful"
     ]
    ],
-   "14020": [
-    "Elias Nsengiyumva",
-    49,
-    "Jos Plateau FC",
-    "nga",
-    []
-   ],
-   "10011025": [
-    "Damascène Havugimana",
-    49,
-    "Pretoria Brazilians",
-    "rsa",
-    []
-   ],
    "10010961": [
     "Danny Nyirinkwaya",
     49,
@@ -5385,61 +5358,24 @@
      "consistent"
     ]
    ],
-   "1140005005": [
-    "Kamali Irakoze",
+   "14020": [
+    "Elias Nsengiyumva",
     49,
-    "Cairo Red",
-    "egy",
-    [
-     "easilyTired"
-    ]
-   ],
-   "1140006006": [
-    "Bertrand Umutoni",
-    48,
-    "Asunción White",
-    "par",
-    []
-   ],
-   "14002": [
-    "Honoré Irakoze",
-    48,
-    "Kano Pillars",
+    "Jos Plateau FC",
     "nga",
     []
    ],
-   "14019": [
-    "Protais Kayitare",
+   "10011022": [
+    "Aimable Murenzi",
     48,
-    "Soweto Pirates",
-    "rsa",
-    []
+    "Cairo White Knights",
+    "egy",
+    [
+     "inconsistent"
+    ]
    ],
    "14007": [
     "Kennedy Shyaka",
-    48,
-    "Enugu Antelopes",
-    "nga",
-    []
-   ],
-   "1140003003": [
-    "Oscar Mugabo",
-    48,
-    "Casablanca Red",
-    "mar",
-    [
-     "easilyTired"
-    ]
-   ],
-   "14001": [
-    "Pascal Hitimana",
-    48,
-    "Giza Pyramids FC",
-    "egy",
-    []
-   ],
-   "10010991": [
-    "Gaston Uwizeye",
     48,
     "Enugu Antelopes",
     "nga",
@@ -5452,20 +5388,36 @@
     "egy",
     []
    ],
-   "10011033": [
-    "Cyprien Maniraguha",
+   "10010991": [
+    "Gaston Uwizeye",
     48,
-    "Giza Pyramids FC",
-    "egy",
+    "Enugu Antelopes",
+    "nga",
     []
    ],
-   "10011022": [
-    "Aimable Murenzi",
+   "14002": [
+    "Honoré Irakoze",
+    48,
+    "Kano Pillars",
+    "nga",
+    []
+   ],
+   "14016": [
+    "Patrick Nzeyimana",
     47,
-    "Cairo White Knights",
+    "Port Said Green",
     "egy",
     [
-     "inconsistent"
+     "consistent"
+    ]
+   ],
+   "1140005003": [
+    "Évariste Niyitegeka",
+    47,
+    "Enugu Antelopes",
+    "nga",
+    [
+     "individualistic"
     ]
    ],
    "1140004003": [
@@ -5473,6 +5425,29 @@
     47,
     "Aba Elephants",
     "nga",
+    []
+   ],
+   "10011021": [
+    "Ernest Ndikumana",
+    47,
+    "Cairo Red",
+    "egy",
+    []
+   ],
+   "10010992": [
+    "Justin Nzeyimana",
+    47,
+    "Soweto Pirates",
+    "rsa",
+    [
+     "injuryProne"
+    ]
+   ],
+   "10011025": [
+    "Damascène Havugimana",
+    47,
+    "Pretoria Brazilians",
+    "rsa",
     []
    ],
    "10010962": [
@@ -5484,15 +5459,6 @@
      "twelfthMan"
     ]
    ],
-   "10010992": [
-    "Justin Nzeyimana",
-    47,
-    "Soweto Pirates",
-    "rsa",
-    [
-     "injuryProne"
-    ]
-   ],
    "10011000": [
     "Lambert Rutayisire",
     47,
@@ -5502,33 +5468,17 @@
      "injuryProne"
     ]
    ],
-   "14016": [
-    "Patrick Nzeyimana",
-    47,
-    "Port Said Green",
-    "egy",
-    [
-     "consistent"
-    ]
-   ],
-   "10011038": [
-    "Dominique Tuyizere",
+   "14023": [
+    "Pierre Ntambara",
     46,
-    "Port Harcourt United",
-    "nga",
+    "Casablanca Red",
+    "mar",
     []
    ],
-   "10011001": [
-    "Émile Munyemana",
+   "14001": [
+    "Pascal Hitimana",
     46,
-    "Kano Pillars",
-    "nga",
-    []
-   ],
-   "10011021": [
-    "Ernest Ndikumana",
-    46,
-    "Cairo Red",
+    "Giza Pyramids FC",
     "egy",
     []
    ],
@@ -5540,13 +5490,6 @@
     [
      "consistent"
     ]
-   ],
-   "10010967": [
-    "Isaac Tuyizere",
-    46,
-    "Kano Pillars",
-    "nga",
-    []
    ],
    "10010975": [
     "Eric Gakwaya",
@@ -5567,11 +5510,48 @@
      "inconsistent"
     ]
    ],
-   "14023": [
-    "Pierre Ntambara",
+   "10010967": [
+    "Isaac Tuyizere",
     46,
-    "Casablanca Red",
+    "Kano Pillars",
+    "nga",
+    []
+   ],
+   "10011001": [
+    "Émile Munyemana",
+    46,
+    "Kano Pillars",
+    "nga",
+    []
+   ],
+   "10011037": [
+    "Obed Semivumbi",
+    46,
+    "Ismailia Yellow",
+    "egy",
+    []
+   ],
+   "10011038": [
+    "Dominique Tuyizere",
+    46,
+    "Port Harcourt United",
+    "nga",
+    []
+   ],
+   "1140003003": [
+    "Oscar Mugabo",
+    45,
+    "Casablanca Green",
     "mar",
+    [
+     "easilyTired"
+    ]
+   ],
+   "14019": [
+    "Protais Kayitare",
+    45,
+    "Soweto Pirates",
+    "rsa",
     []
    ],
    "10011030": [
@@ -5588,29 +5568,15 @@
     "nga",
     []
    ],
-   "10011037": [
-    "Obed Semivumbi",
-    45,
-    "Ismailia Yellow",
-    "egy",
-    []
-   ],
-   "1140006000": [
-    "Vedaste Hitimana",
-    45,
-    "Cairo Red",
-    "egy",
-    []
-   ],
    "1140005004": [
     "Gustave Nsabimana",
-    44,
-    "Ulsan Tigers",
+    45,
+    "Seoul Red-Black",
     "kor",
     []
    ],
-   "10011028": [
-    "Emmanuel Nyirinkwaya",
+   "10010984": [
+    "Bertrand Ndayisaba",
     44,
     "Cairo White Knights",
     "egy",
@@ -5625,12 +5591,35 @@
      "easilyTired"
     ]
    ],
-   "10010984": [
-    "Bertrand Ndayisaba",
+   "1140006006": [
+    "Bertrand Umutoni",
+    44,
+    "Luque Blue-White",
+    "par",
+    []
+   ],
+   "1140004006": [
+    "Maurice Nsengiyumva",
+    44,
+    "Harbour Sky Blue",
+    "aus",
+    []
+   ],
+   "10011033": [
+    "Cyprien Maniraguha",
     44,
     "Cairo White Knights",
     "egy",
     []
+   ],
+   "1140002001": [
+    "Gaspard Kayitare",
+    44,
+    "Tshwane United",
+    "rsa",
+    [
+     "individualistic"
+    ]
    ],
    "10011003": [
     "Bonheur Rukundo",
@@ -5646,31 +5635,6 @@
     "nor",
     []
    ],
-   "1140004006": [
-    "Maurice Nsengiyumva",
-    43,
-    "Harbour Sky Blue",
-    "aus",
-    []
-   ],
-   "1140004000": [
-    "Paul Bizimana",
-    42,
-    "Melbourne Navy",
-    "aus",
-    [
-     "wasteful"
-    ]
-   ],
-   "10011019": [
-    "Yves Turatsinze",
-    42,
-    "Rabat Sky Blue",
-    "mar",
-    [
-     "injuryProne"
-    ]
-   ],
    "14004": [
     "Fiacre Mugabo",
     42,
@@ -5685,13 +5649,6 @@
     "den",
     []
    ],
-   "1140005002": [
-    "Ange Uwizeye",
-    42,
-    "Sagamu Stars",
-    "nga",
-    []
-   ],
    "10010996": [
     "Djihad Mugisha",
     42,
@@ -5701,44 +5658,21 @@
      "poorUnderPressure"
     ]
    ],
-   "1140002006": [
-    "Abdoul Uwizeye",
+   "10011019": [
+    "Yves Turatsinze",
     42,
-    "Klokani Praha",
-    "cze",
-    []
-   ],
-   "10010990": [
-    "Théogène Uwitonze",
-    41,
-    "Vienna Violets",
-    "aut",
-    []
-   ],
-   "10011034": [
-    "Ildephonse Ngoga",
-    41,
-    "Ismailia Yellow",
-    "egy",
-    []
-   ],
-   "1140007000": [
-    "Salomon Munyemana",
-    41,
-    "Jutland Black-Red",
-    "den",
+    "Rabat Sky Blue",
+    "mar",
     [
-     "easilyTired"
+     "injuryProne"
     ]
    ],
-   "1140004005": [
-    "Ildephonse Safari",
-    41,
-    "Kano Pillars",
-    "nga",
-    [
-     "inconsistent"
-    ]
+   "14012": [
+    "Callixte Ngabo",
+    42,
+    "Trondheim White",
+    "nor",
+    []
    ],
    "10010960": [
     "Alexis Tuyisenge",
@@ -5756,6 +5690,43 @@
     "rsa",
     []
    ],
+   "10011028": [
+    "Emmanuel Nyirinkwaya",
+    41,
+    "Cairo White Knights",
+    "egy",
+    []
+   ],
+   "1140007000": [
+    "Salomon Munyemana",
+    41,
+    "Jutland Black-Red",
+    "den",
+    [
+     "easilyTired"
+    ]
+   ],
+   "10010990": [
+    "Théogène Uwitonze",
+    41,
+    "Vienna Violets",
+    "aut",
+    []
+   ],
+   "10011034": [
+    "Ildephonse Ngoga",
+    41,
+    "Ismailia Yellow",
+    "egy",
+    []
+   ],
+   "1140002006": [
+    "Abdoul Uwizeye",
+    41,
+    "Klokani Praha",
+    "cze",
+    []
+   ],
    "10011039": [
     "Kennedy Mugisha",
     40,
@@ -5763,23 +5734,12 @@
     "rsa",
     []
    ],
-   "1140002005": [
-    "Gaspard Mucyo",
+   "1140003000": [
+    "Alexis Turatsinze",
     40,
-    "Cairo Ceramic",
-    "egy",
-    [
-     "inconsistent"
-    ]
-   ],
-   "1140006002": [
-    "Oscar Uwimana",
-    40,
-    "Cairo White Knights",
-    "egy",
-    [
-     "inconsistent"
-    ]
+    "Lillestrøm Yellow",
+    "nor",
+    []
    ],
    "1140003005": [
     "Bonheur Ngoga",
@@ -5788,37 +5748,30 @@
     "rsa",
     []
    ],
-   "10011036": [
-    "Isaac Sugira",
-    39,
-    "Casablanca Green",
-    "mar",
+   "1140004000": [
+    "Paul Bizimana",
+    40,
+    "Gosford Mariners",
+    "aus",
     [
-     "easilyTired"
+     "wasteful"
     ]
-   ],
-   "10011009": [
-    "Ulrich Sugira",
-    39,
-    "Limpopo United",
-    "rsa",
-    []
-   ],
-   "1140005000": [
-    "Emmanuel Rugamba",
-    39,
-    "Sagamu Stars",
-    "nga",
-    []
    ],
    "1140004004": [
     "Sylvain Ngoga",
-    39,
+    40,
     "Rabat Army FC",
     "mar",
     [
      "individualistic"
     ]
+   ],
+   "1140005000": [
+    "Emmanuel Rugamba",
+    40,
+    "Sagamu Stars",
+    "nga",
+    []
    ],
    "1140008001": [
     "Fabrice Nibishaka",
@@ -5827,34 +5780,34 @@
     "chn",
     []
    ],
-   "10011015": [
-    "Bertrand Twahirwa",
-    38,
-    "Aba Elephants",
-    "nga",
+   "10011009": [
+    "Ulrich Sugira",
+    39,
+    "Limpopo United",
+    "rsa",
+    []
+   ],
+   "10011036": [
+    "Isaac Sugira",
+    39,
+    "Casablanca Red",
+    "mar",
     [
-     "twelfthMan"
+     "easilyTired"
     ]
    ],
-   "1140003000": [
-    "Alexis Turatsinze",
-    38,
-    "Lillestrøm Yellow",
-    "nor",
-    []
-   ],
-   "10010968": [
-    "Obed Munyemana",
-    38,
-    "Casablanca Green",
-    "mar",
-    []
-   ],
-   "1140004001": [
-    "Maurice Sebanani",
-    38,
+   "1140005002": [
+    "Ange Uwizeye",
+    39,
     "Sagamu Stars",
     "nga",
+    []
+   ],
+   "1140002005": [
+    "Gaspard Mucyo",
+    38,
+    "Cairo Ceramic",
+    "egy",
     [
      "inconsistent"
     ]
@@ -5868,10 +5821,51 @@
      "injuryProne"
     ]
    ],
-   "1140002004": [
-    "Protais Bagabo",
+   "10011015": [
+    "Bertrand Twahirwa",
+    38,
+    "Aba Elephants",
+    "nga",
+    [
+     "twelfthMan"
+    ]
+   ],
+   "1140006002": [
+    "Oscar Uwimana",
+    38,
+    "Cairo White Knights",
+    "egy",
+    [
+     "inconsistent"
+    ]
+   ],
+   "10010968": [
+    "Obed Munyemana",
+    38,
+    "Casablanca Green",
+    "mar",
+    []
+   ],
+   "1140007004": [
+    "Honoré Mugabo",
     37,
-    "Casablanca Red",
+    "Rabat Sky Blue",
+    "mar",
+    []
+   ],
+   "1140004005": [
+    "Ildephonse Safari",
+    37,
+    "Port Harcourt United",
+    "nga",
+    [
+     "inconsistent"
+    ]
+   ],
+   "10011023": [
+    "Théoneste Mutabazi",
+    37,
+    "Rabat Sky Blue",
     "mar",
     []
    ],
@@ -5891,26 +5885,21 @@
      "twelfthMan"
     ]
    ],
-   "10011023": [
-    "Théoneste Mutabazi",
-    37,
-    "Rabat Sky Blue",
-    "mar",
-    []
-   ],
-   "1140007003": [
-    "Cyprien Uwitonze",
-    37,
-    "Pretoria Brazilians",
-    "rsa",
-    []
-   ],
-   "14013": [
-    "Yves Imanishimwe",
+   "10011017": [
+    "Alphonse Rugira",
     36,
-    "Giza Pyramids FC",
-    "egy",
+    "Arctic Gold",
+    "nor",
     []
+   ],
+   "1140004001": [
+    "Maurice Sebanani",
+    36,
+    "Sagamu Stars",
+    "nga",
+    [
+     "inconsistent"
+    ]
    ],
    "10011014": [
     "Pierre Tuyisenge",
@@ -5921,34 +5910,27 @@
      "injuryProne"
     ]
    ],
-   "1140007004": [
-    "Honoré Mugabo",
+   "14013": [
+    "Yves Imanishimwe",
     36,
-    "Rabat Sky Blue",
-    "mar",
+    "Giza Pyramids FC",
+    "egy",
     []
-   ],
-   "10011017": [
-    "Alphonse Rugira",
-    36,
-    "Arctic Gold",
-    "nor",
-    []
-   ],
-   "1140010006": [
-    "Eliezer Niyigena",
-    35,
-    "Soweto Chiefs",
-    "rsa",
-    [
-     "twelfthMan"
-    ]
    ],
    "10010993": [
     "Protais Ndayisaba",
     35,
     "Casablanca Green",
     "mar",
+    [
+     "twelfthMan"
+    ]
+   ],
+   "1140010006": [
+    "Eliezer Niyigena",
+    35,
+    "Soweto Chiefs",
+    "rsa",
     [
      "twelfthMan"
     ]
@@ -5960,24 +5942,6 @@
     "egy",
     []
    ],
-   "1140003006": [
-    "Hassan Rurangwa",
-    35,
-    "Borås Yellow-Black",
-    "swe",
-    [
-     "consistent"
-    ]
-   ],
-   "1140003001": [
-    "Wilson Cyubahiro",
-    34,
-    "Berkane Orange",
-    "mar",
-    [
-     "poorUnderPressure"
-    ]
-   ],
    "10011010": [
     "Ismael Sibomana",
     34,
@@ -5987,11 +5951,11 @@
      "easilyTired"
     ]
    ],
-   "1140007001": [
-    "Fiacre Mudahinyuka",
+   "1140007003": [
+    "Cyprien Uwitonze",
     34,
-    "Casablanca Red",
-    "mar",
+    "Pretoria Brazilians",
+    "rsa",
     []
    ],
    "1140006003": [
@@ -6002,6 +5966,13 @@
     [
      "wasteful"
     ]
+   ],
+   "1140007001": [
+    "Fiacre Mudahinyuka",
+    32,
+    "Casablanca Green",
+    "mar",
+    []
    ],
    "1140007005": [
     "Lambert Hategekimana",
@@ -6026,6 +5997,13 @@
     "mar",
     []
    ],
+   "1140002004": [
+    "Protais Bagabo",
+    31,
+    "Casablanca Red",
+    "mar",
+    []
+   ],
    "1140005001": [
     "Pacifique Habimana",
     31,
@@ -6033,12 +6011,23 @@
     "nga",
     []
    ],
-   "1140008006": [
-    "Gaston Semanza",
+   "1140003001": [
+    "Wilson Cyubahiro",
     30,
-    "Enugu Antelopes",
-    "nga",
-    []
+    "Rabat Army FC",
+    "mar",
+    [
+     "poorUnderPressure"
+    ]
+   ],
+   "1140003006": [
+    "Hassan Rurangwa",
+    29,
+    "Gothenburg Angels",
+    "swe",
+    [
+     "consistent"
+    ]
    ],
    "10011035": [
     "Thierry Bimenyimana",
@@ -6058,8 +6047,8 @@
    ],
    "1140007002": [
     "Gérard Maniraguha",
-    29,
-    "Rabat Army FC",
+    28,
+    "Casablanca Red",
     "mar",
     [
      "injuryProne"
@@ -6072,9 +6061,16 @@
     "rsa",
     []
    ],
+   "1140008006": [
+    "Gaston Semanza",
+    28,
+    "Enugu Antelopes",
+    "nga",
+    []
+   ],
    "1140009004": [
     "Jackson Mutsinzi",
-    23,
+    24,
     "Casablanca Red",
     "mar",
     []
@@ -6102,22 +6098,22 @@
    ],
    "1140009006": [
     "Fiacre Nshimiyimana",
-    20,
+    19,
     "Chengdu Phoenix",
     "chn",
     []
    ],
    "1140010002": [
     "Kennedy Munyaneza",
-    20,
-    "Limpopo United",
+    17,
+    "Stellenbosch Wine",
     "rsa",
     []
    ],
    "1140010003": [
     "Xavier Karekezi",
-    20,
-    "Soweto Pirates",
+    13,
+    "Limpopo United",
     "rsa",
     [
      "inconsistent"
@@ -6932,7 +6928,7 @@
    ],
    "1001002003": [
     "Arben Shtjefni",
-    53,
+    52,
     "Glasgow Green",
     "sco",
     [
@@ -6946,18 +6942,18 @@
     "sco",
     []
    ],
+   "1001002005": [
+    "Enis Kristo",
+    48,
+    "Klokani Praha",
+    "cze",
+    []
+   ],
    "1001002002": [
     "Fatjon Muça",
     45,
     "Brøndby Yellow",
     "den",
-    []
-   ],
-   "1001002005": [
-    "Enis Kristo",
-    45,
-    "Karviná City",
-    "cze",
     []
    ],
    "1001004001": [
@@ -7011,8 +7007,8 @@
    ],
    "1001003006": [
     "Nedim Tahiri",
-    32,
-    "Lucerne Blue-White",
+    31,
+    "St. Gallen Green-White",
     "sui",
     []
    ],
@@ -7049,7 +7045,7 @@
    ],
    "1001003002": [
     "Elton Luka",
-    25,
+    24,
     "Ticino Black-White",
     "sui",
     [
@@ -7090,6 +7086,13 @@
      "inconsistent"
     ]
    ],
+   "10000002": [
+    "Bekim Krasniqi",
+    76,
+    "Forest Reds",
+    "eng",
+    []
+   ],
    "108": [
     "Florian Bajrami",
     75,
@@ -7098,20 +7101,6 @@
     [
      "poorUnderPressure"
     ]
-   ],
-   "10000002": [
-    "Bekim Krasniqi",
-    75,
-    "Brentside Bees",
-    "eng",
-    []
-   ],
-   "10000020": [
-    "Blendi Dema",
-    75,
-    "Aston Vanilla",
-    "eng",
-    []
    ],
    "103": [
     "Kreshnik Tahiri",
@@ -7138,22 +7127,40 @@
      "poorUnderPressure"
     ]
    ],
+   "10000064": [
+    "Klevis Shtjefni",
+    74,
+    "Sivas Red-White",
+    "tur",
+    [
+     "hothead",
+     "poorUnderPressure"
+    ]
+   ],
+   "10000020": [
+    "Blendi Dema",
+    73,
+    "Aston Vanilla",
+    "eng",
+    []
+   ],
    "10000024": [
     "Kristjan Çami",
-    74,
+    73,
     "Charleroi Zebras",
     "bel",
     [
      "easilyTired"
     ]
    ],
-   "10000033": [
-    "Bledar Çami",
-    74,
-    "Kadıköy Canaries",
-    "tur",
+   "1001002006": [
+    "Berat Hysi",
+    72,
+    "Crete Black-White",
+    "gre",
     [
-     "hothead"
+     "hothead",
+     "easilyTired"
     ]
    ],
    "107": [
@@ -7172,21 +7179,30 @@
     "tur",
     []
    ],
-   "10000017": [
-    "Ylber Rexhepi",
-    72,
-    "Pretoria Brazilians",
-    "rsa",
-    [
-     "consistent"
-    ]
-   ],
    "10000019": [
     "Florian Kola",
     72,
     "Crete Black-White",
     "gre",
     []
+   ],
+   "10000033": [
+    "Bledar Çami",
+    72,
+    "Istanbul Lions",
+    "tur",
+    [
+     "hothead"
+    ]
+   ],
+   "10000017": [
+    "Ylber Rexhepi",
+    71,
+    "Pretoria Brazilians",
+    "rsa",
+    [
+     "consistent"
+    ]
    ],
    "10000022": [
     "Pandeli Cani",
@@ -7241,15 +7257,6 @@
     "gre",
     []
    ],
-   "1001002003": [
-    "Arben Shtjefni",
-    69,
-    "Thessaloniki Yellow",
-    "gre",
-    [
-     "inconsistent"
-    ]
-   ],
    "106": [
     "Gentian Leka",
     69,
@@ -7272,18 +7279,9 @@
    "10000018": [
     "Orges Ndoja",
     69,
-    "Brussels Purple",
-    "bel",
+    "Ostrava Miners",
+    "cze",
     []
-   ],
-   "1001002006": [
-    "Berat Hysi",
-    69,
-    "Crete Black-White",
-    "gre",
-    [
-     "easilyTired"
-    ]
    ],
    "10000027": [
     "Kastriot Zeneli",
@@ -7299,18 +7297,18 @@
     "sui",
     []
    ],
-   "10000030": [
-    "Orgest Ibrahimi",
-    68,
-    "Brno City",
-    "cze",
-    []
-   ],
    "10000031": [
     "Ergys Shkreli",
     68,
     "Trondheim White",
     "nor",
+    []
+   ],
+   "10000030": [
+    "Orgest Ibrahimi",
+    68,
+    "Brno City",
+    "cze",
     []
    ],
    "10000008": [
@@ -7345,13 +7343,6 @@
      "wasteful"
     ]
    ],
-   "10000043": [
-    "Myrto Peqini",
-    67,
-    "Hartberg Blue",
-    "aut",
-    []
-   ],
    "120": [
     "Frederik Elezi",
     66,
@@ -7375,19 +7366,21 @@
     "sui",
     []
    ],
-   "10000048": [
-    "Blendi Mici",
-    66,
-    "Anatolia United",
-    "tur",
-    []
-   ],
    "10000050": [
     "Ilir Lushtaku",
     66,
     "Vienna Violets",
     "aut",
     []
+   ],
+   "1001002003": [
+    "Arben Shtjefni",
+    65,
+    "Thessaloniki Black-White",
+    "gre",
+    [
+     "inconsistent"
+    ]
    ],
    "10000016": [
     "Arben Bylyku",
@@ -7396,10 +7389,10 @@
     "gre",
     []
    ],
-   "10000054": [
-    "Albert Peqini",
-    64,
-    "Lillestrøm Yellow",
+   "10000048": [
+    "Blendi Mici",
+    65,
+    "Arctic Gold",
     "nor",
     []
    ],
@@ -7412,14 +7405,33 @@
      "poorUnderPressure"
     ]
    ],
-   "10000064": [
-    "Klevis Shtjefni",
+   "10000061": [
+    "Adrian Haxhiu",
     64,
-    "Stockholm Blue-Stripes",
-    "swe",
-    [
-     "easilyTired"
-    ]
+    "Glasgow Blue",
+    "sco",
+    []
+   ],
+   "10000043": [
+    "Myrto Peqini",
+    64,
+    "Glasgow Green",
+    "sco",
+    []
+   ],
+   "116": [
+    "Xhevahir Kodra",
+    63,
+    "Arctic Gold",
+    "nor",
+    []
+   ],
+   "1001002005": [
+    "Enis Kristo",
+    63,
+    "Copenhagen White-Blue",
+    "den",
+    []
    ],
    "10000005": [
     "Qazim Çela",
@@ -7430,13 +7442,6 @@
      "twelfthMan"
     ]
    ],
-   "116": [
-    "Xhevahir Kodra",
-    63,
-    "Arctic Gold",
-    "nor",
-    []
-   ],
    "10000041": [
     "Mark Nako",
     63,
@@ -7446,12 +7451,14 @@
      "inconsistent"
     ]
    ],
-   "119": [
-    "Petrit Hajdari",
+   "10000052": [
+    "Adrian Lala",
     62,
-    "Silkeborg Green",
-    "den",
-    []
+    "Ayrshire Blue-White",
+    "sco",
+    [
+     "easilyTired"
+    ]
    ],
    "10000028": [
     "Besart Shala",
@@ -7481,30 +7488,12 @@
     "sui",
     []
    ],
-   "10000063": [
-    "Klaus Nikolli",
+   "119": [
+    "Petrit Hajdari",
     62,
-    "Charleroi Zebras",
-    "bel",
+    "Silkeborg Green",
+    "den",
     []
-   ],
-   "10000052": [
-    "Adrian Lala",
-    62,
-    "Ayrshire Blue-White",
-    "sco",
-    [
-     "easilyTired"
-    ]
-   ],
-   "10000068": [
-    "Rei Rrapaj",
-    61,
-    "Plzeň Brewers",
-    "cze",
-    [
-     "individualistic"
-    ]
    ],
    "104": [
     "Amir Cani",
@@ -7513,34 +7502,18 @@
     "fra",
     []
    ],
-   "10000066": [
-    "Besmir Sula",
+   "1001006004": [
+    "Nedim Rrapaj",
     61,
-    "Alpha Olomouc",
-    "cze",
-    [
-     "consistent"
-    ]
+    "Brussels Purple",
+    "bel",
+    []
    ],
    "122": [
     "Jetmir Peqini",
     61,
     "Brno City",
     "cze",
-    []
-   ],
-   "10000061": [
-    "Adrian Haxhiu",
-    61,
-    "Glasgow Blue",
-    "sco",
-    []
-   ],
-   "1001002005": [
-    "Enis Kristo",
-    61,
-    "Copenhagen White-Blue",
-    "den",
     []
    ],
    "10000011": [
@@ -7550,25 +7523,11 @@
     "sui",
     []
    ],
-   "10000013": [
-    "Alban Neziri",
-    60,
-    "Vienna Green-White",
-    "aut",
-    []
-   ],
-   "1001002002": [
-    "Fatjon Muça",
-    60,
-    "FC Club Zlín",
-    "cze",
-    []
-   ],
-   "1001006004": [
-    "Nedim Rrapaj",
-    60,
-    "Brussels Purple",
-    "bel",
+   "10000054": [
+    "Albert Peqini",
+    61,
+    "Lillestrøm Yellow",
+    "nor",
     []
    ],
    "10000023": [
@@ -7578,11 +7537,11 @@
     "cze",
     []
    ],
-   "10000071": [
-    "Kreshnik Zani",
+   "10000066": [
+    "Besmir Sula",
     60,
-    "Athens Eagles",
-    "gre",
+    "Alpha Olomouc",
+    "cze",
     [
      "consistent"
     ]
@@ -7596,21 +7555,28 @@
      "individualistic"
     ]
    ],
+   "10000013": [
+    "Alban Neziri",
+    60,
+    "Vienna Green-White",
+    "aut",
+    []
+   ],
+   "10000068": [
+    "Rei Rrapaj",
+    60,
+    "Plzeň Brewers",
+    "cze",
+    [
+     "individualistic"
+    ]
+   ],
    "10000004": [
     "Myrto Mehmeti",
     59,
     "Plzeň Brewers",
     "cze",
     []
-   ],
-   "1001004001": [
-    "Renato Zeneli",
-    59,
-    "Salzburg Bulls",
-    "aut",
-    [
-     "injuryProne"
-    ]
    ],
    "1001006001": [
     "Julian Berisha",
@@ -7619,11 +7585,11 @@
     "cze",
     []
    ],
-   "10000074": [
-    "Fatjon Gjergji",
+   "10000063": [
+    "Klaus Nikolli",
     59,
-    "Lillestrøm Yellow",
-    "nor",
+    "Mechelen Red-Yellow",
+    "bel",
     []
    ],
    "10000057": [
@@ -7634,6 +7600,13 @@
     [
      "consistent"
     ]
+   ],
+   "10000074": [
+    "Fatjon Gjergji",
+    59,
+    "Lillestrøm Yellow",
+    "nor",
+    []
    ],
    "10000007": [
     "Julian Marku",
@@ -7651,25 +7624,20 @@
     "aut",
     []
    ],
+   "1001004000": [
+    "Marash Gashi",
+    57,
+    "Jablonec Glassmakers",
+    "cze",
+    [
+     "twelfthMan"
+    ]
+   ],
    "10000053": [
     "Taulant Çaushi",
     57,
     "Basel Red-Blue",
     "sui",
-    []
-   ],
-   "1001006003": [
-    "Blerim Rama",
-    56,
-    "Crete Black-White",
-    "gre",
-    []
-   ],
-   "1001007003": [
-    "Berat Bega",
-    56,
-    "Silkeborg Green",
-    "den",
     []
    ],
    "10000025": [
@@ -7679,18 +7647,45 @@
     "bel",
     []
    ],
-   "1001003003": [
-    "Dritan Dema",
+   "1001004001": [
+    "Renato Zeneli",
     56,
-    "Glasgow Green",
-    "sco",
-    []
+    "Salzburg Bulls",
+    "aut",
+    [
+     "injuryProne"
+    ]
    ],
    "121": [
     "Besnik Zeneli",
     56,
     "Brøndby Yellow",
     "den",
+    [
+     "wasteful"
+    ]
+   ],
+   "1001007003": [
+    "Berat Bega",
+    56,
+    "Silkeborg Green",
+    "den",
+    []
+   ],
+   "10000071": [
+    "Kreshnik Zani",
+    56,
+    "Athens Shamrock",
+    "gre",
+    [
+     "consistent"
+    ]
+   ],
+   "1001006000": [
+    "Ergys Ajazi",
+    55,
+    "Basel Red-Blue",
+    "sui",
     [
      "wasteful"
     ]
@@ -7704,30 +7699,12 @@
      "consistent"
     ]
    ],
-   "10000056": [
-    "Taulant Ajazi",
+   "1001002002": [
+    "Fatjon Muça",
     55,
-    "Zürich Hoppers",
-    "sui",
+    "Hradec Lions",
+    "cze",
     []
-   ],
-   "1001006000": [
-    "Ergys Ajazi",
-    55,
-    "Basel Red-Blue",
-    "sui",
-    [
-     "wasteful"
-    ]
-   ],
-   "1001005003": [
-    "Berat Gjini",
-    55,
-    "Söder Green",
-    "swe",
-    [
-     "poorUnderPressure"
-    ]
    ],
    "10000072": [
     "Kreshnik Papa",
@@ -7738,23 +7715,6 @@
      "easilyTired"
     ]
    ],
-   "1001004002": [
-    "Rexhep Aliji",
-    55,
-    "Rabat Sky Blue",
-    "mar",
-    [
-     "wasteful",
-     "twelfthMan"
-    ]
-   ],
-   "10000075": [
-    "Odise Sula",
-    55,
-    "Guimarães White-Black",
-    "por",
-    []
-   ],
    "123": [
     "Ergys Elezi",
     55,
@@ -7764,27 +7724,32 @@
      "easilyTired"
     ]
    ],
+   "10000075": [
+    "Odise Sula",
+    55,
+    "Guimarães White-Black",
+    "por",
+    []
+   ],
+   "10000056": [
+    "Taulant Ajazi",
+    55,
+    "Zürich Hoppers",
+    "sui",
+    []
+   ],
+   "1001004004": [
+    "Orges Basha",
+    54,
+    "Soweto Chiefs",
+    "rsa",
+    []
+   ],
    "10000062": [
     "Muhamet Basha",
     54,
     "Incheon Blue",
     "kor",
-    []
-   ],
-   "1001004000": [
-    "Marash Gashi",
-    54,
-    "Brno Shooters",
-    "cze",
-    [
-     "twelfthMan"
-    ]
-   ],
-   "1001003000": [
-    "Gezim Jashari",
-    54,
-    "Vienna Green-White",
-    "aut",
     []
    ],
    "10000021": [
@@ -7828,20 +7793,6 @@
      "injuryProne"
     ]
    ],
-   "10000051": [
-    "Orges Gega",
-    52,
-    "FC Blšany",
-    "cze",
-    []
-   ],
-   "1001004004": [
-    "Orges Basha",
-    52,
-    "Limpopo United",
-    "rsa",
-    []
-   ],
    "10000045": [
     "Mario Duka",
     52,
@@ -7849,27 +7800,67 @@
     "sco",
     []
    ],
+   "1001005003": [
+    "Berat Gjini",
+    52,
+    "Söder Green",
+    "swe",
+    [
+     "poorUnderPressure"
+    ]
+   ],
+   "1001004002": [
+    "Rexhep Aliji",
+    52,
+    "Rabat Sky Blue",
+    "mar",
+    [
+     "wasteful",
+     "twelfthMan"
+    ]
+   ],
+   "10000051": [
+    "Orges Gega",
+    52,
+    "FC Blšany",
+    "cze",
+    []
+   ],
+   "1001006003": [
+    "Blerim Rama",
+    52,
+    "Crete Black-White",
+    "gre",
+    []
+   ],
+   "1001003003": [
+    "Dritan Dema",
+    52,
+    "Glasgow Green",
+    "sco",
+    []
+   ],
    "1001006002": [
     "Liridon Luka",
     52,
-    "Vienna Violets",
+    "Graz Storm",
     "aut",
     [
      "easilyTired"
     ]
-   ],
-   "1001007005": [
-    "Ylber Lami",
-    51,
-    "Trondheim White",
-    "nor",
-    []
    ],
    "10000065": [
     "Eriol Meta",
     51,
     "Karviná City",
     "cze",
+    []
+   ],
+   "1001003000": [
+    "Gezim Jashari",
+    51,
+    "Salzburg Bulls",
+    "aut",
     []
    ],
    "10000046": [
@@ -7879,13 +7870,6 @@
     "den",
     []
    ],
-   "1001006006": [
-    "Arben Gega",
-    51,
-    "Asunción Red-Blue",
-    "par",
-    []
-   ],
    "101": [
     "Lorenc Gjoka",
     51,
@@ -7893,21 +7877,21 @@
     "sco",
     []
    ],
+   "1001006006": [
+    "Arben Gega",
+    51,
+    "Asunción Red-Blue",
+    "par",
+    []
+   ],
    "1001007004": [
     "Eltion Dosti",
-    51,
+    50,
     "Ayrshire Blue-White",
     "sco",
     [
      "easilyTired"
     ]
-   ],
-   "1001003006": [
-    "Nedim Tahiri",
-    50,
-    "Glasgow Green",
-    "sco",
-    []
    ],
    "10000059": [
     "Rei Kastrati",
@@ -7927,7 +7911,7 @@
    ],
    "1001007001": [
     "Migjen Dervishi",
-    50,
+    49,
     "Stavanger Vikings",
     "nor",
     []
@@ -7939,20 +7923,21 @@
     "sui",
     []
    ],
-   "1001005005": [
-    "Albert Cani",
-    49,
-    "Farum Tigers",
-    "den",
+   "1001007005": [
+    "Ylber Lami",
+    48,
+    "Trondheim White",
+    "nor",
     []
    ],
-   "1001008003": [
-    "Robert Shkreli",
-    49,
-    "Athens Shamrock",
-    "gre",
+   "1001002001": [
+    "Nedim Mema",
+    48,
+    "Glasgow Blue",
+    "sco",
     [
-     "inconsistent"
+     "wasteful",
+     "twelfthMan"
     ]
    ],
    "113": [
@@ -7962,21 +7947,20 @@
     "cze",
     []
    ],
-   "1001005002": [
-    "Ismail Qosja",
-    47,
-    "Edinburgh Maroon",
-    "sco",
+   "1001008003": [
+    "Robert Shkreli",
+    48,
+    "Athens Shamrock",
+    "gre",
     [
-     "wasteful",
      "inconsistent"
     ]
    ],
-   "10000058": [
-    "Elvis Deda",
+   "1001005001": [
+    "Rey Perolli",
     47,
-    "Thessaloniki Yellow",
-    "gre",
+    "Silkeborg Green",
+    "den",
     []
    ],
    "10000039": [
@@ -7986,29 +7970,26 @@
     "sco",
     []
    ],
-   "1001003004": [
-    "Albert Bajrami",
-    46,
-    "Arctic Gold",
-    "nor",
+   "10000058": [
+    "Elvis Deda",
+    47,
+    "Thessaloniki Yellow",
+    "gre",
     []
    ],
-   "1001005001": [
-    "Rey Perolli",
+   "1001003006": [
+    "Nedim Tahiri",
     46,
-    "Silkeborg Green",
-    "den",
-    []
-   ],
-   "1001002001": [
-    "Nedim Mema",
-    46,
-    "Glasgow Blue",
+    "Lanarkshire Steel",
     "sco",
-    [
-     "wasteful",
-     "twelfthMan"
-    ]
+    []
+   ],
+   "1001009004": [
+    "Elvis Gjoka",
+    45,
+    "Zürich Blue-White",
+    "sui",
+    []
    ],
    "10000073": [
     "Julian Sadiku",
@@ -8019,16 +8000,33 @@
      "injuryProne"
     ]
    ],
-   "1001009004": [
-    "Elvis Gjoka",
+   "1001005002": [
+    "Ismail Qosja",
     45,
-    "Zürich Blue-White",
-    "sui",
+    "Edinburgh Maroon",
+    "sco",
+    [
+     "wasteful",
+     "inconsistent"
+    ]
+   ],
+   "1001005005": [
+    "Albert Cani",
+    44,
+    "Farum Tigers",
+    "den",
+    []
+   ],
+   "10000076": [
+    "Albert Gashi",
+    44,
+    "Bosphorus Eagles",
+    "tur",
     []
    ],
    "1001008001": [
     "Bekim Islami",
-    45,
+    44,
     "Bern Young Lads",
     "sui",
     []
@@ -8040,36 +8038,6 @@
     "aut",
     []
    ],
-   "1001003002": [
-    "Elton Luka",
-    44,
-    "Bern Young Lads",
-    "sui",
-    [
-     "twelfthMan"
-    ]
-   ],
-   "10000076": [
-    "Albert Gashi",
-    44,
-    "Bosphorus Eagles",
-    "tur",
-    []
-   ],
-   "1001004003": [
-    "Taulant Balliu",
-    43,
-    "Glasgow Green",
-    "sco",
-    []
-   ],
-   "1001008005": [
-    "Kristjan Çela",
-    43,
-    "Port Harcourt United",
-    "nga",
-    []
-   ],
    "1001006005": [
     "Julian Deda",
     43,
@@ -8079,11 +8047,18 @@
      "twelfthMan"
     ]
    ],
-   "1001003005": [
-    "Valon Ibrahimi",
-    42,
-    "Graz Storm",
-    "aut",
+   "1001003004": [
+    "Albert Bajrami",
+    43,
+    "Arctic Gold",
+    "nor",
+    []
+   ],
+   "1001008005": [
+    "Kristjan Çela",
+    43,
+    "Port Harcourt United",
+    "nga",
     []
    ],
    "10000070": [
@@ -8111,11 +8086,36 @@
      "twelfthMan"
     ]
    ],
+   "1001004003": [
+    "Taulant Balliu",
+    41,
+    "Glasgow Green",
+    "sco",
+    []
+   ],
    "1001007002": [
     "Renato Lleshi",
-    40,
+    39,
     "Silkeborg Green",
     "den",
+    [
+     "wasteful"
+    ]
+   ],
+   "1001003002": [
+    "Elton Luka",
+    39,
+    "Basel Red-Blue",
+    "sui",
+    [
+     "twelfthMan"
+    ]
+   ],
+   "1001010002": [
+    "Edi Hysi",
+    39,
+    "Stockholm Blue-Stripes",
+    "swe",
     [
      "wasteful"
     ]
@@ -8127,20 +8127,25 @@
     "swe",
     []
    ],
-   "1001010002": [
-    "Edi Hysi",
-    39,
-    "Stockholm Blue-Stripes",
-    "swe",
-    [
-     "wasteful"
-    ]
+   "1001003005": [
+    "Valon Ibrahimi",
+    38,
+    "Vienna Violets",
+    "aut",
+    []
    ],
    "1001010001": [
     "Alket Peqini",
     37,
     "Geneva Purple",
     "sui",
+    []
+   ],
+   "1001009003": [
+    "Redon Elezi",
+    34,
+    "Prague Iron",
+    "cze",
     []
    ],
    "1001010000": [
@@ -8150,17 +8155,10 @@
     "ned",
     []
    ],
-   "1001009003": [
-    "Redon Elezi",
-    33,
-    "Prague Iron",
-    "cze",
-    []
-   ],
    "1001009000": [
     "Shpend Papa",
-    32,
-    "Rabat Army FC",
+    31,
+    "Casablanca Red",
     "mar",
     []
    ],
@@ -8833,13 +8831,6 @@
     "nor",
     []
    ],
-   "10001717": [
-    "Vince Magyar",
-    62,
-    "Malmö Sky Blue",
-    "swe",
-    []
-   ],
    "10001736": [
     "Norbert Szabados",
     62,
@@ -8863,11 +8854,11 @@
     "ned",
     []
    ],
-   "10001742": [
-    "Vencel Illés",
+   "10001717": [
+    "Vince Magyar",
     62,
-    "Amsterdam Red-White",
-    "ned",
+    "Malmö Sky Blue",
+    "swe",
     []
    ],
    "10001741": [
@@ -8875,6 +8866,13 @@
     62,
     "Salzburg Bulls",
     "aut",
+    []
+   ],
+   "10001742": [
+    "Vencel Illés",
+    62,
+    "Amsterdam Red-White",
+    "ned",
     []
    ],
    "10001704": [
@@ -8888,6 +8886,13 @@
     "Roland Pethő",
     61,
     "Athens Eagles",
+    "gre",
+    []
+   ],
+   "1023002005": [
+    "Ernő Balogh",
+    61,
+    "Volos Argonauts",
     "gre",
     []
    ],
@@ -8907,21 +8912,11 @@
     "sco",
     []
    ],
-   "10001719": [
-    "Miklós Varga",
+   "10001740": [
+    "Álmos Lengyel",
     60,
-    "Wolfsberg White-Black",
-    "aut",
-    [
-     "wasteful",
-     "individualistic"
-    ]
-   ],
-   "1023002005": [
-    "Ernő Balogh",
-    60,
-    "Thessaloniki Yellow",
-    "gre",
+    "Antalya Coast",
+    "tur",
     []
    ],
    "10001749": [
@@ -8938,12 +8933,15 @@
     "usa",
     []
    ],
-   "10001740": [
-    "Álmos Lengyel",
+   "10001719": [
+    "Miklós Varga",
     60,
-    "Antalya Coast",
-    "tur",
-    []
+    "Wolfsberg White-Black",
+    "aut",
+    [
+     "wasteful",
+     "individualistic"
+    ]
    ],
    "10001746": [
     "Lóránt Bognár",
@@ -8953,13 +8951,6 @@
     [
      "consistent"
     ]
-   ],
-   "1023002002": [
-    "Zsombor Vida",
-    59,
-    "Bern Young Lads",
-    "sui",
-    []
    ],
    "10001750": [
     "Callum Fodor",
@@ -9002,6 +8993,13 @@
      "consistent"
     ]
    ],
+   "1023002002": [
+    "Zsombor Vida",
+    57,
+    "Lisbon Green",
+    "por",
+    []
+   ],
    "2321": [
     "Ákos Lukács",
     57,
@@ -9055,8 +9053,15 @@
    ],
    "1023002001": [
     "Tibor Hegedűs",
-    49,
+    50,
     "Wolfsberg White-Black",
+    "aut",
+    []
+   ],
+   "1023002003": [
+    "Kevin Botka",
+    49,
+    "Linz Black-White",
     "aut",
     []
    ],
@@ -9074,13 +9079,6 @@
     "sui",
     []
    ],
-   "1023002003": [
-    "Kevin Botka",
-    48,
-    "Linz Black-White",
-    "aut",
-    []
-   ],
    "1023003003": [
     "Kende Szabados",
     46,
@@ -9092,7 +9090,7 @@
    ],
    "1023003002": [
     "István Mezei",
-    45,
+    44,
     "Ticino Black-White",
     "sui",
     []
@@ -9131,13 +9129,13 @@
      "wasteful"
     ]
    ],
-   "1023002004": [
-    "Lóránt Szabó",
+   "1023003000": [
+    "László Bencze",
     31,
-    "Tayside Tangerines",
-    "sco",
+    "Liberec Lynxes",
+    "cze",
     [
-     "wasteful"
+     "easilyTired"
     ]
    ],
    "1023004000": [
@@ -9149,13 +9147,13 @@
      "injuryProne"
     ]
    ],
-   "1023003000": [
-    "László Bencze",
+   "1023002004": [
+    "Lóránt Szabó",
     30,
-    "Liberec Lynxes",
-    "cze",
+    "Edinburgh Greens",
+    "sco",
     [
-     "easilyTired"
+     "wasteful"
     ]
    ],
    "1023004003": [
@@ -9171,23 +9169,16 @@
   "23/6": {
    "10001691": [
     "Bence Kis",
-    82,
+    83,
     "Fugger City FC",
     "ger",
     [
      "pacey"
     ]
    ],
-   "10001687": [
-    "Dorián Nagy",
-    81,
-    "Linz Black-White",
-    "aut",
-    []
-   ],
    "10001680": [
     "Gellért Váradi",
-    80,
+    81,
     "Alsace Blue-White",
     "fra",
     [
@@ -9195,23 +9186,13 @@
      "setPiece"
     ]
    ],
-   "10001711": [
-    "András Nyári",
+   "1023002005": [
+    "Ernő Balogh",
     79,
-    "Arnhem Yellow-Black",
-    "ned",
+    "Wolfsberg White-Black",
+    "aut",
     [
-     "hothead"
-    ]
-   ],
-   "10001681": [
-    "Szabolcs Gyurcsó",
-    79,
-    "Thessaloniki Black-White",
-    "gre",
-    [
-     "hothead",
-     "consistent"
+     "shotStopper"
     ]
    ],
    "2304": [
@@ -9223,11 +9204,20 @@
      "pacey"
     ]
    ],
-   "10001693": [
-    "Henrik Bodnár",
-    79,
-    "Hartberg Blue",
-    "aut",
+   "10001711": [
+    "András Nyári",
+    78,
+    "Arnhem Yellow-Black",
+    "ned",
+    [
+     "hothead"
+    ]
+   ],
+   "10001687": [
+    "Dorián Nagy",
+    78,
+    "Karviná City",
+    "cze",
     []
    ],
    "800000001": [
@@ -9239,6 +9229,13 @@
      "hothead"
     ]
    ],
+   "10001701": [
+    "Krisztián Pap",
+    77,
+    "Bruges Blue-Black",
+    "bel",
+    []
+   ],
    "2306": [
     "Miklós Rózsa",
     77,
@@ -9246,48 +9243,14 @@
     "mar",
     []
    ],
-   "10001701": [
-    "Krisztián Pap",
-    76,
-    "Bruges Blue-Black",
-    "bel",
-    []
-   ],
-   "10001712": [
-    "Tibor Kardos",
-    76,
-    "Minho Red",
-    "por",
+   "10001681": [
+    "Szabolcs Gyurcsó",
+    77,
+    "Thessaloniki Black-White",
+    "gre",
     [
-     "bigGame"
-    ]
-   ],
-   "1023002005": [
-    "Ernő Balogh",
-    76,
-    "Nijmegen Red",
-    "ned",
-    [
-     "shotStopper"
-    ]
-   ],
-   "1023002002": [
-    "Zsombor Vida",
-    75,
-    "Sivas Red-White",
-    "tur",
-    [
-     "bigGame"
-    ]
-   ],
-   "2309": [
-    "Soma Pásztor",
-    75,
-    "Munich Red",
-    "ger",
-    [
-     "setPiece",
-     "poorUnderPressure"
+     "hothead",
+     "consistent"
     ]
    ],
    "2310": [
@@ -9300,11 +9263,21 @@
      "inconsistent"
     ]
    ],
-   "10001709": [
-    "Nándor Fehér",
+   "2309": [
+    "Soma Pásztor",
     75,
-    "Limburg Smurfs",
-    "bel",
+    "Munich Red",
+    "ger",
+    [
+     "setPiece",
+     "poorUnderPressure"
+    ]
+   ],
+   "10001693": [
+    "Henrik Bodnár",
+    75,
+    "Hartberg Blue",
+    "aut",
     []
    ],
    "2308": [
@@ -9319,6 +9292,15 @@
     74,
     "Porto Alegre Red",
     "bra",
+    [
+     "bigGame"
+    ]
+   ],
+   "10001704": [
+    "Tamás László",
+    74,
+    "Lisbon Eagles",
+    "por",
     [
      "bigGame"
     ]
@@ -9342,23 +9324,6 @@
      "bigGame"
     ]
    ],
-   "10001708": [
-    "Dávid Vida",
-    74,
-    "Stockholm Blue-Stripes",
-    "swe",
-    [
-     "hothead",
-     "injuryProne"
-    ]
-   ],
-   "10001722": [
-    "Henrik Kovács",
-    74,
-    "Zürich Hoppers",
-    "sui",
-    []
-   ],
    "2311": [
     "István Török",
     73,
@@ -9375,6 +9340,15 @@
      "hothead"
     ]
    ],
+   "10001716": [
+    "Willi Bencze",
+    73,
+    "Udine Black-White",
+    "ita",
+    [
+     "leader"
+    ]
+   ],
    "10001696": [
     "Attila Daróczi",
     73,
@@ -9383,15 +9357,6 @@
     [
      "oldHead",
      "individualistic"
-    ]
-   ],
-   "10001716": [
-    "Willi Bencze",
-    73,
-    "Udine Black-White",
-    "ita",
-    [
-     "leader"
     ]
    ],
    "2319": [
@@ -9403,6 +9368,23 @@
      "consistent"
     ]
    ],
+   "10001708": [
+    "Dávid Vida",
+    72,
+    "Stockholm Blue-Stripes",
+    "swe",
+    [
+     "setPiece",
+     "injuryProne"
+    ]
+   ],
+   "10001709": [
+    "Nándor Fehér",
+    71,
+    "Estoril Coast",
+    "por",
+    []
+   ],
    "10001692": [
     "Ádám Nagy",
     71,
@@ -9410,10 +9392,10 @@
     "cze",
     []
    ],
-   "10001704": [
-    "Tamás László",
+   "10001712": [
+    "Tibor Kardos",
     71,
-    "Lisbon Eagles",
+    "Minho Red",
     "por",
     [
      "hothead"
@@ -9436,14 +9418,12 @@
     "gre",
     []
    ],
-   "1023005005": [
-    "Csongor Szilágyi",
-    69,
-    "Nantes Canaries",
-    "fra",
-    [
-     "wonderkid"
-    ]
+   "10001722": [
+    "Henrik Kovács",
+    70,
+    "Alpha Olomouc",
+    "cze",
+    []
    ],
    "2307": [
     "Simon Németh",
@@ -9454,6 +9434,32 @@
      "setPiece"
     ]
    ],
+   "1023002002": [
+    "Zsombor Vida",
+    69,
+    "Rotterdam Legion",
+    "ned",
+    [
+     "hothead"
+    ]
+   ],
+   "1023005006": [
+    "Vencel Balla",
+    69,
+    "Prague Red-White",
+    "cze",
+    [
+     "wonderkid",
+     "hothead"
+    ]
+   ],
+   "2301": [
+    "Pinned Renamed",
+    69,
+    "FC Club Zlín",
+    "cze",
+    []
+   ],
    "2315": [
     "Erik Ács",
     69,
@@ -9462,6 +9468,13 @@
     [
      "individualistic"
     ]
+   ],
+   "2321": [
+    "Ákos Lukács",
+    69,
+    "Cairo White Knights",
+    "egy",
+    []
    ],
    "2317": [
     "Ármin Réti",
@@ -9472,13 +9485,6 @@
      "consistent"
     ]
    ],
-   "2301": [
-    "Pinned Renamed",
-    69,
-    "FC Club Zlín",
-    "cze",
-    []
-   ],
    "10001695": [
     "Bendegúz Dobos",
     69,
@@ -9487,22 +9493,6 @@
     [
      "hothead"
     ]
-   ],
-   "1023004006": [
-    "Dávid Gyurcsó",
-    69,
-    "Tyrol Green",
-    "aut",
-    [
-     "wonderkid"
-    ]
-   ],
-   "2321": [
-    "Ákos Lukács",
-    69,
-    "Cairo White Knights",
-    "egy",
-    []
    ],
    "2323": [
     "Krisztián Pintér",
@@ -9520,13 +9510,6 @@
      "consistent"
     ]
    ],
-   "10001717": [
-    "Vince Magyar",
-    68,
-    "Malmö Sky Blue",
-    "swe",
-    []
-   ],
    "10001728": [
     "Ferenc Kovács",
     68,
@@ -9534,40 +9517,20 @@
     "den",
     []
    ],
-   "10001730": [
-    "Richárd Gyurcsó",
-    68,
-    "Thessaloniki Black-White",
-    "gre",
-    [
-     "penaltyStopper",
-     "consistent"
-    ]
-   ],
-   "10001736": [
-    "Norbert Szabados",
-    68,
-    "Rio Ave Green-White",
-    "por",
-    [
-     "consistent"
-    ]
-   ],
-   "1023003006": [
-    "Zsolt Szabados",
+   "1023005005": [
+    "Csongor Szilágyi",
     67,
-    "Athens Eagles",
-    "gre",
+    "Nantes Canaries",
+    "fra",
     []
    ],
-   "10001719": [
-    "Miklós Varga",
+   "1023004005": [
+    "Péter Daróczi",
     67,
-    "Trondheim White",
-    "nor",
+    "Tyrol Green",
+    "aut",
     [
-     "wasteful",
-     "individualistic"
+     "injuryProne"
     ]
    ],
    "10001726": [
@@ -9577,21 +9540,28 @@
     "den",
     []
    ],
-   "10001743": [
-    "Gergely Győri",
+   "10001736": [
+    "Norbert Szabados",
     67,
-    "Ticino Black-White",
-    "sui",
+    "Famalicão Blue-White",
+    "por",
+    [
+     "consistent"
+    ]
+   ],
+   "10001740": [
+    "Álmos Lengyel",
+    67,
+    "Antalya Coast",
+    "tur",
     []
    ],
-   "1023005006": [
-    "Vencel Balla",
-    66,
-    "FC Blšany",
-    "cze",
-    [
-     "twelfthMan"
-    ]
+   "1023002001": [
+    "Tibor Hegedűs",
+    67,
+    "Wolfsberg White-Black",
+    "aut",
+    []
    ],
    "10001720": [
     "László Dobos",
@@ -9603,21 +9573,19 @@
      "consistent"
     ]
    ],
-   "10001729": [
-    "Szilárd Szalai",
+   "10001743": [
+    "Gergely Győri",
     66,
-    "Athens Shamrock",
-    "gre",
+    "Ticino Black-White",
+    "sui",
     []
    ],
-   "1023003003": [
-    "Kende Szabados",
+   "10001706": [
+    "Árpád Király",
     65,
-    "Graz Storm",
-    "aut",
-    [
-     "individualistic"
-    ]
+    "Bergen Red",
+    "nor",
+    []
    ],
    "10001698": [
     "Zsolt Lengyel",
@@ -9626,10 +9594,20 @@
     "eng",
     []
    ],
-   "1023002001": [
-    "Tibor Hegedűs",
+   "10001719": [
+    "Miklós Varga",
     65,
-    "Wolfsberg White-Black",
+    "Trondheim White",
+    "nor",
+    [
+     "wasteful",
+     "individualistic"
+    ]
+   ],
+   "1023002003": [
+    "Kevin Botka",
+    65,
+    "Linz Black-White",
     "aut",
     []
    ],
@@ -9640,25 +9618,11 @@
     "swe",
     []
    ],
-   "10001706": [
-    "Árpád Király",
-    65,
-    "Bergen Red",
-    "nor",
-    []
-   ],
    "10001752": [
     "István Orsós",
     65,
     "Molde Blue",
     "nor",
-    []
-   ],
-   "10001723": [
-    "Miklós Botka",
-    64,
-    "Bern Young Lads",
-    "sui",
     []
    ],
    "10001688": [
@@ -9670,18 +9634,27 @@
      "individualistic"
     ]
    ],
-   "10001740": [
-    "Álmos Lengyel",
+   "10001730": [
+    "Richárd Gyurcsó",
     64,
-    "Antalya Coast",
-    "tur",
+    "Jutland Black-Red",
+    "den",
+    [
+     "consistent"
+    ]
+   ],
+   "10001723": [
+    "Miklós Botka",
+    64,
+    "Bern Young Lads",
+    "sui",
     []
    ],
-   "1023002003": [
-    "Kevin Botka",
+   "10001757": [
+    "Martin Szél",
     64,
-    "Linz Black-White",
-    "aut",
+    "Stavanger Vikings",
+    "nor",
     []
    ],
    "2313": [
@@ -9689,6 +9662,36 @@
     63,
     "Alpha Olomouc",
     "cze",
+    []
+   ],
+   "10001702": [
+    "Barnabás Fekete",
+    63,
+    "Millionaires FC",
+    "arg",
+    []
+   ],
+   "10001699": [
+    "Benedek Zsigmond",
+    63,
+    "Rhine Red-Black",
+    "ger",
+    []
+   ],
+   "10001732": [
+    "Soma Soós",
+    63,
+    "Glasgow Blue",
+    "sco",
+    [
+     "consistent"
+    ]
+   ],
+   "10001717": [
+    "Vince Magyar",
+    63,
+    "Malmö Sky Blue",
+    "swe",
     []
    ],
    "2320": [
@@ -9708,48 +9711,32 @@
      "consistent"
     ]
    ],
-   "10001702": [
-    "Barnabás Fekete",
-    63,
-    "Millionaires FC",
-    "arg",
-    []
-   ],
-   "10001732": [
-    "Soma Soós",
-    63,
-    "Glasgow Blue",
-    "sco",
-    [
-     "consistent"
-    ]
-   ],
-   "1023007005": [
-    "Csaba Fodor",
-    63,
-    "Linz Black-White",
-    "aut",
-    []
-   ],
-   "1023003002": [
-    "István Mezei",
-    63,
-    "Piraeus Red-White",
-    "gre",
-    []
-   ],
-   "10001699": [
-    "Benedek Zsigmond",
-    63,
-    "Rhine Red-Black",
-    "ger",
-    []
-   ],
    "1023005004": [
     "Gyula Boda",
     63,
     "Brussels Yellow-Blue",
     "bel",
+    []
+   ],
+   "10001731": [
+    "Lénárd Berki",
+    62,
+    "Karviná City",
+    "cze",
+    []
+   ],
+   "1023004006": [
+    "Dávid Gyurcsó",
+    62,
+    "Wolfsberg White-Black",
+    "aut",
+    []
+   ],
+   "1023007005": [
+    "Csaba Fodor",
+    62,
+    "Linz Black-White",
+    "aut",
     []
    ],
    "10001710": [
@@ -9761,42 +9748,35 @@
      "inconsistent"
     ]
    ],
-   "10001731": [
-    "Lénárd Berki",
-    62,
-    "Karviná City",
-    "cze",
-    []
-   ],
-   "1023005000": [
-    "Viktor Németh",
-    62,
-    "Borås Yellow-Black",
-    "swe",
-    []
-   ],
-   "1023004005": [
-    "Péter Daróczi",
-    61,
-    "Antalya Coast",
-    "tur",
-    [
-     "injuryProne"
-    ]
-   ],
-   "1023006004": [
-    "Gábor Fodor",
-    61,
-    "Agrinio Green",
-    "gre",
-    []
-   ],
    "10001718": [
     "Gyula Hegyi",
     61,
     "Ayrshire Blue-White",
     "sco",
     []
+   ],
+   "1023006002": [
+    "Krisztián Bencze",
+    61,
+    "Lanarkshire Steel",
+    "sco",
+    []
+   ],
+   "1023006000": [
+    "Nándor Rácz",
+    61,
+    "Crete Black-White",
+    "gre",
+    []
+   ],
+   "1023003003": [
+    "Kende Szabados",
+    61,
+    "Eindhoven Bulbs",
+    "ned",
+    [
+     "individualistic"
+    ]
    ],
    "10001694": [
     "Mátyás Orosz",
@@ -9805,11 +9785,11 @@
     "sui",
     []
    ],
-   "2316": [
-    "Bence Budai",
+   "10001729": [
+    "Szilárd Szalai",
     60,
-    "Ticino Black-White",
-    "sui",
+    "Athens Shamrock",
+    "gre",
     []
    ],
    "1023007004": [
@@ -9822,11 +9802,20 @@
      "injuryProne"
     ]
    ],
-   "1023004001": [
-    "Gyula Orbán",
+   "2312": [
+    "Gábor Fehér",
     60,
-    "Stockholm Blue-Stripes",
-    "swe",
+    "Copenhagen White-Blue",
+    "den",
+    [
+     "consistent"
+    ]
+   ],
+   "2316": [
+    "Bence Budai",
+    60,
+    "Ticino Black-White",
+    "sui",
     []
    ],
    "10001745": [
@@ -9845,13 +9834,6 @@
      "consistent"
     ]
    ],
-   "1023006000": [
-    "Nándor Rácz",
-    60,
-    "Crete Black-White",
-    "gre",
-    []
-   ],
    "10001755": [
     "Attila Szalai",
     60,
@@ -9859,21 +9841,12 @@
     "ned",
     []
    ],
-   "10001757": [
-    "Martin Szél",
+   "1023006004": [
+    "Gábor Fodor",
     60,
-    "Lillestrøm Yellow",
-    "nor",
+    "Agrinio Green",
+    "gre",
     []
-   ],
-   "2312": [
-    "Gábor Fehér",
-    60,
-    "Copenhagen White-Blue",
-    "den",
-    [
-     "consistent"
-    ]
    ],
    "10001734": [
     "Viktor Soós",
@@ -9883,13 +9856,6 @@
     [
      "injuryProne"
     ]
-   ],
-   "10001700": [
-    "Zétény Pintér",
-    59,
-    "Bruges Green",
-    "bel",
-    []
    ],
    "10001754": [
     "György Balázs",
@@ -9905,11 +9871,25 @@
     "cze",
     []
    ],
+   "1023005000": [
+    "Viktor Németh",
+    59,
+    "Zürich Blue-White",
+    "sui",
+    []
+   ],
    "10001725": [
     "Bulcsú Bese",
     59,
     "Limburg Smurfs",
     "bel",
+    []
+   ],
+   "1023003006": [
+    "Zsolt Szabados",
+    59,
+    "Crete Black-White",
+    "gre",
     []
    ],
    "1023004002": [
@@ -9921,39 +9901,41 @@
      "wasteful"
     ]
    ],
-   "10001751": [
-    "Bulcsú Boda",
-    57,
-    "Plzeň Brewers",
-    "cze",
+   "10001700": [
+    "Zétény Pintér",
+    59,
+    "Bruges Green",
+    "bel",
     []
    ],
-   "1023006002": [
-    "Krisztián Bencze",
-    57,
-    "Ayrshire Blue-White",
-    "sco",
-    []
+   "1023006003": [
+    "Noel Jakab",
+    58,
+    "Athens Eagles",
+    "gre",
+    [
+     "twelfthMan"
+    ]
    ],
-   "1023007001": [
-    "Loïc Balázs",
-    57,
-    "Salzburg Bulls",
-    "aut",
-    []
-   ],
-   "10001737": [
-    "Endre Pap",
-    57,
-    "Crete Black-White",
+   "1023006005": [
+    "Ákos Bencze",
+    58,
+    "Agrinio Green",
     "gre",
     []
    ],
-   "2318": [
-    "Bálint Dudás",
-    57,
-    "Adana Navy",
-    "tur",
+   "1023004001": [
+    "Gyula Orbán",
+    58,
+    "Stockholm Blue-Stripes",
+    "swe",
+    []
+   ],
+   "1023003002": [
+    "István Mezei",
+    58,
+    "Piraeus Red-White",
+    "gre",
     []
    ],
    "10001759": [
@@ -9965,10 +9947,24 @@
      "inconsistent"
     ]
    ],
-   "1023006005": [
-    "Ákos Bencze",
+   "10001751": [
+    "Bulcsú Boda",
     57,
-    "Agrinio Green",
+    "Plzeň Brewers",
+    "cze",
+    []
+   ],
+   "2318": [
+    "Bálint Dudás",
+    57,
+    "Adana Navy",
+    "tur",
+    []
+   ],
+   "10001737": [
+    "Endre Pap",
+    57,
+    "Crete Black-White",
     "gre",
     []
    ],
@@ -9997,14 +9993,12 @@
      "consistent"
     ]
    ],
-   "1023006003": [
-    "Noel Jakab",
-    54,
-    "Athens Eagles",
-    "gre",
-    [
-     "twelfthMan"
-    ]
+   "1023007001": [
+    "Loïc Balázs",
+    55,
+    "Salzburg Bulls",
+    "aut",
+    []
    ],
    "10001756": [
     "Endre Kocsis",
@@ -10022,13 +10016,6 @@
      "inconsistent"
     ]
    ],
-   "1023008005": [
-    "Gergely Balázs",
-    53,
-    "Vienna Green-White",
-    "aut",
-    []
-   ],
    "10001741": [
     "Imre Szekeres",
     52,
@@ -10036,12 +10023,14 @@
     "ned",
     []
    ],
-   "1023006006": [
-    "Dominik Pintér",
+   "1023006001": [
+    "Patrik Hegedűs",
     52,
-    "Zürich Blue-White",
-    "sui",
-    []
+    "Trondheim White",
+    "nor",
+    [
+     "easilyTired"
+    ]
    ],
    "10001739": [
     "Árpád Lukács",
@@ -10052,36 +10041,41 @@
      "injuryProne"
     ]
    ],
+   "1023008005": [
+    "Gergely Balázs",
+    52,
+    "Vienna Green-White",
+    "aut",
+    []
+   ],
+   "1023006006": [
+    "Dominik Pintér",
+    51,
+    "Zürich Blue-White",
+    "sui",
+    []
+   ],
+   "1023004000": [
+    "Dorián Fazekas",
+    51,
+    "Molde Blue",
+    "nor",
+    [
+     "injuryProne"
+    ]
+   ],
    "1023003004": [
     "Mátyus Takács",
-    51,
+    50,
     "Zürich Hoppers",
     "sui",
     [
      "wasteful"
     ]
    ],
-   "1023006001": [
-    "Patrik Hegedűs",
-    50,
-    "Trondheim White",
-    "nor",
-    [
-     "easilyTired"
-    ]
-   ],
-   "1023004000": [
-    "Dorián Fazekas",
-    50,
-    "Arctic Gold",
-    "nor",
-    [
-     "injuryProne"
-    ]
-   ],
    "1023003000": [
     "László Bencze",
-    49,
+    50,
     "Tyrol Green",
     "aut",
     [
@@ -10093,6 +10087,13 @@
     49,
     "Amsterdam Red-White",
     "ned",
+    []
+   ],
+   "1023005001": [
+    "Balázs Jakab",
+    49,
+    "Canton Red",
+    "chn",
     []
    ],
    "1023010000": [
@@ -10121,13 +10122,6 @@
      "poorUnderPressure"
     ]
    ],
-   "1023005001": [
-    "Balázs Jakab",
-    48,
-    "Canton Red",
-    "chn",
-    []
-   ],
    "1023005003": [
     "Willi Király",
     48,
@@ -10142,15 +10136,6 @@
     "gre",
     []
    ],
-   "1023002004": [
-    "Lóránt Szabó",
-    47,
-    "Tayside Tangerines",
-    "sco",
-    [
-     "wasteful"
-    ]
-   ],
    "1023010003": [
     "Lénárd Mészáros",
     47,
@@ -10158,6 +10143,22 @@
     "rsa",
     [
      "twelfthMan"
+    ]
+   ],
+   "1023008003": [
+    "Bence Vörös",
+    46,
+    "Aarhus White-Blue",
+    "den",
+    []
+   ],
+   "1023002004": [
+    "Lóránt Szabó",
+    46,
+    "Edinburgh Greens",
+    "sco",
+    [
+     "wasteful"
     ]
    ],
    "1023010005": [
@@ -10168,13 +10169,6 @@
     [
      "inconsistent"
     ]
-   ],
-   "1023008003": [
-    "Bence Vörös",
-    45,
-    "Jutland Black-Red",
-    "den",
-    []
    ],
    "1023004003": [
     "Willi Kiss",
@@ -10192,25 +10186,25 @@
     "aut",
     []
    ],
-   "1023007003": [
-    "Barna Gyurcsó",
-    43,
-    "Athens Shamrock",
-    "gre",
-    []
-   ],
    "1023009006": [
     "Mátyás Szántó",
-    40,
+    41,
     "Prague Red-White",
     "cze",
     [
      "twelfthMan"
     ]
    ],
+   "1023007003": [
+    "Barna Gyurcsó",
+    41,
+    "Athens Shamrock",
+    "gre",
+    []
+   ],
    "1023009003": [
     "Zsombor Barta",
-    39,
+    40,
     "Bruges Blue-Black",
     "bel",
     []
@@ -10231,13 +10225,6 @@
     "nor",
     []
    ],
-   "1023007002": [
-    "Dorián Bognár",
-    38,
-    "Famalicão Blue-White",
-    "por",
-    []
-   ],
    "1023009001": [
     "László Varga",
     37,
@@ -10249,9 +10236,16 @@
    ],
    "1023008001": [
     "Richárd Sárközi",
-    35,
-    "Stockholm Black-Gold",
+    36,
+    "Söder Green",
     "swe",
+    []
+   ],
+   "1023007002": [
+    "Dorián Bognár",
+    35,
+    "Famalicão Blue-White",
+    "por",
     []
    ],
    "1023009000": [
@@ -11041,18 +11035,18 @@
      "easilyTired"
     ]
    ],
-   "1140002002": [
-    "Pinfirst8 Pinsur1",
-    37,
-    "Enugu Antelopes",
-    "nga",
-    []
-   ],
    "14012": [
     "Emmanuel Karekezi",
     36,
     "Bergen Red",
     "nor",
+    []
+   ],
+   "1140002002": [
+    "Pinfirst8 Pinsur1",
+    36,
+    "Enugu Antelopes",
+    "nga",
     []
    ],
    "10011021": [
@@ -11071,7 +11065,7 @@
    ],
    "1140002001": [
     "Pinfirst11 Pinsur3",
-    34,
+    32,
     "Cairo Ceramic",
     "egy",
     [
@@ -11087,7 +11081,7 @@
    ],
    "1140003003": [
     "Pinfirst17 Pinsur15",
-    30,
+    29,
     "New Taipei Ships FC",
     "tpe",
     [
@@ -11103,8 +11097,8 @@
    ],
    "1140002006": [
     "Pinfirst17 Pinsur4",
-    26,
-    "Basel Red-Blue",
+    25,
+    "Zürich Hoppers",
     "sui",
     []
    ],
@@ -11113,15 +11107,6 @@
     24,
     "Sagamu Stars",
     "nga",
-    [
-     "inconsistent"
-    ]
-   ],
-   "1140002005": [
-    "Pinfirst15 Pinsur11",
-    24,
-    "Cairo Ceramic",
-    "egy",
     [
      "inconsistent"
     ]
@@ -11141,6 +11126,15 @@
     "Melbourne Sky Blue",
     "aus",
     []
+   ],
+   "1140002005": [
+    "Pinfirst15 Pinsur11",
+    23,
+    "Cairo Ceramic",
+    "egy",
+    [
+     "inconsistent"
+    ]
    ],
    "1140002004": [
     "Pinfirst8 Pinsur17",
@@ -11167,7 +11161,7 @@
    ],
    "1140004004": [
     "Pinfirst2 Pinsur16",
-    21,
+    20,
     "Rabat Army FC",
     "mar",
     [
@@ -11176,14 +11170,23 @@
    ],
    "1140003000": [
     "Pinfirst7 Pinsur15",
-    20,
+    19,
     "Lillestrøm Yellow",
     "nor",
     []
    ],
+   "1140004002": [
+    "Pinfirst8 Pinsur19",
+    19,
+    "Stockholm Blue-Stripes",
+    "swe",
+    [
+     "injuryProne"
+    ]
+   ],
    "1140003001": [
     "Pinfirst1 Pinsur6",
-    20,
+    17,
     "Berkane Orange",
     "mar",
     [
@@ -11192,32 +11195,37 @@
    ],
    "1140003006": [
     "Pinfirst5 Pinsur0",
-    20,
+    17,
     "Pretoria Brazilians",
     "rsa",
     [
      "consistent"
-    ]
-   ],
-   "1140004002": [
-    "Pinfirst8 Pinsur19",
-    20,
-    "Stockholm Blue-Stripes",
-    "swe",
-    [
-     "injuryProne"
     ]
    ]
   },
   "140/6": {
    "10010965": [
     "Pinfirst3 Pinsur3",
-    61,
+    63,
     "Soweto Pirates",
     "rsa",
     [
      "wasteful"
     ]
+   ],
+   "10010978": [
+    "Pinfirst2 Pinsur18",
+    61,
+    "Ismailia Yellow",
+    "egy",
+    []
+   ],
+   "10010966": [
+    "Pinfirst9 Pinsur2",
+    60,
+    "Limpopo United",
+    "rsa",
+    []
    ],
    "10010972": [
     "Pinfirst18 Pinsur9",
@@ -11226,11 +11234,11 @@
     "ecu",
     []
    ],
-   "10010966": [
-    "Pinfirst9 Pinsur2",
-    59,
-    "Limpopo United",
-    "rsa",
+   "10010980": [
+    "Pinfirst11 Pinsur6",
+    60,
+    "Rabat Sky Blue",
+    "mar",
     []
    ],
    "14010": [
@@ -11244,16 +11252,9 @@
    ],
    "10010985": [
     "Pinfirst8 Pinsur0",
-    58,
+    57,
     "Asunción White",
     "par",
-    []
-   ],
-   "10010978": [
-    "Pinfirst2 Pinsur18",
-    57,
-    "Giza Pyramids FC",
-    "egy",
     []
    ],
    "10010970": [
@@ -11263,29 +11264,6 @@
     "aut",
     [
      "consistent"
-    ]
-   ],
-   "10010977": [
-    "Pinfirst3 Pinsur13",
-    56,
-    "Jos Plateau FC",
-    "nga",
-    []
-   ],
-   "10010980": [
-    "Pinfirst11 Pinsur6",
-    56,
-    "Fès Maroon",
-    "mar",
-    []
-   ],
-   "10010982": [
-    "Pinfirst11 Pinsur19",
-    56,
-    "Gangwon Orange",
-    "kor",
-    [
-     "individualistic"
     ]
    ],
    "14009": [
@@ -11306,20 +11284,6 @@
      "wasteful",
      "easilyTired"
     ]
-   ],
-   "10010974": [
-    "Pinfirst19 Pinsur12",
-    55,
-    "Aba Elephants",
-    "nga",
-    []
-   ],
-   "10011005": [
-    "Pinfirst2 Pinsur1",
-    54,
-    "Luque Blue-White",
-    "par",
-    []
    ],
    "14005": [
     "Bonaventure Munyemana",
@@ -11349,6 +11313,13 @@
     "nga",
     []
    ],
+   "10011005": [
+    "Pinfirst2 Pinsur1",
+    53,
+    "Luque Blue-White",
+    "par",
+    []
+   ],
    "14014": [
     "Abdoul Zigirinshuti",
     53,
@@ -11376,12 +11347,35 @@
      "easilyTired"
     ]
    ],
+   "10010974": [
+    "Pinfirst19 Pinsur12",
+    53,
+    "Sagamu Stars",
+    "nga",
+    []
+   ],
    "1140002002": [
     "Pinfirst8 Pinsur1",
     53,
     "Stavanger Vikings",
     "nor",
     []
+   ],
+   "10010977": [
+    "Pinfirst3 Pinsur13",
+    52,
+    "Enugu Antelopes",
+    "nga",
+    []
+   ],
+   "10010982": [
+    "Pinfirst11 Pinsur19",
+    52,
+    "Incheon Blue",
+    "kor",
+    [
+     "individualistic"
+    ]
    ],
    "14022": [
     "Noël Sebanani",
@@ -11390,15 +11384,6 @@
     "rsa",
     [
      "wasteful"
-    ]
-   ],
-   "1140005003": [
-    "Pinfirst5 Pinsur10",
-    51,
-    "Jos Plateau FC",
-    "nga",
-    [
-     "individualistic"
     ]
    ],
    "10010987": [
@@ -11418,34 +11403,11 @@
     "nga",
     []
    ],
-   "1140002001": [
-    "Pinfirst11 Pinsur3",
-    50,
-    "Stellenbosch Wine",
-    "rsa",
-    [
-     "individualistic"
-    ]
-   ],
-   "10010995": [
-    "Pinfirst7 Pinsur0",
+   "1140006000": [
+    "Pinfirst7 Pinsur6",
     50,
     "Cairo White Knights",
     "egy",
-    []
-   ],
-   "10011018": [
-    "Pinfirst14 Pinsur4",
-    50,
-    "Kaohsiung Defenders FC",
-    "tpe",
-    []
-   ],
-   "10010973": [
-    "Pinfirst12 Pinsur2",
-    50,
-    "Casablanca Red",
-    "mar",
     []
    ],
    "14003": [
@@ -11453,6 +11415,13 @@
     50,
     "Kano Pillars",
     "nga",
+    []
+   ],
+   "10010973": [
+    "Pinfirst12 Pinsur2",
+    50,
+    "Casablanca Red",
+    "mar",
     []
    ],
    "14021": [
@@ -11471,6 +11440,15 @@
      "poorUnderPressure"
     ]
    ],
+   "1140005005": [
+    "Pinfirst9 Pinsur19",
+    50,
+    "Cairo Red",
+    "egy",
+    [
+     "easilyTired"
+    ]
+   ],
    "10010983": [
     "Pinfirst12 Pinsur3",
     50,
@@ -11480,6 +11458,13 @@
      "poorUnderPressure"
     ]
    ],
+   "10010995": [
+    "Pinfirst7 Pinsur0",
+    50,
+    "Cairo White Knights",
+    "egy",
+    []
+   ],
    "10010997": [
     "Pinfirst11 Pinsur1",
     50,
@@ -11487,6 +11472,22 @@
     "mar",
     [
      "wasteful"
+    ]
+   ],
+   "10011018": [
+    "Pinfirst14 Pinsur4",
+    50,
+    "Kaohsiung Defenders FC",
+    "tpe",
+    []
+   ],
+   "10010961": [
+    "Pinfirst10 Pinsur3",
+    49,
+    "Cairo Red",
+    "egy",
+    [
+     "consistent"
     ]
    ],
    "14015": [
@@ -11503,66 +11504,11 @@
     "nga",
     []
    ],
-   "10011025": [
-    "Pinfirst12 Pinsur0",
-    49,
-    "Pretoria Brazilians",
-    "rsa",
-    []
-   ],
-   "1140005005": [
-    "Pinfirst9 Pinsur19",
-    49,
-    "Cairo Red",
-    "egy",
-    [
-     "easilyTired"
-    ]
-   ],
-   "10010961": [
-    "Pinfirst10 Pinsur3",
-    49,
-    "Cairo Red",
-    "egy",
-    [
-     "consistent"
-    ]
-   ],
-   "14007": [
-    "Augustin Sibomana",
+   "10010991": [
+    "Pinfirst7 Pinsur16",
     48,
     "Enugu Antelopes",
     "nga",
-    []
-   ],
-   "1140003003": [
-    "Pinfirst17 Pinsur15",
-    48,
-    "Casablanca Red",
-    "mar",
-    [
-     "easilyTired"
-    ]
-   ],
-   "14012": [
-    "Emmanuel Karekezi",
-    48,
-    "Trondheim White",
-    "nor",
-    []
-   ],
-   "1140006006": [
-    "Pinfirst3 Pinsur6",
-    48,
-    "Asunción White",
-    "par",
-    []
-   ],
-   "10011033": [
-    "Pinfirst11 Pinsur18",
-    48,
-    "Giza Pyramids FC",
-    "egy",
     []
    ],
    "14002": [
@@ -11572,11 +11518,18 @@
     "cze",
     []
    ],
-   "10010991": [
-    "Pinfirst7 Pinsur16",
+   "14007": [
+    "Augustin Sibomana",
     48,
     "Enugu Antelopes",
     "nga",
+    []
+   ],
+   "14012": [
+    "Emmanuel Karekezi",
+    48,
+    "Trondheim White",
+    "nor",
     []
    ],
    "10011007": [
@@ -11585,6 +11538,24 @@
     "Giza Pyramids FC",
     "egy",
     []
+   ],
+   "10011022": [
+    "Pinfirst6 Pinsur17",
+    48,
+    "Cairo White Knights",
+    "egy",
+    [
+     "inconsistent"
+    ]
+   ],
+   "10010992": [
+    "Pinfirst16 Pinsur0",
+    47,
+    "Soweto Pirates",
+    "rsa",
+    [
+     "injuryProne"
+    ]
    ],
    "1140004003": [
     "Pinfirst18 Pinsur8",
@@ -11602,13 +11573,13 @@
      "twelfthMan"
     ]
    ],
-   "10010992": [
-    "Pinfirst16 Pinsur0",
+   "1140005003": [
+    "Pinfirst5 Pinsur10",
     47,
-    "Soweto Pirates",
-    "rsa",
+    "Enugu Antelopes",
+    "nga",
     [
-     "injuryProne"
+     "individualistic"
     ]
    ],
    "10011000": [
@@ -11620,26 +11591,17 @@
      "injuryProne"
     ]
    ],
-   "10011022": [
-    "Pinfirst6 Pinsur17",
+   "10011025": [
+    "Pinfirst12 Pinsur0",
     47,
-    "Cairo White Knights",
-    "egy",
-    [
-     "inconsistent"
-    ]
-   ],
-   "10011038": [
-    "Pinfirst15 Pinsur17",
-    46,
-    "Port Harcourt United",
-    "nga",
+    "Pretoria Brazilians",
+    "rsa",
     []
    ],
-   "14001": [
-    "Pascal Twagirimana",
-    46,
-    "Giza Pyramids FC",
+   "10011021": [
+    "Pinfirst2 Pinsur3",
+    47,
+    "Cairo Red",
     "egy",
     []
    ],
@@ -11650,11 +11612,18 @@
     "nga",
     []
    ],
-   "10011001": [
-    "Pinfirst3 Pinsur7",
+   "14019": [
+    "Olivier Niyonzima",
     46,
-    "Kano Pillars",
-    "nga",
+    "Soweto Pirates",
+    "rsa",
+    []
+   ],
+   "14001": [
+    "Pascal Twagirimana",
+    46,
+    "Giza Pyramids FC",
+    "egy",
     []
    ],
    "10010963": [
@@ -11676,11 +11645,25 @@
      "twelfthMan"
     ]
    ],
-   "14019": [
-    "Olivier Niyonzima",
+   "10011001": [
+    "Pinfirst3 Pinsur7",
     46,
-    "Soweto Pirates",
-    "rsa",
+    "Kano Pillars",
+    "nga",
+    []
+   ],
+   "10011038": [
+    "Pinfirst15 Pinsur17",
+    46,
+    "Port Harcourt United",
+    "nga",
+    []
+   ],
+   "10011037": [
+    "Pinfirst10 Pinsur8",
+    46,
+    "Ismailia Yellow",
+    "egy",
     []
    ],
    "10011008": [
@@ -11692,13 +11675,6 @@
      "inconsistent"
     ]
    ],
-   "10011021": [
-    "Pinfirst2 Pinsur3",
-    46,
-    "Cairo Red",
-    "egy",
-    []
-   ],
    "14016": [
     "Eric Rukundo",
     46,
@@ -11708,12 +11684,21 @@
      "consistent"
     ]
    ],
-   "10011030": [
-    "Pinfirst14 Pinsur6",
+   "1140005004": [
+    "Pinfirst5 Pinsur15",
     45,
-    "Kano Pillars",
-    "nga",
+    "Seoul Red-Black",
+    "kor",
     []
+   ],
+   "1140003003": [
+    "Pinfirst17 Pinsur15",
+    45,
+    "Casablanca Green",
+    "mar",
+    [
+     "easilyTired"
+    ]
    ],
    "10010976": [
     "Pinfirst10 Pinsur0",
@@ -11722,29 +11707,36 @@
     "nga",
     []
    ],
-   "10011037": [
-    "Pinfirst10 Pinsur8",
+   "10011030": [
+    "Pinfirst14 Pinsur6",
     45,
-    "Ismailia Yellow",
-    "egy",
+    "Kano Pillars",
+    "nga",
     []
    ],
-   "1140006000": [
-    "Pinfirst7 Pinsur6",
-    45,
-    "Cairo Red",
-    "egy",
-    []
-   ],
-   "14023": [
-    "Gérard Nsengimana",
+   "1140006006": [
+    "Pinfirst3 Pinsur6",
     44,
-    "Casablanca Red",
-    "mar",
+    "Luque Blue-White",
+    "par",
     []
    ],
-   "10011028": [
-    "Pinfirst9 Pinsur17",
+   "10010984": [
+    "Pinfirst12 Pinsur5",
+    44,
+    "Cairo White Knights",
+    "egy",
+    []
+   ],
+   "1140004006": [
+    "Pinfirst0 Pinsur17",
+    44,
+    "Harbour Sky Blue",
+    "aus",
+    []
+   ],
+   "10011033": [
+    "Pinfirst11 Pinsur18",
     44,
     "Cairo White Knights",
     "egy",
@@ -11759,19 +11751,21 @@
      "easilyTired"
     ]
    ],
-   "10010984": [
-    "Pinfirst12 Pinsur5",
+   "14023": [
+    "Gérard Nsengimana",
     44,
-    "Cairo White Knights",
-    "egy",
+    "Casablanca Red",
+    "mar",
     []
    ],
-   "1140005004": [
-    "Pinfirst5 Pinsur15",
+   "1140002001": [
+    "Pinfirst11 Pinsur3",
     44,
-    "Ulsan Tigers",
-    "kor",
-    []
+    "Tshwane United",
+    "rsa",
+    [
+     "individualistic"
+    ]
    ],
    "10011003": [
     "Pinfirst5 Pinsur2",
@@ -11787,11 +11781,11 @@
     "nor",
     []
    ],
-   "1140004006": [
-    "Pinfirst0 Pinsur17",
-    43,
-    "Harbour Sky Blue",
-    "aus",
+   "14004": [
+    "Michel Uwimana",
+    42,
+    "Taichung Future FC",
+    "tpe",
     []
    ],
    "10011019": [
@@ -11819,34 +11813,11 @@
      "poorUnderPressure"
     ]
    ],
-   "14004": [
-    "Michel Uwimana",
-    42,
-    "Taichung Future FC",
-    "tpe",
-    []
-   ],
-   "1140002006": [
-    "Pinfirst17 Pinsur4",
-    42,
-    "Klokani Praha",
-    "cze",
-    []
-   ],
-   "1140004000": [
-    "Pinfirst0 Pinsur10",
-    42,
-    "Melbourne Navy",
-    "aus",
-    [
-     "wasteful"
-    ]
-   ],
-   "1140005002": [
-    "Pinfirst10 Pinsur14",
-    42,
-    "Sagamu Stars",
-    "nga",
+   "10010990": [
+    "Pinfirst7 Pinsur17",
+    41,
+    "Vienna Violets",
+    "aut",
     []
    ],
    "1140008005": [
@@ -11854,6 +11825,13 @@
     41,
     "Pretoria Brazilians",
     "rsa",
+    []
+   ],
+   "10011028": [
+    "Pinfirst9 Pinsur17",
+    41,
+    "Cairo White Knights",
+    "egy",
     []
    ],
    "1140007000": [
@@ -11865,18 +11843,18 @@
      "easilyTired"
     ]
    ],
+   "1140002006": [
+    "Pinfirst17 Pinsur4",
+    41,
+    "Klokani Praha",
+    "cze",
+    []
+   ],
    "10011034": [
     "Pinfirst16 Pinsur8",
     41,
     "Ismailia Yellow",
     "egy",
-    []
-   ],
-   "10010990": [
-    "Pinfirst7 Pinsur17",
-    41,
-    "Vienna Violets",
-    "aut",
     []
    ],
    "10010960": [
@@ -11888,22 +11866,13 @@
      "injuryProne"
     ]
    ],
-   "1140004005": [
-    "Pinfirst19 Pinsur8",
-    41,
-    "Kano Pillars",
-    "nga",
-    [
-     "inconsistent"
-    ]
-   ],
-   "1140006002": [
-    "Pinfirst4 Pinsur9",
+   "1140004004": [
+    "Pinfirst2 Pinsur16",
     40,
-    "Cairo White Knights",
-    "egy",
+    "Rabat Army FC",
+    "mar",
     [
-     "inconsistent"
+     "individualistic"
     ]
    ],
    "10011039": [
@@ -11913,14 +11882,12 @@
     "rsa",
     []
    ],
-   "1140002005": [
-    "Pinfirst15 Pinsur11",
+   "1140003000": [
+    "Pinfirst7 Pinsur15",
     40,
-    "Cairo Ceramic",
-    "egy",
-    [
-     "inconsistent"
-    ]
+    "Lillestrøm Yellow",
+    "nor",
+    []
    ],
    "1140003005": [
     "Pinfirst16 Pinsur18",
@@ -11929,12 +11896,44 @@
     "rsa",
     []
    ],
+   "1140005000": [
+    "Pinfirst8 Pinsur6",
+    40,
+    "Sagamu Stars",
+    "nga",
+    []
+   ],
+   "1140004000": [
+    "Pinfirst0 Pinsur10",
+    40,
+    "Gosford Mariners",
+    "aus",
+    [
+     "wasteful"
+    ]
+   ],
    "1140008001": [
     "Pinfirst10 Pinsur19",
     39,
     "Canton Red",
     "chn",
     []
+   ],
+   "1140005002": [
+    "Pinfirst10 Pinsur14",
+    39,
+    "Sagamu Stars",
+    "nga",
+    []
+   ],
+   "10011036": [
+    "Pinfirst12 Pinsur9",
+    39,
+    "Casablanca Red",
+    "mar",
+    [
+     "easilyTired"
+    ]
    ],
    "10011009": [
     "Pinfirst15 Pinsur4",
@@ -11943,37 +11942,14 @@
     "rsa",
     []
    ],
-   "10011036": [
-    "Pinfirst12 Pinsur9",
-    39,
-    "Casablanca Green",
-    "mar",
-    [
-     "easilyTired"
-    ]
-   ],
-   "1140004004": [
-    "Pinfirst2 Pinsur16",
-    39,
-    "Rabat Army FC",
-    "mar",
-    [
-     "individualistic"
-    ]
-   ],
-   "1140005000": [
-    "Pinfirst8 Pinsur6",
-    39,
-    "Sagamu Stars",
-    "nga",
-    []
-   ],
-   "1140003000": [
-    "Pinfirst7 Pinsur15",
+   "1140006002": [
+    "Pinfirst4 Pinsur9",
     38,
-    "Lillestrøm Yellow",
-    "nor",
-    []
+    "Cairo White Knights",
+    "egy",
+    [
+     "inconsistent"
+    ]
    ],
    "10011015": [
     "Pinfirst16 Pinsur6",
@@ -11984,21 +11960,21 @@
      "twelfthMan"
     ]
    ],
+   "1140002005": [
+    "Pinfirst15 Pinsur11",
+    38,
+    "Cairo Ceramic",
+    "egy",
+    [
+     "inconsistent"
+    ]
+   ],
    "10010968": [
     "Pinfirst0 Pinsur11",
     38,
     "Casablanca Green",
     "mar",
     []
-   ],
-   "1140004001": [
-    "Pinfirst18 Pinsur12",
-    38,
-    "Sagamu Stars",
-    "nga",
-    [
-     "inconsistent"
-    ]
    ],
    "1140004002": [
     "Pinfirst8 Pinsur19",
@@ -12009,11 +11985,11 @@
      "injuryProne"
     ]
    ],
-   "10011016": [
-    "Pinfirst12 Pinsur14",
+   "1140007004": [
+    "Pinfirst17 Pinsur1",
     37,
-    "Soweto Chiefs",
-    "rsa",
+    "Rabat Sky Blue",
+    "mar",
     []
    ],
    "10011023": [
@@ -12022,6 +11998,22 @@
     "Rabat Sky Blue",
     "mar",
     []
+   ],
+   "10011016": [
+    "Pinfirst12 Pinsur14",
+    37,
+    "Soweto Chiefs",
+    "rsa",
+    []
+   ],
+   "1140004005": [
+    "Pinfirst19 Pinsur8",
+    37,
+    "Port Harcourt United",
+    "nga",
+    [
+     "inconsistent"
+    ]
    ],
    "1140006001": [
     "Pinfirst16 Pinsur10",
@@ -12032,35 +12024,14 @@
      "twelfthMan"
     ]
    ],
-   "1140002004": [
-    "Pinfirst8 Pinsur17",
-    37,
-    "Casablanca Red",
-    "mar",
-    []
-   ],
-   "1140007003": [
-    "Pinfirst15 Pinsur15",
-    37,
-    "Pretoria Brazilians",
-    "rsa",
-    []
-   ],
-   "10011014": [
-    "Pinfirst1 Pinsur2",
+   "1140004001": [
+    "Pinfirst18 Pinsur12",
     36,
-    "Jos Plateau FC",
+    "Sagamu Stars",
     "nga",
     [
-     "injuryProne"
+     "inconsistent"
     ]
-   ],
-   "1140007004": [
-    "Pinfirst17 Pinsur1",
-    36,
-    "Rabat Sky Blue",
-    "mar",
-    []
    ],
    "10011017": [
     "Pinfirst16 Pinsur16",
@@ -12076,20 +12047,20 @@
     "nor",
     []
    ],
-   "1140003006": [
-    "Pinfirst5 Pinsur0",
-    35,
-    "Borås Yellow-Black",
-    "swe",
+   "10011014": [
+    "Pinfirst1 Pinsur2",
+    36,
+    "Jos Plateau FC",
+    "nga",
     [
-     "consistent"
+     "injuryProne"
     ]
    ],
-   "10010993": [
-    "Pinfirst5 Pinsur14",
+   "1140010006": [
+    "Pinfirst11 Pinsur0",
     35,
-    "Casablanca Green",
-    "mar",
+    "Soweto Chiefs",
+    "rsa",
     [
      "twelfthMan"
     ]
@@ -12101,30 +12072,14 @@
     "egy",
     []
    ],
-   "1140010006": [
-    "Pinfirst11 Pinsur0",
+   "10010993": [
+    "Pinfirst5 Pinsur14",
     35,
-    "Soweto Chiefs",
-    "rsa",
+    "Casablanca Green",
+    "mar",
     [
      "twelfthMan"
     ]
-   ],
-   "1140003001": [
-    "Pinfirst1 Pinsur6",
-    34,
-    "Berkane Orange",
-    "mar",
-    [
-     "poorUnderPressure"
-    ]
-   ],
-   "1140007001": [
-    "Pinfirst17 Pinsur17",
-    34,
-    "Casablanca Red",
-    "mar",
-    []
    ],
    "10011010": [
     "Pinfirst15 Pinsur10",
@@ -12134,6 +12089,13 @@
     [
      "easilyTired"
     ]
+   ],
+   "1140007003": [
+    "Pinfirst15 Pinsur15",
+    34,
+    "Pretoria Brazilians",
+    "rsa",
+    []
    ],
    "1140006003": [
     "Pinfirst3 Pinsur5",
@@ -12152,6 +12114,13 @@
     [
      "consistent"
     ]
+   ],
+   "1140007001": [
+    "Pinfirst17 Pinsur17",
+    32,
+    "Casablanca Green",
+    "mar",
+    []
    ],
    "1140007005": [
     "Pinfirst4 Pinsur15",
@@ -12174,12 +12143,30 @@
     "nga",
     []
    ],
-   "1140008006": [
-    "Pinfirst17 Pinsur11",
-    30,
-    "Enugu Antelopes",
-    "nga",
+   "1140002004": [
+    "Pinfirst8 Pinsur17",
+    31,
+    "Casablanca Red",
+    "mar",
     []
+   ],
+   "1140003001": [
+    "Pinfirst1 Pinsur6",
+    30,
+    "Rabat Army FC",
+    "mar",
+    [
+     "poorUnderPressure"
+    ]
+   ],
+   "1140003006": [
+    "Pinfirst5 Pinsur0",
+    29,
+    "Gothenburg Angels",
+    "swe",
+    [
+     "consistent"
+    ]
    ],
    "10011035": [
     "Pinfirst14 Pinsur16",
@@ -12187,15 +12174,6 @@
     "Stavanger Vikings",
     "nor",
     []
-   ],
-   "1140007002": [
-    "Pinfirst4 Pinsur10",
-    29,
-    "Rabat Army FC",
-    "mar",
-    [
-     "injuryProne"
-    ]
    ],
    "10011026": [
     "Pinfirst8 Pinsur18",
@@ -12206,6 +12184,15 @@
      "wasteful"
     ]
    ],
+   "1140007002": [
+    "Pinfirst4 Pinsur10",
+    28,
+    "Casablanca Red",
+    "mar",
+    [
+     "injuryProne"
+    ]
+   ],
    "10011024": [
     "Pinfirst9 Pinsur4",
     28,
@@ -12213,9 +12200,16 @@
     "rsa",
     []
    ],
+   "1140008006": [
+    "Pinfirst17 Pinsur11",
+    28,
+    "Enugu Antelopes",
+    "nga",
+    []
+   ],
    "1140009004": [
     "Pinfirst18 Pinsur6",
-    23,
+    24,
     "Casablanca Red",
     "mar",
     []
@@ -12243,22 +12237,22 @@
    ],
    "1140009006": [
     "Pinfirst2 Pinsur0",
-    20,
+    19,
     "Chengdu Phoenix",
     "chn",
     []
    ],
    "1140010002": [
     "Pinfirst16 Pinsur17",
-    20,
-    "Limpopo United",
+    17,
+    "Stellenbosch Wine",
     "rsa",
     []
    ],
    "1140010003": [
     "Pinfirst2 Pinsur17",
-    20,
-    "Soweto Pirates",
+    13,
+    "Limpopo United",
     "rsa",
     [
      "inconsistent"

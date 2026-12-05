@@ -154,7 +154,15 @@ void main() {
       // before club strength existed (and is never rewritten for it): every
       // club stays where it was. Re-pinned once in 1.1.2, for the wonderkids
       // no academy releases any more: each takes a weak fringe player's
-      // place, and nobody else's row moves.
+      // place, and nobody else's row moves. Re-pinned on 2026-12-05 for
+      // player growth (dde5884c, docs/superpowers/specs/2026-12-05-player-
+      // growth-design.md) and the youth child view (9d351483): no seeded
+      // player's day-one row moved, nor any club on day one. What moved: the
+      // backfilled newgens of 16 and 17 on day one, who were taken in before
+      // the save opened and so have already grown their seasons at 15 and 16
+      // by their own growth profile; every year-8 row, since every player now
+      // develops by his profile; and boys under 17, read through the child
+      // view.
       await (db.delete(db.drawsWatched)..where(
             (t) =>
                 t.careerId.equals(career.id) &

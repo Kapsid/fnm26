@@ -31,6 +31,14 @@ import '../greenland/greenland_fixtures.dart';
 /// pack itself is written only with `WRITE_V1_PACK=1`, and only by a build
 /// whose current format is 1: it stands for a 1.1.0 file and must never be
 /// rewritten by a newer build.
+///
+/// Re-pinned on 2026-12-05 for player growth (dde5884c,
+/// docs/superpowers/specs/2026-12-05-player-growth-design.md) and the youth
+/// child view (9d351483). No seeded player's day-one row moved. On day one
+/// only the backfilled newgens of 16 and 17 did: taken in before the save
+/// opened, they have already grown their seasons at 15 and 16 by their own
+/// growth profile. At year 6 every player develops by his profile, and a boy
+/// under 17 reads through the child view.
 const _seed = 42;
 const _nations = [1, 23, 140];
 const _agingYears = [0, 6];
