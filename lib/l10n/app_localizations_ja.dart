@@ -7516,16 +7516,16 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => '世界年間最優秀選手';
+  String get msgWpotyTitle => '大会最優秀選手';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name（$nation）が$year年の世界年間最優秀選手に選ばれました。あなたのチームの選手です。';
+    return '$name（$nation）が$year年の大会最優秀選手に選ばれました。あなたのチームの選手です。';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name（$nation）が$year年の世界年間最優秀選手に選ばれました。';
+    return '$name（$nation）が$year年の大会最優秀選手に選ばれました。';
   }
 
   @override

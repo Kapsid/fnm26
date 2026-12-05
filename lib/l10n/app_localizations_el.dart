@@ -7805,16 +7805,16 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Παγκόσμιος Παίκτης της Χρονιάς';
+  String get msgWpotyTitle => 'Κορυφαίος παίκτης του τουρνουά';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return 'Παγκόσμιος Παίκτης της Χρονιάς $year: $name ($nation), δικός σου παίκτης.';
+    return 'Κορυφαίος Παίκτης της Διοργάνωσης $year: $name ($nation), δικός σου παίκτης.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return 'Παγκόσμιος Παίκτης της Χρονιάς $year: $name ($nation).';
+    return 'Κορυφαίος Παίκτης της Διοργάνωσης $year: $name ($nation).';
   }
 
   @override

@@ -22,12 +22,15 @@ import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/cloud/backup_settings.dart';
+import 'package:fnm/features/federation/career_pool.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
+import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/messages/intake_report.dart';
 import 'package:fnm/features/messages/squad_dev_report.dart';
 import 'package:fnm/features/messages/watch_news.dart';
 import 'package:fnm/features/messages/youth_star_news.dart';
+import 'package:fnm/features/player/growth_history.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/squad/captain_providers.dart';
@@ -376,8 +379,13 @@ class MessageService {
       );
     }
 
-    // World Player of the Year — crowned at each World Cup from the finals'
-    // leading marksmen, weighted by their level and how far their nation went.
+    // Player of the Tournament — the World Championship's best player, filed
+    // when the final is played. This is NOT the World Player of the Year:
+    // that is the calendar year's vote, held on 31 December and filed by
+    // [AwardService] under `poty:<year>`. The key stays `wpoty:` so a save that
+    // already holds this message (filed by older builds under the old,
+    // misleading "World Player of the Year" headline, which the copy no longer
+    // says) is not sent a second one.
     if (!existing.contains('wpoty:$cycle')) {
       final wc = honours
           .where((h) => h.competition == worldCupHonourName && h.year == wcYear)
@@ -391,7 +399,30 @@ class MessageService {
         );
         final playerRepo = _ref.read(playerRepositoryProvider);
         ({int nationId, String name, num score})? best;
-        for (final s in finalsScorers.take(8)) {
+        // The Golden Ball stored when the final was played (see
+        // [AwardService.storeFinishedTournaments]) is the one the tournament
+        // screen and the player's cabinet show, so the inbox names the same
+        // man. A save whose honours were never stored falls back to the
+        // finals' leading marksmen, as older builds did.
+        final ball = (await comp.playerHonoursForYear(careerId, wcYear))
+            .where(
+              (h) =>
+                  h.kind == AwardKind.goldenBall &&
+                  h.competition == worldCupHonourName,
+            )
+            .firstOrNull;
+        if (ball != null) {
+          final p = await playerRepo.byId(
+            ball.playerId,
+            agingYears: CareerService.agingYears(career),
+            saveSeed: career.rngSeed,
+            careerId: career.id,
+          );
+          if (p != null) {
+            best = (nationId: ball.nationId, name: p.name, score: 0);
+          }
+        }
+        for (final s in finalsScorers.take(best == null ? 8 : 0)) {
           final p = await playerRepo.byId(
             s.playerId,
             agingYears: CareerService.agingYears(career),
@@ -698,13 +729,48 @@ class MessageService {
       final needed = <int>{
         for (final y in missingYears) ...[y, y - 1],
       };
+      // Each year read exactly as the player page reads it (its header for
+      // the season under way, its development history for a past one): the
+      // intake's youth bonus and the game time banked by then, so the
+      // report's old -> new is the page's, man for man. Read bare, without
+      // them, every youth-bonus man and every regular with starts banked was
+      // listed points off what his page showed.
+      // And the pool as the squad screens hold it: the men naturalised away
+      // taken out, the men naturalised in added, each read the same way.
+      final careerRepo = _ref.read(careerRepositoryProvider);
+      final naturalizedAway = await naturalizedAwayIds(careerRepo, career.id);
+      final naturalizedIn = await naturalizationsInto(
+        careerRepo,
+        career,
+        career.nationId,
+      );
       final squads = <int, Map<int, Player>>{};
       for (final y in needed) {
-        final list = await playerRepo.byNation(
+        final starts = await growthStartsAt(
+          comp,
+          careerId,
+          agingYear: y,
+          currentAgingYears: currentYears,
+          today: careerDev,
+        );
+        final seeded = await playerRepo.byNation(
           career.nationId,
           agingYears: y,
           saveSeed: career.rngSeed,
           careerId: career.id,
+          youthBonusByCycle: academyBonus,
+          careerStartsByPlayer: starts,
+        );
+        final list = withNaturalizedIn(
+          dropNaturalizedAway(seeded, naturalizedAway),
+          await resolveNaturalized(
+            _ref,
+            career,
+            naturalizedIn,
+            career.nationId,
+            agingYears: y,
+            careerStartsByPlayer: starts,
+          ),
         );
         squads[y] = {for (final p in list) p.id: p};
       }

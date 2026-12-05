@@ -151,4 +151,26 @@ void main() {
           'lib/core/util/message_text.dart).',
     );
   });
+
+  test('the World Championship message is its Player of the Tournament, not '
+      'the World Player of the Year', () {
+    // Filed when the final is played, in July of a World Championship year.
+    // It used to be headed "World Player of the Year" and say the man was
+    // named the year's, months before the year's vote on 31 December (see
+    // AwardService), which names the real one under `poty:<year>`.
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l = lookupAppLocalizations(locale);
+      expect(
+        l.msgWpotyTitle,
+        l.tourSharedPlayerOfTournament,
+        reason: '$locale',
+      );
+      expect(l.msgWpotyTitle, isNot(l.awardPlayerOfYear), reason: '$locale');
+      expect(
+        l.msgWpotyBodyOther('A', 'B', 2042),
+        isNot(contains(l.awardPlayerOfYear)),
+        reason: '$locale',
+      );
+    }
+  });
 }

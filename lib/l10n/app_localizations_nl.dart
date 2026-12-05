@@ -7796,16 +7796,16 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Wereldspeler van het Jaar';
+  String get msgWpotyTitle => 'Speler van het Toernooi';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) is uitgeroepen tot Wereldspeler van het Jaar $year, een van de jouwen.';
+    return '$name ($nation) is uitgeroepen tot Speler van het Toernooi $year, een van de jouwen.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) is uitgeroepen tot Wereldspeler van het Jaar $year.';
+    return '$name ($nation) is uitgeroepen tot Speler van het Toernooi $year.';
   }
 
   @override

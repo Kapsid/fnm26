@@ -7815,16 +7815,16 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Vuoden maailmanpelaaja';
+  String get msgWpotyTitle => 'Turnauksen pelaaja';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) valittiin vuoden $year maailmanpelaajaksi, yksi omistasi.';
+    return '$name ($nation) valittiin turnauksen $year parhaaksi pelaajaksi, yksi omistasi.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) valittiin vuoden $year maailmanpelaajaksi.';
+    return '$name ($nation) valittiin turnauksen $year parhaaksi pelaajaksi.';
   }
 
   @override

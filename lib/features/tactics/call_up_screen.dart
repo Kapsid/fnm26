@@ -28,6 +28,7 @@ import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/features/player/player_detail_screen.dart'
     show PlayerTraitGlyphs;
+import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/squad/camp_scandal_providers.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/age_cap_banner.dart';
@@ -277,26 +278,28 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
     final career = ref.read(careerByIdProvider(widget.careerId)).valueOrNull;
     if (career == null) return;
     final tier = career.staffAssistant;
-    // Only the elite man reads the opponents: the window's, on the ranking.
+    // Only the elite man reads the opponents: the window's, on the LIVE world
+    // ranking, the one the hub shows (see [CallUpAdvice.opponentsStrongerLive]).
     bool? stronger;
     if (tier == StaffTier.elite && window != null) {
-      final own = window.nations[window.playerNationId]?.ranking;
-      if (own != null) {
-        stronger = CallUpAdvice.opponentsStronger(
-          ownRanking: own,
-          // Only opponents already drawn: the advice must not give away a
-          // draw still to be watched.
-          opponentRankings: [
-            for (final f in window.matches)
-              if (fixtureRevealed(f, _watchedDraws))
-                ?window
-                    .nations[f.homeNationId == window.playerNationId
-                        ? f.awayNationId
-                        : f.homeNationId]
-                    ?.ranking,
-          ],
-        );
-      }
+      final live = await ref.read(worldRankingProvider(widget.careerId).future);
+      if (!mounted) return;
+      stronger = CallUpAdvice.opponentsStrongerLive(
+        ownId: window.playerNationId,
+        // Only opponents already drawn: the advice must not give away a
+        // draw still to be watched.
+        opponentIds: [
+          for (final f in window.matches)
+            if (fixtureRevealed(f, _watchedDraws))
+              f.homeNationId == window.playerNationId
+                  ? f.awayNationId
+                  : f.homeNationId,
+        ],
+        livePosition: live?.position ?? const {},
+        startingRanking: {
+          for (final n in window.nations.values) n.id: n.ranking,
+        },
+      );
     }
     // Seeded on the save and the day: asking twice gives one answer, and the
     // answer moves on with the calendar.
@@ -520,6 +523,11 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
         ref.watch(watchedFixtureDrawsProvider(widget.careerId)).valueOrNull ??
         const <String>{};
     _watchedDraws = watchedDraws;
+    // The live world ranking the elite assistant reads the opponents on (see
+    // [_askAssistant]), kept alive here so his read is not a cold rebuild.
+    if (_assistantTier == StaffTier.elite) {
+      ref.watch(worldRankingProvider(widget.careerId));
+    }
     // Editable only during a nomination window (or when opened as the forced
     // pre-campaign event); otherwise the squad is locked between windows.
     final locked = widget.eventKind == null && window != null && !window.open;

@@ -7756,16 +7756,16 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Årets verdensspiller';
+  String get msgWpotyTitle => 'Turneringens spiller';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) er kåret som Årets verdensspiller $year, en af dine egne.';
+    return '$name ($nation) er kåret som Turneringens spiller $year, en af dine egne.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) er kåret som Årets verdensspiller $year.';
+    return '$name ($nation) er kåret som Turneringens spiller $year.';
   }
 
   @override

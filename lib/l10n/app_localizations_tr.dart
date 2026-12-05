@@ -7682,16 +7682,16 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Yılın Dünya Oyuncusu';
+  String get msgWpotyTitle => 'Turnuvanın Oyuncusu';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$year Yılın Dünya Oyuncusu: $name ($nation), senin oyuncularından biri.';
+    return '$year Turnuvanın Oyuncusu: $name ($nation), senin oyuncularından biri.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$year Yılın Dünya Oyuncusu: $name ($nation).';
+    return '$year Turnuvanın Oyuncusu: $name ($nation).';
   }
 
   @override

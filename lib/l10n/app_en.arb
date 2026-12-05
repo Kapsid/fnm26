@@ -12293,11 +12293,11 @@
       }
     }
   },
-  "msgWpotyTitle": "World Player of the Year",
+  "msgWpotyTitle": "Player of the Tournament",
   "@msgWpotyTitle": {
-    "description": "Inbox: award headline."
+    "description": "Inbox: headline of the World Championship's best-player award, filed when the final is played. Not the year's World Player of the Year, which is voted on 31 December."
   },
-  "msgWpotyBodyMine": "{name} ({nation}) is named {year} World Player of the Year, one of yours.",
+  "msgWpotyBodyMine": "{name} ({nation}) is named {year} Player of the Tournament, one of yours.",
   "@msgWpotyBodyMine": {
     "description": "Inbox: award body, the manager's own player.",
     "placeholders": {
@@ -12312,7 +12312,7 @@
       }
     }
   },
-  "msgWpotyBodyOther": "{name} ({nation}) is named {year} World Player of the Year.",
+  "msgWpotyBodyOther": "{name} ({nation}) is named {year} Player of the Tournament.",
   "@msgWpotyBodyOther": {
     "description": "Inbox: award body.",
     "placeholders": {

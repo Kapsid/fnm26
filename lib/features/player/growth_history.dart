@@ -11,6 +11,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/club_label.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/youth/youth_development.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -38,6 +39,24 @@ typedef GrowthYear = ({
   /// International matches he played in that season (for any nation).
   int caps,
 });
+
+/// The game time a player is read with at aging year [agingYear] of a save
+/// now at [currentAgingYears]: [today] (the live tally, what the player page
+/// header reads) for the season under way, else what had banked by the end
+/// of that season (`careerStartsByPlayer(asOfAgingYear:)`).
+///
+/// The one rule [growthHistoryProvider] and the yearly squad development
+/// report both read a past or present season by, so the report's old -> new
+/// is always the player page's history, year for year.
+Future<Map<int, int>> growthStartsAt(
+  CompetitionRepository comp,
+  int careerId, {
+  required int agingYear,
+  required int currentAgingYears,
+  required Map<int, int> today,
+}) async => agingYear >= currentAgingYears
+    ? today
+    : await comp.careerStartsByPlayer(careerId, asOfAgingYear: agingYear);
 
 /// A player's overall season by season, oldest first: the end of every
 /// season the save has played (just before its December step) and, for the
@@ -86,12 +105,13 @@ growthHistoryProvider = FutureProvider.autoDispose
           careerId: career.id,
           youthBonusByCycle: youth,
           // The season under way reads exactly as the page's header does.
-          careerStartsByPlayer: y == years
-              ? today
-              : await comp.careerStartsByPlayer(
-                  arg.careerId,
-                  asOfAgingYear: y,
-                ),
+          careerStartsByPlayer: await growthStartsAt(
+            comp,
+            arg.careerId,
+            agingYear: y,
+            currentAgingYears: years,
+            today: today,
+          ),
         );
         // Null before a newgen has come through: his line starts later.
         if (p == null) continue;

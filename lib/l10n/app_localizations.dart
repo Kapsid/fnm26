@@ -12082,22 +12082,22 @@ abstract class AppLocalizations {
   /// **' on penalties, after a {home}–{away} final'**
   String msgFinalPensSuffix(int home, int away);
 
-  /// Inbox: award headline.
+  /// Inbox: headline of the World Championship's best-player award, filed when the final is played. Not the year's World Player of the Year, which is voted on 31 December.
   ///
   /// In en, this message translates to:
-  /// **'World Player of the Year'**
+  /// **'Player of the Tournament'**
   String get msgWpotyTitle;
 
   /// Inbox: award body, the manager's own player.
   ///
   /// In en, this message translates to:
-  /// **'{name} ({nation}) is named {year} World Player of the Year, one of yours.'**
+  /// **'{name} ({nation}) is named {year} Player of the Tournament, one of yours.'**
   String msgWpotyBodyMine(String name, String nation, int year);
 
   /// Inbox: award body.
   ///
   /// In en, this message translates to:
-  /// **'{name} ({nation}) is named {year} World Player of the Year.'**
+  /// **'{name} ({nation}) is named {year} Player of the Tournament.'**
   String msgWpotyBodyOther(String name, String nation, int year);
 
   /// Inbox: award headline.

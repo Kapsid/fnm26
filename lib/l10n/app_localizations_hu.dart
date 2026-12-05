@@ -7710,16 +7710,16 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Az év világjátékosa';
+  String get msgWpotyTitle => 'A torna játékosa';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) lett $year világjátékosa, és ő a tiéd.';
+    return '$name ($nation) lett $year legjobb játékosa a tornán, és ő a tiéd.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) lett $year világjátékosa.';
+    return '$name ($nation) lett $year legjobb játékosa a tornán.';
   }
 
   @override

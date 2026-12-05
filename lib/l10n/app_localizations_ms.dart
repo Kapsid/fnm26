@@ -7715,16 +7715,16 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Pemain Terbaik Dunia';
+  String get msgWpotyTitle => 'Pemain Terbaik Kejohanan';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) dinobatkan Pemain Terbaik Dunia $year, salah seorang pemain anda.';
+    return '$name ($nation) dinobatkan Pemain Terbaik Kejohanan $year, salah seorang pemain anda.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) dinobatkan Pemain Terbaik Dunia $year.';
+    return '$name ($nation) dinobatkan Pemain Terbaik Kejohanan $year.';
   }
 
   @override

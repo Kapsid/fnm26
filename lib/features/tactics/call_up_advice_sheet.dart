@@ -574,7 +574,13 @@ class _ProposalCard extends StatelessWidget {
                           callUpVariantLabel(l, proposal),
                           style: AppTypography.titleMedium,
                         ),
-                        if (against != null) WholeText(against, style: meta),
+                        // His read of the opponents belongs to the proposal,
+                        // so it sits under its name. The "against" line says
+                        // what the In / Out lists are measured from, so it
+                        // heads them: stacked under the read, "Against your
+                        // last squad" above "The opponents are stronger" read
+                        // as one sentence comparing the opponents with the
+                        // old squad.
                         if (note != null) WholeText(note!, style: meta),
                       ],
                     ),
@@ -582,6 +588,7 @@ class _ProposalCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: AppSpacing.xs),
+              if (against != null) WholeText(against, style: meta),
               if (ins.isEmpty && outs.isEmpty)
                 WholeText(l.assistantSameSquad, style: meta),
               if (ins.isNotEmpty) ...[

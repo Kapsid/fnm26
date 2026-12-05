@@ -7756,16 +7756,16 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Årets världsspelare';
+  String get msgWpotyTitle => 'Turneringens spelare';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) utses till Årets världsspelare $year, en av dina.';
+    return '$name ($nation) utses till turneringens spelare $year, en av dina.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) utses till Årets världsspelare $year.';
+    return '$name ($nation) utses till turneringens spelare $year.';
   }
 
   @override

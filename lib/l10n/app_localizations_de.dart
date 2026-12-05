@@ -7818,16 +7818,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Weltfußballer des Jahres';
+  String get msgWpotyTitle => 'Spieler des Turniers';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) ist Weltfußballer des Jahres $year, einer Ihrer Spieler.';
+    return '$name ($nation) ist bester Spieler des Turniers $year, einer Ihrer Spieler.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) ist Weltfußballer des Jahres $year.';
+    return '$name ($nation) ist bester Spieler des Turniers $year.';
   }
 
   @override

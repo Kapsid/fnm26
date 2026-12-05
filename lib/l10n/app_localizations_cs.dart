@@ -8000,16 +8000,16 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Světový hráč roku';
+  String get msgWpotyTitle => 'Hráč turnaje';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) je světovým hráčem roku $year, a je váš.';
+    return '$name ($nation) je nejlepším hráčem turnaje $year, a je váš.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) je světovým hráčem roku $year.';
+    return '$name ($nation) je nejlepším hráčem turnaje $year.';
   }
 
   @override

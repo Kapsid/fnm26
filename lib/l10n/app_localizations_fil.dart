@@ -7733,16 +7733,16 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Manlalaro ng Taon sa Mundo';
+  String get msgWpotyTitle => 'Manlalaro ng Torneo';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return 'Si $name ($nation) ang itinanghal na Manlalaro ng Taon sa Mundo $year, isa sa mga manlalaro mo.';
+    return 'Si $name ($nation) ang itinanghal na Manlalaro ng Torneo $year, isa sa mga manlalaro mo.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return 'Si $name ($nation) ang itinanghal na Manlalaro ng Taon sa Mundo $year.';
+    return 'Si $name ($nation) ang itinanghal na Manlalaro ng Torneo $year.';
   }
 
   @override

@@ -398,6 +398,48 @@ void main() {
     );
   });
 
+  test('reads the opponents on the LIVE ranking, not the starting one', () {
+    // The tester's save, years in: the manager's side (1) is #64 on the live
+    // ranking the hub shows, the friendly's opponent (2) has slid to #90.
+    // On the career's STARTING ranking the opponent was #40 and the side #70,
+    // which is what the old read compared: "the opponents are stronger".
+    const starting = {1: 70, 2: 40};
+    const live = {1: 64, 2: 90};
+    expect(
+      CallUpAdvice.opponentsStronger(ownRanking: 70, opponentRankings: [40]),
+      isTrue,
+      reason: 'the stale read the tester saw',
+    );
+    expect(
+      CallUpAdvice.opponentsStrongerLive(
+        ownId: 1,
+        opponentIds: [2],
+        livePosition: live,
+        startingRanking: starting,
+      ),
+      isFalse,
+    );
+    // A nation missing from the live table falls back to its starting rank.
+    expect(
+      CallUpAdvice.opponentsStrongerLive(
+        ownId: 1,
+        opponentIds: [2, 3],
+        livePosition: live,
+        startingRanking: {...starting, 3: 10},
+      ),
+      isTrue, // (90 + 10) / 2 = 50, above #64
+    );
+    expect(
+      CallUpAdvice.opponentsStrongerLive(
+        ownId: 1,
+        opponentIds: const [],
+        livePosition: live,
+        startingRanking: starting,
+      ),
+      isNull,
+    );
+  });
+
   test('says why a man is left out, as far as the man reads', () {
     final p = player(id: 1, nationId: 1);
     const tired = <int, PlayerCondition>{

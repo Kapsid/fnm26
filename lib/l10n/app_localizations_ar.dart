@@ -7927,16 +7927,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'أفضل لاعب في العالم لهذا العام';
+  String get msgWpotyTitle => 'أفضل لاعب في البطولة';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '⁨$name⁩ ($nation) يُتوَّج أفضل لاعب في العالم لعام $year، وهو من لاعبيك.';
+    return '⁨$name⁩ ($nation) يُتوَّج أفضل لاعب في بطولة $year، وهو من لاعبيك.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '⁨$name⁩ ($nation) يُتوَّج أفضل لاعب في العالم لعام $year.';
+    return '⁨$name⁩ ($nation) يُتوَّج أفضل لاعب في بطولة $year.';
   }
 
   @override

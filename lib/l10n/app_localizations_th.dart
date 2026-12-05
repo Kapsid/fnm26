@@ -7620,16 +7620,16 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'นักเตะยอดเยี่ยมของโลกประจำปี';
+  String get msgWpotyTitle => 'ผู้เล่นยอดเยี่ยมของทัวร์นาเมนต์';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) ได้รับเลือกเป็นนักเตะยอดเยี่ยมของโลกประจำปี $year และเป็นลูกทีมของคุณ';
+    return '$name ($nation) ได้รับเลือกเป็นผู้เล่นยอดเยี่ยมของทัวร์นาเมนต์ปี $year และเป็นลูกทีมของคุณ';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) ได้รับเลือกเป็นนักเตะยอดเยี่ยมของโลกประจำปี $year';
+    return '$name ($nation) ได้รับเลือกเป็นผู้เล่นยอดเยี่ยมของทัวร์นาเมนต์ปี $year';
   }
 
   @override

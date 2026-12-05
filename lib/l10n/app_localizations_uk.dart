@@ -7881,16 +7881,16 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Гравець року у світі';
+  String get msgWpotyTitle => 'Найкращий гравець турніру';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) визнаний гравцем року у світі $year. Він із твоїх.';
+    return '$name ($nation) визнаний найкращим гравцем турніру $year. Він із твоїх.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) визнаний гравцем року у світі $year.';
+    return '$name ($nation) визнаний найкращим гравцем турніру $year.';
   }
 
   @override

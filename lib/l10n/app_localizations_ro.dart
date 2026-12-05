@@ -7963,16 +7963,16 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Jucătorul mondial al anului';
+  String get msgWpotyTitle => 'Jucătorul turneului';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) este jucătorul mondial al anului $year, unul dintre jucătorii dvs.';
+    return '$name ($nation) este jucătorul turneului în $year, unul dintre jucătorii dvs.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) este jucătorul mondial al anului $year.';
+    return '$name ($nation) este jucătorul turneului în $year.';
   }
 
   @override

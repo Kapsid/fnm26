@@ -7805,16 +7805,16 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Футболист на годината в света';
+  String get msgWpotyTitle => 'Играч на турнира';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) е обявен за Футболист на годината в света за $year, един от твоите.';
+    return '$name ($nation) е обявен за Играч на турнира за $year, един от твоите.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) е обявен за Футболист на годината в света за $year.';
+    return '$name ($nation) е обявен за Играч на турнира за $year.';
   }
 
   @override

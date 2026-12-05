@@ -174,7 +174,10 @@ Future<List<Player>> naturalizedPlayersInto(
 ///
 /// Split from [naturalizedPlayersInto] so the world simulation, which reads
 /// every nation's pool in one operation, can load the links once and resolve
-/// them nation by nation. [agingYears] defaults to the career's own.
+/// them nation by nation. [agingYears] defaults to the career's own, and
+/// [careerStartsByPlayer] to the live tally (`careerDevBonusProvider`); a
+/// read of a past season (the yearly development report) passes the game
+/// time banked by then, as the player page's history does.
 Future<List<Player>> resolveNaturalized(
   Ref ref,
   Career career,
@@ -182,6 +185,7 @@ Future<List<Player>> resolveNaturalized(
   int nationId, {
   int? agingYears,
   bool includeIntlRetired = false,
+  Map<int, int>? careerStartsByPlayer,
 }) async {
   if (links.isEmpty) return const [];
   final repo = ref.read(playerRepositoryProvider);
@@ -195,7 +199,9 @@ Future<List<Player>> resolveNaturalized(
   final youthBonus = await ref.read(
     youthBonusByCycleProvider(career.id).future,
   );
-  final careerDev = await ref.read(careerDevBonusProvider(career.id).future);
+  final Map<int, int> careerDev =
+      careerStartsByPlayer ??
+      await ref.read(careerDevBonusProvider(career.id).future);
   // A nation whose selection is capped by age (see SelectionAgeCap) fields
   // no naturalised man at or over it either, on a selection read.
   final ageCap = includeIntlRetired

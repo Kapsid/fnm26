@@ -7932,16 +7932,16 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Svjetski igrač godine';
+  String get msgWpotyTitle => 'Igrač turnira';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) proglašen je svjetskim igračem godine $year., a tvoj je igrač.';
+    return '$name ($nation) proglašen je igračem turnira $year, a tvoj je igrač.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) proglašen je svjetskim igračem godine $year.';
+    return '$name ($nation) proglašen je igračem turnira $year.';
   }
 
   @override

@@ -7532,16 +7532,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => '올해의 세계 선수';
+  String get msgWpotyTitle => '대회 최우수 선수';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name($nation) 선수가 $year 올해의 세계 선수로 선정되었습니다. 우리 선수입니다.';
+    return '$name($nation) 선수가 $year 대회 최우수 선수로 선정되었습니다. 우리 선수입니다.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name($nation) 선수가 $year 올해의 세계 선수로 선정되었습니다.';
+    return '$name($nation) 선수가 $year 대회 최우수 선수로 선정되었습니다.';
   }
 
   @override

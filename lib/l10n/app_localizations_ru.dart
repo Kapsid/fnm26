@@ -7885,16 +7885,16 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Лучший игрок мира';
+  String get msgWpotyTitle => 'Лучший игрок турнира';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) признан лучшим игроком мира $year года, и он твой.';
+    return '$name ($nation) признан лучшим игроком турнира $year, и он твой.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) признан лучшим игроком мира $year года.';
+    return '$name ($nation) признан лучшим игроком турнира $year.';
   }
 
   @override

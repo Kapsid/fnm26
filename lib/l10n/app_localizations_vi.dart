@@ -7685,16 +7685,16 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Cầu thủ thế giới của năm';
+  String get msgWpotyTitle => 'Cầu thủ xuất sắc nhất giải';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) được vinh danh Cầu thủ thế giới của năm $year, một người của bạn.';
+    return '$name ($nation) được vinh danh Cầu thủ xuất sắc nhất giải đấu $year, một người của bạn.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) được vinh danh Cầu thủ thế giới của năm $year.';
+    return '$name ($nation) được vinh danh Cầu thủ xuất sắc nhất giải đấu $year.';
   }
 
   @override

@@ -762,6 +762,30 @@ abstract final class CallUpAdvice {
     return mean < ownRanking;
   }
 
+  /// [opponentsStronger] for side [ownId] against [opponentIds], each read on
+  /// the LIVE world ranking ([livePosition], the position the hub and the
+  /// ranking screen show), falling back to [startingRanking] only for a
+  /// nation the live table does not hold.
+  ///
+  /// `Nation.ranking` alone is the career's STARTING position: years into a
+  /// save it says nothing about who is stronger now. Read on it, a side that
+  /// had climbed far above its old neighbours was told "the opponents are
+  /// stronger" against sides now ranked well below it.
+  static bool? opponentsStrongerLive({
+    required int ownId,
+    required Iterable<int> opponentIds,
+    required Map<int, int> livePosition,
+    required Map<int, int> startingRanking,
+  }) {
+    int? rankOf(int id) => livePosition[id] ?? startingRanking[id];
+    final own = rankOf(ownId);
+    if (own == null) return null;
+    return opponentsStronger(
+      ownRanking: own,
+      opponentRankings: [for (final id in opponentIds) ?rankOf(id)],
+    );
+  }
+
   /// How strong a squad is as the match engine will see it: the best eleven
   /// it can field for [formation], each man's overall shifted by his
   /// condition and scaled by how well he fits the place

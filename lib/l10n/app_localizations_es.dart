@@ -7808,16 +7808,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'Mejor Jugador del Mundo';
+  String get msgWpotyTitle => 'Mejor jugador del torneo';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$name ($nation) es elegido Mejor Jugador del Mundo de $year, y es uno de los tuyos.';
+    return '$name ($nation) es elegido Mejor Jugador del Torneo de $year, y es uno de los tuyos.';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$name ($nation) es elegido Mejor Jugador del Mundo de $year.';
+    return '$name ($nation) es elegido Mejor Jugador del Torneo de $year.';
   }
 
   @override

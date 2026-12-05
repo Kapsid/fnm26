@@ -7685,16 +7685,16 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get msgWpotyTitle => 'विश्व का सर्वश्रेष्ठ खिलाड़ी';
+  String get msgWpotyTitle => 'टूर्नामेंट का सर्वश्रेष्ठ खिलाड़ी';
 
   @override
   String msgWpotyBodyMine(String name, String nation, int year) {
-    return '$year के विश्व सर्वश्रेष्ठ खिलाड़ी का ख़िताब $name ($nation) को मिला, वे आपके अपने खिलाड़ी हैं।';
+    return '$name ($nation) को $year के टूर्नामेंट का सर्वश्रेष्ठ खिलाड़ी चुना गया, वे आपके अपने खिलाड़ी हैं।';
   }
 
   @override
   String msgWpotyBodyOther(String name, String nation, int year) {
-    return '$year के विश्व सर्वश्रेष्ठ खिलाड़ी का ख़िताब $name ($nation) को मिला।';
+    return '$name ($nation) को $year के टूर्नामेंट का सर्वश्रेष्ठ खिलाड़ी चुना गया।';
   }
 
   @override
