@@ -2896,12 +2896,14 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                 );
                 // The group's marks as the hub's table draws them: the hub
                 // reads them for the manager's current group, which is this
-                // match's.
+                // match's, and works the ones that hang on the other groups
+                // (the best thirds) out again from the live order.
                 final hub = ref
                     .watch(hubDataProvider(widget.careerId))
                     .valueOrNull;
                 final hubGroup = hub?.group;
                 final hostZones = ref.watch(liveTableZonesProvider);
+                final liveMarks = hub?.groupMarksFor?.call(t.now);
                 liveTable = LiveGroupTableCard(
                   now: t.now,
                   placeBefore: t.placeBefore,
@@ -2918,9 +2920,11 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                       ? LiveTableZones(
                           direct: hub.groupDirectCount,
                           relegate: hub.groupRelegateCount,
-                          playoffNations: hub.groupPlayoffNations,
-                          directNations: hub.groupDirectNations,
-                          undecided: hub.groupUndecided,
+                          playoffNations:
+                              liveMarks?.playoff ?? hub.groupPlayoffNations,
+                          directNations:
+                              liveMarks?.direct ?? hub.groupDirectNations,
+                          undecided: liveMarks?.undecided ?? hub.groupUndecided,
                           zone: hub.groupZone,
                         )
                       : null,

@@ -3,9 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
-import 'package:fnm/data/repositories/drift_absence_repository.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
@@ -14,6 +12,7 @@ import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
+import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
 
 /// One player of the nation, as the squad screen needs them: who they are, what
@@ -162,10 +161,13 @@ nationSquadProvider = FutureProvider.autoDispose.family<NationSquadData?, int>((
       .watch(tacticsRepositoryProvider)
       .tacticForCareer(careerId);
   final starting = (tactic?.lineup ?? const <int?>[]).whereType<int>().toSet();
-  final absences = await absencesWithCarried(
-    ref.watch(absenceRepositoryProvider),
+  // As they stand for the next match: a ban does not tag a man suspended
+  // while the next game is a friendly he may play in (a tester saw a
+  // centre-back marked SUSPENDED around a friendly).
+  final absences = await absencesWatchedForNextMatch(
+    ref,
     careerId,
-    carry: ref.watch(youthInjuriesCarryOverProvider),
+    nationId: career.nationId,
   );
   final conditions = await ref.watch(squadConditionProvider(careerId).future);
 

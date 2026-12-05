@@ -23,6 +23,7 @@ import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/squad/grievance_providers.dart';
+import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/player_roles_providers.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 
@@ -296,10 +297,12 @@ squadDataProvider = FutureProvider.autoDispose.family<SquadData?, int>((
   pool.removeWhere((p) => walked.contains(p.id));
   final stored = await ref.watch(squadRepositoryProvider).callUps(careerId);
   final callUps = stored.isEmpty ? defaultCallUpIds(pool) : stored;
-  final absences = await absencesWithCarried(
-    ref.watch(absenceRepositoryProvider),
+  // As they stand for the next match: a friendly window does not lose a man
+  // to a ban he serves in the next competitive game.
+  final absences = await absencesWatchedForNextMatch(
+    ref,
     careerId,
-    carry: ref.watch(youthInjuriesCarryOverProvider),
+    nationId: career.nationId,
   );
   return SquadData(
     pool: pool,

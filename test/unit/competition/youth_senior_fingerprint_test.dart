@@ -59,7 +59,16 @@ import '../../helpers/test_database.dart';
 /// changes nothing: youth teams on, off, with coaches and reports, and with
 /// youth injuries carrying over all give the same new value, as before.
 /// Before it, both were 102048_33d4b95303746ac4.
-const String kSeniorCycleFingerprint = '102071_5277e2e4e4c96cbc';
+///
+/// Both re-pinned again on 2026-12-05 for per-competition yellow cards
+/// (`Discipline`): a booking now adds only to a tally from the same
+/// competition, so cautions in the qualifiers no longer add up with ones in
+/// a Nations Cup or a finals. Every nation's discipline runs through it, so
+/// some accumulation bans in the world simulation fall away and the senior
+/// results after them move. Youth on, off, with coaches and reports, and
+/// with youth injuries carrying over still agree on the new value. Before
+/// it, both were 102071_5277e2e4e4c96cbc.
+const String kSeniorCycleFingerprint = '102311_456a8a0ba93792d8';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -73,7 +82,8 @@ const String kSeniorCycleFingerprint = '102071_5277e2e4e4c96cbc';
 /// a man the senior side has claimed (its best 23 here, nobody being named),
 /// so the knocks land on the 24th man and below, who start no senior match
 /// and sit on no senior bench before they heal.
-const String kSeniorCycleFingerprintWithYouthInjuries = '102071_5277e2e4e4c96cbc';
+const String kSeniorCycleFingerprintWithYouthInjuries =
+    '102311_456a8a0ba93792d8';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

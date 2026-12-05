@@ -38,7 +38,8 @@ class DriftAbsenceRepository implements AbsenceRepository {
       for (final r in rows)
         r.playerId: PlayerAbsence(
           playerId: r.playerId,
-          yellows: r.yellows,
+          yellows: unpackYellows(r.yellows).yellows,
+          yellowsCompetition: unpackYellows(r.yellows).competition,
           banMatches: r.banMatches,
           injuryMatches: r.injuryMatches,
         ),
@@ -124,7 +125,7 @@ class DriftAbsenceRepository implements AbsenceRepository {
             [
               careerId,
               a.playerId,
-              a.yellows,
+              packYellows(a),
               a.banMatches,
               a.injuryMatches,
               if (team != 0) team,
