@@ -72,7 +72,18 @@ final AutoDisposeFutureProviderFamily<int, int> credibilityProvider =
                 a.tone == AnswerKind.deflect.name,
           )
           .length;
-      return Credibility.of(statements, deflects: deflects);
+      final candid = answers
+          .where(
+            (a) =>
+                a.questionKey.startsWith('conf:') &&
+                Credibility.candid.any((k) => k.name == a.tone),
+          )
+          .length;
+      return Credibility.of(
+        statements,
+        deflects: deflects,
+        candidAnswers: candid,
+      );
     });
 
 /// What the manager has said this cycle, plus half of last cycle's, as a

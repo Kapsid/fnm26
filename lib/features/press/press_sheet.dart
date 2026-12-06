@@ -263,11 +263,13 @@ class _PressSheetState extends ConsumerState<PressSheet> {
   ];
 
   /// How far the press's belief in him moved: every deflection costs a
-  /// little of it ([Credibility.deflectStep]); a promise moves it only once
-  /// it is judged.
+  /// little of it ([Credibility.deflectStep]), every straight answer wins a
+  /// little back ([Credibility.candidStep]); a promise moves it only once it
+  /// is judged.
   int get _pressSwing =>
       _said.where((a) => a == AnswerKind.deflect).length *
-      Credibility.deflectStep;
+          Credibility.deflectStep +
+      _said.where(Credibility.candid.contains).length * Credibility.candidStep;
 
   @override
   Widget build(BuildContext context) {

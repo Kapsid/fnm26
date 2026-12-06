@@ -213,6 +213,14 @@ void main() {
         38,
       );
     });
+    test('straight answers win a little back, up to a cap', () {
+      expect(Credibility.of(const [], deflects: 0, candidAnswers: 3), 53);
+      expect(
+        Credibility.of(const [], deflects: 0, candidAnswers: 40),
+        50 + Credibility.candidCap,
+      );
+      expect(Credibility.of(const [], deflects: 2, candidAnswers: 2), 48);
+    });
     test('is clamped and banded', () {
       final many = List.filled(
         20,
