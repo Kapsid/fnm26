@@ -428,15 +428,38 @@ extension SeasonCycle on SeasonService {
       }
     }
 
-    // 3. CONMEBOL's qualifying league, the day the Copa is won.
+    // 3. CONMEBOL's qualifying league, the day the Copa is won. A cycle
+    //    marked [Calendar2.southAmericaEarlyKind] draws South America's league
+    //    with its calendar, from the September before its championship; a
+    //    cycle under way without the mark takes that league too while all of
+    //    it is still ahead (see [_southAmericaEarlyDue]), and keeps the old one
+    //    otherwise.
     const southAmerica = Confederation.southAmerica;
-    if (!await _comp.hasWatchedDraw(careerId, cycle, _cal2ConmebolKind) &&
+    final southAmericaOpen =
+        !await _comp.hasWatchedDraw(careerId, cycle, _cal2ConmebolKind) &&
         !await _comp.hasTournament(
           careerId,
           CompetitionKind.worldCupQualifying,
           confederation: southAmerica,
-        ) &&
-        (await _comp.continentalChampion(
+        );
+    final early =
+        southAmericaOpen &&
+        (await _comp.hasWatchedDraw(
+              careerId,
+              cycle,
+              Calendar2.southAmericaEarlyKind,
+            ) ||
+            await _southAmericaEarlyDue(careerId, cycle, wcYear, today));
+    if (early) {
+      await _comp.markDrawWatched(
+        careerId,
+        cycle,
+        Calendar2.southAmericaEarlyKind,
+      );
+    }
+    if (southAmericaOpen &&
+        (early ||
+            await _comp.continentalChampion(
                   careerId,
                   confederation: southAmerica,
                 ) !=
@@ -510,6 +533,57 @@ extension SeasonCycle on SeasonService {
         await _comp.markDrawWatched(careerId, cycle, _cal2WcQualKind);
       }
     }
+  }
+
+  /// Whether a calendar2 cycle under way without
+  /// [Calendar2.southAmericaEarlyKind], and with no South American qualifying
+  /// drawn, can still take the early league (see [Calendar2.wcQualifying]):
+  /// before [Calendar2.southAmericaEarlyCutoff], so every one of its windows
+  /// is ahead, and with no friendly of a South American side booked from its
+  /// first window on, which a qualifier could land beside (such a cycle is
+  /// marked [Calendar2.southAmericaLateKind] and keeps the old league).
+  Future<bool> _southAmericaEarlyDue(
+    int careerId,
+    int cycle,
+    int wcYear,
+    DateTime today,
+  ) async {
+    if (!today.isBefore(Calendar2.southAmericaEarlyCutoff(wcYear)) ||
+        await _comp.hasWatchedDraw(
+          careerId,
+          cycle,
+          Calendar2.southAmericaLateKind,
+        )) {
+      return false;
+    }
+    final opens = Calendar2.wcQualifying(
+      wcYear,
+      Confederation.southAmerica,
+      southAmericaEarly: true,
+    ).start;
+    final southAmerican = {
+      for (final n in (await _nationsById(careerId)).values)
+        if (n.confederation == Confederation.southAmerica) n.id,
+    };
+    for (final f in await _comp.fixturesBetween(
+      careerId,
+      opens,
+      DateTime(wcYear + 1),
+    )) {
+      if (f.round == 'FRIENDLY' &&
+          (southAmerican.contains(f.homeNationId) ||
+              southAmerican.contains(f.awayNationId))) {
+        // A booking stands: held to the old league for good, so the
+        // calendar is not read again at every step.
+        await _comp.markDrawWatched(
+          careerId,
+          cycle,
+          Calendar2.southAmericaLateKind,
+        );
+        return false;
+      }
+    }
+    return true;
   }
 
   /// Once a European Nations Cup league phase is played out (calendar2), a

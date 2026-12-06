@@ -635,19 +635,27 @@ void main() {
       isTrue,
     );
     await w.c.read(seasonServiceProvider).startNextCycle(w.careerId);
-    // No World Championship qualifying yet: it is drawn later in the cycle,
-    // from hosts that are already final.
+    // No World Championship qualifying yet but South America's league,
+    // drawn with the calendar (see `Calendar2.southAmericaEarlyKind`): the
+    // rest is drawn later in the cycle, and all of it from hosts that are
+    // already final.
+    final world = await w.c
+        .read(nationRepositoryProvider)
+        .forCareer(w.careerId);
+    final southAmerican = {
+      for (final n in world)
+        if (n.confederation == Confederation.southAmerica) n.id,
+    };
     bool wcQual(Fixture f) =>
         f.round == null &&
         f.groupId != null &&
         !f.date.isBefore(CareerService.cycleOpens(1));
     expect(
-      (await comp.allFixtures(w.careerId)).where(wcQual),
+      (await comp.allFixtures(w.careerId)).where(
+        (f) => wcQual(f) && !southAmerican.contains(f.homeNationId),
+      ),
       isEmpty,
     );
-    final world = await w.c
-        .read(nationRepositoryProvider)
-        .forCareer(w.careerId);
     final hosts = WorldCupHosts.worldCupHostIds(
       year: year,
       nations: world,
@@ -662,6 +670,10 @@ void main() {
       rngSeed: seed,
       cycle: 1,
       wcYear: year,
+      only: {
+        for (final c in Confederation.values)
+          if (c != Confederation.southAmerica) c,
+      },
     );
     expect((await comp.allFixtures(w.careerId)).where(wcQual), isNotEmpty);
     for (final h in hosts) {

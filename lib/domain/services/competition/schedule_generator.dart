@@ -87,6 +87,13 @@ class ScheduleGenerator {
     /// free. Only read with [windows]; empty leaves every date as it was.
     Set<int> noJuneNationIds = const {},
 
+    /// Single windows of the span left empty, and whether the campaign
+    /// plays two a window spread across the rest (see [WindowPlan.dates]):
+    /// South America's league on the calendar2 rhythm. Only read with
+    /// [windows]; the defaults leave every date as it was.
+    Set<DateTime> skipWindows = const {},
+    bool spreadWindows = false,
+
     /// Spreads each side's home and away games (see
     /// [balancedDoubleRoundRobin]): a calendar2 cycle's draws. Off keeps
     /// every other draw exactly as it was.
@@ -114,14 +121,27 @@ class ScheduleGenerator {
         .map((g) => _roundCount(g.length))
         .fold(0, (m, r) => r > m ? r : m);
     final dates =
-        (windows == null ? null : WindowPlan.dates(windows, maxRounds)) ??
+        (windows == null
+            ? null
+            : WindowPlan.dates(
+                windows,
+                maxRounds,
+                skipWindows: skipWindows,
+                spread: spreadWindows,
+              )) ??
         _matchdayDates(start ?? DateTime(2026, 9), maxRounds);
     // Drawn only when a group needs them, so every other schedule is exactly
     // as before.
     final noJuneDates =
         windows == null || !groups.any((g) => g.any(noJuneNationIds.contains))
         ? null
-        : WindowPlan.dates(windows, maxRounds, skipMonths: const {6});
+        : WindowPlan.dates(
+            windows,
+            maxRounds,
+            skipMonths: const {6},
+            skipWindows: skipWindows,
+            spread: spreadWindows,
+          );
 
     final result = <GeneratedGroup>[];
     for (var gi = 0; gi < groups.length; gi++) {

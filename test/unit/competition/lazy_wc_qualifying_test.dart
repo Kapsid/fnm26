@@ -57,6 +57,11 @@ void main() {
                   .create(
                     nationId: player.id,
                     managerName: 'M',
+                    // South America's league opened with the calendar
+                    // (`Calendar2.southAmericaEarlyKind`) is the one World
+                    // Championship campaign drawn on the first day; this
+                    // pins the lazy draw without it.
+                    southAmericaEarly: false,
                   ))
               .valueOrNull!;
 

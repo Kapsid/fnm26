@@ -136,9 +136,24 @@ void main() {
       DateTime(2027, 6, 30),
       'African qualifying',
     );
+    // World Championship qualifying: only South America's league, drawn
+    // with the calendar to open in September 2027.
     expect(
-      await comp.hasTournament(id, CompetitionKind.worldCupQualifying),
+      await comp.hasTournament(
+        id,
+        CompetitionKind.worldCupQualifying,
+        confederation: europe,
+      ),
       isFalse,
+    );
+    inSpan(
+      await fixturesOf(
+        CompetitionKind.worldCupQualifying,
+        Confederation.southAmerica,
+      ),
+      DateTime(2027, 9),
+      DateTime(2029, 11, 30),
+      'South American qualifying',
     );
     final tiersAtStart = await careers.nationsCupTiers(id);
 
@@ -210,7 +225,8 @@ void main() {
     expect(secondCupDrawnOn!.isBefore(DateTime(2027, 7)), isFalse);
     expect(secondCupDrawnOn.isBefore(DateTime(2028)), isTrue);
     expect(conmebolDrawnOn, isNotNull);
-    expect(conmebolDrawnOn!.isBefore(DateTime(2028, 9)), isTrue);
+    // With the calendar, on the career's first day.
+    expect(conmebolDrawnOn, career.inGameDate);
     expect(wcQualDrawnOn, isNotNull);
     expect(wcQualDrawnOn!.isAfter(DateTime(2028, 11)), isTrue);
     expect(wcQualDrawnOn.isBefore(DateTime(2029)), isTrue);
@@ -313,18 +329,27 @@ void main() {
     expect(promoted, isNotEmpty);
     expect(tiersAtStart.isNotEmpty, isTrue);
 
-    // WC qualifying: CONMEBOL September 2028 to November 2029, the rest
-    // March to November 2029; the second Finals Four's sides have no June
-    // qualifier.
-    inSpan(
-      await fixturesOf(
-        CompetitionKind.worldCupQualifying,
-        Confederation.southAmerica,
-      ),
-      DateTime(2028, 9),
-      DateTime(2029, 11, 30),
-      'CONMEBOL qualifying',
+    // WC qualifying: South America September 2027 to November 2029,
+    // resting for its championship, the rest March to November 2029; the
+    // second Finals Four's sides have no June qualifier.
+    final saq = await fixturesOf(
+      CompetitionKind.worldCupQualifying,
+      Confederation.southAmerica,
     );
+    inSpan(
+      saq,
+      DateTime(2027, 9),
+      DateTime(2029, 11, 30),
+      'South American qualifying',
+    );
+    expect(saq.every((f) => f.played), isTrue);
+    for (final f in saq) {
+      expect(
+        f.date.year == 2028 && (f.date.month == 3 || f.date.month == 6),
+        isFalse,
+        reason: '${f.date}',
+      );
+    }
     for (final conf in Confederation.values) {
       if (conf == Confederation.southAmerica) continue;
       final fx = await fixturesOf(CompetitionKind.worldCupQualifying, conf);
@@ -381,6 +406,15 @@ void main() {
       DateTime(2030, 11, 30),
       'next cycle NC edition 1',
     );
+    // And South America's league of the next cycle, drawn with its
+    // calendar, opens in September 2031.
+    final nextSa = await fixturesOf(
+      CompetitionKind.worldCupQualifying,
+      Confederation.southAmerica,
+      cycle: 1,
+    );
+    expect(nextSa.first.date.year, 2031);
+    expect(nextSa.first.date.month, 9);
     // A League B winner of the first edition played the second in League A.
     for (final n in promoted) {
       expect(leagueOfSecond[n], 0, reason: 'nation $n went up');

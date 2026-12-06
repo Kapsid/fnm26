@@ -188,6 +188,11 @@ void main() {
         rngSeed: career.rngSeed,
         cycle: cycle,
         wcYear: CareerService.worldCupYear(cycle),
+        // South America's league is drawn with the calendar.
+        only: {
+          for (final conf in Confederation.values)
+            if (conf != Confederation.southAmerica) conf,
+        },
       );
       final wq = await europeGroups(
         c,
