@@ -53,6 +53,7 @@ class _BudgetSetupTabletLayout extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.md),
                   InvestmentEditor(
+                    key: ValueKey('budget.editor.${state._editorRevision}'),
                     available: budget.available,
                     initial: budget.alloc,
                     floor: state._floor,
@@ -63,6 +64,7 @@ class _BudgetSetupTabletLayout extends StatelessWidget {
                     showEffects: false,
                     naturalisationBuildingLevel:
                         state._naturalisationBuildingLevel,
+                    buildingEuros: state._buildingEuros,
                   ),
                 ],
               ),
@@ -86,7 +88,7 @@ class _BudgetSetupTabletLayout extends StatelessWidget {
                       if (!state.widget.grant) ...[
                         HostBidStatusCard(careerId: careerId),
                         NationalStadiumsEntry(careerId: careerId),
-                        const SizedBox(height: AppSpacing.md),
+                        state._campusEntry(),
                       ],
                       StaffCard(key: TourKeys.budgetStaff, careerId: careerId),
                       const SizedBox(height: AppSpacing.md),
@@ -97,6 +99,7 @@ class _BudgetSetupTabletLayout extends StatelessWidget {
                           alloc: budget.alloc,
                           naturalisationBuildingLevel:
                               state._naturalisationBuildingLevel,
+                          buildingEuros: state._buildingEuros,
                         ),
                       ),
                     ],
@@ -119,7 +122,12 @@ class _EffectsList extends StatelessWidget {
   const _EffectsList({
     required this.alloc,
     required this.naturalisationBuildingLevel,
+    this.buildingEuros,
   });
+
+  /// Each department's building money going into the cycle (null before
+  /// the building split; see [InvestmentEditor.buildingEuros]).
+  final Map<Department, int>? buildingEuros;
 
   final FederationInvestment alloc;
 
@@ -155,10 +163,12 @@ class _EffectsList extends StatelessWidget {
   }
 
   Widget _line(AppLocalizations l, Department d, int euros) {
+    final kept = buildingEuros == null ? null : buildingEuros![d] ?? 0;
     final on = DepartmentEffect.hasEffect(
       d,
       euros,
       naturalisationBuildingLevel: naturalisationBuildingLevel,
+      buildingEuros: kept,
     );
     return Text(
       on
@@ -167,6 +177,8 @@ class _EffectsList extends StatelessWidget {
               d,
               euros,
               naturalisationBuildingLevel: naturalisationBuildingLevel,
+              buildingEuros: kept,
+              showBuilding: buildingEuros != null,
             )
           : l.deptEffectNone,
       key: ValueKey('budget.effect.${d.name}'),

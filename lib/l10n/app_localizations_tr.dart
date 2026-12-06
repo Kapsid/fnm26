@@ -3582,9 +3582,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get federationInvestmentUpdated => 'Yatırım güncellendi.';
 
   @override
-  String get federationDevelopment => 'FEDERASYON GELİŞİMİ';
-
-  @override
   String get federationProjectedAtSeasonEnd => 'SEZON SONU TAHMİNİ';
 
   @override
@@ -18182,9 +18179,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get financesTabFacilities => 'Tesisler';
 
   @override
-  String get financesInvestedSoFar => 'Şimdiye kadar yatırılan';
-
-  @override
   String get tacticsQuickBest => 'En iyi';
 
   @override
@@ -21543,11 +21537,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get studioCardsRibbonProspect => 'Geleceğin yıldızı';
 
   @override
-  String financesNaturalisationBuildingBonus(int percent) {
-    return 'Bina bonusu: teklif şansına +%$percent. Fon verilmezse azalır.';
-  }
-
-  @override
   String get hubEventTicketPricing => 'Bilet fiyatlarını belirle';
 
   @override
@@ -21574,4 +21563,68 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ticketPricingConfirm => 'Fiyatları onayla';
+
+  @override
+  String deptEffectInclBuilding(String effect, String part) {
+    return '$effect (bina dahil $part)';
+  }
+
+  @override
+  String get campusMapLabel => 'Federasyon tesislerinin haritası';
+
+  @override
+  String campusBuildingSemantics(String building, int level) {
+    return '$building, seviye $level';
+  }
+
+  @override
+  String campusBuildingFadingSemantics(String building, int level) {
+    return '$building, seviye $level, yıpranıyor';
+  }
+
+  @override
+  String campusLevel(int level) {
+    return 'Seviye $level';
+  }
+
+  @override
+  String campusProgressTo(int level) {
+    return 'S$level için ilerleme';
+  }
+
+  @override
+  String get campusTopLevel => 'En yüksek seviyeye ulaşıldı';
+
+  @override
+  String get campusWhatItGives => 'Ne kazandırır';
+
+  @override
+  String get campusPartBuilding => 'Bina';
+
+  @override
+  String get campusPartCycle => 'Bu dönem';
+
+  @override
+  String get campusPartTotal => 'Toplam';
+
+  @override
+  String get campusExplainer =>
+      'İşin çoğunu yine bu dönemin bütçesi yapar. Bina üstüne biraz katkı ekler ve finansmanı kesersen yıpranır.';
+
+  @override
+  String get campusInvestThisCycle => 'Bu dönem yatırım yap';
+
+  @override
+  String get campusFading => 'Bu dönem para yok, yıpranıyor';
+
+  @override
+  String get campusEntryTitle => 'Federasyon tesisleri';
+
+  @override
+  String get campusEntrySub => 'Binaların haritada ve sana kattıkları';
+
+  @override
+  String deptEffectPercent(int value) {
+    return '%$value';
+  }
 }

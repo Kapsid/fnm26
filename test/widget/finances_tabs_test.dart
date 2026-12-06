@@ -6,6 +6,7 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/util/federation_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
+import 'package:fnm/features/federation/campus/campus_map.dart';
 import 'package:fnm/features/federation/finances_screen.dart';
 import 'package:fnm/features/federation/national_stadiums_screen.dart';
 import 'package:fnm/shared/widgets/app_segmented_tabs.dart';
@@ -14,8 +15,8 @@ import '../helpers/expect_whole.dart';
 import '../helpers/seeded_save.dart';
 
 /// The finances in three tabs: Overview, Departments, Facilities. Each shows
-/// its own part of the page, and the Facilities' Stadiums tile opens the
-/// national stadiums.
+/// its own part of the page, and the Facilities' campus map has the national
+/// stadium in its middle, which opens the national stadiums.
 Future<SeededSave> _open(
   WidgetTester tester, {
   FormFactor formFactor = FormFactor.phone,
@@ -93,49 +94,43 @@ void main() {
     expect(find.text(enL.federationInvestAtCeremony), findsOneWidget);
     expect(find.text(enL.federationBalance), findsNothing);
 
-    // Facilities: a tile per building, then the stadiums.
+    // Facilities: the campus map, a building per department round the
+    // stadium, each labelled with its level.
     await _tab(tester, FinancesScreen.tabFacilitiesKey);
-    expect(find.text(enL.federationDevelopment), findsOneWidget);
+    expect(find.byKey(CampusTab.mapKey), findsOneWidget);
     for (final d in Department.values) {
-      final tile = find.byKey(FinancesScreen.buildingKey(d));
-      expect(tile, findsOneWidget);
+      final building = find.byKey(FinancesScreen.buildingKey(d));
+      expect(building, findsOneWidget);
       expect(
         find.descendant(
-          of: tile,
-          matching: find.text(departmentBuildingName(enL, d)),
+          of: building,
+          matching: find.text(departmentBuildingName(enL, d).toUpperCase()),
         ),
         findsOneWidget,
       );
       expect(
-        find.descendant(
-          of: tile,
-          matching: find.textContaining(' / ${FederationBuildings.maxLevel}'),
-        ),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(
-          of: tile,
-          matching: find.byType(LinearProgressIndicator),
-        ),
-        findsOneWidget,
+        find.descendant(of: building, matching: find.textContaining('L')),
+        findsWidgets,
       );
     }
-    // Two to a row.
+    // The academy and the commercial HQ side by side over the stadium.
     final youth = tester.getRect(
       find.byKey(FinancesScreen.buildingKey(Department.youth)),
     );
     final commercial = tester.getRect(
       find.byKey(FinancesScreen.buildingKey(Department.commercial)),
     );
+    final stadium = tester.getRect(
+      find.byKey(FinancesScreen.stadiumsTileKey),
+    );
     expect(commercial.top, youth.top);
     expect(commercial.left, greaterThan(youth.right));
-    expect(find.byKey(FinancesScreen.stadiumsTileKey), findsOneWidget);
+    expect(stadium.top, greaterThan(youth.bottom));
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('phone: the Stadiums tile opens the national stadiums', (
+  testWidgets('phone: the stadium on the map opens the national stadiums', (
     tester,
   ) async {
     await _open(tester, size: const Size(390, 1400));
@@ -150,7 +145,7 @@ void main() {
   });
 
   for (final locale in const ['cs', 'de', 'fi']) {
-    testWidgets('phone at the largest text, $locale: the tiles fit', (
+    testWidgets('phone at the largest text, $locale: the map fits', (
       tester,
     ) async {
       final save = await seedSave(
@@ -187,14 +182,10 @@ void main() {
     await _tab(tester, FinancesScreen.tabDepartmentsKey);
     expect(find.text('€8M'), findsOneWidget);
     await _tab(tester, FinancesScreen.tabFacilitiesKey);
-    // Three to a row on a tablet.
-    final youth = tester.getRect(
-      find.byKey(FinancesScreen.buildingKey(Department.youth)),
-    );
-    final medical = tester.getRect(
-      find.byKey(FinancesScreen.buildingKey(Department.medical)),
-    );
-    expect(medical.top, youth.top);
+    // The map, and beside it the chosen building.
+    final map = tester.getRect(find.byKey(CampusTab.mapKey));
+    final side = tester.getRect(find.byKey(CampusTab.sidePanelKey));
+    expect(side.left, greaterThanOrEqualTo(map.right));
     expect(find.byKey(FinancesScreen.stadiumsTileKey), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());

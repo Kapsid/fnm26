@@ -628,6 +628,9 @@ class CareerService {
     // Its national teams have managers of their own (see worldManagersKind),
     // seeded the first time something asks for them, never here.
     await comp.markDrawWatched(career.id, 0, worldManagersKind);
+    // Its departments share their effect with their buildings (see
+    // FederationBuildings.splitKind).
+    await comp.markDrawWatched(career.id, 0, FederationBuildings.splitKind);
     // Its caps log credits a naturalised man to the nation he plays for now
     // (see capsFollowNationKind).
     await comp.markDrawWatched(career.id, 0, capsFollowNationKind);

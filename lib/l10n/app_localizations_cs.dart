@@ -3705,9 +3705,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get federationInvestmentUpdated => 'Investice aktualizována.';
 
   @override
-  String get federationDevelopment => 'ROZVOJ FEDERACE';
-
-  @override
   String get federationProjectedAtSeasonEnd => 'ODHAD NA KONCI SEZÓNY';
 
   @override
@@ -18661,9 +18658,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get financesTabFacilities => 'Zázemí';
 
   @override
-  String get financesInvestedSoFar => 'Dosud investováno';
-
-  @override
   String get tacticsQuickBest => 'Nejlepší';
 
   @override
@@ -22020,11 +22014,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get studioCardsRibbonProspect => 'Příslib do budoucna';
 
   @override
-  String financesNaturalisationBuildingBonus(int percent) {
-    return 'Bonus budovy +$percent% k šanci na nabídku. Bez financování slábne.';
-  }
-
-  @override
   String get hubEventTicketPricing => 'Stanovte ceny vstupenek';
 
   @override
@@ -22051,4 +22040,68 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get ticketPricingConfirm => 'Potvrdit ceny';
+
+  @override
+  String deptEffectInclBuilding(String effect, String part) {
+    return '$effect (z toho budova $part)';
+  }
+
+  @override
+  String get campusMapLabel => 'Mapa areálu svazu';
+
+  @override
+  String campusBuildingSemantics(String building, int level) {
+    return '$building, úroveň $level';
+  }
+
+  @override
+  String campusBuildingFadingSemantics(String building, int level) {
+    return '$building, úroveň $level, chátrá';
+  }
+
+  @override
+  String campusLevel(int level) {
+    return 'Úroveň $level';
+  }
+
+  @override
+  String campusProgressTo(int level) {
+    return 'Postup na Ú$level';
+  }
+
+  @override
+  String get campusTopLevel => 'Nejvyšší úroveň dosažena';
+
+  @override
+  String get campusWhatItGives => 'Co přináší';
+
+  @override
+  String get campusPartBuilding => 'Budova';
+
+  @override
+  String get campusPartCycle => 'Tento cyklus';
+
+  @override
+  String get campusPartTotal => 'Celkem';
+
+  @override
+  String get campusExplainer =>
+      'Většinu práce dál odvádí rozpočet tohoto cyklu. Budova přidá něco navíc a chátrá, pokud ji přestanete financovat.';
+
+  @override
+  String get campusInvestThisCycle => 'Investice v tomto cyklu';
+
+  @override
+  String get campusFading => 'Chátrá, v tomto cyklu bez peněz';
+
+  @override
+  String get campusEntryTitle => 'Areál svazu';
+
+  @override
+  String get campusEntrySub => 'Vaše budovy na mapě a co přinášejí';
+
+  @override
+  String deptEffectPercent(int value) {
+    return '$value %';
+  }
 }

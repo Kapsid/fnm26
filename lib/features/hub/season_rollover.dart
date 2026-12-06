@@ -367,6 +367,13 @@ extension SeasonRollover on SeasonService {
     if (opened != null) await stampYouthHand(_comp, opened);
     // Its national teams are run by world managers (see worldManagersKind).
     await _comp.markDrawWatched(careerId, nextCycle, worldManagersKind);
+    // Its departments share their effect with their buildings (see
+    // FederationBuildings.splitKind).
+    await _comp.markDrawWatched(
+      careerId,
+      nextCycle,
+      FederationBuildings.splitKind,
+    );
 
     // Freeze the current standings as the seeding ranking for the new cycle, so
     // its draws reflect how nations have actually performed — and stay in step

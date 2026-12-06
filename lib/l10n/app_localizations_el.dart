@@ -3658,9 +3658,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get federationInvestmentUpdated => 'Η επένδυση ενημερώθηκε.';
 
   @override
-  String get federationDevelopment => 'ΑΝΑΠΤΥΞΗ ΟΜΟΣΠΟΝΔΙΑΣ';
-
-  @override
   String get federationProjectedAtSeasonEnd =>
       'ΠΡΟΒΛΕΨΗ ΓΙΑ ΤΟ ΤΕΛΟΣ ΤΗΣ ΣΕΖΟΝ';
 
@@ -18376,9 +18373,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get financesTabFacilities => 'Εγκαταστάσεις';
 
   @override
-  String get financesInvestedSoFar => 'Επενδύσεις έως τώρα';
-
-  @override
   String get tacticsQuickBest => 'Καλύτερη';
 
   @override
@@ -21756,11 +21750,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get studioCardsRibbonProspect => 'Ένας για το μέλλον';
 
   @override
-  String financesNaturalisationBuildingBonus(int percent) {
-    return 'Μπόνους κτιρίου +$percent% στην πιθανότητα προσφοράς. Μειώνεται χωρίς χρηματοδότηση.';
-  }
-
-  @override
   String get hubEventTicketPricing => 'Ορίστε τις τιμές των εισιτηρίων';
 
   @override
@@ -21787,4 +21776,68 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get ticketPricingConfirm => 'Επιβεβαίωση τιμών';
+
+  @override
+  String deptEffectInclBuilding(String effect, String part) {
+    return '$effect (μαζί με το κτίριο $part)';
+  }
+
+  @override
+  String get campusMapLabel => 'Χάρτης των εγκαταστάσεων της ομοσπονδίας';
+
+  @override
+  String campusBuildingSemantics(String building, int level) {
+    return '$building, επίπεδο $level';
+  }
+
+  @override
+  String campusBuildingFadingSemantics(String building, int level) {
+    return '$building, επίπεδο $level, φθείρεται';
+  }
+
+  @override
+  String campusLevel(int level) {
+    return 'Επίπεδο $level';
+  }
+
+  @override
+  String campusProgressTo(int level) {
+    return 'Πρόοδος προς Ε$level';
+  }
+
+  @override
+  String get campusTopLevel => 'Ανώτατο επίπεδο';
+
+  @override
+  String get campusWhatItGives => 'Τι προσφέρει';
+
+  @override
+  String get campusPartBuilding => 'Κτίριο';
+
+  @override
+  String get campusPartCycle => 'Αυτός ο κύκλος';
+
+  @override
+  String get campusPartTotal => 'Σύνολο';
+
+  @override
+  String get campusExplainer =>
+      'Ο προϋπολογισμός αυτού του κύκλου κάνει ακόμη το μεγαλύτερο μέρος της δουλειάς. Το κτίριο προσθέτει λίγο ακόμη και φθείρεται αν σταματήσεις να το χρηματοδοτείς.';
+
+  @override
+  String get campusInvestThisCycle => 'Επένδυση αυτόν τον κύκλο';
+
+  @override
+  String get campusFading => 'Φθείρεται, χωρίς χρήματα αυτόν τον κύκλο';
+
+  @override
+  String get campusEntryTitle => 'Εγκαταστάσεις ομοσπονδίας';
+
+  @override
+  String get campusEntrySub => 'Τα κτίριά σου στον χάρτη και τι προσθέτουν';
+
+  @override
+  String deptEffectPercent(int value) {
+    return '$value%';
+  }
 }

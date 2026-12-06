@@ -5,6 +5,7 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/util/federation_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
+import 'package:fnm/features/federation/campus/campus_map.dart';
 import 'package:fnm/features/federation/finances_screen.dart';
 import 'package:fnm/features/shell/tablet_shell.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -73,12 +74,13 @@ void main() {
 
       await _tab(tester, FinancesScreen.tabFacilitiesKey);
       expect(tester.takeException(), isNull);
-      expect(_panel(enL.federationDevelopment), findsOneWidget);
+      expect(find.byKey(CampusTab.mapKey), findsOneWidget);
+      expect(find.byKey(CampusTab.sidePanelKey), findsOneWidget);
       for (final d in Department.values) {
         expect(
           find.descendant(
             of: find.byKey(FinancesScreen.buildingKey(d)),
-            matching: find.text(departmentBuildingName(enL, d)),
+            matching: find.text(departmentBuildingName(enL, d).toUpperCase()),
           ),
           findsOneWidget,
         );

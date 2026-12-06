@@ -3601,9 +3601,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get federationInvestmentUpdated => 'Befektetés frissítve.';
 
   @override
-  String get federationDevelopment => 'SZÖVETSÉGI FEJLESZTÉS';
-
-  @override
   String get federationProjectedAtSeasonEnd => 'VÁRHATÓ A SZEZON VÉGÉN';
 
   @override
@@ -18225,9 +18222,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get financesTabFacilities => 'Létesítmények';
 
   @override
-  String get financesInvestedSoFar => 'Eddig befektetve';
-
-  @override
   String get tacticsQuickBest => 'Legjobb';
 
   @override
@@ -21581,11 +21575,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get studioCardsRibbonProspect => 'A jövő ígérete';
 
   @override
-  String financesNaturalisationBuildingBonus(int percent) {
-    return 'Épületbónusz: +$percent% az ajánlat esélyére. Finanszírozás nélkül csökken.';
-  }
-
-  @override
   String get hubEventTicketPricing => 'Szabd meg a jegyárakat';
 
   @override
@@ -21611,4 +21600,68 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get ticketPricingConfirm => 'Árak megerősítése';
+
+  @override
+  String deptEffectInclBuilding(String effect, String part) {
+    return '$effect (ebből épület $part)';
+  }
+
+  @override
+  String get campusMapLabel => 'A szövetségi központ térképe';
+
+  @override
+  String campusBuildingSemantics(String building, int level) {
+    return '$building, $level. szint';
+  }
+
+  @override
+  String campusBuildingFadingSemantics(String building, int level) {
+    return '$building, $level. szint, romlik';
+  }
+
+  @override
+  String campusLevel(int level) {
+    return '$level. szint';
+  }
+
+  @override
+  String campusProgressTo(int level) {
+    return 'Haladás: Sz$level';
+  }
+
+  @override
+  String get campusTopLevel => 'Elérte a legmagasabb szintet';
+
+  @override
+  String get campusWhatItGives => 'Mit ad';
+
+  @override
+  String get campusPartBuilding => 'Épület';
+
+  @override
+  String get campusPartCycle => 'Ez a ciklus';
+
+  @override
+  String get campusPartTotal => 'Összesen';
+
+  @override
+  String get campusExplainer =>
+      'A munka nagyját továbbra is a ciklus költségvetése végzi. Az épület hozzátesz még egy keveset, és romlik, ha nem finanszírozod tovább.';
+
+  @override
+  String get campusInvestThisCycle => 'Befektetés ebben a ciklusban';
+
+  @override
+  String get campusFading => 'Romlik, ebben a ciklusban nincs rá pénz';
+
+  @override
+  String get campusEntryTitle => 'Szövetségi központ';
+
+  @override
+  String get campusEntrySub => 'Az épületeid a térképen, és amit hozzáadnak';
+
+  @override
+  String deptEffectPercent(int value) {
+    return '$value%';
+  }
 }
