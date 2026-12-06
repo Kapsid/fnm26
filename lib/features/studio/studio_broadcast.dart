@@ -11,20 +11,20 @@ export 'package:fnm/features/match/broadcast_look.dart'
     show BroadcastBugStyle, RetroFilterLevel;
 
 /// The Studio's Broadcast tab: which score bug and which retro filter the
-/// player applied, whether his ticket still covers them, and what the live
-/// match wears.
+/// player applied, whether the broadcast pack still covers them, and what
+/// the live match wears.
 
 /// The perk a score bug style needs, or null for one that is free.
 SupporterPerk? broadcastStylePerk(BroadcastBugStyle style) => switch (style) {
   BroadcastBugStyle.modern => null,
   BroadcastBugStyle.nineties ||
-  BroadcastBugStyle.minimal => SupporterPerk.broadcastStyles,
-  BroadcastBugStyle.seventies => SupporterPerk.vintageBroadcastStyles,
+  BroadcastBugStyle.minimal ||
+  BroadcastBugStyle.seventies => SupporterPerk.broadcastStyles,
 };
 
-/// The cheapest ticket that unlocks [style] ([SupporterTier.none]: free).
-SupporterTier broadcastStyleTier(BroadcastBugStyle style) =>
-    broadcastStylePerk(style)?.minTier ?? SupporterTier.none;
+/// The pack that unlocks [style], or null when it is free.
+SupporterPack? broadcastStylePack(BroadcastBugStyle style) =>
+    broadcastStylePerk(style)?.pack;
 
 /// Whether [perks] cover [style].
 bool broadcastStyleAllowed(BroadcastBugStyle style, SupporterPerks perks) =>
@@ -51,9 +51,9 @@ final StateProvider<BroadcastBugStyle> storedBroadcastBugStyleProvider =
 final StateProvider<RetroFilterLevel> storedRetroFilterProvider =
     StateProvider<RetroFilterLevel>((ref) => RetroFilterLevel.off);
 
-/// The score bug the live match wears: the applied one while the owned
-/// ticket covers it, else Modern, without a word. The choice itself is kept,
-/// so it returns with the ticket.
+/// The score bug the live match wears: the applied one while the broadcast
+/// pack covers it, else Modern, without a word. The choice itself is kept,
+/// so it returns with the pack.
 final Provider<BroadcastBugStyle> broadcastBugStyleProvider =
     Provider<BroadcastBugStyle>((ref) {
       final chosen = ref.watch(storedBroadcastBugStyleProvider);
@@ -63,7 +63,7 @@ final Provider<BroadcastBugStyle> broadcastBugStyleProvider =
     });
 
 /// The retro filter over the live match's pitch: the applied one while the
-/// owned ticket covers it, else Off.
+/// broadcast pack covers it, else Off.
 final Provider<RetroFilterLevel> retroFilterProvider =
     Provider<RetroFilterLevel>((ref) {
       final chosen = ref.watch(storedRetroFilterProvider);

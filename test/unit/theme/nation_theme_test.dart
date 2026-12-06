@@ -160,37 +160,29 @@ void main() {
       expect(studioThemeAllowed(null, SupporterPerks.none), isTrue);
     });
 
-    test('no ticket: no nation theme', () {
-      expect(
-        studioThemeAllowed(italy, SupporterPerks.none, ownNationId: 40),
-        isFalse,
-      );
-    });
-
-    test('Supporter: only the own nation', () {
-      const perks = SupporterPerks(SupporterTier.supporter);
-      expect(studioThemeAllowed(italy, perks, ownNationId: 40), isTrue);
-      expect(studioThemeAllowed(brazil, perks, ownNationId: 40), isFalse);
-      expect(studioThemeAllowed(italy, perks), isFalse);
-    });
-
-    test('Fan and Legend: every nation', () {
-      for (final t in [SupporterTier.fan, SupporterTier.legend]) {
-        expect(studioThemeAllowed(brazil, SupporterPerks(t)), isTrue);
+    test('no themes pack: no nation theme, not even his own', () {
+      expect(studioThemeAllowed(italy, SupporterPerks.none), isFalse);
+      for (final p in SupporterPack.values) {
+        if (p == SupporterPack.themes) continue;
+        expect(studioThemeAllowed(italy, SupporterPerks([p])), isFalse);
       }
+    });
+
+    test('the themes pack: every nation', () {
+      final perks = SupporterPerks(const [SupporterPack.themes]);
+      expect(studioThemeAllowed(italy, perks), isTrue);
+      expect(studioThemeAllowed(brazil, perks), isTrue);
     });
   });
 
   group('the theme in force', () {
     ProviderContainer make({
-      required SupporterTier tier,
+      required List<SupporterPack> packs,
       StudioThemeChoice? stored,
-      int? own,
     }) {
       final c = ProviderContainer(
         overrides: [
-          supporterTierProvider.overrideWithValue(tier),
-          studioOwnNationProvider.overrideWith((ref) async => own),
+          supporterOwnedPacksProvider.overrideWithValue(packs),
           storedStudioThemeProvider.overrideWith((ref) => stored),
         ],
       );
@@ -198,8 +190,8 @@ void main() {
       return c;
     }
 
-    test('a Fan wears any nation', () async {
-      final c = make(tier: SupporterTier.fan, stored: brazil, own: 40);
+    test('with the themes pack, any nation is worn', () async {
+      final c = make(packs: const [SupporterPack.themes], stored: brazil);
       expect(c.read(studioThemeProvider), brazil);
       expect(
         c.read(appThemeProvider).colorScheme.primary,
@@ -208,37 +200,18 @@ void main() {
     });
 
     test('a refund falls back to Default without a word', () async {
-      final c = make(tier: SupporterTier.fan, stored: brazil, own: 40);
+      final c = make(packs: const [SupporterPack.themes], stored: brazil);
       expect(c.read(studioThemeProvider), brazil);
       c.updateOverrides([
-        supporterTierProvider.overrideWithValue(SupporterTier.none),
-        studioOwnNationProvider.overrideWith((ref) async => 40),
+        supporterOwnedPacksProvider.overrideWithValue(const [
+          SupporterPack.kits,
+        ]),
         storedStudioThemeProvider.overrideWith((ref) => brazil),
       ]);
       expect(c.read(studioThemeProvider), isNull);
       expect(c.read(appThemeProvider).colorScheme.primary, AppColors.primary);
-      // The choice itself is kept, for the ticket's return.
+      // The choice itself is kept, for the pack's return.
       expect(c.read(storedStudioThemeProvider), brazil);
-    });
-
-    test('a Supporter down from Fan keeps his own nation only', () async {
-      final own = make(tier: SupporterTier.supporter, stored: italy, own: 40);
-      await own.read(studioOwnNationProvider.future);
-      expect(own.read(studioThemeProvider), italy);
-
-      final other = make(
-        tier: SupporterTier.supporter,
-        stored: brazil,
-        own: 40,
-      );
-      await other.read(studioOwnNationProvider.future);
-      expect(other.read(studioThemeProvider), isNull);
-    });
-
-    test('a Supporter now managing another nation falls back', () async {
-      final c = make(tier: SupporterTier.supporter, stored: italy, own: 7);
-      await c.read(studioOwnNationProvider.future);
-      expect(c.read(studioThemeProvider), isNull);
     });
   });
 }

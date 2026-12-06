@@ -21095,39 +21095,65 @@ class AppLocalizationsTr extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Destekçi';
+  String get studioBadgeTitle => 'Rozetin';
 
   @override
-  String get supporterTierFan => 'Taraftar';
+  String get studioBadgeHint =>
+      'Adının yanında ve paylaştığın kartlarda görünecek olanı seç.';
 
   @override
-  String get supporterTierLegend => 'Efsane';
+  String get studioTestNote =>
+      'Test sürümü: her anahtar kendi paketini bu cihazda açar veya kapatır. Ücret alınmaz.';
+
+  @override
+  String get supporterBadgeSupporter => 'Destekçi';
+
+  @override
+  String get supporterBadgeUltras => 'Ultralar';
+
+  @override
+  String get supporterBadgeCommentator => 'Spiker';
+
+  @override
+  String get supporterBadgeKitman => 'Malzemeci';
+
+  @override
+  String get supporterBadgeCollector => 'Koleksiyoncu';
 
   @override
   String get studioTicketSeatSupporter => 'C Tribünü · Sıra 1';
 
   @override
-  String get studioTicketSeatFan => 'B Tribünü · Sıra 12';
+  String get studioTicketSeatThemes => 'B Tribünü · Sıra 12';
 
   @override
-  String get studioTicketSeatLegend => 'Ana tribün · Loca';
+  String get studioTicketSeatBroadcast => 'Basın tribünü';
+
+  @override
+  String get studioTicketSeatKits => 'Soyunma odası';
+
+  @override
+  String get studioTicketSeatCards => 'Ana tribün · Loca';
 
   @override
   String get studioTicketPerksSupporter =>
-      'rozeti · Efsane kartları · Milli takımının renkleri · Forma renkleri';
+      'Sadece bir teşekkür. Adının yanında yalnızca rozet.';
 
   @override
-  String get studioTicketPerksFan =>
-      'rozeti · Kupalar için kart çerçeveleri · Tüm milli takımların renkleri · Yayın stilleri · Forma desenleri';
+  String get studioTicketPerksThemes =>
+      'Her milli takımın renkleri oyunun görünümü olarak';
 
   @override
-  String get studioTicketPerksLegend =>
-      'rozeti · Folyo ve altın kartlar · Eski TV görüntüsü · Retro skorbordlar · Tüm forma kesimleri';
+  String get studioTicketPerksBroadcast =>
+      'Tüm skor bandı stilleri · Retro TV filtresi';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return '$tier dahil';
-  }
+  String get studioTicketPerksKits =>
+      'Tam forma tasarımcısı · Desenler ve yakalar · Kaleci forması · 5 kayıtlı set';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Efsane kartları · Tüm çerçeveler · Albüm · Paylaşma';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21136,6 +21162,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Alındı';
+
+  @override
+  String get studioTicketOn => 'Açık';
+
+  @override
+  String get studioTicketOff => 'Kapalı';
 
   @override
   String studioTicketBuy(String tier, String price) {

@@ -21163,39 +21163,65 @@ class AppLocalizationsMs extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Penyokong';
+  String get studioBadgeTitle => 'Lencana anda';
 
   @override
-  String get supporterTierFan => 'Peminat';
+  String get studioBadgeHint =>
+      'Pilih yang berada di sebelah nama anda dan pada kad yang anda kongsi.';
 
   @override
-  String get supporterTierLegend => 'Legenda';
+  String get studioTestNote =>
+      'Binaan ujian: setiap suis menghidupkan atau mematikan peknya pada peranti ini. Tiada caj.';
+
+  @override
+  String get supporterBadgeSupporter => 'Penyokong';
+
+  @override
+  String get supporterBadgeUltras => 'Ultras';
+
+  @override
+  String get supporterBadgeCommentator => 'Pengulas';
+
+  @override
+  String get supporterBadgeKitman => 'Kitman';
+
+  @override
+  String get supporterBadgeCollector => 'Pengumpul';
 
   @override
   String get studioTicketSeatSupporter => 'Astaka C · Baris 1';
 
   @override
-  String get studioTicketSeatFan => 'Astaka B · Baris 12';
+  String get studioTicketSeatThemes => 'Astaka B · Baris 12';
 
   @override
-  String get studioTicketSeatLegend => 'Astaka utama · Petak';
+  String get studioTicketSeatBroadcast => 'Ruang media';
+
+  @override
+  String get studioTicketSeatKits => 'Bilik persalinan';
+
+  @override
+  String get studioTicketSeatCards => 'Astaka utama · Petak';
 
   @override
   String get studioTicketPerksSupporter =>
-      'lencana · Kad legenda · Warna negara anda · Warna jersi';
+      'Sekadar terima kasih. Hanya lencana di sebelah nama anda.';
 
   @override
-  String get studioTicketPerksFan =>
-      'lencana · Bingkai kad untuk gelaran · Warna setiap negara · Gaya siaran · Corak jersi';
+  String get studioTicketPerksThemes =>
+      'Warna setiap negara sebagai rupa permainan';
 
   @override
-  String get studioTicketPerksLegend =>
-      'lencana · Kad kerajang dan emas · Gambar TV lama · Papan skor retro · Semua potongan jersi';
+  String get studioTicketPerksBroadcast =>
+      'Semua gaya papan skor · Penapis TV retro';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Termasuk $tier';
-  }
+  String get studioTicketPerksKits =>
+      'Pereka jersi penuh · Corak dan kolar · Jersi penjaga gol · 5 set disimpan';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Kad lagenda · Semua bingkai · Album · Perkongsian';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21204,6 +21230,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Dimiliki';
+
+  @override
+  String get studioTicketOn => 'Hidup';
+
+  @override
+  String get studioTicketOff => 'Mati';
 
   @override
   String studioTicketBuy(String tier, String price) {

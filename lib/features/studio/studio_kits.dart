@@ -15,7 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 export 'package:fnm/core/theme/kit_design.dart';
 
 /// The Studio's Kits tab: the kits the player designed for his nation, the
-/// sets he saved, whether his ticket still covers them, and what his side
+/// sets he saved, whether his pack still covers them, and what his side
 /// runs out in.
 ///
 /// Per device and keyed by nation id: a kit designed for one nation stays
@@ -35,7 +35,7 @@ SupporterPerk? kitCollarPerk(KitCollar c) =>
     c == KitCollar.crew ? null : SupporterPerk.kitFullDesigner;
 
 /// [set] as [perks] let it be worn: null without the colours (the nation's
-/// own kits), else with whatever the ticket does not cover taken back to
+/// own kits), else with whatever the kits pack does not cover taken back to
 /// plain, crew neck and the match's own keeper shirts.
 KitSet? kitSetWorn(KitSet? set, SupporterPerks perks) {
   if (set == null || !perks.kitColours) return null;
@@ -54,14 +54,14 @@ const String kStudioKitSetsPrefKey = 'studio.kits.saved';
 final StateProvider<Map<int, KitSet>> storedStudioKitsProvider =
     StateProvider<Map<int, KitSet>>((ref) => const {});
 
-/// The sets the player saved, oldest first. Kept whatever the ticket; only
+/// The sets the player saved, oldest first. Kept whatever the packs; only
 /// the first [SupporterPerks.kitSavedSetSlots] may be loaded.
 final StateProvider<List<NamedKitSet>> savedKitSetsProvider =
     StateProvider<List<NamedKitSet>>((ref) => const []);
 
-/// The kits in force, by nation id: each applied set as the owned ticket
-/// covers it. Empty without a ticket: every side wears its own kit, and the
-/// designs are kept for when the ticket returns.
+/// The kits in force, by nation id: each applied set as the owned packs
+/// covers it. Empty without the pack: every side wears its own kit, and the
+/// designs are kept for when the pack returns.
 final Provider<Map<int, KitSet>> studioWornKitsProvider =
     Provider<Map<int, KitSet>>((ref) {
       final perks = ref.watch(supporterPerksProvider);

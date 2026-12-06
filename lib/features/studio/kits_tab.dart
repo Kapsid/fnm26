@@ -50,7 +50,7 @@ enum _Ink { base, detail, number }
 /// a figure as the 2D match draws him, and the saved sets. Picking
 /// previews; Apply makes his sides wear it.
 ///
-/// What the owned ticket does not cover is shown faded with the ticket's
+/// What the owned packs does not cover is shown faded with the ticket's
 /// tag, and tapping it opens the Support tab. Nothing pops up.
 class StudioKitsTab extends ConsumerStatefulWidget {
   const StudioKitsTab({required this.onOpenSupport, super.key});
@@ -131,7 +131,7 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
     final custom = ref.watch(studioWornKitsProvider)[nation.id] != null;
     final set = _draft ?? appliedSet;
     final dirty = _draft != null && _draft != appliedSet;
-    // What the match will draw: the set as the ticket covers it.
+    // What the match will draw: the set as the kits pack covers it.
     final worn =
         kitSetWorn(set, perks) ??
         defaults.gated(
@@ -152,18 +152,8 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
     void gate(SupporterPerk? p, VoidCallback then) =>
         open(p) && perks.kitColours ? then() : widget.onOpenSupport();
 
-    // The cheapest ticket still to buy for something on this page.
-    SupporterTier? missing;
-    for (final p in [
-      SupporterPerk.kitColours,
-      SupporterPerk.kitPatterns,
-      SupporterPerk.kitFullDesigner,
-    ]) {
-      if (!perks.allows(p)) {
-        missing = p.minTier;
-        break;
-      }
-    }
+    // The pack that unlocks this whole page, while it is not owned.
+    final missing = perks.has(SupporterPack.kits) ? null : SupporterPack.kits;
 
     final label = AppTypography.labelSmall.copyWith(
       fontSize: 11,
@@ -258,7 +248,7 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
                         selected: p == part,
                         lockedBy: perks.allows(kitPartPerk(p))
                             ? null
-                            : kitPartPerk(p).minTier,
+                            : kitPartPerk(p).pack,
                         lockKey: StudioKitsTab.partLockKey(p),
                         onTap: () => perks.allows(kitPartPerk(p))
                             ? setState(() => _part = p)
@@ -288,7 +278,7 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
                 trailing: perks.kitPatterns
                     ? null
                     : SupporterTag(
-                        SupporterPerk.kitPatterns.minTier,
+                        SupporterPerk.kitPatterns.pack,
                         key: StudioKitsTab.patternLockKey,
                         dense: true,
                       ),
@@ -328,7 +318,7 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
                 trailing: perks.kitFullDesigner
                     ? null
                     : SupporterTag(
-                        SupporterPerk.kitFullDesigner.minTier,
+                        SupporterPerk.kitFullDesigner.pack,
                         key: StudioKitsTab.collarLockKey,
                         dense: true,
                       ),
@@ -373,12 +363,10 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
                       l.studioKitsSlots(math.min(sets.length, slots), slots),
                       style: label,
                     ),
-                    if (slots < kLegendKitSlots) ...[
+                    if (slots < kKitSavedSetSlots) ...[
                       const SizedBox(width: 8),
                       SupporterTag(
-                        slots == 0
-                            ? SupporterPerk.kitColours.minTier
-                            : SupporterPerk.kitSavedSets.minTier,
+                        SupporterPerk.kitSavedSets.pack,
                         key: StudioKitsTab.setsLockKey,
                         dense: true,
                       ),
@@ -494,7 +482,7 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(
-                        l.studioKitsLockedHint(supporterTierName(l, missing)),
+                        l.studioKitsLockedHint(supporterPackName(l, missing)),
                         style: AppTypography.bodySmall.copyWith(
                           color: AppColors.onSurfaceVariant,
                         ),
@@ -995,7 +983,7 @@ class _PatternSwatchPainter extends CustomPainter {
 }
 
 /// A flat box with a monospace label: filled when picked, else outlined.
-/// With [lockedBy], faded with the ticket's tag beside the label.
+/// With [lockedBy], faded with the pack's badge beside the label.
 class _Chip extends StatelessWidget {
   const _Chip({
     required this.label,
@@ -1010,7 +998,7 @@ class _Chip extends StatelessWidget {
   final String label;
   final bool selected;
   final VoidCallback? onTap;
-  final SupporterTier? lockedBy;
+  final SupporterPack? lockedBy;
   final Key? lockKey;
   final bool expand;
 
@@ -1052,6 +1040,7 @@ class _Chip extends StatelessWidget {
               children: [
                 if (expand)
                   Flexible(
+                    flex: 2,
                     child: Opacity(
                       opacity: locked == null ? 1 : 0.45,
                       child: text,
@@ -1061,7 +1050,14 @@ class _Chip extends StatelessWidget {
                   text,
                 if (locked != null) ...[
                   const SizedBox(width: 6),
-                  SupporterTag(locked, key: lockKey, dense: true),
+                  // A long badge name shrinks rather than overflow the chip.
+                  Flexible(
+                    flex: 3,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: SupporterTag(locked, key: lockKey, dense: true),
+                    ),
+                  ),
                 ],
               ],
             ),

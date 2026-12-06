@@ -129,7 +129,7 @@ late ui.Image _image;
 
 Future<void> _pump(
   WidgetTester tester, {
-  required SupporterTier tier,
+  required List<SupporterPack> packs,
   BroadcastBugStyle style = BroadcastBugStyle.modern,
   RetroFilterLevel filter = RetroFilterLevel.off,
   Size size = const Size(390, 1600),
@@ -148,7 +148,7 @@ Future<void> _pump(
       pitchStadiumBakerProvider.overrideWithValue(_InstantBaker(_image)),
       pitchPlaybackBuilderProvider.overrideWithValue((b) async => b.run()),
       formFactorProvider.overrideWithValue(formFactor),
-      supporterTierProvider.overrideWithValue(tier),
+      supporterOwnedPacksProvider.overrideWithValue(packs),
       storedBroadcastBugStyleProvider.overrideWith((ref) => style),
       storedRetroFilterProvider.overrideWith((ref) => filter),
     ],
@@ -185,18 +185,18 @@ void main() {
   Finder overlay() => find.byKey(RetroTvFilter.overlayKey);
 
   testWidgets('no filter applied: nothing over the pitch', (tester) async {
-    await _pump(tester, tier: SupporterTier.legend);
+    await _pump(tester, packs: const [SupporterPack.broadcast]);
     expect(find.byType(PitchMatchView), findsOneWidget);
     expect(overlay(), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Legend, Classic: the filter over the pitch alone', (
+  testWidgets('Broadcast pack, Classic: the filter over the pitch alone', (
     tester,
   ) async {
     await _pump(
       tester,
-      tier: SupporterTier.legend,
+      packs: const [SupporterPack.broadcast],
       filter: RetroFilterLevel.classic,
     );
     expect(overlay(), findsOneWidget);
@@ -222,12 +222,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Legend, Seventies: the phone bug in that style', (
+  testWidgets('Broadcast pack, Seventies: the phone bug in that style', (
     tester,
   ) async {
     await _pump(
       tester,
-      tier: SupporterTier.legend,
+      packs: const [SupporterPack.broadcast],
       style: BroadcastBugStyle.seventies,
     );
     expect(
@@ -242,7 +242,7 @@ void main() {
   ) async {
     await _pump(
       tester,
-      tier: SupporterTier.fan,
+      packs: const [SupporterPack.broadcast],
       style: BroadcastBugStyle.nineties,
       size: const Size(1194, 834),
       formFactor: FormFactor.tablet,
@@ -255,12 +255,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the ticket gone: Modern and no filter, silently', (
+  testWidgets('the pack gone: Modern and no filter, silently', (
     tester,
   ) async {
     await _pump(
       tester,
-      tier: SupporterTier.supporter,
+      packs: const [SupporterPack.supporter, SupporterPack.kits],
       style: BroadcastBugStyle.seventies,
       filter: RetroFilterLevel.oldSet,
     );

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/config/testing_flags.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/domain/services/entitlement/supporter_service.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
@@ -7,135 +8,330 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/fake_store.dart';
 
-/// The Supporter Studio's entitlement: which tier a set of owned tickets
-/// makes (cumulative), what each tier unlocks, and the store flows that
-/// change it.
+/// The Supporter Studio's entitlement: five independent packs, what each
+/// unlocks, the badge shown, the test switches, the migration from the old
+/// cumulative tickets, and the store flows.
 void main() {
-  group('tier derivation', () {
-    test('nothing owned is no tier', () {
-      expect(tierFromOwned(const []), SupporterTier.none);
-      expect(tierFromOwned(const ['com.fnm.fnm.premium']), SupporterTier.none);
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  group('packs and products', () {
+    test('five packs, each its own non-consumable id', () {
+      expect(SupporterPack.values.map((p) => p.name), [
+        'supporter',
+        'themes',
+        'broadcast',
+        'kits',
+        'cards',
+      ]);
+      expect(SupporterProducts.all, [
+        'com.fnm.fnm.supporter.pack.supporter',
+        'com.fnm.fnm.supporter.pack.themes',
+        'com.fnm.fnm.supporter.pack.broadcast',
+        'com.fnm.fnm.supporter.pack.kits',
+        'com.fnm.fnm.supporter.pack.cards',
+      ]);
+      for (final p in SupporterPack.values) {
+        expect(SupporterProducts.packOf(SupporterProducts.idOf(p)), p);
+      }
+      expect(SupporterProducts.packOf('com.fnm.fnm.premium'), isNull);
+      expect(SupporterProducts.packOf('com.fnm.fnm.supporter.pack.x'), isNull);
     });
 
-    test('each ticket alone is its own tier', () {
+    test('prices: €0.99 or €1.99, nothing higher', () {
       expect(
-        tierFromOwned(const [SupporterProducts.tier1]),
-        SupporterTier.supporter,
-      );
-      expect(tierFromOwned(const [SupporterProducts.tier2]), SupporterTier.fan);
-      expect(
-        tierFromOwned(const [SupporterProducts.tier3]),
-        SupporterTier.legend,
+        {for (final p in SupporterPack.values) p: p.euroPrice},
+        {
+          SupporterPack.supporter: '€0.99',
+          SupporterPack.themes: '€0.99',
+          SupporterPack.broadcast: '€1.99',
+          SupporterPack.kits: '€1.99',
+          SupporterPack.cards: '€0.99',
+        },
       );
     });
 
-    test('the highest ticket owned wins, whatever else is owned', () {
+    test('the old tickets map onto packs', () {
+      expect(SupporterProducts.packsOf(SupporterProducts.legacyTier1), [
+        SupporterPack.supporter,
+      ]);
+      expect(SupporterProducts.packsOf(SupporterProducts.legacyTier2), [
+        SupporterPack.supporter,
+        SupporterPack.themes,
+        SupporterPack.broadcast,
+      ]);
       expect(
-        tierFromOwned(const [
-          SupporterProducts.tier3,
-          SupporterProducts.tier1,
+        SupporterProducts.packsOf(SupporterProducts.legacyTier3),
+        SupporterPack.values,
+      );
+      expect(
+        SupporterProducts.migrate([
+          SupporterProducts.legacyTier1,
           'com.fnm.fnm.premium',
+          SupporterProducts.legacyTier2,
+          SupporterPack.cards.productId,
         ]),
-        SupporterTier.legend,
-      );
-      expect(
-        tierFromOwned(const [SupporterProducts.tier1, SupporterProducts.tier2]),
-        SupporterTier.fan,
+        [
+          SupporterPack.supporter.productId,
+          SupporterPack.themes.productId,
+          SupporterPack.broadcast.productId,
+          SupporterPack.cards.productId,
+        ],
       );
     });
 
-    test('ids and tiers map both ways', () {
-      for (final id in SupporterProducts.all) {
-        expect(SupporterProducts.idOf(SupporterProducts.tierOf(id)!), id);
-      }
-      expect(SupporterProducts.idOf(SupporterTier.none), isNull);
-      expect(SupporterProducts.all.toSet(), hasLength(3));
+    test('owned ids give the packs in order, without repeats', () {
+      expect(packsFromOwned(const []), isEmpty);
+      expect(packsFromOwned(const ['com.fnm.fnm.premium']), isEmpty);
+      expect(
+        packsFromOwned([
+          SupporterPack.kits.productId,
+          SupporterPack.themes.productId,
+          SupporterPack.kits.productId,
+        ]),
+        [SupporterPack.kits, SupporterPack.themes],
+      );
     });
   });
 
-  group('perks are cumulative', () {
-    test('no tier unlocks nothing', () {
-      expect(SupporterPerks.none.unlocked, isEmpty);
-      expect(SupporterPerks.none.cardFrames, isEmpty);
-      expect(SupporterPerks.none.kitSavedSetSlots, 0);
-      expect(SupporterPerks.none.canUseNationTheme(1, ownNationId: 1), isFalse);
+  group('perks: one pack, one tab', () {
+    test('nothing owned unlocks nothing', () {
+      const p = SupporterPerks.none;
+      expect(p.unlocked, isEmpty);
+      expect(p.showsTag, isFalse);
+      expect(p.cardFrames, isEmpty);
+      expect(p.kitSavedSetSlots, 0);
+      expect(p.canUseNationTheme(1), isFalse);
     });
 
-    test('Supporter: tag, legend cards, own theme, kit colours', () {
-      const p = SupporterPerks(SupporterTier.supporter);
+    test('each pack alone unlocks exactly its own perks', () {
+      for (final pack in SupporterPack.values) {
+        final p = SupporterPerks([pack]);
+        expect(p.showsTag, isTrue, reason: pack.name);
+        expect(p.badges, {pack});
+        expect(p.unlocked, {
+          for (final perk in SupporterPerk.values)
+            if (perk.pack == pack) perk,
+        }, reason: pack.name);
+      }
+    });
+
+    test('Supporter: the badge and nothing else', () {
+      final p = SupporterPerks(const [SupporterPack.supporter]);
+      expect(p.unlocked, isEmpty);
       expect(p.showsTag, isTrue);
-      expect(p.legendCards, isTrue);
-      expect(p.canUseOwnNationTheme, isTrue);
-      expect(p.kitColours, isTrue);
-      expect(p.canUseAllThemes, isFalse);
-      expect(p.broadcastStylesAvailable, isFalse);
-      expect(p.kitPatterns, isFalse);
-      expect(p.retroFilter, isFalse);
-      expect(p.cardFrames, {CardFrame.classic});
-      expect(p.canUseNationTheme(7, ownNationId: 7), isTrue);
-      expect(p.canUseNationTheme(8, ownNationId: 7), isFalse);
-      expect(p.kitSavedSetSlots, 1);
     });
 
-    test('Fan includes Supporter and adds its own', () {
-      const p = SupporterPerks(SupporterTier.fan);
-      expect(
-        p.unlocked,
-        containsAll(const SupporterPerks(SupporterTier.supporter).unlocked),
-      );
+    test('Themes: every nation', () {
+      final p = SupporterPerks(const [SupporterPack.themes]);
       expect(p.canUseAllThemes, isTrue);
+      expect(p.canUseNationTheme(7), isTrue);
+      expect(p.broadcastStylesAvailable, isFalse);
+    });
+
+    test('Broadcast: every style and the filter', () {
+      final p = SupporterPerks(const [SupporterPack.broadcast]);
       expect(p.broadcastStylesAvailable, isTrue);
-      expect(p.kitPatterns, isTrue);
-      expect(p.vintageBroadcastStyles, isFalse);
-      expect(p.retroFilter, isFalse);
-      expect(p.kitFullDesigner, isFalse);
-      expect(p.cardFrames, {
-        CardFrame.classic,
-        CardFrame.titles,
-        CardFrame.records,
-      });
-      expect(p.canUseNationTheme(8, ownNationId: 7), isTrue);
-    });
-
-    test('Legend unlocks everything', () {
-      const p = SupporterPerks(SupporterTier.legend);
-      expect(p.unlocked, SupporterPerk.values.toSet());
-      expect(p.cardFrames, CardFrame.values.toSet());
       expect(p.retroFilter, isTrue);
-      expect(p.kitFullDesigner, isTrue);
-      expect(p.kitSavedSetSlots, kLegendKitSlots);
+      expect(p.kitColours, isFalse);
     });
 
-    test('every perk is allowed exactly from its own tier up', () {
-      for (final perk in SupporterPerk.values) {
-        for (final t in SupporterTier.values) {
-          expect(
-            SupporterPerks(t).allows(perk),
-            t.index >= perk.minTier.index,
-            reason: '$perk at $t',
-          );
-        }
-      }
+    test('Kits: the whole designer and five sets', () {
+      final p = SupporterPerks(const [SupporterPack.kits]);
+      expect(p.kitColours, isTrue);
+      expect(p.kitPatterns, isTrue);
+      expect(p.kitFullDesigner, isTrue);
+      expect(p.kitSavedSetSlots, 5);
+      expect(p.legendCards, isFalse);
+    });
+
+    test('Cards: legend cards in every frame', () {
+      final p = SupporterPerks(const [SupporterPack.cards]);
+      expect(p.legendCards, isTrue);
+      expect(p.cardFrames, CardFrame.values.toSet());
+      expect(p.canUseAllThemes, isFalse);
+    });
+
+    test('all five unlock everything; equality ignores order', () {
+      expect(SupporterPerks.all.unlocked, SupporterPerk.values.toSet());
+      expect(
+        SupporterPerks(const [SupporterPack.kits, SupporterPack.cards]),
+        SupporterPerks(const [SupporterPack.cards, SupporterPack.kits]),
+      );
     });
   });
 
-  test('the provider follows the owned products, and the debug '
-      'override (debug builds only) wins', () {
+  test('the test switches are on, as the owner asked, in one constant', () {
+    // Flip to false before release (docs/store/supporter-packs-setup.md).
+    expect(kSupporterPackTestToggles, isTrue);
     final c = ProviderContainer();
     addTearDown(c.dispose);
-    expect(c.read(supporterTierProvider), SupporterTier.none);
-    c.read(supporterOwnedProductsProvider.notifier).state = {
-      SupporterProducts.tier2,
-    };
-    expect(c.read(supporterTierProvider), SupporterTier.fan);
-    expect(c.read(supporterPerksProvider).kitPatterns, isTrue);
-    c.read(supporterTierDebugOverrideProvider.notifier).state =
-        SupporterTier.legend;
-    // Tests run in debug mode.
-    expect(c.read(supporterTierProvider), SupporterTier.legend);
+    expect(c.read(supporterPackTestTogglesProvider), kSupporterPackTestToggles);
   });
 
-  group('the service', () {
+  group('owned packs and the badge', () {
+    ProviderContainer make({required bool toggles}) {
+      final c = ProviderContainer(
+        overrides: [
+          supporterPackTestTogglesProvider.overrideWithValue(toggles),
+        ],
+      );
+      addTearDown(c.dispose);
+      return c;
+    }
+
+    test('without the switches, the store decides', () {
+      final c = make(toggles: false);
+      expect(c.read(supporterOwnedPacksProvider), isEmpty);
+      expect(c.read(supporterBadgeProvider), isNull);
+      c.read(supporterTestPacksProvider.notifier).state = const [
+        SupporterPack.kits,
+      ];
+      expect(c.read(supporterOwnedPacksProvider), isEmpty);
+      c.read(supporterOwnedProductsProvider.notifier).state = {
+        SupporterPack.broadcast.productId,
+      };
+      expect(c.read(supporterOwnedPacksProvider), [SupporterPack.broadcast]);
+      expect(c.read(supporterPerksProvider).retroFilter, isTrue);
+    });
+
+    test('with the switches, they alone decide', () {
+      final c = make(toggles: true);
+      c.read(supporterOwnedProductsProvider.notifier).state = {
+        SupporterPack.broadcast.productId,
+      };
+      expect(c.read(supporterOwnedPacksProvider), isEmpty);
+      c.read(supporterTestPacksProvider.notifier).state = const [
+        SupporterPack.kits,
+      ];
+      expect(c.read(supporterOwnedPacksProvider), [SupporterPack.kits]);
+      expect(c.read(supporterPerksProvider).kitPatterns, isTrue);
+      expect(c.read(supporterPerksProvider).retroFilter, isFalse);
+    });
+
+    test('the badge: the newest pack, unless one owned was picked', () {
+      final c = make(toggles: true);
+      c.read(supporterTestPacksProvider.notifier).state = const [
+        SupporterPack.cards,
+        SupporterPack.themes,
+      ];
+      expect(c.read(supporterBadgeProvider), SupporterPack.themes);
+      c.read(supporterBadgeChoiceProvider.notifier).state = SupporterPack.cards;
+      expect(c.read(supporterBadgeProvider), SupporterPack.cards);
+      // A pick no longer owned falls back to the newest.
+      c.read(supporterBadgeChoiceProvider.notifier).state = SupporterPack.kits;
+      expect(c.read(supporterBadgeProvider), SupporterPack.themes);
+      c.read(supporterTestPacksProvider.notifier).state = const [];
+      expect(c.read(supporterBadgeProvider), isNull);
+    });
+  });
+
+  group('the test switches (service)', () {
+    late int storeAsked;
+
+    ProviderContainer launch({Map<String, Object> prefs = const {}}) {
+      SharedPreferences.setMockInitialValues(prefs);
+      storeAsked = 0;
+      final store = FakeStore()..available = true;
+      addTearDown(store.purchases.close);
+      final c = ProviderContainer(
+        overrides: [
+          supporterPackTestTogglesProvider.overrideWithValue(true),
+          supporterServiceProvider.overrideWith((ref) {
+            final s = SupporterService(
+              ref,
+              iap: store,
+              storeEntitlements: () async {
+                storeAsked++;
+                return {SupporterPack.cards.productId};
+              },
+            );
+            ref.onDispose(s.dispose);
+            return s;
+          }),
+        ],
+      );
+      addTearDown(c.dispose);
+      return c;
+    }
+
+    test('the store is not asked; nothing is on at first', () async {
+      final c = launch();
+      await c.read(supporterServiceProvider).init();
+      expect(storeAsked, 0);
+      expect(c.read(supporterOwnedPacksProvider), isEmpty);
+    });
+
+    test('grant, revoke, and both are kept', () async {
+      var c = launch();
+      final s = c.read(supporterServiceProvider);
+      await s.init();
+      await s.setTestPack(SupporterPack.kits, on: true);
+      await s.setTestPack(SupporterPack.themes, on: true);
+      expect(c.read(supporterOwnedPacksProvider), [
+        SupporterPack.kits,
+        SupporterPack.themes,
+      ]);
+      expect(c.read(supporterPerksProvider).kitFullDesigner, isTrue);
+      expect(c.read(supporterBadgeProvider), SupporterPack.themes);
+      await s.setTestPack(SupporterPack.kits, on: false);
+      expect(c.read(supporterOwnedPacksProvider), [SupporterPack.themes]);
+      expect(c.read(supporterPerksProvider).kitColours, isFalse);
+      await s.chooseBadge(SupporterPack.themes);
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getStringList('supporter.testPacks'), ['themes']);
+      expect(prefs.getString('supporter.badge'), 'themes');
+
+      // The next launch reads them back.
+      c = launch(
+        prefs: {
+          for (final k in prefs.getKeys()) k: prefs.get(k)!,
+        },
+      );
+      await c.read(supporterServiceProvider).init();
+      expect(c.read(supporterOwnedPacksProvider), [SupporterPack.themes]);
+      expect(c.read(supporterBadgeChoiceProvider), SupporterPack.themes);
+    });
+
+    test('a switched-on pack gets its serial', () async {
+      final c = launch();
+      final s = c.read(supporterServiceProvider);
+      await s.init();
+      await s.setTestPack(SupporterPack.cards, on: true);
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        c.read(supporterSerialsProvider),
+        contains(SupporterPack.cards.productId),
+      );
+    });
+
+    test('an old ticket in the cache seeds the switches (Fan)', () async {
+      final c = launch(
+        prefs: {
+          'supporter.owned': [SupporterProducts.legacyTier2],
+        },
+      );
+      await c.read(supporterServiceProvider).init();
+      expect(c.read(supporterOwnedPacksProvider), [
+        SupporterPack.supporter,
+        SupporterPack.themes,
+        SupporterPack.broadcast,
+      ]);
+    });
+
+    test('once touched, the switches win over the cache', () async {
+      final c = launch(
+        prefs: {
+          'supporter.owned': [SupporterProducts.legacyTier3],
+          'supporter.testPacks': <String>[],
+        },
+      );
+      await c.read(supporterServiceProvider).init();
+      expect(c.read(supporterOwnedPacksProvider), isEmpty);
+    });
+  });
+
+  group('the store (switches off)', () {
     late FakeStore store;
 
     ProviderContainer launch({
@@ -148,15 +344,15 @@ void main() {
       store = FakeStore()
         ..available = true
         ..products = [
-          fakeProduct(SupporterProducts.tier1, '€0.99'),
-          fakeProduct(SupporterProducts.tier2, '€1.99'),
-          fakeProduct(SupporterProducts.tier3, '€3.99'),
+          for (final p in SupporterPack.values)
+            fakeProduct(p.productId, p.euroPrice, raw: p.euroCents / 100),
         ];
       addTearDown(store.purchases.close);
       Future<Set<String>?> reader() async =>
           noAnswer ? null : (storeOwns ?? <String>{});
       final c = ProviderContainer(
         overrides: [
+          supporterPackTestTogglesProvider.overrideWithValue(false),
           supporterServiceProvider.overrideWith((ref) {
             final s = SupporterService(
               ref,
@@ -175,29 +371,40 @@ void main() {
     }
 
     Future<void> drain() => Future<void>.delayed(Duration.zero);
+    final kits = SupporterPack.kits.productId;
+    final themes = SupporterPack.themes.productId;
 
-    test('a store that names a ticket entitles a fresh install', () async {
-      final c = launch(storeOwns: {SupporterProducts.tier3, 'other'});
+    test('a store that names a pack entitles a fresh install', () async {
+      final c = launch(storeOwns: {kits, 'other'});
       await c.read(supporterServiceProvider).init();
-      expect(c.read(supporterTierProvider), SupporterTier.legend);
+      expect(c.read(supporterOwnedPacksProvider), [SupporterPack.kits]);
+      expect(c.read(supporterBadgeProvider), SupporterPack.kits);
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getStringList('supporter.owned'), [SupporterProducts.tier3]);
+      expect(prefs.getStringList('supporter.owned'), [kits]);
       await drain();
-      expect(
-        c.read(supporterSerialsProvider),
-        contains(SupporterProducts.tier3),
-      );
+      expect(c.read(supporterSerialsProvider), contains(kits));
     });
 
-    test('offline, the cache keeps the tickets', () async {
+    test('offline, the cache keeps the packs', () async {
       final c = launch(
         noAnswer: true,
         prefs: {
-          'supporter.owned': [SupporterProducts.tier1],
+          'supporter.owned': [themes],
         },
       );
       await c.read(supporterServiceProvider).init();
-      expect(c.read(supporterTierProvider), SupporterTier.supporter);
+      expect(c.read(supporterOwnedPacksProvider), [SupporterPack.themes]);
+    });
+
+    test('offline, an old Legend ticket in the cache is every pack', () async {
+      final c = launch(
+        noAnswer: true,
+        prefs: {
+          'supporter.owned': [SupporterProducts.legacyTier3],
+        },
+      );
+      await c.read(supporterServiceProvider).init();
+      expect(c.read(supporterOwnedPacksProvider), SupporterPack.values);
     });
 
     test(
@@ -207,7 +414,7 @@ void main() {
         var c = launch(
           storeOwns: {},
           prefs: {
-            'supporter.owned': [SupporterProducts.tier2],
+            'supporter.owned': [kits],
             'supporter.confirmedAtMs': day
                 .subtract(const Duration(days: 1))
                 .millisecondsSinceEpoch,
@@ -215,12 +422,12 @@ void main() {
           now: day,
         );
         await c.read(supporterServiceProvider).init();
-        expect(c.read(supporterTierProvider), SupporterTier.fan);
+        expect(c.read(supporterOwnedPacksProvider), [SupporterPack.kits]);
 
         c = launch(
           storeOwns: {},
           prefs: {
-            'supporter.owned': [SupporterProducts.tier2],
+            'supporter.owned': [kits],
             'supporter.confirmedAtMs': day
                 .subtract(const Duration(days: 10))
                 .millisecondsSinceEpoch,
@@ -228,15 +435,15 @@ void main() {
           now: day,
         );
         await c.read(supporterServiceProvider).init();
-        expect(c.read(supporterTierProvider), SupporterTier.none);
+        expect(c.read(supporterOwnedPacksProvider), isEmpty);
       },
     );
 
-    test('lists the three tickets with their prices', () async {
+    test('lists the five packs with their prices', () async {
       final c = launch();
       final found = await c.read(supporterServiceProvider).products();
       expect(found.keys.toSet(), SupporterProducts.all.toSet());
-      expect(found[SupporterProducts.tier2]!.price, '€1.99');
+      expect(found[kits]!.price, '€1.99');
     });
 
     test('no store: no listings, no throw', () async {
@@ -245,33 +452,46 @@ void main() {
       expect(await c.read(supporterServiceProvider).products(), isEmpty);
     });
 
-    test('buy, success: the tier rises and the buyer is thanked', () async {
+    test('buy, success: the pack is owned and the buyer thanked', () async {
       final c = launch();
       final s = c.read(supporterServiceProvider);
       await s.init();
-      final p = (await s.products())[SupporterProducts.tier2]!;
+      final p = (await s.products())[kits]!;
       expect(await s.buy(p), isTrue);
-      expect(store.bought, [SupporterProducts.tier2]);
+      expect(store.bought, [kits]);
       expect(c.read(supporterFlowProvider), SupporterFlowState.pending);
-      store.emit(SupporterProducts.tier2, PurchaseStatus.purchased);
+      store.emit(kits, PurchaseStatus.purchased);
       await drain();
-      expect(c.read(supporterTierProvider), SupporterTier.fan);
-      expect(c.read(supporterThanksProvider), SupporterTier.fan);
+      expect(c.read(supporterOwnedPacksProvider), [SupporterPack.kits]);
+      expect(c.read(supporterThanksProvider), SupporterPack.kits);
       expect(c.read(supporterFlowProvider), SupporterFlowState.idle);
       expect(store.completed, 1);
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getStringList('supporter.owned'), [SupporterProducts.tier2]);
+      expect(prefs.getStringList('supporter.owned'), [kits]);
+    });
+
+    test('a second pack is added, the newest badge shown', () async {
+      final c = launch(storeOwns: {themes});
+      final s = c.read(supporterServiceProvider);
+      await s.init();
+      await s.buy((await s.products())[kits]!);
+      store.emit(kits, PurchaseStatus.purchased);
+      await drain();
+      expect(c.read(supporterOwnedPacksProvider), [
+        SupporterPack.themes,
+        SupporterPack.kits,
+      ]);
+      expect(c.read(supporterBadgeProvider), SupporterPack.kits);
     });
 
     test('buy, cancelled: nothing changes, nothing is said', () async {
       final c = launch();
       final s = c.read(supporterServiceProvider);
       await s.init();
-      final p = (await s.products())[SupporterProducts.tier1]!;
-      await s.buy(p);
-      store.emit(SupporterProducts.tier1, PurchaseStatus.canceled);
+      await s.buy((await s.products())[themes]!);
+      store.emit(themes, PurchaseStatus.canceled);
       await drain();
-      expect(c.read(supporterTierProvider), SupporterTier.none);
+      expect(c.read(supporterOwnedPacksProvider), isEmpty);
       expect(c.read(supporterThanksProvider), isNull);
       expect(c.read(supporterFlowProvider), SupporterFlowState.idle);
       expect(s.lastError, isNull);
@@ -281,11 +501,10 @@ void main() {
       final c = launch();
       final s = c.read(supporterServiceProvider);
       await s.init();
-      final p = (await s.products())[SupporterProducts.tier3]!;
-      await s.buy(p);
-      store.emit(SupporterProducts.tier3, PurchaseStatus.error);
+      await s.buy((await s.products())[kits]!);
+      store.emit(kits, PurchaseStatus.error);
       await drain();
-      expect(c.read(supporterTierProvider), SupporterTier.none);
+      expect(c.read(supporterOwnedPacksProvider), isEmpty);
       expect(c.read(supporterFlowProvider), SupporterFlowState.error);
       expect(s.lastError, SupporterError.failed);
     });
@@ -294,7 +513,7 @@ void main() {
       final c = launch();
       final s = c.read(supporterServiceProvider);
       await s.init();
-      final p = (await s.products())[SupporterProducts.tier1]!;
+      final p = (await s.products())[themes]!;
       store.throwOnBuy = true;
       expect(await s.buy(p), isFalse);
       expect(s.lastError, SupporterError.storeUnavailable);
@@ -307,10 +526,13 @@ void main() {
       await s.restore();
       expect(store.restores, 1);
       store
-        ..emit(SupporterProducts.tier1, PurchaseStatus.restored)
-        ..emit(SupporterProducts.tier3, PurchaseStatus.restored);
+        ..emit(themes, PurchaseStatus.restored)
+        ..emit(SupporterProducts.legacyTier1, PurchaseStatus.restored);
       await drain();
-      expect(c.read(supporterTierProvider), SupporterTier.legend);
+      expect(c.read(supporterOwnedPacksProvider), [
+        SupporterPack.themes,
+        SupporterPack.supporter,
+      ]);
       expect(c.read(supporterThanksProvider), isNull);
       await Future<void>.delayed(const Duration(milliseconds: 30));
       expect(c.read(supporterFlowProvider), SupporterFlowState.idle);
@@ -331,7 +553,7 @@ void main() {
       await c.read(supporterServiceProvider).init();
       store.emit('com.fnm.fnm.premium', PurchaseStatus.purchased);
       await drain();
-      expect(c.read(supporterTierProvider), SupporterTier.none);
+      expect(c.read(supporterOwnedPacksProvider), isEmpty);
       expect(store.completed, 0);
     });
   });

@@ -21270,39 +21270,64 @@ class AppLocalizationsFi extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Kannattaja';
+  String get studioBadgeTitle => 'Merkkisi';
 
   @override
-  String get supporterTierFan => 'Fani';
+  String get studioBadgeHint =>
+      'Valitse se, joka näkyy nimesi vieressä ja jakamissasi korteissa.';
 
   @override
-  String get supporterTierLegend => 'Legenda';
+  String get studioTestNote =>
+      'Testiversio: kukin kytkin ottaa pakettinsa käyttöön tai pois tällä laitteella. Mitään ei veloiteta.';
+
+  @override
+  String get supporterBadgeSupporter => 'Kannattaja';
+
+  @override
+  String get supporterBadgeUltras => 'Ultras';
+
+  @override
+  String get supporterBadgeCommentator => 'Selostaja';
+
+  @override
+  String get supporterBadgeKitman => 'Huoltaja';
+
+  @override
+  String get supporterBadgeCollector => 'Keräilijä';
 
   @override
   String get studioTicketSeatSupporter => 'Katsomo C · Rivi 1';
 
   @override
-  String get studioTicketSeatFan => 'Katsomo B · Rivi 12';
+  String get studioTicketSeatThemes => 'Katsomo B · Rivi 12';
 
   @override
-  String get studioTicketSeatLegend => 'Pääkatsomo · Aitio';
+  String get studioTicketSeatBroadcast => 'Lehdistöaitio';
+
+  @override
+  String get studioTicketSeatKits => 'Pukukoppi';
+
+  @override
+  String get studioTicketSeatCards => 'Pääkatsomo · Aitio';
 
   @override
   String get studioTicketPerksSupporter =>
-      'merkki · Legendakortit · Maasi värit · Peliasujen värit';
+      'Pelkkä kiitos. Vain merkki nimesi vieressä.';
 
   @override
-  String get studioTicketPerksFan =>
-      'merkki · Korttikehykset mestaruuksille · Kaikkien maiden värit · Lähetystyylit · Peliasujen kuviot';
+  String get studioTicketPerksThemes => 'Kaikkien maiden värit pelin ilmeenä';
 
   @override
-  String get studioTicketPerksLegend =>
-      'merkki · Folio- ja kultakortit · Vanhan television kuva · Retrotulostaulut · Kaikki peliasujen leikkaukset';
+  String get studioTicketPerksBroadcast =>
+      'Kaikki tulospalkin tyylit · Retro-TV-suodin';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Sisältää: $tier';
-  }
+  String get studioTicketPerksKits =>
+      'Koko pelipaitasuunnittelija · Kuviot ja kaulukset · Maalivahdin asu · 5 tallennettua sarjaa';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Legendakortit · Kaikki kehykset · Albumi · Jakaminen';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21311,6 +21336,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Omistettu';
+
+  @override
+  String get studioTicketOn => 'Päällä';
+
+  @override
+  String get studioTicketOff => 'Pois';
 
   @override
   String studioTicketBuy(String tier, String price) {

@@ -21310,39 +21310,65 @@ class AppLocalizationsEs extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Socio';
+  String get studioBadgeTitle => 'Tu insignia';
 
   @override
-  String get supporterTierFan => 'Hincha';
+  String get studioBadgeHint =>
+      'Elige la que aparece junto a tu nombre y en las cartas que compartes.';
 
   @override
-  String get supporterTierLegend => 'Leyenda';
+  String get studioTestNote =>
+      'Versión de prueba: cada interruptor activa o desactiva su paquete en este dispositivo. No se cobra nada.';
+
+  @override
+  String get supporterBadgeSupporter => 'Socio';
+
+  @override
+  String get supporterBadgeUltras => 'Ultras';
+
+  @override
+  String get supporterBadgeCommentator => 'Comentarista';
+
+  @override
+  String get supporterBadgeKitman => 'Utilero';
+
+  @override
+  String get supporterBadgeCollector => 'Coleccionista';
 
   @override
   String get studioTicketSeatSupporter => 'Grada C · Fila 1';
 
   @override
-  String get studioTicketSeatFan => 'Grada B · Fila 12';
+  String get studioTicketSeatThemes => 'Grada B · Fila 12';
 
   @override
-  String get studioTicketSeatLegend => 'Tribuna principal · Palco';
+  String get studioTicketSeatBroadcast => 'Palco de prensa';
+
+  @override
+  String get studioTicketSeatKits => 'Vestuario';
+
+  @override
+  String get studioTicketSeatCards => 'Tribuna principal · Palco';
 
   @override
   String get studioTicketPerksSupporter =>
-      'insignia · Cartas de leyenda · Los colores de tu selección · Colores de equipación';
+      'Un gracias, nada más. Solo la insignia junto a tu nombre.';
 
   @override
-  String get studioTicketPerksFan =>
-      'insignia · Marcos de carta para títulos · Los colores de todas las selecciones · Estilos de retransmisión · Diseños de equipación';
+  String get studioTicketPerksThemes =>
+      'Los colores de cada selección como aspecto del juego';
 
   @override
-  String get studioTicketPerksLegend =>
-      'insignia · Cartas holográficas y doradas · Imagen de tele antigua · Marcadores retro · Todos los cortes de equipación';
+  String get studioTicketPerksBroadcast =>
+      'Todos los estilos del marcador · Filtro de TV retro';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Incluye $tier';
-  }
+  String get studioTicketPerksKits =>
+      'El diseñador de equipaciones completo · Diseños y cuellos · Equipación de portero · 5 conjuntos guardados';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Cartas de leyenda · Todos los marcos · El álbum · Compartir';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21351,6 +21377,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Comprada';
+
+  @override
+  String get studioTicketOn => 'Encendido';
+
+  @override
+  String get studioTicketOff => 'Apagado';
 
   @override
   String studioTicketBuy(String tier, String price) {

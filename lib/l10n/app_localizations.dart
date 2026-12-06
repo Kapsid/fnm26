@@ -32274,23 +32274,53 @@ abstract class AppLocalizations {
   /// **'Martin'**
   String get studioSignature;
 
-  /// Name of the cheapest supporter ticket, and its tag beside the manager's name.
+  /// Heading of the badge picker on the Support tab (shown when several packs are owned).
+  ///
+  /// In en, this message translates to:
+  /// **'Your badge'**
+  String get studioBadgeTitle;
+
+  /// Under the badge picker: the chosen badge is the one shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the one that sits beside your name and on the cards you share.'**
+  String get studioBadgeHint;
+
+  /// Test builds only: explains the On/Off switches on the pack tickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Test build: each switch turns its pack on or off on this device. Nothing is charged.'**
+  String get studioTestNote;
+
+  /// The Supporter pack's badge (a thank-you pack), in capitals on the tag.
   ///
   /// In en, this message translates to:
   /// **'Supporter'**
-  String get supporterTierSupporter;
+  String get supporterBadgeSupporter;
 
-  /// Name of the middle supporter ticket, and its tag.
+  /// The themes pack's badge: the fans who paint the stands in their colours. In capitals on a small tag; keep it short.
   ///
   /// In en, this message translates to:
-  /// **'Fan'**
-  String get supporterTierFan;
+  /// **'Ultras'**
+  String get supporterBadgeUltras;
 
-  /// Name of the top supporter ticket, and its tag.
+  /// The broadcast pack's badge: the match commentator. In capitals on a small tag; keep it short.
   ///
   /// In en, this message translates to:
-  /// **'Legend'**
-  String get supporterTierLegend;
+  /// **'Commentator'**
+  String get supporterBadgeCommentator;
+
+  /// The kits pack's badge: the team's kit man (who looks after the shirts). In capitals on a small tag; keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitman'**
+  String get supporterBadgeKitman;
+
+  /// The cards pack's badge: a card collector. In capitals on a small tag; keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Collector'**
+  String get supporterBadgeCollector;
 
   /// Supporter ticket: its printed seat line, flavour text like a stadium ticket.
   ///
@@ -32298,41 +32328,59 @@ abstract class AppLocalizations {
   /// **'Stand C · Row 1'**
   String get studioTicketSeatSupporter;
 
-  /// Fan ticket: its printed seat line.
+  /// The themes pack ticket's seat line, printed small.
   ///
   /// In en, this message translates to:
   /// **'Stand B · Row 12'**
-  String get studioTicketSeatFan;
+  String get studioTicketSeatThemes;
 
-  /// Legend ticket: its printed seat line.
+  /// The broadcast pack ticket's seat line (the press box), printed small.
+  ///
+  /// In en, this message translates to:
+  /// **'Press box'**
+  String get studioTicketSeatBroadcast;
+
+  /// The kits pack ticket's seat line (the dressing room), printed small.
+  ///
+  /// In en, this message translates to:
+  /// **'Dressing room'**
+  String get studioTicketSeatKits;
+
+  /// The cards pack ticket's seat line, printed small.
   ///
   /// In en, this message translates to:
   /// **'Main stand · Box'**
-  String get studioTicketSeatLegend;
+  String get studioTicketSeatCards;
 
-  /// Supporter ticket: what it unlocks. Follows the tag chip, so it starts with the word for badge.
+  /// What the Supporter pack gives: nothing but its badge, as thanks. Follows the badge chip.
   ///
   /// In en, this message translates to:
-  /// **'badge · Legend cards · Your nation\'s colours · Kit colours'**
+  /// **'A thank-you, nothing more. Just the badge beside your name.'**
   String get studioTicketPerksSupporter;
 
-  /// Fan ticket: what it unlocks. Follows the tag chip.
+  /// What the themes pack unlocks: every nation's colour theme. Follows the badge chip.
   ///
   /// In en, this message translates to:
-  /// **'badge · Card frames for titles · Every nation\'s colours · Broadcast styles · Kit patterns'**
-  String get studioTicketPerksFan;
+  /// **'Every nation\'s colours as the game\'s look'**
+  String get studioTicketPerksThemes;
 
-  /// Legend ticket: what it unlocks. Follows the tag chip.
+  /// What the broadcast pack unlocks. Follows the badge chip.
   ///
   /// In en, this message translates to:
-  /// **'badge · Foil and gold cards · Old TV picture · Vintage scoreboards · Every kit cut'**
-  String get studioTicketPerksLegend;
+  /// **'Every score bug style · Retro TV filter'**
+  String get studioTicketPerksBroadcast;
 
-  /// A ticket's footer: it includes the tier below.
+  /// What the kits pack unlocks. Follows the badge chip.
   ///
   /// In en, this message translates to:
-  /// **'Includes {tier}'**
-  String studioTicketIncludes(String tier);
+  /// **'The full kit designer · Patterns and collars · Keeper kit · 5 saved sets'**
+  String get studioTicketPerksKits;
+
+  /// What the cards pack unlocks. Follows the badge chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Legend cards · Every frame · The album · Sharing'**
+  String get studioTicketPerksCards;
 
   /// An owned ticket's footer: its serial number.
   ///
@@ -32345,6 +32393,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Owned'**
   String get studioTicketOwned;
+
+  /// Under a pack ticket's test switch when the pack is on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get studioTicketOn;
+
+  /// Under a pack ticket's test switch when the pack is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get studioTicketOff;
 
   /// Screen-reader label of a ticket's price stub.
   ///

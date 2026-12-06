@@ -108,32 +108,18 @@ int? ownNationOf(Iterable<Career> saves) {
 final FutureProvider<List<Nation>> studioThemeNationsProvider =
     FutureProvider<List<Nation>>((ref) => ref.watch(nationsProvider.future));
 
-/// Whether [choice] may be worn with [perks] by the manager of [ownNationId].
-/// Default (null) always may.
-bool studioThemeAllowed(
-  StudioThemeChoice? choice,
-  SupporterPerks perks, {
-  int? ownNationId,
-}) =>
-    choice == null ||
-    perks.canUseNationTheme(choice.nationId, ownNationId: ownNationId);
+/// Whether [choice] may be worn with [perks]: Default (null) always may;
+/// any nation's theme with the themes pack.
+bool studioThemeAllowed(StudioThemeChoice? choice, SupporterPerks perks) =>
+    choice == null || perks.canUseNationTheme(choice.nationId);
 
-/// The theme in force: the applied one while the owned ticket covers it,
-/// else Default. A refunded ticket, or a Supporter who now manages another
-/// nation, falls back without a word; the choice itself is kept, so the
-/// theme returns with the ticket.
+/// The theme in force: the applied one while the themes pack is owned, else
+/// Default. A refunded (or switched off) pack falls back without a word; the
+/// choice itself is kept, so the theme returns with the pack.
 final Provider<StudioThemeChoice?> studioThemeProvider =
     Provider<StudioThemeChoice?>((ref) {
       final chosen = ref.watch(storedStudioThemeProvider);
-      if (chosen == null) return null;
-      final perks = ref.watch(supporterPerksProvider);
-      if (perks.canUseAllThemes) return chosen;
-      if (!perks.canUseOwnNationTheme) return null;
-      final own = ref.watch(studioOwnNationProvider);
-      // Until the saves are read, keep what was allowed when it was applied
-      // rather than flash the default look.
-      if (own.isLoading && !own.hasValue) return chosen;
-      return studioThemeAllowed(chosen, perks, ownNationId: own.valueOrNull)
+      return studioThemeAllowed(chosen, ref.watch(supporterPerksProvider))
           ? chosen
           : null;
     });

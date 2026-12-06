@@ -20829,39 +20829,64 @@ class AppLocalizationsTh extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'ผู้สนับสนุน';
+  String get studioBadgeTitle => 'ป้ายของคุณ';
 
   @override
-  String get supporterTierFan => 'แฟนบอล';
+  String get studioBadgeHint =>
+      'เลือกป้ายที่จะแสดงข้างชื่อคุณและบนการ์ดที่คุณแชร์';
 
   @override
-  String get supporterTierLegend => 'ตำนาน';
+  String get studioTestNote =>
+      'เวอร์ชันทดสอบ: แต่ละสวิตช์เปิดหรือปิดแพ็กของตัวเองบนอุปกรณ์นี้ ไม่มีการเรียกเก็บเงิน';
+
+  @override
+  String get supporterBadgeSupporter => 'ผู้สนับสนุน';
+
+  @override
+  String get supporterBadgeUltras => 'อุลตร้า';
+
+  @override
+  String get supporterBadgeCommentator => 'ผู้บรรยาย';
+
+  @override
+  String get supporterBadgeKitman => 'คิทแมน';
+
+  @override
+  String get supporterBadgeCollector => 'นักสะสม';
 
   @override
   String get studioTicketSeatSupporter => 'อัฒจันทร์ C · แถว 1';
 
   @override
-  String get studioTicketSeatFan => 'อัฒจันทร์ B · แถว 12';
+  String get studioTicketSeatThemes => 'อัฒจันทร์ B · แถว 12';
 
   @override
-  String get studioTicketSeatLegend => 'อัฒจันทร์หลัก · ห้อง VIP';
+  String get studioTicketSeatBroadcast => 'ห้องสื่อมวลชน';
+
+  @override
+  String get studioTicketSeatKits => 'ห้องแต่งตัว';
+
+  @override
+  String get studioTicketSeatCards => 'อัฒจันทร์หลัก · ห้อง VIP';
 
   @override
   String get studioTicketPerksSupporter =>
-      'ป้าย · การ์ดตำนาน · สีของชาติคุณ · สีชุดแข่ง';
+      'แค่คำขอบคุณ ไม่มีอะไรมากกว่านั้น มีเพียงป้ายข้างชื่อคุณ';
 
   @override
-  String get studioTicketPerksFan =>
-      'ป้าย · กรอบการ์ดสำหรับแชมป์ · สีของทุกชาติ · สไตล์ถ่ายทอดสด · ลายชุดแข่ง';
+  String get studioTicketPerksThemes => 'สีของทุกชาติเป็นหน้าตาของเกม';
 
   @override
-  String get studioTicketPerksLegend =>
-      'ป้าย · การ์ดฟอยล์และทอง · ภาพทีวีเก่า · สกอร์บอร์ดย้อนยุค · ทุกทรงชุดแข่ง';
+  String get studioTicketPerksBroadcast =>
+      'แถบสกอร์ทุกรูปแบบ · ฟิลเตอร์ทีวีย้อนยุค';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'รวม $tier';
-  }
+  String get studioTicketPerksKits =>
+      'เครื่องมือออกแบบชุดเต็มรูปแบบ · ลวดลายและคอเสื้อ · ชุดผู้รักษาประตู · บันทึกได้ 5 ชุด';
+
+  @override
+  String get studioTicketPerksCards =>
+      'การ์ดตำนาน · ทุกกรอบ · อัลบั้ม · การแชร์';
 
   @override
   String studioTicketSerial(String serial) {
@@ -20870,6 +20895,12 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'เป็นเจ้าของแล้ว';
+
+  @override
+  String get studioTicketOn => 'เปิด';
+
+  @override
+  String get studioTicketOff => 'ปิด';
 
   @override
   String studioTicketBuy(String tier, String price) {

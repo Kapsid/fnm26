@@ -20483,38 +20483,60 @@ class AppLocalizationsKo extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => '서포터';
+  String get studioBadgeTitle => '내 배지';
 
   @override
-  String get supporterTierFan => '팬';
+  String get studioBadgeHint => '이름 옆과 공유하는 카드에 표시할 배지를 고르세요.';
 
   @override
-  String get supporterTierLegend => '레전드';
+  String get studioTestNote =>
+      '테스트 빌드: 각 스위치가 이 기기에서 해당 팩을 켜고 끕니다. 요금은 청구되지 않습니다.';
+
+  @override
+  String get supporterBadgeSupporter => '서포터';
+
+  @override
+  String get supporterBadgeUltras => '울트라스';
+
+  @override
+  String get supporterBadgeCommentator => '해설자';
+
+  @override
+  String get supporterBadgeKitman => '키트맨';
+
+  @override
+  String get supporterBadgeCollector => '수집가';
 
   @override
   String get studioTicketSeatSupporter => 'C 스탠드 · 1열';
 
   @override
-  String get studioTicketSeatFan => 'B 스탠드 · 12열';
+  String get studioTicketSeatThemes => 'B 스탠드 · 12열';
 
   @override
-  String get studioTicketSeatLegend => '메인 스탠드 · 박스석';
+  String get studioTicketSeatBroadcast => '기자석';
 
   @override
-  String get studioTicketPerksSupporter => '배지 · 레전드 카드 · 내 나라의 색 · 유니폼 색상';
+  String get studioTicketSeatKits => '라커룸';
 
   @override
-  String get studioTicketPerksFan =>
-      '배지 · 타이틀 카드 프레임 · 모든 나라의 색 · 중계 스타일 · 유니폼 패턴';
+  String get studioTicketSeatCards => '메인 스탠드 · 박스석';
 
   @override
-  String get studioTicketPerksLegend =>
-      '배지 · 포일 및 골드 카드 · 옛날 TV 화면 · 레트로 전광판 · 모든 유니폼 재단';
+  String get studioTicketPerksSupporter => '그저 감사의 표시입니다. 이름 옆의 배지만.';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return '$tier 포함';
-  }
+  String get studioTicketPerksThemes => '모든 국가의 색을 게임 테마로';
+
+  @override
+  String get studioTicketPerksBroadcast => '모든 스코어 표시 스타일 · 레트로 TV 필터';
+
+  @override
+  String get studioTicketPerksKits =>
+      '유니폼 디자이너 전체 · 무늬와 칼라 · 골키퍼 유니폼 · 저장 세트 5개';
+
+  @override
+  String get studioTicketPerksCards => '레전드 카드 · 모든 프레임 · 앨범 · 공유';
 
   @override
   String studioTicketSerial(String serial) {
@@ -20523,6 +20545,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioTicketOwned => '보유 중';
+
+  @override
+  String get studioTicketOn => '켜기';
+
+  @override
+  String get studioTicketOff => '끄기';
 
   @override
   String studioTicketBuy(String tier, String price) {

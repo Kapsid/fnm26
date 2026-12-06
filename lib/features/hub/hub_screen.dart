@@ -385,7 +385,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                     code: nation?.code ?? '??',
                     nationName: nation?.name ?? '…',
                     managerName: hub.career.managerName,
-                    supporter: ref.watch(supporterTierProvider),
+                    supporter: ref.watch(supporterBadgeProvider),
                     date: date,
                     rank: playerRank?.rank,
                     movement: playerRank?.movement ?? 0,
@@ -854,7 +854,7 @@ class HubHeader extends StatelessWidget {
     required this.date,
     required this.rank,
     required this.movement,
-    this.supporter = SupporterTier.none,
+    this.supporter,
     super.key,
   });
 
@@ -862,9 +862,9 @@ class HubHeader extends StatelessWidget {
   final String nationName;
   final String managerName;
 
-  /// The supporter tag beside the manager's name; none draws the line as it
-  /// always was.
-  final SupporterTier supporter;
+  /// The supporter badge beside the manager's name; null draws the line as
+  /// it always was.
+  final SupporterPack? supporter;
 
   /// Today, already formatted.
   final String date;
@@ -898,7 +898,7 @@ class HubHeader extends StatelessWidget {
                   // carries a maxLines: one left free to wrap would make this
                   // row taller than the header, which reads as a squashed
                   // flag rather than as an overflow anyone can see.
-                  if (supporter == SupporterTier.none)
+                  if (supporter == null)
                     Flexible(
                       child: Text(
                         '${BidiRun.name(context, managerName)} · $date',

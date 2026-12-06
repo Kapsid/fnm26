@@ -21631,39 +21631,65 @@ class AppLocalizationsRo extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Suporter';
+  String get studioBadgeTitle => 'Insigna ta';
 
   @override
-  String get supporterTierFan => 'Fan';
+  String get studioBadgeHint =>
+      'Alege-o pe cea care stă lângă numele tău și pe cărțile pe care le distribui.';
 
   @override
-  String get supporterTierLegend => 'Legendă';
+  String get studioTestNote =>
+      'Versiune de test: fiecare comutator pornește sau oprește pachetul său pe acest dispozitiv. Nu se plătește nimic.';
+
+  @override
+  String get supporterBadgeSupporter => 'Suporter';
+
+  @override
+  String get supporterBadgeUltras => 'Ultrași';
+
+  @override
+  String get supporterBadgeCommentator => 'Comentator';
+
+  @override
+  String get supporterBadgeKitman => 'Magazioner';
+
+  @override
+  String get supporterBadgeCollector => 'Colecționar';
 
   @override
   String get studioTicketSeatSupporter => 'Peluza C · Rândul 1';
 
   @override
-  String get studioTicketSeatFan => 'Peluza B · Rândul 12';
+  String get studioTicketSeatThemes => 'Peluza B · Rândul 12';
 
   @override
-  String get studioTicketSeatLegend => 'Tribuna oficială · Lojă';
+  String get studioTicketSeatBroadcast => 'Tribuna presei';
+
+  @override
+  String get studioTicketSeatKits => 'Vestiar';
+
+  @override
+  String get studioTicketSeatCards => 'Tribuna oficială · Lojă';
 
   @override
   String get studioTicketPerksSupporter =>
-      'insignă · Cărți de legendă · Culorile națiunii tale · Culorile echipamentului';
+      'Un mulțumesc, nimic mai mult. Doar insigna de lângă numele tău.';
 
   @override
-  String get studioTicketPerksFan =>
-      'insignă · Rame de carte pentru titluri · Culorile fiecărei națiuni · Stiluri de transmisie · Modele de echipament';
+  String get studioTicketPerksThemes =>
+      'Culorile fiecărei naționale ca aspect al jocului';
 
   @override
-  String get studioTicketPerksLegend =>
-      'insignă · Cărți folie și aurii · Imagine de televizor vechi · Tabele de marcaj retro · Toate croielile de echipament';
+  String get studioTicketPerksBroadcast =>
+      'Toate stilurile tabelei de scor · Filtru TV retro';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Include $tier';
-  }
+  String get studioTicketPerksKits =>
+      'Designerul complet de echipamente · Modele și gulere · Echipament de portar · 5 seturi salvate';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Cărți de legendă · Toate ramele · Albumul · Distribuirea';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21672,6 +21698,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Deținut';
+
+  @override
+  String get studioTicketOn => 'Pornit';
+
+  @override
+  String get studioTicketOff => 'Oprit';
 
   @override
   String studioTicketBuy(String tier, String price) {

@@ -119,7 +119,7 @@ void main() {
 
   Future<ProviderContainer> pumpTab(
     WidgetTester tester, {
-    required SupporterTier tier,
+    required List<SupporterPack> packs,
     Size size = const Size(390, 2000),
     FormFactor formFactor = FormFactor.phone,
     Locale? locale,
@@ -144,7 +144,7 @@ void main() {
       overrides: [
         premiumUnlockedProvider.overrideWith((ref) => true),
         formFactorProvider.overrideWithValue(formFactor),
-        supporterTierProvider.overrideWithValue(tier),
+        supporterOwnedPacksProvider.overrideWithValue(packs),
         studioOwnNationProvider.overrideWith((ref) async => nation.id),
         studioThemeNationsProvider.overrideWith((ref) async => const [nation]),
         studioCardPoolProvider.overrideWith(
@@ -212,11 +212,19 @@ void main() {
     expect(find.byType(Dialog), findsNothing);
   }
 
+  const cardsPack = [SupporterPack.cards];
+  const otherPacks = [
+    SupporterPack.supporter,
+    SupporterPack.themes,
+    SupporterPack.broadcast,
+    SupporterPack.kits,
+  ];
+
   testWidgets('Cards is live: the card of the most capped player', (
     tester,
   ) async {
     expect(kStudioLiveTabs, contains(StudioTab.cards));
-    await pumpTab(tester, tier: SupporterTier.supporter);
+    await pumpTab(tester, packs: cardsPack);
     final c = shown(tester);
     expect(c.data.playerId, 1);
     expect(c.frame, CardFrame.classic);
@@ -232,63 +240,55 @@ void main() {
   });
 
   testWidgets('no save: a word, no card', (tester) async {
-    await pumpTab(tester, tier: SupporterTier.legend, save: false);
+    await pumpTab(tester, packs: cardsPack, save: false);
     expect(find.byKey(StudioCardsTab.noNationKey), findsOneWidget);
     expect(find.byType(LegendCard), findsNothing);
   });
 
-  group('per ticket', () {
-    testWidgets('none: everything tagged, Add opens Support', (tester) async {
-      await pumpTab(tester, tier: SupporterTier.none);
-      for (final f in CardFrame.values) {
-        expect(find.byKey(StudioCardsTab.frameLockKey(f)), findsOneWidget);
-      }
-      expect(find.byKey(StudioCardsTab.lockedHintKey), findsOneWidget);
-      await expectOpensSupport(tester, StudioCardsTab.addKey);
-    });
+  group('without the cards pack', () {
+    for (final packs in [const <SupporterPack>[], otherPacks]) {
+      testWidgets('owning ${packs.length} other packs: every frame wears '
+          'COLLECTOR, Add opens Support', (tester) async {
+        await pumpTab(tester, packs: packs);
+        for (final f in CardFrame.values) {
+          expect(find.byKey(StudioCardsTab.frameLockKey(f)), findsOneWidget);
+          expect(
+            find.descendant(
+              of: find.byKey(StudioCardsTab.frameKey(f)),
+              matching: find.byKey(SupporterTag.keyFor(SupporterPack.cards)),
+            ),
+            findsOneWidget,
+          );
+        }
+        expect(find.byKey(StudioCardsTab.lockedHintKey), findsOneWidget);
+        await expectOpensSupport(tester, StudioCardsTab.addKey);
+      });
+    }
 
-    testWidgets('Supporter: classic; the Fan and Legend frames tagged', (
-      tester,
-    ) async {
-      await pumpTab(tester, tier: SupporterTier.supporter);
-      expect(
-        find.byKey(StudioCardsTab.frameLockKey(CardFrame.classic)),
-        findsNothing,
-      );
-      for (final (f, tier) in [
-        (CardFrame.titles, SupporterTier.fan),
-        (CardFrame.records, SupporterTier.fan),
-        (CardFrame.foil, SupporterTier.legend),
-        (CardFrame.gold, SupporterTier.legend),
-      ]) {
-        expect(
-          find.descendant(
-            of: find.byKey(StudioCardsTab.frameKey(f)),
-            matching: find.byKey(SupporterTag.keyFor(tier)),
-          ),
-          findsOneWidget,
-        );
-      }
+    testWidgets('a locked frame opens Support', (tester) async {
+      await pumpTab(tester, packs: otherPacks);
       await expectOpensSupport(tester, StudioCardsTab.frameKey(CardFrame.gold));
     });
+  });
 
-    testWidgets('Fan: titles and records, for a man who has them', (
-      tester,
-    ) async {
-      await pumpTab(tester, tier: SupporterTier.fan);
+  group('with the cards pack', () {
+    testWidgets('every frame open; titles and records for a man who has '
+        'them', (tester) async {
+      await pumpTab(tester, packs: cardsPack);
+      for (final f in CardFrame.values) {
+        expect(find.byKey(StudioCardsTab.frameLockKey(f)), findsNothing);
+      }
+      expect(find.byKey(StudioCardsTab.lockedHintKey), findsNothing);
       await tapKey(tester, StudioCardsTab.frameKey(CardFrame.titles));
       expect(shown(tester).frame, CardFrame.titles);
       await tapKey(tester, StudioCardsTab.frameKey(CardFrame.records));
       expect(shown(tester).frame, CardFrame.records);
-      expect(
-        find.byKey(StudioCardsTab.frameLockKey(CardFrame.foil)),
-        findsOneWidget,
-      );
     });
 
-    testWidgets('Fan: titles and records faded, with why, for a man '
-        'without', (tester) async {
-      await pumpTab(tester, tier: SupporterTier.fan, first: 2);
+    testWidgets('titles and records faded, with why, for a man without', (
+      tester,
+    ) async {
+      await pumpTab(tester, packs: cardsPack, first: 2);
       expect(shown(tester).data.playerId, 2);
       expect(
         find.byKey(StudioCardsTab.frameReasonKey(CardFrame.titles)),
@@ -301,11 +301,8 @@ void main() {
       expect(shown(tester).frame, CardFrame.classic);
     });
 
-    testWidgets('Legend: gold, into the album, see all, delete', (
-      tester,
-    ) async {
-      final c = await pumpTab(tester, tier: SupporterTier.legend);
-      expect(find.byKey(StudioCardsTab.lockedHintKey), findsNothing);
+    testWidgets('gold, into the album, see all, delete', (tester) async {
+      final c = await pumpTab(tester, packs: cardsPack);
       await tapKey(tester, StudioCardsTab.frameKey(CardFrame.gold));
       expect(shown(tester).frame, CardFrame.gold);
       await tapKey(tester, StudioCardsTab.addKey);
@@ -341,7 +338,7 @@ void main() {
   testWidgets('search picks another player; the ribbon can be chosen', (
     tester,
   ) async {
-    await pumpTab(tester, tier: SupporterTier.supporter);
+    await pumpTab(tester, packs: cardsPack);
     await tester.enterText(find.byKey(StudioCardsTab.searchKey), 'exam');
     await tester.pumpAndSettle();
     expect(find.byKey(StudioCardsTab.resultKey(2)), findsOneWidget);
@@ -380,7 +377,7 @@ void main() {
     );
     final c = await pumpTab(
       tester,
-      tier: SupporterTier.fan,
+      packs: const [SupporterPack.cards, SupporterPack.kits],
       overrides: [
         storedStudioKitsProvider.overrideWith((ref) => {nation.id: custom}),
       ],
@@ -389,7 +386,7 @@ void main() {
     expect(shown(tester).kit.pattern, KitPattern.hoops);
   });
 
-  testWidgets('a ticket lost: album cards fall back to classic', (
+  testWidgets('a pack lost: album cards fall back to classic', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({
@@ -405,7 +402,7 @@ void main() {
     final album = await readCardAlbum();
     await pumpTab(
       tester,
-      tier: SupporterTier.supporter,
+      packs: otherPacks,
       overrides: [cardAlbumProvider.overrideWith((ref) => album)],
     );
     final thumb = tester.widget<LegendCard>(
@@ -418,13 +415,13 @@ void main() {
     expect(thumb.ribbon.kind, CardRibbonKind.recordScorer);
   });
 
-  testWidgets('Share renders the card as a 1080 PNG with the tag', (
+  testWidgets('Share renders the card as a 1080 PNG with the badge', (
     tester,
   ) async {
     final shared = <(Uint8List, String)>[];
     await pumpTab(
       tester,
-      tier: SupporterTier.legend,
+      packs: const [SupporterPack.kits, SupporterPack.cards],
       overrides: [
         shareImageSinkProvider.overrideWithValue(
           (png, name, origin) async => shared.add((png, name)),
@@ -445,7 +442,7 @@ void main() {
     final preview = find.byKey(ShareKeys.preview(ShareFormat.square));
     final tag = find.descendant(
       of: preview,
-      matching: find.byKey(SupporterTag.keyFor(SupporterTier.legend)),
+      matching: find.byKey(SupporterTag.keyFor(SupporterPack.cards)),
     );
     for (var i = 0; i < 60 && tag.evaluate().isEmpty; i++) {
       await tester.runAsync(
@@ -479,7 +476,7 @@ void main() {
     testWidgets('tablet $size: the tab fits', (tester) async {
       await pumpTab(
         tester,
-        tier: SupporterTier.legend,
+        packs: cardsPack,
         size: size,
         formFactor: FormFactor.tablet,
       );
@@ -495,7 +492,7 @@ void main() {
   testWidgets('Arabic, on a small phone', (tester) async {
     await pumpTab(
       tester,
-      tier: SupporterTier.supporter,
+      packs: const [],
       locale: const Locale('ar'),
       size: const Size(320, 1400),
     );
@@ -504,7 +501,7 @@ void main() {
   });
 
   testWidgets('a long name shrinks to fit the card', (tester) async {
-    await pumpTab(tester, tier: SupporterTier.legend, first: 4);
+    await pumpTab(tester, packs: cardsPack, first: 4);
     expect(shown(tester).data.name, longName);
     expect(find.text(longName.toUpperCase()), findsOneWidget);
     for (final f in CardFrame.values) {

@@ -44,3 +44,18 @@ const bool kShowSkipMatch = false;
 /// again" button stay, which is the whole of what a real player is meant to
 /// see.
 const bool kShowStoreDiagnostics = false;
+
+/// Whether each Supporter Studio ticket carries an On/Off switch that grants
+/// or revokes its pack on this device, instead of the store's price and buy.
+///
+/// A testing aid, asked for by the game's owner while the store purchases are
+/// not yet wired: every pack (and every badge) can be tried on a real device
+/// build. It deliberately works in RELEASE builds too, so it is NOT gated on
+/// `kDebugMode`. While it is on, the switches are the whole truth about what
+/// is owned (kept in SharedPreferences on this device) and the store is not
+/// asked at all; the restore link is hidden.
+///
+/// SET THIS TO `false` BEFORE RELEASE. The tickets then show the store's
+/// price and buy as normal, the restore link returns, and the switches and
+/// the packs they granted are gone.
+const bool kSupporterPackTestToggles = true;

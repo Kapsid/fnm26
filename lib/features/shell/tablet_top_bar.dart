@@ -128,7 +128,7 @@ class TabletTopBar extends ConsumerWidget {
     final hub = ref.watch(hubDataProvider(careerId)).valueOrNull;
     final unread = ref.watch(unreadMessagesProvider(careerId)).valueOrNull ?? 0;
     final nation = hub?.nations[hub.career.nationId];
-    final tier = ref.watch(supporterTierProvider);
+    final badge = ref.watch(supporterBadgeProvider);
     final next = hub?.next;
     // A youth match waiting for the manager today is what comes next: the
     // clock stopped for it, and the main button already plays it (owner,
@@ -160,9 +160,9 @@ class TabletTopBar extends ConsumerWidget {
                 style: TabletText.barTitle,
               ),
             ),
-            if (tier != SupporterTier.none) ...[
+            if (badge != null) ...[
               const SizedBox(width: AppSpacing.sm),
-              SupporterTag(tier, dense: true),
+              SupporterTag(badge, dense: true),
             ],
             const SizedBox(width: AppSpacing.lg),
           ],

@@ -312,7 +312,7 @@ CardFrameState cardFrameState(
 }
 
 /// The frame a card asking for [wanted] is drawn in: it while it can be
-/// used, else the classic one. A ticket refunded, or a record lost, falls
+/// used, else the classic one. The cards pack refunded, or a record lost, falls
 /// back without a word; the album keeps the choice.
 CardFrame cardFrameWorn(
   CardFrame wanted,

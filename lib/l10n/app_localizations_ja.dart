@@ -20428,38 +20428,59 @@ class AppLocalizationsJa extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'サポーター';
+  String get studioBadgeTitle => 'あなたのバッジ';
 
   @override
-  String get supporterTierFan => 'ファン';
+  String get studioBadgeHint => '名前の横と共有するカードに表示するバッジを選んでください。';
 
   @override
-  String get supporterTierLegend => 'レジェンド';
+  String get studioTestNote => 'テスト版:各スイッチでこの端末のパックをオン/オフします。料金はかかりません。';
+
+  @override
+  String get supporterBadgeSupporter => 'サポーター';
+
+  @override
+  String get supporterBadgeUltras => 'ウルトラス';
+
+  @override
+  String get supporterBadgeCommentator => '実況アナ';
+
+  @override
+  String get supporterBadgeKitman => 'キットマン';
+
+  @override
+  String get supporterBadgeCollector => 'コレクター';
 
   @override
   String get studioTicketSeatSupporter => 'Cスタンド · 1列';
 
   @override
-  String get studioTicketSeatFan => 'Bスタンド · 12列';
+  String get studioTicketSeatThemes => 'Bスタンド · 12列';
 
   @override
-  String get studioTicketSeatLegend => 'メインスタンド · ボックス席';
+  String get studioTicketSeatBroadcast => '記者席';
 
   @override
-  String get studioTicketPerksSupporter => 'バッジ · レジェンドカード · 自国のカラー · ユニフォームの色';
+  String get studioTicketSeatKits => 'ロッカールーム';
 
   @override
-  String get studioTicketPerksFan =>
-      'バッジ · タイトル用カードフレーム · 全代表のカラー · 中継スタイル · ユニフォームの柄';
+  String get studioTicketSeatCards => 'メインスタンド · ボックス席';
 
   @override
-  String get studioTicketPerksLegend =>
-      'バッジ · ホイル&ゴールドカード · 昔のテレビ画面 · レトロなスコアボード · すべてのユニフォーム型';
+  String get studioTicketPerksSupporter => '感謝のしるしです。名前の横のバッジだけ。';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return '$tierを含む';
-  }
+  String get studioTicketPerksThemes => '全代表国のカラーをゲームの見た目に';
+
+  @override
+  String get studioTicketPerksBroadcast => 'スコア表示の全スタイル · レトロTVフィルター';
+
+  @override
+  String get studioTicketPerksKits =>
+      'ユニフォームデザイナー全機能 · 柄と襟 · GKユニフォーム · 保存5セット';
+
+  @override
+  String get studioTicketPerksCards => 'レジェンドカード · 全フレーム · アルバム · 共有';
 
   @override
   String studioTicketSerial(String serial) {
@@ -20468,6 +20489,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioTicketOwned => '購入済み';
+
+  @override
+  String get studioTicketOn => 'オン';
+
+  @override
+  String get studioTicketOff => 'オフ';
 
   @override
   String studioTicketBuy(String tier, String price) {

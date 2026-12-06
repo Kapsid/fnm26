@@ -21134,39 +21134,65 @@ class AppLocalizationsHu extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Támogató';
+  String get studioBadgeTitle => 'A jelvényed';
 
   @override
-  String get supporterTierFan => 'Szurkoló';
+  String get studioBadgeHint =>
+      'Válaszd ki, melyik álljon a neved mellett és a megosztott kártyáidon.';
 
   @override
-  String get supporterTierLegend => 'Legenda';
+  String get studioTestNote =>
+      'Tesztverzió: minden kapcsoló be- vagy kikapcsolja a csomagját ezen az eszközön. Semmit sem számolunk fel.';
+
+  @override
+  String get supporterBadgeSupporter => 'Támogató';
+
+  @override
+  String get supporterBadgeUltras => 'Ultrák';
+
+  @override
+  String get supporterBadgeCommentator => 'Kommentátor';
+
+  @override
+  String get supporterBadgeKitman => 'Szertáros';
+
+  @override
+  String get supporterBadgeCollector => 'Gyűjtő';
 
   @override
   String get studioTicketSeatSupporter => 'C lelátó · 1. sor';
 
   @override
-  String get studioTicketSeatFan => 'B lelátó · 12. sor';
+  String get studioTicketSeatThemes => 'B lelátó · 12. sor';
 
   @override
-  String get studioTicketSeatLegend => 'Főlelátó · Páholy';
+  String get studioTicketSeatBroadcast => 'Sajtópáholy';
+
+  @override
+  String get studioTicketSeatKits => 'Öltöző';
+
+  @override
+  String get studioTicketSeatCards => 'Főlelátó · Páholy';
 
   @override
   String get studioTicketPerksSupporter =>
-      'jelvény · Legendakártyák · A nemzeted színei · Mezszínek';
+      'Egy köszönet, semmi több. Csak a jelvény a neved mellett.';
 
   @override
-  String get studioTicketPerksFan =>
-      'jelvény · Kártyakeretek címekért · Minden nemzet színei · Közvetítési stílusok · Mezminták';
+  String get studioTicketPerksThemes =>
+      'Minden nemzet színei a játék megjelenéseként';
 
   @override
-  String get studioTicketPerksLegend =>
-      'jelvény · Fólia- és aranykártyák · Régi tévékép · Retró eredményjelzők · Minden mezszabás';
+  String get studioTicketPerksBroadcast =>
+      'Az eredményjelző minden stílusa · Retró TV-szűrő';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Tartalmazza: $tier';
-  }
+  String get studioTicketPerksKits =>
+      'A teljes mezszerkesztő · Minták és gallérok · Kapusmez · 5 mentett szett';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Legendakártyák · Minden keret · Az album · Megosztás';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21175,6 +21201,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Megvásárolva';
+
+  @override
+  String get studioTicketOn => 'Be';
+
+  @override
+  String get studioTicketOff => 'Ki';
 
   @override
   String studioTicketBuy(String tier, String price) {

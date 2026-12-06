@@ -21555,39 +21555,65 @@ class AppLocalizationsSr extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Присталица';
+  String get studioBadgeTitle => 'Твоја значка';
 
   @override
-  String get supporterTierFan => 'Навијач';
+  String get studioBadgeHint =>
+      'Изабери ону која стоји поред твог имена и на картицама које делиш.';
 
   @override
-  String get supporterTierLegend => 'Легенда';
+  String get studioTestNote =>
+      'Тестна верзија: сваки прекидач укључује или искључује свој пакет на овом уређају. Ништа се не наплаћује.';
+
+  @override
+  String get supporterBadgeSupporter => 'Присталица';
+
+  @override
+  String get supporterBadgeUltras => 'Ултраси';
+
+  @override
+  String get supporterBadgeCommentator => 'Коментатор';
+
+  @override
+  String get supporterBadgeKitman => 'Економ';
+
+  @override
+  String get supporterBadgeCollector => 'Колекционар';
 
   @override
   String get studioTicketSeatSupporter => 'Трибина Ц · Ред 1';
 
   @override
-  String get studioTicketSeatFan => 'Трибина Б · Ред 12';
+  String get studioTicketSeatThemes => 'Трибина Б · Ред 12';
 
   @override
-  String get studioTicketSeatLegend => 'Главна трибина · Ложа';
+  String get studioTicketSeatBroadcast => 'Новинарска ложа';
+
+  @override
+  String get studioTicketSeatKits => 'Свлачионица';
+
+  @override
+  String get studioTicketSeatCards => 'Главна трибина · Ложа';
 
   @override
   String get studioTicketPerksSupporter =>
-      'значка · Картице легенди · Боје твоје репрезентације · Боје дресова';
+      'Само хвала, ништа више. Само значка поред твог имена.';
 
   @override
-  String get studioTicketPerksFan =>
-      'значка · Оквири картица за титуле · Боје сваке репрезентације · Стилови преноса · Шаре дресова';
+  String get studioTicketPerksThemes =>
+      'Боје сваке репрезентације као изглед игре';
 
   @override
-  String get studioTicketPerksLegend =>
-      'значка · Фолијске и златне картице · Слика старог телевизора · Ретро семафори · Сви кројеви дресова';
+  String get studioTicketPerksBroadcast =>
+      'Сви стилови траке резултата · Ретро ТВ филтер';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Укључује $tier';
-  }
+  String get studioTicketPerksKits =>
+      'Цео дизајнер дресова · Шаре и крагне · Голмански дрес · 5 сачуваних комплета';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Картице легенди · Сви оквири · Албум · Дељење';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21596,6 +21622,12 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Купљено';
+
+  @override
+  String get studioTicketOn => 'Укључено';
+
+  @override
+  String get studioTicketOff => 'Искључено';
 
   @override
   String studioTicketBuy(String tier, String price) {

@@ -17,6 +17,7 @@ import 'package:fnm/features/studio/studio_broadcast.dart';
 import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
 import 'package:fnm/features/studio/support_tab.dart';
+import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -52,7 +53,7 @@ void main() {
 
   Future<ProviderContainer> pumpTab(
     WidgetTester tester, {
-    required SupporterTier tier,
+    required List<SupporterPack> packs,
     Size size = const Size(390, 1400),
     FormFactor formFactor = FormFactor.phone,
     Locale? locale,
@@ -69,7 +70,7 @@ void main() {
       overrides: [
         premiumUnlockedProvider.overrideWith((ref) => true),
         formFactorProvider.overrideWithValue(formFactor),
-        supporterTierProvider.overrideWithValue(tier),
+        supporterOwnedPacksProvider.overrideWithValue(packs),
         studioOwnNationProvider.overrideWith((ref) async => czechia.id),
         studioThemeNationsProvider.overrideWith(
           (ref) async => const [czechia, italy],
@@ -104,9 +105,17 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  const broadcast = [SupporterPack.broadcast];
+  const otherPacks = [
+    SupporterPack.supporter,
+    SupporterPack.themes,
+    SupporterPack.kits,
+    SupporterPack.cards,
+  ];
+
   testWidgets('Broadcast is a live tab', (tester) async {
     expect(kStudioLiveTabs, contains(StudioTab.broadcast));
-    await pumpTab(tester, tier: SupporterTier.fan);
+    await pumpTab(tester, packs: broadcast);
     expect(find.byKey(StudioBroadcastTab.previewKey), findsOneWidget);
     for (final s in BroadcastBugStyle.values) {
       expect(find.byKey(StudioBroadcastTab.styleKey(s)), findsOneWidget);
@@ -114,35 +123,47 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  group('no ticket', () {
-    testWidgets('only Modern open; the others and the filter tagged', (
-      tester,
-    ) async {
-      await pumpTab(tester, tier: SupporterTier.none);
-      expect(
-        find.byKey(StudioBroadcastTab.lockKey(BroadcastBugStyle.modern)),
-        findsNothing,
-      );
-      for (final s in [
-        BroadcastBugStyle.nineties,
-        BroadcastBugStyle.minimal,
-        BroadcastBugStyle.seventies,
-      ]) {
-        expect(find.byKey(StudioBroadcastTab.lockKey(s)), findsOneWidget);
-      }
-      expect(find.byKey(StudioBroadcastTab.filterLockKey), findsOneWidget);
-      expect(find.byKey(StudioBroadcastTab.lockedHintKey), findsOneWidget);
-      // Modern is drawn by the match's own bar, the others by theirs.
-      expect(
-        find.byKey(broadcastBugKey(BroadcastBugStyle.nineties)),
-        findsWidgets,
-      );
-    });
+  group('without the broadcast pack', () {
+    for (final packs in [const <SupporterPack>[], otherPacks]) {
+      testWidgets('owning ${packs.length} other packs: only Modern open; '
+          'the others and the filter wear COMMENTATOR', (tester) async {
+        await pumpTab(tester, packs: packs);
+        expect(
+          find.byKey(StudioBroadcastTab.lockKey(BroadcastBugStyle.modern)),
+          findsNothing,
+        );
+        for (final s in [
+          BroadcastBugStyle.nineties,
+          BroadcastBugStyle.minimal,
+          BroadcastBugStyle.seventies,
+        ]) {
+          expect(find.byKey(StudioBroadcastTab.lockKey(s)), findsOneWidget);
+          expect(
+            find.descendant(
+              of: find.byKey(StudioBroadcastTab.styleKey(s)),
+              matching: find.byKey(
+                SupporterTag.keyFor(SupporterPack.broadcast),
+              ),
+            ),
+            findsOneWidget,
+          );
+        }
+        expect(find.byKey(StudioBroadcastTab.filterLockKey), findsOneWidget);
+        expect(find.byKey(StudioBroadcastTab.lockedHintKey), findsOneWidget);
+        expect(find.text('COMMENTATOR'), findsWidgets);
+        // Modern is drawn by the match's own bar, the others by theirs.
+        expect(
+          find.byKey(broadcastBugKey(BroadcastBugStyle.nineties)),
+          findsWidgets,
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
 
     testWidgets('a locked style opens the Support tab, no pop-up', (
       tester,
     ) async {
-      await pumpTab(tester, tier: SupporterTier.none);
+      await pumpTab(tester, packs: otherPacks);
       await tapKey(
         tester,
         StudioBroadcastTab.styleKey(BroadcastBugStyle.nineties),
@@ -152,34 +173,11 @@ void main() {
       expect(find.byType(Dialog), findsNothing);
       expect(find.byType(BottomSheet), findsNothing);
     });
-  });
 
-  group('Fan', () {
-    testWidgets('Nineties applies and is stored; Seventies stays locked', (
+    testWidgets('the locked filter opens the Support tab too', (
       tester,
     ) async {
-      final c = await pumpTab(tester, tier: SupporterTier.fan);
-      expect(
-        find.byKey(StudioBroadcastTab.lockKey(BroadcastBugStyle.seventies)),
-        findsOneWidget,
-      );
-      await tapKey(
-        tester,
-        StudioBroadcastTab.styleKey(BroadcastBugStyle.nineties),
-      );
-      expect(c.read(broadcastBugStyleProvider), BroadcastBugStyle.modern);
-      await tapKey(tester, StudioBroadcastTab.applyKey);
-      expect(c.read(broadcastBugStyleProvider), BroadcastBugStyle.nineties);
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString(kStudioBroadcastBugPrefKey), 'nineties');
-      expect(prefs.getString(kStudioBroadcastFilterPrefKey), 'off');
-    });
-
-    testWidgets('the filter is the Legend ticket: a tap opens Support', (
-      tester,
-    ) async {
-      await pumpTab(tester, tier: SupporterTier.fan);
-      expect(find.byKey(StudioBroadcastTab.filterLockKey), findsOneWidget);
+      await pumpTab(tester, packs: const []);
       await tapKey(
         tester,
         StudioBroadcastTab.filterKey(RetroFilterLevel.classic),
@@ -188,14 +186,15 @@ void main() {
     });
   });
 
-  group('Legend', () {
+  group('with the broadcast pack', () {
     testWidgets('everything open; the filter previews, Revert drops it', (
       tester,
     ) async {
-      await pumpTab(tester, tier: SupporterTier.legend);
+      await pumpTab(tester, packs: broadcast);
       for (final s in BroadcastBugStyle.values) {
         expect(find.byKey(StudioBroadcastTab.lockKey(s)), findsNothing);
       }
+      expect(find.byType(SupporterTag), findsNothing);
       expect(find.byKey(StudioBroadcastTab.filterLockKey), findsNothing);
       expect(find.byKey(StudioBroadcastTab.lockedHintKey), findsNothing);
       expect(overlayInPreview(), findsNothing);
@@ -208,8 +207,22 @@ void main() {
       expect(overlayInPreview(), findsNothing);
     });
 
+    testWidgets('Nineties applies and is stored', (tester) async {
+      final c = await pumpTab(tester, packs: broadcast);
+      await tapKey(
+        tester,
+        StudioBroadcastTab.styleKey(BroadcastBugStyle.nineties),
+      );
+      expect(c.read(broadcastBugStyleProvider), BroadcastBugStyle.modern);
+      await tapKey(tester, StudioBroadcastTab.applyKey);
+      expect(c.read(broadcastBugStyleProvider), BroadcastBugStyle.nineties);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(kStudioBroadcastBugPrefKey), 'nineties');
+      expect(prefs.getString(kStudioBroadcastFilterPrefKey), 'off');
+    });
+
     testWidgets('Seventies and Old set apply and are stored', (tester) async {
-      final c = await pumpTab(tester, tier: SupporterTier.legend);
+      final c = await pumpTab(tester, packs: broadcast);
       await tapKey(
         tester,
         StudioBroadcastTab.styleKey(BroadcastBugStyle.seventies),
@@ -235,7 +248,7 @@ void main() {
     ) async {
       await pumpTab(
         tester,
-        tier: SupporterTier.legend,
+        packs: broadcast,
         size: size,
         formFactor: FormFactor.tablet,
       );
@@ -245,15 +258,19 @@ void main() {
     });
   }
 
-  testWidgets('Arabic, a narrow phone: the tab fits', (tester) async {
-    await pumpTab(
-      tester,
-      tier: SupporterTier.fan,
-      size: const Size(360, 1400),
-      locale: const Locale('ar'),
-    );
-    expect(find.byKey(StudioBroadcastTab.previewKey), findsOneWidget);
-    expect(tester.takeException(), isNull);
+  testWidgets('every language, a narrow phone, locked: COMMENTATOR fits', (
+    tester,
+  ) async {
+    for (final locale in AppLocalizations.supportedLocales) {
+      await pumpTab(
+        tester,
+        packs: const [],
+        size: const Size(360, 1400),
+        locale: locale,
+      );
+      expect(find.byKey(StudioBroadcastTab.previewKey), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: '$locale');
+    }
   });
 
   group('the score bug styles', () {

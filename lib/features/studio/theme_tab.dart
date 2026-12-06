@@ -24,7 +24,7 @@ import 'package:fnm/shared/widgets/country_flag.dart';
 /// manager's own nation, then every nation's flag with a search and the
 /// continents. Picking one previews it; Apply re-themes the app.
 ///
-/// A theme the owned ticket does not cover is shown faded with the ticket's
+/// A theme the owned packs does not cover is shown faded with the ticket's
 /// tag, and tapping it opens the Support tab. Nothing pops up.
 class StudioThemeTab extends ConsumerStatefulWidget {
   const StudioThemeTab({required this.onOpenSupport, super.key});
@@ -105,10 +105,8 @@ class _StudioThemeTabState extends ConsumerState<StudioThemeTab> {
     final selected = _picked ? _choice : applied;
     final selectedNation = selected == null ? null : byId[selected.nationId];
 
-    bool unlocked(Nation n) =>
-        perks.canUseNationTheme(n.id, ownNationId: ownId);
-    SupporterTier lockTier(Nation n) =>
-        n.id == ownId ? SupporterTier.supporter : SupporterTier.fan;
+    bool unlocked(Nation n) => perks.canUseNationTheme(n.id);
+    const lockPack = SupporterPack.themes;
 
     void tapNation(Nation n) {
       if (!unlocked(n)) {
@@ -190,9 +188,7 @@ class _StudioThemeTabState extends ConsumerState<StudioThemeTab> {
                                       caption: l.studioThemeYourNation,
                                       title: own.name,
                                       selected: selected?.nationId == own.id,
-                                      lockedBy: unlocked(own)
-                                          ? null
-                                          : lockTier(own),
+                                      lockedBy: unlocked(own) ? null : lockPack,
                                       onTap: () => tapNation(own),
                                     ),
                             ),
@@ -262,7 +258,7 @@ class _StudioThemeTabState extends ConsumerState<StudioThemeTab> {
                             key: StudioThemeTab.nationKey(n.id),
                             nation: n,
                             selected: selected?.nationId == n.id,
-                            lockedBy: unlocked(n) ? null : lockTier(n),
+                            lockedBy: unlocked(n) ? null : lockPack,
                             onTap: () => tapNation(n),
                           );
                         },
@@ -282,12 +278,12 @@ class _StudioThemeTabState extends ConsumerState<StudioThemeTab> {
                         child: Row(
                           key: StudioThemeTab.lockedHintKey,
                           children: [
-                            const SupporterTag(SupporterTier.fan, dense: true),
+                            const SupporterTag(lockPack, dense: true),
                             const SizedBox(width: AppSpacing.sm),
                             Expanded(
                               child: Text(
                                 l.studioThemeLockedHint(
-                                  supporterTierName(l, SupporterTier.fan),
+                                  supporterPackName(l, lockPack),
                                 ),
                                 style: AppTypography.bodySmall.copyWith(
                                   color: AppColors.onSurfaceVariant,
@@ -536,7 +532,7 @@ class _WideTile extends StatelessWidget {
   final VoidCallback? onTap;
 
   /// The ticket that unlocks it, or null when it is unlocked.
-  final SupporterTier? lockedBy;
+  final SupporterPack? lockedBy;
 
   @override
   Widget build(BuildContext context) {
@@ -580,7 +576,7 @@ class _WideTile extends StatelessWidget {
                         ),
                         if (locked) ...[
                           const SizedBox(width: 6),
-                          SupporterTag(lockedBy!, dense: true),
+                          SupporterTag(lockedBy, dense: true),
                         ],
                       ],
                     ),
@@ -607,8 +603,8 @@ class _WideTile extends StatelessWidget {
   }
 }
 
-/// One nation in the grid: its flag and code. Faded, with the ticket's tag,
-/// when the owned ticket does not cover it.
+/// One nation in the grid: its flag and code. Faded, with the pack's badge,
+/// when the owned packs does not cover it.
 class _FlagCell extends StatelessWidget {
   const _FlagCell({
     required this.nation,
@@ -621,7 +617,7 @@ class _FlagCell extends StatelessWidget {
   final Nation nation;
   final bool selected;
   final VoidCallback onTap;
-  final SupporterTier? lockedBy;
+  final SupporterPack? lockedBy;
 
   @override
   Widget build(BuildContext context) {
@@ -631,7 +627,7 @@ class _FlagCell extends StatelessWidget {
       button: true,
       selected: selected,
       label: locked
-          ? '${nation.name}, ${supporterTierName(l, lockedBy!)}'
+          ? '${nation.name}, ${supporterBadgeName(l, lockedBy!)}'
           : nation.name,
       excludeSemantics: true,
       child: InkWell(
@@ -677,7 +673,7 @@ class _FlagCell extends StatelessWidget {
                   top: 0,
                   end: 0,
                   child: SupporterTag(
-                    lockedBy!,
+                    lockedBy,
                     key: StudioThemeTab.lockKey(nation.id),
                     fontSize: 8,
                   ),

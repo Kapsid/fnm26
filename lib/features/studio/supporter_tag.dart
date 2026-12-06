@@ -9,49 +9,64 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
-/// The supporter tag (the Studio's "tag style A"): a solid metal rectangle
-/// with the tier's name in bold monospace capitals, the same family as the
-/// youth sides' U-21 / U-19 badge. Bronze for Supporter, silver for Fan,
-/// gold for Legend; no gradient, no glow.
+/// The supporter badge (the Studio's "tag style A"): a solid rectangle with
+/// the pack's badge name in bold monospace capitals, the same family as the
+/// youth sides' U-21 / U-19 badge. Each pack has its own colour: bronze
+/// SUPPORTER, red ULTRAS, blue COMMENTATOR, green KITMAN, violet COLLECTOR;
+/// no gradient, no glow.
 
-/// [tier]'s metal fill. [SupporterTier.none] has none: callers draw nothing.
-Color supporterMetal(SupporterTier tier) => switch (tier) {
-  SupporterTier.none => Colors.transparent,
-  SupporterTier.supporter => AppColors.medalBronze,
-  SupporterTier.fan => AppColors.medalSilver,
-  SupporterTier.legend => AppColors.medalGold,
+/// [pack]'s badge fill.
+Color supporterMetal(SupporterPack pack) => switch (pack) {
+  SupporterPack.supporter => AppColors.medalBronze,
+  SupporterPack.themes => AppColors.badgeUltras,
+  SupporterPack.broadcast => AppColors.badgeCommentator,
+  SupporterPack.kits => AppColors.badgeKitman,
+  SupporterPack.cards => AppColors.badgeCollector,
 };
 
-/// The ink on [tier]'s metal (over 4.5:1 on each).
-Color supporterInk(SupporterTier tier) => switch (tier) {
-  SupporterTier.none => AppColors.onSurface,
-  SupporterTier.supporter => AppColors.onMedalBronze,
-  SupporterTier.fan => AppColors.onMedalSilver,
-  SupporterTier.legend => AppColors.onMedalGold,
+/// The ink on [pack]'s badge (4.5:1 or better on each).
+Color supporterInk(SupporterPack pack) => switch (pack) {
+  SupporterPack.supporter => AppColors.onMedalBronze,
+  SupporterPack.themes => AppColors.onBadgeUltras,
+  SupporterPack.broadcast => AppColors.onBadgeCommentator,
+  SupporterPack.kits => AppColors.onBadgeKitman,
+  SupporterPack.cards => AppColors.onBadgeCollector,
 };
 
-/// [tier]'s name in the current language: "Supporter", "Fan", "Legend".
-String supporterTierName(AppLocalizations l, SupporterTier tier) =>
-    switch (tier) {
-      SupporterTier.none => '',
-      SupporterTier.supporter => l.supporterTierSupporter,
-      SupporterTier.fan => l.supporterTierFan,
-      SupporterTier.legend => l.supporterTierLegend,
+/// [pack]'s badge name in the current language: "Supporter", "Ultras",
+/// "Commentator", "Kitman", "Collector".
+String supporterBadgeName(AppLocalizations l, SupporterPack pack) =>
+    switch (pack) {
+      SupporterPack.supporter => l.supporterBadgeSupporter,
+      SupporterPack.themes => l.supporterBadgeUltras,
+      SupporterPack.broadcast => l.supporterBadgeCommentator,
+      SupporterPack.kits => l.supporterBadgeKitman,
+      SupporterPack.cards => l.supporterBadgeCollector,
     };
 
-/// The tag itself. Draws nothing for [SupporterTier.none].
+/// [pack]'s name on its ticket: "Supporter", or the Studio tab it unlocks.
+String supporterPackName(AppLocalizations l, SupporterPack pack) =>
+    switch (pack) {
+      SupporterPack.supporter => l.supporterBadgeSupporter,
+      SupporterPack.themes => l.studioTabTheme,
+      SupporterPack.broadcast => l.studioTabBroadcast,
+      SupporterPack.kits => l.studioTabKits,
+      SupporterPack.cards => l.studioTabCards,
+    };
+
+/// The badge itself. Draws nothing for a null [pack].
 class SupporterTag extends StatelessWidget {
   const SupporterTag(
-    this.tier, {
+    this.pack, {
     this.dense = false,
     this.fontSize,
     super.key,
   });
 
-  /// Every tag's key, for tests: `supporterTag.<tier>`.
-  static Key keyFor(SupporterTier tier) => Key('supporterTag.${tier.name}');
+  /// Every badge's key, for tests: `supporterTag.<pack>`.
+  static Key keyFor(SupporterPack pack) => Key('supporterTag.${pack.name}');
 
-  final SupporterTier tier;
+  final SupporterPack? pack;
 
   /// Smaller, for a line of text (the hub header, a ticket).
   final bool dense;
@@ -61,22 +76,23 @@ class SupporterTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (tier == SupporterTier.none) return const SizedBox.shrink();
+    final pack = this.pack;
+    if (pack == null) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
     final size = fontSize ?? (dense ? 9.0 : 11.0);
     return Container(
-      key: keyFor(tier),
+      key: keyFor(pack),
       padding: EdgeInsets.symmetric(
         horizontal: size * (dense ? 0.6 : 0.72),
         vertical: size * (dense ? 0.2 : 0.36),
       ),
-      color: supporterMetal(tier),
+      color: supporterMetal(pack),
       child: Text(
-        supporterTierName(l, tier).toUpperCase(),
+        supporterBadgeName(l, pack).toUpperCase(),
         maxLines: 1,
         softWrap: false,
         style: AppTypography.labelSmall.copyWith(
-          color: supporterInk(tier),
+          color: supporterInk(pack),
           fontWeight: FontWeight.w700,
           fontSize: size,
           height: 1.2,
@@ -87,7 +103,7 @@ class SupporterTag extends StatelessWidget {
   }
 }
 
-/// The tag for the tier this install owns, or nothing.
+/// The badge this install shows (see [supporterBadgeProvider]), or nothing.
 class OwnSupporterTag extends ConsumerWidget {
   const OwnSupporterTag({this.dense = false, super.key});
 
@@ -95,26 +111,25 @@ class OwnSupporterTag extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) =>
-      SupporterTag(ref.watch(supporterTierProvider), dense: dense);
+      SupporterTag(ref.watch(supporterBadgeProvider), dense: dense);
 }
 
-/// Hands the owned tier to a share card, which is drawn off screen with no
+/// Hands the shown badge to a share card, which is drawn off screen with no
 /// Riverpod scope of its own (see `renderShareCard`).
 class SupporterTagScope extends InheritedWidget {
   const SupporterTagScope({
-    required this.tier,
+    required this.pack,
     required super.child,
     super.key,
   });
 
-  final SupporterTier tier;
+  final SupporterPack? pack;
 
-  /// The tier above [context], or none when there is no scope.
-  static SupporterTier of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<SupporterTagScope>()?.tier ??
-      SupporterTier.none;
+  /// The badge above [context], or null when there is no scope.
+  static SupporterPack? of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<SupporterTagScope>()?.pack;
 
   @override
   bool updateShouldNotify(SupporterTagScope oldWidget) =>
-      oldWidget.tier != tier;
+      oldWidget.pack != pack;
 }

@@ -21575,39 +21575,64 @@ class AppLocalizationsCs extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Podporovatel';
+  String get studioBadgeTitle => 'Váš odznak';
 
   @override
-  String get supporterTierFan => 'Fanoušek';
+  String get studioBadgeHint =>
+      'Vyberte ten, který bude u vašeho jména a na kartách, které sdílíte.';
 
   @override
-  String get supporterTierLegend => 'Legenda';
+  String get studioTestNote =>
+      'Testovací verze: každý přepínač zapne nebo vypne svůj balíček na tomto zařízení. Nic se neplatí.';
+
+  @override
+  String get supporterBadgeSupporter => 'Podporovatel';
+
+  @override
+  String get supporterBadgeUltras => 'Ultras';
+
+  @override
+  String get supporterBadgeCommentator => 'Komentátor';
+
+  @override
+  String get supporterBadgeKitman => 'Kustod';
+
+  @override
+  String get supporterBadgeCollector => 'Sběratel';
 
   @override
   String get studioTicketSeatSupporter => 'Tribuna C · Řada 1';
 
   @override
-  String get studioTicketSeatFan => 'Tribuna B · Řada 12';
+  String get studioTicketSeatThemes => 'Tribuna B · Řada 12';
 
   @override
-  String get studioTicketSeatLegend => 'Hlavní tribuna · Lóže';
+  String get studioTicketSeatBroadcast => 'Tisková tribuna';
+
+  @override
+  String get studioTicketSeatKits => 'Šatna';
+
+  @override
+  String get studioTicketSeatCards => 'Hlavní tribuna · Lóže';
 
   @override
   String get studioTicketPerksSupporter =>
-      'odznak · Karty legend · Barvy vašeho národa · Barvy dresů';
+      'Prostě poděkování. Jen odznak u vašeho jména.';
 
   @override
-  String get studioTicketPerksFan =>
-      'odznak · Rámečky karet za tituly · Barvy všech národů · Styly přenosu · Vzory dresů';
+  String get studioTicketPerksThemes => 'Barvy všech národů jako vzhled hry';
 
   @override
-  String get studioTicketPerksLegend =>
-      'odznak · Fóliové a zlaté karty · Starý televizní obraz · Retro výsledkové tabule · Všechny střihy dresů';
+  String get studioTicketPerksBroadcast =>
+      'Všechny styly ukazatele skóre · Retro TV filtr';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Obsahuje $tier';
-  }
+  String get studioTicketPerksKits =>
+      'Celý návrhář dresů · Vzory a límce · Brankářský dres · 5 uložených sad';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Karty legend · Všechny rámečky · Album · Sdílení';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21616,6 +21641,12 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Zakoupeno';
+
+  @override
+  String get studioTicketOn => 'Zapnuto';
+
+  @override
+  String get studioTicketOff => 'Vypnuto';
 
   @override
   String studioTicketBuy(String tier, String price) {

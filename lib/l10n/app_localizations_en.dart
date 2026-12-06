@@ -21225,39 +21225,65 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Supporter';
+  String get studioBadgeTitle => 'Your badge';
 
   @override
-  String get supporterTierFan => 'Fan';
+  String get studioBadgeHint =>
+      'Pick the one that sits beside your name and on the cards you share.';
 
   @override
-  String get supporterTierLegend => 'Legend';
+  String get studioTestNote =>
+      'Test build: each switch turns its pack on or off on this device. Nothing is charged.';
+
+  @override
+  String get supporterBadgeSupporter => 'Supporter';
+
+  @override
+  String get supporterBadgeUltras => 'Ultras';
+
+  @override
+  String get supporterBadgeCommentator => 'Commentator';
+
+  @override
+  String get supporterBadgeKitman => 'Kitman';
+
+  @override
+  String get supporterBadgeCollector => 'Collector';
 
   @override
   String get studioTicketSeatSupporter => 'Stand C · Row 1';
 
   @override
-  String get studioTicketSeatFan => 'Stand B · Row 12';
+  String get studioTicketSeatThemes => 'Stand B · Row 12';
 
   @override
-  String get studioTicketSeatLegend => 'Main stand · Box';
+  String get studioTicketSeatBroadcast => 'Press box';
+
+  @override
+  String get studioTicketSeatKits => 'Dressing room';
+
+  @override
+  String get studioTicketSeatCards => 'Main stand · Box';
 
   @override
   String get studioTicketPerksSupporter =>
-      'badge · Legend cards · Your nation\'s colours · Kit colours';
+      'A thank-you, nothing more. Just the badge beside your name.';
 
   @override
-  String get studioTicketPerksFan =>
-      'badge · Card frames for titles · Every nation\'s colours · Broadcast styles · Kit patterns';
+  String get studioTicketPerksThemes =>
+      'Every nation\'s colours as the game\'s look';
 
   @override
-  String get studioTicketPerksLegend =>
-      'badge · Foil and gold cards · Old TV picture · Vintage scoreboards · Every kit cut';
+  String get studioTicketPerksBroadcast =>
+      'Every score bug style · Retro TV filter';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Includes $tier';
-  }
+  String get studioTicketPerksKits =>
+      'The full kit designer · Patterns and collars · Keeper kit · 5 saved sets';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Legend cards · Every frame · The album · Sharing';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21266,6 +21292,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Owned';
+
+  @override
+  String get studioTicketOn => 'On';
+
+  @override
+  String get studioTicketOff => 'Off';
 
   @override
   String studioTicketBuy(String tier, String price) {

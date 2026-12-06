@@ -31,7 +31,7 @@ String cardFrameName(AppLocalizations l, CardFrame f) => switch (f) {
 /// The Studio's Cards tab: a legend card of any of the manager's players,
 /// his frame and ribbon chosen, the album of saved cards, and Share.
 ///
-/// What the owned ticket does not cover is shown faded with the ticket's
+/// What the owned packs does not cover is shown faded with the ticket's
 /// tag, and tapping it opens the Support tab. Nothing pops up. A frame the
 /// player has not earned (titles, records) is faded with the reason.
 class StudioCardsTab extends ConsumerStatefulWidget {
@@ -184,13 +184,8 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
             kit: cardKit(data, worn),
           );
 
-    SupporterTier? missing;
-    for (final f in CardFrame.values) {
-      if (!perks.cardFrames.contains(f)) {
-        missing = f.minTier;
-        break;
-      }
-    }
+    // The pack that unlocks this whole page, while it is not owned.
+    final missing = perks.has(SupporterPack.cards) ? null : SupporterPack.cards;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -341,7 +336,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(
-                        l.studioCardsLockedHint(supporterTierName(l, missing)),
+                        l.studioCardsLockedHint(supporterPackName(l, missing)),
                         style: AppTypography.bodySmall.copyWith(
                           color: AppColors.onSurfaceVariant,
                         ),
@@ -470,7 +465,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
   }
 }
 
-/// A saved card drawn from today's save: its frame as the ticket covers it
+/// A saved card drawn from today's save: its frame as the kits pack covers it
 /// now, its ribbon while the player still holds it. A card whose save or
 /// player is gone is blank paper with his name.
 class SavedCardView extends ConsumerWidget {
@@ -709,7 +704,7 @@ class _FrameRow extends StatelessWidget {
                           FittedBox(
                             fit: BoxFit.scaleDown,
                             child: SupporterTag(
-                              f.minTier,
+                              SupporterPerk.legendCards.pack,
                               key: StudioCardsTab.frameLockKey(f),
                               dense: true,
                             ),

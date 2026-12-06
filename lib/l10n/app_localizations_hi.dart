@@ -21088,39 +21088,64 @@ class AppLocalizationsHi extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'समर्थक';
+  String get studioBadgeTitle => 'आपका बैज';
 
   @override
-  String get supporterTierFan => 'फ़ैन';
+  String get studioBadgeHint =>
+      'वह चुनें जो आपके नाम के पास और आपके शेयर किए कार्ड पर दिखे।';
 
   @override
-  String get supporterTierLegend => 'लीजेंड';
+  String get studioTestNote =>
+      'टेस्ट बिल्ड: हर स्विच इस डिवाइस पर अपना पैक चालू या बंद करता है। कोई शुल्क नहीं लगता।';
+
+  @override
+  String get supporterBadgeSupporter => 'समर्थक';
+
+  @override
+  String get supporterBadgeUltras => 'अल्ट्रास';
+
+  @override
+  String get supporterBadgeCommentator => 'कमेंटेटर';
+
+  @override
+  String get supporterBadgeKitman => 'किटमैन';
+
+  @override
+  String get supporterBadgeCollector => 'संग्रहकर्ता';
 
   @override
   String get studioTicketSeatSupporter => 'स्टैंड C · पंक्ति 1';
 
   @override
-  String get studioTicketSeatFan => 'स्टैंड B · पंक्ति 12';
+  String get studioTicketSeatThemes => 'स्टैंड B · पंक्ति 12';
 
   @override
-  String get studioTicketSeatLegend => 'मुख्य स्टैंड · बॉक्स';
+  String get studioTicketSeatBroadcast => 'प्रेस बॉक्स';
+
+  @override
+  String get studioTicketSeatKits => 'ड्रेसिंग रूम';
+
+  @override
+  String get studioTicketSeatCards => 'मुख्य स्टैंड · बॉक्स';
 
   @override
   String get studioTicketPerksSupporter =>
-      'बैज · लीजेंड कार्ड · आपके देश के रंग · किट के रंग';
+      'बस एक धन्यवाद, और कुछ नहीं। आपके नाम के पास सिर्फ़ बैज।';
 
   @override
-  String get studioTicketPerksFan =>
-      'बैज · खिताबों के लिए कार्ड फ़्रेम · हर देश के रंग · प्रसारण शैलियाँ · किट पैटर्न';
+  String get studioTicketPerksThemes => 'हर देश के रंग, खेल के रूप के तौर पर';
 
   @override
-  String get studioTicketPerksLegend =>
-      'बैज · फ़ॉइल और गोल्ड कार्ड · पुराने टीवी की तस्वीर · पुराने ज़माने के स्कोरबोर्ड · हर किट कट';
+  String get studioTicketPerksBroadcast =>
+      'स्कोर पट्टी की हर शैली · रेट्रो टीवी फ़िल्टर';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return '$tier शामिल';
-  }
+  String get studioTicketPerksKits =>
+      'पूरा किट डिज़ाइनर · पैटर्न और कॉलर · गोलकीपर किट · 5 सहेजे गए सेट';
+
+  @override
+  String get studioTicketPerksCards =>
+      'लीजेंड कार्ड · हर फ़्रेम · एल्बम · शेयर करना';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21129,6 +21154,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'आपके पास है';
+
+  @override
+  String get studioTicketOn => 'चालू';
+
+  @override
+  String get studioTicketOff => 'बंद';
 
   @override
   String studioTicketBuy(String tier, String price) {

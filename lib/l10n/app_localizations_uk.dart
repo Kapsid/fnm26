@@ -21529,39 +21529,65 @@ class AppLocalizationsUk extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Прихильник';
+  String get studioBadgeTitle => 'Твій значок';
 
   @override
-  String get supporterTierFan => 'Фан';
+  String get studioBadgeHint =>
+      'Обери той, що стоїть біля твого імені та на картках, якими ти ділишся.';
 
   @override
-  String get supporterTierLegend => 'Легенда';
+  String get studioTestNote =>
+      'Тестова збірка: кожен перемикач вмикає або вимикає свій набір на цьому пристрої. Нічого не списується.';
+
+  @override
+  String get supporterBadgeSupporter => 'Прихильник';
+
+  @override
+  String get supporterBadgeUltras => 'Ультрас';
+
+  @override
+  String get supporterBadgeCommentator => 'Коментатор';
+
+  @override
+  String get supporterBadgeKitman => 'Адміністратор';
+
+  @override
+  String get supporterBadgeCollector => 'Колекціонер';
 
   @override
   String get studioTicketSeatSupporter => 'Трибуна В · Ряд 1';
 
   @override
-  String get studioTicketSeatFan => 'Трибуна Б · Ряд 12';
+  String get studioTicketSeatThemes => 'Трибуна Б · Ряд 12';
 
   @override
-  String get studioTicketSeatLegend => 'Центральна трибуна · Ложа';
+  String get studioTicketSeatBroadcast => 'Ложа преси';
+
+  @override
+  String get studioTicketSeatKits => 'Роздягальня';
+
+  @override
+  String get studioTicketSeatCards => 'Центральна трибуна · Ложа';
 
   @override
   String get studioTicketPerksSupporter =>
-      'значок · Картки легенд · Кольори твоєї збірної · Кольори форми';
+      'Просто дяка, нічого більше. Лише значок біля твого імені.';
 
   @override
-  String get studioTicketPerksFan =>
-      'значок · Рамки карток за титули · Кольори кожної збірної · Стилі трансляції · Візерунки форми';
+  String get studioTicketPerksThemes =>
+      'Кольори будь-якої збірної як вигляд гри';
 
   @override
-  String get studioTicketPerksLegend =>
-      'значок · Фольговані й золоті картки · Картинка старого телевізора · Ретро табло · Усі крої форми';
+  String get studioTicketPerksBroadcast =>
+      'Усі стилі плашки рахунку · Ретро-ТБ-фільтр';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Містить $tier';
-  }
+  String get studioTicketPerksKits =>
+      'Повний редактор форми · Візерунки й коміри · Форма воротаря · 5 збережених комплектів';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Картки легенд · Усі рамки · Альбом · Можливість ділитися';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21570,6 +21596,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Придбано';
+
+  @override
+  String get studioTicketOn => 'Увімк.';
+
+  @override
+  String get studioTicketOff => 'Вимк.';
 
   @override
   String studioTicketBuy(String tier, String price) {

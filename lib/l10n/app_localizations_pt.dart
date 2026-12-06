@@ -21308,39 +21308,65 @@ class AppLocalizationsPt extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Apoiador';
+  String get studioBadgeTitle => 'Seu selo';
 
   @override
-  String get supporterTierFan => 'Torcedor';
+  String get studioBadgeHint =>
+      'Escolha o que aparece ao lado do seu nome e nas cartas que você compartilha.';
 
   @override
-  String get supporterTierLegend => 'Lenda';
+  String get studioTestNote =>
+      'Versão de teste: cada chave liga ou desliga seu pacote neste aparelho. Nada é cobrado.';
+
+  @override
+  String get supporterBadgeSupporter => 'Apoiador';
+
+  @override
+  String get supporterBadgeUltras => 'Ultras';
+
+  @override
+  String get supporterBadgeCommentator => 'Narrador';
+
+  @override
+  String get supporterBadgeKitman => 'Roupeiro';
+
+  @override
+  String get supporterBadgeCollector => 'Colecionador';
 
   @override
   String get studioTicketSeatSupporter => 'Setor C · Fila 1';
 
   @override
-  String get studioTicketSeatFan => 'Setor B · Fila 12';
+  String get studioTicketSeatThemes => 'Setor B · Fila 12';
 
   @override
-  String get studioTicketSeatLegend => 'Tribuna principal · Camarote';
+  String get studioTicketSeatBroadcast => 'Cabine de imprensa';
+
+  @override
+  String get studioTicketSeatKits => 'Vestiário';
+
+  @override
+  String get studioTicketSeatCards => 'Tribuna principal · Camarote';
 
   @override
   String get studioTicketPerksSupporter =>
-      'selo · Cartas de lenda · As cores da sua seleção · Cores de uniforme';
+      'Um obrigado, nada mais. Só o selo ao lado do seu nome.';
 
   @override
-  String get studioTicketPerksFan =>
-      'selo · Molduras de carta para títulos · As cores de todas as seleções · Estilos de transmissão · Padrões de uniforme';
+  String get studioTicketPerksThemes =>
+      'As cores de cada seleção como visual do jogo';
 
   @override
-  String get studioTicketPerksLegend =>
-      'selo · Cartas holográficas e douradas · Imagem de TV antiga · Placares retrô · Todos os cortes de uniforme';
+  String get studioTicketPerksBroadcast =>
+      'Todos os estilos de placar · Filtro de TV retrô';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Inclui $tier';
-  }
+  String get studioTicketPerksKits =>
+      'O criador de uniformes completo · Padrões e golas · Uniforme de goleiro · 5 conjuntos salvos';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Cartas de lenda · Todas as molduras · O álbum · Compartilhar';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21349,6 +21375,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Comprado';
+
+  @override
+  String get studioTicketOn => 'Ligado';
+
+  @override
+  String get studioTicketOff => 'Desligado';
 
   @override
   String studioTicketBuy(String tier, String price) {

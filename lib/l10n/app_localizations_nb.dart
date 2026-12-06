@@ -21180,39 +21180,65 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Supporter';
+  String get studioBadgeTitle => 'Merket ditt';
 
   @override
-  String get supporterTierFan => 'Fan';
+  String get studioBadgeHint =>
+      'Velg det som står ved navnet ditt og på kortene du deler.';
 
   @override
-  String get supporterTierLegend => 'Legende';
+  String get studioTestNote =>
+      'Testversjon: hver bryter slår pakken sin av eller på på denne enheten. Ingenting belastes.';
+
+  @override
+  String get supporterBadgeSupporter => 'Supporter';
+
+  @override
+  String get supporterBadgeUltras => 'Ultras';
+
+  @override
+  String get supporterBadgeCommentator => 'Kommentator';
+
+  @override
+  String get supporterBadgeKitman => 'Materialmann';
+
+  @override
+  String get supporterBadgeCollector => 'Samler';
 
   @override
   String get studioTicketSeatSupporter => 'Tribune C · Rad 1';
 
   @override
-  String get studioTicketSeatFan => 'Tribune B · Rad 12';
+  String get studioTicketSeatThemes => 'Tribune B · Rad 12';
 
   @override
-  String get studioTicketSeatLegend => 'Hovedtribunen · Losje';
+  String get studioTicketSeatBroadcast => 'Presselosje';
+
+  @override
+  String get studioTicketSeatKits => 'Garderobe';
+
+  @override
+  String get studioTicketSeatCards => 'Hovedtribunen · Losje';
 
   @override
   String get studioTicketPerksSupporter =>
-      'merke · Legendekort · Fargene til nasjonen din · Draktfarger';
+      'Bare en takk. Kun merket ved navnet ditt.';
 
   @override
-  String get studioTicketPerksFan =>
-      'merke · Kortrammer for titler · Fargene til alle nasjoner · Sendingsstiler · Draktmønstre';
+  String get studioTicketPerksThemes =>
+      'Fargene til alle nasjoner som spillets utseende';
 
   @override
-  String get studioTicketPerksLegend =>
-      'merke · Folie- og gullkort · Gammelt TV-bilde · Retro resultattavler · Alle draktsnitt';
+  String get studioTicketPerksBroadcast =>
+      'Alle stiler for poenglinjen · Retro-TV-filter';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Inkluderer $tier';
-  }
+  String get studioTicketPerksKits =>
+      'Hele draktdesigneren · Mønstre og krager · Keeperdrakt · 5 lagrede sett';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Legendekort · Alle rammer · Albumet · Deling';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21221,6 +21247,12 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Kjøpt';
+
+  @override
+  String get studioTicketOn => 'På';
+
+  @override
+  String get studioTicketOff => 'Av';
 
   @override
   String studioTicketBuy(String tier, String price) {

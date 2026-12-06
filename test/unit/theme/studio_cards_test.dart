@@ -191,72 +191,63 @@ void main() {
     final titled = card(scorer: true);
     final plain = card(caps: 20, won: const []);
 
-    test('each ticket opens its frames', () {
-      for (final tier in SupporterTier.values) {
-        final perks = SupporterPerks(tier);
-        for (final f in CardFrame.values) {
+    final cards = SupporterPerks(const [SupporterPack.cards]);
+
+    test('the cards pack opens every frame; nothing else opens any', () {
+      for (final f in CardFrame.values) {
+        expect(cardFrameState(f, cards, titled), CardFrameState.open);
+        expect(
+          cardFrameState(f, SupporterPerks.none, titled),
+          CardFrameState.locked,
+        );
+        for (final p in SupporterPack.values) {
+          if (p == SupporterPack.cards) continue;
           expect(
-            cardFrameState(f, perks, titled) == CardFrameState.open,
-            tier >= f.minTier,
-            reason: '${tier.name} ${f.name}',
+            cardFrameState(f, SupporterPerks([p]), titled),
+            CardFrameState.locked,
+            reason: '${p.name} ${f.name}',
           );
         }
       }
     });
 
     test('titles and records must be earned', () {
-      const fan = SupporterPerks(SupporterTier.fan);
       expect(
-        cardFrameState(CardFrame.titles, fan, plain),
+        cardFrameState(CardFrame.titles, cards, plain),
         CardFrameState.noTitles,
       );
       expect(
-        cardFrameState(CardFrame.records, fan, plain),
+        cardFrameState(CardFrame.records, cards, plain),
         CardFrameState.noRecords,
       );
       expect(
-        cardFrameState(CardFrame.records, fan, titled),
+        cardFrameState(CardFrame.records, cards, titled),
         CardFrameState.open,
       );
       // A hundred caps is a record by itself.
       expect(
-        cardFrameState(CardFrame.records, fan, card(won: const [])),
+        cardFrameState(CardFrame.records, cards, card(won: const [])),
         CardFrameState.open,
       );
-      // Locked comes before earned: a Supporter sees the ticket first.
+      // Locked comes before earned: without the pack, the ticket first.
       expect(
-        cardFrameState(
-          CardFrame.titles,
-          const SupporterPerks(SupporterTier.supporter),
-          plain,
-        ),
+        cardFrameState(CardFrame.titles, SupporterPerks.none, plain),
         CardFrameState.locked,
       );
     });
 
-    test('a lost ticket or a lost record falls back to classic', () {
+    test('a lost pack or a lost record falls back to classic', () {
+      expect(cardFrameWorn(CardFrame.gold, cards, titled), CardFrame.gold);
       expect(
         cardFrameWorn(
           CardFrame.gold,
-          const SupporterPerks(SupporterTier.legend),
-          titled,
-        ),
-        CardFrame.gold,
-      );
-      expect(
-        cardFrameWorn(
-          CardFrame.gold,
-          const SupporterPerks(SupporterTier.fan),
+          SupporterPerks(const [SupporterPack.themes]),
           titled,
         ),
         CardFrame.classic,
       );
       expect(
-        cardFrameWorn(
-          CardFrame.records,
-          const SupporterPerks(SupporterTier.legend),
-          plain,
-        ),
+        cardFrameWorn(CardFrame.records, cards, plain),
         CardFrame.classic,
       );
     });

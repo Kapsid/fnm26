@@ -21224,39 +21224,65 @@ class AppLocalizationsFil extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Supporter';
+  String get studioBadgeTitle => 'Ang badge mo';
 
   @override
-  String get supporterTierFan => 'Fan';
+  String get studioBadgeHint =>
+      'Piliin ang nasa tabi ng pangalan mo at sa mga card na ibinabahagi mo.';
 
   @override
-  String get supporterTierLegend => 'Alamat';
+  String get studioTestNote =>
+      'Test build: binubuksan o pinapatay ng bawat switch ang pack nito sa device na ito. Walang sinisingil.';
+
+  @override
+  String get supporterBadgeSupporter => 'Supporter';
+
+  @override
+  String get supporterBadgeUltras => 'Ultras';
+
+  @override
+  String get supporterBadgeCommentator => 'Komentarista';
+
+  @override
+  String get supporterBadgeKitman => 'Kitman';
+
+  @override
+  String get supporterBadgeCollector => 'Kolektor';
 
   @override
   String get studioTicketSeatSupporter => 'Stand C · Hanay 1';
 
   @override
-  String get studioTicketSeatFan => 'Stand B · Hanay 12';
+  String get studioTicketSeatThemes => 'Stand B · Hanay 12';
 
   @override
-  String get studioTicketSeatLegend => 'Main stand · Box';
+  String get studioTicketSeatBroadcast => 'Press box';
+
+  @override
+  String get studioTicketSeatKits => 'Dressing room';
+
+  @override
+  String get studioTicketSeatCards => 'Main stand · Box';
 
   @override
   String get studioTicketPerksSupporter =>
-      'badge · Mga legend card · Kulay ng bansa mo · Kulay ng uniporme';
+      'Pasasalamat lang, wala nang iba. Ang badge lang sa tabi ng pangalan mo.';
 
   @override
-  String get studioTicketPerksFan =>
-      'badge · Frame ng card para sa mga titulo · Kulay ng bawat bansa · Mga istilo ng broadcast · Disenyo ng uniporme';
+  String get studioTicketPerksThemes =>
+      'Ang kulay ng bawat bansa bilang itsura ng laro';
 
   @override
-  String get studioTicketPerksLegend =>
-      'badge · Foil at gintong card · Larawang lumang TV · Retro na scoreboard · Lahat ng hiwa ng uniporme';
+  String get studioTicketPerksBroadcast =>
+      'Lahat ng estilo ng score bar · Retro TV filter';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Kasama ang $tier';
-  }
+  String get studioTicketPerksKits =>
+      'Ang buong kit designer · Mga disenyo at kuwelyo · Kit ng goalkeeper · 5 naka-save na set';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Mga legend card · Lahat ng frame · Ang album · Pagbabahagi';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21265,6 +21291,12 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Pag-aari mo na';
+
+  @override
+  String get studioTicketOn => 'On';
+
+  @override
+  String get studioTicketOff => 'Off';
 
   @override
   String studioTicketBuy(String tier, String price) {

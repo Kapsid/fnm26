@@ -21523,39 +21523,64 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'مناصر';
+  String get studioBadgeTitle => 'شارتك';
 
   @override
-  String get supporterTierFan => 'مشجع';
+  String get studioBadgeHint =>
+      'اختر الشارة التي تظهر بجانب اسمك وعلى البطاقات التي تشاركها.';
 
   @override
-  String get supporterTierLegend => 'أسطورة';
+  String get studioTestNote =>
+      'نسخة تجريبية: كل مفتاح يفعّل حزمته أو يوقفها على هذا الجهاز. لا يُدفع أي مبلغ.';
+
+  @override
+  String get supporterBadgeSupporter => 'مناصر';
+
+  @override
+  String get supporterBadgeUltras => 'ألتراس';
+
+  @override
+  String get supporterBadgeCommentator => 'معلّق';
+
+  @override
+  String get supporterBadgeKitman => 'المجهِّز';
+
+  @override
+  String get supporterBadgeCollector => 'جامع البطاقات';
 
   @override
   String get studioTicketSeatSupporter => 'المدرج C · الصف 1';
 
   @override
-  String get studioTicketSeatFan => 'المدرج B · الصف 12';
+  String get studioTicketSeatThemes => 'المدرج B · الصف 12';
 
   @override
-  String get studioTicketSeatLegend => 'المنصة الرئيسية · مقصورة';
+  String get studioTicketSeatBroadcast => 'منصة الصحافة';
+
+  @override
+  String get studioTicketSeatKits => 'غرفة الملابس';
+
+  @override
+  String get studioTicketSeatCards => 'المنصة الرئيسية · مقصورة';
 
   @override
   String get studioTicketPerksSupporter =>
-      'شارة · بطاقات الأساطير · ألوان منتخبك · ألوان الأطقم';
+      'شكرٌ لا أكثر. الشارة فقط بجانب اسمك.';
 
   @override
-  String get studioTicketPerksFan =>
-      'شارة · إطارات بطاقات للألقاب · ألوان كل المنتخبات · أنماط البث · نقوش الأطقم';
+  String get studioTicketPerksThemes => 'ألوان كل الدول مظهرًا للعبة';
 
   @override
-  String get studioTicketPerksLegend =>
-      'شارة · بطاقات لامعة وذهبية · صورة تلفاز قديم · لوحات نتائج كلاسيكية · كل قصّات الأطقم';
+  String get studioTicketPerksBroadcast =>
+      'كل أنماط شريط النتيجة · فلتر التلفاز القديم';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'تشمل $tier';
-  }
+  String get studioTicketPerksKits =>
+      'مصمم الأطقم الكامل · النقوش والياقات · طقم الحارس · 5 مجموعات محفوظة';
+
+  @override
+  String get studioTicketPerksCards =>
+      'بطاقات الأساطير · كل الإطارات · الألبوم · المشاركة';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21564,6 +21589,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'مملوكة';
+
+  @override
+  String get studioTicketOn => 'تشغيل';
+
+  @override
+  String get studioTicketOff => 'إيقاف';
 
   @override
   String studioTicketBuy(String tier, String price) {

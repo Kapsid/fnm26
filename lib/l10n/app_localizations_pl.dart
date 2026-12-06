@@ -21397,39 +21397,65 @@ class AppLocalizationsPl extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Kibic';
+  String get studioBadgeTitle => 'Twoja odznaka';
 
   @override
-  String get supporterTierFan => 'Fan';
+  String get studioBadgeHint =>
+      'Wybierz tę, która stoi przy twoim nazwisku i na kartach, które udostępniasz.';
 
   @override
-  String get supporterTierLegend => 'Legenda';
+  String get studioTestNote =>
+      'Wersja testowa: każdy przełącznik włącza lub wyłącza swój pakiet na tym urządzeniu. Nic nie jest pobierane.';
+
+  @override
+  String get supporterBadgeSupporter => 'Kibic';
+
+  @override
+  String get supporterBadgeUltras => 'Ultrasi';
+
+  @override
+  String get supporterBadgeCommentator => 'Komentator';
+
+  @override
+  String get supporterBadgeKitman => 'Magazynier';
+
+  @override
+  String get supporterBadgeCollector => 'Kolekcjoner';
 
   @override
   String get studioTicketSeatSupporter => 'Trybuna C · Rząd 1';
 
   @override
-  String get studioTicketSeatFan => 'Trybuna B · Rząd 12';
+  String get studioTicketSeatThemes => 'Trybuna B · Rząd 12';
 
   @override
-  String get studioTicketSeatLegend => 'Trybuna główna · Loża';
+  String get studioTicketSeatBroadcast => 'Loża prasowa';
+
+  @override
+  String get studioTicketSeatKits => 'Szatnia';
+
+  @override
+  String get studioTicketSeatCards => 'Trybuna główna · Loża';
 
   @override
   String get studioTicketPerksSupporter =>
-      'odznaka · Karty legend · Barwy twojej reprezentacji · Kolory strojów';
+      'Po prostu podziękowanie. Tylko odznaka przy twoim nazwisku.';
 
   @override
-  String get studioTicketPerksFan =>
-      'odznaka · Ramki kart za tytuły · Barwy każdej reprezentacji · Style transmisji · Wzory strojów';
+  String get studioTicketPerksThemes =>
+      'Barwy każdej reprezentacji jako wygląd gry';
 
   @override
-  String get studioTicketPerksLegend =>
-      'odznaka · Karty foliowe i złote · Obraz starego telewizora · Retro tablice wyników · Każdy krój stroju';
+  String get studioTicketPerksBroadcast =>
+      'Wszystkie style paska wyniku · Filtr retro TV';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Zawiera $tier';
-  }
+  String get studioTicketPerksKits =>
+      'Pełny projektant strojów · Wzory i kołnierze · Strój bramkarza · 5 zapisanych zestawów';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Karty legend · Wszystkie ramki · Album · Udostępnianie';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21438,6 +21464,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Kupiony';
+
+  @override
+  String get studioTicketOn => 'Włączony';
+
+  @override
+  String get studioTicketOff => 'Wyłączony';
 
   @override
   String studioTicketBuy(String tier, String price) {

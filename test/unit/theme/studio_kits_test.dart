@@ -54,85 +54,66 @@ void main() {
     secondaryColor: secondary,
   );
 
+  final kits = SupporterPerks(const [SupporterPack.kits]);
+
   group('gating', () {
-    test('perks: colours, patterns, the full designer, the slots', () {
+    test('perks: every part of the designer is the kits pack', () {
       expect(kitPartPerk(KitPart.home), SupporterPerk.kitColours);
       expect(kitPartPerk(KitPart.away), SupporterPerk.kitColours);
       expect(kitPartPerk(KitPart.keeper), SupporterPerk.kitFullDesigner);
       expect(kitPatternPerk(KitPattern.plain), isNull);
       for (final p in KitPattern.values.skip(1)) {
-        expect(kitPatternPerk(p)!.minTier, SupporterTier.fan);
+        expect(kitPatternPerk(p)!.pack, SupporterPack.kits);
       }
       expect(kitCollarPerk(KitCollar.crew), isNull);
       for (final c in KitCollar.values.skip(1)) {
-        expect(kitCollarPerk(c)!.minTier, SupporterTier.legend);
+        expect(kitCollarPerk(c)!.pack, SupporterPack.kits);
       }
-      expect(
-        [
-          for (final t in SupporterTier.values)
-            SupporterPerks(t).kitSavedSetSlots,
-        ],
-        [0, 1, 1, kLegendKitSlots],
-      );
+      expect(kits.kitSavedSetSlots, kKitSavedSetSlots);
+      expect(kKitSavedSetSlots, 5);
+      expect(SupporterPerks.none.kitSavedSetSlots, 0);
+      for (final p in SupporterPack.values) {
+        if (p == SupporterPack.kits) continue;
+        expect(SupporterPerks([p]).kitSavedSetSlots, 0, reason: p.name);
+        expect(kitSetWorn(striped, SupporterPerks([p])), isNull);
+      }
     });
 
-    test('no ticket wears nothing of it', () {
+    test('no kits pack wears nothing of it', () {
       expect(kitSetWorn(striped, SupporterPerks.none), isNull);
     });
 
-    test('Supporter: the colours alone, plain, crew neck, no keeper', () {
-      final w = kitSetWorn(
-        striped,
-        const SupporterPerks(SupporterTier.supporter),
-      )!;
-      expect(w.home.base, red);
-      expect(w.home.number, black);
-      expect(w.home.pattern, KitPattern.plain);
-      expect(w.home.collar, KitCollar.crew);
-      expect(w.keeper, isNull);
-    });
-
-    test('Fan: + the patterns', () {
-      final w = kitSetWorn(striped, const SupporterPerks(SupporterTier.fan))!;
-      expect(w.home.pattern, KitPattern.stripes);
-      expect(w.home.collar, KitCollar.crew);
-      expect(w.keeper, isNull);
-    });
-
-    test('Legend: all of it', () {
-      final w = kitSetWorn(striped, const SupporterPerks(SupporterTier.legend));
-      expect(w, striped);
+    test('the kits pack: all of it', () {
+      expect(kitSetWorn(striped, kits), striped);
     });
   });
 
   group('in force', () {
-    ProviderContainer container(SupporterTier tier) {
+    ProviderContainer container(List<SupporterPack> packs) {
       final c = ProviderContainer(
-        overrides: [supporterTierProvider.overrideWithValue(tier)],
+        overrides: [supporterOwnedPacksProvider.overrideWithValue(packs)],
       );
       addTearDown(c.dispose);
       c.read(storedStudioKitsProvider.notifier).state = {12: striped};
       return c;
     }
 
-    test('a lost ticket falls back to the own kits; the design is kept', () {
-      final c = container(SupporterTier.none);
+    test('a lost pack falls back to the own kits; the design is kept', () {
+      final c = container(const [SupporterPack.cards]);
       expect(c.read(studioWornKitsProvider), isEmpty);
       expect(c.read(storedStudioKitsProvider)[12], striped);
     });
 
-    test('a lower ticket wears what it covers', () {
-      final c = container(SupporterTier.fan);
-      final w = c.read(studioWornKitsProvider)[12]!;
-      expect(w.home.pattern, KitPattern.stripes);
-      expect(w.home.collar, KitCollar.crew);
+    test('with the pack, the design is worn whole', () {
+      final c = container(const [SupporterPack.kits]);
+      expect(c.read(studioWornKitsProvider)[12], striped);
     });
 
     test('the tactics discs follow the designed home kit', () {
       final n = nation(12, '#0000FF', '#FFFFFF');
-      final worn = container(SupporterTier.supporter).read(
-        studioWornKitsProvider,
-      );
+      final worn = container(const [
+        SupporterPack.kits,
+      ]).read(studioWornKitsProvider);
       expect(nationInStudioKit(n, worn).primaryColor, kitHex(red));
       expect(nationInStudioKit(nation(13, '#000000', '#FFFFFF'), worn).id, 13);
       expect(
@@ -235,17 +216,14 @@ void main() {
       final c = ProviderContainer();
       addTearDown(c.dispose);
       final ref = await harness(tester, c);
-      const fan = SupporterPerks(SupporterTier.fan);
-      const legend = SupporterPerks(SupporterTier.legend);
       expect(await saveKitSet(ref, 'A', striped, SupporterPerks.none), false);
-      expect(await saveKitSet(ref, 'A', striped, fan), true);
-      expect(await saveKitSet(ref, 'B', striped, fan), false);
-      expect(await saveKitSet(ref, 'A', striped, fan), true);
-      expect(await saveKitSet(ref, '  ', striped, legend), false);
+      expect(await saveKitSet(ref, 'A', striped, kits), true);
+      expect(await saveKitSet(ref, 'A', striped, kits), true);
+      expect(await saveKitSet(ref, '  ', striped, kits), false);
       for (final n in ['B', 'C', 'D', 'E']) {
-        expect(await saveKitSet(ref, n, striped, legend), true);
+        expect(await saveKitSet(ref, n, striped, kits), true);
       }
-      expect(await saveKitSet(ref, 'F', striped, legend), false);
+      expect(await saveKitSet(ref, 'F', striped, kits), false);
       expect(c.read(savedKitSetsProvider).map((s) => s.name), [
         'A',
         'B',

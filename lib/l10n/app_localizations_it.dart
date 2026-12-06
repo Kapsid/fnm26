@@ -21299,39 +21299,65 @@ class AppLocalizationsIt extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Sostenitore';
+  String get studioBadgeTitle => 'Il tuo badge';
 
   @override
-  String get supporterTierFan => 'Tifoso';
+  String get studioBadgeHint =>
+      'Scegli quello che compare accanto al tuo nome e sulle carte che condividi.';
 
   @override
-  String get supporterTierLegend => 'Leggenda';
+  String get studioTestNote =>
+      'Versione di prova: ogni interruttore attiva o disattiva il suo pacchetto su questo dispositivo. Non si paga nulla.';
+
+  @override
+  String get supporterBadgeSupporter => 'Sostenitore';
+
+  @override
+  String get supporterBadgeUltras => 'Ultras';
+
+  @override
+  String get supporterBadgeCommentator => 'Telecronista';
+
+  @override
+  String get supporterBadgeKitman => 'Magazziniere';
+
+  @override
+  String get supporterBadgeCollector => 'Collezionista';
 
   @override
   String get studioTicketSeatSupporter => 'Settore C · Fila 1';
 
   @override
-  String get studioTicketSeatFan => 'Settore B · Fila 12';
+  String get studioTicketSeatThemes => 'Settore B · Fila 12';
 
   @override
-  String get studioTicketSeatLegend => 'Tribuna centrale · Palco';
+  String get studioTicketSeatBroadcast => 'Tribuna stampa';
+
+  @override
+  String get studioTicketSeatKits => 'Spogliatoio';
+
+  @override
+  String get studioTicketSeatCards => 'Tribuna centrale · Palco';
 
   @override
   String get studioTicketPerksSupporter =>
-      'badge · Carte leggenda · I colori della tua nazionale · Colori delle divise';
+      'Un grazie, niente di più. Solo il badge accanto al tuo nome.';
 
   @override
-  String get studioTicketPerksFan =>
-      'badge · Cornici per i titoli · I colori di ogni nazionale · Stili di diretta · Motivi delle divise';
+  String get studioTicketPerksThemes =>
+      'I colori di ogni nazionale come aspetto del gioco';
 
   @override
-  String get studioTicketPerksLegend =>
-      'badge · Carte olografiche e d\'oro · Immagine da vecchia TV · Tabelloni d\'epoca · Ogni taglio di divisa';
+  String get studioTicketPerksBroadcast =>
+      'Tutti gli stili del tabellone · Filtro TV retrò';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Include $tier';
-  }
+  String get studioTicketPerksKits =>
+      'L’editor completo delle divise · Motivi e colletti · Divisa del portiere · 5 set salvati';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Carte leggenda · Tutte le cornici · L’album · La condivisione';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21340,6 +21366,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Acquistato';
+
+  @override
+  String get studioTicketOn => 'Acceso';
+
+  @override
+  String get studioTicketOff => 'Spento';
 
   @override
   String studioTicketBuy(String tier, String price) {

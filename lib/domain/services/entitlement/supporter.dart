@@ -4,165 +4,186 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/testing_flags.dart';
 
-/// The Supporter Studio's entitlement: three cumulative, cosmetic-only
-/// tickets a player who already owns Unlimited may buy to chip in.
+/// The Supporter Studio's entitlement: five independent, cosmetic-only
+/// packs a player who already owns Unlimited may buy to chip in. Each is
+/// bought on its own, unlocks one Studio tab (or, for
+/// [SupporterPack.supporter], nothing but its badge) and carries its own
+/// badge.
 ///
-/// Nothing here touches gameplay. The whole API for the Studio's later
-/// stages (themes, broadcast styles, the kit designer, legend cards) is:
+/// Nothing here touches gameplay. The whole API for the Studio's tabs is:
 ///
-///  * [supporterTierProvider]: the highest ticket this install owns.
-///  * [supporterPerksProvider]: what that tier lets the player use, either
+///  * [supporterOwnedPacksProvider]: the packs this install owns, in the
+///    order they were obtained.
+///  * [supporterPerksProvider]: what those packs let the player use, either
 ///    by name (`perks.kitPatterns`) or by [SupporterPerk]
 ///    (`perks.allows(SupporterPerk.kitPatterns)`).
+///  * [supporterBadgeProvider]: the one badge shown beside the manager's
+///    name and on shared cards.
 ///
-/// A stage gates its feature on a perk, never on a tier or a product id, so
-/// the table below ([SupporterPerk.minTier]) is the one place that says
-/// which ticket unlocks what.
-///
-/// ```dart
-/// final perks = ref.watch(supporterPerksProvider);
-/// if (perks.allows(SupporterPerk.retroTvFilter)) { ... }
-/// if (perks.canUseNationTheme(nationId, ownNationId: myNationId)) { ... }
-/// for (final frame in perks.cardFrames) { ... }
-/// ```
+/// A tab gates its feature on a perk, never on a product id, so the table
+/// below ([SupporterPerk.pack]) is the one place that says which pack
+/// unlocks what.
 
-/// The store product ids of the three tickets, in one place. Each must match
-/// a NON-CONSUMABLE product in App Store Connect and a one-time (managed)
+/// One supporter pack. Each is a separate non-consumable product with its
+/// own price and its own badge.
+enum SupporterPack {
+  /// Just the badge: a thank-you. EUR 0.99.
+  supporter(99),
+
+  /// Every nation's colour theme (Default is always free). EUR 0.99.
+  themes(99),
+
+  /// Every score bug style and the retro TV filter. EUR 1.99.
+  broadcast(199),
+
+  /// The full kit designer and five saved sets. EUR 1.99.
+  kits(199),
+
+  /// Legend cards, every frame, the album and sharing. EUR 0.99.
+  cards(99);
+
+  const SupporterPack(this.euroCents);
+
+  /// The list price in euro cents, as set in the stores. Printed on a ticket
+  /// only while [kSupporterPackTestToggles] stands in for the store.
+  final int euroCents;
+
+  /// [euroCents] printed as the stores print it, e.g. "€0.99".
+  String get euroPrice =>
+      '€${euroCents ~/ 100}.${(euroCents % 100).toString().padLeft(2, '0')}';
+
+  /// The store product id that sells this pack.
+  String get productId => '${SupporterProducts.prefix}$name';
+}
+
+/// The store product ids of the five packs, in one place. Each must match a
+/// NON-CONSUMABLE product in App Store Connect and a one-time (managed)
 /// product in the Play Console; see docs/store/supporter-packs-setup.md.
 abstract final class SupporterProducts {
-  /// Supporter, EUR 0.99.
-  static const String tier1 = 'com.fnm.fnm.supporter.tier1';
+  /// Every pack's id is this plus the pack's name.
+  static const String prefix = 'com.fnm.fnm.supporter.pack.';
 
-  /// Fan, EUR 1.99.
-  static const String tier2 = 'com.fnm.fnm.supporter.tier2';
+  /// The retired cumulative tickets (Supporter, Fan, Legend), still read
+  /// from an old cache or an old purchase and mapped onto packs.
+  static const String legacyTier1 = 'com.fnm.fnm.supporter.tier1';
+  static const String legacyTier2 = 'com.fnm.fnm.supporter.tier2';
+  static const String legacyTier3 = 'com.fnm.fnm.supporter.tier3';
 
-  /// Legend, EUR 3.99.
-  static const String tier3 = 'com.fnm.fnm.supporter.tier3';
+  /// All five, in the order the Studio lists them.
+  static final List<String> all = List.unmodifiable([
+    for (final p in SupporterPack.values) p.productId,
+  ]);
 
-  /// All three, cheapest first.
-  static const List<String> all = [tier1, tier2, tier3];
-
-  /// The tier a product id sells, or null when it is not a ticket.
-  static SupporterTier? tierOf(String productId) => switch (productId) {
-    tier1 => SupporterTier.supporter,
-    tier2 => SupporterTier.fan,
-    tier3 => SupporterTier.legend,
-    _ => null,
-  };
-
-  /// The product id that sells [tier], or null for [SupporterTier.none].
-  static String? idOf(SupporterTier tier) => switch (tier) {
-    SupporterTier.none => null,
-    SupporterTier.supporter => tier1,
-    SupporterTier.fan => tier2,
-    SupporterTier.legend => tier3,
-  };
-}
-
-/// The highest supporter ticket owned. Cumulative: each tier includes
-/// everything every lower one unlocks, so a Legend who never bought the
-/// Supporter ticket still has all of it.
-enum SupporterTier {
-  none,
-  supporter,
-  fan,
-  legend;
-
-  /// Whether this tier includes [other] (is at least as high).
-  bool includes(SupporterTier other) => index >= other.index;
-
-  bool operator >=(SupporterTier other) => index >= other.index;
-}
-
-/// The tier owned given the product ids the store (or the cache) names: the
-/// highest ticket among them. Unknown ids are ignored.
-SupporterTier tierFromOwned(Iterable<String> productIds) {
-  var best = SupporterTier.none;
-  for (final id in productIds) {
-    final t = SupporterProducts.tierOf(id);
-    if (t != null && t.index > best.index) best = t;
+  /// The pack a current product id sells, or null when it is not one.
+  static SupporterPack? packOf(String productId) {
+    if (!productId.startsWith(prefix)) return null;
+    return SupporterPack.values.asNameMap()[productId.substring(
+      prefix.length,
+    )];
   }
-  return best;
+
+  /// The product id that sells [pack].
+  static String idOf(SupporterPack pack) => pack.productId;
+
+  /// The packs a product id stands for: its own pack, or for a retired
+  /// ticket what that ticket held (Supporter: the badge; Fan: badge, themes
+  /// and broadcast; Legend: everything). Empty when it is neither.
+  static List<SupporterPack> packsOf(String productId) {
+    final own = packOf(productId);
+    if (own != null) return [own];
+    return switch (productId) {
+      legacyTier1 => const [SupporterPack.supporter],
+      legacyTier2 => const [
+        SupporterPack.supporter,
+        SupporterPack.themes,
+        SupporterPack.broadcast,
+      ],
+      legacyTier3 => SupporterPack.values,
+      _ => const [],
+    };
+  }
+
+  /// [productIds] with every retired ticket replaced by the ids of the
+  /// packs it held, in order and without repeats; other ids are dropped.
+  static List<String> migrate(Iterable<String> productIds) => [
+    for (final p in packsFromOwned(productIds)) p.productId,
+  ];
 }
 
-/// One thing a ticket unlocks, with the lowest tier that unlocks it.
+/// The packs [productIds] stand for, in order, without repeats. Unknown ids
+/// are ignored; retired tickets are mapped (see [SupporterProducts.packsOf]).
+List<SupporterPack> packsFromOwned(Iterable<String> productIds) {
+  final out = <SupporterPack>[];
+  for (final id in productIds) {
+    for (final p in SupporterProducts.packsOf(id)) {
+      if (!out.contains(p)) out.add(p);
+    }
+  }
+  return out;
+}
+
+/// One thing a pack unlocks, with the pack that unlocks it. A pack unlocks
+/// its whole tab: nothing inside a tab is graded.
 enum SupporterPerk {
-  // Supporter (EUR 0.99).
-  /// The bronze/silver/gold tag beside the manager's name and on shared
-  /// cards.
-  tag(SupporterTier.supporter),
+  /// Every nation's colour theme.
+  allNationThemes(SupporterPack.themes),
 
-  /// Legend cards, in the classic frame.
-  legendCards(SupporterTier.supporter),
-
-  /// The colour theme of the manager's own nation.
-  ownNationTheme(SupporterTier.supporter),
-
-  /// The kit designer's colours.
-  kitColours(SupporterTier.supporter),
-
-  // Fan (EUR 1.99).
-  /// Card frames for titles and records.
-  achievementCardFrames(SupporterTier.fan),
-
-  /// Every nation's colour theme, not only the manager's own.
-  allNationThemes(SupporterTier.fan),
-
-  /// The broadcast (scoreboard) styles.
-  broadcastStyles(SupporterTier.fan),
-
-  /// The kit designer's patterns.
-  kitPatterns(SupporterTier.fan),
-
-  // Legend (EUR 3.99).
-  /// Foil and gold legend cards.
-  premiumCards(SupporterTier.legend),
+  /// Every score bug style.
+  broadcastStyles(SupporterPack.broadcast),
 
   /// The retro TV picture filter.
-  retroTvFilter(SupporterTier.legend),
+  retroTvFilter(SupporterPack.broadcast),
 
-  /// The vintage broadcast styles.
-  vintageBroadcastStyles(SupporterTier.legend),
+  /// The kit designer's colours.
+  kitColours(SupporterPack.kits),
 
-  /// The full kit designer: cuts, collars, the keeper's kit.
-  kitFullDesigner(SupporterTier.legend),
+  /// The kit designer's patterns.
+  kitPatterns(SupporterPack.kits),
 
-  /// More than one saved kit set.
-  kitSavedSets(SupporterTier.legend);
+  /// Collars and the keeper's kit.
+  kitFullDesigner(SupporterPack.kits),
 
-  const SupporterPerk(this.minTier);
+  /// [kKitSavedSetSlots] saved kit sets.
+  kitSavedSets(SupporterPack.kits),
 
-  /// The cheapest ticket that unlocks this.
-  final SupporterTier minTier;
+  /// Legend cards, every frame, the album and sharing them.
+  legendCards(SupporterPack.cards);
+
+  const SupporterPerk(this.pack);
+
+  /// The pack that unlocks this.
+  final SupporterPack pack;
 }
 
-/// A legend card's frame, with the lowest tier that unlocks it.
-enum CardFrame {
-  classic(SupporterTier.supporter),
-  titles(SupporterTier.fan),
-  records(SupporterTier.fan),
-  foil(SupporterTier.legend),
-  gold(SupporterTier.legend);
+/// A legend card's frame. Every frame comes with the cards pack; titles and
+/// records still need the achievement on the card.
+enum CardFrame { classic, titles, records, foil, gold }
 
-  const CardFrame(this.minTier);
-
-  final SupporterTier minTier;
-}
-
-/// What a [SupporterTier] lets the player use. Immutable and pure, so a
-/// later stage can test its gating without a store.
+/// What a set of owned packs lets the player use. Immutable and pure, so a
+/// tab can test its gating without a store.
 @immutable
 class SupporterPerks {
-  const SupporterPerks(this.tier);
+  SupporterPerks(Iterable<SupporterPack> owned)
+    : owned = Set.unmodifiable(owned);
+
+  const SupporterPerks._none() : owned = const {};
 
   /// Nothing owned.
-  static const SupporterPerks none = SupporterPerks(SupporterTier.none);
+  static const SupporterPerks none = SupporterPerks._none();
 
-  final SupporterTier tier;
+  /// Every pack owned.
+  static final SupporterPerks all = SupporterPerks(SupporterPack.values);
+
+  /// The packs owned.
+  final Set<SupporterPack> owned;
+
+  /// Whether [pack] is owned.
+  bool has(SupporterPack pack) => owned.contains(pack);
 
   /// Whether [perk] is unlocked.
-  bool allows(SupporterPerk perk) => tier >= perk.minTier;
+  bool allows(SupporterPerk perk) => owned.contains(perk.pack);
 
   /// Every unlocked perk.
   Set<SupporterPerk> get unlocked => {
@@ -170,71 +191,96 @@ class SupporterPerks {
       if (allows(p)) p,
   };
 
-  bool get showsTag => allows(SupporterPerk.tag);
+  /// Whether any badge may be shown (any pack owned).
+  bool get showsTag => owned.isNotEmpty;
+
+  /// The badges owned: one per pack.
+  Set<SupporterPack> get badges => owned;
+
   bool get legendCards => allows(SupporterPerk.legendCards);
-  bool get canUseOwnNationTheme => allows(SupporterPerk.ownNationTheme);
   bool get canUseAllThemes => allows(SupporterPerk.allNationThemes);
   bool get broadcastStylesAvailable => allows(SupporterPerk.broadcastStyles);
-  bool get vintageBroadcastStyles =>
-      allows(SupporterPerk.vintageBroadcastStyles);
   bool get retroFilter => allows(SupporterPerk.retroTvFilter);
   bool get kitColours => allows(SupporterPerk.kitColours);
   bool get kitPatterns => allows(SupporterPerk.kitPatterns);
   bool get kitFullDesigner => allows(SupporterPerk.kitFullDesigner);
 
-  /// How many kit sets may be saved: none without a ticket, one up to Fan,
-  /// [kLegendKitSlots] for a Legend.
-  int get kitSavedSetSlots => allows(SupporterPerk.kitSavedSets)
-      ? kLegendKitSlots
-      : (kitColours ? 1 : 0);
+  /// How many kit sets may be saved: [kKitSavedSetSlots] with the kits
+  /// pack, none without.
+  int get kitSavedSetSlots =>
+      allows(SupporterPerk.kitSavedSets) ? kKitSavedSetSlots : 0;
 
-  /// The card frames unlocked, cheapest first.
-  Set<CardFrame> get cardFrames => {
-    for (final f in CardFrame.values)
-      if (tier >= f.minTier) f,
-  };
+  /// The card frames unlocked: every one with the cards pack.
+  Set<CardFrame> get cardFrames =>
+      legendCards ? CardFrame.values.toSet() : const <CardFrame>{};
 
-  /// Whether the colour theme of nation [nationId] may be used by a manager
-  /// of [ownNationId] (null: not managing any nation).
-  bool canUseNationTheme(int nationId, {int? ownNationId}) =>
-      canUseAllThemes || (canUseOwnNationTheme && nationId == ownNationId);
+  /// Whether a nation's colour theme may be worn: with the themes pack,
+  /// every nation's; without it, none (Default is always free).
+  bool canUseNationTheme(int nationId) => canUseAllThemes;
 
   @override
   bool operator ==(Object other) =>
-      other is SupporterPerks && other.tier == tier;
+      other is SupporterPerks &&
+      other.owned.length == owned.length &&
+      other.owned.containsAll(owned);
 
   @override
-  int get hashCode => tier.hashCode;
+  int get hashCode => Object.hashAllUnordered(owned);
 }
 
-/// Saved kit sets a Legend may keep.
-const int kLegendKitSlots = 5;
+/// Saved kit sets the kits pack allows.
+const int kKitSavedSetSlots = 5;
 
 /// The supporter product ids this install owns, as the store (or, offline,
-/// the cache) says. Written only by `SupporterService`; read
-/// [supporterTierProvider] instead.
+/// the cache) says, in the order they were obtained. Written only by
+/// `SupporterService`; read [supporterOwnedPacksProvider] instead.
 final StateProvider<Set<String>> supporterOwnedProductsProvider =
     StateProvider<Set<String>>((ref) => const <String>{});
 
-/// A tier to pretend to own, for testing the Studio's later stages on a
-/// debug build. Ignored outside [kDebugMode]: a release build cannot be
-/// talked into a tier it did not buy.
-final StateProvider<SupporterTier?> supporterTierDebugOverrideProvider =
-    StateProvider<SupporterTier?>((ref) => null);
-
-/// The highest supporter ticket owned (cumulative).
-final Provider<SupporterTier> supporterTierProvider = Provider<SupporterTier>(
-  (ref) {
-    if (kDebugMode) {
-      final forced = ref.watch(supporterTierDebugOverrideProvider);
-      if (forced != null) return forced;
-    }
-    return tierFromOwned(ref.watch(supporterOwnedProductsProvider));
-  },
+/// Whether the tickets' test switches stand in for the store; see
+/// [kSupporterPackTestToggles]. A provider only so tests can try both.
+final Provider<bool> supporterPackTestTogglesProvider = Provider<bool>(
+  (ref) => kSupporterPackTestToggles,
 );
 
-/// What the owned tier unlocks. The one gate every Studio stage reads.
+/// The packs switched on with the tickets' test switches, in the order they
+/// were switched on. Written only by `SupporterService` (which keeps it in
+/// SharedPreferences); counts only while [supporterPackTestTogglesProvider]
+/// is on.
+final StateProvider<List<SupporterPack>> supporterTestPacksProvider =
+    StateProvider<List<SupporterPack>>((ref) => const <SupporterPack>[]);
+
+/// The packs owned, in the order they were obtained (the last is the
+/// newest). While the test switches are on they alone decide; otherwise the
+/// store does.
+final Provider<List<SupporterPack>> supporterOwnedPacksProvider =
+    Provider<List<SupporterPack>>((ref) {
+      if (ref.watch(supporterPackTestTogglesProvider)) {
+        return List.unmodifiable(ref.watch(supporterTestPacksProvider));
+      }
+      return List.unmodifiable(
+        packsFromOwned(ref.watch(supporterOwnedProductsProvider)),
+      );
+    });
+
+/// What the owned packs unlock. The one gate every Studio tab reads.
 final Provider<SupporterPerks> supporterPerksProvider =
     Provider<SupporterPerks>(
-      (ref) => SupporterPerks(ref.watch(supporterTierProvider)),
+      (ref) => SupporterPerks(ref.watch(supporterOwnedPacksProvider)),
     );
+
+/// The badge the player picked to show, when he owns more than one. Kept by
+/// `SupporterService`; read [supporterBadgeProvider] instead.
+final StateProvider<SupporterPack?> supporterBadgeChoiceProvider =
+    StateProvider<SupporterPack?>((ref) => null);
+
+/// The one badge shown beside the manager's name and on shared cards: the
+/// picked one while it is owned, else the pack obtained most recently; null
+/// when nothing is owned.
+final Provider<SupporterPack?> supporterBadgeProvider =
+    Provider<SupporterPack?>((ref) {
+      final owned = ref.watch(supporterOwnedPacksProvider);
+      if (owned.isEmpty) return null;
+      final chosen = ref.watch(supporterBadgeChoiceProvider);
+      return chosen != null && owned.contains(chosen) ? chosen : owned.last;
+    });

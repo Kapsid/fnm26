@@ -55,8 +55,9 @@ Future<void> shareCard(
   final container = ProviderScope.containerOf(context, listen: false);
   // The card is drawn off screen, outside any provider scope: the sharer's
   // supporter tag reaches its watermark through an inherited scope instead.
-  final tier = container.read(supporterTierProvider);
-  Widget tagged(ShareFormat f) => SupporterTagScope(tier: tier, child: card(f));
+  final badge = container.read(supporterBadgeProvider);
+  Widget tagged(ShareFormat f) =>
+      SupporterTagScope(pack: badge, child: card(f));
   final sink = container.read(shareImageSinkProvider);
   final saver = container.read(shareImageSaverProvider);
   final choice = await showAdaptiveSheet<(ShareFormat, ShareAction)>(

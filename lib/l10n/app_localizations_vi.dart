@@ -21031,39 +21031,65 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Cổ động viên';
+  String get studioBadgeTitle => 'Huy hiệu của bạn';
 
   @override
-  String get supporterTierFan => 'Người hâm mộ';
+  String get studioBadgeHint =>
+      'Chọn huy hiệu hiện cạnh tên bạn và trên các thẻ bạn chia sẻ.';
 
   @override
-  String get supporterTierLegend => 'Huyền thoại';
+  String get studioTestNote =>
+      'Bản thử nghiệm: mỗi công tắc bật hoặc tắt gói của nó trên thiết bị này. Không bị tính phí.';
+
+  @override
+  String get supporterBadgeSupporter => 'Cổ động viên';
+
+  @override
+  String get supporterBadgeUltras => 'Ultras';
+
+  @override
+  String get supporterBadgeCommentator => 'Bình luận viên';
+
+  @override
+  String get supporterBadgeKitman => 'Hậu cần';
+
+  @override
+  String get supporterBadgeCollector => 'Nhà sưu tầm';
 
   @override
   String get studioTicketSeatSupporter => 'Khán đài C · Hàng 1';
 
   @override
-  String get studioTicketSeatFan => 'Khán đài B · Hàng 12';
+  String get studioTicketSeatThemes => 'Khán đài B · Hàng 12';
 
   @override
-  String get studioTicketSeatLegend => 'Khán đài chính · Lô VIP';
+  String get studioTicketSeatBroadcast => 'Khu báo chí';
+
+  @override
+  String get studioTicketSeatKits => 'Phòng thay đồ';
+
+  @override
+  String get studioTicketSeatCards => 'Khán đài chính · Lô VIP';
 
   @override
   String get studioTicketPerksSupporter =>
-      'huy hiệu · Thẻ huyền thoại · Màu sắc đội tuyển của bạn · Màu áo đấu';
+      'Chỉ là lời cảm ơn, không hơn. Chỉ có huy hiệu cạnh tên bạn.';
 
   @override
-  String get studioTicketPerksFan =>
-      'huy hiệu · Khung thẻ cho danh hiệu · Màu sắc của mọi đội tuyển · Phong cách truyền hình · Họa tiết áo đấu';
+  String get studioTicketPerksThemes =>
+      'Màu của mọi đội tuyển làm giao diện trò chơi';
 
   @override
-  String get studioTicketPerksLegend =>
-      'huy hiệu · Thẻ ánh kim và thẻ vàng · Hình ảnh TV cũ · Bảng tỉ số cổ điển · Mọi kiểu cắt áo đấu';
+  String get studioTicketPerksBroadcast =>
+      'Mọi kiểu thanh tỉ số · Bộ lọc TV cổ điển';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Bao gồm $tier';
-  }
+  String get studioTicketPerksKits =>
+      'Trình thiết kế áo đầy đủ · Họa tiết và cổ áo · Áo thủ môn · 5 bộ đã lưu';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Thẻ huyền thoại · Mọi khung · Album · Chia sẻ';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21072,6 +21098,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Đã sở hữu';
+
+  @override
+  String get studioTicketOn => 'Bật';
+
+  @override
+  String get studioTicketOff => 'Tắt';
 
   @override
   String studioTicketBuy(String tier, String price) {

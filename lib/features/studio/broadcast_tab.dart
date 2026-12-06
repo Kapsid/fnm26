@@ -39,8 +39,8 @@ String retroFilterName(AppLocalizations l, RetroFilterLevel f) => switch (f) {
 /// as it will be, and the retro TV filter over a small still of the pitch.
 /// Picking previews; Apply makes the match wear it.
 ///
-/// A style or filter the owned ticket does not cover is shown faded with
-/// the ticket's tag, and tapping it opens the Support tab. Nothing pops up.
+/// A style or filter the owned packs does not cover is shown faded with
+/// the pack's badge, and tapping it opens the Support tab. Nothing pops up.
 class StudioBroadcastTab extends ConsumerStatefulWidget {
   const StudioBroadcastTab({required this.onOpenSupport, super.key});
 
@@ -115,15 +115,10 @@ class _StudioBroadcastTabState extends ConsumerState<StudioBroadcastTab> {
     final dirty = style != appliedStyle || filter != appliedFilter;
     final filterOpen = perks.retroFilter;
 
-    // The cheapest ticket still to buy for something on this page.
-    SupporterTier? missing;
-    for (final s in BroadcastBugStyle.values) {
-      if (!broadcastStyleAllowed(s, perks)) {
-        final t = broadcastStyleTier(s);
-        if (missing == null || t.index < missing.index) missing = t;
-      }
-    }
-    if (!filterOpen) missing ??= SupporterPerk.retroTvFilter.minTier;
+    // The pack that unlocks this whole page, while it is not owned.
+    final missing = perks.has(SupporterPack.broadcast)
+        ? null
+        : SupporterPack.broadcast;
 
     final label = AppTypography.labelSmall.copyWith(
       fontSize: 11,
@@ -155,7 +150,7 @@ class _StudioBroadcastTabState extends ConsumerState<StudioBroadcastTab> {
                   applied: s == appliedStyle,
                   lockedBy: broadcastStyleAllowed(s, perks)
                       ? null
-                      : broadcastStyleTier(s),
+                      : broadcastStylePack(s),
                   onTap: () {
                     if (!broadcastStyleAllowed(s, perks)) {
                       widget.onOpenSupport();
@@ -177,7 +172,7 @@ class _StudioBroadcastTabState extends ConsumerState<StudioBroadcastTab> {
                   ),
                   if (!filterOpen)
                     SupporterTag(
-                      SupporterPerk.retroTvFilter.minTier,
+                      SupporterPerk.retroTvFilter.pack,
                       key: StudioBroadcastTab.filterLockKey,
                       dense: true,
                     ),
@@ -233,7 +228,7 @@ class _StudioBroadcastTabState extends ConsumerState<StudioBroadcastTab> {
                     Expanded(
                       child: Text(
                         l.studioBroadcastLockedHint(
-                          supporterTierName(l, missing),
+                          supporterPackName(l, missing),
                         ),
                         style: AppTypography.bodySmall.copyWith(
                           color: AppColors.onSurfaceVariant,
@@ -297,7 +292,7 @@ class _StyleTile extends StatelessWidget {
   final String name;
   final bool selected;
   final bool applied;
-  final SupporterTier? lockedBy;
+  final SupporterPack? lockedBy;
   final VoidCallback onTap;
 
   @override
@@ -337,7 +332,7 @@ class _StyleTile extends StatelessWidget {
                   ),
                   if (locked)
                     SupporterTag(
-                      lockedBy!,
+                      lockedBy,
                       key: StudioBroadcastTab.lockKey(style),
                       dense: true,
                     )

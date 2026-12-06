@@ -13,6 +13,7 @@ import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
 import 'package:fnm/features/studio/support_tab.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
+import 'package:fnm/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fake_store.dart';
@@ -51,7 +52,7 @@ void main() {
 
   Future<ProviderContainer> pumpTab(
     WidgetTester tester, {
-    required SupporterTier tier,
+    required List<SupporterPack> packs,
     Size size = const Size(390, 2400),
     FormFactor formFactor = FormFactor.phone,
     Locale? locale,
@@ -69,7 +70,7 @@ void main() {
       overrides: [
         premiumUnlockedProvider.overrideWith((ref) => true),
         formFactorProvider.overrideWithValue(formFactor),
-        supporterTierProvider.overrideWithValue(tier),
+        supporterOwnedPacksProvider.overrideWithValue(packs),
         studioOwnNationProvider.overrideWith((ref) async => ownNation),
         studioThemeNationsProvider.overrideWith(
           (ref) async => const [czechia, italy],
@@ -106,9 +107,17 @@ void main() {
     expect(find.byType(Dialog), findsNothing);
   }
 
+  const kits = [SupporterPack.kits];
+  const otherPacks = [
+    SupporterPack.supporter,
+    SupporterPack.themes,
+    SupporterPack.broadcast,
+    SupporterPack.cards,
+  ];
+
   testWidgets('Kits is a live tab', (tester) async {
     expect(kStudioLiveTabs, contains(StudioTab.kits));
-    await pumpTab(tester, tier: SupporterTier.legend);
+    await pumpTab(tester, packs: kits);
     expect(find.byKey(StudioKitsTab.previewKey), findsOneWidget);
     expect(find.byKey(StudioKitsTab.figureKey), findsOneWidget);
     expect(find.byKey(StudioKitsTab.lockedHintKey), findsNothing);
@@ -116,35 +125,69 @@ void main() {
   });
 
   testWidgets('no save: a word, no designer', (tester) async {
-    await pumpTab(tester, tier: SupporterTier.legend, ownNation: null);
+    await pumpTab(tester, packs: kits, ownNation: null);
     expect(find.byKey(StudioKitsTab.noNationKey), findsOneWidget);
     expect(find.byKey(StudioKitsTab.previewKey), findsNothing);
   });
 
-  group('no ticket', () {
-    testWidgets('all of it tagged; a colour opens Support', (tester) async {
-      await pumpTab(tester, tier: SupporterTier.none);
-      expect(find.byKey(StudioKitsTab.lockedHintKey), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byKey(StudioKitsTab.lockedHintKey),
-          matching: find.byKey(SupporterTag.keyFor(SupporterTier.supporter)),
-        ),
-        findsOneWidget,
+  group('without the kits pack', () {
+    for (final packs in [const <SupporterPack>[], otherPacks]) {
+      testWidgets('owning ${packs.length} other packs: all of it wears '
+          'KITMAN; a colour opens Support', (tester) async {
+        await pumpTab(tester, packs: packs);
+        expect(find.byKey(StudioKitsTab.lockedHintKey), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(StudioKitsTab.lockedHintKey),
+            matching: find.byKey(SupporterTag.keyFor(SupporterPack.kits)),
+          ),
+          findsOneWidget,
+        );
+        for (final k in [
+          StudioKitsTab.patternLockKey,
+          StudioKitsTab.collarLockKey,
+          StudioKitsTab.setsLockKey,
+          StudioKitsTab.partLockKey(KitPart.keeper),
+        ]) {
+          expect(
+            find.descendant(
+              of: find.byKey(k),
+              matching: find.text('KITMAN'),
+              matchRoot: true,
+            ),
+            findsOneWidget,
+          );
+        }
+        await expectOpensSupport(
+          tester,
+          StudioKitsTab.swatchKey('base', black),
+        );
+      });
+    }
+
+    testWidgets('a pattern, a collar and the keeper open Support', (
+      tester,
+    ) async {
+      await pumpTab(tester, packs: otherPacks);
+      await expectOpensSupport(
+        tester,
+        StudioKitsTab.patternKey(KitPattern.stripes),
       );
-      expect(find.byKey(StudioKitsTab.patternLockKey), findsOneWidget);
-      expect(find.byKey(StudioKitsTab.collarLockKey), findsOneWidget);
-      await expectOpensSupport(tester, StudioKitsTab.swatchKey('base', black));
+      await tester.tap(find.byKey(StudioScreen.tabKey(StudioTab.kits)));
+      await tester.pumpAndSettle();
+      await expectOpensSupport(tester, StudioKitsTab.collarKey(KitCollar.polo));
+      await tester.tap(find.byKey(StudioScreen.tabKey(StudioTab.kits)));
+      await tester.pumpAndSettle();
+      await expectOpensSupport(tester, StudioKitsTab.partKey(KitPart.keeper));
     });
   });
 
-  group('Supporter', () {
-    testWidgets('colours apply and are stored by nation', (tester) async {
-      final c = await pumpTab(tester, tier: SupporterTier.supporter);
-      expect(
-        find.byKey(StudioKitsTab.partLockKey(KitPart.keeper)),
-        findsOneWidget,
-      );
+  group('with the kits pack', () {
+    testWidgets('nothing locked; colours apply and are stored by nation', (
+      tester,
+    ) async {
+      final c = await pumpTab(tester, packs: kits);
+      expect(find.byType(SupporterTag), findsNothing);
       await tapKey(tester, StudioKitsTab.swatchKey('base', royal));
       expect(c.read(studioWornKitsProvider), isEmpty);
       await tapKey(tester, StudioKitsTab.applyKey);
@@ -166,61 +209,17 @@ void main() {
       );
     });
 
-    testWidgets('a pattern and the keeper open Support', (tester) async {
-      await pumpTab(tester, tier: SupporterTier.supporter);
-      await expectOpensSupport(
-        tester,
-        StudioKitsTab.patternKey(KitPattern.stripes),
-      );
-    });
-
-    testWidgets('the keeper is the Legend ticket', (tester) async {
-      await pumpTab(tester, tier: SupporterTier.supporter);
-      await expectOpensSupport(tester, StudioKitsTab.partKey(KitPart.keeper));
-    });
-
-    testWidgets('one saved set', (tester) async {
-      final c = await pumpTab(tester, tier: SupporterTier.supporter);
-      await tester.enterText(find.byKey(StudioKitsTab.setNameKey), 'Red');
-      await tapKey(tester, StudioKitsTab.saveSetKey);
-      expect(c.read(savedKitSetsProvider).map((s) => s.name), ['Red']);
-      await tester.enterText(find.byKey(StudioKitsTab.setNameKey), 'Blue');
-      await tester.pumpAndSettle();
-      expect(find.byKey(StudioKitsTab.setsFullKey), findsOneWidget);
-      await tapKey(tester, StudioKitsTab.saveSetKey);
-      expect(c.read(savedKitSetsProvider), hasLength(1));
-      expect(find.byKey(StudioKitsTab.setsLockKey), findsOneWidget);
-    });
-
     testWidgets("a home kit like the referee's warns", (tester) async {
-      await pumpTab(tester, tier: SupporterTier.supporter);
+      await pumpTab(tester, packs: kits);
       expect(find.byKey(StudioKitsTab.refereeWarningKey), findsNothing);
       await tapKey(tester, StudioKitsTab.swatchKey('base', black));
       expect(find.byKey(StudioKitsTab.refereeWarningKey), findsOneWidget);
       await tapKey(tester, StudioKitsTab.revertKey);
       expect(find.byKey(StudioKitsTab.refereeWarningKey), findsNothing);
     });
-  });
 
-  group('Fan', () {
-    testWidgets('stripes apply; the collar stays the Legend ticket', (
-      tester,
-    ) async {
-      final c = await pumpTab(tester, tier: SupporterTier.fan);
-      expect(find.byKey(StudioKitsTab.patternLockKey), findsNothing);
-      await tapKey(tester, StudioKitsTab.patternKey(KitPattern.stripes));
-      await tapKey(tester, StudioKitsTab.applyKey);
-      expect(
-        c.read(studioWornKitsProvider)[12]!.home.pattern,
-        KitPattern.stripes,
-      );
-      await expectOpensSupport(tester, StudioKitsTab.collarKey(KitCollar.polo));
-    });
-  });
-
-  group('Legend', () {
     testWidgets('stripes, a polo collar and the keeper apply', (tester) async {
-      final c = await pumpTab(tester, tier: SupporterTier.legend);
+      final c = await pumpTab(tester, packs: kits);
       await tapKey(tester, StudioKitsTab.patternKey(KitPattern.stripes));
       await tapKey(tester, StudioKitsTab.collarKey(KitCollar.polo));
       await tapKey(tester, StudioKitsTab.partKey(KitPart.keeper));
@@ -239,7 +238,7 @@ void main() {
     testWidgets('five saved sets, then full; a set loads back', (
       tester,
     ) async {
-      final c = await pumpTab(tester, tier: SupporterTier.legend);
+      final c = await pumpTab(tester, packs: kits);
       await tapKey(tester, StudioKitsTab.patternKey(KitPattern.sash));
       for (final n in ['A', 'B', 'C', 'D', 'E', 'F']) {
         await tester.enterText(find.byKey(StudioKitsTab.setNameKey), n);
@@ -266,8 +265,8 @@ void main() {
     });
   });
 
-  testWidgets('a lost ticket: own kits worn, the design kept', (tester) async {
-    final c = await pumpTab(tester, tier: SupporterTier.none);
+  testWidgets('a lost pack: own kits worn, the design kept', (tester) async {
+    final c = await pumpTab(tester, packs: otherPacks);
     const hoops = KitSet(
       home: KitDesign(
         base: Color(0xFF1D3FA8),
@@ -294,7 +293,7 @@ void main() {
     ) async {
       await pumpTab(
         tester,
-        tier: SupporterTier.legend,
+        packs: kits,
         size: size,
         formFactor: FormFactor.tablet,
       );
@@ -304,18 +303,31 @@ void main() {
     });
   }
 
-  for (final tier in [SupporterTier.supporter, SupporterTier.legend]) {
-    testWidgets('Arabic, a narrow phone, ${tier.name}: the tab fits', (
+  testWidgets('Arabic, a narrow phone, with the pack: the tab fits', (
+    tester,
+  ) async {
+    await pumpTab(
       tester,
-    ) async {
+      packs: kits,
+      size: const Size(360, 2400),
+      locale: const Locale('ar'),
+    );
+    expect(find.byKey(StudioKitsTab.previewKey), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('every language, a narrow phone, locked: KITMAN fits', (
+    tester,
+  ) async {
+    for (final locale in AppLocalizations.supportedLocales) {
       await pumpTab(
         tester,
-        tier: tier,
+        packs: const [],
         size: const Size(360, 2400),
-        locale: const Locale('ar'),
+        locale: locale,
       );
       expect(find.byKey(StudioKitsTab.previewKey), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
-  }
+      expect(tester.takeException(), isNull, reason: '$locale');
+    }
+  });
 }

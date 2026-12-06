@@ -6,69 +6,62 @@ import 'package:fnm/features/match/broadcast_look.dart';
 import 'package:fnm/features/studio/studio_broadcast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The Studio's Broadcast settings: which ticket unlocks which score bug
-/// and the retro filter, the silent fall back to Modern / Off when the
-/// ticket is gone, and the choice stored across launches.
+/// The Studio's Broadcast settings: the broadcast pack unlocks every score
+/// bug and the retro filter, the silent fall back to Modern / Off when the
+/// pack is gone, and the choice stored across launches.
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  group('gating', () {
-    SupporterPerks perks(SupporterTier t) => SupporterPerks(t);
+  final broadcast = SupporterPerks(const [SupporterPack.broadcast]);
+  final others = [
+    SupporterPerks.none,
+    for (final p in SupporterPack.values)
+      if (p != SupporterPack.broadcast) SupporterPerks([p]),
+  ];
 
+  group('gating', () {
     test('Modern and Off are free to everyone', () {
-      for (final t in SupporterTier.values) {
-        expect(broadcastStyleAllowed(BroadcastBugStyle.modern, perks(t)), true);
-        expect(retroFilterAllowed(RetroFilterLevel.off, perks(t)), true);
+      for (final perks in [...others, broadcast]) {
+        expect(broadcastStyleAllowed(BroadcastBugStyle.modern, perks), true);
+        expect(retroFilterAllowed(RetroFilterLevel.off, perks), true);
       }
-      expect(broadcastStyleTier(BroadcastBugStyle.modern), SupporterTier.none);
+      expect(broadcastStylePack(BroadcastBugStyle.modern), isNull);
     });
 
-    test('Nineties and Minimal from Fan, Seventies and the filter Legend', () {
-      expect(broadcastStyleTier(BroadcastBugStyle.nineties), SupporterTier.fan);
-      expect(broadcastStyleTier(BroadcastBugStyle.minimal), SupporterTier.fan);
-      expect(
-        broadcastStyleTier(BroadcastBugStyle.seventies),
-        SupporterTier.legend,
-      );
-      final allowed = {
-        for (final t in SupporterTier.values)
-          t: [
-            for (final s in BroadcastBugStyle.values)
-              if (broadcastStyleAllowed(s, perks(t))) s,
-          ],
-      };
-      expect(allowed[SupporterTier.none], [BroadcastBugStyle.modern]);
-      expect(allowed[SupporterTier.supporter], [BroadcastBugStyle.modern]);
-      expect(allowed[SupporterTier.fan], [
-        BroadcastBugStyle.modern,
-        BroadcastBugStyle.nineties,
-        BroadcastBugStyle.minimal,
-      ]);
-      expect(allowed[SupporterTier.legend], BroadcastBugStyle.values);
+    test('the broadcast pack unlocks every style and the filter', () {
+      for (final s in BroadcastBugStyle.values.skip(1)) {
+        expect(broadcastStylePack(s), SupporterPack.broadcast);
+        expect(broadcastStyleAllowed(s, broadcast), isTrue);
+        for (final perks in others) {
+          expect(broadcastStyleAllowed(s, perks), isFalse);
+        }
+      }
       for (final f in RetroFilterLevel.values.skip(1)) {
-        expect(retroFilterAllowed(f, perks(SupporterTier.fan)), false);
-        expect(retroFilterAllowed(f, perks(SupporterTier.legend)), true);
+        expect(retroFilterAllowed(f, broadcast), isTrue);
+        for (final perks in others) {
+          expect(retroFilterAllowed(f, perks), isFalse);
+        }
       }
     });
   });
 
   group('in force', () {
-    ProviderContainer container(SupporterTier tier) {
+    ProviderContainer container(List<SupporterPack> packs) {
       final c = ProviderContainer(
-        overrides: [supporterTierProvider.overrideWithValue(tier)],
+        overrides: [supporterOwnedPacksProvider.overrideWithValue(packs)],
       );
       addTearDown(c.dispose);
       return c;
     }
 
     test('nothing applied: Modern, no filter', () {
-      final c = container(SupporterTier.legend);
+      final c = container(SupporterPack.values);
       expect(c.read(broadcastBugStyleProvider), BroadcastBugStyle.modern);
       expect(c.read(retroFilterProvider), RetroFilterLevel.off);
     });
 
-    test('a Legend wears what he applied', () {
-      final c = container(SupporterTier.legend);
+    test('with the pack, he wears what he applied', () {
+      final c = container(const [SupporterPack.broadcast]);
       c.read(storedBroadcastBugStyleProvider.notifier).state =
           BroadcastBugStyle.seventies;
       c.read(storedRetroFilterProvider.notifier).state =
@@ -77,9 +70,12 @@ void main() {
       expect(c.read(retroFilterProvider), RetroFilterLevel.classic);
     });
 
-    test('the ticket gone: silently Modern and Off, the choice kept', () {
-      for (final t in [SupporterTier.none, SupporterTier.supporter]) {
-        final c = container(t);
+    test('the pack gone: silently Modern and Off, the choice kept', () {
+      for (final packs in [
+        const <SupporterPack>[],
+        const [SupporterPack.supporter, SupporterPack.themes],
+      ]) {
+        final c = container(packs);
         c.read(storedBroadcastBugStyleProvider.notifier).state =
             BroadcastBugStyle.nineties;
         c.read(storedRetroFilterProvider.notifier).state =
@@ -92,22 +88,6 @@ void main() {
         );
       }
     });
-
-    test(
-      'Legend down to Fan keeps Nineties, loses Seventies and the filter',
-      () {
-        final c = container(SupporterTier.fan);
-        c.read(storedRetroFilterProvider.notifier).state =
-            RetroFilterLevel.subtle;
-        c.read(storedBroadcastBugStyleProvider.notifier).state =
-            BroadcastBugStyle.seventies;
-        expect(c.read(broadcastBugStyleProvider), BroadcastBugStyle.modern);
-        expect(c.read(retroFilterProvider), RetroFilterLevel.off);
-        c.read(storedBroadcastBugStyleProvider.notifier).state =
-            BroadcastBugStyle.minimal;
-        expect(c.read(broadcastBugStyleProvider), BroadcastBugStyle.minimal);
-      },
-    );
   });
 
   group('persistence', () {

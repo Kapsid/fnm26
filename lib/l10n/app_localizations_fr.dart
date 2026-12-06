@@ -21384,39 +21384,65 @@ class AppLocalizationsFr extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Supporter';
+  String get studioBadgeTitle => 'Votre badge';
 
   @override
-  String get supporterTierFan => 'Fan';
+  String get studioBadgeHint =>
+      'Choisissez celui qui figure à côté de votre nom et sur les cartes que vous partagez.';
 
   @override
-  String get supporterTierLegend => 'Légende';
+  String get studioTestNote =>
+      'Version de test : chaque interrupteur active ou désactive son pack sur cet appareil. Rien n’est facturé.';
+
+  @override
+  String get supporterBadgeSupporter => 'Supporter';
+
+  @override
+  String get supporterBadgeUltras => 'Ultras';
+
+  @override
+  String get supporterBadgeCommentator => 'Commentateur';
+
+  @override
+  String get supporterBadgeKitman => 'Intendant';
+
+  @override
+  String get supporterBadgeCollector => 'Collectionneur';
 
   @override
   String get studioTicketSeatSupporter => 'Tribune C · Rang 1';
 
   @override
-  String get studioTicketSeatFan => 'Tribune B · Rang 12';
+  String get studioTicketSeatThemes => 'Tribune B · Rang 12';
 
   @override
-  String get studioTicketSeatLegend => 'Tribune d’honneur · Loge';
+  String get studioTicketSeatBroadcast => 'Tribune de presse';
+
+  @override
+  String get studioTicketSeatKits => 'Vestiaire';
+
+  @override
+  String get studioTicketSeatCards => 'Tribune d’honneur · Loge';
 
   @override
   String get studioTicketPerksSupporter =>
-      'badge · Cartes de légende · Couleurs de votre nation · Couleurs de maillot';
+      'Un merci, rien de plus. Juste le badge à côté de votre nom.';
 
   @override
-  String get studioTicketPerksFan =>
-      'badge · Cadres de carte pour les titres · Couleurs de toutes les nations · Styles de diffusion · Motifs de maillot';
+  String get studioTicketPerksThemes =>
+      'Les couleurs de chaque nation pour habiller le jeu';
 
   @override
-  String get studioTicketPerksLegend =>
-      'badge · Cartes holographiques et dorées · Image de vieille télé · Tableaux d’affichage rétro · Toutes les coupes de maillot';
+  String get studioTicketPerksBroadcast =>
+      'Tous les styles de bandeau de score · Filtre TV rétro';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Inclut $tier';
-  }
+  String get studioTicketPerksKits =>
+      'Le créateur de maillots complet · Motifs et cols · Maillot de gardien · 5 ensembles enregistrés';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Cartes de légende · Tous les cadres · L’album · Le partage';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21425,6 +21451,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Acquis';
+
+  @override
+  String get studioTicketOn => 'Activé';
+
+  @override
+  String get studioTicketOff => 'Désactivé';
 
   @override
   String studioTicketBuy(String tier, String price) {

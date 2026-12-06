@@ -25,15 +25,25 @@ const String _kConfirmedAtKey = 'supporter.confirmedAtMs';
 /// Each owned ticket's printed serial number, as `productId=serial`.
 const String _kSerialsKey = 'supporter.serials';
 
+/// The packs switched on with the test switches, by name, in the order they
+/// were switched on (see `kSupporterPackTestToggles`).
+const String _kTestPacksKey = 'supporter.testPacks';
+
+/// The badge the player picked, by pack name.
+const String _kBadgeKey = 'supporter.badge';
+
 /// Where the Studio's purchase stands.
 enum SupporterFlowState { idle, loading, pending, error }
 
 /// Why the last buy or restore did not end in a ticket.
 enum SupporterError { storeUnavailable, failed, nothingToRestore }
 
-/// The store side of the Supporter Studio: the three ticket listings, buying
+/// The store side of the Supporter Studio: the five pack listings, buying
 /// one, restoring them, and keeping [supporterOwnedProductsProvider] true to
-/// what this account owns across offline launches and reinstalls.
+/// what this account owns across offline launches and reinstalls. It also
+/// keeps the two things decided on this device: the picked badge, and,
+/// while `kSupporterPackTestToggles` is on, the packs the test switches
+/// grant (then the store is not asked at all).
 ///
 /// It follows [EntitlementService]'s trust model exactly, for the same
 /// reasons (see there): the OS store is the authority and is asked first at
@@ -75,9 +85,9 @@ class SupporterService {
   bool _certificateTrusted = true;
   Timer? _restoreTimer;
 
-  /// The tier a buy was started for, so its grant can thank the buyer (a
+  /// The pack a buy was started for, so its grant can thank the buyer (a
   /// restore never does).
-  SupporterTier? _buying;
+  SupporterPack? _buying;
 
   /// Why the last attempt failed, for the Studio; null when it did not.
   SupporterError? lastError;
@@ -100,6 +110,8 @@ class SupporterService {
       _certificateTrusted = true;
     }
     await _loadSerials();
+    await _loadLocal();
+    if (_ref.read(supporterPackTestTogglesProvider)) return;
     if (_certificateTrusted) await _decideAtLaunch();
     try {
       _sub ??= _iap.purchaseStream.listen(_onPurchases);
@@ -112,13 +124,16 @@ class SupporterService {
     final cached = await _cachedOwned();
     final store = await _storeOwned();
     if (store != null) {
+      // Cached first, so the order packs were obtained in survives.
+      final storeIds = SupporterProducts.migrate(store);
       final fromStore = {
-        for (final id in store)
-          if (SupporterProducts.tierOf(id) != null) id,
+        for (final id in cached)
+          if (storeIds.contains(id)) id,
+        ...storeIds,
       };
       final keep = fromStore.containsAll(cached) || !await _withinGrace()
           ? fromStore
-          : {...fromStore, ...cached};
+          : {...cached, ...fromStore};
       if (fromStore.isNotEmpty) await _confirmNow();
       _setOwned(keep);
       await _writeCache(keep);
@@ -144,10 +159,10 @@ class SupporterService {
   Future<Set<String>> _cachedOwned() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      return {
-        for (final id in prefs.getStringList(_kOwnedKey) ?? const <String>[])
-          if (SupporterProducts.tierOf(id) != null) id,
-      };
+      // An old cache names the retired tickets: read them as their packs.
+      return SupporterProducts.migrate(
+        prefs.getStringList(_kOwnedKey) ?? const <String>[],
+      ).toSet();
     } on Object {
       return const {};
     }
@@ -185,7 +200,7 @@ class SupporterService {
       if (owned.isEmpty) {
         await prefs.remove(_kOwnedKey);
       } else {
-        await prefs.setStringList(_kOwnedKey, owned.toList()..sort());
+        await prefs.setStringList(_kOwnedKey, owned.toList());
       }
     } on Object {
       // Not cached: the store answers again next launch.
@@ -204,6 +219,63 @@ class SupporterService {
       _ref.read(supporterSerialsProvider.notifier).state = serials;
     } on Object {
       // No serials yet; one is drawn for each ticket as it is printed.
+    }
+  }
+
+  /// Reads the picked badge and the test switches. Before the switches were
+  /// ever touched, they start from what the cache says is owned (an old
+  /// ticket mapped onto its packs), so a tester keeps what he had.
+  Future<void> _loadLocal() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final byName = SupporterPack.values.asNameMap();
+      final badge = byName[prefs.getString(_kBadgeKey)];
+      if (badge != null) {
+        _ref.read(supporterBadgeChoiceProvider.notifier).state = badge;
+      }
+      final stored = prefs.getStringList(_kTestPacksKey);
+      final packs = stored == null
+          ? packsFromOwned(prefs.getStringList(_kOwnedKey) ?? const [])
+          : [
+              for (final n in stored)
+                if (byName[n] != null) byName[n]!,
+            ];
+      _ref.read(supporterTestPacksProvider.notifier).state = List.unmodifiable(
+        packs,
+      );
+      if (_ref.read(supporterPackTestTogglesProvider)) {
+        unawaited(_ensureSerials([for (final p in packs) p.productId]));
+      }
+    } on Object {
+      // Nothing kept: no badge picked, every switch off.
+    }
+  }
+
+  /// Test switches only (`kSupporterPackTestToggles`): grants [pack] on this
+  /// device when [on], revokes it when not, and keeps the switches.
+  Future<void> setTestPack(SupporterPack pack, {required bool on}) async {
+    final now = [..._ref.read(supporterTestPacksProvider)]..remove(pack);
+    if (on) now.add(pack);
+    _ref.read(supporterTestPacksProvider.notifier).state = List.unmodifiable(
+      now,
+    );
+    if (on) unawaited(_ensureSerials([pack.productId]));
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_kTestPacksKey, [for (final p in now) p.name]);
+    } on Object {
+      // Not kept: the switch holds until the app closes.
+    }
+  }
+
+  /// Shows [pack]'s badge (one the player owns) beside his name.
+  Future<void> chooseBadge(SupporterPack pack) async {
+    _ref.read(supporterBadgeChoiceProvider.notifier).state = pack;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_kBadgeKey, pack.name);
+    } on Object {
+      // Not kept: the choice holds until the app closes.
     }
   }
 
@@ -242,7 +314,7 @@ class SupporterService {
     _sub = null;
   }
 
-  /// The three tickets' store listings by product id (localised prices). A
+  /// The five packs' store listings by product id (localised prices). A
   /// missing entry means that ticket cannot be sold right now; an empty map
   /// means the store could not be reached or sells none of them. Never
   /// throws.
@@ -258,7 +330,7 @@ class SupporterService {
       );
       final found = {
         for (final p in response.productDetails)
-          if (SupporterProducts.tierOf(p.id) != null) p.id: p,
+          if (SupporterProducts.packOf(p.id) != null) p.id: p,
       };
       if (found.length < SupporterProducts.all.length) {
         storeDiagnostic = response.error != null
@@ -273,14 +345,14 @@ class SupporterService {
     }
   }
 
-  /// Starts buying [tier]'s ticket with its listing [details] (from
-  /// [products]). The outcome arrives through the purchase stream; returns
-  /// false when the flow could not start.
+  /// Starts buying a pack with its listing [details] (from [products]). The
+  /// outcome arrives through the purchase stream; returns false when the
+  /// flow could not start.
   Future<bool> buy(ProductDetails details) async {
-    final tier = SupporterProducts.tierOf(details.id);
-    if (tier == null) return false;
+    final pack = SupporterProducts.packOf(details.id);
+    if (pack == null) return false;
     lastError = null;
-    _buying = tier;
+    _buying = pack;
     _setFlow(SupporterFlowState.pending);
     try {
       final started = await _iap.buyNonConsumable(
@@ -325,18 +397,21 @@ class SupporterService {
 
   Future<void> _onPurchases(List<PurchaseDetails> purchases) async {
     for (final p in purchases) {
-      final tier = SupporterProducts.tierOf(p.productID);
-      if (tier == null) continue;
+      // A retired ticket can still be restored: it grants its packs.
+      if (SupporterProducts.packsOf(p.productID).isEmpty) continue;
+      final pack = SupporterProducts.packOf(p.productID);
       switch (p.status) {
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
           if (await _honours(p)) {
             await _grant(p.productID);
-            if (p.status == PurchaseStatus.purchased && _buying == tier) {
-              _ref.read(supporterThanksProvider.notifier).state = tier;
+            if (p.status == PurchaseStatus.purchased &&
+                pack != null &&
+                _buying == pack) {
+              _ref.read(supporterThanksProvider.notifier).state = pack;
             }
           }
-          if (_buying == tier) _buying = null;
+          if (pack != null && _buying == pack) _buying = null;
           _setFlow(SupporterFlowState.idle);
         case PurchaseStatus.error:
           _buying = null;
@@ -368,7 +443,10 @@ class SupporterService {
   }
 
   Future<void> _grant(String productId) async {
-    final owned = {..._ref.read(supporterOwnedProductsProvider), productId};
+    final owned = {
+      ..._ref.read(supporterOwnedProductsProvider),
+      ...SupporterProducts.migrate([productId]),
+    };
     _setOwned(owned);
     await _confirmNow();
     await _writeCache(owned);
@@ -389,9 +467,9 @@ final StateProvider<SupporterFlowState> supporterFlowProvider = StateProvider(
   (_) => SupporterFlowState.idle,
 );
 
-/// The tier just bought in this session, until the thank-you is dismissed.
-final StateProvider<SupporterTier?> supporterThanksProvider =
-    StateProvider<SupporterTier?>((_) => null);
+/// The pack just bought in this session, until the thank-you is dismissed.
+final StateProvider<SupporterPack?> supporterThanksProvider =
+    StateProvider<SupporterPack?>((_) => null);
 
 /// Each owned ticket's serial number, by product id.
 final StateProvider<Map<String, int>> supporterSerialsProvider =

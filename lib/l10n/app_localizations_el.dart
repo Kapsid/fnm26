@@ -21309,39 +21309,65 @@ class AppLocalizationsEl extends AppLocalizations {
   String get studioSignature => 'Martin';
 
   @override
-  String get supporterTierSupporter => 'Υποστηρικτής';
+  String get studioBadgeTitle => 'Το σήμα σου';
 
   @override
-  String get supporterTierFan => 'Φίλαθλος';
+  String get studioBadgeHint =>
+      'Διάλεξε αυτό που εμφανίζεται δίπλα στο όνομά σου και στις κάρτες που μοιράζεσαι.';
 
   @override
-  String get supporterTierLegend => 'Θρύλος';
+  String get studioTestNote =>
+      'Δοκιμαστική έκδοση: κάθε διακόπτης ενεργοποιεί ή απενεργοποιεί το πακέτο του σε αυτή τη συσκευή. Δεν χρεώνεται τίποτα.';
+
+  @override
+  String get supporterBadgeSupporter => 'Υποστηρικτής';
+
+  @override
+  String get supporterBadgeUltras => 'Ultras';
+
+  @override
+  String get supporterBadgeCommentator => 'Σχολιαστής';
+
+  @override
+  String get supporterBadgeKitman => 'Φροντιστής';
+
+  @override
+  String get supporterBadgeCollector => 'Συλλέκτης';
 
   @override
   String get studioTicketSeatSupporter => 'Θύρα Γ · Σειρά 1';
 
   @override
-  String get studioTicketSeatFan => 'Θύρα Β · Σειρά 12';
+  String get studioTicketSeatThemes => 'Θύρα Β · Σειρά 12';
 
   @override
-  String get studioTicketSeatLegend => 'Κεντρική κερκίδα · Θεωρείο';
+  String get studioTicketSeatBroadcast => 'Θεωρείο Τύπου';
+
+  @override
+  String get studioTicketSeatKits => 'Αποδυτήρια';
+
+  @override
+  String get studioTicketSeatCards => 'Κεντρική κερκίδα · Θεωρείο';
 
   @override
   String get studioTicketPerksSupporter =>
-      'σήμα · Κάρτες θρύλων · Τα χρώματα της χώρας σου · Χρώματα φανέλας';
+      'Ένα ευχαριστώ, τίποτα παραπάνω. Μόνο το σήμα δίπλα στο όνομά σου.';
 
   @override
-  String get studioTicketPerksFan =>
-      'σήμα · Πλαίσια καρτών για τίτλους · Τα χρώματα κάθε χώρας · Στιλ μετάδοσης · Μοτίβα φανέλας';
+  String get studioTicketPerksThemes =>
+      'Τα χρώματα κάθε εθνικής ως εμφάνιση του παιχνιδιού';
 
   @override
-  String get studioTicketPerksLegend =>
-      'σήμα · Κάρτες φόιλ και χρυσές · Εικόνα παλιάς τηλεόρασης · Ρετρό πίνακες σκορ · Κάθε κόψιμο φανέλας';
+  String get studioTicketPerksBroadcast =>
+      'Κάθε στυλ πίνακα σκορ · Ρετρό φίλτρο TV';
 
   @override
-  String studioTicketIncludes(String tier) {
-    return 'Περιλαμβάνει $tier';
-  }
+  String get studioTicketPerksKits =>
+      'Ο πλήρης σχεδιαστής εμφανίσεων · Σχέδια και γιακάδες · Φανέλα τερματοφύλακα · 5 αποθηκευμένα σετ';
+
+  @override
+  String get studioTicketPerksCards =>
+      'Κάρτες θρύλων · Κάθε πλαίσιο · Το άλμπουμ · Κοινοποίηση';
 
   @override
   String studioTicketSerial(String serial) {
@@ -21350,6 +21376,12 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioTicketOwned => 'Αγοράστηκε';
+
+  @override
+  String get studioTicketOn => 'Ενεργό';
+
+  @override
+  String get studioTicketOff => 'Ανενεργό';
 
   @override
   String studioTicketBuy(String tier, String price) {

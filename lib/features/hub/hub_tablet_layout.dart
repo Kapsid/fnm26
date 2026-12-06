@@ -50,7 +50,7 @@ class _HubTabletLayout extends ConsumerWidget {
                   code: nation?.code ?? '??',
                   nationName: nation?.name ?? '…',
                   managerName: hub.career.managerName,
-                  supporter: ref.watch(supporterTierProvider),
+                  supporter: ref.watch(supporterBadgeProvider),
                   date: AppDate.dayMonthYear(context, hub.career.inGameDate),
                   rank: playerRank?.rank,
                   movement: playerRank?.movement ?? 0,

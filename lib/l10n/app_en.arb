@@ -32633,50 +32633,77 @@
   "@studioSignature": {
     "description": "Studio Support tab: the developer's signature under his note (his first name)."
   },
-  "supporterTierSupporter": "Supporter",
-  "@supporterTierSupporter": {
-    "description": "Name of the cheapest supporter ticket, and its tag beside the manager's name."
+  "studioBadgeTitle": "Your badge",
+  "@studioBadgeTitle": {
+    "description": "Heading of the badge picker on the Support tab (shown when several packs are owned)."
   },
-  "supporterTierFan": "Fan",
-  "@supporterTierFan": {
-    "description": "Name of the middle supporter ticket, and its tag."
+  "studioBadgeHint": "Pick the one that sits beside your name and on the cards you share.",
+  "@studioBadgeHint": {
+    "description": "Under the badge picker: the chosen badge is the one shown."
   },
-  "supporterTierLegend": "Legend",
-  "@supporterTierLegend": {
-    "description": "Name of the top supporter ticket, and its tag."
+  "studioTestNote": "Test build: each switch turns its pack on or off on this device. Nothing is charged.",
+  "@studioTestNote": {
+    "description": "Test builds only: explains the On/Off switches on the pack tickets."
+  },
+  "supporterBadgeSupporter": "Supporter",
+  "@supporterBadgeSupporter": {
+    "description": "The Supporter pack's badge (a thank-you pack), in capitals on the tag."
+  },
+  "supporterBadgeUltras": "Ultras",
+  "@supporterBadgeUltras": {
+    "description": "The themes pack's badge: the fans who paint the stands in their colours. In capitals on a small tag; keep it short."
+  },
+  "supporterBadgeCommentator": "Commentator",
+  "@supporterBadgeCommentator": {
+    "description": "The broadcast pack's badge: the match commentator. In capitals on a small tag; keep it short."
+  },
+  "supporterBadgeKitman": "Kitman",
+  "@supporterBadgeKitman": {
+    "description": "The kits pack's badge: the team's kit man (who looks after the shirts). In capitals on a small tag; keep it short."
+  },
+  "supporterBadgeCollector": "Collector",
+  "@supporterBadgeCollector": {
+    "description": "The cards pack's badge: a card collector. In capitals on a small tag; keep it short."
   },
   "studioTicketSeatSupporter": "Stand C · Row 1",
   "@studioTicketSeatSupporter": {
     "description": "Supporter ticket: its printed seat line, flavour text like a stadium ticket."
   },
-  "studioTicketSeatFan": "Stand B · Row 12",
-  "@studioTicketSeatFan": {
-    "description": "Fan ticket: its printed seat line."
+  "studioTicketSeatThemes": "Stand B · Row 12",
+  "@studioTicketSeatThemes": {
+    "description": "The themes pack ticket's seat line, printed small."
   },
-  "studioTicketSeatLegend": "Main stand · Box",
-  "@studioTicketSeatLegend": {
-    "description": "Legend ticket: its printed seat line."
+  "studioTicketSeatBroadcast": "Press box",
+  "@studioTicketSeatBroadcast": {
+    "description": "The broadcast pack ticket's seat line (the press box), printed small."
   },
-  "studioTicketPerksSupporter": "badge · Legend cards · Your nation's colours · Kit colours",
+  "studioTicketSeatKits": "Dressing room",
+  "@studioTicketSeatKits": {
+    "description": "The kits pack ticket's seat line (the dressing room), printed small."
+  },
+  "studioTicketSeatCards": "Main stand · Box",
+  "@studioTicketSeatCards": {
+    "description": "The cards pack ticket's seat line, printed small."
+  },
+  "studioTicketPerksSupporter": "A thank-you, nothing more. Just the badge beside your name.",
   "@studioTicketPerksSupporter": {
-    "description": "Supporter ticket: what it unlocks. Follows the tag chip, so it starts with the word for badge."
+    "description": "What the Supporter pack gives: nothing but its badge, as thanks. Follows the badge chip."
   },
-  "studioTicketPerksFan": "badge · Card frames for titles · Every nation's colours · Broadcast styles · Kit patterns",
-  "@studioTicketPerksFan": {
-    "description": "Fan ticket: what it unlocks. Follows the tag chip."
+  "studioTicketPerksThemes": "Every nation's colours as the game's look",
+  "@studioTicketPerksThemes": {
+    "description": "What the themes pack unlocks: every nation's colour theme. Follows the badge chip."
   },
-  "studioTicketPerksLegend": "badge · Foil and gold cards · Old TV picture · Vintage scoreboards · Every kit cut",
-  "@studioTicketPerksLegend": {
-    "description": "Legend ticket: what it unlocks. Follows the tag chip."
+  "studioTicketPerksBroadcast": "Every score bug style · Retro TV filter",
+  "@studioTicketPerksBroadcast": {
+    "description": "What the broadcast pack unlocks. Follows the badge chip."
   },
-  "studioTicketIncludes": "Includes {tier}",
-  "@studioTicketIncludes": {
-    "description": "A ticket's footer: it includes the tier below.",
-    "placeholders": {
-      "tier": {
-        "type": "String"
-      }
-    }
+  "studioTicketPerksKits": "The full kit designer · Patterns and collars · Keeper kit · 5 saved sets",
+  "@studioTicketPerksKits": {
+    "description": "What the kits pack unlocks. Follows the badge chip."
+  },
+  "studioTicketPerksCards": "Legend cards · Every frame · The album · Sharing",
+  "@studioTicketPerksCards": {
+    "description": "What the cards pack unlocks. Follows the badge chip."
   },
   "studioTicketSerial": "No. {serial} · Yours",
   "@studioTicketSerial": {
@@ -32690,6 +32717,14 @@
   "studioTicketOwned": "Owned",
   "@studioTicketOwned": {
     "description": "An owned ticket's stub."
+  },
+  "studioTicketOn": "On",
+  "@studioTicketOn": {
+    "description": "Under a pack ticket's test switch when the pack is on."
+  },
+  "studioTicketOff": "Off",
+  "@studioTicketOff": {
+    "description": "Under a pack ticket's test switch when the pack is off."
   },
   "studioTicketBuy": "Buy {tier} for {price}",
   "@studioTicketBuy": {

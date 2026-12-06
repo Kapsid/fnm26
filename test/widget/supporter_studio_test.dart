@@ -23,27 +23,29 @@ import '../helpers/fake_store.dart';
 import '../helpers/pump_app.dart';
 import '../helpers/seeded_save.dart' show kTabletSizes;
 
-/// The Supporter Studio's first stage: who can find it (Unlimited owners,
-/// from Settings, and nobody else), the three tickets with and without the
-/// store's prices, the buy and restore flows, and the tag on every surface
+/// The Supporter Studio's Support tab: who can find it (Unlimited owners,
+/// from Settings, and nobody else), the five pack tickets with and without
+/// the store's prices, the test switches that stand in for the store, the
+/// badge picker, the buy and restore flows, and the badge on every surface
 /// it is drawn on.
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   List<ProductDetails> allProducts() => [
-    fakeProduct(SupporterProducts.tier1, '€0.99'),
-    fakeProduct(SupporterProducts.tier2, '€1.99', raw: 1.99),
-    fakeProduct(SupporterProducts.tier3, '€3.99', raw: 3.99),
+    for (final p in SupporterPack.values)
+      fakeProduct(p.productId, p.euroPrice, raw: p.euroCents / 100),
   ];
 
   /// The Studio on a phone (or a tablet at [size]) with a [FakeStore]
-  /// selling [products], the player owning [owned].
+  /// selling [products], the player owning [owned]. [toggles]: the test
+  /// switches stand in for the store.
   Future<FakeStore> pumpStudio(
     WidgetTester tester, {
+    required bool toggles,
     List<ProductDetails>? products,
     Set<String> owned = const {},
     bool premium = true,
-    Size size = const Size(390, 900),
+    Size size = const Size(390, 1600),
     FormFactor formFactor = FormFactor.phone,
     Locale? locale,
     List<Override> overrides = const [],
@@ -68,6 +70,7 @@ void main() {
       overrides: [
         premiumUnlockedProvider.overrideWith((ref) => premium),
         formFactorProvider.overrideWithValue(formFactor),
+        supporterPackTestTogglesProvider.overrideWithValue(toggles),
         supporterServiceProvider.overrideWith((ref) {
           final s = SupporterService(
             ref,
@@ -85,6 +88,16 @@ void main() {
     return store;
   }
 
+  ProviderContainer containerOf(WidgetTester tester) =>
+      ProviderScope.containerOf(tester.element(find.byType(StudioScreen)));
+
+  Future<void> tapKey(WidgetTester tester, Key key) async {
+    await tester.ensureVisible(find.byKey(key));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(key));
+    await tester.pumpAndSettle();
+  }
+
   group('visibility', () {
     testWidgets('without Unlimited, Settings has no Studio row at all', (
       tester,
@@ -99,16 +112,16 @@ void main() {
       expect(find.textContaining('Supporter'), findsNothing);
     });
 
-    testWidgets('with Unlimited, Settings lists the Studio, tag beside it', (
+    testWidgets('with Unlimited, Settings lists the Studio, badge beside it', (
       tester,
     ) async {
       await tester.pumpApp(
         const SettingsScreen(),
         overrides: [
           premiumUnlockedProvider.overrideWith((ref) => true),
-          supporterOwnedProductsProvider.overrideWith(
-            (ref) => {SupporterProducts.tier2},
-          ),
+          supporterOwnedPacksProvider.overrideWithValue(const [
+            SupporterPack.kits,
+          ]),
         ],
       );
       await tester.pumpAndSettle();
@@ -119,29 +132,64 @@ void main() {
       );
       expect(find.byKey(StudioSettingsRow.rowKey), findsOneWidget);
       expect(
-        find.byKey(SupporterTag.keyFor(SupporterTier.fan)),
+        find.byKey(SupporterTag.keyFor(SupporterPack.kits)),
         findsOneWidget,
       );
+      expect(find.text('KITMAN'), findsOneWidget);
     });
 
     testWidgets('a stray link without Unlimited finds an empty page', (
       tester,
     ) async {
-      await pumpStudio(tester, premium: false, products: allProducts());
+      await pumpStudio(
+        tester,
+        toggles: true,
+        premium: false,
+        products: allProducts(),
+      );
       expect(find.byType(SupporterTicket), findsNothing);
       expect(tester.takeException(), isNull);
     });
   });
 
-  group('tickets', () {
-    testWidgets('with products: three tickets, each with its price', (
+  group('tickets, with the store', () {
+    testWidgets('five tickets, each with its own price and badge', (
       tester,
     ) async {
-      await pumpStudio(tester, products: allProducts());
-      expect(find.byType(SupporterTicket), findsNWidgets(3));
-      expect(find.text('€0.99'), findsOneWidget);
-      expect(find.text('€1.99'), findsOneWidget);
-      expect(find.text('€3.99'), findsOneWidget);
+      await pumpStudio(tester, toggles: false, products: allProducts());
+      expect(find.byType(SupporterTicket), findsNWidgets(5));
+      expect(find.text('€0.99'), findsNWidgets(3));
+      expect(find.text('€1.99'), findsNWidgets(2));
+      expect(find.textContaining('€3'), findsNothing);
+      for (final p in SupporterPack.values) {
+        expect(
+          find.descendant(
+            of: find.byKey(SupporterTicket.keyFor(p)),
+            matching: find.byKey(SupporterTag.keyFor(p)),
+          ),
+          findsOneWidget,
+        );
+      }
+      for (final badge in [
+        'SUPPORTER',
+        'ULTRAS',
+        'COMMENTATOR',
+        'KITMAN',
+        'COLLECTOR',
+      ]) {
+        expect(
+          find.descendant(
+            of: find.byType(SupporterTag),
+            matching: find.text(badge),
+          ),
+          findsOneWidget,
+          reason: badge,
+        );
+      }
+      expect(find.textContaining('INCLUDES'), findsNothing);
+      expect(find.byType(Switch), findsNothing);
+      expect(find.byKey(StudioSupportTab.testNoteKey), findsNothing);
+      expect(find.byKey(StudioSupportTab.restoreKey), findsOneWidget);
       expect(find.text('MARTIN'), findsOneWidget);
       expect(find.text('PAY ONCE · KEEP FOREVER'), findsOneWidget);
       expect(find.byKey(StudioSupportTab.noPricesKey), findsNothing);
@@ -151,85 +199,67 @@ void main() {
     testWidgets('without products: tickets unpriced, one quiet note', (
       tester,
     ) async {
-      await pumpStudio(tester);
-      expect(find.byType(SupporterTicket), findsNWidgets(3));
+      await pumpStudio(tester, toggles: false);
+      expect(find.byType(SupporterTicket), findsNWidgets(5));
       expect(find.textContaining('€'), findsNothing);
       expect(find.byKey(StudioSupportTab.noPricesKey), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Supporter owned: that ticket faded, serial and Owned', (
+    testWidgets('one pack owned: only that ticket faded, serial, Owned', (
       tester,
     ) async {
       await pumpStudio(
         tester,
+        toggles: false,
         products: allProducts(),
-        owned: {SupporterProducts.tier1},
+        owned: {SupporterPack.kits.productId},
       );
       expect(find.text('OWNED'), findsOneWidget);
       expect(find.textContaining('NO. '), findsOneWidget);
-      expect(find.text('€0.99'), findsNothing);
       expect(find.text('€1.99'), findsOneWidget);
+      expect(find.text('€0.99'), findsNWidgets(3));
       expect(
         find.ancestor(
-          of: find.byKey(SupporterTicket.keyFor(SupporterTier.supporter)),
+          of: find.byKey(SupporterTicket.keyFor(SupporterPack.kits)),
           matching: find.byType(Opacity),
         ),
         findsOneWidget,
       );
-    });
-
-    testWidgets('Legend owned: every ticket is held', (tester) async {
-      await pumpStudio(
-        tester,
-        products: allProducts(),
-        owned: {SupporterProducts.tier3},
-      );
-      expect(find.text('OWNED'), findsNWidgets(3));
-      expect(find.textContaining('€'), findsNothing);
-    });
-
-    testWidgets('a long language still fits on a narrow phone', (tester) async {
-      for (final code in ['cs', 'de', 'fr', 'ru', 'ar']) {
-        await pumpStudio(
-          tester,
-          products: allProducts(),
-          size: const Size(360, 1100),
-          locale: Locale(code),
-        );
-        expect(tester.takeException(), isNull, reason: code);
-      }
+      // One pack: no picker, nothing to choose.
+      expect(find.byKey(StudioSupportTab.badgePickerKey), findsNothing);
     });
   });
 
   group('buying', () {
-    testWidgets('success: the thank-you, then the ticket is owned', (
+    testWidgets('success: the thank-you, then only that ticket is owned', (
       tester,
     ) async {
-      final store = await pumpStudio(tester, products: allProducts());
-      await tester.tap(
-        find.byKey(SupporterTicket.stubKeyFor(SupporterTier.fan)),
+      final store = await pumpStudio(
+        tester,
+        toggles: false,
+        products: allProducts(),
       );
-      await tester.pump();
-      expect(store.bought, [SupporterProducts.tier2]);
-      store.emit(SupporterProducts.tier2, PurchaseStatus.purchased);
+      await tapKey(tester, SupporterTicket.stubKeyFor(SupporterPack.broadcast));
+      expect(store.bought, [SupporterPack.broadcast.productId]);
+      store.emit(SupporterPack.broadcast.productId, PurchaseStatus.purchased);
       await tester.pumpAndSettle();
       expect(find.byKey(StudioSupportTab.thanksKey), findsOneWidget);
       expect(find.text('THANK YOU'), findsOneWidget);
-      // Fan includes Supporter: both are held now.
-      expect(find.text('OWNED'), findsNWidgets(2));
-      await tester.tap(find.byKey(StudioSupportTab.thanksDoneKey));
-      await tester.pumpAndSettle();
+      // Independent packs: nothing else comes with it.
+      expect(find.text('OWNED'), findsOneWidget);
+      await tapKey(tester, StudioSupportTab.thanksDoneKey);
       expect(find.byKey(StudioSupportTab.thanksKey), findsNothing);
     });
 
     testWidgets('cancel: nothing changes, nothing is said', (tester) async {
-      final store = await pumpStudio(tester, products: allProducts());
-      await tester.tap(
-        find.byKey(SupporterTicket.stubKeyFor(SupporterTier.legend)),
+      final store = await pumpStudio(
+        tester,
+        toggles: false,
+        products: allProducts(),
       );
-      await tester.pump();
-      store.emit(SupporterProducts.tier3, PurchaseStatus.canceled);
+      await tapKey(tester, SupporterTicket.stubKeyFor(SupporterPack.cards));
+      store.emit(SupporterPack.cards.productId, PurchaseStatus.canceled);
       await tester.pumpAndSettle();
       expect(find.byKey(StudioSupportTab.thanksKey), findsNothing);
       expect(find.byKey(StudioSupportTab.errorKey), findsNothing);
@@ -237,12 +267,13 @@ void main() {
     });
 
     testWidgets('error: one line saying so', (tester) async {
-      final store = await pumpStudio(tester, products: allProducts());
-      await tester.tap(
-        find.byKey(SupporterTicket.stubKeyFor(SupporterTier.supporter)),
+      final store = await pumpStudio(
+        tester,
+        toggles: false,
+        products: allProducts(),
       );
-      await tester.pump();
-      store.emit(SupporterProducts.tier1, PurchaseStatus.error);
+      await tapKey(tester, SupporterTicket.stubKeyFor(SupporterPack.supporter));
+      store.emit(SupporterPack.supporter.productId, PurchaseStatus.error);
       await tester.pumpAndSettle();
       expect(find.byKey(StudioSupportTab.errorKey), findsOneWidget);
       expect(find.text("The purchase didn't go through."), findsOneWidget);
@@ -250,27 +281,165 @@ void main() {
     });
 
     testWidgets('restore: replays, owned, no thank-you', (tester) async {
-      final store = await pumpStudio(tester, products: allProducts());
-      await tester.tap(find.byKey(StudioSupportTab.restoreKey));
-      await tester.pump();
+      final store = await pumpStudio(
+        tester,
+        toggles: false,
+        products: allProducts(),
+      );
+      await tapKey(tester, StudioSupportTab.restoreKey);
       expect(store.restores, 1);
-      store.emit(SupporterProducts.tier3, PurchaseStatus.restored);
+      store
+        ..emit(SupporterPack.themes.productId, PurchaseStatus.restored)
+        ..emit(SupporterPack.kits.productId, PurchaseStatus.restored);
       await tester.pumpAndSettle();
-      expect(find.text('OWNED'), findsNWidgets(3));
+      expect(find.text('OWNED'), findsNWidgets(2));
       expect(find.byKey(StudioSupportTab.thanksKey), findsNothing);
       await tester.pump(const Duration(milliseconds: 200));
     });
 
     testWidgets('restore with nothing to restore says so', (tester) async {
-      await pumpStudio(tester, products: allProducts());
-      await tester.tap(find.byKey(StudioSupportTab.restoreKey));
-      await tester.pump();
+      await pumpStudio(tester, toggles: false, products: allProducts());
+      await tapKey(tester, StudioSupportTab.restoreKey);
       await tester.pump(const Duration(milliseconds: 200));
       expect(
         find.text('No tickets to restore for this store account.'),
         findsOneWidget,
       );
     });
+  });
+
+  group('the test switches', () {
+    testWidgets('five tickets, each with its list price and an Off switch; '
+        'no store, no restore', (tester) async {
+      await pumpStudio(tester, toggles: true);
+      expect(find.byType(SupporterTicket), findsNWidgets(5));
+      expect(find.byType(Switch), findsNWidgets(5));
+      expect(find.text('OFF'), findsNWidgets(5));
+      expect(find.text('€0.99'), findsNWidgets(3));
+      expect(find.text('€1.99'), findsNWidgets(2));
+      expect(find.byKey(StudioSupportTab.testNoteKey), findsOneWidget);
+      expect(find.byKey(StudioSupportTab.restoreKey), findsNothing);
+      expect(find.byKey(StudioSupportTab.noPricesKey), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('On grants the pack, Off revokes it, and it is kept', (
+      tester,
+    ) async {
+      await pumpStudio(tester, toggles: true);
+      final c = containerOf(tester);
+      await tapKey(tester, SupporterTicket.toggleKeyFor(SupporterPack.kits));
+      expect(c.read(supporterOwnedPacksProvider), [SupporterPack.kits]);
+      expect(c.read(supporterPerksProvider).kitFullDesigner, isTrue);
+      expect(c.read(supporterBadgeProvider), SupporterPack.kits);
+      expect(find.text('ON'), findsOneWidget);
+      expect(find.textContaining('NO. '), findsOneWidget);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getStringList('supporter.testPacks'), ['kits']);
+
+      await tapKey(tester, SupporterTicket.toggleKeyFor(SupporterPack.kits));
+      expect(c.read(supporterOwnedPacksProvider), isEmpty);
+      expect(c.read(supporterPerksProvider).kitColours, isFalse);
+      expect(prefs.getStringList('supporter.testPacks'), isEmpty);
+    });
+
+    testWidgets('a kept switch is on at the next launch', (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'supporter.testPacks': ['cards', 'themes'],
+      });
+      await pumpStudio(tester, toggles: true);
+      expect(containerOf(tester).read(supporterOwnedPacksProvider), [
+        SupporterPack.cards,
+        SupporterPack.themes,
+      ]);
+      expect(find.text('ON'), findsNWidgets(2));
+      expect(
+        tester
+            .widget<Switch>(
+              find.byKey(SupporterTicket.toggleKeyFor(SupporterPack.cards)),
+            )
+            .value,
+        isTrue,
+      );
+    });
+
+    testWidgets('a switched-on pack opens its tab', (tester) async {
+      await pumpStudio(
+        tester,
+        toggles: true,
+        overrides: [studioCardPoolProvider.overrideWith((ref) async => null)],
+      );
+      final c = containerOf(tester);
+      expect(c.read(supporterPerksProvider).legendCards, isFalse);
+      await tapKey(tester, SupporterTicket.toggleKeyFor(SupporterPack.cards));
+      expect(c.read(supporterPerksProvider).legendCards, isTrue);
+    });
+  });
+
+  group('the badge picker', () {
+    testWidgets('two packs: the newest shown; a tap picks the other, kept', (
+      tester,
+    ) async {
+      await pumpStudio(tester, toggles: true);
+      final c = containerOf(tester);
+      await tapKey(tester, SupporterTicket.toggleKeyFor(SupporterPack.themes));
+      expect(find.byKey(StudioSupportTab.badgePickerKey), findsNothing);
+      await tapKey(
+        tester,
+        SupporterTicket.toggleKeyFor(SupporterPack.broadcast),
+      );
+      expect(find.byKey(StudioSupportTab.badgePickerKey), findsOneWidget);
+      expect(find.text('YOUR BADGE'), findsOneWidget);
+      expect(c.read(supporterBadgeProvider), SupporterPack.broadcast);
+      for (final p in SupporterPack.values) {
+        final owned = p == SupporterPack.themes || p == SupporterPack.broadcast;
+        expect(
+          find.byKey(StudioSupportTab.badgeKey(p)),
+          owned ? findsOneWidget : findsNothing,
+        );
+      }
+
+      await tapKey(tester, StudioSupportTab.badgeKey(SupporterPack.themes));
+      expect(c.read(supporterBadgeProvider), SupporterPack.themes);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('supporter.badge'), 'themes');
+
+      // Switching the picked pack off falls back to the one still owned.
+      await tapKey(tester, SupporterTicket.toggleKeyFor(SupporterPack.themes));
+      expect(c.read(supporterBadgeProvider), SupporterPack.broadcast);
+      expect(find.byKey(StudioSupportTab.badgePickerKey), findsNothing);
+    });
+
+    testWidgets('the picked badge is read back at launch', (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'supporter.testPacks': ['supporter', 'kits', 'cards'],
+        'supporter.badge': 'supporter',
+      });
+      await pumpStudio(tester, toggles: true);
+      expect(
+        containerOf(tester).read(supporterBadgeProvider),
+        SupporterPack.supporter,
+      );
+      expect(find.byKey(StudioSupportTab.badgePickerKey), findsOneWidget);
+    });
+  });
+
+  testWidgets('a long language still fits on a narrow phone', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'supporter.testPacks': ['kits', 'broadcast', 'cards'],
+    });
+    for (final code in ['cs', 'de', 'fr', 'ru', 'ar', 'el', 'hi', 'vi']) {
+      for (final toggles in [true, false]) {
+        await pumpStudio(
+          tester,
+          toggles: toggles,
+          products: allProducts(),
+          size: const Size(360, 2000),
+          locale: Locale(code),
+        );
+        expect(tester.takeException(), isNull, reason: '$code $toggles');
+      }
+    }
   });
 
   testWidgets('every tab is live and listed; Cards opens its own page', (
@@ -280,7 +449,7 @@ void main() {
     expect(studioVisibleTabs, StudioTab.values);
     await pumpStudio(
       tester,
-      products: allProducts(),
+      toggles: true,
       overrides: [studioCardPoolProvider.overrideWith((ref) async => null)],
     );
     await tester.tap(find.byKey(StudioScreen.tabKey(StudioTab.cards)));
@@ -293,19 +462,22 @@ void main() {
     testWidgets('tablet $size: tabs on the left, tickets on the right', (
       tester,
     ) async {
+      SharedPreferences.setMockInitialValues({
+        'supporter.testPacks': ['themes', 'kits'],
+      });
       await pumpStudio(
         tester,
-        products: allProducts(),
+        toggles: true,
         size: size,
         formFactor: FormFactor.tablet,
       );
       expect(find.byKey(StudioScreen.tabletLayoutKey), findsOneWidget);
-      expect(find.byType(SupporterTicket), findsNWidgets(3));
+      expect(find.byType(SupporterTicket), findsWidgets);
       expect(tester.takeException(), isNull);
     });
   }
 
-  group('the tag', () {
+  group('the badge', () {
     Widget host(Widget child) => MaterialApp(
       theme: AppTheme.theme,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -313,40 +485,59 @@ void main() {
       home: Scaffold(body: Center(child: child)),
     );
 
-    testWidgets('one metal per tier, nothing for none', (tester) async {
-      final metals = {
-        SupporterTier.supporter: AppColors.medalBronze,
-        SupporterTier.fan: AppColors.medalSilver,
-        SupporterTier.legend: AppColors.medalGold,
-      };
-      for (final e in metals.entries) {
-        await tester.pumpWidget(host(SupporterTag(e.key)));
+    const colours = {
+      SupporterPack.supporter: AppColors.medalBronze,
+      SupporterPack.themes: AppColors.badgeUltras,
+      SupporterPack.broadcast: AppColors.badgeCommentator,
+      SupporterPack.kits: AppColors.badgeKitman,
+      SupporterPack.cards: AppColors.badgeCollector,
+    };
+    const names = {
+      SupporterPack.supporter: 'SUPPORTER',
+      SupporterPack.themes: 'ULTRAS',
+      SupporterPack.broadcast: 'COMMENTATOR',
+      SupporterPack.kits: 'KITMAN',
+      SupporterPack.cards: 'COLLECTOR',
+    };
+
+    testWidgets('one solid colour and name per pack, nothing for none', (
+      tester,
+    ) async {
+      for (final p in SupporterPack.values) {
+        await tester.pumpWidget(host(SupporterTag(p)));
         final box = tester.widget<Container>(
-          find.byKey(SupporterTag.keyFor(e.key)),
+          find.byKey(SupporterTag.keyFor(p)),
         );
-        expect(box.color, e.value);
+        expect(box.color, colours[p]);
+        expect(box.decoration, isNull, reason: 'solid, no gradient');
+        expect(find.text(names[p]!), findsOneWidget);
       }
-      expect(find.text('LEGEND'), findsOneWidget);
-      await tester.pumpWidget(host(const SupporterTag(SupporterTier.none)));
+      await tester.pumpWidget(host(const SupporterTag(null)));
       expect(find.byType(Text), findsNothing);
     });
 
-    test('the ink reads on every metal (4.5:1 or better)', () {
-      double lum(Color c) => c.computeLuminance();
-      for (final t in [
-        SupporterTier.supporter,
-        SupporterTier.fan,
-        SupporterTier.legend,
-      ]) {
-        final a = lum(supporterMetal(t));
-        final b = lum(supporterInk(t));
-        final ratio = (a + 0.05) / (b + 0.05);
-        expect(ratio, greaterThanOrEqualTo(4.5), reason: '$t');
+    test('five distinct colours', () {
+      expect(colours.values.toSet(), hasLength(5));
+      for (final p in SupporterPack.values) {
+        expect(supporterMetal(p), colours[p]);
       }
     });
 
-    testWidgets('in the hub header, beside the name', (tester) async {
-      Widget header(SupporterTier t) => host(
+    for (final p in SupporterPack.values) {
+      test('${names[p]}: the ink reads on its colour (4.5:1 or better)', () {
+        final a = supporterMetal(p).computeLuminance();
+        final b = supporterInk(p).computeLuminance();
+        final ratio = (a > b)
+            ? (a + 0.05) / (b + 0.05)
+            : (b + 0.05) / (a + 0.05);
+        expect(ratio, greaterThanOrEqualTo(4.5), reason: p.name);
+      });
+    }
+
+    testWidgets('in the hub header, beside the name, whichever badge', (
+      tester,
+    ) async {
+      Widget header(SupporterPack? p) => host(
         SizedBox(
           width: 358,
           child: HubHeader(
@@ -356,38 +547,39 @@ void main() {
             date: '6 Oct 2026',
             rank: 98,
             movement: 0,
-            supporter: t,
+            supporter: p,
           ),
         ),
       );
-      await tester.pumpWidget(header(SupporterTier.none));
+      await tester.pumpWidget(header(null));
       expect(find.byType(SupporterTag), findsNothing);
       expect(find.text('jak · 6 Oct 2026'), findsOneWidget);
-      await tester.pumpWidget(header(SupporterTier.legend));
-      expect(
-        find.byKey(SupporterTag.keyFor(SupporterTier.legend)),
-        findsOneWidget,
-      );
-      expect(tester.takeException(), isNull);
+      for (final p in SupporterPack.values) {
+        await tester.pumpWidget(header(p));
+        expect(find.byKey(SupporterTag.keyFor(p)), findsOneWidget);
+        expect(tester.takeException(), isNull, reason: p.name);
+      }
     });
 
     testWidgets('on a share card, from the scope', (tester) async {
-      Widget card(SupporterTier t) => host(
+      Widget card(SupporterPack? p) => host(
         FittedBox(
           child: SizedBox(
             width: 1080,
             child: SupporterTagScope(
-              tier: t,
+              pack: p,
               child: const ShareWatermark(format: ShareFormat.square),
             ),
           ),
         ),
       );
-      await tester.pumpWidget(card(SupporterTier.none));
+      await tester.pumpWidget(card(null));
       expect(find.byType(SupporterTag), findsNothing);
       expect(find.text('SUPPORTER'), findsNothing);
-      await tester.pumpWidget(card(SupporterTier.supporter));
+      await tester.pumpWidget(card(SupporterPack.supporter));
       expect(find.text('SUPPORTER'), findsOneWidget);
+      await tester.pumpWidget(card(SupporterPack.broadcast));
+      expect(find.text('COMMENTATOR'), findsOneWidget);
     });
   });
 }
