@@ -13,26 +13,26 @@ import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
 
 /// How close the Pitch view's camera sits: 1x (the whole ground, the
-/// view's own framing), 1.5x or 2x on a phone; a tablet's bigger picture
-/// goes a little less close (1x, 1.25x, 1.5x). Ported from the owner's
+/// view's own framing), 1.5x or 2x, on a phone and on a tablet alike, as
+/// the view's key and Settings say (owner, 2026-12: a tablet's levels had
+/// been 1x, 1.25x and 1.5x under the same labels). Ported from the owner's
 /// other project's zoom levels. Above 1x the camera follows the ball
 /// ([CameraDirector]); at any level it pushes in a touch on a dangerous
 /// attack ([CameraDirector.maxPush]).
 enum PitchZoom {
-  x1(1, 1),
-  x15(1.5, 1.25),
-  x2(2, 1.5);
+  x1(1),
+  x15(1.5),
+  x2(2);
 
-  const PitchZoom(this.phone, this.tablet);
+  const PitchZoom(this.phone);
 
-  /// The magnification on a phone and on a tablet.
-  final double phone, tablet;
+  /// The magnification, on a phone and on a tablet alike (the level's
+  /// label: [label]).
+  final double phone;
 
-  /// Whether a pitch [viewport] is a tablet's (700 wide and more).
-  static bool isTablet(Size viewport) => viewport.width >= 700;
-
-  /// The magnification for a pitch [viewport].
-  double magFor(Size viewport) => isTablet(viewport) ? tablet : phone;
+  /// The magnification for a pitch [viewport]: the same on any screen,
+  /// so the label never lies.
+  double magFor(Size viewport) => phone;
 
   /// The languages that write a decimal point (the rest write a comma).
   static const Set<String> _point = {

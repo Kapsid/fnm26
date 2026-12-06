@@ -159,14 +159,20 @@ class FigureLayer {
     );
   }
 
-  /// How many times his true size a man is drawn against the goals: 1, so
-  /// a 1.8 m man stands about three quarters of the crossbar's 2.44 m
-  /// (owner, 2026-12: the figures were far bigger than the goals). On a
-  /// 390-wide phone at 1x that is about 5 px at the near touchline and 4
-  /// in the middle; a tablet's 1194 about 14 and 12. The zoom levels
-  /// (`PitchZoom`) enlarge them with the picture; the number pills and the
-  /// names keep their own size on the screen.
-  static const double trueScale = 1;
+  /// How many times his true size a man is drawn against the goals: 1.3,
+  /// so a 1.8 m man stands about 2.34 m, a little under the crossbar's
+  /// 2.44 m (owner, 2026-12: at true scale the men were specks on a phone
+  /// at 1x, under their number pills; the goal must still stand taller
+  /// than a man). On a 390-wide phone at 1x that is about 6.5 px at the
+  /// near touchline and 5.5 in the middle; a tablet's 1194 about 18 and
+  /// 15. The zoom levels (`PitchZoom`) enlarge them with the picture, the
+  /// same at every level; the number pills and the names keep their own
+  /// size on the screen. The shoot-out's close-up draws its men the same.
+  static const double trueScale = 1.3;
+
+  /// A man's height as drawn (metres, against the goals): [manHeight]
+  /// [trueScale] times.
+  static const double drawnHeight = manHeight * trueScale;
 
   /// How tall (pixels, before any camera zoom) a man standing at pitch
   /// depth [y] is drawn: [manHeight] at the pitch's scale where he stands
@@ -215,14 +221,11 @@ class FigureLayer {
   static const double _loftFrom = 2.0;
 
   /// How many times the director's stride a man's legs take on the
-  /// screen: the men are overdrawn, and at the director's stride their
-  /// feet swept back about twice as fast as the grass went by (a run's
-  /// foot sweeps about 0.6 of a man's height a stride; across the screen
-  /// the pitch is `tilt` of [overdrawn] smaller). Not all the way, so the
+  /// screen: the men are [overdrawn], so at the director's stride their
+  /// feet would sweep back faster than the grass goes by (a foot sweeps
+  /// in proportion to the man's drawn height). Not all the way, so the
   /// cadence never drags. At true scale: 1, the director's own stride.
-  double get strideScale => math
-      .pow(math.max(1.0, 0.6 * overdrawn * projection.tilt), 0.75)
-      .toDouble();
+  double get strideScale => math.pow(math.max(1.0, overdrawn), 0.75).toDouble();
 
   /// From this tall (pixels) a figure shows the number on his back too
   /// (his number over his head, on his side's colour, always shows).
@@ -330,20 +333,35 @@ class FigureLayer {
   ) {
     final own = f.players[id];
     final at = own == null ? drawn : motion.place(id, t, own, drawn, cut: _cut);
+    // A man standing, or barely moving, nudged off a neighbour steps
+    // aside on his legs rather than glide (a runner's own run carries it:
+    // he keeps facing the way he runs).
+    final run = director.velocity(i, t);
+    final nudge = own == null ? Offset2.zero : motion.nudgePace(id);
     final v = motion.velocityOf(
       id,
       t,
-      director.velocity(i, t),
+      identical(nudge, Offset2.zero) || run.length > 1.2 ? run : run + nudge,
       at,
       cut: _cut,
     );
     final raw = director.castOf(id, t, f, velocity: v);
+    // Coming to a stop on his legs: how fast he goes a moment on, read
+    // only when he would stop.
+    final stopping =
+        (raw.base == FigureMotion.idle ||
+            raw.base == FigureMotion.keeperReady) &&
+        (motion.shownOf(id)?.gait ?? false) &&
+        motion.shownOf(id) != FigureMotion.idle;
     final (cast, face) = motion.settle(
       id,
       raw,
       raw.face ?? f.facing[id] ?? 0,
       ownFace: f.facing[id],
       strideScale: _strideScale,
+      aheadSpeed: stopping
+          ? director.velocity(i, t + FigureMotionFilter.gaitHold).length
+          : 0,
     );
     return (cast: cast, face: face, at: at);
   }
@@ -371,7 +389,7 @@ class FigureLayer {
     // The number pill over each head, in this frame's pixels: its size on
     // the screen is fixed, so the box the names keep clear of takes it in.
     final pill = pillSizeFor(r0);
-    final pillH = (pill * 1.4 + _pillGap) / zoom;
+    final pillH = (pill * 1.28 + _pillGap) / zoom;
     final pillW = pill * 1.3 / zoom;
     for (final e in drawn.entries) {
       final id = e.key;
@@ -481,13 +499,14 @@ class FigureLayer {
   }
 
   /// The number pill's font size on the screen for a token half-width
-  /// [r0]: 7 px on a phone, about 11 on a tablet, whatever the zoom or
-  /// the size of the man.
+  /// [r0]: 6 px on a phone, about 10 on a tablet, whatever the zoom or
+  /// the size of the man (a touch under the old 7 and 11, so the man
+  /// under it reads first).
   static double pillSizeFor(double r0) =>
-      (r0 * 0.62).clamp(7.0, 12.0).roundToDouble();
+      (r0 * 0.56).clamp(6.0, 11.0).roundToDouble();
 
   /// The gap (screen pixels) between a man's head and his pill.
-  static const double _pillGap = 1.5;
+  static const double _pillGap = 0.8;
 
   /// Everybody but the man on the ball: a little less colour and light.
   static final Paint _muted = Paint()
@@ -791,13 +810,13 @@ class FigureLayer {
     }
     final head = FigurePainter.headOf(m.skeleton, m.dirFacing, m.h);
     final top = m.c + head;
-    final padX = size * 0.38;
-    final padY = size * 0.2;
+    final padX = size * 0.32;
+    final padY = size * 0.14;
     final w = math.max(tp.width + padX * 2, tp.height + padY * 2);
     final ht = tp.height + padY * 2;
     canvas
       ..save()
-      ..translate(top.dx, top.dy - m.h * 0.12 - _pillGap / z)
+      ..translate(top.dx, top.dy - m.h * 0.07 - _pillGap / z)
       ..scale(1 / z);
     final box = Rect.fromCenter(
       center: Offset(0, -ht / 2),

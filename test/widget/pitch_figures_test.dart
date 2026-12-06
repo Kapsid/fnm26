@@ -291,8 +291,9 @@ void main() {
   });
 
   testWidgets('figures stand to the goals\' scale', (tester) async {
-    // A 1.8 m man is about three quarters of the 2.44 m crossbar, drawn
-    // at the pitch's scale where he stands, as the goals are.
+    // A 1.8 m man drawn 1.3 times true scale: a little under the 2.44 m
+    // crossbar (the goal still the taller), at the pitch's scale where he
+    // stands, as the goals are; the same at every zoom level.
     for (final size in [_phone, _tablet]) {
       final projection = PitchMatchView.projectionFor(size);
       final layer = FigureLayer(
@@ -306,7 +307,9 @@ void main() {
           (projection.toScreenOpen(0, y) -
                   projection.toScreenOpen(0, y, PitchDims.crossbarHeight))
               .distance;
-      expect(layer.heightAt(y) / bar, closeTo(0.74, 0.04));
+      final ratio = layer.heightAt(y) / bar;
+      expect(ratio, inInclusiveRange(0.9, 0.98));
+      expect(ratio, closeTo(1.8 * FigureLayer.trueScale / 2.44, 0.02));
       expect(layer.heightAt(0), lessThan(layer.heightAt(PitchDims.width)));
       // The ball to his scale, never under its smallest on the screen.
       final ball = layer.ballRadiusAt(y) * 2 / layer.heightAt(y);

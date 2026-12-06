@@ -826,10 +826,7 @@ class _OpenShotPlan extends _Plan {
     // window: struck at the plain deadline it went in with the next moment
     // already under way, the call given away by the restart.
     final check = shot.checked ? _Shot._checkTail : 0.0;
-    return end -
-        flight -
-        check -
-        (assister != null && !delivered ? 0.55 : 0);
+    return end - flight - check - (assister != null && !delivered ? 0.55 : 0);
   }
 
   bool lateCut = false;
@@ -1811,7 +1808,21 @@ class _OpenShotPlan extends _Plan {
         final far = p.distanceTo(zone) > _assistReach - 2;
         return (target: p + (zone - p).unit * 4, maxSpeed: far ? 5.5 : 3);
       }
-      if (car == id) return (target: now.players[id]!, maxSpeed: 1.5);
+      if (car == id) {
+        // On the ball to cross it in (or a header's set-up man), waiting
+        // for the run: on down his flank toward the byline at a jog, then
+        // in along it, never standing on it. Stood on it, the lead-up to
+        // a goal froze for up to 1.75 s (goal_lead_up_scan_test).
+        final p = now.players[id]!;
+        final d = depthOf(p), l = latOf(p);
+        final out = l >= 0 ? 1.0 : -1.0;
+        return (
+          target: d < 95
+              ? at(math.min(d + 4, 96), (l + out * 1.5).clamp(-31.0, 31.0))
+              : at(d, l - out * 3),
+          maxSpeed: 3,
+        );
+      }
       if (f != null && f.toId == id) return null;
       if (id == crosser) {
         final p = now.players[id]!;

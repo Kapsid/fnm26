@@ -1626,7 +1626,13 @@ class FigureDirector {
 ///   change capped ([maxAccel]);
 /// - his gait held until a new one has lasted [gaitHold] (among idle,
 ///   walk, jog, run, sprint, side-steps, backpedal; anything else shows at
-///   once);
+///   once), but never while it plainly no longer fits his speed: a man
+///   standing who sets off ([_setsOff]), a running man who has stopped
+///   ([_stopped]) or a walk at a run's pace ([_outruns]) changes at once,
+///   so nobody glides with his legs still or runs on the spot (owner,
+///   2026-12);
+/// - a declutter nudge ([place]) walked, not slid: its pace counts in the
+///   velocity his gait is chosen by;
 /// - his stride counted from the ground he covers, so the phase never
 ///   jumps as one gait hands over to the next, at a stride `strideScale`
 ///   times the director's: the figures are drawn bigger than the pitch,
@@ -1665,8 +1671,17 @@ class FigureMotionFilter {
   /// at 30 m/s for a tenth of a second, legs still.
   static const double nudgeOut = 2.5, nudgeBack = 6;
 
+  /// From this speed (m/s) a man shown standing sets off at once.
+  static const double _setsOff = 0.6;
+
+  /// Under this speed (m/s) a man shown on a run or a sprint has stopped.
+  static const double _stopped = 1.4;
+
+  /// Over this speed (m/s) a walk is a run's pace, shown at once.
+  static const double _outruns = 3.2;
+
   final Map<int, _Track> _tracks = {};
-  final Map<int, (double, Offset2)> _nudges = {};
+  final Map<int, (double, Offset2, Offset2)> _nudges = {};
 
   /// Forgets everybody.
   void reset() {
@@ -1686,16 +1701,28 @@ class FigureMotionFilter {
     final want = drawn - script;
     final had = _nudges[id];
     var n = want;
+    var pace = Offset2.zero;
     if (had != null && !cut) {
       final dt = t - had.$1;
       if (dt >= 0 && dt <= resetGap) {
         final rate = want.length < had.$2.length ? nudgeBack : nudgeOut;
         n = had.$2 + (want - had.$2).capped(rate * dt);
+        // A repaint of the same instant keeps the pace it had.
+        if (dt > 1e-6) {
+          final d = n - had.$2;
+          pace = d.x == 0 && d.y == 0 ? Offset2.zero : d * (1 / dt);
+        } else {
+          pace = had.$3;
+        }
       }
     }
-    _nudges[id] = (t, n);
+    _nudges[id] = (t, n, pace);
     return script + n;
   }
+
+  /// How fast [id]'s declutter nudge moves him this frame (m/s, pitch):
+  /// on top of his own running, what his legs have to cover (see [place]).
+  Offset2 nudgePace(int id) => _nudges[id]?.$3 ?? Offset2.zero;
 
   /// The velocity [id]'s gait is chosen by at [t], from the script's own
   /// [raw], with him drawn at [at]. Call it first for him in each frame:
@@ -1743,6 +1770,24 @@ class FigureMotionFilter {
     FigureMotion.brake,
   };
 
+  static const Set<FigureMotion> _stances = {
+    FigureMotion.idle,
+    FigureMotion.keeperReady,
+  };
+
+  static const Set<FigureMotion> _moving = {
+    FigureMotion.walk,
+    FigureMotion.jog,
+    FigureMotion.run,
+    FigureMotion.sprint,
+    FigureMotion.backpedal,
+    FigureMotion.shuffle,
+    FigureMotion.keeperShuffle,
+  };
+
+  /// What [id] was last shown doing (null: nothing yet, or afresh).
+  FigureMotion? shownOf(int id) => _tracks[id]?.shown;
+
   /// The gaits run facing the way he goes.
   static const Set<FigureMotion> _runs = {
     FigureMotion.walk,
@@ -1781,6 +1826,7 @@ class FigureMotionFilter {
     double rawFace, {
     double? ownFace,
     double strideScale = 1,
+    double aheadSpeed = 0,
   }) {
     final tr = _tracks[id];
     if (tr == null) return (raw, rawFace);
@@ -1799,12 +1845,23 @@ class FigureMotionFilter {
     if (dt <= 0) return (last, tr.face);
     tr.dt = 0;
     // The gait, held.
-    final want = raw.base;
+    var want = raw.base;
     final was = tr.shown!;
     var shown = was;
+    // About to move off again ([aheadSpeed]): he keeps his legs going
+    // through the pause rather than stand for a beat and glide off.
+    if (_stances.contains(want) &&
+        _moving.contains(was) &&
+        aheadSpeed > _setsOff) {
+      want = was;
+    }
     if (want == was) {
       tr.pending = null;
     } else if (!_locomotion.contains(want) || !_locomotion.contains(was)) {
+      shown = want;
+      tr.pending = null;
+    } else if (tr.shownFor >= gaitHold && _misfits(was, tr.vel.length)) {
+      // The gait shown no longer fits him at all: no hold.
       shown = want;
       tr.pending = null;
     } else if (tr.pending != want) {
@@ -1819,6 +1876,7 @@ class FigureMotionFilter {
       }
     }
     if (want == shown) tr.side = raw.baseSide;
+    tr.shownFor = shown == was ? tr.shownFor + dt : 0;
     tr.shown = shown;
     // Its phase: strides covered on a gait, the director's clock on a
     // stance (an idle, a celebration in place).
@@ -1855,6 +1913,16 @@ class FigureMotionFilter {
     return (out, tr.face);
   }
 
+  /// Whether gait [m] plainly misfits a man going at [speed] (m/s): legs
+  /// still while he moves, running on the spot, or walking at a run. Only
+  /// asked of a gait shown for [gaitHold] at least, so none flickers.
+  static bool _misfits(FigureMotion m, double speed) => switch (m) {
+    FigureMotion.idle || FigureMotion.keeperReady => speed > _setsOff,
+    FigureMotion.run || FigureMotion.sprint => speed < _stopped,
+    FigureMotion.walk => speed > _outruns,
+    _ => false,
+  };
+
   static FigureCast _with(
     FigureCast raw,
     FigureMotion base,
@@ -1885,6 +1953,10 @@ class _Track {
   double dt = 0;
   double moved = 0;
   FigureMotion? shown;
+
+  /// How long (seconds) [shown] has shown: afresh, as long as need be
+  /// (there was nothing before it to flicker back from).
+  double shownFor = FigureMotionFilter.gaitHold;
   FigureMotion? pending;
   double pendingFor = 0;
   int side = 1;

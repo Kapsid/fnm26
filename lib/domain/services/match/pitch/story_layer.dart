@@ -754,7 +754,21 @@ const double _keeperBallSettle = 0.9;
 /// before it plays it for a team-mate to lose in a challenge (see
 /// `_keeperDuel`), rather than to one who would have to lose it at once.
 const double _duelAhead = 3.5;
+
+/// The furthest out a keeper is let go in open play when he comes for a
+/// ball played to him (sweeping up a through ball, a back-pass).
 const double _keeperMaxDepth = 24.5;
+
+/// The furthest out a keeper goes in open play otherwise: the edge of his
+/// area and a stride, for a ball claimed there (owner, 2026-12: keepers
+/// left their box for no reason).
+const double _keeperBoxDepth = _area + 1.5;
+
+/// How much room (metres) the men who are not pressing it leave the ball
+/// in open play: its side's team-mates offer a pass from a little off it,
+/// the other side's hold their places in the block. Only the pressers
+/// (one or two) go to it (owner, 2026-12: everybody bunched round it).
+const double _ballRoomFor = 7, _ballRoomAgainst = 9;
 
 /// The nearest his own goal line an outfield man is sent in a staged
 /// moment that does not name him.
@@ -762,7 +776,7 @@ const double _lineFloor = 7;
 
 /// The furthest out a keeper's place in the shape goes, the ball at the
 /// far end: inside his area, at home.
-const double _keeperHome = 14;
+const double _keeperHome = 12.5;
 
 /// Where a man walking off leaves the picture: this far inside the line.
 const double _edge = 0.5;
@@ -3247,12 +3261,9 @@ class _Builder {
         agents[c].slot == sides[agents[c].side].gkSlot &&
         xToDepth(agents[c].pos.x, _dir(agents[c].side, minute)) <= _area;
     if (!inWindow && engage && !keeperHolds) {
-      // A high press hunts in twos and threes; anything less sends one.
-      final n = defPress >= 85
-          ? 3
-          : defPress >= 60
-          ? 2
-          : 1;
+      // A high press hunts in twos; anything less sends one. Never more:
+      // the rest keep the block's shape (see [_ballRoomAgainst]).
+      final n = defPress >= 60 ? 2 : 1;
       final cand =
           [
             for (final a in agents)
@@ -3269,6 +3280,7 @@ class _Builder {
         pressers.add(a.index);
       }
     }
+    _clearBallRoom(anchors, pressers, ball, owner);
 
     final present = [
       for (final a in agents)
@@ -3380,8 +3392,13 @@ class _Builder {
           (!inWindow || !activeWindow!.actors.contains(a.id))) {
         // No snapping back: a keeper beyond his reach (back from a moment,
         // or a man just sent in goal) is only kept from going further.
+        // His reach is his area, but for a ball played to him.
         final dir = _dir(a.side, minute);
-        final limit = math.max(_keeperMaxDepth, xToDepth(a.pos.x, dir));
+        final sweeping = flight?.toActor == a.index || carrier == a.index;
+        final limit = math.max(
+          sweeping ? _keeperMaxDepth : _keeperBoxDepth,
+          xToDepth(a.pos.x, dir),
+        );
         if (xToDepth(p.x, dir) > limit) p = Offset2(depthToX(limit, dir), p.y);
       }
       proposed[a.index] = p;
@@ -3423,6 +3440,48 @@ class _Builder {
     // Camera: after the ball, gently.
     final camTarget = ballAfter.x.clamp(30.0, 75.0);
     cameraX += (camTarget - cameraX).clamp(-10 * dt, 10 * dt);
+  }
+
+  /// Eases every man's place in the shape ([anchors]) off the ball: in
+  /// open play only the [pressers] (and the man on it) go to it, the rest
+  /// keep [_ballRoomFor] (his team-mates, [owner]'s side) or
+  /// [_ballRoomAgainst] (the other side's) from it, stepping across, so a
+  /// back line holds its depth. Keepers keep their places, and so does
+  /// everyone while the ball is in a penalty area (a scramble).
+  void _clearBallRoom(
+    Map<int, Offset2> anchors,
+    Set<int> pressers,
+    Offset2 ball,
+    int? owner,
+  ) {
+    const l = PitchDims.length, w = PitchDims.width;
+    final inBox =
+        (ball.x < _area || ball.x > l - _area) &&
+        (ball.y - w / 2).abs() < PitchDims.boxHalfWidth;
+    if (inBox) return;
+    anchors.updateAll((i, p) {
+      if (pressers.contains(i) || carrier == i) return p;
+      final a = agents[i];
+      if (a.slot == null || a.slot == sides[a.side].gkSlot) return p;
+      final room = a.side == owner ? _ballRoomFor : _ballRoomAgainst;
+      final dx = p.x - ball.x, dy = p.y - ball.y;
+      if (dx * dx + dy * dy >= room * room) return p;
+      if (dx.abs() < room - 0.5) {
+        // Across, holding his depth: to the side of the ball he is on (in
+        // field of it on a touchline).
+        final across = math.sqrt(room * room - dx * dx);
+        var sign = dy > 0 || (dy == 0 && ball.y < w / 2) ? 1.0 : -1.0;
+        var y = ball.y + sign * across;
+        if (y < 1.5 || y > w - 1.5) {
+          sign = -sign;
+          y = ball.y + sign * across;
+        }
+        if (y >= 1.5 && y <= w - 1.5) return Offset2(p.x, y);
+      }
+      // Straight out from it.
+      final off = dx == 0 && dy == 0 ? const Offset2(1, 0) : Offset2(dx, dy);
+      return _clampPitch(ball + off.unit * room);
+    });
   }
 
   (Offset2, double, int) _drive(

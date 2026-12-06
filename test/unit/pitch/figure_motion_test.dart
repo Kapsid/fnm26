@@ -349,19 +349,27 @@ void main() {
     expect(c.face, a.face);
   });
 
-  test('figures, ball and pitch in proportion: true to the goals', () {
+  test('figures, ball and pitch in proportion: a touch over true scale', () {
     final layer = layerOf()..beginFrame(0);
-    // At true scale: a man three quarters of the crossbar's height,
-    // wherever he stands; on a 390 phone at 1x 3.5 to 5.5 px tall.
+    // 1.3 times true scale: a man a little under the crossbar's height
+    // (the goal still the taller), wherever he stands; on a 390 phone at
+    // 1x 4.5 to 7 px tall.
     for (final y in [0.0, PitchDims.width / 2, PitchDims.width]) {
       final bar =
           PitchDims.crossbarHeight *
           layer.projection.pxPerMetreAt(y) *
           layer.projection.tilt;
-      expect(layer.heightAt(y) / bar, closeTo(1.8 / 2.44, 0.01));
+      final ratio = layer.heightAt(y) / bar;
+      expect(ratio, closeTo(1.8 * 1.3 / 2.44, 0.01));
+      expect(ratio, inInclusiveRange(0.9, 0.98));
     }
-    expect(layer.overdrawn, closeTo(1, 1e-9));
-    expect(layer.heightAt(PitchDims.width / 2), inInclusiveRange(3.5, 5.5));
+    expect(layer.overdrawn, closeTo(FigureLayer.trueScale, 1e-9));
+    expect(FigureLayer.trueScale, inInclusiveRange(1.25, 1.4));
+    expect(layer.heightAt(PitchDims.width / 2), inInclusiveRange(4.5, 7));
+    // The legs take the bigger man's longer stride, so his feet keep to
+    // the grass.
+    expect(layer.strideScale, greaterThan(1));
+    expect(layer.strideScale, lessThanOrEqualTo(FigureLayer.trueScale));
     // The ball to his scale (0.14 of him), never under its floor on the
     // screen, which holds at every zoom.
     for (final zoom in [1.0, 1.5, 2.0, 2.25]) {
@@ -391,7 +399,7 @@ void main() {
     for (final size in const [Size(390, 280), Size(1194, 834)]) {
       final r0 = ActorsPainter.tokenRadiusFor(size);
       final pill = FigureLayer.pillSizeFor(r0);
-      expect(pill, inInclusiveRange(7, 12));
+      expect(pill, inInclusiveRange(6, 11));
       // The names: the same on the screen at 1x, 1.5x and 2x, whatever the
       // men's size.
       final at1 = ActorsPainter.nameSizeAt(size, 1);

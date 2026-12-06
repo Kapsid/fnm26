@@ -66,17 +66,16 @@ void main() {
     expect(await const PitchZoomStore().load(), PitchZoom.x1);
   });
 
-  test('levels: 1, 1.5, 2 on a phone; a tablet a little less close', () {
+  test('levels: 1, 1.5, 2 on a phone and on a tablet, as labelled', () {
     const phone = Size(390, 280), tablet = Size(1194, 600);
     expect([for (final z in PitchZoom.values) z.magFor(phone)], [1, 1.5, 2]);
-    expect(
-      [for (final z in PitchZoom.values) z.magFor(tablet)],
-      [
-        1,
-        1.25,
-        1.5,
-      ],
-    );
+    expect([for (final z in PitchZoom.values) z.magFor(tablet)], [1, 1.5, 2]);
+    for (final z in PitchZoom.values) {
+      final shown = double.parse(
+        z.label('en').replaceAll(RegExp('[\u2066\u2069\u00D7]'), ''),
+      );
+      expect(z.magFor(tablet), shown, reason: 'tablet ${z.name}');
+    }
     String plain(String s) => s.replaceAll(RegExp('[\u2066\u2069]'), '');
     expect(plain(PitchZoom.x15.label('en')), '1.5\u00D7');
     expect(plain(PitchZoom.x15.label('de')), '1,5\u00D7');
