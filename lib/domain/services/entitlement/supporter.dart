@@ -35,11 +35,11 @@ enum SupporterPack {
   /// Every nation's colour theme (Default is always free). EUR 0.99.
   themes(99),
 
-  /// Every score bug style and the retro TV filter. EUR 1.99.
-  broadcast(199),
+  /// Every score bug style and the retro TV filter. EUR 0.99.
+  broadcast(99),
 
-  /// The full kit designer and five saved sets. EUR 1.99.
-  kits(199),
+  /// The full kit designer and five saved sets. EUR 0.99.
+  kits(99),
 
   /// Legend cards, every frame, the album and sharing. EUR 0.99.
   cards(99);

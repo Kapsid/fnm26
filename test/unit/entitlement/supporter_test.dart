@@ -37,14 +37,14 @@ void main() {
       expect(SupporterProducts.packOf('com.fnm.fnm.supporter.pack.x'), isNull);
     });
 
-    test('prices: €0.99 or €1.99, nothing higher', () {
+    test('prices: every pack €0.99', () {
       expect(
         {for (final p in SupporterPack.values) p: p.euroPrice},
         {
           SupporterPack.supporter: '€0.99',
           SupporterPack.themes: '€0.99',
-          SupporterPack.broadcast: '€1.99',
-          SupporterPack.kits: '€1.99',
+          SupporterPack.broadcast: '€0.99',
+          SupporterPack.kits: '€0.99',
           SupporterPack.cards: '€0.99',
         },
       );
@@ -443,7 +443,7 @@ void main() {
       final c = launch();
       final found = await c.read(supporterServiceProvider).products();
       expect(found.keys.toSet(), SupporterProducts.all.toSet());
-      expect(found[kits]!.price, '€1.99');
+      expect(found[kits]!.price, '€0.99');
     });
 
     test('no store: no listings, no throw', () async {

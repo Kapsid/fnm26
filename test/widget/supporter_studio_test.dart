@@ -112,31 +112,34 @@ void main() {
       expect(find.textContaining('Supporter'), findsNothing);
     });
 
-    testWidgets('with Unlimited, Settings lists the Studio, badge beside it', (
-      tester,
-    ) async {
-      await tester.pumpApp(
-        const SettingsScreen(),
-        overrides: [
-          premiumUnlockedProvider.overrideWith((ref) => true),
-          supporterOwnedPacksProvider.overrideWithValue(const [
-            SupporterPack.kits,
-          ]),
-        ],
-      );
-      await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(
-        find.byKey(StudioSettingsRow.rowKey),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      expect(find.byKey(StudioSettingsRow.rowKey), findsOneWidget);
-      expect(
-        find.byKey(SupporterTag.keyFor(SupporterPack.kits)),
-        findsOneWidget,
-      );
-      expect(find.text('KITMAN'), findsOneWidget);
-    });
+    testWidgets(
+      'with Unlimited, Settings lists the Studio, no badge beside it',
+      (
+        tester,
+      ) async {
+        await tester.pumpApp(
+          const SettingsScreen(),
+          overrides: [
+            premiumUnlockedProvider.overrideWith((ref) => true),
+            supporterOwnedPacksProvider.overrideWithValue(const [
+              SupporterPack.kits,
+            ]),
+          ],
+        );
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.byKey(StudioSettingsRow.rowKey),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(find.byKey(StudioSettingsRow.rowKey), findsOneWidget);
+        // The badge shows on the manager's card and share cards only.
+        expect(
+          find.byKey(SupporterTag.keyFor(SupporterPack.kits)),
+          findsNothing,
+        );
+      },
+    );
 
     testWidgets('a stray link without Unlimited finds an empty page', (
       tester,
@@ -158,8 +161,7 @@ void main() {
     ) async {
       await pumpStudio(tester, toggles: false, products: allProducts());
       expect(find.byType(SupporterTicket), findsNWidgets(5));
-      expect(find.text('€0.99'), findsNWidgets(3));
-      expect(find.text('€1.99'), findsNWidgets(2));
+      expect(find.text('€0.99'), findsNWidgets(5));
       expect(find.textContaining('€3'), findsNothing);
       for (final p in SupporterPack.values) {
         expect(
@@ -217,8 +219,7 @@ void main() {
       );
       expect(find.text('OWNED'), findsOneWidget);
       expect(find.textContaining('NO. '), findsOneWidget);
-      expect(find.text('€1.99'), findsOneWidget);
-      expect(find.text('€0.99'), findsNWidgets(3));
+      expect(find.text('€0.99'), findsNWidgets(4));
       expect(
         find.ancestor(
           of: find.byKey(SupporterTicket.keyFor(SupporterPack.kits)),
@@ -315,8 +316,7 @@ void main() {
       expect(find.byType(SupporterTicket), findsNWidgets(5));
       expect(find.byType(Switch), findsNWidgets(5));
       expect(find.text('OFF'), findsNWidgets(5));
-      expect(find.text('€0.99'), findsNWidgets(3));
-      expect(find.text('€1.99'), findsNWidgets(2));
+      expect(find.text('€0.99'), findsNWidgets(5));
       expect(find.byKey(StudioSupportTab.testNoteKey), findsOneWidget);
       expect(find.byKey(StudioSupportTab.restoreKey), findsNothing);
       expect(find.byKey(StudioSupportTab.noPricesKey), findsNothing);

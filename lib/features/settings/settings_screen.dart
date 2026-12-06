@@ -26,7 +26,6 @@ import 'package:fnm/features/paywall/paywall_sheet.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
 import 'package:fnm/features/settings/backups_card.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
-import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -724,8 +723,6 @@ class StudioSettingsRow extends ConsumerWidget {
               Flexible(
                 child: Text(l.studioTitle, style: AppTypography.bodyMedium),
               ),
-              const SizedBox(width: AppSpacing.sm),
-              const OwnSupporterTag(dense: true),
             ],
           ),
           subtitle: Text(

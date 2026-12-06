@@ -385,7 +385,6 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                     code: nation?.code ?? '??',
                     nationName: nation?.name ?? '…',
                     managerName: hub.career.managerName,
-                    supporter: ref.watch(supporterBadgeProvider),
                     date: date,
                     rank: playerRank?.rank,
                     movement: playerRank?.movement ?? 0,

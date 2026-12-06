@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/profanity/profanity_filter.dart';
 import 'package:fnm/features/federation/staff_card.dart';
 import 'package:fnm/features/manager/manager_age_widgets.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
+import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -115,11 +116,21 @@ class _NameCard extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.titleMedium,
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.titleMedium,
+                      ),
+                    ),
+                    // The supporter badge lives here and on share cards
+                    // only (owner, 2026-12-06).
+                    const SizedBox(width: AppSpacing.sm),
+                    const OwnSupporterTag(dense: true),
+                  ],
                 ),
                 if (age case final a?) ...[
                   Text(
