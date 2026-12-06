@@ -21729,4 +21729,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'Bonus del edificio +$percent% a la probabilidad de oferta. Se reduce sin financiación.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'Fija el precio de las entradas';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Elige cuánto pagan los aficionados en los partidos en casa de este ciclo';
+
+  @override
+  String get ticketPricingTitle => 'Precio de las entradas';
+
+  @override
+  String get ticketPricingIntro =>
+      'Fija cuánto pagan los aficionados en los partidos en casa de este ciclo antes de que empiece la temporada.';
+
+  @override
+  String get ticketPricingNextHome => 'Próximo partido en casa';
+
+  @override
+  String get ticketPricingNoHomeMatch =>
+      'Todavía no hay ningún partido en casa programado.';
+
+  @override
+  String get ticketPricingLater =>
+      'Puedes cambiar el precio cuando quieras desde los estadios.';
+
+  @override
+  String get ticketPricingConfirm => 'Confirmar precios';
 }

@@ -5457,5 +5457,13 @@
   "studioCardsRibbonCentury": "Cent sélections",
   "studioCardsRibbonInternational": "International depuis {year}",
   "studioCardsRibbonProspect": "Un pour l’avenir",
-  "financesNaturalisationBuildingBonus": "Bonus du bâtiment +{percent} % sur les chances d’offre. Il s’érode sans financement."
+  "financesNaturalisationBuildingBonus": "Bonus du bâtiment +{percent} % sur les chances d’offre. Il s’érode sans financement.",
+  "hubEventTicketPricing": "Fixez le prix des billets",
+  "hubEventTicketPricingSub": "Choisissez ce que paient les supporters aux matchs à domicile de ce cycle",
+  "ticketPricingTitle": "Prix des billets",
+  "ticketPricingIntro": "Fixez ce que paient les supporters aux matchs à domicile de ce cycle avant le début de la saison.",
+  "ticketPricingNextHome": "Prochain match à domicile",
+  "ticketPricingNoHomeMatch": "Aucun match à domicile n'est encore prévu.",
+  "ticketPricingLater": "Vous pouvez changer le prix à tout moment depuis les stades.",
+  "ticketPricingConfirm": "Confirmer les prix"
 }

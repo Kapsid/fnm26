@@ -21603,4 +21603,31 @@ class AppLocalizationsSv extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'Byggnadsbonus +$percent% på chansen till ett erbjudande. Minskar utan finansiering.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'Sätt biljettpriserna';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Välj vad fansen betalar på hemmamatcherna den här cykeln';
+
+  @override
+  String get ticketPricingTitle => 'Biljettpriser';
+
+  @override
+  String get ticketPricingIntro =>
+      'Sätt vad fansen betalar på hemmamatcherna den här cykeln innan säsongen börjar.';
+
+  @override
+  String get ticketPricingNextHome => 'Nästa hemmamatch';
+
+  @override
+  String get ticketPricingNoHomeMatch => 'Ingen hemmamatch inplanerad än.';
+
+  @override
+  String get ticketPricingLater =>
+      'Du kan ändra priset när som helst från arenorna.';
+
+  @override
+  String get ticketPricingConfirm => 'Bekräfta priserna';
 }

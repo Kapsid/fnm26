@@ -5457,5 +5457,13 @@
   "studioCardsRibbonCentury": "Hundert Länderspiele",
   "studioCardsRibbonInternational": "Nationalspieler seit {year}",
   "studioCardsRibbonProspect": "Einer für die Zukunft",
-  "financesNaturalisationBuildingBonus": "Gebäudebonus +{percent}% auf die Angebotschance. Sinkt ohne Finanzierung."
+  "financesNaturalisationBuildingBonus": "Gebäudebonus +{percent}% auf die Angebotschance. Sinkt ohne Finanzierung.",
+  "hubEventTicketPricing": "Ticketpreise festlegen",
+  "hubEventTicketPricingSub": "Bestimme, was die Fans bei den Heimspielen dieses Zyklus zahlen",
+  "ticketPricingTitle": "Ticketpreise",
+  "ticketPricingIntro": "Lege fest, was die Fans bei den Heimspielen dieses Zyklus zahlen, bevor die Saison beginnt.",
+  "ticketPricingNextHome": "Nächstes Heimspiel",
+  "ticketPricingNoHomeMatch": "Noch kein Heimspiel angesetzt.",
+  "ticketPricingLater": "Du kannst den Preis jederzeit bei den Stadien ändern.",
+  "ticketPricingConfirm": "Preise bestätigen"
 }

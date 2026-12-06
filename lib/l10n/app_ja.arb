@@ -5457,5 +5457,13 @@
   "studioCardsRibbonCentury": "100試合出場",
   "studioCardsRibbonInternational": "{year}年から代表",
   "studioCardsRibbonProspect": "未来の星",
-  "financesNaturalisationBuildingBonus": "施設ボーナス: オファー確率+{percent}%。資金がないと低下します。"
+  "financesNaturalisationBuildingBonus": "施設ボーナス: オファー確率+{percent}%。資金がないと低下します。",
+  "hubEventTicketPricing": "チケット価格を決める",
+  "hubEventTicketPricingSub": "このサイクルのホーム戦でファンが払う額を選ぶ",
+  "ticketPricingTitle": "チケット価格",
+  "ticketPricingIntro": "シーズンが始まる前に、このサイクルのホーム戦でファンが払う額を決めましょう。",
+  "ticketPricingNextHome": "次のホーム戦",
+  "ticketPricingNoHomeMatch": "まだホーム戦の予定はありません。",
+  "ticketPricingLater": "価格はスタジアム画面からいつでも変更できます。",
+  "ticketPricingConfirm": "価格を確定"
 }

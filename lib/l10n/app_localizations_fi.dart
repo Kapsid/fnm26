@@ -21689,4 +21689,31 @@ class AppLocalizationsFi extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'Rakennuksen bonus +$percent % tarjouksen todennäköisyyteen. Hiipuu ilman rahoitusta.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'Aseta lippujen hinnat';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Valitse, mitä fanit maksavat tämän syklin kotiotteluista';
+
+  @override
+  String get ticketPricingTitle => 'Lippujen hinnat';
+
+  @override
+  String get ticketPricingIntro =>
+      'Aseta, mitä fanit maksavat tämän syklin kotiotteluista, ennen kuin kausi alkaa.';
+
+  @override
+  String get ticketPricingNextHome => 'Seuraava kotiottelu';
+
+  @override
+  String get ticketPricingNoHomeMatch => 'Kotiottelua ei ole vielä sovittu.';
+
+  @override
+  String get ticketPricingLater =>
+      'Voit muuttaa hintaa milloin tahansa stadionien sivulta.';
+
+  @override
+  String get ticketPricingConfirm => 'Vahvista hinnat';
 }

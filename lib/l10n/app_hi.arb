@@ -5457,5 +5457,13 @@
   "studioCardsRibbonCentury": "सौ अंतरराष्ट्रीय मैच",
   "studioCardsRibbonInternational": "{year} से अंतरराष्ट्रीय",
   "studioCardsRibbonProspect": "भविष्य का सितारा",
-  "financesNaturalisationBuildingBonus": "इमारत बोनस: पेशकश की संभावना में +{percent}%. फंडिंग के बिना घटता है."
+  "financesNaturalisationBuildingBonus": "इमारत बोनस: पेशकश की संभावना में +{percent}%. फंडिंग के बिना घटता है.",
+  "hubEventTicketPricing": "टिकट की कीमतें तय करें",
+  "hubEventTicketPricingSub": "चुनें कि इस चक्र के घरेलू मैचों में प्रशंसक कितना चुकाएँ",
+  "ticketPricingTitle": "टिकट की कीमतें",
+  "ticketPricingIntro": "सीज़न शुरू होने से पहले तय करें कि इस चक्र के घरेलू मैचों में प्रशंसक कितना चुकाएँ।",
+  "ticketPricingNextHome": "अगला घरेलू मैच",
+  "ticketPricingNoHomeMatch": "अभी कोई घरेलू मैच तय नहीं है।",
+  "ticketPricingLater": "आप स्टेडियम पेज से कभी भी कीमत बदल सकते हैं।",
+  "ticketPricingConfirm": "कीमतें पक्की करें"
 }

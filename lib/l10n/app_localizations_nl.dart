@@ -21713,4 +21713,31 @@ class AppLocalizationsNl extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'Gebouwbonus +$percent% op de kans op een aanbod. Neemt af zonder financiering.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'Stel de ticketprijzen vast';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Kies wat fans betalen bij de thuiswedstrijden van deze cyclus';
+
+  @override
+  String get ticketPricingTitle => 'Ticketprijzen';
+
+  @override
+  String get ticketPricingIntro =>
+      'Stel vast wat fans betalen bij de thuiswedstrijden van deze cyclus voordat het seizoen begint.';
+
+  @override
+  String get ticketPricingNextHome => 'Volgende thuiswedstrijd';
+
+  @override
+  String get ticketPricingNoHomeMatch => 'Nog geen thuiswedstrijd gepland.';
+
+  @override
+  String get ticketPricingLater =>
+      'Je kunt de prijs altijd aanpassen via de stadions.';
+
+  @override
+  String get ticketPricingConfirm => 'Prijzen bevestigen';
 }

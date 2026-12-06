@@ -5457,5 +5457,13 @@
   "studioCardsRibbonCentury": "Hundrede landskampe",
   "studioCardsRibbonInternational": "Landsholdsspiller siden {year}",
   "studioCardsRibbonProspect": "En til fremtiden",
-  "financesNaturalisationBuildingBonus": "Bygningsbonus +{percent} % til chancen for et tilbud. Falder uden finansiering."
+  "financesNaturalisationBuildingBonus": "Bygningsbonus +{percent} % til chancen for et tilbud. Falder uden finansiering.",
+  "hubEventTicketPricing": "Fastsæt billetpriserne",
+  "hubEventTicketPricingSub": "Vælg, hvad fansene betaler til denne cyklus' hjemmekampe",
+  "ticketPricingTitle": "Billetpriser",
+  "ticketPricingIntro": "Fastsæt, hvad fansene betaler til denne cyklus' hjemmekampe, før sæsonen begynder.",
+  "ticketPricingNextHome": "Næste hjemmekamp",
+  "ticketPricingNoHomeMatch": "Ingen hjemmekamp planlagt endnu.",
+  "ticketPricingLater": "Du kan ændre prisen når som helst fra stadionerne.",
+  "ticketPricingConfirm": "Bekræft priserne"
 }

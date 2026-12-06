@@ -5457,5 +5457,13 @@
   "studioCardsRibbonCentury": "Sto nastupa",
   "studioCardsRibbonInternational": "Reprezentativac od {year}",
   "studioCardsRibbonProspect": "Nada za budućnost",
-  "financesNaturalisationBuildingBonus": "Bonus zgrade +{percent}% na šansu za ponudu. Slabi bez financiranja."
+  "financesNaturalisationBuildingBonus": "Bonus zgrade +{percent}% na šansu za ponudu. Slabi bez financiranja.",
+  "hubEventTicketPricing": "Odredite cijene ulaznica",
+  "hubEventTicketPricingSub": "Odaberite koliko navijači plaćaju domaće utakmice ovog ciklusa",
+  "ticketPricingTitle": "Cijene ulaznica",
+  "ticketPricingIntro": "Odredite koliko navijači plaćaju domaće utakmice ovog ciklusa prije početka sezone.",
+  "ticketPricingNextHome": "Sljedeća domaća utakmica",
+  "ticketPricingNoHomeMatch": "Još nije zakazana nijedna domaća utakmica.",
+  "ticketPricingLater": "Cijenu možete promijeniti bilo kada na stranici stadiona.",
+  "ticketPricingConfirm": "Potvrdi cijene"
 }

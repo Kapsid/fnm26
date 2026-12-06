@@ -5457,5 +5457,13 @@
   "studioCardsRibbonCentury": "Seratus penampilan",
   "studioCardsRibbonInternational": "Pemain kebangsaan sejak {year}",
   "studioCardsRibbonProspect": "Bintang masa depan",
-  "financesNaturalisationBuildingBonus": "Bonus bangunan +{percent}% kepada peluang tawaran. Merosot tanpa dana."
+  "financesNaturalisationBuildingBonus": "Bonus bangunan +{percent}% kepada peluang tawaran. Merosot tanpa dana.",
+  "hubEventTicketPricing": "Tetapkan harga tiket",
+  "hubEventTicketPricingSub": "Pilih berapa yang dibayar penyokong di perlawanan laman sendiri kitaran ini",
+  "ticketPricingTitle": "Harga tiket",
+  "ticketPricingIntro": "Tetapkan berapa yang dibayar penyokong di perlawanan laman sendiri kitaran ini sebelum musim bermula.",
+  "ticketPricingNextHome": "Perlawanan laman sendiri seterusnya",
+  "ticketPricingNoHomeMatch": "Belum ada perlawanan laman sendiri dijadualkan.",
+  "ticketPricingLater": "Anda boleh menukar harga bila-bila masa dari stadium.",
+  "ticketPricingConfirm": "Sahkan harga"
 }

@@ -21513,4 +21513,32 @@ class AppLocalizationsId extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'Bonus gedung +$percent% untuk peluang tawaran. Menurun tanpa pendanaan.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'Tetapkan harga tiket';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Pilih berapa yang dibayar suporter di laga kandang siklus ini';
+
+  @override
+  String get ticketPricingTitle => 'Harga tiket';
+
+  @override
+  String get ticketPricingIntro =>
+      'Tetapkan berapa yang dibayar suporter di laga kandang siklus ini sebelum musim dimulai.';
+
+  @override
+  String get ticketPricingNextHome => 'Laga kandang berikutnya';
+
+  @override
+  String get ticketPricingNoHomeMatch =>
+      'Belum ada laga kandang yang dijadwalkan.';
+
+  @override
+  String get ticketPricingLater =>
+      'Kamu bisa mengubah harga kapan saja dari halaman stadion.';
+
+  @override
+  String get ticketPricingConfirm => 'Konfirmasi harga';
 }

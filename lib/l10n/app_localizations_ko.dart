@@ -20891,4 +20891,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return '시설 보너스: 제안 확률 +$percent%. 자금이 없으면 줄어듭니다.';
   }
+
+  @override
+  String get hubEventTicketPricing => '티켓 가격 정하기';
+
+  @override
+  String get hubEventTicketPricingSub => '이번 사이클 홈 경기에서 팬들이 낼 금액을 고르세요';
+
+  @override
+  String get ticketPricingTitle => '티켓 가격';
+
+  @override
+  String get ticketPricingIntro => '시즌이 시작되기 전에 이번 사이클 홈 경기에서 팬들이 낼 금액을 정하세요.';
+
+  @override
+  String get ticketPricingNextHome => '다음 홈 경기';
+
+  @override
+  String get ticketPricingNoHomeMatch => '아직 예정된 홈 경기가 없습니다.';
+
+  @override
+  String get ticketPricingLater => '가격은 경기장 화면에서 언제든지 바꿀 수 있습니다.';
+
+  @override
+  String get ticketPricingConfirm => '가격 확정';
 }

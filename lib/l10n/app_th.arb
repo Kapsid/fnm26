@@ -5457,5 +5457,13 @@
   "studioCardsRibbonCentury": "ร้อยนัด",
   "studioCardsRibbonInternational": "ทีมชาติตั้งแต่ {year}",
   "studioCardsRibbonProspect": "ดาวรุ่งแห่งอนาคต",
-  "financesNaturalisationBuildingBonus": "โบนัสอาคาร +{percent}% ต่อโอกาสได้ข้อเสนอ ลดลงหากไม่มีงบประมาณ"
+  "financesNaturalisationBuildingBonus": "โบนัสอาคาร +{percent}% ต่อโอกาสได้ข้อเสนอ ลดลงหากไม่มีงบประมาณ",
+  "hubEventTicketPricing": "กำหนดราคาตั๋ว",
+  "hubEventTicketPricingSub": "เลือกว่าแฟนบอลจะจ่ายเท่าไรในนัดเหย้าของรอบนี้",
+  "ticketPricingTitle": "ราคาตั๋ว",
+  "ticketPricingIntro": "กำหนดว่าแฟนบอลจะจ่ายเท่าไรในนัดเหย้าของรอบนี้ก่อนฤดูกาลเริ่ม",
+  "ticketPricingNextHome": "นัดเหย้าถัดไป",
+  "ticketPricingNoHomeMatch": "ยังไม่มีนัดเหย้าในตาราง",
+  "ticketPricingLater": "คุณเปลี่ยนราคาได้ทุกเมื่อจากหน้าสนาม",
+  "ticketPricingConfirm": "ยืนยันราคา"
 }

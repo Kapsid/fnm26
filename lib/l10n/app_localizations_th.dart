@@ -21243,4 +21243,30 @@ class AppLocalizationsTh extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'โบนัสอาคาร +$percent% ต่อโอกาสได้ข้อเสนอ ลดลงหากไม่มีงบประมาณ';
   }
+
+  @override
+  String get hubEventTicketPricing => 'กำหนดราคาตั๋ว';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'เลือกว่าแฟนบอลจะจ่ายเท่าไรในนัดเหย้าของรอบนี้';
+
+  @override
+  String get ticketPricingTitle => 'ราคาตั๋ว';
+
+  @override
+  String get ticketPricingIntro =>
+      'กำหนดว่าแฟนบอลจะจ่ายเท่าไรในนัดเหย้าของรอบนี้ก่อนฤดูกาลเริ่ม';
+
+  @override
+  String get ticketPricingNextHome => 'นัดเหย้าถัดไป';
+
+  @override
+  String get ticketPricingNoHomeMatch => 'ยังไม่มีนัดเหย้าในตาราง';
+
+  @override
+  String get ticketPricingLater => 'คุณเปลี่ยนราคาได้ทุกเมื่อจากหน้าสนาม';
+
+  @override
+  String get ticketPricingConfirm => 'ยืนยันราคา';
 }

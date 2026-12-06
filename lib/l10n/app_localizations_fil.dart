@@ -21643,4 +21643,32 @@ class AppLocalizationsFil extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'Bonus ng gusali +$percent% sa tsansa ng alok. Humihina kapag walang pondo.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'Itakda ang presyo ng tiket';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Piliin kung magkano ang babayaran ng fans sa mga home match ng cycle na ito';
+
+  @override
+  String get ticketPricingTitle => 'Presyo ng tiket';
+
+  @override
+  String get ticketPricingIntro =>
+      'Itakda kung magkano ang babayaran ng fans sa mga home match ng cycle na ito bago magsimula ang season.';
+
+  @override
+  String get ticketPricingNextHome => 'Susunod na home match';
+
+  @override
+  String get ticketPricingNoHomeMatch =>
+      'Wala pang naka-iskedyul na home match.';
+
+  @override
+  String get ticketPricingLater =>
+      'Puwede mong baguhin ang presyo anumang oras mula sa mga stadium.';
+
+  @override
+  String get ticketPricingConfirm => 'Kumpirmahin ang presyo';
 }

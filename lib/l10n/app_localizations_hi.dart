@@ -21506,4 +21506,31 @@ class AppLocalizationsHi extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'इमारत बोनस: पेशकश की संभावना में +$percent%. फंडिंग के बिना घटता है.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'टिकट की कीमतें तय करें';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'चुनें कि इस चक्र के घरेलू मैचों में प्रशंसक कितना चुकाएँ';
+
+  @override
+  String get ticketPricingTitle => 'टिकट की कीमतें';
+
+  @override
+  String get ticketPricingIntro =>
+      'सीज़न शुरू होने से पहले तय करें कि इस चक्र के घरेलू मैचों में प्रशंसक कितना चुकाएँ।';
+
+  @override
+  String get ticketPricingNextHome => 'अगला घरेलू मैच';
+
+  @override
+  String get ticketPricingNoHomeMatch => 'अभी कोई घरेलू मैच तय नहीं है।';
+
+  @override
+  String get ticketPricingLater =>
+      'आप स्टेडियम पेज से कभी भी कीमत बदल सकते हैं।';
+
+  @override
+  String get ticketPricingConfirm => 'कीमतें पक्की करें';
 }

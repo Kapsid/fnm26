@@ -21974,4 +21974,32 @@ class AppLocalizationsSr extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'Бонус зграде +$percent% на шансу за понуду. Слаби без финансирања.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'Одредите цене улазница';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Изаберите колико навијачи плаћају домаће утакмице овог циклуса';
+
+  @override
+  String get ticketPricingTitle => 'Цене улазница';
+
+  @override
+  String get ticketPricingIntro =>
+      'Одредите колико навијачи плаћају домаће утакмице овог циклуса пре почетка сезоне.';
+
+  @override
+  String get ticketPricingNextHome => 'Следећа домаћа утакмица';
+
+  @override
+  String get ticketPricingNoHomeMatch =>
+      'Још није заказана ниједна домаћа утакмица.';
+
+  @override
+  String get ticketPricingLater =>
+      'Цену можете променити било када на страници стадиона.';
+
+  @override
+  String get ticketPricingConfirm => 'Потврди цене';
 }

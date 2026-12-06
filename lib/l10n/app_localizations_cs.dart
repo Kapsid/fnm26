@@ -21992,4 +21992,32 @@ class AppLocalizationsCs extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'Bonus budovy +$percent% k šanci na nabídku. Bez financování slábne.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'Stanovte ceny vstupenek';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Vyberte, kolik fanoušci zaplatí za domácí zápasy tohoto cyklu';
+
+  @override
+  String get ticketPricingTitle => 'Ceny vstupenek';
+
+  @override
+  String get ticketPricingIntro =>
+      'Stanovte, kolik fanoušci zaplatí za domácí zápasy tohoto cyklu, než začne sezóna.';
+
+  @override
+  String get ticketPricingNextHome => 'Příští domácí zápas';
+
+  @override
+  String get ticketPricingNoHomeMatch =>
+      'Zatím není naplánován žádný domácí zápas.';
+
+  @override
+  String get ticketPricingLater =>
+      'Cenu můžete kdykoli změnit na stránce stadionů.';
+
+  @override
+  String get ticketPricingConfirm => 'Potvrdit ceny';
 }

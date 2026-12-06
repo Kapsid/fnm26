@@ -21514,4 +21514,32 @@ class AppLocalizationsTr extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'Bina bonusu: teklif şansına +%$percent. Fon verilmezse azalır.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'Bilet fiyatlarını belirle';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Taraftarların bu döngüdeki iç saha maçlarında ne ödeyeceğini seç';
+
+  @override
+  String get ticketPricingTitle => 'Bilet fiyatları';
+
+  @override
+  String get ticketPricingIntro =>
+      'Sezon başlamadan önce taraftarların bu döngüdeki iç saha maçlarında ne ödeyeceğini belirle.';
+
+  @override
+  String get ticketPricingNextHome => 'Sıradaki iç saha maçı';
+
+  @override
+  String get ticketPricingNoHomeMatch =>
+      'Henüz planlanmış bir iç saha maçı yok.';
+
+  @override
+  String get ticketPricingLater =>
+      'Fiyatı istediğin zaman stadyumlar ekranından değiştirebilirsin.';
+
+  @override
+  String get ticketPricingConfirm => 'Fiyatları onayla';
 }

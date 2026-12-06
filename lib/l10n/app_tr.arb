@@ -5457,5 +5457,13 @@
   "studioCardsRibbonCentury": "Yüz maç",
   "studioCardsRibbonInternational": "{year} yılından beri milli",
   "studioCardsRibbonProspect": "Geleceğin yıldızı",
-  "financesNaturalisationBuildingBonus": "Bina bonusu: teklif şansına +%{percent}. Fon verilmezse azalır."
+  "financesNaturalisationBuildingBonus": "Bina bonusu: teklif şansına +%{percent}. Fon verilmezse azalır.",
+  "hubEventTicketPricing": "Bilet fiyatlarını belirle",
+  "hubEventTicketPricingSub": "Taraftarların bu döngüdeki iç saha maçlarında ne ödeyeceğini seç",
+  "ticketPricingTitle": "Bilet fiyatları",
+  "ticketPricingIntro": "Sezon başlamadan önce taraftarların bu döngüdeki iç saha maçlarında ne ödeyeceğini belirle.",
+  "ticketPricingNextHome": "Sıradaki iç saha maçı",
+  "ticketPricingNoHomeMatch": "Henüz planlanmış bir iç saha maçı yok.",
+  "ticketPricingLater": "Fiyatı istediğin zaman stadyumlar ekranından değiştirebilirsin.",
+  "ticketPricingConfirm": "Fiyatları onayla"
 }

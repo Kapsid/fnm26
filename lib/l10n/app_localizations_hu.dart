@@ -21552,4 +21552,31 @@ class AppLocalizationsHu extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'Épületbónusz: +$percent% az ajánlat esélyére. Finanszírozás nélkül csökken.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'Szabd meg a jegyárakat';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Válaszd ki, mennyit fizetnek a szurkolók a ciklus hazai meccsein';
+
+  @override
+  String get ticketPricingTitle => 'Jegyárak';
+
+  @override
+  String get ticketPricingIntro =>
+      'Szabd meg, mennyit fizetnek a szurkolók a ciklus hazai meccsein, mielőtt elindul a szezon.';
+
+  @override
+  String get ticketPricingNextHome => 'Következő hazai meccs';
+
+  @override
+  String get ticketPricingNoHomeMatch => 'Még nincs kiírva hazai meccs.';
+
+  @override
+  String get ticketPricingLater =>
+      'Az árat bármikor módosíthatod a stadionoknál.';
+
+  @override
+  String get ticketPricingConfirm => 'Árak megerősítése';
 }

@@ -21686,4 +21686,32 @@ class AppLocalizationsBg extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'Бонус от сградата +$percent% към шанса за оферта. Намалява без финансиране.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'Определете цените на билетите';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Изберете колко плащат феновете за домакинските мачове през този цикъл';
+
+  @override
+  String get ticketPricingTitle => 'Цени на билетите';
+
+  @override
+  String get ticketPricingIntro =>
+      'Определете колко плащат феновете за домакинските мачове през този цикъл, преди сезонът да започне.';
+
+  @override
+  String get ticketPricingNextHome => 'Следващ домакински мач';
+
+  @override
+  String get ticketPricingNoHomeMatch =>
+      'Все още няма насрочен домакински мач.';
+
+  @override
+  String get ticketPricingLater =>
+      'Можете да промените цената по всяко време от стадионите.';
+
+  @override
+  String get ticketPricingConfirm => 'Потвърдете цените';
 }

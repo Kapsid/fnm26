@@ -21610,4 +21610,31 @@ class AppLocalizationsDa extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'Bygningsbonus +$percent % til chancen for et tilbud. Falder uden finansiering.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'Fastsæt billetpriserne';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Vælg, hvad fansene betaler til denne cyklus\' hjemmekampe';
+
+  @override
+  String get ticketPricingTitle => 'Billetpriser';
+
+  @override
+  String get ticketPricingIntro =>
+      'Fastsæt, hvad fansene betaler til denne cyklus\' hjemmekampe, før sæsonen begynder.';
+
+  @override
+  String get ticketPricingNextHome => 'Næste hjemmekamp';
+
+  @override
+  String get ticketPricingNoHomeMatch => 'Ingen hjemmekamp planlagt endnu.';
+
+  @override
+  String get ticketPricingLater =>
+      'Du kan ændre prisen når som helst fra stadionerne.';
+
+  @override
+  String get ticketPricingConfirm => 'Bekræft priserne';
 }

@@ -5457,5 +5457,13 @@
   "studioCardsRibbonCentury": "Сто матчів",
   "studioCardsRibbonInternational": "У збірній з {year}",
   "studioCardsRibbonProspect": "Надія на майбутнє",
-  "financesNaturalisationBuildingBonus": "Бонус будівлі +{percent}% до шансу пропозиції. Слабшає без фінансування."
+  "financesNaturalisationBuildingBonus": "Бонус будівлі +{percent}% до шансу пропозиції. Слабшає без фінансування.",
+  "hubEventTicketPricing": "Встановіть ціни на квитки",
+  "hubEventTicketPricingSub": "Оберіть, скільки вболівальники платять за домашні матчі цього циклу",
+  "ticketPricingTitle": "Ціни на квитки",
+  "ticketPricingIntro": "Встановіть, скільки вболівальники платять за домашні матчі цього циклу, до початку сезону.",
+  "ticketPricingNextHome": "Наступний домашній матч",
+  "ticketPricingNoHomeMatch": "Домашніх матчів поки не призначено.",
+  "ticketPricingLater": "Ціну можна змінити будь-коли на сторінці стадіонів.",
+  "ticketPricingConfirm": "Підтвердити ціни"
 }

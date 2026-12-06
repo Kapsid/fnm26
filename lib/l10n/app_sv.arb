@@ -5457,5 +5457,13 @@
   "studioCardsRibbonCentury": "Hundra landskamper",
   "studioCardsRibbonInternational": "Landslagsspelare sedan {year}",
   "studioCardsRibbonProspect": "En för framtiden",
-  "financesNaturalisationBuildingBonus": "Byggnadsbonus +{percent}% på chansen till ett erbjudande. Minskar utan finansiering."
+  "financesNaturalisationBuildingBonus": "Byggnadsbonus +{percent}% på chansen till ett erbjudande. Minskar utan finansiering.",
+  "hubEventTicketPricing": "Sätt biljettpriserna",
+  "hubEventTicketPricingSub": "Välj vad fansen betalar på hemmamatcherna den här cykeln",
+  "ticketPricingTitle": "Biljettpriser",
+  "ticketPricingIntro": "Sätt vad fansen betalar på hemmamatcherna den här cykeln innan säsongen börjar.",
+  "ticketPricingNextHome": "Nästa hemmamatch",
+  "ticketPricingNoHomeMatch": "Ingen hemmamatch inplanerad än.",
+  "ticketPricingLater": "Du kan ändra priset när som helst från arenorna.",
+  "ticketPricingConfirm": "Bekräfta priserna"
 }

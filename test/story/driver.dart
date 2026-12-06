@@ -37,6 +37,7 @@ import 'package:fnm/features/career/nation_offers_providers.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart';
+import 'package:fnm/features/federation/ticket_pricing_marks.dart';
 import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/friendlies/friendlies_providers.dart';
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
@@ -427,6 +428,19 @@ class StoryDriver {
         } else {
           await _budget();
         }
+      case HubEventKind.ticketPricing:
+        // Confirmed at the price already set: the stories were found
+        // before it.
+        final cycle =
+            (await c
+                    .read(careerRepositoryProvider)
+                    .byId(
+                      careerId,
+                    ))!
+                .cyclePointer;
+        await c
+            .read(competitionRepositoryProvider)
+            .markDrawWatched(careerId, cycle, ticketsSetKind);
       case HubEventKind.youthSetup:
         // Taken and the defaults kept: the stories were found before it.
         await c

@@ -5457,5 +5457,13 @@
   "studioCardsRibbonCentury": "مئة مباراة دولية",
   "studioCardsRibbonInternational": "دولي منذ {year}",
   "studioCardsRibbonProspect": "موهبة المستقبل",
-  "financesNaturalisationBuildingBonus": "مكافأة المبنى +{percent}% لفرصة العروض. تتراجع دون تمويل."
+  "financesNaturalisationBuildingBonus": "مكافأة المبنى +{percent}% لفرصة العروض. تتراجع دون تمويل.",
+  "hubEventTicketPricing": "حدد أسعار التذاكر",
+  "hubEventTicketPricingSub": "اختر ما يدفعه المشجعون في مباريات هذه الدورة على أرضك",
+  "ticketPricingTitle": "أسعار التذاكر",
+  "ticketPricingIntro": "حدد ما يدفعه المشجعون في مباريات هذه الدورة على أرضك قبل بدء الموسم.",
+  "ticketPricingNextHome": "المباراة التالية على أرضك",
+  "ticketPricingNoHomeMatch": "لا توجد مباراة على أرضك مجدولة بعد.",
+  "ticketPricingLater": "يمكنك تغيير السعر في أي وقت من صفحة الملاعب.",
+  "ticketPricingConfirm": "تأكيد الأسعار"
 }

@@ -21449,4 +21449,32 @@ class AppLocalizationsVi extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'Thưởng công trình +$percent% cơ hội nhận đề nghị. Giảm dần nếu không cấp vốn.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'Đặt giá vé';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Chọn mức giá cổ động viên trả cho các trận sân nhà của chu kỳ này';
+
+  @override
+  String get ticketPricingTitle => 'Giá vé';
+
+  @override
+  String get ticketPricingIntro =>
+      'Đặt mức giá cổ động viên trả cho các trận sân nhà của chu kỳ này trước khi mùa giải bắt đầu.';
+
+  @override
+  String get ticketPricingNextHome => 'Trận sân nhà tiếp theo';
+
+  @override
+  String get ticketPricingNoHomeMatch =>
+      'Chưa có trận sân nhà nào được xếp lịch.';
+
+  @override
+  String get ticketPricingLater =>
+      'Bạn có thể đổi giá bất cứ lúc nào từ trang sân vận động.';
+
+  @override
+  String get ticketPricingConfirm => 'Xác nhận giá vé';
 }

@@ -21890,4 +21890,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String financesNaturalisationBuildingBonus(int percent) {
     return 'Бонус здания +$percent% к шансу предложения. Снижается без финансирования.';
   }
+
+  @override
+  String get hubEventTicketPricing => 'Установите цены на билеты';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Выберите, сколько болельщики платят за домашние матчи этого цикла';
+
+  @override
+  String get ticketPricingTitle => 'Цены на билеты';
+
+  @override
+  String get ticketPricingIntro =>
+      'Установите, сколько болельщики платят за домашние матчи этого цикла, до начала сезона.';
+
+  @override
+  String get ticketPricingNextHome => 'Следующий домашний матч';
+
+  @override
+  String get ticketPricingNoHomeMatch => 'Домашних матчей пока не назначено.';
+
+  @override
+  String get ticketPricingLater =>
+      'Цену можно изменить в любой момент на странице стадионов.';
+
+  @override
+  String get ticketPricingConfirm => 'Подтвердить цены';
 }

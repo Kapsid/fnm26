@@ -5457,5 +5457,13 @@
   "studioCardsRibbonCentury": "Sto startů",
   "studioCardsRibbonInternational": "Reprezentant od {year}",
   "studioCardsRibbonProspect": "Příslib do budoucna",
-  "financesNaturalisationBuildingBonus": "Bonus budovy +{percent}% k šanci na nabídku. Bez financování slábne."
+  "financesNaturalisationBuildingBonus": "Bonus budovy +{percent}% k šanci na nabídku. Bez financování slábne.",
+  "hubEventTicketPricing": "Stanovte ceny vstupenek",
+  "hubEventTicketPricingSub": "Vyberte, kolik fanoušci zaplatí za domácí zápasy tohoto cyklu",
+  "ticketPricingTitle": "Ceny vstupenek",
+  "ticketPricingIntro": "Stanovte, kolik fanoušci zaplatí za domácí zápasy tohoto cyklu, než začne sezóna.",
+  "ticketPricingNextHome": "Příští domácí zápas",
+  "ticketPricingNoHomeMatch": "Zatím není naplánován žádný domácí zápas.",
+  "ticketPricingLater": "Cenu můžete kdykoli změnit na stránce stadionů.",
+  "ticketPricingConfirm": "Potvrdit ceny"
 }
