@@ -279,6 +279,9 @@ class MatchScoreboard extends StatelessWidget {
       );
       return bug;
     }
+    // A Studio style other than Modern: the Timeline's board in the dress
+    // of its bug (see [_BroadcastBoard]) in place of the card.
+    final style = BroadcastLook.of(context);
     final card = AppCard(
       child: Column(
         children: [
@@ -448,6 +451,14 @@ class MatchScoreboard extends StatelessWidget {
         ],
       ),
     );
+    final board = style == BroadcastBugStyle.modern
+        ? card
+        : _BroadcastBoard(
+            style: style,
+            board: this,
+            sideFlex: sideFlex,
+            scoreFlex: scoreFlex,
+          );
     return Padding(
       padding: wholeNames
           ? EdgeInsets.zero
@@ -455,10 +466,10 @@ class MatchScoreboard extends StatelessWidget {
       // The switch inside the card's own corner: its face never crosses the
       // card's edge, its tap target padded out over the card's margin.
       child: viewSwitch == null
-          ? card
+          ? board
           : Stack(
               children: [
-                card,
+                board,
                 PositionedDirectional(top: 0, end: 0, child: viewSwitch),
               ],
             ),

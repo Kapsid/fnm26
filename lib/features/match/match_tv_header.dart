@@ -356,13 +356,16 @@ class _MatchTvHeaderState extends State<MatchTvHeader> {
     return KeyedSubtree(
       key: matchTvHeaderKey,
       child: DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF1E2022), Color(0xFF121416)],
-          ),
-        ),
+        // A Studio style other than Modern: one flat ground under its bug.
+        decoration: BroadcastLook.of(context) != BroadcastBugStyle.modern
+            ? const BoxDecoration(color: Color(0xFF121416))
+            : const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFF1E2022), Color(0xFF121416)],
+                ),
+              ),
         child: Padding(
           padding: const EdgeInsets.all(MatchTvHeader._pad),
           child: LayoutBuilder(
@@ -421,46 +424,70 @@ class _TvEventStrip extends StatelessWidget {
   final Color color;
   final ScoreBugTheme? theme;
 
+  /// The Modern strip's shout on its silver (or the finals') plate.
+  static Widget _plate(String shout, ScoreBugTheme? theme) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12),
+    alignment: Alignment.center,
+    decoration: theme == null
+        ? const BoxDecoration(gradient: _kSilverPlate, border: _kSilverBevel)
+        : BoxDecoration(gradient: _scoreBlock(theme), border: _kSilverBevel),
+    child: Text(
+      shout,
+      maxLines: 1,
+      softWrap: false,
+      style: AppTypography.titleMedium.copyWith(
+        fontFamily: AppFonts.mono,
+        color: theme?.scoreText ?? AppColors.onPrimaryFixed,
+        fontSize: 15,
+        height: 1,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 1.2,
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
     final theme = this.theme;
-    final strong = AppTypography.labelLarge.copyWith(
-      color: AppColors.onSurface,
-      fontSize: 15,
-      fontWeight: FontWeight.w800,
-      height: 1,
-      letterSpacing: 0,
-    );
-    final muted = AppTypography.labelSmall.copyWith(
-      fontFamily: AppFonts.mono,
-      fontSize: 10,
-      height: 1,
-      letterSpacing: 0.6,
-      color: AppColors.onSurfaceVariant,
-    );
-    Widget plate(String shout) => Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      alignment: Alignment.center,
-      decoration: theme == null
-          ? const BoxDecoration(gradient: _kSilverPlate, border: _kSilverBevel)
-          : BoxDecoration(gradient: _scoreBlock(theme), border: _kSilverBevel),
-      child: Text(
-        shout,
-        maxLines: 1,
-        softWrap: false,
-        style: AppTypography.titleMedium.copyWith(
-          fontFamily: AppFonts.mono,
-          color: theme?.scoreText ?? AppColors.onPrimaryFixed,
+    // A Studio style other than Modern dresses the strip as its bug (see
+    // [BroadcastStrip]): its own type, and the shout or the mark on its own
+    // plate.
+    final style = BroadcastLook.of(context);
+    final dress = BroadcastDress.of(style);
+    String? shoutOf;
+    Widget? markOf;
+    final strong =
+        dress?.text(15, weight: FontWeight.w800) ??
+        AppTypography.labelLarge.copyWith(
+          color: AppColors.onSurface,
           fontSize: 15,
-          height: 1,
           fontWeight: FontWeight.w800,
-          letterSpacing: 1.2,
-        ),
-      ),
-    );
-    Widget mark(Widget m) => SizedBox(width: 34, child: Center(child: m));
+          height: 1,
+          letterSpacing: 0,
+        );
+    final muted =
+        dress
+            ?.text(10, color: dress.muted, weight: FontWeight.w600)
+            .copyWith(fontFamily: AppFonts.mono) ??
+        AppTypography.labelSmall.copyWith(
+          fontFamily: AppFonts.mono,
+          fontSize: 10,
+          height: 1,
+          letterSpacing: 0.6,
+          color: AppColors.onSurfaceVariant,
+        );
+    Widget plate(String shout) {
+      shoutOf = shout;
+      return _plate(shout, theme);
+    }
+
+    Widget mark(Widget m) {
+      markOf = m;
+      return SizedBox(width: 34, child: Center(child: m));
+    }
+
     Widget who(String name, {String? how}) => Row(
       children: [
         Flexible(
@@ -548,6 +575,26 @@ class _TvEventStrip extends StatelessWidget {
           );
           body = who(initialledName(e.playerName), how: varCallLabel(l, e));
       }
+    }
+    if (dress != null) {
+      final isGoal = e?.type == MatchEventType.goal;
+      return KeyedSubtree(
+        key: matchTvEventStripKey,
+        child: BroadcastStrip(
+          key: isGoal ? broadcastGoalKey(style) : broadcastEventKey(style),
+          style: style,
+          height: MatchTvHeader._stripHeight,
+          hug: false,
+          kit: color,
+          flag: _BugFlagLevel(code, width: 24, height: 16, tag: 11),
+          shout: shoutOf,
+          mark: e?.type == MatchEventType.substitution
+              ? const _BroadcastSubMark(size: 16)
+              : markOf,
+          when: when,
+          body: body,
+        ),
+      );
     }
     return Container(
       key: matchTvEventStripKey,
@@ -668,6 +715,18 @@ class _TvStatStrip extends StatelessWidget {
           ),
         );
     }
+    // A Studio style other than Modern: the figures in its box (its fill
+    // and rule, square), set in its face (see [_TvSegment]).
+    final dress = BroadcastDress.of(BroadcastLook.of(context));
+    if (dress != null) {
+      return Container(
+        decoration: BoxDecoration(color: dress.body, border: dress.border),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
+        ),
+      );
+    }
     return Container(
       decoration: _tvStripBox(),
       child: ClipRRect(
@@ -700,6 +759,7 @@ class _TvSegment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final dress = BroadcastDress.of(BroadcastLook.of(context));
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
       child: Center(
@@ -717,7 +777,7 @@ class _TvSegment extends StatelessWidget {
                   fontSize: 10,
                   height: 1,
                   letterSpacing: 0.6,
-                  color: AppColors.onSurfaceVariant,
+                  color: dress?.muted ?? AppColors.onSurfaceVariant,
                 ),
               ),
               const SizedBox(width: 6),
@@ -725,14 +785,16 @@ class _TvSegment extends StatelessWidget {
                 value,
                 maxLines: 1,
                 softWrap: false,
-                style: AppTypography.labelLarge.copyWith(
-                  fontSize: 15,
-                  height: 1,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0,
-                  color: AppColors.onSurface,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
+                style:
+                    dress?.text(15) ??
+                    AppTypography.labelLarge.copyWith(
+                      fontSize: 15,
+                      height: 1,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0,
+                      color: AppColors.onSurface,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
               ),
             ],
           ),

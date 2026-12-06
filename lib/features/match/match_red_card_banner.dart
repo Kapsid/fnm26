@@ -141,7 +141,25 @@ class _RedCardBanner extends StatelessWidget {
         ),
       ),
     );
-    final shown = KeyedSubtree(key: matchRedCardBannerKey, child: banner);
+    // A Studio style other than Modern: its own strip, in the dress of its
+    // bug (see [BroadcastStrip]), the card flat beside the shout.
+    final style = BroadcastLook.of(context);
+    final styled = style == BroadcastBugStyle.modern
+        ? null
+        : BroadcastStrip(
+            key: broadcastEventKey(style),
+            style: style,
+            kit: color,
+            flag: _BugFlagLevel(code, width: 18, height: 12),
+            mark: Container(width: 8, height: 11, color: _kRedCardRed),
+            shout: l.matchRedCardShout,
+            when: _eventClock(event),
+            body: Text(initialledName(event.playerName)),
+          );
+    final shown = KeyedSubtree(
+      key: matchRedCardBannerKey,
+      child: styled ?? banner,
+    );
     if (still) return IgnorePointer(child: shown);
     final total = kRedCardBannerHold.inMicroseconds;
     final slide = kGoalBannerSlide.inMicroseconds / total;

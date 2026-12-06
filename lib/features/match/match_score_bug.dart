@@ -967,7 +967,29 @@ class _GoalBanner extends StatelessWidget {
         ),
       ),
     );
-    final shown = KeyedSubtree(key: matchGoalBannerKey, child: banner);
+    // A Studio style other than Modern: its own goal strip, in the dress of
+    // its bug (see [BroadcastStrip]).
+    final style = BroadcastLook.of(context);
+    final styled = style == BroadcastBugStyle.modern
+        ? null
+        : BroadcastStrip(
+            key: broadcastGoalKey(style),
+            style: style,
+            kit: color,
+            flag: _BugFlagLevel(code, width: 18, height: 12),
+            shout: l.matchGoalShout,
+            when: when,
+            body: Text(
+              event.ownGoal
+                  ? '${initialledName(event.playerName)} '
+                        '(${l.matchGoalOwnGoal})'
+                  : initialledName(event.playerName),
+            ),
+          );
+    final shown = KeyedSubtree(
+      key: matchGoalBannerKey,
+      child: styled ?? banner,
+    );
     // Reduced motion: simply there, for as long as the flash holds.
     if (still) return IgnorePointer(child: shown);
     // Out from under the stripe, held, and back in as the flash ends.

@@ -101,6 +101,7 @@ import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'match_broadcast_board.dart';
 part 'match_elsewhere_banner.dart';
 part 'match_event_flash.dart';
 part 'match_frame.dart';
@@ -3056,6 +3057,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                     event: _goalFlash!,
                     flagCode: code(_goalFlash!.teamNationId),
                     goalNumber: homeScore + awayScore,
+                    color: _goalFlash!.teamNationId == homeId ? homeC : awayC,
                   ),
                 // A goal in another match of the day, up from the foot of the
                 // screen, on the Pitch and the Timeline alike.

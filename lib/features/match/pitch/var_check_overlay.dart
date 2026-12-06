@@ -10,6 +10,7 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/pitch/match_officials.dart';
+import 'package:fnm/features/match/broadcast_look.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 /// Key of the 2D TV's video referee caption, for tests.
@@ -251,6 +252,36 @@ class _VarCheckOverlayState extends State<VarCheckOverlay> {
         ),
       ),
     );
+    // A Studio style other than Modern: the caption in the dress of its bug
+    // (see [BroadcastStrip]), flat and still: the accent as its kit, the
+    // tag as its shout, the call's tick or cross after the words.
+    final style = BroadcastLook.of(context);
+    final styled = style == BroadcastBugStyle.modern
+        ? null
+        : SizedBox(
+            key: varCheckOverlayKey,
+            height: height,
+            child: BroadcastStrip(
+              key: broadcastVarKey(style),
+              style: style,
+              height: height,
+              kit: accent,
+              shout: tag,
+              body: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(child: Text(text)),
+                  if (stood != null) ...[
+                    SizedBox(width: tablet ? 9 : 7),
+                    CustomPaint(
+                      size: Size.square(tablet ? 14 : 12),
+                      painter: _CallPainter(stands: stood, color: accent),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          );
     return IgnorePointer(
       child: Align(
         alignment: Alignment.topCenter,
@@ -274,7 +305,7 @@ class _VarCheckOverlayState extends State<VarCheckOverlay> {
                   child: child,
                 ),
               ),
-              child: strip,
+              child: styled ?? strip,
             ),
           ),
         ),

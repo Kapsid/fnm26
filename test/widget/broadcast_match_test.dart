@@ -134,8 +134,9 @@ Future<void> _pump(
   RetroFilterLevel filter = RetroFilterLevel.off,
   Size size = const Size(390, 1600),
   FormFactor formFactor = FormFactor.phone,
+  String mode = 'pitch',
 }) async {
-  SharedPreferences.setMockInitialValues({kMatchViewModePrefsKey: 'pitch'});
+  SharedPreferences.setMockInitialValues({kMatchViewModePrefsKey: mode});
   tester.view
     ..physicalSize = size
     ..devicePixelRatio = 1.0;
@@ -167,7 +168,11 @@ Future<void> _pump(
   );
   for (
     var i = 0;
-    i < 400 && find.byType(PitchMatchView).evaluate().isEmpty;
+    i < 400 &&
+        find
+            .byType(mode == 'pitch' ? PitchMatchView : MatchScoreboard)
+            .evaluate()
+            .isEmpty;
     i++
   ) {
     await tester.pump(const Duration(milliseconds: 16));
@@ -254,6 +259,38 @@ void main() {
     expect(overlay(), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  for (final (label, size, formFactor) in [
+    ('phone', const Size(390, 1600), FormFactor.phone),
+    ('tablet', const Size(1194, 834), FormFactor.tablet),
+  ]) {
+    testWidgets('$label, no 2D: the Timeline scoreboard wears the style', (
+      tester,
+    ) async {
+      for (final style in BroadcastBugStyle.values) {
+        await _pump(
+          tester,
+          packs: const [SupporterPack.broadcast],
+          style: style,
+          size: size,
+          formFactor: formFactor,
+          mode: 'timeline',
+        );
+        expect(find.byType(PitchMatchView), findsNothing);
+        for (final s in BroadcastBugStyle.values) {
+          expect(
+            find.byKey(broadcastBoardKey(s)),
+            s == style && s != BroadcastBugStyle.modern
+                ? findsOneWidget
+                : findsNothing,
+            reason: '${style.name} / ${s.name}',
+          );
+        }
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+  }
 
   testWidgets('the pack gone: Modern and no filter, silently', (
     tester,

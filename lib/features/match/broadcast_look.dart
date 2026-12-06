@@ -40,6 +40,464 @@ class BroadcastLook extends InheritedWidget {
 Key broadcastBugKey(BroadcastBugStyle style) =>
     Key('broadcast.bug.${style.name}');
 
+/// The key of a non-modern goal graphic on the 2D TV (the phone's banner
+/// under the bug, the tablet's header strip), by style:
+/// `broadcast.goal.<style>`.
+Key broadcastGoalKey(BroadcastBugStyle style) =>
+    Key('broadcast.goal.${style.name}');
+
+/// The key of a non-modern strip for any other moment on the 2D TV (a
+/// substitution, a card, an injury, a missed penalty):
+/// `broadcast.event.<style>`.
+Key broadcastEventKey(BroadcastBugStyle style) =>
+    Key('broadcast.event.${style.name}');
+
+/// The key of a non-modern video referee caption: `broadcast.var.<style>`.
+Key broadcastVarKey(BroadcastBugStyle style) =>
+    Key('broadcast.var.${style.name}');
+
+/// The key of a non-modern goal-elsewhere strip:
+/// `broadcast.elsewhere.<style>`.
+Key broadcastElsewhereKey(BroadcastBugStyle style) =>
+    Key('broadcast.elsewhere.${style.name}');
+
+/// The key of the Timeline's (no 2D) scoreboard in a non-modern style:
+/// `broadcast.board.<style>`.
+Key broadcastBoardKey(BroadcastBugStyle style) =>
+    Key('broadcast.board.${style.name}');
+
+/// The key of the Timeline's (no 2D) goal card in a non-modern style:
+/// `broadcast.goalCard.<style>`.
+Key broadcastGoalCardKey(BroadcastBugStyle style) =>
+    Key('broadcast.goalCard.${style.name}');
+
+/// The key of the penalty shootout's tally in a non-modern style:
+/// `broadcast.shootout.<style>`.
+Key broadcastShootoutKey(BroadcastBugStyle style) =>
+    Key('broadcast.shootout.${style.name}');
+
+/// One style's dress, shared by its score bug and every other graphic it
+/// draws (the banners, the header strip, the Timeline's board and goal
+/// card, the shootout's tally), so the whole broadcast reads as one: the
+/// fills, the face, the rule round the box. Flat and solid throughout.
+@immutable
+class BroadcastDress {
+  const BroadcastDress({
+    required this.body,
+    required this.ink,
+    required this.muted,
+    required this.plateInk,
+    required this.tagInk,
+    required this.family,
+    required this.weight,
+    required this.tracking,
+    this.plate,
+    this.tag,
+    this.rule,
+    this.shadows,
+    this.kitUnderline = false,
+  });
+
+  /// The box's own fill.
+  final Color body;
+
+  /// Type on [body], and its quieter second line.
+  final Color ink;
+  final Color muted;
+
+  /// The shout's (and the score's) plate; null sets it on [body].
+  final Color? plate;
+  final Color plateInk;
+
+  /// The clock's / the minute's box; null sets it on [body].
+  final Color? tag;
+  final Color tagInk;
+
+  /// A one-pixel line round the box; null for none.
+  final Color? rule;
+
+  final String family;
+  final FontWeight weight;
+  final double tracking;
+  final List<Shadow>? shadows;
+
+  /// The kit as a two-pixel line under the side (Minimal) rather than a
+  /// block of its colour.
+  final bool kitUnderline;
+
+  /// The face at [size]: tabular figures, one line high.
+  TextStyle text(double size, {Color? color, FontWeight? weight}) =>
+      AppTypography.labelLarge.copyWith(
+        fontFamily: family,
+        fontSize: size,
+        height: 1,
+        fontWeight: weight ?? this.weight,
+        letterSpacing: tracking,
+        color: color ?? ink,
+        shadows: shadows,
+        fontFeatures: const [ui.FontFeature.tabularFigures()],
+      );
+
+  /// The rule as a border, or null.
+  Border? get border {
+    final rule = this.rule;
+    return rule == null ? null : Border.all(color: rule);
+  }
+
+  static const BroadcastDress _nineties = BroadcastDress(
+    body: BroadcastBugBar._ninetiesNavy,
+    ink: Colors.white,
+    muted: Color(0xFFB9C3DA),
+    plate: Colors.white,
+    plateInk: BroadcastBugBar._ninetiesNavy,
+    tag: BroadcastBugBar._ninetiesClock,
+    tagInk: Color(0xFF111111),
+    family: AppFonts.sans,
+    weight: FontWeight.w800,
+    tracking: 0.6,
+  );
+
+  static const BroadcastDress _minimal = BroadcastDress(
+    body: Color(0xD90C0E10),
+    ink: AppColors.onSurface,
+    muted: AppColors.outline,
+    plateInk: AppColors.onSurface,
+    tagInk: AppColors.outline,
+    family: AppFonts.sans,
+    weight: FontWeight.w600,
+    tracking: 0.4,
+    kitUnderline: true,
+  );
+
+  static const BroadcastDress _seventies = BroadcastDress(
+    body: BroadcastBugBar._seventiesBox,
+    ink: BroadcastBugBar._seventiesInk,
+    muted: Color(0xB3F4EBD0),
+    plateInk: BroadcastBugBar._seventiesInk,
+    tagInk: BroadcastBugBar._seventiesInk,
+    rule: Color(0x59F4EBD0),
+    family: AppFonts.mono,
+    weight: FontWeight.w800,
+    tracking: 1.2,
+    shadows: [Shadow(offset: Offset(1, 1))],
+  );
+
+  /// The dress of [style]; Modern has none of its own (its graphics are the
+  /// match's own) and reads as null.
+  static BroadcastDress? of(BroadcastBugStyle style) => switch (style) {
+    BroadcastBugStyle.modern => null,
+    BroadcastBugStyle.nineties => _nineties,
+    BroadcastBugStyle.minimal => _minimal,
+    BroadcastBugStyle.seventies => _seventies,
+  };
+
+  /// The ink that reads on a solid [fill] (a side's kit).
+  static Color inkOn(Color fill) => _inkOn(fill);
+}
+
+/// A moment's strip in one of the Studio's styles other than Modern: the
+/// same one line whatever the moment (a goal under the bug, a card, a
+/// substitution, the video referee, a goal elsewhere, the tablet header's
+/// strip), dressed as that style's score bug is. The side's [kit], its
+/// [flag], the [shout] (with a [mark] where a picture says it), then the
+/// [body] and [when].
+///
+/// The Nineties: a kit block, the shout on the white plate, the navy body,
+/// the minute in the yellow box. Minimal: the dark glass line, the kit as
+/// an underline, the shout in heavy type, the minute quiet. The Seventies:
+/// the umber caption box with its cream rule, the kit as a tick, mono with
+/// the hard drop. Square corners all.
+class BroadcastStrip extends StatelessWidget {
+  const BroadcastStrip({
+    required this.style,
+    required this.body,
+    this.kit,
+    this.flag,
+    this.shout,
+    this.mark,
+    this.when,
+    this.height = 24,
+    this.hug,
+    super.key,
+  }) : assert(style != BroadcastBugStyle.modern, 'Modern is the match own');
+
+  final BroadcastBugStyle style;
+  final Widget body;
+
+  /// Whether the strip is only as wide as what it says, from the start of
+  /// its room (Minimal's own line, as its bug is), rather than the room's
+  /// whole width. Null: as the style draws its bug.
+  final bool? hug;
+  final Color? kit;
+  final Widget? flag;
+  final String? shout;
+  final Widget? mark;
+  final String? when;
+  final double height;
+
+  /// The type size for a strip [height] high.
+  static double sizeFor(double height) => (height * 0.5).clamp(11.0, 16.0);
+
+  /// The body's text style on a strip of [style], [height] high.
+  static TextStyle bodyStyle(BroadcastBugStyle style, double height) =>
+      BroadcastDress.of(style)!.text(sizeFor(height));
+
+  @override
+  Widget build(BuildContext context) {
+    final d = BroadcastDress.of(style)!;
+    final fs = sizeFor(height);
+    final kit = this.kit ?? AppColors.primary;
+    final pad = height * 0.3;
+    final shout = this.shout;
+    final mark = this.mark;
+    final when = this.when;
+    final flag = this.flag;
+    final hasShout = shout != null || mark != null;
+    final lead = switch (style) {
+      BroadcastBugStyle.nineties => Container(width: 6, color: kit),
+      BroadcastBugStyle.seventies => Padding(
+        padding: EdgeInsets.only(left: pad),
+        child: Center(
+          child: Container(width: 6, height: height * 0.5, color: kit),
+        ),
+      ),
+      _ => const SizedBox.shrink(),
+    };
+    final Widget head = Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (flag != null)
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: pad),
+            child: Center(child: flag),
+          ),
+        if (hasShout)
+          Container(
+            color: d.plate,
+            padding: EdgeInsets.symmetric(horizontal: pad),
+            alignment: Alignment.center,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ?mark,
+                if (mark != null && shout != null) SizedBox(width: pad * 0.6),
+                if (shout != null)
+                  Text(
+                    shout,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: d.text(
+                      fs,
+                      color: d.plateInk,
+                      weight: FontWeight.w800,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+      ],
+    );
+    final whenStyle = d.tag == null
+        ? d
+              .text(fs * 0.92, color: d.tagInk, weight: FontWeight.w700)
+              .copyWith(fontFamily: AppFonts.mono)
+        : d.text(fs * 0.92, color: d.tagInk);
+    final hug = this.hug ?? style == BroadcastBugStyle.minimal;
+    final said = Padding(
+      padding: EdgeInsets.symmetric(horizontal: pad),
+      child: DefaultTextStyle.merge(
+        style: d.text(fs),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        child: hug ? body : Align(alignment: Alignment.centerLeft, child: body),
+      ),
+    );
+    final strip = Container(
+      height: height,
+      decoration: BoxDecoration(color: d.body, border: d.border),
+      child: Row(
+        mainAxisSize: hug ? MainAxisSize.min : MainAxisSize.max,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          lead,
+          if (d.kitUnderline)
+            DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(width: 2, color: kit)),
+              ),
+              child: head,
+            )
+          else
+            head,
+          if (hug)
+            Flexible(
+              child: Align(
+                widthFactor: 1,
+                alignment: Alignment.centerLeft,
+                child: said,
+              ),
+            )
+          else
+            Expanded(child: said),
+          if (when != null)
+            Container(
+              color: d.tag,
+              padding: EdgeInsets.symmetric(horizontal: pad),
+              alignment: Alignment.center,
+              child: Text(
+                when,
+                maxLines: 1,
+                softWrap: false,
+                style: whenStyle,
+              ),
+            ),
+        ],
+      ),
+    );
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: hug ? Align(alignment: Alignment.centerLeft, child: strip) : strip,
+    );
+  }
+}
+
+/// The Timeline's goal card (there is no 2D picture to put a banner on) in
+/// one of the Studio's styles other than Modern, in the dress of its score
+/// bug: the shout, the scoring side's [flag] and [kit], the [scorer] and
+/// the [detail] (the minute, and how). Square, flat, centred on the screen.
+class BroadcastGoalCard extends StatelessWidget {
+  const BroadcastGoalCard({
+    required this.style,
+    required this.flag,
+    required this.shout,
+    required this.scorer,
+    required this.detail,
+    this.kit,
+    super.key,
+  }) : assert(style != BroadcastBugStyle.modern, 'Modern is the match own');
+
+  final BroadcastBugStyle style;
+  final Widget flag;
+  final String shout;
+  final String scorer;
+  final String detail;
+  final Color? kit;
+
+  @override
+  Widget build(BuildContext context) {
+    final d = BroadcastDress.of(style)!;
+    final kit = this.kit ?? AppColors.primary;
+    Text line(String t, TextStyle s) => Text(
+      t,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.center,
+      style: s,
+    );
+    final shoutText = FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(
+        shout,
+        maxLines: 1,
+        softWrap: false,
+        style: d.text(34, color: d.plateInk, weight: FontWeight.w900),
+      ),
+    );
+    final card = switch (style) {
+      // The bug's pieces stacked: the kit block with the flag, the shout
+      // on the white plate, the scorer on navy, the minute in yellow.
+      BroadcastBugStyle.nineties => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            color: kit,
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            alignment: Alignment.center,
+            child: flag,
+          ),
+          Container(
+            color: d.plate,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: shoutText,
+          ),
+          Container(
+            color: d.body,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: line(scorer, d.text(18)),
+          ),
+          Container(
+            color: d.tag,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            child: line(detail, d.text(13, color: d.tagInk)),
+          ),
+        ],
+      ),
+      // A dark glass card: the flag, the shout with the kit under it, the
+      // scorer, the minute in quiet mono.
+      BroadcastBugStyle.minimal => Container(
+        color: d.body,
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            flag,
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.only(bottom: 6),
+              decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(width: 2, color: kit)),
+              ),
+              child: shoutText,
+            ),
+            const SizedBox(height: 10),
+            line(scorer, d.text(17)),
+            const SizedBox(height: 6),
+            line(
+              detail,
+              d.text(12, color: d.muted).copyWith(fontFamily: AppFonts.mono),
+            ),
+          ],
+        ),
+      ),
+      // The caption box: cream mono on umber in its rule, the kit as a
+      // tick beside the flag.
+      _ => Container(
+        decoration: BoxDecoration(color: d.body, border: d.border),
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            shoutText,
+            const SizedBox(height: 10),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(width: 6, height: 14, color: kit),
+                const SizedBox(width: 8),
+                flag,
+                const SizedBox(width: 8),
+                Flexible(child: line(scorer, d.text(16))),
+              ],
+            ),
+            const SizedBox(height: 8),
+            line(detail, d.text(12, color: d.muted)),
+          ],
+        ),
+      ),
+    };
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: ConstrainedBox(
+        key: broadcastGoalCardKey(style),
+        constraints: const BoxConstraints(minWidth: 220, maxWidth: 300),
+        child: IntrinsicWidth(child: card),
+      ),
+    );
+  }
+}
+
 /// The ink that reads on a solid [fill].
 Color _inkOn(Color fill) =>
     fill.computeLuminance() > 0.45 ? const Color(0xFF111111) : Colors.white;

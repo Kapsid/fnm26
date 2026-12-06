@@ -99,6 +99,67 @@ class _ElsewhereBanner extends StatelessWidget {
   final String ourCode;
   final bool still;
 
+  /// The banner in a Studio [style] other than Modern.
+  Widget _styled(BroadcastBugStyle style, AppLocalizations l) {
+    const height = 30.0;
+    final d = BroadcastDress.of(style)!;
+    final type = BroadcastStrip.bodyStyle(style, height);
+    TextStyle side(bool scored) => type.copyWith(
+      fontWeight: scored ? FontWeight.w900 : FontWeight.w500,
+    );
+    final place = goal.place;
+    return BroadcastStrip(
+      key: broadcastElsewhereKey(style),
+      style: style,
+      height: height,
+      shout: l.matchElsewhereShout,
+      when: "${goal.minute}'",
+      body: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _BugFlag(code(goal.homeId), width: 18, height: 12),
+            const SizedBox(width: 4),
+            Text(code(goal.homeId), style: side(goal.home)),
+            const SizedBox(width: 6),
+            Text(
+              '${goal.homeScore} - ${goal.awayScore}',
+              style: type.copyWith(fontWeight: FontWeight.w900),
+            ),
+            const SizedBox(width: 6),
+            Text(code(goal.awayId), style: side(!goal.home)),
+            const SizedBox(width: 4),
+            _BugFlag(code(goal.awayId), width: 18, height: 12),
+            if (place != null) ...[
+              const SizedBox(width: 8),
+              Row(
+                key: const Key('match.elsewhereBanner.place'),
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    place.now < place.was
+                        ? Icons.arrow_drop_up_rounded
+                        : Icons.arrow_drop_down_rounded,
+                    size: 20,
+                    color: place.now < place.was
+                        ? AppColors.positive
+                        : AppColors.error,
+                  ),
+                  Text(
+                    '$ourCode #${place.now}',
+                    style: type.copyWith(color: d.muted),
+                  ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -232,7 +293,13 @@ class _ElsewhereBanner extends StatelessWidget {
         ),
       ),
     );
-    final shown = KeyedSubtree(key: matchElsewhereBannerKey, child: banner);
+    // A Studio style other than Modern: its own strip, in the dress of its
+    // bug (see [BroadcastStrip]).
+    final style = BroadcastLook.of(context);
+    final shown = KeyedSubtree(
+      key: matchElsewhereBannerKey,
+      child: style == BroadcastBugStyle.modern ? banner : _styled(style, l),
+    );
     if (still) return IgnorePointer(child: shown);
     final total = kElsewhereBannerHold.inMicroseconds;
     final slide = kGoalBannerSlide.inMicroseconds / total;

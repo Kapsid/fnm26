@@ -67,6 +67,32 @@ class _SubMark extends StatelessWidget {
   }
 }
 
+/// A substitution's mark on a Studio style's strip: the two arrows, flat,
+/// with no chip under them (the style's plate is their ground). Screen
+/// readers hear the shout.
+class _BroadcastSubMark extends StatelessWidget {
+  const _BroadcastSubMark({this.size = 14}) : super(key: matchSubMarkKey);
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: AppLocalizations.of(context).matchSubShout,
+    excludeSemantics: true,
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          Icons.arrow_upward_rounded,
+          size: size,
+          color: AppColors.ratingGreat,
+        ),
+        Icon(Icons.arrow_downward_rounded, size: size, color: kRedCardColor),
+      ],
+    ),
+  );
+}
+
 /// Who went off and who came on: one line for the score bug's banner, the arrows in the game's red and green.
 class _EventLine extends StatelessWidget {
   const _EventLine({required this.event, required this.style});
@@ -183,7 +209,26 @@ class _EventBanner extends StatelessWidget {
         ),
       ),
     );
-    final shown = KeyedSubtree(key: matchEventBannerKey, child: banner);
+    // A Studio style other than Modern: its own strip, in the dress of its
+    // bug (see [BroadcastStrip]).
+    final style = BroadcastLook.of(context);
+    final styled = style == BroadcastBugStyle.modern
+        ? null
+        : BroadcastStrip(
+            key: broadcastEventKey(style),
+            style: style,
+            kit: color,
+            flag: _BugFlagLevel(code, width: 18, height: 12),
+            mark: const _BroadcastSubMark(),
+            body: _EventLine(
+              event: event,
+              style: BroadcastStrip.bodyStyle(style, 24),
+            ),
+          );
+    final shown = KeyedSubtree(
+      key: matchEventBannerKey,
+      child: styled ?? banner,
+    );
     if (still) return IgnorePointer(child: shown);
     final total = kEventFlashHold.inMicroseconds;
     final slide = kGoalBannerSlide.inMicroseconds / total;

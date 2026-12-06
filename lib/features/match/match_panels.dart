@@ -1420,6 +1420,7 @@ class _GoalFlash extends StatelessWidget {
     required this.event,
     required this.flagCode,
     required this.goalNumber,
+    this.color,
   });
 
   final MatchEvent event;
@@ -1431,8 +1432,53 @@ class _GoalFlash extends StatelessWidget {
   /// FIFA code of the team that scored, so the popup shows their flag.
   final String flagCode;
 
+  /// The scoring side's kit, for a Studio style's card (see
+  /// [BroadcastGoalCard]); the Modern card does not use it.
+  final Color? color;
+
+  /// A Studio style's card (other than Modern), popped in as the Modern
+  /// card is.
+  Widget _styled(BuildContext context, BroadcastBugStyle style) {
+    final l = AppLocalizations.of(context);
+    final when = _eventClock(event);
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: Center(
+          child: TweenAnimationBuilder<double>(
+            key: ValueKey((event.minute, event.playerId, goalNumber)),
+            tween: Tween(begin: 0, end: 1),
+            duration: const Duration(milliseconds: 320),
+            curve: Curves.elasticOut,
+            builder: (context, t, child) => Transform.scale(
+              scale: 0.6 + t * 0.4,
+              child: Opacity(opacity: t.clamp(0.0, 1.0), child: child),
+            ),
+            child: BroadcastGoalCard(
+              style: style,
+              kit: color,
+              flag: _BugFlagLevel(flagCode, width: 36, height: 24),
+              shout: l.matchGoalShout,
+              scorer: initialledName(event.playerName),
+              detail: event.penalty
+                  ? '${l.matchPenalty} · $when'
+                  : event.ownGoal
+                  ? '${l.matchOwnGoal} · $when'
+                  : event.longThrow
+                  ? '${l.matchGoalLongThrow} · $when'
+                  : when,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    // A Studio style other than Modern: its own goal card, in the dress of
+    // its bug.
+    final style = BroadcastLook.of(context);
+    if (style != BroadcastBugStyle.modern) return _styled(context, style);
     return Positioned.fill(
       child: IgnorePointer(
         child: Center(
@@ -1546,26 +1592,50 @@ class _ShootoutStrip extends StatelessWidget {
     final lastScored = lastIndex >= 0 && lastIndex < kicks.length
         ? kicks[lastIndex]
         : null;
+    // A Studio style other than Modern: the tally in the dress of its bug
+    // (its fill and rule, its face, the tally on its plate, each kick a flat
+    // square).
+    final style = BroadcastLook.of(context);
+    final d = BroadcastDress.of(style);
+    final tally = AppLocalizations.of(context).matchShootoutScore(
+      homePens,
+      awayPens,
+    );
     return Container(
+      key: d == null ? null : broadcastShootoutKey(style),
       width: double.infinity,
-      color: AppColors.surfaceContainerHigh,
+      decoration: BoxDecoration(
+        color: d?.body ?? AppColors.surfaceContainerHigh,
+        border: d?.border,
+      ),
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
         vertical: AppSpacing.sm,
       ),
       child: Column(
         children: [
-          Text(
-            AppLocalizations.of(context).matchShootoutScore(
-              homePens,
-              awayPens,
+          if (d == null)
+            Text(
+              tally,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.primary,
+              ),
+            )
+          else
+            Container(
+              color: d.plate,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              child: Text(
+                tally,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: d.text(12, color: d.plateInk),
+              ),
             ),
-            style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
-          ),
           const SizedBox(height: AppSpacing.xs),
-          _kicks(homeCode, homeKicks),
+          _kicks(homeCode, homeKicks, d),
           const SizedBox(height: 2),
-          _kicks(awayCode, awayKicks),
+          _kicks(awayCode, awayKicks, d),
           if (lastName != null && lastScored != null) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(
@@ -1576,10 +1646,17 @@ class _ShootoutStrip extends StatelessWidget {
                   : AppLocalizations.of(
                       context,
                     ).matchShootoutKickMissed(lastName),
-              style: AppTypography.labelSmall.copyWith(
-                color: lastScored ? AppColors.positive : AppColors.error,
-                fontWeight: FontWeight.w700,
-              ),
+              style:
+                  (d?.text(12, weight: FontWeight.w700) ??
+                          AppTypography.labelSmall.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ))
+                      .copyWith(
+                        color: lastScored
+                            ? AppColors.positive
+                            : AppColors.error,
+                        shadows: const [],
+                      ),
             ),
           ],
         ],
@@ -1587,14 +1664,14 @@ class _ShootoutStrip extends StatelessWidget {
     );
   }
 
-  Widget _kicks(String code, List<bool> kicks) => Row(
+  Widget _kicks(String code, List<bool> kicks, BroadcastDress? d) => Row(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
       SizedBox(
-        width: 34,
+        width: d == null ? 34 : 44,
         child: Text(
           nationCodeLabel(code),
-          style: AppTypography.labelSmall,
+          style: d?.text(12) ?? AppTypography.labelSmall,
           textAlign: TextAlign.center,
         ),
       ),
@@ -1602,11 +1679,22 @@ class _ShootoutStrip extends StatelessWidget {
       for (final scored in kicks)
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 2),
-          child: Icon(
-            scored ? Icons.circle : Icons.circle_outlined,
-            size: 12,
-            color: scored ? AppColors.positive : AppColors.error,
-          ),
+          child: d == null
+              ? Icon(
+                  scored ? Icons.circle : Icons.circle_outlined,
+                  size: 12,
+                  color: scored ? AppColors.positive : AppColors.error,
+                )
+              : Container(
+                  width: 10,
+                  height: 10,
+                  decoration: BoxDecoration(
+                    color: scored ? AppColors.positive : null,
+                    border: Border.all(
+                      color: scored ? AppColors.positive : AppColors.error,
+                    ),
+                  ),
+                ),
         ),
     ],
   );
