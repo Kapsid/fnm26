@@ -5457,4 +5457,6 @@
   "studioCardsRibbonCentury": "Cento presenze",
   "studioCardsRibbonInternational": "In nazionale dal {year}",
   "studioCardsRibbonProspect": "Uno per il futuro"
+  },
+  "financesNaturalisationBuildingBonus": "Bonus dell’edificio +{percent}% sulla probabilità di offerta. Cala senza fondi."
 }

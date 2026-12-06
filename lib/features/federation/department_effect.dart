@@ -44,24 +44,49 @@ abstract final class DepartmentEffect {
   static int injuryReductionPct(int euros) =>
       ((1 - FederationFinance.injuryFactor(euros)) * 100).round();
 
-  /// The chance a foreign player offers to naturalise this cycle, as a
-  /// percentage.
-  static int naturalisationPct(int euros) =>
-      (FederationFinance.naturalizationChance(euros) * 100).round();
+  /// The chance of a naturalisation offer this cycle, as a percentage: the
+  /// spend plus the Naturalisation building at [buildingLevel] (its level
+  /// going into the cycle).
+  static int naturalisationPct(int euros, {int buildingLevel = 1}) =>
+      (FederationFinance.naturalizationCycleChance(
+                euros,
+                buildingLevel: buildingLevel,
+              ) *
+              100)
+          .round();
 
-  /// A one-line description of what [euros] in [dept] buys this cycle.
+  /// The Naturalisation building's share of the offer chance at [level], in
+  /// percentage points.
+  static int naturalisationBuildingPct(int level) =>
+      (FederationFinance.naturalizationBuildingBonus(level) * 100).round();
+
+  /// Whether [dept]'s line says something even with no money this cycle: a
+  /// Naturalisation building above level 1 still draws offers.
+  static bool hasEffect(
+    Department dept,
+    int euros, {
+    int naturalisationBuildingLevel = 1,
+  }) =>
+      euros > 0 ||
+      (dept == Department.naturalization &&
+          naturalisationBuildingPct(naturalisationBuildingLevel) > 0);
+
+  /// A one-line description of what [euros] in [dept] buys this cycle. The
+  /// naturalisation line includes the building at
+  /// [naturalisationBuildingLevel].
   static String describe(
     AppLocalizations l,
     Department dept,
-    int euros,
-  ) => switch (dept) {
+    int euros, {
+    int naturalisationBuildingLevel = 1,
+  }) => switch (dept) {
     Department.youth => l.deptEffectYouth(youthOverall(euros)),
     Department.commercial => l.deptEffectCommercial(
       _euros(FederationFinance.commercialReturn(euros)),
     ),
     Department.medical => l.deptEffectMedical(injuryReductionPct(euros)),
     Department.naturalization => l.deptEffectNaturalisation(
-      naturalisationPct(euros),
+      naturalisationPct(euros, buildingLevel: naturalisationBuildingLevel),
     ),
     Department.boardRelations => l.deptEffectBoard(
       FederationFinance.boardTolerance(euros),

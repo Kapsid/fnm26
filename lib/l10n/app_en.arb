@@ -33215,5 +33215,14 @@
   "studioCardsRibbonProspect": "One for the future",
   "@studioCardsRibbonProspect": {
     "description": "Legend card ribbon: a young player not capped yet."
+  },
+  "financesNaturalisationBuildingBonus": "Building bonus +{percent}% to offer chance. Fades if left unfunded.",
+  "@financesNaturalisationBuildingBonus": {
+    "description": "Federation finances, Naturalisation building tile: what its level adds to the cycle's naturalisation offer chance, and that it decays without funding.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   }
 }

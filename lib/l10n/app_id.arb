@@ -5457,4 +5457,6 @@
   "studioCardsRibbonCentury": "Seratus laga",
   "studioCardsRibbonInternational": "Pemain timnas sejak {year}",
   "studioCardsRibbonProspect": "Bintang masa depan"
+  },
+  "financesNaturalisationBuildingBonus": "Bonus gedung +{percent}% untuk peluang tawaran. Menurun tanpa pendanaan."
 }

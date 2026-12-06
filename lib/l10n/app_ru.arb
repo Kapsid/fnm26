@@ -5457,4 +5457,6 @@
   "studioCardsRibbonCentury": "Сто матчей",
   "studioCardsRibbonInternational": "В сборной с {year}",
   "studioCardsRibbonProspect": "Надежда на будущее"
+  },
+  "financesNaturalisationBuildingBonus": "Бонус здания +{percent}% к шансу предложения. Снижается без финансирования."
 }

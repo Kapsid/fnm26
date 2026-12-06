@@ -5457,4 +5457,6 @@
   "studioCardsRibbonCentury": "Honderd interlands",
   "studioCardsRibbonInternational": "International sinds {year}",
   "studioCardsRibbonProspect": "Eén voor de toekomst"
+  },
+  "financesNaturalisationBuildingBonus": "Gebouwbonus +{percent}% op de kans op een aanbod. Neemt af zonder financiering."
 }

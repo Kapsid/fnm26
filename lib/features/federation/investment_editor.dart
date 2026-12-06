@@ -47,8 +47,13 @@ class InvestmentEditor extends StatefulWidget {
     this.youthEnabled = true,
     this.showEffects = true,
     this.floor,
+    this.naturalisationBuildingLevel = 1,
     super.key,
   });
+
+  /// The Naturalisation building's level going into the cycle, whose bonus
+  /// the naturalisation effect line includes.
+  final int naturalisationBuildingLevel;
 
   /// The least each department may be set to (a host bid's grant tops up an
   /// allocation already made and never takes it back), or null for none.
@@ -218,20 +223,32 @@ class _InvestmentEditorState extends State<InvestmentEditor> {
                   // What this money actually buys, live as the slider moves.
                   // The effect used to be legible only on the finances
                   // screen's impact table — a screen away from the decision.
-                  Text(
-                    value <= 0
-                        ? AppLocalizations.of(context).deptEffectNone
-                        : DepartmentEffect.describe(
-                            AppLocalizations.of(context),
-                            dept,
-                            value,
-                          ),
-                    style: AppTypography.labelSmall.copyWith(
-                      color: value > 0
-                          ? AppColors.positive
-                          : AppColors.onSurfaceVariant,
-                      fontWeight: value > 0 ? FontWeight.w700 : null,
-                    ),
+                  Builder(
+                    builder: (context) {
+                      final building = widget.naturalisationBuildingLevel;
+                      final on = DepartmentEffect.hasEffect(
+                        dept,
+                        value,
+                        naturalisationBuildingLevel: building,
+                      );
+                      return Text(
+                        on
+                            ? DepartmentEffect.describe(
+                                l,
+                                dept,
+                                value,
+                                naturalisationBuildingLevel: building,
+                              )
+                            : l.deptEffectNone,
+                        key: ValueKey('budget.sliderEffect.${dept.name}'),
+                        style: AppTypography.labelSmall.copyWith(
+                          color: on
+                              ? AppColors.positive
+                              : AppColors.onSurfaceVariant,
+                          fontWeight: on ? FontWeight.w700 : null,
+                        ),
+                      );
+                    },
                   ),
                 ],
               ],

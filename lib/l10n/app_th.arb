@@ -5457,4 +5457,6 @@
   "studioCardsRibbonCentury": "ร้อยนัด",
   "studioCardsRibbonInternational": "ทีมชาติตั้งแต่ {year}",
   "studioCardsRibbonProspect": "ดาวรุ่งแห่งอนาคต"
+  },
+  "financesNaturalisationBuildingBonus": "โบนัสอาคาร +{percent}% ต่อโอกาสได้ข้อเสนอ ลดลงหากไม่มีงบประมาณ"
 }

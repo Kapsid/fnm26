@@ -74,7 +74,9 @@ void main() {
                   .create(
                     nationId: _americanSamoa,
                     managerName: 'M',
-                    rngSeed: 11,
+                    // A seed whose first-cycle roll lands an offer at a
+                    // full spend with no building yet (75% a cycle).
+                    rngSeed: 12,
                   ))
               .valueOrNull!;
       Future<Career> reload() async => (await careers.byId(career.id))!;

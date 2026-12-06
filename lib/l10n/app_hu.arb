@@ -5457,4 +5457,6 @@
   "studioCardsRibbonCentury": "Száz válogatottság",
   "studioCardsRibbonInternational": "Válogatott {year} óta",
   "studioCardsRibbonProspect": "A jövő ígérete"
+  },
+  "financesNaturalisationBuildingBonus": "Épületbónusz: +{percent}% az ajánlat esélyére. Finanszírozás nélkül csökken."
 }

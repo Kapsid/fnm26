@@ -5457,4 +5457,6 @@
   "studioCardsRibbonCentury": "Yüz maç",
   "studioCardsRibbonInternational": "{year} yılından beri milli",
   "studioCardsRibbonProspect": "Geleceğin yıldızı"
+  },
+  "financesNaturalisationBuildingBonus": "Bina bonusu: teklif şansına +%{percent}. Fon verilmezse azalır."
 }

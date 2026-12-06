@@ -5457,4 +5457,6 @@
   "studioCardsRibbonCentury": "مئة مباراة دولية",
   "studioCardsRibbonInternational": "دولي منذ {year}",
   "studioCardsRibbonProspect": "موهبة المستقبل"
+  },
+  "financesNaturalisationBuildingBonus": "مكافأة المبنى +{percent}% لفرصة العروض. تتراجع دون تمويل."
 }

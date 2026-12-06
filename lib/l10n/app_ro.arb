@@ -5457,4 +5457,6 @@
   "studioCardsRibbonCentury": "O sută de selecții",
   "studioCardsRibbonInternational": "Internațional din {year}",
   "studioCardsRibbonProspect": "Unul pentru viitor"
+  },
+  "financesNaturalisationBuildingBonus": "Bonusul clădirii +{percent}% la șansa unei oferte. Scade fără finanțare."
 }

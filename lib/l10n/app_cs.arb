@@ -5457,4 +5457,6 @@
   "studioCardsRibbonCentury": "Sto startů",
   "studioCardsRibbonInternational": "Reprezentant od {year}",
   "studioCardsRibbonProspect": "Příslib do budoucna"
+  },
+  "financesNaturalisationBuildingBonus": "Bonus budovy +{percent}% k šanci na nabídku. Bez financování slábne."
 }

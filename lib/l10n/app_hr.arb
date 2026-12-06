@@ -5457,4 +5457,6 @@
   "studioCardsRibbonCentury": "Sto nastupa",
   "studioCardsRibbonInternational": "Reprezentativac od {year}",
   "studioCardsRibbonProspect": "Nada za budućnost"
+  },
+  "financesNaturalisationBuildingBonus": "Bonus zgrade +{percent}% na šansu za ponudu. Slabi bez financiranja."
 }

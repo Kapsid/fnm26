@@ -5457,4 +5457,6 @@
   "studioCardsRibbonCentury": "Sandaang laro",
   "studioCardsRibbonInternational": "Pambansang manlalaro mula {year}",
   "studioCardsRibbonProspect": "Bituin ng hinaharap"
+  },
+  "financesNaturalisationBuildingBonus": "Bonus ng gusali +{percent}% sa tsansa ng alok. Humihina kapag walang pondo."
 }

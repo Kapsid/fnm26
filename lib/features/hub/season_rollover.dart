@@ -800,8 +800,15 @@ extension SeasonRollover on SeasonService {
     Map<int, Nation> nations,
   ) async {
     final invest = await _careers.investment(careerId, nextCycle);
+    // The Naturalisation building as it stood going into the cycle: money
+    // kept up in earlier cycles (decaying when unfunded), not this one's.
+    final buildingLevel = FederationBuildings.levelBefore({
+      for (final e in (await _careers.investments(careerId)).entries)
+        e.key: e.value.naturalization,
+    }, nextCycle);
     final chance = FederationFinance.naturalizationChance(
       invest.naturalization,
+      buildingLevel: buildingLevel,
     );
     final career = await _careers.byId(careerId);
     if (career == null) return;
@@ -864,8 +871,16 @@ extension SeasonRollover on SeasonService {
       final maxAge = marquee
           ? kNaturalizationStarMaxAge
           : kNaturalizationMaxAge;
-      int? maxFor(int age) =>
-          marquee ? kNaturalizationStarMax : naturalizationCeiling(age);
+      // A well-kept building scouts a little better: the ceiling rises a
+      // point per three levels (none below level 3).
+      final ceilingBonus = FederationFinance.naturalizationCeilingBonus(
+        buildingLevel,
+      );
+      int? maxFor(int age) {
+        if (marquee) return kNaturalizationStarMax;
+        final ceiling = naturalizationCeiling(age);
+        return ceiling == null ? null : ceiling + ceilingBonus;
+      }
 
       final candidates = <Player>[];
       for (var i = 0; i < 8 && candidates.length < 12; i++) {

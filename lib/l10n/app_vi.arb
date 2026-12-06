@@ -5457,4 +5457,6 @@
   "studioCardsRibbonCentury": "Trăm trận",
   "studioCardsRibbonInternational": "Tuyển thủ từ {year}",
   "studioCardsRibbonProspect": "Ngôi sao tương lai"
+  },
+  "financesNaturalisationBuildingBonus": "Thưởng công trình +{percent}% cơ hội nhận đề nghị. Giảm dần nếu không cấp vốn."
 }
