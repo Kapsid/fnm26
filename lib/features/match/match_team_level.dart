@@ -37,13 +37,10 @@ class MatchTeamLevel extends InheritedWidget {
 }
 
 /// A side's [label] (its code, as the caller writes it) as the match's
-/// graphics write it in text: as it is in a senior match, "USA U-21" in a
-/// youth one.
-String matchSideCode(BuildContext context, String label) {
-  final level = MatchTeamLevel.of(context);
-  if (level == TeamLevel.senior) return label;
-  return '$label ${teamLevelLabel(AppLocalizations.of(context), level)}';
-}
+/// panels write it in text: the country alone, in a youth match too. The
+/// level is said once, in the match's title (owner, 2026-12-06): "U-19" on
+/// every row read as noise.
+String matchSideCode(BuildContext context, String label) => label;
 
 /// The key of a [MatchLevelTag] that shows (a youth match).
 const Key matchLevelTagKey = Key('match.levelTag');

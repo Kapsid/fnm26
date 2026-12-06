@@ -1765,9 +1765,6 @@ class HalfTimePrompt extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          // A youth match: each side's level outside its
-                          // flag.
-                          const MatchLevelTag(after: AppSpacing.sm),
                           FlagDisc(homeCode, size: 24),
                           const SizedBox(width: AppSpacing.sm),
                           Text('$homeScore', style: _scoreStyle),
@@ -1781,7 +1778,6 @@ class HalfTimePrompt extends StatelessWidget {
                           Text('$awayScore', style: _scoreStyle),
                           const SizedBox(width: AppSpacing.sm),
                           FlagDisc(awayCode, size: 24),
-                          const MatchLevelTag(before: AppSpacing.sm),
                         ],
                       ),
                     ),

@@ -211,8 +211,9 @@ void main() {
       expect(box.gradient, isNull);
       expect(tags(tester).first.style!.color, AppColors.onYouth);
       // The codes are still there beside them.
-      expect(find.text('CZE'), findsOneWidget);
-      expect(find.text('POR'), findsOneWidget);
+      // (Elsewhere the panels name the country alone, so it shows twice.)
+      expect(find.text('CZE'), findsWidgets);
+      expect(find.text('POR'), findsWidgets);
     });
   }
 
