@@ -33215,5 +33215,37 @@
   "studioCardsRibbonProspect": "One for the future",
   "@studioCardsRibbonProspect": {
     "description": "Legend card ribbon: a young player not capped yet."
+  },
+  "hubEventTicketPricing": "Set ticket prices",
+  "@hubEventTicketPricing": {
+    "description": "Hub event label: set the cycle's ticket prices, right after the budget."
+  },
+  "hubEventTicketPricingSub": "Choose what fans pay at this cycle's home matches",
+  "@hubEventTicketPricingSub": {
+    "description": "Hub subtitle for the ticket pricing step."
+  },
+  "ticketPricingTitle": "Ticket prices",
+  "@ticketPricingTitle": {
+    "description": "Title of the ticket pricing page opened from the hub event."
+  },
+  "ticketPricingIntro": "Set what fans pay at this cycle's home matches before the season begins.",
+  "@ticketPricingIntro": {
+    "description": "Ticket pricing page: one-line explanation at the top."
+  },
+  "ticketPricingNextHome": "Next home match",
+  "@ticketPricingNextHome": {
+    "description": "Ticket pricing page: overline of the next home match preview card."
+  },
+  "ticketPricingNoHomeMatch": "No home match scheduled yet.",
+  "@ticketPricingNoHomeMatch": {
+    "description": "Ticket pricing page: shown when no home match is scheduled yet."
+  },
+  "ticketPricingLater": "You can change the price any time from the stadiums.",
+  "@ticketPricingLater": {
+    "description": "Ticket pricing page: note that the price can be changed later from the stadium screens."
+  },
+  "ticketPricingConfirm": "Confirm prices",
+  "@ticketPricingConfirm": {
+    "description": "Ticket pricing page: confirm button (keeps the current price if unchanged)."
   }
 }

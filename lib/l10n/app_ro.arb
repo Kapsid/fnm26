@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Cele mai multe selecții",
   "studioCardsRibbonCentury": "O sută de selecții",
   "studioCardsRibbonInternational": "Internațional din {year}",
-  "studioCardsRibbonProspect": "Unul pentru viitor"
+  "studioCardsRibbonProspect": "Unul pentru viitor",
+  "hubEventTicketPricing": "Stabilește prețul biletelor",
+  "hubEventTicketPricingSub": "Alege cât plătesc fanii la meciurile de acasă din acest ciclu",
+  "ticketPricingTitle": "Prețul biletelor",
+  "ticketPricingIntro": "Stabilește cât plătesc fanii la meciurile de acasă din acest ciclu înainte de începerea sezonului.",
+  "ticketPricingNextHome": "Următorul meci acasă",
+  "ticketPricingNoHomeMatch": "Niciun meci acasă programat încă.",
+  "ticketPricingLater": "Poți schimba prețul oricând din pagina stadioanelor.",
+  "ticketPricingConfirm": "Confirmă prețurile"
 }

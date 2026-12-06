@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Penampilan terbanyak",
   "studioCardsRibbonCentury": "Seratus laga",
   "studioCardsRibbonInternational": "Pemain timnas sejak {year}",
-  "studioCardsRibbonProspect": "Bintang masa depan"
+  "studioCardsRibbonProspect": "Bintang masa depan",
+  "hubEventTicketPricing": "Tetapkan harga tiket",
+  "hubEventTicketPricingSub": "Pilih berapa yang dibayar suporter di laga kandang siklus ini",
+  "ticketPricingTitle": "Harga tiket",
+  "ticketPricingIntro": "Tetapkan berapa yang dibayar suporter di laga kandang siklus ini sebelum musim dimulai.",
+  "ticketPricingNextHome": "Laga kandang berikutnya",
+  "ticketPricingNoHomeMatch": "Belum ada laga kandang yang dijadwalkan.",
+  "ticketPricingLater": "Kamu bisa mengubah harga kapan saja dari halaman stadion.",
+  "ticketPricingConfirm": "Konfirmasi harga"
 }

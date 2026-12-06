@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Рекордьор по мачове",
   "studioCardsRibbonCentury": "Сто мача",
   "studioCardsRibbonInternational": "Национал от {year}",
-  "studioCardsRibbonProspect": "Надежда за бъдещето"
+  "studioCardsRibbonProspect": "Надежда за бъдещето",
+  "hubEventTicketPricing": "Определете цените на билетите",
+  "hubEventTicketPricingSub": "Изберете колко плащат феновете за домакинските мачове през този цикъл",
+  "ticketPricingTitle": "Цени на билетите",
+  "ticketPricingIntro": "Определете колко плащат феновете за домакинските мачове през този цикъл, преди сезонът да започне.",
+  "ticketPricingNextHome": "Следващ домакински мач",
+  "ticketPricingNoHomeMatch": "Все още няма насрочен домакински мач.",
+  "ticketPricingLater": "Можете да промените цената по всяко време от стадионите.",
+  "ticketPricingConfirm": "Потвърдете цените"
 }

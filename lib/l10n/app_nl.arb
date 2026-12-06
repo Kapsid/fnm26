@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Recordinternational",
   "studioCardsRibbonCentury": "Honderd interlands",
   "studioCardsRibbonInternational": "International sinds {year}",
-  "studioCardsRibbonProspect": "Eén voor de toekomst"
+  "studioCardsRibbonProspect": "Eén voor de toekomst",
+  "hubEventTicketPricing": "Stel de ticketprijzen vast",
+  "hubEventTicketPricingSub": "Kies wat fans betalen bij de thuiswedstrijden van deze cyclus",
+  "ticketPricingTitle": "Ticketprijzen",
+  "ticketPricingIntro": "Stel vast wat fans betalen bij de thuiswedstrijden van deze cyclus voordat het seizoen begint.",
+  "ticketPricingNextHome": "Volgende thuiswedstrijd",
+  "ticketPricingNoHomeMatch": "Nog geen thuiswedstrijd gepland.",
+  "ticketPricingLater": "Je kunt de prijs altijd aanpassen via de stadions.",
+  "ticketPricingConfirm": "Prijzen bevestigen"
 }

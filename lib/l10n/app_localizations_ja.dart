@@ -20830,4 +20830,28 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => '未来の星';
+
+  @override
+  String get hubEventTicketPricing => 'チケット価格を決める';
+
+  @override
+  String get hubEventTicketPricingSub => 'このサイクルのホーム戦でファンが払う額を選ぶ';
+
+  @override
+  String get ticketPricingTitle => 'チケット価格';
+
+  @override
+  String get ticketPricingIntro => 'シーズンが始まる前に、このサイクルのホーム戦でファンが払う額を決めましょう。';
+
+  @override
+  String get ticketPricingNextHome => '次のホーム戦';
+
+  @override
+  String get ticketPricingNoHomeMatch => 'まだホーム戦の予定はありません。';
+
+  @override
+  String get ticketPricingLater => '価格はスタジアム画面からいつでも変更できます。';
+
+  @override
+  String get ticketPricingConfirm => '価格を確定';
 }

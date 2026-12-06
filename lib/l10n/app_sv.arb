@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Flest landskamper",
   "studioCardsRibbonCentury": "Hundra landskamper",
   "studioCardsRibbonInternational": "Landslagsspelare sedan {year}",
-  "studioCardsRibbonProspect": "En för framtiden"
+  "studioCardsRibbonProspect": "En för framtiden",
+  "hubEventTicketPricing": "Sätt biljettpriserna",
+  "hubEventTicketPricingSub": "Välj vad fansen betalar på hemmamatcherna den här cykeln",
+  "ticketPricingTitle": "Biljettpriser",
+  "ticketPricingIntro": "Sätt vad fansen betalar på hemmamatcherna den här cykeln innan säsongen börjar.",
+  "ticketPricingNextHome": "Nästa hemmamatch",
+  "ticketPricingNoHomeMatch": "Ingen hemmamatch inplanerad än.",
+  "ticketPricingLater": "Du kan ändra priset när som helst från arenorna.",
+  "ticketPricingConfirm": "Bekräfta priserna"
 }

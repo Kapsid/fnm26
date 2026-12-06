@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Khoác áo nhiều nhất",
   "studioCardsRibbonCentury": "Trăm trận",
   "studioCardsRibbonInternational": "Tuyển thủ từ {year}",
-  "studioCardsRibbonProspect": "Ngôi sao tương lai"
+  "studioCardsRibbonProspect": "Ngôi sao tương lai",
+  "hubEventTicketPricing": "Đặt giá vé",
+  "hubEventTicketPricingSub": "Chọn mức giá cổ động viên trả cho các trận sân nhà của chu kỳ này",
+  "ticketPricingTitle": "Giá vé",
+  "ticketPricingIntro": "Đặt mức giá cổ động viên trả cho các trận sân nhà của chu kỳ này trước khi mùa giải bắt đầu.",
+  "ticketPricingNextHome": "Trận sân nhà tiếp theo",
+  "ticketPricingNoHomeMatch": "Chưa có trận sân nhà nào được xếp lịch.",
+  "ticketPricingLater": "Bạn có thể đổi giá bất cứ lúc nào từ trang sân vận động.",
+  "ticketPricingConfirm": "Xác nhận giá vé"
 }

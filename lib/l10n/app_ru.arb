@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Рекордсмен по матчам",
   "studioCardsRibbonCentury": "Сто матчей",
   "studioCardsRibbonInternational": "В сборной с {year}",
-  "studioCardsRibbonProspect": "Надежда на будущее"
+  "studioCardsRibbonProspect": "Надежда на будущее",
+  "hubEventTicketPricing": "Установите цены на билеты",
+  "hubEventTicketPricingSub": "Выберите, сколько болельщики платят за домашние матчи этого цикла",
+  "ticketPricingTitle": "Цены на билеты",
+  "ticketPricingIntro": "Установите, сколько болельщики платят за домашние матчи этого цикла, до начала сезона.",
+  "ticketPricingNextHome": "Следующий домашний матч",
+  "ticketPricingNoHomeMatch": "Домашних матчей пока не назначено.",
+  "ticketPricingLater": "Цену можно изменить в любой момент на странице стадионов.",
+  "ticketPricingConfirm": "Подтвердить цены"
 }

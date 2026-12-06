@@ -21930,4 +21930,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'موهبة المستقبل';
+
+  @override
+  String get hubEventTicketPricing => 'حدد أسعار التذاكر';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'اختر ما يدفعه المشجعون في مباريات هذه الدورة على أرضك';
+
+  @override
+  String get ticketPricingTitle => 'أسعار التذاكر';
+
+  @override
+  String get ticketPricingIntro =>
+      'حدد ما يدفعه المشجعون في مباريات هذه الدورة على أرضك قبل بدء الموسم.';
+
+  @override
+  String get ticketPricingNextHome => 'المباراة التالية على أرضك';
+
+  @override
+  String get ticketPricingNoHomeMatch => 'لا توجد مباراة على أرضك مجدولة بعد.';
+
+  @override
+  String get ticketPricingLater =>
+      'يمكنك تغيير السعر في أي وقت من صفحة الملاعب.';
+
+  @override
+  String get ticketPricingConfirm => 'تأكيد الأسعار';
 }

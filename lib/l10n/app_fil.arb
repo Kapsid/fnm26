@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Pinakamaraming laro",
   "studioCardsRibbonCentury": "Sandaang laro",
   "studioCardsRibbonInternational": "Pambansang manlalaro mula {year}",
-  "studioCardsRibbonProspect": "Bituin ng hinaharap"
+  "studioCardsRibbonProspect": "Bituin ng hinaharap",
+  "hubEventTicketPricing": "Itakda ang presyo ng tiket",
+  "hubEventTicketPricingSub": "Piliin kung magkano ang babayaran ng fans sa mga home match ng cycle na ito",
+  "ticketPricingTitle": "Presyo ng tiket",
+  "ticketPricingIntro": "Itakda kung magkano ang babayaran ng fans sa mga home match ng cycle na ito bago magsimula ang season.",
+  "ticketPricingNextHome": "Susunod na home match",
+  "ticketPricingNoHomeMatch": "Wala pang naka-iskedyul na home match.",
+  "ticketPricingLater": "Puwede mong baguhin ang presyo anumang oras mula sa mga stadium.",
+  "ticketPricingConfirm": "Kumpirmahin ang presyo"
 }

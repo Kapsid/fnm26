@@ -21577,4 +21577,32 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'Bintang masa depan';
+
+  @override
+  String get hubEventTicketPricing => 'Tetapkan harga tiket';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Pilih berapa yang dibayar penyokong di perlawanan laman sendiri kitaran ini';
+
+  @override
+  String get ticketPricingTitle => 'Harga tiket';
+
+  @override
+  String get ticketPricingIntro =>
+      'Tetapkan berapa yang dibayar penyokong di perlawanan laman sendiri kitaran ini sebelum musim bermula.';
+
+  @override
+  String get ticketPricingNextHome => 'Perlawanan laman sendiri seterusnya';
+
+  @override
+  String get ticketPricingNoHomeMatch =>
+      'Belum ada perlawanan laman sendiri dijadualkan.';
+
+  @override
+  String get ticketPricingLater =>
+      'Anda boleh menukar harga bila-bila masa dari stadium.';
+
+  @override
+  String get ticketPricingConfirm => 'Sahkan harga';
 }

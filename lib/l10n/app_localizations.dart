@@ -33005,6 +33005,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One for the future'**
   String get studioCardsRibbonProspect;
+
+  /// Hub event label: set the cycle's ticket prices, right after the budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Set ticket prices'**
+  String get hubEventTicketPricing;
+
+  /// Hub subtitle for the ticket pricing step.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what fans pay at this cycle\'s home matches'**
+  String get hubEventTicketPricingSub;
+
+  /// Title of the ticket pricing page opened from the hub event.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket prices'**
+  String get ticketPricingTitle;
+
+  /// Ticket pricing page: one-line explanation at the top.
+  ///
+  /// In en, this message translates to:
+  /// **'Set what fans pay at this cycle\'s home matches before the season begins.'**
+  String get ticketPricingIntro;
+
+  /// Ticket pricing page: overline of the next home match preview card.
+  ///
+  /// In en, this message translates to:
+  /// **'Next home match'**
+  String get ticketPricingNextHome;
+
+  /// Ticket pricing page: shown when no home match is scheduled yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No home match scheduled yet.'**
+  String get ticketPricingNoHomeMatch;
+
+  /// Ticket pricing page: note that the price can be changed later from the stadium screens.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change the price any time from the stadiums.'**
+  String get ticketPricingLater;
+
+  /// Ticket pricing page: confirm button (keeps the current price if unchanged).
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm prices'**
+  String get ticketPricingConfirm;
 }
 
 class _AppLocalizationsDelegate

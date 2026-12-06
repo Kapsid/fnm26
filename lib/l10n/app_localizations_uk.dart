@@ -21942,4 +21942,31 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'Надія на майбутнє';
+
+  @override
+  String get hubEventTicketPricing => 'Встановіть ціни на квитки';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Оберіть, скільки вболівальники платять за домашні матчі цього циклу';
+
+  @override
+  String get ticketPricingTitle => 'Ціни на квитки';
+
+  @override
+  String get ticketPricingIntro =>
+      'Встановіть, скільки вболівальники платять за домашні матчі цього циклу, до початку сезону.';
+
+  @override
+  String get ticketPricingNextHome => 'Наступний домашній матч';
+
+  @override
+  String get ticketPricingNoHomeMatch => 'Домашніх матчів поки не призначено.';
+
+  @override
+  String get ticketPricingLater =>
+      'Ціну можна змінити будь-коли на сторінці стадіонів.';
+
+  @override
+  String get ticketPricingConfirm => 'Підтвердити ціни';
 }

@@ -21238,4 +21238,30 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'ดาวรุ่งแห่งอนาคต';
+
+  @override
+  String get hubEventTicketPricing => 'กำหนดราคาตั๋ว';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'เลือกว่าแฟนบอลจะจ่ายเท่าไรในนัดเหย้าของรอบนี้';
+
+  @override
+  String get ticketPricingTitle => 'ราคาตั๋ว';
+
+  @override
+  String get ticketPricingIntro =>
+      'กำหนดว่าแฟนบอลจะจ่ายเท่าไรในนัดเหย้าของรอบนี้ก่อนฤดูกาลเริ่ม';
+
+  @override
+  String get ticketPricingNextHome => 'นัดเหย้าถัดไป';
+
+  @override
+  String get ticketPricingNoHomeMatch => 'ยังไม่มีนัดเหย้าในตาราง';
+
+  @override
+  String get ticketPricingLater => 'คุณเปลี่ยนราคาได้ทุกเมื่อจากหน้าสนาม';
+
+  @override
+  String get ticketPricingConfirm => 'ยืนยันราคา';
 }

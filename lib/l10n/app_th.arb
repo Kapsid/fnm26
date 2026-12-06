@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "ลงเล่นมากที่สุด",
   "studioCardsRibbonCentury": "ร้อยนัด",
   "studioCardsRibbonInternational": "ทีมชาติตั้งแต่ {year}",
-  "studioCardsRibbonProspect": "ดาวรุ่งแห่งอนาคต"
+  "studioCardsRibbonProspect": "ดาวรุ่งแห่งอนาคต",
+  "hubEventTicketPricing": "กำหนดราคาตั๋ว",
+  "hubEventTicketPricingSub": "เลือกว่าแฟนบอลจะจ่ายเท่าไรในนัดเหย้าของรอบนี้",
+  "ticketPricingTitle": "ราคาตั๋ว",
+  "ticketPricingIntro": "กำหนดว่าแฟนบอลจะจ่ายเท่าไรในนัดเหย้าของรอบนี้ก่อนฤดูกาลเริ่ม",
+  "ticketPricingNextHome": "นัดเหย้าถัดไป",
+  "ticketPricingNoHomeMatch": "ยังไม่มีนัดเหย้าในตาราง",
+  "ticketPricingLater": "คุณเปลี่ยนราคาได้ทุกเมื่อจากหน้าสนาม",
+  "ticketPricingConfirm": "ยืนยันราคา"
 }

@@ -35,6 +35,7 @@ import 'package:fnm/features/federation/budget_setup_screen.dart';
 import 'package:fnm/features/federation/host_bid_providers.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart';
+import 'package:fnm/features/federation/ticket_pricing_marks.dart';
 import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/friendlies/friendlies_providers.dart';
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
@@ -75,6 +76,11 @@ enum HubEventKind {
 
   /// The forced budget allocation that opens each cycle.
   budget,
+
+  /// The cycle's ticket prices, right after the budget (1.2.0 stadiums):
+  /// kept or changed, then confirmed, once a cycle. Still changeable any time
+  /// from the stadium screens.
+  ticketPricing,
 
   /// A foreign player's offer to naturalise, awaiting accept/decline.
   naturalization,
@@ -377,6 +383,24 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
       icon: Icons.account_balance_rounded,
       route: '${Routes.budgetSetup}?careerId=$careerId',
       subtitle: l.hubEventSetBudgetSub,
+    );
+  }
+
+  // 1a-t. The cycle's ticket prices (1.2.0 stadiums), right after the budget
+  //       and as forced as it: owed by the budget's confirm (or, for a save
+  //       caught mid-cycle, once by `ticketsOwedRepair`) until confirmed on
+  //       its page. Leaving the page changes nothing; confirming without a
+  //       change keeps the price. The price stays editable from the stadiums.
+  //       Only the senior side's: youth sides sell no tickets.
+  if (ref.watch(stadiums2EnabledProvider) &&
+      await comp.hasWatchedDraw(careerId, cycle, ticketsDueKind) &&
+      !await comp.hasWatchedDraw(careerId, cycle, ticketsSetKind)) {
+    return HubEvent(
+      kind: HubEventKind.ticketPricing,
+      label: l.hubEventTicketPricing,
+      icon: Icons.confirmation_number_rounded,
+      route: '${Routes.ticketPricing}?careerId=$careerId',
+      subtitle: l.hubEventTicketPricingSub,
     );
   }
 

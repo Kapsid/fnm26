@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Περισσότερες συμμετοχές",
   "studioCardsRibbonCentury": "Εκατό συμμετοχές",
   "studioCardsRibbonInternational": "Διεθνής από το {year}",
-  "studioCardsRibbonProspect": "Ένας για το μέλλον"
+  "studioCardsRibbonProspect": "Ένας για το μέλλον",
+  "hubEventTicketPricing": "Ορίστε τις τιμές των εισιτηρίων",
+  "hubEventTicketPricingSub": "Επιλέξτε τι πληρώνουν οι οπαδοί στους εντός έδρας αγώνες αυτού του κύκλου",
+  "ticketPricingTitle": "Τιμές εισιτηρίων",
+  "ticketPricingIntro": "Ορίστε τι πληρώνουν οι οπαδοί στους εντός έδρας αγώνες αυτού του κύκλου πριν ξεκινήσει η σεζόν.",
+  "ticketPricingNextHome": "Επόμενος εντός έδρας αγώνας",
+  "ticketPricingNoHomeMatch": "Δεν έχει οριστεί ακόμη εντός έδρας αγώνας.",
+  "ticketPricingLater": "Μπορείτε να αλλάξετε την τιμή οποιαδήποτε στιγμή από τα γήπεδα.",
+  "ticketPricingConfirm": "Επιβεβαίωση τιμών"
 }

@@ -21722,4 +21722,32 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'Ένας για το μέλλον';
+
+  @override
+  String get hubEventTicketPricing => 'Ορίστε τις τιμές των εισιτηρίων';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Επιλέξτε τι πληρώνουν οι οπαδοί στους εντός έδρας αγώνες αυτού του κύκλου';
+
+  @override
+  String get ticketPricingTitle => 'Τιμές εισιτηρίων';
+
+  @override
+  String get ticketPricingIntro =>
+      'Ορίστε τι πληρώνουν οι οπαδοί στους εντός έδρας αγώνες αυτού του κύκλου πριν ξεκινήσει η σεζόν.';
+
+  @override
+  String get ticketPricingNextHome => 'Επόμενος εντός έδρας αγώνας';
+
+  @override
+  String get ticketPricingNoHomeMatch =>
+      'Δεν έχει οριστεί ακόμη εντός έδρας αγώνας.';
+
+  @override
+  String get ticketPricingLater =>
+      'Μπορείτε να αλλάξετε την τιμή οποιαδήποτε στιγμή από τα γήπεδα.';
+
+  @override
+  String get ticketPricingConfirm => 'Επιβεβαίωση τιμών';
 }

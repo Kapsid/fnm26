@@ -21797,4 +21797,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'Un pour l’avenir';
+
+  @override
+  String get hubEventTicketPricing => 'Fixez le prix des billets';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Choisissez ce que paient les supporters aux matchs à domicile de ce cycle';
+
+  @override
+  String get ticketPricingTitle => 'Prix des billets';
+
+  @override
+  String get ticketPricingIntro =>
+      'Fixez ce que paient les supporters aux matchs à domicile de ce cycle avant le début de la saison.';
+
+  @override
+  String get ticketPricingNextHome => 'Prochain match à domicile';
+
+  @override
+  String get ticketPricingNoHomeMatch =>
+      'Aucun match à domicile n\'est encore prévu.';
+
+  @override
+  String get ticketPricingLater =>
+      'Vous pouvez changer le prix à tout moment depuis les stades.';
+
+  @override
+  String get ticketPricingConfirm => 'Confirmer les prix';
 }

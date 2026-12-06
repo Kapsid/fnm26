@@ -87,6 +87,7 @@ Future<void> _sweepShell(WidgetTester tester, Size size) async {
     Routes.stadiumRebuild: '',
     Routes.stadiumVenue: '',
     Routes.stadiumAttendance: '',
+    Routes.ticketPricing: '',
     Routes.stadiumVenues: '',
     Routes.injuryCover: '',
     Routes.campScandal: '',

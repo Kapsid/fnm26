@@ -499,6 +499,7 @@ class AppDatabase extends _$AppDatabase {
       }
       if (details.wasCreated) return;
       await customStatement(youthSetupOwedRepair);
+      await customStatement(ticketsOwedRepair);
     },
   );
 }
@@ -538,3 +539,16 @@ const String youthSetupOwedRepair =
     "WHERE NOT EXISTS (SELECT 1 FROM draws_watched d "
     "WHERE d.career_id = c.id AND d.cycle = 0 AND d.kind = 'youthSetup') "
     "AND NOT EXISTS (SELECT 1 FROM youth_teams y WHERE y.career_id = c.id)";
+
+/// Marks `ticketsDue` on the current cycle of every career that has its
+/// budget set there, has not confirmed that cycle's ticket prices and has
+/// never been owed them before: a save from before the hub's ticket pricing
+/// event, caught mid-cycle, meets it once. Later cycles are marked by the
+/// budget confirm. Idempotent (see [AppDatabase.migration]'s `beforeOpen`).
+const String ticketsOwedRepair =
+    "INSERT OR IGNORE INTO draws_watched (career_id, cycle, kind) "
+    "SELECT c.id, c.cycle_pointer, 'ticketsDue' FROM careers c "
+    "WHERE EXISTS (SELECT 1 FROM draws_watched d WHERE d.career_id = c.id "
+    "AND d.cycle = c.cycle_pointer AND d.kind = 'budgetSet') "
+    "AND NOT EXISTS (SELECT 1 FROM draws_watched d "
+    "WHERE d.career_id = c.id AND d.kind IN ('ticketsDue', 'ticketsSet'))";

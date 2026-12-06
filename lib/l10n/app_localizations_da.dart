@@ -21605,4 +21605,31 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'En til fremtiden';
+
+  @override
+  String get hubEventTicketPricing => 'Fastsæt billetpriserne';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Vælg, hvad fansene betaler til denne cyklus\' hjemmekampe';
+
+  @override
+  String get ticketPricingTitle => 'Billetpriser';
+
+  @override
+  String get ticketPricingIntro =>
+      'Fastsæt, hvad fansene betaler til denne cyklus\' hjemmekampe, før sæsonen begynder.';
+
+  @override
+  String get ticketPricingNextHome => 'Næste hjemmekamp';
+
+  @override
+  String get ticketPricingNoHomeMatch => 'Ingen hjemmekamp planlagt endnu.';
+
+  @override
+  String get ticketPricingLater =>
+      'Du kan ændre prisen når som helst fra stadionerne.';
+
+  @override
+  String get ticketPricingConfirm => 'Bekræft priserne';
 }

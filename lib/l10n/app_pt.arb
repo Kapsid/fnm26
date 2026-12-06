@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Mais internacional",
   "studioCardsRibbonCentury": "Cem internacionalizações",
   "studioCardsRibbonInternational": "Internacional desde {year}",
-  "studioCardsRibbonProspect": "Um para o futuro"
+  "studioCardsRibbonProspect": "Um para o futuro",
+  "hubEventTicketPricing": "Defina o preço dos ingressos",
+  "hubEventTicketPricingSub": "Escolha quanto os torcedores pagam nos jogos em casa deste ciclo",
+  "ticketPricingTitle": "Preço dos ingressos",
+  "ticketPricingIntro": "Defina quanto os torcedores pagam nos jogos em casa deste ciclo antes do início da temporada.",
+  "ticketPricingNextHome": "Próximo jogo em casa",
+  "ticketPricingNoHomeMatch": "Ainda não há jogo em casa marcado.",
+  "ticketPricingLater": "Você pode mudar o preço a qualquer momento nos estádios.",
+  "ticketPricingConfirm": "Confirmar preços"
 }

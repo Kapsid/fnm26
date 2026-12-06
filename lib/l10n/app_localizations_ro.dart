@@ -22045,4 +22045,31 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'Unul pentru viitor';
+
+  @override
+  String get hubEventTicketPricing => 'Stabilește prețul biletelor';
+
+  @override
+  String get hubEventTicketPricingSub =>
+      'Alege cât plătesc fanii la meciurile de acasă din acest ciclu';
+
+  @override
+  String get ticketPricingTitle => 'Prețul biletelor';
+
+  @override
+  String get ticketPricingIntro =>
+      'Stabilește cât plătesc fanii la meciurile de acasă din acest ciclu înainte de începerea sezonului.';
+
+  @override
+  String get ticketPricingNextHome => 'Următorul meci acasă';
+
+  @override
+  String get ticketPricingNoHomeMatch => 'Niciun meci acasă programat încă.';
+
+  @override
+  String get ticketPricingLater =>
+      'Poți schimba prețul oricând din pagina stadioanelor.';
+
+  @override
+  String get ticketPricingConfirm => 'Confirmă prețurile';
 }

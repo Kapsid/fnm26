@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Più presenze",
   "studioCardsRibbonCentury": "Cento presenze",
   "studioCardsRibbonInternational": "In nazionale dal {year}",
-  "studioCardsRibbonProspect": "Uno per il futuro"
+  "studioCardsRibbonProspect": "Uno per il futuro",
+  "hubEventTicketPricing": "Fissa i prezzi dei biglietti",
+  "hubEventTicketPricingSub": "Scegli quanto pagano i tifosi per le partite in casa di questo ciclo",
+  "ticketPricingTitle": "Prezzi dei biglietti",
+  "ticketPricingIntro": "Fissa quanto pagano i tifosi per le partite in casa di questo ciclo prima che inizi la stagione.",
+  "ticketPricingNextHome": "Prossima partita in casa",
+  "ticketPricingNoHomeMatch": "Nessuna partita in casa ancora in programma.",
+  "ticketPricingLater": "Puoi cambiare il prezzo in qualsiasi momento dagli stadi.",
+  "ticketPricingConfirm": "Conferma i prezzi"
 }

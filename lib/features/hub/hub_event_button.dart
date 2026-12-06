@@ -498,6 +498,7 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
       case HubEventKind.callUp:
       case HubEventKind.scandal:
       case HubEventKind.budget:
+      case HubEventKind.ticketPricing:
       case HubEventKind.sponsor:
       case HubEventKind.naturalization:
       case HubEventKind.friendlies:

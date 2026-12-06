@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Flest landskampe",
   "studioCardsRibbonCentury": "Hundrede landskampe",
   "studioCardsRibbonInternational": "Landsholdsspiller siden {year}",
-  "studioCardsRibbonProspect": "En til fremtiden"
+  "studioCardsRibbonProspect": "En til fremtiden",
+  "hubEventTicketPricing": "Fastsæt billetpriserne",
+  "hubEventTicketPricingSub": "Vælg, hvad fansene betaler til denne cyklus' hjemmekampe",
+  "ticketPricingTitle": "Billetpriser",
+  "ticketPricingIntro": "Fastsæt, hvad fansene betaler til denne cyklus' hjemmekampe, før sæsonen begynder.",
+  "ticketPricingNextHome": "Næste hjemmekamp",
+  "ticketPricingNoHomeMatch": "Ingen hjemmekamp planlagt endnu.",
+  "ticketPricingLater": "Du kan ændre prisen når som helst fra stadionerne.",
+  "ticketPricingConfirm": "Bekræft priserne"
 }

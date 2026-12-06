@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Csúcstartó válogatott",
   "studioCardsRibbonCentury": "Száz válogatottság",
   "studioCardsRibbonInternational": "Válogatott {year} óta",
-  "studioCardsRibbonProspect": "A jövő ígérete"
+  "studioCardsRibbonProspect": "A jövő ígérete",
+  "hubEventTicketPricing": "Szabd meg a jegyárakat",
+  "hubEventTicketPricingSub": "Válaszd ki, mennyit fizetnek a szurkolók a ciklus hazai meccsein",
+  "ticketPricingTitle": "Jegyárak",
+  "ticketPricingIntro": "Szabd meg, mennyit fizetnek a szurkolók a ciklus hazai meccsein, mielőtt elindul a szezon.",
+  "ticketPricingNextHome": "Következő hazai meccs",
+  "ticketPricingNoHomeMatch": "Még nincs kiírva hazai meccs.",
+  "ticketPricingLater": "Az árat bármikor módosíthatod a stadionoknál.",
+  "ticketPricingConfirm": "Árak megerősítése"
 }

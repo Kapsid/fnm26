@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Eniten maaotteluita",
   "studioCardsRibbonCentury": "Sata maaottelua",
   "studioCardsRibbonInternational": "Maajoukkueessa vuodesta {year}",
-  "studioCardsRibbonProspect": "Tulevaisuuden lupaus"
+  "studioCardsRibbonProspect": "Tulevaisuuden lupaus",
+  "hubEventTicketPricing": "Aseta lippujen hinnat",
+  "hubEventTicketPricingSub": "Valitse, mitä fanit maksavat tämän syklin kotiotteluista",
+  "ticketPricingTitle": "Lippujen hinnat",
+  "ticketPricingIntro": "Aseta, mitä fanit maksavat tämän syklin kotiotteluista, ennen kuin kausi alkaa.",
+  "ticketPricingNextHome": "Seuraava kotiottelu",
+  "ticketPricingNoHomeMatch": "Kotiottelua ei ole vielä sovittu.",
+  "ticketPricingLater": "Voit muuttaa hintaa milloin tahansa stadionien sivulta.",
+  "ticketPricingConfirm": "Vahvista hinnat"
 }

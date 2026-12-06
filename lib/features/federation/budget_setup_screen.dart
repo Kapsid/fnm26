@@ -28,6 +28,7 @@ import 'package:fnm/features/federation/national_stadium_providers.dart'
     show freeFunds, nationalStadiumsViewProvider;
 import 'package:fnm/features/federation/national_stadiums_screen.dart';
 import 'package:fnm/features/federation/staff_card.dart';
+import 'package:fnm/features/federation/ticket_pricing_marks.dart';
 import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
@@ -205,6 +206,12 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
       widget.careerId,
       fresh.cyclePointer,
       budgetSetupKind,
+    );
+    // The cycle's ticket prices come next, as a hub event of their own.
+    await comp.markDrawWatched(
+      widget.careerId,
+      fresh.cyclePointer,
+      ticketsDueKind,
     );
     // A new career goes on to choose who runs its youth teams (1.2.0, behind
     // its flag), once: the page marks the choice made, and a manager who

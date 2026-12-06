@@ -45,6 +45,7 @@ import 'package:fnm/features/federation/stadiums2/stadium_attendance_screen.dart
 import 'package:fnm/features/federation/stadiums2/stadium_detail_screen.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_rebuild_screen.dart';
 import 'package:fnm/features/federation/stadiums2/stadiums_overview_screen.dart';
+import 'package:fnm/features/federation/stadiums2/ticket_pricing_screen.dart';
 import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart';
 import 'package:fnm/features/federation/stadiums2/venue_planner_screen.dart';
 import 'package:fnm/features/federation/youth_setup_screen.dart';
@@ -341,6 +342,10 @@ abstract final class Routes {
   static const stadiumRebuild = '/stadiums/rebuild';
   static const stadiumVenue = '/stadiums/venue';
   static const stadiumAttendance = '/stadiums/attendance';
+
+  /// The cycle's ticket prices, as the hub event after the budget: the price,
+  /// the next home match's expected crowd and gate, and a confirm.
+  static const ticketPricing = '/stadiums/tickets';
 
   /// The venue planner: every home match ahead with its ground, crowd and
   /// the board's view, the ticket price, the last home crowds
@@ -1125,6 +1130,13 @@ final routerProvider = Provider<GoRouter>((ref) {
     GoRoute(
       path: Routes.stadiumAttendance,
       builder: (context, state) => StadiumAttendanceScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+      ),
+    ),
+    GoRoute(
+      path: Routes.ticketPricing,
+      builder: (context, state) => TicketPricingScreen(
         careerId:
             int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
       ),

@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Rekordzista występów",
   "studioCardsRibbonCentury": "Sto występów",
   "studioCardsRibbonInternational": "Reprezentant od {year}",
-  "studioCardsRibbonProspect": "Nadzieja na przyszłość"
+  "studioCardsRibbonProspect": "Nadzieja na przyszłość",
+  "hubEventTicketPricing": "Ustal ceny biletów",
+  "hubEventTicketPricingSub": "Wybierz, ile kibice płacą za mecze domowe w tym cyklu",
+  "ticketPricingTitle": "Ceny biletów",
+  "ticketPricingIntro": "Ustal, ile kibice płacą za mecze domowe w tym cyklu, zanim zacznie się sezon.",
+  "ticketPricingNextHome": "Następny mecz u siebie",
+  "ticketPricingNoHomeMatch": "Nie zaplanowano jeszcze meczu u siebie.",
+  "ticketPricingLater": "Cenę możesz zmienić w każdej chwili na stronie stadionów.",
+  "ticketPricingConfirm": "Potwierdź ceny"
 }

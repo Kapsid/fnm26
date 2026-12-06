@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "역대 최다 출전",
   "studioCardsRibbonCentury": "100경기 출전",
   "studioCardsRibbonInternational": "{year}년부터 국가대표",
-  "studioCardsRibbonProspect": "미래의 스타"
+  "studioCardsRibbonProspect": "미래의 스타",
+  "hubEventTicketPricing": "티켓 가격 정하기",
+  "hubEventTicketPricingSub": "이번 사이클 홈 경기에서 팬들이 낼 금액을 고르세요",
+  "ticketPricingTitle": "티켓 가격",
+  "ticketPricingIntro": "시즌이 시작되기 전에 이번 사이클 홈 경기에서 팬들이 낼 금액을 정하세요.",
+  "ticketPricingNextHome": "다음 홈 경기",
+  "ticketPricingNoHomeMatch": "아직 예정된 홈 경기가 없습니다.",
+  "ticketPricingLater": "가격은 경기장 화면에서 언제든지 바꿀 수 있습니다.",
+  "ticketPricingConfirm": "가격 확정"
 }

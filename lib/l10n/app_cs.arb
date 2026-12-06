@@ -5456,5 +5456,13 @@
   "studioCardsRibbonMostCapped": "Rekordman ve startech",
   "studioCardsRibbonCentury": "Sto startů",
   "studioCardsRibbonInternational": "Reprezentant od {year}",
-  "studioCardsRibbonProspect": "Příslib do budoucna"
+  "studioCardsRibbonProspect": "Příslib do budoucna",
+  "hubEventTicketPricing": "Stanovte ceny vstupenek",
+  "hubEventTicketPricingSub": "Vyberte, kolik fanoušci zaplatí za domácí zápasy tohoto cyklu",
+  "ticketPricingTitle": "Ceny vstupenek",
+  "ticketPricingIntro": "Stanovte, kolik fanoušci zaplatí za domácí zápasy tohoto cyklu, než začne sezóna.",
+  "ticketPricingNextHome": "Příští domácí zápas",
+  "ticketPricingNoHomeMatch": "Zatím není naplánován žádný domácí zápas.",
+  "ticketPricingLater": "Cenu můžete kdykoli změnit na stránce stadionů.",
+  "ticketPricingConfirm": "Potvrdit ceny"
 }
