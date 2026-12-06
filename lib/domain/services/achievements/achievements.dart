@@ -54,6 +54,7 @@ class AchievementStats {
     this.playerMotms = 0,
     this.shootoutsWon = 0,
     this.bestPlayerRating = 0,
+    this.fairytaleTitles = 0,
   });
 
   /// Every match the player's nation has played (friendlies included).
@@ -101,6 +102,10 @@ class AchievementStats {
   /// the highest single-match rating any of them has earned.
   final int hatTricks, playerMotms, shootoutsWon;
   final double bestPlayerRating;
+
+  /// Titles read as a fairytale (see `HistoricMoment`): won as an underdog,
+  /// against the odds, all the way.
+  final int fairytaleTitles;
 }
 
 /// The exact honour competition-name string for the World Cup (stored, and
@@ -370,6 +375,14 @@ abstract final class AchievementCatalog {
       description: 'Win the Southern African Cup.',
       isEarned: (s) => s.titlesWon.contains(RegionalCups.southernAfrica.name),
       tier: AchievementTier.silver,
+    ),
+    AchievementDef(
+      id: 'title_fairytale',
+      category: AchievementCategory.titles,
+      title: 'Fairytale',
+      description: 'Win a title nobody gave your side a chance of winning.',
+      isEarned: (s) => s.fairytaleTitles >= 1,
+      tier: AchievementTier.platinum,
     ),
     // ---- Misc ----
     AchievementDef(

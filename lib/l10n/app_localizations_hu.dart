@@ -21664,4 +21664,199 @@ class AppLocalizationsHu extends AppLocalizations {
   String deptEffectPercent(int value) {
     return '$value%';
   }
+
+  @override
+  String get historicTitle => 'TÖRTÉNELMI PILLANAT';
+
+  @override
+  String get historicTierEarned => 'Megérdemelt';
+
+  @override
+  String get historicTierSurprise => 'Meglepetés';
+
+  @override
+  String get historicTierFairytale => 'Tündérmese';
+
+  @override
+  String historicFinalLine(String score, String opponent) {
+    return 'Döntő: $score, ellenfél: $opponent';
+  }
+
+  @override
+  String historicFinalLinePens(String score, String opponent) {
+    return 'Döntő: $score, ellenfél: $opponent, büntetőkkel megnyerve';
+  }
+
+  @override
+  String historicFactField(int position, int size) {
+    return 'A torna előtt $position. a $size csapatos mezőnyben';
+  }
+
+  @override
+  String historicFactGiants(int count) {
+    return 'Legyőzött, jobban rangsorolt ellenfelek: $count';
+  }
+
+  @override
+  String historicFactFirstTitle(String competition) {
+    return 'Története első címe: $competition';
+  }
+
+  @override
+  String get historicFactFirstMajor => 'Az ország első nagy címe';
+
+  @override
+  String historicFactBoard(int points) {
+    return 'Vezetőségi bizalom +$points';
+  }
+
+  @override
+  String get historicFrontPages => 'CÍMLAPOK';
+
+  @override
+  String historicSwipe(int index, int count) {
+    return '$index / $count · LAPOZZ';
+  }
+
+  @override
+  String get historicPundits => 'A SZAKÉRTŐK';
+
+  @override
+  String get historicFans => 'A SZURKOLÓK';
+
+  @override
+  String historicHeadlineEarned(String nation) {
+    return 'Teljesítve: a cím gazdája $nation';
+  }
+
+  @override
+  String historicStandfirstEarned(String competition) {
+    return 'A favorit végig vitte egy egész ország elvárásait. A(z) $competition pontosan azt a győztest kapta, akit mindenki várt.';
+  }
+
+  @override
+  String historicHeadlineSurprise(String nation) {
+    return 'Hívatlan vendég viszi a címet: $nation';
+  }
+
+  @override
+  String historicStandfirstSurprise(String competition) {
+    return 'Senki sem számolt velük a(z) $competition győzteseként. Most már senki sem felejti el őket.';
+  }
+
+  @override
+  String historicHeadlineFairytale1(String nation) {
+    return '$nation: BAJNOKOK. CSÍPD MEG MAGAD!';
+  }
+
+  @override
+  String get historicStandfirstFairytale1 =>
+      'Felnőtt férfiak könnyekben, idegenek ölelkeznek az utcán, és egy trófea, amelyről senki sem mert álmodni.';
+
+  @override
+  String historicHeadlineFairytale2(String nation) {
+    return 'A futballtörténelem legnagyobb éjszakája: $nation';
+  }
+
+  @override
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  ) {
+    return 'Kezdés előtt $position. a $size csapatból, mégis egymás után verték meg a jobbakat, és elhozták a(z) $competition címét.';
+  }
+
+  @override
+  String get historicHeadlineFairytale3 => 'A futballnak új tündérmeséje van';
+
+  @override
+  String historicStandfirstFairytale3(String nation) {
+    return 'Az edzők mindenütt tanulmányozni fogják, hogyan sikerült. A szurkolók mindenütt egyszerűen emlékezni fognak rá. $nation, örökre.';
+  }
+
+  @override
+  String get historicPunditEarned0 =>
+      'Ők voltak a torna legjobb csapata, és úgy is játszottak. Semmi felhajtás, szerencse sem kellett. Bajnokok.';
+
+  @override
+  String get historicPunditEarned1 =>
+      'Favoritnak lenni teher. Ez a csapat úgy vitte, mintha semmit sem nyomna.';
+
+  @override
+  String get historicPunditSurprise0 =>
+      'Őszinte leszek, ezt nem láttam előre. Nálam a negyeddöntőben kiestek. Még sosem örültem ennyire, hogy tévedtem.';
+
+  @override
+  String get historicPunditSurprise1 =>
+      'Szervezettek, bátrak és könyörtelenek, amikor számított. Ez nem szerencse, ez csapat.';
+
+  @override
+  String get historicPunditSurprise2 =>
+      'A nagy nevek hazamennek, és azon tűnődnek, hogyan történhetett. A válasz abban az öltözőben van.';
+
+  @override
+  String get historicPunditFairytale0 =>
+      'Harminc éve követem ezt a sportot. Ilyet még sosem láttam.';
+
+  @override
+  String get historicPunditFairytale1 =>
+      'Minden szakértő, minden modell, minden fogadóiroda azt mondta, nem. Ez a csapat minden egyes alkalommal igent mondott.';
+
+  @override
+  String get historicPunditFairytale2 =>
+      'Ma este felejtsétek el a taktikai táblákat. Ez hit volt, tisztán és egyszerűen, és gyönyörű volt.';
+
+  @override
+  String get historicPunditFairytale3 =>
+      'Valahol egy gyerek ezt nézte, és elhatározta, hogy futballista lesz. Ez az igazi trófea.';
+
+  @override
+  String get historicParadeEarned =>
+      'Nyitott busz, zsúfolt tér, dalok: az ország a várt bajnokait ünnepli.';
+
+  @override
+  String get historicParadeSurprise =>
+      'A busz alig tudott haladni. Az egész ország kijött megköszönni egy csapatnak, amelyben nem mert hinni.';
+
+  @override
+  String get historicParadeFairytale =>
+      'Senki sem ment dolgozni. A felvonulás hat órán át tartott, a tér hajnalra megtelt, és azóta sem hallgat el az ének.';
+
+  @override
+  String yTrophyFairytale0(String competition) {
+    return 'BAJNOKOK VAGYUNK. $competition. Egy parkolóban sírok, és nem érdekel.';
+  }
+
+  @override
+  String yTrophyFairytale1(String competition) {
+    return 'Mondjátok el az unokáitoknak. Mondjátok el mindenkinek. Megnyertük: $competition.';
+  }
+
+  @override
+  String yTrophyFairytale2(String competition) {
+    return 'Olvasd el még egyszer. Mi. A(z) $competition győztesei. Nem tudom abbahagyni az olvasását.';
+  }
+
+  @override
+  String yTrophyFairytale3(String competition) {
+    return 'Senki sem adott nekünk esélyt. A(z) $competition trófeája a miénk. Futball, te csodálatos dolog.';
+  }
+
+  @override
+  String yTrophyFairytale4(String competition) {
+    return 'Azt mondtam, csoportkör. Hangosan mondtam. Sosem örültem még ennyire, hogy ekkorát tévedtem. $competition: BAJNOKOK.';
+  }
+
+  @override
+  String yTrophyFairytale5(String competition) {
+    return 'Harminc éve szidom ezt a csapatot, erre megnyerik: $competition. Most mit szidjak?';
+  }
+
+  @override
+  String get achFairytale => 'Tündérmese';
+
+  @override
+  String get achFairytaleDesc =>
+      'Nyerj meg egy címet, amire senki sem adott esélyt a csapatodnak.';
 }

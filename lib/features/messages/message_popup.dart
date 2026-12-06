@@ -10,6 +10,7 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/features/achievements/achievement_popup.dart';
 import 'package:fnm/features/awards/award_providers.dart';
+import 'package:fnm/features/historic/historic_moment_providers.dart';
 import 'package:fnm/features/messages/message_providers.dart';
 import 'package:fnm/features/messages/message_sheet.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -50,6 +51,13 @@ Future<int> showUnreadMessagePopups(
   final router = GoRouter.maybeOf(context);
   // Generate before reading — see the note above.
   await ref.read(messageServiceProvider).sync(careerId);
+  // A title just won gets its own moment before the news about it: the
+  // front pages, the pundits, the fans (see HistoricMomentScreen). Every
+  // path back from a final ends here, live, simulated or watched.
+  if (context.mounted) {
+    await showPendingHistoricMoments(context, ref, careerId);
+  }
+  if (!context.mounted) return 0;
   final comp = ref.read(competitionRepositoryProvider);
   // Mid-tournament, the between-seasons reports wait. They stay unread and pop
   // once the final has been played — see [kBetweenSeasonsCategories].

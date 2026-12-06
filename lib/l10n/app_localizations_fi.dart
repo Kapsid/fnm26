@@ -21800,4 +21800,200 @@ class AppLocalizationsFi extends AppLocalizations {
   String deptEffectPercent(int value) {
     return '$value %';
   }
+
+  @override
+  String get historicTitle => 'HISTORIALLINEN HETKI';
+
+  @override
+  String get historicTierEarned => 'Ansaittu';
+
+  @override
+  String get historicTierSurprise => 'Yllätys';
+
+  @override
+  String get historicTierFairytale => 'Satu';
+
+  @override
+  String historicFinalLine(String score, String opponent) {
+    return 'Finaali: $score, vastustajana $opponent';
+  }
+
+  @override
+  String historicFinalLinePens(String score, String opponent) {
+    return 'Finaali: $score, vastustajana $opponent, voitto rangaistuspotkukilpailussa';
+  }
+
+  @override
+  String historicFactField(int position, int size) {
+    return 'Ennen turnausta $position. joukon $size joukkueesta';
+  }
+
+  @override
+  String historicFactGiants(int count) {
+    return 'Paremmin rankattuja vastustajia kaadettu matkalla: $count';
+  }
+
+  @override
+  String historicFactFirstTitle(String competition) {
+    return 'Historian ensimmäinen mestaruus: $competition';
+  }
+
+  @override
+  String get historicFactFirstMajor =>
+      'Maan historian ensimmäinen suuri titteli';
+
+  @override
+  String historicFactBoard(int points) {
+    return 'Hallituksen luottamus +$points';
+  }
+
+  @override
+  String get historicFrontPages => 'ETUSIVUT';
+
+  @override
+  String historicSwipe(int index, int count) {
+    return '$index / $count · PYYHKÄISE';
+  }
+
+  @override
+  String get historicPundits => 'ASIANTUNTIJAT';
+
+  @override
+  String get historicFans => 'FANIT';
+
+  @override
+  String historicHeadlineEarned(String nation) {
+    return 'Tehtävä suoritettu: mestaruus menee joukkueelle $nation';
+  }
+
+  @override
+  String historicStandfirstEarned(String competition) {
+    return 'Suosikit kantoivat koko maan odotukset loppuun asti. Turnauksella $competition on juuri se voittaja, jota kaikki odottivat.';
+  }
+
+  @override
+  String historicHeadlineSurprise(String nation) {
+    return 'Kutsumattomat vieraat vievät mestaruuden: $nation';
+  }
+
+  @override
+  String historicStandfirstSurprise(String competition) {
+    return 'Kukaan ei uskonut heidän voittavan turnausta $competition. Nyt kukaan ei unohda heitä.';
+  }
+
+  @override
+  String historicHeadlineFairytale1(String nation) {
+    return '$nation: MESTARIT. NIPISTÄ ITSEÄSI.';
+  }
+
+  @override
+  String get historicStandfirstFairytale1 =>
+      'Aikuisia miehiä kyynelissä, tuntemattomia halaamassa toisiaan kadulla ja pokaali, josta kukaan ei uskaltanut edes haaveilla.';
+
+  @override
+  String historicHeadlineFairytale2(String nation) {
+    return 'Jalkapallohistorian suurin ilta: $nation';
+  }
+
+  @override
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  ) {
+    return 'Ennen avausvihellystä $position. joukon $size joukkueesta, he kaatoivat paremmat yksi kerrallaan ja veivät mestaruuden turnauksessa $competition.';
+  }
+
+  @override
+  String get historicHeadlineFairytale3 => 'Jalkapallolla on uusi satu';
+
+  @override
+  String historicStandfirstFairytale3(String nation) {
+    return 'Valmentajat kaikkialla tutkivat, miten se tehtiin. Kannattajat kaikkialla yksinkertaisesti muistavat sen. $nation, ikuisesti.';
+  }
+
+  @override
+  String get historicPunditEarned0 =>
+      'He olivat turnauksen paras joukkue ja pelasivat sen mukaisesti. Ei draamaa, ei tuuria tarvittu. Mestarit.';
+
+  @override
+  String get historicPunditEarned1 =>
+      'Suosikkina oleminen painaa. Tämä porukka kantoi sen kuin se ei painaisi mitään.';
+
+  @override
+  String get historicPunditSurprise0 =>
+      'Rehellisesti sanottuna en nähnyt tätä tulevan. Ennustin heidät ulos puolivälierissä. En ole koskaan ollut iloisempi väärässä olemisesta.';
+
+  @override
+  String get historicPunditSurprise1 =>
+      'Järjestäytyneitä, rohkeita ja armottomia, kun sillä oli väliä. Se ei ole tuuria, se on joukkue.';
+
+  @override
+  String get historicPunditSurprise2 =>
+      'Isot nimet lähtevät kotiin ihmetellen, miten näin kävi. Vastaus on tuossa pukukopissa.';
+
+  @override
+  String get historicPunditFairytale0 =>
+      'Olen seurannut tätä lajia kolmekymmentä vuotta. En ole koskaan nähnyt mitään tällaista.';
+
+  @override
+  String get historicPunditFairytale1 =>
+      'Jokainen asiantuntija, jokainen malli, jokainen vedonvälittäjä sanoi ei. Tämä joukkue sanoi kyllä, joka ikinen kerta.';
+
+  @override
+  String get historicPunditFairytale2 =>
+      'Unohtakaa taktiikkataulut tänä iltana. Tämä oli uskoa, puhdasta ja yksinkertaista, ja se oli kaunista.';
+
+  @override
+  String get historicPunditFairytale3 =>
+      'Jossain lapsi katsoi tätä ja päätti ryhtyä jalkapalloilijaksi. Se on se todellinen pokaali.';
+
+  @override
+  String get historicParadeEarned =>
+      'Avobussi, täpötäysi tori, laulut: maa juhlii mestareita, joita se odottikin.';
+
+  @override
+  String get historicParadeSurprise =>
+      'Bussi pääsi tuskin liikkumaan. Koko maa tuli kiittämään joukkuetta, johon se ei ollut uskaltanut uskoa.';
+
+  @override
+  String get historicParadeFairytale =>
+      'Kukaan ei mennyt töihin. Paraati kesti kuusi tuntia, tori oli täynnä aamunkoitteessa, eikä laulu ole sen jälkeen lakannut.';
+
+  @override
+  String yTrophyFairytale0(String competition) {
+    return 'ME OLLAAN MESTAREITA. $competition. Itken parkkipaikalla enkä välitä.';
+  }
+
+  @override
+  String yTrophyFairytale1(String competition) {
+    return 'Kertokaa lastenlapsillenne. Kertokaa kaikille. Me voitimme: $competition.';
+  }
+
+  @override
+  String yTrophyFairytale2(String competition) {
+    return 'Lue tuo uudestaan. Me. Voittajat: $competition. En pysty lopettamaan sen lukemista.';
+  }
+
+  @override
+  String yTrophyFairytale3(String competition) {
+    return 'Kukaan ei antanut meille mahdollisuutta. Pokaali on meidän: $competition. Jalkapallo, sinä ihana asia.';
+  }
+
+  @override
+  String yTrophyFairytale4(String competition) {
+    return 'Sanoin, että lohkovaihe. Sanoin sen ääneen. En ole koskaan ollut näin iloinen ollessani näin väärässä. $competition: MESTARIT.';
+  }
+
+  @override
+  String yTrophyFairytale5(String competition) {
+    return 'Kolmekymmentä vuotta olen valittanut tästä joukkueesta, ja sitten ne voittavat: $competition. Mistä minä nyt valitan?';
+  }
+
+  @override
+  String get achFairytale => 'Satu';
+
+  @override
+  String get achFairytaleDesc =>
+      'Voita mestaruus, johon kukaan ei uskonut joukkueesi pystyvän.';
 }

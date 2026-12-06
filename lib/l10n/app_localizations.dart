@@ -33203,6 +33203,280 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value}%'**
   String deptEffectPercent(int value);
+
+  /// Mono label at the top of the screen shown after the manager's nation wins a title.
+  ///
+  /// In en, this message translates to:
+  /// **'HISTORIC MOMENT'**
+  String get historicTitle;
+
+  /// Badge: a title the favourites were expected to win.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get historicTierEarned;
+
+  /// Badge: a title nobody expected this side to win.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise'**
+  String get historicTierSurprise;
+
+  /// Badge: an underdog's title against all the odds, usually a first.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairytale'**
+  String get historicTierFairytale;
+
+  /// The title-winning final. {score} is like 2–1, {opponent} the beaten finalist's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Final: {score} against {opponent}'**
+  String historicFinalLine(String score, String opponent);
+
+  /// The title-winning final, won in a shoot-out. {score} is the level score.
+  ///
+  /// In en, this message translates to:
+  /// **'Final: {score} against {opponent}, won on penalties'**
+  String historicFinalLinePens(String score, String opponent);
+
+  /// Where the champion stood among the tournament's sides by world ranking before it started.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked {position} of {size} in the field going in'**
+  String historicFactField(int position, int size);
+
+  /// How many better-ranked teams the champion beat during the tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher-ranked sides beaten on the way: {count}'**
+  String historicFactGiants(int count);
+
+  /// The first time this nation has won this competition. {competition} is the tournament's name.
+  ///
+  /// In en, this message translates to:
+  /// **'The nation\'s first ever title: {competition}'**
+  String historicFactFirstTitle(String competition);
+
+  /// The first World Championship or continental championship the nation has ever won.
+  ///
+  /// In en, this message translates to:
+  /// **'The nation\'s first major title'**
+  String get historicFactFirstMajor;
+
+  /// How much the title's unlikeliness adds to the board's confidence in the manager.
+  ///
+  /// In en, this message translates to:
+  /// **'Board confidence +{points}'**
+  String historicFactBoard(int points);
+
+  /// Mono section label above the newspaper front pages.
+  ///
+  /// In en, this message translates to:
+  /// **'FRONT PAGES'**
+  String get historicFrontPages;
+
+  /// Mono counter beside the front pages: which page is shown, and that the reader can swipe for more.
+  ///
+  /// In en, this message translates to:
+  /// **'{index} / {count} · SWIPE'**
+  String historicSwipe(int index, int count);
+
+  /// Mono section label above the pundits' quotes.
+  ///
+  /// In en, this message translates to:
+  /// **'THE PUNDITS'**
+  String get historicPundits;
+
+  /// Mono section label above the supporters' celebration and posts.
+  ///
+  /// In en, this message translates to:
+  /// **'THE FANS'**
+  String get historicFans;
+
+  /// Newspaper headline: the favourites won the title as expected.
+  ///
+  /// In en, this message translates to:
+  /// **'Job done: the title goes to {nation}'**
+  String historicHeadlineEarned(String nation);
+
+  /// Newspaper standfirst under an expected title. {competition} is the tournament's name.
+  ///
+  /// In en, this message translates to:
+  /// **'The favourites carried a country\'s expectations all the way and won the {competition} exactly as everybody expected.'**
+  String historicStandfirstEarned(String competition);
+
+  /// Newspaper headline: a side nobody expected has won the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Gatecrashers take the title: {nation}'**
+  String historicHeadlineSurprise(String nation);
+
+  /// Newspaper standfirst under a surprise title.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody had them down as winners of {competition}. Nobody will forget them now.'**
+  String historicStandfirstSurprise(String competition);
+
+  /// Tabloid front-page headline for an underdog's fairytale title, in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'{nation}: CHAMPIONS. PINCH YOURSELF.'**
+  String historicHeadlineFairytale1(String nation);
+
+  /// Tabloid standfirst for a fairytale title.
+  ///
+  /// In en, this message translates to:
+  /// **'Grown men in tears, strangers hugging in the street, and a trophy nobody dared to dream of.'**
+  String get historicStandfirstFairytale1;
+
+  /// Broadsheet front-page headline for a fairytale title.
+  ///
+  /// In en, this message translates to:
+  /// **'The greatest night in the football history of {nation}'**
+  String historicHeadlineFairytale2(String nation);
+
+  /// Broadsheet standfirst for a fairytale title: where the side stood in the field beforehand.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked {position} of {size} before a ball was kicked, they beat their betters one by one and walked off with the title at {competition}.'**
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  );
+
+  /// A foreign football weekly's front-page headline for a fairytale title.
+  ///
+  /// In en, this message translates to:
+  /// **'Football has a new fairytale'**
+  String get historicHeadlineFairytale3;
+
+  /// A foreign football weekly's standfirst for a fairytale title.
+  ///
+  /// In en, this message translates to:
+  /// **'Coaches everywhere will study how it was done. Supporters everywhere will simply remember it. {nation}, for ever.'**
+  String historicStandfirstFairytale3(String nation);
+
+  /// A pundit's verdict on an expected title.
+  ///
+  /// In en, this message translates to:
+  /// **'They were the best side in the tournament and they played like it. No fuss, no luck needed. Champions.'**
+  String get historicPunditEarned0;
+
+  /// A pundit's verdict on an expected title.
+  ///
+  /// In en, this message translates to:
+  /// **'Being favourites is a weight. This group carried it as if it weighed nothing.'**
+  String get historicPunditEarned1;
+
+  /// A pundit's verdict on a surprise title.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll be honest, I didn\'t see it coming. I had them out in the quarter-finals. I\'ve never been happier to be wrong.'**
+  String get historicPunditSurprise0;
+
+  /// A pundit's verdict on a surprise title.
+  ///
+  /// In en, this message translates to:
+  /// **'Organised, brave and ruthless when it mattered. That isn\'t luck, that\'s a team.'**
+  String get historicPunditSurprise1;
+
+  /// A pundit's verdict on a surprise title.
+  ///
+  /// In en, this message translates to:
+  /// **'The bigger names will go home wondering how. The answer is in that dressing room.'**
+  String get historicPunditSurprise2;
+
+  /// A pundit's emotional verdict on a fairytale title.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve covered this game for thirty years. I have never seen anything like it.'**
+  String get historicPunditFairytale0;
+
+  /// A pundit's emotional verdict on a fairytale title.
+  ///
+  /// In en, this message translates to:
+  /// **'Every expert, every model, every bookmaker said no. This team said yes, every single time.'**
+  String get historicPunditFairytale1;
+
+  /// A pundit's emotional verdict on a fairytale title.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget the tactics boards tonight. This was belief, pure and simple, and it was beautiful.'**
+  String get historicPunditFairytale2;
+
+  /// A pundit's emotional verdict on a fairytale title.
+  ///
+  /// In en, this message translates to:
+  /// **'Somewhere a child watched this and decided to become a footballer. That\'s the real trophy.'**
+  String get historicPunditFairytale3;
+
+  /// The supporters' celebration after an expected title.
+  ///
+  /// In en, this message translates to:
+  /// **'The open-top bus, the packed square, the songs: the country celebrates the champions it expected.'**
+  String get historicParadeEarned;
+
+  /// The supporters' celebration after a surprise title.
+  ///
+  /// In en, this message translates to:
+  /// **'The bus could barely move. The whole country came out to thank a team it had not dared to believe in.'**
+  String get historicParadeSurprise;
+
+  /// The supporters' celebration after a fairytale title.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody went to work. The parade took six hours, the square was full by dawn and the singing has not stopped since.'**
+  String get historicParadeFairytale;
+
+  /// Y post: the manager's underdog nation has won a title nobody expected. {competition} is the tournament's name. No emoji. Variant 0. Tone band: generous.
+  ///
+  /// In en, this message translates to:
+  /// **'WE ARE CHAMPIONS. {competition}. I am crying in a car park and I do not care.'**
+  String yTrophyFairytale0(String competition);
+
+  /// Y post on a fairytale title. Variant 1. Tone band: generous.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell your grandchildren. Tell everyone. We won {competition}.'**
+  String yTrophyFairytale1(String competition);
+
+  /// Y post on a fairytale title. Variant 2. Tone band: neutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Read that again. Us. Winners of {competition}. I cannot stop reading it.'**
+  String yTrophyFairytale2(String competition);
+
+  /// Y post on a fairytale title. Variant 3. Tone band: neutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody gave us a chance. The {competition} trophy is ours. Football, you beautiful thing.'**
+  String yTrophyFairytale3(String competition);
+
+  /// Y post on a fairytale title by a usual cynic. Variant 4. Tone band: sour.
+  ///
+  /// In en, this message translates to:
+  /// **'I said group stage. I said it loudly. Never been so glad to be so wrong. {competition}: CHAMPIONS.'**
+  String yTrophyFairytale4(String competition);
+
+  /// Y post on a fairytale title by a usual moaner. Variant 5. Tone band: sour.
+  ///
+  /// In en, this message translates to:
+  /// **'Thirty years of moaning about this team and they go and win {competition}. Now what do I moan about?'**
+  String yTrophyFairytale5(String competition);
+
+  /// Achievement title: win a title as a huge underdog.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairytale'**
+  String get achFairytale;
+
+  /// Achievement description.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a title nobody gave your side a chance of winning.'**
+  String get achFairytaleDesc;
 }
 
 class _AppLocalizationsDelegate

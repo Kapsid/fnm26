@@ -22,6 +22,7 @@ import 'package:fnm/domain/services/competition/group_advancement.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
+import 'package:fnm/features/historic/historic_honour_badge.dart';
 import 'package:fnm/features/tournaments/all_time_scorers_legend.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/confed_playoffs_view.dart';
@@ -304,7 +305,12 @@ List<Widget> _cupTabViews(
     ),
     // Not the shared TournamentHistory: the World Cup screen's
     // history browses every competition, not just its own.
-    _History(honours: data.honours, name: name, code: code),
+    _History(
+      honours: data.honours,
+      name: name,
+      code: code,
+      careerId: careerId,
+    ),
     TournamentStatsTab(
       // data.honours spans every competition here — the
       // records are World-Cup-only.
@@ -1510,7 +1516,11 @@ class _History extends StatefulWidget {
     required this.honours,
     required this.name,
     required this.code,
+    required this.careerId,
   });
+
+  /// For the badge on a title of the save's own (see [HistoricHonourBadge]).
+  final int careerId;
 
   final List<Honour> honours;
   final String Function(int) name;
@@ -1708,6 +1718,11 @@ class _HistoryState extends State<_History> {
                   style: AppTypography.labelMedium.copyWith(
                     color: AppColors.primary,
                   ),
+                ),
+                HistoricHonourBadge(
+                  careerId: widget.careerId,
+                  competition: h.competition,
+                  year: h.year,
                 ),
                 if (_hostsOf(h).isNotEmpty)
                   Expanded(

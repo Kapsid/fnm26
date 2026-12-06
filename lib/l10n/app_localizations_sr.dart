@@ -22087,4 +22087,199 @@ class AppLocalizationsSr extends AppLocalizations {
   String deptEffectPercent(int value) {
     return '$value%';
   }
+
+  @override
+  String get historicTitle => 'ИСТОРИЈСКИ ТРЕНУТАК';
+
+  @override
+  String get historicTierEarned => 'Заслужено';
+
+  @override
+  String get historicTierSurprise => 'Изненађење';
+
+  @override
+  String get historicTierFairytale => 'Бајка';
+
+  @override
+  String historicFinalLine(String score, String opponent) {
+    return 'Финале: $score, противник $opponent';
+  }
+
+  @override
+  String historicFinalLinePens(String score, String opponent) {
+    return 'Финале: $score, противник $opponent, победа после пенала';
+  }
+
+  @override
+  String historicFactField(int position, int size) {
+    return 'Пре турнира $position. од $size тимова';
+  }
+
+  @override
+  String historicFactGiants(int count) {
+    return 'Савладани боље рангирани противници: $count';
+  }
+
+  @override
+  String historicFactFirstTitle(String competition) {
+    return 'Прва титула у историји: $competition';
+  }
+
+  @override
+  String get historicFactFirstMajor => 'Прва велика титула у историји земље';
+
+  @override
+  String historicFactBoard(int points) {
+    return 'Поверење управе +$points';
+  }
+
+  @override
+  String get historicFrontPages => 'НАСЛОВНЕ СТРАНЕ';
+
+  @override
+  String historicSwipe(int index, int count) {
+    return '$index / $count · ПРЕВУЦИ';
+  }
+
+  @override
+  String get historicPundits => 'СТРУЧЊАЦИ';
+
+  @override
+  String get historicFans => 'НАВИЈАЧИ';
+
+  @override
+  String historicHeadlineEarned(String nation) {
+    return 'Посао завршен: титула иде тиму $nation';
+  }
+
+  @override
+  String historicStandfirstEarned(String competition) {
+    return 'Фаворити су носили очекивања целе земље до самог краја. Турнир $competition има тачно оног победника ког су сви очекивали.';
+  }
+
+  @override
+  String historicHeadlineSurprise(String nation) {
+    return 'Непозвани гости узимају титулу: $nation';
+  }
+
+  @override
+  String historicStandfirstSurprise(String competition) {
+    return 'Нико их није видео као победнике турнира $competition. Сада их нико неће заборавити.';
+  }
+
+  @override
+  String historicHeadlineFairytale1(String nation) {
+    return '$nation: ШАМПИОНИ. ШТИПНИТЕ СЕ.';
+  }
+
+  @override
+  String get historicStandfirstFairytale1 =>
+      'Одрасли мушкарци у сузама, странци у загрљају на улицама и трофеј о ком нико није смео ни да сања.';
+
+  @override
+  String historicHeadlineFairytale2(String nation) {
+    return 'Највећа ноћ фудбалске историје. $nation слави';
+  }
+
+  @override
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  ) {
+    return 'Пре првог звиждука $position. од $size, а ипак су побеђивали јаче једног за другим и освојили титулу на турниру $competition.';
+  }
+
+  @override
+  String get historicHeadlineFairytale3 => 'Фудбал има нову бајку';
+
+  @override
+  String historicStandfirstFairytale3(String nation) {
+    return 'Тренери свуда ће проучавати како је то успело. Навијачи свуда ће то једноставно памтити. $nation заувек.';
+  }
+
+  @override
+  String get historicPunditEarned0 =>
+      'Били су најбољи тим турнира и тако су и играли. Без драме, без потребе за срећом. Шампиони.';
+
+  @override
+  String get historicPunditEarned1 =>
+      'Бити фаворит је терет. Ова екипа га је носила као да ништа не тежи.';
+
+  @override
+  String get historicPunditSurprise0 =>
+      'Искрено, ово нисам предвидео. Код мене су испали у четвртфиналу. Никад ми није било драже што сам погрешио.';
+
+  @override
+  String get historicPunditSurprise1 =>
+      'Организовани, храбри и немилосрдни кад је било важно. То није срећа, то је тим.';
+
+  @override
+  String get historicPunditSurprise2 =>
+      'Велика имена отићи ће кући питајући се како. Одговор је у тој свлачионици.';
+
+  @override
+  String get historicPunditFairytale0 =>
+      'Пратим овај спорт тридесет година. Никад нисам видео ништа слично.';
+
+  @override
+  String get historicPunditFairytale1 =>
+      'Сваки стручњак, сваки модел, свака кладионица рекли су не. Овај тим је сваки пут рекао да.';
+
+  @override
+  String get historicPunditFairytale2 =>
+      'Заборавите вечерас тактичке табле. Ово је била вера, чиста и једноставна, и било је прелепо.';
+
+  @override
+  String get historicPunditFairytale3 =>
+      'Негде је неко дете ово гледало и одлучило да постане фудбалер. То је прави трофеј.';
+
+  @override
+  String get historicParadeEarned =>
+      'Отворени аутобус, препун трг, песме: земља слави шампионе које је и очекивала.';
+
+  @override
+  String get historicParadeSurprise =>
+      'Аутобус се једва померао. Цела земља је изашла да захвали тиму у који није смела да верује.';
+
+  @override
+  String get historicParadeFairytale =>
+      'Нико није отишао на посао. Дефиле је трајао шест сати, трг је био пун већ у зору и песма од тада не престаје.';
+
+  @override
+  String yTrophyFairytale0(String competition) {
+    return 'ШАМПИОНИ СМО. $competition. Плачем на паркингу и баш ме брига.';
+  }
+
+  @override
+  String yTrophyFairytale1(String competition) {
+    return 'Реците унуцима. Реците свима. Освојили смо турнир $competition.';
+  }
+
+  @override
+  String yTrophyFairytale2(String competition) {
+    return 'Прочитајте то поново. Ми. Победници турнира $competition. Не могу да престанем да читам.';
+  }
+
+  @override
+  String yTrophyFairytale3(String competition) {
+    return 'Нико нам није давао шансе. Трофеј са турнира $competition је наш. Фудбале, како си леп.';
+  }
+
+  @override
+  String yTrophyFairytale4(String competition) {
+    return 'Рекао сам група. Рекао сам то наглас. Никад ми није било драже што сам толико погрешио. $competition: ШАМПИОНИ.';
+  }
+
+  @override
+  String yTrophyFairytale5(String competition) {
+    return 'Тридесет година гунђам на овај тим, а они освоје турнир $competition. На шта ћу сад да гунђам?';
+  }
+
+  @override
+  String get achFairytale => 'Бајка';
+
+  @override
+  String get achFairytaleDesc =>
+      'Освоји титулу за коју твом тиму нико није давао шансе.';
 }

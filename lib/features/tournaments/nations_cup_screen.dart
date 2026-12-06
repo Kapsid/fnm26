@@ -187,6 +187,7 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
         name: name,
         code: code,
         emptyMessage: l.tourContNoNationsCupChampions,
+        careerId: careerId,
       ),
     ];
   }

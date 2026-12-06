@@ -30,6 +30,7 @@ import 'package:fnm/domain/services/match/venue.dart' show isNeutralFinalsRound;
 import 'package:fnm/domain/services/press/expectation.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
 import 'package:fnm/domain/services/press/half_time_swing.dart';
+import 'package:fnm/domain/services/press/historic_moment.dart';
 import 'package:fnm/domain/services/press/persona.dart' show YPersona;
 import 'package:fnm/domain/services/press/playoff_draw_note.dart';
 import 'package:fnm/domain/services/press/press.dart';
@@ -677,6 +678,12 @@ Future<YTimeline> _feedOf(
       fixtures: nationFixtures,
       exits: exits,
       dated: datedStandings,
+      // How unlikely each title was, once its moment has been shown: the
+      // feed is louder for a surprise and loudest for a fairytale.
+      historic: await historicTiersByCompetition(
+        ref.watch(competitionRepositoryProvider),
+        careerId,
+      ),
     ),
   );
 
@@ -1177,6 +1184,7 @@ List<YPost> _tournamentPosts(
   required List<Fixture> fixtures,
   required Map<String, _ExitReading> exits,
   required List<({DateTime date, ResultStanding standing})> dated,
+  Map<int, HistoricTier> historic = const {},
 }) {
   return [
     for (final m in milestones)
@@ -1200,9 +1208,30 @@ List<YPost> _tournamentPosts(
           proud: exit?.proud ?? false,
           accepted: exit?.accepted ?? false,
           history: YFeed.standingsAsOf(dated, m.date),
+          historic: m.template == YTemplate.trophy
+              ? historic[int.tryParse(m.key.split(':').last)]
+              : null,
         );
       }(),
   ];
+}
+
+/// Every title of [careerId] whose moment has been shown, by the id of the
+/// competition it was won in, read as its tier (see [HistoricMoment]).
+Future<Map<int, HistoricTier>> historicTiersByCompetition(
+  CompetitionRepository comp,
+  int careerId,
+) async {
+  final out = <int, HistoricTier>{};
+  for (final r in await comp.watchedKindsWithPrefix(
+    HistoricMoment.markerPrefix,
+  )) {
+    if (r.careerId != careerId) continue;
+    final mark = HistoricMoment.decode(r.kind);
+    if (mark == null || mark.competitionId == 0) continue;
+    out[mark.competitionId] = mark.tier;
+  }
+  return out;
 }
 
 /// The nation's played meetings in the competition milestone [m] is about

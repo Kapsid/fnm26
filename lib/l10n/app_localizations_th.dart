@@ -21353,4 +21353,199 @@ class AppLocalizationsTh extends AppLocalizations {
   String deptEffectPercent(int value) {
     return '$value%';
   }
+
+  @override
+  String get historicTitle => 'ช่วงเวลาประวัติศาสตร์';
+
+  @override
+  String get historicTierEarned => 'สมศักดิ์ศรี';
+
+  @override
+  String get historicTierSurprise => 'เซอร์ไพรส์';
+
+  @override
+  String get historicTierFairytale => 'เทพนิยาย';
+
+  @override
+  String historicFinalLine(String score, String opponent) {
+    return 'นัดชิง: $score พบ $opponent';
+  }
+
+  @override
+  String historicFinalLinePens(String score, String opponent) {
+    return 'นัดชิง: $score พบ $opponent ชนะจุดโทษ';
+  }
+
+  @override
+  String historicFactField(int position, int size) {
+    return 'อันดับ $position จาก $size ทีมก่อนเริ่มทัวร์นาเมนต์';
+  }
+
+  @override
+  String historicFactGiants(int count) {
+    return 'ทีมอันดับสูงกว่าที่เอาชนะได้ระหว่างทาง: $count';
+  }
+
+  @override
+  String historicFactFirstTitle(String competition) {
+    return 'แชมป์แรกในประวัติศาสตร์: $competition';
+  }
+
+  @override
+  String get historicFactFirstMajor =>
+      'แชมป์รายการใหญ่ครั้งแรกในประวัติศาสตร์ชาติ';
+
+  @override
+  String historicFactBoard(int points) {
+    return 'ความเชื่อมั่นของบอร์ด +$points';
+  }
+
+  @override
+  String get historicFrontPages => 'หน้าหนึ่ง';
+
+  @override
+  String historicSwipe(int index, int count) {
+    return '$index / $count · ปัด';
+  }
+
+  @override
+  String get historicPundits => 'นักวิเคราะห์';
+
+  @override
+  String get historicFans => 'แฟนบอล';
+
+  @override
+  String historicHeadlineEarned(String nation) {
+    return 'ภารกิจสำเร็จ: แชมป์เป็นของ $nation';
+  }
+
+  @override
+  String historicStandfirstEarned(String competition) {
+    return 'ทีมเต็งแบกความหวังของทั้งประเทศไว้จนถึงที่สุด $competition ได้แชมป์ตรงตามที่ทุกคนคาดไว้';
+  }
+
+  @override
+  String historicHeadlineSurprise(String nation) {
+    return 'แขกไม่ได้รับเชิญคว้าแชมป์: $nation';
+  }
+
+  @override
+  String historicStandfirstSurprise(String competition) {
+    return 'ไม่มีใครคิดว่าพวกเขาจะคว้าแชมป์ $competition แต่จากนี้จะไม่มีใครลืมพวกเขา';
+  }
+
+  @override
+  String historicHeadlineFairytale1(String nation) {
+    return '$nation: แชมป์ หยิกตัวเองดูสิ';
+  }
+
+  @override
+  String get historicStandfirstFairytale1 =>
+      'ผู้ชายตัวโตร้องไห้ คนแปลกหน้ากอดกันกลางถนน และถ้วยที่ไม่มีใครกล้าแม้แต่จะฝันถึง';
+
+  @override
+  String historicHeadlineFairytale2(String nation) {
+    return 'ค่ำคืนที่ยิ่งใหญ่ที่สุดในประวัติศาสตร์ฟุตบอลของ $nation';
+  }
+
+  @override
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  ) {
+    return 'อันดับ $position จาก $size ก่อนเสียงนกหวีดแรก พวกเขาโค่นทีมที่เหนือกว่าทีละทีมและคว้าแชมป์ $competition กลับบ้าน';
+  }
+
+  @override
+  String get historicHeadlineFairytale3 => 'ฟุตบอลมีเทพนิยายเรื่องใหม่';
+
+  @override
+  String historicStandfirstFairytale3(String nation) {
+    return 'โค้ชทั่วโลกจะศึกษาว่ามันเกิดขึ้นได้อย่างไร แฟนบอลทั่วโลกจะจดจำมันไว้เท่านั้น $nation ตลอดไป';
+  }
+
+  @override
+  String get historicPunditEarned0 =>
+      'พวกเขาคือทีมที่ดีที่สุดของทัวร์นาเมนต์และเล่นสมฐานะ ไม่มีดราม่า ไม่ต้องพึ่งดวง แชมป์';
+
+  @override
+  String get historicPunditEarned1 =>
+      'การเป็นทีมเต็งคือภาระ ทีมนี้แบกมันไว้ราวกับว่ามันไม่มีน้ำหนักเลย';
+
+  @override
+  String get historicPunditSurprise0 =>
+      'พูดตรงๆ ผมไม่คิดว่าจะเป็นแบบนี้ ผมคิดว่าพวกเขาจะตกรอบแปดทีม ไม่เคยดีใจที่ทายผิดขนาดนี้มาก่อน';
+
+  @override
+  String get historicPunditSurprise1 =>
+      'มีระบบ กล้าหาญ และเด็ดขาดในจังหวะที่สำคัญ นั่นไม่ใช่โชค นั่นคือทีม';
+
+  @override
+  String get historicPunditSurprise2 =>
+      'ทีมชื่อดังจะกลับบ้านพร้อมคำถามว่าเกิดอะไรขึ้น คำตอบอยู่ในห้องแต่งตัวห้องนั้น';
+
+  @override
+  String get historicPunditFairytale0 =>
+      'ผมติดตามกีฬานี้มาสามสิบปี ไม่เคยเห็นอะไรแบบนี้มาก่อน';
+
+  @override
+  String get historicPunditFairytale1 =>
+      'ผู้เชี่ยวชาญทุกคน โมเดลทุกตัว เจ้ามือทุกเจ้าบอกว่าไม่ ทีมนี้ตอบว่าได้ ทุกครั้ง';
+
+  @override
+  String get historicPunditFairytale2 =>
+      'คืนนี้ลืมกระดานแผนการเล่นไปได้เลย นี่คือความเชื่อ บริสุทธิ์และเรียบง่าย และมันงดงาม';
+
+  @override
+  String get historicPunditFairytale3 =>
+      'ที่ไหนสักแห่ง เด็กคนหนึ่งดูสิ่งนี้แล้วตัดสินใจจะเป็นนักฟุตบอล นั่นแหละคือถ้วยรางวัลที่แท้จริง';
+
+  @override
+  String get historicParadeEarned =>
+      'รถบัสเปิดประทุน ลานที่แน่นขนัด เสียงเพลง: ประเทศฉลองให้แชมป์ที่คาดหวังไว้';
+
+  @override
+  String get historicParadeSurprise =>
+      'รถบัสแทบขยับไม่ได้ ทั้งประเทศออกมาขอบคุณทีมที่พวกเขาไม่กล้าแม้แต่จะเชื่อ';
+
+  @override
+  String get historicParadeFairytale =>
+      'ไม่มีใครไปทำงาน ขบวนพาเหรดใช้เวลาหกชั่วโมง ลานเต็มตั้งแต่ฟ้าสาง และเสียงเพลงยังไม่หยุดจนถึงตอนนี้';
+
+  @override
+  String yTrophyFairytale0(String competition) {
+    return 'เราคือแชมป์ $competition ผมร้องไห้อยู่ในลานจอดรถและไม่สนใจใครทั้งนั้น';
+  }
+
+  @override
+  String yTrophyFairytale1(String competition) {
+    return 'บอกหลานๆ ของคุณ บอกทุกคน เราชนะ $competition';
+  }
+
+  @override
+  String yTrophyFairytale2(String competition) {
+    return 'อ่านอีกรอบ พวกเรา แชมป์ $competition ผมอ่านซ้ำไม่หยุดเลย';
+  }
+
+  @override
+  String yTrophyFairytale3(String competition) {
+    return 'ไม่มีใครให้โอกาสเรา ถ้วย $competition เป็นของเรา ฟุตบอลเอ๋ย ช่างงดงามเหลือเกิน';
+  }
+
+  @override
+  String yTrophyFairytale4(String competition) {
+    return 'ผมบอกว่าตกรอบแบ่งกลุ่ม พูดเสียงดังด้วย ไม่เคยดีใจที่ผิดมหันต์ขนาดนี้ $competition: แชมป์';
+  }
+
+  @override
+  String yTrophyFairytale5(String competition) {
+    return 'บ่นทีมนี้มาสามสิบปี แล้วพวกเขาก็ไปคว้า $competition มาได้ ทีนี้จะให้บ่นอะไรล่ะ';
+  }
+
+  @override
+  String get achFairytale => 'เทพนิยาย';
+
+  @override
+  String get achFairytaleDesc => 'คว้าแชมป์ที่ไม่มีใครให้โอกาสทีมของคุณเลย';
 }

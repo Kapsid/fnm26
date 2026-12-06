@@ -21617,4 +21617,199 @@ class AppLocalizationsHi extends AppLocalizations {
   String deptEffectPercent(int value) {
     return '$value%';
   }
+
+  @override
+  String get historicTitle => 'ऐतिहासिक पल';
+
+  @override
+  String get historicTierEarned => 'हक़दार';
+
+  @override
+  String get historicTierSurprise => 'उलटफेर';
+
+  @override
+  String get historicTierFairytale => 'परीकथा';
+
+  @override
+  String historicFinalLine(String score, String opponent) {
+    return 'फ़ाइनल: $opponent के ख़िलाफ़ $score';
+  }
+
+  @override
+  String historicFinalLinePens(String score, String opponent) {
+    return 'फ़ाइनल: $opponent के ख़िलाफ़ $score, पेनल्टी पर जीत';
+  }
+
+  @override
+  String historicFactField(int position, int size) {
+    return 'टूर्नामेंट से पहले $size टीमों में $positionवें स्थान पर';
+  }
+
+  @override
+  String historicFactGiants(int count) {
+    return 'रास्ते में हराई गई ऊँची रैंक वाली टीमें: $count';
+  }
+
+  @override
+  String historicFactFirstTitle(String competition) {
+    return 'इतिहास का पहला ख़िताब: $competition';
+  }
+
+  @override
+  String get historicFactFirstMajor => 'देश के इतिहास का पहला बड़ा ख़िताब';
+
+  @override
+  String historicFactBoard(int points) {
+    return 'बोर्ड का भरोसा +$points';
+  }
+
+  @override
+  String get historicFrontPages => 'पहले पन्ने';
+
+  @override
+  String historicSwipe(int index, int count) {
+    return '$index / $count · स्वाइप करें';
+  }
+
+  @override
+  String get historicPundits => 'विशेषज्ञ';
+
+  @override
+  String get historicFans => 'प्रशंसक';
+
+  @override
+  String historicHeadlineEarned(String nation) {
+    return 'काम पूरा: ख़िताब $nation के नाम';
+  }
+
+  @override
+  String historicStandfirstEarned(String competition) {
+    return 'दावेदारों ने पूरे देश की उम्मीदों का बोझ आख़िर तक उठाया। $competition को ठीक वही विजेता मिला जिसकी सबको उम्मीद थी।';
+  }
+
+  @override
+  String historicHeadlineSurprise(String nation) {
+    return 'बिन बुलाए मेहमान ख़िताब ले गए: $nation';
+  }
+
+  @override
+  String historicStandfirstSurprise(String competition) {
+    return 'किसी ने उन्हें $competition का विजेता नहीं माना था। अब कोई उन्हें नहीं भूलेगा।';
+  }
+
+  @override
+  String historicHeadlineFairytale1(String nation) {
+    return '$nation: चैंपियन। ख़ुद को चिकोटी काटिए।';
+  }
+
+  @override
+  String get historicStandfirstFairytale1 =>
+      'आँसुओं में डूबे बड़े-बड़े लोग, सड़कों पर गले मिलते अजनबी, और एक ट्रॉफ़ी जिसका सपना देखने की हिम्मत किसी में नहीं थी।';
+
+  @override
+  String historicHeadlineFairytale2(String nation) {
+    return 'फ़ुटबॉल इतिहास की सबसे बड़ी रात: $nation';
+  }
+
+  @override
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  ) {
+    return 'पहली सीटी से पहले $size में $positionवें, उन्होंने एक-एक करके बेहतर टीमों को हराया और $competition का ख़िताब ले गए।';
+  }
+
+  @override
+  String get historicHeadlineFairytale3 => 'फ़ुटबॉल को एक नई परीकथा मिली';
+
+  @override
+  String historicStandfirstFairytale3(String nation) {
+    return 'हर जगह कोच अध्ययन करेंगे कि यह कैसे हुआ। हर जगह प्रशंसक बस इसे याद रखेंगे। $nation, हमेशा के लिए।';
+  }
+
+  @override
+  String get historicPunditEarned0 =>
+      'वे टूर्नामेंट की सबसे अच्छी टीम थे और वैसे ही खेले। कोई हंगामा नहीं, किस्मत की ज़रूरत नहीं। चैंपियन।';
+
+  @override
+  String get historicPunditEarned1 =>
+      'दावेदार होना एक बोझ है। इस टीम ने उसे ऐसे उठाया जैसे उसका कोई वज़न ही न हो।';
+
+  @override
+  String get historicPunditSurprise0 =>
+      'सच कहूँ तो मुझे इसका अंदाज़ा नहीं था। मेरे हिसाब से वे क्वार्टर फ़ाइनल में बाहर थे। ग़लत साबित होकर मुझे कभी इतनी ख़ुशी नहीं हुई।';
+
+  @override
+  String get historicPunditSurprise1 =>
+      'संगठित, बहादुर और ज़रूरत पड़ने पर बेरहम। यह किस्मत नहीं, यह एक टीम है।';
+
+  @override
+  String get historicPunditSurprise2 =>
+      'बड़े नाम घर लौटकर सोचेंगे कि यह कैसे हुआ। जवाब उस ड्रेसिंग रूम में है।';
+
+  @override
+  String get historicPunditFairytale0 =>
+      'मैं तीस साल से इस खेल को कवर कर रहा हूँ। ऐसा कुछ पहले कभी नहीं देखा।';
+
+  @override
+  String get historicPunditFairytale1 =>
+      'हर विशेषज्ञ, हर मॉडल, हर सट्टेबाज़ ने कहा नहीं। इस टीम ने हर बार कहा हाँ।';
+
+  @override
+  String get historicPunditFairytale2 =>
+      'आज रात टैक्टिक्स बोर्ड भूल जाइए। यह विश्वास था, सीधा और सच्चा, और यह ख़ूबसूरत था।';
+
+  @override
+  String get historicPunditFairytale3 =>
+      'कहीं किसी बच्चे ने यह देखा और फ़ुटबॉलर बनने का फ़ैसला किया। असली ट्रॉफ़ी यही है।';
+
+  @override
+  String get historicParadeEarned =>
+      'खुली छत वाली बस, खचाखच भरा चौक, गाने: देश अपने उम्मीद के मुताबिक़ चैंपियनों का जश्न मना रहा है।';
+
+  @override
+  String get historicParadeSurprise =>
+      'बस मुश्किल से आगे बढ़ पा रही थी। पूरा देश उस टीम का शुक्रिया अदा करने निकल पड़ा जिस पर उसे भरोसा करने की हिम्मत नहीं थी।';
+
+  @override
+  String get historicParadeFairytale =>
+      'कोई काम पर नहीं गया। परेड छह घंटे चली, सुबह होते ही चौक भर गया और तब से गाना थमा नहीं है।';
+
+  @override
+  String yTrophyFairytale0(String competition) {
+    return 'हम चैंपियन हैं। $competition। मैं पार्किंग में रो रहा हूँ और मुझे कोई परवाह नहीं।';
+  }
+
+  @override
+  String yTrophyFairytale1(String competition) {
+    return 'अपने पोते-पोतियों को बताइए। सबको बताइए। हमने $competition जीत लिया।';
+  }
+
+  @override
+  String yTrophyFairytale2(String competition) {
+    return 'फिर से पढ़िए। हम। $competition के विजेता। मैं इसे पढ़ना बंद नहीं कर पा रहा।';
+  }
+
+  @override
+  String yTrophyFairytale3(String competition) {
+    return 'किसी ने हमें मौका नहीं दिया था। $competition की ट्रॉफ़ी हमारी है। फ़ुटबॉल, तुम कितने ख़ूबसूरत हो।';
+  }
+
+  @override
+  String yTrophyFairytale4(String competition) {
+    return 'मैंने कहा था ग्रुप स्टेज। ज़ोर से कहा था। इतना ग़लत होकर कभी इतनी ख़ुशी नहीं हुई। $competition: चैंपियन।';
+  }
+
+  @override
+  String yTrophyFairytale5(String competition) {
+    return 'तीस साल से इस टीम को कोस रहा हूँ और वे $competition जीत गए। अब मैं किसे कोसूँ?';
+  }
+
+  @override
+  String get achFairytale => 'परीकथा';
+
+  @override
+  String get achFairytaleDesc =>
+      'ऐसा ख़िताब जीतें जिसके लिए किसी ने आपकी टीम को मौका नहीं दिया था।';
 }
