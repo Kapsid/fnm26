@@ -1287,7 +1287,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get tacticsPenalties => 'Πέναλτι';
 
   @override
-  String get tacticsCornersFreeKicks => 'Κόρνερ και φάουλ';
+  String get tacticsCorners => 'Κόρνερ';
+
+  @override
+  String get tacticsFreeKicks => 'Φάουλ';
 
   @override
   String get tacticsThrowIns => 'Πλάγια';
@@ -1446,9 +1449,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'ΕΚΤΕΛΕΣΤΗΣ ΠΕΝΑΛΤΙ';
-
-  @override
-  String get tacticsCornerFreeKickTaker => 'ΕΚΤΕΛΕΣΤΗΣ ΚΟΡΝΕΡ ΚΑΙ ΦΑΟΥΛ';
 
   @override
   String get tacticsAutomatic => 'Αυτόματα';

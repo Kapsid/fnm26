@@ -623,7 +623,7 @@ void main() {
               formation: Formation.f433,
               instructions: const TacticalInstructions(),
               xi: base.xi,
-              takers: (penalty: second.id, deadBall: null),
+              takers: (penalty: second.id, corner: null, freeKick: null),
             ),
           ],
         );

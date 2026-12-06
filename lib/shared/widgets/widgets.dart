@@ -33,6 +33,7 @@ export 'profile_page.dart';
 export 'rating_badge.dart';
 export 'secondary_tag.dart';
 export 'set_piece_badge.dart';
+export 'set_piece_taker_row.dart';
 export 'set_piece_taker_summary.dart';
 export 'silver_dock.dart';
 export 'stat_bar.dart';

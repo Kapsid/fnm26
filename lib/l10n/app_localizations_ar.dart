@@ -1300,7 +1300,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tacticsPenalties => 'ركلات الجزاء';
 
   @override
-  String get tacticsCornersFreeKicks => 'الركلات الركنية والحرة';
+  String get tacticsCorners => 'الركلات الركنية';
+
+  @override
+  String get tacticsFreeKicks => 'الركلات الحرة';
 
   @override
   String get tacticsThrowIns => 'رميات التماس';
@@ -1453,9 +1456,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'منفذ ركلات الجزاء';
-
-  @override
-  String get tacticsCornerFreeKickTaker => 'منفذ الركنيات والركلات الحرة';
 
   @override
   String get tacticsAutomatic => 'تلقائي';

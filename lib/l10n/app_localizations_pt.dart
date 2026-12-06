@@ -1294,7 +1294,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get tacticsPenalties => 'Pênaltis';
 
   @override
-  String get tacticsCornersFreeKicks => 'Escanteios e faltas';
+  String get tacticsCorners => 'Escanteios';
+
+  @override
+  String get tacticsFreeKicks => 'Faltas';
 
   @override
   String get tacticsThrowIns => 'Lançamentos laterais';
@@ -1449,9 +1452,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'COBRADOR DE PÊNALTI';
-
-  @override
-  String get tacticsCornerFreeKickTaker => 'COBRADOR DE ESCANTEIOS E FALTAS';
 
   @override
   String get tacticsAutomatic => 'Automático';

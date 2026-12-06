@@ -416,13 +416,12 @@ class _ClassicSetPieceTakers extends SetPieceTakersStore {
   const _ClassicSetPieceTakers(super.ref);
 
   @override
-  Future<SetPieceTakers> load(int careerId) async =>
-      (penalty: null, deadBall: null);
+  Future<SetPieceTakers> load(int careerId) async => noSetPieceTakers;
 
   @override
   Future<void> set(
     int careerId, {
-    required bool penalty,
+    required SetPieceDuty duty,
     required int? playerId,
   }) async {}
 
@@ -430,11 +429,7 @@ class _ClassicSetPieceTakers extends SetPieceTakersStore {
   Future<void> acceptAuto(int careerId) async {}
 
   @override
-  Future<void> setBoth(
-    int careerId, {
-    required int? penalty,
-    required int? deadBall,
-  }) async {}
+  Future<void> setAll(int careerId, SetPieceTakers takers) async {}
 }
 
 /// The thrower, like the other takers, is this match's only (a career keeps

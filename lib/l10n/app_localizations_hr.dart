@@ -1299,7 +1299,10 @@ class AppLocalizationsHr extends AppLocalizations {
   String get tacticsPenalties => 'Jedanaesterci';
 
   @override
-  String get tacticsCornersFreeKicks => 'Korneri i slobodni udarci';
+  String get tacticsCorners => 'Korneri';
+
+  @override
+  String get tacticsFreeKicks => 'Slobodni udarci';
 
   @override
   String get tacticsThrowIns => 'Ubacivanja iz auta';
@@ -1452,10 +1455,6 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'IZVOĐAČ JEDANAESTERACA';
-
-  @override
-  String get tacticsCornerFreeKickTaker =>
-      'IZVOĐAČ KORNERA I SLOBODNIH UDARACA';
 
   @override
   String get tacticsAutomatic => 'Automatski';

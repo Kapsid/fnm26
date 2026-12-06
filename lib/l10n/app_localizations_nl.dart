@@ -1289,7 +1289,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get tacticsPenalties => 'Penalty\'s';
 
   @override
-  String get tacticsCornersFreeKicks => 'Hoekschoppen en vrije trappen';
+  String get tacticsCorners => 'Hoekschoppen';
+
+  @override
+  String get tacticsFreeKicks => 'Vrije trappen';
 
   @override
   String get tacticsThrowIns => 'Ingooien';
@@ -1444,9 +1447,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'PENALTYNEMER';
-
-  @override
-  String get tacticsCornerFreeKickTaker => 'NEMER HOEKSCHOP EN VRIJE TRAP';
 
   @override
   String get tacticsAutomatic => 'Automatisch';

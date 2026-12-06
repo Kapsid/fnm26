@@ -61,10 +61,14 @@ void main() {
 
       final seniorTakers = c.read(setPieceTakersStoreProvider);
       final youthTakers = SetPieceTakersStore(ref, team: u21);
-      expect(await seniorTakers.load(12), (penalty: 7, deadBall: 8));
-      await youthTakers.setBoth(12, penalty: 30, deadBall: 31);
-      expect(await seniorTakers.load(12), (penalty: 7, deadBall: 8));
-      expect(await youthTakers.load(12), (penalty: 30, deadBall: 31));
+      expect(await seniorTakers.load(12), (penalty: 7, corner: 8, freeKick: 8));
+      await youthTakers.setAll(12, (penalty: 30, corner: 31, freeKick: 32));
+      expect(await seniorTakers.load(12), (penalty: 7, corner: 8, freeKick: 8));
+      expect(await youthTakers.load(12), (
+        penalty: 30,
+        corner: 31,
+        freeKick: 32,
+      ));
       await youthTakers.acceptAuto(12);
       expect(await loadSetPieceAuto(12), isFalse);
       expect(await loadSetPieceAuto(12, team: u21), isTrue);

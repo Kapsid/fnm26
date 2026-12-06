@@ -45,7 +45,8 @@ void main() {
 
   test('an empty eleven has no taker', () {
     expect(SetPiecePicks.penalty(const []), isNull);
-    expect(SetPiecePicks.deadBall(const []), isNull);
+    expect(SetPiecePicks.corner(const <Player>[]), isNull);
+    expect(SetPiecePicks.freeKick(const <Player>[]), isNull);
   });
 
   test('the dead ball falls to the best technical outfielder, never the '
@@ -54,11 +55,34 @@ void main() {
       player(id: 1, position: PlayerPosition.gk, technical: 99),
       player(id: 2, position: PlayerPosition.am, technical: 88),
     ];
-    expect(SetPiecePicks.deadBall(xi), 2);
+    expect(SetPiecePicks.corner(xi), 2);
+    expect(SetPiecePicks.freeKick(xi), 2);
   });
 
   test('an all-keeper side still finds a dead-ball taker', () {
     final xi = [player(id: 1, position: PlayerPosition.gk, technical: 70)];
-    expect(SetPiecePicks.deadBall(xi), 1);
+    expect(SetPiecePicks.corner(xi), 1);
+    expect(SetPiecePicks.freeKick(xi), 1);
+  });
+
+  test('automatic corners and free kicks are both what the one combined '
+      'dead-ball pick was: the penalty rule, for every eleven', () {
+    // The AI never names a taker, so this is what keeps its results where
+    // they were when the duty was split in two.
+    for (var seed = 0; seed < 200; seed++) {
+      final xi = [
+        for (var i = 0; i < 11; i++)
+          player(
+            id: i + 1,
+            position: i == 0
+                ? PlayerPosition.gk
+                : PlayerPosition.values[1 + (seed + i) % 10],
+            technical: 40 + (seed * 7 + i * 13) % 60,
+          ),
+      ];
+      final old = SetPiecePicks.penalty(xi);
+      expect(SetPiecePicks.corner(xi), old, reason: 'seed $seed');
+      expect(SetPiecePicks.freeKick(xi), old, reason: 'seed $seed');
+    }
   });
 }

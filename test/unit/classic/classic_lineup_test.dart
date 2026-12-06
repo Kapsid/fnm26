@@ -48,7 +48,12 @@ void main() {
         );
     t.run.lineup = t.run.lineup
         .withTactic(tactic)
-        .withTakers(penalty: bench.id, deadBall: null, throwIn: xi[1]);
+        .withTakers(
+          penalty: bench.id,
+          corner: null,
+          freeKick: xi[2],
+          throwIn: xi[1],
+        );
 
     final back = ClassicRun.fromJson(
       jsonDecode(jsonEncode(t.run.toJson())) as Map<String, Object?>,
@@ -62,7 +67,8 @@ void main() {
     expect(l.roles.bySlot, {10: PlayerRole.poacher});
     expect(l.arrows.bySlot, {9: MoveArrow.forward});
     expect(l.penaltyTaker, bench.id);
-    expect(l.deadBallTaker, isNull);
+    expect(l.cornerTaker, isNull);
+    expect(l.freeKickTaker, xi[2]);
     expect(l.throwInTaker, xi[1]);
 
     final f = t.nextMatch!;

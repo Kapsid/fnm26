@@ -64,10 +64,10 @@ part 'tactics_tablet_layout.dart';
 void _clearTakerAfterFrame(
   SetPieceTakersStore store,
   int careerId, {
-  required bool penalty,
+  required SetPieceDuty duty,
 }) {
   WidgetsBinding.instance.addPostFrameCallback((_) {
-    store.set(careerId, penalty: penalty, playerId: null);
+    store.set(careerId, duty: duty, playerId: null);
   });
 }
 
@@ -76,9 +76,11 @@ void _clearTakerAfterFrame(
 typedef _Takers = ({
   List<Player> xi,
   int? namedPenalty,
-  int? namedDeadBall,
+  int? namedCorner,
+  int? namedFreeKick,
   int? penaltyId,
-  int? deadBallId,
+  int? cornerId,
+  int? freeKickId,
   int? namedThrowIn,
   int? throwInId,
 });
@@ -97,16 +99,20 @@ _Takers _resolveTakers(
   ];
   final xiIds = {for (final p in xi) p.id};
   final namedPenalty = xiIds.contains(takers?.penalty) ? takers?.penalty : null;
-  final namedDeadBall = xiIds.contains(takers?.deadBall)
-      ? takers?.deadBall
+  final namedCorner = xiIds.contains(takers?.corner) ? takers?.corner : null;
+  final namedFreeKick = xiIds.contains(takers?.freeKick)
+      ? takers?.freeKick
       : null;
   if (takers != null && xi.isNotEmpty) {
     final store = ref.read(setPieceTakersStoreProvider);
     if (takers.penalty != null && namedPenalty == null) {
-      _clearTakerAfterFrame(store, careerId, penalty: true);
+      _clearTakerAfterFrame(store, careerId, duty: SetPieceDuty.penalty);
     }
-    if (takers.deadBall != null && namedDeadBall == null) {
-      _clearTakerAfterFrame(store, careerId, penalty: false);
+    if (takers.corner != null && namedCorner == null) {
+      _clearTakerAfterFrame(store, careerId, duty: SetPieceDuty.corner);
+    }
+    if (takers.freeKick != null && namedFreeKick == null) {
+      _clearTakerAfterFrame(store, careerId, duty: SetPieceDuty.freeKick);
     }
   }
   // The throw-in taker lives in the save, not the preferences (see
@@ -125,9 +131,11 @@ _Takers _resolveTakers(
   return (
     xi: xi,
     namedPenalty: namedPenalty,
-    namedDeadBall: namedDeadBall,
+    namedCorner: namedCorner,
+    namedFreeKick: namedFreeKick,
     penaltyId: namedPenalty ?? SetPiecePicks.penalty(xi),
-    deadBallId: namedDeadBall ?? SetPiecePicks.deadBall(xi),
+    cornerId: namedCorner ?? SetPiecePicks.corner(xi),
+    freeKickId: namedFreeKick ?? SetPiecePicks.freeKick(xi),
     namedThrowIn: namedThrowIn,
     throwInId: namedThrowIn ?? SetPiecePicks.throwIn(xi),
   );
@@ -646,7 +654,8 @@ class TacticsScreen extends ConsumerWidget {
     final takers = ref.read(setPieceTakersProvider(careerId)).valueOrNull;
     final named = (
       penalty: xiIds.contains(takers?.penalty) ? takers?.penalty : null,
-      deadBall: xiIds.contains(takers?.deadBall) ? takers?.deadBall : null,
+      corner: xiIds.contains(takers?.corner) ? takers?.corner : null,
+      freeKick: xiIds.contains(takers?.freeKick) ? takers?.freeKick : null,
     );
     final storedThrow = ref.read(throwInTakerProvider(careerId)).valueOrNull;
     final namedThrow = xiIds.contains(storedThrow) ? storedThrow : null;
@@ -667,22 +676,44 @@ class TacticsScreen extends ConsumerWidget {
         ),
       SlotSheetToggle(
         id: 'penalty',
-        icon: Icons.sports_soccer,
+        icon: SetPieceTakerSummary.penaltyIcon,
         label: l.tacticsPenalties,
         value: named.penalty == id,
         auto: named.penalty == null && SetPiecePicks.penalty(xi) == id,
         onChanged: (on) => unawaited(
-          store.set(careerId, penalty: true, playerId: on ? id : null),
+          store.set(
+            careerId,
+            duty: SetPieceDuty.penalty,
+            playerId: on ? id : null,
+          ),
         ),
       ),
       SlotSheetToggle(
-        id: 'deadBall',
-        icon: Icons.flag_rounded,
-        label: l.tacticsCornersFreeKicks,
-        value: named.deadBall == id,
-        auto: named.deadBall == null && SetPiecePicks.deadBall(xi) == id,
+        id: 'corner',
+        icon: SetPieceTakerSummary.cornerIcon,
+        label: l.tacticsCorners,
+        value: named.corner == id,
+        auto: named.corner == null && SetPiecePicks.corner(xi) == id,
         onChanged: (on) => unawaited(
-          store.set(careerId, penalty: false, playerId: on ? id : null),
+          store.set(
+            careerId,
+            duty: SetPieceDuty.corner,
+            playerId: on ? id : null,
+          ),
+        ),
+      ),
+      SlotSheetToggle(
+        id: 'freeKick',
+        icon: SetPieceTakerSummary.freeKickIcon,
+        label: l.tacticsFreeKicks,
+        value: named.freeKick == id,
+        auto: named.freeKick == null && SetPiecePicks.freeKick(xi) == id,
+        onChanged: (on) => unawaited(
+          store.set(
+            careerId,
+            duty: SetPieceDuty.freeKick,
+            playerId: on ? id : null,
+          ),
         ),
       ),
       SlotSheetToggle(
@@ -759,11 +790,21 @@ class TacticsScreen extends ConsumerWidget {
   ) {
     final xi = t.xi;
     final namedPenalty = t.namedPenalty;
-    final namedDeadBall = t.namedDeadBall;
+    final namedCorner = t.namedCorner;
+    final namedFreeKick = t.namedFreeKick;
     final penaltyId = t.penaltyId;
-    final deadBallId = t.deadBallId;
+    final cornerId = t.cornerId;
+    final freeKickId = t.freeKickId;
     final namedThrowIn = t.namedThrowIn;
     final throwInId = t.throwInId;
+    // A tap on the named man hands the duty back to the automatic pick; a
+    // tap on anyone else names him. One duty at a time: naming a corner
+    // taker leaves the free-kick taker exactly where he was.
+    void toggle(SetPieceDuty duty, int? named, int id) => unawaited(
+      ref
+          .read(setPieceTakersStoreProvider)
+          .set(careerId, duty: duty, playerId: named == id ? null : id),
+    );
     return [
       // The armband can go to a player nursing a knock — he is still the
       // captain, he just isn't playing — so the squad offered here is the
@@ -789,8 +830,10 @@ class TacticsScreen extends ConsumerWidget {
         child: SetPieceTakerSummary(
           penaltyName: data.byId[penaltyId]?.name,
           penaltyIsAuto: namedPenalty == null,
-          deadBallName: data.byId[deadBallId]?.name,
-          deadBallIsAuto: namedDeadBall == null,
+          cornerName: data.byId[cornerId]?.name,
+          cornerIsAuto: namedCorner == null,
+          freeKickName: data.byId[freeKickId]?.name,
+          freeKickIsAuto: namedFreeKick == null,
           showThrowIn: true,
           throwInName: data.byId[throwInId]?.name,
           throwInIsAuto: namedThrowIn == null,
@@ -799,40 +842,41 @@ class TacticsScreen extends ConsumerWidget {
           // now his, which is also what settles the "set-piece takers are not
           // set" strip before kick-off.
           onQuickPick: () async {
-            await ref
-                .read(setPieceTakersStoreProvider)
-                .setBoth(careerId, penalty: penaltyId, deadBall: deadBallId);
+            await ref.read(setPieceTakersStoreProvider).setAll(careerId, (
+              penalty: penaltyId,
+              corner: cornerId,
+              freeKick: freeKickId,
+            ));
             await ref.read(throwInTakerStoreProvider).set(careerId, throwInId);
           },
         ),
       ),
       const SizedBox(height: AppSpacing.sm),
       for (final p in xi)
-        _TakerRow(
+        SetPieceTakerRow(
           player: p,
-          isPenaltyTaker: namedPenalty == p.id,
-          isDeadBallTaker: namedDeadBall == p.id,
-          isAutoPenalty: namedPenalty == null && penaltyId == p.id,
-          isAutoDeadBall: namedDeadBall == null && deadBallId == p.id,
-          isThrowInTaker: namedThrowIn == p.id,
-          isAutoThrowIn: namedThrowIn == null && throwInId == p.id,
-          onToggleThrowIn: () => ref
-              .read(throwInTakerStoreProvider)
-              .set(careerId, namedThrowIn == p.id ? null : p.id),
-          onTogglePenalty: () => ref
-              .read(setPieceTakersStoreProvider)
-              .set(
-                careerId,
-                penalty: true,
-                playerId: namedPenalty == p.id ? null : p.id,
-              ),
-          onToggleDeadBall: () => ref
-              .read(setPieceTakersStoreProvider)
-              .set(
-                careerId,
-                penalty: false,
-                playerId: namedDeadBall == p.id ? null : p.id,
-              ),
+          penalty: (
+            named: namedPenalty == p.id,
+            auto: namedPenalty == null && penaltyId == p.id,
+            onTap: () => toggle(SetPieceDuty.penalty, namedPenalty, p.id),
+          ),
+          corner: (
+            named: namedCorner == p.id,
+            auto: namedCorner == null && cornerId == p.id,
+            onTap: () => toggle(SetPieceDuty.corner, namedCorner, p.id),
+          ),
+          freeKick: (
+            named: namedFreeKick == p.id,
+            auto: namedFreeKick == null && freeKickId == p.id,
+            onTap: () => toggle(SetPieceDuty.freeKick, namedFreeKick, p.id),
+          ),
+          throwIn: (
+            named: namedThrowIn == p.id,
+            auto: namedThrowIn == null && throwInId == p.id,
+            onTap: () => ref
+                .read(throwInTakerStoreProvider)
+                .set(careerId, namedThrowIn == p.id ? null : p.id),
+          ),
         ),
       // How the throws are taken, under the men who take them.
       const SizedBox(height: AppSpacing.md),
@@ -1803,108 +1847,6 @@ class _ArmbandRow extends StatelessWidget {
             const Icon(Icons.chevron_right, color: AppColors.onSurfaceVariant),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// One starter in the set pieces list: his position and name, his technique
-/// (what matters most from a dead ball), and penalty / free-kick / throw-in
-/// badges that toggle him as the taker.
-class _TakerRow extends StatelessWidget {
-  const _TakerRow({
-    required this.player,
-    required this.isPenaltyTaker,
-    required this.isDeadBallTaker,
-    required this.isAutoPenalty,
-    required this.isAutoDeadBall,
-    required this.onTogglePenalty,
-    required this.onToggleDeadBall,
-    required this.isThrowInTaker,
-    required this.isAutoThrowIn,
-    required this.onToggleThrowIn,
-  });
-
-  final Player player;
-  final bool isThrowInTaker;
-  final bool isAutoThrowIn;
-  final VoidCallback onToggleThrowIn;
-  final bool isPenaltyTaker;
-  final bool isDeadBallTaker;
-
-  /// Nobody has been named and this is the man the engine would pick.
-  final bool isAutoPenalty;
-  final bool isAutoDeadBall;
-
-  final VoidCallback onTogglePenalty;
-  final VoidCallback onToggleDeadBall;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        children: [
-          SizedBox(width: 36, child: TacticalChip(player.position.label)),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Text(
-              player.name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.bodyMedium,
-            ),
-          ),
-          // Technical ability — the quality that matters most for taking
-          // penalties and dead balls, so it's on hand while assigning takers.
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                l.playerAttrTechnical.capsIn(l.localeName),
-                style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.onSurfaceVariant,
-                  fontSize: 9,
-                ),
-              ),
-              Text(
-                '${player.attributes.technical}',
-                style: AppTypography.labelMedium.copyWith(
-                  color: AppColors.ratingColor(
-                    player.attributes.technical / 10,
-                  ),
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(width: AppSpacing.md),
-          SetPieceBadge(
-            icon: Icons.sports_soccer,
-            active: isPenaltyTaker,
-            auto: isAutoPenalty,
-            tooltip: l.tacticsPenalties,
-            onTap: onTogglePenalty,
-          ),
-          const SizedBox(width: 6),
-          SetPieceBadge(
-            icon: Icons.flag_rounded,
-            active: isDeadBallTaker,
-            auto: isAutoDeadBall,
-            tooltip: l.tacticsCornersFreeKicks,
-            onTap: onToggleDeadBall,
-          ),
-          const SizedBox(width: 6),
-          SetPieceBadge(
-            key: ValueKey('throwInBadge.${player.id}'),
-            icon: SetPieceTakerSummary.throwInIcon,
-            active: isThrowInTaker,
-            auto: isAutoThrowIn,
-            tooltip: l.tacticsThrowIns,
-            onTap: onToggleThrowIn,
-          ),
-        ],
       ),
     );
   }

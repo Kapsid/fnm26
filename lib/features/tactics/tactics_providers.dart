@@ -595,13 +595,11 @@ class TacticService {
     await _ref.read(playerRolesStoreProvider).setRoles(careerId, {
       for (final id in result.roles.keys) id: PlayerRole.none,
     });
-    await _ref
-        .read(setPieceTakersStoreProvider)
-        .setBoth(
-          careerId,
-          penalty: result.penaltyTaker,
-          deadBall: result.deadBallTaker,
-        );
+    await _ref.read(setPieceTakersStoreProvider).setAll(careerId, (
+      penalty: result.penaltyTaker,
+      corner: result.cornerTaker,
+      freeKick: result.freeKickTaker,
+    ));
     await _ref
         .read(throwInTakerStoreProvider)
         .set(careerId, result.throwInTaker);

@@ -1300,7 +1300,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tacticsPenalties => 'Пенальти';
 
   @override
-  String get tacticsCornersFreeKicks => 'Угловые и штрафные';
+  String get tacticsCorners => 'Угловые';
+
+  @override
+  String get tacticsFreeKicks => 'Штрафные';
 
   @override
   String get tacticsThrowIns => 'Ауты';
@@ -1456,9 +1459,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'ПЕНАЛЬТИСТ';
-
-  @override
-  String get tacticsCornerFreeKickTaker => 'УГЛОВЫЕ И ШТРАФНЫЕ';
 
   @override
   String get tacticsAutomatic => 'Автоматически';

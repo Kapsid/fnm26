@@ -7,6 +7,7 @@ import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/features/tactics/in_match_tactics.dart';
+import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
@@ -57,7 +58,7 @@ void main() {
   Future<AppLocalizations> openTakers(
     WidgetTester tester, {
     List<int?>? lineup,
-    ({int? penalty, int? deadBall}) takers = (penalty: null, deadBall: null),
+    SetPieceTakers takers = noSetPieceTakers,
     double width = 400,
     Locale locale = const Locale('en'),
   }) async {
@@ -126,16 +127,21 @@ void main() {
     // OUTFIELDER, exactly as `MatchEngine._setPieceTaker` and the penalty
     // rule pick. (The dead ball used to rank the keeper too, and a playtest
     // found him on every corner.)
-    // Three lines: he is also the strongest outfielder, so the automatic
-    // thrower as well (never the keeper there either).
-    expect(summaryLabel(bestName), findsNWidgets(3));
+    // Four lines: corners, free-kicks and, as he is also the strongest
+    // outfielder, the automatic thrower as well (never the keeper there
+    // either).
+    expect(summaryLabel(bestName), findsNWidgets(4));
     expect(summaryLabel('Starter1'), findsNothing);
     expect(
       summaryLabel('${l.tacticsPenalties}  ·  ${l.tacticsTakerAuto}'),
       findsOneWidget,
     );
     expect(
-      summaryLabel('${l.tacticsCornersFreeKicks}  ·  ${l.tacticsTakerAuto}'),
+      summaryLabel('${l.tacticsCorners}  ·  ${l.tacticsTakerAuto}'),
+      findsOneWidget,
+    );
+    expect(
+      summaryLabel('${l.tacticsFreeKicks}  ·  ${l.tacticsTakerAuto}'),
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
@@ -143,7 +149,10 @@ void main() {
   });
 
   testWidgets('naming a man drops the automatic marker', (tester) async {
-    final l = await openTakers(tester, takers: (penalty: 3, deadBall: null));
+    final l = await openTakers(
+      tester,
+      takers: (penalty: 3, corner: null, freeKick: null),
+    );
 
     expect(summaryLabel(l.tacticsPenalties), findsOneWidget);
     expect(
@@ -153,7 +162,11 @@ void main() {
     expect(summaryLabel('Starter3'), findsOneWidget);
     // The dead ball is still nobody's, so it still says so.
     expect(
-      summaryLabel('${l.tacticsCornersFreeKicks}  ·  ${l.tacticsTakerAuto}'),
+      summaryLabel('${l.tacticsCorners}  ·  ${l.tacticsTakerAuto}'),
+      findsOneWidget,
+    );
+    expect(
+      summaryLabel('${l.tacticsFreeKicks}  ·  ${l.tacticsTakerAuto}'),
       findsOneWidget,
     );
   });
@@ -165,7 +178,7 @@ void main() {
     final l = await openTakers(
       tester,
       lineup: [1, 2, 12, 4, 5, 6, 7, 8, 9, 10, 11],
-      takers: (penalty: 3, deadBall: null),
+      takers: (penalty: 3, corner: null, freeKick: null),
     );
 
     expect(
@@ -194,35 +207,45 @@ void main() {
       findsNothing,
     );
     expect(
-      summaryLabel('${l.tacticsCornersFreeKicks}  ·  ${l.tacticsTakerAuto}'),
+      summaryLabel('${l.tacticsCorners}  ·  ${l.tacticsTakerAuto}'),
+      findsNothing,
+    );
+    expect(
+      summaryLabel('${l.tacticsFreeKicks}  ·  ${l.tacticsTakerAuto}'),
       findsNothing,
     );
     expect(summaryLabel(l.tacticsPenalties), findsOneWidget);
-    expect(summaryLabel(bestName), findsNWidgets(3));
+    expect(summaryLabel(bestName), findsNWidgets(4));
     expect(summaryLabel('Starter1'), findsNothing);
     expect(find.text(l.tacticsTakerQuickPick), findsNothing);
   });
 
-  testWidgets('the quick pick is gone once both takers are named', (
+  testWidgets('the quick pick is gone once every taker is named', (
     tester,
   ) async {
-    final l = await openTakers(tester, takers: (penalty: 3, deadBall: 4));
+    final l = await openTakers(
+      tester,
+      takers: (penalty: 3, corner: 4, freeKick: 5),
+    );
 
     expect(find.text(l.tacticsTakerQuickPick), findsNothing);
   });
 
   testWidgets('a half-named pair still offers the quick pick', (tester) async {
-    final l = await openTakers(tester, takers: (penalty: 3, deadBall: null));
+    final l = await openTakers(
+      tester,
+      takers: (penalty: 3, corner: null, freeKick: null),
+    );
 
     expect(find.text(l.tacticsTakerQuickPick), findsOneWidget);
     await tester.tap(find.text(l.tacticsTakerQuickPick));
     await tester.pumpAndSettle();
 
-    // The man already named keeps the penalties; only the automatic half is
-    // filled, with the dead-ball rule's own answer: the best technical
+    // The man already named keeps the penalties; only the automatic duties
+    // are filled, with the dead-ball rule's own answer: the best technical
     // outfielder, never the keeper, though he is the best of all.
     expect(summaryLabel('Starter3'), findsOneWidget);
-    expect(summaryLabel(bestName), findsNWidgets(2));
+    expect(summaryLabel(bestName), findsNWidgets(3));
     expect(summaryLabel('Starter1'), findsNothing);
     expect(find.text(l.tacticsTakerQuickPick), findsNothing);
   });
@@ -239,8 +262,12 @@ void main() {
         'the penalty slot label',
       );
       expectWhole(
-        summaryLabel('${l.tacticsCornersFreeKicks}  ·  ${l.tacticsTakerAuto}'),
-        'the dead-ball slot label',
+        summaryLabel('${l.tacticsCorners}  ·  ${l.tacticsTakerAuto}'),
+        'the corner slot label',
+      );
+      expectWhole(
+        summaryLabel('${l.tacticsFreeKicks}  ·  ${l.tacticsTakerAuto}'),
+        'the free-kick slot label',
       );
       expectWhole(
         find.text(l.tacticsTakerQuickPick),
@@ -251,12 +278,18 @@ void main() {
       // The picker row beneath spells the same man's name in a [WholeText],
       // which no ellipsis guard can fail because it scales itself down
       // instead. What is held there is how far it had to: it was a plain
-      // [Text] with an ellipsis and read "Vondrackovs..." at 360 points.
+      // [Text] with an ellipsis and read "Vondrackovs..." at 360 points. With
+      // four badges beside it, it now wraps onto a second line instead.
       expectLegible(
         tester,
         find.descendant(
           of: find.byType(WholeText),
-          matching: find.text(bestName),
+          // Wrapped onto two lines, the name carries break opportunities.
+          matching: find.byWidgetPredicate(
+            (w) =>
+                w is Text &&
+                w.data?.replaceAll(breakOpportunity, '') == bestName,
+          ),
         ),
         "the taker list's name",
       );
@@ -282,8 +315,12 @@ void main() {
         'the penalty slot label',
       );
       expectWhole(
-        summaryLabel('${l.tacticsCornersFreeKicks}  ·  ${l.tacticsTakerAuto}'),
-        'the dead-ball slot label',
+        summaryLabel('${l.tacticsCorners}  ·  ${l.tacticsTakerAuto}'),
+        'the corner slot label',
+      );
+      expectWhole(
+        summaryLabel('${l.tacticsFreeKicks}  ·  ${l.tacticsTakerAuto}'),
+        'the free-kick slot label',
       );
       expectWhole(
         find.text(l.tacticsTakerQuickPick),
@@ -294,12 +331,18 @@ void main() {
       // The picker row beneath spells the same man's name in a [WholeText],
       // which no ellipsis guard can fail because it scales itself down
       // instead. What is held there is how far it had to: it was a plain
-      // [Text] with an ellipsis and read "Vondrackovs..." at 360 points.
+      // [Text] with an ellipsis and read "Vondrackovs..." at 360 points. With
+      // four badges beside it, it now wraps onto a second line instead.
       expectLegible(
         tester,
         find.descendant(
           of: find.byType(WholeText),
-          matching: find.text(bestName),
+          // Wrapped onto two lines, the name carries break opportunities.
+          matching: find.byWidgetPredicate(
+            (w) =>
+                w is Text &&
+                w.data?.replaceAll(breakOpportunity, '') == bestName,
+          ),
         ),
         "the taker list's name",
       );

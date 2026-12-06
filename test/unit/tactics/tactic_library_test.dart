@@ -51,7 +51,8 @@ void main() {
         playstyle: Playstyle.gegenpress,
         rolesBySlot: {9: PlayerRole.poacher, 5: PlayerRole.playmaker},
         penaltySlot: 9,
-        deadBallSlot: 5,
+        cornerSlot: 5,
+        freeKickSlot: 4,
       );
       final back = LibraryTactic.fromData(
         id: 3,
@@ -67,7 +68,19 @@ void main() {
         5: PlayerRole.playmaker,
       });
       expect(back.penaltySlot, 9);
-      expect(back.deadBallSlot, 5);
+      expect(back.cornerSlot, 5);
+      expect(back.freeKickSlot, 4);
+    });
+
+    test('an entry from before corners and free-kicks were split puts its '
+        'one dead-ball man on both', () {
+      final back = LibraryTactic.fromData(
+        name: 'Old',
+        data: '{"v":1,"formation":"f433","penaltySlot":9,"deadBallSlot":5}',
+      );
+      expect(back.penaltySlot, 9);
+      expect(back.cornerSlot, 5);
+      expect(back.freeKickSlot, 5);
     });
 
     test('a damaged document still loads as a neutral tactic', () {
@@ -115,11 +128,13 @@ void main() {
           99: PlayerRole.targetMan,
         },
         penaltyTaker: 11,
-        deadBallTaker: 42, // on the bench: no slot to remember
+        cornerTaker: 42, // on the bench: no slot to remember
+        freeKickTaker: 7,
       );
       expect(t.rolesBySlot, {10: PlayerRole.poacher, 6: PlayerRole.playmaker});
       expect(t.penaltySlot, 10);
-      expect(t.deadBallSlot, isNull);
+      expect(t.cornerSlot, isNull);
+      expect(t.freeKickSlot, 6);
       expect(t.toData(), isNot(contains('"99"')));
     });
 
@@ -134,7 +149,8 @@ void main() {
           9: PlayerRole.targetMan, // nobody in the slot: no
         },
         penaltySlot: 10,
-        deadBallSlot: 9, // empty slot: left automatic
+        cornerSlot: 9, // empty slot: left automatic
+        freeKickSlot: 9, // the same man: one choice, skipped once
       );
       final lineup = <int?>[1, 2, 3, 4, 20, 6, 7, 8, null, null, 30];
       final players = {
@@ -156,7 +172,8 @@ void main() {
       expect(fit.roles[20], PlayerRole.none, reason: 'unsuitable role cleared');
       expect(fit.roles[6], PlayerRole.none, reason: 'others cleared');
       expect(fit.penaltyTaker, 30);
-      expect(fit.deadBallTaker, isNull);
+      expect(fit.cornerTaker, isNull);
+      expect(fit.freeKickTaker, isNull);
       expect(fit.skipped, 3, reason: 'one unsuitable, one empty, one taker');
     });
   });
@@ -322,9 +339,11 @@ void main() {
         striker: PlayerRole.poacher,
         mid: PlayerRole.playmaker,
       });
-      await c
-          .read(setPieceTakersStoreProvider)
-          .setBoth(a, penalty: striker, deadBall: mid);
+      await c.read(setPieceTakersStoreProvider).setAll(a, (
+        penalty: striker,
+        corner: mid,
+        freeKick: striker,
+      ));
 
       expect(
         await c.read(tacticLibraryServiceProvider).saveCurrent(a, 'Mine'),
@@ -353,7 +372,8 @@ void main() {
       expect(rolesB[tb.lineup[9]], isNull);
       expect(rolesB[tb.lineup[6]], isNull);
       expect(takersB.penalty, tb.lineup[9]);
-      expect(takersB.deadBall, tb.lineup[6]);
+      expect(takersB.corner, tb.lineup[6]);
+      expect(takersB.freeKick, tb.lineup[9]);
       expect(fit.skipped, 0);
       // A's own roles are untouched by loading into B.
       expect(

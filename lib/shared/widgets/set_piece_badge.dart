@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/app_dimens.dart';
 
 /// A round set-piece toggle: filled in the accent when this player is the
 /// current taker, a dashed-looking accent outline when he is the one the
@@ -33,34 +34,49 @@ class SetPieceBadge extends StatelessWidget {
   final String tooltip;
   final VoidCallback onTap;
 
+  /// The tap target, square: the app's minimum hit area, wider than the
+  /// drawn circle so four of these fit beside a name on a 360px phone without
+  /// any of them becoming hard to hit.
+  static const double hitSize = AppSpacing.minHitArea;
+
+  /// The drawn circle inside [hitSize].
+  static const double circleSize = 32;
+
   @override
   Widget build(BuildContext context) {
     return Tooltip(
       message: tooltip,
-      child: InkWell(
+      child: InkResponse(
         onTap: onTap,
-        customBorder: const CircleBorder(),
-        child: Container(
-          width: 34,
-          height: 34,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: active ? AppColors.primary.withValues(alpha: 0.18) : null,
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: active
-                  ? AppColors.primary
-                  : auto
-                  ? AppColors.primary.withValues(alpha: 0.45)
-                  : AppColors.outlineVariant,
+        radius: hitSize / 2,
+        child: SizedBox.square(
+          dimension: hitSize,
+          child: Center(
+            child: Container(
+              width: circleSize,
+              height: circleSize,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: active
+                    ? AppColors.primary.withValues(alpha: 0.18)
+                    : null,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: active
+                      ? AppColors.primary
+                      : auto
+                      ? AppColors.primary.withValues(alpha: 0.45)
+                      : AppColors.outlineVariant,
+                ),
+              ),
+              child: Icon(
+                icon,
+                size: 17,
+                color: active || auto
+                    ? AppColors.primary.withValues(alpha: active ? 1 : 0.6)
+                    : AppColors.onSurfaceVariant,
+              ),
             ),
-          ),
-          child: Icon(
-            icon,
-            size: 18,
-            color: active || auto
-                ? AppColors.primary.withValues(alpha: active ? 1 : 0.6)
-                : AppColors.onSurfaceVariant,
           ),
         ),
       ),

@@ -8,7 +8,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
-/// Names the two men who will step up, above the list that changes them.
+/// Names the men who will step up, above the list that changes them.
 ///
 /// The slots used to sit blank until the manager named somebody, which read as
 /// "nobody is taking these" when in fact the engine had already picked the best
@@ -18,8 +18,10 @@ class SetPieceTakerSummary extends StatelessWidget {
   const SetPieceTakerSummary({
     required this.penaltyName,
     required this.penaltyIsAuto,
-    required this.deadBallName,
-    required this.deadBallIsAuto,
+    required this.cornerName,
+    required this.cornerIsAuto,
+    required this.freeKickName,
+    required this.freeKickIsAuto,
     this.throwInName,
     this.throwInIsAuto = false,
     this.showThrowIn = false,
@@ -27,7 +29,12 @@ class SetPieceTakerSummary extends StatelessWidget {
     super.key,
   });
 
-  /// The throw-in mark, on the summary line and on every row's badge.
+  /// Each duty's mark, on the summary line and on every row's badge.
+  static const IconData penaltyIcon = Icons.sports_soccer;
+  static const IconData cornerIcon = Icons.flag_rounded;
+
+  /// A curling ball over the wall.
+  static const IconData freeKickIcon = Icons.redo_rounded;
   static const IconData throwInIcon = Icons.open_in_full_rounded;
 
   /// The man on penalties, or null when the side is empty.
@@ -36,8 +43,10 @@ class SetPieceTakerSummary extends StatelessWidget {
   /// True when nobody has been named and this is the engine's own pick.
   final bool penaltyIsAuto;
 
-  final String? deadBallName;
-  final bool deadBallIsAuto;
+  final String? cornerName;
+  final bool cornerIsAuto;
+  final String? freeKickName;
+  final bool freeKickIsAuto;
 
   /// The man on throw-ins, when [showThrowIn]; a screen that does not offer
   /// the throw-in taker leaves the line out.
@@ -59,7 +68,7 @@ class SetPieceTakerSummary extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _line(
-          icon: Icons.sports_soccer,
+          icon: penaltyIcon,
           label: l.tacticsPenalties,
           name: penaltyName,
           isAuto: penaltyIsAuto,
@@ -67,10 +76,18 @@ class SetPieceTakerSummary extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         _line(
-          icon: Icons.flag_rounded,
-          label: l.tacticsCornersFreeKicks,
-          name: deadBallName,
-          isAuto: deadBallIsAuto,
+          icon: cornerIcon,
+          label: l.tacticsCorners,
+          name: cornerName,
+          isAuto: cornerIsAuto,
+          auto: l.tacticsTakerAuto,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        _line(
+          icon: freeKickIcon,
+          label: l.tacticsFreeKicks,
+          name: freeKickName,
+          isAuto: freeKickIsAuto,
           auto: l.tacticsTakerAuto,
         ),
         if (showThrowIn) ...[
@@ -83,15 +100,17 @@ class SetPieceTakerSummary extends StatelessWidget {
             auto: l.tacticsTakerAuto,
           ),
         ],
-        // Only while a penalty or dead-ball duty is still automatic (an
+        // Only while a penalty, corner or free-kick duty is still automatic (an
         // automatic thrower alone does not ask for it: nothing warns about
         // him before kick-off), and only when there is a man to name: the
-        // button vanishing is how the manager sees that both duties are now
+        // button vanishing is how the manager sees that the duties are now
         // his, and a tap that changed nothing visible is the
         // complaint this whole thing answers.
         if (onQuickPick != null &&
-            (penaltyIsAuto || deadBallIsAuto) &&
-            (penaltyName != null || deadBallName != null)) ...[
+            (penaltyIsAuto || cornerIsAuto || freeKickIsAuto) &&
+            (penaltyName != null ||
+                cornerName != null ||
+                freeKickName != null)) ...[
           const SizedBox(height: AppSpacing.md),
           _QuickPickButton(
             label: l.tacticsTakerQuickPick,

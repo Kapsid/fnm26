@@ -44,7 +44,8 @@ class ClassicLineup {
     this.roles = SlotRoles.none,
     this.arrows = SlotArrows.none,
     this.penaltyTaker,
-    this.deadBallTaker,
+    this.cornerTaker,
+    this.freeKickTaker,
     this.throwInTaker,
   });
 
@@ -78,7 +79,10 @@ class ClassicLineup {
       roles: SlotRoles.fromJson(j['ro']),
       arrows: SlotArrows.fromJson(j['ar']),
       penaltyTaker: id(j['pk']),
-      deadBallTaker: id(j['db']),
+      // A run from before corners and free-kicks were split kept one man for
+      // both under 'db'; he takes both, as he did. New runs never write it.
+      cornerTaker: id(j['ck'] ?? j['db']),
+      freeKickTaker: id(j['fk'] ?? j['db']),
       throwInTaker: id(j['tt']),
     );
   }
@@ -100,7 +104,8 @@ class ClassicLineup {
 
   /// The named takers; null lets the engine pick.
   final int? penaltyTaker;
-  final int? deadBallTaker;
+  final int? cornerTaker;
+  final int? freeKickTaker;
   final int? throwInTaker;
 
   /// The dials the side plays: its own, or its style's.
@@ -135,14 +140,16 @@ class ClassicLineup {
     roles: t.roles,
     arrows: t.arrows,
     penaltyTaker: penaltyTaker,
-    deadBallTaker: deadBallTaker,
+    cornerTaker: cornerTaker,
+    freeKickTaker: freeKickTaker,
     throwInTaker: throwInTaker,
   );
 
   /// This set-up with its takers named (null for the engine's pick).
   ClassicLineup withTakers({
     required int? penalty,
-    required int? deadBall,
+    required int? corner,
+    required int? freeKick,
     required int? throwIn,
   }) => ClassicLineup(
     formation: formation,
@@ -155,7 +162,8 @@ class ClassicLineup {
     roles: roles,
     arrows: arrows,
     penaltyTaker: penalty,
-    deadBallTaker: deadBall,
+    cornerTaker: corner,
+    freeKickTaker: freeKick,
     throwInTaker: throwIn,
   );
 
@@ -180,7 +188,8 @@ class ClassicLineup {
       if (roles.bySlot.isNotEmpty) 'ro': roles.toJson(),
       if (arrows.bySlot.isNotEmpty) 'ar': arrows.toJson(),
       'pk': ?penaltyTaker,
-      'db': ?deadBallTaker,
+      'ck': ?cornerTaker,
+      'fk': ?freeKickTaker,
       'tt': ?throwInTaker,
     };
   }
@@ -508,7 +517,8 @@ class ClassicTournament {
           fullBacks: run.lineup.fullBacks,
           throwInStyle: run.lineup.throwInStyle,
           penaltyTakerId: _ifIn(run.lineup.penaltyTaker, xi),
-          deadBallTakerId: _ifIn(run.lineup.deadBallTaker, xi),
+          cornerTakerId: _ifIn(run.lineup.cornerTaker, xi),
+          freeKickTakerId: _ifIn(run.lineup.freeKickTaker, xi),
           throwInTakerId: _ifIn(run.lineup.throwInTaker, xi),
         ),
         bench: [

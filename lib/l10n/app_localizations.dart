@@ -2262,11 +2262,17 @@ abstract class AppLocalizations {
   /// **'Penalties'**
   String get tacticsPenalties;
 
-  /// Set-piece situation: corners and free-kicks.
+  /// Set-piece situation: who takes the side's corners. Label above the taker's name and the badge tooltip on each player row.
   ///
   /// In en, this message translates to:
-  /// **'Corners & free-kicks'**
-  String get tacticsCornersFreeKicks;
+  /// **'Corners'**
+  String get tacticsCorners;
+
+  /// Set-piece situation: who takes the side's free-kicks (direct shots and crossed deliveries). Label above the taker's name and the badge tooltip on each player row.
+  ///
+  /// In en, this message translates to:
+  /// **'Free-kicks'**
+  String get tacticsFreeKicks;
 
   /// Set-piece situation: who takes the side's throw-ins. Label above the taker's name and the badge tooltip on each player row.
   ///
@@ -2555,12 +2561,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PENALTY TAKER'**
   String get tacticsPenaltyTaker;
-
-  /// Heading of the corner/free-kick taker picker.
-  ///
-  /// In en, this message translates to:
-  /// **'CORNER & FREE-KICK TAKER'**
-  String get tacticsCornerFreeKickTaker;
 
   /// Option letting the game pick the best-suited taker.
   ///

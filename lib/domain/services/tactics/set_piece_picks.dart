@@ -34,7 +34,15 @@ abstract final class SetPiecePicks {
   ///
   /// It once ranked the whole eleven, and a good keeper's technical rating is
   /// as high as anyone's, so he was named on corners and free kicks.
-  static int? deadBall(List<Player> xi) => penalty(xi);
+  ///
+  /// Corners and free-kicks are separate duties now, but the automatic choice
+  /// for each is still this one man: an AI side never names anyone, and its
+  /// results must not move because a manager's screen gained a field.
+  static int? corner(List<Player> xi) => penalty(xi);
+
+  /// The free-kick taker when nobody has been named: the same man as
+  /// [corner] (see there).
+  static int? freeKick(List<Player> xi) => penalty(xi);
 
   /// The throw-in taker: the strongest outfielder in [xi] by physical, with a
   /// small lean towards the men who actually take throws (full-backs and

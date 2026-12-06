@@ -551,7 +551,8 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
     ratingBonus: Staff.dossierBonus(career.staffScout),
     traitsByPlayer: traitsOf(fullPool),
     penaltyTakerId: takers.penalty,
-    deadBallTakerId: takers.deadBall,
+    cornerTakerId: takers.corner,
+    freeKickTakerId: takers.freeKick,
     throwInStyle: tactic?.throwInStyle ?? ThrowInStyle.neutral,
     throwInTakerId: throwInTaker,
   );

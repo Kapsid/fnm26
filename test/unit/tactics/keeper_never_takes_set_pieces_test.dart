@@ -74,7 +74,8 @@ void main() {
           expect(xi.where(isKeeper), isNotEmpty);
           final byId = {for (final p in xi) p.id: p};
           expect(isKeeper(byId[SetPiecePicks.penalty(xi)]!), isFalse);
-          expect(isKeeper(byId[SetPiecePicks.deadBall(xi)]!), isFalse);
+          expect(isKeeper(byId[SetPiecePicks.corner(xi)]!), isFalse);
+          expect(isKeeper(byId[SetPiecePicks.freeKick(xi)]!), isFalse);
         }
       });
     }
@@ -136,7 +137,8 @@ void main() {
         nationId: 1,
         xi: xi,
         formation: Formation.f433,
-        deadBallTakerId: keeper.id,
+        cornerTakerId: keeper.id,
+        freeKickTakerId: keeper.id,
       );
       final away = MatchTeam(
         instructions: const TacticalInstructions(),
@@ -189,12 +191,13 @@ void main() {
       final c = container({1});
       expect(await c.read(setPieceTakersProvider(1).future), (
         penalty: 7,
-        deadBall: null,
+        corner: null,
+        freeKick: null,
       ));
       // And it is written back, so the store agrees with the screen.
       expect(
         await c.read(setPieceTakersStoreProvider).load(1),
-        (penalty: 7, deadBall: null),
+        (penalty: 7, corner: null, freeKick: null),
       );
     });
 
@@ -203,7 +206,8 @@ void main() {
       final c = container({1});
       expect(await c.read(setPieceTakersProvider(1).future), (
         penalty: 7,
-        deadBall: 8,
+        corner: 8,
+        freeKick: 8,
       ));
     });
 
@@ -213,10 +217,11 @@ void main() {
       await c.read(setPieceTakersProvider(1).future);
       await c
           .read(setPieceTakersStoreProvider)
-          .set(1, penalty: false, playerId: 1);
+          .set(1, duty: SetPieceDuty.corner, playerId: 1);
       expect(await c.read(setPieceTakersProvider(1).future), (
         penalty: 7,
-        deadBall: 1,
+        corner: 1,
+        freeKick: 8,
       ));
     });
 
@@ -224,16 +229,17 @@ void main() {
       // Nothing stored: the first read must still mark the sweep done, or
       // the next read would wipe the keeper the manager then names.
       final c = container({1});
-      expect(await c.read(setPieceTakersProvider(1).future), (
-        penalty: null,
-        deadBall: null,
-      ));
+      expect(
+        await c.read(setPieceTakersProvider(1).future),
+        noSetPieceTakers,
+      );
       await c
           .read(setPieceTakersStoreProvider)
-          .set(1, penalty: false, playerId: 1);
+          .set(1, duty: SetPieceDuty.freeKick, playerId: 1);
       expect(await c.read(setPieceTakersProvider(1).future), (
         penalty: null,
-        deadBall: 1,
+        corner: null,
+        freeKick: 1,
       ));
     });
 
@@ -250,7 +256,8 @@ void main() {
       c.listen(setPieceTakersProvider(1), (_, _) {});
       expect(await c.read(setPieceTakersProvider(1).future), (
         penalty: 1,
-        deadBall: 1,
+        corner: 1,
+        freeKick: 1,
       ));
     });
   });

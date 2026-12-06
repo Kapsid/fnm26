@@ -10,7 +10,8 @@ String _inputs(MatchPreview p) {
   String team(MatchTeam t) =>
       '${t.xi.map((p) => '${p.id}:${p.overall}').toList()} ${t.formation} '
       '${t.instructions} ${t.conditionByPlayer} ${t.roles} '
-      '${t.penaltyTakerId}/${t.deadBallTakerId} ${t.ratingBonus}';
+      '${t.penaltyTakerId}/${t.cornerTakerId}/${t.freeKickTakerId} '
+      '${t.ratingBonus}';
   return 'H ${team(p.homeTeam)}\nA ${team(p.awayTeam)}\n'
       'chem ${p.chemistryByNation} inj ${p.injuryFactorByNation} '
       'bench ${p.bench.map((b) => '${b.id}:${b.overall}').toList()} '

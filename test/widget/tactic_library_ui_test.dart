@@ -332,7 +332,8 @@ class _RecordingService extends TacticLibraryService {
     return const LibraryFit(
       roles: {},
       penaltyTaker: null,
-      deadBallTaker: null,
+      cornerTaker: null,
+      freeKickTaker: null,
       skipped: 2,
     );
   }
