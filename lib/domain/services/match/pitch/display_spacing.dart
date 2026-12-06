@@ -573,7 +573,10 @@ class DeclutterEasing {
     final last = _t;
     _t = t;
     final dt = last == null ? double.infinity : t - last;
-    final fresh = dt <= 0 || dt > 0.1;
+    // Afresh at a cut or a reset too: the men stand somewhere new, and an
+    // eased nudge carried over slid them over the grass, legs still, for
+    // the first fifth of a second.
+    final fresh = dt <= 0 || dt > 0.1 || _cutWithin(s, last!, t);
     final pins = Declutter.pins(s, t);
     final out = <int, Offset2>{};
     final seen = <int>{};
@@ -615,5 +618,16 @@ class DeclutterEasing {
     _nudge.removeWhere((id, _) => !seen.contains(id));
     _pin.removeWhere((id, _) => !seen.contains(id));
     return out;
+  }
+
+  /// Whether a cut or a reset of [s] falls after [a], up to [b].
+  static bool _cutWithin(PitchScript s, double a, double b) {
+    for (final c in s.cuts) {
+      if (c > a && c <= b) return true;
+    }
+    for (final r in s.resets) {
+      if (r > a && r <= b) return true;
+    }
+    return false;
   }
 }

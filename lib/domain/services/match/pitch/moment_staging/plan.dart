@@ -529,7 +529,21 @@ abstract class _Plan implements StagedPlan {
           : (((p.x - b.x) * ab.x + (p.y - b.y) * ab.y) / l2).clamp(0.15, 0.8);
       if (u.isNaN) u = 0.5;
       final onLine = b + ab * u;
-      return (target: _floored(p + (onLine - p) * 0.6), maxSpeed: 3.2);
+      // Part of the way only, and never onto the ball: the moment's named
+      // men close it down, the rest hold the block's shape around it
+      // (owner, 2026-12: everybody bunched round the ball). Within a long
+      // shot of goal the block drops in round it, into the shot's way.
+      var target = p + (onLine - p) * 0.45;
+      final off = target - b;
+      if (off.length < _reactRoom && depthOf(b) < _reactRoomTo) {
+        final away = off.length > 1e-6
+            ? off.unit
+            : (p - b).length > 1e-6
+            ? (p - b).unit
+            : (g - b).unit;
+        target = b + away * _reactRoom;
+      }
+      return (target: _floored(target), maxSpeed: 3.2);
     }
     if (now.teams[id] == side && now.carrierId != id) {
       // Up with the ball until a few metres beyond it, then he holds.
@@ -545,6 +559,12 @@ abstract class _Plan implements StagedPlan {
   /// faces: the six-yard box's edge. Set pieces and the moment's named men
   /// are not reactions and go where they must.
   static const double _reactFloor = 6.5;
+
+  /// The nearest a defender only reacting to the ball steps to it.
+  static const double _reactRoom = 7;
+
+  /// How far up the pitch (depth, attacking) the ball keeps [_reactRoom].
+  static const double _reactRoomTo = 72;
 
   /// [target] held off the goal line by [_reactFloor]: a man nearer it
   /// (one a set piece left there) steps out to it.

@@ -434,7 +434,7 @@ class ShootoutPainter extends CustomPainter {
     // To the men's scale, as on the pitch view.
     final br = math.max(
       2.5,
-      FigureLayer.manHeight * FigureLayer.ballToHeight * bpx,
+      FigureLayer.drawnHeight * FigureLayer.ballToHeight * bpx,
     );
     canvas.drawOval(
       Rect.fromCenter(
@@ -470,10 +470,10 @@ class ShootoutPainter extends CustomPainter {
   }
 
   /// A footballer's height in the close-up, metres: the close-up is a
-  /// true perspective (the goal at its real size), so the men stand at
-  /// theirs, as on the pitch view (`FigureLayer.manHeight`: about three
-  /// quarters of the crossbar's height).
-  static const double _manHeight = FigureLayer.manHeight;
+  /// true perspective (the goal at its real size), and the men stand as
+  /// on the pitch view (`FigureLayer.drawnHeight`: a little above true
+  /// scale, still a little under the crossbar).
+  static const double _manHeight = FigureLayer.drawnHeight;
 
   /// Nobody nearer the camera than this (metres) is drawn among the
   /// bystanders: he would fill the picture.
