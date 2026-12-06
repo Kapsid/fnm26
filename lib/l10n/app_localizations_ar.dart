@@ -3720,9 +3720,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get federationInvestmentUpdated => 'تم تحديث الاستثمار.';
 
   @override
-  String get federationDevelopment => 'تطوير الاتحاد';
-
-  @override
   String get federationProjectedAtSeasonEnd => 'المتوقع في نهاية الموسم';
 
   @override
@@ -18582,9 +18579,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get financesTabFacilities => 'المنشآت';
 
   @override
-  String get financesInvestedSoFar => 'المستثمر حتى الآن';
-
-  @override
   String get tacticsQuickBest => 'الأفضل';
 
   @override
@@ -21932,11 +21926,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studioCardsRibbonProspect => 'موهبة المستقبل';
 
   @override
-  String financesNaturalisationBuildingBonus(int percent) {
-    return 'مكافأة المبنى +$percent% لفرصة العروض. تتراجع دون تمويل.';
-  }
-
-  @override
   String get hubEventTicketPricing => 'حدد أسعار التذاكر';
 
   @override
@@ -21962,4 +21951,68 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ticketPricingConfirm => 'تأكيد الأسعار';
+
+  @override
+  String deptEffectInclBuilding(String effect, String part) {
+    return '$effect (يشمل المبنى ⁦$part⁩)';
+  }
+
+  @override
+  String get campusMapLabel => 'خريطة مجمع الاتحاد';
+
+  @override
+  String campusBuildingSemantics(String building, int level) {
+    return '$building، المستوى $level';
+  }
+
+  @override
+  String campusBuildingFadingSemantics(String building, int level) {
+    return '$building، المستوى $level، يتراجع';
+  }
+
+  @override
+  String campusLevel(int level) {
+    return 'المستوى $level';
+  }
+
+  @override
+  String campusProgressTo(int level) {
+    return 'التقدم نحو م$level';
+  }
+
+  @override
+  String get campusTopLevel => 'بلغ أعلى مستوى';
+
+  @override
+  String get campusWhatItGives => 'ما يقدمه';
+
+  @override
+  String get campusPartBuilding => 'المبنى';
+
+  @override
+  String get campusPartCycle => 'هذه الدورة';
+
+  @override
+  String get campusPartTotal => 'الإجمالي';
+
+  @override
+  String get campusExplainer =>
+      'ما زالت ميزانية هذه الدورة تقوم بمعظم العمل. يضيف المبنى القليل فوقها، ويتراجع إذا توقفت عن تمويله.';
+
+  @override
+  String get campusInvestThisCycle => 'الاستثمار في هذه الدورة';
+
+  @override
+  String get campusFading => 'يتراجع بلا أموال في هذه الدورة';
+
+  @override
+  String get campusEntryTitle => 'مجمع الاتحاد';
+
+  @override
+  String get campusEntrySub => 'مبانيك على الخريطة وما تضيفه';
+
+  @override
+  String deptEffectPercent(int value) {
+    return '$value%';
+  }
 }

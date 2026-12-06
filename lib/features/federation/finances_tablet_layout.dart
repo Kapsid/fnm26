@@ -7,11 +7,13 @@ part of 'finances_screen.dart';
 /// The finances on a tablet: the phone's three tabs, each laid out wide. The
 /// Overview puts the balance beside the projected income, the hosting and
 /// sponsor cards under them; the Departments show this cycle's locked-in
-/// investment; the Facilities lay the buildings out three to a row.
+/// investment; the Facilities put the campus map beside the chosen
+/// building's detail.
 class _FinancesTabletLayout extends ConsumerWidget {
-  const _FinancesTabletLayout({required this.careerId});
+  const _FinancesTabletLayout({required this.careerId, this.initialTab = 0});
 
   final int careerId;
+  final int initialTab;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,6 +27,7 @@ class _FinancesTabletLayout extends ConsumerWidget {
           : context.go('${Routes.hub}?careerId=$careerId'),
       child: DefaultTabController(
         length: 3,
+        initialIndex: initialTab.clamp(0, 2),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -108,14 +111,11 @@ class _FinancesTabletLayout extends ConsumerWidget {
                           ],
                         ),
                       ),
-                      SingleChildScrollView(
-                        child: Panel(
-                          title: l.federationDevelopment,
-                          child: _FacilitiesGrid(
-                            careerId: careerId,
-                            columns: 3,
-                          ),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          border: Border.all(color: AppColors.outlineVariant),
                         ),
+                        child: CampusTab(careerId: careerId, wide: true),
                       ),
                     ],
                   );

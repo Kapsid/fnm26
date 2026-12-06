@@ -3578,9 +3578,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get federationInvestmentUpdated => 'निवेश अपडेट हो गया।';
 
   @override
-  String get federationDevelopment => 'फ़ेडरेशन विकास';
-
-  @override
   String get federationProjectedAtSeasonEnd => 'सीज़न के अंत तक अनुमान';
 
   @override
@@ -18181,9 +18178,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get financesTabFacilities => 'सुविधाएँ';
 
   @override
-  String get financesInvestedSoFar => 'अब तक निवेश';
-
-  @override
   String get tacticsQuickBest => 'सर्वश्रेष्ठ';
 
   @override
@@ -21503,11 +21497,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get studioCardsRibbonProspect => 'भविष्य का सितारा';
 
   @override
-  String financesNaturalisationBuildingBonus(int percent) {
-    return 'इमारत बोनस: पेशकश की संभावना में +$percent%. फंडिंग के बिना घटता है.';
-  }
-
-  @override
   String get hubEventTicketPricing => 'टिकट की कीमतें तय करें';
 
   @override
@@ -21533,4 +21522,68 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get ticketPricingConfirm => 'कीमतें पक्की करें';
+
+  @override
+  String deptEffectInclBuilding(String effect, String part) {
+    return '$effect (भवन सहित $part)';
+  }
+
+  @override
+  String get campusMapLabel => 'महासंघ परिसर का नक्शा';
+
+  @override
+  String campusBuildingSemantics(String building, int level) {
+    return '$building, स्तर $level';
+  }
+
+  @override
+  String campusBuildingFadingSemantics(String building, int level) {
+    return '$building, स्तर $level, जर्जर हो रहा है';
+  }
+
+  @override
+  String campusLevel(int level) {
+    return 'स्तर $level';
+  }
+
+  @override
+  String campusProgressTo(int level) {
+    return 'L$level तक प्रगति';
+  }
+
+  @override
+  String get campusTopLevel => 'सर्वोच्च स्तर पर पहुँचा';
+
+  @override
+  String get campusWhatItGives => 'इससे क्या मिलता है';
+
+  @override
+  String get campusPartBuilding => 'भवन';
+
+  @override
+  String get campusPartCycle => 'यह चक्र';
+
+  @override
+  String get campusPartTotal => 'कुल';
+
+  @override
+  String get campusExplainer =>
+      'ज़्यादातर काम अब भी इस चक्र का बजट करता है। भवन थोड़ा और जोड़ता है, और धन देना बंद करने पर जर्जर होने लगता है।';
+
+  @override
+  String get campusInvestThisCycle => 'इस चक्र में निवेश करें';
+
+  @override
+  String get campusFading => 'जर्जर हो रहा है, इस चक्र में पैसा नहीं';
+
+  @override
+  String get campusEntryTitle => 'महासंघ परिसर';
+
+  @override
+  String get campusEntrySub => 'नक्शे पर आपके भवन, और वे क्या जोड़ते हैं';
+
+  @override
+  String deptEffectPercent(int value) {
+    return '$value%';
+  }
 }

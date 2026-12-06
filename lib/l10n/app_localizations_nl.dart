@@ -3649,9 +3649,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get federationInvestmentUpdated => 'Investering bijgewerkt.';
 
   @override
-  String get federationDevelopment => 'BONDSONTWIKKELING';
-
-  @override
   String get federationProjectedAtSeasonEnd =>
       'VERWACHT AAN HET EIND VAN HET SEIZOEN';
 
@@ -18368,9 +18365,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get financesTabFacilities => 'Faciliteiten';
 
   @override
-  String get financesInvestedSoFar => 'Tot nu toe geïnvesteerd';
-
-  @override
   String get tacticsQuickBest => 'Beste';
 
   @override
@@ -21710,11 +21704,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get studioCardsRibbonProspect => 'Eén voor de toekomst';
 
   @override
-  String financesNaturalisationBuildingBonus(int percent) {
-    return 'Gebouwbonus +$percent% op de kans op een aanbod. Neemt af zonder financiering.';
-  }
-
-  @override
   String get hubEventTicketPricing => 'Stel de ticketprijzen vast';
 
   @override
@@ -21740,4 +21729,68 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get ticketPricingConfirm => 'Prijzen bevestigen';
+
+  @override
+  String deptEffectInclBuilding(String effect, String part) {
+    return '$effect (incl. gebouw $part)';
+  }
+
+  @override
+  String get campusMapLabel => 'Kaart van het bondscomplex';
+
+  @override
+  String campusBuildingSemantics(String building, int level) {
+    return '$building, niveau $level';
+  }
+
+  @override
+  String campusBuildingFadingSemantics(String building, int level) {
+    return '$building, niveau $level, in verval';
+  }
+
+  @override
+  String campusLevel(int level) {
+    return 'Niveau $level';
+  }
+
+  @override
+  String campusProgressTo(int level) {
+    return 'Voortgang naar N$level';
+  }
+
+  @override
+  String get campusTopLevel => 'Hoogste niveau bereikt';
+
+  @override
+  String get campusWhatItGives => 'Wat het oplevert';
+
+  @override
+  String get campusPartBuilding => 'Gebouw';
+
+  @override
+  String get campusPartCycle => 'Deze cyclus';
+
+  @override
+  String get campusPartTotal => 'Totaal';
+
+  @override
+  String get campusExplainer =>
+      'Het budget van deze cyclus doet nog steeds het meeste werk. Het gebouw voegt er wat aan toe en raakt in verval als je het niet meer financiert.';
+
+  @override
+  String get campusInvestThisCycle => 'Investeren deze cyclus';
+
+  @override
+  String get campusFading => 'In verval, geen geld deze cyclus';
+
+  @override
+  String get campusEntryTitle => 'Bondscomplex';
+
+  @override
+  String get campusEntrySub => 'Je gebouwen op de kaart en wat ze opleveren';
+
+  @override
+  String deptEffectPercent(int value) {
+    return '$value%';
+  }
 }

@@ -3644,9 +3644,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get federationInvestmentUpdated => 'Sijoitus päivitetty.';
 
   @override
-  String get federationDevelopment => 'LIITON KEHITYS';
-
-  @override
   String get federationProjectedAtSeasonEnd => 'ENNUSTE SESONGIN LOPUSSA';
 
   @override
@@ -18349,9 +18346,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get financesTabFacilities => 'Tilat';
 
   @override
-  String get financesInvestedSoFar => 'Investoitu tähän mennessä';
-
-  @override
   String get tacticsQuickBest => 'Paras';
 
   @override
@@ -21686,11 +21680,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get studioCardsRibbonProspect => 'Tulevaisuuden lupaus';
 
   @override
-  String financesNaturalisationBuildingBonus(int percent) {
-    return 'Rakennuksen bonus +$percent % tarjouksen todennäköisyyteen. Hiipuu ilman rahoitusta.';
-  }
-
-  @override
   String get hubEventTicketPricing => 'Aseta lippujen hinnat';
 
   @override
@@ -21716,4 +21705,68 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get ticketPricingConfirm => 'Vahvista hinnat';
+
+  @override
+  String deptEffectInclBuilding(String effect, String part) {
+    return '$effect (sis. rakennus $part)';
+  }
+
+  @override
+  String get campusMapLabel => 'Liiton keskuksen kartta';
+
+  @override
+  String campusBuildingSemantics(String building, int level) {
+    return '$building, taso $level';
+  }
+
+  @override
+  String campusBuildingFadingSemantics(String building, int level) {
+    return '$building, taso $level, rapistuu';
+  }
+
+  @override
+  String campusLevel(int level) {
+    return 'Taso $level';
+  }
+
+  @override
+  String campusProgressTo(int level) {
+    return 'Eteneminen tasolle L$level';
+  }
+
+  @override
+  String get campusTopLevel => 'Korkein taso saavutettu';
+
+  @override
+  String get campusWhatItGives => 'Mitä se antaa';
+
+  @override
+  String get campusPartBuilding => 'Rakennus';
+
+  @override
+  String get campusPartCycle => 'Tämä kausi';
+
+  @override
+  String get campusPartTotal => 'Yhteensä';
+
+  @override
+  String get campusExplainer =>
+      'Tämän kauden budjetti tekee yhä suurimman osan työstä. Rakennus tuo vähän lisää ja rapistuu, jos lopetat sen rahoittamisen.';
+
+  @override
+  String get campusInvestThisCycle => 'Sijoita tällä kaudella';
+
+  @override
+  String get campusFading => 'Rapistuu, ei rahaa tällä kaudella';
+
+  @override
+  String get campusEntryTitle => 'Liiton keskus';
+
+  @override
+  String get campusEntrySub => 'Rakennuksesi kartalla ja mitä ne tuovat';
+
+  @override
+  String deptEffectPercent(int value) {
+    return '$value %';
+  }
 }

@@ -3587,9 +3587,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get federationInvestmentUpdated => 'Đã cập nhật khoản đầu tư.';
 
   @override
-  String get federationDevelopment => 'PHÁT TRIỂN LIÊN ĐOÀN';
-
-  @override
   String get federationProjectedAtSeasonEnd => 'DỰ KIẾN CUỐI MÙA GIẢI';
 
   @override
@@ -18121,9 +18118,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get financesTabFacilities => 'Cơ sở vật chất';
 
   @override
-  String get financesInvestedSoFar => 'Đã đầu tư đến nay';
-
-  @override
   String get tacticsQuickBest => 'Tốt nhất';
 
   @override
@@ -21446,11 +21440,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studioCardsRibbonProspect => 'Ngôi sao tương lai';
 
   @override
-  String financesNaturalisationBuildingBonus(int percent) {
-    return 'Thưởng công trình +$percent% cơ hội nhận đề nghị. Giảm dần nếu không cấp vốn.';
-  }
-
-  @override
   String get hubEventTicketPricing => 'Đặt giá vé';
 
   @override
@@ -21477,4 +21466,69 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get ticketPricingConfirm => 'Xác nhận giá vé';
+
+  @override
+  String deptEffectInclBuilding(String effect, String part) {
+    return '$effect (gồm công trình $part)';
+  }
+
+  @override
+  String get campusMapLabel => 'Bản đồ khu liên hợp liên đoàn';
+
+  @override
+  String campusBuildingSemantics(String building, int level) {
+    return '$building, cấp $level';
+  }
+
+  @override
+  String campusBuildingFadingSemantics(String building, int level) {
+    return '$building, cấp $level, đang xuống cấp';
+  }
+
+  @override
+  String campusLevel(int level) {
+    return 'Cấp $level';
+  }
+
+  @override
+  String campusProgressTo(int level) {
+    return 'Tiến độ lên L$level';
+  }
+
+  @override
+  String get campusTopLevel => 'Đã đạt cấp cao nhất';
+
+  @override
+  String get campusWhatItGives => 'Mang lại gì';
+
+  @override
+  String get campusPartBuilding => 'Công trình';
+
+  @override
+  String get campusPartCycle => 'Chu kỳ này';
+
+  @override
+  String get campusPartTotal => 'Tổng';
+
+  @override
+  String get campusExplainer =>
+      'Ngân sách chu kỳ này vẫn gánh phần lớn việc. Công trình bổ sung thêm một chút và xuống cấp nếu bạn ngừng rót tiền.';
+
+  @override
+  String get campusInvestThisCycle => 'Đầu tư chu kỳ này';
+
+  @override
+  String get campusFading => 'Đang xuống cấp, chu kỳ này không có tiền';
+
+  @override
+  String get campusEntryTitle => 'Khu liên hợp liên đoàn';
+
+  @override
+  String get campusEntrySub =>
+      'Các công trình của bạn trên bản đồ và những gì chúng mang lại';
+
+  @override
+  String deptEffectPercent(int value) {
+    return '$value%';
+  }
 }

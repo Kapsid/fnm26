@@ -48,8 +48,24 @@ class InvestmentEditor extends StatefulWidget {
     this.showEffects = true,
     this.floor,
     this.naturalisationBuildingLevel = 1,
+    this.buildingEuros,
+    this.only,
+    this.readOnly = false,
     super.key,
   });
+
+  /// Each department's building money kept up going into the cycle, whose
+  /// part every effect line adds and names ("incl. building +3"); null for a
+  /// cycle from before the building split, whose lines read as they always
+  /// did (see [FederationFinance.cycleEffectShare]).
+  final Map<Department, int>? buildingEuros;
+
+  /// Just this department's slider (the campus map's building sheet), or
+  /// null for all five. The money left is still held across all of them.
+  final Department? only;
+
+  /// The values shown but not movable: a budget already confirmed.
+  final bool readOnly;
 
   /// The Naturalisation building's level going into the cycle, whose bonus
   /// the naturalisation effect line includes.
@@ -155,17 +171,20 @@ class _InvestmentEditorState extends State<InvestmentEditor> {
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
-        _slider(Department.youth, _youth, enabled: widget.youthEnabled),
-        _slider(Department.commercial, _commercial),
-        _slider(Department.medical, _medical),
-        _slider(Department.naturalization, _naturalization),
-        _slider(Department.boardRelations, _boardRelations),
+        for (final d in Department.values)
+          if (widget.only == null || widget.only == d)
+            _slider(
+              d,
+              _valueOf(d),
+              enabled: d != Department.youth || widget.youthEnabled,
+            ),
       ],
     );
   }
 
   Widget _slider(Department dept, int value, {bool enabled = true}) {
     final l = AppLocalizations.of(context);
+    final movable = enabled && !widget.readOnly;
     // A FIXED scale per slider (the department's own notches) so moving one
     // slider never shifts the others' thumbs: the total is enforced on change
     // in [_set] instead.
@@ -205,7 +224,7 @@ class _InvestmentEditorState extends State<InvestmentEditor> {
             // Forty stops are too close to read under a finger: the bubble
             // names the sum the thumb is on while it is dragged.
             label: widget.stepLevels == 1 ? formatEuros(level * _price) : null,
-            onChanged: enabled ? (v) => _set(dept, v) : null,
+            onChanged: movable ? (v) => _set(dept, v) : null,
           ),
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -226,10 +245,13 @@ class _InvestmentEditorState extends State<InvestmentEditor> {
                   Builder(
                     builder: (context) {
                       final building = widget.naturalisationBuildingLevel;
+                      final euros = widget.buildingEuros;
+                      final kept = euros == null ? null : euros[dept] ?? 0;
                       final on = DepartmentEffect.hasEffect(
                         dept,
                         value,
                         naturalisationBuildingLevel: building,
+                        buildingEuros: kept,
                       );
                       return Text(
                         on
@@ -238,6 +260,8 @@ class _InvestmentEditorState extends State<InvestmentEditor> {
                                 dept,
                                 value,
                                 naturalisationBuildingLevel: building,
+                                buildingEuros: kept,
+                                showBuilding: euros != null,
                               )
                             : l.deptEffectNone,
                         key: ValueKey('budget.sliderEffect.${dept.name}'),

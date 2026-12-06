@@ -239,7 +239,29 @@ abstract final class FederationFinance {
 
   /// The commercial return realised at a cycle's close from the euros invested
   /// in Commercial/PR that cycle — a 1.6× payback, the money-makes-money loop.
+  ///
+  /// The rate whole, as a sponsor's marketing levels are paid back; the
+  /// Commercial department's own return is [commercialDepartmentReturn].
   static int commercialReturn(int invested) => (invested * 1.6).round();
+
+  /// What the Commercial department pays back at a cycle's close: the
+  /// [commercialReturn] of [invested] scaled to [cycleEffectShare], plus what
+  /// the Commercial building adds (see [commercialBuildingReturn]).
+  /// [buildingEuros] null is a cycle from before the building split: the
+  /// whole [commercialReturn], as it always read.
+  static int commercialDepartmentReturn(int invested, {int? buildingEuros}) {
+    if (buildingEuros == null) return commercialReturn(invested);
+    return (cycleEffectShare * commercialReturn(invested)).round() +
+        commercialBuildingReturn(buildingEuros);
+  }
+
+  /// The Commercial building's part of [commercialDepartmentReturn]: up to
+  /// [buildingEffectShare] of a full cycle's return (€22.4M).
+  static int commercialBuildingReturn(int buildingEuros) =>
+      (buildingEffectShare *
+              commercialReturn(maxInvestPerDepartment) *
+              buildingFraction(Department.commercial, buildingEuros))
+          .round();
 
   // --- Investment effects ---------------------------------------------------
 
@@ -248,8 +270,9 @@ abstract final class FederationFinance {
   static const int maxInvestPerDepartment = 40000000;
 
   /// The most Medical can usefully absorb: its injury reduction reaches its
-  /// floor (×0.30) just past €23.3M, so the 24th million is the last one that
-  /// buys anything.
+  /// floor (×0.30) just past €23.3M (the cycle's part of it, once the
+  /// building split applies), so the 24th million is the last one that buys
+  /// anything.
   static const int maxInvestMedical = 24000000;
 
   /// What one level of a department costs: €1M. Money is invested in whole
@@ -282,8 +305,33 @@ abstract final class FederationFinance {
   /// 60M to hit 0.18 while the slider stopped at 40M, so the impact preview
   /// topped out at "+8" and the advertised ceiling was unreachable however much
   /// the manager spent.
-  static double youthTalentBonus(int invested) =>
-      min(0.18, invested / maxInvestPerDepartment * 0.18);
+  ///
+  /// [buildingEuros] is the Youth Academy building's money kept up in the
+  /// cycles BEFORE this one (see [FederationBuildings.buildingEurosBefore]).
+  /// Null is a cycle from before the building split (see
+  /// [FederationBuildings.splitKind]): today's curve whole, as it always
+  /// read. Otherwise the cycle's spend buys [cycleEffectShare] of that curve
+  /// and the building adds up to [buildingEffectShare] of the ceiling.
+  static double youthTalentBonus(int invested, {int? buildingEuros}) {
+    final curve = min(
+      youthMaxBonus,
+      invested / maxInvestPerDepartment * youthMaxBonus,
+    );
+    if (buildingEuros == null) return curve;
+    return min(
+      youthMaxBonus,
+      cycleEffectShare * curve + youthBuildingBonus(buildingEuros),
+    );
+  }
+
+  /// The most the academy adds to the intake's talent scale.
+  static const double youthMaxBonus = 0.18;
+
+  /// The Youth Academy building's part of [youthTalentBonus].
+  static double youthBuildingBonus(int buildingEuros) =>
+      buildingEffectShare *
+      youthMaxBonus *
+      buildingFraction(Department.youth, buildingEuros);
 
   /// The multiplier applied to a nation's per-minute injury rate for a cycle,
   /// from the euros invested in Medical — down to 30% of the base rate.
@@ -291,8 +339,32 @@ abstract final class FederationFinance {
   /// The reduction used to bottom out at 20M, half the slider's range, so the
   /// impact preview froze at ×0.40 and the top half of the slider bought
   /// nothing. Same rate per euro as before; it now keeps paying to the ceiling.
-  static double injuryFactor(int invested) =>
-      1 - min(0.7, invested / 20000000 * 0.6);
+  ///
+  /// [buildingEuros] as for [youthTalentBonus]: null keeps today's curve
+  /// whole, otherwise the Medical Centre adds its part on top of
+  /// [cycleEffectShare] of the spend's. Never below the same floor.
+  static double injuryFactor(int invested, {int? buildingEuros}) =>
+      1 - injuryReduction(invested, buildingEuros: buildingEuros);
+
+  /// The most injuries can be cut by: to 30% of the base rate.
+  static const double maxInjuryReduction = 0.7;
+
+  /// The share of injuries [injuryFactor] takes away (0 to
+  /// [maxInjuryReduction]).
+  static double injuryReduction(int invested, {int? buildingEuros}) {
+    final curve = min(maxInjuryReduction, invested / 20000000 * 0.6);
+    if (buildingEuros == null) return curve;
+    return min(
+      maxInjuryReduction,
+      cycleEffectShare * curve + medicalBuildingReduction(buildingEuros),
+    );
+  }
+
+  /// The Medical Centre building's part of [injuryReduction].
+  static double medicalBuildingReduction(int buildingEuros) =>
+      buildingEffectShare *
+      maxInjuryReduction *
+      buildingFraction(Department.medical, buildingEuros);
 
   /// The probability, per roll, that a foreign player offers to naturalise
   /// this cycle. The cycle makes two rolls and stops at the first success, so
@@ -364,8 +436,86 @@ abstract final class FederationFinance {
   /// in Board Relations this cycle — it lifts the manager's standing in the
   /// board's eyes and lowers the bar below which they'd be sacked, up to ~+20 at
   /// full investment.
-  static int boardTolerance(int invested) =>
-      min(20, (invested / 40000000 * 20).round());
+  ///
+  /// [buildingEuros] as for [youthTalentBonus]: null keeps today's curve
+  /// whole, otherwise the board HQ adds its part on top of
+  /// [cycleEffectShare] of the spend's.
+  static int boardTolerance(int invested, {int? buildingEuros}) {
+    final curve = min(
+      maxBoardTolerance.toDouble(),
+      invested / maxInvestPerDepartment * maxBoardTolerance,
+    );
+    if (buildingEuros == null) return curve.round();
+    return min(
+      maxBoardTolerance.toDouble(),
+      cycleEffectShare * curve + boardBuildingTolerance(buildingEuros),
+    ).round();
+  }
+
+  /// The most board patience Board Relations can buy.
+  static const int maxBoardTolerance = 20;
+
+  /// The board HQ building's part of [boardTolerance], unrounded.
+  static double boardBuildingTolerance(int buildingEuros) =>
+      buildingEffectShare *
+      maxBoardTolerance *
+      buildingFraction(Department.boardRelations, buildingEuros);
+
+  // --- This cycle's budget vs the building ----------------------------------
+  //
+  // Youth, Commercial, Medical and Board Relations each read their effect
+  // from two places: this cycle's slider, which still does most of the work,
+  // and the department's building, a small long-term part built from the
+  // money kept up in EARLIER cycles (decaying by
+  // [FederationBuildings.carryOver] when left unfunded). Naturalisation has a
+  // building bonus of its own and is not part of this (see
+  // [naturalizationCycleChance]).
+  //
+  // The two shares add up to 1, so a full cycle's spend on a full building is
+  // exactly today's ceiling: the most any department can do has not moved.
+  //
+  // Funding a department at a steady S a cycle keeps 4 x S in its building
+  // (S / (1 - carryOver)). The building is full at [buildingFullCycles] x the
+  // department's ceiling, so at that steady state its part is 4 / 3.5 = 1.14
+  // times its same-money share and the total settles about 5% above today's
+  // (never above the ceiling): 62% from the cycle, 38% from the building.
+  // From a standing start it climbs back to within 5% of today's in the
+  // sixth funded cycle (75%, 83%, 88%, 92%, 96% of today's, then 98%).
+  //
+  // A one-off spend in a cycle with no building buys [cycleEffectShare] of
+  // what it does today in that cycle; what it put into the building pays the
+  // rest back, and a little more, over the cycles after.
+
+  /// The share of a department's full effect this cycle's spend can buy.
+  static const double cycleEffectShare = 0.65;
+
+  /// The share its building can add on top, once full. With
+  /// [cycleEffectShare], exactly 1: the ceiling stays today's.
+  static const double buildingEffectShare = 1 - cycleEffectShare;
+
+  /// How many cycles' worth of a department's ceiling (see [ceilingOf]) its
+  /// building has to keep up to give its whole [buildingEffectShare]: €140M
+  /// for most, which is where €35M a cycle settles; €81.7M for Medical.
+  static const double buildingFullCycles = 3.5;
+
+  /// The spend at which [dept]'s cycle curve stops growing: the slider's top
+  /// for most, and for Medical the €23.3M where its injury reduction reaches
+  /// its floor (its slider's last level, €24M, buys the final crumb).
+  static int ceilingOf(Department dept) => dept == Department.medical
+      ? (maxInjuryReduction / 0.6 * 20000000).round()
+      : maxInvestPerDepartment;
+
+  /// The kept-up euros at which [dept]'s building gives its whole part.
+  static int buildingFullEuros(Department dept) =>
+      (ceilingOf(dept) * buildingFullCycles).round();
+
+  /// How much (0 to 1) of its part [dept]'s building gives with
+  /// [buildingEuros] kept up in it. Linear in the money rather than stepped
+  /// by whole levels: a small steady spend that never reaches level 2 still
+  /// builds something, and the level a building shows never jumps the
+  /// effect by a whole step.
+  static double buildingFraction(Department dept, int buildingEuros) =>
+      buildingEuros <= 0 ? 0 : min(1, buildingEuros / buildingFullEuros(dept));
 }
 
 /// The federation's long-term infrastructure, expressed as a "building" per
@@ -408,7 +558,23 @@ abstract final class FederationBuildings {
   /// up in every cycle before it, so that cycle's own spend is not counted
   /// (level 1 for the opening cycle).
   static int levelBefore(Map<int, int> spendByCycle, int cycle) =>
-      levelFor(maintainedEuros(spendByCycle, cycle - 1));
+      levelFor(buildingEurosBefore(spendByCycle, cycle));
+
+  /// The money kept up in a building going INTO [cycle]: every earlier
+  /// cycle's spend, decayed as [maintainedEuros] decays it, and none of
+  /// [cycle]'s own (0 for the opening cycle). What the departments' building
+  /// parts read (see [FederationFinance.buildingFraction]).
+  static int buildingEurosBefore(Map<int, int> spendByCycle, int cycle) =>
+      cycle <= 0 ? 0 : maintainedEuros(spendByCycle, cycle - 1);
+
+  /// The watched-draw kind marking a cycle whose departments split their
+  /// effect between the cycle's budget and the building (see
+  /// [FederationFinance.cycleEffectShare]). Stamped on a new career's first
+  /// cycle and on every cycle a rollover opens. A cycle without it, played
+  /// before the split, keeps today's curves whole: its academy intake is
+  /// derived again from the stored money every time it is read, and must
+  /// come out the same.
+  static const String splitKind = 'buildingSplit';
 
   /// The building level for [cumulativeEuros] poured into a department over the
   /// save so far — level 1 from the first euro, one level per [eurosPerLevel].

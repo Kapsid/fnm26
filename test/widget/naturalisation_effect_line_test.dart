@@ -5,6 +5,7 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_theme.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
+import 'package:fnm/features/federation/campus/building_detail.dart';
 import 'package:fnm/features/federation/finances_screen.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -12,7 +13,8 @@ import 'package:fnm/l10n/app_localizations.dart';
 import '../helpers/seeded_save.dart';
 
 /// The naturalisation slider's effect line states the whole offer chance,
-/// building included, and the building's tile names its bonus.
+/// building included, and the building's sheet on the campus map names its
+/// bonus.
 void main() {
   const m = 1000000;
 
@@ -76,27 +78,29 @@ void main() {
     expect(line(tester), enL.deptEffectNaturalisation(28));
   });
 
-  testWidgets('the Naturalisation building tile names its bonus', (
+  testWidgets("the Naturalisation building's sheet names its bonus", (
     tester,
   ) async {
     final save = await seedSave(
       tester,
       overrides: [stadiums2EnabledProvider.overrideWithValue(false)],
     );
-    // €30M kept up: level 3, +7 points.
-    await tester.runAsync(
-      () => save.container.read(careerRepositoryProvider).setInvestment(
+    // €30M kept up going into the next cycle: level 3, +7 points.
+    await tester.runAsync(() async {
+      final repo = save.container.read(careerRepositoryProvider);
+      await repo.setInvestment(save.careerId, save.career.cyclePointer, (
+        youth: 0,
+        commercial: 0,
+        medical: 0,
+        naturalization: 30 * m,
+        boardRelations: 0,
+      ));
+      await repo.advanceCycle(
         save.careerId,
-        save.career.cyclePointer,
-        (
-          youth: 0,
-          commercial: 0,
-          medical: 0,
-          naturalization: 30 * m,
-          boardRelations: 0,
-        ),
-      ),
-    );
+        save.career.cyclePointer + 1,
+        DateTime(2030, 9),
+      );
+    });
     await pumpRoute(
       tester,
       save,
@@ -108,18 +112,16 @@ void main() {
     await tester.tap(find.byKey(FinancesScreen.tabFacilitiesKey));
     await tester.pumpAndSettle();
     await settle(tester);
-    final bonus = find.byKey(FinancesScreen.naturalisationBonusKey);
-    expect(bonus, findsOneWidget);
+    await tester.tap(
+      find.byKey(FinancesScreen.buildingKey(Department.naturalization)),
+    );
+    await tester.pumpAndSettle();
     expect(
       find.descendant(
-        of: find.byKey(FinancesScreen.buildingKey(Department.naturalization)),
-        matching: bonus,
+        of: find.byKey(BuildingDetail.buildingPartKey),
+        matching: find.text(enL.deptEffectPercent(7)),
       ),
       findsOneWidget,
-    );
-    expect(
-      tester.widget<Text>(bonus).data,
-      enL.financesNaturalisationBuildingBonus(7),
     );
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());

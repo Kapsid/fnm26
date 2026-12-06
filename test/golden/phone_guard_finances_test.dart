@@ -57,7 +57,7 @@ void main() {
     await expectAppGolden('goldens/finances_phone_invested_tall.png');
   });
 
-  // The Facilities tab: the buildings two to a row, then the stadiums.
+  // The Facilities tab: the campus map, the stadium in its middle.
   testWidgets('finances_phone_facilities', (tester) async {
     final save = await seedSave(tester);
     await pumpRoute(
@@ -69,7 +69,7 @@ void main() {
     await tester.pumpAndSettle();
     await settle(tester);
     expect(
-      find.text(departmentBuildingName(enL, Department.youth)),
+      find.text(departmentBuildingName(enL, Department.youth).toUpperCase()),
       findsOneWidget,
     );
     await expectAppGolden('goldens/finances_phone_facilities.png');

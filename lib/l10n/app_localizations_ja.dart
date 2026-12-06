@@ -3482,9 +3482,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get federationInvestmentUpdated => '投資を更新しました。';
 
   @override
-  String get federationDevelopment => '協会の発展';
-
-  @override
   String get federationProjectedAtSeasonEnd => 'シーズン終了時の見込み';
 
   @override
@@ -17611,9 +17608,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get financesTabFacilities => '施設';
 
   @override
-  String get financesInvestedSoFar => 'これまでの投資額';
-
-  @override
   String get tacticsQuickBest => 'ベスト';
 
   @override
@@ -20832,11 +20826,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get studioCardsRibbonProspect => '未来の星';
 
   @override
-  String financesNaturalisationBuildingBonus(int percent) {
-    return '施設ボーナス: オファー確率+$percent%。資金がないと低下します。';
-  }
-
-  @override
   String get hubEventTicketPricing => 'チケット価格を決める';
 
   @override
@@ -20859,4 +20848,68 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ticketPricingConfirm => '価格を確定';
+
+  @override
+  String deptEffectInclBuilding(String effect, String part) {
+    return '$effect（施設分 $part を含む）';
+  }
+
+  @override
+  String get campusMapLabel => '協会キャンパスの地図';
+
+  @override
+  String campusBuildingSemantics(String building, int level) {
+    return '$building、レベル$level';
+  }
+
+  @override
+  String campusBuildingFadingSemantics(String building, int level) {
+    return '$building、レベル$level、老朽化中';
+  }
+
+  @override
+  String campusLevel(int level) {
+    return 'レベル$level';
+  }
+
+  @override
+  String campusProgressTo(int level) {
+    return 'Lv$levelまでの進捗';
+  }
+
+  @override
+  String get campusTopLevel => '最高レベルに到達';
+
+  @override
+  String get campusWhatItGives => '得られる効果';
+
+  @override
+  String get campusPartBuilding => '施設';
+
+  @override
+  String get campusPartCycle => '今サイクル';
+
+  @override
+  String get campusPartTotal => '合計';
+
+  @override
+  String get campusExplainer =>
+      '効果の大半は今サイクルの予算によるものです。施設は少し上乗せし、資金を止めると老朽化していきます。';
+
+  @override
+  String get campusInvestThisCycle => '今サイクルの投資';
+
+  @override
+  String get campusFading => '今サイクルは資金なし、老朽化中';
+
+  @override
+  String get campusEntryTitle => '協会キャンパス';
+
+  @override
+  String get campusEntrySub => '地図上の施設と、その効果';
+
+  @override
+  String deptEffectPercent(int value) {
+    return '$value%';
+  }
 }

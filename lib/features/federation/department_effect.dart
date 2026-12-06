@@ -22,9 +22,13 @@ abstract final class DepartmentEffect {
   ///
   /// Never 0 for real money: a single €1M level buys about a third of a point,
   /// and "about 0 overall better" reads as money thrown away.
-  static int youthOverall(int euros) {
+  ///
+  /// [buildingEuros] is the Youth Academy building's kept-up money going into
+  /// the cycle, or null for a cycle from before the building split (see
+  /// [FederationFinance.youthTalentBonus]).
+  static int youthOverall(int euros, {int? buildingEuros}) {
     final points = overallFromTalentBonus(
-      FederationFinance.youthTalentBonus(euros),
+      FederationFinance.youthTalentBonus(euros, buildingEuros: buildingEuros),
     );
     return euros > 0 && points < 1 ? 1 : points;
   }
@@ -41,8 +45,13 @@ abstract final class DepartmentEffect {
       (bonus / 0.18 * 12).round();
 
   /// The injury-rate reduction as a percentage off the base rate.
-  static int injuryReductionPct(int euros) =>
-      ((1 - FederationFinance.injuryFactor(euros)) * 100).round();
+  static int injuryReductionPct(int euros, {int? buildingEuros}) =>
+      (FederationFinance.injuryReduction(
+                euros,
+                buildingEuros: buildingEuros,
+              ) *
+              100)
+          .round();
 
   /// The chance of a naturalisation offer this cycle, as a percentage: the
   /// spend plus the Naturalisation building at [buildingLevel] (its level
@@ -60,38 +69,109 @@ abstract final class DepartmentEffect {
   static int naturalisationBuildingPct(int level) =>
       (FederationFinance.naturalizationBuildingBonus(level) * 100).round();
 
+  /// [dept]'s effect this cycle as whole display figures: the [total] and
+  /// the [building]'s part of it (never more than the total; the cycle's
+  /// part is the difference). Youth and board in points, commercial in
+  /// euros, medical and naturalisation in percent.
+  ///
+  /// [buildingEuros] is the department's building money kept up going into
+  /// the cycle, or null for a cycle from before the building split, whose
+  /// building gives nothing (Naturalisation reads its own building through
+  /// [naturalisationBuildingLevel] either way).
+  static ({int total, int building}) parts(
+    Department dept,
+    int euros, {
+    int? buildingEuros,
+    int naturalisationBuildingLevel = 1,
+  }) {
+    final b = buildingEuros;
+    final (total, building) = switch (dept) {
+      Department.youth => (
+        youthOverall(euros, buildingEuros: b),
+        b == null
+            ? 0
+            : overallFromTalentBonus(FederationFinance.youthBuildingBonus(b)),
+      ),
+      Department.commercial => (
+        FederationFinance.commercialDepartmentReturn(euros, buildingEuros: b),
+        b == null ? 0 : FederationFinance.commercialBuildingReturn(b),
+      ),
+      Department.medical => (
+        injuryReductionPct(euros, buildingEuros: b),
+        b == null
+            ? 0
+            : (FederationFinance.medicalBuildingReduction(b) * 100).round(),
+      ),
+      Department.naturalization => (
+        naturalisationPct(euros, buildingLevel: naturalisationBuildingLevel),
+        naturalisationBuildingPct(naturalisationBuildingLevel),
+      ),
+      Department.boardRelations => (
+        FederationFinance.boardTolerance(euros, buildingEuros: b),
+        b == null ? 0 : FederationFinance.boardBuildingTolerance(b).round(),
+      ),
+    };
+    return (total: total, building: building > total ? total : building);
+  }
+
+  /// One of [dept]'s [parts] as the effect lines write it: `+3` overall,
+  /// `€6M` back, `12%` fewer injuries or chance, `+4` patience.
+  static String figure(AppLocalizations l, Department dept, int value) =>
+      switch (dept) {
+        Department.youth || Department.boardRelations => '+$value',
+        Department.commercial => _euros(value),
+        Department.medical ||
+        Department.naturalization => l.deptEffectPercent(value),
+      };
+
   /// Whether [dept]'s line says something even with no money this cycle: a
-  /// Naturalisation building above level 1 still draws offers.
+  /// building above level 1 still gives its part.
   static bool hasEffect(
     Department dept,
     int euros, {
     int naturalisationBuildingLevel = 1,
+    int? buildingEuros,
   }) =>
       euros > 0 ||
-      (dept == Department.naturalization &&
-          naturalisationBuildingPct(naturalisationBuildingLevel) > 0);
+      parts(
+            dept,
+            euros,
+            buildingEuros: buildingEuros,
+            naturalisationBuildingLevel: naturalisationBuildingLevel,
+          ).building >
+          0;
 
-  /// A one-line description of what [euros] in [dept] buys this cycle. The
-  /// naturalisation line includes the building at
-  /// [naturalisationBuildingLevel].
+  /// A one-line description of what [euros] in [dept] buys this cycle, the
+  /// building's part included. The naturalisation line includes the building
+  /// at [naturalisationBuildingLevel].
+  ///
+  /// With [showBuilding] (the cycle is under the building split), a line
+  /// whose building gives something names that part after the total:
+  /// "... (incl. building +3)".
   static String describe(
     AppLocalizations l,
     Department dept,
     int euros, {
     int naturalisationBuildingLevel = 1,
-  }) => switch (dept) {
-    Department.youth => l.deptEffectYouth(youthOverall(euros)),
-    Department.commercial => l.deptEffectCommercial(
-      _euros(FederationFinance.commercialReturn(euros)),
-    ),
-    Department.medical => l.deptEffectMedical(injuryReductionPct(euros)),
-    Department.naturalization => l.deptEffectNaturalisation(
-      naturalisationPct(euros, buildingLevel: naturalisationBuildingLevel),
-    ),
-    Department.boardRelations => l.deptEffectBoard(
-      FederationFinance.boardTolerance(euros),
-    ),
-  };
+    int? buildingEuros,
+    bool showBuilding = false,
+  }) {
+    final p = parts(
+      dept,
+      euros,
+      buildingEuros: buildingEuros,
+      naturalisationBuildingLevel: naturalisationBuildingLevel,
+    );
+    final line = switch (dept) {
+      Department.youth => l.deptEffectYouth(p.total),
+      Department.commercial => l.deptEffectCommercial(_euros(p.total)),
+      Department.medical => l.deptEffectMedical(p.total),
+      Department.naturalization => l.deptEffectNaturalisation(p.total),
+      Department.boardRelations => l.deptEffectBoard(p.total),
+    };
+    if (!showBuilding || p.building <= 0) return line;
+    return l.deptEffectInclBuilding(line, figure(l, dept, p.building));
+  }
 
   /// Compact euros, matching the finance UI's format.
   static String _euros(int euros) {

@@ -14,6 +14,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
+import 'package:fnm/domain/services/federation/building_split.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/manager/job_market.dart';
@@ -203,6 +204,14 @@ rolloverVerdictProvider = FutureProvider.autoDispose.family<RolloverVerdict?, in
   // hero is never dismissed.
   final tolerance = FederationFinance.boardTolerance(
     (await careerRepo.investment(careerId, career.cyclePointer)).boardRelations,
+    // The board HQ's part, from the money kept up in it before this cycle.
+    buildingEuros: await loadEffectBuildingEuros(
+      careers: careerRepo,
+      comp: ref.watch(competitionRepositoryProvider),
+      careerId: careerId,
+      cycle: career.cyclePointer,
+      dept: Department.boardRelations,
+    ),
   );
   final sackBar = (rep + tolerance >= 60 ? 8 : 15) - tolerance ~/ 3;
   // A campaign longer than one cycle keeps its manager whatever the board

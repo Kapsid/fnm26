@@ -6148,12 +6148,6 @@ abstract class AppLocalizations {
   /// **'Investment updated.'**
   String get federationInvestmentUpdated;
 
-  /// Section heading above the federation buildings.
-  ///
-  /// In en, this message translates to:
-  /// **'FEDERATION DEVELOPMENT'**
-  String get federationDevelopment;
-
   /// Section heading above projected income.
   ///
   /// In en, this message translates to:
@@ -27655,12 +27649,6 @@ abstract class AppLocalizations {
   /// **'Facilities'**
   String get financesTabFacilities;
 
-  /// Finances, Facilities tab: small label over the euros kept up in a building (its maintained investment).
-  ///
-  /// In en, this message translates to:
-  /// **'Invested so far'**
-  String get financesInvestedSoFar;
-
   /// Short label on the call-up quick-pick tile that picks the best available squad.
   ///
   /// In en, this message translates to:
@@ -33006,12 +32994,6 @@ abstract class AppLocalizations {
   /// **'One for the future'**
   String get studioCardsRibbonProspect;
 
-  /// Federation finances, Naturalisation building tile: what its level adds to the cycle's naturalisation offer chance, and that it decays without funding.
-  ///
-  /// In en, this message translates to:
-  /// **'Building bonus +{percent}% to offer chance. Fades if left unfunded.'**
-  String financesNaturalisationBuildingBonus(int percent);
-
   /// Hub event label: set the cycle's ticket prices, right after the budget.
   ///
   /// In en, this message translates to:
@@ -33059,6 +33041,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm prices'**
   String get ticketPricingConfirm;
+
+  /// A department effect line with the part its building gives, under the building split.
+  ///
+  /// In en, this message translates to:
+  /// **'{effect} (incl. building {part})'**
+  String deptEffectInclBuilding(String effect, String part);
+
+  /// Screen-reader label of the federation campus map (Finances, Facilities tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Map of the federation campus'**
+  String get campusMapLabel;
+
+  /// Screen-reader label of a building on the campus map.
+  ///
+  /// In en, this message translates to:
+  /// **'{building}, level {level}'**
+  String campusBuildingSemantics(String building, int level);
+
+  /// Screen-reader label of a campus building that is losing standing.
+  ///
+  /// In en, this message translates to:
+  /// **'{building}, level {level}, fading'**
+  String campusBuildingFadingSemantics(String building, int level);
+
+  /// Level chip on a campus building sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String campusLevel(int level);
+
+  /// Label over the progress bar toward the next building level; use the same short level prefix as federationLevelBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress to L{level}'**
+  String campusProgressTo(int level);
+
+  /// Shown instead of the progress label once a building is at its top level.
+  ///
+  /// In en, this message translates to:
+  /// **'Top level reached'**
+  String get campusTopLevel;
+
+  /// Heading over the effect split on a campus building sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'What it gives'**
+  String get campusWhatItGives;
+
+  /// Column label: the building's part of the effect.
+  ///
+  /// In en, this message translates to:
+  /// **'Building'**
+  String get campusPartBuilding;
+
+  /// Column label: this cycle's budget's part of the effect; also the heading of the list under the map.
+  ///
+  /// In en, this message translates to:
+  /// **'This cycle'**
+  String get campusPartCycle;
+
+  /// Column label: the whole effect.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get campusPartTotal;
+
+  /// Short explanation on a campus building sheet of how the budget and the building share the effect.
+  ///
+  /// In en, this message translates to:
+  /// **'Your budget this cycle still does most of the work. The building adds a little on top, and fades if you stop funding it.'**
+  String get campusExplainer;
+
+  /// Heading over the building sheet's investment slider.
+  ///
+  /// In en, this message translates to:
+  /// **'Invest this cycle'**
+  String get campusInvestThisCycle;
+
+  /// A building that is losing standing because nothing is invested this cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fading with no money this cycle'**
+  String get campusFading;
+
+  /// Budget screen row title that opens the campus map.
+  ///
+  /// In en, this message translates to:
+  /// **'Federation campus'**
+  String get campusEntryTitle;
+
+  /// Budget screen row subtitle that opens the campus map.
+  ///
+  /// In en, this message translates to:
+  /// **'Your buildings on the map, and what they add'**
+  String get campusEntrySub;
+
+  /// A percentage figure in the campus building split (offer chance, fewer injuries).
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String deptEffectPercent(int value);
 }
 
 class _AppLocalizationsDelegate

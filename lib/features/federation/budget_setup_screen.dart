@@ -18,6 +18,7 @@ import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
+import 'package:fnm/features/federation/campus/campus_entry.dart';
 import 'package:fnm/features/federation/department_effect.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/federation/federation_service.dart';
@@ -99,6 +100,23 @@ const FederationInvestment investmentNone = (
   boardRelations: 0,
 );
 
+/// The split being made for a cycle's budget, before it is confirmed: one
+/// draft the budget screen and the campus map's building sheet both move, so
+/// a slider dragged on the map is where the budget screen picks up. Keyed by
+/// career; [cycle] says which cycle it was made for, and a draft for any
+/// other cycle is ignored. Cleared once the budget is confirmed.
+final StateProviderFamily<({int cycle, FederationInvestment alloc})?, int>
+budgetDraftProvider =
+    StateProvider.family<({int cycle, FederationInvestment alloc})?, int>(
+      (ref, careerId) => null,
+    );
+
+/// [careerId]'s draft for [cycle], or null when none was made for it.
+FederationInvestment? budgetDraftFor(WidgetRef ref, int careerId, int cycle) {
+  final d = ref.watch(budgetDraftProvider(careerId));
+  return d != null && d.cycle == cycle ? d.alloc : null;
+}
+
 /// Whether this cycle's budget has already been distributed.
 final AutoDisposeFutureProviderFamily<bool, int> budgetSettledProvider =
     FutureProvider.autoDispose.family<bool, int>((ref, careerId) async {
@@ -152,8 +170,36 @@ typedef _Budget = ({
 });
 
 class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
+  /// The split in grant mode, which tops up a confirmed budget and so is
+  /// never the cycle's draft (see [budgetDraftProvider]).
   FederationInvestment? _alloc;
   bool _busy = false;
+
+  /// The cycle the sliders split, for [_onAllocated] (set by [_budgetFor]).
+  int _cycle = 0;
+
+  /// Bumped when the campus map comes back: the sliders take their split
+  /// once, so they are built afresh from a draft moved there.
+  int _editorRevision = 0;
+
+  /// The split so far: the cycle's draft, or grant mode's own.
+  FederationInvestment? get _split =>
+      widget.grant ? _alloc : budgetDraftFor(ref, widget.careerId, _cycle);
+
+  /// Each department's building money going into the cycle, for the effect
+  /// lines (null before the building split).
+  Map<Department, int>? get _buildingEuros => ref
+      .watch(buildingStandingProvider(widget.careerId))
+      .valueOrNull
+      ?.effectEuros;
+
+  /// The way to the campus map, and the sliders built again on the way back.
+  Widget _campusEntry() => CampusEntry(
+    careerId: widget.careerId,
+    onReturn: () {
+      if (mounted) setState(() => _editorRevision++);
+    },
+  );
 
   Future<void> _confirm(Career career, FederationInvestment alloc) async {
     if (_busy) return;
@@ -207,6 +253,8 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
       fresh.cyclePointer,
       budgetSetupKind,
     );
+    // The draft is spent: the next cycle starts from nothing again.
+    container.read(budgetDraftProvider(careerId).notifier).state = null;
     // The cycle's ticket prices come next, as a hub event of their own.
     await comp.markDrawWatched(
       widget.careerId,
@@ -235,6 +283,9 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
       ..invalidate(youthBonusByCycleProvider(careerId))
       ..invalidate(intakeStandingByCycleProvider(careerId))
       ..invalidate(financeViewProvider(careerId))
+      // The campus map reads the confirmed money and the settled mark.
+      ..invalidate(budgetSettledProvider(careerId))
+      ..invalidate(federationBuildingsProvider(careerId))
       // The balance has just changed, and the money indicator on the hub reads
       // it through here — a derived provider never notices a write it did not
       // make, so it is told.
@@ -315,8 +366,10 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
     final available =
         ref.watch(federationFundsProvider(widget.careerId)).valueOrNull?.free ??
         career.budget;
+    _cycle = career.cyclePointer;
+    final split = _split;
     final alloc =
-        _alloc ??
+        split ??
         const (
           youth: 0,
           commercial: 0,
@@ -345,7 +398,7 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
       // with: a federation with less than one notch to spend confirms an
       // empty allocation rather than being stuck on this screen.
       ready:
-          (_alloc != null || available < budgetStepEuros(stepLevels)) &&
+          (split != null || available < budgetStepEuros(stepLevels)) &&
           budgetReady(
             available: available,
             allocated: allocated,
@@ -361,7 +414,16 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
     );
   }
 
-  void _onAllocated(FederationInvestment a) => setState(() => _alloc = a);
+  void _onAllocated(FederationInvestment a) {
+    if (widget.grant) {
+      setState(() => _alloc = a);
+      return;
+    }
+    ref.read(budgetDraftProvider(widget.careerId).notifier).state = (
+      cycle: _cycle,
+      alloc: a,
+    );
+  }
 
   /// In grant mode: the grant still to assign and the allocation it tops up;
   /// null otherwise (or while either is loading).
@@ -546,6 +608,7 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
                     AppCard(
                       key: TourKeys.budgetDepartments,
                       child: InvestmentEditor(
+                        key: ValueKey('budget.editor.$_editorRevision'),
                         available: b.available,
                         initial: b.alloc,
                         floor: _floor,
@@ -553,6 +616,7 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
                         stepLevels: kPhoneBudgetStepLevels,
                         naturalisationBuildingLevel:
                             _naturalisationBuildingLevel,
+                        buildingEuros: _buildingEuros,
                       ),
                     ),
                     // Hosting and the national stadiums, at the bottom under
@@ -562,6 +626,7 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
                       const SizedBox(height: AppSpacing.md),
                       HostBidStatusCard(careerId: widget.careerId),
                       NationalStadiumsEntry(careerId: widget.careerId),
+                      _campusEntry(),
                     ],
                     const SizedBox(height: AppSpacing.xl),
                   ],

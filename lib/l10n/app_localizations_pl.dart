@@ -3642,9 +3642,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get federationInvestmentUpdated => 'Inwestycje zaktualizowane.';
 
   @override
-  String get federationDevelopment => 'ROZWÓJ FEDERACJI';
-
-  @override
   String get federationProjectedAtSeasonEnd => 'PROGNOZA NA KONIEC SEZONU';
 
   @override
@@ -18469,9 +18466,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get financesTabFacilities => 'Obiekty';
 
   @override
-  String get financesInvestedSoFar => 'Zainwestowano dotąd';
-
-  @override
   String get tacticsQuickBest => 'Najlepsi';
 
   @override
@@ -21812,11 +21806,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get studioCardsRibbonProspect => 'Nadzieja na przyszłość';
 
   @override
-  String financesNaturalisationBuildingBonus(int percent) {
-    return 'Premia budynku +$percent% do szansy na ofertę. Słabnie bez finansowania.';
-  }
-
-  @override
   String get hubEventTicketPricing => 'Ustal ceny biletów';
 
   @override
@@ -21843,4 +21832,68 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ticketPricingConfirm => 'Potwierdź ceny';
+
+  @override
+  String deptEffectInclBuilding(String effect, String part) {
+    return '$effect (w tym budynek $part)';
+  }
+
+  @override
+  String get campusMapLabel => 'Mapa ośrodka federacji';
+
+  @override
+  String campusBuildingSemantics(String building, int level) {
+    return '$building, poziom $level';
+  }
+
+  @override
+  String campusBuildingFadingSemantics(String building, int level) {
+    return '$building, poziom $level, podupada';
+  }
+
+  @override
+  String campusLevel(int level) {
+    return 'Poziom $level';
+  }
+
+  @override
+  String campusProgressTo(int level) {
+    return 'Postęp do P$level';
+  }
+
+  @override
+  String get campusTopLevel => 'Osiągnięto najwyższy poziom';
+
+  @override
+  String get campusWhatItGives => 'Co daje';
+
+  @override
+  String get campusPartBuilding => 'Budynek';
+
+  @override
+  String get campusPartCycle => 'Ten cykl';
+
+  @override
+  String get campusPartTotal => 'Razem';
+
+  @override
+  String get campusExplainer =>
+      'Budżet tego cyklu nadal robi większość pracy. Budynek dokłada trochę od siebie i podupada, gdy przestajesz go finansować.';
+
+  @override
+  String get campusInvestThisCycle => 'Inwestuj w tym cyklu';
+
+  @override
+  String get campusFading => 'Podupada, bez pieniędzy w tym cyklu';
+
+  @override
+  String get campusEntryTitle => 'Ośrodek federacji';
+
+  @override
+  String get campusEntrySub => 'Twoje budynki na mapie i co dają';
+
+  @override
+  String deptEffectPercent(int value) {
+    return '$value%';
+  }
 }

@@ -19,6 +19,7 @@ import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
+import 'package:fnm/domain/services/federation/building_split.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/match/ai_counter.dart';
@@ -664,6 +665,15 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
     careerId,
     career.cyclePointer,
   )).medical;
+  // And the Medical Centre's part, from the money kept up in it before this
+  // cycle (null in a cycle from before the building split).
+  final medicalBuilding = await loadEffectBuildingEuros(
+    careers: careerRepo,
+    comp: compRepo,
+    careerId: careerId,
+    cycle: career.cyclePointer,
+    dept: Department.medical,
+  );
   int fatigueLevel(int id) =>
       switch (condition[id]?.fatigueState ?? FatigueState.fresh) {
         FatigueState.fresh => 0,
@@ -680,7 +690,10 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
   // different ways of keeping a squad available, not alternatives.
   final injuryFactorByNation = {
     playerNationId:
-        FederationFinance.injuryFactor(medical) *
+        FederationFinance.injuryFactor(
+          medical,
+          buildingEuros: medicalBuilding,
+        ) *
         Staff.injuryFactor(career.staffFitnessCoach) *
         Staff.assistantInjuryFactor(career.staffAssistant) *
         (1 + avgFatigue * 0.14),

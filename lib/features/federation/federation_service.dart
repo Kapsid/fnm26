@@ -10,6 +10,7 @@ import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
+import 'package:fnm/domain/services/federation/building_split.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart';
@@ -135,7 +136,20 @@ class FederationService {
       career: career,
       cycle: cycle,
     );
-    final commercialInvested = invest.commercial + sponsored;
+    // The department's own money is paid back with its building's part; a
+    // sponsor's marketing levels at the whole rate, as they always were.
+    final commercial =
+        FederationFinance.commercialDepartmentReturn(
+          invest.commercial,
+          buildingEuros: await loadEffectBuildingEuros(
+            careers: _ref.read(careerRepositoryProvider),
+            comp: comp,
+            careerId: careerId,
+            cycle: cycle,
+            dept: Department.commercial,
+          ),
+        ) +
+        FederationFinance.commercialReturn(sponsored);
 
     // Where the nation stands and how far it moved over the cycle, from the
     // stored ranking releases — the same history the intake bonus reads, so
@@ -167,7 +181,7 @@ class FederationService {
         rankChangeOverCycle: sameNation ? before - now : 0,
       ),
       prize: prize,
-      commercial: FederationFinance.commercialReturn(commercialInvested),
+      commercial: commercial,
     );
   }
 }
@@ -314,4 +328,61 @@ federationBuildingsProvider = FutureProvider.autoDispose
             );
           }(),
       ];
+    });
+
+/// What the buildings bring to a cycle's effects: each department's money
+/// kept up going into [cycle] (see [FederationBuildings.buildingEurosBefore])
+/// and whether the cycle splits its effects with them at all (see
+/// [FederationBuildings.splitKind]).
+class BuildingStanding {
+  const BuildingStanding({
+    required this.cycle,
+    required this.split,
+    required this.eurosBefore,
+  });
+
+  /// Nothing kept up anywhere, in a cycle before the split.
+  static const BuildingStanding none = BuildingStanding(
+    cycle: 0,
+    split: false,
+    eurosBefore: {},
+  );
+
+  final int cycle;
+  final bool split;
+  final Map<Department, int> eurosBefore;
+
+  /// What the effect lines pass as building money: [eurosBefore] under the
+  /// split, null before it (today's curves whole).
+  Map<Department, int>? get effectEuros => split ? eurosBefore : null;
+
+  /// [dept]'s building level going into the cycle.
+  int levelBefore(Department dept) =>
+      FederationBuildings.levelFor(eurosBefore[dept] ?? 0);
+}
+
+/// The current cycle's [BuildingStanding].
+final AutoDisposeFutureProviderFamily<BuildingStanding, int>
+buildingStandingProvider = FutureProvider.autoDispose
+    .family<BuildingStanding, int>((ref, careerId) async {
+      final repo = ref.watch(careerRepositoryProvider);
+      final career = await repo.byId(careerId);
+      if (career == null) return BuildingStanding.none;
+      final cycle = career.cyclePointer;
+      final invests = await repo.investments(careerId);
+      return BuildingStanding(
+        cycle: cycle,
+        split: await isBuildingSplit(
+          ref.watch(competitionRepositoryProvider),
+          careerId,
+          cycle,
+        ),
+        eurosBefore: {
+          for (final d in Department.values)
+            d: FederationBuildings.buildingEurosBefore(
+              spendByCycle(invests, d),
+              cycle,
+            ),
+        },
+      );
     });

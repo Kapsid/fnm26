@@ -3490,9 +3490,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get federationInvestmentUpdated => '투자 계획이 업데이트되었습니다.';
 
   @override
-  String get federationDevelopment => '협회 시설';
-
-  @override
   String get federationProjectedAtSeasonEnd => '시즌 종료 시 예상';
 
   @override
@@ -17658,9 +17655,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get financesTabFacilities => '시설';
 
   @override
-  String get financesInvestedSoFar => '지금까지 투자액';
-
-  @override
   String get tacticsQuickBest => '최고';
 
   @override
@@ -20888,11 +20882,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get studioCardsRibbonProspect => '미래의 스타';
 
   @override
-  String financesNaturalisationBuildingBonus(int percent) {
-    return '시설 보너스: 제안 확률 +$percent%. 자금이 없으면 줄어듭니다.';
-  }
-
-  @override
   String get hubEventTicketPricing => '티켓 가격 정하기';
 
   @override
@@ -20915,4 +20904,68 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ticketPricingConfirm => '가격 확정';
+
+  @override
+  String deptEffectInclBuilding(String effect, String part) {
+    return '$effect (시설 $part 포함)';
+  }
+
+  @override
+  String get campusMapLabel => '협회 캠퍼스 지도';
+
+  @override
+  String campusBuildingSemantics(String building, int level) {
+    return '$building, 레벨 $level';
+  }
+
+  @override
+  String campusBuildingFadingSemantics(String building, int level) {
+    return '$building, 레벨 $level, 노후화 중';
+  }
+
+  @override
+  String campusLevel(int level) {
+    return '레벨 $level';
+  }
+
+  @override
+  String campusProgressTo(int level) {
+    return 'L$level까지 진행';
+  }
+
+  @override
+  String get campusTopLevel => '최고 레벨 도달';
+
+  @override
+  String get campusWhatItGives => '주는 효과';
+
+  @override
+  String get campusPartBuilding => '시설';
+
+  @override
+  String get campusPartCycle => '이번 주기';
+
+  @override
+  String get campusPartTotal => '합계';
+
+  @override
+  String get campusExplainer =>
+      '효과의 대부분은 여전히 이번 주기 예산에서 나옵니다. 시설은 조금 더 보태며, 자금을 끊으면 노후화됩니다.';
+
+  @override
+  String get campusInvestThisCycle => '이번 주기 투자';
+
+  @override
+  String get campusFading => '이번 주기 자금 없음, 노후화 중';
+
+  @override
+  String get campusEntryTitle => '협회 캠퍼스';
+
+  @override
+  String get campusEntrySub => '지도 위의 시설과 그 효과';
+
+  @override
+  String deptEffectPercent(int value) {
+    return '$value%';
+  }
 }

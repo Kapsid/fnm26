@@ -253,6 +253,9 @@ abstract final class Routes {
   /// The federation finances screen. Expects `?careerId=`.
   static const finances = '/finances';
 
+  /// `/finances?tab=` for its Facilities tab, the campus map.
+  static const financesFacilitiesTab = 'facilities';
+
   /// The board's objectives for the cycle. Expects `?careerId=`.
   static const boardObjectives = '/board-objectives';
 
@@ -860,7 +863,13 @@ final routerProvider = Provider<GoRouter>((ref) {
               state.uri.queryParameters['careerId'] ?? '',
             ) ??
             0;
-        return FinancesScreen(careerId: id);
+        return FinancesScreen(
+          careerId: id,
+          initialTab:
+              state.uri.queryParameters['tab'] == Routes.financesFacilitiesTab
+              ? 2
+              : 0,
+        );
       },
     ),
     GoRoute(

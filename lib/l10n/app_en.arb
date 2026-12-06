@@ -4926,10 +4926,6 @@
   "@federationInvestmentUpdated": {
     "description": "Snackbar after saving the investment plan."
   },
-  "federationDevelopment": "FEDERATION DEVELOPMENT",
-  "@federationDevelopment": {
-    "description": "Section heading above the federation buildings."
-  },
   "federationProjectedAtSeasonEnd": "PROJECTED AT SEASON END",
   "@federationProjectedAtSeasonEnd": {
     "description": "Section heading above projected income."
@@ -28124,10 +28120,6 @@
   "@financesTabFacilities": {
     "description": "Finances screen, third tab: the federation's buildings (one per department) and the national stadiums."
   },
-  "financesInvestedSoFar": "Invested so far",
-  "@financesInvestedSoFar": {
-    "description": "Finances, Facilities tab: small label over the euros kept up in a building (its maintained investment)."
-  },
   "tacticsQuickBest": "Best",
   "@tacticsQuickBest": {
     "description": "Short label on the call-up quick-pick tile that picks the best available squad."
@@ -33216,15 +33208,6 @@
   "@studioCardsRibbonProspect": {
     "description": "Legend card ribbon: a young player not capped yet."
   },
-  "financesNaturalisationBuildingBonus": "Building bonus +{percent}% to offer chance. Fades if left unfunded.",
-  "@financesNaturalisationBuildingBonus": {
-    "description": "Federation finances, Naturalisation building tile: what its level adds to the cycle's naturalisation offer chance, and that it decays without funding.",
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "hubEventTicketPricing": "Set ticket prices",
   "@hubEventTicketPricing": {
     "description": "Hub event label: set the cycle's ticket prices, right after the budget."
@@ -33256,5 +33239,112 @@
   "ticketPricingConfirm": "Confirm prices",
   "@ticketPricingConfirm": {
     "description": "Ticket pricing page: confirm button (keeps the current price if unchanged)."
+  },
+  "deptEffectInclBuilding": "{effect} (incl. building {part})",
+  "@deptEffectInclBuilding": {
+    "description": "A department effect line with the part its building gives, under the building split.",
+    "placeholders": {
+      "effect": {
+        "type": "String"
+      },
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "campusMapLabel": "Map of the federation campus",
+  "@campusMapLabel": {
+    "description": "Screen-reader label of the federation campus map (Finances, Facilities tab)."
+  },
+  "campusBuildingSemantics": "{building}, level {level}",
+  "@campusBuildingSemantics": {
+    "description": "Screen-reader label of a building on the campus map.",
+    "placeholders": {
+      "building": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "campusBuildingFadingSemantics": "{building}, level {level}, fading",
+  "@campusBuildingFadingSemantics": {
+    "description": "Screen-reader label of a campus building that is losing standing.",
+    "placeholders": {
+      "building": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "campusLevel": "Level {level}",
+  "@campusLevel": {
+    "description": "Level chip on a campus building sheet.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "campusProgressTo": "Progress to L{level}",
+  "@campusProgressTo": {
+    "description": "Label over the progress bar toward the next building level; use the same short level prefix as federationLevelBadge.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "campusTopLevel": "Top level reached",
+  "@campusTopLevel": {
+    "description": "Shown instead of the progress label once a building is at its top level."
+  },
+  "campusWhatItGives": "What it gives",
+  "@campusWhatItGives": {
+    "description": "Heading over the effect split on a campus building sheet."
+  },
+  "campusPartBuilding": "Building",
+  "@campusPartBuilding": {
+    "description": "Column label: the building's part of the effect."
+  },
+  "campusPartCycle": "This cycle",
+  "@campusPartCycle": {
+    "description": "Column label: this cycle's budget's part of the effect; also the heading of the list under the map."
+  },
+  "campusPartTotal": "Total",
+  "@campusPartTotal": {
+    "description": "Column label: the whole effect."
+  },
+  "campusExplainer": "Your budget this cycle still does most of the work. The building adds a little on top, and fades if you stop funding it.",
+  "@campusExplainer": {
+    "description": "Short explanation on a campus building sheet of how the budget and the building share the effect."
+  },
+  "campusInvestThisCycle": "Invest this cycle",
+  "@campusInvestThisCycle": {
+    "description": "Heading over the building sheet's investment slider."
+  },
+  "campusFading": "Fading with no money this cycle",
+  "@campusFading": {
+    "description": "A building that is losing standing because nothing is invested this cycle."
+  },
+  "campusEntryTitle": "Federation campus",
+  "@campusEntryTitle": {
+    "description": "Budget screen row title that opens the campus map."
+  },
+  "campusEntrySub": "Your buildings on the map, and what they add",
+  "@campusEntrySub": {
+    "description": "Budget screen row subtitle that opens the campus map."
+  },
+  "deptEffectPercent": "{value}%",
+  "@deptEffectPercent": {
+    "description": "A percentage figure in the campus building split (offer chance, fewer injuries).",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
   }
 }

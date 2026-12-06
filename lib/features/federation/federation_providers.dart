@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/services/federation/building_split.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/match/big_game_difficulty.dart';
 import 'package:fnm/domain/services/player/growth_difficulty.dart';
@@ -30,12 +31,30 @@ youthBonusByCycleProvider = FutureProvider.autoDispose.family<Map<int, double>, 
   final invests = await ref
       .watch(careerRepositoryProvider)
       .investments(careerId);
-  // The academy's own funding, per cycle.
-  final bonuses = <int, double>{
-    for (final e in invests.entries)
-      if (e.value.youth > 0)
-        e.key: FederationFinance.youthTalentBonus(e.value.youth),
+  final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+  final comp = ref.watch(competitionRepositoryProvider);
+  // The academy's own funding, per cycle. A cycle under the building split
+  // (see FederationBuildings.splitKind) adds the Youth Academy building's
+  // part, kept up in the cycles before it, even in a cycle the academy was
+  // not funded; an older cycle reads today's curve whole, so the intake it
+  // already produced comes out the same.
+  final bonuses = <int, double>{};
+  final youthByCycle = spendByCycle(invests, Department.youth);
+  final cycles = {
+    ...invests.keys,
+    if (career != null)
+      for (var c = 0; c <= career.cyclePointer; c++) c,
   };
+  for (final cycle in cycles) {
+    final split = await isBuildingSplit(comp, careerId, cycle);
+    final bonus = FederationFinance.youthTalentBonus(
+      youthByCycle[cycle] ?? 0,
+      buildingEuros: split
+          ? FederationBuildings.buildingEurosBefore(youthByCycle, cycle)
+          : null,
+    );
+    if (bonus > 0) bonuses[cycle] = bonus;
+  }
   // Plus the manager's own eye for a young player and any hours the side has
   // been putting into them. Applied to EVERY cycle rather than only the funded
   // ones: a manager who develops players does so whether or not the federation
@@ -46,8 +65,6 @@ youthBonusByCycleProvider = FutureProvider.autoDispose.family<Map<int, double>, 
   // is credited only with the hand he had while it ran (recorded by
   // [stampYouthHand]), and its whole bonus is capped below; every older
   // cycle keeps the old rule, his current hand.
-  final career = await ref.watch(careerRepositoryProvider).byId(careerId);
-  final comp = ref.watch(competitionRepositoryProvider);
   final marked = <int>{};
   if (career != null) {
     for (var cycle = 0; cycle <= career.cyclePointer; cycle++) {
