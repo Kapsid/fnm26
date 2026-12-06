@@ -159,51 +159,41 @@ class FigureLayer {
     );
   }
 
-  /// How tall a man is drawn in the classic view, against the shirt
-  /// token's half-width at the same depth (true size would be about 5
-  /// pixels on a phone). On a 390-wide phone: about 22 px at the near
-  /// touchline, 18 in the middle of the pitch, 14 at the far one; on a
-  /// 1024-wide tablet 36, 29 and 23. Tune the classic size here.
-  ///
-  /// (2026-12: 1.45 read too small, "even in zoom"; the first port's 2.7
-  /// far too big.)
-  static const double classicHeightToToken = 2.2;
-
-  /// The same in the immersive view, before the camera's zoom (1.7 in
-  /// close, 1.3 wide): a touch less overdrawn than the classic view, as
-  /// the camera is nearer, but bigger on the screen: on a phone, in close,
-  /// about 31 px at the near touchline and 25 in the middle (a tablet 50
-  /// and 41). Tune the immersive size here.
-  static const double immersiveHeightToToken = 1.8;
+  /// How many times his true size a man is drawn against the goals: 1, so
+  /// a 1.8 m man stands about three quarters of the crossbar's 2.44 m
+  /// (owner, 2026-12: the figures were far bigger than the goals). On a
+  /// 390-wide phone at 1x that is about 5 px at the near touchline and 4
+  /// in the middle; a tablet's 1194 about 14 and 12. The zoom levels
+  /// (`PitchZoom`) enlarge them with the picture; the number pills and the
+  /// names keep their own size on the screen.
+  static const double trueScale = 1;
 
   /// How tall (pixels, before any camera zoom) a man standing at pitch
-  /// depth [y] is drawn.
+  /// depth [y] is drawn: [manHeight] at the pitch's scale where he stands
+  /// (heights are drawn `PitchProjection.tilt` of a metre across, as the
+  /// goals are).
   double heightAt(double y) =>
-      r0 *
-      (_immersive ? immersiveHeightToToken : classicHeightToToken) *
-      projection.scaleAt(y);
+      manHeight * trueScale * projection.pxPerMetreAt(y) * projection.tilt;
 
   /// A man's real height (metres) the figures stand for.
   static const double manHeight = 1.8;
 
   /// How many times bigger than the pitch a man is drawn: his height in
-  /// pixels against 1.8 m at the pitch's scale where he stands (heights are
-  /// drawn `PitchProjection.tilt` of a metre across). The same at any
-  /// depth.
+  /// pixels against 1.8 m at the pitch's scale where he stands. The same
+  /// at any depth.
   double get overdrawn =>
       heightAt(PitchDims.width / 2) /
       (manHeight *
           projection.pxPerMetreAt(PitchDims.width / 2) *
           projection.tilt);
 
-  /// The ball's radius against a man's height: a ball 0.14 of his height
-  /// across (a 22 cm ball by a 1.8 m man is 0.12; a touch more, so it
-  /// reads).
+  /// The ball's radius against a man's height: a 22 cm ball by a 1.8 m man
+  /// is 0.061; a touch more, so it reads.
   static const double ballToHeight = 0.07;
 
   /// The smallest the ball's radius is drawn on the screen (pixels, after
   /// the camera's zoom), so it never vanishes on a phone.
-  static const double ballMinRadius = 1.35;
+  static const double ballMinRadius = 1.6;
 
   /// The ball's radius (pixels, before any camera zoom) at pitch depth [y],
   /// to the figures' scale.
@@ -211,25 +201,25 @@ class FigureLayer {
       math.max(ballMinRadius / _zoom, heightAt(y) * ballToHeight);
 
   /// The height (metres, at the pitch's scale) a ball [z] metres up is
-  /// drawn at, beside the overdrawn men: up to about head height it rises
-  /// with them (a header meets a head, a keeper holds it at his chest),
-  /// then at the pitch's own scale (a lob does not climb out of the
-  /// picture).
+  /// drawn at: true up to about head height (a header meets a head, a
+  /// keeper holds it at his chest), then lifted a little more, so a lofted
+  /// ball reads as up in the air over its shadow on the grass.
   double liftOf(double z) {
-    if (z <= 0) return z;
-    final e = overdrawn - 1;
-    if (e <= 0) return z;
-    return z + e * _liftReach * (1 - math.exp(-z / _liftReach));
+    if (z <= _loftFrom) return z;
+    return z + (z - _loftFrom) * loftLift;
   }
 
-  static const double _liftReach = 2.6;
+  /// How much more than its height a lofted ball is lifted, over [_loftFrom]
+  /// metres.
+  static const double loftLift = 0.6;
+  static const double _loftFrom = 2.0;
 
   /// How many times the director's stride a man's legs take on the
   /// screen: the men are overdrawn, and at the director's stride their
   /// feet swept back about twice as fast as the grass went by (a run's
   /// foot sweeps about 0.6 of a man's height a stride; across the screen
   /// the pitch is `tilt` of [overdrawn] smaller). Not all the way, so the
-  /// cadence never drags.
+  /// cadence never drags. At true scale: 1, the director's own stride.
   double get strideScale => math
       .pow(math.max(1.0, 0.6 * overdrawn * projection.tilt), 0.75)
       .toDouble();
@@ -267,13 +257,10 @@ class FigureLayer {
   static final FigureLook _arLookA = FigureLook.forId(-202);
   static final FigureLook _arLookB = FigureLook.forId(-303);
 
-  /// How far the immersive camera magnifies the frame being drawn (1 in
-  /// the classic view): the numbers on the backs read from the size a man
-  /// shows at, and the pills over the heads grow less than the men.
+  /// How far the camera magnifies the frame being drawn (1 at 1x): the
+  /// numbers on the backs read from the size a man shows at, and the pills
+  /// over the heads keep their size on the screen.
   double _zoom = 1;
-
-  /// Whether the frame being drawn is the immersive view.
-  bool _immersive = false;
 
   /// Whether a cut or a reset fell since the last frame drawn.
   bool _cut = false;
@@ -321,12 +308,10 @@ class FigureLayer {
     return null;
   }
 
-  /// Starts the frame at screen second [t]: the camera's [zoom], whether
-  /// the view is [immersive], whether a cut fell since the last one.
-  void beginFrame(double t, {double zoom = 1, bool immersive = false}) {
+  /// Starts the frame at screen second [t]: the camera's [zoom], and
+  /// whether a cut fell since the last one.
+  void beginFrame(double t, {double zoom = 1}) {
     _zoom = zoom;
-    if (immersive != _immersive) motion.reset();
-    _immersive = immersive;
     final last = _lastT;
     _lastT = t;
     _cut = last != null && t > last && director.cutBetween(last, t);
@@ -364,10 +349,11 @@ class FigureLayer {
   }
 
   /// Draws every figure of frame [f] at screen second [t] (the players at
-  /// [drawn], the declutter's places) with their shadows in [shadows],
-  /// cast from the floodlight [towers]; their breath on a frosty night.
-  /// Nobody outside [view] is drawn. Returns where each player went (for
-  /// the names); the list is reused by the next frame.
+  /// [drawn], the declutter's places) with their shadows in [shadows];
+  /// their breath on a frosty night. The man on the ball ([f]'s carrier)
+  /// stands on a thin ring and everybody else is a shade muted, so the
+  /// eye finds him. Nobody outside [view] is drawn. Returns where each
+  /// player went (for the names); the list is reused by the next frame.
   List<FigurePlaced> paint(
     Canvas canvas,
     double t,
@@ -378,16 +364,21 @@ class FigureLayer {
     bool breath = false,
     Rect? view,
     double zoom = 1,
-    bool immersive = false,
   }) {
-    beginFrame(t, zoom: zoom, immersive: immersive);
+    beginFrame(t, zoom: zoom);
     final men = _men..clear();
     final placed = _placed..clear();
+    // The number pill over each head, in this frame's pixels: its size on
+    // the screen is fixed, so the box the names keep clear of takes it in.
+    final pill = pillSizeFor(r0);
+    final pillH = (pill * 1.4 + _pillGap) / zoom;
+    final pillW = pill * 1.3 / zoom;
     for (final e in drawn.entries) {
       final id = e.key;
       final i = script.actorIndexOf(id);
       if (i == null) continue;
-      final (:cast, :face, at: p) = castFor(id, i, t, f, e.value);
+      final (:cast, :face, at: placedAt) = castFor(id, i, t, f, e.value);
+      final p = outOfNet(placedAt);
       final keeper = f.keepers.contains(id);
       final home = _homeOf[i];
       final c = projection.toScreenOpen(p.x, p.y);
@@ -408,15 +399,16 @@ class FigureLayer {
           facing: screenFacing(p, face),
         ),
       );
+      final half = math.max(h * 0.24, pillW / 2);
       placed.add((
         id: id,
         index: i,
         c: c.translate(0, -h * 0.5),
-        r: h * 0.36,
+        r: math.max(h * 0.36, pillW / 2),
         box: Rect.fromLTRB(
-          c.dx - h * 0.24,
-          c.dy - h * 1.06,
-          c.dx + h * 0.24,
+          c.dx - half,
+          c.dy - h * 1.06 - pillH,
+          c.dx + half,
           c.dy + h * 0.06,
         ),
       ));
@@ -426,10 +418,10 @@ class FigureLayer {
     final seen = view;
     if (seen != null) {
       bool off(Offset c, double h) =>
-          c.dx < seen.left - h * 1.6 ||
-          c.dx > seen.right + h * 1.6 ||
+          c.dx < seen.left - h * 1.6 - pillW ||
+          c.dx > seen.right + h * 1.6 + pillW ||
           c.dy < seen.top - h * 0.3 ||
-          c.dy > seen.bottom + h * 1.4;
+          c.dy > seen.bottom + h * 1.4 + pillH;
       men.removeWhere((m) => off(m.c, m.h));
     }
     men.sort((a, b) {
@@ -437,9 +429,16 @@ class FigureLayer {
       return d != 0 ? d : a.id.compareTo(b.id);
     });
     for (final m in men) {
-      _shadow(canvas, m, shadows, towers);
+      _shadow(canvas, m, shadows);
     }
-    for (final m in men) {
+    final carrierId = f.ballCarrierId;
+    _Man? carrier;
+    if (carrierId != null) {
+      for (final m in men) {
+        if (m.id == carrierId && !m.official) carrier = m;
+      }
+    }
+    void draw(_Man m) {
       _figure(canvas, m);
       if (breath && m.id >= 0) {
         final head = FigurePainter.headOf(m.skeleton, m.dirFacing, m.h);
@@ -453,7 +452,64 @@ class FigureLayer {
         );
       }
     }
+
+    if (carrier == null) {
+      men.forEach(draw);
+      return placed;
+    }
+    // The man on the ball: his ring on the grass, everybody else a shade
+    // muted (one layer for them all), then him over them.
+    _ring(canvas, carrier);
+    canvas.saveLayer(null, _muted);
+    for (final m in men) {
+      if (!identical(m, carrier)) draw(m);
+    }
+    canvas.restore();
+    draw(carrier);
     return placed;
+  }
+
+  /// [p] kept out of either goal's net: a man the script leaves behind the
+  /// goal line between the posts (running on through the netting) is drawn
+  /// on the line instead. Drawn place only; the script is untouched.
+  static Offset2 outOfNet(Offset2 p) {
+    const l = PitchDims.length, mid = PitchDims.width / 2;
+    if ((p.y - mid).abs() > PitchDims.goalHalfWidth + 0.6) return p;
+    if (p.x < 0.25) return Offset2(0.25, p.y);
+    if (p.x > l - 0.25) return Offset2(l - 0.25, p.y);
+    return p;
+  }
+
+  /// The number pill's font size on the screen for a token half-width
+  /// [r0]: 7 px on a phone, about 11 on a tablet, whatever the zoom or
+  /// the size of the man.
+  static double pillSizeFor(double r0) =>
+      (r0 * 0.62).clamp(7.0, 12.0).roundToDouble();
+
+  /// The gap (screen pixels) between a man's head and his pill.
+  static const double _pillGap = 1.5;
+
+  /// Everybody but the man on the ball: a little less colour and light.
+  static final Paint _muted = Paint()
+    ..colorFilter = const ColorFilter.matrix(<double>[
+      0.86, 0.07, 0.01, 0, 0, //
+      0.03, 0.89, 0.01, 0, 0, //
+      0.03, 0.07, 0.83, 0, 0, //
+      0, 0, 0, 1, 0, //
+    ]);
+
+  static final Paint _ringPaint = Paint()
+    ..style = PaintingStyle.stroke
+    ..color = const Color(0xD9FFFFFF);
+
+  /// The thin ring on the grass under the man on the ball, a hair over
+  /// a pixel wide on the screen at any zoom.
+  void _ring(Canvas canvas, _Man m) {
+    final w = math.max(m.h * 0.62, 7 / _zoom);
+    canvas.drawOval(
+      Rect.fromCenter(center: m.c, width: w, height: w * 0.42),
+      _ringPaint..strokeWidth = 1.1 / _zoom,
+    );
   }
 
   void _officials(List<_Man> men, double t, PitchFrame f) {
@@ -593,57 +649,27 @@ class FigureLayer {
 
   // Reused on every frame: each use sets every value its shape reads.
   static final Paint _shadowPaint = Paint();
-  static final Map<int, MaskFilter> _blurs = {};
 
-  /// A blur of about [sigma] pixels, shared (rounded to a quarter pixel).
-  static MaskFilter _blur(double sigma) {
-    final q = (sigma * 4).round().clamp(1, 400);
-    return _blurs[q] ??= MaskFilter.blur(BlurStyle.normal, q / 4);
-  }
-
-  void _shadow(Canvas canvas, _Man m, TokenShadows s, List<Offset> towers) {
+  /// A short soft shadow under [m]: one flat ellipse of low alpha on the
+  /// grass, leant a little away from the sun (no blur, nothing long).
+  void _shadow(Canvas canvas, _Man m, TokenShadows s) {
     final sh = FigurePainter.shadowOf(m.skeleton, m.dirFacing, m.h);
-    final at = m.c + sh.centre;
     // Off the ground: the shadow stays on the grass, smaller and fainter.
     final up = (1 - sh.lift * 1.6).clamp(0.45, 1.0);
+    final lean = s.sunDirection * (m.h * 0.08 * s.sunLength.clamp(0.0, 1.5));
+    final w = math.max(
+      m.h * 0.5 * sh.spread * (0.7 + 0.3 * up),
+      3 / _zoom,
+    );
     canvas.drawOval(
       Rect.fromCenter(
-        center: at,
-        width: m.h * 0.36 * sh.spread * (0.7 + 0.3 * up),
-        height: m.h * 0.11,
+        center: m.c + sh.centre + lean,
+        width: w,
+        height: math.max(m.h * 0.16, 1.2 / _zoom),
       ),
       _shadowPaint
-        ..color = Colors.black.withValues(alpha: 0.3 * up)
-        ..maskFilter = _blur(m.h * 0.035),
+        ..color = Color.fromRGBO(0, 0, 0, (0.24 + s.sunAlpha * 0.1) * up),
     );
-    void cast(Offset dir, double len, double alpha) {
-      if (alpha < 0.01) return;
-      final l = sh.spread > 1.5 ? len * 0.35 : len;
-      final tip = at + dir * (m.h * 0.42 * l);
-      final mid = Offset.lerp(at, tip, 0.5)! + dir * (m.h * sh.lift * 0.4);
-      canvas
-        ..save()
-        ..translate(mid.dx, mid.dy)
-        ..rotate(math.atan2(dir.dy, dir.dx))
-        ..drawOval(
-          Rect.fromCenter(
-            center: Offset.zero,
-            width: m.h * (0.42 * l + 0.2 * sh.spread),
-            height: m.h * 0.13,
-          ),
-          _shadowPaint
-            ..color = Colors.black.withValues(alpha: alpha * up)
-            ..maskFilter = _blur(m.h * 0.04),
-        )
-        ..restore();
-    }
-
-    cast(s.sunDirection, s.sunLength, s.sunAlpha * 0.85);
-    for (final t in towers) {
-      final d = m.c - t;
-      if (d.distance < 1) continue;
-      cast(d / d.distance, s.towerLength * 0.8, s.towerAlpha * 1.1);
-    }
   }
 
   void _figure(Canvas canvas, _Man m) {
@@ -739,12 +765,12 @@ class FigureLayer {
   /// [m]'s number over his head on a pill in his side's colour.
   void _pill(Canvas canvas, _Man m) {
     final c = _markOf(m);
-    // Up close the pill grows by the square root of the camera's zoom
-    // only, so it labels the man without covering the play. It is laid
-    // out at the whole-pixel size it shows at, and drawn scaled back down
-    // by the zoom the canvas is magnified by.
+    // A fixed size on the screen ([pillSizeFor]), whatever the zoom or the
+    // man's size, so it always reads: laid out at the whole-pixel size it
+    // shows at, and drawn scaled back down by the zoom the canvas is
+    // magnified by.
     final z = _zoom;
-    final size = math.max(7, m.h * 0.3 * math.sqrt(z)).roundToDouble();
+    final size = pillSizeFor(r0);
     final ink = TeamColours.inkOf(c);
     final key = (m.number, size.round(), ink.toARGB32());
     var tp = _pills[key];
@@ -771,7 +797,7 @@ class FigureLayer {
     final ht = tp.height + padY * 2;
     canvas
       ..save()
-      ..translate(top.dx, top.dy - m.h * 0.12)
+      ..translate(top.dx, top.dy - m.h * 0.12 - _pillGap / z)
       ..scale(1 / z);
     final box = Rect.fromCenter(
       center: Offset(0, -ht / 2),

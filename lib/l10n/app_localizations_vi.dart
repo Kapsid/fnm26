@@ -20071,12 +20071,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Chế độ xem cổ điển';
-
-  @override
-  String get pitchViewImmersive => 'Chế độ xem nhập vai';
-
-  @override
   String get settingsMatchViewTitle => 'Chế độ xem trận đấu';
 
   @override
@@ -20085,10 +20079,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Thu phóng';
-
-  @override
-  String get settingsPitchViewHint =>
-      'Cổ điển hiển thị toàn bộ sân. Nhập vai bám theo bóng ở cự ly gần.';
 
   @override
   String get settingsPitchPlayersLabel => 'Cầu thủ';

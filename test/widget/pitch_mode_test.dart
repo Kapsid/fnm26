@@ -29,6 +29,7 @@ import 'package:fnm/features/match/pitch/pitch_match_view.dart';
 import 'package:fnm/features/match/pitch/pitch_mode_controller.dart';
 import 'package:fnm/features/match/pitch/pitch_playback.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
+import 'package:fnm/features/match/pitch/pitch_view_button.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/match/score_bug_theme.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
@@ -2317,10 +2318,20 @@ void _ownerFeedbackTests() {
         final r = tester.getRect(toggle);
         expect(r.left, greaterThanOrEqualTo(0), reason: mode);
         expect(r.right, lessThanOrEqualTo(width), reason: mode);
-        // The zoom and the players' look are Settings' alone (owner,
-        // 2026-12-04): no key for either over the picture or on the bar.
-        expect(find.byKey(const Key('match.pitchViewStyle')), findsNothing);
-        expect(find.byKey(const Key('match.pitchPlayers')), findsNothing);
+        // The zoom and the players' look: a small view key on the picture
+        // (Pitch only), never on the bar.
+        expect(
+          find.byKey(PitchViewButton.buttonKey),
+          mode == 'pitch' ? findsOneWidget : findsNothing,
+          reason: mode,
+        );
+        expect(
+          find.descendant(
+            of: find.byType(MatchBarDock),
+            matching: find.byKey(PitchViewButton.buttonKey),
+          ),
+          findsNothing,
+        );
         expect(tester.takeException(), isNull, reason: mode);
         await _switch(tester);
       }

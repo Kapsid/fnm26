@@ -16,8 +16,8 @@ import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_view_geometry.dart';
 import 'package:fnm/domain/services/match/stadium/daylight.dart';
 import 'package:fnm/features/match/pitch/figure_layer.dart';
-import 'package:fnm/features/match/pitch/immersive_detail.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
+import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
 import 'package:fnm/features/match/pitch/stadium_looks.dart';
 import 'package:fnm/features/match/pitch/stadium_painter.dart';
@@ -115,8 +115,10 @@ class CutTransition {
 /// Repaints on every tick of [clock]; nothing it draws is cached between
 /// frames except the text of numbers and names.
 ///
-/// The camera is fixed ([projection] is centred, as the stadium is baked):
-/// the script's own camera pan is not followed.
+/// [projection] is centred, as the stadium is baked: the script's own
+/// camera pan is not followed. The view's [camera] moves and enlarges the
+/// picture as it is drawn; the numbers and the names are drawn against its
+/// zoom, so they keep their size on the screen.
 class ActorsPainter extends CustomPainter {
   ActorsPainter({
     required this.script,
@@ -129,10 +131,13 @@ class ActorsPainter extends CustomPainter {
     this.isPlaying = _always,
     this.breath = false,
     this.nets = const [],
-    this.detail,
+    this.camera,
     this.figures = false,
+    this.netDepth = 1.3,
   }) : r0 = tokenRadiusFor(projection.viewport),
-       super(repaint: clock) {
+       super(
+         repaint: camera == null ? clock : Listenable.merge([clock, camera]),
+       ) {
     if (figures) {
       figureLayer = FigureLayer(
         script: script,
@@ -183,13 +188,46 @@ class ActorsPainter extends CustomPainter {
   /// Empty: the ball lies where the script leaves it (reduced motion).
   final List<NetHit> nets;
 
-  /// The immersive camera's extra detail (a running man's stride, the
-  /// names round the ball, the ball's spin, turf kicked up); null in the
-  /// classic view, which draws none of it.
-  final ImmersiveDetail? detail;
+  /// The view's camera (its zoom and the window it shows); null draws the
+  /// standard framing as it is.
+  final ZoomCamera? camera;
+
+  /// How far the camera magnifies the picture now.
+  double get _zoom => camera?.scale ?? 1;
+
+  /// The part of the picture on the screen now.
+  Rect get _visible => camera?.visible ?? Offset.zero & projection.viewport;
 
   /// The token's half-width at the near touchline.
   final double r0;
+
+  /// How far behind the line the goals' netting reaches on the ground
+  /// (metres, by the ground's goal style).
+  final double netDepth;
+
+  /// How far behind the line the staging leaves a goal's ball (metres).
+  static const double stagedNetDepth = 0.9;
+
+  /// [ball] (at [height]) drawn inside the net's depth after a goal: a
+  /// ball behind a goal line between the posts and under the bar, while a
+  /// goal's net is struck, is carried back in proportion, so it comes to
+  /// rest three quarters of the way to the back netting, not on the line.
+  Offset2 intoNet(Offset2 ball, double height, double t) {
+    if (nets.isEmpty) return ball;
+    const l = PitchDims.length, mid = PitchDims.width / 2;
+    final behind = ball.x < 0 ? -ball.x : ball.x - l;
+    if (behind <= 0 || height > PitchDims.crossbarHeight) return ball;
+    if ((ball.y - mid).abs() > PitchDims.goalHalfWidth) return ball;
+    var scored = false;
+    for (final h in nets) {
+      if (h.side || h.t - 3 > t) continue;
+      if (t < h.until) scored = true;
+    }
+    if (!scored) return ball;
+    final k = math.max(1.0, netDepth * 0.75 / stagedNetDepth);
+    final d = math.min(behind * k, netDepth - 0.15);
+    return Offset2(ball.x < 0 ? -d : l + d, ball.y);
+  }
 
   /// Whether the men are drawn as footballer figures (with the officials:
   /// the view then drops its own referee painter) instead of shirts.
@@ -225,6 +263,13 @@ class ActorsPainter extends CustomPainter {
     final u = ((viewport.width - 390) / (1024 - 390)).clamp(-0.2, 1.3);
     return 9.5 + (11.5 - 9.5) * u;
   }
+
+  /// The name label's size, in the picture's pixels, for a pitch
+  /// [viewport] seen through a camera at [zoom]: [nameSizeFor] on the
+  /// screen at any zoom (to a sixteenth of a pixel, so the laid-out names
+  /// are reused while the camera eases).
+  static double nameSizeAt(Size viewport, double zoom) =>
+      (nameSizeFor(viewport) / zoom * 16).roundToDouble() / 16;
 
   /// A kit colour as a shirt: no blinding white, no black hole.
   static Color shirtFill(Color c) {
@@ -387,8 +432,6 @@ class ActorsPainter extends CustomPainter {
     final at = Duration(microseconds: (t * 1e6).round());
     final f = script.sample(at);
     final shadows = _shadowsAt(at);
-    final detail = this.detail;
-    detail?.advance(f, t);
     final men = <_Token>[];
     // Where each man is drawn: eased off anybody he would stand on top of
     // on screen (the man on the ball stays at it).
@@ -401,7 +444,7 @@ class ActorsPainter extends CustomPainter {
     for (final e in drawn.entries) {
       final i = script.actorIndexOf(e.key)!;
       final p = e.value;
-      var c = projection.toScreenOpen(p.x, p.y);
+      final c = projection.toScreenOpen(p.x, p.y);
       final face = f.facing[e.key] ?? 0;
       final ahead = projection.toScreenOpen(
         p.x + math.cos(face),
@@ -409,8 +452,6 @@ class ActorsPainter extends CustomPainter {
       );
       final screenFacing = math.atan2(ahead.dy - c.dy, ahead.dx - c.dx);
       final r = r0 * projection.scaleAt(p.y);
-      // Up close, a running man's stride: a bob each time a foot lands.
-      if (detail != null) c = c.translate(0, -detail.bobOf(i) * r);
       men.add(
         _Token(
           id: e.key,
@@ -432,11 +473,20 @@ class ActorsPainter extends CustomPainter {
       PlayerToken.paintShadow(canvas, m.c, m.r, shadows, _towers);
     }
     _offsideLine(canvas, t);
-    detail?.paintTurf(canvas, projection, t, r0);
+    // The man on the ball: a thin ring on the grass under him.
+    for (final m in men) {
+      if (m.id != f.ballCarrierId) continue;
+      final w = m.r * 1.9;
+      canvas.drawOval(
+        Rect.fromCenter(center: m.c, width: w, height: w * 0.42),
+        _ringPaint..strokeWidth = 1.1 / _zoom,
+      );
+    }
     final dive = _dives(f, at);
     var ball = f.ball;
     var height = f.ballHeight;
     if (nets.isNotEmpty) {
+      ball = intoNet(ball, height, t);
       final (dx, dz) = NetRipples.ballSettle(nets, t);
       if (dx != 0 || dz != 0) {
         ball = Offset2(ball.x + dx, ball.y);
@@ -447,6 +497,7 @@ class ActorsPainter extends CustomPainter {
     final lifted = projection.toScreenOpen(ball.x, ball.y, height);
     final br = r0 * 0.34 * projection.scaleAt(ball.y);
     ballShadow(canvas, ground, br, height, shadows);
+    _trail(canvas, t, lifted, br, (z) => z);
 
     // The men back to front, then the ball over them: it sits 0.6 m ahead
     // of a carrier's feet, which a shirt drawn by depth would cover, and
@@ -485,13 +536,12 @@ class ActorsPainter extends CustomPainter {
       }
     }
     drawBall(canvas, lifted, br);
-    detail?.paintSpin(canvas, lifted, br);
 
     _names(canvas, f, men, lifted, br);
   }
 
-  /// The names: last, clear of every man, the ball and each other (and up
-  /// close, the men round the ball too).
+  /// The names: last, clear of every man, the ball and each other, at
+  /// their own size on the screen whatever the zoom.
   void _names(
     Canvas canvas,
     PitchFrame f,
@@ -499,8 +549,7 @@ class ActorsPainter extends CustomPainter {
     Offset lifted,
     double br,
   ) {
-    final detail = this.detail;
-    final tagged = detail == null ? f.tagged : detail.namedIn(f);
+    final tagged = f.tagged;
     if (tagged.isEmpty) return;
     final ballBox = Rect.fromCircle(center: lifted, radius: br + 1);
     final avoid = [for (final m in men) m.box, ballBox];
@@ -509,8 +558,7 @@ class ActorsPainter extends CustomPainter {
       for (final m in men)
         if (f.keepers.contains(m.id)) m.box,
     ];
-    final fontSize =
-        nameSizeFor(projection.viewport) * (detail?.labelScale ?? 1);
+    final fontSize = nameSizeAt(projection.viewport, _zoom);
     final labels = <Rect>[];
     final chosen = <int, int>{};
     for (final id in tagged) {
@@ -531,7 +579,7 @@ class ActorsPainter extends CustomPainter {
             if (!identical(b, m.box)) b,
         ],
         own: m.box,
-        bounds: detail?.visible ?? Offset.zero & projection.viewport,
+        bounds: _visible,
         labels: labels,
         hard: [
           for (final b in hard)
@@ -560,9 +608,7 @@ class ActorsPainter extends CustomPainter {
     TokenShadows shadows,
     FigureLayer layer,
   ) {
-    final detail = this.detail;
     _offsideLine(canvas, t);
-    detail?.paintTurf(canvas, projection, t, r0);
     final placed = layer.paint(
       canvas,
       t,
@@ -571,14 +617,14 @@ class ActorsPainter extends CustomPainter {
       shadows,
       _towers,
       breath: breath,
-      view: detail?.visible ?? Offset.zero & projection.viewport,
-      zoom: detail?.camera.scale ?? 1,
-      immersive: detail != null,
+      view: _visible,
+      zoom: _zoom,
     );
     // The ball over the men (in a keeper's hands where he holds it).
     final held = layer.ballOverride(t, f);
     var (ball, height) = held ?? (f.ball, f.ballHeight);
     if (held == null && nets.isNotEmpty) {
+      ball = intoNet(ball, height, t);
       final (dx, dz) = NetRipples.ballSettle(nets, t);
       if (dx != 0 || dz != 0) {
         ball = Offset2(ball.x + dx, ball.y);
@@ -586,18 +632,20 @@ class ActorsPainter extends CustomPainter {
       }
     }
     final ground = projection.toScreenOpen(ball.x, ball.y);
-    // To the figures' scale: about a seventh of a man's height across
-    // (the shirts' ball was half his height), and lifted with him up to
-    // head height.
+    // To the figures' scale (a touch over true), true in height up to a
+    // head, lifted a little more when lofted, and a little bigger high
+    // up, over its shadow on the grass.
     final lifted = projection.toScreenOpen(
       ball.x,
       ball.y,
       layer.liftOf(height),
     );
-    final br = layer.ballRadiusAt(ball.y);
-    if (held == null) ballShadow(canvas, ground, br, height, shadows);
+    final br = layer.ballRadiusAt(ball.y) * loftScale(height);
+    if (held == null) {
+      ballShadow(canvas, ground, br, height, shadows);
+      _trail(canvas, t, lifted, br, layer.liftOf);
+    }
     drawBall(canvas, lifted, br);
-    detail?.paintSpin(canvas, lifted, br);
     final men = [
       for (final m in placed)
         _Token(
@@ -631,12 +679,86 @@ class ActorsPainter extends CustomPainter {
         width: r * 2.4 * (1 + height * 0.15),
         height: r * 1.1 * (1 + height * 0.15),
       ),
-      Paint()
-        ..color = Colors.black.withValues(
-          alpha: (0.2 + shadows.sunAlpha * 0.6) * lift,
-        )
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5),
+      _ballShadowPaint
+        ..color = Color.fromRGBO(
+          0,
+          0,
+          0,
+          (0.2 + shadows.sunAlpha * 0.4) * lift,
+        ),
     );
+  }
+
+  static final Paint _ballShadowPaint = Paint();
+  static final Paint _ringPaint = Paint()
+    ..style = PaintingStyle.stroke
+    ..color = const Color(0xD9FFFFFF);
+  static final Paint _trailPaint = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round;
+
+  /// How much bigger the ball is drawn [height] metres up: none to head
+  /// height, a quarter more by ten metres (it reads as up in the air).
+  static double loftScale(double height) =>
+      1 + 0.25 * ((height - 2) / 8).clamp(0.0, 1.0);
+
+  /// How far back (screen seconds) the trail reaches, in [_trailSteps].
+  static const double trailLength = 0.18;
+  static const int _trailSteps = 5;
+
+  /// A ball struck at least this fast (m/s) at goal, or this far (metres)
+  /// anywhere, trails.
+  static const double trailShotSpeed = 11, trailLongBall = 26;
+
+  int _trailPhase = 0;
+
+  /// The ball's flight at screen second [t], when it trails: a shot (any
+  /// struck ball that is not a pass) or a long ball, in the air.
+  FlightPhase? trailingFlightAt(double t) {
+    final phases = script.ballPhases;
+    if (phases.isEmpty) return null;
+    var i = _trailPhase.clamp(0, phases.length - 1);
+    if (phases[i].t0 > t) i = 0;
+    while (i + 1 < phases.length && phases[i + 1].t0 <= t) {
+      i++;
+    }
+    _trailPhase = i;
+    final p = phases[i];
+    if (p is! FlightPhase || p.resting || t >= p.t1) return null;
+    final dx = p.to.x - p.from.x, dy = p.to.y - p.from.y;
+    final d = math.sqrt(dx * dx + dy * dy);
+    final speed = d / math.max(0.05, p.t1 - p.t0);
+    if (!p.pass && speed >= trailShotSpeed) return p;
+    return d >= trailLongBall ? p : null;
+  }
+
+  /// A short fading trail behind a shot or a long ball, back from the ball
+  /// at [lifted] ([br] across; heights drawn through [lift]).
+  void _trail(
+    Canvas canvas,
+    double t,
+    Offset lifted,
+    double br,
+    double Function(double) lift,
+  ) {
+    final p = trailingFlightAt(t);
+    if (p == null) return;
+    var last = lifted;
+    for (var k = 1; k <= _trailSteps; k++) {
+      final s = t - trailLength * k / _trailSteps;
+      if (s < p.t0) break;
+      final (b, z) = script.ballAt(s, phase: p);
+      final at = projection.toScreenOpen(b.x, b.y, lift(z));
+      final fade = 1 - (k - 0.5) / _trailSteps;
+      canvas.drawLine(
+        last,
+        at,
+        _trailPaint
+          ..strokeWidth = br * 1.5 * fade
+          ..color = Color.fromRGBO(255, 255, 255, 0.42 * fade),
+      );
+      last = at;
+    }
   }
 
   /// The ball at [c], [r] across.
@@ -670,7 +792,8 @@ class ActorsPainter extends CustomPainter {
       old.kits != kits ||
       old.designs != designs ||
       !identical(old.nets, nets) ||
-      !identical(old.detail, detail) ||
+      !identical(old.camera, camera) ||
+      old.netDepth != netDepth ||
       old.figures != figures;
 }
 

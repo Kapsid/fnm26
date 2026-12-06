@@ -74,7 +74,7 @@ import 'package:fnm/features/match/pitch/pitch_commentary.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
 import 'package:fnm/features/match/pitch/pitch_mode_controller.dart';
 import 'package:fnm/features/match/pitch/pitch_playback.dart';
-import 'package:fnm/features/match/pitch/pitch_camera.dart';
+import 'package:fnm/features/match/pitch/pitch_view_button.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/match/pitch/shootout_stage.dart';
 import 'package:fnm/features/match/same_day_providers.dart';
@@ -3182,11 +3182,12 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                             shootout: _stage,
                             // The fans follow the header's score.
                             score: (home: homeScore, away: awayScore),
-                            viewStyle:
-                                ref.watch(pitchViewStyleProvider).value ??
-                                PitchViewStyle.classic,
                           ),
                         ),
+                        // The view's own settings (zoom, figures or
+                        // shirts): a small key in the picture's bottom
+                        // corner, clear of the score and the caption.
+                        const Positioned.fill(child: PitchViewButton()),
                         // A sending-off: its banner down from under the
                         // score, unless a goal's is out.
                         // (The tablet's TV has it on its header's strip.)
@@ -3480,9 +3481,9 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
             final ft = _fullTime;
             final r = _result ?? preview.result;
             // Pitch or Timeline from the bar, once chosen: the one control
-            // for it, on a phone (compact) as on a tablet. Classic or
-            // Immersive, and figures or shirts, are chosen in Settings only
-            // (owner, 2026-12-04): the match reads them, with no key here.
+            // for it, on a phone (compact) as on a tablet. The zoom, and
+            // figures or shirts, are set on the picture's own view key
+            // (`PitchViewButton`) or in Settings.
             final mode = _mode;
             final Widget? toggle = mode != null
                 ? MatchViewToggle(

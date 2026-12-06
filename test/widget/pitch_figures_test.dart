@@ -29,8 +29,7 @@ import '../helpers/pump_app.dart';
 import '../helpers/stadium_shots.dart' show loadShotFonts;
 
 /// The players as running figures (Settings: figures or shirts): the
-/// choice is remembered, and the figures draw in the Classic and the
-/// Immersive view, on a phone and on a tablet, all match long.
+/// choice is remembered, and the figures draw at every zoom level, on a phone and on a tablet, all match long.
 ///
 /// With `FIGURES_SHOTS` naming a folder, the views are also written there
 /// as screenshots.
@@ -46,7 +45,7 @@ Future<PitchMatchViewState> _pump(
   required PitchMatchFixture m,
   required PitchClock clock,
   required Size size,
-  required PitchViewStyle style,
+  required PitchZoom zoom,
   required PitchPlayers players,
 }) async {
   tester.view.devicePixelRatio = 1;
@@ -60,7 +59,7 @@ Future<PitchMatchViewState> _pump(
         stadium: pitchStadiumFor(m),
         clock: clock,
         names: m.names,
-        viewStyle: style,
+        zoom: zoom,
         players: players,
       ),
     ),
@@ -231,8 +230,8 @@ void main() {
   });
 
   for (final (device, size) in [('phone', _phone), ('tablet', _tablet)]) {
-    for (final style in PitchViewStyle.values) {
-      testWidgets('figures draw all match in ${style.name} on a $device', (
+    for (final zoom in PitchZoom.values) {
+      testWidgets('figures draw all match in ${zoom.name} on a $device', (
         tester,
       ) async {
         final clock = PitchClock(
@@ -245,7 +244,7 @@ void main() {
           m: m,
           clock: clock,
           size: size,
-          style: style,
+          zoom: zoom,
           players: PitchPlayers.figures,
         );
         final actors = _actorsOf(tester);
@@ -283,7 +282,7 @@ void main() {
       m: m,
       clock: clock,
       size: _phone,
-      style: PitchViewStyle.classic,
+      zoom: PitchZoom.x1,
       players: PitchPlayers.shirts,
     );
     final actors = _actorsOf(tester);
@@ -291,22 +290,28 @@ void main() {
     expect(actors.figureLayer, isNull);
   });
 
-  testWidgets('figures are drawn a readable size', (tester) async {
-    // A man at the near touchline of a phone's classic view stands about
-    // 22 px tall (the shirt token is 20 wide): 1.45 token half-widths read
-    // too small, the first port's 2.7 far too big.
-    final layer = FigureLayer(
-      script: m.script,
-      projection: PitchMatchView.projectionFor(_phone),
-      r0: ActorsPainter.tokenRadiusFor(_phone),
-      kits: pitchStadiumFor(m).kits,
-    );
-    final near = layer.heightAt(68);
-    final r0 = ActorsPainter.tokenRadiusFor(_phone);
-    expect(near, inInclusiveRange(20, 25));
-    expect(near, greaterThan(r0 * 1.8));
-    expect(near, lessThan(r0 * 2.6));
-    expect(layer.heightAt(0), lessThan(near));
+  testWidgets('figures stand to the goals\' scale', (tester) async {
+    // A 1.8 m man is about three quarters of the 2.44 m crossbar, drawn
+    // at the pitch's scale where he stands, as the goals are.
+    for (final size in [_phone, _tablet]) {
+      final projection = PitchMatchView.projectionFor(size);
+      final layer = FigureLayer(
+        script: m.script,
+        projection: projection,
+        r0: ActorsPainter.tokenRadiusFor(size),
+        kits: pitchStadiumFor(m).kits,
+      );
+      const y = PitchDims.width / 2;
+      final bar =
+          (projection.toScreenOpen(0, y) -
+                  projection.toScreenOpen(0, y, PitchDims.crossbarHeight))
+              .distance;
+      expect(layer.heightAt(y) / bar, closeTo(0.74, 0.04));
+      expect(layer.heightAt(0), lessThan(layer.heightAt(PitchDims.width)));
+      // The ball to his scale, never under its smallest on the screen.
+      final ball = layer.ballRadiusAt(y) * 2 / layer.heightAt(y);
+      expect(ball, inInclusiveRange(0.1, 0.9));
+    }
   });
 
   if (_shots != null) {
@@ -315,7 +320,7 @@ void main() {
       final w = m.script.windows.firstWhere((w) => w.start > 60);
       final t = w.start - 6;
       for (final (device, size) in [('phone', _phone), ('tablet', _tablet)]) {
-        for (final style in PitchViewStyle.values) {
+        for (final zoom in PitchZoom.values) {
           for (final players in PitchPlayers.values) {
             final clock = PitchClock(
               vsync: const TestVSync(),
@@ -326,15 +331,15 @@ void main() {
               m: m,
               clock: clock,
               size: size,
-              style: style,
+              zoom: zoom,
               players: players,
             );
             clock.seek(Duration(microseconds: (t * 1e6).round()));
-            // Let the immersive camera settle on play.
+            // Let the camera settle on play.
             for (var i = 0; i < 90; i++) {
               await tester.pump(const Duration(milliseconds: 16));
             }
-            await _shot(tester, '${device}_${style.name}_${players.name}');
+            await _shot(tester, '${device}_${zoom.name}_${players.name}');
             await tester.pumpWidget(const SizedBox());
             clock.dispose();
           }
@@ -354,21 +359,21 @@ void main() {
         ('phone', _phone, 3.0),
         ('tablet', _tablet, 2.0),
       ]) {
-        for (final style in PitchViewStyle.values) {
+        for (final zoom in PitchZoom.values) {
           final clock = PitchClock(vsync: const TestVSync(), pacer: s.pacer);
           await _pump(
             tester,
             m: m,
             clock: clock,
             size: size,
-            style: style,
+            zoom: zoom,
             players: PitchPlayers.figures,
           );
           clock.seek(Duration(microseconds: (setPiece * 1e6).round()));
           for (var i = 0; i < 90; i++) {
             await tester.pump(const Duration(milliseconds: 16));
           }
-          await _shot(tester, '${device}_${style.name}_set_piece');
+          await _shot(tester, '${device}_${zoom.name}_set_piece');
 
           // A run: eight frames a fifteenth of a second apart, cropped
           // round the stretch of pitch he covers.
@@ -456,7 +461,7 @@ void main() {
             final png = await strip.toByteData(format: ui.ImageByteFormat.png);
             Directory(_shots!).createSync(recursive: true);
             File(
-              '$_shots/strip_${device}_${style.name}.png',
+              '$_shots/strip_${device}_${zoom.name}.png',
             ).writeAsBytesSync(png!.buffer.asUint8List());
             strip.dispose();
             for (final c in crops) {
@@ -479,7 +484,7 @@ void main() {
         final told = _toldWith(m, instr);
         final t = _awayOnTheBall(told.script);
         for (final (device, size) in [('phone', _phone), ('tablet', _tablet)]) {
-          for (final style in PitchViewStyle.values) {
+          for (final zoom in PitchZoom.values) {
             final clock = PitchClock(
               vsync: const TestVSync(),
               pacer: told.script.pacer,
@@ -489,15 +494,15 @@ void main() {
               m: told,
               clock: clock,
               size: size,
-              style: style,
+              zoom: zoom,
               players: PitchPlayers.figures,
             );
             clock.seek(Duration(microseconds: (t * 1e6).round()));
-            // Let the immersive camera settle on play.
+            // Let the camera settle on play.
             for (var i = 0; i < 90; i++) {
               await tester.pump(const Duration(milliseconds: 16));
             }
-            await _shot(tester, 'tactics_${device}_${style.name}_$name');
+            await _shot(tester, 'tactics_${device}_${zoom.name}_$name');
             await tester.pumpWidget(const SizedBox());
             clock.dispose();
           }

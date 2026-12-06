@@ -19873,12 +19873,6 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'มุมมองคลาสสิก';
-
-  @override
-  String get pitchViewImmersive => 'มุมมองแบบสมจริง';
-
-  @override
   String get settingsMatchViewTitle => 'มุมมองการแข่งขัน';
 
   @override
@@ -19886,10 +19880,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'ซูม';
-
-  @override
-  String get settingsPitchViewHint =>
-      'คลาสสิกแสดงทั้งสนาม แบบสมจริงติดตามลูกบอลในระยะใกล้';
 
   @override
   String get settingsPitchPlayersLabel => 'ผู้เล่น';

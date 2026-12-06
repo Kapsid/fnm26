@@ -20327,12 +20327,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Vista classica';
-
-  @override
-  String get pitchViewImmersive => 'Vista immersiva';
-
-  @override
   String get settingsMatchViewTitle => 'Vista partita';
 
   @override
@@ -20341,10 +20335,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Zoom';
-
-  @override
-  String get settingsPitchViewHint =>
-      'La vista classica mostra tutto il campo. Quella immersiva segue il pallone da vicino.';
 
   @override
   String get settingsPitchPlayersLabel => 'Giocatori';

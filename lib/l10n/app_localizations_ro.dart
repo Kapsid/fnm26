@@ -20656,12 +20656,6 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Vizualizare clasică';
-
-  @override
-  String get pitchViewImmersive => 'Vizualizare imersivă';
-
-  @override
   String get settingsMatchViewTitle => 'Vizualizarea meciului';
 
   @override
@@ -20669,10 +20663,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Zoom';
-
-  @override
-  String get settingsPitchViewHint =>
-      'Cea clasică arată tot terenul. Cea imersivă urmărește mingea de aproape.';
 
   @override
   String get settingsPitchPlayersLabel => 'Jucători';

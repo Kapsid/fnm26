@@ -19492,12 +19492,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'クラシック表示';
-
-  @override
-  String get pitchViewImmersive => 'イマーシブ表示';
-
-  @override
   String get settingsMatchViewTitle => '試合の表示';
 
   @override
@@ -19505,9 +19499,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'ズーム';
-
-  @override
-  String get settingsPitchViewHint => 'クラシックはピッチ全体を表示します。イマーシブはボールを間近で追います。';
 
   @override
   String get settingsPitchPlayersLabel => '選手';

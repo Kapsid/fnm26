@@ -20325,12 +20325,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Klassieke weergave';
-
-  @override
-  String get pitchViewImmersive => 'Meeslepende weergave';
-
-  @override
   String get settingsMatchViewTitle => 'Wedstrijdweergave';
 
   @override
@@ -20339,10 +20333,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Zoom';
-
-  @override
-  String get settingsPitchViewHint =>
-      'Klassiek toont het hele veld. Meeslepend volgt de bal van dichtbij.';
 
   @override
   String get settingsPitchPlayersLabel => 'Spelers';

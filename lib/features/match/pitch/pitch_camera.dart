@@ -12,12 +12,52 @@ import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
 
-/// How the Pitch view is watched. [classic] is the view's own framing:
-/// the whole ground, never panned (pixel for pixel what it always was).
-/// [immersive] is a broadcast-style camera of our own: in close on the
-/// action and following it, with the detail that only pays off up close
-/// (see `ImmersiveDetail`).
-enum PitchViewStyle { classic, immersive }
+/// How close the Pitch view's camera sits: 1x (the whole ground, the
+/// view's own framing), 1.5x or 2x on a phone; a tablet's bigger picture
+/// goes a little less close (1x, 1.25x, 1.5x). Ported from the owner's
+/// other project's zoom levels. Above 1x the camera follows the ball
+/// ([CameraDirector]); at any level it pushes in a touch on a dangerous
+/// attack ([CameraDirector.maxPush]).
+enum PitchZoom {
+  x1(1, 1),
+  x15(1.5, 1.25),
+  x2(2, 1.5);
+
+  const PitchZoom(this.phone, this.tablet);
+
+  /// The magnification on a phone and on a tablet.
+  final double phone, tablet;
+
+  /// Whether a pitch [viewport] is a tablet's (700 wide and more).
+  static bool isTablet(Size viewport) => viewport.width >= 700;
+
+  /// The magnification for a pitch [viewport].
+  double magFor(Size viewport) => isTablet(viewport) ? tablet : phone;
+
+  /// The languages that write a decimal point (the rest write a comma).
+  static const Set<String> _point = {
+    'ar',
+    'en',
+    'fil',
+    'hi',
+    'ja',
+    'ko',
+    'ms',
+    'th',
+  };
+
+  /// The level as the view's panel and Settings show it: "1.5\u00D7" ("1,5\u00D7"
+  /// where [languageCode] writes a decimal comma), kept left to right in
+  /// a right-to-left language.
+  String label(String languageCode) {
+    final n = phone == phone.roundToDouble()
+        ? phone.toStringAsFixed(0)
+        : phone.toString();
+    final text = _point.contains(languageCode) ? n : n.replaceAll('.', ',');
+    // A left-to-right isolate: "1.5x" never turns round in Arabic.
+    return '\u2066$text\u00D7\u2069';
+  }
+}
 
 /// The Pitch view's zoom camera: a magnification ([scale]) about a point
 /// of the standard framing ([focus], in its pixels) that the view draws at
@@ -25,21 +65,26 @@ enum PitchViewStyle { classic, immersive }
 /// standard framing; the camera only moves and enlarges that picture, so
 /// nothing has to be baked or staged again for it.
 ///
-/// It eases: [step] moves the focus and the scale part of the way to where
-/// they are wanted, by the time passed, so it never jumps. The ball may
-/// move about a small dead zone round the focus without moving it, so a
-/// dribble's sway does not shake the picture. The window it shows is
-/// always kept inside the frame (no unbaked edge ever shows) and, as far
-/// as it can be, inside [bounds] (the pitch and a little round it).
+/// It eases: [step] moves the scale part of the way to where it is
+/// wanted, by the time passed, and the focus after its aim on a critically
+/// damped spring (as a broadcast camera pans: it never jerks and never
+/// overshoots). The ball may move about a small dead zone round the aim
+/// without moving it, so a dribble's sway does not shake the picture. The
+/// window it shows is always kept inside the frame (no unbaked edge ever
+/// shows) and, as far as it can be, inside [bounds] (the pitch and a
+/// little round it).
 ///
 /// At a scale of 1 it is the identity: the standard framing, pixel for
 /// pixel.
 class ZoomCamera extends ChangeNotifier {
   ZoomCamera();
 
-  /// How long the focus and the scale take to close about two thirds of
-  /// the way (seconds).
-  static const double followLag = 0.42, zoomLag = 0.32;
+  /// How long the scale takes to close about two thirds of the way
+  /// (seconds).
+  static const double zoomLag = 0.45;
+
+  /// The focus spring's stiffness (1/s), across and down the picture.
+  static const double springX = 2.4, springY = 1.8;
 
   /// The share of the visible window the ball may wander from the focus
   /// before the camera follows.
@@ -61,9 +106,17 @@ class ZoomCamera extends ChangeNotifier {
   Offset get focus => _focus;
   Offset _focus = Offset.zero;
   Offset _aim = Offset.zero;
+  double _vx = 0, _vy = 0;
 
   /// Whether the camera shows the standard framing exactly.
   bool get isIdentity => _scale == 1;
+
+  /// The part of the standard framing the camera shows now.
+  Rect get visible => Rect.fromCenter(
+    center: _focus,
+    width: _viewport.width / _scale,
+    height: _viewport.height / _scale,
+  );
 
   /// Sets the frame and the region the window keeps to: a new frame
   /// re-centres the camera.
@@ -72,7 +125,10 @@ class ZoomCamera extends ChangeNotifier {
     final first = _viewport == Size.zero || viewport != _viewport;
     _viewport = viewport;
     _bounds = bounds;
-    if (first) _focus = _aim = viewport.center(Offset.zero);
+    if (first) {
+      _focus = _aim = viewport.center(Offset.zero);
+      _vx = _vy = 0;
+    }
     _focus = clampFocus(_focus, _scale);
     // No notice: a new frame size lays the view out and paints it afresh.
   }
@@ -127,6 +183,7 @@ class ZoomCamera extends ChangeNotifier {
     final want = clampFocus(target, _scale);
     if (snap) {
       _aim = _focus = want;
+      _vx = _vy = 0;
     } else {
       // The dead zone: the aim moves only once the target leaves it, and
       // then only to keep it at its edge.
@@ -140,11 +197,25 @@ class ZoomCamera extends ChangeNotifier {
       );
       // Back to the standard framing: straight for the centre.
       if (targetScale == 1) _aim = _viewport.center(Offset.zero);
-      final k = 1 - math.exp(-d / followLag);
-      _focus = clampFocus(_focus + (_aim - _focus) * k, _scale);
-      if ((_aim - _focus).distance < 0.2) _focus = _aim;
+      // The spring, critically damped: it settles without overshoot.
+      const wx = springX, wy = springY;
+      _vx += (wx * wx * (_aim.dx - _focus.dx) - 2 * wx * _vx) * d;
+      _vy += (wy * wy * (_aim.dy - _focus.dy) - 2 * wy * _vy) * d;
+      final free = Offset(_focus.dx + _vx * d, _focus.dy + _vy * d);
+      final held = clampFocus(free, _scale);
+      // Against the edge of the bounds: no speed carried into it.
+      if (held.dx != free.dx) _vx = 0;
+      if (held.dy != free.dy) _vy = 0;
+      _focus = held;
+      if ((_aim - _focus).distance < 0.2 && _vx * _vx + _vy * _vy < 0.25) {
+        _focus = _aim;
+        _vx = _vy = 0;
+      }
     }
-    if (_scale == 1) _focus = _aim = _viewport.center(Offset.zero);
+    if (_scale == 1) {
+      _focus = _aim = _viewport.center(Offset.zero);
+      _vx = _vy = 0;
+    }
     final moved = _focus != oldF || _scale != oldS;
     if (moved) notifyListeners();
     return _scale != targetScale || _focus != _aim;
@@ -166,28 +237,25 @@ class ZoomCamera extends ChangeNotifier {
   }
 }
 
-/// What the immersive camera wants at a screen second: the point of the
-/// pitch at the centre of the picture (metres) and how close it is.
+/// What the camera wants at a screen second: the point of the pitch at the
+/// centre of the picture (metres) and how close it is.
 typedef CameraShot = ({Offset2 aim, double scale});
 
-/// Where the immersive camera looks, read off the script, as a broadcast
-/// director would call it: in close ([close]) on the ball, led the way
-/// play is going and drawn toward a goal mouth near it; out a little
-/// ([wide]) for a set piece being taken, a goal kick and a counter-attack
-/// (a long ball), so the shape of play reads; right back to the standard
-/// framing while the video referee checks; and in tighter still
-/// ([celebration]) on the scorer as he wheels away after a goal. Pure and
-/// deterministic: the same script and second always make the same shot.
+/// Where the camera looks, read off the script, at the manager's zoom
+/// level: on the ball, led the way play is going and drawn toward a goal
+/// mouth near it; on the scorer as he wheels away after a goal; a little
+/// wider for a long ball (never wider than the whole ground). On a
+/// dangerous attack it pushes in gently ([maxPush] at most over the level:
+/// the ball in or near a box, toward the middle, read a little ahead so
+/// the camera is in as the chance comes) and eases back out after. Pure
+/// and deterministic: the same script, level and second always make the
+/// same shot.
 class CameraDirector {
   CameraDirector(this.script)
     : _celebrations = _celebrationsOf(script),
       _var = [
         for (final v in VarCheckShow.of(script)) (v.checkFrom, v.until),
-      ],
-      _setPieces = [
-        for (final e in script.cutKinds.entries)
-          if (e.value == PitchCutKind.setPiece) e.key,
-      ]..sort();
+      ];
 
   final PitchScript script;
 
@@ -195,18 +263,22 @@ class CameraDirector {
   /// kick-off, and the scorer's actor index.
   final List<({double from, double to, int? scorer})> _celebrations;
   final List<(double, double)> _var;
-  final List<double> _setPieces;
   int _phase = 0;
 
-  /// The camera's magnifications over the standard framing.
-  static const double close = 1.7, wide = 1.3, celebration = 1.9;
+  /// The most the camera pushes in over the manager's level on a
+  /// dangerous attack (added to the level's magnification).
+  static const double maxPush = 0.25;
 
-  /// How long the camera stays out after a set piece's cut, and after a
-  /// goal kick or a long ball is struck (seconds).
-  static const double setPieceHold = 3.2, longBallHold = 1.2;
+  /// How much of [maxPush] the camera keeps on the scorer after a goal.
+  static const double celebrationPush = 0.6;
 
-  /// A ball struck further than this (metres) is a long ball: the camera
-  /// steps out for it.
+  /// How much wider than its level the camera goes for a long ball.
+  static const double widest = 0.86;
+
+  /// How long the camera stays out after a long ball is struck (seconds).
+  static const double longBallHold = 1.2;
+
+  /// A ball struck further than this (metres) is a long ball.
   static const double longBall = 26;
 
   /// How far ahead along a flight the camera looks (share of what is
@@ -217,6 +289,23 @@ class CameraDirector {
   /// Within this many metres of a goal line the camera leans toward the
   /// goal mouth, by up to [goalPull] of the way.
   static const double goalReach = 28, goalPull = 0.35;
+
+  /// The danger's samples a second, and the offsets (seconds) and weights
+  /// it is read over: a little behind, more ahead.
+  static const double _rate = 5;
+  static const List<(double, double)> _taps = [
+    (-0.6, 0.25),
+    (-0.3, 0.6),
+    (0.0, 1.0),
+    (0.4, 1.2),
+    (0.8, 1.2),
+    (1.2, 0.8),
+    (1.6, 0.4),
+  ];
+
+  /// The raw danger by sample ([_rate] a second from the script's start),
+  /// worked out once each.
+  final Map<int, double> _danger = {};
 
   static List<({double from, double to, int? scorer})> _celebrationsOf(
     PitchScript script,
@@ -259,20 +348,25 @@ class CameraDirector {
     return false;
   }
 
-  /// The shot at screen second [t].
-  CameraShot shotAt(double t) {
+  bool _inVar(double t) {
     for (final (a, b) in _var) {
-      if (t >= a && t < b) return (aim: PitchDims.centre, scale: 1);
+      if (t >= a && t < b) return true;
     }
+    return false;
+  }
+
+  /// The shot at screen second [t] for the zoom level's magnification
+  /// [level] (1: the whole ground).
+  CameraShot shotAt(double t, {double level = 1}) {
     for (final c in _celebrations) {
       if (t < c.from || t >= c.to) continue;
       final i = c.scorer;
       if (i == null) break;
       final (p, _) = script.actorAt(i, t);
-      return (aim: _clamp(p), scale: celebration);
+      return (aim: _clamp(p), scale: level + maxPush * celebrationPush);
     }
     final phases = script.ballPhases;
-    if (phases.isEmpty) return (aim: PitchDims.centre, scale: close);
+    if (phases.isEmpty) return (aim: PitchDims.centre, scale: level);
     // From the last lookup: the clock mostly runs forward.
     var i = _phase.clamp(0, phases.length - 1);
     if (phases[i].t0 > t) i = 0;
@@ -304,23 +398,55 @@ class CameraDirector {
       final w = goalPull * (1 - math.max(toLine, 0) / goalReach);
       aim = Offset2.lerp(aim, mouth, w);
     }
-    return (aim: _clamp(aim), scale: _wideAt(t, i) ? wide : close);
+    if (_longAt(t, i)) {
+      return (aim: _clamp(aim), scale: math.max(1.0, level * widest));
+    }
+    return (aim: _clamp(aim), scale: level + maxPush * dangerAt(t));
   }
 
-  bool _wideAt(double t, int phase) {
-    // A set piece being taken.
-    for (final c in _setPieces) {
-      if (c > t) break;
-      if (t - c < setPieceHold) return true;
+  /// How dangerous play is round screen second [t] (0 to 1): the ball in
+  /// or near a box and toward the middle, over the next second and a half
+  /// more than the last. None in a video check, a goal kick or with a
+  /// keeper holding the ball. Pure: read off samples worked out once.
+  double dangerAt(double t) {
+    var sum = 0.0, weights = 0.0;
+    for (final (dt, w) in _taps) {
+      final at = t + dt;
+      if (at < script.start || at > script.totalSeconds) continue;
+      if (dt != 0 && cutBetween(t, at)) continue;
+      final u = (at - script.start) * _rate;
+      final k = u.floor();
+      final f = u - k;
+      sum += w * (_raw(k) * (1 - f) + _raw(k + 1) * f);
+      weights += w;
     }
-    // A goal kick, from the ball going out to a little after it is taken.
+    return weights == 0 ? 0 : (sum / weights).clamp(0.0, 1.0);
+  }
+
+  double _raw(int k) => _danger[k] ??= _rawAt(script.start + k / _rate);
+
+  double _rawAt(double s) {
+    if (s > script.totalSeconds || _inVar(s)) return 0;
     for (final r in script.restarts) {
-      if (r.out > t) break;
-      if (r.kind == PitchRestartKind.goalKick && t < r.taken + longBallHold) {
-        return true;
+      if (r.out > s) break;
+      if (r.kind == PitchRestartKind.goalKick && s < r.taken + longBallHold) {
+        return 0;
       }
     }
-    // A long ball or a counter: this flight or the one just before.
+    final f = script.sample(Duration(microseconds: (s * 1e6).round()));
+    final c = f.ballCarrierId;
+    if (c != null && f.keepers.contains(c)) return 0;
+    final b = f.ball;
+    final toLine = math.min(b.x, PitchDims.length - b.x);
+    final depth = ((27 - toLine) / 10).clamp(0.0, 1.0);
+    final across = ((30 - (b.y - PitchDims.width / 2).abs()) / 10).clamp(
+      0.0,
+      1.0,
+    );
+    return depth * across;
+  }
+
+  bool _longAt(double t, int phase) {
     final phases = script.ballPhases;
     for (var k = phase; k >= 0 && k >= phase - 2; k--) {
       final p = phases[k];

@@ -29,6 +29,7 @@ import 'package:fnm/features/match/pitch/crowd_painter.dart';
 import 'package:fnm/features/match/pitch/match_dressing.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
 import 'package:fnm/features/match/pitch/scene_look.dart';
+import 'package:fnm/features/match/pitch/stadium_looks.dart' show TokenShadows;
 
 part 'stadium_anchors.dart';
 part 'stadium_features.dart';
@@ -1698,11 +1699,40 @@ class StadiumPainter extends CustomPainter {
     final x0 = left ? 0.0 : PitchDims.length;
     double bx(double d) => x0 + dir * d;
     const yf = w / 2 - half, yn = w / 2 + half;
+    final ppm = _ppm(w / 2);
+    // The frame's short flat shadow on the grass, as the men's: the posts
+    // and the bar laid down away from the sun (or the floodlights), one
+    // solid low-alpha shape each, under the net.
+    final shadows = TokenShadows.of(light);
+    final shade = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1.0, 0.12 * ppm)
+      ..strokeCap = StrokeCap.round
+      ..color = Color.fromRGBO(
+        0,
+        0,
+        0,
+        0.14 + shadows.sunAlpha * 0.3 + shadows.towerAlpha * 0.3,
+      );
+    final fall =
+        shadows.sunDirection *
+        (bar *
+            ppm *
+            projection.tilt *
+            0.55 *
+            shadows.sunLength.clamp(0.6, 1.6));
+    final feet = [_p(x0, yf), _p(x0, yn)];
+    canvas.drawPath(
+      _poly([feet[0], feet[0] + fall, feet[1] + fall, feet[1]], close: false),
+      shade,
+    );
     final net = Paint()..color = Colors.white.withValues(alpha: 0.07);
+    // A fine mesh: the same rows and columns the moving net is drawn in
+    // (`NetMesh`), so a ripple moves the lines the net already shows.
     final mesh = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.5
-      ..color = Colors.white.withValues(alpha: 0.24);
+      ..strokeWidth = math.max(0.35, 0.035 * ppm)
+      ..color = Colors.white.withValues(alpha: 0.26);
     // Side panels: the profile closed down to the goal line.
     for (final y in [yf, yn]) {
       canvas.drawPath(
@@ -1727,9 +1757,9 @@ class StadiumPainter extends CustomPainter {
         net,
       );
     }
-    // Mesh: along the profile at intervals across the goal, and across the
-    // back at intervals up it.
-    const cells = 10;
+    // Mesh: along the profile at intervals across the goal, and across it
+    // at intervals along the profile (the roof and the back alike).
+    const cells = 12, rows = 8;
     for (var i = 0; i <= cells; i++) {
       final y = yf + (yn - yf) * i / cells;
       canvas.drawPath(
@@ -1739,14 +1769,26 @@ class StadiumPainter extends CustomPainter {
         mesh,
       );
     }
-    final (dl, _) = profile.last;
-    final (dp, zp) = profile[profile.length - 2];
-    for (var j = 1; j < 4; j++) {
-      final f = j / 4;
-      final d = dl + (dp - dl) * f, z = zp * f;
+    for (var j = 1; j < rows; j++) {
+      final (d, z) = _alongProfile(profile, j / rows);
       canvas.drawLine(_p(bx(d), yf, z), _p(bx(d), yn, z), mesh);
     }
-    final ppm = _ppm(w / 2);
+    // The side netting: upright lines back along the ground, and lines
+    // along it at heights, each under the profile.
+    final depth = profile.map((q) => q.$1).reduce(math.max);
+    for (final y in [yf, yn]) {
+      for (var i = 1; i < 6; i++) {
+        final d = depth * i / 6;
+        final top = _topOfProfile(profile, d);
+        canvas.drawLine(_p(bx(d), y), _p(bx(d), y, top), mesh);
+      }
+      for (var j = 1; j < 5; j++) {
+        final z = bar * j / 5;
+        final back = _backAt(profile, z);
+        if (back <= 0) continue;
+        canvas.drawLine(_p(x0, y, z), _p(bx(back), y, z), mesh);
+      }
+    }
     final gold = dressing.isFinal;
     final old = style == GoalStyle.oldGround;
     final frame = Paint()
@@ -1797,10 +1839,88 @@ class StadiumPainter extends CustomPainter {
       case GoalStyle.square:
         break;
     }
-    canvas.drawPath(
-      _poly(goalMouth(projection, left: left), close: false),
-      frame,
-    );
+    // The frame with a little depth: its back edge a shade darker, a hair
+    // behind the line, then its white face on the line itself.
+    final back = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = frame.strokeWidth
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = Color.lerp(frame.color, const Color(0xFF5C6266), 0.45)!;
+    const edge = 0.1;
+    canvas
+      ..drawPath(
+        _poly([
+          _p(bx(edge), yf),
+          _p(bx(edge), yf, bar),
+          _p(bx(edge), yn, bar),
+          _p(bx(edge), yn),
+        ], close: false),
+        back,
+      )
+      ..drawPath(
+        _poly(goalMouth(projection, left: left), close: false),
+        frame,
+      );
+  }
+
+  /// The point [s] (0 to 1) of the way along a goal's [profile], by its
+  /// length: (metres behind the line, metres up).
+  static (double, double) _alongProfile(
+    List<(double, double)> profile,
+    double s,
+  ) {
+    var total = 0.0;
+    for (var i = 1; i < profile.length; i++) {
+      final (da, za) = profile[i - 1];
+      final (db, zb) = profile[i];
+      total += math.sqrt((db - da) * (db - da) + (zb - za) * (zb - za));
+    }
+    var at = s * total;
+    for (var i = 1; i < profile.length; i++) {
+      final (da, za) = profile[i - 1];
+      final (db, zb) = profile[i];
+      final seg = math.sqrt((db - da) * (db - da) + (zb - za) * (zb - za));
+      if (at <= seg || i == profile.length - 1) {
+        final f = seg <= 0 ? 0.0 : (at / seg).clamp(0.0, 1.0);
+        return (da + (db - da) * f, za + (zb - za) * f);
+      }
+      at -= seg;
+    }
+    return profile.last;
+  }
+
+  /// The height of a goal's [profile] [d] metres behind the line (its
+  /// highest there).
+  static double _topOfProfile(List<(double, double)> profile, double d) {
+    var top = 0.0;
+    for (var i = 1; i < profile.length; i++) {
+      final (da, za) = profile[i - 1];
+      final (db, zb) = profile[i];
+      final lo = math.min(da, db), hi = math.max(da, db);
+      if (d < lo - 1e-9 || d > hi + 1e-9) continue;
+      final z = hi - lo < 1e-9
+          ? math.max(za, zb)
+          : za + (zb - za) * ((d - da) / (db - da));
+      top = math.max(top, z);
+    }
+    return top;
+  }
+
+  /// How far behind the line a goal's [profile] reaches at height [z].
+  static double _backAt(List<(double, double)> profile, double z) {
+    var back = 0.0;
+    for (var i = 1; i < profile.length; i++) {
+      final (da, za) = profile[i - 1];
+      final (db, zb) = profile[i];
+      final lo = math.min(za, zb), hi = math.max(za, zb);
+      if (z < lo - 1e-9 || z > hi + 1e-9) continue;
+      final d = hi - lo < 1e-9
+          ? math.max(da, db)
+          : da + (db - da) * ((z - za) / (zb - za));
+      back = math.max(back, d);
+    }
+    return back;
   }
 
   /// The goal mouth's frame on screen, on the goal line itself: the far

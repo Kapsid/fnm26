@@ -20212,12 +20212,6 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get pitchViewClassic => 'Klassisk visning';
-
-  @override
-  String get pitchViewImmersive => 'Oppslukende visning';
-
-  @override
   String get settingsMatchViewTitle => 'Kampvisning';
 
   @override
@@ -20225,10 +20219,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get settingsPitchViewLabel => 'Zoom';
-
-  @override
-  String get settingsPitchViewHint =>
-      'Klassisk viser hele banen. Oppslukende følger ballen på nært hold.';
 
   @override
   String get settingsPitchPlayersLabel => 'Spillere';
