@@ -5456,7 +5456,6 @@
   "studioCardsRibbonMostCapped": "Eniten maaotteluita",
   "studioCardsRibbonCentury": "Sata maaottelua",
   "studioCardsRibbonInternational": "Maajoukkueessa vuodesta {year}",
-  "studioCardsRibbonProspect": "Tulevaisuuden lupaus"
-  },
+  "studioCardsRibbonProspect": "Tulevaisuuden lupaus",
   "financesNaturalisationBuildingBonus": "Rakennuksen bonus +{percent} % tarjouksen todennäköisyyteen. Hiipuu ilman rahoitusta."
 }

@@ -5456,7 +5456,6 @@
   "studioCardsRibbonMostCapped": "歴代最多出場",
   "studioCardsRibbonCentury": "100試合出場",
   "studioCardsRibbonInternational": "{year}年から代表",
-  "studioCardsRibbonProspect": "未来の星"
-  },
+  "studioCardsRibbonProspect": "未来の星",
   "financesNaturalisationBuildingBonus": "施設ボーナス: オファー確率+{percent}%。資金がないと低下します。"
 }

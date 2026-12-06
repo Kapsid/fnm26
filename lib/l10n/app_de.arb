@@ -5456,7 +5456,6 @@
   "studioCardsRibbonMostCapped": "Rekordnationalspieler",
   "studioCardsRibbonCentury": "Hundert Länderspiele",
   "studioCardsRibbonInternational": "Nationalspieler seit {year}",
-  "studioCardsRibbonProspect": "Einer für die Zukunft"
-  },
+  "studioCardsRibbonProspect": "Einer für die Zukunft",
   "financesNaturalisationBuildingBonus": "Gebäudebonus +{percent}% auf die Angebotschance. Sinkt ohne Finanzierung."
 }

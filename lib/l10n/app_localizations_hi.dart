@@ -21501,4 +21501,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'भविष्य का सितारा';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'इमारत बोनस: पेशकश की संभावना में +$percent%. फंडिंग के बिना घटता है.';
+  }
 }

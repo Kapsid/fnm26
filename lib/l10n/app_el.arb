@@ -5456,7 +5456,6 @@
   "studioCardsRibbonMostCapped": "Περισσότερες συμμετοχές",
   "studioCardsRibbonCentury": "Εκατό συμμετοχές",
   "studioCardsRibbonInternational": "Διεθνής από το {year}",
-  "studioCardsRibbonProspect": "Ένας για το μέλλον"
-  },
+  "studioCardsRibbonProspect": "Ένας για το μέλλον",
   "financesNaturalisationBuildingBonus": "Μπόνους κτιρίου +{percent}% στην πιθανότητα προσφοράς. Μειώνεται χωρίς χρηματοδότηση."
 }

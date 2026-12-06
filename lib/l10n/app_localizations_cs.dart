@@ -21987,4 +21987,9 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'Příslib do budoucna';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Bonus budovy +$percent% k šanci na nabídku. Bez financování slábne.';
+  }
 }

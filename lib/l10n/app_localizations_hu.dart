@@ -21547,4 +21547,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'A jövő ígérete';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Épületbónusz: +$percent% az ajánlat esélyére. Finanszírozás nélkül csökken.';
+  }
 }

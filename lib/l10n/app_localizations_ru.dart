@@ -21885,4 +21885,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'Надежда на будущее';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Бонус здания +$percent% к шансу предложения. Снижается без финансирования.';
+  }
 }

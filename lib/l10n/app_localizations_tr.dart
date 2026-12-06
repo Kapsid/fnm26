@@ -21509,4 +21509,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'Geleceğin yıldızı';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Bina bonusu: teklif şansına +%$percent. Fon verilmezse azalır.';
+  }
 }

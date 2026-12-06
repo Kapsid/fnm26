@@ -5456,7 +5456,6 @@
   "studioCardsRibbonMostCapped": "Más internacional",
   "studioCardsRibbonCentury": "Cien partidos",
   "studioCardsRibbonInternational": "Internacional desde {year}",
-  "studioCardsRibbonProspect": "Uno para el futuro"
-  },
+  "studioCardsRibbonProspect": "Uno para el futuro",
   "financesNaturalisationBuildingBonus": "Bonus del edificio +{percent}% a la probabilidad de oferta. Se reduce sin financiación."
 }

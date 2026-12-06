@@ -5456,7 +5456,6 @@
   "studioCardsRibbonMostCapped": "Flest landskampe",
   "studioCardsRibbonCentury": "Hundrede landskampe",
   "studioCardsRibbonInternational": "Landsholdsspiller siden {year}",
-  "studioCardsRibbonProspect": "En til fremtiden"
-  },
+  "studioCardsRibbonProspect": "En til fremtiden",
   "financesNaturalisationBuildingBonus": "Bygningsbonus +{percent} % til chancen for et tilbud. Falder uden finansiering."
 }

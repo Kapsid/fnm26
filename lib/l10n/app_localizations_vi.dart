@@ -21444,4 +21444,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'Ngôi sao tương lai';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Thưởng công trình +$percent% cơ hội nhận đề nghị. Giảm dần nếu không cấp vốn.';
+  }
 }

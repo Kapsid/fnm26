@@ -33005,6 +33005,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One for the future'**
   String get studioCardsRibbonProspect;
+
+  /// Federation finances, Naturalisation building tile: what its level adds to the cycle's naturalisation offer chance, and that it decays without funding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building bonus +{percent}% to offer chance. Fades if left unfunded.'**
+  String financesNaturalisationBuildingBonus(int percent);
 }
 
 class _AppLocalizationsDelegate

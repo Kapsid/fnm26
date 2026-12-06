@@ -5456,7 +5456,6 @@
   "studioCardsRibbonMostCapped": "Flest landskamper",
   "studioCardsRibbonCentury": "Hundra landskamper",
   "studioCardsRibbonInternational": "Landslagsspelare sedan {year}",
-  "studioCardsRibbonProspect": "En för framtiden"
-  },
+  "studioCardsRibbonProspect": "En för framtiden",
   "financesNaturalisationBuildingBonus": "Byggnadsbonus +{percent}% på chansen till ett erbjudande. Minskar utan finansiering."
 }

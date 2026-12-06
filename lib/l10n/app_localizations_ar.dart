@@ -21930,4 +21930,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'موهبة المستقبل';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'مكافأة المبنى +$percent% لفرصة العروض. تتراجع دون تمويل.';
+  }
 }

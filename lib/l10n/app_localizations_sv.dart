@@ -21598,4 +21598,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'En för framtiden';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Byggnadsbonus +$percent% på chansen till ett erbjudande. Minskar utan finansiering.';
+  }
 }

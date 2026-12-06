@@ -20886,4 +20886,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => '미래의 스타';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return '시설 보너스: 제안 확률 +$percent%. 자금이 없으면 줄어듭니다.';
+  }
 }

@@ -5456,7 +5456,6 @@
   "studioCardsRibbonMostCapped": "Rekordzista występów",
   "studioCardsRibbonCentury": "Sto występów",
   "studioCardsRibbonInternational": "Reprezentant od {year}",
-  "studioCardsRibbonProspect": "Nadzieja na przyszłość"
-  },
+  "studioCardsRibbonProspect": "Nadzieja na przyszłość",
   "financesNaturalisationBuildingBonus": "Premia budynku +{percent}% do szansy na ofertę. Słabnie bez finansowania."
 }

@@ -5456,7 +5456,6 @@
   "studioCardsRibbonMostCapped": "Рекордсмен за матчами",
   "studioCardsRibbonCentury": "Сто матчів",
   "studioCardsRibbonInternational": "У збірній з {year}",
-  "studioCardsRibbonProspect": "Надія на майбутнє"
-  },
+  "studioCardsRibbonProspect": "Надія на майбутнє",
   "financesNaturalisationBuildingBonus": "Бонус будівлі +{percent}% до шансу пропозиції. Слабшає без фінансування."
 }

@@ -21810,4 +21810,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get studioCardsRibbonProspect => 'Nadzieja na przyszłość';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Premia budynku +$percent% do szansy na ofertę. Słabnie bez finansowania.';
+  }
 }

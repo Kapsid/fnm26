@@ -5456,7 +5456,6 @@
   "studioCardsRibbonMostCapped": "Rekorder po nastupima",
   "studioCardsRibbonCentury": "Sto nastupa",
   "studioCardsRibbonInternational": "Reprezentativac od {year}",
-  "studioCardsRibbonProspect": "Nada za budućnost"
-  },
+  "studioCardsRibbonProspect": "Nada za budućnost",
   "financesNaturalisationBuildingBonus": "Бонус зграде +{percent}% на шансу за понуду. Слаби без финансирања."
 }

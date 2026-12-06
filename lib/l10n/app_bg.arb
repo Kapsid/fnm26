@@ -5456,7 +5456,6 @@
   "studioCardsRibbonMostCapped": "Рекордьор по мачове",
   "studioCardsRibbonCentury": "Сто мача",
   "studioCardsRibbonInternational": "Национал от {year}",
-  "studioCardsRibbonProspect": "Надежда за бъдещето"
-  },
+  "studioCardsRibbonProspect": "Надежда за бъдещето",
   "financesNaturalisationBuildingBonus": "Бонус от сградата +{percent}% към шанса за оферта. Намалява без финансиране."
 }

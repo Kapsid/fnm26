@@ -5456,7 +5456,6 @@
   "studioCardsRibbonMostCapped": "역대 최다 출전",
   "studioCardsRibbonCentury": "100경기 출전",
   "studioCardsRibbonInternational": "{year}년부터 국가대표",
-  "studioCardsRibbonProspect": "미래의 스타"
-  },
+  "studioCardsRibbonProspect": "미래의 스타",
   "financesNaturalisationBuildingBonus": "시설 보너스: 제안 확률 +{percent}%. 자금이 없으면 줄어듭니다."
 }
