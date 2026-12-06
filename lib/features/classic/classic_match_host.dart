@@ -31,6 +31,8 @@ import 'package:fnm/features/classic/scenes/classic_scene.dart';
 import 'package:fnm/features/federation/national_stadium_providers.dart'
     show groundWorksProvider;
 import 'package:fnm/features/hub/hub_providers.dart' show hubDataProvider;
+import 'package:fnm/features/match/broadcast_look.dart'
+    show BroadcastBugStyle, RetroFilterLevel;
 import 'package:fnm/features/match/live_group_table.dart';
 import 'package:fnm/features/match/live_match_season.dart';
 import 'package:fnm/features/match/match_providers.dart';
@@ -40,6 +42,8 @@ import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
 import 'package:fnm/features/match/same_day_providers.dart';
 import 'package:fnm/features/match/score_bug_theme.dart'
     show ScoreBugTheme, ScoreBugThemeKind, matchScoreBugThemeProvider;
+import 'package:fnm/features/studio/studio_broadcast.dart'
+    show broadcastBugStyleProvider, retroFilterProvider;
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -361,6 +365,10 @@ List<Override> classicMatchOverrides({
   // A European edition's banner (see [classicOccasionLabel]); the world's
   // fixtures name themselves.
   matchOccasionLabelProvider.overrideWithValue(occasion),
+  // The Studio's broadcast look never dresses a Classic match: its own
+  // period graphics stay as they are (owner, 2026-12-06).
+  broadcastBugStyleProvider.overrideWithValue(BroadcastBugStyle.modern),
+  retroFilterProvider.overrideWithValue(RetroFilterLevel.off),
   // The match, and the season it commits to.
   matchPreviewProvider(kClassicCareerId).overrideWith((ref) async => preview),
   liveMatchSeasonProvider.overrideWithValue(season),
