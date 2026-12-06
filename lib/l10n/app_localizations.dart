@@ -32801,6 +32801,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your senior and youth sides wear these in the 2D match, on this device only. Classic Cups keep their historical kits.'**
   String get studioKitsBlurb;
+
+  /// Federation finances, Naturalisation building tile: what its level adds to the cycle's naturalisation offer chance, and that it decays without funding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building bonus +{percent}% to offer chance. Fades if left unfunded.'**
+  String financesNaturalisationBuildingBonus(int percent);
 }
 
 class _AppLocalizationsDelegate

@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "Käytössä: maan omat peliasut",
   "studioKitsReset": "Maan omat peliasut",
   "studioKitsNoNation": "Aloita ura suunnitellaksesi maasi peliasut.",
-  "studioKitsBlurb": "A-maajoukkue ja nuorisojoukkueet käyttävät niitä 2D-ottelussa, vain tällä laitteella. Klassiset cupit pitävät historialliset peliasunsa."
+  "studioKitsBlurb": "A-maajoukkue ja nuorisojoukkueet käyttävät niitä 2D-ottelussa, vain tällä laitteella. Klassiset cupit pitävät historialliset peliasunsa.",
+  "financesNaturalisationBuildingBonus": "Rakennuksen bonus +{percent} % tarjouksen todennäköisyyteen. Hiipuu ilman rahoitusta."
 }

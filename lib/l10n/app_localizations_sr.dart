@@ -21852,4 +21852,9 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Носе их ваша сениорска и млађе репрезентације у 2D утакмици, само на овом уређају. Класични купови задржавају историјске дресове.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Бонус зграде +$percent% на шансу за понуду. Слаби без финансирања.';
+  }
 }

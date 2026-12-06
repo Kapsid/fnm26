@@ -294,15 +294,71 @@ abstract final class FederationFinance {
   static double injuryFactor(int invested) =>
       1 - min(0.7, invested / 20000000 * 0.6);
 
-  /// The probability that a foreign player offers to naturalise this cycle,
-  /// from the euros invested in the Naturalisation Office. A small base chance
-  /// even with no spend, rising to ~75% at full investment. The curve is
-  /// concave (exponent < 1), so even a modest investment already lifts the
-  /// chance noticeably rather than needing a near-maximum spend to matter.
-  static double naturalizationChance(int invested) => min(
-    0.78,
-    0.08 + pow(invested / 40000000, 0.7).toDouble() * 0.67,
+  /// The probability, per roll, that a foreign player offers to naturalise
+  /// this cycle. The cycle makes two rolls and stops at the first success, so
+  /// this is derived from [naturalizationCycleChance], the chance of at least
+  /// one offer in the cycle, which is the figure the manager is shown:
+  /// `1 - (1 - perRoll)^2 == cycleChance`.
+  static double naturalizationChance(int invested, {int buildingLevel = 1}) =>
+      1 -
+      sqrt(
+        1 - naturalizationCycleChance(invested, buildingLevel: buildingLevel),
+      );
+
+  /// The chance of a naturalisation offer in a cycle: this cycle's spend in
+  /// the Naturalisation Office plus the standing of its building.
+  ///
+  /// Spend part: [naturalizationBaseChance] + [naturalizationSpendWeight] x
+  /// sqrt(invested / 40M), concave so a modest spend already matters. Building
+  /// part: [naturalizationBuildingBonus] of [buildingLevel], which the caller
+  /// takes from the money kept up in PREVIOUS cycles (this cycle's slider is
+  /// already counted in the spend part). Capped at [naturalizationMaxChance].
+  ///
+  /// | building | €0  | €10M | €20M | €40M |
+  /// |----------|-----|------|------|------|
+  /// | L1       | 10% | 43%  | 56%  | 75%  |
+  /// | L4       | 21% | 53%  | 66%  | 86%  |
+  /// | L6       | 28% | 60%  | 73%  | 90%  |
+  /// | L7+      | 30% | 63%  | 76%  | 90%  |
+  static double naturalizationCycleChance(
+    int invested, {
+    int buildingLevel = 1,
+  }) {
+    final spend = (invested / maxInvestPerDepartment).clamp(0.0, 1.0);
+    return min(
+      naturalizationMaxChance,
+      naturalizationBaseChance +
+          sqrt(spend) * naturalizationSpendWeight +
+          naturalizationBuildingBonus(buildingLevel),
+    );
+  }
+
+  /// The cycle's offer chance with no spend and a level-1 building.
+  static const double naturalizationBaseChance = 0.10;
+
+  /// What a full (€40M) cycle's spend adds to [naturalizationBaseChance].
+  static const double naturalizationSpendWeight = 0.65;
+
+  /// What each building level above the first adds to the cycle's chance...
+  static const double naturalizationBonusPerLevel = 0.035;
+
+  /// ...up to this much (reached at level 7).
+  static const double naturalizationMaxBuildingBonus = 0.20;
+
+  /// The most a cycle's offer chance can be, however much is spent and built.
+  static const double naturalizationMaxChance = 0.90;
+
+  /// The Naturalisation building's addition to a cycle's offer chance at
+  /// [level] (1 to [FederationBuildings.maxLevel]): nothing at level 1.
+  static double naturalizationBuildingBonus(int level) => min(
+    naturalizationMaxBuildingBonus,
+    max(0, level - 1) * naturalizationBonusPerLevel,
   );
+
+  /// How many overall points above the age ceiling (see
+  /// `naturalizationCeiling`) an ordinary candidate may be, from the
+  /// Naturalisation building's [level]: one per three levels (+3 at level 9).
+  static int naturalizationCeilingBonus(int level) => max(0, level) ~/ 3;
 
   /// Extra board patience (in reputation-equivalent points) bought by investing
   /// in Board Relations this cycle — it lifts the manager's standing in the
@@ -314,9 +370,11 @@ abstract final class FederationFinance {
 
 /// The federation's long-term infrastructure, expressed as a "building" per
 /// department whose LEVEL grows with the total euros ploughed into it across
-/// every cycle of the save. Purely a read model over the investment history —
-/// it visualises accumulated commitment (the thing a single cycle's slider
-/// can't show) without changing the per-cycle effect curves.
+/// every cycle of the save. A read model over the investment history: it
+/// visualises accumulated commitment (the thing a single cycle's slider
+/// can't show). The Naturalisation building also adds to the cycle's offer
+/// chance and candidate quality (see
+/// [FederationFinance.naturalizationCycleChance]).
 abstract final class FederationBuildings {
   /// Euros of *maintained* investment that separate one building level from the
   /// next — reached in a couple of well-funded cycles, so infrastructure grows
@@ -345,6 +403,12 @@ abstract final class FederationBuildings {
     }
     return effective.round();
   }
+
+  /// A building's level as it stood going INTO [cycle]: from the money kept
+  /// up in every cycle before it, so that cycle's own spend is not counted
+  /// (level 1 for the opening cycle).
+  static int levelBefore(Map<int, int> spendByCycle, int cycle) =>
+      levelFor(maintainedEuros(spendByCycle, cycle - 1));
 
   /// The building level for [cumulativeEuros] poured into a department over the
   /// save so far — level 1 from the first euro, one level per [eurosPerLevel].

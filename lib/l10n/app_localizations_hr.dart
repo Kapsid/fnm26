@@ -21832,4 +21832,9 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Nose ih vaša seniorska i mlade reprezentacije u 2D utakmici, samo na ovom uređaju. Klasični kupovi zadržavaju povijesne dresove.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Bonus zgrade +$percent% na šansu za ponudu. Slabi bez financiranja.';
+  }
 }

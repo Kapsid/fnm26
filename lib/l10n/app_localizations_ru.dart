@@ -21768,4 +21768,9 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Её носят ваши основная и молодёжные сборные в 2D-матче, только на этом устройстве. Классические кубки сохраняют исторические формы.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Бонус здания +$percent% к шансу предложения. Снижается без финансирования.';
+  }
 }

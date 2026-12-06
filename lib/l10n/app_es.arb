@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "En uso: las equipaciones de la selección",
   "studioKitsReset": "Equipaciones de la selección",
   "studioKitsNoNation": "Empieza una carrera para diseñar las equipaciones de tu selección.",
-  "studioKitsBlurb": "Tus selecciones absoluta y juveniles las llevan en el partido 2D, solo en este dispositivo. Las Copas clásicas conservan sus equipaciones históricas."
+  "studioKitsBlurb": "Tus selecciones absoluta y juveniles las llevan en el partido 2D, solo en este dispositivo. Las Copas clásicas conservan sus equipaciones históricas.",
+  "financesNaturalisationBuildingBonus": "Bonus del edificio +{percent}% a la probabilidad de oferta. Se reduce sin financiación."
 }

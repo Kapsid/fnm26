@@ -21481,4 +21481,9 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Ditt A-lag och dina ungdomslag bär dem i 2D-matchen, bara på den här enheten. Klassiska turneringar behåller sina historiska matchställ.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Byggnadsbonus +$percent% på chansen till ett erbjudande. Minskar utan finansiering.';
+  }
 }

@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "사용 중: 대표팀 고유 유니폼",
   "studioKitsReset": "대표팀 고유 유니폼",
   "studioKitsNoNation": "대표팀 유니폼을 디자인하려면 커리어를 시작하세요.",
-  "studioKitsBlurb": "성인 대표팀과 연령별 대표팀이 2D 경기에서 입습니다(이 기기에서만). 클래식 컵은 역사적인 유니폼을 유지합니다."
+  "studioKitsBlurb": "성인 대표팀과 연령별 대표팀이 2D 경기에서 입습니다(이 기기에서만). 클래식 컵은 역사적인 유니폼을 유지합니다.",
+  "financesNaturalisationBuildingBonus": "시설 보너스: 제안 확률 +{percent}%. 자금이 없으면 줄어듭니다."
 }

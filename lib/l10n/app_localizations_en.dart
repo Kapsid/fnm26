@@ -21521,4 +21521,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Your senior and youth sides wear these in the 2D match, on this device only. Classic Cups keep their historical kits.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Building bonus +$percent% to offer chance. Fades if left unfunded.';
+  }
 }

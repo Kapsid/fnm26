@@ -33043,5 +33043,14 @@
   "studioKitsBlurb": "Your senior and youth sides wear these in the 2D match, on this device only. Classic Cups keep their historical kits.",
   "@studioKitsBlurb": {
     "description": "Studio, Kits tab: where the designed kits are worn."
+  },
+  "financesNaturalisationBuildingBonus": "Building bonus +{percent}% to offer chance. Fades if left unfunded.",
+  "@financesNaturalisationBuildingBonus": {
+    "description": "Federation finances, Naturalisation building tile: what its level adds to the cycle's naturalisation offer chance, and that it decays without funding.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   }
 }

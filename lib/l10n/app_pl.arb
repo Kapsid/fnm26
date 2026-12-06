@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "W użyciu: własne stroje reprezentacji",
   "studioKitsReset": "Własne stroje reprezentacji",
   "studioKitsNoNation": "Rozpocznij karierę, aby zaprojektować stroje swojej reprezentacji.",
-  "studioKitsBlurb": "Noszą je twoja pierwsza reprezentacja i młodzieżówki w meczu 2D, tylko na tym urządzeniu. Klasyczne puchary zachowują historyczne stroje."
+  "studioKitsBlurb": "Noszą je twoja pierwsza reprezentacja i młodzieżówki w meczu 2D, tylko na tym urządzeniu. Klasyczne puchary zachowują historyczne stroje.",
+  "financesNaturalisationBuildingBonus": "Premia budynku +{percent}% do szansy na ofertę. Słabnie bez finansowania."
 }

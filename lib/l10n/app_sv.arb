@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "Används: landets egna matchställ",
   "studioKitsReset": "Landets egna matchställ",
   "studioKitsNoNation": "Starta en karriär för att designa ditt lands matchställ.",
-  "studioKitsBlurb": "Ditt A-lag och dina ungdomslag bär dem i 2D-matchen, bara på den här enheten. Klassiska turneringar behåller sina historiska matchställ."
+  "studioKitsBlurb": "Ditt A-lag och dina ungdomslag bär dem i 2D-matchen, bara på den här enheten. Klassiska turneringar behåller sina historiska matchställ.",
+  "financesNaturalisationBuildingBonus": "Byggnadsbonus +{percent}% på chansen till ett erbjudande. Minskar utan finansiering."
 }

@@ -21392,4 +21392,9 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'A ve genç milli takımların bunları 2D maçta giyer, yalnızca bu cihazda. Klasik Kupalar tarihî formalarını korur.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Bina bonusu: teklif şansına +%$percent. Fon verilmezse azalır.';
+  }
 }

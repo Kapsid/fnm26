@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "Kullanımda: milli takımın kendi formaları",
   "studioKitsReset": "Milli takımın kendi formaları",
   "studioKitsNoNation": "Milli takımının formalarını tasarlamak için bir kariyer başlat.",
-  "studioKitsBlurb": "A ve genç milli takımların bunları 2D maçta giyer, yalnızca bu cihazda. Klasik Kupalar tarihî formalarını korur."
+  "studioKitsBlurb": "A ve genç milli takımların bunları 2D maçta giyer, yalnızca bu cihazda. Klasik Kupalar tarihî formalarını korur.",
+  "financesNaturalisationBuildingBonus": "Bina bonusu: teklif şansına +%{percent}. Fon verilmezse azalır."
 }

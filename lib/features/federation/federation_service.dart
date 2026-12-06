@@ -259,6 +259,21 @@ typedef DepartmentBuilding = ({
   double progress,
 });
 
+/// The Naturalisation building's level going into the current cycle: from
+/// the money kept up in the cycles before it, the level that adds to this
+/// cycle's offer chance (see [FederationFinance.naturalizationCycleChance]).
+final AutoDisposeFutureProviderFamily<int, int>
+naturalisationBuildingLevelProvider = FutureProvider.autoDispose
+    .family<int, int>((ref, careerId) async {
+      final repo = ref.watch(careerRepositoryProvider);
+      final career = await repo.byId(careerId);
+      if (career == null) return 1;
+      final invests = await repo.investments(careerId);
+      return FederationBuildings.levelBefore({
+        for (final e in invests.entries) e.key: e.value.naturalization,
+      }, career.cyclePointer);
+    });
+
 /// The four federation buildings with their levels, derived from the whole
 /// investment history — the "long-term impact" view the sliders can't show.
 final AutoDisposeFutureProviderFamily<List<DepartmentBuilding>, int>

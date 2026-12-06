@@ -20771,4 +20771,9 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       '성인 대표팀과 연령별 대표팀이 2D 경기에서 입습니다(이 기기에서만). 클래식 컵은 역사적인 유니폼을 유지합니다.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return '시설 보너스: 제안 확률 +$percent%. 자금이 없으면 줄어듭니다.';
+  }
 }

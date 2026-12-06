@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "Utilisé : les maillots de la nation",
   "studioKitsReset": "Maillots de la nation",
   "studioKitsNoNation": "Commencez une carrière pour dessiner les maillots de votre nation.",
-  "studioKitsBlurb": "Vos équipes A et de jeunes les portent dans le match 2D, sur cet appareil uniquement. Les Coupes classiques gardent leurs maillots historiques."
+  "studioKitsBlurb": "Vos équipes A et de jeunes les portent dans le match 2D, sur cet appareil uniquement. Les Coupes classiques gardent leurs maillots historiques.",
+  "financesNaturalisationBuildingBonus": "Bonus du bâtiment +{percent} % sur les chances d’offre. Il s’érode sans financement."
 }

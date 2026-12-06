@@ -21521,4 +21521,9 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Suot ito ng senior at youth na koponan mo sa 2D na laban, sa device na ito lang. Pinananatili ng Classic Cups ang kanilang makasaysayang uniporme.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Bonus ng gusali +$percent% sa tsansa ng alok. Humihina kapag walang pondo.';
+  }
 }

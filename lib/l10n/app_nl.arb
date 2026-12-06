@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "In gebruik: de eigen tenues van het land",
   "studioKitsReset": "Eigen tenues van het land",
   "studioKitsNoNation": "Begin een carrière om de tenues van je land te ontwerpen.",
-  "studioKitsBlurb": "Je A-ploeg en jeugdploegen dragen ze in de 2D-wedstrijd, alleen op dit apparaat. Klassieke Cups houden hun historische tenues."
+  "studioKitsBlurb": "Je A-ploeg en jeugdploegen dragen ze in de 2D-wedstrijd, alleen op dit apparaat. Klassieke Cups houden hun historische tenues.",
+  "financesNaturalisationBuildingBonus": "Gebouwbonus +{percent}% op de kans op een aanbod. Neemt af zonder financiering."
 }

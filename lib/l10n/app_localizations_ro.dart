@@ -21928,4 +21928,9 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Naționala mare și cele de tineret le poartă în meciul 2D, doar pe acest dispozitiv. Cupele clasice își păstrează echipamentele istorice.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Bonusul clădirii +$percent% la șansa unei oferte. Scade fără finanțare.';
+  }
 }

@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "I bruk: landets egne drakter",
   "studioKitsReset": "Landets egne drakter",
   "studioKitsNoNation": "Start en karriere for å designe landets drakter.",
-  "studioKitsBlurb": "A-laget og ungdomslagene dine bruker dem i 2D-kampen, bare på denne enheten. Klassiske turneringer beholder sine historiske drakter."
+  "studioKitsBlurb": "A-laget og ungdomslagene dine bruker dem i 2D-kampen, bare på denne enheten. Klassiske turneringer beholder sine historiske drakter.",
+  "financesNaturalisationBuildingBonus": "Bygningsbonus +{percent} % på sjansen for et tilbud. Faller uten finansiering."
 }

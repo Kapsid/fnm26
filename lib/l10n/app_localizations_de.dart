@@ -21648,4 +21648,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Deine A- und Jugendteams tragen sie im 2D-Spiel, nur auf diesem Gerät. Die Klassiker-Turniere behalten ihre historischen Trikots.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Gebäudebonus +$percent% auf die Angebotschance. Sinkt ohne Finanzierung.';
+  }
 }

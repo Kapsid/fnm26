@@ -20715,4 +20715,9 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'A代表とユース代表が2D試合で着用します（この端末のみ）。クラシックカップは歴史的なユニフォームのままです。';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return '施設ボーナス: オファー確率+$percent%。資金がないと低下します。';
+  }
 }

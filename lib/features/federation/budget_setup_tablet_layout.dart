@@ -61,6 +61,8 @@ class _BudgetSetupTabletLayout extends StatelessWidget {
                     stepLevels: kTabletBudgetStepLevels,
                     // Said once, on the right.
                     showEffects: false,
+                    naturalisationBuildingLevel:
+                        state._naturalisationBuildingLevel,
                   ),
                 ],
               ),
@@ -91,7 +93,11 @@ class _BudgetSetupTabletLayout extends StatelessWidget {
                       Panel(
                         key: BudgetSetupScreen.effectsKey,
                         title: l.budgetEffectsTitle,
-                        child: _EffectsList(alloc: budget.alloc),
+                        child: _EffectsList(
+                          alloc: budget.alloc,
+                          naturalisationBuildingLevel:
+                              state._naturalisationBuildingLevel,
+                        ),
                       ),
                     ],
                   ),
@@ -110,9 +116,15 @@ class _BudgetSetupTabletLayout extends StatelessWidget {
 /// What each department's money buys this cycle, live as the sliders move:
 /// the same words the phone prints under each slider.
 class _EffectsList extends StatelessWidget {
-  const _EffectsList({required this.alloc});
+  const _EffectsList({
+    required this.alloc,
+    required this.naturalisationBuildingLevel,
+  });
 
   final FederationInvestment alloc;
+
+  /// The Naturalisation building's level going into the cycle.
+  final int naturalisationBuildingLevel;
 
   @override
   Widget build(BuildContext context) {
@@ -142,12 +154,26 @@ class _EffectsList extends StatelessWidget {
     );
   }
 
-  Widget _line(AppLocalizations l, Department d, int euros) => Text(
-    euros <= 0 ? l.deptEffectNone : DepartmentEffect.describe(l, d, euros),
-    key: ValueKey('budget.effect.${d.name}'),
-    style: AppTypography.labelSmall.copyWith(
-      color: euros > 0 ? AppColors.positive : AppColors.onSurfaceVariant,
-      fontWeight: euros > 0 ? FontWeight.w700 : null,
-    ),
-  );
+  Widget _line(AppLocalizations l, Department d, int euros) {
+    final on = DepartmentEffect.hasEffect(
+      d,
+      euros,
+      naturalisationBuildingLevel: naturalisationBuildingLevel,
+    );
+    return Text(
+      on
+          ? DepartmentEffect.describe(
+              l,
+              d,
+              euros,
+              naturalisationBuildingLevel: naturalisationBuildingLevel,
+            )
+          : l.deptEffectNone,
+      key: ValueKey('budget.effect.${d.name}'),
+      style: AppTypography.labelSmall.copyWith(
+        color: on ? AppColors.positive : AppColors.onSurfaceVariant,
+        fontWeight: on ? FontWeight.w700 : null,
+      ),
+    );
+  }
 }

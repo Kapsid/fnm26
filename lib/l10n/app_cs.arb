@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "Používá se: vlastní dresy reprezentace",
   "studioKitsReset": "Vlastní dresy reprezentace",
   "studioKitsNoNation": "Začněte kariéru a navrhněte dresy své reprezentace.",
-  "studioKitsBlurb": "Nosí je vaše seniorská i mládežnické reprezentace ve 2D zápase, jen na tomto zařízení. Klasické poháry si nechávají historické dresy."
+  "studioKitsBlurb": "Nosí je vaše seniorská i mládežnické reprezentace ve 2D zápase, jen na tomto zařízení. Klasické poháry si nechávají historické dresy.",
+  "financesNaturalisationBuildingBonus": "Bonus budovy +{percent}% k šanci na nabídku. Bez financování slábne."
 }

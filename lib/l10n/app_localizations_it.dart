@@ -21595,4 +21595,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Le tue nazionali maggiore e giovanili le indossano nella partita 2D, solo su questo dispositivo. Le Coppe classiche mantengono le loro divise storiche.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Bonus dell’edificio +$percent% sulla probabilità di offerta. Cala senza fondi.';
+  }
 }

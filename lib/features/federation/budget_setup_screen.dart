@@ -380,6 +380,14 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
   /// already allocated (the grant tops it up and never takes it back).
   FederationInvestment? get _floor => _grantMode?.current;
 
+  /// The Naturalisation building's level going into this cycle, whose bonus
+  /// the naturalisation effect line adds to the spend's (1 while loading).
+  int get _naturalisationBuildingLevel =>
+      ref
+          .watch(naturalisationBuildingLevelProvider(widget.careerId))
+          .valueOrNull ??
+      1;
+
   _Budget _grantBudgetFor(
     Career career,
     ({int amount, FederationInvestment current}) grant,
@@ -536,6 +544,8 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
                         floor: _floor,
                         onChanged: _onAllocated,
                         stepLevels: kPhoneBudgetStepLevels,
+                        naturalisationBuildingLevel:
+                            _naturalisationBuildingLevel,
                       ),
                     ),
                     // Hosting and the national stadiums, at the bottom under

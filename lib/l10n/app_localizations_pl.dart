@@ -21693,4 +21693,9 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Noszą je twoja pierwsza reprezentacja i młodzieżówki w meczu 2D, tylko na tym urządzeniu. Klasyczne puchary zachowują historyczne stroje.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Premia budynku +$percent% do szansy na ofertę. Słabnie bez finansowania.';
+  }
 }

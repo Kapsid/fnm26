@@ -21121,4 +21121,9 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'ทีมชาติชุดใหญ่และชุดเยาวชนของคุณจะใส่ในแมตช์ 2D เฉพาะในอุปกรณ์นี้ ส่วนถ้วยคลาสสิกยังคงใช้ชุดตามประวัติศาสตร์';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'โบนัสอาคาร +$percent% ต่อโอกาสได้ข้อเสนอ ลดลงหากไม่มีงบประมาณ';
+  }
 }

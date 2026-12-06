@@ -21870,4 +21870,9 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Nosí je vaše seniorská i mládežnické reprezentace ve 2D zápase, jen na tomto zařízení. Klasické poháry si nechávají historické dresy.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Bonus budovy +$percent% k šanci na nabídku. Bez financování slábne.';
+  }
 }

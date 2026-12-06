@@ -21816,4 +21816,9 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'يرتديها منتخبك الأول ومنتخبات الشباب في مباراة 2D، على هذا الجهاز فقط. تحتفظ الكؤوس الكلاسيكية بأطقمها التاريخية.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'مكافأة المبنى +$percent% لفرصة العروض. تتراجع دون تمويل.';
+  }
 }

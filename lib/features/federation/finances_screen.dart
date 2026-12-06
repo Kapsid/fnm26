@@ -14,6 +14,7 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/federation_label.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
+import 'package:fnm/features/federation/department_effect.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/hosting_card.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
@@ -49,6 +50,11 @@ class FinancesScreen extends ConsumerStatefulWidget {
 
   /// A building's tile on the Facilities tab.
   static Key buildingKey(Department d) => Key('finances.building.${d.name}');
+
+  /// The Naturalisation building tile's line naming its offer-chance bonus.
+  static const Key naturalisationBonusKey = Key(
+    'finances.building.naturalization.bonus',
+  );
 
   @override
   ConsumerState<FinancesScreen> createState() => _FinancesScreenState();
@@ -518,6 +524,20 @@ class _BuildingTile extends StatelessWidget {
             ),
           ),
           Text(formatEuros(b.cumulativeEuros), style: AppTypography.bodyMedium),
+          // The one building with a direct effect: what its level adds to
+          // the offer chance, and that it fades when it is not funded.
+          if (b.department == Department.naturalization) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              l.financesNaturalisationBuildingBonus(
+                DepartmentEffect.naturalisationBuildingPct(b.level),
+              ),
+              key: FinancesScreen.naturalisationBonusKey,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.positive,
+              ),
+            ),
+          ],
         ],
       ),
     );

@@ -21566,4 +21566,9 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'A-maajoukkue ja nuorisojoukkueet käyttävät niitä 2D-ottelussa, vain tällä laitteella. Klassiset cupit pitävät historialliset peliasunsa.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Rakennuksen bonus +$percent % tarjouksen todennäköisyyteen. Hiipuu ilman rahoitusta.';
+  }
 }

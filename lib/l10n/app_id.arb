@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "Dipakai: jersi asli tim nasional",
   "studioKitsReset": "Jersi asli tim nasional",
   "studioKitsNoNation": "Mulai karier untuk merancang jersi tim nasionalmu.",
-  "studioKitsBlurb": "Tim senior dan tim mudamu memakainya di laga 2D, hanya di perangkat ini. Piala Klasik tetap memakai jersi bersejarahnya."
+  "studioKitsBlurb": "Tim senior dan tim mudamu memakainya di laga 2D, hanya di perangkat ini. Piala Klasik tetap memakai jersi bersejarahnya.",
+  "financesNaturalisationBuildingBonus": "Bonus gedung +{percent}% untuk peluang tawaran. Menurun tanpa pendanaan."
 }

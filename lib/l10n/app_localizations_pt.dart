@@ -21604,4 +21604,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Suas seleções principal e de base os usam na partida 2D, somente neste aparelho. As Copas clássicas mantêm seus uniformes históricos.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Bónus do edifício +$percent% na chance de oferta. Diminui sem financiamento.';
+  }
 }

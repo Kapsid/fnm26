@@ -21564,4 +21564,9 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Носят ги вашият първи и младежките отбори в 2D мача, само на това устройство. Класическите купи запазват историческите си екипи.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Бонус от сградата +$percent% към шанса за оферта. Намалява без финансиране.';
+  }
 }

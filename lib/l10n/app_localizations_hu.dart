@@ -21430,4 +21430,9 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'A felnőtt és az utánpótlás-válogatottad ezeket viseli a 2D-s meccsen, csak ezen az eszközön. A klasszikus kupák megtartják történelmi mezeiket.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Épületbónusz: +$percent% az ajánlat esélyére. Finanszírozás nélkül csökken.';
+  }
 }

@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "I brug: landets egne dragter",
   "studioKitsReset": "Landets egne dragter",
   "studioKitsNoNation": "Start en karriere for at designe dit lands dragter.",
-  "studioKitsBlurb": "Dit A-hold og dine ungdomshold bærer dem i 2D-kampen, kun på denne enhed. Klassiske turneringer beholder deres historiske dragter."
+  "studioKitsBlurb": "Dit A-hold og dine ungdomshold bærer dem i 2D-kampen, kun på denne enhed. Klassiske turneringer beholder deres historiske dragter.",
+  "financesNaturalisationBuildingBonus": "Bygningsbonus +{percent} % til chancen for et tilbud. Falder uden finansiering."
 }

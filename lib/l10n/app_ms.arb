@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "Digunakan: jersi asal pasukan kebangsaan",
   "studioKitsReset": "Jersi asal pasukan kebangsaan",
   "studioKitsNoNation": "Mulakan kerjaya untuk mereka jersi pasukan kebangsaan anda.",
-  "studioKitsBlurb": "Pasukan senior dan belia anda memakainya dalam perlawanan 2D, pada peranti ini sahaja. Piala Klasik mengekalkan jersi bersejarahnya."
+  "studioKitsBlurb": "Pasukan senior dan belia anda memakainya dalam perlawanan 2D, pada peranti ini sahaja. Piala Klasik mengekalkan jersi bersejarahnya.",
+  "financesNaturalisationBuildingBonus": "Bonus bangunan +{percent}% kepada peluang tawaran. Merosot tanpa dana."
 }

@@ -21591,4 +21591,9 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Je A-ploeg en jeugdploegen dragen ze in de 2D-wedstrijd, alleen op dit apparaat. Klassieke Cups houden hun historische tenues.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Gebouwbonus +$percent% op de kans op een aanbod. Neemt af zonder financiering.';
+  }
 }

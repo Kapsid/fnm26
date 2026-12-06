@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "Em uso: os uniformes da seleção",
   "studioKitsReset": "Uniformes da seleção",
   "studioKitsNoNation": "Comece uma carreira para desenhar os uniformes da sua seleção.",
-  "studioKitsBlurb": "Suas seleções principal e de base os usam na partida 2D, somente neste aparelho. As Copas clássicas mantêm seus uniformes históricos."
+  "studioKitsBlurb": "Suas seleções principal e de base os usam na partida 2D, somente neste aparelho. As Copas clássicas mantêm seus uniformes históricos.",
+  "financesNaturalisationBuildingBonus": "Bónus do edifício +{percent}% na chance de oferta. Diminui sem financiamento."
 }

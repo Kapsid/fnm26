@@ -21476,4 +21476,9 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'A-laget og ungdomslagene dine bruker dem i 2D-kampen, bare på denne enheten. Klassiske turneringer beholder sine historiske drakter.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Bygningsbonus +$percent % på sjansen for et tilbud. Faller uten finansiering.';
+  }
 }

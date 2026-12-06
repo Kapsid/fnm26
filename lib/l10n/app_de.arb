@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "Aktiv: die Trikots der Nation",
   "studioKitsReset": "Trikots der Nation",
   "studioKitsNoNation": "Starte eine Karriere, um die Trikots deiner Nation zu gestalten.",
-  "studioKitsBlurb": "Deine A- und Jugendteams tragen sie im 2D-Spiel, nur auf diesem Gerät. Die Klassiker-Turniere behalten ihre historischen Trikots."
+  "studioKitsBlurb": "Deine A- und Jugendteams tragen sie im 2D-Spiel, nur auf diesem Gerät. Die Klassiker-Turniere behalten ihre historischen Trikots.",
+  "financesNaturalisationBuildingBonus": "Gebäudebonus +{percent}% auf die Angebotschance. Sinkt ohne Finanzierung."
 }

@@ -21390,4 +21390,9 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Tim senior dan tim mudamu memakainya di laga 2D, hanya di perangkat ini. Piala Klasik tetap memakai jersi bersejarahnya.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Bonus gedung +$percent% untuk peluang tawaran. Menurun tanpa pendanaan.';
+  }
 }

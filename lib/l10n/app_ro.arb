@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "În uz: echipamentele proprii ale naționalei",
   "studioKitsReset": "Echipamentele naționalei",
   "studioKitsNoNation": "Începe o carieră pentru a crea echipamentele naționalei tale.",
-  "studioKitsBlurb": "Naționala mare și cele de tineret le poartă în meciul 2D, doar pe acest dispozitiv. Cupele clasice își păstrează echipamentele istorice."
+  "studioKitsBlurb": "Naționala mare și cele de tineret le poartă în meciul 2D, doar pe acest dispozitiv. Cupele clasice își păstrează echipamentele istorice.",
+  "financesNaturalisationBuildingBonus": "Bonusul clădirii +{percent}% la șansa unei oferte. Scade fără finanțare."
 }

@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "In uso: le divise della nazionale",
   "studioKitsReset": "Divise della nazionale",
   "studioKitsNoNation": "Inizia una carriera per disegnare le divise della tua nazionale.",
-  "studioKitsBlurb": "Le tue nazionali maggiore e giovanili le indossano nella partita 2D, solo su questo dispositivo. Le Coppe classiche mantengono le loro divise storiche."
+  "studioKitsBlurb": "Le tue nazionali maggiore e giovanili le indossano nella partita 2D, solo su questo dispositivo. Le Coppe classiche mantengono le loro divise storiche.",
+  "financesNaturalisationBuildingBonus": "Bonus dell’edificio +{percent}% sulla probabilità di offerta. Cala senza fondi."
 }

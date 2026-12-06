@@ -21680,4 +21680,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Vos équipes A et de jeunes les portent dans le match 2D, sur cet appareil uniquement. Les Coupes classiques gardent leurs maillots historiques.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Bonus du bâtiment +$percent % sur les chances d’offre. Il s’érode sans financement.';
+  }
 }

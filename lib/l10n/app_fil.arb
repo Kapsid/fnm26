@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "Ginagamit: ang sariling uniporme ng bansa",
   "studioKitsReset": "Sariling uniporme ng bansa",
   "studioKitsNoNation": "Magsimula ng career para magdisenyo ng uniporme ng iyong bansa.",
-  "studioKitsBlurb": "Suot ito ng senior at youth na koponan mo sa 2D na laban, sa device na ito lang. Pinananatili ng Classic Cups ang kanilang makasaysayang uniporme."
+  "studioKitsBlurb": "Suot ito ng senior at youth na koponan mo sa 2D na laban, sa device na ito lang. Pinananatili ng Classic Cups ang kanilang makasaysayang uniporme.",
+  "financesNaturalisationBuildingBonus": "Bonus ng gusali +{percent}% sa tsansa ng alok. Humihina kapag walang pondo."
 }

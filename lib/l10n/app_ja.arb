@@ -5422,5 +5422,6 @@
   "studioKitsInUseDefault": "使用中：代表本来のユニフォーム",
   "studioKitsReset": "代表本来のユニフォーム",
   "studioKitsNoNation": "キャリアを始めると、代表のユニフォームをデザインできます。",
-  "studioKitsBlurb": "A代表とユース代表が2D試合で着用します（この端末のみ）。クラシックカップは歴史的なユニフォームのままです。"
+  "studioKitsBlurb": "A代表とユース代表が2D試合で着用します（この端末のみ）。クラシックカップは歴史的なユニフォームのままです。",
+  "financesNaturalisationBuildingBonus": "施設ボーナス: オファー確率+{percent}%。資金がないと低下します。"
 }

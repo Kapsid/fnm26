@@ -21327,4 +21327,9 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Đội tuyển quốc gia và các đội trẻ của bạn mặc chúng trong trận 2D, chỉ trên thiết bị này. Các Cúp kinh điển giữ áo đấu lịch sử.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Thưởng công trình +$percent% cơ hội nhận đề nghị. Giảm dần nếu không cấp vốn.';
+  }
 }

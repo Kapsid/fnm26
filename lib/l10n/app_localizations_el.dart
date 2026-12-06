@@ -21605,4 +21605,9 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Τις φορούν η πρώτη και οι μικρές εθνικές σας στον αγώνα 2D, μόνο σε αυτή τη συσκευή. Τα Κλασικά Κύπελλα κρατούν τις ιστορικές φανέλες τους.';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'Μπόνους κτιρίου +$percent% στην πιθανότητα προσφοράς. Μειώνεται χωρίς χρηματοδότηση.';
+  }
 }

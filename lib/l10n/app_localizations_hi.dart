@@ -21384,4 +21384,9 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'आपकी सीनियर और युवा टीमें इन्हें 2D मैच में पहनती हैं, केवल इस डिवाइस पर। क्लासिक कप अपनी ऐतिहासिक किट रखते हैं।';
+
+  @override
+  String financesNaturalisationBuildingBonus(int percent) {
+    return 'इमारत बोनस: पेशकश की संभावना में +$percent%. फंडिंग के बिना घटता है.';
+  }
 }
