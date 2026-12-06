@@ -21449,4 +21449,121 @@ class AppLocalizationsFi extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'Käytössä: $style, suodin: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Koti';
+
+  @override
+  String get studioKitsAway => 'Vieras';
+
+  @override
+  String get studioKitsKeeper => 'Maalivahti';
+
+  @override
+  String get studioKitsOnPitch => 'Kentällä';
+
+  @override
+  String get studioKitsColours => 'Värit';
+
+  @override
+  String get studioKitsBase => 'Pohja';
+
+  @override
+  String get studioKitsDetail => 'Yksityiskohta';
+
+  @override
+  String get studioKitsNumber => 'Numero';
+
+  @override
+  String get studioKitsPattern => 'Kuvio';
+
+  @override
+  String get studioKitsPatternPlain => 'Yksivärinen';
+
+  @override
+  String get studioKitsPatternStripes => 'Raidat';
+
+  @override
+  String get studioKitsPatternHoops => 'Vaakaraidat';
+
+  @override
+  String get studioKitsPatternSash => 'Vyö';
+
+  @override
+  String get studioKitsPatternHalves => 'Puolikkaat';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Liituraita';
+
+  @override
+  String get studioKitsPatternChevron => 'Kulmanauha';
+
+  @override
+  String get studioKitsCollar => 'Leikkaus ja kaulus';
+
+  @override
+  String get studioKitsCollarCrew => 'Pyöreä pääntie';
+
+  @override
+  String get studioKitsCollarVNeck => 'V-pääntie';
+
+  @override
+  String get studioKitsCollarPolo => 'Pikeekaulus';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Nyörikaulus';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Muistuttaa erotuomarin asua. Vieraspeliasu on käytössä aina, kun tämä menisi sekaisin.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Vieraspeliasu muistuttaa kotiasua, joten siitä ei ole apua värien sekoittuessa.';
+
+  @override
+  String get studioKitsSavedSets => 'Tallennetut sarjat';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used/$total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Sarjan nimi';
+
+  @override
+  String get studioKitsSave => 'Tallenna';
+
+  @override
+  String get studioKitsLoad => 'Lataa';
+
+  @override
+  String get studioKitsDelete => 'Poista';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Kaikki paikat ovat käytössä. Poista sarja tallentaaksesi uuden.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Himmennetyt valinnat avautuvat $tier-lipulla.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'Käytössä: omat peliasusi';
+
+  @override
+  String get studioKitsInUseDefault => 'Käytössä: maan omat peliasut';
+
+  @override
+  String get studioKitsReset => 'Maan omat peliasut';
+
+  @override
+  String get studioKitsNoNation =>
+      'Aloita ura suunnitellaksesi maasi peliasut.';
+
+  @override
+  String get studioKitsBlurb =>
+      'A-maajoukkue ja nuorisojoukkueet käyttävät niitä 2D-ottelussa, vain tällä laitteella. Klassiset cupit pitävät historialliset peliasunsa.';
 }

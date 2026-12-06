@@ -19,6 +19,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
+import 'package:fnm/core/theme/kit_design.dart';
 import 'package:fnm/domain/services/match/pitch/match_officials.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
@@ -66,6 +67,14 @@ abstract final class TeamColours {
       c.computeLuminance() > 0.4 ? const Color(0xFF111316) : Colors.white;
 }
 
+/// The four kits in a side's colours: see [FigureLayer.dress].
+typedef MatchFigureKits = ({
+  FigureKit home,
+  FigureKit away,
+  FigureKit homeKeeper,
+  FigureKit awayKeeper,
+});
+
 /// Where one figure went in a frame: his id, his body's middle [c] and
 /// half-height [r] on the screen, the box he covers (for the names).
 typedef FigurePlaced = ({int id, int index, Offset c, double r, Rect box});
@@ -76,21 +85,16 @@ class FigureLayer {
     required this.projection,
     required this.r0,
     required ({KitPair home, KitPair away}) kits,
+    MatchKitDesigns designs = MatchKitDesigns.none,
     FigureSprites? sprites,
   }) : sprites = sprites ?? FigureSprites.shared {
-    KitPair dressed(KitPair k) => (
-      primary: ActorsPainter.shirtFill(k.primary),
-      secondary: ActorsPainter.shirtFill(k.secondary),
-    );
-    home = FigureKit.ofPair(dressed(kits.home));
-    away = FigureKit.ofPair(dressed(kits.away));
+    final dressed = dress(kits, designs);
+    home = dressed.home;
+    away = dressed.away;
     marks = TeamColours.of(home, away);
+    homeKeeper = dressed.homeKeeper;
+    awayKeeper = dressed.awayKeeper;
     final ref = RefereePainter.kitFor(kits);
-    final k = FigureKit.keeperShirts(home.shirt, away.shirt, ref: ref.shirt);
-    Color num(Color c) =>
-        c.computeLuminance() > 0.4 ? const Color(0xFF15171A) : Colors.white;
-    homeKeeper = FigureKit.keeper(k.home, number: num(k.home));
-    awayKeeper = FigureKit.keeper(k.away, number: num(k.away));
     referee = FigureKit(
       shirt: ref.shirt,
       trim: ref.shirt,
@@ -106,6 +110,53 @@ class FigureLayer {
       for (final a in script.actorList) a.teamNationId == script.homeNationId,
     ];
     _looks = [for (final a in script.actorList) FigureLook.forId(a.playerId)];
+  }
+
+  /// What the four men in each side's colours wear in a match between
+  /// [kits]: each side's shirt (a Studio design on the manager's side, see
+  /// [MatchKitDesigns]) and each keeper's, which is his designed one when
+  /// it clears both shirts and the referee's, else a bright one that does.
+  static MatchFigureKits dress(
+    ({KitPair home, KitPair away}) kits,
+    MatchKitDesigns designs,
+  ) {
+    KitPair dressed(KitPair k) => (
+      primary: ActorsPainter.shirtFill(k.primary),
+      secondary: ActorsPainter.shirtFill(k.secondary),
+    );
+    KitDesign lit(KitDesign d) => d.copyWith(
+      base: ActorsPainter.shirtFill(d.base),
+      detail: ActorsPainter.shirtFill(d.detail),
+    );
+    FigureKit side(KitPair k, KitDesign? d) =>
+        d == null ? FigureKit.ofPair(dressed(k)) : FigureKit.ofDesign(lit(d));
+    final home = side(kits.home, designs.home);
+    final away = side(kits.away, designs.away);
+    final ref = RefereePainter.kitFor(kits);
+    final k = FigureKit.keeperShirts(home.shirt, away.shirt, ref: ref.shirt);
+    Color num(Color c) =>
+        c.computeLuminance() > 0.4 ? const Color(0xFF15171A) : Colors.white;
+    FigureKit keeper(Color auto, KitDesign? d, Color other) {
+      if (d != null) {
+        final l = lit(d);
+        if (FigureKit.keeperClear(l.base, [
+          home.shirt,
+          away.shirt,
+          ref.shirt,
+          other,
+        ])) {
+          return FigureKit.ofDesign(l, keeper: true);
+        }
+      }
+      return FigureKit.keeper(auto, number: num(auto));
+    }
+
+    return (
+      home: home,
+      away: away,
+      homeKeeper: keeper(k.home, designs.homeKeeper, k.away),
+      awayKeeper: keeper(k.away, designs.awayKeeper, k.home),
+    );
   }
 
   /// How many times his true size a man is drawn against the goals: 1, so

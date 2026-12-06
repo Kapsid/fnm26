@@ -21210,4 +21210,121 @@ class AppLocalizationsVi extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'Đang dùng: $style, bộ lọc: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Sân nhà';
+
+  @override
+  String get studioKitsAway => 'Sân khách';
+
+  @override
+  String get studioKitsKeeper => 'Thủ môn';
+
+  @override
+  String get studioKitsOnPitch => 'Trên sân';
+
+  @override
+  String get studioKitsColours => 'Màu sắc';
+
+  @override
+  String get studioKitsBase => 'Màu nền';
+
+  @override
+  String get studioKitsDetail => 'Màu phụ';
+
+  @override
+  String get studioKitsNumber => 'Số áo';
+
+  @override
+  String get studioKitsPattern => 'Họa tiết';
+
+  @override
+  String get studioKitsPatternPlain => 'Trơn';
+
+  @override
+  String get studioKitsPatternStripes => 'Sọc dọc';
+
+  @override
+  String get studioKitsPatternHoops => 'Sọc ngang';
+
+  @override
+  String get studioKitsPatternSash => 'Dải chéo';
+
+  @override
+  String get studioKitsPatternHalves => 'Hai nửa';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Sọc mảnh';
+
+  @override
+  String get studioKitsPatternChevron => 'Chữ V';
+
+  @override
+  String get studioKitsCollar => 'Kiểu cắt và cổ áo';
+
+  @override
+  String get studioKitsCollarCrew => 'Cổ tròn';
+
+  @override
+  String get studioKitsCollarVNeck => 'Cổ chữ V';
+
+  @override
+  String get studioKitsCollarPolo => 'Cổ bẻ';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Cổ buộc dây';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Gần với trang phục trọng tài. Áo sân khách sẽ được mặc mỗi khi áo này dễ lẫn.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Áo sân khách giống áo sân nhà nên không giúp được khi trùng màu.';
+
+  @override
+  String get studioKitsSavedSets => 'Bộ đã lưu';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used/$total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Tên bộ';
+
+  @override
+  String get studioKitsSave => 'Lưu';
+
+  @override
+  String get studioKitsLoad => 'Tải';
+
+  @override
+  String get studioKitsDelete => 'Xóa';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Đã dùng hết chỗ. Hãy xóa một bộ để lưu bộ khác.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Các lựa chọn mờ được mở bằng vé $tier.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'Đang dùng: áo của bạn';
+
+  @override
+  String get studioKitsInUseDefault => 'Đang dùng: áo riêng của đội tuyển';
+
+  @override
+  String get studioKitsReset => 'Áo riêng của đội tuyển';
+
+  @override
+  String get studioKitsNoNation =>
+      'Hãy bắt đầu sự nghiệp để thiết kế áo đấu cho đội tuyển của bạn.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Đội tuyển quốc gia và các đội trẻ của bạn mặc chúng trong trận 2D, chỉ trên thiết bị này. Các Cúp kinh điển giữ áo đấu lịch sử.';
 }

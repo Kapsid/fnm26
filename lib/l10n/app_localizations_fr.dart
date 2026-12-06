@@ -21563,4 +21563,121 @@ class AppLocalizationsFr extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'Utilisé : $style, filtre : $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Domicile';
+
+  @override
+  String get studioKitsAway => 'Extérieur';
+
+  @override
+  String get studioKitsKeeper => 'Gardien';
+
+  @override
+  String get studioKitsOnPitch => 'Sur le terrain';
+
+  @override
+  String get studioKitsColours => 'Couleurs';
+
+  @override
+  String get studioKitsBase => 'Base';
+
+  @override
+  String get studioKitsDetail => 'Détail';
+
+  @override
+  String get studioKitsNumber => 'Numéro';
+
+  @override
+  String get studioKitsPattern => 'Motif';
+
+  @override
+  String get studioKitsPatternPlain => 'Uni';
+
+  @override
+  String get studioKitsPatternStripes => 'Rayures';
+
+  @override
+  String get studioKitsPatternHoops => 'Cerceaux';
+
+  @override
+  String get studioKitsPatternSash => 'Écharpe';
+
+  @override
+  String get studioKitsPatternHalves => 'Moitiés';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Fines rayures';
+
+  @override
+  String get studioKitsPatternChevron => 'Chevron';
+
+  @override
+  String get studioKitsCollar => 'Coupe et col';
+
+  @override
+  String get studioKitsCollarCrew => 'Ras du cou';
+
+  @override
+  String get studioKitsCollarVNeck => 'Col en V';
+
+  @override
+  String get studioKitsCollarPolo => 'Col polo';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Col lacé';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Proche de la tenue de l’arbitre. Votre maillot extérieur est porté dès que celui-ci ferait doublon.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Votre maillot extérieur ressemble au maillot domicile : il n’aidera pas en cas de doublon.';
+
+  @override
+  String get studioKitsSavedSets => 'Ensembles enregistrés';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used sur $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Nom de l’ensemble';
+
+  @override
+  String get studioKitsSave => 'Enregistrer';
+
+  @override
+  String get studioKitsLoad => 'Charger';
+
+  @override
+  String get studioKitsDelete => 'Supprimer';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Tous les emplacements sont pris. Supprimez un ensemble pour en enregistrer un autre.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Les options estompées se débloquent avec le billet $tier.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'Utilisé : vos maillots';
+
+  @override
+  String get studioKitsInUseDefault => 'Utilisé : les maillots de la nation';
+
+  @override
+  String get studioKitsReset => 'Maillots de la nation';
+
+  @override
+  String get studioKitsNoNation =>
+      'Commencez une carrière pour dessiner les maillots de votre nation.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Vos équipes A et de jeunes les portent dans le match 2D, sur cet appareil uniquement. Les Coupes classiques gardent leurs maillots historiques.';
 }

@@ -21403,4 +21403,122 @@ class AppLocalizationsFil extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'Gamit: $style, filter: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Home';
+
+  @override
+  String get studioKitsAway => 'Away';
+
+  @override
+  String get studioKitsKeeper => 'Goalkeeper';
+
+  @override
+  String get studioKitsOnPitch => 'Sa pitch';
+
+  @override
+  String get studioKitsColours => 'Mga kulay';
+
+  @override
+  String get studioKitsBase => 'Base';
+
+  @override
+  String get studioKitsDetail => 'Detalye';
+
+  @override
+  String get studioKitsNumber => 'Numero';
+
+  @override
+  String get studioKitsPattern => 'Disenyo';
+
+  @override
+  String get studioKitsPatternPlain => 'Plain';
+
+  @override
+  String get studioKitsPatternStripes => 'Guhit';
+
+  @override
+  String get studioKitsPatternHoops => 'Pahalang na guhit';
+
+  @override
+  String get studioKitsPatternSash => 'Sash';
+
+  @override
+  String get studioKitsPatternHalves => 'Kalahati';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Pinong guhit';
+
+  @override
+  String get studioKitsPatternChevron => 'Chevron';
+
+  @override
+  String get studioKitsCollar => 'Hiwa at kuwelyo';
+
+  @override
+  String get studioKitsCollarCrew => 'Bilog na leeg';
+
+  @override
+  String get studioKitsCollarVNeck => 'V-neck';
+
+  @override
+  String get studioKitsCollarPolo => 'Polo na kuwelyo';
+
+  @override
+  String get studioKitsCollarLaceUp => 'May tali';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Malapit sa uniporme ng referee. Ang away kit mo ang isusuot tuwing magkakapareho ito.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Kahawig ng away kit mo ang home kit, kaya hindi ito makakatulong kapag nagkapareho ang kulay.';
+
+  @override
+  String get studioKitsSavedSets => 'Mga naka-save na set';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used sa $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Pangalan ng set';
+
+  @override
+  String get studioKitsSave => 'I-save';
+
+  @override
+  String get studioKitsLoad => 'I-load';
+
+  @override
+  String get studioKitsDelete => 'Burahin';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Puno na ang lahat ng slot. Magbura ng isang set para makapag-save ng bago.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Nabubuksan ang malalabong opsyon gamit ang tiket na $tier.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'Ginagamit: ang mga uniporme mo';
+
+  @override
+  String get studioKitsInUseDefault =>
+      'Ginagamit: ang sariling uniporme ng bansa';
+
+  @override
+  String get studioKitsReset => 'Sariling uniporme ng bansa';
+
+  @override
+  String get studioKitsNoNation =>
+      'Magsimula ng career para magdisenyo ng uniporme ng iyong bansa.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Suot ito ng senior at youth na koponan mo sa 2D na laban, sa device na ito lang. Pinananatili ng Classic Cups ang kanilang makasaysayang uniporme.';
 }

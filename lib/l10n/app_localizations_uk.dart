@@ -21708,4 +21708,121 @@ class AppLocalizationsUk extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'Зараз: $style, фільтр: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Домашня';
+
+  @override
+  String get studioKitsAway => 'Виїзна';
+
+  @override
+  String get studioKitsKeeper => 'Воротар';
+
+  @override
+  String get studioKitsOnPitch => 'На полі';
+
+  @override
+  String get studioKitsColours => 'Кольори';
+
+  @override
+  String get studioKitsBase => 'Основа';
+
+  @override
+  String get studioKitsDetail => 'Оздоблення';
+
+  @override
+  String get studioKitsNumber => 'Номер';
+
+  @override
+  String get studioKitsPattern => 'Візерунок';
+
+  @override
+  String get studioKitsPatternPlain => 'Однотонна';
+
+  @override
+  String get studioKitsPatternStripes => 'Смуги';
+
+  @override
+  String get studioKitsPatternHoops => 'Обручі';
+
+  @override
+  String get studioKitsPatternSash => 'Перев’язь';
+
+  @override
+  String get studioKitsPatternHalves => 'Половини';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Тонка смужка';
+
+  @override
+  String get studioKitsPatternChevron => 'Шеврон';
+
+  @override
+  String get studioKitsCollar => 'Крій і комір';
+
+  @override
+  String get studioKitsCollarCrew => 'Круглий виріз';
+
+  @override
+  String get studioKitsCollarVNeck => 'V-виріз';
+
+  @override
+  String get studioKitsCollarPolo => 'Комір поло';
+
+  @override
+  String get studioKitsCollarLaceUp => 'На шнурівці';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Схожа на форму арбітра. Виїзна форма вдягатиметься щоразу, коли ця зливатиметься.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Виїзна форма схожа на домашню, тож при збігу кольорів не допоможе.';
+
+  @override
+  String get studioKitsSavedSets => 'Збережені комплекти';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used з $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Назва комплекту';
+
+  @override
+  String get studioKitsSave => 'Зберегти';
+
+  @override
+  String get studioKitsLoad => 'Завантажити';
+
+  @override
+  String get studioKitsDelete => 'Видалити';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Усі місця зайняті. Видаліть комплект, щоб зберегти новий.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Бліді варіанти відкриває квиток «$tier».';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'Використовується: ваша форма';
+
+  @override
+  String get studioKitsInUseDefault => 'Використовується: власна форма збірної';
+
+  @override
+  String get studioKitsReset => 'Власна форма збірної';
+
+  @override
+  String get studioKitsNoNation =>
+      'Почніть кар’єру, щоб створити форму своєї збірної.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Її носять ваші основна й молодіжні збірні у 2D-матчі, лише на цьому пристрої. Класичні кубки зберігають історичні форми.';
 }

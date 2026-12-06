@@ -20601,4 +20601,118 @@ class AppLocalizationsJa extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return '使用中：$style、フィルター：$filter';
   }
+
+  @override
+  String get studioKitsHome => 'ホーム';
+
+  @override
+  String get studioKitsAway => 'アウェイ';
+
+  @override
+  String get studioKitsKeeper => 'GK';
+
+  @override
+  String get studioKitsOnPitch => 'ピッチ上';
+
+  @override
+  String get studioKitsColours => 'カラー';
+
+  @override
+  String get studioKitsBase => 'ベース';
+
+  @override
+  String get studioKitsDetail => 'アクセント';
+
+  @override
+  String get studioKitsNumber => '背番号';
+
+  @override
+  String get studioKitsPattern => '柄';
+
+  @override
+  String get studioKitsPatternPlain => '無地';
+
+  @override
+  String get studioKitsPatternStripes => 'ストライプ';
+
+  @override
+  String get studioKitsPatternHoops => 'ボーダー';
+
+  @override
+  String get studioKitsPatternSash => 'タスキ';
+
+  @override
+  String get studioKitsPatternHalves => 'ハーフ';
+
+  @override
+  String get studioKitsPatternPinstripes => 'ピンストライプ';
+
+  @override
+  String get studioKitsPatternChevron => 'シェブロン';
+
+  @override
+  String get studioKitsCollar => 'カットと襟';
+
+  @override
+  String get studioKitsCollarCrew => 'クルーネック';
+
+  @override
+  String get studioKitsCollarVNeck => 'Vネック';
+
+  @override
+  String get studioKitsCollarPolo => 'ポロ襟';
+
+  @override
+  String get studioKitsCollarLaceUp => 'レースアップ';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      '審判のユニフォームに近い色です。紛らわしい試合ではアウェイユニフォームを着用します。';
+
+  @override
+  String get studioKitsAwayLikeHome => 'アウェイユニフォームがホームと似ているため、色がかぶったときに役立ちません。';
+
+  @override
+  String get studioKitsSavedSets => '保存したセット';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used/$total';
+  }
+
+  @override
+  String get studioKitsSetName => 'セット名';
+
+  @override
+  String get studioKitsSave => '保存';
+
+  @override
+  String get studioKitsLoad => '読み込む';
+
+  @override
+  String get studioKitsDelete => '削除';
+
+  @override
+  String get studioKitsSlotsFull => 'すべての枠が使用中です。新しく保存するにはセットを削除してください。';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return '薄く表示された項目は$tierチケットで解放されます。';
+  }
+
+  @override
+  String get studioKitsInUseCustom => '使用中：あなたのユニフォーム';
+
+  @override
+  String get studioKitsInUseDefault => '使用中：代表本来のユニフォーム';
+
+  @override
+  String get studioKitsReset => '代表本来のユニフォーム';
+
+  @override
+  String get studioKitsNoNation => 'キャリアを始めると、代表のユニフォームをデザインできます。';
+
+  @override
+  String get studioKitsBlurb =>
+      'A代表とユース代表が2D試合で着用します（この端末のみ）。クラシックカップは歴史的なユニフォームのままです。';
 }

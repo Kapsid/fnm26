@@ -22,10 +22,12 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/formation.dart';
+import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_role.dart';
 import 'package:fnm/domain/entities/tactic_preset.dart';
 import 'package:fnm/domain/entities/tactics.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
@@ -48,6 +50,8 @@ import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
 import 'package:fnm/features/achievements/achievement_popup.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
+import 'package:fnm/features/classic/classic_match_host.dart'
+    show kClassicCareerId;
 import 'package:fnm/features/federation/national_stadium_providers.dart'
     show groundWorksProvider;
 import 'package:fnm/features/federation/sponsor_providers.dart'
@@ -85,6 +89,7 @@ import 'package:fnm/features/share/share_sheet.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart' show openPlayer;
 import 'package:fnm/features/studio/studio_broadcast.dart'
     show broadcastBugStyleProvider, retroFilterProvider;
+import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/tactics/in_match_tactics.dart';
 import 'package:fnm/features/tactics/pitch_plan.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
@@ -1486,6 +1491,41 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     ];
   }
 
+  /// The kits the manager designed in the Studio for his nation, as his
+  /// ticket lets them be worn; null in a Classic Cup (its historical sides
+  /// keep their own kits) and when he designed none. His youth sides wear
+  /// them too.
+  KitSet? _ownKit(MatchPreview preview) => widget.careerId == kClassicCareerId
+      ? null
+      : ref.read(studioWornKitsProvider)[TeamId.nationOf(
+          preview.playerNationId,
+        )];
+
+  /// The two sides as the match dresses them, the manager's in his Studio
+  /// kit (see [CustomKitChoice]): what the pitch, the bar and the discs
+  /// all show. Worked out once per preview and kit set.
+  _DressedMatch _dressed(MatchPreview preview) {
+    final kit = _ownKit(preview);
+    final had = _dressedMatch;
+    if (had != null && identical(had.preview, preview) && had.kit == kit) {
+      return had;
+    }
+    final f = preview.fixture;
+    final home = preview.nations[f.homeNationId];
+    final away = preview.nations[f.awayNationId];
+    final sides = home == null || away == null
+        ? null
+        : CustomKitChoice.dress(
+            home: home,
+            away: away,
+            ownNationId: TeamId.nationOf(preview.playerNationId),
+            set: kit,
+          );
+    return _dressedMatch = _DressedMatch(preview, kit, sides);
+  }
+
+  _DressedMatch? _dressedMatch;
+
   Future<void> _rebuildPitch(
     MatchPreview preview, {
     bool resume = false,
@@ -1499,6 +1539,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       // was up (cosmetic only: a ground still loading looks as it was).
       works: ref.read(_groundWorksOf(preview)).valueOrNull ?? GroundWorks.none,
       sponsors: _boardSponsors(preview),
+      ownKit: _ownKit(preview),
     );
     if (_pc.names.isEmpty) _pc.names = pitchNamesForPreview(preview);
     final clock = _pitchClock;
@@ -2179,7 +2220,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       // Your kit on your players' discs — the same identity the pre-match
       // tactics pitch shows, rather than a neutral grey mid-game.
       teamColors: () {
-        final n = preview.nations[preview.playerNationId];
+        final n = _dressed(preview).byId(preview.playerNationId);
         return n == null
             ? null
             : KitColors.discFill(n.primaryColor, n.secondaryColor);
@@ -2371,7 +2412,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// opens the tactics editor, where changes are made.
   Widget _livePitch(MatchPreview preview, MatchResult r) {
     final byId = {for (final p in _playerPool(preview)) p.id: p};
-    final n = preview.nations[preview.playerNationId];
+    final n = _dressed(preview).byId(preview.playerNationId);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: _fullTime ? null : () => _openTactics(preview),
@@ -2629,8 +2670,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
               // The colours each side is WEARING on the pitch: the bar reads the
               // same clash decision the 2D view dresses the players from, so it
               // never shows one side blue while both run out in red.
-              final homeNation = preview.nations[homeId];
-              final awayNation = preview.nations[awayId];
+              final homeNation = _dressed(preview).byId(homeId);
+              final awayNation = _dressed(preview).byId(awayId);
               final (homeC, awayC) = homeNation != null && awayNation != null
                   ? KitClash.barColours(homeNation, awayNation)
                   : (AppColors.primary, AppColors.secondary);
@@ -2822,7 +2863,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
               // After the whistle: each side on the pitch with its marks, the
               // list a toggle away.
               FullTimeSide side(MatchTeam team, List<Player> bench) {
-                final n = preview.nations[team.nationId];
+                final n = _dressed(preview).byId(team.nationId);
                 final byId = {for (final p in bench) p.id: p};
                 return (
                   nationId: team.nationId,
@@ -3569,3 +3610,22 @@ matchCareerSponsorProvider = FutureProvider.autoDispose.family<Sponsor?, int>(
     }
   },
 );
+
+/// A match's two sides as dressed for one preview and kit set.
+class _DressedMatch {
+  _DressedMatch(this.preview, this.kit, this.sides);
+
+  final MatchPreview preview;
+  final KitSet? kit;
+  final DressedSides? sides;
+
+  /// The nation [id] as the match dresses it.
+  Nation? byId(int id) {
+    final s = sides;
+    if (s != null) {
+      if (s.home.id == id) return s.home;
+      if (s.away.id == id) return s.away;
+    }
+    return preview.nations[id];
+  }
+}

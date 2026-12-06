@@ -21404,4 +21404,121 @@ class AppLocalizationsEn extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'In use: $style, filter: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Home';
+
+  @override
+  String get studioKitsAway => 'Away';
+
+  @override
+  String get studioKitsKeeper => 'Keeper';
+
+  @override
+  String get studioKitsOnPitch => 'On pitch';
+
+  @override
+  String get studioKitsColours => 'Colours';
+
+  @override
+  String get studioKitsBase => 'Base';
+
+  @override
+  String get studioKitsDetail => 'Detail';
+
+  @override
+  String get studioKitsNumber => 'Number';
+
+  @override
+  String get studioKitsPattern => 'Pattern';
+
+  @override
+  String get studioKitsPatternPlain => 'Plain';
+
+  @override
+  String get studioKitsPatternStripes => 'Stripes';
+
+  @override
+  String get studioKitsPatternHoops => 'Hoops';
+
+  @override
+  String get studioKitsPatternSash => 'Sash';
+
+  @override
+  String get studioKitsPatternHalves => 'Halves';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Pinstripes';
+
+  @override
+  String get studioKitsPatternChevron => 'Chevron';
+
+  @override
+  String get studioKitsCollar => 'Cut and collar';
+
+  @override
+  String get studioKitsCollarCrew => 'Crew';
+
+  @override
+  String get studioKitsCollarVNeck => 'V-neck';
+
+  @override
+  String get studioKitsCollarPolo => 'Polo collar';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Lace-up';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Close to the referee\'s kit. Your away kit is worn whenever this one would clash.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Your away kit is close to your home kit, so it will not help in a clash.';
+
+  @override
+  String get studioKitsSavedSets => 'Saved sets';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used of $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Set name';
+
+  @override
+  String get studioKitsSave => 'Save';
+
+  @override
+  String get studioKitsLoad => 'Load';
+
+  @override
+  String get studioKitsDelete => 'Delete';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Every slot is in use. Delete a set to save another.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Faded options unlock with the $tier ticket.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'In use: your kits';
+
+  @override
+  String get studioKitsInUseDefault => 'In use: the nation\'s own kits';
+
+  @override
+  String get studioKitsReset => 'Nation\'s own kits';
+
+  @override
+  String get studioKitsNoNation =>
+      'Start a career to design your nation\'s kits.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Your senior and youth sides wear these in the 2D match, on this device only. Classic Cups keep their historical kits.';
 }

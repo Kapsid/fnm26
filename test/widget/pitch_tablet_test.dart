@@ -212,7 +212,7 @@ void main() {
         );
         final pitch = tester.getRect(find.byType(PitchMatchView));
         expect(tester.getRect(strip).bottom, lessThan(pitch.top));
-        // Nothing over the picture but the game.
+        // Nothing over the picture but the game (and its own view key).
         final over = find.descendant(
           of: find.ancestor(
             of: find.byType(PitchMatchView),
@@ -220,7 +220,21 @@ void main() {
           ),
           matching: find.byType(Positioned),
         );
-        expect(over, findsNothing);
+        final key = find.byType(PitchViewButton);
+        expect(
+          over.evaluate().where(
+            (e) =>
+                find
+                    .descendant(of: find.byWidget(e.widget), matching: key)
+                    .evaluate()
+                    .isEmpty &&
+                find
+                    .ancestor(of: find.byWidget(e.widget), matching: key)
+                    .evaluate()
+                    .isEmpty,
+          ),
+          isEmpty,
+        );
         // The goal's pause over, the strip is the figures again (or the
         // next moment's, each gone in its turn).
         await tester.pump(kGoalFlashHold);

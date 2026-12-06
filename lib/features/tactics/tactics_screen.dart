@@ -10,7 +10,6 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
-import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/squad_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
@@ -31,6 +30,7 @@ import 'package:fnm/features/match/match_preview_screen.dart'
     show OpponentBriefing, opponentKeyMenProvider;
 import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/features/squad/captain_providers.dart';
+import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/condition_mark.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
@@ -172,9 +172,10 @@ class TacticsScreen extends ConsumerWidget {
     final nation = career == null
         ? null
         : ref.watch(nationByIdProvider(career.nationId)).valueOrNull;
+    // In the kit he designed in the Studio, when he did.
     final teamColors = nation == null
         ? host.teamColors
-        : KitColors.discFill(nation.primaryColor, nation.secondaryColor);
+        : studioDiscFill(nation, ref.watch(studioWornKitsProvider));
     // How long each absence really runs, in weeks and a return match.
     final outlooks =
         ref.watch(absenceOutlookProvider(careerId)).valueOrNull ??

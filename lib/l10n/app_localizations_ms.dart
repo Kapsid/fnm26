@@ -21342,4 +21342,122 @@ class AppLocalizationsMs extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'Digunakan: $style, penapis: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Laman sendiri';
+
+  @override
+  String get studioKitsAway => 'Lawan';
+
+  @override
+  String get studioKitsKeeper => 'Penjaga gol';
+
+  @override
+  String get studioKitsOnPitch => 'Di padang';
+
+  @override
+  String get studioKitsColours => 'Warna';
+
+  @override
+  String get studioKitsBase => 'Asas';
+
+  @override
+  String get studioKitsDetail => 'Perincian';
+
+  @override
+  String get studioKitsNumber => 'Nombor';
+
+  @override
+  String get studioKitsPattern => 'Corak';
+
+  @override
+  String get studioKitsPatternPlain => 'Kosong';
+
+  @override
+  String get studioKitsPatternStripes => 'Jalur menegak';
+
+  @override
+  String get studioKitsPatternHoops => 'Jalur melintang';
+
+  @override
+  String get studioKitsPatternSash => 'Selempang';
+
+  @override
+  String get studioKitsPatternHalves => 'Separuh';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Jalur halus';
+
+  @override
+  String get studioKitsPatternChevron => 'Chevron';
+
+  @override
+  String get studioKitsCollar => 'Potongan dan kolar';
+
+  @override
+  String get studioKitsCollarCrew => 'Leher bulat';
+
+  @override
+  String get studioKitsCollarVNeck => 'Leher V';
+
+  @override
+  String get studioKitsCollarPolo => 'Kolar polo';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Bertali';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Hampir sama dengan pakaian pengadil. Jersi lawanmu dipakai setiap kali jersi ini bertembung.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Jersi lawanmu menyerupai jersi laman sendiri, jadi ia tidak membantu apabila warna bertembung.';
+
+  @override
+  String get studioKitsSavedSets => 'Set disimpan';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used daripada $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Nama set';
+
+  @override
+  String get studioKitsSave => 'Simpan';
+
+  @override
+  String get studioKitsLoad => 'Muat';
+
+  @override
+  String get studioKitsDelete => 'Padam';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Semua slot telah digunakan. Padam satu set untuk menyimpan yang lain.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Pilihan yang pudar dibuka dengan tiket $tier.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'Digunakan: jersi anda';
+
+  @override
+  String get studioKitsInUseDefault =>
+      'Digunakan: jersi asal pasukan kebangsaan';
+
+  @override
+  String get studioKitsReset => 'Jersi asal pasukan kebangsaan';
+
+  @override
+  String get studioKitsNoNation =>
+      'Mulakan kerjaya untuk mereka jersi pasukan kebangsaan anda.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Pasukan senior dan belia anda memakainya dalam perlawanan 2D, pada peranti ini sahaja. Piala Klasik mengekalkan jersi bersejarahnya.';
 }

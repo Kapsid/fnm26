@@ -21473,4 +21473,122 @@ class AppLocalizationsNl extends AppLocalizations {
   String studioBroadcastInUse(String style, String filter) {
     return 'In gebruik: $style, filter: $filter';
   }
+
+  @override
+  String get studioKitsHome => 'Thuis';
+
+  @override
+  String get studioKitsAway => 'Uit';
+
+  @override
+  String get studioKitsKeeper => 'Keeper';
+
+  @override
+  String get studioKitsOnPitch => 'Op het veld';
+
+  @override
+  String get studioKitsColours => 'Kleuren';
+
+  @override
+  String get studioKitsBase => 'Basis';
+
+  @override
+  String get studioKitsDetail => 'Detail';
+
+  @override
+  String get studioKitsNumber => 'Nummer';
+
+  @override
+  String get studioKitsPattern => 'Patroon';
+
+  @override
+  String get studioKitsPatternPlain => 'Effen';
+
+  @override
+  String get studioKitsPatternStripes => 'Strepen';
+
+  @override
+  String get studioKitsPatternHoops => 'Ringen';
+
+  @override
+  String get studioKitsPatternSash => 'Sjerp';
+
+  @override
+  String get studioKitsPatternHalves => 'Helften';
+
+  @override
+  String get studioKitsPatternPinstripes => 'Krijtstreep';
+
+  @override
+  String get studioKitsPatternChevron => 'Chevron';
+
+  @override
+  String get studioKitsCollar => 'Snit en kraag';
+
+  @override
+  String get studioKitsCollarCrew => 'Ronde hals';
+
+  @override
+  String get studioKitsCollarVNeck => 'V-hals';
+
+  @override
+  String get studioKitsCollarPolo => 'Polokraag';
+
+  @override
+  String get studioKitsCollarLaceUp => 'Veterkraag';
+
+  @override
+  String get studioKitsRefereeWarning =>
+      'Lijkt op het tenue van de scheidsrechter. Je uittenue wordt gedragen zodra dit zou botsen.';
+
+  @override
+  String get studioKitsAwayLikeHome =>
+      'Je uittenue lijkt op je thuistenue en helpt dus niet bij een kleurbotsing.';
+
+  @override
+  String get studioKitsSavedSets => 'Opgeslagen sets';
+
+  @override
+  String studioKitsSlots(int used, int total) {
+    return '$used van $total';
+  }
+
+  @override
+  String get studioKitsSetName => 'Naam van de set';
+
+  @override
+  String get studioKitsSave => 'Opslaan';
+
+  @override
+  String get studioKitsLoad => 'Laden';
+
+  @override
+  String get studioKitsDelete => 'Verwijderen';
+
+  @override
+  String get studioKitsSlotsFull =>
+      'Alle plekken zijn bezet. Verwijder een set om een nieuwe op te slaan.';
+
+  @override
+  String studioKitsLockedHint(String tier) {
+    return 'Vervaagde opties worden ontgrendeld met het $tier-ticket.';
+  }
+
+  @override
+  String get studioKitsInUseCustom => 'In gebruik: jouw tenues';
+
+  @override
+  String get studioKitsInUseDefault =>
+      'In gebruik: de eigen tenues van het land';
+
+  @override
+  String get studioKitsReset => 'Eigen tenues van het land';
+
+  @override
+  String get studioKitsNoNation =>
+      'Begin een carrière om de tenues van je land te ontwerpen.';
+
+  @override
+  String get studioKitsBlurb =>
+      'Je A-ploeg en jeugdploegen dragen ze in de 2D-wedstrijd, alleen op dit apparaat. Klassieke Cups houden hun historische tenues.';
 }

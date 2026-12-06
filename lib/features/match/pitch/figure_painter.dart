@@ -24,6 +24,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
+import 'package:fnm/core/theme/kit_design.dart';
 import 'package:fnm/features/match/pitch/figure_poses.dart';
 
 export 'package:fnm/features/match/pitch/figure_poses.dart';
@@ -40,7 +41,29 @@ class FigureKit {
     this.longSleeves = false,
     this.gloves,
     this.collar,
+    this.pattern = KitPattern.plain,
+    this.band,
+    this.neck = KitCollar.crew,
   });
+
+  /// A kit from the Studio's designer ([KitDesign]), its colours already
+  /// as the pitch paints them: the shirt in the base colour with the
+  /// pattern and trim in the detail, shorts in the detail, the number in
+  /// its own colour. A [keeper]'s has long sleeves and gloves.
+  factory FigureKit.ofDesign(KitDesign d, {bool keeper = false}) => FigureKit(
+    shirt: d.base,
+    trim: d.detail,
+    sleeve: d.base,
+    shorts: keeper ? KitColors.shade(d.base, -0.18) : d.detail,
+    socks: d.base,
+    number: d.number,
+    longSleeves: keeper,
+    gloves: keeper ? const Color(0xFFF2F2EE) : null,
+    collar: d.detail,
+    pattern: d.pattern,
+    band: d.detail,
+    neck: d.collar,
+  );
 
   /// A keeper in [shirt], gloves and long sleeves.
   factory FigureKit.keeper(Color shirt, {Color number = Colors.white}) =>
@@ -84,12 +107,24 @@ class FigureKit {
   /// The collar's colour (the trim when null).
   final Color? collar;
 
+  /// What is printed on the shirt's body (a Studio design), in [band].
+  final KitPattern pattern;
+
+  /// The pattern's colour (the trim when null).
+  final Color? band;
+
+  /// The shirt's cut at the neck.
+  final KitCollar neck;
+
   /// One number for the whole kit (the sprite cache's key).
   int get code => Object.hash(
     Object.hash(shirt, trim, sleeve, shorts, socks, number),
     longSleeves,
     gloves,
     collar,
+    pattern,
+    band,
+    neck,
   );
 
   /// The bright keeper colours the figures choose from, in order.
@@ -126,6 +161,11 @@ class FigureKit {
     final a = pick([home, away, ref, h], 1);
     return (home: h, away: a);
   }
+
+  /// Whether a keeper in [c] stands clear of every one of [others] (the
+  /// shirts on the pitch), by the same test [keeperShirts] picks with.
+  static bool keeperClear(Color c, List<Color> others) =>
+      others.every((o) => !KitColors.tooClose(c, o) && _apart(c, o));
 
   /// Hues a good way apart (or one of them near grey).
   static bool _apart(Color a, Color b) {
@@ -734,6 +774,19 @@ abstract final class FigurePainter {
               ..color = outline,
           )
           ..drawPath(shirt, Paint()..color = kit.shirt);
+        // A Studio design's pattern, over the shirt's body.
+        if (kit.pattern != KitPattern.plain) {
+          canvas
+            ..save()
+            ..clipPath(shirt);
+          paintKitPattern(
+            canvas,
+            kit.pattern,
+            kit.band ?? kit.trim,
+            Rect.fromLTRB(-topW / 2, top, topW / 2, 0.03 * h),
+          );
+          canvas.restore();
+        }
         // Light from above.
         canvas
           ..save()
@@ -753,7 +806,58 @@ abstract final class FigurePainter {
           ..restore();
         // The collar.
         final collar = kit.collar ?? kit.trim;
-        if (fz > -0.35) {
+        final neckW = math.max(0.8, 0.016 * h);
+        if (fz > -0.35 && kit.neck != KitCollar.crew) {
+          final cx = fx * 0.02 * h;
+          final p = Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeCap = StrokeCap.round
+            ..strokeJoin = StrokeJoin.round
+            ..strokeWidth = kit.neck == KitCollar.polo ? neckW * 1.6 : neckW
+            ..color = collar;
+          switch (kit.neck) {
+            case KitCollar.vNeck:
+              canvas.drawPath(
+                Path()
+                  ..moveTo(cx - 0.035 * h, top + 0.002 * h)
+                  ..lineTo(cx, top + 0.05 * h)
+                  ..lineTo(cx + 0.035 * h, top + 0.002 * h),
+                p,
+              );
+            case KitCollar.polo:
+              canvas
+                ..drawLine(
+                  Offset(cx - 0.042 * h, top + 0.002 * h),
+                  Offset(cx - 0.006 * h, top + 0.03 * h),
+                  p,
+                )
+                ..drawLine(
+                  Offset(cx + 0.042 * h, top + 0.002 * h),
+                  Offset(cx + 0.006 * h, top + 0.03 * h),
+                  p,
+                );
+            case KitCollar.laceUp:
+              canvas
+                ..drawArc(
+                  Rect.fromCenter(
+                    center: Offset(cx, top + 0.004 * h),
+                    width: 0.075 * h,
+                    height: 0.05 * h,
+                  ),
+                  0.1,
+                  math.pi - 0.2,
+                  false,
+                  p,
+                )
+                ..drawLine(
+                  Offset(cx, top + 0.02 * h),
+                  Offset(cx, top + 0.075 * h),
+                  p..strokeWidth = neckW * 0.7,
+                );
+            case KitCollar.crew:
+              break;
+          }
+        } else if (fz > -0.35) {
           canvas.drawArc(
             Rect.fromCenter(
               center: Offset(fx * 0.02 * h, top + 0.004 * h),
@@ -833,6 +937,82 @@ abstract final class FigurePainter {
     }
   }
 }
+
+/// A Studio design's [pattern] in [band] over a shirt body filling [r]
+/// (the caller clips to the shirt). Simplified for a small figure: stripes
+/// are two bands, hoops two, so each still reads at twenty pixels.
+void paintKitPattern(Canvas canvas, KitPattern pattern, Color band, Rect r) {
+  final w = r.width;
+  final h = r.height;
+  final paint = _band..color = band;
+  switch (pattern) {
+    case KitPattern.plain:
+      return;
+    case KitPattern.stripes:
+      for (final x in const [-0.2, 0.2]) {
+        canvas.drawRect(
+          Rect.fromCenter(
+            center: Offset(r.center.dx + x * w, r.center.dy),
+            width: w * 0.17,
+            height: h,
+          ),
+          paint,
+        );
+      }
+    case KitPattern.pinstripes:
+      for (final x in const [-0.36, -0.12, 0.12, 0.36]) {
+        canvas.drawRect(
+          Rect.fromCenter(
+            center: Offset(r.center.dx + x * w, r.center.dy),
+            width: math.max(0.7, w * 0.035),
+            height: h,
+          ),
+          paint,
+        );
+      }
+    case KitPattern.hoops:
+      for (final y in const [0.3, 0.64]) {
+        canvas.drawRect(
+          Rect.fromLTWH(r.left, r.top + y * h, w, h * 0.17),
+          paint,
+        );
+      }
+    case KitPattern.sash:
+      canvas
+        ..save()
+        ..translate(r.center.dx, r.center.dy)
+        ..rotate(0.7)
+        ..drawRect(
+          Rect.fromCenter(center: Offset.zero, width: w * 0.24, height: w + h),
+          paint,
+        )
+        ..restore();
+    case KitPattern.halves:
+      canvas.drawRect(
+        Rect.fromLTRB(r.center.dx, r.top, r.right, r.bottom),
+        paint,
+      );
+    case KitPattern.chevron:
+      canvas
+        ..save()
+        ..translate(r.left, r.top)
+        ..scale(w, h)
+        ..drawPath(_chevronPath, paint)
+        ..restore();
+  }
+}
+
+/// A chevron across a unit square, laid out once.
+final Path _chevronPath = Path()
+  ..moveTo(0, 0.12)
+  ..lineTo(0.5, 0.42)
+  ..lineTo(1, 0.12)
+  ..lineTo(1, 0.3)
+  ..lineTo(0.5, 0.6)
+  ..lineTo(0, 0.3)
+  ..close();
+
+final Paint _band = Paint();
 
 /// Which of a figure [FigurePainter.paintFigure] draws: all of it; his shirt
 /// and shorts alone, or his head alone (centred on the origin), as the

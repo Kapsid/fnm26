@@ -32585,6 +32585,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In use: {style}, filter: {filter}'**
   String studioBroadcastInUse(String style, String filter);
+
+  /// Studio, Kits tab: the home kit (chip).
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get studioKitsHome;
+
+  /// Studio, Kits tab: the away (change) kit (chip).
+  ///
+  /// In en, this message translates to:
+  /// **'Away'**
+  String get studioKitsAway;
+
+  /// Studio, Kits tab: the goalkeeper's kit (chip).
+  ///
+  /// In en, this message translates to:
+  /// **'Keeper'**
+  String get studioKitsKeeper;
+
+  /// Studio, Kits tab: caption under the small player figure wearing the kit as the 2D match draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'On pitch'**
+  String get studioKitsOnPitch;
+
+  /// Studio, Kits tab: heading over the kit's colour pickers.
+  ///
+  /// In en, this message translates to:
+  /// **'Colours'**
+  String get studioKitsColours;
+
+  /// Studio, Kits tab: the shirt's main colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Base'**
+  String get studioKitsBase;
+
+  /// Studio, Kits tab: the second colour (collar, shorts, the pattern).
+  ///
+  /// In en, this message translates to:
+  /// **'Detail'**
+  String get studioKitsDetail;
+
+  /// Studio, Kits tab: the colour of the shirt number.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get studioKitsNumber;
+
+  /// Studio, Kits tab: heading over the shirt patterns.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern'**
+  String get studioKitsPattern;
+
+  /// Studio, Kits tab: shirt pattern, one colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain'**
+  String get studioKitsPatternPlain;
+
+  /// Studio, Kits tab: shirt pattern, vertical stripes.
+  ///
+  /// In en, this message translates to:
+  /// **'Stripes'**
+  String get studioKitsPatternStripes;
+
+  /// Studio, Kits tab: shirt pattern, horizontal hoops.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoops'**
+  String get studioKitsPatternHoops;
+
+  /// Studio, Kits tab: shirt pattern, a diagonal band across the shirt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sash'**
+  String get studioKitsPatternSash;
+
+  /// Studio, Kits tab: shirt pattern, each half a different colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Halves'**
+  String get studioKitsPatternHalves;
+
+  /// Studio, Kits tab: shirt pattern, thin vertical lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinstripes'**
+  String get studioKitsPatternPinstripes;
+
+  /// Studio, Kits tab: shirt pattern, a V-shaped band across the chest.
+  ///
+  /// In en, this message translates to:
+  /// **'Chevron'**
+  String get studioKitsPatternChevron;
+
+  /// Studio, Kits tab: heading over the shirt's neck styles.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut and collar'**
+  String get studioKitsCollar;
+
+  /// Studio, Kits tab: a round crew neck.
+  ///
+  /// In en, this message translates to:
+  /// **'Crew'**
+  String get studioKitsCollarCrew;
+
+  /// Studio, Kits tab: a V-shaped neck.
+  ///
+  /// In en, this message translates to:
+  /// **'V-neck'**
+  String get studioKitsCollarVNeck;
+
+  /// Studio, Kits tab: a shirt collar with buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Polo collar'**
+  String get studioKitsCollarPolo;
+
+  /// Studio, Kits tab: an old-fashioned neck closed with a lace.
+  ///
+  /// In en, this message translates to:
+  /// **'Lace-up'**
+  String get studioKitsCollarLaceUp;
+
+  /// Studio, Kits tab: warning when the home shirt's colour is close to the referee's.
+  ///
+  /// In en, this message translates to:
+  /// **'Close to the referee\'s kit. Your away kit is worn whenever this one would clash.'**
+  String get studioKitsRefereeWarning;
+
+  /// Studio, Kits tab: warning when the away and home shirts look alike.
+  ///
+  /// In en, this message translates to:
+  /// **'Your away kit is close to your home kit, so it will not help in a clash.'**
+  String get studioKitsAwayLikeHome;
+
+  /// Studio, Kits tab: heading over the named kit sets the player saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved sets'**
+  String get studioKitsSavedSets;
+
+  /// Studio, Kits tab: saved sets used out of the slots the ticket gives.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {total}'**
+  String studioKitsSlots(int used, int total);
+
+  /// Studio, Kits tab: hint in the field for a saved set's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Set name'**
+  String get studioKitsSetName;
+
+  /// Studio, Kits tab: saves the kits being designed as a named set.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get studioKitsSave;
+
+  /// Studio, Kits tab: loads a saved set into the designer.
+  ///
+  /// In en, this message translates to:
+  /// **'Load'**
+  String get studioKitsLoad;
+
+  /// Studio, Kits tab: deletes a saved set (button tooltip).
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get studioKitsDelete;
+
+  /// Studio, Kits tab: every saved-set slot is taken.
+  ///
+  /// In en, this message translates to:
+  /// **'Every slot is in use. Delete a set to save another.'**
+  String get studioKitsSlotsFull;
+
+  /// Studio, Kits tab: under the designer; {tier} is the ticket name (Supporter, Fan, Legend).
+  ///
+  /// In en, this message translates to:
+  /// **'Faded options unlock with the {tier} ticket.'**
+  String studioKitsLockedHint(String tier);
+
+  /// Studio, Kits tab: the designed kits are worn.
+  ///
+  /// In en, this message translates to:
+  /// **'In use: your kits'**
+  String get studioKitsInUseCustom;
+
+  /// Studio, Kits tab: the nation's own kits are worn.
+  ///
+  /// In en, this message translates to:
+  /// **'In use: the nation\'s own kits'**
+  String get studioKitsInUseDefault;
+
+  /// Studio, Kits tab: puts the nation's own kits back in the designer.
+  ///
+  /// In en, this message translates to:
+  /// **'Nation\'s own kits'**
+  String get studioKitsReset;
+
+  /// Studio, Kits tab: shown when there is no save (no nation to design kits for).
+  ///
+  /// In en, this message translates to:
+  /// **'Start a career to design your nation\'s kits.'**
+  String get studioKitsNoNation;
+
+  /// Studio, Kits tab: where the designed kits are worn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your senior and youth sides wear these in the 2D match, on this device only. Classic Cups keep their historical kits.'**
+  String get studioKitsBlurb;
 }
 
 class _AppLocalizationsDelegate

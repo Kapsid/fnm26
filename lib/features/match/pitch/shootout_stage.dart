@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
+import 'package:fnm/core/theme/kit_design.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/match/pitch/moment_staging.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
@@ -29,7 +30,6 @@ import 'package:fnm/features/match/pitch/actors_painter.dart';
 import 'package:fnm/features/match/pitch/figure_director.dart';
 import 'package:fnm/features/match/pitch/figure_layer.dart';
 import 'package:fnm/features/match/pitch/figure_painter.dart';
-import 'package:fnm/features/match/pitch/referee_painter.dart';
 import 'package:fnm/features/match/pitch/token_painter.dart';
 
 /// A man in the close-up other than the taker and the keeper (a penalty in
@@ -246,33 +246,26 @@ class ShootoutPainter extends CustomPainter {
     required this.names,
     required this.lightAt,
     required this.minute,
+    this.designs = MatchKitDesigns.none,
     this.figures = false,
     this.bystanders,
   }) : super(repaint: stage) {
-    _home = ActorsPainter.dressOf(kits.home);
-    _away = ActorsPainter.dressOf(kits.away);
+    _home = ActorsPainter.dressOf(kits.home, designs.home);
+    _away = ActorsPainter.dressOf(kits.away, designs.away);
     if (figures) {
-      KitPair dressed(KitPair k) => (
-        primary: ActorsPainter.shirtFill(k.primary),
-        secondary: ActorsPainter.shirtFill(k.secondary),
-      );
-      _homeKit = FigureKit.ofPair(dressed(kits.home));
-      _awayKit = FigureKit.ofPair(dressed(kits.away));
-      final ref = RefereePainter.kitFor(kits);
-      final k = FigureKit.keeperShirts(
-        _homeKit.shirt,
-        _awayKit.shirt,
-        ref: ref.shirt,
-      );
-      Color num(Color c) =>
-          c.computeLuminance() > 0.4 ? const Color(0xFF15171A) : Colors.white;
-      _homeKeeperKit = FigureKit.keeper(k.home, number: num(k.home));
-      _awayKeeperKit = FigureKit.keeper(k.away, number: num(k.away));
+      final dressed = FigureLayer.dress(kits, designs);
+      _homeKit = dressed.home;
+      _awayKit = dressed.away;
+      _homeKeeperKit = dressed.homeKeeper;
+      _awayKeeperKit = dressed.awayKeeper;
     }
   }
 
   final ShootoutView stage;
   final ({KitPair home, KitPair away}) kits;
+
+  /// The manager's side's Studio kit, drawn over its colours in [kits].
+  final MatchKitDesigns designs;
   final Map<int, String> names;
   final PitchLight Function(int minute, {int stoppage}) lightAt;
 
@@ -421,6 +414,7 @@ class ShootoutPainter extends CustomPainter {
         tr,
         fill: dress.fill,
         trim: dress.trim,
+        pattern: dress.pattern,
         number: cast.shirts[takerId] ?? 0,
         facing: math.pi / 2 * 3,
         chevron: false,
@@ -862,6 +856,7 @@ class ShootoutPainter extends CustomPainter {
       !identical(old.stage, stage) ||
       !mapEquals(old.names, names) ||
       old.kits != kits ||
+      old.designs != designs ||
       old.minute != minute ||
       old.figures != figures;
 }

@@ -27,7 +27,7 @@ class _TacticsTabletLayout extends ConsumerWidget {
         : ref.watch(nationByIdProvider(career.nationId)).valueOrNull;
     final teamColors = nation == null
         ? null
-        : KitColors.discFill(nation.primaryColor, nation.secondaryColor);
+        : studioDiscFill(nation, ref.watch(studioWornKitsProvider));
     final outlooks =
         ref.watch(absenceOutlookProvider(careerId)).valueOrNull ??
         const <int, AbsenceOutlook>{};

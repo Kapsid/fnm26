@@ -14,6 +14,7 @@ import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/features/studio/broadcast_tab.dart';
+import 'package:fnm/features/studio/kits_tab.dart';
 import 'package:fnm/features/studio/support_tab.dart';
 import 'package:fnm/features/studio/theme_tab.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -28,6 +29,7 @@ const Set<StudioTab> kStudioLiveTabs = {
   StudioTab.support,
   StudioTab.theme,
   StudioTab.broadcast,
+  StudioTab.kits,
 };
 
 /// Whether tabs that are not built yet are listed, each with a short
@@ -91,6 +93,9 @@ class _StudioScreenState extends ConsumerState<StudioScreen> {
             onOpenSupport: () => setState(() => _tab = StudioTab.support),
           ),
           StudioTab.broadcast => StudioBroadcastTab(
+            onOpenSupport: () => setState(() => _tab = StudioTab.support),
+          ),
+          StudioTab.kits => StudioKitsTab(
             onOpenSupport: () => setState(() => _tab = StudioTab.support),
           ),
           _ => const _ComingSoon(),

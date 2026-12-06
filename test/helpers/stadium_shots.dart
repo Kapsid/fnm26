@@ -89,6 +89,7 @@ PitchStadium withSpec(PitchStadium s, StadiumSpec spec) => PitchStadium(
   key: Object(),
   spec: spec,
   kits: s.kits,
+  designs: s.designs,
   latitude: s.latitude,
   date: s.date,
   kickOff: s.kickOff,

@@ -11,9 +11,11 @@ import 'dart:ui' as ui;
 import 'package:flutter/painting.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
+import 'package:fnm/core/theme/kit_design.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/match/attendance.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_pacer.dart';
@@ -84,6 +86,7 @@ class PitchStadium {
     required this.latitude,
     required this.date,
     required this.kickOff,
+    this.designs = MatchKitDesigns.none,
     this.dressing = MatchDressing.none,
     this.sponsors = const [],
     this.choreo,
@@ -111,6 +114,7 @@ class PitchStadium {
     GroundWorks works = GroundWorks.none,
     List<String> sponsors = const [],
     String? choreo,
+    MatchKitDesigns designs = MatchKitDesigns.none,
   }) {
     final code = groundNationCode ?? home.code;
     final confed = groundConfederation ?? home.confederation;
@@ -139,6 +143,7 @@ class PitchStadium {
         works,
         sponsors.join('|'),
         choreo,
+        designs,
       ),
       spec: StadiumSpec.from(
         ground,
@@ -153,6 +158,7 @@ class PitchStadium {
         works: works,
       ),
       kits: KitClash.resolve(home, away),
+      designs: designs,
       latitude: NationLatitudes.ofCode(code, confed),
       date: date,
       kickOff: kickOff,
@@ -168,6 +174,10 @@ class PitchStadium {
 
   final StadiumSpec spec;
   final ({KitPair home, KitPair away}) kits;
+
+  /// The manager's Studio kit, drawn over its side's colours in [kits]
+  /// (none: both sides in their own).
+  final MatchKitDesigns designs;
 
   @override
   bool operator ==(Object other) => other is PitchStadium && other.key == key;
@@ -559,24 +569,35 @@ final Provider<WeatherKind?> pitchForcedWeatherProvider =
 /// both kits, the dressing of the occasion, the kick-off time and the
 /// weather ([matchConditionsShown]; [weather] pins the weather). [works] is
 /// what the manager's federation has done to the ground (see
-/// `groundWorksProvider`).
+/// `groundWorksProvider`). [ownKit] is the kit set the manager designed
+/// for his nation in the Studio, as his ticket lets it be worn (null: his
+/// side in its own kit): his side, senior or youth, runs out in the kit of
+/// it [CustomKitChoice] picks against the opponent, and so do his fans.
 PitchStadium pitchStadiumForPreview(
   MatchPreview preview, {
   WeatherKind? weather,
   GroundWorks works = GroundWorks.none,
   List<String> sponsors = const [],
+  KitSet? ownKit,
 }) {
   final f = preview.fixture;
   final shown = matchConditionsShown(preview, weather: weather);
   final home = preview.nations[f.homeNationId]!;
   final away = preview.nations[f.awayNationId]!;
+  final dressed = CustomKitChoice.dress(
+    home: home,
+    away: away,
+    ownNationId: TeamId.nationOf(preview.playerNationId),
+    set: ownKit,
+  );
   final groundNation = preview.nations[preview.ground.groundNationId];
   final competition = pitchCompetitionOf(f.round);
   final dressing = MatchDressing.forFixture(competition, f.round);
   return PitchStadium.forMatch(
     ground: preview.ground,
-    home: home,
-    away: away,
+    home: dressed.home,
+    away: dressed.away,
+    designs: dressed.designs,
     awayShare: AwayFanShare.estimate(
       home: home,
       away: away,
