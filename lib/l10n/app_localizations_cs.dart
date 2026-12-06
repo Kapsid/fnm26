@@ -20228,11 +20228,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get youthNoForm => 'Zatím bez zápasů';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return 'Širší kádr $team je o $count nad limitem. Klepnutím propusťte hráče';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'Nejbližší zápasy';
 
   @override
@@ -20276,15 +20271,24 @@ class AppLocalizationsCs extends AppLocalizations {
   String get youthReleaseForSenior => 'Uvolnit pro A-tým: vždy';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'Jste o $count nad limitem. Propusťte hráče, abyste se do něj vešli.';
+  String get youthFilterAll => 'Všichni';
+
+  @override
+  String get youthPoolKeep => 'Ponechat';
+
+  @override
+  String get youthPoolKept => 'Ponechán';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'Trenér drží kádr na $max hráčích a pouští ty, které hodnotí nejníž. Hráči, které si ponecháte, nikdy vyřazeni nebudou.';
   }
 
   @override
-  String get youthFilterSuggested => 'Doporučení k propuštění';
+  String get youthPoolReleasedTitle => 'Vyřazení letos';
 
   @override
-  String get youthFilterAll => 'Všichni';
+  String get youthPoolOpen => 'Otevřít kádr';
 
   @override
   String get youthFilterMovingUp => 'Postupují do U21';
@@ -20294,11 +20298,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get youthUndo => 'Zpět';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'Propusťte ještě $count';
-  }
 
   @override
   String youthRowAge(int age) {

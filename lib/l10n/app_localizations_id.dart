@@ -19760,11 +19760,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get youthNoForm => 'Belum ada laga';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return 'Kelompok $team melebihi batas sebanyak $count. Ketuk untuk melepas pemain';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'Laga berikutnya';
 
   @override
@@ -19808,15 +19803,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get youthReleaseForSenior => 'Lepas untuk tim senior: selalu';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'Anda melebihi batas sebanyak $count. Lepas pemain agar kembali di bawahnya.';
+  String get youthFilterAll => 'Semua';
+
+  @override
+  String get youthPoolKeep => 'Pertahankan';
+
+  @override
+  String get youthPoolKept => 'Dipertahankan';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'Pelatih menjaga grup di $max pemain dan melepas yang ia nilai paling rendah. Pemain yang kamu pertahankan tidak pernah dilepas.';
   }
 
   @override
-  String get youthFilterSuggested => 'Disarankan dilepas';
+  String get youthPoolReleasedTitle => 'Dilepas tahun ini';
 
   @override
-  String get youthFilterAll => 'Semua';
+  String get youthPoolOpen => 'Buka grup';
 
   @override
   String get youthFilterMovingUp => 'Naik ke U-21';
@@ -19826,11 +19830,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get youthUndo => 'Urungkan';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'Lepas $count lagi';
-  }
 
   @override
   String youthRowAge(int age) {

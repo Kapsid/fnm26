@@ -19840,11 +19840,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get youthNoForm => 'Ingen kamper ennå';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return '$team-troppen er $count over grensen. Trykk for å slippe spillere';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'Neste kamper';
 
   @override
@@ -19887,15 +19882,24 @@ class AppLocalizationsNb extends AppLocalizations {
   String get youthReleaseForSenior => 'Avgi til A-landslaget: alltid';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'Du er $count over grensen. Slipp spillere for å komme under den.';
+  String get youthFilterAll => 'Alle';
+
+  @override
+  String get youthPoolKeep => 'Behold';
+
+  @override
+  String get youthPoolKept => 'Beholdt';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'Treneren holder gruppen på $max og lar dem han vurderer lavest gå. Spillere du beholder, blir aldri frigitt.';
   }
 
   @override
-  String get youthFilterSuggested => 'Foreslått sluppet';
+  String get youthPoolReleasedTitle => 'Frigitt i år';
 
   @override
-  String get youthFilterAll => 'Alle';
+  String get youthPoolOpen => 'Åpne gruppen';
 
   @override
   String get youthFilterMovingUp => 'Rykker opp til U21';
@@ -19905,11 +19909,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get youthUndo => 'Angre';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'Slipp $count til';
-  }
 
   @override
   String youthRowAge(int age) {

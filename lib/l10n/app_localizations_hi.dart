@@ -19755,11 +19755,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get youthNoForm => 'अभी कोई मैच नहीं';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return '$team पूल सीमा से $count ज़्यादा है। खिलाड़ी हटाने के लिए टैप करें';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'अगले मैच';
 
   @override
@@ -19802,15 +19797,24 @@ class AppLocalizationsHi extends AppLocalizations {
   String get youthReleaseForSenior => 'सीनियर टीम के लिए छोड़ना: हमेशा';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'आप सीमा से $count ऊपर हैं। सीमा में लौटने के लिए खिलाड़ी हटाएं।';
+  String get youthFilterAll => 'सभी';
+
+  @override
+  String get youthPoolKeep => 'रखें';
+
+  @override
+  String get youthPoolKept => 'रखा गया';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'कोच पूल को $max पर रखता है और जिन्हें वह सबसे कम आँकता है उन्हें छोड़ देता है। जिन खिलाड़ियों को आप रखते हैं, वे कभी नहीं छोड़े जाते।';
   }
 
   @override
-  String get youthFilterSuggested => 'हटाने का सुझाव';
+  String get youthPoolReleasedTitle => 'इस साल छोड़े गए';
 
   @override
-  String get youthFilterAll => 'सभी';
+  String get youthPoolOpen => 'पूल खोलें';
 
   @override
   String get youthFilterMovingUp => 'अंडर-21 में जा रहे';
@@ -19820,11 +19824,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get youthUndo => 'वापस लें';
-
-  @override
-  String youthReleaseMore(int count) {
-    return '$count और हटाएं';
-  }
 
   @override
   String youthRowAge(int age) {

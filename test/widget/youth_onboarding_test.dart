@@ -7,14 +7,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
-import 'package:fnm/domain/services/manager/youth_coaching.dart';
+import 'package:fnm/domain/repositories/youth_team_repository.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
 import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/federation/youth_setup_screen.dart';
-import 'package:fnm/features/squad/youth_pool_hub_card.dart';
-import 'package:fnm/features/squad/youth_pool_screen.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
@@ -125,55 +124,102 @@ void main() {
     expect(find.byType(YouthScreen), findsOneWidget);
   });
 
-  testWidgets('a pool over its maximum: a hub card to the pool screen', (
-    tester,
-  ) async {
+  testWidgets('a pool over its maximum is trimmed by the youth coach: his '
+      'eye, priority players kept, the same cut every time, one message and '
+      'no hub card', (tester) async {
     final save = await seedSave(tester);
     final id = save.careerId;
     final c = save.container;
-    late bool over;
-    await tester.runAsync(() async {
-      // Listened here, in the real zone, like everything this block reads:
-      // a provider first built in the test's fake-async zone waits there for
-      // a pump that never comes while `runAsync` runs.
+    final u19 = TeamId.of(save.nationId, TeamLevel.u19);
+    final max = YouthPools.maxPool(TeamLevel.u19);
+    late List<Player> overPool;
+    late Set<int> kept;
+    late List<int> firstCut;
+    Future<List<int>> runTrim() async {
       final pools = c.listen(youthPoolsProvider(id).future, (_, _) {});
       addTearDown(pools.close);
       // This year's review has run (the academy's silent first trim), and
-      // then a birth year arrives: the pool is over again, the manager's to
-      // cut. Stand-in for the next aging step: mark the review and lift the
-      // cut players' releases.
+      // then the pool goes over again (stand-in for the next aging step, or
+      // a save left over its maximum by the old manual chore: lift the
+      // releases, the review mark stays).
       await c.read(youthPoolServiceProvider).review(id);
       await c
           .read(appDatabaseProvider)
           .customStatement(
-            'DELETE FROM youth_player_marks',
+            "DELETE FROM youth_player_marks WHERE kind = 'released'",
           );
-      c.invalidate(youthPoolsProvider(id));
+      c.invalidate(youthReleasesProvider(id));
       final now = (await pools.read())!;
-      over = YouthPools.overBy(TeamLevel.u19, now.split) > 0;
+      overPool = now.split.u19;
+      // The manager keeps his three weakest: the coach would cut them first.
+      kept = {for (final p in YouthPools.weakestFirst(overPool).take(3)) p.id};
+      for (final pid in kept) {
+        await c
+            .read(youthTeamRepositoryProvider)
+            .setPriority(
+              id,
+              u19,
+              pid,
+              priority: true,
+              agingYear: now.agingYears,
+            );
+      }
+      c.invalidate(youthPoolsProvider(id));
+      final career = (await c.read(careerRepositoryProvider).byId(id))!;
+      final tier = c.listen(youthCoachTierProvider(id).future, (_, _) {});
+      addTearDown(tier.close);
+      final expected = YouthPools.coachCut(
+        pool: overPool,
+        max: max,
+        eye: await tier.read(),
+        seed: YouthPoolService.trimSeed(career.rngSeed, u19, now.agingYears),
+        keep: kept,
+      );
+      // The next advance's inbox sync: the coach trims it himself.
+      expect(await c.read(youthPoolServiceProvider).review(id), isTrue);
+      invalidateYouthPools(c.invalidate, id);
+      final released = [
+        for (final m
+            in await c
+                .read(youthTeamRepositoryProvider)
+                .marks(id, kind: YouthMarkKind.released))
+          if (m.teamId == u19) m.playerId,
+      ];
+      expect(released.toSet(), expected.toSet());
+      // Within the maximum now: a second look changes nothing.
+      expect((await pools.read())!.split.u19.length, lessThanOrEqualTo(max));
+      expect(await c.read(youthPoolServiceProvider).review(id), isFalse);
+      return expected;
+    }
+
+    var over = false;
+    await tester.runAsync(() async {
+      firstCut = await runTrim();
+      over = firstCut.isNotEmpty;
     });
     // A pyramid too thin to go over shows nothing to test here.
     if (!over) return;
-    await pumpRoute(tester, save, '${Routes.hub}?careerId=$id');
-    final card = find.byKey(YouthPoolOverHubCard.cardKey(TeamLevel.u19));
-    expect(card, findsOneWidget);
-    await tester.ensureVisible(card);
-    await tester.tap(card);
-    await settle(tester);
-    expect(find.byType(YouthPoolScreen), findsOneWidget);
-    // Handed to the coach, the card goes: he cuts it himself.
+    expect(firstCut.length, overPool.length - max);
+    expect(firstCut.toSet().intersection(kept), isEmpty);
     await tester.runAsync(() async {
-      await c
-          .read(youthTeamRepositoryProvider)
-          .save(
-            id,
-            TeamId.of(save.nationId, TeamLevel.u19),
-            const YouthTeamSetup(runBy: YouthRunBy.coach),
-          );
-      c.invalidate(youthTeamsProvider(id));
-      final sub = c.listen(youthPoolsOverProvider(id).future, (_, _) {});
-      expect(await sub.read(), isEmpty);
-      sub.close();
+      // One message, naming them, that links to the U-19 pool.
+      final msgs = [
+        for (final m
+            in await c.read(competitionRepositoryProvider).messages(id))
+          if (youthCutLevelOf(m.spec) == TeamLevel.u19) m,
+      ];
+      expect(msgs, hasLength(1));
+      final byId = {for (final p in overPool) p.id: p};
+      for (final pid in firstCut) {
+        expect(msgs.single.body, contains(byId[pid]!.name));
+      }
+      // Deterministic: the same over-full pool, the same cut.
+      expect(await runTrim(), firstCut);
     });
+    // No chore left on the hub.
+    await pumpRoute(tester, save, '${Routes.hub}?careerId=$id');
+    expect(find.byKey(const Key('hub.youthPoolOver.u19')), findsNothing);
+    expect(find.byKey(const Key('hub.youthPoolOver.u21')), findsNothing);
+    expect(find.textContaining('over the cap'), findsNothing);
   });
 }

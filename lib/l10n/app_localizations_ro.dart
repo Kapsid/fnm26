@@ -20280,11 +20280,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get youthNoForm => 'Încă niciun meci';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return 'Lotul $team depășește limita cu $count. Atinge pentru a elibera jucători';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'Meciurile următoare';
 
   @override
@@ -20328,15 +20323,24 @@ class AppLocalizationsRo extends AppLocalizations {
   String get youthReleaseForSenior => 'Cedare către echipa mare: mereu';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'Depășești limita cu $count. Eliberează jucători ca să revii sub ea.';
+  String get youthFilterAll => 'Toți';
+
+  @override
+  String get youthPoolKeep => 'Păstrează';
+
+  @override
+  String get youthPoolKept => 'Păstrat';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'Antrenorul menține lotul la $max, renunțând la jucătorii pe care îi apreciază cel mai puțin. Jucătorii pe care îi păstrezi nu sunt niciodată lăsați să plece.';
   }
 
   @override
-  String get youthFilterSuggested => 'Sugerați pentru eliberare';
+  String get youthPoolReleasedTitle => 'Lăsați să plece anul acesta';
 
   @override
-  String get youthFilterAll => 'Toți';
+  String get youthPoolOpen => 'Deschide lotul';
 
   @override
   String get youthFilterMovingUp => 'Urcă la U21';
@@ -20346,11 +20350,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get youthUndo => 'Anulează';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'Mai eliberează $count';
-  }
 
   @override
   String youthRowAge(int age) {

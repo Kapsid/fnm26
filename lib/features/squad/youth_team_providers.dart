@@ -84,6 +84,10 @@ typedef YouthPoolsState = ({
 
   /// Priority players by team id.
   Map<int, Set<int>> priority,
+
+  /// The released players still in the nation's player pool, by id (the
+  /// pool screen lists who went this year).
+  Map<int, Player> releasedPlayers,
 });
 
 /// The manager's nation's U-21 and U-19 pools: his call-up pool (fifteen and
@@ -149,6 +153,10 @@ youthPoolsProvider = FutureProvider.autoDispose.family<YouthPoolsState?, int>((
     nationId: career.nationId,
     released: released,
     priority: priority,
+    releasedPlayers: {
+      for (final p in all)
+        if (released.contains(p.id)) p.id: p,
+    },
   );
 });
 

@@ -19963,11 +19963,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get youthNoForm => 'Ainda sem jogos';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return 'O grupo $team está $count acima do limite. Toque para dispensar jogadores';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'Próximos jogos';
 
   @override
@@ -20011,15 +20006,24 @@ class AppLocalizationsPt extends AppLocalizations {
   String get youthReleaseForSenior => 'Ceder à seleção A: sempre';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'Está $count acima do limite. Dispense jogadores para voltar a cumpri-lo.';
+  String get youthFilterAll => 'Todos';
+
+  @override
+  String get youthPoolKeep => 'Manter';
+
+  @override
+  String get youthPoolKept => 'Mantido';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'O treinador mantém o grupo em $max, dispensando os jogadores que avalia pior. Os jogadores que você mantiver nunca serão dispensados.';
   }
 
   @override
-  String get youthFilterSuggested => 'Sugeridos para dispensar';
+  String get youthPoolReleasedTitle => 'Dispensados este ano';
 
   @override
-  String get youthFilterAll => 'Todos';
+  String get youthPoolOpen => 'Abrir o grupo';
 
   @override
   String get youthFilterMovingUp => 'Sobem aos Sub-21';
@@ -20029,11 +20033,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get youthUndo => 'Desfazer';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'Dispense mais $count';
-  }
 
   @override
   String youthRowAge(int age) {

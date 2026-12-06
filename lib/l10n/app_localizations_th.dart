@@ -19505,11 +19505,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get youthNoForm => 'ยังไม่มีเกม';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return 'กลุ่ม $team เกินขีดจำกัด $count คน แตะเพื่อปล่อยผู้เล่น';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'นัดถัดไป';
 
   @override
@@ -19552,15 +19547,24 @@ class AppLocalizationsTh extends AppLocalizations {
   String get youthReleaseForSenior => 'ปล่อยให้ทีมชุดใหญ่: เสมอ';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'คุณเกินขีดจำกัด $count คน ปล่อยผู้เล่นเพื่อกลับเข้าเกณฑ์';
+  String get youthFilterAll => 'ทั้งหมด';
+
+  @override
+  String get youthPoolKeep => 'เก็บไว้';
+
+  @override
+  String get youthPoolKept => 'เก็บไว้แล้ว';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'โค้ชคุมกลุ่มไว้ที่ $max คน และปล่อยผู้เล่นที่เขาประเมินต่ำสุด ผู้เล่นที่คุณเก็บไว้จะไม่ถูกปล่อยเลย';
   }
 
   @override
-  String get youthFilterSuggested => 'แนะนำให้ปล่อย';
+  String get youthPoolReleasedTitle => 'ปล่อยตัวปีนี้';
 
   @override
-  String get youthFilterAll => 'ทั้งหมด';
+  String get youthPoolOpen => 'เปิดกลุ่ม';
 
   @override
   String get youthFilterMovingUp => 'ขึ้นไป U-21';
@@ -19570,11 +19574,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get youthUndo => 'เลิกทำ';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'ปล่อยอีก $count คน';
-  }
 
   @override
   String youthRowAge(int age) {

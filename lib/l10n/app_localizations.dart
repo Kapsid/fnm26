@@ -30157,12 +30157,6 @@ abstract class AppLocalizations {
   /// **'No matches yet'**
   String get youthNoForm;
 
-  /// Youth hub warning row: a pool over its maximum.
-  ///
-  /// In en, this message translates to:
-  /// **'{team} pool is {count} over the cap. Tap to release players'**
-  String youthPoolOverWarning(String team, int count);
-
   /// Youth hub heading: the coming fixtures of every side.
   ///
   /// In en, this message translates to:
@@ -30235,23 +30229,41 @@ abstract class AppLocalizations {
   /// **'Release for the senior side: always'**
   String get youthReleaseForSenior;
 
-  /// Pool screen banner.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re {count} over the cap. Release players to get back within it.'**
-  String youthPoolOverBanner(int count);
-
-  /// Pool screen filter.
-  ///
-  /// In en, this message translates to:
-  /// **'Suggested to release'**
-  String get youthFilterSuggested;
-
   /// Pool screen filter.
   ///
   /// In en, this message translates to:
   /// **'All'**
   String get youthFilterAll;
+
+  /// Pool screen row button: keep a player, so the coach never releases him (marks him a priority player).
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get youthPoolKeep;
+
+  /// Pool screen row button, on: a kept (priority) player; tap to stop keeping him.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept'**
+  String get youthPoolKept;
+
+  /// Pool screen note: the youth coach trims the pool to its maximum by himself.
+  ///
+  /// In en, this message translates to:
+  /// **'The coach keeps the pool at {max}, letting go of the players he rates lowest. Players you keep are never released.'**
+  String youthPoolTrimNote(int max);
+
+  /// Pool screen heading: the players released from this pool in the current year (final).
+  ///
+  /// In en, this message translates to:
+  /// **'Released this year'**
+  String get youthPoolReleasedTitle;
+
+  /// Inbox message button: open the youth pool screen after the coach's trim.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the pool'**
+  String get youthPoolOpen;
 
   /// Pool screen filter: the U-19 players too old for it next year.
   ///
@@ -30270,12 +30282,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get youthUndo;
-
-  /// Pool screen button while still over the cap.
-  ///
-  /// In en, this message translates to:
-  /// **'Release {count} more'**
-  String youthReleaseMore(int count);
 
   /// Pool screen row info line.
   ///

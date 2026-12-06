@@ -19798,11 +19798,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get youthNoForm => 'Még nincs meccs';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return 'A(z) $team keret $count fővel a határ felett van. Koppintson a játékosok elengedéséhez';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'Következő meccsek';
 
   @override
@@ -19845,15 +19840,24 @@ class AppLocalizationsHu extends AppLocalizations {
   String get youthReleaseForSenior => 'Átadás a felnőtt csapatnak: mindig';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return '$count fővel a határ felett van. Engedjen el játékosokat, hogy visszakerüljön alá.';
+  String get youthFilterAll => 'Mind';
+
+  @override
+  String get youthPoolKeep => 'Megtart';
+
+  @override
+  String get youthPoolKept => 'Megtartva';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'Az edző $max főn tartja a keretet, és elengedi azokat, akiket a leggyengébbnek ítél. Akiket megtartasz, azokat soha nem engedi el.';
   }
 
   @override
-  String get youthFilterSuggested => 'Elengedésre javasolt';
+  String get youthPoolReleasedTitle => 'Idén elengedve';
 
   @override
-  String get youthFilterAll => 'Mind';
+  String get youthPoolOpen => 'Keret megnyitása';
 
   @override
   String get youthFilterMovingUp => 'Az U21-be lépnek';
@@ -19863,11 +19867,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get youthUndo => 'Visszavonás';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'Még $count főt engedjen el';
-  }
 
   @override
   String youthRowAge(int age) {

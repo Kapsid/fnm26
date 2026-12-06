@@ -15,15 +15,25 @@ import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 
-/// The yearly look at the youth pools (owner, 2026-12-02): a pool over its
-/// maximum is cut back by its coach, or the manager is told to do it.
+/// The youth pools' trim (owner, 2026-12-06: "releasing young players is
+/// completely pointless, you always have to pick all the ones it offers").
+///
+/// A pool over its maximum is cut back by the federation's youth coach, by
+/// what he reads in each man ([YouthPools.coachCut]: [YouthPools.worth]
+/// through the eye of the academy's coach, the caretaker's when there is
+/// none), whoever runs the side's matches. The manager's priority players
+/// are never cut. He hears about it in one inbox message per trim, and can
+/// still release players by hand on the pool screen at any time.
 ///
 /// Pools grow once a year, when a birth year moves up at the December aging
-/// step and the intake reaching fifteen joins the U-19 pool, so the review
-/// runs once per side and aging year (a cycle-0 mark), from the inbox's sync.
-/// The first review a save ever has is the academy's own trim of the
-/// backfilled pyramid, silent: an upgraded save, or a new one, opens with
-/// its pools at their maxima rather than with a nudge.
+/// step and the intake reaching fifteen joins the U-19 pool, so the yearly
+/// review (graduation into the senior pool included) runs once per side and
+/// aging year (a cycle-0 mark), from the inbox's sync. The trim itself runs
+/// on every sync that finds a pool over its maximum, so a save left over it
+/// (the manager's nudge of old) is trimmed at its next advance. The first
+/// review a save ever has is the academy's own trim of the backfilled
+/// pyramid, silent: an upgraded save, or a new one, opens with its pools at
+/// their maxima rather than with news of it.
 class YouthPoolService {
   YouthPoolService(this._ref);
 
@@ -36,6 +46,10 @@ class YouthPoolService {
   /// Any review of [teamId] at all.
   static String reviewPrefix(int teamId) => 'youthReview:$teamId:';
 
+  /// The seed of [teamId]'s trim in [agingYear] for a save of [rngSeed].
+  static int trimSeed(int rngSeed, int teamId, int agingYear) =>
+      rngSeed ^ teamId ^ (agingYear * 0x9E37);
+
   Future<T> _read<T>(ProviderListenable<Future<T>> p) async {
     final sub = _ref.listen(p, (_, _) {});
     try {
@@ -45,11 +59,11 @@ class YouthPoolService {
     }
   }
 
-  /// Reviews both of [careerId]'s youth sides, once per aging year each.
-  /// [force] reviews a side again (just handed to the coach). Whether any
-  /// side was reviewed: its cut (or its nudge) changes what the pools and
-  /// the hub show, so callers that show them refresh them from their own ref
-  /// ([invalidateYouthPools]) when it is true.
+  /// Reviews both of [careerId]'s youth sides: the yearly review once per
+  /// aging year each ([force] runs it again), and the coach's trim of any
+  /// pool over its maximum. Whether anything ran: a trim or a graduation
+  /// changes what the pools show, so callers that show them refresh them
+  /// from their own ref ([invalidateYouthPools]) when it is true.
   Future<bool> review(int careerId, {bool force = false}) async {
     final comp = _ref.read(competitionRepositoryProvider);
     final pools = await _read(youthPoolsProvider(careerId).future);
@@ -59,83 +73,67 @@ class YouthPoolService {
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     if (career == null) return false;
     final l = _ref.read(appLocalizationsProvider);
-    var reviewed = false;
+    var changed = false;
     final coachTier = await _read(youthCoachTierProvider(careerId).future);
     for (final team in teams) {
       final kind = reviewKind(team.teamId, pools.agingYears);
-      if (!force && await comp.hasWatchedDraw(careerId, 0, kind)) continue;
-      final first = (await comp.watchedKindsWithPrefix(
-        reviewPrefix(team.teamId),
-      )).where((k) => k.careerId == careerId).isEmpty;
-      await comp.markDrawWatched(careerId, 0, kind);
-      reviewed = true;
+      final due = force || !await comp.hasWatchedDraw(careerId, 0, kind);
       final pool = YouthPools.of(pools.split, team.level);
       final max = YouthPools.maxPool(team.level);
-      if (pool.length <= max) {
-        if (team.level == TeamLevel.u21) {
-          await _graduate(careerId, pools, pool, silent: first);
-        }
-        continue;
-      }
-      final keep = pools.priority[team.teamId] ?? const <int>{};
-      final label = team.level == TeamLevel.u21 ? 'U-21' : 'U-19';
-      if (first || team.setup.hasCoach) {
-        final cut = YouthPools.coachCut(
-          pool: pool,
-          max: max,
-          // The academy's own first trim reads straight; a coach with his
-          // own eye.
-          eye: team.setup.hasCoach ? coachTier : StaffTier.elite,
-          seed: career.rngSeed ^ team.teamId ^ (pools.agingYears * 0x9E37),
-          keep: keep,
-        );
+      // Reviewed this year and within the maximum: nothing to do.
+      if (!due && pool.length <= max) continue;
+      final first =
+          due &&
+          (await comp.watchedKindsWithPrefix(
+            reviewPrefix(team.teamId),
+          )).where((k) => k.careerId == careerId).isEmpty;
+      if (due) await comp.markDrawWatched(careerId, 0, kind);
+      changed = true;
+      final cut = YouthPools.coachCut(
+        pool: pool,
+        max: max,
+        // The academy's own first trim reads straight; afterwards the
+        // youth coach with his own eye (the caretaker's without one).
+        eye: first ? StaffTier.elite : coachTier,
+        seed: trimSeed(career.rngSeed, team.teamId, pools.agingYears),
+        // A priority player of either side (the U-21 can want a U-19 boy).
+        keep: {for (final s in pools.priority.values) ...s},
+      );
+      if (cut.isNotEmpty) {
         await repo.release(
           careerId,
           team.teamId,
           cut,
           agingYear: pools.agingYears,
         );
-        if (team.level == TeamLevel.u21) {
-          final gone = cut.toSet();
-          await _graduate(careerId, pools, [
-            for (final p in pool)
-              if (!gone.contains(p.id)) p,
-          ], silent: first);
-        }
-        if (first) continue;
-        final byId = {for (final p in pool) p.id: p};
-        await comp.addTextMessage(
-          l: l,
-          careerId: careerId,
-          dedupKey: 'youthCut:${team.teamId}:${pools.agingYears}',
-          category: 'youth',
-          title: MsgText(MsgKey.msgYouthCoachCutTitle, [label]),
-          body: MsgText(MsgKey.msgYouthCoachCutBody, [
-            max,
-            [for (final id in cut) byId[id]?.name ?? '$id'].join(', '),
-          ]),
-          year: YouthEligibility.seasonYear(pools.agingYears),
-        );
-      } else {
-        if (team.level == TeamLevel.u21) {
-          await _graduate(careerId, pools, pool, silent: false);
-        }
-        await comp.addTextMessage(
-          l: l,
-          careerId: careerId,
-          dedupKey: 'youthOver:${team.teamId}:${pools.agingYears}',
-          category: 'youth',
-          title: MsgText(MsgKey.msgYouthPoolOverTitle, [label]),
-          body: MsgText(MsgKey.msgYouthPoolOverBody, [
-            label,
-            pool.length,
-            max,
-          ]),
-          year: YouthEligibility.seasonYear(pools.agingYears),
-        );
       }
+      if (due && team.level == TeamLevel.u21) {
+        final gone = cut.toSet();
+        await _graduate(careerId, pools, [
+          for (final p in pool)
+            if (!gone.contains(p.id)) p,
+        ], silent: first);
+      }
+      if (first || cut.isEmpty) continue;
+      final label = team.level == TeamLevel.u21 ? 'U-21' : 'U-19';
+      final byId = {for (final p in pool) p.id: p};
+      await comp.addTextMessage(
+        l: l,
+        careerId: careerId,
+        // A released man never returns, so the first of a cut names it.
+        dedupKey: 'youthCut:${team.teamId}:${pools.agingYears}:${cut.first}',
+        category: 'youth',
+        // The level after the label is not shown: the message sheet reads
+        // it to link to the pool ([youthCutLevelOf]).
+        title: MsgText(MsgKey.msgYouthCoachCutTitle, [label, team.level.name]),
+        body: MsgText(MsgKey.msgYouthCoachCutBody, [
+          max,
+          [for (final id in cut) byId[id]?.name ?? '$id'].join(', '),
+        ]),
+        year: YouthEligibility.seasonYear(pools.agingYears),
+      );
     }
-    return reviewed;
+    return changed;
   }
 
   /// Takes the depth boys of the U-21 [pool] in their last youth year into
@@ -197,13 +195,29 @@ class YouthPoolService {
 
 /// Refreshes everything that reads the youth pools of [careerId] after a
 /// release (the manager's or a coach's cut) or a review: the releases, and
-/// through them the pools, the squads picked from them, the hub's over-cap
-/// card, the pyramid and the watchlist, which all leave released players
+/// through them the pools, the squads picked from them, the pool screen, the
+/// pyramid and the watchlist, which all leave released players
 /// out. Pass a ref's `invalidate` ([Ref] or [WidgetRef]).
 void invalidateYouthPools(
   void Function(ProviderOrFamily provider) invalidate,
   int careerId,
 ) => invalidate(youthReleasesProvider(careerId));
+
+/// The youth side a coach's trim message names ([YouthPoolService.review]),
+/// or null for any other message.
+TeamLevel? youthCutLevelOf(String? spec) {
+  final title = decodeMessageSpec(spec)?.title;
+  if (title is! MsgText || title.key != MsgKey.msgYouthCoachCutTitle) {
+    return null;
+  }
+  if (title.args.length < 2) return null;
+  final name = title.args[1];
+  return name == TeamLevel.u21.name
+      ? TeamLevel.u21
+      : name == TeamLevel.u19.name
+      ? TeamLevel.u19
+      : null;
+}
 
 /// The youth pool review and the manager's releases.
 final Provider<YouthPoolService> youthPoolServiceProvider = Provider(

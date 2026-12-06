@@ -8,9 +8,11 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/repositories/youth_team_repository.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
@@ -26,15 +28,27 @@ import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
-enum _PoolFilter { suggested, all, movingUp }
+enum _PoolFilter { all, movingUp }
 
-/// A youth side's pool, for the manager to bring back within its maximum
-/// (owner, 2026-12-02).
+/// The release marks of [careerId]'s youth pools (team, player, aging
+/// year), read again with every release ([youthReleasesProvider]).
+final AutoDisposeFutureProviderFamily<List<YouthPlayerMark>, int>
+youthReleaseMarksProvider = FutureProvider.autoDispose
+    .family<List<YouthPlayerMark>, int>((ref, careerId) async {
+      await ref.watch(youthReleasesProvider(careerId).future);
+      return ref
+          .watch(youthTeamRepositoryProvider)
+          .marks(careerId, kind: YouthMarkKind.released);
+    });
+
+/// A youth side's pool, for the manager to manage if he wants to (owner,
+/// 2026-12-06). The youth coach keeps it within its maximum by himself
+/// (`YouthPoolService.review`), so nothing here is a chore.
 ///
-/// The rows weakest first; the ones he would be wise to let go (as many as
-/// the pool is over, weakest by level now) carry an amber outline. He marks
-/// players to release and confirms; the confirm stays disabled while the
-/// pool would still be over its maximum. Releasing is final.
+/// The rows weakest first. He can mark players to release and confirm at
+/// any time (releasing is final), and keep a player, so the coach never
+/// releases him (a priority player of the side). Under the rows, who left
+/// the pool this year.
 class YouthPoolScreen extends ConsumerStatefulWidget {
   const YouthPoolScreen({
     required this.careerId,
@@ -53,12 +67,30 @@ class YouthPoolScreen extends ConsumerStatefulWidget {
 
 class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
   final Set<int> _marked = {};
-
-  /// The filter he picked; until he picks one, Suggested while the pool is
-  /// over its maximum and All otherwise (Suggested is empty then, and a
-  /// pool within its maximum would show no one to release).
-  _PoolFilter? _picked;
+  _PoolFilter _filter = _PoolFilter.all;
   bool _busy = false;
+
+  /// Keeps [p] (a priority player of [teamId], so the coach never releases
+  /// him), or stops keeping him (for either side: the U-21 can have made a
+  /// U-19 boy its priority too).
+  Future<void> _setKept(Player p, int teamId, int agingYear, bool on) async {
+    final repo = ref.read(youthTeamRepositoryProvider);
+    for (final level in [TeamLevel.u21, TeamLevel.u19]) {
+      final team = TeamId.of(TeamId.nationOf(teamId), level);
+      if (on && team != teamId) continue;
+      await repo.setPriority(
+        widget.careerId,
+        team,
+        p.id,
+        priority: on,
+        agingYear: agingYear,
+      );
+    }
+    if (on) setState(() => _marked.remove(p.id));
+    ref
+      ..invalidate(youthPoolsProvider(widget.careerId))
+      ..invalidate(youthSquadsProvider(widget.careerId));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -79,27 +111,26 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
       );
     }
     final pool = YouthPools.of(pools.split, widget.level);
-    final priority =
-        pools.priority[TeamId.of(pools.nationId, widget.level)] ??
-        const <int>{};
+    final teamId = TeamId.of(pools.nationId, widget.level);
+    // A priority player of either side is never released by the coach.
+    final priority = {for (final s in pools.priority.values) ...s};
     // Only marks on men still in the pool count: the pool can read again
-    // under him (the coach's cut, a release elsewhere).
+    // under him (the coach's trim, a release elsewhere).
     final inPool = {for (final p in pool) p.id};
     final marked = _marked.intersection(inPool);
     final remaining = pool.length - marked.length;
-    final overBy = remaining - max;
     final weakest = YouthPools.weakestFirst(pool);
-    final over = pool.length - max;
-    // A priority player is never released, so never suggested either.
-    final suggested = {
-      for (final p in [
-        for (final p in weakest)
-          if (!priority.contains(p.id)) p,
-      ].take(over < 0 ? 0 : over))
-        p.id,
-    };
-    final filter =
-        _picked ?? (over > 0 ? _PoolFilter.suggested : _PoolFilter.all);
+    final filter = _filter;
+    // Who left this side's pool this year, by the coach or by hand.
+    final releasedNow = [
+      for (final m
+          in ref
+                  .watch(youthReleaseMarksProvider(widget.careerId))
+                  .valueOrNull ??
+              const <YouthPlayerMark>[])
+        if (m.teamId == teamId && m.agingYear == pools.agingYears)
+          if (pools.releasedPlayers[m.playerId] case final p?) p,
+    ]..sort((a, b) => a.name.compareTo(b.name));
     // A U-19 player is too old for it next season when his birth year falls
     // below next season's cut.
     bool movingUp(Player p) =>
@@ -112,7 +143,6 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
     final shown = [
       for (final p in weakest)
         if (switch (filter) {
-          _PoolFilter.suggested => suggested.contains(p.id),
           _PoolFilter.all => true,
           _PoolFilter.movingUp => movingUp(p),
         })
@@ -122,20 +152,60 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
     final count = Text(
       '$remaining/$max',
       key: const Key('youthPool.count'),
-      style: AppTypography.titleMedium.copyWith(
-        color: overBy > 0 ? AppColors.warning : AppColors.positive,
+      style: AppTypography.labelMedium,
+    );
+    final note = Text(
+      l.youthPoolTrimNote(max),
+      key: const Key('youthPool.note'),
+      style: AppTypography.bodySmall.copyWith(
+        color: AppColors.onSurfaceVariant,
       ),
     );
-    final banner = overBy > 0
-        ? AppCard(
-            color: AppColors.warning.withValues(alpha: 0.12),
-            border: Border.all(color: AppColors.warning),
-            child: Text(
-              l.youthPoolOverBanner(overBy),
-              style: AppTypography.bodyMedium,
-            ),
-          )
-        : null;
+    final released = releasedNow.isEmpty
+        ? null
+        : Column(
+            key: const Key('youthPool.released'),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l.youthPoolReleasedTitle.toUpperCase(),
+                style: AppTypography.labelSmall.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              for (final p in releasedNow)
+                Padding(
+                  key: Key('youthPool.releasedRow.${p.id}'),
+                  padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 38,
+                        child: TacticalChip(p.position.label),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: Text(
+                          p.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.bodySmall.copyWith(
+                            color: AppColors.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        '${p.overall}',
+                        style: AppTypography.labelMedium.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          );
     final filters = Wrap(
       spacing: AppSpacing.sm,
       runSpacing: AppSpacing.xs,
@@ -145,12 +215,11 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
             ChoiceChip(
               key: Key('youthPool.filter.${f.name}'),
               label: Text(switch (f) {
-                _PoolFilter.suggested => l.youthFilterSuggested,
                 _PoolFilter.all => l.youthFilterAll,
                 _PoolFilter.movingUp => l.youthFilterMovingUp,
               }),
               selected: filter == f,
-              onSelected: (_) => setState(() => _picked = f),
+              onSelected: (_) => setState(() => _filter = f),
             ),
       ],
     );
@@ -161,26 +230,24 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
           child: _row(
             l,
             p,
-            suggested: suggested.contains(p.id),
-            priority: priority.contains(p.id),
+            kept: priority.contains(p.id),
+            onKeep: (on) => _setKept(p, teamId, pools.agingYears, on),
             scout: career?.staffScout ?? StaffTier.none,
           ),
         ),
     ];
     final confirm = PrimaryButton(
       key: const Key('youthPool.confirm'),
-      label: overBy > 0
-          ? l.youthReleaseMore(overBy)
-          : l.youthPoolReleaseConfirm(marked.length),
+      label: l.youthPoolReleaseConfirm(marked.length),
       isLoading: _busy,
-      onPressed: overBy > 0 || marked.isEmpty || _busy
+      onPressed: marked.isEmpty || _busy
           ? null
           : () async {
               setState(() => _busy = true);
               try {
                 await ref.read(youthPoolServiceProvider).release(
                   widget.careerId,
-                  TeamId.of(pools.nationId, widget.level),
+                  teamId,
                   [
                     for (final p in pool)
                       if (marked.contains(p.id)) p,
@@ -198,8 +265,8 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
     );
     if (TabletShellScope.isActive(context)) {
       // The tablet: the pool's rows in the panel, the count in the heading,
-      // and beside the rows what the manager decides with: the banner, the
-      // filters and the confirm.
+      // and beside the rows what the manager decides with: the note, the
+      // filters, this year's releases and the confirm.
       return TabletPage(
         scaffoldKey: YouthPoolScreen.tabletLayoutKey,
         title: title,
@@ -227,10 +294,13 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      ?banner,
-                      if (banner != null) const SizedBox(height: AppSpacing.md),
+                      note,
+                      const SizedBox(height: AppSpacing.md),
                       filters,
-                      const Spacer(),
+                      const SizedBox(height: AppSpacing.md),
+                      Expanded(
+                        child: SingleChildScrollView(child: released),
+                      ),
                       confirm,
                     ],
                   ),
@@ -256,11 +326,15 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.marginMobile),
         children: [
-          ?banner,
+          note,
           const SizedBox(height: AppSpacing.sm),
           filters,
           const SizedBox(height: AppSpacing.sm),
           ...rows,
+          if (released != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            released,
+          ],
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -274,13 +348,13 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
   }
 
   /// One player of the pool: his position, name, age and scouted stars, his
-  /// level, and the release toggle (none for a priority player). [suggested]
-  /// rows carry the amber outline.
+  /// level, the keep toggle ([kept]: the coach never releases him) and the
+  /// release toggle (none for a kept player).
   Widget _row(
     AppLocalizations l,
     Player p, {
-    required bool suggested,
-    required bool priority,
+    required bool kept,
+    required ValueChanged<bool> onKeep,
     required StaffTier scout,
   }) => AppCard(
     key: Key('youthPool.row.${p.id}'),
@@ -288,9 +362,6 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
       horizontal: AppSpacing.sm,
       vertical: AppSpacing.xs,
     ),
-    border: suggested
-        ? Border.all(color: AppColors.warning.withValues(alpha: 0.6))
-        : null,
     child: Row(
       children: [
         SizedBox(width: 38, child: TacticalChip(p.position.label)),
@@ -354,7 +425,17 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
         ),
         Text('${p.overall}', style: AppTypography.titleMedium),
         const SizedBox(width: AppSpacing.sm),
-        if (!priority)
+        TextButton(
+          key: Key('youthPool.keep.${p.id}'),
+          onPressed: () => onKeep(!kept),
+          child: Text(
+            kept ? l.youthPoolKept : l.youthPoolKeep,
+            style: kept
+                ? null
+                : const TextStyle(color: AppColors.onSurfaceVariant),
+          ),
+        ),
+        if (!kept)
           TextButton(
             key: Key('youthPool.toggle.${p.id}'),
             onPressed: () => setState(() {

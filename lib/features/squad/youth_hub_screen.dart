@@ -7,7 +7,7 @@ part of 'youth_screen.dart';
 /// The youth hub of 1.2.0 (behind `kYouthTeams`): the nation's two youth
 /// sides beside the pyramid it already had.
 ///
-/// Tabs: Overview (both team cards, the pools over their maximum, the next
+/// Tabs: Overview (both team cards, the next
 /// matches, the prospects knocking on the senior door, the competitions),
 /// one page per side, the pyramid's levels and the manager's watchlist.
 /// Matches and competitions arrive with stage 2; until then their cards say
@@ -142,9 +142,6 @@ class _PyramidLevels extends ConsumerWidget {
   }
 }
 
-String _teamLabel(AppLocalizations l, TeamLevel level) =>
-    level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label;
-
 /// A heading over a block of the hub.
 class _HubHeading extends StatelessWidget {
   const _HubHeading(this.text);
@@ -254,43 +251,6 @@ class _YouthOverview extends ConsumerWidget {
               ],
             ),
           ),
-        if (pools != null)
-          for (final t in teams)
-            if (YouthPools.overBy(t.level, pools.split) > 0)
-              Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.sm),
-                child: AppCard(
-                  key: Key('youthHub.over.${t.level.name}'),
-                  color: AppColors.warning.withValues(alpha: 0.12),
-                  border: Border.all(color: AppColors.warning),
-                  onTap: () => context.push(
-                    '${Routes.youthPool}?careerId=$careerId'
-                    '&team=${t.level.name}',
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons.warning_amber_rounded,
-                        color: AppColors.warning,
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(
-                        child: Text(
-                          l.youthPoolOverWarning(
-                            _teamLabel(l, t.level),
-                            YouthPools.overBy(t.level, pools.split),
-                          ),
-                          style: AppTypography.bodyMedium,
-                        ),
-                      ),
-                      const Icon(
-                        DirectionalIcons.onward,
-                        color: AppColors.warning,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
         // A match waiting for him: take it over or let the assistant play.
         YouthPendingMatchCard(careerId: careerId, gapAbove: true),
         _HubHeading(l.youthNextMatchesTitle),
@@ -359,11 +319,9 @@ class _TeamCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final max = YouthPools.maxPool(team.level);
-    final over = (poolSize ?? 0) > max;
     final s = team.setup;
     return AppCard(
       key: Key('youthHub.team.${team.level.name}'),
-      border: over ? Border.all(color: AppColors.warning, width: 1.5) : null,
       // The side's own hub (its next match, group, results and squad).
       onTap: () => context.push(youthSideRoute(careerId, team.level)),
       child: Column(
@@ -402,7 +360,7 @@ class _TeamCard extends StatelessWidget {
               l.youthPoolCount(poolSize!, max),
               key: Key('youthHub.count.${team.level.name}'),
               style: AppTypography.labelMedium.copyWith(
-                color: over ? AppColors.warning : AppColors.onSurfaceVariant,
+                color: AppColors.onSurfaceVariant,
               ),
             ),
         ],

@@ -892,7 +892,6 @@ class _SquadStatusCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final v = view;
     final max = YouthPools.maxPool(v.level);
-    final over = (v.poolSize ?? 0) > max;
     return AppCard(
       key: YouthSideHubScreen.squadStatusKey,
       child: Column(
@@ -910,9 +909,7 @@ class _SquadStatusCard extends StatelessWidget {
                 Text(
                   l.youthPoolCount(v.poolSize!, max),
                   style: AppTypography.labelMedium.copyWith(
-                    color: over
-                        ? AppColors.warning
-                        : AppColors.onSurfaceVariant,
+                    color: AppColors.onSurfaceVariant,
                   ),
                 ),
             ],

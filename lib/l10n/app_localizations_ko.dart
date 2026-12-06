@@ -19183,11 +19183,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get youthNoForm => '아직 경기 없음';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return '$team 풀이 정원보다 $count명 많습니다. 눌러서 선수를 방출하세요';
-  }
-
-  @override
   String get youthNextMatchesTitle => '다음 경기';
 
   @override
@@ -19228,15 +19223,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get youthReleaseForSenior => '성인 대표팀 차출: 항상 허용';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return '정원보다 $count명 많습니다. 선수를 방출해 정원 안으로 맞추세요.';
+  String get youthFilterAll => '전체';
+
+  @override
+  String get youthPoolKeep => '유지';
+
+  @override
+  String get youthPoolKept => '유지됨';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return '코치는 명단을 $max명으로 유지하며 가장 낮게 평가한 선수를 내보냅니다. 유지한 선수는 절대 방출되지 않습니다.';
   }
 
   @override
-  String get youthFilterSuggested => '방출 추천';
+  String get youthPoolReleasedTitle => '올해 방출';
 
   @override
-  String get youthFilterAll => '전체';
+  String get youthPoolOpen => '명단 열기';
 
   @override
   String get youthFilterMovingUp => 'U-21로 올라감';
@@ -19246,11 +19250,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get youthUndo => '취소';
-
-  @override
-  String youthReleaseMore(int count) {
-    return '$count명 더 방출';
-  }
 
   @override
   String youthRowAge(int age) {
