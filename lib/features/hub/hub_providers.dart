@@ -155,7 +155,11 @@ import 'package:fnm/features/squad/grievance_providers.dart';
 import 'package:fnm/features/squad/international_retirement_providers.dart';
 import 'package:fnm/features/squad/poaching_providers.dart';
 import 'package:fnm/features/squad/training_camp_providers.dart';
+import 'package:fnm/features/squad/youth_competition_providers.dart'
+    show youthPendingMatchProvider;
 import 'package:fnm/features/squad/youth_providers.dart';
+import 'package:fnm/features/squad/youth_side_providers.dart'
+    show youthWindowProvider;
 import 'package:fnm/features/squad/youth_watch_providers.dart';
 import 'package:fnm/features/stats/stats_providers.dart'
     show careerStatsProvider, teamOverallHistoryProvider, teamStatsProvider;
@@ -2796,13 +2800,18 @@ class SeasonService implements LiveMatchSeason {
         );
         if (remaining.isEmpty) break;
       }
-      // The youth championships due by the same day (1.2.0 stage 2), AFTER
-      // every senior match: their own tables, their own random streams, so
-      // no senior result depends on them (youth_senior_fingerprint_test).
-      await _ref.read(youthSeasonServiceProvider).catchUp(careerId, upTo);
-      // Its injuries reach the senior side's next selection.
-      _youthCarried = null;
     });
+    // The youth championships due by the same day (1.2.0 stage 2), AFTER
+    // every senior match: their own tables, their own random streams, so
+    // no senior result depends on them (youth_senior_fingerprint_test).
+    // Once the senior batch is committed, never inside it: the youth
+    // catch-up reads the squads and pools through providers the hub
+    // watches, and a provider rebuilt on a frame while a transaction is
+    // open waits for that transaction, which then waited for it (the hub
+    // stuck on "Simulating matchday…"). It runs its own batch.
+    await _ref.read(youthSeasonServiceProvider).catchUp(careerId, upTo);
+    // Its injuries reach the senior side's next selection.
+    _youthCarried = null;
   }
 
   /// Runs one pass of the season's progression (the draws, rounds and
@@ -3365,7 +3374,13 @@ class SeasonService implements LiveMatchSeason {
       ..invalidate(pressEffectProvider)
       ..invalidate(pendingConferenceProvider)
       ..invalidate(pressStatementsProvider)
-      ..invalidate(squadConditionProvider);
+      ..invalidate(squadConditionProvider)
+      // The youth sides' next matches as the hub shows them (its "next
+      // youth window" card and a match of his waiting today): the step has
+      // played some and moved the clock past others, and the hub keeps both
+      // alive, so they were never read again ("in -67 days").
+      ..invalidate(youthPendingMatchProvider)
+      ..invalidate(youthWindowProvider);
     _invalidateCompetitionViews();
   }
 

@@ -296,11 +296,15 @@ youthWindowProvider = FutureProvider.autoDispose.family<YouthWindowView?, int>((
     ]..sort();
     nearest = firsts.where((d) => !d.isBefore(today)).firstOrNull;
   }
+  // Never "in -67 days": a match the clock has passed is played by the
+  // next step's catch-up (`YouthSeasonService.catchUp`), so until then it
+  // is today's business, not a past one.
+  final days = nearest == null ? null : _day(nearest).difference(today).inDays;
   return (
     sides: sides,
     nations: nations,
     today: today,
-    days: nearest == null ? null : _day(nearest).difference(today).inDays,
+    days: days == null || days >= 0 ? days : 0,
   );
 });
 

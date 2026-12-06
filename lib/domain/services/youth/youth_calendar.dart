@@ -231,11 +231,12 @@ abstract final class YouthFormat {
     Confederation.oceania: 1,
   };
 
-  /// The knockout stage a finals of [size] opens with (two from each group
-  /// of four go through).
-  static String firstKnockout(int size) => switch (size ~/ 2) {
-    8 => YouthStage.quarterFinal,
-    4 => YouthStage.semiFinal,
+  /// The knockout stage that opens with [sides] sides through from the
+  /// groups (two from each group of four): eight play the quarter-finals,
+  /// four the semi-finals, two the final.
+  static String firstKnockout(int sides) => switch (sides) {
+    >= 8 => YouthStage.quarterFinal,
+    >= 4 => YouthStage.semiFinal,
     _ => YouthStage.finalMatch,
   };
 

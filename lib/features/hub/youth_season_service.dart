@@ -19,6 +19,7 @@ import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_competition_repository.dart';
+import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
@@ -88,19 +89,80 @@ class YouthSeasonService {
   /// and plays it himself, or asked to take it over) is held while it is
   /// on or after today; one the clock has passed is played by his
   /// assistant. Never throws: a youth failure must not stop the world.
+  ///
+  /// Never call it inside a database transaction. Its batch runs in a
+  /// transaction of its own, and everything it reads through a provider
+  /// (the squads, the pools, the coach, the senior side) is read BEFORE
+  /// that transaction opens, while nothing holds the database: a provider
+  /// the hub watches that is rebuilt on a frame while a transaction is open
+  /// runs its reads outside it, and those wait for the transaction to end,
+  /// so a catch-up that then awaited that provider waited for itself. That
+  /// is what froze the hub mid-step ("Simulating matchday…" for good, the
+  /// board and the funds blank), and a step killed there left the youth
+  /// matches it had passed unplayed behind the clock.
   Future<void> catchUp(int careerId, DateTime upTo) async {
     try {
-      await _catchUp(careerId, upTo);
+      final career = await _ref.read(careerRepositoryProvider).byId(careerId);
+      if (career == null || !await isOn(careerId, career.cyclePointer)) return;
+      final world = await _world(careerId);
+      await _ensureDrawn(career, world);
+      // The stages, titles and World U-20 now due are spawned whether or
+      // not a match is; the providers are read only when one is.
+      await _progress(career, world);
+      if ((await _repo.unplayedDueBy(careerId, upTo)).isEmpty) return;
+      _batch = await _snapshot(career);
+      await _ref
+          .read(competitionRepositoryProvider)
+          .transact(() => _catchUp(career, world, upTo));
     } on Object catch (e, st) {
       AppLog.error('youth catch-up', e, st);
+    } finally {
+      final hurt = _batch?.seniorHurt ?? false;
+      _batch = null;
+      if (hurt) _invalidateSeniorAbsences();
     }
   }
 
-  Future<void> _catchUp(int careerId, DateTime upTo) async {
-    final career = await _ref.read(careerRepositoryProvider).byId(careerId);
-    if (career == null || !await isOn(careerId, career.cyclePointer)) return;
-    final world = await _world(careerId);
-    await _ensureDrawn(career, world);
+  /// The provider reads of one catch-up, taken before its transaction (see
+  /// [catchUp]); null outside a catch-up, where each read is made afresh.
+  _Reads? _batch;
+
+  /// A read that fails costs what it would have told, never the catch-up:
+  /// the matches are still played (as `_managerSide` always did).
+  Future<_Reads> _snapshot(Career career) async {
+    final id = career.id;
+    Future<T> safe<T>(Future<T> Function() read, T fallback) async {
+      try {
+        return await read();
+      } on Object catch (e, st) {
+        AppLog.error('youth side', e, st);
+        return fallback;
+      }
+    }
+
+    final pools = await safe<YouthPoolsState?>(
+      () => _read(youthPoolsProvider(id).future),
+      null,
+    );
+    final squads = await safe<List<YouthSquad>>(
+      () => _read(youthSquadsProvider(id).future),
+      const [],
+    );
+    final coachTier = await safe<StaffTier>(
+      () => _read(youthCoachTierProvider(id).future),
+      StaffTier.none,
+    );
+    final senior = await safe<_SeniorSide?>(() => _readSenior(career), null);
+    return _Reads(
+      pools: pools,
+      squads: squads,
+      coachTier: coachTier,
+      senior: senior,
+    );
+  }
+
+  Future<void> _catchUp(Career career, _World world, DateTime upTo) async {
+    final careerId = career.id;
     final today = _day(career.inGameDate);
     for (var pass = 0; pass < 60; pass++) {
       await _progress(career, world);
@@ -908,13 +970,20 @@ class YouthSeasonService {
       team: TeamId.of(TeamId.nationOf(r.teamId), level),
     ).serveInjuryMatch(career.id);
     if (r.injuries.isEmpty) return;
-    // The senior screens read the knock at once.
-    _ref
-      ..invalidate(squadDataProvider)
-      ..invalidate(tacticDataProvider)
-      ..invalidate(absenceOutlookProvider);
+    // The senior screens read the knock at once; in a catch-up's batch,
+    // once its transaction is over (see [catchUp]).
+    if (_batch case final batch?) {
+      batch.seniorHurt = true;
+    } else {
+      _invalidateSeniorAbsences();
+    }
     await _fileInjuries(career, r);
   }
+
+  void _invalidateSeniorAbsences() => _ref
+    ..invalidate(squadDataProvider)
+    ..invalidate(tacticDataProvider)
+    ..invalidate(absenceOutlookProvider);
 
   /// The inbox's word on a youth injury that keeps a man out of the senior
   /// squad (owner, 2026-12-03), whether or not youth pop-ups are on: it is
@@ -1024,7 +1093,9 @@ class YouthSeasonService {
   }
 
   Future<Map<int, String>> _names(Career career, YouthMatchReport r) async {
-    final pools = await _read(youthPoolsProvider(career.id).future);
+    final pools = _batch != null
+        ? _batch!.pools
+        : await _read(youthPoolsProvider(career.id).future);
     if (pools == null) return const {};
     return {
       for (final p in [...pools.split.u21, ...pools.split.u19]) p.id: p.name,
@@ -1047,9 +1118,12 @@ class YouthSeasonService {
     // The federation's coach is as good as the Youth Academy
     // (`YouthCoaching.coachTier`); the manager's side played without him is
     // his assistant's.
-    final eye = coachRuns
-        ? await _read(youthCoachTierProvider(career.id).future)
-        : YouthCoaching.eyeTier(runBy: YouthRunBy.manager);
+    final batch = _batch;
+    final eye = !coachRuns
+        ? YouthCoaching.eyeTier(runBy: YouthRunBy.manager)
+        : batch != null
+        ? batch.coachTier
+        : await _read(youthCoachTierProvider(career.id).future);
     final bonus = YouthCoaching.ratingBonus(eye);
     final devMultiplier = YouthCoaching.devMultiplier(eye);
     var squad = const <Player>[];
@@ -1057,11 +1131,15 @@ class YouthSeasonService {
     var seniorSquad = const <int>{};
     var promoteBars = const <PositionCategory, int>{};
     try {
-      final squads = await _read(youthSquadsProvider(career.id).future);
+      final squads = batch != null
+          ? batch.squads
+          : await _read(youthSquadsProvider(career.id).future);
       squad =
           squads.where((s) => s.teamId == teamId).firstOrNull?.players ??
           const [];
-      final pools = await _read(youthPoolsProvider(career.id).future);
+      final pools = batch != null
+          ? batch.pools
+          : await _read(youthPoolsProvider(career.id).future);
       if (pools != null) {
         eligible = TeamId.levelOf(teamId) == TeamLevel.u21
             ? [...pools.split.u21, ...pools.split.u19]
@@ -1109,7 +1187,12 @@ class YouthSeasonService {
   /// The senior side as the youth sides read it: its pool (17 and over)
   /// and its squad, the one the manager named or, with nobody named (every
   /// senior counts as called up), the best 23. Null without a senior side.
-  Future<({List<Player> pool, Set<int> squad})?> _senior(Career career) async {
+  Future<_SeniorSide?> _senior(Career career) async {
+    if (_batch case final batch?) return batch.senior;
+    return _readSenior(career);
+  }
+
+  Future<_SeniorSide?> _readSenior(Career career) async {
     final senior = await _read(squadDataProvider(career.id).future);
     if (senior == null) return null;
     final pool = [
@@ -1154,6 +1237,30 @@ class YouthSeasonService {
         if (id != null && byId[id] != null) byId[id]!,
     ];
   }
+}
+
+/// The senior side as the youth sides read it (see
+/// [YouthSeasonService._senior]).
+typedef _SeniorSide = ({List<Player> pool, Set<int> squad});
+
+/// What one catch-up reads through providers, read before its transaction
+/// opens (see [YouthSeasonService.catchUp]).
+class _Reads {
+  _Reads({
+    required this.pools,
+    required this.squads,
+    required this.coachTier,
+    required this.senior,
+  });
+
+  final YouthPoolsState? pools;
+  final List<YouthSquad> squads;
+  final StaffTier coachTier;
+  final _SeniorSide? senior;
+
+  /// A youth knock kept a man of the senior side's out during the batch:
+  /// the senior screens are refreshed once it is committed.
+  bool seniorHurt = false;
 }
 
 /// The world the youth championships are played in: the save's nations.
