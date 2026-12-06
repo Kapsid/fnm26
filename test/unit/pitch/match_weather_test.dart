@@ -159,7 +159,11 @@ void main() {
       final readers = <String>[];
       for (final f in Directory('lib/domain').listSync(recursive: true)) {
         if (f is! File || !f.path.endsWith('.dart')) continue;
-        if (f.path.contains('/stadium/')) continue;
+        // Stadiums (and the stadium demand model's crowd forecast) read the
+        // weather for the stands, never for the play.
+        if (f.path.contains('/stadium/') || f.path.contains('/stadiums2/')) {
+          continue;
+        }
         final src = f.readAsStringSync();
         if (src.contains('WeatherKind') || src.contains('MatchWeather')) {
           readers.add(f.path.split('/').last);
