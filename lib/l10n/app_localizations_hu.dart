@@ -1248,7 +1248,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tacticsPenalties => 'Tizenegyesek';
 
   @override
-  String get tacticsCornersFreeKicks => 'Szögletek és szabadrúgások';
+  String get tacticsCorners => 'Szögletek';
+
+  @override
+  String get tacticsFreeKicks => 'Szabadrúgások';
 
   @override
   String get tacticsThrowIns => 'Bedobások';
@@ -1403,9 +1406,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'TIZENEGYES-RÚGÓ';
-
-  @override
-  String get tacticsCornerFreeKickTaker => 'SZÖGLET- ÉS SZABADRÚGÁS-RÚGÓ';
 
   @override
   String get tacticsAutomatic => 'Automatikus';

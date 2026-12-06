@@ -1243,7 +1243,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tacticsPenalties => 'Phạt đền';
 
   @override
-  String get tacticsCornersFreeKicks => 'Phạt góc & đá phạt';
+  String get tacticsCorners => 'Phạt góc';
+
+  @override
+  String get tacticsFreeKicks => 'Đá phạt';
 
   @override
   String get tacticsThrowIns => 'Ném biên';
@@ -1399,9 +1402,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'NGƯỜI ĐÁ PHẠT ĐỀN';
-
-  @override
-  String get tacticsCornerFreeKickTaker => 'NGƯỜI ĐÁ PHẠT GÓC & ĐÁ PHẠT';
 
   @override
   String get tacticsAutomatic => 'Tự động';

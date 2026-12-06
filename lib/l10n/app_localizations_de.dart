@@ -1300,7 +1300,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tacticsPenalties => 'Elfmeter';
 
   @override
-  String get tacticsCornersFreeKicks => 'Ecken & Freistöße';
+  String get tacticsCorners => 'Ecken';
+
+  @override
+  String get tacticsFreeKicks => 'Freistöße';
 
   @override
   String get tacticsThrowIns => 'Einwürfe';
@@ -1457,9 +1460,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'ELFMETERSCHÜTZE';
-
-  @override
-  String get tacticsCornerFreeKickTaker => 'ECKEN- & FREISTOSSSCHÜTZE';
 
   @override
   String get tacticsAutomatic => 'Automatisch';

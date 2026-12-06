@@ -1899,9 +1899,13 @@
   "@tacticsPenalties": {
     "description": "Set-piece situation: penalties."
   },
-  "tacticsCornersFreeKicks": "Corners & free-kicks",
-  "@tacticsCornersFreeKicks": {
-    "description": "Set-piece situation: corners and free-kicks."
+  "tacticsCorners": "Corners",
+  "@tacticsCorners": {
+    "description": "Set-piece situation: who takes the side's corners. Label above the taker's name and the badge tooltip on each player row."
+  },
+  "tacticsFreeKicks": "Free-kicks",
+  "@tacticsFreeKicks": {
+    "description": "Set-piece situation: who takes the side's free-kicks (direct shots and crossed deliveries). Label above the taker's name and the badge tooltip on each player row."
   },
   "tacticsThrowIns": "Throw-ins",
   "@tacticsThrowIns": {
@@ -2099,10 +2103,6 @@
   "tacticsPenaltyTaker": "PENALTY TAKER",
   "@tacticsPenaltyTaker": {
     "description": "Heading of the penalty-taker picker."
-  },
-  "tacticsCornerFreeKickTaker": "CORNER & FREE-KICK TAKER",
-  "@tacticsCornerFreeKickTaker": {
-    "description": "Heading of the corner/free-kick taker picker."
   },
   "tacticsAutomatic": "Automatic",
   "@tacticsAutomatic": {

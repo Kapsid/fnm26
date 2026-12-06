@@ -1231,7 +1231,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tacticsPenalties => 'จุดโทษ';
 
   @override
-  String get tacticsCornersFreeKicks => 'เตะมุมและฟรีคิก';
+  String get tacticsCorners => 'เตะมุม';
+
+  @override
+  String get tacticsFreeKicks => 'ฟรีคิก';
 
   @override
   String get tacticsThrowIns => 'ทุ่มบอล';
@@ -1383,9 +1386,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'ผู้ยิงจุดโทษ';
-
-  @override
-  String get tacticsCornerFreeKickTaker => 'ผู้เตะมุมและฟรีคิก';
 
   @override
   String get tacticsAutomatic => 'อัตโนมัติ';

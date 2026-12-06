@@ -29,7 +29,8 @@ class LibraryTactic {
     this.switches = SlotSwitches.none,
     this.rolesBySlot = const {},
     this.penaltySlot,
-    this.deadBallSlot,
+    this.cornerSlot,
+    this.freeKickSlot,
     this.throwInStyle,
     this.throwInSlot,
     this.arrows,
@@ -46,7 +47,8 @@ class LibraryTactic {
     required Tactic tactic,
     Map<int, PlayerRole> roles = const {},
     int? penaltyTaker,
-    int? deadBallTaker,
+    int? cornerTaker,
+    int? freeKickTaker,
     int? throwInTaker,
   }) {
     int? slotOf(int? playerId) {
@@ -70,7 +72,8 @@ class LibraryTactic {
       },
       arrows: tactic.arrows,
       penaltySlot: slotOf(penaltyTaker),
-      deadBallSlot: slotOf(deadBallTaker),
+      cornerSlot: slotOf(cornerTaker),
+      freeKickSlot: slotOf(freeKickTaker),
       throwInStyle: tactic.throwInStyle,
       throwInSlot: slotOf(throwInTaker),
     );
@@ -141,7 +144,18 @@ class LibraryTactic {
       switches: SlotSwitches.fromJson(json['switches']).validFor(formation),
       rolesBySlot: rolesBySlot,
       penaltySlot: slot(json['penaltySlot']),
-      deadBallSlot: slot(json['deadBallSlot']),
+      // An entry saved before corners and free-kicks were split has one
+      // `deadBallSlot` for both; its man takes both, as he did.
+      cornerSlot: slot(
+        json.containsKey('cornerSlot')
+            ? json['cornerSlot']
+            : json['deadBallSlot'],
+      ),
+      freeKickSlot: slot(
+        json.containsKey('freeKickSlot')
+            ? json['freeKickSlot']
+            : json['deadBallSlot'],
+      ),
       // Absent in an entry saved before throw-ins existed: it says nothing
       // about them, and loading it leaves the save's own style alone.
       throwInStyle: json.containsKey('throwInStyle')
@@ -175,8 +189,11 @@ class LibraryTactic {
   /// The slot whose player takes penalties; null leaves it automatic.
   final int? penaltySlot;
 
-  /// The slot whose player takes corners and free kicks; null = automatic.
-  final int? deadBallSlot;
+  /// The slot whose player takes corners; null = automatic.
+  final int? cornerSlot;
+
+  /// The slot whose player takes free kicks; null = automatic.
+  final int? freeKickSlot;
 
   /// The throw-in style, or null for an entry saved before throw-ins existed
   /// (which plays neutral and, loaded, leaves the save's style as it is).
@@ -200,7 +217,8 @@ class LibraryTactic {
     switches: switches,
     rolesBySlot: rolesBySlot,
     penaltySlot: penaltySlot,
-    deadBallSlot: deadBallSlot,
+    cornerSlot: cornerSlot,
+    freeKickSlot: freeKickSlot,
     throwInStyle: throwInStyle,
     throwInSlot: throwInSlot,
     arrows: arrows,
@@ -223,7 +241,8 @@ class LibraryTactic {
       for (final e in rolesBySlot.entries) '${e.key}': e.value.name,
     },
     'penaltySlot': penaltySlot,
-    'deadBallSlot': deadBallSlot,
+    'cornerSlot': cornerSlot,
+    'freeKickSlot': freeKickSlot,
     if (throwInStyle case final style?) 'throwInStyle': style.name,
     if (throwInSlot != null) 'throwInSlot': throwInSlot,
     if (arrows case final a?) 'arrows': a.toJson(),
@@ -269,10 +288,13 @@ class LibraryTactic {
       return id;
     }
 
+    final corner = taker(cornerSlot);
     return LibraryFit(
       roles: roles,
       penaltyTaker: taker(penaltySlot),
-      deadBallTaker: taker(deadBallSlot),
+      cornerTaker: corner,
+      // One man on both is one choice: an empty slot is not skipped twice.
+      freeKickTaker: freeKickSlot == cornerSlot ? corner : taker(freeKickSlot),
       throwInTaker: taker(throwInSlot),
       skipped: skipped,
     );
@@ -295,7 +317,8 @@ class LibraryFit {
   const LibraryFit({
     required this.roles,
     required this.penaltyTaker,
-    required this.deadBallTaker,
+    required this.cornerTaker,
+    required this.freeKickTaker,
     required this.skipped,
     this.throwInTaker,
   });
@@ -303,7 +326,8 @@ class LibraryFit {
   /// Starter id to the role he now has ([PlayerRole.none] clears one).
   final Map<int, PlayerRole> roles;
   final int? penaltyTaker;
-  final int? deadBallTaker;
+  final int? cornerTaker;
+  final int? freeKickTaker;
   final int? throwInTaker;
 
   /// How many of the tactic's roles and takers did not fit this squad.

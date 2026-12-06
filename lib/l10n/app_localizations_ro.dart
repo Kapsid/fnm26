@@ -1262,7 +1262,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get tacticsPenalties => 'Penalty-uri';
 
   @override
-  String get tacticsCornersFreeKicks => 'Cornere și lovituri libere';
+  String get tacticsCorners => 'Cornere';
+
+  @override
+  String get tacticsFreeKicks => 'Lovituri libere';
 
   @override
   String get tacticsThrowIns => 'Aruncări de la margine';
@@ -1418,10 +1421,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'EXECUTANT PENALTY';
-
-  @override
-  String get tacticsCornerFreeKickTaker =>
-      'EXECUTANT CORNERE ȘI LOVITURI LIBERE';
 
   @override
   String get tacticsAutomatic => 'Automat';

@@ -132,8 +132,8 @@ final AutoDisposeFutureProviderFamily<SquadSetup, int> squadSetupProvider =
       return (
         captain: covered ? null : issue,
         captainName: skipper?.name,
-        // Penalties are the half of this that decides matches, so a save with
-        // a dead-ball taker and nobody on penalties still counts as unset.
+        // Penalties are the duty that decides matches, so a save with corner
+        // and free-kick takers and nobody on penalties still counts as unset.
         //
         // Unless the manager has said he is happy leaving it to the coach, and
         // has named nobody since. The acknowledgement only holds while nothing
@@ -141,9 +141,12 @@ final AutoDisposeFutureProviderFamily<SquadSetup, int> squadSetupProvider =
         // man can play, and an old "leave it" must not swallow the answer.
         setPieces:
             (takers.penalty == null &&
-                takers.deadBall == null &&
+                takers.corner == null &&
+                takers.freeKick == null &&
                 acceptedAuto) ||
-            (available(takers.penalty) && available(takers.deadBall)),
+            (available(takers.penalty) &&
+                available(takers.corner) &&
+                available(takers.freeKick)),
       );
     });
 

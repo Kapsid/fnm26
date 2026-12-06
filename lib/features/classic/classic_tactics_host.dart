@@ -177,7 +177,8 @@ List<Override> classicTacticsOverrides({
     setPieceTakersProvider.overrideWith(
       (ref, careerId) async => (
         penalty: t.run.lineup.penaltyTaker,
-        deadBall: t.run.lineup.deadBallTaker,
+        corner: t.run.lineup.cornerTaker,
+        freeKick: t.run.lineup.freeKickTaker,
       ),
     ),
     setPieceAutoAcceptedProvider.overrideWith((ref, careerId) async => true),
@@ -207,12 +208,13 @@ class _ClassicTakers extends SetPieceTakersStore {
   final ClassicTournament _t;
   final Future<void> Function(ClassicLineup lineup) _save;
 
-  Future<void> _write(int? penalty, int? deadBall) async {
+  Future<void> _write(SetPieceTakers takers) async {
     final l = _t.run.lineup;
     await _save(
       l.withTakers(
-        penalty: penalty,
-        deadBall: deadBall,
+        penalty: takers.penalty,
+        corner: takers.corner,
+        freeKick: takers.freeKick,
         throwIn: l.throwInTaker,
       ),
     );
@@ -222,27 +224,19 @@ class _ClassicTakers extends SetPieceTakersStore {
   @override
   Future<SetPieceTakers> load(int careerId) async => (
     penalty: _t.run.lineup.penaltyTaker,
-    deadBall: _t.run.lineup.deadBallTaker,
+    corner: _t.run.lineup.cornerTaker,
+    freeKick: _t.run.lineup.freeKickTaker,
   );
 
   @override
   Future<void> set(
     int careerId, {
-    required bool penalty,
+    required SetPieceDuty duty,
     required int? playerId,
-  }) {
-    final l = _t.run.lineup;
-    return penalty
-        ? _write(playerId, l.deadBallTaker)
-        : _write(l.penaltyTaker, playerId);
-  }
+  }) async => _write(withSetPieceTaker(await load(careerId), duty, playerId));
 
   @override
-  Future<void> setBoth(
-    int careerId, {
-    required int? penalty,
-    required int? deadBall,
-  }) => _write(penalty, deadBall);
+  Future<void> setAll(int careerId, SetPieceTakers takers) => _write(takers);
 
   @override
   Future<void> acceptAuto(int careerId) async {}
@@ -264,7 +258,8 @@ class _ClassicThrowIn extends ThrowInTakerStore {
     await _save(
       l.withTakers(
         penalty: l.penaltyTaker,
-        deadBall: l.deadBallTaker,
+        corner: l.cornerTaker,
+        freeKick: l.freeKickTaker,
         throwIn: playerId,
       ),
     );

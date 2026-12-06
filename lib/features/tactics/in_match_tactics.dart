@@ -29,6 +29,7 @@ import 'package:fnm/features/tactics/formation_picker.dart';
 import 'package:fnm/features/tactics/full_back_instructions.dart';
 import 'package:fnm/features/tactics/pitch_plan.dart';
 import 'package:fnm/features/tactics/player_slot_sheet.dart';
+import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/features/tactics/tactic_preset_tile.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -71,9 +72,9 @@ class InMatchTacticsResult {
   /// The place each slot of [lineup] plays.
   List<PlayerPosition> get positions => switches.apply(formation);
 
-  /// Who takes penalties and dead balls from here on. Either may be null,
-  /// which hands that duty back to the engine's own pick.
-  final ({int? penalty, int? deadBall}) takers;
+  /// Who takes penalties, corners and free-kicks from here on. Any may be
+  /// null, which hands that duty back to the engine's own pick.
+  final ({int? penalty, int? corner, int? freeKick}) takers;
 
   /// The throw-in style and thrower from here on (a null thrower is the
   /// engine's own pick).
@@ -106,7 +107,11 @@ Future<InMatchTacticsResult?> showInMatchTactics(
   SlotSwitches switches = SlotSwitches.none,
   SlotRoles roles = SlotRoles.none,
   SlotArrows arrows = SlotArrows.none,
-  ({int? penalty, int? deadBall}) takers = (penalty: null, deadBall: null),
+  ({int? penalty, int? corner, int? freeKick}) takers = (
+    penalty: null,
+    corner: null,
+    freeKick: null,
+  ),
   ({ThrowInStyle style, int? taker}) throwIn = (
     style: ThrowInStyle.neutral,
     taker: null,
@@ -197,7 +202,7 @@ class _InMatchTacticsEditor extends StatefulWidget {
   final int maxSubs;
 
   /// The side's set-piece takers as the editor opens.
-  final ({int? penalty, int? deadBall}) takers;
+  final ({int? penalty, int? corner, int? freeKick}) takers;
 
   /// The side's throw-in style and thrower as the editor opens.
   final ({ThrowInStyle style, int? taker}) throwIn;
@@ -371,29 +376,27 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
     return [
       SlotSheetToggle(
         id: 'penalty',
-        icon: Icons.sports_soccer,
+        icon: SetPieceTakerSummary.penaltyIcon,
         label: l.tacticsPenalties,
         value: live.penalty == id,
         auto: live.penalty == null && SetPiecePicks.penalty(xi) == id,
-        onChanged: (on) => setState(
-          () => _takers = (
-            penalty: on ? id : null,
-            deadBall: _liveTakers.deadBall,
-          ),
-        ),
+        onChanged: (on) => _setTaker(SetPieceDuty.penalty, on ? id : null),
       ),
       SlotSheetToggle(
-        id: 'deadBall',
-        icon: Icons.flag_rounded,
-        label: l.tacticsCornersFreeKicks,
-        value: live.deadBall == id,
-        auto: live.deadBall == null && SetPiecePicks.deadBall(xi) == id,
-        onChanged: (on) => setState(
-          () => _takers = (
-            penalty: _liveTakers.penalty,
-            deadBall: on ? id : null,
-          ),
-        ),
+        id: 'corner',
+        icon: SetPieceTakerSummary.cornerIcon,
+        label: l.tacticsCorners,
+        value: live.corner == id,
+        auto: live.corner == null && SetPiecePicks.corner(xi) == id,
+        onChanged: (on) => _setTaker(SetPieceDuty.corner, on ? id : null),
+      ),
+      SlotSheetToggle(
+        id: 'freeKick',
+        icon: SetPieceTakerSummary.freeKickIcon,
+        label: l.tacticsFreeKicks,
+        value: live.freeKick == id,
+        auto: live.freeKick == null && SetPiecePicks.freeKick(xi) == id,
+        onChanged: (on) => _setTaker(SetPieceDuty.freeKick, on ? id : null),
       ),
       SlotSheetToggle(
         id: 'throwIn',
@@ -418,7 +421,7 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
       0,
     ),
   );
-  late ({int? penalty, int? deadBall}) _takers = widget.takers;
+  late ({int? penalty, int? corner, int? freeKick}) _takers = widget.takers;
   late ThrowInStyle _throwInStyle = widget.throwIn.style;
   late int? _thrower = widget.throwIn.taker;
 
@@ -570,13 +573,20 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
   /// engine anyway, so the slot falls back to automatic rather than to nobody:
   /// null already means "let the engine pick", and a second state for "he has
   /// gone" would only be the same thing under another name.
-  ({int? penalty, int? deadBall}) get _liveTakers {
+  ({int? penalty, int? corner, int? freeKick}) get _liveTakers {
     final on = _onPitch;
     return (
       penalty: on.contains(_takers.penalty) ? _takers.penalty : null,
-      deadBall: on.contains(_takers.deadBall) ? _takers.deadBall : null,
+      corner: on.contains(_takers.corner) ? _takers.corner : null,
+      freeKick: on.contains(_takers.freeKick) ? _takers.freeKick : null,
     );
   }
+
+  /// Hands [duty] to [id] (null: back to the engine's pick), the other
+  /// duties left as they are on the pitch now.
+  void _setTaker(SetPieceDuty duty, int? id) => setState(
+    () => _takers = withSetPieceTaker(_liveTakers, duty, id),
+  );
 
   /// A sub is spent for every starter no longer on the pitch (chains of
   /// replacements still count as a single change to that starter's slot). A
@@ -1494,7 +1504,8 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
     final live = _liveTakers;
     final xi = _onPitchPlayers;
     final penaltyId = live.penalty ?? SetPiecePicks.penalty(xi);
-    final deadBallId = live.deadBall ?? SetPiecePicks.deadBall(xi);
+    final cornerId = live.corner ?? SetPiecePicks.corner(xi);
+    final freeKickId = live.freeKick ?? SetPiecePicks.freeKick(xi);
     final thrower = _liveThrower;
     final throwInId = thrower ?? SetPiecePicks.throwIn(xi);
     return ListView(
@@ -1583,46 +1594,62 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
               SetPieceTakerSummary(
                 penaltyName: _byId[penaltyId]?.name,
                 penaltyIsAuto: live.penalty == null,
-                deadBallName: _byId[deadBallId]?.name,
-                deadBallIsAuto: live.deadBall == null,
+                cornerName: _byId[cornerId]?.name,
+                cornerIsAuto: live.corner == null,
+                freeKickName: _byId[freeKickId]?.name,
+                freeKickIsAuto: live.freeKick == null,
                 showThrowIn: true,
                 throwInName: _byId[throwInId]?.name,
                 throwInIsAuto: thrower == null,
-                // One tap takes the two men already named above and makes them
+                // One tap takes the men already named above and makes them
                 // the manager's own. They are the same names either way; what
                 // changes is that they are now a decision, and they stop
                 // drifting with the eleven as it is picked apart by
                 // substitutions.
                 onQuickPick: () => setState(() {
-                  _takers = (penalty: penaltyId, deadBall: deadBallId);
+                  _takers = (
+                    penalty: penaltyId,
+                    corner: cornerId,
+                    freeKick: freeKickId,
+                  );
                   _thrower = throwInId;
                 }),
               ),
               const Divider(height: AppSpacing.lg),
               for (final p in _onPitchPlayers)
-                _TakerRow(
+                SetPieceTakerRow(
                   player: p,
-                  isPenaltyTaker: live.penalty == p.id,
-                  isDeadBallTaker: live.deadBall == p.id,
-                  isAutoPenalty: live.penalty == null && penaltyId == p.id,
-                  isAutoDeadBall: live.deadBall == null && deadBallId == p.id,
-                  isThrowInTaker: thrower == p.id,
-                  isAutoThrowIn: thrower == null && throwInId == p.id,
-                  onToggleThrowIn: () => setState(() {
-                    _thrower = thrower == p.id ? null : p.id;
-                  }),
-                  onTogglePenalty: () => setState(() {
-                    _takers = (
-                      penalty: live.penalty == p.id ? null : p.id,
-                      deadBall: live.deadBall,
-                    );
-                  }),
-                  onToggleDeadBall: () => setState(() {
-                    _takers = (
-                      penalty: live.penalty,
-                      deadBall: live.deadBall == p.id ? null : p.id,
-                    );
-                  }),
+                  penalty: (
+                    named: live.penalty == p.id,
+                    auto: live.penalty == null && penaltyId == p.id,
+                    onTap: () => _setTaker(
+                      SetPieceDuty.penalty,
+                      live.penalty == p.id ? null : p.id,
+                    ),
+                  ),
+                  corner: (
+                    named: live.corner == p.id,
+                    auto: live.corner == null && cornerId == p.id,
+                    onTap: () => _setTaker(
+                      SetPieceDuty.corner,
+                      live.corner == p.id ? null : p.id,
+                    ),
+                  ),
+                  freeKick: (
+                    named: live.freeKick == p.id,
+                    auto: live.freeKick == null && freeKickId == p.id,
+                    onTap: () => _setTaker(
+                      SetPieceDuty.freeKick,
+                      live.freeKick == p.id ? null : p.id,
+                    ),
+                  ),
+                  throwIn: (
+                    named: thrower == p.id,
+                    auto: thrower == null && throwInId == p.id,
+                    onTap: () => setState(() {
+                      _thrower = thrower == p.id ? null : p.id;
+                    }),
+                  ),
                 ),
             ],
           ),
@@ -2308,9 +2335,7 @@ class _OnPitchRow extends StatelessWidget {
           // else, so "this is the man I am taking off" needs no explaining.
           border: BorderDirectional(
             start: BorderSide(
-              color: selected
-                  ? accentOf(context)
-                  : Colors.transparent,
+              color: selected ? accentOf(context) : Colors.transparent,
               width: 3,
             ),
           ),
@@ -2432,100 +2457,6 @@ class _EnergyGauge extends StatelessWidget {
           ],
         ),
       ],
-    );
-  }
-}
-
-/// One player on the pitch, with the two set-piece badges beside him. The same
-/// controls as the tactics screen before kick-off, minus the role picker: a
-/// role is a brief you give a player, not a call you make at 70 minutes.
-class _TakerRow extends StatelessWidget {
-  const _TakerRow({
-    required this.player,
-    required this.isPenaltyTaker,
-    required this.isDeadBallTaker,
-    required this.isAutoPenalty,
-    required this.isAutoDeadBall,
-    required this.onTogglePenalty,
-    required this.onToggleDeadBall,
-    required this.isThrowInTaker,
-    required this.isAutoThrowIn,
-    required this.onToggleThrowIn,
-  });
-
-  final Player player;
-  final bool isThrowInTaker;
-  final bool isAutoThrowIn;
-  final VoidCallback onToggleThrowIn;
-  final bool isPenaltyTaker;
-  final bool isDeadBallTaker;
-
-  /// Nobody has been named and this is the man the engine would pick.
-  final bool isAutoPenalty;
-  final bool isAutoDeadBall;
-  final VoidCallback onTogglePenalty;
-  final VoidCallback onToggleDeadBall;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        children: [
-          SizedBox(width: 36, child: TacticalChip(player.position.label)),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            // The name of the man who takes the penalty is the whole point of
-            // this row, and a Text with an ellipsis handed the manager
-            // "Vondrackovs..." at 360 points. [WholeText] gives up the
-            // forename before it gives up anything else, and its size before
-            // it gives up a letter.
-            child: WholeText(
-              player.name,
-              maxLines: 1,
-              shortText: initialledName(player.name),
-              style: AppTypography.bodyMedium,
-            ),
-          ),
-          // Technical ability, the quality that decides a penalty or a free
-          // kick, so the choice is made on a number rather than a hunch.
-          Text(
-            '${player.attributes.technical}',
-            style: AppTypography.labelMedium.copyWith(
-              color: AppColors.ratingColor(player.attributes.technical / 10),
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          // Tighter than it was with two badges: the third had to come out of
-          // the gaps, not out of the name.
-          const SizedBox(width: AppSpacing.sm),
-          SetPieceBadge(
-            icon: Icons.sports_soccer,
-            active: isPenaltyTaker,
-            auto: isAutoPenalty,
-            tooltip: l.tacticsPenalties,
-            onTap: onTogglePenalty,
-          ),
-          const SizedBox(width: 4),
-          SetPieceBadge(
-            icon: Icons.flag_rounded,
-            active: isDeadBallTaker,
-            auto: isAutoDeadBall,
-            tooltip: l.tacticsCornersFreeKicks,
-            onTap: onToggleDeadBall,
-          ),
-          const SizedBox(width: 4),
-          SetPieceBadge(
-            key: ValueKey('throwInBadge.${player.id}'),
-            icon: SetPieceTakerSummary.throwInIcon,
-            active: isThrowInTaker,
-            auto: isAutoThrowIn,
-            tooltip: l.tacticsThrowIns,
-            onTap: onToggleThrowIn,
-          ),
-        ],
-      ),
     );
   }
 }

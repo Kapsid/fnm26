@@ -1295,7 +1295,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tacticsPenalties => 'Rangaistuspotkut';
 
   @override
-  String get tacticsCornersFreeKicks => 'Kulma- ja vapaapotkut';
+  String get tacticsCorners => 'Kulmapotkut';
+
+  @override
+  String get tacticsFreeKicks => 'Vapaapotkut';
 
   @override
   String get tacticsThrowIns => 'Rajaheitot';
@@ -1450,9 +1453,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'RANGAISTUSPOTKUN POTKIJA';
-
-  @override
-  String get tacticsCornerFreeKickTaker => 'KULMA- JA VAPAAPOTKUJEN POTKIJA';
 
   @override
   String get tacticsAutomatic => 'Automaattinen';

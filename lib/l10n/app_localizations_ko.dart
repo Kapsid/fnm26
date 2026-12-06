@@ -1201,7 +1201,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tacticsPenalties => '페널티킥';
 
   @override
-  String get tacticsCornersFreeKicks => '코너킥 및 프리킥';
+  String get tacticsCorners => '코너킥';
+
+  @override
+  String get tacticsFreeKicks => '프리킥';
 
   @override
   String get tacticsThrowIns => '스로인';
@@ -1351,9 +1354,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => '페널티 키커';
-
-  @override
-  String get tacticsCornerFreeKickTaker => '코너킥 및 프리킥 키커';
 
   @override
   String get tacticsAutomatic => '자동';

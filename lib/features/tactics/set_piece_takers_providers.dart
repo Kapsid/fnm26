@@ -12,9 +12,74 @@ import 'package:fnm/features/tactics/team_pref_key.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The manager's designated set-piece takers for a save: who steps up for
-/// penalties, and who whips in the corners / free-kicks. Null = let the engine
-/// pick the best-suited player automatically.
-typedef SetPieceTakers = ({int? penalty, int? deadBall});
+/// penalties, who whips in the corners, and who takes the free-kicks. Null =
+/// let the engine pick the best-suited player automatically.
+///
+/// Corners and free-kicks were once one duty (`deadBall` in the stored JSON);
+/// a pair stored that way reads back as the same man on both (see
+/// [decodeSetPieceTakers]).
+typedef SetPieceTakers = ({int? penalty, int? corner, int? freeKick});
+
+/// Nobody named for anything.
+const SetPieceTakers noSetPieceTakers = (
+  penalty: null,
+  corner: null,
+  freeKick: null,
+);
+
+/// One of the duties [SetPieceTakers] holds.
+enum SetPieceDuty { penalty, corner, freeKick }
+
+/// [takers] with [duty] handed to [playerId] (null: back to automatic).
+SetPieceTakers withSetPieceTaker(
+  SetPieceTakers takers,
+  SetPieceDuty duty,
+  int? playerId,
+) => switch (duty) {
+  SetPieceDuty.penalty => (
+    penalty: playerId,
+    corner: takers.corner,
+    freeKick: takers.freeKick,
+  ),
+  SetPieceDuty.corner => (
+    penalty: takers.penalty,
+    corner: playerId,
+    freeKick: takers.freeKick,
+  ),
+  SetPieceDuty.freeKick => (
+    penalty: takers.penalty,
+    corner: takers.corner,
+    freeKick: playerId,
+  ),
+};
+
+/// The stored JSON of [takers].
+String encodeSetPieceTakers(SetPieceTakers takers) => jsonEncode({
+  'penalty': takers.penalty,
+  'corner': takers.corner,
+  'freeKick': takers.freeKick,
+});
+
+/// Reads a stored pair (or trio). A save from before corners and free-kicks
+/// were split has only `deadBall`: that man takes both, which is exactly what
+/// he did before. A key that is present but null is a duty handed back to the
+/// automatic pick and is NOT filled from `deadBall`.
+SetPieceTakers decodeSetPieceTakers(String? raw) {
+  if (raw == null || raw.isEmpty) return noSetPieceTakers;
+  try {
+    final map = jsonDecode(raw);
+    if (map is! Map) return noSetPieceTakers;
+    int? id(Object? v) => v is int ? v : int.tryParse('$v');
+    final old = id(map['deadBall']);
+    return (
+      penalty: id(map['penalty']),
+      corner: map.containsKey('corner') ? id(map['corner']) : old,
+      freeKick: map.containsKey('freeKick') ? id(map['freeKick']) : old,
+    );
+  } on FormatException {
+    return noSetPieceTakers;
+  }
+}
 
 /// Prefs key — outside the save database (no schema bump), scoped per career.
 String _takersKey(int careerId, [int team = 0]) =>
@@ -62,16 +127,7 @@ Future<SetPieceTakers> _loadTakers(int careerId) =>
 /// [_loadTakers] for any side: [team] 0 is the senior side.
 Future<SetPieceTakers> loadSetPieceTakers(int careerId, {int team = 0}) async {
   final prefs = await SharedPreferences.getInstance();
-  final raw = prefs.getString(_takersKey(careerId, team));
-  if (raw == null || raw.isEmpty) return (penalty: null, deadBall: null);
-  try {
-    final map = jsonDecode(raw);
-    if (map is! Map) return (penalty: null, deadBall: null);
-    int? id(Object? v) => v is int ? v : int.tryParse('$v');
-    return (penalty: id(map['penalty']), deadBall: id(map['deadBall']));
-  } on FormatException {
-    return (penalty: null, deadBall: null);
-  }
+  return decodeSetPieceTakers(prefs.getString(_takersKey(careerId, team)));
 }
 
 /// Loads and saves a save's set-piece taker choices.
@@ -86,21 +142,19 @@ class SetPieceTakersStore {
   Future<SetPieceTakers> load(int careerId) =>
       loadSetPieceTakers(careerId, team: team);
 
-  /// Sets the penalty taker ([penalty] true) or the dead-ball taker; a null
+  /// Sets the taker for one [duty], leaving the others alone; a null
   /// [playerId] clears that choice (back to automatic).
   Future<void> set(
     int careerId, {
-    required bool penalty,
+    required SetPieceDuty duty,
     required int? playerId,
   }) async {
     final cur = await load(careerId);
-    final next = penalty
-        ? (penalty: playerId, deadBall: cur.deadBall)
-        : (penalty: cur.penalty, deadBall: playerId);
+    final next = withSetPieceTaker(cur, duty, playerId);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
       _takersKey(careerId, team),
-      jsonEncode({'penalty': next.penalty, 'deadBall': next.deadBall}),
+      encodeSetPieceTakers(next),
     );
     _ref.invalidate(setPieceTakersProvider(careerId));
   }
@@ -116,20 +170,16 @@ class SetPieceTakersStore {
     _ref.invalidate(setPieceAutoAcceptedProvider(careerId));
   }
 
-  /// Names BOTH takers at once — the quick pick.
+  /// Names EVERY taker at once — the quick pick.
   ///
-  /// Not two calls to [set]: each of those re-reads the stored pair to keep the
-  /// other half, so the second would race the first's write and the penalty
-  /// taker could be dropped again the moment the dead-ball man was named.
-  Future<void> setBoth(
-    int careerId, {
-    required int? penalty,
-    required int? deadBall,
-  }) async {
+  /// Not several calls to [set]: each of those re-reads the stored trio to
+  /// keep the rest, so a later one would race an earlier one's write and the
+  /// penalty taker could be dropped again the moment the corner man was named.
+  Future<void> setAll(int careerId, SetPieceTakers takers) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
       _takersKey(careerId, team),
-      jsonEncode({'penalty': penalty, 'deadBall': deadBall}),
+      encodeSetPieceTakers(takers),
     );
     _ref.invalidate(setPieceTakersProvider(careerId));
   }
@@ -177,7 +227,9 @@ Future<SetPieceTakers> _sweepKeepers(
     // Nothing stored (a new save, or one left on automatic): nothing to
     // sweep, but mark it done now, or a keeper the manager names later
     // would be wiped by the first read after that.
-    if (takers.penalty == null && takers.deadBall == null) {
+    if (takers.penalty == null &&
+        takers.corner == null &&
+        takers.freeKick == null) {
       await prefs.setBool(_keeperSweepKey(careerId), true);
       return takers;
     }
@@ -186,13 +238,11 @@ Future<SetPieceTakers> _sweepKeepers(
         id != null && await isKeeper(careerId, id) ? null : id;
     final swept = (
       penalty: await keep(takers.penalty),
-      deadBall: await keep(takers.deadBall),
+      corner: await keep(takers.corner),
+      freeKick: await keep(takers.freeKick),
     );
     if (swept != takers) {
-      await prefs.setString(
-        _takersKey(careerId),
-        jsonEncode({'penalty': swept.penalty, 'deadBall': swept.deadBall}),
-      );
+      await prefs.setString(_takersKey(careerId), encodeSetPieceTakers(swept));
     }
     await prefs.setBool(_keeperSweepKey(careerId), true);
     return swept;

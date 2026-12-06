@@ -1198,7 +1198,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tacticsPenalties => 'PK';
 
   @override
-  String get tacticsCornersFreeKicks => 'CKとFK';
+  String get tacticsCorners => 'コーナーキック';
+
+  @override
+  String get tacticsFreeKicks => 'フリーキック';
 
   @override
   String get tacticsThrowIns => 'スローイン';
@@ -1347,9 +1350,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'PKキッカー';
-
-  @override
-  String get tacticsCornerFreeKickTaker => 'CK・FKキッカー';
 
   @override
   String get tacticsAutomatic => '自動';

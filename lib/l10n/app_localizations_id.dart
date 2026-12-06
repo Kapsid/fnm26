@@ -1247,7 +1247,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get tacticsPenalties => 'Penalti';
 
   @override
-  String get tacticsCornersFreeKicks => 'Tendangan sudut & tendangan bebas';
+  String get tacticsCorners => 'Tendangan sudut';
+
+  @override
+  String get tacticsFreeKicks => 'Tendangan bebas';
 
   @override
   String get tacticsThrowIns => 'Lemparan ke dalam';
@@ -1404,9 +1407,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'EKSEKUTOR PENALTI';
-
-  @override
-  String get tacticsCornerFreeKickTaker => 'EKSEKUTOR SUDUT & TENDANGAN BEBAS';
 
   @override
   String get tacticsAutomatic => 'Otomatis';

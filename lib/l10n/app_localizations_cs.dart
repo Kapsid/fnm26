@@ -1303,7 +1303,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tacticsPenalties => 'Penalty';
 
   @override
-  String get tacticsCornersFreeKicks => 'Rohy a volné kopy';
+  String get tacticsCorners => 'Rohy';
+
+  @override
+  String get tacticsFreeKicks => 'Volné kopy';
 
   @override
   String get tacticsThrowIns => 'Auty';
@@ -1457,9 +1460,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'EXEKUTOR PENALT';
-
-  @override
-  String get tacticsCornerFreeKickTaker => 'EXEKUTOR ROHŮ A VOLNÝCH KOPŮ';
 
   @override
   String get tacticsAutomatic => 'Automaticky';

@@ -115,7 +115,7 @@ void main() {
           );
       await c
           .read(setPieceTakersStoreProvider)
-          .set(id, penalty: true, playerId: lineup[10]);
+          .set(id, duty: SetPieceDuty.penalty, playerId: lineup[10]);
       final stored = (await c
           .read(tacticsRepositoryProvider)
           .tacticForCareer(id))!;
@@ -233,7 +233,14 @@ void main() {
           Formation.f442,
         );
         final takers = await c.read(setPieceTakersProvider(1).future);
-        expect((takers.penalty, takers.deadBall), (1410, 1406));
+        expect(
+          (takers.penalty, takers.corner, takers.freeKick),
+          (
+            1410,
+            1406,
+            1406,
+          ),
+        );
         expect(
           t.effectiveRoleAt(
             9,

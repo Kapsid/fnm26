@@ -231,16 +231,12 @@ class _ReadOnlyTakers extends SetPieceTakersStore {
   @override
   Future<void> set(
     int careerId, {
-    required bool penalty,
+    required SetPieceDuty duty,
     required int? playerId,
   }) async {}
 
   @override
-  Future<void> setBoth(
-    int careerId, {
-    required int? penalty,
-    required int? deadBall,
-  }) async {}
+  Future<void> setAll(int careerId, SetPieceTakers takers) async {}
 
   @override
   Future<void> acceptAuto(int careerId) async {}

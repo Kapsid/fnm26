@@ -35,7 +35,8 @@ class MatchTeam {
     this.formation = Formation.f433,
     this.roles = const {},
     this.penaltyTakerId,
-    this.deadBallTakerId,
+    this.cornerTakerId,
+    this.freeKickTakerId,
     this.conditionByPlayer = const {},
     this.traitsByPlayer = const {},
     this.ratingBonus = 0,
@@ -110,11 +111,13 @@ class MatchTeam {
   /// Shapes who scores/creates and the set-piece threat; never raw strength.
   final Map<int, PlayerRole> roles;
 
-  /// The manager's designated penalty taker / dead-ball (corner & free-kick)
-  /// taker, or null to let the engine pick the best-suited player. Ignored if
-  /// that player isn't on the pitch.
+  /// The manager's designated penalty, corner and free-kick takers, or null
+  /// to let the engine pick the best-suited player (the same man for corners
+  /// and free-kicks, as when they were one duty). Ignored if that player isn't
+  /// on the pitch.
   final int? penaltyTakerId;
-  final int? deadBallTakerId;
+  final int? cornerTakerId;
+  final int? freeKickTakerId;
 
   /// The shape the XI lines up in; `xi[i]` occupies `positions[i]`.
   /// Players fielded away from their natural position take a rating penalty.
@@ -222,7 +225,7 @@ class TacticalChange {
   /// re-simulated from the first minute every time the manager touches
   /// anything: setting the taker on the team would rewrite the penalty he has
   /// already watched being taken.
-  final ({int? penalty, int? deadBall})? takers;
+  final ({int? penalty, int? corner, int? freeKick})? takers;
 }
 
 /// The tone a manager strikes in a team talk (at the interval). Each tone shifts
@@ -638,7 +641,8 @@ class _Live {
       throwInStyle = team.throwInStyle,
       throwInTakerId = team.throwInTakerId,
       penaltyTakerId = team.penaltyTakerId,
-      deadBallTakerId = team.deadBallTakerId {
+      cornerTakerId = team.cornerTakerId,
+      freeKickTakerId = team.freeKickTakerId {
     final places = team.positions;
     for (var i = 0; i < xi.length; i++) {
       final place = i < places.length ? places[i] : xi[i].position;
@@ -694,11 +698,19 @@ class _Live {
   /// one, so its match plays exactly as before.
   Map<int, int> dayShift = const {};
 
-  /// Who takes the side's penalties and dead balls RIGHT NOW. Seeded from the
-  /// team sheet and reassignable mid-match, so a manager whose taker has gone
-  /// off (or has just missed one) can hand the ball to somebody else.
+  /// Who takes the side's penalties, corners and free-kicks RIGHT NOW. Seeded
+  /// from the team sheet and reassignable mid-match, so a manager whose taker
+  /// has gone off (or has just missed one) can hand the ball to somebody else.
   int? penaltyTakerId;
-  int? deadBallTakerId;
+  int? cornerTakerId;
+  int? freeKickTakerId;
+
+  /// Whether the set-piece delivery [MatchEngine._setPiece] has just played
+  /// was a corner (true) or a crossed free kick (false), when it had to
+  /// settle that itself because the two takers differ; null when it did not,
+  /// and the delivery's label is drawn afterwards as it always was. Read and
+  /// cleared by the delivery's record.
+  bool? deliveryIsCorner;
 
   /// The throw-in style and thrower right now: the team sheet's, until a live
   /// change names others.
@@ -1313,7 +1325,9 @@ class MatchEngine {
         kind: SetPieceKind.freeKick,
         // A dangerous one is the dead-ball man's; a routine one is taken
         // quickly by whoever was fouled.
-        takerId: dangerous ? (_deadBallTaker(fouled) ?? victim).id : victim.id,
+        takerId: dangerous
+            ? (_deadBallTaker(fouled, corner: false) ?? victim).id
+            : victim.id,
         left: switch (where) {
           PitchZone.wideLeft => true,
           PitchZone.wideRight => false,
@@ -1334,7 +1348,13 @@ class MatchEngine {
       required _Live def,
       required int takerId,
     }) {
-      if (detailRng.chance(_cornerShareOfDeliveries)) {
+      // The draw is always made, so the detail stream is the same whether or
+      // not [MatchEngine._setPiece] had already settled the kind (it does only
+      // when the corner and free-kick takers are different men).
+      final drawn = detailRng.chance(_cornerShareOfDeliveries);
+      final corner = atk.deliveryIsCorner ?? drawn;
+      atk.deliveryIsCorner = null;
+      if (corner) {
         recordSetPiece(
           minute: minute,
           stoppage: stoppage,
@@ -1386,7 +1406,7 @@ class MatchEngine {
           stoppage: stoppage,
           atk: atk,
           kind: SetPieceKind.corner,
-          takerId: (_deadBallTaker(atk) ?? atk.xi.first).id,
+          takerId: (_deadBallTaker(atk, corner: true) ?? atk.xi.first).id,
           left: detailRng.chance(0.5),
         );
       }
@@ -1604,7 +1624,7 @@ class MatchEngine {
         share: _freeKickCardShare,
       );
       if (card != null) events.add(card);
-      // The foul, then the free kick, taken by the dead-ball man.
+      // The foul, then the free kick, taken by the free-kick man.
       recordFoul(
         minute: minute,
         stoppage: stoppage,
@@ -1616,7 +1636,7 @@ class MatchEngine {
         zone: PitchZone.edgeOfBox,
       );
       if (card?.type == MatchEventType.redCard) _leaveField(def, culprit.id);
-      final taker = _deadBallTaker(atk)!;
+      final taker = _deadBallTaker(atk, corner: false)!;
       final keeper = _keeperOf(def);
       final p = _freeKickGoalChance(atk, taker, keeper);
       final outcome = _freeKickOutcome(playRng.nextDouble(), p);
@@ -2754,7 +2774,8 @@ class MatchEngine {
     if (c.takers case final t?) {
       live
         ..penaltyTakerId = t.penalty
-        ..deadBallTakerId = t.deadBall;
+        ..cornerTakerId = t.corner
+        ..freeKickTakerId = t.freeKick;
     }
   }
 
@@ -3648,21 +3669,24 @@ class MatchEngine {
   }
 
   /// Who is shown taking a delivery that led to [shooter]'s header: the
-  /// engine's [deliverer], else the dead-ball man, else the next best
+  /// engine's [deliverer], else the corner man, else the next best
   /// technician, so a header never shows the shooter as his own taker. Only
   /// a side down to the shooter alone has nobody else. No draw.
   Player _deliveryTaker(_Live team, Player? deliverer, Player shooter) {
     if (deliverer != null) return deliverer;
-    final dead = _deadBallTaker(team);
+    final dead = _deadBallTaker(team, corner: true);
     if (dead != null && dead.id != shooter.id) return dead;
-    return _setPieceTaker(team, shooter) ?? shooter;
+    return _setPieceTaker(team, shooter, corner: true) ?? shooter;
   }
 
-  /// The side's dead-ball man for a corner or free kick the engine did not
-  /// play out: the designated taker if on the pitch, else the best technician
-  /// outfield. No draw.
-  Player? _deadBallTaker(_Live team) {
-    final chosen = _designated(team, team.deadBallTakerId);
+  /// The side's corner man ([corner]) or free-kick man for a corner or free
+  /// kick the engine did not play out: the designated taker if on the pitch,
+  /// else the best technician outfield. No draw.
+  Player? _deadBallTaker(_Live team, {required bool corner}) {
+    final chosen = _designated(
+      team,
+      corner ? team.cornerTakerId : team.freeKickTakerId,
+    );
     if (chosen != null) return chosen;
     final outfield = team.xi
         .where((p) => p.category != PositionCategory.goalkeeper)
@@ -3893,7 +3917,17 @@ class MatchEngine {
     // specialist's better ball actually raises the chance of the goal rather
     // than only being named on one that was going in anyway.
     final scorer = _pickHeader(atk, rng);
-    final taker = _setPieceTaker(atk, scorer);
+    // Corners and crossed free kicks have their own takers. While they are
+    // the same man (always, for a side that names nobody) the kind is drawn
+    // afterwards, on the detail stream, as it always was; only when they
+    // differ must it be settled here, before the delivery, on this stream.
+    var taker = _setPieceTaker(atk, scorer, corner: true);
+    final freeKickTaker = _setPieceTaker(atk, scorer, corner: false);
+    if (freeKickTaker?.id != taker?.id) {
+      final corner = rng.chance(_cornerShareOfDeliveries);
+      atk.deliveryIsCorner = corner;
+      if (!corner) taker = freeKickTaker;
+    }
     final ball =
         taker != null && atk.team.hasTrait(taker.id, PlayerTrait.setPiece)
         ? PlayerTraits.setPieceFactor
@@ -4118,15 +4152,19 @@ class MatchEngine {
   }
 
   /// The set-piece taker (credited with the assist): the manager's designated
-  /// dead-ball taker if on the pitch (and not the scorer), else the side's best
-  /// technical outfielder. Null when nobody else is on the pitch.
+  /// corner taker ([corner]) or free-kick taker if on the pitch (and not the
+  /// scorer), else the side's best technical outfielder. Null when nobody else
+  /// is on the pitch.
   ///
   /// The keeper is never the automatic choice: a good keeper's technical
   /// rating is as high as anyone's, so ranking the whole eleven sent him up
   /// for every corner, the AI's included. He takes one only when the manager
   /// names him or nobody else is left.
-  Player? _setPieceTaker(_Live team, Player scorer) {
-    final chosen = _designated(team, team.deadBallTakerId);
+  Player? _setPieceTaker(_Live team, Player scorer, {required bool corner}) {
+    final chosen = _designated(
+      team,
+      corner ? team.cornerTakerId : team.freeKickTakerId,
+    );
     if (chosen != null && chosen.id != scorer.id) return chosen;
     final others = team.xi.where((p) => p.id != scorer.id).toList();
     if (others.isEmpty) return null;

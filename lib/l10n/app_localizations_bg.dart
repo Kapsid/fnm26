@@ -1295,7 +1295,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get tacticsPenalties => 'Дузпи';
 
   @override
-  String get tacticsCornersFreeKicks => 'Корнери и свободни удари';
+  String get tacticsCorners => 'Корнери';
+
+  @override
+  String get tacticsFreeKicks => 'Свободни удари';
 
   @override
   String get tacticsThrowIns => 'Тъчове';
@@ -1450,10 +1453,6 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'ИЗПЪЛНИТЕЛ НА ДУЗПИ';
-
-  @override
-  String get tacticsCornerFreeKickTaker =>
-      'ИЗПЪЛНИТЕЛ НА КОРНЕРИ И СВОБОДНИ УДАРИ';
 
   @override
   String get tacticsAutomatic => 'Автоматично';

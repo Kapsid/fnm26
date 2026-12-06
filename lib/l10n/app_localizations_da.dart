@@ -1260,7 +1260,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get tacticsPenalties => 'Straffespark';
 
   @override
-  String get tacticsCornersFreeKicks => 'Hjørnespark og frispark';
+  String get tacticsCorners => 'Hjørnespark';
+
+  @override
+  String get tacticsFreeKicks => 'Frispark';
 
   @override
   String get tacticsThrowIns => 'Indkast';
@@ -1415,9 +1418,6 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get tacticsPenaltyTaker => 'STRAFFESPARKSSKYTTE';
-
-  @override
-  String get tacticsCornerFreeKickTaker => 'HJØRNE- OG FRISPARKSSKYTTE';
 
   @override
   String get tacticsAutomatic => 'Automatisk';

@@ -174,13 +174,11 @@ void main() {
     // [matchPreviewProvider] watches, so the next fixture is recomputed from
     // the database underneath a screen that is still showing this one.
     await tester.runAsync(
-      () => c
-          .read(setPieceTakersStoreProvider)
-          .setBoth(
-            careerId,
-            penalty: played.bench.first.id,
-            deadBall: played.bench.last.id,
-          ),
+      () => c.read(setPieceTakersStoreProvider).setAll(careerId, (
+        penalty: played.bench.first.id,
+        corner: played.bench.last.id,
+        freeKick: played.bench.last.id,
+      )),
     );
 
     // Continue: the result is committed with the screen still up, exactly as
