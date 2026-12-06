@@ -304,6 +304,11 @@ class StoryDriver {
     /// Asia's five-round qualifying (`AfcQualifying.kind`) from cycle 0.
     /// Off by default, as [continentalBiennial].
     bool afcQualifying = false,
+
+    /// South America's qualifying league from the September before its
+    /// championship (`Calendar2.southAmericaEarlyKind`) from cycle 0. Off by
+    /// default, as [afcQualifying].
+    bool southAmericaEarly = false,
   }) async {
     await c.read(seedLoaderProvider).ensureSeeded();
     final career =
@@ -323,6 +328,7 @@ class StoryDriver {
                   euro28: euro28,
                   continentalBiennial: continentalBiennial,
                   afcQualifying: afcQualifying,
+                  southAmericaEarly: southAmericaEarly,
                   difficulty2: difficulty2,
                   balance3: balance3,
                 ))

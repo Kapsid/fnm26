@@ -68,7 +68,16 @@ import '../../helpers/test_database.dart';
 /// results after them move. Youth on, off, with coaches and reports, and
 /// with youth injuries carrying over still agree on the new value. Before
 /// it, both were 102071_5277e2e4e4c96cbc.
-const String kSeniorCycleFingerprint = '102311_456a8a0ba93792d8';
+///
+/// Both re-pinned again on 2026-12-06 for South America's World
+/// Championship qualifying league opening in September 2027, the year
+/// before its championship, instead of September 2028
+/// (`Calendar2.southAmericaEarlyKind`): a change to the SENIOR calendar,
+/// drawn with the calendar and played on other dates, so every South
+/// American result, and the ranking and every result after it, can move.
+/// Youth football still changes nothing. Before it, both were
+/// 102311_456a8a0ba93792d8.
+const String kSeniorCycleFingerprint = '102325_5775c9d798ff7e77';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -77,13 +86,14 @@ const String kSeniorCycleFingerprint = '102311_456a8a0ba93792d8';
 /// that is expected rather than a sign the carry-over is dead (the hub test
 /// `a youth injury keeps him out of the senior side and heals with it`
 /// shows a carried knock taking a man out of a senior match). In this cycle
-/// the manager's sides take 5 knocks, each of one or two matches, healed by
-/// every match his nation plays at any level; and a youth side never picks
-/// a man the senior side has claimed (its best 23 here, nobody being named),
-/// so the knocks land on the 24th man and below, who start no senior match
-/// and sit on no senior bench before they heal.
+/// the manager's sides take 4 knocks (5 before the 2026-12-06 re-pin), each
+/// of one or two matches, healed by every match his nation plays at any
+/// level; and a youth side never picks a man the senior side has claimed
+/// (its best 23 here, nobody being named), so the knocks land on the 24th
+/// man and below, who start no senior match and sit on no senior bench
+/// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '102311_456a8a0ba93792d8';
+    '102325_5775c9d798ff7e77';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

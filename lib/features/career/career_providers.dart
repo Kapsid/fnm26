@@ -372,6 +372,14 @@ class CareerService {
     /// Its rollovers stamp it as every save's do.
     bool afcQualifying = true,
 
+    /// Whether South America's World Championship qualifying league opens
+    /// the September before its championship from its first cycle
+    /// (`Calendar2.southAmericaEarlyKind`; only with [calendar2]). Defaults
+    /// to true; a test passes false to play its first cycle as a calendar2
+    /// save from before it did (`Calendar2.southAmericaLateKind`, so it is
+    /// never moved on). Its rollovers stamp it as every save's do.
+    bool southAmericaEarly = true,
+
     /// Whether its first cycle plays the 1.1.2 difficulty (see
     /// `BigGameDifficulty.kind`). Defaults to true. A test passes false to
     /// play a first cycle as a save from before it does; its rollovers stamp
@@ -587,6 +595,16 @@ class CareerService {
     // Its calendar is the four-year rhythm of Calendar2 (see calendar2Kind),
     // read by the calendar built below.
     if (calendar2) await comp.markDrawWatched(career.id, 0, calendar2Kind);
+    // And South America's qualifying league from the September before its
+    // championship, drawn with the calendar below (see
+    // Calendar2.southAmericaEarlyKind).
+    if (calendar2 && southAmericaEarly) {
+      await comp.markDrawWatched(career.id, 0, Calendar2.southAmericaEarlyKind);
+    } else if (calendar2) {
+      // Held to the league after the championship, as a test pinned on it
+      // asks: never moved on by a later advance.
+      await comp.markDrawWatched(career.id, 0, Calendar2.southAmericaLateKind);
+    }
     // And its youth championships from the first cycle (1.2.0, while the
     // youth teams are on; see `YouthCalendar.kind`).
     if (youthCompetitions) {
@@ -880,6 +898,34 @@ class CareerService {
         ),
         rankById: rankById,
         nationsCupTiers: nationsCupTiers,
+      );
+    }
+
+    // 1d. South America's World Championship qualifying league, on a cycle
+    //     marked for it: it opens the September before the continental
+    //     championship, so it is drawn with the calendar (a single league,
+    //     no ceremony). Every other campaign is drawn later in the cycle.
+    if (cal2 &&
+        await comp.hasWatchedDraw(
+          careerId,
+          cycle,
+          Calendar2.southAmericaEarlyKind,
+        ) &&
+        !await comp.hasTournament(
+          careerId,
+          CompetitionKind.worldCupQualifying,
+          confederation: Confederation.southAmerica,
+        )) {
+      await buildWorldCupQualifying(
+        comp: comp,
+        nations: nations,
+        careerId: careerId,
+        nationId: nationId,
+        rngSeed: rngSeed,
+        cycle: cycle,
+        wcYear: wcYear,
+        rankById: rankById,
+        only: const {Confederation.southAmerica},
       );
     }
 
@@ -1598,8 +1644,22 @@ class CareerService {
       }
       if (quals.length < 2) continue;
       // A calendar2 cycle: CONMEBOL from September after the Copa, everyone
-      // else March to November, all done by November (see Calendar2).
-      final span2 = cal2 ? Calendar2.wcQualifying(wcYear, entry.key) : null;
+      // else March to November, all done by November (see Calendar2). A
+      // cycle marked for it opens South America's league a year earlier,
+      // resting for its championship.
+      final span2 = cal2
+          ? Calendar2.wcQualifying(
+              wcYear,
+              entry.key,
+              southAmericaEarly:
+                  entry.key == Confederation.southAmerica &&
+                  await comp.hasWatchedDraw(
+                    careerId,
+                    cycle,
+                    Calendar2.southAmericaEarlyKind,
+                  ),
+            )
+          : null;
       final schedule = const ScheduleGenerator().generate(
         balancedHomeAway: balanced,
         confederation: entry.key,
@@ -1616,6 +1676,8 @@ class CareerService {
             ? AfcQualifying.r3Groups
             : null,
         noJuneNationIds: span2 == null ? const {} : noJuneNationIds,
+        skipWindows: span2?.skip ?? const {},
+        spreadWindows: span2?.spread ?? false,
         // Done by November, or, for South America's eighteen matchdays, in
         // every window up to March, where the play-off follows as before.
         windows: span2 != null

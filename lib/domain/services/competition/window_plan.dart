@@ -45,10 +45,13 @@ abstract final class WindowPlan {
   static const Map<int, int> _juneWeight = {2: 1, 3: 3, 4: 2};
 
   /// The windows of [span], in order, leaving out any whose month is in
-  /// [skipMonths] (a group whose sides play a Finals Four that June).
+  /// [skipMonths] (a group whose sides play a Finals Four that June) and any
+  /// single window in [skipWindows] (the first day of its month: South
+  /// America's league pausing for its own championship).
   static List<({int year, int month})> windowsOf(
     WindowSpan span, {
     Set<int> skipMonths = const {},
+    Set<DateTime> skipWindows = const {},
   }) {
     final out = <({int year, int month})>[];
     var seasonYear = span.start.year - 1;
@@ -61,7 +64,8 @@ abstract final class WindowPlan {
       final last = DateTime(year, month + 1).subtract(const Duration(days: 1));
       if (first.isAfter(span.deadline)) break;
       if (!last.isBefore(DateTime(span.start.year, span.start.month)) &&
-          !skipMonths.contains(month)) {
+          !skipMonths.contains(month) &&
+          !skipWindows.contains(first)) {
         out.add((year: year, month: month));
       }
       wi++;
@@ -74,15 +78,39 @@ abstract final class WindowPlan {
   }
 
   /// The [rounds] matchday dates for a campaign played across [span], or null
-  /// when no split of two to four matches a window fits it. [skipMonths] as in
-  /// [windowsOf].
+  /// when no split of two to four matches a window fits it. [skipMonths] and
+  /// [skipWindows] as in [windowsOf].
+  ///
+  /// [spread] plays two matchdays a window, as a long league does, in windows
+  /// spread evenly from the span's first to its last, so the campaign opens
+  /// and closes on the span's ends with its rests between. A campaign that
+  /// cannot be played two a window there is split as usual.
   static List<DateTime>? dates(
     WindowSpan span,
     int rounds, {
     Set<int> skipMonths = const {},
+    Set<DateTime> skipWindows = const {},
+    bool spread = false,
   }) {
-    final windows = windowsOf(span, skipMonths: skipMonths);
+    final windows = windowsOf(
+      span,
+      skipMonths: skipMonths,
+      skipWindows: skipWindows,
+    );
     if (windows.isEmpty) return null;
+    final pairs = rounds ~/ 2;
+    if (spread && rounds.isEven && pairs >= 1 && pairs <= windows.length) {
+      final n = windows.length;
+      final picked = [
+        for (var i = 0; i < pairs; i++)
+          pairs == 1 ? 0 : (i * (n - 1) / (pairs - 1)).round(),
+      ];
+      return [
+        for (final i in picked)
+          for (final day in _days[2]!)
+            DateTime(windows[i].year, windows[i].month, day),
+      ];
+    }
     // Every split over the first k windows, each window two to four matches.
     final splits = <List<int>>[];
     void walk(List<int> sizes, int left) {

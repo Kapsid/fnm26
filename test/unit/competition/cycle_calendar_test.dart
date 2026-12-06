@@ -157,14 +157,17 @@ void main() {
               .map((f) => f.date)
               .toList()
             ..sort();
-      // CONMEBOL's league opens the September after the Copa (calendar2);
-      // everyone else's in the March window of the year before the finals.
+      // South America's league opens the September before its championship
+      // (calendar2, `Calendar2.southAmericaEarlyKind`); everyone else's in
+      // the March window of the year before the finals.
       expect(
         quals.first,
         isA<DateTime>()
-            .having((d) => d.year, 'year', wcGroupStart.year - 2)
+            .having((d) => d.year, 'year', wcGroupStart.year - 3)
             .having((d) => d.month, 'month', 9),
-        reason: "CONMEBOL's qualifying opens in September after the Copa",
+        reason:
+            "South America's league opens the September before its "
+            'championship',
       );
       expect(
         quals.where((d) => d.year == wcGroupStart.year - 1).first.month,

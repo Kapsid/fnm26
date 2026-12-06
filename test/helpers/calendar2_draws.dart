@@ -89,6 +89,13 @@ Future<void> drawWcQualifyingNow(ProviderContainer c, int careerId) async {
   )) {
     return;
   }
+  // South America's league is drawn with the calendar on a cycle marked
+  // `Calendar2.southAmericaEarlyKind`: never drawn twice.
+  final saDrawn = await comp.hasTournament(
+    careerId,
+    CompetitionKind.worldCupQualifying,
+    confederation: Confederation.southAmerica,
+  );
   await CareerService.buildWorldCupQualifying(
     comp: comp,
     nations: await c.read(nationRepositoryProvider).forCareer(careerId),
@@ -97,6 +104,12 @@ Future<void> drawWcQualifyingNow(ProviderContainer c, int careerId) async {
     rngSeed: career.rngSeed,
     cycle: career.cyclePointer,
     wcYear: CareerService.worldCupYear(career.cyclePointer),
+    only: saDrawn
+        ? {
+            for (final conf in Confederation.values)
+              if (conf != Confederation.southAmerica) conf,
+          }
+        : null,
   );
   for (final kind in const ['cal2:wcqSouthAmerica', 'cal2:wcq']) {
     await comp.markDrawWatched(careerId, career.cyclePointer, kind);

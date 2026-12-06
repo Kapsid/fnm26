@@ -334,6 +334,13 @@ extension SeasonRollover on SeasonService {
     // Its calendar is the 1.1.2 rhythm (see calendar2Kind), marked before
     // the calendar below is built from it.
     await _comp.markDrawWatched(careerId, nextCycle, calendar2Kind);
+    // And South America's qualifying league from the September before its
+    // championship, drawn with that calendar.
+    await _comp.markDrawWatched(
+      careerId,
+      nextCycle,
+      Calendar2.southAmericaEarlyKind,
+    );
     // And its youth championships (1.2.0, while the youth teams are on): a
     // save upgraded mid-cycle starts them here, never in the cycle under
     // way (owner answer 3).

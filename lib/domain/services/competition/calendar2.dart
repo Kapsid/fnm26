@@ -17,7 +17,10 @@ Future<bool> isCalendar2(CompetitionRepository comp, int careerId, int cycle) =>
 /// With W the World Championship year, the cycle opens in September W-4:
 ///
 /// * Sep-Nov W-4: Europe's Nations Cup edition 1, league phase (the rest of
-///   the world opens its continental qualifying as before).
+///   the world opens its continental qualifying as before; South America,
+///   whose championship has no qualifying, arranges friendlies).
+/// * Sep W-3: South America's World Championship qualifying league opens (a
+///   cycle marked [Calendar2.southAmericaEarlyKind]; drawn with the calendar).
 /// * End of that league phase: Euro qualifying is drawn.
 /// * Mar-Nov W-3: Euro qualifying; edition 1's Finals Four on 4/5 and 8 June.
 /// * The day it is played out: the play-off paths and the EURO's groups are
@@ -26,7 +29,8 @@ Future<bool> isCalendar2(CompetitionRepository comp, int careerId, int cycle) =>
 ///   draw once every path is won.
 /// * Jun-Jul W-2: the EURO and the other championships, as before.
 /// * Sep-Nov W-2: Nations Cup edition 2 (North America's and Africa's only
-///   cup); CONMEBOL's World Championship qualifying opens.
+///   cup); South America's league comes back from its championship (an older
+///   calendar2 cycle opens it here).
 /// * End of Europe's league phase: every other confederation's qualifying is
 ///   drawn.
 /// * Mar-Nov W-1: qualifying everywhere, CONMEBOL's ending in November too;
@@ -209,27 +213,73 @@ abstract final class Calendar2 {
   static ({DateTime semis, DateTime finalDay}) wcPlayoffs(int wcYear) =>
       (semis: DateTime(wcYear, 3, 26), finalDay: DateTime(wcYear, 3, 31));
 
-  /// World Championship qualifying's span for [conf]. CONMEBOL's league of
-  /// eighteen matchdays opens after the Copa (September W-2) and ends in
-  /// November W-1, in every window between; the rest play March to November
-  /// W-1.
-  static ({DateTime start, DateTime deadline, bool fillAll}) wcQualifying(
+  /// World Championship qualifying's span for [conf].
+  ///
+  /// South America's league of eighteen matchdays: in a cycle marked
+  /// [southAmericaEarlyKind] it opens in September W-3, the year before its
+  /// continental championship, rests through the March W-2 window (the
+  /// championship's preparation) and the championship's own June, and comes
+  /// back after it, two matchdays a window spread over the windows between
+  /// up to November W-1 ([skip], [spread]). In an older calendar2 cycle it
+  /// opens after the championship (September W-2), in every window up to
+  /// November W-1. The rest play March to November W-1.
+  static ({
+    DateTime start,
+    DateTime deadline,
+    bool fillAll,
+    Set<DateTime> skip,
+    bool spread,
+  })
+  wcQualifying(
     int wcYear,
-    Confederation conf,
-  ) => conf == Confederation.southAmerica
+    Confederation conf, {
+    bool southAmericaEarly = false,
+  }) => conf != Confederation.southAmerica
       ? (
-          start: DateTime(wcYear - 2, 9),
-          deadline: DateTime(wcYear - 1, 11, 30),
-          fillAll: true,
-        )
-      : (
           start: DateTime(wcYear - 1, 3),
           deadline: DateTime(wcYear - 1, 11, 30),
           fillAll: false,
+          skip: const {},
+          spread: false,
+        )
+      : southAmericaEarly
+      ? (
+          start: DateTime(wcYear - 3, 9),
+          deadline: DateTime(wcYear - 1, 11, 30),
+          fillAll: true,
+          skip: {DateTime(wcYear - 2, 3), DateTime(wcYear - 2, 6)},
+          spread: true,
+        )
+      : (
+          start: DateTime(wcYear - 2, 9),
+          deadline: DateTime(wcYear - 1, 11, 30),
+          fillAll: true,
+          skip: const {},
+          spread: false,
         );
 
-  /// The latest CONMEBOL's qualifying is drawn: mid-July W-2, after the Copa.
-  /// Normally drawn the day the Copa is won.
+  /// Marks a cycle whose South American qualifying league opens in
+  /// September W-3 (see [wcQualifying]): stamped at creation and at every
+  /// rollover from 1.2.x on, before the cycle's calendar is built, and on a
+  /// calendar2 cycle under way still short of that September with no league
+  /// drawn (see [southAmericaEarlyCutoff]). A cycle without it keeps the league
+  /// it has, or draws one after the championship as before.
+  static const String southAmericaEarlyKind = 'saLeagueEarly1';
+
+  /// Holds a cycle to the league after the championship whatever its date
+  /// (a world a test opens on the calendar before [southAmericaEarlyKind]).
+  static const String southAmericaLateKind = 'saLeagueLate1';
+
+  /// A calendar2 cycle under way without [southAmericaEarlyKind] takes the
+  /// early league only before this day (1 August W-3), while every one of
+  /// its windows is still ahead; later it keeps the old one.
+  static DateTime southAmericaEarlyCutoff(int wcYear) =>
+      DateTime(wcYear - 3, 8);
+
+  /// The latest South America's qualifying is drawn in a cycle without
+  /// [southAmericaEarlyKind]: mid-July W-2, after its championship. Normally
+  /// drawn the day that championship is won. A marked cycle draws it with
+  /// its calendar.
   static DateTime conmebolQualifyingDrawDue(int wcYear) =>
       DateTime(wcYear - 2, 7, 15);
 

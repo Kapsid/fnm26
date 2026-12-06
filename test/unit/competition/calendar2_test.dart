@@ -91,12 +91,24 @@ void main() {
       expect(Calendar2.euroQualifyingDrawDue(wc), DateTime(2026, 12));
     });
 
-    test('WC qualifying: CONMEBOL Sep 2028 to Nov 2029, the rest Mar to '
-        'Nov 2029, drawn by December 2028', () {
-      final sa = Calendar2.wcQualifying(wc, Confederation.southAmerica);
-      expect(sa.start, DateTime(2028, 9));
+    test('WC qualifying: South America Sep 2027 to Nov 2029 (Sep 2028 '
+        'without the mark), the rest Mar to Nov 2029, drawn by December '
+        '2028', () {
+      final sa = Calendar2.wcQualifying(
+        wc,
+        Confederation.southAmerica,
+        southAmericaEarly: true,
+      );
+      expect(sa.start, DateTime(2027, 9));
       expect(sa.deadline, DateTime(2029, 11, 30));
       expect(sa.fillAll, isTrue);
+      expect(sa.skip, {DateTime(2028, 3), DateTime(2028, 6)});
+      expect(Calendar2.southAmericaEarlyCutoff(wc), DateTime(2027, 8));
+      final late = Calendar2.wcQualifying(wc, Confederation.southAmerica);
+      expect(late.start, DateTime(2028, 9));
+      expect(late.deadline, DateTime(2029, 11, 30));
+      expect(late.fillAll, isTrue);
+      expect(late.skip, isEmpty);
       for (final conf in Confederation.values) {
         if (conf == Confederation.southAmerica) continue;
         final span = Calendar2.wcQualifying(wc, conf);
