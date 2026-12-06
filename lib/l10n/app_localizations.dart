@@ -32256,18 +32256,6 @@ abstract class AppLocalizations {
   /// **'Cards'**
   String get studioTabCards;
 
-  /// Studio: heading of a tab that is not built yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get studioComingSoon;
-
-  /// Studio: line under Coming soon.
-  ///
-  /// In en, this message translates to:
-  /// **'This part of the Studio arrives in a later update.'**
-  String get studioComingSoonBlurb;
-
   /// Studio Support tab: the developer's personal note, first paragraph.
   ///
   /// In en, this message translates to:
@@ -32801,6 +32789,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your senior and youth sides wear these in the 2D match, on this device only. Classic Cups keep their historical kits.'**
   String get studioKitsBlurb;
+
+  /// Studio, Cards tab: heading over the player search.
+  ///
+  /// In en, this message translates to:
+  /// **'Player'**
+  String get studioCardsPlayer;
+
+  /// Studio, Cards tab: hint in the player search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your players'**
+  String get studioCardsSearch;
+
+  /// Studio, Cards tab: the search found nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'No player by that name.'**
+  String get studioCardsNoMatch;
+
+  /// Studio, Cards tab: heading over the ribbon choices (the banner on the card naming an achievement).
+  ///
+  /// In en, this message translates to:
+  /// **'Ribbon'**
+  String get studioCardsRibbon;
+
+  /// Studio, Cards tab: heading over the card frames.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame'**
+  String get studioCardsFrame;
+
+  /// Studio, Cards tab: the plain paper card frame.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get studioCardsFrameClassic;
+
+  /// Studio, Cards tab: the frame for a player who won titles.
+  ///
+  /// In en, this message translates to:
+  /// **'Titles'**
+  String get studioCardsFrameTitles;
+
+  /// Studio, Cards tab: the frame for a player who holds a record.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get studioCardsFrameRecords;
+
+  /// Studio, Cards tab: the silver foil frame (a trading card's shiny finish).
+  ///
+  /// In en, this message translates to:
+  /// **'Foil'**
+  String get studioCardsFrameFoil;
+
+  /// Studio, Cards tab: the gold frame.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get studioCardsFrameGold;
+
+  /// Studio, Cards tab: under the titles frame when the player won no title. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'No titles yet'**
+  String get studioCardsNoTitles;
+
+  /// Studio, Cards tab: under the records frame when the player holds no record. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'No records yet'**
+  String get studioCardsNoRecords;
+
+  /// Studio, Cards tab: the saved cards (a collector's album).
+  ///
+  /// In en, this message translates to:
+  /// **'Album'**
+  String get studioCardsAlbum;
+
+  /// Studio, Cards tab: cards saved out of the album's room.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} / {max}'**
+  String studioCardsAlbumCount(int count, int max);
+
+  /// Studio, Cards tab: opens the whole album.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get studioCardsSeeAll;
+
+  /// Studio, Cards tab: the album has no room left.
+  ///
+  /// In en, this message translates to:
+  /// **'The album is full. Delete a card to add another.'**
+  String get studioCardsAlbumFull;
+
+  /// Studio, Cards tab: the album has no cards.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards yet. Add one to start your album.'**
+  String get studioCardsAlbumEmpty;
+
+  /// Studio, Cards tab: deletes a card from the album (button tooltip).
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get studioCardsDelete;
+
+  /// Studio, Cards tab: shares the card as an image.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get studioCardsShare;
+
+  /// Studio, Cards tab: saves the card to the album.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to album'**
+  String get studioCardsAddToAlbum;
+
+  /// Studio, Cards tab: the card on show is already in the album.
+  ///
+  /// In en, this message translates to:
+  /// **'In album'**
+  String get studioCardsInAlbum;
+
+  /// Studio, Cards tab: shown with no save (no players to make cards of).
+  ///
+  /// In en, this message translates to:
+  /// **'Start a career to make cards of your players.'**
+  String get studioCardsNoNation;
+
+  /// Studio, Cards tab: how cards and the album work.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards are drawn from your career as it stands, so a saved card keeps up with the player. The album is kept on this device only.'**
+  String get studioCardsBlurb;
+
+  /// Studio, Cards tab: under the frames; {tier} is the ticket name (Supporter, Fan, Legend).
+  ///
+  /// In en, this message translates to:
+  /// **'Faded frames unlock with the {tier} ticket.'**
+  String studioCardsLockedHint(String tier);
+
+  /// Legend card: international appearances (short label, capitals on the card).
+  ///
+  /// In en, this message translates to:
+  /// **'Caps'**
+  String get studioCardsCaps;
+
+  /// Legend card: international goals (short label).
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get studioCardsGoals;
+
+  /// Legend card: titles won (short label).
+  ///
+  /// In en, this message translates to:
+  /// **'Titles'**
+  String get studioCardsTitles;
+
+  /// Legend card: the years he played for the nation (short label).
+  ///
+  /// In en, this message translates to:
+  /// **'Years'**
+  String get studioCardsYears;
+
+  /// Legend card: the card's number in the album; {number} is two digits, e.g. 07.
+  ///
+  /// In en, this message translates to:
+  /// **'No. {number}'**
+  String studioCardsNumber(String number);
+
+  /// Legend card ribbon: won the World Championship in {year}.
+  ///
+  /// In en, this message translates to:
+  /// **'World champion {year}'**
+  String studioCardsRibbonWorld(String year);
+
+  /// Legend card ribbon: won {competition} (a competition's name) in {year}.
+  ///
+  /// In en, this message translates to:
+  /// **'{competition} winner {year}'**
+  String studioCardsRibbonTitle(String competition, String year);
+
+  /// Legend card ribbon: the nation's record goalscorer.
+  ///
+  /// In en, this message translates to:
+  /// **'Record scorer'**
+  String get studioCardsRibbonRecordScorer;
+
+  /// Legend card ribbon: the nation's most capped player.
+  ///
+  /// In en, this message translates to:
+  /// **'Most capped'**
+  String get studioCardsRibbonMostCapped;
+
+  /// Legend card ribbon: a hundred international appearances or more.
+  ///
+  /// In en, this message translates to:
+  /// **'Century of caps'**
+  String get studioCardsRibbonCentury;
+
+  /// Legend card ribbon: first capped in {year}.
+  ///
+  /// In en, this message translates to:
+  /// **'International since {year}'**
+  String studioCardsRibbonInternational(String year);
+
+  /// Legend card ribbon: a young player not capped yet.
+  ///
+  /// In en, this message translates to:
+  /// **'One for the future'**
+  String get studioCardsRibbonProspect;
 }
 
 class _AppLocalizationsDelegate

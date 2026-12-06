@@ -21259,13 +21259,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get studioTabCards => 'Kortit';
 
   @override
-  String get studioComingSoon => 'Tulossa pian';
-
-  @override
-  String get studioComingSoonBlurb =>
-      'Tämä Studion osa tulee myöhemmässä päivityksessä.';
-
-  @override
   String get studioSupportIntro =>
       'Sinulla on jo Unlimited. Jos haluat silti tukea, nämä ovat sinulle. Ne muuttavat vain pelin ulkoasua, eivät mitään muuta.';
 
@@ -21566,4 +21559,129 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'A-maajoukkue ja nuorisojoukkueet käyttävät niitä 2D-ottelussa, vain tällä laitteella. Klassiset cupit pitävät historialliset peliasunsa.';
+
+  @override
+  String get studioCardsPlayer => 'Pelaaja';
+
+  @override
+  String get studioCardsSearch => 'Hae pelaajia';
+
+  @override
+  String get studioCardsNoMatch => 'Ei pelaajaa sillä nimellä.';
+
+  @override
+  String get studioCardsRibbon => 'Nauha';
+
+  @override
+  String get studioCardsFrame => 'Kehys';
+
+  @override
+  String get studioCardsFrameClassic => 'Klassinen';
+
+  @override
+  String get studioCardsFrameTitles => 'Mestaruudet';
+
+  @override
+  String get studioCardsFrameRecords => 'Ennätykset';
+
+  @override
+  String get studioCardsFrameFoil => 'Folio';
+
+  @override
+  String get studioCardsFrameGold => 'Kulta';
+
+  @override
+  String get studioCardsNoTitles => 'Ei vielä mestaruuksia';
+
+  @override
+  String get studioCardsNoRecords => 'Ei vielä ennätyksiä';
+
+  @override
+  String get studioCardsAlbum => 'Albumi';
+
+  @override
+  String studioCardsAlbumCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get studioCardsSeeAll => 'Näytä kaikki';
+
+  @override
+  String get studioCardsAlbumFull =>
+      'Albumi on täynnä. Poista kortti lisätäksesi uuden.';
+
+  @override
+  String get studioCardsAlbumEmpty =>
+      'Ei vielä kortteja. Lisää yksi aloittaaksesi albumin.';
+
+  @override
+  String get studioCardsDelete => 'Poista';
+
+  @override
+  String get studioCardsShare => 'Jaa';
+
+  @override
+  String get studioCardsAddToAlbum => 'Lisää albumiin';
+
+  @override
+  String get studioCardsInAlbum => 'Albumissa';
+
+  @override
+  String get studioCardsNoNation =>
+      'Aloita ura tehdäksesi kortteja pelaajistasi.';
+
+  @override
+  String get studioCardsBlurb =>
+      'Kortit piirretään urastasi sellaisena kuin se on, joten tallennettu kortti kasvaa pelaajan mukana. Albumi säilyy vain tällä laitteella.';
+
+  @override
+  String studioCardsLockedHint(String tier) {
+    return 'Haalistetut kehykset avautuvat $tier-lipulla.';
+  }
+
+  @override
+  String get studioCardsCaps => 'Ottelut';
+
+  @override
+  String get studioCardsGoals => 'Maalit';
+
+  @override
+  String get studioCardsTitles => 'Mestaruudet';
+
+  @override
+  String get studioCardsYears => 'Vuodet';
+
+  @override
+  String studioCardsNumber(String number) {
+    return 'Nro $number';
+  }
+
+  @override
+  String studioCardsRibbonWorld(String year) {
+    return 'Maailmanmestari $year';
+  }
+
+  @override
+  String studioCardsRibbonTitle(String competition, String year) {
+    return '$competition: voittaja $year';
+  }
+
+  @override
+  String get studioCardsRibbonRecordScorer =>
+      'Kaikkien aikojen paras maalintekijä';
+
+  @override
+  String get studioCardsRibbonMostCapped => 'Eniten maaotteluita';
+
+  @override
+  String get studioCardsRibbonCentury => 'Sata maaottelua';
+
+  @override
+  String studioCardsRibbonInternational(String year) {
+    return 'Maajoukkueessa vuodesta $year';
+  }
+
+  @override
+  String get studioCardsRibbonProspect => 'Tulevaisuuden lupaus';
 }

@@ -21213,13 +21213,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get studioTabCards => 'Kard';
 
   @override
-  String get studioComingSoon => 'Malapit na';
-
-  @override
-  String get studioComingSoonBlurb =>
-      'Darating ang bahaging ito ng Studio sa susunod na update.';
-
-  @override
   String get studioSupportIntro =>
       'Mayroon ka nang Unlimited. Kung gusto mo pa ring tumulong, para sa iyo ang mga ito. Binabago lang nila ang itsura ng laro, wala nang iba.';
 
@@ -21521,4 +21514,128 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Suot ito ng senior at youth na koponan mo sa 2D na laban, sa device na ito lang. Pinananatili ng Classic Cups ang kanilang makasaysayang uniporme.';
+
+  @override
+  String get studioCardsPlayer => 'Manlalaro';
+
+  @override
+  String get studioCardsSearch => 'Hanapin ang mga manlalaro';
+
+  @override
+  String get studioCardsNoMatch => 'Walang manlalaro na may ganyang pangalan.';
+
+  @override
+  String get studioCardsRibbon => 'Ribbon';
+
+  @override
+  String get studioCardsFrame => 'Frame';
+
+  @override
+  String get studioCardsFrameClassic => 'Klasiko';
+
+  @override
+  String get studioCardsFrameTitles => 'Titulo';
+
+  @override
+  String get studioCardsFrameRecords => 'Rekord';
+
+  @override
+  String get studioCardsFrameFoil => 'Foil';
+
+  @override
+  String get studioCardsFrameGold => 'Ginto';
+
+  @override
+  String get studioCardsNoTitles => 'Wala pang titulo';
+
+  @override
+  String get studioCardsNoRecords => 'Wala pang rekord';
+
+  @override
+  String get studioCardsAlbum => 'Album';
+
+  @override
+  String studioCardsAlbumCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get studioCardsSeeAll => 'Tingnan lahat';
+
+  @override
+  String get studioCardsAlbumFull =>
+      'Puno na ang album. Magbura ng card para magdagdag ng iba.';
+
+  @override
+  String get studioCardsAlbumEmpty =>
+      'Wala pang card. Magdagdag ng isa para simulan ang album.';
+
+  @override
+  String get studioCardsDelete => 'Burahin';
+
+  @override
+  String get studioCardsShare => 'Ibahagi';
+
+  @override
+  String get studioCardsAddToAlbum => 'Idagdag sa album';
+
+  @override
+  String get studioCardsInAlbum => 'Nasa album';
+
+  @override
+  String get studioCardsNoNation =>
+      'Magsimula ng karera para gumawa ng mga card ng iyong mga manlalaro.';
+
+  @override
+  String get studioCardsBlurb =>
+      'Ginagawa ang mga card mula sa karera mo sa kasalukuyan, kaya lumalago ang naka-save na card kasama ng manlalaro. Sa device na ito lang nakatago ang album.';
+
+  @override
+  String studioCardsLockedHint(String tier) {
+    return 'Nabubuksan ang malalabong frame gamit ang $tier ticket.';
+  }
+
+  @override
+  String get studioCardsCaps => 'Laro';
+
+  @override
+  String get studioCardsGoals => 'Gol';
+
+  @override
+  String get studioCardsTitles => 'Titulo';
+
+  @override
+  String get studioCardsYears => 'Taon';
+
+  @override
+  String studioCardsNumber(String number) {
+    return 'Blg. $number';
+  }
+
+  @override
+  String studioCardsRibbonWorld(String year) {
+    return 'Kampeon ng mundo $year';
+  }
+
+  @override
+  String studioCardsRibbonTitle(String competition, String year) {
+    return 'Kampeon ng $competition $year';
+  }
+
+  @override
+  String get studioCardsRibbonRecordScorer => 'Rekord na tagaiskor';
+
+  @override
+  String get studioCardsRibbonMostCapped => 'Pinakamaraming laro';
+
+  @override
+  String get studioCardsRibbonCentury => 'Sandaang laro';
+
+  @override
+  String studioCardsRibbonInternational(String year) {
+    return 'Pambansang manlalaro mula $year';
+  }
+
+  @override
+  String get studioCardsRibbonProspect => 'Bituin ng hinaharap';
 }

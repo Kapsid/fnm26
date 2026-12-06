@@ -21123,13 +21123,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get studioTabCards => 'Kártyák';
 
   @override
-  String get studioComingSoon => 'Hamarosan';
-
-  @override
-  String get studioComingSoonBlurb =>
-      'A Stúdiónak ez a része egy későbbi frissítéssel érkezik.';
-
-  @override
   String get studioSupportIntro =>
       'Már megvan az Unlimited. Ha ennek ellenére szeretnél még hozzájárulni, ezek neked szólnak. Csak a játék kinézetét változtatják meg, semmi mást.';
 
@@ -21430,4 +21423,128 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'A felnőtt és az utánpótlás-válogatottad ezeket viseli a 2D-s meccsen, csak ezen az eszközön. A klasszikus kupák megtartják történelmi mezeiket.';
+
+  @override
+  String get studioCardsPlayer => 'Játékos';
+
+  @override
+  String get studioCardsSearch => 'Játékos keresése';
+
+  @override
+  String get studioCardsNoMatch => 'Nincs ilyen nevű játékos.';
+
+  @override
+  String get studioCardsRibbon => 'Szalag';
+
+  @override
+  String get studioCardsFrame => 'Keret';
+
+  @override
+  String get studioCardsFrameClassic => 'Klasszikus';
+
+  @override
+  String get studioCardsFrameTitles => 'Címek';
+
+  @override
+  String get studioCardsFrameRecords => 'Rekordok';
+
+  @override
+  String get studioCardsFrameFoil => 'Fólia';
+
+  @override
+  String get studioCardsFrameGold => 'Arany';
+
+  @override
+  String get studioCardsNoTitles => 'Még nincs címe';
+
+  @override
+  String get studioCardsNoRecords => 'Még nincs rekordja';
+
+  @override
+  String get studioCardsAlbum => 'Album';
+
+  @override
+  String studioCardsAlbumCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get studioCardsSeeAll => 'Összes';
+
+  @override
+  String get studioCardsAlbumFull =>
+      'Az album megtelt. Törölj egy kártyát, hogy újat adhass hozzá.';
+
+  @override
+  String get studioCardsAlbumEmpty =>
+      'Még nincs kártya. Adj hozzá egyet az album kezdéséhez.';
+
+  @override
+  String get studioCardsDelete => 'Törlés';
+
+  @override
+  String get studioCardsShare => 'Megosztás';
+
+  @override
+  String get studioCardsAddToAlbum => 'Albumba';
+
+  @override
+  String get studioCardsInAlbum => 'Az albumban';
+
+  @override
+  String get studioCardsNoNation =>
+      'Kezdj karriert, hogy kártyákat készíts a játékosaidról.';
+
+  @override
+  String get studioCardsBlurb =>
+      'A kártyák a karriered jelenlegi állásából készülnek, így a mentett kártya együtt nő a játékossal. Az album csak ezen az eszközön van.';
+
+  @override
+  String studioCardsLockedHint(String tier) {
+    return 'A halvány kereteket a(z) $tier jegy oldja fel.';
+  }
+
+  @override
+  String get studioCardsCaps => 'Meccsek';
+
+  @override
+  String get studioCardsGoals => 'Gólok';
+
+  @override
+  String get studioCardsTitles => 'Címek';
+
+  @override
+  String get studioCardsYears => 'Évek';
+
+  @override
+  String studioCardsNumber(String number) {
+    return '$number. sz.';
+  }
+
+  @override
+  String studioCardsRibbonWorld(String year) {
+    return 'Világbajnok $year';
+  }
+
+  @override
+  String studioCardsRibbonTitle(String competition, String year) {
+    return '$competition győztes $year';
+  }
+
+  @override
+  String get studioCardsRibbonRecordScorer => 'Csúcstartó gólszerző';
+
+  @override
+  String get studioCardsRibbonMostCapped => 'Csúcstartó válogatott';
+
+  @override
+  String get studioCardsRibbonCentury => 'Száz válogatottság';
+
+  @override
+  String studioCardsRibbonInternational(String year) {
+    return 'Válogatott $year óta';
+  }
+
+  @override
+  String get studioCardsRibbonProspect => 'A jövő ígérete';
 }

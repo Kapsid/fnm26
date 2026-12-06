@@ -20418,12 +20418,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get studioTabCards => 'カード';
 
   @override
-  String get studioComingSoon => '近日公開';
-
-  @override
-  String get studioComingSoonBlurb => 'スタジオのこの部分は今後のアップデートで追加されます。';
-
-  @override
   String get studioSupportIntro =>
       '無制限版はもうお持ちです。それでも応援したいという方へ、こちらをどうぞ。変わるのはゲームの見た目だけです。';
 
@@ -20715,4 +20709,125 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'A代表とユース代表が2D試合で着用します（この端末のみ）。クラシックカップは歴史的なユニフォームのままです。';
+
+  @override
+  String get studioCardsPlayer => '選手';
+
+  @override
+  String get studioCardsSearch => '選手を検索';
+
+  @override
+  String get studioCardsNoMatch => 'その名前の選手はいません。';
+
+  @override
+  String get studioCardsRibbon => 'リボン';
+
+  @override
+  String get studioCardsFrame => 'フレーム';
+
+  @override
+  String get studioCardsFrameClassic => 'クラシック';
+
+  @override
+  String get studioCardsFrameTitles => 'タイトル';
+
+  @override
+  String get studioCardsFrameRecords => '記録';
+
+  @override
+  String get studioCardsFrameFoil => 'ホイル';
+
+  @override
+  String get studioCardsFrameGold => 'ゴールド';
+
+  @override
+  String get studioCardsNoTitles => 'タイトルなし';
+
+  @override
+  String get studioCardsNoRecords => '記録なし';
+
+  @override
+  String get studioCardsAlbum => 'アルバム';
+
+  @override
+  String studioCardsAlbumCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get studioCardsSeeAll => 'すべて表示';
+
+  @override
+  String get studioCardsAlbumFull => 'アルバムがいっぱいです。カードを削除してから追加してください。';
+
+  @override
+  String get studioCardsAlbumEmpty => 'まだカードがありません。1枚追加してアルバムを始めましょう。';
+
+  @override
+  String get studioCardsDelete => '削除';
+
+  @override
+  String get studioCardsShare => '共有';
+
+  @override
+  String get studioCardsAddToAlbum => 'アルバムに追加';
+
+  @override
+  String get studioCardsInAlbum => 'アルバム登録済み';
+
+  @override
+  String get studioCardsNoNation => 'キャリアを始めると選手のカードを作れます。';
+
+  @override
+  String get studioCardsBlurb =>
+      'カードは現在のキャリアから描かれるので、保存したカードも選手とともに成長します。アルバムはこの端末にのみ保存されます。';
+
+  @override
+  String studioCardsLockedHint(String tier) {
+    return '薄く表示されたフレームは$tierチケットで解放されます。';
+  }
+
+  @override
+  String get studioCardsCaps => '出場';
+
+  @override
+  String get studioCardsGoals => '得点';
+
+  @override
+  String get studioCardsTitles => 'タイトル';
+
+  @override
+  String get studioCardsYears => '年';
+
+  @override
+  String studioCardsNumber(String number) {
+    return 'No. $number';
+  }
+
+  @override
+  String studioCardsRibbonWorld(String year) {
+    return '世界王者 $year';
+  }
+
+  @override
+  String studioCardsRibbonTitle(String competition, String year) {
+    return '$competition優勝 $year';
+  }
+
+  @override
+  String get studioCardsRibbonRecordScorer => '歴代最多得点';
+
+  @override
+  String get studioCardsRibbonMostCapped => '歴代最多出場';
+
+  @override
+  String get studioCardsRibbonCentury => '100試合出場';
+
+  @override
+  String studioCardsRibbonInternational(String year) {
+    return '$year年から代表';
+  }
+
+  @override
+  String get studioCardsRibbonProspect => '未来の星';
 }

@@ -10,6 +10,8 @@ import 'package:fnm/domain/services/entitlement/supporter_service.dart';
 import 'package:fnm/features/hub/hub_screen.dart';
 import 'package:fnm/features/settings/settings_screen.dart';
 import 'package:fnm/features/share/share_card_kit.dart';
+import 'package:fnm/features/studio/cards_providers.dart';
+import 'package:fnm/features/studio/cards_tab.dart';
 import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/features/studio/support_tab.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
@@ -44,6 +46,7 @@ void main() {
     Size size = const Size(390, 900),
     FormFactor formFactor = FormFactor.phone,
     Locale? locale,
+    List<Override> overrides = const [],
   }) async {
     final store = FakeStore()
       ..available = products != null
@@ -75,6 +78,7 @@ void main() {
           ref.onDispose(s.dispose);
           return s;
         }),
+        ...overrides,
       ],
     );
     await tester.pumpAndSettle();
@@ -269,11 +273,19 @@ void main() {
     });
   });
 
-  testWidgets('the other tabs say Coming soon', (tester) async {
-    await pumpStudio(tester, products: allProducts());
+  testWidgets('every tab is live and listed; Cards opens its own page', (
+    tester,
+  ) async {
+    expect(kStudioLiveTabs, StudioTab.values.toSet());
+    expect(studioVisibleTabs, StudioTab.values);
+    await pumpStudio(
+      tester,
+      products: allProducts(),
+      overrides: [studioCardPoolProvider.overrideWith((ref) async => null)],
+    );
     await tester.tap(find.byKey(StudioScreen.tabKey(StudioTab.cards)));
     await tester.pumpAndSettle();
-    expect(find.byKey(StudioScreen.comingSoonKey), findsOneWidget);
+    expect(find.byType(StudioCardsTab), findsOneWidget);
     expect(find.byType(SupporterTicket), findsNothing);
   });
 

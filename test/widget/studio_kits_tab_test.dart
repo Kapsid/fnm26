@@ -109,7 +109,6 @@ void main() {
   testWidgets('Kits is a live tab', (tester) async {
     expect(kStudioLiveTabs, contains(StudioTab.kits));
     await pumpTab(tester, tier: SupporterTier.legend);
-    expect(find.byKey(StudioScreen.comingSoonKey), findsNothing);
     expect(find.byKey(StudioKitsTab.previewKey), findsOneWidget);
     expect(find.byKey(StudioKitsTab.figureKey), findsOneWidget);
     expect(find.byKey(StudioKitsTab.lockedHintKey), findsNothing);

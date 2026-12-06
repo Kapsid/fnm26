@@ -32621,14 +32621,6 @@
   "@studioTabCards": {
     "description": "Studio tab: legend cards (coming in a later update)."
   },
-  "studioComingSoon": "Coming soon",
-  "@studioComingSoon": {
-    "description": "Studio: heading of a tab that is not built yet."
-  },
-  "studioComingSoonBlurb": "This part of the Studio arrives in a later update.",
-  "@studioComingSoonBlurb": {
-    "description": "Studio: line under Coming soon."
-  },
   "studioSupportIntro": "You already have Unlimited. If you'd still like to chip in, these are for you. They change how the game looks, nothing more.",
   "@studioSupportIntro": {
     "description": "Studio Support tab: the developer's personal note, first paragraph."
@@ -33043,5 +33035,185 @@
   "studioKitsBlurb": "Your senior and youth sides wear these in the 2D match, on this device only. Classic Cups keep their historical kits.",
   "@studioKitsBlurb": {
     "description": "Studio, Kits tab: where the designed kits are worn."
+  },
+  "studioCardsPlayer": "Player",
+  "@studioCardsPlayer": {
+    "description": "Studio, Cards tab: heading over the player search."
+  },
+  "studioCardsSearch": "Search your players",
+  "@studioCardsSearch": {
+    "description": "Studio, Cards tab: hint in the player search field."
+  },
+  "studioCardsNoMatch": "No player by that name.",
+  "@studioCardsNoMatch": {
+    "description": "Studio, Cards tab: the search found nobody."
+  },
+  "studioCardsRibbon": "Ribbon",
+  "@studioCardsRibbon": {
+    "description": "Studio, Cards tab: heading over the ribbon choices (the banner on the card naming an achievement)."
+  },
+  "studioCardsFrame": "Frame",
+  "@studioCardsFrame": {
+    "description": "Studio, Cards tab: heading over the card frames."
+  },
+  "studioCardsFrameClassic": "Classic",
+  "@studioCardsFrameClassic": {
+    "description": "Studio, Cards tab: the plain paper card frame."
+  },
+  "studioCardsFrameTitles": "Titles",
+  "@studioCardsFrameTitles": {
+    "description": "Studio, Cards tab: the frame for a player who won titles."
+  },
+  "studioCardsFrameRecords": "Records",
+  "@studioCardsFrameRecords": {
+    "description": "Studio, Cards tab: the frame for a player who holds a record."
+  },
+  "studioCardsFrameFoil": "Foil",
+  "@studioCardsFrameFoil": {
+    "description": "Studio, Cards tab: the silver foil frame (a trading card's shiny finish)."
+  },
+  "studioCardsFrameGold": "Gold",
+  "@studioCardsFrameGold": {
+    "description": "Studio, Cards tab: the gold frame."
+  },
+  "studioCardsNoTitles": "No titles yet",
+  "@studioCardsNoTitles": {
+    "description": "Studio, Cards tab: under the titles frame when the player won no title. Short."
+  },
+  "studioCardsNoRecords": "No records yet",
+  "@studioCardsNoRecords": {
+    "description": "Studio, Cards tab: under the records frame when the player holds no record. Short."
+  },
+  "studioCardsAlbum": "Album",
+  "@studioCardsAlbum": {
+    "description": "Studio, Cards tab: the saved cards (a collector's album)."
+  },
+  "studioCardsAlbumCount": "{count} / {max}",
+  "@studioCardsAlbumCount": {
+    "description": "Studio, Cards tab: cards saved out of the album's room.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "studioCardsSeeAll": "See all",
+  "@studioCardsSeeAll": {
+    "description": "Studio, Cards tab: opens the whole album."
+  },
+  "studioCardsAlbumFull": "The album is full. Delete a card to add another.",
+  "@studioCardsAlbumFull": {
+    "description": "Studio, Cards tab: the album has no room left."
+  },
+  "studioCardsAlbumEmpty": "No cards yet. Add one to start your album.",
+  "@studioCardsAlbumEmpty": {
+    "description": "Studio, Cards tab: the album has no cards."
+  },
+  "studioCardsDelete": "Delete",
+  "@studioCardsDelete": {
+    "description": "Studio, Cards tab: deletes a card from the album (button tooltip)."
+  },
+  "studioCardsShare": "Share",
+  "@studioCardsShare": {
+    "description": "Studio, Cards tab: shares the card as an image."
+  },
+  "studioCardsAddToAlbum": "Add to album",
+  "@studioCardsAddToAlbum": {
+    "description": "Studio, Cards tab: saves the card to the album."
+  },
+  "studioCardsInAlbum": "In album",
+  "@studioCardsInAlbum": {
+    "description": "Studio, Cards tab: the card on show is already in the album."
+  },
+  "studioCardsNoNation": "Start a career to make cards of your players.",
+  "@studioCardsNoNation": {
+    "description": "Studio, Cards tab: shown with no save (no players to make cards of)."
+  },
+  "studioCardsBlurb": "Cards are drawn from your career as it stands, so a saved card keeps up with the player. The album is kept on this device only.",
+  "@studioCardsBlurb": {
+    "description": "Studio, Cards tab: how cards and the album work."
+  },
+  "studioCardsLockedHint": "Faded frames unlock with the {tier} ticket.",
+  "@studioCardsLockedHint": {
+    "description": "Studio, Cards tab: under the frames; {tier} is the ticket name (Supporter, Fan, Legend).",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "studioCardsCaps": "Caps",
+  "@studioCardsCaps": {
+    "description": "Legend card: international appearances (short label, capitals on the card)."
+  },
+  "studioCardsGoals": "Goals",
+  "@studioCardsGoals": {
+    "description": "Legend card: international goals (short label)."
+  },
+  "studioCardsTitles": "Titles",
+  "@studioCardsTitles": {
+    "description": "Legend card: titles won (short label)."
+  },
+  "studioCardsYears": "Years",
+  "@studioCardsYears": {
+    "description": "Legend card: the years he played for the nation (short label)."
+  },
+  "studioCardsNumber": "No. {number}",
+  "@studioCardsNumber": {
+    "description": "Legend card: the card's number in the album; {number} is two digits, e.g. 07.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "studioCardsRibbonWorld": "World champion {year}",
+  "@studioCardsRibbonWorld": {
+    "description": "Legend card ribbon: won the World Championship in {year}.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "studioCardsRibbonTitle": "{competition} winner {year}",
+  "@studioCardsRibbonTitle": {
+    "description": "Legend card ribbon: won {competition} (a competition's name) in {year}.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "studioCardsRibbonRecordScorer": "Record scorer",
+  "@studioCardsRibbonRecordScorer": {
+    "description": "Legend card ribbon: the nation's record goalscorer."
+  },
+  "studioCardsRibbonMostCapped": "Most capped",
+  "@studioCardsRibbonMostCapped": {
+    "description": "Legend card ribbon: the nation's most capped player."
+  },
+  "studioCardsRibbonCentury": "Century of caps",
+  "@studioCardsRibbonCentury": {
+    "description": "Legend card ribbon: a hundred international appearances or more."
+  },
+  "studioCardsRibbonInternational": "International since {year}",
+  "@studioCardsRibbonInternational": {
+    "description": "Legend card ribbon: first capped in {year}.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "studioCardsRibbonProspect": "One for the future",
+  "@studioCardsRibbonProspect": {
+    "description": "Legend card ribbon: a young player not capped yet."
   }
 }

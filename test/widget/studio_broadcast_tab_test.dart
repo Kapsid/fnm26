@@ -107,7 +107,6 @@ void main() {
   testWidgets('Broadcast is a live tab', (tester) async {
     expect(kStudioLiveTabs, contains(StudioTab.broadcast));
     await pumpTab(tester, tier: SupporterTier.fan);
-    expect(find.byKey(StudioScreen.comingSoonKey), findsNothing);
     expect(find.byKey(StudioBroadcastTab.previewKey), findsOneWidget);
     for (final s in BroadcastBugStyle.values) {
       expect(find.byKey(StudioBroadcastTab.styleKey(s)), findsOneWidget);

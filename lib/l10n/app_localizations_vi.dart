@@ -21020,13 +21020,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studioTabCards => 'Thẻ';
 
   @override
-  String get studioComingSoon => 'Sắp ra mắt';
-
-  @override
-  String get studioComingSoonBlurb =>
-      'Phần này của Studio sẽ có trong một bản cập nhật sau.';
-
-  @override
   String get studioSupportIntro =>
       'Bạn đã có Unlimited. Nếu vẫn muốn góp thêm một chút, những tấm vé này dành cho bạn. Chúng chỉ thay đổi giao diện của game, không gì hơn.';
 
@@ -21327,4 +21320,128 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Đội tuyển quốc gia và các đội trẻ của bạn mặc chúng trong trận 2D, chỉ trên thiết bị này. Các Cúp kinh điển giữ áo đấu lịch sử.';
+
+  @override
+  String get studioCardsPlayer => 'Cầu thủ';
+
+  @override
+  String get studioCardsSearch => 'Tìm cầu thủ';
+
+  @override
+  String get studioCardsNoMatch => 'Không có cầu thủ tên này.';
+
+  @override
+  String get studioCardsRibbon => 'Ruy băng';
+
+  @override
+  String get studioCardsFrame => 'Khung';
+
+  @override
+  String get studioCardsFrameClassic => 'Cổ điển';
+
+  @override
+  String get studioCardsFrameTitles => 'Danh hiệu';
+
+  @override
+  String get studioCardsFrameRecords => 'Kỷ lục';
+
+  @override
+  String get studioCardsFrameFoil => 'Ánh kim';
+
+  @override
+  String get studioCardsFrameGold => 'Vàng';
+
+  @override
+  String get studioCardsNoTitles => 'Chưa có danh hiệu';
+
+  @override
+  String get studioCardsNoRecords => 'Chưa có kỷ lục';
+
+  @override
+  String get studioCardsAlbum => 'Album';
+
+  @override
+  String studioCardsAlbumCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get studioCardsSeeAll => 'Xem tất cả';
+
+  @override
+  String get studioCardsAlbumFull =>
+      'Album đã đầy. Xóa một thẻ để thêm thẻ khác.';
+
+  @override
+  String get studioCardsAlbumEmpty =>
+      'Chưa có thẻ nào. Thêm một thẻ để bắt đầu album.';
+
+  @override
+  String get studioCardsDelete => 'Xóa';
+
+  @override
+  String get studioCardsShare => 'Chia sẻ';
+
+  @override
+  String get studioCardsAddToAlbum => 'Thêm vào album';
+
+  @override
+  String get studioCardsInAlbum => 'Đã trong album';
+
+  @override
+  String get studioCardsNoNation =>
+      'Bắt đầu sự nghiệp để làm thẻ cầu thủ của bạn.';
+
+  @override
+  String get studioCardsBlurb =>
+      'Thẻ được vẽ từ sự nghiệp hiện tại của bạn, nên thẻ đã lưu sẽ lớn lên cùng cầu thủ. Album chỉ lưu trên thiết bị này.';
+
+  @override
+  String studioCardsLockedHint(String tier) {
+    return 'Các khung mờ được mở bằng vé $tier.';
+  }
+
+  @override
+  String get studioCardsCaps => 'Trận';
+
+  @override
+  String get studioCardsGoals => 'Bàn';
+
+  @override
+  String get studioCardsTitles => 'Danh hiệu';
+
+  @override
+  String get studioCardsYears => 'Năm';
+
+  @override
+  String studioCardsNumber(String number) {
+    return 'Số $number';
+  }
+
+  @override
+  String studioCardsRibbonWorld(String year) {
+    return 'Vô địch thế giới $year';
+  }
+
+  @override
+  String studioCardsRibbonTitle(String competition, String year) {
+    return 'Vô địch $competition $year';
+  }
+
+  @override
+  String get studioCardsRibbonRecordScorer => 'Vua phá lưới lịch sử';
+
+  @override
+  String get studioCardsRibbonMostCapped => 'Khoác áo nhiều nhất';
+
+  @override
+  String get studioCardsRibbonCentury => 'Trăm trận';
+
+  @override
+  String studioCardsRibbonInternational(String year) {
+    return 'Tuyển thủ từ $year';
+  }
+
+  @override
+  String get studioCardsRibbonProspect => 'Ngôi sao tương lai';
 }

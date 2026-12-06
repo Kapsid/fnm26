@@ -21084,13 +21084,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get studioTabCards => 'Kartlar';
 
   @override
-  String get studioComingSoon => 'Yakında';
-
-  @override
-  String get studioComingSoonBlurb =>
-      'Stüdyo\'nun bu bölümü sonraki bir güncellemeyle gelecek.';
-
-  @override
   String get studioSupportIntro =>
       'Unlimited zaten sende. Yine de katkıda bulunmak istersen bunlar senin için. Yalnızca oyunun görünümünü değiştirir, başka hiçbir şeyi değil.';
 
@@ -21392,4 +21385,128 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'A ve genç milli takımların bunları 2D maçta giyer, yalnızca bu cihazda. Klasik Kupalar tarihî formalarını korur.';
+
+  @override
+  String get studioCardsPlayer => 'Oyuncu';
+
+  @override
+  String get studioCardsSearch => 'Oyuncu ara';
+
+  @override
+  String get studioCardsNoMatch => 'Bu isimde oyuncu yok.';
+
+  @override
+  String get studioCardsRibbon => 'Kurdele';
+
+  @override
+  String get studioCardsFrame => 'Çerçeve';
+
+  @override
+  String get studioCardsFrameClassic => 'Klasik';
+
+  @override
+  String get studioCardsFrameTitles => 'Kupalar';
+
+  @override
+  String get studioCardsFrameRecords => 'Rekorlar';
+
+  @override
+  String get studioCardsFrameFoil => 'Folyo';
+
+  @override
+  String get studioCardsFrameGold => 'Altın';
+
+  @override
+  String get studioCardsNoTitles => 'Henüz kupa yok';
+
+  @override
+  String get studioCardsNoRecords => 'Henüz rekor yok';
+
+  @override
+  String get studioCardsAlbum => 'Albüm';
+
+  @override
+  String studioCardsAlbumCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get studioCardsSeeAll => 'Tümünü gör';
+
+  @override
+  String get studioCardsAlbumFull =>
+      'Albüm dolu. Yenisini eklemek için bir kart sil.';
+
+  @override
+  String get studioCardsAlbumEmpty =>
+      'Henüz kart yok. Albüme başlamak için bir tane ekle.';
+
+  @override
+  String get studioCardsDelete => 'Sil';
+
+  @override
+  String get studioCardsShare => 'Paylaş';
+
+  @override
+  String get studioCardsAddToAlbum => 'Albüme ekle';
+
+  @override
+  String get studioCardsInAlbum => 'Albümde';
+
+  @override
+  String get studioCardsNoNation =>
+      'Oyuncularının kartlarını yapmak için bir kariyer başlat.';
+
+  @override
+  String get studioCardsBlurb =>
+      'Kartlar kariyerinin şu anki halinden çizilir, yani kayıtlı bir kart oyuncuyla birlikte büyür. Albüm yalnızca bu cihazda tutulur.';
+
+  @override
+  String studioCardsLockedHint(String tier) {
+    return 'Soluk çerçevelerin kilidini $tier bileti açar.';
+  }
+
+  @override
+  String get studioCardsCaps => 'Maç';
+
+  @override
+  String get studioCardsGoals => 'Gol';
+
+  @override
+  String get studioCardsTitles => 'Kupa';
+
+  @override
+  String get studioCardsYears => 'Yıllar';
+
+  @override
+  String studioCardsNumber(String number) {
+    return 'No. $number';
+  }
+
+  @override
+  String studioCardsRibbonWorld(String year) {
+    return 'Dünya şampiyonu $year';
+  }
+
+  @override
+  String studioCardsRibbonTitle(String competition, String year) {
+    return '$competition şampiyonu $year';
+  }
+
+  @override
+  String get studioCardsRibbonRecordScorer => 'Rekor golcü';
+
+  @override
+  String get studioCardsRibbonMostCapped => 'En çok forma giyen';
+
+  @override
+  String get studioCardsRibbonCentury => 'Yüz maç';
+
+  @override
+  String studioCardsRibbonInternational(String year) {
+    return '$year yılından beri milli';
+  }
+
+  @override
+  String get studioCardsRibbonProspect => 'Geleceğin yıldızı';
 }

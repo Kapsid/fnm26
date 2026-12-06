@@ -21620,13 +21620,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get studioTabCards => 'Cărți';
 
   @override
-  String get studioComingSoon => 'În curând';
-
-  @override
-  String get studioComingSoonBlurb =>
-      'Această parte a Studioului vine într-o actualizare viitoare.';
-
-  @override
   String get studioSupportIntro =>
       'Ai deja Unlimited. Dacă tot vrei să contribui, acestea sunt pentru tine. Schimbă doar felul în care arată jocul, nimic mai mult.';
 
@@ -21928,4 +21921,128 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Naționala mare și cele de tineret le poartă în meciul 2D, doar pe acest dispozitiv. Cupele clasice își păstrează echipamentele istorice.';
+
+  @override
+  String get studioCardsPlayer => 'Jucător';
+
+  @override
+  String get studioCardsSearch => 'Caută jucători';
+
+  @override
+  String get studioCardsNoMatch => 'Niciun jucător cu acest nume.';
+
+  @override
+  String get studioCardsRibbon => 'Panglică';
+
+  @override
+  String get studioCardsFrame => 'Ramă';
+
+  @override
+  String get studioCardsFrameClassic => 'Clasică';
+
+  @override
+  String get studioCardsFrameTitles => 'Titluri';
+
+  @override
+  String get studioCardsFrameRecords => 'Recorduri';
+
+  @override
+  String get studioCardsFrameFoil => 'Folie';
+
+  @override
+  String get studioCardsFrameGold => 'Aur';
+
+  @override
+  String get studioCardsNoTitles => 'Încă fără titluri';
+
+  @override
+  String get studioCardsNoRecords => 'Încă fără recorduri';
+
+  @override
+  String get studioCardsAlbum => 'Album';
+
+  @override
+  String studioCardsAlbumCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get studioCardsSeeAll => 'Vezi tot';
+
+  @override
+  String get studioCardsAlbumFull =>
+      'Albumul este plin. Șterge o carte pentru a adăuga alta.';
+
+  @override
+  String get studioCardsAlbumEmpty =>
+      'Încă nu ai cărți. Adaugă una ca să începi albumul.';
+
+  @override
+  String get studioCardsDelete => 'Șterge';
+
+  @override
+  String get studioCardsShare => 'Distribuie';
+
+  @override
+  String get studioCardsAddToAlbum => 'Adaugă în album';
+
+  @override
+  String get studioCardsInAlbum => 'În album';
+
+  @override
+  String get studioCardsNoNation =>
+      'Începe o carieră ca să faci cărți cu jucătorii tăi.';
+
+  @override
+  String get studioCardsBlurb =>
+      'Cărțile pornesc de la cariera ta așa cum este acum, deci o carte salvată crește odată cu jucătorul. Albumul rămâne doar pe acest dispozitiv.';
+
+  @override
+  String studioCardsLockedHint(String tier) {
+    return 'Ramele estompate se deblochează cu biletul $tier.';
+  }
+
+  @override
+  String get studioCardsCaps => 'Selecții';
+
+  @override
+  String get studioCardsGoals => 'Goluri';
+
+  @override
+  String get studioCardsTitles => 'Titluri';
+
+  @override
+  String get studioCardsYears => 'Ani';
+
+  @override
+  String studioCardsNumber(String number) {
+    return 'Nr. $number';
+  }
+
+  @override
+  String studioCardsRibbonWorld(String year) {
+    return 'Campion mondial $year';
+  }
+
+  @override
+  String studioCardsRibbonTitle(String competition, String year) {
+    return 'Câștigător $competition $year';
+  }
+
+  @override
+  String get studioCardsRibbonRecordScorer => 'Golgheter all-time';
+
+  @override
+  String get studioCardsRibbonMostCapped => 'Cele mai multe selecții';
+
+  @override
+  String get studioCardsRibbonCentury => 'O sută de selecții';
+
+  @override
+  String studioCardsRibbonInternational(String year) {
+    return 'Internațional din $year';
+  }
+
+  @override
+  String get studioCardsRibbonProspect => 'Unul pentru viitor';
 }

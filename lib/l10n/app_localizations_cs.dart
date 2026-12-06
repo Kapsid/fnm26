@@ -21564,13 +21564,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get studioTabCards => 'Karty';
 
   @override
-  String get studioComingSoon => 'Již brzy';
-
-  @override
-  String get studioComingSoonBlurb =>
-      'Tahle část Studia přijde v některé z dalších aktualizací.';
-
-  @override
   String get studioSupportIntro =>
       'Neomezené FNM už máte. Pokud byste přesto chtěli přispět, tyhle jsou pro vás. Mění jen vzhled hry, nic víc.';
 
@@ -21870,4 +21863,128 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Nosí je vaše seniorská i mládežnické reprezentace ve 2D zápase, jen na tomto zařízení. Klasické poháry si nechávají historické dresy.';
+
+  @override
+  String get studioCardsPlayer => 'Hráč';
+
+  @override
+  String get studioCardsSearch => 'Hledat hráče';
+
+  @override
+  String get studioCardsNoMatch => 'Žádný hráč tohoto jména.';
+
+  @override
+  String get studioCardsRibbon => 'Stuha';
+
+  @override
+  String get studioCardsFrame => 'Rámeček';
+
+  @override
+  String get studioCardsFrameClassic => 'Klasický';
+
+  @override
+  String get studioCardsFrameTitles => 'Tituly';
+
+  @override
+  String get studioCardsFrameRecords => 'Rekordy';
+
+  @override
+  String get studioCardsFrameFoil => 'Fólie';
+
+  @override
+  String get studioCardsFrameGold => 'Zlatý';
+
+  @override
+  String get studioCardsNoTitles => 'Zatím bez titulu';
+
+  @override
+  String get studioCardsNoRecords => 'Zatím bez rekordu';
+
+  @override
+  String get studioCardsAlbum => 'Album';
+
+  @override
+  String studioCardsAlbumCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get studioCardsSeeAll => 'Zobrazit vše';
+
+  @override
+  String get studioCardsAlbumFull =>
+      'Album je plné. Smažte kartu a přidejte další.';
+
+  @override
+  String get studioCardsAlbumEmpty =>
+      'Zatím žádné karty. Přidejte první a začněte album.';
+
+  @override
+  String get studioCardsDelete => 'Smazat';
+
+  @override
+  String get studioCardsShare => 'Sdílet';
+
+  @override
+  String get studioCardsAddToAlbum => 'Přidat do alba';
+
+  @override
+  String get studioCardsInAlbum => 'V albu';
+
+  @override
+  String get studioCardsNoNation =>
+      'Začněte kariéru a tvořte karty svých hráčů.';
+
+  @override
+  String get studioCardsBlurb =>
+      'Karty vycházejí z kariéry, jak právě stojí, takže uložená karta roste s hráčem. Album zůstává jen v tomto zařízení.';
+
+  @override
+  String studioCardsLockedHint(String tier) {
+    return 'Vybledlé rámečky odemkne vstupenka $tier.';
+  }
+
+  @override
+  String get studioCardsCaps => 'Zápasy';
+
+  @override
+  String get studioCardsGoals => 'Góly';
+
+  @override
+  String get studioCardsTitles => 'Tituly';
+
+  @override
+  String get studioCardsYears => 'Roky';
+
+  @override
+  String studioCardsNumber(String number) {
+    return 'Č. $number';
+  }
+
+  @override
+  String studioCardsRibbonWorld(String year) {
+    return 'Mistr světa $year';
+  }
+
+  @override
+  String studioCardsRibbonTitle(String competition, String year) {
+    return 'Vítěz $competition $year';
+  }
+
+  @override
+  String get studioCardsRibbonRecordScorer => 'Rekordní střelec';
+
+  @override
+  String get studioCardsRibbonMostCapped => 'Rekordman ve startech';
+
+  @override
+  String get studioCardsRibbonCentury => 'Sto startů';
+
+  @override
+  String studioCardsRibbonInternational(String year) {
+    return 'Reprezentant od $year';
+  }
+
+  @override
+  String get studioCardsRibbonProspect => 'Příslib do budoucna';
 }

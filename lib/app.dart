@@ -21,6 +21,7 @@ import 'package:fnm/features/onboarding/tour_overlay.dart';
 import 'package:fnm/features/onboarding/tour_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/studio/studio_broadcast.dart';
+import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
 import 'package:fnm/features/world_pack/incoming_file.dart';
@@ -59,6 +60,7 @@ class _FnmAppState extends ConsumerState<FnmApp> {
     unawaited(loadStudioTheme(ref));
     unawaited(loadStudioBroadcast(ref));
     unawaited(loadStudioKits(ref));
+    unawaited(loadStudioCards(ref));
     // Whether the walk through has ever been offered — see [loadTourOffered],
     // which defaults to "already offered" so a slow read cannot flash the
     // question at somebody who answered it long ago.

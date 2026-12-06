@@ -21298,13 +21298,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get studioTabCards => 'Κάρτες';
 
   @override
-  String get studioComingSoon => 'Σύντομα';
-
-  @override
-  String get studioComingSoonBlurb =>
-      'Αυτό το κομμάτι του Στούντιο έρχεται σε επόμενη ενημέρωση.';
-
-  @override
   String get studioSupportIntro =>
       'Έχεις ήδη το Απεριόριστο. Αν θέλεις παρ\' όλα αυτά να βάλεις ένα χεράκι, αυτά είναι για σένα. Αλλάζουν μόνο την εμφάνιση του παιχνιδιού, τίποτα άλλο.';
 
@@ -21605,4 +21598,128 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Τις φορούν η πρώτη και οι μικρές εθνικές σας στον αγώνα 2D, μόνο σε αυτή τη συσκευή. Τα Κλασικά Κύπελλα κρατούν τις ιστορικές φανέλες τους.';
+
+  @override
+  String get studioCardsPlayer => 'Παίκτης';
+
+  @override
+  String get studioCardsSearch => 'Αναζήτηση παικτών';
+
+  @override
+  String get studioCardsNoMatch => 'Κανένας παίκτης με αυτό το όνομα.';
+
+  @override
+  String get studioCardsRibbon => 'Κορδέλα';
+
+  @override
+  String get studioCardsFrame => 'Πλαίσιο';
+
+  @override
+  String get studioCardsFrameClassic => 'Κλασικό';
+
+  @override
+  String get studioCardsFrameTitles => 'Τίτλοι';
+
+  @override
+  String get studioCardsFrameRecords => 'Ρεκόρ';
+
+  @override
+  String get studioCardsFrameFoil => 'Φόιλ';
+
+  @override
+  String get studioCardsFrameGold => 'Χρυσό';
+
+  @override
+  String get studioCardsNoTitles => 'Χωρίς τίτλους ακόμα';
+
+  @override
+  String get studioCardsNoRecords => 'Χωρίς ρεκόρ ακόμα';
+
+  @override
+  String get studioCardsAlbum => 'Άλμπουμ';
+
+  @override
+  String studioCardsAlbumCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get studioCardsSeeAll => 'Όλα';
+
+  @override
+  String get studioCardsAlbumFull =>
+      'Το άλμπουμ γέμισε. Διάγραψε μια κάρτα για να προσθέσεις άλλη.';
+
+  @override
+  String get studioCardsAlbumEmpty =>
+      'Δεν υπάρχουν κάρτες ακόμα. Πρόσθεσε μία για να ξεκινήσεις το άλμπουμ.';
+
+  @override
+  String get studioCardsDelete => 'Διαγραφή';
+
+  @override
+  String get studioCardsShare => 'Κοινοποίηση';
+
+  @override
+  String get studioCardsAddToAlbum => 'Στο άλμπουμ';
+
+  @override
+  String get studioCardsInAlbum => 'Ήδη στο άλμπουμ';
+
+  @override
+  String get studioCardsNoNation =>
+      'Ξεκίνα μια καριέρα για να φτιάχνεις κάρτες των παικτών σου.';
+
+  @override
+  String get studioCardsBlurb =>
+      'Οι κάρτες βγαίνουν από την καριέρα σου όπως είναι τώρα, άρα μια αποθηκευμένη κάρτα μεγαλώνει μαζί με τον παίκτη. Το άλμπουμ μένει μόνο σε αυτή τη συσκευή.';
+
+  @override
+  String studioCardsLockedHint(String tier) {
+    return 'Τα αχνά πλαίσια ξεκλειδώνουν με το εισιτήριο $tier.';
+  }
+
+  @override
+  String get studioCardsCaps => 'Συμμ.';
+
+  @override
+  String get studioCardsGoals => 'Γκολ';
+
+  @override
+  String get studioCardsTitles => 'Τίτλοι';
+
+  @override
+  String get studioCardsYears => 'Χρόνια';
+
+  @override
+  String studioCardsNumber(String number) {
+    return 'Αρ. $number';
+  }
+
+  @override
+  String studioCardsRibbonWorld(String year) {
+    return 'Παγκόσμιος πρωταθλητής $year';
+  }
+
+  @override
+  String studioCardsRibbonTitle(String competition, String year) {
+    return 'Νικητής $competition $year';
+  }
+
+  @override
+  String get studioCardsRibbonRecordScorer => 'Πρώτος σκόρερ όλων των εποχών';
+
+  @override
+  String get studioCardsRibbonMostCapped => 'Περισσότερες συμμετοχές';
+
+  @override
+  String get studioCardsRibbonCentury => 'Εκατό συμμετοχές';
+
+  @override
+  String studioCardsRibbonInternational(String year) {
+    return 'Διεθνής από το $year';
+  }
+
+  @override
+  String get studioCardsRibbonProspect => 'Ένας για το μέλλον';
 }

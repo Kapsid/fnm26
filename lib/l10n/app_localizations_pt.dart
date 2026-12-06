@@ -21297,13 +21297,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get studioTabCards => 'Cartas';
 
   @override
-  String get studioComingSoon => 'Em breve';
-
-  @override
-  String get studioComingSoonBlurb =>
-      'Esta parte do Studio chega numa próxima atualização.';
-
-  @override
   String get studioSupportIntro =>
       'Você já tem o modo sem limites. Se ainda quiser dar uma força, estes são para você. Mudam a aparência do jogo, nada mais.';
 
@@ -21604,4 +21597,128 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Suas seleções principal e de base os usam na partida 2D, somente neste aparelho. As Copas clássicas mantêm seus uniformes históricos.';
+
+  @override
+  String get studioCardsPlayer => 'Jogador';
+
+  @override
+  String get studioCardsSearch => 'Procurar jogadores';
+
+  @override
+  String get studioCardsNoMatch => 'Nenhum jogador com esse nome.';
+
+  @override
+  String get studioCardsRibbon => 'Faixa';
+
+  @override
+  String get studioCardsFrame => 'Moldura';
+
+  @override
+  String get studioCardsFrameClassic => 'Clássica';
+
+  @override
+  String get studioCardsFrameTitles => 'Títulos';
+
+  @override
+  String get studioCardsFrameRecords => 'Recordes';
+
+  @override
+  String get studioCardsFrameFoil => 'Holo';
+
+  @override
+  String get studioCardsFrameGold => 'Ouro';
+
+  @override
+  String get studioCardsNoTitles => 'Ainda sem títulos';
+
+  @override
+  String get studioCardsNoRecords => 'Ainda sem recordes';
+
+  @override
+  String get studioCardsAlbum => 'Álbum';
+
+  @override
+  String studioCardsAlbumCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get studioCardsSeeAll => 'Ver tudo';
+
+  @override
+  String get studioCardsAlbumFull =>
+      'O álbum está cheio. Apague uma carta para adicionar outra.';
+
+  @override
+  String get studioCardsAlbumEmpty =>
+      'Ainda não há cartas. Adicione uma para começar o álbum.';
+
+  @override
+  String get studioCardsDelete => 'Apagar';
+
+  @override
+  String get studioCardsShare => 'Partilhar';
+
+  @override
+  String get studioCardsAddToAlbum => 'Adicionar ao álbum';
+
+  @override
+  String get studioCardsInAlbum => 'No álbum';
+
+  @override
+  String get studioCardsNoNation =>
+      'Comece uma carreira para criar cartas dos seus jogadores.';
+
+  @override
+  String get studioCardsBlurb =>
+      'As cartas vêm da sua carreira tal como está, por isso uma carta guardada acompanha o jogador. O álbum fica só neste dispositivo.';
+
+  @override
+  String studioCardsLockedHint(String tier) {
+    return 'As molduras esbatidas desbloqueiam com o bilhete $tier.';
+  }
+
+  @override
+  String get studioCardsCaps => 'Jogos';
+
+  @override
+  String get studioCardsGoals => 'Golos';
+
+  @override
+  String get studioCardsTitles => 'Títulos';
+
+  @override
+  String get studioCardsYears => 'Anos';
+
+  @override
+  String studioCardsNumber(String number) {
+    return 'N.º $number';
+  }
+
+  @override
+  String studioCardsRibbonWorld(String year) {
+    return 'Campeão do mundo $year';
+  }
+
+  @override
+  String studioCardsRibbonTitle(String competition, String year) {
+    return 'Vencedor $competition $year';
+  }
+
+  @override
+  String get studioCardsRibbonRecordScorer => 'Melhor marcador de sempre';
+
+  @override
+  String get studioCardsRibbonMostCapped => 'Mais internacional';
+
+  @override
+  String get studioCardsRibbonCentury => 'Cem internacionalizações';
+
+  @override
+  String studioCardsRibbonInternational(String year) {
+    return 'Internacional desde $year';
+  }
+
+  @override
+  String get studioCardsRibbonProspect => 'Um para o futuro';
 }

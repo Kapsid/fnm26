@@ -21174,13 +21174,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get studioTabCards => 'Kort';
 
   @override
-  String get studioComingSoon => 'Kommer snart';
-
-  @override
-  String get studioComingSoonBlurb =>
-      'Den här delen av Studion kommer i en senare uppdatering.';
-
-  @override
   String get studioSupportIntro =>
       'Du har redan Unlimited. Om du ändå vill bidra är de här för dig. De ändrar bara hur spelet ser ut, inget annat.';
 
@@ -21481,4 +21474,128 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Ditt A-lag och dina ungdomslag bär dem i 2D-matchen, bara på den här enheten. Klassiska turneringar behåller sina historiska matchställ.';
+
+  @override
+  String get studioCardsPlayer => 'Spelare';
+
+  @override
+  String get studioCardsSearch => 'Sök spelare';
+
+  @override
+  String get studioCardsNoMatch => 'Ingen spelare med det namnet.';
+
+  @override
+  String get studioCardsRibbon => 'Band';
+
+  @override
+  String get studioCardsFrame => 'Ram';
+
+  @override
+  String get studioCardsFrameClassic => 'Klassisk';
+
+  @override
+  String get studioCardsFrameTitles => 'Titlar';
+
+  @override
+  String get studioCardsFrameRecords => 'Rekord';
+
+  @override
+  String get studioCardsFrameFoil => 'Folie';
+
+  @override
+  String get studioCardsFrameGold => 'Guld';
+
+  @override
+  String get studioCardsNoTitles => 'Inga titlar än';
+
+  @override
+  String get studioCardsNoRecords => 'Inga rekord än';
+
+  @override
+  String get studioCardsAlbum => 'Album';
+
+  @override
+  String studioCardsAlbumCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get studioCardsSeeAll => 'Visa alla';
+
+  @override
+  String get studioCardsAlbumFull =>
+      'Albumet är fullt. Radera ett kort för att lägga till ett nytt.';
+
+  @override
+  String get studioCardsAlbumEmpty =>
+      'Inga kort än. Lägg till ett för att börja albumet.';
+
+  @override
+  String get studioCardsDelete => 'Radera';
+
+  @override
+  String get studioCardsShare => 'Dela';
+
+  @override
+  String get studioCardsAddToAlbum => 'Lägg i album';
+
+  @override
+  String get studioCardsInAlbum => 'I albumet';
+
+  @override
+  String get studioCardsNoNation =>
+      'Starta en karriär för att göra kort av dina spelare.';
+
+  @override
+  String get studioCardsBlurb =>
+      'Korten hämtas ur din karriär som den ser ut nu, så ett sparat kort växer med spelaren. Albumet finns bara på den här enheten.';
+
+  @override
+  String studioCardsLockedHint(String tier) {
+    return 'Bleka ramar låses upp med $tier-biljetten.';
+  }
+
+  @override
+  String get studioCardsCaps => 'Landskamper';
+
+  @override
+  String get studioCardsGoals => 'Mål';
+
+  @override
+  String get studioCardsTitles => 'Titlar';
+
+  @override
+  String get studioCardsYears => 'År';
+
+  @override
+  String studioCardsNumber(String number) {
+    return 'Nr $number';
+  }
+
+  @override
+  String studioCardsRibbonWorld(String year) {
+    return 'Världsmästare $year';
+  }
+
+  @override
+  String studioCardsRibbonTitle(String competition, String year) {
+    return 'Vinnare $competition $year';
+  }
+
+  @override
+  String get studioCardsRibbonRecordScorer => 'Rekordmålskytt';
+
+  @override
+  String get studioCardsRibbonMostCapped => 'Flest landskamper';
+
+  @override
+  String get studioCardsRibbonCentury => 'Hundra landskamper';
+
+  @override
+  String studioCardsRibbonInternational(String year) {
+    return 'Landslagsspelare sedan $year';
+  }
+
+  @override
+  String get studioCardsRibbonProspect => 'En för framtiden';
 }

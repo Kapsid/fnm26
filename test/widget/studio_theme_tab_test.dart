@@ -101,7 +101,6 @@ void main() {
   testWidgets('Theme is a live tab', (tester) async {
     expect(kStudioLiveTabs, contains(StudioTab.theme));
     await pumpTab(tester, tier: SupporterTier.fan);
-    expect(find.byKey(StudioScreen.comingSoonKey), findsNothing);
     expect(find.byKey(StudioThemeTab.previewKey), findsOneWidget);
     expect(find.text('LIVE PREVIEW'), findsOneWidget);
     expect(tester.takeException(), isNull);

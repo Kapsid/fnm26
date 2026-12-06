@@ -14,6 +14,7 @@ import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/features/studio/broadcast_tab.dart';
+import 'package:fnm/features/studio/cards_tab.dart';
 import 'package:fnm/features/studio/kits_tab.dart';
 import 'package:fnm/features/studio/support_tab.dart';
 import 'package:fnm/features/studio/theme_tab.dart';
@@ -24,22 +25,19 @@ import 'package:go_router/go_router.dart';
 /// The Supporter Studio's tabs, in the order they are listed.
 enum StudioTab { support, theme, broadcast, kits, cards }
 
-/// The tabs that are built. Each later stage adds its own here.
+/// The tabs that are built: since stage 5, all of them.
 const Set<StudioTab> kStudioLiveTabs = {
   StudioTab.support,
   StudioTab.theme,
   StudioTab.broadcast,
   StudioTab.kits,
+  StudioTab.cards,
 };
 
-/// Whether tabs that are not built yet are listed, each with a short
-/// "Coming soon" page (true), or left out until they ship (false).
-const bool kStudioShowUpcomingTabs = true;
-
-/// The tabs the Studio lists.
+/// The tabs the Studio lists: the live ones, in order.
 List<StudioTab> get studioVisibleTabs => [
   for (final t in StudioTab.values)
-    if (kStudioShowUpcomingTabs || kStudioLiveTabs.contains(t)) t,
+    if (kStudioLiveTabs.contains(t)) t,
 ];
 
 String studioTabLabel(AppLocalizations l, StudioTab tab) => switch (tab) {
@@ -64,7 +62,6 @@ class StudioScreen extends ConsumerStatefulWidget {
 
   static const Key tabletLayoutKey = Key('studio.tabletLayout');
   static Key tabKey(StudioTab tab) => Key('studio.tab.${tab.name}');
-  static const Key comingSoonKey = Key('studio.comingSoon');
 
   @override
   ConsumerState<StudioScreen> createState() => _StudioScreenState();
@@ -86,21 +83,15 @@ class _StudioScreenState extends ConsumerState<StudioScreen> {
     ref.read(supporterTierDebugOverrideProvider.notifier).state = next;
   }
 
-  Widget _page() => kStudioLiveTabs.contains(_tab)
-      ? switch (_tab) {
-          StudioTab.support => const StudioSupportTab(),
-          StudioTab.theme => StudioThemeTab(
-            onOpenSupport: () => setState(() => _tab = StudioTab.support),
-          ),
-          StudioTab.broadcast => StudioBroadcastTab(
-            onOpenSupport: () => setState(() => _tab = StudioTab.support),
-          ),
-          StudioTab.kits => StudioKitsTab(
-            onOpenSupport: () => setState(() => _tab = StudioTab.support),
-          ),
-          _ => const _ComingSoon(),
-        }
-      : const _ComingSoon();
+  void _openSupport() => setState(() => _tab = StudioTab.support);
+
+  Widget _page() => switch (_tab) {
+    StudioTab.support => const StudioSupportTab(),
+    StudioTab.theme => StudioThemeTab(onOpenSupport: _openSupport),
+    StudioTab.broadcast => StudioBroadcastTab(onOpenSupport: _openSupport),
+    StudioTab.kits => StudioKitsTab(onOpenSupport: _openSupport),
+    StudioTab.cards => StudioCardsTab(onOpenSupport: _openSupport),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -357,48 +348,6 @@ class _SideTab extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// A tab whose stage has not shipped: a flat panel saying so.
-class _ComingSoon extends StatelessWidget {
-  const _ComingSoon();
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      children: [
-        Container(
-          key: StudioScreen.comingSoonKey,
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          decoration: BoxDecoration(
-            color: AppColors.surfaceContainerLow,
-            border: Border.all(color: AppColors.surfaceContainerHigh),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l.studioComingSoon.toUpperCase(),
-                style: AppTypography.labelSmall.copyWith(
-                  letterSpacing: 1,
-                  color: AppColors.outline,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                l.studioComingSoonBlurb,
-                style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

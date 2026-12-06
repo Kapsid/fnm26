@@ -21544,13 +21544,6 @@ class AppLocalizationsSr extends AppLocalizations {
   String get studioTabCards => 'Картице';
 
   @override
-  String get studioComingSoon => 'Ускоро';
-
-  @override
-  String get studioComingSoonBlurb =>
-      'Овај део Студија стиже у неком од следећих ажурирања.';
-
-  @override
   String get studioSupportIntro =>
       'Већ имаш Unlimited. Ако ипак желиш да допринесеш, ове су за тебе. Мењају само изглед игре, ништа више.';
 
@@ -21852,4 +21845,128 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Носе их ваша сениорска и млађе репрезентације у 2D утакмици, само на овом уређају. Класични купови задржавају историјске дресове.';
+
+  @override
+  String get studioCardsPlayer => 'Igrač';
+
+  @override
+  String get studioCardsSearch => 'Pretraži igrače';
+
+  @override
+  String get studioCardsNoMatch => 'Nema igrača sa tim imenom.';
+
+  @override
+  String get studioCardsRibbon => 'Traka';
+
+  @override
+  String get studioCardsFrame => 'Okvir';
+
+  @override
+  String get studioCardsFrameClassic => 'Klasični';
+
+  @override
+  String get studioCardsFrameTitles => 'Titule';
+
+  @override
+  String get studioCardsFrameRecords => 'Rekordi';
+
+  @override
+  String get studioCardsFrameFoil => 'Folija';
+
+  @override
+  String get studioCardsFrameGold => 'Zlatni';
+
+  @override
+  String get studioCardsNoTitles => 'Još bez titula';
+
+  @override
+  String get studioCardsNoRecords => 'Još bez rekorda';
+
+  @override
+  String get studioCardsAlbum => 'Album';
+
+  @override
+  String studioCardsAlbumCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get studioCardsSeeAll => 'Prikaži sve';
+
+  @override
+  String get studioCardsAlbumFull =>
+      'Album je pun. Obriši kartu da dodaš novu.';
+
+  @override
+  String get studioCardsAlbumEmpty =>
+      'Još nema karata. Dodaj jednu i započni album.';
+
+  @override
+  String get studioCardsDelete => 'Obriši';
+
+  @override
+  String get studioCardsShare => 'Podeli';
+
+  @override
+  String get studioCardsAddToAlbum => 'Dodaj u album';
+
+  @override
+  String get studioCardsInAlbum => 'U albumu';
+
+  @override
+  String get studioCardsNoNation =>
+      'Započni karijeru da praviš karte svojih igrača.';
+
+  @override
+  String get studioCardsBlurb =>
+      'Karte nastaju iz tvoje karijere kakva jeste, pa sačuvana karta raste sa igračem. Album je samo na ovom uređaju.';
+
+  @override
+  String studioCardsLockedHint(String tier) {
+    return 'Izbledele okvire otključava ulaznica $tier.';
+  }
+
+  @override
+  String get studioCardsCaps => 'Nastupi';
+
+  @override
+  String get studioCardsGoals => 'Golovi';
+
+  @override
+  String get studioCardsTitles => 'Titule';
+
+  @override
+  String get studioCardsYears => 'Godine';
+
+  @override
+  String studioCardsNumber(String number) {
+    return 'Br. $number';
+  }
+
+  @override
+  String studioCardsRibbonWorld(String year) {
+    return 'Svetski šampion $year';
+  }
+
+  @override
+  String studioCardsRibbonTitle(String competition, String year) {
+    return 'Pobednik $competition $year';
+  }
+
+  @override
+  String get studioCardsRibbonRecordScorer => 'Rekorder po golovima';
+
+  @override
+  String get studioCardsRibbonMostCapped => 'Rekorder po nastupima';
+
+  @override
+  String get studioCardsRibbonCentury => 'Sto nastupa';
+
+  @override
+  String studioCardsRibbonInternational(String year) {
+    return 'Reprezentativac od $year';
+  }
+
+  @override
+  String get studioCardsRibbonProspect => 'Nada za budućnost';
 }

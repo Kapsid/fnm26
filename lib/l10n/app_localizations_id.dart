@@ -21083,13 +21083,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get studioTabCards => 'Kartu';
 
   @override
-  String get studioComingSoon => 'Segera hadir';
-
-  @override
-  String get studioComingSoonBlurb =>
-      'Bagian Studio ini hadir di pembaruan berikutnya.';
-
-  @override
   String get studioSupportIntro =>
       'Kamu sudah punya Unlimited. Kalau masih ingin ikut mendukung, tiket ini untukmu. Hanya mengubah tampilan game, tidak lebih.';
 
@@ -21390,4 +21383,129 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get studioKitsBlurb =>
       'Tim senior dan tim mudamu memakainya di laga 2D, hanya di perangkat ini. Piala Klasik tetap memakai jersi bersejarahnya.';
+
+  @override
+  String get studioCardsPlayer => 'Pemain';
+
+  @override
+  String get studioCardsSearch => 'Cari pemain';
+
+  @override
+  String get studioCardsNoMatch => 'Tidak ada pemain dengan nama itu.';
+
+  @override
+  String get studioCardsRibbon => 'Pita';
+
+  @override
+  String get studioCardsFrame => 'Bingkai';
+
+  @override
+  String get studioCardsFrameClassic => 'Klasik';
+
+  @override
+  String get studioCardsFrameTitles => 'Gelar';
+
+  @override
+  String get studioCardsFrameRecords => 'Rekor';
+
+  @override
+  String get studioCardsFrameFoil => 'Foil';
+
+  @override
+  String get studioCardsFrameGold => 'Emas';
+
+  @override
+  String get studioCardsNoTitles => 'Belum ada gelar';
+
+  @override
+  String get studioCardsNoRecords => 'Belum ada rekor';
+
+  @override
+  String get studioCardsAlbum => 'Album';
+
+  @override
+  String studioCardsAlbumCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get studioCardsSeeAll => 'Lihat semua';
+
+  @override
+  String get studioCardsAlbumFull =>
+      'Album penuh. Hapus satu kartu untuk menambah yang lain.';
+
+  @override
+  String get studioCardsAlbumEmpty =>
+      'Belum ada kartu. Tambahkan satu untuk memulai album.';
+
+  @override
+  String get studioCardsDelete => 'Hapus';
+
+  @override
+  String get studioCardsShare => 'Bagikan';
+
+  @override
+  String get studioCardsAddToAlbum => 'Tambah ke album';
+
+  @override
+  String get studioCardsInAlbum => 'Di album';
+
+  @override
+  String get studioCardsNoNation =>
+      'Mulai karier untuk membuat kartu pemainmu.';
+
+  @override
+  String get studioCardsBlurb =>
+      'Kartu digambar dari kariermu apa adanya, jadi kartu yang disimpan ikut berkembang bersama pemain. Album hanya disimpan di perangkat ini.';
+
+  @override
+  String studioCardsLockedHint(String tier) {
+    return 'Bingkai pudar terbuka dengan tiket $tier.';
+  }
+
+  @override
+  String get studioCardsCaps => 'Laga';
+
+  @override
+  String get studioCardsGoals => 'Gol';
+
+  @override
+  String get studioCardsTitles => 'Gelar';
+
+  @override
+  String get studioCardsYears => 'Tahun';
+
+  @override
+  String studioCardsNumber(String number) {
+    return 'No. $number';
+  }
+
+  @override
+  String studioCardsRibbonWorld(String year) {
+    return 'Juara dunia $year';
+  }
+
+  @override
+  String studioCardsRibbonTitle(String competition, String year) {
+    return 'Juara $competition $year';
+  }
+
+  @override
+  String get studioCardsRibbonRecordScorer =>
+      'Pencetak gol terbanyak sepanjang masa';
+
+  @override
+  String get studioCardsRibbonMostCapped => 'Penampilan terbanyak';
+
+  @override
+  String get studioCardsRibbonCentury => 'Seratus laga';
+
+  @override
+  String studioCardsRibbonInternational(String year) {
+    return 'Pemain timnas sejak $year';
+  }
+
+  @override
+  String get studioCardsRibbonProspect => 'Bintang masa depan';
 }
