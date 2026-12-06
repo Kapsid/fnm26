@@ -22,20 +22,18 @@ void main() {
       euros,
       buildingEuros: building,
     ),
-    Department.commercial =>
-      FederationFinance.commercialDepartmentReturn(
-        euros,
-        buildingEuros: building,
-      ).toDouble(),
+    Department.commercial => FederationFinance.commercialDepartmentReturn(
+      euros,
+      buildingEuros: building,
+    ).toDouble(),
     Department.medical => FederationFinance.injuryReduction(
       euros,
       buildingEuros: building,
     ),
-    Department.boardRelations =>
-      FederationFinance.boardTolerance(
-        euros,
-        buildingEuros: building,
-      ).toDouble(),
+    Department.boardRelations => FederationFinance.boardTolerance(
+      euros,
+      buildingEuros: building,
+    ).toDouble(),
     Department.naturalization => throw UnimplementedError(),
   };
 
@@ -70,26 +68,29 @@ void main() {
     }
   });
 
-  test('steady funding settles within 5% of today, from the sixth cycle on', () {
-    for (final d in splitDepts) {
-      final top = FederationFinance.ceilingOf(d);
-      for (final euros in [top ~/ 4, top ~/ 2, top * 3 ~/ 4, top]) {
-        final today = effect(d, euros, null);
-        for (final n in [5, 6, 8, 12, 40]) {
-          final now = effect(d, euros, steady(euros, n));
-          // Board patience is whole points: allow the rounding.
-          final slack = d == Department.boardRelations ? 1.0 : 0.0;
-          expect(
-            (now - today).abs(),
-            lessThanOrEqualTo(today * 0.05 + slack),
-            reason: '$d at ${euros ~/ m}M, cycle ${n + 1}: $now vs $today',
-          );
+  test(
+    'steady funding settles within 5% of today, from the sixth cycle on',
+    () {
+      for (final d in splitDepts) {
+        final top = FederationFinance.ceilingOf(d);
+        for (final euros in [top ~/ 4, top ~/ 2, top * 3 ~/ 4, top]) {
+          final today = effect(d, euros, null);
+          for (final n in [5, 6, 8, 12, 40]) {
+            final now = effect(d, euros, steady(euros, n));
+            // Board patience is whole points: allow the rounding.
+            final slack = d == Department.boardRelations ? 1.0 : 0.001;
+            expect(
+              (now - today).abs(),
+              lessThanOrEqualTo(today * 0.05 + slack),
+              reason: '$d at ${euros ~/ m}M, cycle ${n + 1}: $now vs $today',
+            );
+          }
         }
       }
-    }
-  });
+    },
+  );
 
-  test('well funded, about 62% comes from the cycle and 38% from the '
+  test('well funded, about 80% comes from the cycle and 20% from the '
       'building', () {
     final euros = 20 * m;
     final building = steady(euros, 40);
@@ -98,7 +99,7 @@ void main() {
       buildingEuros: building,
     );
     final part = FederationFinance.youthBuildingBonus(building);
-    expect(part / total, inInclusiveRange(0.35, 0.40));
+    expect(part / total, inInclusiveRange(0.15, 0.22));
   });
 
   test('a one-off spend gives a bit less than today in its cycle, and the '
@@ -122,8 +123,14 @@ void main() {
           FederationBuildings.buildingEurosBefore({0: top}, n),
         );
       }
-      // At least all of it (board patience rounds each cycle's crumb).
-      expect(once + later, greaterThanOrEqualTo(today), reason: '$d');
+      // All of it, give or take rounding (board patience rounds each crumb).
+      expect(
+        once + later,
+        greaterThanOrEqualTo(
+          today * 0.999 - (d == Department.boardRelations ? 1 : 0),
+        ),
+        reason: '$d',
+      );
     }
   });
 

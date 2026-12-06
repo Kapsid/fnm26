@@ -478,7 +478,7 @@ abstract final class FederationFinance {
   // (S / (1 - carryOver)). The building is full at [buildingFullCycles] x the
   // department's ceiling, so at that steady state its part is 4 / 3.5 = 1.14
   // times its same-money share and the total settles about 5% above today's
-  // (never above the ceiling): 62% from the cycle, 38% from the building.
+  // (never above the ceiling): about 82% from the cycle, 18% from the building.
   // From a standing start it climbs back to within 5% of today's in the
   // sixth funded cycle (75%, 83%, 88%, 92%, 96% of today's, then 98%).
   //
@@ -487,16 +487,16 @@ abstract final class FederationFinance {
   // rest back, and a little more, over the cycles after.
 
   /// The share of a department's full effect this cycle's spend can buy.
-  static const double cycleEffectShare = 0.65;
+  static const double cycleEffectShare = 0.82;
 
   /// The share its building can add on top, once full. With
   /// [cycleEffectShare], exactly 1: the ceiling stays today's.
   static const double buildingEffectShare = 1 - cycleEffectShare;
 
   /// How many cycles' worth of a department's ceiling (see [ceilingOf]) its
-  /// building has to keep up to give its whole [buildingEffectShare]: €140M
-  /// for most, which is where €35M a cycle settles; €81.7M for Medical.
-  static const double buildingFullCycles = 3.5;
+  /// building has to keep up to give its whole [buildingEffectShare]: €160M
+  /// for most, which is where €40M a cycle settles; €93.3M for Medical.
+  static const double buildingFullCycles = 4.0;
 
   /// The spend at which [dept]'s cycle curve stops growing: the slider's top
   /// for most, and for Medical the €23.3M where its injury reduction reaches

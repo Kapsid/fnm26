@@ -141,8 +141,8 @@ void main() {
           ).last,
         )
         .data;
-    // €52.5M kept up of the €140M that fills it: +2 of the academy's +12.
-    expect(building, '+2');
+    // €52.5M kept up of the €100M that fills it: +1 of the academy's +12.
+    expect(building, '+1');
     final slider = tester.widget<Slider>(find.byType(Slider));
     expect(slider.onChanged, isNotNull);
     slider.onChanged!(20);
@@ -158,8 +158,8 @@ void main() {
           ).last,
         )
         .data;
-    // 0.65 x +6 for the €20M (3.9), plus the building's 1.6: +5.
-    expect(total, '+5');
+    // 0.82 x +6 for the €20M, plus the building's part: +6.
+    expect(total, '+6');
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
@@ -271,7 +271,7 @@ void main() {
     expect(tester.widget<Slider>(find.byType(Slider).first).value, 12);
     // Its effect line names the building's part.
     expect(
-      find.textContaining(enL.deptEffectInclBuilding('', '+2').trim()),
+      find.textContaining(enL.deptEffectInclBuilding('', '+1').trim()),
       findsWidgets,
     );
     final entry = find.byKey(const Key('campus.entry'));
