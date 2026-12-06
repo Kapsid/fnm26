@@ -8,6 +8,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/nation_label.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/features/historic/historic_honour_badge.dart';
 import 'package:fnm/features/tournaments/cup_detail_providers.dart'
     show AllTimeScorer;
 import 'package:fnm/l10n/app_localizations.dart';
@@ -224,8 +225,13 @@ class TournamentHistory extends StatelessWidget {
     required this.code,
     this.emptyMessage = 'No past winners yet.',
     this.header,
+    this.careerId,
     super.key,
   });
+
+  /// The save, for the badge on a title of its own that went down as a
+  /// surprise or a fairytale (see [HistoricHonourBadge]); null shows none.
+  final int? careerId;
 
   final List<Honour> honours;
   final String Function(int) name;
@@ -360,6 +366,12 @@ class TournamentHistory extends StatelessWidget {
                     color: AppColors.primary,
                   ),
                 ),
+                if (careerId case final id?)
+                  HistoricHonourBadge(
+                    careerId: id,
+                    competition: h.competition,
+                    year: h.year,
+                  ),
                 if (_hostsOf(h).isNotEmpty)
                   Expanded(
                     child: Text(

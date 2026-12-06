@@ -21627,4 +21627,199 @@ class AppLocalizationsTr extends AppLocalizations {
   String deptEffectPercent(int value) {
     return '%$value';
   }
+
+  @override
+  String get historicTitle => 'TARİHİ AN';
+
+  @override
+  String get historicTierEarned => 'Hak edilmiş';
+
+  @override
+  String get historicTierSurprise => 'Sürpriz';
+
+  @override
+  String get historicTierFairytale => 'Masal';
+
+  @override
+  String historicFinalLine(String score, String opponent) {
+    return 'Final: $score, rakip $opponent';
+  }
+
+  @override
+  String historicFinalLinePens(String score, String opponent) {
+    return 'Final: $score, rakip $opponent, penaltılarla kazanıldı';
+  }
+
+  @override
+  String historicFactField(int position, int size) {
+    return 'Turnuva öncesi $size takım arasında $position. sırada';
+  }
+
+  @override
+  String historicFactGiants(int count) {
+    return 'Yol boyunca yenilen daha üst sıradaki rakipler: $count';
+  }
+
+  @override
+  String historicFactFirstTitle(String competition) {
+    return 'Tarihteki ilk şampiyonluk: $competition';
+  }
+
+  @override
+  String get historicFactFirstMajor => 'Ülke tarihindeki ilk büyük şampiyonluk';
+
+  @override
+  String historicFactBoard(int points) {
+    return 'Yönetimin güveni +$points';
+  }
+
+  @override
+  String get historicFrontPages => 'MANŞETLER';
+
+  @override
+  String historicSwipe(int index, int count) {
+    return '$index / $count · KAYDIR';
+  }
+
+  @override
+  String get historicPundits => 'YORUMCULAR';
+
+  @override
+  String get historicFans => 'TARAFTARLAR';
+
+  @override
+  String historicHeadlineEarned(String nation) {
+    return 'Görev tamam: şampiyonluk $nation takımının';
+  }
+
+  @override
+  String historicStandfirstEarned(String competition) {
+    return 'Favoriler bütün bir ülkenin beklentisini sonuna kadar taşıdı. $competition herkesin beklediği şampiyonu buldu.';
+  }
+
+  @override
+  String historicHeadlineSurprise(String nation) {
+    return 'Davetsiz misafirler kupayı aldı: $nation';
+  }
+
+  @override
+  String historicStandfirstSurprise(String competition) {
+    return 'Kimse onları $competition şampiyonu olarak görmüyordu. Artık kimse onları unutmayacak.';
+  }
+
+  @override
+  String historicHeadlineFairytale1(String nation) {
+    return '$nation: ŞAMPİYON. KENDİNİZİ ÇİMDİKLEYİN.';
+  }
+
+  @override
+  String get historicStandfirstFairytale1 =>
+      'Gözyaşı döken koca adamlar, sokakta sarılan yabancılar ve kimsenin hayal etmeye cesaret edemediği bir kupa.';
+
+  @override
+  String historicHeadlineFairytale2(String nation) {
+    return 'Futbol tarihinin en büyük gecesi: $nation';
+  }
+
+  @override
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  ) {
+    return 'İlk düdük öncesi $size takım arasında $position. sıradaydılar; daha güçlüleri birer birer yendiler ve $competition şampiyonluğunu aldılar.';
+  }
+
+  @override
+  String get historicHeadlineFairytale3 => 'Futbolun yeni bir masalı var';
+
+  @override
+  String historicStandfirstFairytale3(String nation) {
+    return 'Her yerdeki teknik direktörler bunun nasıl başarıldığını inceleyecek. Her yerdeki taraftarlar ise sadece hatırlayacak. $nation, sonsuza dek.';
+  }
+
+  @override
+  String get historicPunditEarned0 =>
+      'Turnuvanın en iyi takımıydılar ve öyle oynadılar. Drama yok, şansa gerek yok. Şampiyon.';
+
+  @override
+  String get historicPunditEarned1 =>
+      'Favori olmak bir yüktür. Bu grup o yükü hiçbir ağırlığı yokmuş gibi taşıdı.';
+
+  @override
+  String get historicPunditSurprise0 =>
+      'Dürüst olacağım, bunu beklemiyordum. Bende çeyrek finalde elenmişlerdi. Yanıldığıma hiç bu kadar sevinmemiştim.';
+
+  @override
+  String get historicPunditSurprise1 =>
+      'Organize, cesur ve gerektiğinde acımasız. Bu şans değil, bu bir takım.';
+
+  @override
+  String get historicPunditSurprise2 =>
+      'Büyük isimler nasıl olduğunu düşünerek evlerine dönecek. Cevap o soyunma odasında.';
+
+  @override
+  String get historicPunditFairytale0 =>
+      'Otuz yıldır bu sporu takip ediyorum. Böyle bir şey hiç görmedim.';
+
+  @override
+  String get historicPunditFairytale1 =>
+      'Her uzman, her model, her bahis şirketi hayır dedi. Bu takım her seferinde evet dedi.';
+
+  @override
+  String get historicPunditFairytale2 =>
+      'Bu gece taktik tahtalarını unutun. Bu inançtı, saf ve basit, ve çok güzeldi.';
+
+  @override
+  String get historicPunditFairytale3 =>
+      'Bir yerlerde bir çocuk bunu izledi ve futbolcu olmaya karar verdi. Asıl kupa bu.';
+
+  @override
+  String get historicParadeEarned =>
+      'Üstü açık otobüs, tıklım tıklım meydan, şarkılar: ülke beklediği şampiyonları kutluyor.';
+
+  @override
+  String get historicParadeSurprise =>
+      'Otobüs neredeyse hiç ilerleyemedi. Bütün ülke, inanmaya cesaret edemediği bir takıma teşekkür etmek için sokaklara döküldü.';
+
+  @override
+  String get historicParadeFairytale =>
+      'Kimse işe gitmedi. Kutlama yürüyüşü altı saat sürdü, meydan şafakta doldu ve o günden beri şarkılar susmadı.';
+
+  @override
+  String yTrophyFairytale0(String competition) {
+    return 'ŞAMPİYONUZ. $competition. Bir otoparkta ağlıyorum ve umurumda değil.';
+  }
+
+  @override
+  String yTrophyFairytale1(String competition) {
+    return 'Torunlarınıza anlatın. Herkese anlatın. $competition bizim.';
+  }
+
+  @override
+  String yTrophyFairytale2(String competition) {
+    return 'Bir daha okuyun. Biz. $competition şampiyonu. Okumayı bırakamıyorum.';
+  }
+
+  @override
+  String yTrophyFairytale3(String competition) {
+    return 'Kimse bize şans vermiyordu. $competition kupası bizim. Futbol, ne güzel bir şeysin.';
+  }
+
+  @override
+  String yTrophyFairytale4(String competition) {
+    return 'Gruptan çıkamayız demiştim. Yüksek sesle demiştim. Bu kadar yanıldığıma hiç bu kadar sevinmemiştim. $competition: ŞAMPİYON.';
+  }
+
+  @override
+  String yTrophyFairytale5(String competition) {
+    return 'Otuz yıldır bu takıma söyleniyorum, gidip $competition kazanıyorlar. Şimdi neye söyleneceğim?';
+  }
+
+  @override
+  String get achFairytale => 'Masal';
+
+  @override
+  String get achFairytaleDesc =>
+      'Takımına kimsenin şans vermediği bir şampiyonluk kazan.';
 }

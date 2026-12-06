@@ -169,6 +169,7 @@ class _Body extends ConsumerWidget {
               name: name,
               code: code,
               emptyMessage: l.regionalCupNoWinners,
+              careerId: careerId,
             ),
           ],
         );

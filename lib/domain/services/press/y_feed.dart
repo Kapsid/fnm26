@@ -8,6 +8,7 @@ import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/press/expectation.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
 import 'package:fnm/domain/services/press/half_time_swing.dart';
+import 'package:fnm/domain/services/press/historic_moment.dart';
 import 'package:fnm/domain/services/press/persona.dart';
 import 'package:fnm/domain/services/press/press.dart';
 import 'package:fnm/domain/services/press/statement.dart';
@@ -346,6 +347,11 @@ enum YTemplate {
   /// A title won: the night of a lifetime, naming the championship.
   trophyEuphoric,
 
+  /// A title nobody saw coming (a fairytale, see `HistoricMoment`): louder
+  /// than [trophyEuphoric], from every corner of the feed at once, naming the
+  /// championship.
+  trophyFairytale,
+
   /// Out early from a finals we were expected to go far in (see
   /// `YTournaments.painfulExit`): heartbroken rather than angry.
   exitHeartbreak,
@@ -666,6 +672,7 @@ abstract final class YFeed {
     YTemplate.qualifiedEuphoric ||
     YTemplate.knockoutEuphoric ||
     YTemplate.trophyEuphoric => euphoricVariantCount,
+    YTemplate.trophyFairytale => fairytaleVariantCount,
     YTemplate.exitHeartbreak => heartbreakVariantCount,
     YTemplate.exitProud => proudVariantCount,
     YTemplate.exitAccepted => acceptedVariantCount,
@@ -731,6 +738,9 @@ abstract final class YFeed {
   /// How many phrasings a euphoric post has: three per tone band, so the
   /// cynic who cannot help himself has as many lines as the believer.
   static const int euphoricVariantCount = 9;
+
+  /// A fairytale title's wordings: two to a tone band.
+  static const int fairytaleVariantCount = 6;
 
   /// And a heartbroken one: two per band.
   static const int heartbreakVariantCount = 6;
@@ -1902,6 +1912,11 @@ abstract final class YFeed {
     bool proud = false,
     bool accepted = false,
     List<ResultStanding> history = const [],
+
+    /// How unlikely a title was (see `HistoricMoment`), once its moment has
+    /// been read: a surprise brings more of the feed out, a fairytale all of
+    /// it, louder. Null (or [HistoricTier.earned]) is the ordinary title.
+    HistoricTier? historic,
   }) {
     // An exit at ([accepted], see `YTournaments.parExit`) or beyond
     // ([proud]) what was expected: the wire breaks it gently, and the fan
@@ -1953,7 +1968,7 @@ abstract final class YFeed {
       );
     }
     final fan = personaFor(YVoice.fan, nation, seed, m.key);
-    return forEvent(
+    final posts = forEvent(
       template: m.template,
       args: m.args,
       date: m.date,
@@ -1964,6 +1979,66 @@ abstract final class YFeed {
       fanTone: YCast.toneFor(fan, standing, YCast.stance(fan, history)),
       mood: moodOf(fanTemplate),
     );
+    if (m.template != YTemplate.trophy ||
+        historic == null ||
+        historic == HistoricTier.earned) {
+      return posts;
+    }
+    return distinctWording([
+      ...posts,
+      ...forHistoricTitle(
+        m,
+        tier: historic,
+        nation: nation,
+        seed: seed,
+        history: history,
+      ),
+    ]);
+  }
+
+  /// The rest of the feed on a title that was not supposed to happen (see
+  /// `HistoricMoment`): for a [HistoricTier.surprise], the neutral and the
+  /// pundit join the fans; for a [HistoricTier.fairytale], everybody does,
+  /// in [YTemplate.trophyFairytale]'s louder words.
+  /// Nothing for an earned title.
+  static List<YPost> forHistoricTitle(
+    YMilestone m, {
+    required HistoricTier tier,
+    required String nation,
+    required int seed,
+    List<ResultStanding> history = const [],
+  }) {
+    if (tier == HistoricTier.earned) return const [];
+    YTone toneOf(YVoice voice) {
+      final p = personaFor(voice, nation, seed, m.key);
+      return YCast.toneFor(p, ResultStanding.heroic, YCast.stance(p, history));
+    }
+
+    YPost say(YVoice voice, YTemplate template) => _post(
+      voice: voice,
+      template: template,
+      args: m.args,
+      date: m.date,
+      key: m.key,
+      nation: nation,
+      seed: seed,
+      tone: toneOf(voice),
+    );
+
+    if (tier == HistoricTier.surprise) {
+      return [
+        say(YVoice.neutral, YTemplate.trophyEuphoric),
+        say(YVoice.pundit, YTemplate.trophyEuphoric),
+      ];
+    }
+    // The room's replies are the title's own (see [forEvent]): one event,
+    // one thread, so these stand as posts of their own.
+    return [
+      say(YVoice.fan, YTemplate.trophyFairytale),
+      say(YVoice.neutral, YTemplate.trophyFairytale),
+      say(YVoice.pundit, YTemplate.trophyFairytale),
+      say(YVoice.meme, YTemplate.trophyFairytale),
+    ];
   }
 
   /// The pundits' call before a finals tournament, on Y: the nation's pundit
@@ -2519,6 +2594,7 @@ abstract final class YFeed {
     YTemplate.qualified,
     YTemplate.qualifiedEuphoric,
     YTemplate.trophyEuphoric,
+    YTemplate.trophyFairytale,
     YTemplate.exitHeartbreak,
     YTemplate.exitProud,
     YTemplate.exitAccepted,
@@ -2750,7 +2826,8 @@ abstract final class YFeed {
     YTemplate.winEuphoric || YTemplate.drewGiant => YMood.elation,
     YTemplate.qualifiedEuphoric ||
     YTemplate.knockoutEuphoric ||
-    YTemplate.trophyEuphoric => YMood.elation,
+    YTemplate.trophyEuphoric ||
+    YTemplate.trophyFairytale => YMood.elation,
     YTemplate.exitHeartbreak => YMood.despair,
     YTemplate.exitProud => YMood.pride,
     YTemplate.exitAccepted => YMood.acceptance,

@@ -112,6 +112,7 @@ List<Widget> _clashTabViews(
       name: name,
       code: code,
       emptyMessage: l.tourContNoClashYet,
+      careerId: careerId,
     ),
   ];
 }

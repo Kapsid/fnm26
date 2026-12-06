@@ -476,6 +476,15 @@ String yPostBody(AppLocalizations l, YPost p) {
       l.yTrophyEuphoric7(c0),
       l.yTrophyEuphoric8(c0),
     ][v],
+    (YTemplate.trophyFairytale, final v) when v < YFeed.fairytaleVariantCount =>
+      [
+        l.yTrophyFairytale0(c0),
+        l.yTrophyFairytale1(c0),
+        l.yTrophyFairytale2(c0),
+        l.yTrophyFairytale3(c0),
+        l.yTrophyFairytale4(c0),
+        l.yTrophyFairytale5(c0),
+      ][v],
     (YTemplate.exitHeartbreak, final v) when v < YFeed.heartbreakVariantCount =>
       [
         l.yExitHeartbreak0(c0),

@@ -406,6 +406,7 @@ List<Widget> _continentalTabViews(
       honours: data.honours,
       name: name,
       code: code,
+      careerId: careerId,
     ),
     TournamentStatsTab(
       honours: data.honours,

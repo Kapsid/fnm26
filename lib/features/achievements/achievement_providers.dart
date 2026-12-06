@@ -17,10 +17,13 @@ import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/tournament_stars.dart';
 import 'package:fnm/domain/services/manager/stints.dart';
+import 'package:fnm/domain/services/press/historic_moment.dart';
 import 'package:fnm/features/federation/stadiums2_providers.dart'
     show stadiumBoardTermProvider;
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
+import 'package:fnm/features/historic/historic_moment_providers.dart'
+    show historicTiersByHonour;
 import 'package:fnm/features/hub/objective_providers.dart';
 import 'package:fnm/features/press/press_providers.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
@@ -130,6 +133,10 @@ Future<bool> _isSecondEdition(
     'title_southern' => (
       title: l.achTitleSouthern,
       description: l.achTitleSouthernDesc,
+    ),
+    'title_fairytale' => (
+      title: l.achFairytale,
+      description: l.achFairytaleDesc,
     ),
     'wc_marksman' => (title: l.achMarksman, description: l.achMarksmanDesc),
     'mega_sweep' => (title: l.achSweep, description: l.achSweepDesc),
@@ -250,6 +257,11 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
       : ContinentalCups.byConfederation[conf]?.name;
 
   final honours = <({TournamentTier tier, Placing placing})>[];
+  // How unlikely each title was, once its moment has been shown (see
+  // HistoricMoment): a surprise or a fairytale buys a little more goodwill
+  // than the trophy alone. The best one counts, like the trophy itself.
+  final historic = await historicTiersByHonour(comp, careerId);
+  var historicBonus = 0;
   for (final h in await comp.honours(careerId)) {
     if (h.year < career.inGameDate.year - 1) continue;
     // The real history (a regional cup's 2026 edition is one) is nobody's.
@@ -284,6 +296,11 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
     };
     if (tier == null) continue;
     honours.add((tier: tier, placing: placing));
+    if (placing == Placing.champion) {
+      final read = historic[HistoricMoment.honourKey(h.competition, h.year)];
+      final bonus = read == null ? 0 : HistoricMoment.boardBonus(read);
+      if (bonus > historicBonus) historicBonus = bonus;
+    }
   }
 
   // The cycle's stated objectives, once each is settled — the biggest thing
@@ -445,7 +462,8 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
                 minnow: minnow,
               ) +
               press.board +
-              stadiums)
+              stadiums +
+              historicBonus)
           .clamp(0, 100);
 
   // Board promise kept: once EVERY settled objective has been met, the board
@@ -721,7 +739,18 @@ class AchievementService {
       playerMotms: cs.playerMotms,
       shootoutsWon: cs.shootoutsWon,
       bestPlayerRating: cs.bestPlayerRating,
+      fairytaleTitles: await _fairytaleTitles(comp, careerId),
     );
+  }
+
+  /// The titles of this save read as fairytales (see [HistoricMoment]) once
+  /// their moment was shown. Only the save's own trophies are ever marked.
+  static Future<int> _fairytaleTitles(
+    CompetitionRepository comp,
+    int careerId,
+  ) async {
+    final tiers = await historicTiersByHonour(comp, careerId);
+    return tiers.values.where((t) => t == HistoricTier.fairytale).length;
   }
 
   /// The cycle [h]'s final was played in: the one open on the day of the

@@ -21757,4 +21757,201 @@ class AppLocalizationsFil extends AppLocalizations {
   String deptEffectPercent(int value) {
     return '$value%';
   }
+
+  @override
+  String get historicTitle => 'MAKASAYSAYANG SANDALI';
+
+  @override
+  String get historicTierEarned => 'Inaasahan';
+
+  @override
+  String get historicTierSurprise => 'Sorpresa';
+
+  @override
+  String get historicTierFairytale => 'Kuwentong Engkanto';
+
+  @override
+  String historicFinalLine(String score, String opponent) {
+    return 'Final: $score laban sa $opponent';
+  }
+
+  @override
+  String historicFinalLinePens(String score, String opponent) {
+    return 'Final: $score laban sa $opponent, panalo sa penalty';
+  }
+
+  @override
+  String historicFactField(int position, int size) {
+    return 'Ika-$position sa $size koponan bago ang torneo';
+  }
+
+  @override
+  String historicFactGiants(int count) {
+    return 'Mas mataas na ranggong kalabang tinalo: $count';
+  }
+
+  @override
+  String historicFactFirstTitle(String competition) {
+    return 'Unang titulo sa kasaysayan: $competition';
+  }
+
+  @override
+  String get historicFactFirstMajor =>
+      'Unang malaking titulo sa kasaysayan ng bansa';
+
+  @override
+  String historicFactBoard(int points) {
+    return 'Tiwala ng board +$points';
+  }
+
+  @override
+  String get historicFrontPages => 'MGA FRONT PAGE';
+
+  @override
+  String historicSwipe(int index, int count) {
+    return '$index / $count · I-SWIPE';
+  }
+
+  @override
+  String get historicPundits => 'MGA ANALISTA';
+
+  @override
+  String get historicFans => 'MGA FAN';
+
+  @override
+  String historicHeadlineEarned(String nation) {
+    return 'Tapos ang trabaho: sa $nation ang titulo';
+  }
+
+  @override
+  String historicStandfirstEarned(String competition) {
+    return 'Dinala ng mga paborito ang inaasahan ng buong bansa hanggang dulo. Nakuha ng $competition ang mismong kampeong inaasahan ng lahat.';
+  }
+
+  @override
+  String historicHeadlineSurprise(String nation) {
+    return 'Mga di-imbitadong bisita ang kumuha ng titulo: $nation';
+  }
+
+  @override
+  String historicStandfirstSurprise(String competition) {
+    return 'Walang umasa na sila ang mananalo sa $competition. Ngayon, walang makakalimot sa kanila.';
+  }
+
+  @override
+  String historicHeadlineFairytale1(String nation) {
+    return '$nation: KAMPEON. KURUTIN MO ANG SARILI MO.';
+  }
+
+  @override
+  String get historicStandfirstFairytale1 =>
+      'Mga lalaking umiiyak, mga estrangherong nagyayakapan sa kalye, at isang tropeong walang nangahas pangarapin.';
+
+  @override
+  String historicHeadlineFairytale2(String nation) {
+    return 'Ang pinakadakilang gabi sa kasaysayan ng football ng $nation';
+  }
+
+  @override
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  ) {
+    return 'Ika-$position sa $size bago ang unang pito, tinalo nila isa-isa ang mas malalakas at umuwi dala ang titulo ng $competition.';
+  }
+
+  @override
+  String get historicHeadlineFairytale3 =>
+      'May bagong kuwentong engkanto ang football';
+
+  @override
+  String historicStandfirstFairytale3(String nation) {
+    return 'Pag-aaralan ng mga coach saanman kung paano ito nagawa. Aalalahanin lang ito ng mga fan saanman. $nation, magpakailanman.';
+  }
+
+  @override
+  String get historicPunditEarned0 =>
+      'Sila ang pinakamahusay na koponan sa torneo at ganoon din sila naglaro. Walang drama, hindi kailangan ng swerte. Kampeon.';
+
+  @override
+  String get historicPunditEarned1 =>
+      'Mabigat ang pagiging paborito. Binuhat ito ng grupong ito na parang walang bigat.';
+
+  @override
+  String get historicPunditSurprise0 =>
+      'Totoo lang, hindi ko ito nakita. Sa tingin ko talo na sila sa quarter-finals. Hindi pa ako naging ganito kasaya na nagkamali.';
+
+  @override
+  String get historicPunditSurprise1 =>
+      'Organisado, matapang at walang awa kapag kailangan. Hindi iyon swerte, iyon ay isang koponan.';
+
+  @override
+  String get historicPunditSurprise2 =>
+      'Uuwi ang malalaking pangalan na nagtataka kung paano. Nasa dressing room na iyon ang sagot.';
+
+  @override
+  String get historicPunditFairytale0 =>
+      'Tatlumpung taon ko nang kinokober ang larong ito. Wala pa akong nakitang ganito.';
+
+  @override
+  String get historicPunditFairytale1 =>
+      'Bawat eksperto, bawat modelo, bawat bookmaker ay nagsabing hindi. Ang koponang ito ay nagsabing oo, sa bawat pagkakataon.';
+
+  @override
+  String get historicPunditFairytale2 =>
+      'Kalimutan ang mga tactics board ngayong gabi. Ito ay paniniwala, puro at simple, at maganda ito.';
+
+  @override
+  String get historicPunditFairytale3 =>
+      'Sa kung saan, may batang nanood nito at nagpasyang maging footballer. Iyon ang tunay na tropeo.';
+
+  @override
+  String get historicParadeEarned =>
+      'Ang bukas na bus, ang punong plaza, ang mga awit: ipinagdiriwang ng bansa ang mga kampeong inaasahan nito.';
+
+  @override
+  String get historicParadeSurprise =>
+      'Halos hindi makausad ang bus. Lumabas ang buong bansa para pasalamatan ang koponang hindi nito nangahas paniwalaan.';
+
+  @override
+  String get historicParadeFairytale =>
+      'Walang pumasok sa trabaho. Anim na oras ang parada, puno ang plaza pagsikat ng araw at hindi pa tumitigil ang kantahan mula noon.';
+
+  @override
+  String yTrophyFairytale0(String competition) {
+    return 'KAMPEON TAYO. $competition. Umiiyak ako sa parking lot at wala akong pakialam.';
+  }
+
+  @override
+  String yTrophyFairytale1(String competition) {
+    return 'Ikuwento sa mga apo ninyo. Ikuwento sa lahat. Nanalo tayo sa $competition.';
+  }
+
+  @override
+  String yTrophyFairytale2(String competition) {
+    return 'Basahin ulit. Tayo. Mga kampeon ng $competition. Hindi ko mapigilang basahin ito.';
+  }
+
+  @override
+  String yTrophyFairytale3(String competition) {
+    return 'Walang nagbigay sa atin ng tsansa. Atin ang tropeo ng $competition. Football, napakaganda mo.';
+  }
+
+  @override
+  String yTrophyFairytale4(String competition) {
+    return 'Sabi ko group stage. Malakas ko pang sinabi. Hindi pa ako naging ganito kasayang magkamali. $competition: KAMPEON.';
+  }
+
+  @override
+  String yTrophyFairytale5(String competition) {
+    return 'Tatlumpung taon akong nagrereklamo sa koponang ito, tapos nanalo sila sa $competition. Ano na ang irereklamo ko ngayon?';
+  }
+
+  @override
+  String get achFairytale => 'Kuwentong Engkanto';
+
+  @override
+  String get achFairytaleDesc =>
+      'Manalo ng titulong walang nag-akalang kaya ng koponan mo.';
 }

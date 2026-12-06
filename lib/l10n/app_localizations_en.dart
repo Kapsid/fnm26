@@ -21755,4 +21755,199 @@ class AppLocalizationsEn extends AppLocalizations {
   String deptEffectPercent(int value) {
     return '$value%';
   }
+
+  @override
+  String get historicTitle => 'HISTORIC MOMENT';
+
+  @override
+  String get historicTierEarned => 'Earned';
+
+  @override
+  String get historicTierSurprise => 'Surprise';
+
+  @override
+  String get historicTierFairytale => 'Fairytale';
+
+  @override
+  String historicFinalLine(String score, String opponent) {
+    return 'Final: $score against $opponent';
+  }
+
+  @override
+  String historicFinalLinePens(String score, String opponent) {
+    return 'Final: $score against $opponent, won on penalties';
+  }
+
+  @override
+  String historicFactField(int position, int size) {
+    return 'Ranked $position of $size in the field going in';
+  }
+
+  @override
+  String historicFactGiants(int count) {
+    return 'Higher-ranked sides beaten on the way: $count';
+  }
+
+  @override
+  String historicFactFirstTitle(String competition) {
+    return 'The nation\'s first ever title: $competition';
+  }
+
+  @override
+  String get historicFactFirstMajor => 'The nation\'s first major title';
+
+  @override
+  String historicFactBoard(int points) {
+    return 'Board confidence +$points';
+  }
+
+  @override
+  String get historicFrontPages => 'FRONT PAGES';
+
+  @override
+  String historicSwipe(int index, int count) {
+    return '$index / $count · SWIPE';
+  }
+
+  @override
+  String get historicPundits => 'THE PUNDITS';
+
+  @override
+  String get historicFans => 'THE FANS';
+
+  @override
+  String historicHeadlineEarned(String nation) {
+    return 'Job done: the title goes to $nation';
+  }
+
+  @override
+  String historicStandfirstEarned(String competition) {
+    return 'The favourites carried a country\'s expectations all the way and won the $competition exactly as everybody expected.';
+  }
+
+  @override
+  String historicHeadlineSurprise(String nation) {
+    return 'Gatecrashers take the title: $nation';
+  }
+
+  @override
+  String historicStandfirstSurprise(String competition) {
+    return 'Nobody had them down as winners of $competition. Nobody will forget them now.';
+  }
+
+  @override
+  String historicHeadlineFairytale1(String nation) {
+    return '$nation: CHAMPIONS. PINCH YOURSELF.';
+  }
+
+  @override
+  String get historicStandfirstFairytale1 =>
+      'Grown men in tears, strangers hugging in the street, and a trophy nobody dared to dream of.';
+
+  @override
+  String historicHeadlineFairytale2(String nation) {
+    return 'The greatest night in the football history of $nation';
+  }
+
+  @override
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  ) {
+    return 'Ranked $position of $size before a ball was kicked, they beat their betters one by one and walked off with the title at $competition.';
+  }
+
+  @override
+  String get historicHeadlineFairytale3 => 'Football has a new fairytale';
+
+  @override
+  String historicStandfirstFairytale3(String nation) {
+    return 'Coaches everywhere will study how it was done. Supporters everywhere will simply remember it. $nation, for ever.';
+  }
+
+  @override
+  String get historicPunditEarned0 =>
+      'They were the best side in the tournament and they played like it. No fuss, no luck needed. Champions.';
+
+  @override
+  String get historicPunditEarned1 =>
+      'Being favourites is a weight. This group carried it as if it weighed nothing.';
+
+  @override
+  String get historicPunditSurprise0 =>
+      'I\'ll be honest, I didn\'t see it coming. I had them out in the quarter-finals. I\'ve never been happier to be wrong.';
+
+  @override
+  String get historicPunditSurprise1 =>
+      'Organised, brave and ruthless when it mattered. That isn\'t luck, that\'s a team.';
+
+  @override
+  String get historicPunditSurprise2 =>
+      'The bigger names will go home wondering how. The answer is in that dressing room.';
+
+  @override
+  String get historicPunditFairytale0 =>
+      'I\'ve covered this game for thirty years. I have never seen anything like it.';
+
+  @override
+  String get historicPunditFairytale1 =>
+      'Every expert, every model, every bookmaker said no. This team said yes, every single time.';
+
+  @override
+  String get historicPunditFairytale2 =>
+      'Forget the tactics boards tonight. This was belief, pure and simple, and it was beautiful.';
+
+  @override
+  String get historicPunditFairytale3 =>
+      'Somewhere a child watched this and decided to become a footballer. That\'s the real trophy.';
+
+  @override
+  String get historicParadeEarned =>
+      'The open-top bus, the packed square, the songs: the country celebrates the champions it expected.';
+
+  @override
+  String get historicParadeSurprise =>
+      'The bus could barely move. The whole country came out to thank a team it had not dared to believe in.';
+
+  @override
+  String get historicParadeFairytale =>
+      'Nobody went to work. The parade took six hours, the square was full by dawn and the singing has not stopped since.';
+
+  @override
+  String yTrophyFairytale0(String competition) {
+    return 'WE ARE CHAMPIONS. $competition. I am crying in a car park and I do not care.';
+  }
+
+  @override
+  String yTrophyFairytale1(String competition) {
+    return 'Tell your grandchildren. Tell everyone. We won $competition.';
+  }
+
+  @override
+  String yTrophyFairytale2(String competition) {
+    return 'Read that again. Us. Winners of $competition. I cannot stop reading it.';
+  }
+
+  @override
+  String yTrophyFairytale3(String competition) {
+    return 'Nobody gave us a chance. The $competition trophy is ours. Football, you beautiful thing.';
+  }
+
+  @override
+  String yTrophyFairytale4(String competition) {
+    return 'I said group stage. I said it loudly. Never been so glad to be so wrong. $competition: CHAMPIONS.';
+  }
+
+  @override
+  String yTrophyFairytale5(String competition) {
+    return 'Thirty years of moaning about this team and they go and win $competition. Now what do I moan about?';
+  }
+
+  @override
+  String get achFairytale => 'Fairytale';
+
+  @override
+  String get achFairytaleDesc =>
+      'Win a title nobody gave your side a chance of winning.';
 }

@@ -22162,4 +22162,199 @@ class AppLocalizationsRo extends AppLocalizations {
   String deptEffectPercent(int value) {
     return '$value%';
   }
+
+  @override
+  String get historicTitle => 'MOMENT ISTORIC';
+
+  @override
+  String get historicTierEarned => 'Meritat';
+
+  @override
+  String get historicTierSurprise => 'Surpriză';
+
+  @override
+  String get historicTierFairytale => 'Poveste';
+
+  @override
+  String historicFinalLine(String score, String opponent) {
+    return 'Finala: $score cu $opponent';
+  }
+
+  @override
+  String historicFinalLinePens(String score, String opponent) {
+    return 'Finala: $score cu $opponent, câștigată la penalty-uri';
+  }
+
+  @override
+  String historicFactField(int position, int size) {
+    return 'Locul $position din $size în clasament înainte de start';
+  }
+
+  @override
+  String historicFactGiants(int count) {
+    return 'Adversari mai bine clasați învinși pe drum: $count';
+  }
+
+  @override
+  String historicFactFirstTitle(String competition) {
+    return 'Primul titlu din istorie: $competition';
+  }
+
+  @override
+  String get historicFactFirstMajor => 'Primul mare titlu din istoria țării';
+
+  @override
+  String historicFactBoard(int points) {
+    return 'Încrederea federației +$points';
+  }
+
+  @override
+  String get historicFrontPages => 'PRIMELE PAGINI';
+
+  @override
+  String historicSwipe(int index, int count) {
+    return '$index / $count · GLISAȚI';
+  }
+
+  @override
+  String get historicPundits => 'ANALIȘTII';
+
+  @override
+  String get historicFans => 'SUPORTERII';
+
+  @override
+  String historicHeadlineEarned(String nation) {
+    return 'Misiune îndeplinită: titlul merge la $nation';
+  }
+
+  @override
+  String historicStandfirstEarned(String competition) {
+    return 'Favoriții au dus așteptările unei țări întregi până la capăt. $competition are exact câștigătorul pe care îl aștepta toată lumea.';
+  }
+
+  @override
+  String historicHeadlineSurprise(String nation) {
+    return 'Musafirii nepoftiți iau titlul: $nation';
+  }
+
+  @override
+  String historicStandfirstSurprise(String competition) {
+    return 'Nimeni nu-i vedea câștigând $competition. Acum nimeni nu-i va mai uita.';
+  }
+
+  @override
+  String historicHeadlineFairytale1(String nation) {
+    return '$nation: CAMPIONI. CIUPIȚI-VĂ!';
+  }
+
+  @override
+  String get historicStandfirstFairytale1 =>
+      'Bărbați în toată firea în lacrimi, străini îmbrățișându-se pe stradă și un trofeu la care nimeni nu îndrăznea să viseze.';
+
+  @override
+  String historicHeadlineFairytale2(String nation) {
+    return 'Cea mai mare seară din istoria fotbalului: $nation';
+  }
+
+  @override
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  ) {
+    return 'Locul $position din $size înainte de fluierul de start, i-au învins pe cei mai buni unul după altul și au plecat cu titlul de la $competition.';
+  }
+
+  @override
+  String get historicHeadlineFairytale3 => 'Fotbalul are o nouă poveste';
+
+  @override
+  String historicStandfirstFairytale3(String nation) {
+    return 'Antrenorii de pretutindeni vor studia cum a fost posibil. Suporterii de pretutindeni își vor aminti pur și simplu. $nation, pentru totdeauna.';
+  }
+
+  @override
+  String get historicPunditEarned0 =>
+      'Au fost cea mai bună echipă a turneului și au jucat ca atare. Fără dramă, fără noroc. Campioni.';
+
+  @override
+  String get historicPunditEarned1 =>
+      'Să fii favorit e o povară. Grupul acesta a purtat-o de parcă n-ar fi cântărit nimic.';
+
+  @override
+  String get historicPunditSurprise0 =>
+      'Sincer, nu am văzut asta venind. Îi dădeam afară în sferturi. N-am fost niciodată mai fericit să greșesc.';
+
+  @override
+  String get historicPunditSurprise1 =>
+      'Organizați, curajoși și necruțători când a contat. Nu e noroc, e o echipă.';
+
+  @override
+  String get historicPunditSurprise2 =>
+      'Numele mari se vor duce acasă întrebându-se cum. Răspunsul e în vestiarul acela.';
+
+  @override
+  String get historicPunditFairytale0 =>
+      'Urmăresc acest sport de treizeci de ani. N-am mai văzut așa ceva.';
+
+  @override
+  String get historicPunditFairytale1 =>
+      'Fiecare expert, fiecare model, fiecare casă de pariuri a spus nu. Echipa asta a spus da, de fiecare dată.';
+
+  @override
+  String get historicPunditFairytale2 =>
+      'Uitați diseară de tablele tactice. A fost credință, pură și simplă, și a fost minunat.';
+
+  @override
+  String get historicPunditFairytale3 =>
+      'Undeva, un copil a văzut asta și a hotărât să devină fotbalist. Acesta e adevăratul trofeu.';
+
+  @override
+  String get historicParadeEarned =>
+      'Autobuzul decapotabil, piața plină, cântecele: țara își sărbătorește campionii la care se aștepta.';
+
+  @override
+  String get historicParadeSurprise =>
+      'Autobuzul abia înainta. Toată țara a ieșit să mulțumească unei echipe în care nu îndrăznise să creadă.';
+
+  @override
+  String get historicParadeFairytale =>
+      'Nimeni n-a mers la muncă. Parada a durat șase ore, piața era plină în zori și de atunci nu s-a mai oprit cântecul.';
+
+  @override
+  String yTrophyFairytale0(String competition) {
+    return 'SUNTEM CAMPIONI. $competition. Plâng într-o parcare și nu-mi pasă.';
+  }
+
+  @override
+  String yTrophyFairytale1(String competition) {
+    return 'Spuneți-le nepoților. Spuneți-le tuturor. Am câștigat $competition.';
+  }
+
+  @override
+  String yTrophyFairytale2(String competition) {
+    return 'Mai citiți o dată. Noi. Câștigătorii $competition. Nu mă pot opri din citit.';
+  }
+
+  @override
+  String yTrophyFairytale3(String competition) {
+    return 'Nimeni nu ne dădea nicio șansă. Trofeul $competition e al nostru. Fotbal, ce lucru minunat ești.';
+  }
+
+  @override
+  String yTrophyFairytale4(String competition) {
+    return 'Am zis faza grupelor. Am zis-o tare. N-am fost niciodată mai fericit că am greșit atât. $competition: CAMPIONI.';
+  }
+
+  @override
+  String yTrophyFairytale5(String competition) {
+    return 'Treizeci de ani m-am plâns de echipa asta și ei câștigă $competition. Acum de ce să mă mai plâng?';
+  }
+
+  @override
+  String get achFairytale => 'Poveste';
+
+  @override
+  String get achFairytaleDesc =>
+      'Câștigați un titlu pe care nimeni nu-l credea posibil pentru echipa dumneavoastră.';
 }

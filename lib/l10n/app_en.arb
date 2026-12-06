@@ -33381,5 +33381,308 @@
         "type": "int"
       }
     }
+  },
+  "historicTitle": "HISTORIC MOMENT",
+  "@historicTitle": {
+    "description": "Mono label at the top of the screen shown after the manager's nation wins a title."
+  },
+  "historicTierEarned": "Earned",
+  "@historicTierEarned": {
+    "description": "Badge: a title the favourites were expected to win."
+  },
+  "historicTierSurprise": "Surprise",
+  "@historicTierSurprise": {
+    "description": "Badge: a title nobody expected this side to win."
+  },
+  "historicTierFairytale": "Fairytale",
+  "@historicTierFairytale": {
+    "description": "Badge: an underdog's title against all the odds, usually a first."
+  },
+  "historicFinalLine": "Final: {score} against {opponent}",
+  "@historicFinalLine": {
+    "description": "The title-winning final. {score} is like 2–1, {opponent} the beaten finalist's name.",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "historicFinalLinePens": "Final: {score} against {opponent}, won on penalties",
+  "@historicFinalLinePens": {
+    "description": "The title-winning final, won in a shoot-out. {score} is the level score.",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "historicFactField": "Ranked {position} of {size} in the field going in",
+  "@historicFactField": {
+    "description": "Where the champion stood among the tournament's sides by world ranking before it started.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "historicFactGiants": "Higher-ranked sides beaten on the way: {count}",
+  "@historicFactGiants": {
+    "description": "How many better-ranked teams the champion beat during the tournament.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historicFactFirstTitle": "The nation's first ever title: {competition}",
+  "@historicFactFirstTitle": {
+    "description": "The first time this nation has won this competition. {competition} is the tournament's name.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "historicFactFirstMajor": "The nation's first major title",
+  "@historicFactFirstMajor": {
+    "description": "The first World Championship or continental championship the nation has ever won."
+  },
+  "historicFactBoard": "Board confidence +{points}",
+  "@historicFactBoard": {
+    "description": "How much the title's unlikeliness adds to the board's confidence in the manager.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "historicFrontPages": "FRONT PAGES",
+  "@historicFrontPages": {
+    "description": "Mono section label above the newspaper front pages."
+  },
+  "historicSwipe": "{index} / {count} · SWIPE",
+  "@historicSwipe": {
+    "description": "Mono counter beside the front pages: which page is shown, and that the reader can swipe for more.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historicPundits": "THE PUNDITS",
+  "@historicPundits": {
+    "description": "Mono section label above the pundits' quotes."
+  },
+  "historicFans": "THE FANS",
+  "@historicFans": {
+    "description": "Mono section label above the supporters' celebration and posts."
+  },
+  "historicHeadlineEarned": "Job done: the title goes to {nation}",
+  "@historicHeadlineEarned": {
+    "description": "Newspaper headline: the favourites won the title as expected.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "historicStandfirstEarned": "The favourites carried a country's expectations all the way and won the {competition} exactly as everybody expected.",
+  "@historicStandfirstEarned": {
+    "description": "Newspaper standfirst under an expected title. {competition} is the tournament's name.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "historicHeadlineSurprise": "Gatecrashers take the title: {nation}",
+  "@historicHeadlineSurprise": {
+    "description": "Newspaper headline: a side nobody expected has won the title.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "historicStandfirstSurprise": "Nobody had them down as winners of {competition}. Nobody will forget them now.",
+  "@historicStandfirstSurprise": {
+    "description": "Newspaper standfirst under a surprise title.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "historicHeadlineFairytale1": "{nation}: CHAMPIONS. PINCH YOURSELF.",
+  "@historicHeadlineFairytale1": {
+    "description": "Tabloid front-page headline for an underdog's fairytale title, in capitals.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "historicStandfirstFairytale1": "Grown men in tears, strangers hugging in the street, and a trophy nobody dared to dream of.",
+  "@historicStandfirstFairytale1": {
+    "description": "Tabloid standfirst for a fairytale title."
+  },
+  "historicHeadlineFairytale2": "The greatest night in the football history of {nation}",
+  "@historicHeadlineFairytale2": {
+    "description": "Broadsheet front-page headline for a fairytale title.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "historicStandfirstFairytale2": "Ranked {position} of {size} before a ball was kicked, they beat their betters one by one and walked off with the title at {competition}.",
+  "@historicStandfirstFairytale2": {
+    "description": "Broadsheet standfirst for a fairytale title: where the side stood in the field beforehand.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "position": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "historicHeadlineFairytale3": "Football has a new fairytale",
+  "@historicHeadlineFairytale3": {
+    "description": "A foreign football weekly's front-page headline for a fairytale title."
+  },
+  "historicStandfirstFairytale3": "Coaches everywhere will study how it was done. Supporters everywhere will simply remember it. {nation}, for ever.",
+  "@historicStandfirstFairytale3": {
+    "description": "A foreign football weekly's standfirst for a fairytale title.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "historicPunditEarned0": "They were the best side in the tournament and they played like it. No fuss, no luck needed. Champions.",
+  "@historicPunditEarned0": {
+    "description": "A pundit's verdict on an expected title."
+  },
+  "historicPunditEarned1": "Being favourites is a weight. This group carried it as if it weighed nothing.",
+  "@historicPunditEarned1": {
+    "description": "A pundit's verdict on an expected title."
+  },
+  "historicPunditSurprise0": "I'll be honest, I didn't see it coming. I had them out in the quarter-finals. I've never been happier to be wrong.",
+  "@historicPunditSurprise0": {
+    "description": "A pundit's verdict on a surprise title."
+  },
+  "historicPunditSurprise1": "Organised, brave and ruthless when it mattered. That isn't luck, that's a team.",
+  "@historicPunditSurprise1": {
+    "description": "A pundit's verdict on a surprise title."
+  },
+  "historicPunditSurprise2": "The bigger names will go home wondering how. The answer is in that dressing room.",
+  "@historicPunditSurprise2": {
+    "description": "A pundit's verdict on a surprise title."
+  },
+  "historicPunditFairytale0": "I've covered this game for thirty years. I have never seen anything like it.",
+  "@historicPunditFairytale0": {
+    "description": "A pundit's emotional verdict on a fairytale title."
+  },
+  "historicPunditFairytale1": "Every expert, every model, every bookmaker said no. This team said yes, every single time.",
+  "@historicPunditFairytale1": {
+    "description": "A pundit's emotional verdict on a fairytale title."
+  },
+  "historicPunditFairytale2": "Forget the tactics boards tonight. This was belief, pure and simple, and it was beautiful.",
+  "@historicPunditFairytale2": {
+    "description": "A pundit's emotional verdict on a fairytale title."
+  },
+  "historicPunditFairytale3": "Somewhere a child watched this and decided to become a footballer. That's the real trophy.",
+  "@historicPunditFairytale3": {
+    "description": "A pundit's emotional verdict on a fairytale title."
+  },
+  "historicParadeEarned": "The open-top bus, the packed square, the songs: the country celebrates the champions it expected.",
+  "@historicParadeEarned": {
+    "description": "The supporters' celebration after an expected title."
+  },
+  "historicParadeSurprise": "The bus could barely move. The whole country came out to thank a team it had not dared to believe in.",
+  "@historicParadeSurprise": {
+    "description": "The supporters' celebration after a surprise title."
+  },
+  "historicParadeFairytale": "Nobody went to work. The parade took six hours, the square was full by dawn and the singing has not stopped since.",
+  "@historicParadeFairytale": {
+    "description": "The supporters' celebration after a fairytale title."
+  },
+  "yTrophyFairytale0": "WE ARE CHAMPIONS. {competition}. I am crying in a car park and I do not care.",
+  "@yTrophyFairytale0": {
+    "description": "Y post: the manager's underdog nation has won a title nobody expected. {competition} is the tournament's name. No emoji. Variant 0. Tone band: generous.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "yTrophyFairytale1": "Tell your grandchildren. Tell everyone. We won {competition}.",
+  "@yTrophyFairytale1": {
+    "description": "Y post on a fairytale title. Variant 1. Tone band: generous.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "yTrophyFairytale2": "Read that again. Us. Winners of {competition}. I cannot stop reading it.",
+  "@yTrophyFairytale2": {
+    "description": "Y post on a fairytale title. Variant 2. Tone band: neutral.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "yTrophyFairytale3": "Nobody gave us a chance. The {competition} trophy is ours. Football, you beautiful thing.",
+  "@yTrophyFairytale3": {
+    "description": "Y post on a fairytale title. Variant 3. Tone band: neutral.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "yTrophyFairytale4": "I said group stage. I said it loudly. Never been so glad to be so wrong. {competition}: CHAMPIONS.",
+  "@yTrophyFairytale4": {
+    "description": "Y post on a fairytale title by a usual cynic. Variant 4. Tone band: sour.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "yTrophyFairytale5": "Thirty years of moaning about this team and they go and win {competition}. Now what do I moan about?",
+  "@yTrophyFairytale5": {
+    "description": "Y post on a fairytale title by a usual moaner. Variant 5. Tone band: sour.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "achFairytale": "Fairytale",
+  "@achFairytale": {
+    "description": "Achievement title: win a title as a huge underdog."
+  },
+  "achFairytaleDesc": "Win a title nobody gave your side a chance of winning.",
+  "@achFairytaleDesc": {
+    "description": "Achievement description."
   }
 }

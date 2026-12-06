@@ -21825,4 +21825,201 @@ class AppLocalizationsNl extends AppLocalizations {
   String deptEffectPercent(int value) {
     return '$value%';
   }
+
+  @override
+  String get historicTitle => 'HISTORISCH MOMENT';
+
+  @override
+  String get historicTierEarned => 'Verdiend';
+
+  @override
+  String get historicTierSurprise => 'Verrassing';
+
+  @override
+  String get historicTierFairytale => 'Sprookje';
+
+  @override
+  String historicFinalLine(String score, String opponent) {
+    return 'Finale: $score tegen $opponent';
+  }
+
+  @override
+  String historicFinalLinePens(String score, String opponent) {
+    return 'Finale: $score tegen $opponent, gewonnen na strafschoppen';
+  }
+
+  @override
+  String historicFactField(int position, int size) {
+    return 'Vooraf ${position}e van $size op de ranglijst';
+  }
+
+  @override
+  String historicFactGiants(int count) {
+    return 'Hoger gerangschikte tegenstanders verslagen onderweg: $count';
+  }
+
+  @override
+  String historicFactFirstTitle(String competition) {
+    return 'De eerste titel ooit: $competition';
+  }
+
+  @override
+  String get historicFactFirstMajor =>
+      'De eerste grote titel in de geschiedenis van het land';
+
+  @override
+  String historicFactBoard(int points) {
+    return 'Vertrouwen van het bestuur +$points';
+  }
+
+  @override
+  String get historicFrontPages => 'VOORPAGINA\'S';
+
+  @override
+  String historicSwipe(int index, int count) {
+    return '$index / $count · SWIPE';
+  }
+
+  @override
+  String get historicPundits => 'DE ANALISTEN';
+
+  @override
+  String get historicFans => 'DE FANS';
+
+  @override
+  String historicHeadlineEarned(String nation) {
+    return 'Klus geklaard: de titel gaat naar $nation';
+  }
+
+  @override
+  String historicStandfirstEarned(String competition) {
+    return 'De favoriet droeg de verwachtingen van een heel land tot het einde. $competition heeft precies de winnaar die iedereen verwachtte.';
+  }
+
+  @override
+  String historicHeadlineSurprise(String nation) {
+    return 'Feestbrekers pakken de titel: $nation';
+  }
+
+  @override
+  String historicStandfirstSurprise(String competition) {
+    return 'Niemand zag hen $competition winnen. Niemand zal hen nu nog vergeten.';
+  }
+
+  @override
+  String historicHeadlineFairytale1(String nation) {
+    return '$nation: KAMPIOEN. KNIJP JEZELF MAAR.';
+  }
+
+  @override
+  String get historicStandfirstFairytale1 =>
+      'Volwassen mannen in tranen, wildvreemden die elkaar op straat omhelzen en een trofee waar niemand van durfde te dromen.';
+
+  @override
+  String historicHeadlineFairytale2(String nation) {
+    return 'De grootste avond in de voetbalgeschiedenis van $nation';
+  }
+
+  @override
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  ) {
+    return 'Vooraf ${position}e van $size, versloegen ze de ene sterkere tegenstander na de andere en gingen ze er met de titel op $competition vandoor.';
+  }
+
+  @override
+  String get historicHeadlineFairytale3 =>
+      'Het voetbal heeft een nieuw sprookje';
+
+  @override
+  String historicStandfirstFairytale3(String nation) {
+    return 'Trainers overal zullen bestuderen hoe het lukte. Supporters overal zullen het zich gewoon herinneren. $nation, voor altijd.';
+  }
+
+  @override
+  String get historicPunditEarned0 =>
+      'Ze waren het beste team van het toernooi en speelden ook zo. Geen gedoe, geen geluk nodig. Kampioen.';
+
+  @override
+  String get historicPunditEarned1 =>
+      'Favoriet zijn is een last. Deze groep droeg die alsof hij niets woog.';
+
+  @override
+  String get historicPunditSurprise0 =>
+      'Eerlijk is eerlijk, dit zag ik niet aankomen. Ik had ze in de kwartfinale uitgeschakeld. Ik had nog nooit zo graag ongelijk.';
+
+  @override
+  String get historicPunditSurprise1 =>
+      'Georganiseerd, moedig en meedogenloos toen het erop aankwam. Dat is geen geluk, dat is een team.';
+
+  @override
+  String get historicPunditSurprise2 =>
+      'De grote namen gaan naar huis en vragen zich af hoe. Het antwoord zit in die kleedkamer.';
+
+  @override
+  String get historicPunditFairytale0 =>
+      'Ik volg deze sport al dertig jaar. Zoiets heb ik nog nooit gezien.';
+
+  @override
+  String get historicPunditFairytale1 =>
+      'Elke expert, elk model, elke bookmaker zei nee. Dit team zei elke keer ja.';
+
+  @override
+  String get historicPunditFairytale2 =>
+      'Vergeet vanavond de tactiekborden. Dit was geloof, puur en simpel, en het was prachtig.';
+
+  @override
+  String get historicPunditFairytale3 =>
+      'Ergens keek een kind hiernaar en besloot voetballer te worden. Dat is de echte trofee.';
+
+  @override
+  String get historicParadeEarned =>
+      'De open bus, het afgeladen plein, de liederen: het land viert de kampioenen die het verwachtte.';
+
+  @override
+  String get historicParadeSurprise =>
+      'De bus kwam nauwelijks vooruit. Het hele land kwam naar buiten om een team te bedanken waarin het niet had durven geloven.';
+
+  @override
+  String get historicParadeFairytale =>
+      'Niemand ging naar zijn werk. De huldiging duurde zes uur, het plein was bij zonsopgang vol en er is sindsdien niet opgehouden met zingen.';
+
+  @override
+  String yTrophyFairytale0(String competition) {
+    return 'WE ZIJN KAMPIOEN. $competition. Ik zit te janken op een parkeerplaats en het kan me niks schelen.';
+  }
+
+  @override
+  String yTrophyFairytale1(String competition) {
+    return 'Vertel het je kleinkinderen. Vertel het iedereen. We hebben $competition gewonnen.';
+  }
+
+  @override
+  String yTrophyFairytale2(String competition) {
+    return 'Lees dat nog eens. Wij. Winnaar van $competition. Ik kan niet ophouden met lezen.';
+  }
+
+  @override
+  String yTrophyFairytale3(String competition) {
+    return 'Niemand gaf ons een kans. De trofee van $competition is van ons. Voetbal, wat ben je mooi.';
+  }
+
+  @override
+  String yTrophyFairytale4(String competition) {
+    return 'Ik zei groepsfase. Ik zei het hardop. Nog nooit zo blij geweest dat ik er zo naast zat. $competition: KAMPIOEN.';
+  }
+
+  @override
+  String yTrophyFairytale5(String competition) {
+    return 'Dertig jaar mopper ik op dit team en dan winnen ze $competition. Waar moet ik nu over mopperen?';
+  }
+
+  @override
+  String get achFairytale => 'Sprookje';
+
+  @override
+  String get achFairytaleDesc =>
+      'Win een titel waarop niemand je team een kans gaf.';
 }

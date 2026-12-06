@@ -22104,4 +22104,199 @@ class AppLocalizationsCs extends AppLocalizations {
   String deptEffectPercent(int value) {
     return '$value %';
   }
+
+  @override
+  String get historicTitle => 'HISTORICKÝ OKAMŽIK';
+
+  @override
+  String get historicTierEarned => 'Podle plánu';
+
+  @override
+  String get historicTierSurprise => 'Překvapení';
+
+  @override
+  String get historicTierFairytale => 'Pohádka';
+
+  @override
+  String historicFinalLine(String score, String opponent) {
+    return 'Finále: $score, soupeř $opponent';
+  }
+
+  @override
+  String historicFinalLinePens(String score, String opponent) {
+    return 'Finále: $score, soupeř $opponent, rozhodly penalty';
+  }
+
+  @override
+  String historicFactField(int position, int size) {
+    return 'Před turnajem $position. nejlepší z $size týmů';
+  }
+
+  @override
+  String historicFactGiants(int count) {
+    return 'Poražení soupeři s lepším žebříčkem: $count';
+  }
+
+  @override
+  String historicFactFirstTitle(String competition) {
+    return 'První titul v historii: $competition';
+  }
+
+  @override
+  String get historicFactFirstMajor => 'První velký titul v historii země';
+
+  @override
+  String historicFactBoard(int points) {
+    return 'Důvěra vedení +$points';
+  }
+
+  @override
+  String get historicFrontPages => 'TITULNÍ STRANY';
+
+  @override
+  String historicSwipe(int index, int count) {
+    return '$index / $count · POSUŇTE';
+  }
+
+  @override
+  String get historicPundits => 'EXPERTI';
+
+  @override
+  String get historicFans => 'FANOUŠCI';
+
+  @override
+  String historicHeadlineEarned(String nation) {
+    return 'Splněno. Titul bere $nation';
+  }
+
+  @override
+  String historicStandfirstEarned(String competition) {
+    return 'Favorit unesl očekávání celé země až do konce. Turnaj $competition má přesně toho vítěze, kterého všichni čekali.';
+  }
+
+  @override
+  String historicHeadlineSurprise(String nation) {
+    return 'Nezvaný host bere titul: $nation';
+  }
+
+  @override
+  String historicStandfirstSurprise(String competition) {
+    return 'Nikdo s nimi nepočítal jako s vítězi turnaje $competition. Teď na ně nikdo nezapomene.';
+  }
+
+  @override
+  String historicHeadlineFairytale1(String nation) {
+    return '$nation: MISTŘI. ŠTÍPNĚTE SE.';
+  }
+
+  @override
+  String get historicStandfirstFairytale1 =>
+      'Dospělí chlapi v slzách, cizí lidé v objetí na ulicích a trofej, o které se nikdo neodvážil ani snít.';
+
+  @override
+  String historicHeadlineFairytale2(String nation) {
+    return 'Největší večer fotbalové historie. $nation slaví';
+  }
+
+  @override
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  ) {
+    return 'Před prvním výkopem $position. z $size, a přesto porazili jednoho silnějšího soupeře za druhým a odvezli si titul z turnaje $competition.';
+  }
+
+  @override
+  String get historicHeadlineFairytale3 => 'Fotbal má novou pohádku';
+
+  @override
+  String historicStandfirstFairytale3(String nation) {
+    return 'Trenéři po celém světě budou rozebírat, jak se to povedlo. Fanoušci si to budou prostě pamatovat. $nation navždy.';
+  }
+
+  @override
+  String get historicPunditEarned0 =>
+      'Byli nejlepším týmem turnaje a tak také hráli. Žádné drama, žádné štěstí. Mistři.';
+
+  @override
+  String get historicPunditEarned1 =>
+      'Role favorita je závaží. Tahle parta ho nesla, jako by nic nevážilo.';
+
+  @override
+  String get historicPunditSurprise0 =>
+      'Upřímně, tohle jsem nečekal. Tipoval jsem jim konec ve čtvrtfinále. Nikdy jsem se nemýlil raději.';
+
+  @override
+  String get historicPunditSurprise1 =>
+      'Organizovaní, stateční a nemilosrdní, když na tom záleželo. To není štěstí, to je tým.';
+
+  @override
+  String get historicPunditSurprise2 =>
+      'Zvučnější jména pojedou domů a budou se ptát, jak se to stalo. Odpověď je v téhle kabině.';
+
+  @override
+  String get historicPunditFairytale0 =>
+      'Fotbal sleduju třicet let. Nic podobného jsem ještě neviděl.';
+
+  @override
+  String get historicPunditFairytale1 =>
+      'Každý expert, každý model, každá sázková kancelář říkala ne. Tenhle tým pokaždé řekl ano.';
+
+  @override
+  String get historicPunditFairytale2 =>
+      'Dnes večer zapomeňte na taktické tabule. Tohle byla víra, čistá a prostá, a bylo to nádherné.';
+
+  @override
+  String get historicPunditFairytale3 =>
+      'Někde se na to díval kluk a rozhodl se, že bude fotbalistou. To je ta skutečná trofej.';
+
+  @override
+  String get historicParadeEarned =>
+      'Otevřený autobus, nabité náměstí, písně: země oslavuje mistry, se kterými počítala.';
+
+  @override
+  String get historicParadeSurprise =>
+      'Autobus se sotva hýbal. Celá země vyšla poděkovat týmu, kterému se ani neodvážila věřit.';
+
+  @override
+  String get historicParadeFairytale =>
+      'Nikdo nešel do práce. Průvod trval šest hodin, náměstí bylo plné už za svítání a zpívat se od té doby nepřestalo.';
+
+  @override
+  String yTrophyFairytale0(String competition) {
+    return 'JSME MISTŘI. $competition. Brečím na parkovišti a je mi to úplně jedno.';
+  }
+
+  @override
+  String yTrophyFairytale1(String competition) {
+    return 'Řekněte to vnoučatům. Řekněte to všem. Vyhráli jsme $competition.';
+  }
+
+  @override
+  String yTrophyFairytale2(String competition) {
+    return 'Přečtěte si to ještě jednou. My. Vítězové turnaje $competition. Nemůžu to přestat číst.';
+  }
+
+  @override
+  String yTrophyFairytale3(String competition) {
+    return 'Nikdo nám nedával šanci. Trofej z turnaje $competition je naše. Fotbale, ty jsi nádhera.';
+  }
+
+  @override
+  String yTrophyFairytale4(String competition) {
+    return 'Říkal jsem, že skončíme ve skupině. Říkal jsem to nahlas. Nikdy jsem se nemýlil raději. $competition: MISTŘI.';
+  }
+
+  @override
+  String yTrophyFairytale5(String competition) {
+    return 'Třicet let nadávám na tenhle tým a oni vyhrajou $competition. Na co teď budu nadávat?';
+  }
+
+  @override
+  String get achFairytale => 'Pohádka';
+
+  @override
+  String get achFairytaleDesc =>
+      'Vyhrajte titul, na který vašemu týmu nikdo nedával šanci.';
 }

@@ -20939,4 +20939,195 @@ class AppLocalizationsJa extends AppLocalizations {
   String deptEffectPercent(int value) {
     return '$value%';
   }
+
+  @override
+  String get historicTitle => '歴史的瞬間';
+
+  @override
+  String get historicTierEarned => '順当';
+
+  @override
+  String get historicTierSurprise => '番狂わせ';
+
+  @override
+  String get historicTierFairytale => 'おとぎ話';
+
+  @override
+  String historicFinalLine(String score, String opponent) {
+    return '決勝: $opponentに$score';
+  }
+
+  @override
+  String historicFinalLinePens(String score, String opponent) {
+    return '決勝: $opponentに$score、PK戦で勝利';
+  }
+
+  @override
+  String historicFactField(int position, int size) {
+    return '大会前は$sizeチーム中$position位';
+  }
+
+  @override
+  String historicFactGiants(int count) {
+    return '勝ち上がる中で破った格上: $count';
+  }
+
+  @override
+  String historicFactFirstTitle(String competition) {
+    return '史上初のタイトル: $competition';
+  }
+
+  @override
+  String get historicFactFirstMajor => '国の歴史で初のメジャータイトル';
+
+  @override
+  String historicFactBoard(int points) {
+    return '協会の信頼 +$points';
+  }
+
+  @override
+  String get historicFrontPages => '一面';
+
+  @override
+  String historicSwipe(int index, int count) {
+    return '$index / $count · スワイプ';
+  }
+
+  @override
+  String get historicPundits => '評論家';
+
+  @override
+  String get historicFans => 'サポーター';
+
+  @override
+  String historicHeadlineEarned(String nation) {
+    return '任務完了: タイトルは$nationの手に';
+  }
+
+  @override
+  String historicStandfirstEarned(String competition) {
+    return '優勝候補は国中の期待を最後まで背負いきった。$competitionは誰もが予想した王者を迎えた。';
+  }
+
+  @override
+  String historicHeadlineSurprise(String nation) {
+    return '招かれざる客がタイトル獲得: $nation';
+  }
+
+  @override
+  String historicStandfirstSurprise(String competition) {
+    return '誰も彼らが$competitionを制するとは思っていなかった。もう誰も彼らを忘れない。';
+  }
+
+  @override
+  String historicHeadlineFairytale1(String nation) {
+    return '$nation、王者に。頬をつねれ。';
+  }
+
+  @override
+  String get historicStandfirstFairytale1 =>
+      '涙を流す大人たち、通りで抱き合う見知らぬ人々、そして誰も夢見ることさえできなかったトロフィー。';
+
+  @override
+  String historicHeadlineFairytale2(String nation) {
+    return '$nationサッカー史上最高の夜';
+  }
+
+  @override
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  ) {
+    return 'キックオフ前は$sizeチーム中$position位。格上を一つずつ倒し、$competitionのタイトルを持ち帰った。';
+  }
+
+  @override
+  String get historicHeadlineFairytale3 => 'サッカーに新たなおとぎ話';
+
+  @override
+  String historicStandfirstFairytale3(String nation) {
+    return '世界中の指導者がどう成し遂げたのかを研究するだろう。世界中のサポーターはただ覚えているだろう。$nation、永遠に。';
+  }
+
+  @override
+  String get historicPunditEarned0 =>
+      '大会で最も強いチームで、その通りのプレーをした。騒ぎもなく、運も要らなかった。王者だ。';
+
+  @override
+  String get historicPunditEarned1 => '優勝候補であることは重荷だ。このチームはそれを重さなどないかのように背負った。';
+
+  @override
+  String get historicPunditSurprise0 =>
+      '正直に言うと、予想していなかった。準々決勝で敗退すると読んでいた。外れてこんなに嬉しかったことはない。';
+
+  @override
+  String get historicPunditSurprise1 =>
+      '組織的で、勇敢で、大事な場面では容赦がなかった。運ではない、これがチームだ。';
+
+  @override
+  String get historicPunditSurprise2 =>
+      'ビッグネームたちはなぜだと首をかしげながら帰るだろう。答えはあのロッカールームにある。';
+
+  @override
+  String get historicPunditFairytale0 => 'この競技を30年取材してきたが、こんな光景は見たことがない。';
+
+  @override
+  String get historicPunditFairytale1 =>
+      '専門家も、予測モデルも、ブックメーカーも、皆ノーと言った。このチームは毎回イエスと答えた。';
+
+  @override
+  String get historicPunditFairytale2 =>
+      '今夜は戦術ボードのことは忘れよう。これは信じる力だった。純粋で、シンプルで、美しかった。';
+
+  @override
+  String get historicPunditFairytale3 =>
+      'どこかでこれを見た子どもが、サッカー選手になると決めた。それこそが本当のトロフィーだ。';
+
+  @override
+  String get historicParadeEarned => 'オープンバス、人で埋まった広場、歌声。国は期待どおりの王者を祝っている。';
+
+  @override
+  String get historicParadeSurprise =>
+      'バスはほとんど進めなかった。国中が、信じることさえできなかったチームに感謝しに集まった。';
+
+  @override
+  String get historicParadeFairytale =>
+      '誰も仕事に行かなかった。パレードは6時間続き、広場は夜明けには満員で、歌声はそれ以来やんでいない。';
+
+  @override
+  String yTrophyFairytale0(String competition) {
+    return '俺たちが王者だ。$competition。駐車場で泣いてるけど気にしない。';
+  }
+
+  @override
+  String yTrophyFairytale1(String competition) {
+    return '孫に伝えよう。みんなに伝えよう。$competitionを制したんだ。';
+  }
+
+  @override
+  String yTrophyFairytale2(String competition) {
+    return 'もう一度読んでくれ。俺たち。$competitionの覇者。何度も読み返してしまう。';
+  }
+
+  @override
+  String yTrophyFairytale3(String competition) {
+    return '誰も俺たちに期待していなかった。$competitionのトロフィーは俺たちのものだ。サッカーって最高だ。';
+  }
+
+  @override
+  String yTrophyFairytale4(String competition) {
+    return 'グループリーグ敗退と言った。大声で言った。こんなに外れて嬉しいのは初めてだ。$competition: 王者。';
+  }
+
+  @override
+  String yTrophyFairytale5(String competition) {
+    return '30年このチームに文句を言い続けてきたら、$competitionを勝ち取りやがった。これから何に文句を言えばいいんだ?';
+  }
+
+  @override
+  String get achFairytale => 'おとぎ話';
+
+  @override
+  String get achFairytaleDesc => '誰もチームに期待していなかったタイトルを獲得する。';
 }

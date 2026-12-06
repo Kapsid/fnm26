@@ -21627,4 +21627,200 @@ class AppLocalizationsId extends AppLocalizations {
   String deptEffectPercent(int value) {
     return '$value%';
   }
+
+  @override
+  String get historicTitle => 'MOMEN BERSEJARAH';
+
+  @override
+  String get historicTierEarned => 'Layak';
+
+  @override
+  String get historicTierSurprise => 'Kejutan';
+
+  @override
+  String get historicTierFairytale => 'Dongeng';
+
+  @override
+  String historicFinalLine(String score, String opponent) {
+    return 'Final: $score melawan $opponent';
+  }
+
+  @override
+  String historicFinalLinePens(String score, String opponent) {
+    return 'Final: $score melawan $opponent, menang adu penalti';
+  }
+
+  @override
+  String historicFactField(int position, int size) {
+    return 'Peringkat $position dari $size tim sebelum turnamen';
+  }
+
+  @override
+  String historicFactGiants(int count) {
+    return 'Lawan berperingkat lebih tinggi yang dikalahkan: $count';
+  }
+
+  @override
+  String historicFactFirstTitle(String competition) {
+    return 'Gelar pertama dalam sejarah: $competition';
+  }
+
+  @override
+  String get historicFactFirstMajor =>
+      'Gelar besar pertama dalam sejarah negara';
+
+  @override
+  String historicFactBoard(int points) {
+    return 'Kepercayaan dewan +$points';
+  }
+
+  @override
+  String get historicFrontPages => 'HALAMAN DEPAN';
+
+  @override
+  String historicSwipe(int index, int count) {
+    return '$index / $count · GESER';
+  }
+
+  @override
+  String get historicPundits => 'PARA PENGAMAT';
+
+  @override
+  String get historicFans => 'PARA SUPORTER';
+
+  @override
+  String historicHeadlineEarned(String nation) {
+    return 'Tugas tuntas: gelar jatuh ke $nation';
+  }
+
+  @override
+  String historicStandfirstEarned(String competition) {
+    return 'Sang favorit memikul harapan seluruh negeri sampai akhir. $competition mendapat juara yang memang ditunggu semua orang.';
+  }
+
+  @override
+  String historicHeadlineSurprise(String nation) {
+    return 'Tamu tak diundang merebut gelar: $nation';
+  }
+
+  @override
+  String historicStandfirstSurprise(String competition) {
+    return 'Tak ada yang menjagokan mereka menjuarai $competition. Kini tak ada yang akan melupakan mereka.';
+  }
+
+  @override
+  String historicHeadlineFairytale1(String nation) {
+    return '$nation: JUARA. CUBIT DIRIMU.';
+  }
+
+  @override
+  String get historicStandfirstFairytale1 =>
+      'Pria dewasa menangis, orang asing berpelukan di jalan, dan trofi yang tak berani diimpikan siapa pun.';
+
+  @override
+  String historicHeadlineFairytale2(String nation) {
+    return 'Malam terbesar dalam sejarah sepak bola $nation';
+  }
+
+  @override
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  ) {
+    return 'Peringkat $position dari $size sebelum peluit pertama, mereka mengalahkan tim yang lebih kuat satu per satu dan pulang membawa gelar $competition.';
+  }
+
+  @override
+  String get historicHeadlineFairytale3 => 'Sepak bola punya dongeng baru';
+
+  @override
+  String historicStandfirstFairytale3(String nation) {
+    return 'Pelatih di mana pun akan mempelajari bagaimana itu terjadi. Suporter di mana pun akan mengenangnya begitu saja. $nation, selamanya.';
+  }
+
+  @override
+  String get historicPunditEarned0 =>
+      'Mereka tim terbaik di turnamen dan bermain seperti itu. Tanpa drama, tanpa butuh keberuntungan. Juara.';
+
+  @override
+  String get historicPunditEarned1 =>
+      'Menjadi favorit itu beban. Tim ini memikulnya seolah tak ada beratnya.';
+
+  @override
+  String get historicPunditSurprise0 =>
+      'Jujur saja, saya tidak melihat ini datang. Saya kira mereka tersingkir di perempat final. Saya tak pernah sesenang ini salah tebak.';
+
+  @override
+  String get historicPunditSurprise1 =>
+      'Terorganisir, berani, dan kejam saat dibutuhkan. Itu bukan keberuntungan, itu sebuah tim.';
+
+  @override
+  String get historicPunditSurprise2 =>
+      'Nama-nama besar akan pulang sambil bertanya-tanya bagaimana. Jawabannya ada di ruang ganti itu.';
+
+  @override
+  String get historicPunditFairytale0 =>
+      'Saya sudah meliput olahraga ini tiga puluh tahun. Saya belum pernah melihat yang seperti ini.';
+
+  @override
+  String get historicPunditFairytale1 =>
+      'Setiap pakar, setiap model, setiap bandar bilang tidak. Tim ini bilang ya, setiap kali.';
+
+  @override
+  String get historicPunditFairytale2 =>
+      'Lupakan papan taktik malam ini. Ini soal keyakinan, murni dan sederhana, dan itu indah.';
+
+  @override
+  String get historicPunditFairytale3 =>
+      'Di suatu tempat seorang anak menonton ini dan memutuskan menjadi pesepak bola. Itulah trofi yang sebenarnya.';
+
+  @override
+  String get historicParadeEarned =>
+      'Bus atap terbuka, alun-alun penuh sesak, nyanyian: negeri ini merayakan juara yang memang diharapkannya.';
+
+  @override
+  String get historicParadeSurprise =>
+      'Bus nyaris tak bisa bergerak. Seluruh negeri turun ke jalan untuk berterima kasih kepada tim yang tak berani mereka percayai.';
+
+  @override
+  String get historicParadeFairytale =>
+      'Tak ada yang masuk kerja. Pawai berlangsung enam jam, alun-alun penuh sejak subuh, dan nyanyian belum berhenti sejak itu.';
+
+  @override
+  String yTrophyFairytale0(String competition) {
+    return 'KITA JUARA. $competition. Aku menangis di tempat parkir dan aku tidak peduli.';
+  }
+
+  @override
+  String yTrophyFairytale1(String competition) {
+    return 'Ceritakan pada cucu kalian. Ceritakan pada semua orang. Kita juara $competition.';
+  }
+
+  @override
+  String yTrophyFairytale2(String competition) {
+    return 'Baca lagi. Kita. Juara $competition. Aku tidak bisa berhenti membacanya.';
+  }
+
+  @override
+  String yTrophyFairytale3(String competition) {
+    return 'Tak ada yang memberi kita peluang. Trofi $competition milik kita. Sepak bola, betapa indahnya kamu.';
+  }
+
+  @override
+  String yTrophyFairytale4(String competition) {
+    return 'Aku bilang fase grup. Aku bilang keras-keras. Tak pernah sesenang ini salah besar. $competition: JUARA.';
+  }
+
+  @override
+  String yTrophyFairytale5(String competition) {
+    return 'Tiga puluh tahun aku menggerutu soal tim ini, lalu mereka menjuarai $competition. Sekarang aku menggerutu soal apa?';
+  }
+
+  @override
+  String get achFairytale => 'Dongeng';
+
+  @override
+  String get achFairytaleDesc =>
+      'Menangi gelar yang tak pernah diyakini siapa pun bisa diraih timmu.';
 }

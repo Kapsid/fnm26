@@ -21916,4 +21916,201 @@ class AppLocalizationsFr extends AppLocalizations {
   String deptEffectPercent(int value) {
     return '$value %';
   }
+
+  @override
+  String get historicTitle => 'MOMENT HISTORIQUE';
+
+  @override
+  String get historicTierEarned => 'Mérité';
+
+  @override
+  String get historicTierSurprise => 'Surprise';
+
+  @override
+  String get historicTierFairytale => 'Conte de fées';
+
+  @override
+  String historicFinalLine(String score, String opponent) {
+    return 'Finale : $score contre $opponent';
+  }
+
+  @override
+  String historicFinalLinePens(String score, String opponent) {
+    return 'Finale : $score contre $opponent, victoire aux tirs au but';
+  }
+
+  @override
+  String historicFactField(int position, int size) {
+    return 'Classé ${position}e sur $size au départ';
+  }
+
+  @override
+  String historicFactGiants(int count) {
+    return 'Adversaires mieux classés battus en route : $count';
+  }
+
+  @override
+  String historicFactFirstTitle(String competition) {
+    return 'Premier titre de l’histoire : $competition';
+  }
+
+  @override
+  String get historicFactFirstMajor =>
+      'Premier grand titre de l’histoire du pays';
+
+  @override
+  String historicFactBoard(int points) {
+    return 'Confiance de la direction +$points';
+  }
+
+  @override
+  String get historicFrontPages => 'UNES';
+
+  @override
+  String historicSwipe(int index, int count) {
+    return '$index / $count · BALAYEZ';
+  }
+
+  @override
+  String get historicPundits => 'LES CONSULTANTS';
+
+  @override
+  String get historicFans => 'LES SUPPORTERS';
+
+  @override
+  String historicHeadlineEarned(String nation) {
+    return 'Mission accomplie : le titre revient à $nation';
+  }
+
+  @override
+  String historicStandfirstEarned(String competition) {
+    return 'Les favoris ont porté les attentes de tout un pays jusqu’au bout. $competition a exactement le vainqueur que tout le monde attendait.';
+  }
+
+  @override
+  String historicHeadlineSurprise(String nation) {
+    return 'Les trouble-fête raflent le titre : $nation';
+  }
+
+  @override
+  String historicStandfirstSurprise(String competition) {
+    return 'Personne ne les voyait gagner $competition. Personne ne les oubliera désormais.';
+  }
+
+  @override
+  String historicHeadlineFairytale1(String nation) {
+    return '$nation : CHAMPIONS. PINCEZ-VOUS !';
+  }
+
+  @override
+  String get historicStandfirstFairytale1 =>
+      'Des hommes en larmes, des inconnus qui s’embrassent dans la rue, et un trophée dont personne n’osait rêver.';
+
+  @override
+  String historicHeadlineFairytale2(String nation) {
+    return 'La plus grande nuit de l’histoire du football de $nation';
+  }
+
+  @override
+  String historicStandfirstFairytale2(
+    String competition,
+    int position,
+    int size,
+  ) {
+    return 'Classés ${position}e sur $size avant le coup d’envoi, ils ont battu plus forts qu’eux un par un et sont repartis avec le titre de $competition.';
+  }
+
+  @override
+  String get historicHeadlineFairytale3 =>
+      'Le football tient un nouveau conte de fées';
+
+  @override
+  String historicStandfirstFairytale3(String nation) {
+    return 'Partout, les entraîneurs étudieront comment ils ont fait. Partout, les supporters s’en souviendront, tout simplement. $nation, pour toujours.';
+  }
+
+  @override
+  String get historicPunditEarned0 =>
+      'C’était la meilleure équipe du tournoi et elle a joué comme telle. Pas de drame, pas besoin de chance. Champions.';
+
+  @override
+  String get historicPunditEarned1 =>
+      'Être favori, c’est un poids. Ce groupe l’a porté comme s’il ne pesait rien.';
+
+  @override
+  String get historicPunditSurprise0 =>
+      'Je vais être honnête, je ne l’ai pas vu venir. Je les voyais sortir en quarts. Je n’ai jamais été aussi heureux de me tromper.';
+
+  @override
+  String get historicPunditSurprise1 =>
+      'Organisés, courageux et impitoyables quand il le fallait. Ce n’est pas de la chance, c’est une équipe.';
+
+  @override
+  String get historicPunditSurprise2 =>
+      'Les grands noms rentreront chez eux en se demandant comment. La réponse est dans ce vestiaire.';
+
+  @override
+  String get historicPunditFairytale0 =>
+      'Je couvre ce sport depuis trente ans. Je n’ai jamais rien vu de pareil.';
+
+  @override
+  String get historicPunditFairytale1 =>
+      'Chaque expert, chaque modèle, chaque bookmaker disait non. Cette équipe a dit oui, à chaque fois.';
+
+  @override
+  String get historicPunditFairytale2 =>
+      'Oubliez les tableaux tactiques ce soir. C’était de la foi, tout simplement, et c’était magnifique.';
+
+  @override
+  String get historicPunditFairytale3 =>
+      'Quelque part, un enfant a regardé ça et a décidé de devenir footballeur. Voilà le vrai trophée.';
+
+  @override
+  String get historicParadeEarned =>
+      'Le bus à impériale, la place noire de monde, les chants : le pays fête les champions qu’il attendait.';
+
+  @override
+  String get historicParadeSurprise =>
+      'Le bus avançait à peine. Tout le pays est sorti remercier une équipe en laquelle il n’osait pas croire.';
+
+  @override
+  String get historicParadeFairytale =>
+      'Personne n’est allé travailler. Le défilé a duré six heures, la place était pleine dès l’aube et on n’a pas arrêté de chanter depuis.';
+
+  @override
+  String yTrophyFairytale0(String competition) {
+    return 'ON EST CHAMPIONS. $competition. Je pleure sur un parking et je m’en fiche.';
+  }
+
+  @override
+  String yTrophyFairytale1(String competition) {
+    return 'Dites-le à vos petits-enfants. Dites-le à tout le monde. On a gagné $competition.';
+  }
+
+  @override
+  String yTrophyFairytale2(String competition) {
+    return 'Relisez ça. Nous. Vainqueurs de $competition. Je n’arrive pas à arrêter de le relire.';
+  }
+
+  @override
+  String yTrophyFairytale3(String competition) {
+    return 'Personne ne nous donnait une chance. Le trophée de $competition est à nous. Le football, quelle merveille.';
+  }
+
+  @override
+  String yTrophyFairytale4(String competition) {
+    return 'J’avais dit phase de groupes. Je l’avais dit fort. Jamais été aussi content de me tromper. $competition : CHAMPIONS.';
+  }
+
+  @override
+  String yTrophyFairytale5(String competition) {
+    return 'Trente ans que je râle contre cette équipe et ils gagnent $competition. Je vais râler contre quoi, maintenant ?';
+  }
+
+  @override
+  String get achFairytale => 'Conte de fées';
+
+  @override
+  String get achFairytaleDesc =>
+      'Gagnez un titre que personne ne croyait possible pour votre équipe.';
 }
