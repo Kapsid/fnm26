@@ -19960,11 +19960,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get youthNoForm => 'Κανένας αγώνας ακόμη';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return 'Η ομάδα $team είναι $count πάνω από το όριο. Πατήστε για αποδέσμευση παικτών';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'Επόμενοι αγώνες';
 
   @override
@@ -20007,15 +20002,24 @@ class AppLocalizationsEl extends AppLocalizations {
   String get youthReleaseForSenior => 'Παραχώρηση στην πρώτη ομάδα: πάντα';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'Είστε $count πάνω από το όριο. Αποδεσμεύστε παίκτες για να επιστρέψετε σε αυτό.';
+  String get youthFilterAll => 'Όλοι';
+
+  @override
+  String get youthPoolKeep => 'Κράτα';
+
+  @override
+  String get youthPoolKept => 'Κρατείται';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'Ο προπονητής κρατά το ρόστερ στους $max, αφήνοντας όσους αξιολογεί χαμηλότερα. Οι παίκτες που κρατάς δεν αποδεσμεύονται ποτέ.';
   }
 
   @override
-  String get youthFilterSuggested => 'Προτείνονται για αποδέσμευση';
+  String get youthPoolReleasedTitle => 'Αποδεσμεύτηκαν φέτος';
 
   @override
-  String get youthFilterAll => 'Όλοι';
+  String get youthPoolOpen => 'Άνοιγμα ρόστερ';
 
   @override
   String get youthFilterMovingUp => 'Ανεβαίνουν στην Κ-21';
@@ -20025,11 +20029,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get youthUndo => 'Αναίρεση';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'Αποδεσμεύστε άλλους $count';
-  }
 
   @override
   String youthRowAge(int age) {

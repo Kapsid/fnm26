@@ -19880,11 +19880,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get youthNoForm => 'Wala pang laro';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return 'Lampas ng $count sa limit ang $team pool. I-tap para magpakawala ng manlalaro';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'Mga susunod na laro';
 
   @override
@@ -19928,15 +19923,24 @@ class AppLocalizationsFil extends AppLocalizations {
   String get youthReleaseForSenior => 'Ibigay sa senior team: palagi';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'Lampas ka ng $count sa limit. Magpakawala ng manlalaro para bumalik sa loob nito.';
+  String get youthFilterAll => 'Lahat';
+
+  @override
+  String get youthPoolKeep => 'Panatilihin';
+
+  @override
+  String get youthPoolKept => 'Pinanatili';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'Pinananatili ng coach ang grupo sa $max, at pinakakawalan ang mga pinakamababa sa tingin niya. Hindi kailanman pakakawalan ang mga manlalarong pinanatili mo.';
   }
 
   @override
-  String get youthFilterSuggested => 'Mungkahing pakawalan';
+  String get youthPoolReleasedTitle => 'Pinakawalan ngayong taon';
 
   @override
-  String get youthFilterAll => 'Lahat';
+  String get youthPoolOpen => 'Buksan ang grupo';
 
   @override
   String get youthFilterMovingUp => 'Aakyat sa U-21';
@@ -19946,11 +19950,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get youthUndo => 'I-undo';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'Magpakawala pa ng $count';
-  }
 
   @override
   String youthRowAge(int age) {

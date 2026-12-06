@@ -18,7 +18,6 @@ import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
-import 'package:fnm/features/squad/youth_pool_hub_card.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
@@ -353,8 +352,8 @@ void main() {
     });
   }
 
-  testWidgets('the hub load review: the over-cap card shows, the sheet '
-      'releases, the card goes', (tester) async {
+  testWidgets('the December step: the coach trims the pools on the hub '
+      'load, no over-cap card, a message to the pool', (tester) async {
     final save = await seedSave(tester, nationId: czechia);
     final c = save.container;
     final id = save.careerId;
@@ -384,36 +383,42 @@ void main() {
       await tester.tap(next.first);
       await settle(tester);
     }
-    final card = find.byKey(YouthPoolOverHubCard.cardKey(TeamLevel.u21));
-    await tester.scrollUntilVisible(
-      card,
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(card, findsOneWidget);
-    await tester.tap(card);
-    await settle(tester);
-    expect(
-      c.read(routerProvider).state.uri.path,
-      Routes.youthPool,
-    );
-    // Suggested: as many as the pool is over, weakest first.
-    final suggested = rowIds();
-    expect(suggested, isNotEmpty);
-    for (final pid in suggested) {
-      final toggle = find.byKey(Key('youthPool.toggle.$pid'));
-      await tester.ensureVisible(toggle);
-      await tester.tap(toggle);
-      await tester.pump();
-    }
-    await tester.tap(find.byKey(const Key('youthPool.confirm')));
-    await settle(tester);
-    expect(tester.takeException(), isNull);
+    // No over-cap card, for either side.
+    expect(find.byKey(const Key('hub.youthPoolOver.u21')), findsNothing);
+    expect(find.byKey(const Key('hub.youthPoolOver.u19')), findsNothing);
+    expect(find.textContaining('over the cap'), findsNothing);
+    // Off the hub before reading the repos in the real zone.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
     await tester.runAsync(() async {
-      expect(await releasedMarks(save), containsAll(suggested));
+      // The hub load's sync trimmed this year's pools (the providers the
+      // hub built in the test's zone are not read again here: the repos
+      // say what happened, `youth_onboarding_test` checks the pools).
+      final cutThisYear = {
+        for (final m
+            in await c
+                .read(youthTeamRepositoryProvider)
+                .marks(id, kind: YouthMarkKind.released))
+          if (m.agingYear == 1) m.teamId,
+      };
+      // Czechia's pools both go over at the step.
+      expect(cutThisYear, {
+        TeamId.of(czechia, TeamLevel.u21),
+        TeamId.of(czechia, TeamLevel.u19),
+      });
+      // Each side trimmed this year has its one message, linking to it.
+      final linked = [
+        for (final m
+            in await c.read(competitionRepositoryProvider).messages(id))
+          ?youthCutLevelOf(m.spec),
+      ];
+      for (final teamId in cutThisYear) {
+        expect(
+          linked.where((l) => TeamId.of(czechia, l) == teamId),
+          hasLength(1),
+        );
+      }
     });
-    // Back on the hub, the U-21 is within its maximum: no card.
-    expect(c.read(routerProvider).state.uri.path, Routes.hub);
-    expect(card, findsNothing);
+    await finish(tester, save);
   });
 }

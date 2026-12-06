@@ -19850,11 +19850,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get youthNoForm => 'Ingen kampe endnu';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return '$team-truppen er $count over grænsen. Tryk for at afgive spillere';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'Næste kampe';
 
   @override
@@ -19898,15 +19893,24 @@ class AppLocalizationsDa extends AppLocalizations {
   String get youthReleaseForSenior => 'Afgiv til A-landsholdet: altid';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'Du er $count over grænsen. Afgiv spillere for at komme under den.';
+  String get youthFilterAll => 'Alle';
+
+  @override
+  String get youthPoolKeep => 'Behold';
+
+  @override
+  String get youthPoolKept => 'Beholdt';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'Træneren holder truppen på $max og lader dem gå, han vurderer lavest. Spillere, du beholder, frigives aldrig.';
   }
 
   @override
-  String get youthFilterSuggested => 'Foreslået afgivet';
+  String get youthPoolReleasedTitle => 'Frigivet i år';
 
   @override
-  String get youthFilterAll => 'Alle';
+  String get youthPoolOpen => 'Åbn truppen';
 
   @override
   String get youthFilterMovingUp => 'Rykker op til U21';
@@ -19916,11 +19920,6 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get youthUndo => 'Fortryd';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'Afgiv $count mere';
-  }
 
   @override
   String youthRowAge(int age) {

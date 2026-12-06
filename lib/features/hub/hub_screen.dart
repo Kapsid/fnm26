@@ -48,7 +48,6 @@ import 'package:fnm/features/onboarding/tour_providers.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/squad/youth_match_prompts.dart';
-import 'package:fnm/features/squad/youth_pool_hub_card.dart';
 import 'package:fnm/features/squad/youth_window_card.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
@@ -435,8 +434,6 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                   // A save from before ages: the one-time, skippable question.
                   // Under the event button, so it never stands before Continue.
                   ManagerAgeQuestionCard(careerId: careerId, gapAbove: true),
-                  // A youth pool the manager runs, over its maximum (1.2.0).
-                  YouthPoolOverHubCard(careerId: careerId, gapAbove: true),
                   // A youth match waiting for him: take it over or let the
                   // assistant play it; and the coach's reports, if he asked.
                   YouthPendingMatchCard(careerId: careerId, gapAbove: true),

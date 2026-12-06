@@ -3,10 +3,12 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
+import 'package:fnm/features/squad/youth_pool_service.dart';
 
 import '../../helpers/fixtures.dart';
 
@@ -103,6 +105,32 @@ void main() {
     final avgPool =
         pool.map((x) => x.overall).reduce((a, b) => a + b) / pool.length;
     expect(avgCut, lessThan(avgPool));
+  });
+
+  test("the auto-trim's message names its side; the trim seed is per side "
+      'and year', () {
+    String spec(List<Object> args) => encodeMessageSpec(
+      title: MsgText(MsgKey.msgYouthCoachCutTitle, args),
+    );
+    expect(youthCutLevelOf(spec(['U-21', 'u21'])), TeamLevel.u21);
+    expect(youthCutLevelOf(spec(['U-19', 'u19'])), TeamLevel.u19);
+    // A coach cut filed before the link: no level, no link.
+    expect(youthCutLevelOf(spec(['U-19'])), isNull);
+    expect(youthCutLevelOf(null), isNull);
+    final u21 = TeamId.of(12, TeamLevel.u21);
+    final u19 = TeamId.of(12, TeamLevel.u19);
+    expect(
+      YouthPoolService.trimSeed(7, u21, 1),
+      isNot(YouthPoolService.trimSeed(7, u19, 1)),
+    );
+    expect(
+      YouthPoolService.trimSeed(7, u21, 1),
+      isNot(YouthPoolService.trimSeed(7, u21, 2)),
+    );
+    expect(
+      YouthPoolService.trimSeed(7, u21, 1),
+      YouthPoolService.trimSeed(7, u21, 1),
+    );
   });
 
   test('nothing is cut within the maximum', () {

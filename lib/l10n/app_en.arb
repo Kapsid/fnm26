@@ -30553,18 +30553,6 @@
   "@youthNoForm": {
     "description": "Youth team card: no results to show yet."
   },
-  "youthPoolOverWarning": "{team} pool is {count} over the cap. Tap to release players",
-  "@youthPoolOverWarning": {
-    "description": "Youth hub warning row: a pool over its maximum.",
-    "placeholders": {
-      "team": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "youthNextMatchesTitle": "Next matches",
   "@youthNextMatchesTitle": {
     "description": "Youth hub heading: the coming fixtures of every side."
@@ -30623,22 +30611,34 @@
   "@youthReleaseForSenior": {
     "description": "Youth team page: senior call-ups always come first (fixed)."
   },
-  "youthPoolOverBanner": "You're {count} over the cap. Release players to get back within it.",
-  "@youthPoolOverBanner": {
-    "description": "Pool screen banner.",
+  "youthFilterAll": "All",
+  "@youthFilterAll": {
+    "description": "Pool screen filter."
+  },
+  "youthPoolKeep": "Keep",
+  "@youthPoolKeep": {
+    "description": "Pool screen row button: keep a player, so the coach never releases him (marks him a priority player)."
+  },
+  "youthPoolKept": "Kept",
+  "@youthPoolKept": {
+    "description": "Pool screen row button, on: a kept (priority) player; tap to stop keeping him."
+  },
+  "youthPoolTrimNote": "The coach keeps the pool at {max}, letting go of the players he rates lowest. Players you keep are never released.",
+  "@youthPoolTrimNote": {
+    "description": "Pool screen note: the youth coach trims the pool to its maximum by himself.",
     "placeholders": {
-      "count": {
+      "max": {
         "type": "int"
       }
     }
   },
-  "youthFilterSuggested": "Suggested to release",
-  "@youthFilterSuggested": {
-    "description": "Pool screen filter."
+  "youthPoolReleasedTitle": "Released this year",
+  "@youthPoolReleasedTitle": {
+    "description": "Pool screen heading: the players released from this pool in the current year (final)."
   },
-  "youthFilterAll": "All",
-  "@youthFilterAll": {
-    "description": "Pool screen filter."
+  "youthPoolOpen": "Open the pool",
+  "@youthPoolOpen": {
+    "description": "Inbox message button: open the youth pool screen after the coach's trim."
   },
   "youthFilterMovingUp": "Moving up to U-21",
   "@youthFilterMovingUp": {
@@ -30651,15 +30651,6 @@
   "youthUndo": "Undo",
   "@youthUndo": {
     "description": "Pool screen row button: keep a player marked for release."
-  },
-  "youthReleaseMore": "Release {count} more",
-  "@youthReleaseMore": {
-    "description": "Pool screen button while still over the cap.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "youthRowAge": "Age {age}",
   "@youthRowAge": {

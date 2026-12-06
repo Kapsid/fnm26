@@ -19132,11 +19132,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get youthNoForm => 'まだ試合なし';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return '$teamプールが上限を$count人超過。タップして選手を外す';
-  }
-
-  @override
   String get youthNextMatchesTitle => '次の試合';
 
   @override
@@ -19177,15 +19172,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get youthReleaseForSenior => 'A代表への招集優先: 常に';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return '上限を$count人超えています。選手を外して上限内に戻してください。';
+  String get youthFilterAll => 'すべて';
+
+  @override
+  String get youthPoolKeep => '残す';
+
+  @override
+  String get youthPoolKept => '残留';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'コーチは候補を$max人に保ち、評価の低い選手から放出します。あなたが残した選手は放出されません。';
   }
 
   @override
-  String get youthFilterSuggested => '放出候補';
+  String get youthPoolReleasedTitle => '今年の放出';
 
   @override
-  String get youthFilterAll => 'すべて';
+  String get youthPoolOpen => '候補を開く';
 
   @override
   String get youthFilterMovingUp => 'U-21へ昇格';
@@ -19195,11 +19199,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get youthUndo => '元に戻す';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'あと$count人外す';
-  }
 
   @override
   String youthRowAge(int age) {

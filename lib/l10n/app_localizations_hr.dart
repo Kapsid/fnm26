@@ -20184,11 +20184,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get youthNoForm => 'Još nema utakmica';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return 'Skupina $team je $count iznad granice. Dodirnite za otpuštanje igrača';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'Sljedeće utakmice';
 
   @override
@@ -20231,15 +20226,24 @@ class AppLocalizationsHr extends AppLocalizations {
   String get youthReleaseForSenior => 'Ustupanje A-reprezentaciji: uvijek';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'Iznad granice ste za $count. Otpustite igrače da se vratite unutar nje.';
+  String get youthFilterAll => 'Svi';
+
+  @override
+  String get youthPoolKeep => 'Zadrži';
+
+  @override
+  String get youthPoolKept => 'Zadržan';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'Trener drži skupinu na $max i pušta one koje najniže ocjenjuje. Igrači koje zadržite nikad neće biti otpušteni.';
   }
 
   @override
-  String get youthFilterSuggested => 'Prijedlog za otpuštanje';
+  String get youthPoolReleasedTitle => 'Otpušteni ove godine';
 
   @override
-  String get youthFilterAll => 'Svi';
+  String get youthPoolOpen => 'Otvori skupinu';
 
   @override
   String get youthFilterMovingUp => 'Prelaze u U-21';
@@ -20249,11 +20253,6 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get youthUndo => 'Poništi';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'Otpustite još $count';
-  }
 
   @override
   String youthRowAge(int age) {

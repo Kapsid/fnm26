@@ -19926,11 +19926,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get youthNoForm => 'Ei vielä otteluita';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return '$team-ryhmä on $count yli rajan. Napauta vapauttaaksesi pelaajia';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'Seuraavat ottelut';
 
   @override
@@ -19974,15 +19969,24 @@ class AppLocalizationsFi extends AppLocalizations {
   String get youthReleaseForSenior => 'Luovutus A-maajoukkueelle: aina';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'Olet $count yli rajan. Vapauta pelaajia päästäksesi sen alle.';
+  String get youthFilterAll => 'Kaikki';
+
+  @override
+  String get youthPoolKeep => 'Pidä';
+
+  @override
+  String get youthPoolKept => 'Pidetty';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'Valmentaja pitää ryhmän $max pelaajassa ja päästää lähtemään ne, jotka hän arvioi heikoimmiksi. Pitämiäsi pelaajia ei koskaan vapauteta.';
   }
 
   @override
-  String get youthFilterSuggested => 'Ehdotetut vapautettavat';
+  String get youthPoolReleasedTitle => 'Vapautetut tänä vuonna';
 
   @override
-  String get youthFilterAll => 'Kaikki';
+  String get youthPoolOpen => 'Avaa ryhmä';
 
   @override
   String get youthFilterMovingUp => 'Siirtyvät U21-ryhmään';
@@ -19992,11 +19996,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get youthUndo => 'Kumoa';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'Vapauta vielä $count';
-  }
 
   @override
   String youthRowAge(int age) {

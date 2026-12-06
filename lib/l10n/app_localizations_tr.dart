@@ -19763,11 +19763,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get youthNoForm => 'Henüz maç yok';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return '$team havuzu sınırı $count aşıyor. Oyuncu bırakmak için dokunun';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'Sıradaki maçlar';
 
   @override
@@ -19811,15 +19806,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get youthReleaseForSenior => 'A takıma bırak: her zaman';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'Sınırı $count aşıyorsunuz. Sınırın altına inmek için oyuncu bırakın.';
+  String get youthFilterAll => 'Tümü';
+
+  @override
+  String get youthPoolKeep => 'Tut';
+
+  @override
+  String get youthPoolKept => 'Tutuldu';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'Antrenör havuzu $max oyuncuda tutar ve en düşük değerlendirdiklerini serbest bırakır. Tuttuğun oyuncular asla serbest bırakılmaz.';
   }
 
   @override
-  String get youthFilterSuggested => 'Bırakılması önerilen';
+  String get youthPoolReleasedTitle => 'Bu yıl serbest bırakılanlar';
 
   @override
-  String get youthFilterAll => 'Tümü';
+  String get youthPoolOpen => 'Havuzu aç';
 
   @override
   String get youthFilterMovingUp => 'U21\'e yükseliyor';
@@ -19829,11 +19833,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get youthUndo => 'Geri al';
-
-  @override
-  String youthReleaseMore(int count) {
-    return '$count oyuncu daha bırakın';
-  }
 
   @override
   String youthRowAge(int age) {

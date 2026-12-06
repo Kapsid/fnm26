@@ -19697,11 +19697,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get youthNoForm => 'Chưa có trận nào';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return 'Nhóm $team vượt giới hạn $count. Chạm để loại cầu thủ';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'Các trận sắp tới';
 
   @override
@@ -19745,15 +19740,24 @@ class AppLocalizationsVi extends AppLocalizations {
       'Nhường cho đội tuyển quốc gia: luôn luôn';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'Bạn vượt giới hạn $count. Hãy loại cầu thủ để về trong giới hạn.';
+  String get youthFilterAll => 'Tất cả';
+
+  @override
+  String get youthPoolKeep => 'Giữ lại';
+
+  @override
+  String get youthPoolKept => 'Đã giữ';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'HLV giữ nhóm ở mức $max và cho ra đi những cầu thủ ông đánh giá thấp nhất. Cầu thủ bạn giữ lại sẽ không bao giờ bị loại.';
   }
 
   @override
-  String get youthFilterSuggested => 'Đề xuất loại';
+  String get youthPoolReleasedTitle => 'Bị loại năm nay';
 
   @override
-  String get youthFilterAll => 'Tất cả';
+  String get youthPoolOpen => 'Mở nhóm';
 
   @override
   String get youthFilterMovingUp => 'Lên U21';
@@ -19763,11 +19767,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get youthUndo => 'Hoàn tác';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'Loại thêm $count';
-  }
 
   @override
   String youthRowAge(int age) {

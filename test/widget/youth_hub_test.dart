@@ -86,9 +86,13 @@ void main() {
       find.text('${pool.length}/${YouthPools.maxPool(TeamLevel.u19)}'),
       findsOneWidget,
     );
-    if (over > 0) {
-      expect(find.text(enL.youthReleaseMore(over)), findsOneWidget);
-    }
+    // The coach keeps the pool within its maximum himself: no gate, no
+    // count to bring down, a short note instead.
+    expect(over, lessThanOrEqualTo(0));
+    expect(
+      find.text(enL.youthPoolTrimNote(YouthPools.maxPool(TeamLevel.u19))),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const Key('youthPool.filter.all')));
     await tester.pump();
     final weakest = pool.first.id;
@@ -120,6 +124,35 @@ void main() {
     // The pool reads again without them.
     expect(
       find.text('${pool.length - n}/${YouthPools.maxPool(TeamLevel.u19)}'),
+      findsOneWidget,
+    );
+    // Listed under the pool as released this year.
+    await tester.scrollUntilVisible(
+      find.byKey(Key('youthPool.releasedRow.${pool.first.id}')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    // Keeping the next weakest: the coach will never release him, and
+    // there is no release toggle on him.
+    final next = pool[n];
+    final keep = find.byKey(Key('youthPool.keep.${next.id}'));
+    await tester.scrollUntilVisible(
+      keep,
+      -300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(keep);
+    await settle(tester);
+    await tester.runAsync(() async {
+      final marks = await c
+          .read(youthTeamRepositoryProvider)
+          .marks(id, kind: YouthMarkKind.priority);
+      expect({for (final m in marks) m.playerId}, contains(next.id));
+    });
+    await tester.pump();
+    expect(find.byKey(Key('youthPool.toggle.${next.id}')), findsNothing);
+    expect(
+      find.descendant(of: keep, matching: find.text(enL.youthPoolKept)),
       findsOneWidget,
     );
   });

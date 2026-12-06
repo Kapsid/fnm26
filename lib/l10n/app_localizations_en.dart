@@ -19884,11 +19884,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get youthNoForm => 'No matches yet';
 
   @override
-  String youthPoolOverWarning(String team, int count) {
-    return '$team pool is $count over the cap. Tap to release players';
-  }
-
-  @override
   String get youthNextMatchesTitle => 'Next matches';
 
   @override
@@ -19931,15 +19926,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get youthReleaseForSenior => 'Release for the senior side: always';
 
   @override
-  String youthPoolOverBanner(int count) {
-    return 'You\'re $count over the cap. Release players to get back within it.';
+  String get youthFilterAll => 'All';
+
+  @override
+  String get youthPoolKeep => 'Keep';
+
+  @override
+  String get youthPoolKept => 'Kept';
+
+  @override
+  String youthPoolTrimNote(int max) {
+    return 'The coach keeps the pool at $max, letting go of the players he rates lowest. Players you keep are never released.';
   }
 
   @override
-  String get youthFilterSuggested => 'Suggested to release';
+  String get youthPoolReleasedTitle => 'Released this year';
 
   @override
-  String get youthFilterAll => 'All';
+  String get youthPoolOpen => 'Open the pool';
 
   @override
   String get youthFilterMovingUp => 'Moving up to U-21';
@@ -19949,11 +19953,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get youthUndo => 'Undo';
-
-  @override
-  String youthReleaseMore(int count) {
-    return 'Release $count more';
-  }
 
   @override
   String youthRowAge(int age) {

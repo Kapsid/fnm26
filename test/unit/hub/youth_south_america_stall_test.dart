@@ -22,7 +22,6 @@ import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
-import 'package:fnm/features/squad/youth_pool_hub_card.dart';
 import 'package:fnm/features/squad/youth_side_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
@@ -98,10 +97,10 @@ void main() {
               .valueOrNull!;
       final id = career.id;
 
-      // What the hub keeps alive: the pools' over-cap card, the next youth
+      // What the hub keeps alive: the youth pools, the next youth
       // window, and the senior side's squad.
       final hub = <ProviderSubscription<Object?>>[
-        c.listen(youthPoolsOverProvider(id), (_, _) {}),
+        c.listen(youthPoolsProvider(id), (_, _) {}),
         c.listen(youthWindowProvider(id), (_, _) {}),
         c.listen(youthSquadsProvider(id), (_, _) {}),
         c.listen(squadDataProvider(id), (_, _) {}),
