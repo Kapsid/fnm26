@@ -122,8 +122,11 @@ abstract final class PackCodec {
   /// without the section is written exactly as before.
   static const int classicFormat = 11;
 
-  /// The newest file `format` this build reads.
-  static const int maxFileFormat = classicFormat;
+  /// The newest file `format` this build reads: the Classic Cups section's,
+  /// or the pack's own when that is newer.
+  static const int maxFileFormat = kPackFormatVersion > classicFormat
+      ? kPackFormatVersion
+      : classicFormat;
 
   /// [p] as a `.fnmdb` file, in the oldest format that holds it
   /// ([WorldPack.asWritten]): format 3, which a 1.1.x build without managers
@@ -145,7 +148,10 @@ abstract final class PackCodec {
     }
     final withClassic = !classic.isEmpty;
     final json = jsonEncode({
-      'format': withClassic ? classicFormat : written.formatVersion,
+      // A pack of format 11 on (a deleted game Y account) says so itself.
+      'format': withClassic && written.formatVersion < classicFormat
+          ? classicFormat
+          : written.formatVersion,
       'pack': written.toJson(),
       'trophies': {
         for (final e in trophies.entries) e.key: base64Encode(e.value),
@@ -330,6 +336,8 @@ abstract final class PackCodec {
         p.addedClubs.length > PackRules.addedClubsMax ||
         p.addedSponsors.length > PackRules.addedSponsorsMax ||
         p.addedYAccounts.length > PackRules.addedYMax ||
+        p.removedYAccounts.length > PackRules.removedYMax ||
+        p.removedYAccounts.any((k) => k.length > keyMax) ||
         p.addedReporters.length > PackRules.addedReportersMax ||
         p.addedStadiums.length > PackRules.addedStadiumsMax) {
       return false;

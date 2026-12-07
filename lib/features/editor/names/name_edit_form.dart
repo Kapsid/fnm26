@@ -45,6 +45,7 @@ class NameEditForm extends ConsumerStatefulWidget {
     required this.world,
     this.language,
     this.onDone,
+    this.onDeleted,
     super.key,
   });
 
@@ -66,6 +67,11 @@ class NameEditForm extends ConsumerStatefulWidget {
   static const Key handleKey = Key('editorNames.form.handle');
   static const Key doneKey = Key('editorNames.form.done');
 
+  /// Deletes one of the game's Y accounts (once confirmed), and brings a
+  /// deleted one back.
+  static const Key deleteYKey = Key('editorNames.form.deleteY');
+  static const Key restoreYKey = Key('editorNames.form.restoreY');
+
   final int packId;
   final NameSection section;
   final NameEntry entry;
@@ -79,6 +85,10 @@ class NameEditForm extends ConsumerStatefulWidget {
 
   /// Closes the form (the phone's sheet); null shows no Done button.
   final VoidCallback? onDone;
+
+  /// Told the name of the game Y account just deleted (an undo snackbar
+  /// goes there).
+  final void Function(String name)? onDeleted;
 
   @override
   ConsumerState<NameEditForm> createState() => _NameEditFormState();
@@ -404,6 +414,93 @@ class _NameEditFormState extends ConsumerState<NameEditForm> {
     _mine = ref.read(packEditorProvider(widget.packId)).valueOrNull;
   }
 
+  /// The name the game Y account shows in the database: its main one,
+  /// else the game's.
+  String _shownName(WorldPack pack) =>
+      ActiveWorld.textOrNull(pack.yAccounts[_e.key]) ?? _e.original;
+
+  /// Deletes the game Y account once the player confirms: it posts nowhere
+  /// in a world on this database. One undo step.
+  Future<void> _deleteY() async {
+    final pack = ref.read(packEditorProvider(widget.packId)).valueOrNull;
+    if (pack == null) return;
+    final name = _shownName(pack);
+    if (!await confirmYAccountDelete(context, name)) return;
+    if (!mounted) return;
+    _write((p) => NameEdits.removeY(p, _e.key));
+    _group = Object();
+    widget.onDeleted?.call(name);
+    if (widget.onDone case final done?) {
+      done();
+    } else if (mounted) {
+      setState(() {});
+    }
+  }
+
+  /// Brings the deleted game Y account back. One undo step.
+  void _restoreY() {
+    _write((p) => NameEdits.restoreY(p, _e.key));
+    _group = Object();
+    setState(() {});
+  }
+
+  /// What the form shows for a game Y account the database deletes: that
+  /// it is deleted, and Restore.
+  Widget _deletedY(AppLocalizations l, String? lang, bool changed) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      _Header(
+        entry: _e,
+        section: _section,
+        changed: changed,
+        language: lang,
+      ),
+      const SizedBox(height: AppSpacing.md),
+      Row(
+        children: [
+          const Icon(
+            Icons.delete_outline,
+            size: 18,
+            color: AppColors.onSurfaceVariant,
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Text(
+              l.editorYDeletedNote,
+              style: AppTypography.bodyMedium.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ],
+      ),
+      const SizedBox(height: AppSpacing.md),
+      Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpacing.sm,
+        runSpacing: AppSpacing.sm,
+        children: [
+          OutlinedButton.icon(
+            key: NameEditForm.restoreYKey,
+            onPressed: _restoreY,
+            style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
+            icon: const Icon(Icons.restore),
+            label: Text(l.editorYRestore),
+          ),
+          if (widget.onDone != null)
+            FilledButton(
+              key: NameEditForm.doneKey,
+              onPressed: widget.onDone,
+              style: FilledButton.styleFrom(minimumSize: const Size(96, 44)),
+              child: Text(l.editorNamesDone),
+            ),
+        ],
+      ),
+    ],
+  );
+
   /// Under a language, its own names go ("Use the main name"); under All
   /// languages, everything of the row ("Reset to original").
   void _reset() {
@@ -441,6 +538,10 @@ class _NameEditFormState extends ConsumerState<NameEditForm> {
         nameOverride(_section, pack, _e) != null ||
             languagesOf(_section, pack, _e).isNotEmpty,
     };
+
+    if (_isBuiltInY && NameEdits.isRemovedY(pack, _e.key)) {
+      return _deletedY(l, lang, changed);
+    }
 
     final fields = switch (_section) {
       NameSection.nameLists => _listFields(l),
@@ -523,6 +624,21 @@ class _NameEditFormState extends ConsumerState<NameEditForm> {
                 lang == null ? l.editorNamesReset : l.editorLanguageClear,
               ),
             ),
+            // Deleted under All languages, as an added account is.
+            if (_isBuiltInY && lang == null)
+              OutlinedButton.icon(
+                key: NameEditForm.deleteYKey,
+                onPressed: _deleteY,
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(0, 44),
+                  foregroundColor: AppColors.error,
+                  side: BorderSide(
+                    color: AppColors.error.withValues(alpha: 0.6),
+                  ),
+                ),
+                icon: const Icon(Icons.delete_outline),
+                label: Text(l.editorYDelete),
+              ),
             if (widget.onDone != null)
               FilledButton(
                 key: NameEditForm.doneKey,

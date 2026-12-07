@@ -15891,6 +15891,38 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Fiók törlése';
+
+  @override
+  String get editorYDeleteTitle => 'Törlöd ezt az Y-fiókot?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name többé nem posztol az Y-on. A Visszavonás visszahozza.';
+  }
+
+  @override
+  String get editorYDeleted => 'Törölve';
+
+  @override
+  String get editorYDeletedNote =>
+      'Ez a fiók törölve van, és már nem posztol az Y-on.';
+
+  @override
+  String get editorYRestore => 'Fiók visszaállítása';
+
+  @override
+  String get editorYRestoreAll => 'Összes visszaállítása';
+
+  @override
+  String get editorYRestoredAll => 'Törölt fiókok visszaállítva';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Törölt fiókok: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Egy adatbázis legfeljebb $max klubot adhat hozzá.';
   }

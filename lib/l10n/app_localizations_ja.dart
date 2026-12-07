@@ -15339,6 +15339,37 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'アカウントを削除';
+
+  @override
+  String get editorYDeleteTitle => 'このYアカウントを削除しますか？';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$nameはYに投稿しなくなります。元に戻すで復元できます。';
+  }
+
+  @override
+  String get editorYDeleted => '削除済み';
+
+  @override
+  String get editorYDeletedNote => 'このアカウントは削除されており、Yに投稿しません。';
+
+  @override
+  String get editorYRestore => 'アカウントを復元';
+
+  @override
+  String get editorYRestoreAll => 'すべて復元';
+
+  @override
+  String get editorYRestoredAll => '削除したアカウントを復元しました';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return '削除したアカウント: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return '1つのデータベースで追加できるクラブは最大$maxです。';
   }

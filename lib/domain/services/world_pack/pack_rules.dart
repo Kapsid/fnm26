@@ -188,6 +188,10 @@ abstract final class PackRules {
   /// Sponsors: 100 from 1.1.3 (format 9; 50 before, [kLegacySponsorsMax]).
   static const addedClubsMax = 5000, addedSponsorsMax = 100, addedYMax = 100;
 
+  /// The most of the game's own Y accounts a pack deletes (format 11): far
+  /// more than the game has, and still a bound on a hostile file.
+  static const removedYMax = 200;
+
   /// The most press reporters and stadiums a pack adds (format 6): a press
   /// room several times the game's own, and a few grounds for every nation.
   static const addedReportersMax = 50, addedStadiumsMax = 500;

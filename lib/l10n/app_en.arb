@@ -24450,6 +24450,52 @@
       }
     }
   },
+  "editorYDelete": "Delete account",
+  "@editorYDelete": {
+    "description": "Button on one of the game's own Y accounts in the database editor: deletes it (after a confirmation)."
+  },
+  "editorYDeleteTitle": "Delete this Y account?",
+  "@editorYDeleteTitle": {
+    "description": "Title of the dialog confirming a Y account is deleted in the database editor."
+  },
+  "editorYDeleteBody": "{name} will no longer post on Y. Undo brings it back.",
+  "@editorYDeleteBody": {
+    "description": "Body of the dialog confirming a Y account is deleted. {name} is the account's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorYDeleted": "Deleted",
+  "@editorYDeleted": {
+    "description": "Short tag on a deleted Y account's row in the database editor."
+  },
+  "editorYDeletedNote": "This account is deleted and no longer posts on Y.",
+  "@editorYDeletedNote": {
+    "description": "Shown in the editor form of one of the game's Y accounts that the database deletes."
+  },
+  "editorYRestore": "Restore account",
+  "@editorYRestore": {
+    "description": "Button that brings a deleted Y account back in the database editor."
+  },
+  "editorYRestoreAll": "Restore all",
+  "@editorYRestoreAll": {
+    "description": "Button that brings every deleted Y account back in the database editor."
+  },
+  "editorYRestoredAll": "Deleted accounts restored",
+  "@editorYRestoredAll": {
+    "description": "Snackbar with Undo after every deleted Y account is brought back."
+  },
+  "editorYDeletedCount": "Deleted accounts: {count}",
+  "@editorYDeletedCount": {
+    "description": "Line above the Y account list: how many of the game's accounts the database deletes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "editorAddedClubsFull": "A database can add at most {max} clubs.",
   "@editorAddedClubsFull": {
     "description": "Said when the database has added as many clubs as it may.",

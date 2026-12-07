@@ -15383,6 +15383,37 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => '계정 삭제';
+
+  @override
+  String get editorYDeleteTitle => '이 Y 계정을 삭제할까요?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name은(는) 더 이상 Y에 게시하지 않습니다. 실행 취소로 되돌릴 수 있습니다.';
+  }
+
+  @override
+  String get editorYDeleted => '삭제됨';
+
+  @override
+  String get editorYDeletedNote => '이 계정은 삭제되어 더 이상 Y에 게시하지 않습니다.';
+
+  @override
+  String get editorYRestore => '계정 복원';
+
+  @override
+  String get editorYRestoreAll => '모두 복원';
+
+  @override
+  String get editorYRestoredAll => '삭제된 계정을 복원했습니다';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return '삭제된 계정: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return '데이터베이스에는 클럽을 최대 $max개까지 추가할 수 있습니다.';
   }

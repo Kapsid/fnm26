@@ -15637,6 +15637,37 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'ลบบัญชี';
+
+  @override
+  String get editorYDeleteTitle => 'ลบบัญชี Y นี้ใช่ไหม';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name จะไม่โพสต์บน Y อีกต่อไป เลิกทำเพื่อนำกลับมาได้';
+  }
+
+  @override
+  String get editorYDeleted => 'ลบแล้ว';
+
+  @override
+  String get editorYDeletedNote => 'บัญชีนี้ถูกลบแล้วและไม่โพสต์บน Y อีกต่อไป';
+
+  @override
+  String get editorYRestore => 'กู้คืนบัญชี';
+
+  @override
+  String get editorYRestoreAll => 'กู้คืนทั้งหมด';
+
+  @override
+  String get editorYRestoredAll => 'กู้คืนบัญชีที่ลบแล้ว';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'บัญชีที่ลบ: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'ฐานข้อมูลหนึ่งเพิ่มสโมสรได้ไม่เกิน $max แห่ง';
   }

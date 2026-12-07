@@ -15936,6 +15936,38 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Ta bort konto';
+
+  @override
+  String get editorYDeleteTitle => 'Ta bort det här Y-kontot?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name slutar posta på Y. Ångra tar tillbaka det.';
+  }
+
+  @override
+  String get editorYDeleted => 'Borttaget';
+
+  @override
+  String get editorYDeletedNote =>
+      'Det här kontot är borttaget och postar inte längre på Y.';
+
+  @override
+  String get editorYRestore => 'Återställ konto';
+
+  @override
+  String get editorYRestoreAll => 'Återställ alla';
+
+  @override
+  String get editorYRestoredAll => 'Borttagna konton återställda';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Borttagna konton: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'En databas kan lägga till högst $max klubbar.';
   }

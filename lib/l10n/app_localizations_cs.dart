@@ -16320,6 +16320,38 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Smazat účet';
+
+  @override
+  String get editorYDeleteTitle => 'Smazat tento účet na Y?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name už nebude na Y nic zveřejňovat. Zpět ho vrátí.';
+  }
+
+  @override
+  String get editorYDeleted => 'Smazáno';
+
+  @override
+  String get editorYDeletedNote =>
+      'Tento účet je smazaný a na Y už nic nezveřejňuje.';
+
+  @override
+  String get editorYRestore => 'Obnovit účet';
+
+  @override
+  String get editorYRestoreAll => 'Obnovit vše';
+
+  @override
+  String get editorYRestoredAll => 'Smazané účty obnoveny';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Smazané účty: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Databáze může přidat nejvýše $max klubů.';
   }

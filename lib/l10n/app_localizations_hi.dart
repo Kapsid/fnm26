@@ -15854,6 +15854,38 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'अकाउंट हटाएँ';
+
+  @override
+  String get editorYDeleteTitle => 'यह Y अकाउंट हटाएँ?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name अब Y पर पोस्ट नहीं करेगा। पूर्ववत करने से यह वापस आ जाएगा।';
+  }
+
+  @override
+  String get editorYDeleted => 'हटाया गया';
+
+  @override
+  String get editorYDeletedNote =>
+      'यह अकाउंट हटा दिया गया है और अब Y पर पोस्ट नहीं करता।';
+
+  @override
+  String get editorYRestore => 'अकाउंट वापस लाएँ';
+
+  @override
+  String get editorYRestoreAll => 'सभी वापस लाएँ';
+
+  @override
+  String get editorYRestoredAll => 'हटाए गए अकाउंट वापस आ गए';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'हटाए गए अकाउंट: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'एक डेटाबेस ज़्यादा से ज़्यादा $max क्लब जोड़ सकता है।';
   }

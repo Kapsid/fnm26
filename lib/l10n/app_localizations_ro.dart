@@ -16359,6 +16359,38 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Ștergeți contul';
+
+  @override
+  String get editorYDeleteTitle => 'Ștergeți acest cont Y?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name nu va mai posta pe Y. Anularea îl readuce.';
+  }
+
+  @override
+  String get editorYDeleted => 'Șters';
+
+  @override
+  String get editorYDeletedNote =>
+      'Acest cont este șters și nu mai postează pe Y.';
+
+  @override
+  String get editorYRestore => 'Restabiliți contul';
+
+  @override
+  String get editorYRestoreAll => 'Restabiliți tot';
+
+  @override
+  String get editorYRestoredAll => 'Conturile șterse au fost restabilite';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Conturi șterse: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'O bază de date poate adăuga cel mult $max de cluburi.';
   }

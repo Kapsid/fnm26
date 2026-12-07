@@ -23,6 +23,7 @@ typedef _Added = ({
   String? world,
   List<PackSponsor> sponsors,
   List<PackYAccount> yAccounts,
+  Set<String> removedY,
   Map<int, ({String name, String nationality, int? age})> managers,
   List<PackStadium> stadiums,
 });
@@ -374,12 +375,18 @@ class WorldPackRepository {
 
   /// [addedYAccountsFor], with that world's uuid (null for the default
   /// world): what a per-language name of an added account is looked up by
-  /// (`ActiveWorld.addedYName`).
-  Future<({String? world, List<PackYAccount> yAccounts})> addedYFor(
-    int careerId,
-  ) async {
+  /// (`ActiveWorld.addedYName`); and the game's own accounts that world
+  /// deletes (`WorldPack.removedYAccounts`, original names).
+  Future<
+    ({String? world, List<PackYAccount> yAccounts, Set<String> removedY})
+  >
+  addedYFor(int careerId) async {
     final added = await _addedFor(careerId);
-    return (world: added.world, yAccounts: added.yAccounts);
+    return (
+      world: added.world,
+      yAccounts: added.yAccounts,
+      removedY: added.removedY,
+    );
   }
 
   /// The day-one managers career [careerId]'s world names, by nation id;
@@ -418,6 +425,7 @@ class WorldPackRepository {
       world: pack.uuid,
       sponsors: List<PackSponsor>.unmodifiable(pack.addedSponsors),
       yAccounts: List<PackYAccount>.unmodifiable(pack.addedYAccounts),
+      removedY: Set<String>.unmodifiable(pack.removedYAccounts),
       managers:
           Map<int, ({String name, String nationality, int? age})>.unmodifiable(
             pack.managers,
@@ -432,6 +440,7 @@ class WorldPackRepository {
     world: null,
     sponsors: <PackSponsor>[],
     yAccounts: <PackYAccount>[],
+    removedY: <String>{},
     managers: <int, ({String name, String nationality, int? age})>{},
     stadiums: <PackStadium>[],
   );

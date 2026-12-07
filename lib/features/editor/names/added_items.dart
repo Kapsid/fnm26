@@ -907,8 +907,41 @@ typedef AddedErrors = ({
   String? capacity,
 });
 
+/// Asks whether Y account [name] (as the database shows it) is to be
+/// deleted: true once the player confirms. The game's own accounts and the
+/// ones a database adds are deleted the same way, and Undo brings either
+/// back.
+Future<bool> confirmYAccountDelete(BuildContext context, String name) async {
+  final l = AppLocalizations.of(context);
+  final sure = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      backgroundColor: AppColors.surfaceContainer,
+      title: Text(l.editorYDeleteTitle),
+      content: Text(l.editorYDeleteBody(ProfanityFilter.mask(name))),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: Text(l.editorCancel),
+        ),
+        TextButton(
+          key: yDeleteConfirmKey,
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          style: TextButton.styleFrom(foregroundColor: AppColors.error),
+          child: Text(l.editorDelete),
+        ),
+      ],
+    ),
+  );
+  return sure ?? false;
+}
+
+/// The Delete button of [confirmYAccountDelete]'s dialog.
+const Key yDeleteConfirmKey = Key('editorY.deleteConfirm');
+
 /// Adds a club, sponsor, Y account, reporter or stadium to a database ([id]
-/// null), or edits and deletes one it adds.
+/// null), or edits and deletes one it adds (a Y account once confirmed:
+/// [confirmYAccountDelete]).
 ///
 /// Adding takes everything in one go, with the Add button. Editing saves as
 /// it is typed, a name that cannot be used (one its country or the other
@@ -1336,10 +1369,15 @@ class _AddedItemFormState extends ConsumerState<AddedItemForm> {
     widget.onDone?.call();
   }
 
-  void _delete() {
+  Future<void> _delete() async {
     final id = widget.id;
     if (id == null) return;
     final name = _name.text.trim();
+    if (_section == NameSection.yAccounts &&
+        !await confirmYAccountDelete(context, name)) {
+      return;
+    }
+    if (!mounted) return;
     _write(
       (p) => switch (_section) {
         NameSection.clubs => AddedEdits.removeClub(p, id),

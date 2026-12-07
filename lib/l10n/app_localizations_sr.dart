@@ -16291,6 +16291,38 @@ class AppLocalizationsSr extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Обриши налог';
+
+  @override
+  String get editorYDeleteTitle => 'Обрисати овај Y налог?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name више неће објављивати на Y. Поништи га враћа.';
+  }
+
+  @override
+  String get editorYDeleted => 'Обрисано';
+
+  @override
+  String get editorYDeletedNote =>
+      'Овај налог је обрисан и више не објављује на Y.';
+
+  @override
+  String get editorYRestore => 'Врати налог';
+
+  @override
+  String get editorYRestoreAll => 'Врати све';
+
+  @override
+  String get editorYRestoredAll => 'Обрисани налози враћени';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Обрисани налози: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'База може да дода највише $max клубова.';
   }

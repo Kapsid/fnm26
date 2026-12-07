@@ -16050,6 +16050,38 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Eliminar conta';
+
+  @override
+  String get editorYDeleteTitle => 'Eliminar esta conta do Y?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name deixará de publicar no Y. Anular traz a conta de volta.';
+  }
+
+  @override
+  String get editorYDeleted => 'Eliminada';
+
+  @override
+  String get editorYDeletedNote =>
+      'Esta conta está eliminada e já não publica no Y.';
+
+  @override
+  String get editorYRestore => 'Restaurar conta';
+
+  @override
+  String get editorYRestoreAll => 'Restaurar todas';
+
+  @override
+  String get editorYRestoredAll => 'Contas eliminadas restauradas';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Contas eliminadas: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Um banco de dados pode adicionar no máximo $max clubes.';
   }

@@ -116,6 +116,7 @@ class _NameSectionTabletLayout extends StatelessWidget {
                             entry: shown,
                             world: world,
                             language: view.language,
+                            onDeleted: state._deleted,
                           ),
                   ),
                 ),

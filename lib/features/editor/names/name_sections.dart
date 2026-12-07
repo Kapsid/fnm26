@@ -508,7 +508,11 @@ abstract final class NameEdits {
       return withLists(pack, e, const [], const []);
     }
     if (section == NameSection.managers) return withManager(pack, e, '', '');
-    final main = rename(section, pack, e, '');
+    var main = rename(section, pack, e, '');
+    // A deleted game account is back too.
+    if (section == NameSection.yAccounts && !e.added) {
+      main = restoreY(main, e.key);
+    }
     final paths = pathsOf(section, e);
     if (!paths.any(main.localized.containsKey)) return main;
     return main.copyWith(
@@ -549,6 +553,38 @@ abstract final class NameEdits {
       },
     );
   }
+
+  /// Whether [pack] deletes the game's own Y account [original]
+  /// ([WorldPack.removedYAccounts]).
+  static bool isRemovedY(WorldPack pack, String original) =>
+      pack.removedYAccounts.contains(original);
+
+  /// [pack] with the game's own Y account [original] deleted: it posts
+  /// nowhere in a world on [pack] (another of its voice posts instead).
+  /// Its rename, handle and per-language names stay, so [restoreY] brings
+  /// it back as it was.
+  static WorldPack removeY(WorldPack pack, String original) {
+    if (isRemovedY(pack, original)) return pack;
+    return pack.copyWith(
+      removedYAccounts: {...pack.removedYAccounts, original},
+    );
+  }
+
+  /// [pack] with the game's own Y account [original] back, if deleted.
+  static WorldPack restoreY(WorldPack pack, String original) {
+    if (!isRemovedY(pack, original)) return pack;
+    return pack.copyWith(
+      removedYAccounts: {
+        for (final k in pack.removedYAccounts)
+          if (k != original) k,
+      },
+    );
+  }
+
+  /// [pack] with every deleted game Y account back.
+  static WorldPack restoreAllY(WorldPack pack) => pack.removedYAccounts.isEmpty
+      ? pack
+      : pack.copyWith(removedYAccounts: const {});
 
   /// [pack] with built-in Y account [original] under @[handle] (stored
   /// form, without the `@`), or back under the one its name gives when
@@ -932,6 +968,8 @@ int changedCount(NameSection section, WorldPack pack) {
     },
     // A league club the database sets a strength for is changed too.
     if (section == NameSection.clubs) ...pack.clubStrengths.keys,
+    // So is a game Y account it deletes.
+    if (section == NameSection.yAccounts) ...pack.removedYAccounts,
     for (final path in pack.localized.keys)
       if (_localizedKey(section, path) case final key?
           when section.addedRoot == null ||
