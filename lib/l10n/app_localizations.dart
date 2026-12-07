@@ -31458,6 +31458,36 @@ abstract class AppLocalizations {
   /// **'A new region. A win earns credit; a defeat costs more than usual.'**
   String get st2BoardExperiment;
 
+  /// Stadiums 1.2.0: board view of a ground expected under 75% full.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected under three quarters full. Dropped points here will be held against you.'**
+  String get st2BoardRiskEmpty;
+
+  /// Stadiums 1.2.0: board view of a knockout or top visitor taken to a ground far smaller than the national stadium.
+  ///
+  /// In en, this message translates to:
+  /// **'A big match away from the national stadium. Dropped points here will be held against you.'**
+  String get st2BoardRiskBigMatch;
+
+  /// Stadiums 1.2.0: venue picker, a ground against the default one: signed gate and crowd differences.
+  ///
+  /// In en, this message translates to:
+  /// **'Against {ground}: gate {gate}, crowd {crowd}'**
+  String st2VenueVersus(String ground, String gate, String crowd);
+
+  /// Stadiums 1.2.0: venue picker, marks the ground the automatic rotation would use.
+  ///
+  /// In en, this message translates to:
+  /// **'default'**
+  String get st2VenueDefault;
+
+  /// Stadiums 1.2.0: venue picker, the trade-off in one line.
+  ///
+  /// In en, this message translates to:
+  /// **'A bigger ground takes more at the gate; a full one is louder and lifts the side. Weigh it for every match.'**
+  String get st2VenueWeigh;
+
   /// Stadiums 1.2.0: venue confirm button.
   ///
   /// In en, this message translates to:

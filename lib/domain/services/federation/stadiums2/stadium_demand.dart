@@ -30,6 +30,7 @@ class DemandInputs {
     this.upgrades = 0,
     this.weather = WeatherKind.clear,
     this.price = TicketPrice.normal,
+    this.regional = false,
   });
 
   /// The fixture's round (`Rounds`), which sets the occasion.
@@ -63,6 +64,10 @@ class DemandInputs {
   final int upgrades;
   final WeatherKind weather;
   final TicketPrice price;
+
+  /// A ground away from the national stadium: it draws its own region and
+  /// those who travel to it, not the whole country ([StadiumDemand.reach]).
+  final bool regional;
 }
 
 /// The crowd and every term that made it, for the screens' "what moves the
@@ -86,6 +91,7 @@ class DemandBreakdown {
     required this.seats,
     required this.atmosphere,
     required this.kotel,
+    this.reach = 1,
   });
 
   /// The terms, each a share of the market.
@@ -107,8 +113,12 @@ class DemandBreakdown {
   /// What the crowd is worth to the home side ([StadiumAtmosphere.of]).
   final double atmosphere;
 
-  /// A full small ground: the noisiest there is.
+  /// A full small ground with a real crowd in it: the noisiest there is.
   final bool kotel;
+
+  /// The share of the country's interest the ground can draw (1 at the
+  /// national stadium; see [StadiumDemand.reach]).
+  final double reach;
 
   double get fill => seats <= 0 ? 0 : crowd / seats;
 
@@ -139,6 +149,46 @@ abstract final class StadiumDemand {
 
   /// A ground below this share of the market is a small one.
   static const double smallGround = 0.6;
+
+  /// The fewest a cauldron holds, in fans and as a share of the market: a
+  /// sold-out village ground is full, not a cauldron.
+  static const int kotelMinCrowd = 3000;
+  static const double kotelMinShare = 0.3;
+
+  /// How much of the country's interest a regional ground draws against a
+  /// visitor nobody travels for ([regionalReach]), what a big visitor adds
+  /// ([pullReach], scaled by [pull]), what a region that has not seen the
+  /// side lately adds ([noveltyReach]), and what a knockout adds
+  /// ([knockoutReach]). Never more than the national stadium's 1.
+  static const double regionalReach = 0.72;
+  static const double pullReach = 0.2;
+  static const double noveltyReach = 0.06;
+  static const double knockoutReach = 0.06;
+
+  /// How much a visitor ranked [rank] pulls fans across the country: 1 for
+  /// the world's top ten, nothing from 60th down.
+  static double pull(int? rank) {
+    if (rank == null || rank <= 0) return 0;
+    return ((60 - rank) / 50).clamp(0.0, 1.0);
+  }
+
+  /// The share of the country's interest a ground draws: 1 at the national
+  /// stadium (the whole country comes), less at a regional one, more the
+  /// bigger the visitor and the occasion.
+  static double reach({
+    required bool regional,
+    int? opponentRank,
+    bool novelty = false,
+    String? round,
+  }) {
+    if (!regional) return 1;
+    final r =
+        regionalReach +
+        pullReach * pull(opponentRank) +
+        (novelty ? noveltyReach : 0) +
+        (Attendance.occasionFill(round) >= 0.93 ? knockoutReach : 0);
+    return r.clamp(0.0, 1.0);
+  }
 
   static bool badWeather(WeatherKind w) =>
       w == WeatherKind.heavyRain ||
@@ -171,14 +221,23 @@ abstract final class StadiumDemand {
         weather +
         wobble;
     final share = math.max(0.2, raw) * i.price.demand;
-    final interest = (share * i.market).round();
+    final reach_ = reach(
+      regional: i.regional,
+      opponentRank: i.opponentRank,
+      novelty: i.novelty,
+      round: i.round,
+    );
+    final interest = (share * i.market * reach_).round();
     final floor = i.seats < minCrowd ? 0 : minCrowd;
     final sellable = (i.seats * i.price.sellable).round();
     final int lowest = math.min(floor, sellable);
     final crowd = math.min(sellable, interest).clamp(lowest, i.seats);
     final fill = i.seats <= 0 ? 0.0 : crowd / i.seats;
     final small = i.seats < i.market * smallGround;
-    final kotel = small && fill >= 0.95;
+    final kotel =
+        small &&
+        fill >= 0.95 &&
+        crowd >= math.max(kotelMinCrowd, i.market * kotelMinShare);
     return DemandBreakdown(
       occasion: occasion,
       appeal: appeal_,
@@ -199,8 +258,10 @@ abstract final class StadiumDemand {
         kotel: kotel,
         modules: i.modules,
         price: i.price,
+        crowd: crowd,
       ),
       kotel: kotel,
+      reach: reach_,
     );
   }
 
@@ -214,22 +275,40 @@ abstract final class StadiumDemand {
 
 /// What a crowd is worth to the home side (1.2.0): below three quarters full
 /// the home advantage weakens fast, a full small ground is the loudest, a
-/// roof keeps the noise in. Held to the engine's 0.70..1.15.
+/// roof keeps the noise in, and a crowd of a few thousand, however packed,
+/// is only so loud ([smallCrowd]). Held to the engine's 0.70..1.15.
 abstract final class StadiumAtmosphere {
   static const double halfEmptyLine = 0.75;
   static const double kotelBonus = 0.05;
+
+  /// Below this many in, the crowd is too few to be loud, full or not: it
+  /// loses up to [smallCrowdCost] by the log of the crowd, all of it at
+  /// [tinyCrowd].
+  static const int smallCrowd = 8000, tinyCrowd = 800;
+  static const double smallCrowdCost = 0.12;
+
+  /// What a crowd of [crowd] loses for its size alone.
+  static double sizeCost(int crowd) {
+    if (crowd >= smallCrowd) return 0;
+    if (crowd <= tinyCrowd) return smallCrowdCost;
+    return smallCrowdCost *
+        (math.log(smallCrowd) - math.log(crowd)) /
+        (math.log(smallCrowd) - math.log(tinyCrowd));
+  }
 
   static double of({
     required double fill,
     bool kotel = false,
     ModuleEffects modules = ModuleEffects.none,
     TicketPrice price = TicketPrice.normal,
+    int? crowd,
   }) {
     final f = fill.clamp(0.0, 1.0);
     var a = f >= halfEmptyLine
         ? 0.97 + (f - halfEmptyLine) * 0.40
         : 0.97 - (halfEmptyLine - f) * 0.80;
     if (kotel) a += kotelBonus;
+    if (crowd != null) a -= sizeCost(crowd);
     a = a * modules.atmosphere + price.atmosphere;
     return a.clamp(0.70, 1.15);
   }

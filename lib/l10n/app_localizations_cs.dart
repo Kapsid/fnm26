@@ -21040,6 +21040,26 @@ class AppLocalizationsCs extends AppLocalizations {
       'Nový kraj. Výhra přinese body u vedení, prohra bude stát víc než obvykle.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Čeká se zaplnění pod tři čtvrtiny. Ztracené body tady vám vedení vyčte.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Velký zápas mimo národní stadion. Ztracené body tady vám vedení vyčte.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'Proti $ground: vstupné $gate, diváci $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'výchozí';
+
+  @override
+  String get st2VenueWeigh =>
+      'Větší stadion vydělá víc na vstupném, plný je hlasitější a žene tým dopředu. Zvažte to u každého zápasu.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Hrát: $ground';
   }

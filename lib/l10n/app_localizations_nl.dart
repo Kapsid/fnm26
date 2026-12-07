@@ -20762,6 +20762,26 @@ class AppLocalizationsNl extends AppLocalizations {
       'Een nieuwe regio. Winst levert krediet op; verlies kost meer dan anders.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Naar verwachting minder dan driekwart vol. Puntverlies hier wordt je aangerekend.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Een grote wedstrijd weg van het nationale stadion. Puntverlies hier wordt je aangerekend.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'Tegenover $ground: recette $gate, publiek $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'standaard';
+
+  @override
+  String get st2VenueWeigh =>
+      'Een groter stadion levert meer recette op; een vol stadion is luider en stuwt het team. Weeg het per wedstrijd af.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Spelen in $ground';
   }

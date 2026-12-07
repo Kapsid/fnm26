@@ -20610,6 +20610,26 @@ class AppLocalizationsHu extends AppLocalizations {
       'Új régió. A győzelem elismerést hoz, a vereség a szokásosnál többe kerül.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Várhatóan háromnegyednél kevésbé telik meg. Az itt elvesztett pontokat Önnek róják fel.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Nagy meccs a nemzeti stadiontól távol. Az itt elvesztett pontokat Önnek róják fel.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return '$ground stadionhoz képest: jegybevétel $gate, nézők $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'alapértelmezett';
+
+  @override
+  String get st2VenueWeigh =>
+      'A nagyobb stadion több jegybevételt hoz; a telt ház hangosabb és viszi a csapatot. Mérlegelje minden meccsnél.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Játék itt: $ground';
   }

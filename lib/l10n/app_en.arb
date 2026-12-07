@@ -31811,6 +31811,37 @@
   "@st2BoardExperiment": {
     "description": "Stadiums 1.2.0: board view."
   },
+  "st2BoardRiskEmpty": "Expected under three quarters full. Dropped points here will be held against you.",
+  "@st2BoardRiskEmpty": {
+    "description": "Stadiums 1.2.0: board view of a ground expected under 75% full."
+  },
+  "st2BoardRiskBigMatch": "A big match away from the national stadium. Dropped points here will be held against you.",
+  "@st2BoardRiskBigMatch": {
+    "description": "Stadiums 1.2.0: board view of a knockout or top visitor taken to a ground far smaller than the national stadium."
+  },
+  "st2VenueVersus": "Against {ground}: gate {gate}, crowd {crowd}",
+  "@st2VenueVersus": {
+    "description": "Stadiums 1.2.0: venue picker, a ground against the default one: signed gate and crowd differences.",
+    "placeholders": {
+      "ground": {
+        "type": "String"
+      },
+      "gate": {
+        "type": "String"
+      },
+      "crowd": {
+        "type": "String"
+      }
+    }
+  },
+  "st2VenueDefault": "default",
+  "@st2VenueDefault": {
+    "description": "Stadiums 1.2.0: venue picker, marks the ground the automatic rotation would use."
+  },
+  "st2VenueWeigh": "A bigger ground takes more at the gate; a full one is louder and lifts the side. Weigh it for every match.",
+  "@st2VenueWeigh": {
+    "description": "Stadiums 1.2.0: venue picker, the trade-off in one line."
+  },
   "st2Confirm": "Play at {ground}",
   "@st2Confirm": {
     "description": "Stadiums 1.2.0: venue confirm button.",

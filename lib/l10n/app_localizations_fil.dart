@@ -20697,6 +20697,26 @@ class AppLocalizationsFil extends AppLocalizations {
       'Bagong rehiyon. Ang panalo ay nagbibigay ng tiwala; mas mahal ang talo kaysa karaniwan.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Inaasahang kulang sa tatlong-kapat ang puno. Ang mga puntos na mawawala rito ay isisisi sa iyo.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Malaking laro na malayo sa pambansang istadyum. Ang mga puntos na mawawala rito ay isisisi sa iyo.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'Kumpara sa $ground: kita sa tiket $gate, manonood $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'default';
+
+  @override
+  String get st2VenueWeigh =>
+      'Mas malaking istadyum, mas malaki ang kita sa tiket; ang punong istadyum ay mas maingay at nagpapalakas sa koponan. Timbangin ito sa bawat laro.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Maglaro sa $ground';
   }

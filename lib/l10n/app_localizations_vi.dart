@@ -20509,6 +20509,26 @@ class AppLocalizationsVi extends AppLocalizations {
       'Một vùng mới. Thắng được tín nhiệm; thua sẽ bị trừ nặng hơn thường lệ.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Dự kiến lấp đầy dưới ba phần tư. Điểm đánh rơi ở đây sẽ bị tính cho bạn.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Trận đấu lớn xa sân vận động quốc gia. Điểm đánh rơi ở đây sẽ bị tính cho bạn.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'So với $ground: tiền vé $gate, khán giả $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'mặc định';
+
+  @override
+  String get st2VenueWeigh =>
+      'Sân lớn hơn thu nhiều tiền vé hơn; sân kín chỗ ồn ào hơn và tiếp sức cho đội. Hãy cân nhắc cho từng trận.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Đá tại $ground';
   }

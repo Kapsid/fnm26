@@ -20739,6 +20739,26 @@ class AppLocalizationsFi extends AppLocalizations {
       'Uusi alue. Voitto tuo arvostusta, tappio maksaa tavallista enemmän.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Odotettavissa alle kolme neljäsosaa täynnä. Täällä menetetyt pisteet luetaan sinua vastaan.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Iso ottelu poissa kansallisstadionilta. Täällä menetetyt pisteet luetaan sinua vastaan.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'Verrattuna kohteeseen $ground: lipputulot $gate, yleisö $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'oletus';
+
+  @override
+  String get st2VenueWeigh =>
+      'Isompi stadion tuo enemmän lipputuloja; täysi on äänekkäämpi ja nostaa joukkuetta. Punnitse joka ottelussa.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Pelataan: $ground';
   }

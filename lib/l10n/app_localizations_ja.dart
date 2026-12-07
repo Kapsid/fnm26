@@ -19922,6 +19922,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get st2BoardExperiment => '新しい地域。勝てば評価が上がり、負ければいつも以上に響く。';
 
   @override
+  String get st2BoardRiskEmpty => '入りは4分の3未満の見込み。ここで勝ち点を落とせば責任を問われます。';
+
+  @override
+  String get st2BoardRiskBigMatch => 'ナショナルスタジアムを離れての大一番。ここで勝ち点を落とせば責任を問われます。';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return '$groundと比べて：入場料収入 $gate、観客 $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => '既定';
+
+  @override
+  String get st2VenueWeigh =>
+      '大きな会場ほど入場料収入は増え、満員の会場ほど声援が大きくチームを後押しします。試合ごとに比べて選びましょう。';
+
+  @override
   String st2Confirm(String ground) {
     return '$groundで開催';
   }
