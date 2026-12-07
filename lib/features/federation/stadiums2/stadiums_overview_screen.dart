@@ -131,9 +131,13 @@ class StadiumsOverviewScreen extends ConsumerWidget {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                // A gap between the three figures: on a small phone at a
+                // large text size each is shrunk to its third, and without
+                // one "99 000", "100 %" and "68" ran into one number.
                 child: Row(
                   children: [
                     _stat(formatSeats(l, g.seats), l.st2Seats),
+                    const SizedBox(width: 12),
                     _stat(
                       national.lastFill == null
                           ? '–'
@@ -143,6 +147,7 @@ class StadiumsOverviewScreen extends ConsumerWidget {
                           ? null
                           : StadiumColors.ofFill(national.lastFill!),
                     ),
+                    const SizedBox(width: 12),
                     _stat(
                       '${g.condition.total}',
                       l.st2Condition,
@@ -257,6 +262,8 @@ class StadiumsOverviewScreen extends ConsumerWidget {
         ),
         Text(
           label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: AppTypography.labelSmall.copyWith(
             color: AppColors.onSurfaceVariant,
           ),

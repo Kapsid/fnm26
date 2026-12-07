@@ -275,13 +275,10 @@ class _StadiumDetailScreenState extends ConsumerState<StadiumDetailScreen> {
               colour: StadiumColors.ofCondition(value),
             ),
           ),
-          SizedBox(
+          StadiumFigure(
+            '$value',
             width: 34,
-            child: Text(
-              '$value',
-              textAlign: TextAlign.end,
-              style: stadiumNumber.copyWith(fontSize: 13),
-            ),
+            style: stadiumNumber.copyWith(fontSize: 13),
           ),
           SizedBox(
             width: 48,
@@ -343,15 +340,16 @@ class _StadiumDetailScreenState extends ConsumerState<StadiumDetailScreen> {
                         style: AppTypography.bodySmall,
                       ),
                     ),
-                    SizedBox(
-                      width: 44,
-                      child: Text(
-                        r.homeScore == null
-                            ? '–'
-                            : '${r.homeScore}:${r.awayScore}',
-                        style: stadiumNumber.copyWith(fontSize: 13),
-                      ),
+                    const SizedBox(width: 6),
+                    StadiumFigure(
+                      r.homeScore == null
+                          ? '–'
+                          : '${r.homeScore}:${r.awayScore}',
+                      width: 38,
+                      alignment: AlignmentDirectional.centerStart,
+                      style: stadiumNumber.copyWith(fontSize: 13),
                     ),
+                    const SizedBox(width: 6),
                     Expanded(
                       flex: 4,
                       child: StadiumBar(
@@ -359,13 +357,10 @@ class _StadiumDetailScreenState extends ConsumerState<StadiumDetailScreen> {
                         colour: StadiumColors.ofFill(r.fill),
                       ),
                     ),
-                    SizedBox(
-                      width: 44,
-                      child: Text(
-                        '${percentOf(r.fill)} %',
-                        textAlign: TextAlign.end,
-                        style: stadiumNumber.copyWith(fontSize: 13),
-                      ),
+                    StadiumFigure(
+                      '${percentOf(r.fill)} %',
+                      width: 48,
+                      style: stadiumNumber.copyWith(fontSize: 13),
                     ),
                   ],
                 ),
@@ -430,16 +425,16 @@ class _StadiumDetailScreenState extends ConsumerState<StadiumDetailScreen> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
-                      width: 72,
-                      child: Text(
-                        at,
-                        style: stadiumNumber.copyWith(
-                          fontSize: 12,
-                          color: AppColors.onSurfaceVariant,
-                        ),
+                    StadiumFigure(
+                      at,
+                      width: 80,
+                      alignment: AlignmentDirectional.centerStart,
+                      style: stadiumNumber.copyWith(
+                        fontSize: 12,
+                        color: AppColors.onSurfaceVariant,
                       ),
                     ),
+                    const SizedBox(width: 4),
                     Expanded(
                       child: Text(what, style: AppTypography.bodySmall),
                     ),

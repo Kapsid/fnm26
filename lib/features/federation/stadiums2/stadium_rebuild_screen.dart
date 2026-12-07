@@ -294,70 +294,88 @@ class _StadiumRebuildScreenState extends ConsumerState<StadiumRebuildScreen> {
       onTap: enabled
           ? () => setState(() => on ? _picked.remove(m) : _picked.add(m))
           : null,
-      child: Row(
-        children: [
-          Container(
-            width: 22,
-            height: 22,
-            decoration: BoxDecoration(
-              color: on || built ? StadiumColors.positive : Colors.transparent,
-              borderRadius: BorderRadius.circular(6),
-              border: on || built
-                  ? null
-                  : Border.all(color: AppColors.outline, width: 1.5),
-            ),
-            child: on || built
-                ? const Icon(
-                    Icons.check_rounded,
-                    size: 16,
-                    color: AppColors.surface,
-                  )
-                : null,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  moduleLabel(l, m),
-                  style: AppTypography.titleMedium.copyWith(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  _effect(l, m, g.stadium.capacity),
-                  style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                built
-                    ? l.st2Built
-                    : building
-                    ? l.st2Building
-                    : formatEuros(service.modulesCost(g, {m}, v.cycle)),
-                style: stadiumNumber.copyWith(fontSize: 14),
+      child: LayoutBuilder(
+        builder: (context, c) => Row(
+          children: [
+            Container(
+              width: 22,
+              height: 22,
+              decoration: BoxDecoration(
+                color: on || built
+                    ? StadiumColors.positive
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(6),
+                border: on || built
+                    ? null
+                    : Border.all(color: AppColors.outline, width: 1.5),
               ),
-              if (!built && !building)
-                Text(
-                  _time(l, m),
-                  style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.onSurfaceVariant,
+              child: on || built
+                  ? const Icon(
+                      Icons.check_rounded,
+                      size: 16,
+                      color: AppColors.surface,
+                    )
+                  : null,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    moduleLabel(l, m),
+                    style: AppTypography.titleMedium.copyWith(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-            ],
-          ),
-        ],
+                  const SizedBox(height: 2),
+                  Text(
+                    _effect(l, m, g.stadium.capacity),
+                    style: AppTypography.labelSmall.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            // The price and when it is ready: at most two fifths of the row,
+            // the price shrunk to fit and the time on two lines if need be
+            // ("fertig im nächsten Zyklus" at a large text size).
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: c.maxWidth * 0.4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Text(
+                      built
+                          ? l.st2Built
+                          : building
+                          ? l.st2Building
+                          : formatEuros(service.modulesCost(g, {m}, v.cycle)),
+                      maxLines: 1,
+                      style: stadiumNumber.copyWith(fontSize: 14),
+                    ),
+                  ),
+                  if (!built && !building)
+                    Text(
+                      _time(l, m),
+                      textAlign: TextAlign.end,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.labelSmall.copyWith(
+                        color: AppColors.onSurfaceVariant,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
