@@ -12,16 +12,19 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
+import 'package:fnm/features/squad/youth_competition_screen.dart';
 import 'package:fnm/features/tournaments/continental_clash_screen.dart';
 import 'package:fnm/features/tournaments/continental_detail_screen.dart';
 import 'package:fnm/features/tournaments/cup_detail_screen.dart';
 import 'package:fnm/features/tournaments/nations_cup_screen.dart';
 import 'package:fnm/features/tournaments/regional_cup_screen.dart';
+import 'package:fnm/features/tournaments/standings_team.dart';
 import 'package:fnm/features/tournaments/tournaments_providers.dart';
 import 'package:fnm/features/world_pack/trophy_image.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -152,9 +155,29 @@ class TournamentsScreen extends ConsumerWidget {
     }
     final l = AppLocalizations.of(context);
     final overviewAsync = ref.watch(tournamentsOverviewProvider(careerId));
+    // Senior / U-21: only while a youth side has a championship to show.
+    final side = standingsTeamOf(ref, careerId);
+    final switchHeight = MediaQuery.textScalerOf(context).scale(28);
 
     return Scaffold(
       appBar: AppBar(
+        bottom: side == null
+            ? null
+            : PreferredSize(
+                preferredSize: Size.fromHeight(switchHeight + AppSpacing.sm),
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: StandingsTeamSwitch(
+                    selected: side.team,
+                    youth: side.youth,
+                    onSelected: (t) =>
+                        ref
+                                .read(standingsTeamProvider(careerId).notifier)
+                                .state =
+                            t,
+                  ),
+                ),
+              ),
         automaticallyImplyLeading: false,
         title: Text(
           l.tourSharedCompetitions,
@@ -174,84 +197,102 @@ class TournamentsScreen extends ConsumerWidget {
         careerId: careerId,
         current: AppTab.competitions,
       ),
-      body: overviewAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) =>
-            Center(child: Text(l.tourSharedCouldNotLoadTournaments)),
-        data: (overview) {
-          // A Builder for the body's own context: the dock's clearance is
-          // read from the padding the Scaffold gives its body.
-          return Builder(
-            builder: (context) => ListView(
-              padding: AppBottomNav.padScroll(
-                context,
-                const EdgeInsets.all(AppSpacing.marginMobile),
+      body: side != null && side.team != TeamLevel.senior
+          // A youth side's championship: its groups and bracket, clear of
+          // the dock like the list below.
+          ? Builder(
+              builder: (context) => YouthCompetitionView(
+                key: ValueKey(side.team),
+                careerId: careerId,
+                level: side.team,
+                wide: false,
+                padding: AppBottomNav.padScroll(
+                  context,
+                  const EdgeInsets.all(AppSpacing.marginMobile),
+                ),
               ),
-              children: [
-                Text(
-                  l.tourSharedPrestigeStage,
-                  style: AppTypography.labelMedium.copyWith(
-                    color: AppColors.primary,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  l.tourSharedOverview,
-                  style: AppTypography.headlineLargeMobile,
-                ),
-                const SizedBox(height: AppSpacing.md),
-                AppCard(
-                  key: TourKeys.worldRanking,
-                  onTap: () =>
-                      context.go('${Routes.ranking}?careerId=$careerId'),
-                  child: Row(
+            )
+          : overviewAsync.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (_, _) =>
+                  Center(child: Text(l.tourSharedCouldNotLoadTournaments)),
+              data: (overview) {
+                // A Builder for the body's own context: the dock's clearance is
+                // read from the padding the Scaffold gives its body.
+                return Builder(
+                  builder: (context) => ListView(
+                    padding: AppBottomNav.padScroll(
+                      context,
+                      const EdgeInsets.all(AppSpacing.marginMobile),
+                    ),
                     children: [
-                      const Icon(Icons.leaderboard, color: AppColors.primary),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: Text(
-                          l.tourWorldRanking,
-                          style: AppTypography.titleMedium,
+                      Text(
+                        l.tourSharedPrestigeStage,
+                        style: AppTypography.labelMedium.copyWith(
+                          color: AppColors.primary,
                         ),
                       ),
-                      const Icon(
-                        Icons.chevron_right,
-                        color: AppColors.onSurfaceVariant,
-                        size: 20,
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        l.tourSharedOverview,
+                        style: AppTypography.headlineLargeMobile,
                       ),
+                      const SizedBox(height: AppSpacing.md),
+                      AppCard(
+                        key: TourKeys.worldRanking,
+                        onTap: () =>
+                            context.go('${Routes.ranking}?careerId=$careerId'),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.leaderboard,
+                              color: AppColors.primary,
+                            ),
+                            const SizedBox(width: AppSpacing.md),
+                            Expanded(
+                              child: Text(
+                                l.tourWorldRanking,
+                                style: AppTypography.titleMedium,
+                              ),
+                            ),
+                            const Icon(
+                              Icons.chevron_right,
+                              color: AppColors.onSurfaceVariant,
+                              size: 20,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      Text(
+                        l.tourYourCompetitions,
+                        style: AppTypography.labelMedium.copyWith(
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      _tileGrid(context, [
+                        for (final s in _mineSpecs(careerId, overview))
+                          _specTile(context, s),
+                      ]),
+                      const SizedBox(height: AppSpacing.lg),
+                      Text(
+                        l.tourOtherContinents,
+                        style: AppTypography.labelMedium.copyWith(
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      _tileGrid(context, [
+                        for (final s in _otherSpecs(careerId, overview))
+                          _specTile(context, s),
+                      ]),
+                      const SizedBox(height: AppSpacing.lg),
                     ],
                   ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Text(
-                  l.tourYourCompetitions,
-                  style: AppTypography.labelMedium.copyWith(
-                    color: AppColors.primary,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                _tileGrid(context, [
-                  for (final s in _mineSpecs(careerId, overview))
-                    _specTile(context, s),
-                ]),
-                const SizedBox(height: AppSpacing.lg),
-                Text(
-                  l.tourOtherContinents,
-                  style: AppTypography.labelMedium.copyWith(
-                    color: AppColors.primary,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                _tileGrid(context, [
-                  for (final s in _otherSpecs(careerId, overview))
-                    _specTile(context, s),
-                ]),
-                const SizedBox(height: AppSpacing.lg),
-              ],
+                );
+              },
             ),
-          );
-        },
-      ),
     );
   }
 

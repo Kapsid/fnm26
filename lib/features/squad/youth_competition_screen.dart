@@ -48,23 +48,8 @@ class YouthCompetitionScreen extends ConsumerWidget {
     void back() => context.canPop()
         ? context.pop()
         : context.go(youthSideRoute(careerId, side));
-    Widget body(bool wide) => async.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text('$e')),
-      data: (v) => v == null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: Text(
-                  l.youthCompetitionsEmpty,
-                  style: AppTypography.bodyMedium.copyWith(
-                    color: AppColors.onSurfaceVariant,
-                  ),
-                ),
-              ),
-            )
-          : _EditionBody(view: v, level: side, wide: wide),
-    );
+    Widget body(bool wide) =>
+        YouthCompetitionView(careerId: careerId, level: side, wide: wide);
     if (TabletShellScope.isActive(context)) {
       return TabletPage(
         scaffoldKey: tabletLayoutKey,
@@ -102,16 +87,62 @@ class YouthCompetitionScreen extends ConsumerWidget {
   }
 }
 
+/// The body of [YouthCompetitionScreen] on its own: [level]'s edition, its
+/// groups and bracket, or the empty line before the draw. The Standings tab
+/// shows it under its Senior / U-21 switch. [wide] lays the groups out in
+/// columns (a tablet pane); [padding] is the phone list's.
+class YouthCompetitionView extends ConsumerWidget {
+  const YouthCompetitionView({
+    required this.careerId,
+    required this.level,
+    required this.wide,
+    this.padding = const EdgeInsets.all(AppSpacing.marginMobile),
+    super.key,
+  });
+
+  final int careerId;
+  final TeamLevel level;
+  final bool wide;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final async = ref.watch(
+      youthEditionViewProvider((careerId: careerId, level: level)),
+    );
+    return async.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (e, _) => Center(child: Text('$e')),
+      data: (v) => v == null
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Text(
+                  l.youthCompetitionsEmpty,
+                  style: AppTypography.bodyMedium.copyWith(
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            )
+          : _EditionBody(view: v, level: level, wide: wide, padding: padding),
+    );
+  }
+}
+
 class _EditionBody extends StatelessWidget {
   const _EditionBody({
     required this.view,
     required this.level,
     required this.wide,
+    required this.padding,
   });
 
   final YouthEditionView view;
   final TeamLevel level;
   final bool wide;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
@@ -208,7 +239,7 @@ class _EditionBody extends StatelessWidget {
     }
     return ListView(
       key: const Key('youthCompetition.list'),
-      padding: const EdgeInsets.all(AppSpacing.marginMobile),
+      padding: padding,
       children: [
         ...children,
         for (final g in groups)

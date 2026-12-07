@@ -44,6 +44,55 @@ class _TournamentsTabletLayoutState
     final l = AppLocalizations.of(context);
     final careerId = widget.careerId;
     final overviewAsync = ref.watch(tournamentsOverviewProvider(careerId));
+    final side = standingsTeamOf(ref, careerId);
+    // The list's heading, with the Senior / U-21 switch under it while a
+    // youth side has a championship to show: in the same place whichever
+    // side is open.
+    final header = Padding(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.tourSharedCompetitions, style: TabletText.screenTitle),
+          if (side != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            StandingsTeamSwitch(
+              selected: side.team,
+              youth: side.youth,
+              onSelected: (t) =>
+                  ref.read(standingsTeamProvider(careerId).notifier).state = t,
+            ),
+          ],
+        ],
+      ),
+    );
+    if (side != null && side.team != TeamLevel.senior) {
+      // A youth side's championship takes the whole panel: its groups in
+      // columns and its bracket.
+      return Scaffold(
+        key: TournamentsScreen.tabletLayoutKey,
+        body: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: PanelBox(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                header,
+                const Divider(height: 1, thickness: 1),
+                Expanded(
+                  child: YouthCompetitionView(
+                    key: ValueKey(side.team),
+                    careerId: careerId,
+                    level: side.team,
+                    wide: true,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     return Scaffold(
       key: TournamentsScreen.tabletLayoutKey,
       body: overviewAsync.when(
@@ -82,13 +131,7 @@ class _TournamentsTabletLayoutState
                 child: ListView(
                   padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                      child: Text(
-                        l.tourSharedCompetitions,
-                        style: TabletText.screenTitle,
-                      ),
-                    ),
+                    header,
                     _RankingListRow(
                       key: TourKeys.worldRanking,
                       onTap: () =>

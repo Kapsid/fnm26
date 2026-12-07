@@ -102,6 +102,7 @@ import 'package:fnm/features/tournaments/nations_cup_draw_screen.dart';
 import 'package:fnm/features/tournaments/nations_cup_screen.dart';
 import 'package:fnm/features/tournaments/qualifying_draw_screen.dart';
 import 'package:fnm/features/tournaments/regional_cup_screen.dart';
+import 'package:fnm/features/tournaments/standings_team.dart';
 import 'package:fnm/features/tournaments/tournament_kickoff_screen.dart';
 import 'package:fnm/features/tournaments/tournaments_screen.dart';
 import 'package:fnm/features/tournaments/wc_playoff_draw_screen.dart';
@@ -1300,7 +1301,12 @@ final routerProvider = Provider<GoRouter>((ref) {
               state.uri.queryParameters['careerId'] ?? '',
             ) ??
             0;
-        return TournamentsScreen(careerId: id);
+        final team = state.uri.queryParameters[teamQueryParam];
+        return StandingsTeamSeed(
+          careerId: id,
+          team: team == null ? null : teamLevelFromQuery(team),
+          child: TournamentsScreen(careerId: id),
+        );
       },
     ),
     GoRoute(
