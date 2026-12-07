@@ -433,18 +433,26 @@ class _EditionCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // The side and the year on a line of their own, the name in full
+          // under them: beside the badge a long name ("Kontinentální
+          // mistrovství do 21 let (Evropa)") was cut off, the year with it.
           Row(
             children: [
               YouthLevelBadge(level),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: Text(
-                  youthEditionLabel(l, r.edition),
-                  maxLines: 2,
-                  style: AppTypography.labelMedium,
+              const Spacer(),
+              Text(
+                '${r.edition.year}',
+                maxLines: 1,
+                style: AppTypography.labelMedium.copyWith(
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            youthCompetitionLabel(l, r.edition.kind, r.edition.confederation),
+            style: AppTypography.labelMedium,
           ),
           const SizedBox(height: AppSpacing.sm),
           _Label(l.youthChampHistoryWinner),
@@ -605,12 +613,32 @@ class _EditionRow extends StatelessWidget {
               children: [
                 YouthLevelBadge(r.edition.kind.level),
                 const SizedBox(width: AppSpacing.xs),
+                // The year over the name, so a long name ("Kontinentale
+                // U-21-Meisterschaft (Europa)") never cuts it off.
                 Expanded(
-                  child: Text(
-                    youthEditionLabel(l, r.edition),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.labelMedium,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${r.edition.year}',
+                        maxLines: 1,
+                        style: AppTypography.labelMedium.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        youthCompetitionLabel(
+                          l,
+                          r.edition.kind,
+                          r.edition.confederation,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.labelSmall.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

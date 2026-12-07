@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/util/competition_label.dart' show confederationLabel;
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
@@ -43,9 +45,10 @@ class YouthCompetitionScreen extends ConsumerWidget {
     final async = ref.watch(
       youthEditionViewProvider((careerId: careerId, level: side)),
     );
-    final title = async.valueOrNull == null
-        ? l.youthCompetitionsTitle
-        : youthEditionLabel(l, async.valueOrNull!.edition);
+    // The edition's full name ("Kontinentální mistrovství do 21 let
+    // (Evropa) 2027") does not fit a phone's app bar: it heads the body
+    // (see [YouthEditionHeader]), and the bar names the page.
+    final title = l.youthCompetitionsTitle;
     void back() => context.canPop()
         ? context.pop()
         : context.go(youthSideRoute(careerId, side));
@@ -217,6 +220,8 @@ class _EditionBody extends StatelessWidget {
             ),
           );
     final children = <Widget>[
+      YouthEditionHeader(edition: view.edition),
+      const SizedBox(height: AppSpacing.sm),
       if (bracket != null) bracket,
       if (view.groups.isNotEmpty)
         Padding(
@@ -267,6 +272,49 @@ class _EditionBody extends StatelessWidget {
             child: g,
           ),
       ],
+    );
+  }
+}
+
+/// The head of an edition's page: where and when as a mono overline
+/// ("EVROPA · 2027"), then the championship's name in full, on as many
+/// lines as it takes, under a 1px line.
+class YouthEditionHeader extends StatelessWidget {
+  const YouthEditionHeader({required this.edition, super.key});
+
+  static const Key headerKey = Key('youthCompetition.header');
+
+  final YouthEdition edition;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final conf = edition.confederation;
+    final where = conf == null ? null : confederationLabel(l, conf);
+    return Container(
+      key: headerKey,
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: AppColors.outlineVariant)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            [?where, '${edition.year}'].join(' · ').capsIn(l.localeName),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            youthKindLabel(l, edition.kind),
+            style: AppTypography.titleMedium,
+          ),
+        ],
+      ),
     );
   }
 }

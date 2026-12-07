@@ -232,6 +232,39 @@ class StadiumTile extends StatelessWidget {
   );
 }
 
+/// A figure in a fixed column of a row (a score, a percentage, a value):
+/// [width] at the normal text size, growing with the reader's text scale so
+/// the column still holds it, and shrunk to fit rather than broken over two
+/// lines when it is wider still ("100 %" at a large text size).
+class StadiumFigure extends StatelessWidget {
+  const StadiumFigure(
+    this.text, {
+    required this.width,
+    this.style,
+    this.alignment = AlignmentDirectional.centerEnd,
+    super.key,
+  });
+
+  final String text;
+  final double width;
+  final TextStyle? style;
+  final AlignmentGeometry alignment;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: 1.5)
+        .scale(
+          width,
+        ),
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: alignment,
+      child: Text(text, maxLines: 1, softWrap: false, style: style),
+    ),
+  );
+}
+
 /// A small coloured tag.
 class StadiumTag extends StatelessWidget {
   const StadiumTag({
