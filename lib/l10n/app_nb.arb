@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "Siste hjemmekamper",
   "st2VenuesNoRecent": "Ingen hjemmekamp spilt ennå.",
   "st2VenueChosen": "ditt valg",
+  "st2VenueAutomatic": "automatisk",
+  "st2BoardRiskAutomatic": "Det fantes ingen stadion uten risiko, så styret vil ikke holde dette mot deg.",
   "st2VenuesBoardTerm": "Ledelsen denne syklusen: {value}",
   "st2Friendly": "Treningskamp",
   "st2Competitive": "Tellende kamp",

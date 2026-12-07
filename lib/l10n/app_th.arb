@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "นัดเหย้าล่าสุด",
   "st2VenuesNoRecent": "ยังไม่ได้ลงเล่นนัดเหย้า",
   "st2VenueChosen": "คุณเลือกเอง",
+  "st2VenueAutomatic": "อัตโนมัติ",
+  "st2BoardRiskAutomatic": "ไม่มีสนามที่ไร้ความเสี่ยง บอร์ดจึงจะไม่นับเรื่องนี้เป็นความผิดของคุณ",
   "st2VenuesBoardTerm": "ผู้บริหารในรอบนี้: {value}",
   "st2Friendly": "กระชับมิตร",
   "st2Competitive": "เกมทางการ",

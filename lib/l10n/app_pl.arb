@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "Ostatnie mecze u siebie",
   "st2VenuesNoRecent": "Nie rozegrano jeszcze meczu u siebie.",
   "st2VenueChosen": "twój wybór",
+  "st2VenueAutomatic": "automatycznie",
+  "st2BoardRiskAutomatic": "Nie było stadionu bez ryzyka, więc zarząd nie będzie ci tego wytykał.",
   "st2VenuesBoardTerm": "Zarząd w tym cyklu: {value}",
   "st2Friendly": "Towarzyski",
   "st2Competitive": "O punkty",

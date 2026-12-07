@@ -20399,6 +20399,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get st2VenueChosen => 'คุณเลือกเอง';
 
   @override
+  String get st2VenueAutomatic => 'อัตโนมัติ';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'ไม่มีสนามที่ไร้ความเสี่ยง บอร์ดจึงจะไม่นับเรื่องนี้เป็นความผิดของคุณ';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'ผู้บริหารในรอบนี้: $value';
   }

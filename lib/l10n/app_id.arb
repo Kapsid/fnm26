@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "Laga kandang terakhir",
   "st2VenuesNoRecent": "Belum ada laga kandang yang dimainkan.",
   "st2VenueChosen": "pilihan Anda",
+  "st2VenueAutomatic": "otomatis",
+  "st2BoardRiskAutomatic": "Tidak ada stadion tanpa risiko, jadi dewan tidak akan memperhitungkan ini padamu.",
   "st2VenuesBoardTerm": "Pengurus siklus ini: {value}",
   "st2Friendly": "Uji coba",
   "st2Competitive": "Kompetitif",

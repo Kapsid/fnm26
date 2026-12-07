@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "Legutóbbi hazai meccsek",
   "st2VenuesNoRecent": "Még nem volt hazai meccs.",
   "st2VenueChosen": "az ön döntése",
+  "st2VenueAutomatic": "automatikus",
+  "st2BoardRiskAutomatic": "Nem volt kockázatmentes stadion, ezért a vezetőség ezt nem rója fel Önnek.",
   "st2VenuesBoardTerm": "Vezetőség ebben a ciklusban: {value}",
   "st2Friendly": "Barátságos",
   "st2Competitive": "Tétmeccs",

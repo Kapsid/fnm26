@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "Ultime partite in casa",
   "st2VenuesNoRecent": "Nessuna partita ancora giocata in casa.",
   "st2VenueChosen": "tua scelta",
+  "st2VenueAutomatic": "automatico",
+  "st2BoardRiskAutomatic": "Non c'era nessuno stadio senza rischi, quindi la dirigenza non te lo rinfaccerà.",
   "st2VenuesBoardTerm": "Dirigenza in questo ciclo: {value}",
   "st2Friendly": "Amichevole",
   "st2Competitive": "Ufficiale",

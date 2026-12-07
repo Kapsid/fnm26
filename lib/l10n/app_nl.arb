@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "Laatste thuiswedstrijden",
   "st2VenuesNoRecent": "Nog geen thuiswedstrijd gespeeld.",
   "st2VenueChosen": "jouw keuze",
+  "st2VenueAutomatic": "automatisch",
+  "st2BoardRiskAutomatic": "Er was geen stadion zonder risico, dus het bestuur rekent je dit niet aan.",
   "st2VenuesBoardTerm": "Bestuur deze cyclus: {value}",
   "st2Friendly": "Oefenwedstrijd",
   "st2Competitive": "Officieel",

@@ -20007,6 +20007,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get st2VenueChosen => 'あなたの選択';
 
   @override
+  String get st2VenueAutomatic => '自動';
+
+  @override
+  String get st2BoardRiskAutomatic => 'リスクのない会場がなかったため、ここでの結果で責任を問われることはありません。';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'このサイクルの首脳陣: $value';
   }

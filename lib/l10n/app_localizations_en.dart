@@ -20785,6 +20785,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get st2VenueChosen => 'your choice';
 
   @override
+  String get st2VenueAutomatic => 'automatic';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'No ground without a risk was available, so the board will not hold this one against you.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Board this cycle: $value';
   }

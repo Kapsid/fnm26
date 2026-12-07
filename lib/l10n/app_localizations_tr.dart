@@ -20664,6 +20664,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get st2VenueChosen => 'sizin seçiminiz';
 
   @override
+  String get st2VenueAutomatic => 'otomatik';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Risksiz bir stat yoktu, bu yüzden yönetim bunu size yazmayacak.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Bu döngüde yönetim: $value';
   }

@@ -21130,6 +21130,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get st2VenueChosen => 'vaše volba';
 
   @override
+  String get st2VenueAutomatic => 'automaticky';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Žádný stadion bez rizika nebyl k dispozici, takže vám to vedení vyčítat nebude.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Vedení v tomto cyklu: $value';
   }

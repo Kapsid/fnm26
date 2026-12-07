@@ -31602,6 +31602,18 @@ abstract class AppLocalizations {
   /// **'your choice'**
   String get st2VenueChosen;
 
+  /// Stadiums 1.2.0: venue planner, after a ground's city and seats: the match is set for the automatic ground (the manager has not picked one).
+  ///
+  /// In en, this message translates to:
+  /// **'automatic'**
+  String get st2VenueAutomatic;
+
+  /// Stadiums 1.2.0: the board's line on the automatic ground when every ground is a risk: it does not count against the manager.
+  ///
+  /// In en, this message translates to:
+  /// **'No ground without a risk was available, so the board will not hold this one against you.'**
+  String get st2BoardRiskAutomatic;
+
   /// Stadiums 1.2.0: venue planner, the board's stadium term so far this cycle; value is a signed number such as +2.
   ///
   /// In en, this message translates to:

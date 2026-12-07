@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "آخر المباريات على أرضنا",
   "st2VenuesNoRecent": "لم تُلعب أي مباراة على أرضنا بعد.",
   "st2VenueChosen": "اختيارك",
+  "st2VenueAutomatic": "تلقائي",
+  "st2BoardRiskAutomatic": "لم يكن هناك ملعب خالٍ من المخاطر، لذا لن يحاسبك المجلس على هذا الاختيار.",
   "st2VenuesBoardTerm": "الإدارة في هذه الدورة: {value}",
   "st2Friendly": "ودية",
   "st2Competitive": "رسمية",

@@ -20062,6 +20062,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get st2VenueChosen => '직접 선택';
 
   @override
+  String get st2VenueAutomatic => '자동';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      '위험 없는 경기장이 없었으므로 이사회는 이 일을 당신 책임으로 묻지 않습니다.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return '이번 주기 수뇌부: $value';
   }

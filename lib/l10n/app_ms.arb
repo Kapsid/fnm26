@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "Perlawanan laman sendiri terkini",
   "st2VenuesNoRecent": "Belum ada perlawanan laman sendiri dimainkan.",
   "st2VenueChosen": "pilihan anda",
+  "st2VenueAutomatic": "automatik",
+  "st2BoardRiskAutomatic": "Tiada stadium tanpa risiko, jadi lembaga tidak akan mengira ini terhadap anda.",
   "st2VenuesBoardTerm": "Pengurusan kitaran ini: {value}",
   "st2Friendly": "Persahabatan",
   "st2Competitive": "Kompetitif",

@@ -21069,6 +21069,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get st2VenueChosen => 'اختيارك';
 
   @override
+  String get st2VenueAutomatic => 'تلقائي';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'لم يكن هناك ملعب خالٍ من المخاطر، لذا لن يحاسبك المجلس على هذا الاختيار.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'الإدارة في هذه الدورة: $value';
   }

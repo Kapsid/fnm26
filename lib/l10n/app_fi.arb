@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "Viimeisimmät kotiottelut",
   "st2VenuesNoRecent": "Kotiottelua ei ole vielä pelattu.",
   "st2VenueChosen": "oma valintasi",
+  "st2VenueAutomatic": "automaattinen",
+  "st2BoardRiskAutomatic": "Riskitöntä stadionia ei ollut, joten johto ei lue tätä sinua vastaan.",
   "st2VenuesBoardTerm": "Johto tässä syklissä: {value}",
   "st2Friendly": "Harjoitusottelu",
   "st2Competitive": "Kilpaottelu",

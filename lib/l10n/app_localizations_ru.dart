@@ -21022,6 +21022,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get st2VenueChosen => 'ваш выбор';
 
   @override
+  String get st2VenueAutomatic => 'автоматически';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Стадиона без риска не нашлось, поэтому руководство не поставит вам это в вину.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Руководство в этом цикле: $value';
   }

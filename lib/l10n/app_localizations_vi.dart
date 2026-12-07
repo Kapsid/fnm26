@@ -20599,6 +20599,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get st2VenueChosen => 'bạn chọn';
 
   @override
+  String get st2VenueAutomatic => 'tự động';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Không có sân nào không rủi ro, nên ban lãnh đạo sẽ không tính việc này cho bạn.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Ban lãnh đạo chu kỳ này: $value';
   }

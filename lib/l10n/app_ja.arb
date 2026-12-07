@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "最近のホーム試合",
   "st2VenuesNoRecent": "ホーム試合はまだない。",
   "st2VenueChosen": "あなたの選択",
+  "st2VenueAutomatic": "自動",
+  "st2BoardRiskAutomatic": "リスクのない会場がなかったため、ここでの結果で責任を問われることはありません。",
   "st2VenuesBoardTerm": "このサイクルの首脳陣: {value}",
   "st2Friendly": "親善試合",
   "st2Competitive": "公式戦",

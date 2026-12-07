@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "Останні домашні матчі",
   "st2VenuesNoRecent": "Домашніх матчів ще не було.",
   "st2VenueChosen": "ваш вибір",
+  "st2VenueAutomatic": "автоматично",
+  "st2BoardRiskAutomatic": "Стадіону без ризику не знайшлося, тож керівництво не ставитиме вам це на карб.",
   "st2VenuesBoardTerm": "Керівництво в цьому циклі: {value}",
   "st2Friendly": "Товариський",
   "st2Competitive": "Офіційний",

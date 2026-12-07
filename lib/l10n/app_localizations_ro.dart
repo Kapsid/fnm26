@@ -21185,6 +21185,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get st2VenueChosen => 'alegerea ta';
 
   @override
+  String get st2VenueAutomatic => 'automat';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Nu exista niciun stadion fără risc, așa că acesta nu vă va fi reproșat.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Conducerea în acest ciclu: $value';
   }

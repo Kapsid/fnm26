@@ -304,6 +304,9 @@ void main() {
       );
       expect(VenueVerdict.board(row(VenueTag.kotel, 1, 0)), 1);
       expect(VenueVerdict.board(row(VenueTag.risk, 0, 0)), -2);
+      // A risk he did not choose (the automatic ground, every one a risk)
+      // is never held against him.
+      expect(VenueVerdict.board(row(VenueTag.risk, 0, 3, chosen: false)), 0);
       expect(VenueVerdict.board(row(VenueTag.usual, 0, 3)), 0);
       expect(
         VenueVerdict.board(row(VenueTag.usual, 0, 1, fill: 0.4, badRun: true)),
@@ -314,6 +317,34 @@ void main() {
           for (var i = 0; i < 5; i++) row(VenueTag.experiment, 0, 1),
         ]),
         VenueVerdict.boardMin,
+      );
+    });
+
+    test('the automatic choice: the first ground that is not a risk', () {
+      bool risky(String g) => g.startsWith('r');
+      expect(
+        VenueVerdict.safeAutomatic(
+          order: ['a', 'b', 'n'],
+          national: 'n',
+          isRisk: risky,
+        ),
+        'a',
+      );
+      expect(
+        VenueVerdict.safeAutomatic(
+          order: ['r1', 'r2', 'b', 'n'],
+          national: 'n',
+          isRisk: risky,
+        ),
+        'b',
+      );
+      expect(
+        VenueVerdict.safeAutomatic(
+          order: ['r1', 'rn', 'r2'],
+          national: 'rn',
+          isRisk: risky,
+        ),
+        'rn',
       );
     });
 

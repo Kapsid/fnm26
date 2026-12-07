@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "Senaste hemmamatcher",
   "st2VenuesNoRecent": "Ingen hemmamatch spelad än.",
   "st2VenueChosen": "ditt val",
+  "st2VenueAutomatic": "automatiskt",
+  "st2BoardRiskAutomatic": "Det fanns ingen arena utan risk, så styrelsen kommer inte att hålla detta emot dig.",
   "st2VenuesBoardTerm": "Ledningen denna cykel: {value}",
   "st2Friendly": "Träningsmatch",
   "st2Competitive": "Tävlingsmatch",

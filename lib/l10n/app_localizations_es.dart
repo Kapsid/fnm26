@@ -20868,6 +20868,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get st2VenueChosen => 'tu elección';
 
   @override
+  String get st2VenueAutomatic => 'automático';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'No había ningún estadio sin riesgo, así que la directiva no te lo tendrá en cuenta.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Directiva este ciclo: $value';
   }

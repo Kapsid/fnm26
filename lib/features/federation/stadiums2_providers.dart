@@ -251,7 +251,7 @@ class _HomeContext {
     required this.career,
     required this.fixture,
     required this.estate,
-    required this.automatic,
+    required this.rotation,
     required this.price,
     required this.trust,
     required this.mood,
@@ -265,7 +265,10 @@ class _HomeContext {
   final Career career;
   final Fixture fixture;
   final List<Ground2> estate;
-  final Ground2 automatic;
+
+  /// The grounds the automatic choice may use, in the rotation's order
+  /// (`HomeGround.rotationOrder`): the rotation's own ground first.
+  final List<Ground2> rotation;
   final TicketPrice price;
   final double trust;
   final int mood;
@@ -289,32 +292,54 @@ class _HomeContext {
     return rank < 0 || rank >= HomeGround.friendlyPool;
   }
 
+  Ground2 get _national => estate.firstWhere((e) => e.national);
+
+  bool get _bigMatch =>
+      HomeGround.isBigMatch(fixture: fixture, awayRanking: opponentRank);
+
+  /// The ground the match is set for when the manager has not picked one:
+  /// the rotation's, unless it is a risk; then the next of [rotation] that
+  /// is not one, or the national stadium when every one is
+  /// ([VenueVerdict.safeAutomatic]).
+  late final Ground2 automatic = VenueVerdict.safeAutomatic(
+    order: rotation,
+    national: _national,
+    isRisk: (g) => _riskOf(g, _demandOf(g)) != VenueRisk.none,
+  );
+
+  VenueRisk _riskOf(Ground2 g, DemandBreakdown demand) => VenueVerdict.riskOf(
+    national: g.national,
+    demand: demand,
+    conditionTotal: g.condition.total,
+    bigMatch: _bigMatch,
+    nationalSeats: _national.seats,
+  );
+
+  DemandBreakdown _demandOf(Ground2 g) => StadiumDemand.of(
+    DemandInputs(
+      round: fixture.round,
+      seats: g.seats,
+      market: market,
+      wobbleSeed: fixture.id ^ career.rngSeed,
+      opponentRank: opponentRank,
+      trust: trust,
+      moodScore: mood,
+      condition: g.condition,
+      novelty: novel(g),
+      modules: g.modules,
+      upgrades: g.stadium.upgrades,
+      weather: weather,
+      price: price,
+      regional: !g.national,
+    ),
+  );
+
   HomeMatchStadium evaluate(Ground2 g, {Ground2? movedFrom}) {
     final chosen = g.ref != automatic.ref;
     final novelty = novel(g);
-    final demand = StadiumDemand.of(
-      DemandInputs(
-        round: fixture.round,
-        seats: g.seats,
-        market: market,
-        wobbleSeed: fixture.id ^ career.rngSeed,
-        opponentRank: opponentRank,
-        trust: trust,
-        moodScore: mood,
-        condition: g.condition,
-        novelty: novelty,
-        modules: g.modules,
-        upgrades: g.stadium.upgrades,
-        weather: weather,
-        price: price,
-        regional: !g.national,
-      ),
-    );
-    final national = estate.where((e) => e.national).firstOrNull;
-    final bigMatch = HomeGround.isBigMatch(
-      fixture: fixture,
-      awayRanking: opponentRank,
-    );
+    final demand = _demandOf(g);
+    final national = _national;
+    final bigMatch = _bigMatch;
     final h = nationsById[fixture.homeNationId]?.code;
     final a = nationsById[fixture.awayNationId]?.code;
     return HomeMatchStadium(
@@ -336,15 +361,9 @@ class _HomeContext {
         demand: demand,
         conditionTotal: g.condition.total,
         bigMatch: bigMatch,
-        nationalSeats: national?.seats,
+        nationalSeats: national.seats,
       ),
-      risk: VenueVerdict.riskOf(
-        national: g.national,
-        demand: demand,
-        conditionTotal: g.condition.total,
-        bigMatch: bigMatch,
-        nationalSeats: national?.seats,
-      ),
+      risk: _riskOf(g, demand),
       atmosphereLevel: MatchAtmosphere.base(
         attendance: demand.crowd,
         capacity: demand.seats,
@@ -384,19 +403,27 @@ Future<_HomeContext?> _context(
   final estate = await estate2(ref, career, on: fixture.date);
   if (estate.isEmpty) return null;
   final national = estate.firstWhere((g) => g.national);
-  final auto =
-      homeGroundFor(
-        candidates: [for (final g in estate) g.stadium.venue],
-        national: national.stadium.venue,
-        fixture: fixture,
-        seed: career.rngSeed,
-        awayRanking: _rankingOf(nations, fixture.awayNationId),
-      ) ??
-      national.stadium.venue;
-  final automatic = estate.firstWhere(
-    (g) => g.stadium.city == auto.city && g.stadium.name == auto.stadium,
-    orElse: () => national,
+  // The rotation's order of grounds; the automatic choice is the first of
+  // them that is not a risk (see [_HomeContext.automatic]).
+  final order = HomeGround.rotationOrder(
+    candidates: [for (final g in estate) g.stadium.venue],
+    national: national.stadium.venue,
+    fixture: fixture,
+    seed: career.rngSeed,
+    bigMatch: HomeGround.isBigMatch(
+      fixture: fixture,
+      awayRanking: _rankingOf(nations, fixture.awayNationId),
+    ),
   );
+  final rotation = <Ground2>[
+    for (final v in order)
+      ...estate
+          .where(
+            (g) => g.stadium.city == v.city && g.stadium.name == v.stadium,
+          )
+          .take(1),
+  ];
+  if (rotation.isEmpty) rotation.add(national);
   final comp = ref.read(competitionRepositoryProvider);
   final repo = ref.read(stadiumRepositoryProvider);
   final rows = [
@@ -451,7 +478,7 @@ Future<_HomeContext?> _context(
     career: career,
     fixture: fixture,
     estate: estate,
-    automatic: automatic,
+    rotation: rotation,
     price: await ticketPriceOf(comp, career.id, career.nationId),
     trust: FormTrust.of(results, before: fixture.date),
     mood: mood.score,

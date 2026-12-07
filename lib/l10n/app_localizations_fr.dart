@@ -20949,6 +20949,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get st2VenueChosen => 'votre choix';
 
   @override
+  String get st2VenueAutomatic => 'automatique';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Aucun stade sans risque n\'était disponible : la direction ne vous le reprochera pas.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Direction ce cycle : $value';
   }

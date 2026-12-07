@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "पिछले घरेलू मैच",
   "st2VenuesNoRecent": "अभी तक कोई घरेलू मैच नहीं खेला गया।",
   "st2VenueChosen": "आपकी पसंद",
+  "st2VenueAutomatic": "स्वचालित",
+  "st2BoardRiskAutomatic": "कोई जोखिम-रहित स्टेडियम उपलब्ध नहीं था, इसलिए बोर्ड इसे आपके खिलाफ़ नहीं गिनेगा।",
   "st2VenuesBoardTerm": "इस चक्र में प्रबंधन: {value}",
   "st2Friendly": "दोस्ताना",
   "st2Competitive": "प्रतिस्पर्धी",

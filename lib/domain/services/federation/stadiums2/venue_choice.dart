@@ -177,6 +177,23 @@ abstract final class VenueVerdict {
     return VenueRisk.none;
   }
 
+  /// The ground the automatic choice sets a match for, when the manager has
+  /// not picked one: the first of [order] (the rotation's order,
+  /// `HomeGround.rotationOrder`) that is not a risk ([isRisk]), so the
+  /// rotation's own ground whenever it is fine; the national stadium
+  /// [national] when every one of them is a risk. Deterministic in its
+  /// inputs alone.
+  static T safeAutomatic<T>({
+    required List<T> order,
+    required T national,
+    required bool Function(T ground) isRisk,
+  }) {
+    for (final g in order) {
+      if (!isRisk(g)) return g;
+    }
+    return national;
+  }
+
   /// The tag of a ground: [national] whether it is the national ground,
   /// [chosen] whether the manager picked it away from the automatic one,
   /// [novel] whether the side has not played there lately; [bigMatch] and
@@ -224,7 +241,9 @@ abstract final class VenueVerdict {
             : experimentLossFor(ranking);
       case VenueTag.kotel when r.chosen:
         if (won) out += kotelWin;
-      case VenueTag.risk:
+      // Only a risk he chose: the automatic choice is a risk only when
+      // every ground was one ([safeAutomatic]), and that is not his doing.
+      case VenueTag.risk when r.chosen:
         if (!won) out += riskDropped;
       case _:
         break;

@@ -20744,6 +20744,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get st2VenueChosen => 'ditt val';
 
   @override
+  String get st2VenueAutomatic => 'automatiskt';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Det fanns ingen arena utan risk, så styrelsen kommer inte att hålla detta emot dig.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Ledningen denna cykel: $value';
   }

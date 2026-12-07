@@ -20700,6 +20700,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get st2VenueChosen => 'az ön döntése';
 
   @override
+  String get st2VenueAutomatic => 'automatikus';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Nem volt kockázatmentes stadion, ezért a vezetőség ezt nem rója fel Önnek.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Vezetőség ebben a ciklusban: $value';
   }

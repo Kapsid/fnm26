@@ -379,10 +379,14 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
       : (n < 0 ? '−${formatSeats(l, -n)}' : '±0');
 }
 
-/// The board's line on [o]: its tag's, and for a risk the reason it is one.
+/// The board's line on [o]: its tag's, and for a risk the reason it is one
+/// (or, for the automatic ground when every ground is a risk, that the
+/// board will not hold it against him).
 String venueBoardLineOf(AppLocalizations l, HomeMatchStadium o) =>
     o.tag != VenueTag.risk
     ? venueBoardLine(l, o.tag)
+    : !o.chosen
+    ? l.st2BoardRiskAutomatic
     : switch (o.risk) {
         VenueRisk.halfEmpty => l.st2BoardRiskEmpty,
         VenueRisk.bigMatchAway => l.st2BoardRiskBigMatch,

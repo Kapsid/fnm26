@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "Последње домаће утакмице",
   "st2VenuesNoRecent": "Још није одиграна ниједна домаћа утакмица.",
   "st2VenueChosen": "ваш избор",
+  "st2VenueAutomatic": "аутоматски",
+  "st2BoardRiskAutomatic": "Није било стадиона без ризика, па вам управа ово неће замерити.",
   "st2VenuesBoardTerm": "Управа у овом циклусу: {value}",
   "st2Friendly": "Пријатељска",
   "st2Competitive": "Званична",

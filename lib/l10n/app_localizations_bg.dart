@@ -20826,6 +20826,13 @@ class AppLocalizationsBg extends AppLocalizations {
   String get st2VenueChosen => 'ваш избор';
 
   @override
+  String get st2VenueAutomatic => 'автоматично';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Нямаше стадион без риск, затова ръководството няма да ви държи отговорен за този.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Ръководството в този цикъл: $value';
   }

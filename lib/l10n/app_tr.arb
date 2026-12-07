@@ -5223,6 +5223,8 @@
   "st2VenuesRecent": "Son iç saha maçları",
   "st2VenuesNoRecent": "Henüz iç sahada maç oynanmadı.",
   "st2VenueChosen": "sizin seçiminiz",
+  "st2VenueAutomatic": "otomatik",
+  "st2BoardRiskAutomatic": "Risksiz bir stat yoktu, bu yüzden yönetim bunu size yazmayacak.",
   "st2VenuesBoardTerm": "Bu döngüde yönetim: {value}",
   "st2Friendly": "Hazırlık",
   "st2Competitive": "Resmi",

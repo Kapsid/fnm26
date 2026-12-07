@@ -62,8 +62,9 @@ Future<void> _loadIcons() async {
 
 const List<Size> _phones = [Size(320, 640), Size(390, 844), Size(430, 932)];
 
-/// In the venue picker: picks the third ground (never the automatic one,
-/// which is listed first) and confirms. Returns the ground's name.
+/// In the venue picker: picks the third ground, or the second when the
+/// third is the one the match is set for now (outlined), and confirms.
+/// Returns the ground's name.
 Future<String> _pickThirdGround(WidgetTester tester) async {
   expect(find.byKey(VenueChoiceScreen.pageKey), findsOneWidget);
   final options = find.byWidgetPredicate(
@@ -74,14 +75,22 @@ Future<String> _pickThirdGround(WidgetTester tester) async {
         ),
   );
   expect(options.evaluate().length, greaterThan(2));
-  final third = options.at(2);
+  final at = tester.widget<StadiumCard>(options.at(2)).border == null ? 2 : 1;
+  // Found by its own key: the list is lazy, so an index into what is built
+  // names another ground once it scrolls.
+  final third = find.byKey(tester.widget(options.at(at)).key!);
   final picked = tester
       .widgetList<Text>(
         find.descendant(of: third, matching: find.byType(Text)),
       )
       .first
       .data!;
-  await tester.ensureVisible(third);
+  // Scrolled near the top, so the confirm bar at the bottom never covers
+  // the card that is tapped.
+  await tester.runAsync(
+    () => Scrollable.ensureVisible(tester.element(third), alignment: 0.1),
+  );
+  await tester.pumpAndSettle();
   await tester.tap(third);
   await tester.pump();
   await tester.tap(find.byKey(VenueChoiceScreen.confirmKey));

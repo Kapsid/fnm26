@@ -20829,6 +20829,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get st2VenueChosen => 'oma valintasi';
 
   @override
+  String get st2VenueAutomatic => 'automaattinen';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Riskitöntä stadionia ei ollut, joten johto ei lue tätä sinua vastaan.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Johto tässä syklissä: $value';
   }
