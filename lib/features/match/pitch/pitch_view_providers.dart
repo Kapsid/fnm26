@@ -457,13 +457,14 @@ final AsyncNotifierProvider<PitchZoomNotifier, PitchZoom> pitchZoomProvider =
 /// immersive mode now: add a choice"):
 ///
 /// * [classic], the default: the whole ground and nothing more, the
-///   camera never moving, the men overdrawn to a size that reads and their
-///   number pills growing with them;
-/// * [immersive]: the men to the goals' scale, the camera following the
+///   camera never moving, the men always shirt tokens;
+/// * [immersive]: the men as the players' look sets ([PitchPlayers]:
+///   figures to the goals' scale, or shirts), the camera following the
 ///   ball at the chosen zoom level ([PitchZoom]) and pushing in on an
 ///   attack, the pills and names at a fixed size on the screen.
 ///
-/// The zoom levels apply to the immersive view only.
+/// The zoom levels and the players' look apply to the immersive view only
+/// (owner, 2026-12: the figures belong to the immersive view alone).
 enum PitchViewStyle { classic, immersive }
 
 /// Prefs key for [PitchViewStyleStore]: per device, beside
@@ -517,7 +518,9 @@ pitchViewStyleProvider =
 
 /// How the players are drawn on the Pitch view: as little running
 /// footballers ([figures], the default) or as shirt tokens ([shirts]).
-/// Picture only, in either view style and at every zoom level.
+/// Picture only, at every zoom level, and in the immersive view only: the
+/// classic one always draws shirts, the choice kept for when Immersive is
+/// picked ([PitchViewStyle]).
 enum PitchPlayers { figures, shirts }
 
 /// Prefs key for [PitchPlayersStore]: per device, beside

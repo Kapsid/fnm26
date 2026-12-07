@@ -91,6 +91,12 @@ Future<PitchMatchViewState> _pump(
   return state;
 }
 
+ActorsPainter _actorsOf(WidgetTester tester) => tester
+    .widgetList<CustomPaint>(find.byType(CustomPaint))
+    .map((p) => p.painter)
+    .whereType<ActorsPainter>()
+    .single;
+
 void main() {
   late PitchMatchFixture m;
   setUpAll(() => m = pitchMatch());
@@ -588,6 +594,8 @@ void main() {
         await tester.pump(const Duration(milliseconds: 16));
       }
       expect(state.debugCamera.isIdentity, isFalse);
+      // Immersive with the players' look on figures (the default): figures.
+      expect(_actorsOf(tester).figures, isTrue);
       await tester.pumpApp(
         PitchMatchView(
           key: key,
@@ -603,6 +611,9 @@ void main() {
         await tester.pump(const Duration(milliseconds: 16));
       }
       expect(state.debugCamera.isIdentity, isTrue);
+      // Classic: shirts, the look left as it was.
+      expect(_actorsOf(tester).figures, isFalse);
+      expect(_actorsOf(tester).figureLayer, isNull);
       await tester.pump(const Duration(milliseconds: 16));
       expect(state.debugCameraRunning, isFalse);
     });

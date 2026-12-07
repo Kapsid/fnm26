@@ -54,6 +54,7 @@ void main() {
     PitchClock clock,
     PitchPlayers setting, {
     ShootoutStageController? shootout,
+    PitchViewStyle viewStyle = PitchViewStyle.immersive,
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 280);
@@ -68,6 +69,7 @@ void main() {
           clock: clock,
           names: m.names,
           shootout: shootout,
+          viewStyle: viewStyle,
         ),
       ),
       overrides: [pitchPlayersStoreProvider.overrideWithValue(_Store(setting))],
@@ -103,6 +105,34 @@ void main() {
   };
 
   group('a penalty in the match', () {
+    // The figures belong to the immersive view alone: the classic view's
+    // close-up draws shirts even with figures chosen.
+    testWidgets('in the classic view, shirts with Players on figures', (
+      tester,
+    ) async {
+      final clock = PitchClock(
+        vsync: const TestVSync(),
+        pacer: m.script.pacer,
+      )..seek(at(pen.strike - ShootoutStaging.strikeAt + 2.4));
+      addTearDown(clock.dispose);
+      await pump(
+        tester,
+        clock,
+        PitchPlayers.figures,
+        viewStyle: PitchViewStyle.classic,
+      );
+      await tester.pump();
+      final p = closeUp(tester);
+      expect(p.figures, isFalse);
+      expect(p.bystanders, isNull);
+      final taker = pen.kick.kick.takerId;
+      expect(p.lastDrawn.containsKey(taker), isTrue);
+      expect(p.lastDrawn.values, everyElement(isNull));
+      clock.seek(at(pen.strike + 0.25));
+      await tester.pump();
+      expect(p.lastDrawn.values, everyElement(isNull));
+    });
+
     for (final setting in PitchPlayers.values) {
       testWidgets('with Players on ${setting.name}', (tester) async {
         final clock = PitchClock(
@@ -155,6 +185,38 @@ void main() {
         awayTakerSkill: const [79, 77, 75, 73, 71],
       );
     }
+
+    testWidgets('in the classic view, shirts with Players on figures', (
+      tester,
+    ) async {
+      final clock = PitchClock(
+        vsync: const TestVSync(),
+        pacer: m.script.pacer,
+      )..seek(m.script.pacer.total);
+      addTearDown(clock.dispose);
+      final kicks = ShootoutStaging.order(outcome());
+      final stage = ShootoutStageController(
+        vsync: const TestVSync(),
+        kicks: kicks,
+        cast: ShootoutCast.of(m.script),
+        onResult: (_) {},
+      );
+      addTearDown(stage.dispose);
+      await pump(
+        tester,
+        clock,
+        PitchPlayers.figures,
+        shootout: stage,
+        viewStyle: PitchViewStyle.classic,
+      );
+      for (final s in [0.8, 2.4, 3.2]) {
+        stage.debugShow(0, s);
+        await tester.pump();
+        final p = closeUp(tester);
+        expect(p.figures, isFalse);
+        expect(p.lastDrawn.values, everyElement(isNull));
+      }
+    });
 
     for (final setting in PitchPlayers.values) {
       testWidgets('with Players on ${setting.name}', (tester) async {

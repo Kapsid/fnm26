@@ -21,6 +21,7 @@ import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
+import 'package:fnm/features/match/pitch/referee_painter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fixtures.dart';
@@ -276,10 +277,11 @@ void main() {
     }
   }
 
+  // Owner, 2026-12: the figures belong to the immersive view alone. The
+  // classic view draws shirt tokens, whatever the players' look says.
   for (final (device, size) in [('phone', _phone), ('tablet', _tablet)]) {
-    testWidgets('figures draw all match in the classic view on a $device', (
-      tester,
-    ) async {
+    testWidgets('the classic view never paints figures, even with figures '
+        'chosen, all match on a $device', (tester) async {
       final clock = PitchClock(vsync: const TestVSync(), pacer: m.script.pacer);
       addTearDown(clock.dispose);
       final state = await _pump(
@@ -292,15 +294,29 @@ void main() {
         players: PitchPlayers.figures,
         viewStyle: PitchViewStyle.classic,
       );
-      final actors = _actorsOf(tester);
-      expect(actors.classic, isTrue);
-      expect(actors.figureLayer!.classic, isTrue);
+      void shirtsOnly(String at) {
+        final actors = _actorsOf(tester);
+        expect(actors.figures, isFalse, reason: at);
+        expect(actors.figureLayer, isNull, reason: at);
+        // The referee is drawn by his own painter, as with shirts.
+        expect(
+          tester
+              .widgetList<CustomPaint>(find.byType(CustomPaint))
+              .map((p) => p.foregroundPainter)
+              .whereType<RefereePainter>(),
+          isNotEmpty,
+          reason: at,
+        );
+      }
+
+      shirtsOnly('at kick-off');
       final total = m.script.totalSeconds;
       for (var s = 0.0; s <= total; s += 2) {
         clock.seek(Duration(microseconds: (s * 1e6).round()));
         await tester.pump(const Duration(milliseconds: 16));
         expect(tester.takeException(), isNull, reason: 'at ${s}s');
         expect(state.debugCamera.isIdentity, isTrue, reason: 'at ${s}s');
+        if (s % 20 == 0) shirtsOnly('at ${s}s');
       }
       clock
         ..seek(const Duration(seconds: 30))
@@ -310,54 +326,67 @@ void main() {
         expect(state.debugCamera.isIdentity, isTrue);
       }
       expect(tester.takeException(), isNull);
+      shirtsOnly('in play');
       clock.pause();
     });
   }
 
-  test('classic figures stand at the readable size of the whole-pitch '
-      'picture, their pills with them', () {
-    for (final (size, mid) in [
-      (_phone, (15.0, 21.0)),
-      (_tablet, (24.0, 60.0)),
-    ]) {
-      final projection = PitchMatchView.projectionFor(size);
-      final r0 = ActorsPainter.tokenRadiusFor(size);
-      FigureLayer layer({required bool classic}) => FigureLayer(
+  testWidgets('the classic view draws shirts with figures remembered, and '
+      'figures again once Immersive is picked', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      kPitchPlayersPrefsKey: PitchPlayers.figures.name,
+      kPitchViewStylePrefsKey: PitchViewStyle.classic.name,
+    });
+    final clock = PitchClock(vsync: const TestVSync(), pacer: m.script.pacer);
+    addTearDown(clock.dispose);
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = _phone;
+    addTearDown(tester.view.reset);
+    await tester.pumpApp(
+      PitchMatchView(
         script: m.script,
-        projection: projection,
-        r0: r0,
-        kits: pitchStadiumFor(m).kits,
-        classic: classic,
+        stadium: pitchStadiumFor(m),
+        clock: clock,
+        names: m.names,
+      ),
+    );
+    final state = tester.state<PitchMatchViewState>(
+      find.byType(PitchMatchView),
+    );
+    for (var i = 0; i < 400 && !state.debugLooksComplete; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
       );
-      final classic = layer(classic: true);
-      final immersive = layer(classic: false);
-      const y = PitchDims.width / 2;
-      expect(
-        classic.heightAt(y),
-        closeTo(
-          r0 * FigureLayer.classicHeightToToken * projection.scaleAt(y),
-          1e-9,
-        ),
-      );
-      expect(classic.heightAt(y), inInclusiveRange(mid.$1, mid.$2));
-      // Far bigger than the true-scale men of the immersive view.
-      expect(classic.heightAt(y), greaterThan(immersive.heightAt(y) * 2));
-      expect(classic.heightAt(0), lessThan(classic.heightAt(PitchDims.width)));
-      // The pill grows with the man, never under 7 px.
-      expect(
-        FigureLayer.classicPillSizeFor(classic.heightAt(y)),
-        greaterThanOrEqualTo(7),
-      );
-      expect(
-        FigureLayer.classicPillSizeFor(classic.heightAt(PitchDims.width)),
-        greaterThanOrEqualTo(
-          FigureLayer.classicPillSizeFor(classic.heightAt(0)),
-        ),
-      );
-      // A lofted ball rises with the overdrawn men up to a head.
-      expect(classic.liftOf(1.8), greaterThan(1.8));
-      expect(immersive.liftOf(1.8), 1.8);
+      await tester.pump();
     }
+    await tester.pump();
+    final c = ProviderScope.containerOf(
+      tester.element(find.byType(PitchMatchView)),
+    );
+    expect(c.read(pitchPlayersProvider).value, PitchPlayers.figures);
+    expect(c.read(pitchViewStyleProvider).value, PitchViewStyle.classic);
+    expect(_actorsOf(tester).figures, isFalse);
+    expect(_actorsOf(tester).figureLayer, isNull);
+
+    await tester.runAsync(
+      () => c
+          .read(pitchViewStyleProvider.notifier)
+          .choose(PitchViewStyle.immersive),
+    );
+    await tester.pump();
+    expect(_actorsOf(tester).figures, isTrue);
+    expect(_actorsOf(tester).figureLayer, isNotNull);
+    // The look itself was never touched.
+    expect(c.read(pitchPlayersProvider).value, PitchPlayers.figures);
+
+    await tester.runAsync(
+      () => c
+          .read(pitchViewStyleProvider.notifier)
+          .choose(PitchViewStyle.classic),
+    );
+    await tester.pump();
+    expect(_actorsOf(tester).figures, isFalse);
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('shirts stay shirts when chosen', (tester) async {

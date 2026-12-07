@@ -246,8 +246,9 @@ class _SoundHapticsCard extends ConsumerWidget {
 /// The Match view section: how the 2D match is drawn. The view style
 /// ([PitchViewStyle]: Classic, the whole pitch with readable men, the
 /// default; or Immersive, true-scale men and a camera after the ball),
-/// the zoom in the immersive view ([PitchZoom]: 1x, 1.5x or 2x) and the
-/// players' look ([PitchPlayers]: running figures or shirts). The match
+/// and, in the immersive view only, the zoom ([PitchZoom]: 1x, 1.5x or 2x)
+/// and the players' look ([PitchPlayers]: running figures or shirts; the
+/// classic view always draws shirts). The match
 /// screen's view panel (`PitchViewButton`) sets the same, and both read
 /// what is remembered on this device.
 class MatchViewCard extends ConsumerWidget {
@@ -261,7 +262,8 @@ class MatchViewCard extends ConsumerWidget {
   /// The zoom's choices, by [PitchZoom] (shown in the immersive view only).
   static Key zoomKey(PitchZoom z) => Key('settings.pitchZoom.${z.name}');
 
-  /// The players' look's choices, by [PitchPlayers].
+  /// The players' look's choices, by [PitchPlayers] (shown in the
+  /// immersive view only).
   static Key playersKey(PitchPlayers p) =>
       Key('settings.pitchPlayers.${p.name}');
 
@@ -344,7 +346,8 @@ class MatchViewCard extends ConsumerWidget {
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(l.settingsPitchStyleHint, style: caption),
-                // The zoom levels belong to the immersive view only.
+                // The zoom levels and the players' look belong to the
+                // immersive view only (the classic one always draws shirts).
                 if (style == PitchViewStyle.immersive) ...[
                   const SizedBox(height: AppSpacing.md),
                   label(l.settingsPitchViewLabel),
@@ -365,28 +368,28 @@ class MatchViewCard extends ConsumerWidget {
                         ),
                     ],
                   ),
+                  const SizedBox(height: AppSpacing.md),
+                  label(l.settingsPitchPlayersLabel),
+                  Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.xs,
+                    children: [
+                      for (final p in PitchPlayers.values)
+                        chip(
+                          key: playersKey(p),
+                          icon: p == PitchPlayers.figures
+                              ? Icons.directions_run_rounded
+                              : Icons.checkroom_rounded,
+                          text: p == PitchPlayers.figures
+                              ? l.settingsPitchPlayersFigures
+                              : l.settingsPitchPlayersShirts,
+                          selected: players == p,
+                          onSelected: () =>
+                              ref.read(pitchPlayersProvider.notifier).choose(p),
+                        ),
+                    ],
+                  ),
                 ],
-                const SizedBox(height: AppSpacing.md),
-                label(l.settingsPitchPlayersLabel),
-                Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.xs,
-                  children: [
-                    for (final p in PitchPlayers.values)
-                      chip(
-                        key: playersKey(p),
-                        icon: p == PitchPlayers.figures
-                            ? Icons.directions_run_rounded
-                            : Icons.checkroom_rounded,
-                        text: p == PitchPlayers.figures
-                            ? l.settingsPitchPlayersFigures
-                            : l.settingsPitchPlayersShirts,
-                        selected: players == p,
-                        onSelected: () =>
-                            ref.read(pitchPlayersProvider.notifier).choose(p),
-                      ),
-                  ],
-                ),
               ],
             ),
           ),

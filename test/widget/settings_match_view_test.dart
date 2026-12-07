@@ -6,7 +6,8 @@
 /// The Settings Match view section (owner, 2026-12-04: "zoom and
 /// players/shirts directly in Settings"): the 2D match's view style
 /// (Classic, the default, or Immersive), its zoom (1x, 1.5x, 2x: in the
-/// immersive view only) and its players (figures or shirts), on the phone and
+/// immersive view only) and its players (figures or shirts: likewise in the
+/// immersive view only, the classic one always shirts), on the phone and
 /// the tablet, in step with the match screen's own view panel: each
 /// choice remembered on the device for every match. With `SETTINGS_SHOTS` naming a folder the section
 /// is saved there as a screenshot.
@@ -95,7 +96,6 @@ void main() {
       expect(find.text(enL.settingsMatchViewTitle), findsOneWidget);
       expect(find.text(enL.settingsPitchStyleLabel), findsOneWidget);
       expect(find.text(enL.settingsPitchStyleHint), findsOneWidget);
-      expect(find.text(enL.settingsPitchPlayersLabel), findsOneWidget);
       // Whole on the screen, nothing clipped off its edge.
       final screen = Offset.zero & size;
       final rect = tester.getRect(card);
@@ -103,13 +103,17 @@ void main() {
       expect(rect.right, lessThanOrEqualTo(screen.right));
       expect(tester.takeException(), isNull);
 
-      // Classic by default, and no zoom levels with it.
+      // Classic by default, and no zoom levels nor players' look with it.
       final classic = MatchViewCard.styleKey(PitchViewStyle.classic);
       final immersive = MatchViewCard.styleKey(PitchViewStyle.immersive);
       expect(on(tester, classic), isTrue);
       expect(on(tester, immersive), isFalse);
       expect(find.text(enL.settingsPitchViewLabel), findsNothing);
       expect(find.byKey(MatchViewCard.zoomKey(PitchZoom.x1)), findsNothing);
+      expect(find.text(enL.settingsPitchPlayersLabel), findsNothing);
+      for (final p in PitchPlayers.values) {
+        expect(find.byKey(MatchViewCard.playersKey(p)), findsNothing);
+      }
       await tester.tap(find.byKey(immersive));
       await settle(tester);
       expect(on(tester, immersive), isTrue);
@@ -118,6 +122,7 @@ void main() {
         PitchViewStyle.immersive,
       );
       expect(find.text(enL.settingsPitchViewLabel), findsOneWidget);
+      expect(find.text(enL.settingsPitchPlayersLabel), findsOneWidget);
 
       final x1 = MatchViewCard.zoomKey(PitchZoom.x1);
       final x2 = MatchViewCard.zoomKey(PitchZoom.x2);
@@ -152,12 +157,21 @@ void main() {
       await settle(tester);
       expect(on(tester, x1), isTrue);
 
-      // Back to Classic: the zoom row goes again.
+      // Back to Classic: the zoom and players rows go again, and the
+      // players' look chosen is kept for when Immersive is picked.
       await tester.tap(find.byKey(classic));
       await settle(tester);
       expect(on(tester, classic), isTrue);
       expect(find.byKey(x1), findsNothing);
+      expect(find.byKey(shirts), findsNothing);
+      expect(find.text(enL.settingsPitchPlayersLabel), findsNothing);
       expect(p.getString(kPitchViewStylePrefsKey), 'classic');
+      expect(p.getString(kPitchPlayersPrefsKey), 'shirts');
+      await tester.tap(find.byKey(immersive));
+      await settle(tester);
+      expect(on(tester, shirts), isTrue);
+      await tester.tap(find.byKey(classic));
+      await settle(tester);
 
       await _shot(tester, 'settings_match_view_$name');
       await tester.pumpWidget(const SizedBox());

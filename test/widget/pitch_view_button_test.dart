@@ -17,7 +17,7 @@ import '../helpers/seeded_save.dart';
 
 /// The live Pitch view's own view key: a small button on the picture that
 /// opens a flat panel with Classic or Immersive (Classic by default), the
-/// zoom (1x, 1.5x, 2x) in the immersive view only, and figures or shirts,
+/// zoom (1x, 1.5x, 2x) and figures or shirts in the immersive view only,
 /// on a phone and a tablet, in English and in Arabic (right to left).
 Future<SeededSave> _open(
   WidgetTester tester, {
@@ -98,7 +98,8 @@ void main() {
       final state = tester.state<PitchMatchViewState>(
         find.byType(PitchMatchView),
       );
-      // Classic by default: no zoom levels offered, the camera at rest.
+      // Classic by default: no zoom levels nor players' look offered, the
+      // camera at rest.
       expect(
         save.container.read(pitchViewStyleProvider).value,
         PitchViewStyle.classic,
@@ -110,6 +111,9 @@ void main() {
         containsSemantics(isButton: true, isSelected: true),
       );
       expect(find.byKey(PitchViewButton.zoomKey(PitchZoom.x2)), findsNothing);
+      for (final p in PitchPlayers.values) {
+        expect(find.byKey(PitchViewButton.playersKey(p)), findsNothing);
+      }
       expect(state.debugCamera.scale, 1);
       for (final s in PitchViewStyle.values) {
         final r = tester.getRect(find.byKey(PitchViewButton.styleKey(s)));
@@ -158,13 +162,22 @@ void main() {
         PitchPlayers.shirts,
       );
 
-      // Back to Classic: the zoom row goes, the camera eases back out to
-      // the whole picture, and the zoom chosen is kept for next time.
+      // Back to Classic: the zoom and players rows go, the camera eases
+      // back out to the whole picture, and the zoom and look chosen are
+      // kept for next time.
       await tester.tap(
         find.byKey(PitchViewButton.styleKey(PitchViewStyle.classic)),
       );
       await tester.pump();
       expect(find.byKey(PitchViewButton.zoomKey(PitchZoom.x2)), findsNothing);
+      expect(
+        find.byKey(PitchViewButton.playersKey(PitchPlayers.shirts)),
+        findsNothing,
+      );
+      expect(
+        save.container.read(pitchPlayersProvider).value,
+        PitchPlayers.shirts,
+      );
       for (var i = 0; i < 400 && !state.debugCamera.isIdentity; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }

@@ -133,7 +133,6 @@ class ActorsPainter extends CustomPainter {
     this.nets = const [],
     this.camera,
     this.figures = false,
-    this.classic = false,
     this.netDepth = 1.3,
   }) : r0 = tokenRadiusFor(projection.viewport),
        super(
@@ -146,7 +145,6 @@ class ActorsPainter extends CustomPainter {
         r0: r0,
         kits: kits,
         designs: designs,
-        classic: classic,
       );
     }
     _towers = [
@@ -230,11 +228,6 @@ class ActorsPainter extends CustomPainter {
     final d = math.min(behind * k, netDepth - 0.15);
     return Offset2(ball.x < 0 ? -d : l + d, ball.y);
   }
-
-  /// Whether the figures are drawn for the Classic view (`PitchViewStyle`):
-  /// overdrawn to a readable size on the whole-pitch picture, not to the
-  /// goals' scale. The shirt tokens are the same in either view.
-  final bool classic;
 
   /// Whether the men are drawn as footballer figures (with the officials:
   /// the view then drops its own referee painter) instead of shirts.
@@ -801,8 +794,7 @@ class ActorsPainter extends CustomPainter {
       !identical(old.nets, nets) ||
       !identical(old.camera, camera) ||
       old.netDepth != netDepth ||
-      old.figures != figures ||
-      old.classic != classic;
+      old.figures != figures;
 }
 
 /// A kit's shirt fill, trim and name accent, and the pattern its shirt

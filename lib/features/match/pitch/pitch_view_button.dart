@@ -6,9 +6,9 @@
 /// The live Pitch view's own view settings, on the match screen itself: a
 /// small icon button in the picture's bottom corner (clear of the score
 /// and of most of play) that opens a small flat panel with the view style
-/// (Classic or Immersive: [PitchViewStyle]), in the immersive view the
-/// zoom level (1x, 1.5x, 2x: [PitchZoom]), and the players' look (figures
-/// or shirts: [PitchPlayers]). Each choice is saved as the Settings one
+/// (Classic or Immersive: [PitchViewStyle]) and, in the immersive view
+/// only, the zoom level (1x, 1.5x, 2x: [PitchZoom]) and the players' look
+/// (figures or shirts: [PitchPlayers]; the classic view is always shirts). Each choice is saved as the Settings one
 /// is, and the camera eases to a new level.
 library;
 
@@ -152,7 +152,8 @@ class _ViewPanel extends ConsumerWidget {
                 ),
             ],
           ),
-          // The zoom levels belong to the immersive view only.
+          // The zoom levels and the players' look belong to the immersive
+          // view only (the classic one always draws shirts).
           if (style == PitchViewStyle.immersive) ...[
             const SizedBox(height: 8),
             Text(l.settingsPitchViewLabel.toUpperCase(), style: caption),
@@ -168,24 +169,24 @@ class _ViewPanel extends ConsumerWidget {
                   ),
               ],
             ),
+            const SizedBox(height: 8),
+            Text(l.settingsPitchPlayersLabel.toUpperCase(), style: caption),
+            const SizedBox(height: 4),
+            _Segments(
+              children: [
+                for (final p in PitchPlayers.values)
+                  _Segment(
+                    key: PitchViewButton.playersKey(p),
+                    text: p == PitchPlayers.figures
+                        ? l.settingsPitchPlayersFigures
+                        : l.settingsPitchPlayersShirts,
+                    selected: players == p,
+                    onTap: () =>
+                        ref.read(pitchPlayersProvider.notifier).choose(p),
+                  ),
+              ],
+            ),
           ],
-          const SizedBox(height: 8),
-          Text(l.settingsPitchPlayersLabel.toUpperCase(), style: caption),
-          const SizedBox(height: 4),
-          _Segments(
-            children: [
-              for (final p in PitchPlayers.values)
-                _Segment(
-                  key: PitchViewButton.playersKey(p),
-                  text: p == PitchPlayers.figures
-                      ? l.settingsPitchPlayersFigures
-                      : l.settingsPitchPlayersShirts,
-                  selected: players == p,
-                  onTap: () =>
-                      ref.read(pitchPlayersProvider.notifier).choose(p),
-                ),
-            ],
-          ),
         ],
       ),
     );

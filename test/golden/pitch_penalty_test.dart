@@ -56,6 +56,10 @@ void main() {
                     clock: clock,
                     names: m.names,
                     players: players,
+                    // The figures are drawn in the immersive view only.
+                    viewStyle: players == PitchPlayers.figures
+                        ? PitchViewStyle.immersive
+                        : null,
                   ),
                 ),
               ),

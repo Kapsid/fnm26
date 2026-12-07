@@ -58,9 +58,9 @@ import 'package:fnm/features/match/pitch/weather_painter.dart';
 /// ever show. That is the 1x view ([PitchZoom.x1]), and it is drawn
 /// exactly so. The [PitchViewStyle.classic] view (the default) is that
 /// picture and nothing more: the camera never moves, and the men are
-/// overdrawn to a readable size, their pills growing with them. The
-/// [PitchViewStyle.immersive] view draws the men to the goals' scale and
-/// lets the camera work: the 1.5x and 2x levels move and enlarge the same
+/// always shirt tokens, whatever the players' look. The
+/// [PitchViewStyle.immersive] view draws the men as that look sets (the
+/// figures to the goals' scale, or shirts) and lets the camera work: the 1.5x and 2x levels move and enlarge the same
 /// picture ([ZoomCamera], directed by [CameraDirector]) after the ball, its
 /// window always inside the baked frame and the ground baked sharper for
 /// it; at any level the camera pushes in a touch on a dangerous attack;
@@ -98,8 +98,9 @@ class PitchMatchView extends ConsumerStatefulWidget {
   /// manager's choice ([pitchViewStyleProvider]).
   final PitchViewStyle? viewStyle;
 
-  /// How the players are drawn (figures or shirts); null follows the
-  /// manager's choice ([pitchPlayersProvider]).
+  /// How the players are drawn in the immersive view (figures or shirts);
+  /// null follows the manager's choice ([pitchPlayersProvider]). The
+  /// classic view always draws shirts.
   final PitchPlayers? players;
 
   /// How close the camera sits in the immersive view (see [PitchZoom]);
@@ -598,20 +599,21 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     widget.onReady?.call();
   }
 
-  /// Whether the players are drawn as figures now.
+  /// Whether the players are drawn as figures now: only ever in the
+  /// immersive view, as the players' look sets; the classic view always
+  /// draws shirts (the look is kept for when Immersive is picked).
   bool get _figures =>
+      !_classic &&
       (widget.players ??
-          ref.watch(pitchPlayersProvider).value ??
-          PitchPlayers.figures) ==
-      PitchPlayers.figures;
+              ref.watch(pitchPlayersProvider).value ??
+              PitchPlayers.figures) ==
+          PitchPlayers.figures;
 
   ActorsPainter _actorsFor(Size size) {
     final a = _actors;
     final figures = _figures;
-    final classic = _classic;
     if (a != null &&
         a.figures == figures &&
-        a.classic == classic &&
         identical(a.script, widget.script) &&
         identical(a.clock, widget.clock) &&
         mapEquals(a.names, widget.names) &&
@@ -636,7 +638,6 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       nets: _netsShown,
       camera: _camera,
       figures: figures,
-      classic: classic,
       netDepth: _netDepth,
     );
   }
@@ -864,7 +865,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       ref.watch(pitchZoomProvider);
     }
     // And Classic or Immersive: the camera eases back to the whole picture
-    // (or out after play), the men are drawn again at the style's size.
+    // (or out after play), the men are drawn again as the style draws them
+    // (shirts in the classic view).
     if (widget.viewStyle == null) {
       ref.listen(pitchViewStyleProvider, (_, _) => _kickCamera());
       ref.watch(pitchViewStyleProvider);

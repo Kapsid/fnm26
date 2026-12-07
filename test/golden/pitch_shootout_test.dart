@@ -90,6 +90,10 @@ void main() {
                         names: m.names,
                         shootout: stage,
                         players: players,
+                        // The figures are drawn in the immersive view only.
+                        viewStyle: players == PitchPlayers.figures
+                            ? PitchViewStyle.immersive
+                            : null,
                       ),
                     ),
                   ),
