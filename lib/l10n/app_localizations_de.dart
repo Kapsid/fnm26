@@ -20381,6 +20381,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'So sieht das 2D-Spiel aus, in jedem Spiel.';
 
   @override
+  String get settingsPitchStyleLabel => 'Ansicht';
+
+  @override
+  String get pitchViewClassic => 'Klassisch';
+
+  @override
+  String get pitchViewImmersive => 'Immersiv';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Klassisch zeigt das ganze Spielfeld. Immersiv folgt dem Ball aus der Nähe, mit Zoom.';
+
+  @override
   String get settingsPitchViewLabel => 'Zoom';
 
   @override

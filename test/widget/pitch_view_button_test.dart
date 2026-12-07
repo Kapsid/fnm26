@@ -16,7 +16,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../helpers/seeded_save.dart';
 
 /// The live Pitch view's own view key: a small button on the picture that
-/// opens a flat panel with the zoom (1x, 1.5x, 2x) and figures or shirts,
+/// opens a flat panel with Classic or Immersive (Classic by default), the
+/// zoom (1x, 1.5x, 2x) in the immersive view only, and figures or shirts,
 /// on a phone and a tablet, in English and in Arabic (right to left).
 Future<SeededSave> _open(
   WidgetTester tester, {
@@ -62,7 +63,8 @@ void main() {
     ('tablet', kTabletSize, FormFactor.tablet, const Locale('en')),
     ('phone, Arabic', kPhoneSize, FormFactor.phone, const Locale('ar')),
   ]) {
-    testWidgets('the view key opens its panel and sets the zoom ($name)', (
+    testWidgets('the view key opens its panel, sets the style and the zoom '
+        '($name)', (
       tester,
     ) async {
       final save = await _open(
@@ -93,6 +95,39 @@ void main() {
       final panel = find.byKey(PitchViewButton.panelKey);
       expect(panel, findsOneWidget);
       expect(pitch.contains(tester.getRect(panel).topLeft), isTrue);
+      final state = tester.state<PitchMatchViewState>(
+        find.byType(PitchMatchView),
+      );
+      // Classic by default: no zoom levels offered, the camera at rest.
+      expect(
+        save.container.read(pitchViewStyleProvider).value,
+        PitchViewStyle.classic,
+      );
+      expect(
+        tester.getSemantics(
+          find.byKey(PitchViewButton.styleKey(PitchViewStyle.classic)),
+        ),
+        containsSemantics(isButton: true, isSelected: true),
+      );
+      expect(find.byKey(PitchViewButton.zoomKey(PitchZoom.x2)), findsNothing);
+      expect(state.debugCamera.scale, 1);
+      for (final s in PitchViewStyle.values) {
+        final r = tester.getRect(find.byKey(PitchViewButton.styleKey(s)));
+        expect(r.height, greaterThanOrEqualTo(44));
+      }
+
+      await tester.tap(
+        find.byKey(PitchViewButton.styleKey(PitchViewStyle.immersive)),
+      );
+      await tester.pump();
+      expect(
+        save.container.read(pitchViewStyleProvider).value,
+        PitchViewStyle.immersive,
+      );
+      await tester.runAsync(() async {
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.getString(kPitchViewStylePrefsKey), 'immersive');
+      });
       for (final z in PitchZoom.values) {
         final r = tester.getRect(find.byKey(PitchViewButton.zoomKey(z)));
         expect(r.height, greaterThanOrEqualTo(44));
@@ -106,9 +141,6 @@ void main() {
         expect(prefs.getString(kPitchZoomPrefsKey), 'x2');
       });
       // The camera eases in.
-      final state = tester.state<PitchMatchViewState>(
-        find.byType(PitchMatchView),
-      );
       for (var i = 0; i < 120; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }
@@ -125,6 +157,19 @@ void main() {
         save.container.read(pitchPlayersProvider).value,
         PitchPlayers.shirts,
       );
+
+      // Back to Classic: the zoom row goes, the camera eases back out to
+      // the whole picture, and the zoom chosen is kept for next time.
+      await tester.tap(
+        find.byKey(PitchViewButton.styleKey(PitchViewStyle.classic)),
+      );
+      await tester.pump();
+      expect(find.byKey(PitchViewButton.zoomKey(PitchZoom.x2)), findsNothing);
+      for (var i = 0; i < 400 && !state.debugCamera.isIdentity; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(state.debugCamera.isIdentity, isTrue);
+      expect(save.container.read(pitchZoomProvider).value, PitchZoom.x2);
 
       // A tap on the picture outside the panel closes it.
       await tester.tapAt(pitch.topLeft + const Offset(30, 30));

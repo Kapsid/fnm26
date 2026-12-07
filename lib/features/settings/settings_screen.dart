@@ -337,17 +337,22 @@ class MatchSoundCard extends ConsumerWidget {
   }
 }
 
-/// The Match view section: how the 2D match is drawn. The zoom
-/// ([PitchZoom]: 1x the whole pitch, 1.5x or 2x following the ball) and
-/// the players' look ([PitchPlayers]: running figures or shirts). The
-/// match screen's view panel (`PitchViewButton`) sets the same two, and
-/// both read what is remembered on this device.
+/// The Match view section: how the 2D match is drawn. The view style
+/// ([PitchViewStyle]: Classic, the whole pitch with readable men, the
+/// default; or Immersive, true-scale men and a camera after the ball),
+/// the zoom in the immersive view ([PitchZoom]: 1x, 1.5x or 2x) and the
+/// players' look ([PitchPlayers]: running figures or shirts). The match
+/// screen's view panel (`PitchViewButton`) sets the same, and both read
+/// what is remembered on this device.
 class MatchViewCard extends ConsumerWidget {
   const MatchViewCard({super.key});
 
   static const Key cardKey = Key('settings.matchView');
 
-  /// The zoom's choices, by [PitchZoom].
+  /// The view style's choices, by [PitchViewStyle].
+  static Key styleKey(PitchViewStyle s) => Key('settings.pitchStyle.${s.name}');
+
+  /// The zoom's choices, by [PitchZoom] (shown in the immersive view only).
   static Key zoomKey(PitchZoom z) => Key('settings.pitchZoom.${z.name}');
 
   /// The players' look's choices, by [PitchPlayers].
@@ -357,6 +362,8 @@ class MatchViewCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final style =
+        ref.watch(pitchViewStyleProvider).value ?? PitchViewStyle.classic;
     final zoom = ref.watch(pitchZoomProvider).value ?? PitchZoom.x1;
     final lang = Localizations.localeOf(context).languageCode;
     final players =
@@ -409,24 +416,50 @@ class MatchViewCard extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                label(l.settingsPitchViewLabel),
+                label(l.settingsPitchStyleLabel),
                 Wrap(
                   spacing: AppSpacing.sm,
                   runSpacing: AppSpacing.xs,
                   children: [
-                    for (final z in PitchZoom.values)
+                    for (final s in PitchViewStyle.values)
                       chip(
-                        key: zoomKey(z),
-                        icon: z == PitchZoom.x1
-                            ? Icons.zoom_out_map_rounded
-                            : Icons.zoom_in_rounded,
-                        text: z.label(lang),
-                        selected: zoom == z,
+                        key: styleKey(s),
+                        icon: s == PitchViewStyle.classic
+                            ? Icons.crop_landscape_rounded
+                            : Icons.videocam_outlined,
+                        text: s == PitchViewStyle.classic
+                            ? l.pitchViewClassic
+                            : l.pitchViewImmersive,
+                        selected: style == s,
                         onSelected: () =>
-                            ref.read(pitchZoomProvider.notifier).choose(z),
+                            ref.read(pitchViewStyleProvider.notifier).choose(s),
                       ),
                   ],
                 ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(l.settingsPitchStyleHint, style: caption),
+                // The zoom levels belong to the immersive view only.
+                if (style == PitchViewStyle.immersive) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  label(l.settingsPitchViewLabel),
+                  Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.xs,
+                    children: [
+                      for (final z in PitchZoom.values)
+                        chip(
+                          key: zoomKey(z),
+                          icon: z == PitchZoom.x1
+                              ? Icons.zoom_out_map_rounded
+                              : Icons.zoom_in_rounded,
+                          text: z.label(lang),
+                          selected: zoom == z,
+                          onSelected: () =>
+                              ref.read(pitchZoomProvider.notifier).choose(z),
+                        ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.md),
                 label(l.settingsPitchPlayersLabel),
                 Wrap(

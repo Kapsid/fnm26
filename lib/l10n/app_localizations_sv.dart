@@ -20215,6 +20215,19 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Så ser 2D-matchen ut, i alla matcher.';
 
   @override
+  String get settingsPitchStyleLabel => 'Vy';
+
+  @override
+  String get pitchViewClassic => 'Klassisk';
+
+  @override
+  String get pitchViewImmersive => 'Uppslukande';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Klassisk visar hela planen. Uppslukande följer bollen på nära håll, med zoom.';
+
+  @override
   String get settingsPitchViewLabel => 'Zoom';
 
   @override

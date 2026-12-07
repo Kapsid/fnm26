@@ -20417,6 +20417,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'apparence du match en 2D, pour tous les matchs.';
 
   @override
+  String get settingsPitchStyleLabel => 'Vue';
+
+  @override
+  String get pitchViewClassic => 'Classique';
+
+  @override
+  String get pitchViewImmersive => 'Immersive';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'La vue classique montre tout le terrain. La vue immersive suit le ballon de près, avec zoom.';
+
+  @override
   String get settingsPitchViewLabel => 'Zoom';
 
   @override

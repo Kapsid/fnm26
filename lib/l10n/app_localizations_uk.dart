@@ -20558,6 +20558,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Як виглядає 2D-матч, у кожному матчі.';
 
   @override
+  String get settingsPitchStyleLabel => 'Вигляд';
+
+  @override
+  String get pitchViewClassic => 'Класичний';
+
+  @override
+  String get pitchViewImmersive => 'Занурювальний';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Класичний показує все поле. Занурювальний стежить за м\'ячем зблизька, з наближенням.';
+
+  @override
   String get settingsPitchViewLabel => 'Масштаб';
 
   @override

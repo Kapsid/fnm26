@@ -19543,6 +19543,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsMatchViewBlurb => '모든 경기에서 2D 경기가 보이는 방식입니다.';
 
   @override
+  String get settingsPitchStyleLabel => '보기';
+
+  @override
+  String get pitchViewClassic => '클래식';
+
+  @override
+  String get pitchViewImmersive => '몰입형';
+
+  @override
+  String get settingsPitchStyleHint =>
+      '클래식은 경기장 전체를 보여 줍니다. 몰입형은 확대해서 공을 가까이서 따라갑니다.';
+
+  @override
   String get settingsPitchViewLabel => '확대';
 
   @override

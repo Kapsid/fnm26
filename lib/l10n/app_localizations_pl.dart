@@ -20426,6 +20426,19 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Jak wygląda mecz 2D, w każdym meczu.';
 
   @override
+  String get settingsPitchStyleLabel => 'Widok';
+
+  @override
+  String get pitchViewClassic => 'Klasyczny';
+
+  @override
+  String get pitchViewImmersive => 'Immersyjny';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Klasyczny pokazuje całe boisko. Immersyjny śledzi piłkę z bliska, z przybliżeniem.';
+
+  @override
   String get settingsPitchViewLabel => 'Powiększenie';
 
   @override

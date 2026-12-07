@@ -58,6 +58,7 @@ Future<PitchMatchViewState> _pump(
   PitchStadium? stadium,
   Key? key,
   PitchZoom? zoom = PitchZoom.x1,
+  PitchViewStyle? viewStyle = PitchViewStyle.immersive,
 }) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = const Size(390, 280);
@@ -70,6 +71,7 @@ Future<PitchMatchViewState> _pump(
       clock: clock,
       names: m.names,
       zoom: zoom,
+      viewStyle: viewStyle,
     ),
     overrides: [
       if (baker != null) pitchStadiumBakerProvider.overrideWithValue(baker),
@@ -533,6 +535,68 @@ void main() {
           clock: clock,
           names: m.names,
           zoom: PitchZoom.x1,
+          viewStyle: PitchViewStyle.immersive,
+        ),
+      );
+      for (var i = 0; i < 200 && !state.debugCamera.isIdentity; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(state.debugCamera.isIdentity, isTrue);
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(state.debugCameraRunning, isFalse);
+    });
+    testWidgets('Classic (the default) never moves the camera, at any '
+        'zoom left from the immersive view', (tester) async {
+      final clock = PitchClock(vsync: const TestVSync(), pacer: m.script.pacer);
+      addTearDown(clock.dispose);
+      // No style given and none remembered: Classic.
+      final state = await _pump(
+        tester,
+        m: m,
+        clock: clock,
+        zoom: PitchZoom.x2,
+        viewStyle: null,
+      );
+      clock
+        ..seek(const Duration(seconds: 20))
+        ..play();
+      for (var i = 0; i < 300; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(state.debugCamera.isIdentity, isTrue);
+      }
+      clock.pause();
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(state.debugCameraRunning, isFalse);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Immersive back to Classic eases out to the identity', (
+      tester,
+    ) async {
+      final clock = PitchClock(vsync: const TestVSync(), pacer: m.script.pacer);
+      addTearDown(clock.dispose);
+      const key = ValueKey('view');
+      final state = await _pump(
+        tester,
+        m: m,
+        clock: clock,
+        key: key,
+        zoom: PitchZoom.x2,
+      );
+      clock.seek(const Duration(seconds: 40));
+      for (var i = 0; i < 40; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(state.debugCamera.isIdentity, isFalse);
+      await tester.pumpApp(
+        PitchMatchView(
+          key: key,
+          script: m.script,
+          stadium: pitchStadiumFor(m),
+          clock: clock,
+          names: m.names,
+          zoom: PitchZoom.x2,
+          viewStyle: PitchViewStyle.classic,
         ),
       );
       for (var i = 0; i < 200 && !state.debugCamera.isIdentity; i++) {

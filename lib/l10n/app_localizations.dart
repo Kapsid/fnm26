@@ -30738,6 +30738,30 @@ abstract class AppLocalizations {
   /// **'How the 2D match looks, in every match.'**
   String get settingsMatchViewBlurb;
 
+  /// Label over the 2D match's view style choice (Classic or Immersive), in Settings and in the match screen's view panel.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get settingsPitchStyleLabel;
+
+  /// View style choice (short, on a button): the 2D match's classic look, the whole pitch with large, readable players and no camera movement. The default.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get pitchViewClassic;
+
+  /// View style choice (short, on a button): the 2D match's immersive look, true-scale players and a camera that follows the ball, with zoom levels.
+  ///
+  /// In en, this message translates to:
+  /// **'Immersive'**
+  String get pitchViewImmersive;
+
+  /// Settings hint under the Classic / Immersive choice of the 2D match.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic shows the whole pitch. Immersive follows the ball up close, with zoom.'**
+  String get settingsPitchStyleHint;
+
   /// Label over the 2D match's zoom levels (1x, 1.5x, 2x), in Settings and in the match screen's view panel.
   ///
   /// In en, this message translates to:

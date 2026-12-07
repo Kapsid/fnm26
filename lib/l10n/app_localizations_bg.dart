@@ -20297,6 +20297,19 @@ class AppLocalizationsBg extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Как изглежда 2D мачът, във всеки мач.';
 
   @override
+  String get settingsPitchStyleLabel => 'Изглед';
+
+  @override
+  String get pitchViewClassic => 'Класически';
+
+  @override
+  String get pitchViewImmersive => 'Потапящ';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Класическият показва цялото игрище. Потапящият следва топката отблизо, с мащабиране.';
+
+  @override
   String get settingsPitchViewLabel => 'Мащаб';
 
   @override

@@ -20132,6 +20132,19 @@ class AppLocalizationsId extends AppLocalizations {
       'Cara pertandingan 2D ditampilkan, di setiap pertandingan.';
 
   @override
+  String get settingsPitchStyleLabel => 'Tampilan';
+
+  @override
+  String get pitchViewClassic => 'Klasik';
+
+  @override
+  String get pitchViewImmersive => 'Imersif';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Klasik menampilkan seluruh lapangan. Imersif mengikuti bola dari dekat, dengan zoom.';
+
+  @override
   String get settingsPitchViewLabel => 'Zoom';
 
   @override

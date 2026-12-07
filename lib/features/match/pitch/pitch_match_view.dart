@@ -55,13 +55,17 @@ import 'package:fnm/features/match/pitch/weather_painter.dart';
 /// camera; at this zoom the whole pitch, its run-off and both end stands
 /// are in frame, so no pan is needed to follow play and no unbaked edge can
 /// ever show. That is the 1x view ([PitchZoom.x1]), and it is drawn
-/// exactly so. The 1.5x and 2x levels move and enlarge that same picture
-/// ([ZoomCamera], directed by [CameraDirector]) after the ball, its window
-/// always inside the baked frame and the ground baked sharper for it; at
-/// any level the camera pushes in a touch on a dangerous attack. The men
-/// are drawn to the goals' scale; their numbers and names keep their size
-/// on the screen at any zoom. The weather, the video referee's caption and
-/// the confetti stay on the screen, outside the camera.
+/// exactly so. The [PitchViewStyle.classic] view (the default) is that
+/// picture and nothing more: the camera never moves, and the men are
+/// overdrawn to a readable size, their pills growing with them. The
+/// [PitchViewStyle.immersive] view draws the men to the goals' scale and
+/// lets the camera work: the 1.5x and 2x levels move and enlarge the same
+/// picture ([ZoomCamera], directed by [CameraDirector]) after the ball, its
+/// window always inside the baked frame and the ground baked sharper for
+/// it; at any level the camera pushes in a touch on a dangerous attack;
+/// the numbers and names keep their size on the screen at any zoom. The
+/// weather, the video referee's caption and the confetti stay on the
+/// screen, outside the camera.
 ///
 /// **Bake.** Before kick-off the ground is baked once per size: the flag,
 /// then the look the kick-off's light needs, a frame let through, then the
@@ -79,15 +83,21 @@ class PitchMatchView extends ConsumerStatefulWidget {
     this.score,
     this.zoom,
     this.players,
+    this.viewStyle,
     super.key,
   });
+
+  /// Classic or Immersive (see [PitchViewStyle]); null follows the
+  /// manager's choice ([pitchViewStyleProvider]).
+  final PitchViewStyle? viewStyle;
 
   /// How the players are drawn (figures or shirts); null follows the
   /// manager's choice ([pitchPlayersProvider]).
   final PitchPlayers? players;
 
-  /// How close the camera sits (see [PitchZoom]); null follows the
-  /// manager's choice ([pitchZoomProvider]).
+  /// How close the camera sits in the immersive view (see [PitchZoom]);
+  /// null follows the manager's choice ([pitchZoomProvider]). The classic
+  /// view is always the whole picture.
   final PitchZoom? zoom;
 
   final PitchScript script;
@@ -193,13 +203,24 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   @visibleForTesting
   bool get debugCameraRunning => _cameraTicker.isActive;
 
-  /// The zoom level now: the widget's, else the manager's.
-  PitchZoom get _zoom =>
-      widget.zoom ?? ref.read(pitchZoomProvider).value ?? PitchZoom.x1;
+  /// The view style now: the widget's, else the manager's.
+  PitchViewStyle get _style =>
+      widget.viewStyle ??
+      ref.read(pitchViewStyleProvider).value ??
+      PitchViewStyle.classic;
 
-  /// Whether the camera follows play by itself: above 1x always, at 1x to
-  /// push in on an attack (not with reduced motion).
-  bool get _follows => _zoom != PitchZoom.x1 || !_still;
+  bool get _classic => _style == PitchViewStyle.classic;
+
+  /// The zoom level now: 1x in the classic view; in the immersive one the
+  /// widget's, else the manager's.
+  PitchZoom get _zoom => _classic
+      ? PitchZoom.x1
+      : widget.zoom ?? ref.read(pitchZoomProvider).value ?? PitchZoom.x1;
+
+  /// Whether the camera follows play by itself: never in the classic view;
+  /// in the immersive one above 1x always, at 1x to push in on an attack
+  /// (not with reduced motion).
+  bool get _follows => !_classic && (_zoom != PitchZoom.x1 || !_still);
 
   /// A penalty shootout or a match penalty's close-up: framed by its own
   /// painter, so the camera stands back to the whole picture.
@@ -274,7 +295,9 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       old.shootout?.active.removeListener(_kickCamera);
       widget.shootout?.active.addListener(_kickCamera);
     }
-    if (old.zoom != widget.zoom) _kickCamera();
+    if (old.zoom != widget.zoom || old.viewStyle != widget.viewStyle) {
+      _kickCamera();
+    }
     if (!identical(old.script, widget.script)) {
       _director = null;
       _cameraClock = double.nan;
@@ -563,8 +586,10 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   ActorsPainter _actorsFor(Size size) {
     final a = _actors;
     final figures = _figures;
+    final classic = _classic;
     if (a != null &&
         a.figures == figures &&
+        a.classic == classic &&
         identical(a.script, widget.script) &&
         identical(a.clock, widget.clock) &&
         mapEquals(a.names, widget.names) &&
@@ -589,6 +614,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       nets: _netsShown,
       camera: _camera,
       figures: figures,
+      classic: classic,
       netDepth: _netDepth,
     );
   }
@@ -814,6 +840,12 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     if (widget.zoom == null) {
       ref.listen(pitchZoomProvider, (_, _) => _kickCamera());
       ref.watch(pitchZoomProvider);
+    }
+    // And Classic or Immersive: the camera eases back to the whole picture
+    // (or out after play), the men are drawn again at the style's size.
+    if (widget.viewStyle == null) {
+      ref.listen(pitchViewStyleProvider, (_, _) => _kickCamera());
+      ref.watch(pitchViewStyleProvider);
     }
     final dpr = MediaQuery.devicePixelRatioOf(context);
     // Reduced motion: the nets hang still and the ball lies where it went.

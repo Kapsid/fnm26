@@ -3186,9 +3186,10 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                             score: (home: homeScore, away: awayScore),
                           ),
                         ),
-                        // The view's own settings (zoom, figures or
-                        // shirts): a small key in the picture's bottom
-                        // corner, clear of the score and the caption.
+                        // The view's own settings (Classic or Immersive,
+                        // zoom, figures or shirts): a small key in the
+                        // picture's bottom corner, clear of the score and
+                        // the caption.
                         const Positioned.fill(child: PitchViewButton()),
                         // A sending-off: its banner down from under the
                         // score, unless a goal's is out.
@@ -3483,9 +3484,9 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
             final ft = _fullTime;
             final r = _result ?? preview.result;
             // Pitch or Timeline from the bar, once chosen: the one control
-            // for it, on a phone (compact) as on a tablet. The zoom, and
-            // figures or shirts, are set on the picture's own view key
-            // (`PitchViewButton`) or in Settings.
+            // for it, on a phone (compact) as on a tablet. Classic or
+            // Immersive, the zoom, and figures or shirts are set on the
+            // picture's own view key (`PitchViewButton`) or in Settings.
             final mode = _mode;
             final Widget? toggle = mode != null
                 ? MatchViewToggle(

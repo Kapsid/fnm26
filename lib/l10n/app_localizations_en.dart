@@ -20257,6 +20257,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'How the 2D match looks, in every match.';
 
   @override
+  String get settingsPitchStyleLabel => 'View';
+
+  @override
+  String get pitchViewClassic => 'Classic';
+
+  @override
+  String get pitchViewImmersive => 'Immersive';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Classic shows the whole pitch. Immersive follows the ball up close, with zoom.';
+
+  @override
   String get settingsPitchViewLabel => 'Zoom';
 
   @override

@@ -20137,6 +20137,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Her maçta 2D maçın görünüşü.';
 
   @override
+  String get settingsPitchStyleLabel => 'Görünüm';
+
+  @override
+  String get pitchViewClassic => 'Klasik';
+
+  @override
+  String get pitchViewImmersive => 'Sürükleyici';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Klasik tüm sahayı gösterir. Sürükleyici topu yakından, yakınlaştırarak izler.';
+
+  @override
   String get settingsPitchViewLabel => 'Yakınlaştırma';
 
   @override

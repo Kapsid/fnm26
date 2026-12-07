@@ -20325,6 +20325,19 @@ class AppLocalizationsNl extends AppLocalizations {
       'Hoe de 2D-wedstrijd eruitziet, in elke wedstrijd.';
 
   @override
+  String get settingsPitchStyleLabel => 'Weergave';
+
+  @override
+  String get pitchViewClassic => 'Klassiek';
+
+  @override
+  String get pitchViewImmersive => 'Meeslepend';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Klassiek toont het hele veld. Meeslepend volgt de bal van dichtbij, met zoom.';
+
+  @override
   String get settingsPitchViewLabel => 'Zoom';
 
   @override

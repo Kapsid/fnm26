@@ -20655,6 +20655,19 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Cum arată meciul 2D, în fiecare meci.';
 
   @override
+  String get settingsPitchStyleLabel => 'Vizualizare';
+
+  @override
+  String get pitchViewClassic => 'Clasică';
+
+  @override
+  String get pitchViewImmersive => 'Imersivă';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Cea clasică arată tot terenul. Cea imersivă urmărește mingea de aproape, cu zoom.';
+
+  @override
   String get settingsPitchViewLabel => 'Zoom';
 
   @override

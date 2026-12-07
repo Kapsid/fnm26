@@ -4,8 +4,9 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 
 /// The Settings Match view section (owner, 2026-12-04: "zoom and
-/// players/shirts directly in Settings"): the 2D match's zoom (1x, 1.5x,
-/// 2x) and its players (figures or shirts) side by side, on the phone and
+/// players/shirts directly in Settings"): the 2D match's view style
+/// (Classic, the default, or Immersive), its zoom (1x, 1.5x, 2x: in the
+/// immersive view only) and its players (figures or shirts), on the phone and
 /// the tablet, in step with the match screen's own view panel: each
 /// choice remembered on the device for every match. With `SETTINGS_SHOTS` naming a folder the section
 /// is saved there as a screenshot.
@@ -85,14 +86,15 @@ void main() {
     ('phone', FormFactor.phone, kPhoneSize),
     ('tablet', FormFactor.tablet, kTabletSize),
   ]) {
-    testWidgets('$name: the zoom and the players are both set here, and '
-        'remembered', (tester) async {
+    testWidgets('$name: the style, the zoom and the players are set here, '
+        'and remembered', (tester) async {
       final save = await open(tester, formFactor: formFactor, size: size);
       await _reveal(tester, card);
       expect(card, findsOneWidget);
       await settle(tester);
       expect(find.text(enL.settingsMatchViewTitle), findsOneWidget);
-      expect(find.text(enL.settingsPitchViewLabel), findsOneWidget);
+      expect(find.text(enL.settingsPitchStyleLabel), findsOneWidget);
+      expect(find.text(enL.settingsPitchStyleHint), findsOneWidget);
       expect(find.text(enL.settingsPitchPlayersLabel), findsOneWidget);
       // Whole on the screen, nothing clipped off its edge.
       final screen = Offset.zero & size;
@@ -100,6 +102,22 @@ void main() {
       expect(rect.left, greaterThanOrEqualTo(screen.left));
       expect(rect.right, lessThanOrEqualTo(screen.right));
       expect(tester.takeException(), isNull);
+
+      // Classic by default, and no zoom levels with it.
+      final classic = MatchViewCard.styleKey(PitchViewStyle.classic);
+      final immersive = MatchViewCard.styleKey(PitchViewStyle.immersive);
+      expect(on(tester, classic), isTrue);
+      expect(on(tester, immersive), isFalse);
+      expect(find.text(enL.settingsPitchViewLabel), findsNothing);
+      expect(find.byKey(MatchViewCard.zoomKey(PitchZoom.x1)), findsNothing);
+      await tester.tap(find.byKey(immersive));
+      await settle(tester);
+      expect(on(tester, immersive), isTrue);
+      expect(
+        save.container.read(pitchViewStyleProvider).value,
+        PitchViewStyle.immersive,
+      );
+      expect(find.text(enL.settingsPitchViewLabel), findsOneWidget);
 
       final x1 = MatchViewCard.zoomKey(PitchZoom.x1);
       final x2 = MatchViewCard.zoomKey(PitchZoom.x2);
@@ -125,6 +143,7 @@ void main() {
       final p = await prefs(tester);
       expect(p.getString(kPitchZoomPrefsKey), 'x2');
       expect(p.getString(kPitchPlayersPrefsKey), 'shirts');
+      expect(p.getString(kPitchViewStylePrefsKey), 'immersive');
 
       // A choice remembered elsewhere shows here too.
       await save.container
@@ -132,6 +151,13 @@ void main() {
           .choose(PitchZoom.x1);
       await settle(tester);
       expect(on(tester, x1), isTrue);
+
+      // Back to Classic: the zoom row goes again.
+      await tester.tap(find.byKey(classic));
+      await settle(tester);
+      expect(on(tester, classic), isTrue);
+      expect(find.byKey(x1), findsNothing);
+      expect(p.getString(kPitchViewStylePrefsKey), 'classic');
 
       await _shot(tester, 'settings_match_view_$name');
       await tester.pumpWidget(const SizedBox());
