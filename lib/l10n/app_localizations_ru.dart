@@ -420,16 +420,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Вибрация и короткий сигнал при голе, начале и конце матча.';
 
   @override
-  String get settingsMatchSoundTitle => 'Звук стадиона';
-
-  @override
-  String get settingsMatchSoundBlurb =>
-      'Трибуны и свисток судьи во время матчей.';
-
-  @override
-  String get settingsMatchSoundVolume => 'Громкость';
-
-  @override
   String get settingsLanguageTitle => 'Язык';
 
   @override

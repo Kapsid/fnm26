@@ -426,16 +426,6 @@ class AppLocalizationsSr extends AppLocalizations {
       'Вибрација и кратак тон код голова, почетног ударца и краја утакмице.';
 
   @override
-  String get settingsMatchSoundTitle => 'Звук стадиона';
-
-  @override
-  String get settingsMatchSoundBlurb =>
-      'Публика и судијска пиштаљка током утакмица.';
-
-  @override
-  String get settingsMatchSoundVolume => 'Јачина звука';
-
-  @override
   String get settingsLanguageTitle => 'Језик';
 
   @override

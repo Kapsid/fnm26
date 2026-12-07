@@ -408,16 +408,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'اهتزاز ونغمة قصيرة عند الأهداف وضربة البداية ونهاية المباراة.';
 
   @override
-  String get settingsMatchSoundTitle => 'صوت الملعب';
-
-  @override
-  String get settingsMatchSoundBlurb =>
-      'هتافات الجماهير وصافرة الحكم أثناء المباريات.';
-
-  @override
-  String get settingsMatchSoundVolume => 'مستوى الصوت';
-
-  @override
   String get settingsLanguageTitle => 'اللغة';
 
   @override
