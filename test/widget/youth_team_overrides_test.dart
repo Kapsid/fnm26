@@ -170,6 +170,15 @@ void main() {
     await tester.tap(find.byKey(YouthReadOnlyBanner.actionKey));
     await settle(tester);
     expect(find.text(enL.youthCoachReadOnly), findsNothing);
+    // ...as the setup step and the side's hub do: his to play, not his
+    // assistant's (owner, 2026-12-07: "I am not the coach (U-19)").
+    await tester.runAsync(() async {
+      final setup = await save.container
+          .read(youthTeamRepositoryProvider)
+          .setup(id, u19);
+      expect(setup.runBy, YouthRunBy.manager);
+      expect(setup.managerPlays, isTrue);
+    });
   });
 
   testWidgets('a manager-run side names its own squad, the senior untouched', (

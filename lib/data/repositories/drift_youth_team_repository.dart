@@ -42,27 +42,46 @@ class DriftYouthTeamRepository implements YouthTeamRepository {
   }
 
   @override
-  Future<void> save(int careerId, int teamId, YouthTeamSetup setup) => _db
-      .into(_db.youthTeams)
-      .insertOnConflictUpdate(
-        YouthTeamsCompanion.insert(
-          careerId: careerId,
-          teamId: teamId,
-          runBy: Value(setup.runBy),
-          // The coach columns of schema 61 (an id, tier, name and flag from
-          // the short list the owner dropped on 2026-12-02) stay empty: the
-          // coach is the federation's, unnamed, his quality read from the
-          // Youth Academy. Kept, not dropped, so schema 61 needs no rework.
-          coachId: const Value(null),
-          coachTier: const Value(0),
-          coachName: const Value(null),
-          coachCountry: const Value(null),
-          coachHiredCycle: const Value(null),
-          assistantPlays: Value(setup.assistantPlays),
-          tacticSource: Value(setup.tacticSource),
-          philosophy: Value(setup.philosophy),
-        ),
-      );
+  Future<void> save(
+    int careerId,
+    int teamId,
+    YouthTeamSetup setup,
+  ) => _db.transaction(() async {
+    // A choice written now is read as he made it: the open-time repair of
+    // the first builds' "I'll run it myself" ([youthRunByRepair]) leaves
+    // this career alone from here on.
+    await _db
+        .into(_db.drawsWatched)
+        .insert(
+          DrawsWatchedCompanion.insert(
+            careerId: careerId,
+            cycle: 0,
+            kind: youthRunByCheckedKind,
+          ),
+          mode: InsertMode.insertOrIgnore,
+        );
+    await _db
+        .into(_db.youthTeams)
+        .insertOnConflictUpdate(
+          YouthTeamsCompanion.insert(
+            careerId: careerId,
+            teamId: teamId,
+            runBy: Value(setup.runBy),
+            // The coach columns of schema 61 (an id, tier, name and flag from
+            // the short list the owner dropped on 2026-12-02) stay empty: the
+            // coach is the federation's, unnamed, his quality read from the
+            // Youth Academy. Kept, not dropped, so schema 61 needs no rework.
+            coachId: const Value(null),
+            coachTier: const Value(0),
+            coachName: const Value(null),
+            coachCountry: const Value(null),
+            coachHiredCycle: const Value(null),
+            assistantPlays: Value(setup.assistantPlays),
+            tacticSource: Value(setup.tacticSource),
+            philosophy: Value(setup.philosophy),
+          ),
+        );
+  });
 
   @override
   Future<List<YouthPlayerMark>> marks(int careerId, {String? kind}) async {

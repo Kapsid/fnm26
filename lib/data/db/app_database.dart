@@ -499,6 +499,8 @@ class AppDatabase extends _$AppDatabase {
       }
       if (details.wasCreated) return;
       await customStatement(youthSetupOwedRepair);
+      await customStatement(youthRunByRepair);
+      await customStatement(youthRunByCheckedMarks);
       await customStatement(ticketsOwedRepair);
     },
   );
@@ -539,6 +541,38 @@ const String youthSetupOwedRepair =
     "WHERE NOT EXISTS (SELECT 1 FROM draws_watched d "
     "WHERE d.career_id = c.id AND d.cycle = 0 AND d.kind = 'youthSetup') "
     "AND NOT EXISTS (SELECT 1 FROM youth_teams y WHERE y.career_id = c.id)";
+
+/// The cycle-0 mark of a career whose youth sides' "I'll run it myself" is
+/// known to be read as he meant it: set by every `youth_teams` write since
+/// the fix (`DriftYouthTeamRepository.save`) and by [youthRunByRepair].
+const String youthRunByCheckedKind = 'youthRunByChecked';
+
+/// Owner, 2026-12-07: "even though I chose to run the teams, I am not the
+/// coach (U-19)". The youth setup of the first 1.2.0 builds stored "I'll run
+/// it myself" as a bare `run_by = 'manager'`, leaving `assistant_plays` at
+/// its default (on), and so did the read-only banner's "Run it yourself" on
+/// a coach-run side's call-ups and tactics until now: the side read as his
+/// on every screen, but none of its matches ever waited for him (his
+/// assistant played them all), and the side hub's switch could not be
+/// picked again, as it already showed him. Both now write
+/// `YouthTeamSetup.runningBy`; this hands such a side back to him once per
+/// career: every manager-run side of a career not yet checked plays its
+/// matches himself. A coach-run side is never touched (his deliberate
+/// choice), nor is a career written since the fix, whose assistant switch
+/// (the team page) is then his own choice. Then every career with a youth
+/// side is marked checked ([youthRunByCheckedMarks]). Idempotent (see
+/// [AppDatabase.migration]'s `beforeOpen`).
+const String youthRunByRepair =
+    "UPDATE youth_teams SET assistant_plays = 0 "
+    "WHERE run_by = 'manager' AND assistant_plays = 1 "
+    "AND NOT EXISTS (SELECT 1 FROM draws_watched d "
+    "WHERE d.career_id = youth_teams.career_id AND d.cycle = 0 "
+    "AND d.kind = '$youthRunByCheckedKind')";
+
+/// Marks every career with a youth side checked, after [youthRunByRepair].
+const String youthRunByCheckedMarks =
+    "INSERT OR IGNORE INTO draws_watched (career_id, cycle, kind) "
+    "SELECT DISTINCT career_id, 0, '$youthRunByCheckedKind' FROM youth_teams";
 
 /// Marks `ticketsDue` on the current cycle of every career that has its
 /// budget set there, has not confirmed that cycle's ticket prices and has
