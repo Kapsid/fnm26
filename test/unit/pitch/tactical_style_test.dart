@@ -385,7 +385,14 @@ void main() {
     // seed luck (counter 3.38 s vs patient 3.22 s after the pace change,
     // 3.62 vs 3.75 a commit later). The share there within 4 s counts every
     // turnover: 32% vs 10%.
-    expect(counterShare, greaterThan(patientShare * 2));
+    // At least 1.75 times (2 times until 2026-12-06): a keeper's ball is
+    // no longer "contested" at a defender's feet on the edge of his own
+    // box (the owner: "MINIMIZE GKs passing to the opponent!") but long,
+    // in midfield, or kept into the other side's moment; the turnovers
+    // that move shifted the patient side's share from 13% to 16-17%, the
+    // counter side's staying at 32-38% (about 60 turnovers each, so a
+    // few breaks either way).
+    expect(counterShare, greaterThan(patientShare * 1.75));
     // A fixed floor: at least 15% of these breaks reach the final third
     // within 4 s.
     expect(counterShare, greaterThanOrEqualTo(0.15));

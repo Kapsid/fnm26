@@ -135,14 +135,8 @@ extension _BallMechanics on _Builder {
       if (i == null) return;
       final a = agents[i];
       if (!a.present || a.walkStart != null) return;
-      var q = _Builder._clampPitch(p);
-      if (a.slot == sides[a.side].gkSlot) {
-        // A keeper stays within reach of his goal, whatever is asked.
-        final dir = _dir(a.side, minute);
-        final d = xToDepth(q.x, dir);
-        if (d > _keeperMaxDepth)
-          q = Offset2(depthToX(_keeperMaxDepth, dir), q.y);
-      }
+      // A keeper stays in his area, whatever is asked.
+      final q = _keeperBound(a, _Builder._clampPitch(p), minute);
       a
         ..pos = q
         ..vel = Offset2.zero;
@@ -262,6 +256,10 @@ extension _BallMechanics on _Builder {
         }
       }
     }
+    // And, last, every keeper in his area (the shape, the stepping aside).
+    for (final a in agents) {
+      a.pos = _keeperBound(a, a.pos, minute);
+    }
     // Everybody faces the ball.
     for (final a in agents) {
       if (!a.present || a.walkStart != null) continue;
@@ -304,8 +302,10 @@ extension _BallMechanics on _Builder {
     }
     final lead = to != null ? (k.leadTo ?? _ballPoint(agents[to])) : k.to!;
     // A man it is played to may move a little before it lands: room under
-    // the cap.
-    final fastest = t + from.distanceTo(lead) / (to != null ? 26 : 34);
+    // the cap. (Not a shot at him, a save: struck as hard as a shot, to
+    // land inside its window before the next moment's cut.)
+    final fastest =
+        t + from.distanceTo(lead) / (to != null && !k.shot ? 26 : 34);
     _closePhase(t);
     flight = _Flight(
       t0: t,
@@ -336,10 +336,30 @@ extension _BallMechanics on _Builder {
     var bestD = double.infinity;
     final behindHome = at.x < 0;
     final behindFar = at.x > PitchDims.length;
+    // In a keeper's area, and he near it: his, picked up or kept at his
+    // feet, never left for a forward to walk on to (2D, 2026-12-06: "the
+    // GK just leaves the ball and doesn't kick").
+    // (Not when the other side's moment is about to open: the ball is
+    // theirs to be led into it.)
+    final lead = _leadFor(t)?.$1;
+    final inBox =
+        (at.x < PitchDims.boxDepth ||
+            at.x > PitchDims.length - PitchDims.boxDepth) &&
+        (at.y - PitchDims.width / 2).abs() < PitchDims.boxHalfWidth;
     for (final a in agents) {
       if (!a.present || a.walkStart != null) continue;
       if (_departsWithin(a, t, 6)) continue;
       var d = a.pos.distanceTo(at);
+      if (inBox) {
+        final dir = _dir(a.side, minute);
+        final keeper = a.slot == sides[a.side].gkSlot;
+        if (keeper &&
+            (lead == null || lead == a.side) &&
+            xToDepth(at.x, dir) < PitchDims.length / 2 &&
+            d < 16) {
+          d -= 100;
+        }
+      }
       if (behindHome || behindFar) {
         final dir = _dir(a.side, minute);
         final defends = (dir > 0) == behindHome;

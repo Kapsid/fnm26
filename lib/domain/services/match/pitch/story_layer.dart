@@ -747,22 +747,28 @@ const double _lateHandover = 0.75;
 const double _keeperRelease = 0.3;
 
 /// How long a man his keeper has played the ball to has on it before his
-/// side has to give it up, time allowing.
-const double _keeperBallSettle = 0.9;
+/// side has to give it up, time allowing. (0.9 until 2026-12-06: lost a
+/// second after it reached him, it still read as the keeper's giveaway.)
+const double _keeperBallSettle = 1.5;
+
+/// The least time before the ball has to change hands for a keeper to
+/// play it short to a team-mate: the pass, and his team-mate's time on
+/// it ([_keeperBallSettle]). Any less and he kicks it long or keeps it.
+const double _keeperShortNeeds = 3.0;
 
 /// How near the next moment a keeper whose side has to give the ball up
 /// before it plays it for a team-mate to lose in a challenge (see
 /// `_keeperDuel`), rather than to one who would have to lose it at once.
 const double _duelAhead = 3.5;
 
-/// The furthest out a keeper is let go in open play when he comes for a
-/// ball played to him (sweeping up a through ball, a back-pass).
-const double _keeperMaxDepth = 24.5;
+/// (The furthest a keeper was let go, 24.5 m for a ball played to him and
+/// 18 m otherwise, went with the rule in `_keeperBound` on 2026-12-06: a
+/// cut honoured the 24.5 m, and a keeper it put out stood by his wall at a
+/// free kick, out at the D.)
 
-/// The furthest out a keeper goes in open play otherwise: the edge of his
-/// area and a stride, for a ball claimed there (owner, 2026-12: keepers
-/// left their box for no reason).
-const double _keeperBoxDepth = _area + 1.5;
+/// How far inside the lines of his area a keeper's place is held (his
+/// figure's own breadth).
+const double _keeperAreaMargin = 0.4;
 
 /// How much room (metres) the men who are not pressing it leave the ball
 /// in open play: its side's team-mates offer a pass from a little off it,
@@ -1103,6 +1109,16 @@ class _Builder {
   /// The team-mate his keeper last played the ball to, and when it reached
   /// him (see [_keeperBallSettle]).
   int? fromKeeper;
+
+  /// A keeper keeping the ball into the other side's shot (see `_decide`),
+  /// and until when: he strides out to the edge of his area with it, ball
+  /// in hands, rather than stand on his line.
+  int? keeperWaits;
+
+  /// The men in a keeper slot who have been inside their area since they
+  /// took it (see `_keeperBound`).
+  final Set<int> inArea = {};
+  double keeperWaitsUntil = -1;
   double fromKeeperAt = -1;
   double dribbleUntil = -1;
   double dribbleSign = 1;
@@ -2509,6 +2525,9 @@ class _Builder {
     // Rolled once a time he has the ball, not at every look he takes: he
     // may look again every quarter of a second until the pass fits, and
     // rolled at each look his errors ran at three times the rate.
+    // Before the other side's shot he may keep it into the moment, whose
+    // stager takes it from his hands (see `fetch` and the shot's cut).
+    final keeperHolds = keeper && handover && _stagerTakesIt(t);
     if (!keeper) howlerKeeper = null;
     var howler = false;
     if (keeper && giveAway) {
@@ -2521,17 +2540,29 @@ class _Builder {
     if (howler) {
       target = _pickInterceptor(a, t, short: quick);
       intercept = true;
-    } else if (giveAway && keeper && !handoverDue) {
+    } else if (giveAway &&
+        keeper &&
+        !handoverDue &&
+        !(keeperHolds && latest - t < _keeperShortNeeds)) {
       final minute = pacer.matchAt(_dur(t)).minute;
       target = _pickReceiver(a, t, minute, lead?.$2);
     } else if (keeper && (giveAway || (handover && stop - t < _duelAhead))) {
       // It must change hands now, or soon with too little time for his
-      // men to lose it in their own time: he kicks it for a team-mate,
-      // and the man marking him wins it as it comes down. Never a kick to
-      // an opponent (1.1.4: the 2D keeper "passes to the other side", and
-      // a ball played out to a man who gave it away at once looked the
-      // same); with no such ball on, he plays it to a team-mate.
+      // men to lose it in their own time: he kicks it long for a
+      // team-mate in midfield, and the man marking him wins it as it
+      // comes down. Never a kick to an opponent (1.1.4: the 2D keeper
+      // "passes to the other side"), and never a ball rolled out to a
+      // defender who gives it away at once, which looked the same (owner,
+      // 2026-12-06: "MINIMIZE GKs passing to the opponent!"): with no long
+      // ball on he keeps it, and the moment's stager takes it from his
+      // hands (a long ball of its own, or a cut to the chance).
       if (_keeperDuel(t, a, stop)) return;
+      if (keeperHolds) {
+        keeperWaits = c;
+        keeperWaitsUntil = stop;
+        nextAction = t + 0.25;
+        return;
+      }
       final minute = pacer.matchAt(_dur(t)).minute;
       target = _pickReceiver(a, t, minute, lead?.$2);
     } else if (giveAway &&
@@ -2578,6 +2609,22 @@ class _Builder {
     }
     if (howler) StoryLayer.debugOnKeeperError?.call(t);
     _startFlight(t, a, target, intercept: intercept, quick: intercept && quick);
+  }
+
+  /// Whether the next staged window after [t] opens with a shot in open
+  /// play (no penalty, no set piece first): one whose stager takes the
+  /// ball from a keeper's hands itself (a long ball, or a cut to the
+  /// chance).
+  bool _stagerTakesIt(double t) {
+    for (var k = wi; k < windows.length; k++) {
+      final w = windows[k];
+      if (w.start <= t + 1e-9) continue;
+      if (w.moments.isEmpty) return false;
+      final m = w.moments.first;
+      return m is SetPieceMoment ||
+          m is ShotMoment && m.origin != ShotOrigin.penalty;
+    }
+    return false;
   }
 
   /// How many screen seconds more than its possession share side [s] has
@@ -2737,10 +2784,26 @@ class _Builder {
       if (m.id == wanted) score += 2.5;
       // Other men than the last few on the ball, unless it is the one-two.
       final k = recentOnBall.lastIndexOf(m.index);
-      if (intent == _PassIntent.giveAndGo && m.index == lastPasser) {
+      final n = recentOnBall.length;
+      // The two of them have just swapped it (him to [m], [m] back): a
+      // third pass between them is ping-pong, never played (2D,
+      // 2026-12-06: "two players will pass over and over again until they
+      // end up scoring").
+      final pingPong =
+          m.index == lastPasser &&
+          n >= 3 &&
+          recentOnBall[n - 2] == m.index &&
+          recentOnBall[n - 3] == a.index;
+      if (pingPong) {
+        score -= 8;
+      } else if (intent == _PassIntent.giveAndGo && m.index == lastPasser) {
         score += 3;
-      } else if (k >= 0 && !breaking) {
-        score -= 0.6 + 0.3 * (k - recentOnBall.length + 4).clamp(0, 3);
+      } else if (k >= 0) {
+        // Breaking too: a counter goes forward through other men.
+        score -=
+            (breaking ? 0.4 : 0.6) +
+            0.3 * (k - recentOnBall.length + 4).clamp(0, 3) +
+            (m.index == lastPasser ? 0.8 : 0);
       }
       if (score > bestScore) {
         bestScore = score;
@@ -3327,7 +3390,12 @@ class _Builder {
       }
     }
     for (final a in present) {
-      final (target, maxSpeed, prio) = drives[a.index]!;
+      final (aim, maxSpeed, prio) = drives[a.index]!;
+      // A keeper is never sent where he may not stand (see
+      // `_keeperBound`): held at its edge, he would run on the spot.
+      final target = inArea.contains(a.index)
+          ? _keeperBound(a, aim, minute)
+          : aim;
       stagedDrive = staged.contains(a.index);
       priority[a.index] = prio;
       final desired = target - a.pos;
@@ -3387,27 +3455,14 @@ class _Builder {
       final dv = (v - a.vel).capped(_accel * dt);
       var nv = (a.vel + dv).capped(walker ? _walkCap : _hardSpeed);
       if (maxSpeed <= 0 && !walker) nv = Offset2.zero;
-      var p = _clampPitch(a.pos + nv * dt);
-      if (a.slot == sides[a.side].gkSlot &&
-          (!inWindow || !activeWindow!.actors.contains(a.id))) {
-        // No snapping back: a keeper beyond his reach (back from a moment,
-        // or a man just sent in goal) is only kept from going further.
-        // His reach is his area, but for a ball played to him.
-        final dir = _dir(a.side, minute);
-        final sweeping = flight?.toActor == a.index || carrier == a.index;
-        final limit = math.max(
-          sweeping ? _keeperMaxDepth : _keeperBoxDepth,
-          xToDepth(a.pos.x, dir),
-        );
-        if (xToDepth(p.x, dir) > limit) p = Offset2(depthToX(limit, dir), p.y);
-      }
+      final p = _clampPitch(a.pos + nv * dt);
       proposed[a.index] = p;
     }
 
     _resolve(present, proposed, priority);
 
     for (final a in present) {
-      final p = proposed[a.index]!;
+      final p = _keeperBound(a, proposed[a.index]!, minute);
       a
         ..vel = (p - a.pos) * (1 / dt)
         ..pos = p;
@@ -3548,6 +3603,19 @@ class _Builder {
         return (home, math.min(3.0, 1.0 + dist * 0.3), 1);
       }
       return (a.pos, 0, 2);
+    }
+    if (carrier == a.index &&
+        isKeeper &&
+        keeperWaits == a.index &&
+        t < keeperWaitsUntil) {
+      // Keeping it into the other side's moment: out to the edge of his
+      // area with it, as a keeper does to kick it long, and across it
+      // looking for his man there (never standing on it: the lead-up to a
+      // goal never freezes).
+      final depth = xToDepth(a.pos.x, dir);
+      final to = math.max(depth, _area - 1.5);
+      final lat = 9 * math.sin(0.6 * t);
+      return (Offset2(depthToX(to, dir), lateralToY(lat, dir)), 3.2, 2);
     }
     if (carrier == a.index && isKeeper) {
       // A keeper on the ball sets himself to play it on: a step or two
@@ -3736,6 +3804,56 @@ class _Builder {
   }
 
   // --- helpers -------------------------------------------------------------
+
+  /// The one rule every keeper's place answers to, applied last, after
+  /// every stager, drive, cut and nudge (owner, 2026-12-06, and before:
+  /// "The GK leaves the box"): a man in his side's keeper slot stands
+  /// inside his own penalty area. [p] is where everything else put [a];
+  /// the answer is where he stands.
+  ///
+  /// A man new to the slot outside the area (an outfielder sent in goal
+  /// after a red card, a stand-in) is only kept from going further out
+  /// until he is in it; from then on he is held there. Men walking on or
+  /// off are left alone.
+  Offset2 _keeperBound(_Agent a, Offset2 p, int minute) {
+    if (!a.present || a.walkStart != null) return p;
+    if (a.slot != sides[a.side].gkSlot) {
+      inArea.remove(a.index);
+      return p;
+    }
+    final dir = _dir(a.side, minute);
+    const maxLat = PitchDims.boxHalfWidth - _keeperAreaMargin;
+    double depthOf(Offset2 q) => xToDepth(q.x, dir);
+    // At the far end from the goal he keeps now: the ends just changed at
+    // the interval (or extra time), and he is being put at his new one.
+    if (depthOf(a.pos) > PitchDims.length / 2 &&
+        depthOf(p) > PitchDims.length / 2) {
+      inArea.remove(a.index);
+      return p;
+    }
+    double latOf(Offset2 q) => (q.y - PitchDims.width / 2) * dir;
+    bool inside(Offset2 q) =>
+        depthOf(q) <= _area - _keeperAreaMargin + 1e-6 &&
+        latOf(q).abs() <= maxLat + 1e-6;
+    if (!inArea.contains(a.index)) {
+      if (!inside(p)) {
+        // On his way in: never further out than he was.
+        final d0 = depthOf(a.pos);
+        final l0 = latOf(a.pos).abs();
+        final d = math.min(
+          depthOf(p),
+          math.max(d0, _area - _keeperAreaMargin),
+        );
+        final lim = math.max(l0, maxLat);
+        final l = latOf(p).clamp(-lim, lim);
+        return Offset2(depthToX(d, dir), lateralToY(l, dir));
+      }
+      inArea.add(a.index);
+    }
+    final d = depthOf(p).clamp(-0.5, _area - _keeperAreaMargin);
+    final l = latOf(p).clamp(-maxLat, maxLat);
+    return Offset2(depthToX(d, dir), lateralToY(l, dir));
+  }
 
   Offset2 _ballPoint(_Agent a) => a.pos + Offset2.fromAngle(a.facing, ballLead);
 

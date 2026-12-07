@@ -34,6 +34,18 @@ abstract class _Plan implements StagedPlan {
   /// Fixed targets, set once.
   final Map<int, PlayerDrive> fixed = {};
 
+  /// Whether [fetch] takes the ball from the other side's keeper's hands
+  /// by a long ball won in midfield (see [_keeperOutlet]); else (a foul,
+  /// an offside: men who must be on the ball in time) by his ball out to
+  /// his own man nearest the one who needs it.
+  bool get keeperLongOutlet => false;
+
+  /// A keeper's long ball up for a header in midfield (see
+  /// [_keeperOutlet]): the team-mate it is kicked for, and the man of the
+  /// other side who meets it with him and wins it.
+  int? _duelFor;
+  int? _duelBy;
+
   /// Screen seconds the moment has from its window's start: the window,
   /// and the quiet time after it that it may play on into.
   double get room {
@@ -179,14 +191,19 @@ abstract class _Plan implements StagedPlan {
   bool onPitch(ScriptState now, int? id) =>
       id != null && now.players.containsKey(id) && !now.walking.contains(id);
 
-  /// Who keeps goal for [nation] now: [named] when he is on the pitch,
-  /// else whoever holds the side's keeper slot.
+  /// Who keeps goal for [nation] now: whoever holds the side's keeper
+  /// slot ([named] when it is he), else [named] when he is on the pitch.
   int? keeperOf(ScriptState now, int nation, [int? named]) {
-    if (named != null && now.teams[named] == nation && onPitch(now, named)) {
-      return named;
-    }
+    // The man in the keeper's slot, first: the picture's keeper. (The
+    // engine's [named] keeper first, as before 2026-12-06, put an
+    // outfielder on the line when the two differed, and left the man in
+    // the keeper's shirt wherever play had left him: out by the wall.)
+    if (named != null && now.keepers.contains(named)) return named;
     for (final k in now.keepers) {
       if (now.teams[k] == nation) return k;
+    }
+    if (named != null && now.teams[named] == nation && onPitch(now, named)) {
+      return named;
     }
     return null;
   }
@@ -265,16 +282,20 @@ abstract class _Plan implements StagedPlan {
     if (now.flight != null || now.carrierId == to) return null;
     final tp = now.players[to];
     if (tp == null || now.walking.contains(to)) return null;
-    if (needOnside && !onside(now, to)) return null;
     final car = now.carrierId;
+    // A keeper's long ball come down in midfield: the man who went up
+    // with its team-mate wins the header.
+    final duel = _duelWon(t, now);
+    if (duel != null) return duel;
+    if (needOnside && !onside(now, to)) return null;
     if (car != null &&
         now.keepers.contains(car) &&
         now.teams[car] != now.teams[to]) {
-      // Never the other side's keeper giving it straight to the man: he
-      // plays it out to the team-mate nearest that man, who loses it to
-      // him next. (2D, 2026-12-04: "the goalkeeper often passes to the
-      // opponent": a moment's lead-in fetched the ball out of his hands,
-      // and drawn as figures he rolled it out to the other side.)
+      // Never the other side's keeper giving it straight to the man, nor
+      // rolling it out to a defender to be robbed on the edge of his box
+      // (owner, 2026-12-06: "MINIMIZE GKs passing to the opponent!"): he
+      // kicks it long for a team-mate in midfield, and the other side
+      // wins it in the air there.
       final out = _keeperOutlet(t, now, car, tp);
       if (out != null) return out;
     }
@@ -297,15 +318,35 @@ abstract class _Plan implements StagedPlan {
   }
 
   /// A keeper [keeper] who holds the ball the other side's man at [toward]
-  /// needs: his ball out to his own outfield man nearest that man (a pass
-  /// of at least 9 m), for the man to win it off him next. Null with
-  /// nobody to play it to.
+  /// needs: kicked long, up for a header, to his own man in midfield with
+  /// one of theirs on him (who wins it next, see [_duelWon]). With nobody
+  /// up there marked (a side penned in), his ball out to his own man
+  /// nearest [toward], who loses it; a shot's stager cuts to the chance
+  /// instead (see [longOutlet]). Null with nobody to play it to.
   KickAction? _keeperOutlet(
     double t,
     ScriptState now,
     int keeper,
     Offset2 toward,
   ) {
+    final long = keeperLongOutlet
+        ? longOutlet(now, keeper, toward) ??
+              longOutlet(now, keeper, toward, relaxed: true)
+        : null;
+    if (long != null) {
+      final (mate, by) = long;
+      final d = now.ball.distanceTo(now.players[mate]!);
+      final v = (12 + 0.45 * d).clamp(12.0, 31.0);
+      _duelFor = mate;
+      _duelBy = by;
+      return KickAction(
+        toPlayerId: mate,
+        arriveAt: t + d / v,
+        peak: math.max(4.5, math.min(1.5 + 0.1 * d, 7)),
+        toHeight: headerHeight,
+        pass: true,
+      );
+    }
     final kp = now.players[keeper];
     final side = now.teams[keeper];
     if (kp == null || side == null) return null;
@@ -329,6 +370,88 @@ abstract class _Plan implements StagedPlan {
       arriveAt: t + math.max(d / v, 0.2),
       peak: d > 30 ? math.min(1.5 + 0.1 * d, 6).toDouble() : 0,
       pass: true,
+    );
+  }
+
+  /// The long ball a keeper [keeper] holding it can kick for the other
+  /// side to win in midfield: his own man there with one of theirs on top
+  /// of him (the team-mate, and the man who wins the header), the man
+  /// nearest [toward] preferred. Null when his side has nobody up there
+  /// marked.
+  ///
+  /// [relaxed]: a side penned in, with nobody that far up, kicks it to its
+  /// furthest men a little nearer its own goal, contested by whoever is
+  /// within a few strides.
+  (int, int)? longOutlet(
+    ScriptState now,
+    int keeper,
+    Offset2 toward, {
+    bool relaxed = false,
+  }) {
+    final kp = now.players[keeper];
+    final side = now.teams[keeper];
+    if (kp == null || side == null) return null;
+    final kdir = side == this.side ? dir : -dir;
+    final rivals = [
+      for (final id in available(now, side == this.side ? opp : this.side))
+        if (!now.keepers.contains(id)) id,
+    ];
+    int? best;
+    int? bestBy;
+    var bestScore = -double.infinity;
+    for (final id in available(now, side, except: {keeper})) {
+      if (now.keepers.contains(id)) continue;
+      final q = now.players[id]!;
+      final d = q.distanceTo(kp);
+      final depth = xToDepth(q.x, kdir);
+      if (d < 22 || d > 65 || depth > 52) continue;
+      if (depth < (relaxed ? 28 : 38)) continue;
+      int? by;
+      var byD = relaxed ? _duelReach * 1.5 : _duelReach;
+      for (final o in rivals) {
+        final od = now.players[o]!.distanceTo(q);
+        if (od < byD) {
+          byD = od;
+          by = o;
+        }
+      }
+      if (by == null) continue;
+      final score =
+          -q.distanceTo(toward) / 10 - byD / 2 - (d - 45).abs() / 15;
+      if (score > bestScore) {
+        bestScore = score;
+        best = id;
+        bestBy = by;
+      }
+    }
+    return best == null || bestBy == null ? null : (best, bestBy);
+  }
+
+  /// How near a keeper's long ball's team-mate the man who contests it has
+  /// to be.
+  static const double _duelReach = 8;
+
+  /// The header that wins a keeper's long ball (see [_keeperOutlet]) off
+  /// the team-mate it came down to, by the man who went up with him: null
+  /// unless that ball has just come down to him.
+  KickAction? _duelWon(double t, ScriptState now) {
+    final mate = _duelFor;
+    final by = _duelBy;
+    if (mate == null || by == null || now.flight != null) return null;
+    if (now.carrierId != mate) {
+      // Somebody else has it: the duel is off.
+      if (now.carrierId != null) _duelFor = _duelBy = null;
+      return null;
+    }
+    _duelFor = _duelBy = null;
+    final bp = now.players[by];
+    if (bp == null || now.walking.contains(by)) return null;
+    final d = now.ball.distanceTo(bp);
+    if (d > _duelReach * 1.5 + 2) return null;
+    return KickAction(
+      toPlayerId: by,
+      arriveAt: t + math.max(d / 12, 0.2),
+      fromHeight: headerHeight,
     );
   }
 

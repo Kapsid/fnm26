@@ -266,10 +266,12 @@ class _Shot {
           final rest = q.distanceTo(p.goal) / 16 + 0.1;
           final latest = math.max(quickest, limit - rest - t);
           if (kp != null && og != keeper) {
-            // He has set himself for the shot, and is wrong-footed by it.
+            // He has gone with the shot, toward the man it is struck at,
+            // and is wrong-footed as it comes off him the other way (he
+            // went away from it, and the dive read as the wrong way).
             keeperTo = p.at(
               p.depthOf(kp),
-              (p.latOf(q) >= kLat ? -1.0 : 1.0) * 1.4,
+              (p.latOf(q) >= kLat ? 1.0 : -1.0) * 1.4,
             );
             keeperSpeed = 5;
           }
@@ -646,6 +648,9 @@ Offset2 _strikePoint(_Plan p, PitchZone zone) {
 enum _Route { direct, carry, oneTwo, through, cutBack }
 
 class _OpenShotPlan extends _Plan {
+  @override
+  bool get keeperLongOutlet => true;
+
   _OpenShotPlan(StagingContext c, this.m) : super(c, m.teamNationId) {
     shot = _Shot(this, m);
     zone = _strikePoint(this, m.zone);
@@ -776,6 +781,21 @@ class _OpenShotPlan extends _Plan {
   /// Whether the shot cannot be reached from here in the time it has.
   bool _needCut(ScriptState now) {
     if (resumed) return false;
+    // The ball in the other side's keeper's hands (a save in the moment
+    // before, the shooters straight back at him) with none of his men up
+    // the pitch to kick it long for: it would go to the shooters off a
+    // defender robbed on the edge of his box, as good as the keeper
+    // giving it away. The picture cuts to the chance instead (owner,
+    // 2026-12-06: "MINIMIZE GKs passing to the opponent!").
+    // (Not a goal: the build-up to one is played, never cut to.)
+    final car = now.carrierId;
+    if (car != null &&
+        !m.outcome.inNet &&
+        now.keepers.contains(car) &&
+        now.teams[car] == opp &&
+        longOutlet(now, car, zone) == null) {
+      return true;
+    }
     final holder = assister ?? m.shooterId;
     final hp = now.players[holder];
     if (hp == null) return false;
@@ -831,6 +851,10 @@ class _OpenShotPlan extends _Plan {
 
   bool lateCut = false;
   bool onsideCut = false;
+
+  /// Whether a header's cross that came to him short has been played out
+  /// wide once already, to be crossed again.
+  bool recrossed = false;
 
   /// The ball as last read, when, and since when it has stood still: the
   /// lead-up to a shot never leaves it lying, or a man standing on it,
@@ -1113,6 +1137,31 @@ class _OpenShotPlan extends _Plan {
         );
         if (a != null) delivered = true;
         return a;
+      }
+      // His cross has come to him short of where he meets it: he takes it
+      // on from there, never back out to the crosser for another (the two
+      // of them swapped it over and over: 2D, 2026-12-06, "two players
+      // will pass over and over again until they end up scoring").
+      // Once, he plays it out wide to another man to cross it again (not
+      // a keeper's long ball: the set-up is his, and the header taken on).
+      if (delivered && car == s) {
+        if (recrossed || keeperAssist) return null;
+        recrossed = true;
+        final sp = now.players[s];
+        final wide = at(88, (sp == null || latOf(sp) >= 0) ? -24 : 24);
+        final other = nearest(
+          now,
+          available(
+            now,
+            side,
+            except: {s, x},
+          ).where((id) => !now.keepers.contains(id)),
+          wide,
+        );
+        if (other == null) return null;
+        crosser = other;
+        delivered = false;
+        return fetch(other, t, now, needOnside: true);
       }
       return fetch(x, t, now, needOnside: true);
     }
