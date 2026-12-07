@@ -9,6 +9,7 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
+import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
@@ -314,6 +315,12 @@ abstract final class MatchStage {
       _ => null,
     };
     final matchday = l.matchTinyMatchday(f.matchday);
+    final friendlyCup = round == 'FRIENDLY'
+        ? FriendlyTournamentLabels.of(f.competitionId)
+        : null;
+    if (friendlyCup != null) {
+      return (competition: friendlyCup, stage: matchday);
+    }
     final regional = RegionalCups.ofRound(round);
     if (regional != null) {
       final r = _regional(round)!;
@@ -389,7 +396,15 @@ abstract final class MatchStage {
     final round = f.round;
     // A friendly and a Continental Clash are one-offs: naming them twice
     // ("FRIENDLIES · FRIENDLY") reads as a bug.
-    if (round == 'FRIENDLY') return l.resultsStageFriendly.capsIn(l.localeName);
+    if (round == 'FRIENDLY') {
+      // A game of a friendly tournament names its cup and matchday.
+      final cup = FriendlyTournamentLabels.of(f.competitionId);
+      if (cup != null) {
+        return '${cup.capsIn(l.localeName)} · '
+            '${l.matchStageMatchday(f.matchday).capsIn(l.localeName)}';
+      }
+      return l.resultsStageFriendly.capsIn(l.localeName);
+    }
     if (round == 'FFINAL') {
       return l.resultsStageContinentalClash.capsIn(l.localeName);
     }

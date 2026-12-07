@@ -22239,4 +22239,125 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get achFairytaleDesc => 'افز بلقب لم يمنح أحد فريقك أي فرصة للفوز به.';
+
+  @override
+  String get ftourHeading => 'بطولة ودية';
+
+  @override
+  String get ftourHostIntro =>
+      'ادعُ ثلاثة منتخبات إلى مجموعة على ملعبك: ثلاث جولات في نافذة واحدة، وكل المباريات ودية.';
+
+  @override
+  String get ftourHostButton => 'نظّم بطولة';
+
+  @override
+  String get ftourDueBody =>
+      'موعد النسخة التالية هذا العام. نظّمها أو تخطّها أو أنهِ السلسلة.';
+
+  @override
+  String get ftourHold => 'نظّمها';
+
+  @override
+  String get ftourSkip => 'تخطَّ هذه النسخة';
+
+  @override
+  String get ftourEnd => 'أنهِ السلسلة';
+
+  @override
+  String get ftourYours => 'بطولاتك';
+
+  @override
+  String get ftourOneOff => 'لمرة واحدة';
+
+  @override
+  String ftourEveryYears(int years) {
+    return 'كل ⁨$years⁩ سنوات';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'التالية: ⁨$year⁩';
+  }
+
+  @override
+  String get ftourEnded => 'انتهت السلسلة';
+
+  @override
+  String get ftourSheetTitle => 'بطولة ودية جديدة';
+
+  @override
+  String get ftourName => 'الاسم';
+
+  @override
+  String get ftourWindow => 'النافذة';
+
+  @override
+  String get ftourFormat => 'النظام';
+
+  @override
+  String get ftourInvitations => 'الدعوات';
+
+  @override
+  String get ftourOpen => 'مفتوحة';
+
+  @override
+  String get ftourManual => 'اختر المنتخبات';
+
+  @override
+  String get ftourContinent => 'القارة';
+
+  @override
+  String get ftourAnyContinent => 'أي قارة';
+
+  @override
+  String get ftourField => 'المشاركون';
+
+  @override
+  String get ftourHostTag => 'المضيف';
+
+  @override
+  String get ftourAccepted => 'قبل';
+
+  @override
+  String get ftourDeclined => 'رفض';
+
+  @override
+  String get ftourNoField => 'لا توجد منتخبات متاحة كافية في هذه النافذة.';
+
+  @override
+  String get ftourCreate => 'أنشئ البطولة';
+
+  @override
+  String get ftourStandings => 'الترتيب';
+
+  @override
+  String get ftourHistory => 'السجل';
+
+  @override
+  String get ftourNoHistory => 'لم تُلعب أي نسخة بعد.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'الفائز: ⁨$nation⁩';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'الهداف: ⁨$player⁩ (⁨$goals⁩)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'منتخبك: ⁨$position⁩/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'أكّد ⁨$name⁩';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'نسخة ⁨$year⁩: نظّمها أو تخطّها أو أنهِ السلسلة';
+  }
 }

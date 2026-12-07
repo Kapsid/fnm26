@@ -92,6 +92,7 @@ const Set<String> tabletReadyPaths = <String>{
   Routes.studio,
   Routes.diagnostics,
   Routes.friendlies,
+  Routes.friendlyTournament,
   Routes.teamStats,
   Routes.injuryCover,
   Routes.campScandal,

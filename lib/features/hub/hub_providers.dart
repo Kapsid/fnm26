@@ -43,6 +43,7 @@ import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
+import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
@@ -309,6 +310,12 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
   final group = await groupRead;
   final next = await nextRead;
   final fixtures = await fixturesRead;
+  // The cups of the manager's friendly tournaments, so their games are
+  // labelled by name (see FriendlyTournamentLabels).
+  FriendlyTournamentLabels.setAll({
+    for (final e in await compRepo.friendlyTournamentEditions(careerId))
+      e.competitionId: e.name,
+  });
   final nations = {
     for (final n
         in await ref.watch(nationRepositoryProvider).forCareer(careerId))

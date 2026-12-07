@@ -22112,4 +22112,125 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Gagnez un titre que personne ne croyait possible pour votre équipe.';
+
+  @override
+  String get ftourHeading => 'Tournoi amical';
+
+  @override
+  String get ftourHostIntro =>
+      'Invitez trois équipes dans un groupe à domicile : trois journées dans une fenêtre, chaque match est amical.';
+
+  @override
+  String get ftourHostButton => 'Organiser un tournoi';
+
+  @override
+  String get ftourDueBody =>
+      'La prochaine édition a lieu cette année. Organisez-la, sautez-la ou mettez fin à la série.';
+
+  @override
+  String get ftourHold => 'L’organiser';
+
+  @override
+  String get ftourSkip => 'Sauter cette édition';
+
+  @override
+  String get ftourEnd => 'Mettre fin à la série';
+
+  @override
+  String get ftourYours => 'Vos tournois';
+
+  @override
+  String get ftourOneOff => 'Unique';
+
+  @override
+  String ftourEveryYears(int years) {
+    return 'Tous les $years ans';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Prochaine : $year';
+  }
+
+  @override
+  String get ftourEnded => 'Série terminée';
+
+  @override
+  String get ftourSheetTitle => 'Nouveau tournoi amical';
+
+  @override
+  String get ftourName => 'Nom';
+
+  @override
+  String get ftourWindow => 'Fenêtre';
+
+  @override
+  String get ftourFormat => 'Format';
+
+  @override
+  String get ftourInvitations => 'Invitations';
+
+  @override
+  String get ftourOpen => 'Ouvert';
+
+  @override
+  String get ftourManual => 'Choisir les équipes';
+
+  @override
+  String get ftourContinent => 'Continent';
+
+  @override
+  String get ftourAnyContinent => 'Tous';
+
+  @override
+  String get ftourField => 'Participants';
+
+  @override
+  String get ftourHostTag => 'Hôte';
+
+  @override
+  String get ftourAccepted => 'Accepté';
+
+  @override
+  String get ftourDeclined => 'Refusé';
+
+  @override
+  String get ftourNoField => 'Pas assez d’équipes libres dans cette fenêtre.';
+
+  @override
+  String get ftourCreate => 'Créer le tournoi';
+
+  @override
+  String get ftourStandings => 'Classement';
+
+  @override
+  String get ftourHistory => 'Historique';
+
+  @override
+  String get ftourNoHistory => 'Aucune édition jouée pour l’instant.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Vainqueur : $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Meilleur buteur : $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Votre équipe : $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'Confirmer : $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'Édition $year : l’organiser, la sauter ou mettre fin à la série';
+  }
 }

@@ -20,6 +20,7 @@ import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
+import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/kickoff_keys.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
@@ -38,6 +39,7 @@ import 'package:fnm/features/federation/sponsor_providers.dart';
 import 'package:fnm/features/federation/ticket_pricing_marks.dart';
 import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/friendlies/friendlies_providers.dart';
+import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
@@ -861,12 +863,32 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
   final friendlies = await ref.watch(
     friendliesPlanProvider(careerId).future,
   );
+  // An edition of one of his friendly tournaments due in a window on offer
+  // is asked about first: the same screen, where it is held, skipped or
+  // the series ended.
+  final cup = friendlies == null
+      ? null
+      : (await ref.watch(
+          friendlyTournamentsProvider(careerId).future,
+        ))?.pending;
+  final cupDue =
+      cup != null &&
+      friendlies != null &&
+      FriendlyTournaments.windowsFor(
+        friendlies.windows,
+        cup.year,
+        cup.series.month,
+      ).isNotEmpty;
   HubEvent friendliesEvent(FriendliesPlan plan) => HubEvent(
     kind: HubEventKind.friendlies,
-    label: l.hubEventArrangeFriendlies,
-    icon: Icons.handshake_outlined,
+    label: cupDue
+        ? l.hubEventConfirmTournament(cup.series.name)
+        : l.hubEventArrangeFriendlies,
+    icon: cupDue ? Icons.emoji_events_outlined : Icons.handshake_outlined,
     route: '${Routes.friendlies}?careerId=$careerId',
-    subtitle: l.hubEventFriendliesSub(plan.windows.length),
+    subtitle: cupDue
+        ? l.hubEventConfirmTournamentSub(cup.year)
+        : l.hubEventFriendliesSub(plan.windows.length),
   );
   // A host with nothing on its calendar yet still has warm-up windows to
   // fill (see `_hostedFinalsStart`), and they come before watching somebody

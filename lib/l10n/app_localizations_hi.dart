@@ -21811,4 +21811,125 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'ऐसा ख़िताब जीतें जिसके लिए किसी ने आपकी टीम को मौका नहीं दिया था।';
+
+  @override
+  String get ftourHeading => 'दोस्ताना टूर्नामेंट';
+
+  @override
+  String get ftourHostIntro =>
+      'अपने घरेलू मैदान पर तीन टीमों को एक ग्रुप में बुलाएँ: एक विंडो में तीन मैचडे, हर मैच दोस्ताना।';
+
+  @override
+  String get ftourHostButton => 'टूर्नामेंट आयोजित करें';
+
+  @override
+  String get ftourDueBody =>
+      'अगला संस्करण इसी साल है। इसे आयोजित करें, छोड़ें या सीरीज़ ख़त्म करें।';
+
+  @override
+  String get ftourHold => 'आयोजित करें';
+
+  @override
+  String get ftourSkip => 'यह संस्करण छोड़ें';
+
+  @override
+  String get ftourEnd => 'सीरीज़ ख़त्म करें';
+
+  @override
+  String get ftourYours => 'आपके टूर्नामेंट';
+
+  @override
+  String get ftourOneOff => 'एक बार';
+
+  @override
+  String ftourEveryYears(int years) {
+    return 'हर $years साल';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'अगला: $year';
+  }
+
+  @override
+  String get ftourEnded => 'सीरीज़ ख़त्म';
+
+  @override
+  String get ftourSheetTitle => 'नया दोस्ताना टूर्नामेंट';
+
+  @override
+  String get ftourName => 'नाम';
+
+  @override
+  String get ftourWindow => 'विंडो';
+
+  @override
+  String get ftourFormat => 'फ़ॉर्मेट';
+
+  @override
+  String get ftourInvitations => 'निमंत्रण';
+
+  @override
+  String get ftourOpen => 'खुला';
+
+  @override
+  String get ftourManual => 'टीमें चुनें';
+
+  @override
+  String get ftourContinent => 'महाद्वीप';
+
+  @override
+  String get ftourAnyContinent => 'कोई भी';
+
+  @override
+  String get ftourField => 'प्रतिभागी';
+
+  @override
+  String get ftourHostTag => 'मेज़बान';
+
+  @override
+  String get ftourAccepted => 'स्वीकार किया';
+
+  @override
+  String get ftourDeclined => 'मना किया';
+
+  @override
+  String get ftourNoField => 'इस विंडो में पर्याप्त टीमें खाली नहीं हैं।';
+
+  @override
+  String get ftourCreate => 'टूर्नामेंट बनाएँ';
+
+  @override
+  String get ftourStandings => 'तालिका';
+
+  @override
+  String get ftourHistory => 'इतिहास';
+
+  @override
+  String get ftourNoHistory => 'अभी तक कोई संस्करण नहीं खेला गया।';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'विजेता: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'शीर्ष स्कोरर: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'आपकी टीम: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return '$name की पुष्टि करें';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'संस्करण $year: आयोजित करें, छोड़ें या सीरीज़ ख़त्म करें';
+  }
 }

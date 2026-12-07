@@ -21188,4 +21188,124 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get achFairytaleDesc => '아무도 당신의 팀에게 기회를 주지 않은 타이틀을 차지하세요.';
+
+  @override
+  String get ftourHeading => '친선 토너먼트';
+
+  @override
+  String get ftourHostIntro =>
+      '세 팀을 홈 경기장의 한 조로 초대하세요: 한 소집 기간에 3라운드, 모든 경기는 친선 경기입니다.';
+
+  @override
+  String get ftourHostButton => '토너먼트 개최';
+
+  @override
+  String get ftourDueBody => '올해 다음 대회가 열립니다. 개최하거나 건너뛰거나 시리즈를 끝내세요.';
+
+  @override
+  String get ftourHold => '개최';
+
+  @override
+  String get ftourSkip => '이번 대회 건너뛰기';
+
+  @override
+  String get ftourEnd => '시리즈 종료';
+
+  @override
+  String get ftourYours => '내 토너먼트';
+
+  @override
+  String get ftourOneOff => '단발';
+
+  @override
+  String ftourEveryYears(int years) {
+    return '$years년마다';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return '다음: $year';
+  }
+
+  @override
+  String get ftourEnded => '시리즈 종료됨';
+
+  @override
+  String get ftourSheetTitle => '새 친선 토너먼트';
+
+  @override
+  String get ftourName => '이름';
+
+  @override
+  String get ftourWindow => '기간';
+
+  @override
+  String get ftourFormat => '방식';
+
+  @override
+  String get ftourInvitations => '초청';
+
+  @override
+  String get ftourOpen => '공개';
+
+  @override
+  String get ftourManual => '팀 선택';
+
+  @override
+  String get ftourContinent => '대륙';
+
+  @override
+  String get ftourAnyContinent => '전체';
+
+  @override
+  String get ftourField => '참가팀';
+
+  @override
+  String get ftourHostTag => '개최국';
+
+  @override
+  String get ftourAccepted => '수락';
+
+  @override
+  String get ftourDeclined => '거절';
+
+  @override
+  String get ftourNoField => '이 기간에 일정이 빈 팀이 부족합니다.';
+
+  @override
+  String get ftourCreate => '토너먼트 만들기';
+
+  @override
+  String get ftourStandings => '순위';
+
+  @override
+  String get ftourHistory => '역대 기록';
+
+  @override
+  String get ftourNoHistory => '아직 열린 대회가 없습니다.';
+
+  @override
+  String ftourWinner(String nation) {
+    return '우승: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return '득점왕: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return '내 팀: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return '$name 확인';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return '$year 대회: 개최, 건너뛰기 또는 시리즈 종료';
+  }
 }

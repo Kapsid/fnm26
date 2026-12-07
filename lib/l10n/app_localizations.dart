@@ -33483,6 +33483,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Win a title nobody gave your side a chance of winning.'**
   String get achFairytaleDesc;
+
+  /// Friendlies screen: heading of the panel for hosting a friendly tournament (four sides, one group).
+  ///
+  /// In en, this message translates to:
+  /// **'Friendly tournament'**
+  String get ftourHeading;
+
+  /// Friendlies screen: what hosting a friendly tournament means.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite three sides to a group at your home ground: three matchdays in one window, every game a friendly.'**
+  String get ftourHostIntro;
+
+  /// Friendlies screen: button that opens the sheet to create a friendly tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Host a tournament'**
+  String get ftourHostButton;
+
+  /// Friendlies screen: a recurring friendly tournament's next edition is due; the manager confirms, skips or ends it.
+  ///
+  /// In en, this message translates to:
+  /// **'The next edition is due this year. Hold it, skip it or end the series.'**
+  String get ftourDueBody;
+
+  /// Button: hold the due edition of a recurring friendly tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold it'**
+  String get ftourHold;
+
+  /// Button: skip the due edition of a recurring friendly tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this edition'**
+  String get ftourSkip;
+
+  /// Button: end a recurring friendly tournament series for good.
+  ///
+  /// In en, this message translates to:
+  /// **'End the series'**
+  String get ftourEnd;
+
+  /// Friendlies screen: heading of the list of the manager's friendly tournaments.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tournaments'**
+  String get ftourYours;
+
+  /// Friendly tournament format: held once.
+  ///
+  /// In en, this message translates to:
+  /// **'One-off'**
+  String get ftourOneOff;
+
+  /// Friendly tournament format: held every 2 or 4 years.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {years} years'**
+  String ftourEveryYears(int years);
+
+  /// Friendly tournament list: the year of the next edition.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {year}'**
+  String ftourNext(int year);
+
+  /// Friendly tournament list: the manager ended the series.
+  ///
+  /// In en, this message translates to:
+  /// **'Series ended'**
+  String get ftourEnded;
+
+  /// Title of the sheet that creates a friendly tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'New friendly tournament'**
+  String get ftourSheetTitle;
+
+  /// Friendly tournament sheet: label of the cup's name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get ftourName;
+
+  /// Friendly tournament sheet: label of the international window choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Window'**
+  String get ftourWindow;
+
+  /// Friendly tournament sheet: label of the one-off / recurring choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get ftourFormat;
+
+  /// Friendly tournament sheet: label of how the field is found.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations'**
+  String get ftourInvitations;
+
+  /// Friendly tournament sheet: the game finds the three guests.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get ftourOpen;
+
+  /// Friendly tournament sheet: the manager picks the three guests.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick sides'**
+  String get ftourManual;
+
+  /// Friendly tournament sheet: label of the continent the guests come from.
+  ///
+  /// In en, this message translates to:
+  /// **'Continent'**
+  String get ftourContinent;
+
+  /// Friendly tournament sheet: guests from any continent.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get ftourAnyContinent;
+
+  /// Friendly tournament sheet: the four sides taking part.
+  ///
+  /// In en, this message translates to:
+  /// **'Field'**
+  String get ftourField;
+
+  /// Friendly tournament sheet: tag beside the manager's side, which hosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Host'**
+  String get ftourHostTag;
+
+  /// Friendly tournament sheet: an invited side accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get ftourAccepted;
+
+  /// Friendly tournament sheet: an invited side declined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get ftourDeclined;
+
+  /// Friendly tournament sheet: too few free sides accepted in the chosen window.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough sides are free in this window.'**
+  String get ftourNoField;
+
+  /// Friendly tournament sheet: confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Create tournament'**
+  String get ftourCreate;
+
+  /// Friendly tournament page: tab with the latest edition's table and games.
+  ///
+  /// In en, this message translates to:
+  /// **'Standings'**
+  String get ftourStandings;
+
+  /// Friendly tournament page: tab with every edition's record.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get ftourHistory;
+
+  /// Friendly tournament page: no edition finished yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No edition has been played yet.'**
+  String get ftourNoHistory;
+
+  /// Friendly tournament page: an edition's winner.
+  ///
+  /// In en, this message translates to:
+  /// **'Winner: {nation}'**
+  String ftourWinner(String nation);
+
+  /// Friendly tournament page: an edition's top scorer and his goals.
+  ///
+  /// In en, this message translates to:
+  /// **'Top scorer: {player} ({goals})'**
+  String ftourTopScorer(String player, int goals);
+
+  /// Friendly tournament page: the manager's side's place in a four-team table.
+  ///
+  /// In en, this message translates to:
+  /// **'Your side: {position}/4'**
+  String ftourYourFinish(int position);
+
+  /// Hub action: confirm the due edition of the manager's friendly tournament (name is the cup's name).
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the {name}'**
+  String hubEventConfirmTournament(String name);
+
+  /// Hub subtitle under the confirm action.
+  ///
+  /// In en, this message translates to:
+  /// **'Edition {year}: hold it, skip it or end the series'**
+  String hubEventConfirmTournamentSub(int year);
 }
 
 class _AppLocalizationsDelegate

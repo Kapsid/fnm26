@@ -22356,4 +22356,126 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Câștigați un titlu pe care nimeni nu-l credea posibil pentru echipa dumneavoastră.';
+
+  @override
+  String get ftourHeading => 'Turneu amical';
+
+  @override
+  String get ftourHostIntro =>
+      'Invită trei echipe într-o grupă pe stadionul tău: trei etape într-o fereastră, fiecare meci amical.';
+
+  @override
+  String get ftourHostButton => 'Organizează un turneu';
+
+  @override
+  String get ftourDueBody =>
+      'Ediția următoare este anul acesta. Organizeaz-o, sari peste ea sau încheie seria.';
+
+  @override
+  String get ftourHold => 'Organizează';
+
+  @override
+  String get ftourSkip => 'Sari peste ediție';
+
+  @override
+  String get ftourEnd => 'Încheie seria';
+
+  @override
+  String get ftourYours => 'Turneele tale';
+
+  @override
+  String get ftourOneOff => 'Unic';
+
+  @override
+  String ftourEveryYears(int years) {
+    return 'La fiecare $years ani';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Următoarea: $year';
+  }
+
+  @override
+  String get ftourEnded => 'Serie încheiată';
+
+  @override
+  String get ftourSheetTitle => 'Turneu amical nou';
+
+  @override
+  String get ftourName => 'Nume';
+
+  @override
+  String get ftourWindow => 'Fereastră';
+
+  @override
+  String get ftourFormat => 'Format';
+
+  @override
+  String get ftourInvitations => 'Invitații';
+
+  @override
+  String get ftourOpen => 'Deschis';
+
+  @override
+  String get ftourManual => 'Alege echipele';
+
+  @override
+  String get ftourContinent => 'Continent';
+
+  @override
+  String get ftourAnyContinent => 'Oricare';
+
+  @override
+  String get ftourField => 'Participanți';
+
+  @override
+  String get ftourHostTag => 'Gazdă';
+
+  @override
+  String get ftourAccepted => 'A acceptat';
+
+  @override
+  String get ftourDeclined => 'A refuzat';
+
+  @override
+  String get ftourNoField =>
+      'Nu sunt destule echipe libere în această fereastră.';
+
+  @override
+  String get ftourCreate => 'Creează turneul';
+
+  @override
+  String get ftourStandings => 'Clasament';
+
+  @override
+  String get ftourHistory => 'Istoric';
+
+  @override
+  String get ftourNoHistory => 'Nicio ediție nu s-a jucat încă.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Câștigătoare: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Golgheter: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Echipa ta: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'Confirmă: $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'Ediția $year: organizează, sari peste ea sau încheie seria';
+  }
 }

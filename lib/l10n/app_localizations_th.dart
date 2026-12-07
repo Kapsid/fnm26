@@ -21547,4 +21547,124 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get achFairytaleDesc => 'คว้าแชมป์ที่ไม่มีใครให้โอกาสทีมของคุณเลย';
+
+  @override
+  String get ftourHeading => 'ทัวร์นาเมนต์กระชับมิตร';
+
+  @override
+  String get ftourHostIntro =>
+      'เชิญสามทีมมาอยู่กลุ่มเดียวกันที่สนามเหย้าของคุณ: สามนัดในช่วงเดียว ทุกนัดเป็นนัดกระชับมิตร';
+
+  @override
+  String get ftourHostButton => 'จัดทัวร์นาเมนต์';
+
+  @override
+  String get ftourDueBody => 'ปีนี้ถึงคราวครั้งถัดไป จัด ข้าม หรือยุติรายการ';
+
+  @override
+  String get ftourHold => 'จัด';
+
+  @override
+  String get ftourSkip => 'ข้ามครั้งนี้';
+
+  @override
+  String get ftourEnd => 'ยุติรายการ';
+
+  @override
+  String get ftourYours => 'ทัวร์นาเมนต์ของคุณ';
+
+  @override
+  String get ftourOneOff => 'ครั้งเดียว';
+
+  @override
+  String ftourEveryYears(int years) {
+    return 'ทุก $years ปี';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'ครั้งถัดไป: $year';
+  }
+
+  @override
+  String get ftourEnded => 'ยุติแล้ว';
+
+  @override
+  String get ftourSheetTitle => 'ทัวร์นาเมนต์กระชับมิตรใหม่';
+
+  @override
+  String get ftourName => 'ชื่อ';
+
+  @override
+  String get ftourWindow => 'ช่วง';
+
+  @override
+  String get ftourFormat => 'รูปแบบ';
+
+  @override
+  String get ftourInvitations => 'คำเชิญ';
+
+  @override
+  String get ftourOpen => 'เปิด';
+
+  @override
+  String get ftourManual => 'เลือกทีม';
+
+  @override
+  String get ftourContinent => 'ทวีป';
+
+  @override
+  String get ftourAnyContinent => 'ใดก็ได้';
+
+  @override
+  String get ftourField => 'ผู้เข้าร่วม';
+
+  @override
+  String get ftourHostTag => 'เจ้าภาพ';
+
+  @override
+  String get ftourAccepted => 'ตอบรับ';
+
+  @override
+  String get ftourDeclined => 'ปฏิเสธ';
+
+  @override
+  String get ftourNoField => 'มีทีมว่างไม่พอในช่วงนี้';
+
+  @override
+  String get ftourCreate => 'สร้างทัวร์นาเมนต์';
+
+  @override
+  String get ftourStandings => 'ตารางคะแนน';
+
+  @override
+  String get ftourHistory => 'ประวัติ';
+
+  @override
+  String get ftourNoHistory => 'ยังไม่มีการแข่งขันครั้งใด';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'แชมป์: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'ดาวซัลโว: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'ทีมของคุณ: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'ยืนยัน $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'ครั้งที่ $year: จัด ข้าม หรือยุติรายการ';
+  }
 }

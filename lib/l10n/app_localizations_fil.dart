@@ -21953,4 +21953,125 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Manalo ng titulong walang nag-akalang kaya ng koponan mo.';
+
+  @override
+  String get ftourHeading => 'Friendly na torneo';
+
+  @override
+  String get ftourHostIntro =>
+      'Mag-imbita ng tatlong koponan sa isang grupo sa sariling istadyum: tatlong matchday sa isang window, friendly ang bawat laro.';
+
+  @override
+  String get ftourHostButton => 'Mag-host ng torneo';
+
+  @override
+  String get ftourDueBody =>
+      'Ngayong taon ang susunod na edisyon. I-host ito, laktawan o tapusin ang serye.';
+
+  @override
+  String get ftourHold => 'I-host';
+
+  @override
+  String get ftourSkip => 'Laktawan ang edisyon';
+
+  @override
+  String get ftourEnd => 'Tapusin ang serye';
+
+  @override
+  String get ftourYours => 'Mga torneo mo';
+
+  @override
+  String get ftourOneOff => 'Isang beses';
+
+  @override
+  String ftourEveryYears(int years) {
+    return 'Tuwing $years taon';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Susunod: $year';
+  }
+
+  @override
+  String get ftourEnded => 'Tapos na ang serye';
+
+  @override
+  String get ftourSheetTitle => 'Bagong friendly na torneo';
+
+  @override
+  String get ftourName => 'Pangalan';
+
+  @override
+  String get ftourWindow => 'Window';
+
+  @override
+  String get ftourFormat => 'Format';
+
+  @override
+  String get ftourInvitations => 'Mga imbitasyon';
+
+  @override
+  String get ftourOpen => 'Bukas';
+
+  @override
+  String get ftourManual => 'Pumili ng koponan';
+
+  @override
+  String get ftourContinent => 'Kontinente';
+
+  @override
+  String get ftourAnyContinent => 'Kahit alin';
+
+  @override
+  String get ftourField => 'Mga kalahok';
+
+  @override
+  String get ftourHostTag => 'Host';
+
+  @override
+  String get ftourAccepted => 'Tinanggap';
+
+  @override
+  String get ftourDeclined => 'Tinanggihan';
+
+  @override
+  String get ftourNoField => 'Kulang ang bakanteng koponan sa window na ito.';
+
+  @override
+  String get ftourCreate => 'Gumawa ng torneo';
+
+  @override
+  String get ftourStandings => 'Standing';
+
+  @override
+  String get ftourHistory => 'Kasaysayan';
+
+  @override
+  String get ftourNoHistory => 'Wala pang nalalarong edisyon.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Panalo: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Top scorer: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Koponan mo: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'Kumpirmahin ang $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'Edisyon $year: i-host, laktawan o tapusin ang serye';
+  }
 }

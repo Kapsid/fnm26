@@ -21822,4 +21822,125 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Menangi gelar yang tak pernah diyakini siapa pun bisa diraih timmu.';
+
+  @override
+  String get ftourHeading => 'Turnamen persahabatan';
+
+  @override
+  String get ftourHostIntro =>
+      'Undang tiga tim ke satu grup di stadion kandang Anda: tiga matchday dalam satu jendela, semua laga persahabatan.';
+
+  @override
+  String get ftourHostButton => 'Gelar turnamen';
+
+  @override
+  String get ftourDueBody =>
+      'Edisi berikutnya jatuh tahun ini. Gelar, lewati, atau akhiri serinya.';
+
+  @override
+  String get ftourHold => 'Gelar';
+
+  @override
+  String get ftourSkip => 'Lewati edisi ini';
+
+  @override
+  String get ftourEnd => 'Akhiri seri';
+
+  @override
+  String get ftourYours => 'Turnamen Anda';
+
+  @override
+  String get ftourOneOff => 'Sekali saja';
+
+  @override
+  String ftourEveryYears(int years) {
+    return 'Setiap $years tahun';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Berikutnya: $year';
+  }
+
+  @override
+  String get ftourEnded => 'Seri berakhir';
+
+  @override
+  String get ftourSheetTitle => 'Turnamen persahabatan baru';
+
+  @override
+  String get ftourName => 'Nama';
+
+  @override
+  String get ftourWindow => 'Jendela';
+
+  @override
+  String get ftourFormat => 'Format';
+
+  @override
+  String get ftourInvitations => 'Undangan';
+
+  @override
+  String get ftourOpen => 'Terbuka';
+
+  @override
+  String get ftourManual => 'Pilih tim';
+
+  @override
+  String get ftourContinent => 'Benua';
+
+  @override
+  String get ftourAnyContinent => 'Mana saja';
+
+  @override
+  String get ftourField => 'Peserta';
+
+  @override
+  String get ftourHostTag => 'Tuan rumah';
+
+  @override
+  String get ftourAccepted => 'Menerima';
+
+  @override
+  String get ftourDeclined => 'Menolak';
+
+  @override
+  String get ftourNoField => 'Tidak cukup tim yang kosong di jendela ini.';
+
+  @override
+  String get ftourCreate => 'Buat turnamen';
+
+  @override
+  String get ftourStandings => 'Klasemen';
+
+  @override
+  String get ftourHistory => 'Riwayat';
+
+  @override
+  String get ftourNoHistory => 'Belum ada edisi yang dimainkan.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Juara: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Pencetak gol terbanyak: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Tim Anda: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'Konfirmasi $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'Edisi $year: gelar, lewati, atau akhiri seri';
+  }
 }

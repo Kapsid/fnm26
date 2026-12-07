@@ -21821,4 +21821,125 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Takımına kimsenin şans vermediği bir şampiyonluk kazan.';
+
+  @override
+  String get ftourHeading => 'Hazırlık turnuvası';
+
+  @override
+  String get ftourHostIntro =>
+      'Üç takımı kendi stadyumunuzda bir gruba davet edin: tek pencerede üç maç günü, her maç hazırlık maçı.';
+
+  @override
+  String get ftourHostButton => 'Turnuva düzenle';
+
+  @override
+  String get ftourDueBody =>
+      'Bu yıl sıradaki turnuva var. Düzenleyin, atlayın ya da seriyi bitirin.';
+
+  @override
+  String get ftourHold => 'Düzenle';
+
+  @override
+  String get ftourSkip => 'Bu turnuvayı atla';
+
+  @override
+  String get ftourEnd => 'Seriyi bitir';
+
+  @override
+  String get ftourYours => 'Turnuvalarınız';
+
+  @override
+  String get ftourOneOff => 'Tek seferlik';
+
+  @override
+  String ftourEveryYears(int years) {
+    return '$years yılda bir';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Sonraki: $year';
+  }
+
+  @override
+  String get ftourEnded => 'Seri sona erdi';
+
+  @override
+  String get ftourSheetTitle => 'Yeni hazırlık turnuvası';
+
+  @override
+  String get ftourName => 'Ad';
+
+  @override
+  String get ftourWindow => 'Pencere';
+
+  @override
+  String get ftourFormat => 'Format';
+
+  @override
+  String get ftourInvitations => 'Davetler';
+
+  @override
+  String get ftourOpen => 'Açık';
+
+  @override
+  String get ftourManual => 'Rakipleri seç';
+
+  @override
+  String get ftourContinent => 'Kıta';
+
+  @override
+  String get ftourAnyContinent => 'Herhangi';
+
+  @override
+  String get ftourField => 'Katılımcılar';
+
+  @override
+  String get ftourHostTag => 'Ev sahibi';
+
+  @override
+  String get ftourAccepted => 'Kabul etti';
+
+  @override
+  String get ftourDeclined => 'Reddetti';
+
+  @override
+  String get ftourNoField => 'Bu pencerede yeterince boş takım yok.';
+
+  @override
+  String get ftourCreate => 'Turnuvayı oluştur';
+
+  @override
+  String get ftourStandings => 'Puan durumu';
+
+  @override
+  String get ftourHistory => 'Geçmiş';
+
+  @override
+  String get ftourNoHistory => 'Henüz hiç turnuva oynanmadı.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Kazanan: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Gol kralı: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Takımınız: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'Onayla: $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return '$year turnuvası: düzenle, atla ya da seriyi bitir';
+  }
 }

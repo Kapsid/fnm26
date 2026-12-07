@@ -21858,4 +21858,125 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Nyerj meg egy címet, amire senki sem adott esélyt a csapatodnak.';
+
+  @override
+  String get ftourHeading => 'Barátságos torna';
+
+  @override
+  String get ftourHostIntro =>
+      'Hívj meg három csapatot egy csoportba a hazai stadionodba: három játéknap egy ablakban, minden meccs barátságos.';
+
+  @override
+  String get ftourHostButton => 'Torna rendezése';
+
+  @override
+  String get ftourDueBody =>
+      'Idén esedékes a következő kiírás. Rendezd meg, hagyd ki, vagy zárd le a sorozatot.';
+
+  @override
+  String get ftourHold => 'Megrendezem';
+
+  @override
+  String get ftourSkip => 'Kiírás kihagyása';
+
+  @override
+  String get ftourEnd => 'Sorozat lezárása';
+
+  @override
+  String get ftourYours => 'Tornáid';
+
+  @override
+  String get ftourOneOff => 'Egyszeri';
+
+  @override
+  String ftourEveryYears(int years) {
+    return '$years évente';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Következő: $year';
+  }
+
+  @override
+  String get ftourEnded => 'Sorozat lezárva';
+
+  @override
+  String get ftourSheetTitle => 'Új barátságos torna';
+
+  @override
+  String get ftourName => 'Név';
+
+  @override
+  String get ftourWindow => 'Ablak';
+
+  @override
+  String get ftourFormat => 'Formátum';
+
+  @override
+  String get ftourInvitations => 'Meghívások';
+
+  @override
+  String get ftourOpen => 'Nyílt';
+
+  @override
+  String get ftourManual => 'Csapatok kiválasztása';
+
+  @override
+  String get ftourContinent => 'Kontinens';
+
+  @override
+  String get ftourAnyContinent => 'Bármelyik';
+
+  @override
+  String get ftourField => 'Résztvevők';
+
+  @override
+  String get ftourHostTag => 'Házigazda';
+
+  @override
+  String get ftourAccepted => 'Elfogadta';
+
+  @override
+  String get ftourDeclined => 'Elutasította';
+
+  @override
+  String get ftourNoField => 'Ebben az ablakban nincs elég szabad csapat.';
+
+  @override
+  String get ftourCreate => 'Torna létrehozása';
+
+  @override
+  String get ftourStandings => 'Tabella';
+
+  @override
+  String get ftourHistory => 'Történet';
+
+  @override
+  String get ftourNoHistory => 'Még egy kiírást sem játszottak le.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Győztes: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Gólkirály: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Csapatod: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return '$name megerősítése';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return '$year. évi kiírás: megrendezés, kihagyás vagy a sorozat lezárása';
+  }
 }

@@ -33675,5 +33675,183 @@
   "achFairytaleDesc": "Win a title nobody gave your side a chance of winning.",
   "@achFairytaleDesc": {
     "description": "Achievement description."
+  },
+  "ftourHeading": "Friendly tournament",
+  "@ftourHeading": {
+    "description": "Friendlies screen: heading of the panel for hosting a friendly tournament (four sides, one group)."
+  },
+  "ftourHostIntro": "Invite three sides to a group at your home ground: three matchdays in one window, every game a friendly.",
+  "@ftourHostIntro": {
+    "description": "Friendlies screen: what hosting a friendly tournament means."
+  },
+  "ftourHostButton": "Host a tournament",
+  "@ftourHostButton": {
+    "description": "Friendlies screen: button that opens the sheet to create a friendly tournament."
+  },
+  "ftourDueBody": "The next edition is due this year. Hold it, skip it or end the series.",
+  "@ftourDueBody": {
+    "description": "Friendlies screen: a recurring friendly tournament's next edition is due; the manager confirms, skips or ends it."
+  },
+  "ftourHold": "Hold it",
+  "@ftourHold": {
+    "description": "Button: hold the due edition of a recurring friendly tournament."
+  },
+  "ftourSkip": "Skip this edition",
+  "@ftourSkip": {
+    "description": "Button: skip the due edition of a recurring friendly tournament."
+  },
+  "ftourEnd": "End the series",
+  "@ftourEnd": {
+    "description": "Button: end a recurring friendly tournament series for good."
+  },
+  "ftourYours": "Your tournaments",
+  "@ftourYours": {
+    "description": "Friendlies screen: heading of the list of the manager's friendly tournaments."
+  },
+  "ftourOneOff": "One-off",
+  "@ftourOneOff": {
+    "description": "Friendly tournament format: held once."
+  },
+  "ftourEveryYears": "Every {years} years",
+  "@ftourEveryYears": {
+    "description": "Friendly tournament format: held every 2 or 4 years.",
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "ftourNext": "Next: {year}",
+  "@ftourNext": {
+    "description": "Friendly tournament list: the year of the next edition.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "ftourEnded": "Series ended",
+  "@ftourEnded": {
+    "description": "Friendly tournament list: the manager ended the series."
+  },
+  "ftourSheetTitle": "New friendly tournament",
+  "@ftourSheetTitle": {
+    "description": "Title of the sheet that creates a friendly tournament."
+  },
+  "ftourName": "Name",
+  "@ftourName": {
+    "description": "Friendly tournament sheet: label of the cup's name field."
+  },
+  "ftourWindow": "Window",
+  "@ftourWindow": {
+    "description": "Friendly tournament sheet: label of the international window choice."
+  },
+  "ftourFormat": "Format",
+  "@ftourFormat": {
+    "description": "Friendly tournament sheet: label of the one-off / recurring choice."
+  },
+  "ftourInvitations": "Invitations",
+  "@ftourInvitations": {
+    "description": "Friendly tournament sheet: label of how the field is found."
+  },
+  "ftourOpen": "Open",
+  "@ftourOpen": {
+    "description": "Friendly tournament sheet: the game finds the three guests."
+  },
+  "ftourManual": "Pick sides",
+  "@ftourManual": {
+    "description": "Friendly tournament sheet: the manager picks the three guests."
+  },
+  "ftourContinent": "Continent",
+  "@ftourContinent": {
+    "description": "Friendly tournament sheet: label of the continent the guests come from."
+  },
+  "ftourAnyContinent": "Any",
+  "@ftourAnyContinent": {
+    "description": "Friendly tournament sheet: guests from any continent."
+  },
+  "ftourField": "Field",
+  "@ftourField": {
+    "description": "Friendly tournament sheet: the four sides taking part."
+  },
+  "ftourHostTag": "Host",
+  "@ftourHostTag": {
+    "description": "Friendly tournament sheet: tag beside the manager's side, which hosts."
+  },
+  "ftourAccepted": "Accepted",
+  "@ftourAccepted": {
+    "description": "Friendly tournament sheet: an invited side accepted."
+  },
+  "ftourDeclined": "Declined",
+  "@ftourDeclined": {
+    "description": "Friendly tournament sheet: an invited side declined."
+  },
+  "ftourNoField": "Not enough sides are free in this window.",
+  "@ftourNoField": {
+    "description": "Friendly tournament sheet: too few free sides accepted in the chosen window."
+  },
+  "ftourCreate": "Create tournament",
+  "@ftourCreate": {
+    "description": "Friendly tournament sheet: confirm button."
+  },
+  "ftourStandings": "Standings",
+  "@ftourStandings": {
+    "description": "Friendly tournament page: tab with the latest edition's table and games."
+  },
+  "ftourHistory": "History",
+  "@ftourHistory": {
+    "description": "Friendly tournament page: tab with every edition's record."
+  },
+  "ftourNoHistory": "No edition has been played yet.",
+  "@ftourNoHistory": {
+    "description": "Friendly tournament page: no edition finished yet."
+  },
+  "ftourWinner": "Winner: {nation}",
+  "@ftourWinner": {
+    "description": "Friendly tournament page: an edition's winner.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "ftourTopScorer": "Top scorer: {player} ({goals})",
+  "@ftourTopScorer": {
+    "description": "Friendly tournament page: an edition's top scorer and his goals.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "goals": {
+        "type": "int"
+      }
+    }
+  },
+  "ftourYourFinish": "Your side: {position}/4",
+  "@ftourYourFinish": {
+    "description": "Friendly tournament page: the manager's side's place in a four-team table.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "hubEventConfirmTournament": "Confirm the {name}",
+  "@hubEventConfirmTournament": {
+    "description": "Hub action: confirm the due edition of the manager's friendly tournament (name is the cup's name).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubEventConfirmTournamentSub": "Edition {year}: hold it, skip it or end the series",
+  "@hubEventConfirmTournamentSub": {
+    "description": "Hub subtitle under the confirm action.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
   }
 }

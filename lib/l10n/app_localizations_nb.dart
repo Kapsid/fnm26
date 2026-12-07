@@ -21904,4 +21904,125 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Vinn en tittel ingen ga laget ditt en sjanse til å vinne.';
+
+  @override
+  String get ftourHeading => 'Vennskapsturnering';
+
+  @override
+  String get ftourHostIntro =>
+      'Inviter tre lag til en gruppe på hjemmebanen: tre runder i ett vindu, alle kamper vennskapskamper.';
+
+  @override
+  String get ftourHostButton => 'Arranger en turnering';
+
+  @override
+  String get ftourDueBody =>
+      'Neste utgave er i år. Arranger den, hopp over den eller avslutt serien.';
+
+  @override
+  String get ftourHold => 'Arranger';
+
+  @override
+  String get ftourSkip => 'Hopp over utgaven';
+
+  @override
+  String get ftourEnd => 'Avslutt serien';
+
+  @override
+  String get ftourYours => 'Dine turneringer';
+
+  @override
+  String get ftourOneOff => 'Enkeltstående';
+
+  @override
+  String ftourEveryYears(int years) {
+    return 'Hvert $years. år';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Neste: $year';
+  }
+
+  @override
+  String get ftourEnded => 'Serien er avsluttet';
+
+  @override
+  String get ftourSheetTitle => 'Ny vennskapsturnering';
+
+  @override
+  String get ftourName => 'Navn';
+
+  @override
+  String get ftourWindow => 'Vindu';
+
+  @override
+  String get ftourFormat => 'Format';
+
+  @override
+  String get ftourInvitations => 'Invitasjoner';
+
+  @override
+  String get ftourOpen => 'Åpen';
+
+  @override
+  String get ftourManual => 'Velg lag';
+
+  @override
+  String get ftourContinent => 'Kontinent';
+
+  @override
+  String get ftourAnyContinent => 'Alle';
+
+  @override
+  String get ftourField => 'Deltakere';
+
+  @override
+  String get ftourHostTag => 'Vertskap';
+
+  @override
+  String get ftourAccepted => 'Takket ja';
+
+  @override
+  String get ftourDeclined => 'Takket nei';
+
+  @override
+  String get ftourNoField => 'Det er ikke nok ledige lag i dette vinduet.';
+
+  @override
+  String get ftourCreate => 'Opprett turnering';
+
+  @override
+  String get ftourStandings => 'Tabell';
+
+  @override
+  String get ftourHistory => 'Historikk';
+
+  @override
+  String get ftourNoHistory => 'Ingen utgave er spilt ennå.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Vinner: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Toppscorer: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Laget ditt: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'Bekreft $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'Utgave $year: arranger, hopp over eller avslutt serien';
+  }
 }
