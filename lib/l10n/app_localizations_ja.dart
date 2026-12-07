@@ -21406,4 +21406,145 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get matchAtmosphereElectric => '熱狂';
+
+  @override
+  String get managerNationality => '国籍';
+
+  @override
+  String get managerNationalityChange => '国籍を変更';
+
+  @override
+  String yHomelandLooms0(String manager, String nation) {
+    return '次の相手は$nation、$managerの出身国だ。今は俺たちの監督だし、完全に信頼してる。';
+  }
+
+  @override
+  String yHomelandLooms1(String manager, String nation) {
+    return '妙な試合が近づいてる。$managerが母国の$nationと対戦。目が離せない。';
+  }
+
+  @override
+  String yHomelandLooms2(String manager, String nation) {
+    return '$managerが母国の$nationと対戦か。本当はどっちの味方なのか見ものだな。';
+  }
+
+  @override
+  String yHomelandLoomsAway0(String manager, String nation) {
+    return '我らが息子が$nationを率いて向こうのベンチに。誇りに思うよ、$manager。でも今回だけは別だ。';
+  }
+
+  @override
+  String yHomelandLoomsAway1(String manager, String nation) {
+    return '$managerが$nationを率いて母国と戦う。こんな日が来るとは思わなかった。';
+  }
+
+  @override
+  String yHomelandLoomsAway2(String manager, String nation) {
+    return '$managerが$nationを率いて俺たちに挑む。我らが息子が敵に。絶対に忘れない。';
+  }
+
+  @override
+  String yHomelandWon0(String manager, String nation, String score) {
+    return '$managerが母国に$scoreで勝利。一度も疑わなかった。もう完全に俺たちの仲間だ！';
+  }
+
+  @override
+  String yHomelandWon1(String manager, String nation, String score) {
+    return '母国$nationに$score。どんな気持ちだったにせよ、俺たちのために仕事をしてくれた。';
+  }
+
+  @override
+  String yHomelandWon2(String manager, String nation, String score) {
+    return 'まあ、$nationに$scoreか。$managerのこと、誤解してたかもしれない。かもね。';
+  }
+
+  @override
+  String yHomelandWonAway0(String manager, String nation, String score) {
+    return '$score。我らが息子に負けた。悔しいけど、ある意味$managerは誇りだ。';
+  }
+
+  @override
+  String yHomelandWonAway1(String manager, String nation, String score) {
+    return '$nationに$score。よりによって$managerに負けるとは。妙な夜だ。';
+  }
+
+  @override
+  String yHomelandWonAway2(String manager, String nation, String score) {
+    return '$score。$managerは俺たちを$nationに売ったんだ。もう帰ってこなくていい。';
+  }
+
+  @override
+  String yHomelandLost0(String manager, String nation, String score) {
+    return '$nationに$score。$managerにはつらい夜だったはず。簡単じゃなかっただろう。次に行こう。';
+  }
+
+  @override
+  String yHomelandLost1(String manager, String nation, String score) {
+    return '母国$nationに$scoreで負けた。いろいろ言われるだろうな。';
+  }
+
+  @override
+  String yHomelandLost2(String manager, String nation, String score) {
+    return '$nationに$score。$managerは本気で勝つ気があったのか？聞いてるだけだけど。';
+  }
+
+  @override
+  String yHomelandLostAway0(String manager, String nation, String score) {
+    return '$score！ごめんな$manager、でも母国が一番だ。$nationでも頑張れよ。';
+  }
+
+  @override
+  String yHomelandLostAway1(String manager, String nation, String score) {
+    return '$score。$managerは$nationを連れて里帰りし、手ぶらで帰っていった。';
+  }
+
+  @override
+  String yHomelandLostAway2(String manager, String nation, String score) {
+    return '$score！俺たちに背を向けた$managerへの答えがこれだ。$nationで楽しくやれよ。';
+  }
+
+  @override
+  String yHomelandDrew0(String manager, String nation, String score) {
+    return '$nationと$score。$managerにとって感情的な夜に、妥当な結果だ。';
+  }
+
+  @override
+  String yHomelandDrew1(String manager, String nation, String score) {
+    return '母国と$score。勝者も敗者もなし、意見だけは全員ある。';
+  }
+
+  @override
+  String yHomelandDrew2(String manager, String nation, String score) {
+    return '$nationと$score。$managerには都合のいい結果じゃない？';
+  }
+
+  @override
+  String yHomelandDrewAway0(String manager, String nation, String score) {
+    return '$score。我らが息子と引き分け。よくやった、$manager。';
+  }
+
+  @override
+  String yHomelandDrewAway1(String manager, String nation, String score) {
+    return '$nationと$score。$managerは俺たちに勝てず、俺たちも彼に勝てなかった。';
+  }
+
+  @override
+  String yHomelandDrewAway2(String manager, String nation, String score) {
+    return '$score。$managerでさえ俺たちには勝てなかった。惜しかったな。';
+  }
+
+  @override
+  String yForeignAppointed0(String manager, String nation) {
+    return 'ようこそ、$manager！$nation生まれ、今日から俺たちの仲間だ。行こう！';
+  }
+
+  @override
+  String yForeignAppointed1(String manager, String nation) {
+    return '新しいボスは$nation出身の$managerか。外国人監督とはね。興味深い。';
+  }
+
+  @override
+  String yForeignAppointed2(String manager, String nation) {
+    return '$nation出身の監督？自国から誰も見つからなかったのか？$manager、結果で示してくれよ。';
+  }
 }

@@ -159,6 +159,15 @@ class Careers extends Table {
   /// Nothing in the sim reads it, so null is safe everywhere: it only puts an
   /// age beside the name.
   IntColumn get managerBirthYear => integer().nullable()();
+
+  /// The nation the MANAGER is from (a `nations` id), chosen at career
+  /// creation and editable from his profile. Null only on a row written
+  /// before schema 66 that the migration has not yet reached; the upgrade
+  /// stamps every existing career with the nation it manages, so nobody
+  /// becomes a foreigner overnight. It never follows him to a new job: that
+  /// is what makes him a foreigner there. Nothing in the sim reads it, so
+  /// the match engine cannot tell; only the Y feed and the profile do.
+  IntColumn get managerNationalityId => integer().nullable()();
 }
 
 /// A nation's Nations Cup league (0 = League A, 1 = League B, …) within its

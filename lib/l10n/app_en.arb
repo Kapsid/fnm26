@@ -34092,5 +34092,391 @@
   "matchAtmosphereElectric": "Electric",
   "@matchAtmosphereElectric": {
     "description": "Pre-match atmosphere word: the loudest, an electric atmosphere."
+  },
+  "managerNationality": "Nationality",
+  "@managerNationality": {
+    "description": "Label for the manager's own nationality (where he is from), in new-career setup and on his profile card."
+  },
+  "managerNationalityChange": "Change nationality",
+  "@managerNationalityChange": {
+    "description": "Tooltip on the button that changes the manager's nationality on his profile."
+  },
+  "yHomelandLooms0": "Next up: {nation}, the country {manager} comes from. He is ours now and I trust him completely.",
+  "@yHomelandLooms0": {
+    "description": "Y feed post by one of OUR fans a couple of days before our foreign manager faces his own homeland. {manager} = our manager, {nation} = his homeland (the opponent). Warm tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandLooms1": "Strange one coming up. {manager} against his own country, {nation}. Fascinating.",
+  "@yHomelandLooms1": {
+    "description": "Y feed post by one of OUR fans a couple of days before our foreign manager faces his own homeland. {manager} = our manager, {nation} = his homeland (the opponent). Neutral tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandLooms2": "{manager} against {nation}, his own country. Let's see whose side he is really on.",
+  "@yHomelandLooms2": {
+    "description": "Y feed post by one of OUR fans a couple of days before our foreign manager faces his own homeland. {manager} = our manager, {nation} = his homeland (the opponent). Sour tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandLoomsAway0": "Our own son in the other dugout, with {nation}. Proud of you, {manager}, just not this time.",
+  "@yHomelandLoomsAway0": {
+    "description": "Y feed post by a fan of the manager's HOMELAND before he faces them with another nation. {manager} = the manager, {nation} = the nation he now manages. Warm tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandLoomsAway1": "{manager} brings {nation} to face his own country. Never thought I would see that.",
+  "@yHomelandLoomsAway1": {
+    "description": "Y feed post by a fan of the manager's HOMELAND before he faces them with another nation. {manager} = the manager, {nation} = the nation he now manages. Neutral tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandLoomsAway2": "{manager} coaching {nation} against us. Our own son, against us. We will not forget.",
+  "@yHomelandLoomsAway2": {
+    "description": "Y feed post by a fan of the manager's HOMELAND before he faces them with another nation. {manager} = the manager, {nation} = the nation he now manages. Sour tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandWon0": "{manager} beats his own country {score}. Never doubted him. He is one of us now!",
+  "@yHomelandWon0": {
+    "description": "Y feed post by one of OUR fans after our foreign manager BEAT his homeland. {manager} = our manager, {nation} = his homeland, {score} = our score first. Warm tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandWon1": "{score} against {nation}, his homeland. Whatever he felt, he did the job for us.",
+  "@yHomelandWon1": {
+    "description": "Y feed post by one of OUR fans after our foreign manager BEAT his homeland. {manager} = our manager, {nation} = his homeland, {score} = our score first. Neutral tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandWon2": "Fine, {score} against {nation}. Maybe I was wrong about {manager}. Maybe.",
+  "@yHomelandWon2": {
+    "description": "Y feed post by one of OUR fans after our foreign manager BEAT his homeland. {manager} = our manager, {nation} = his homeland, {score} = our score first. Sour tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandWonAway0": "{score}. Beaten by our own son. It hurts, but in a way {manager} made us proud.",
+  "@yHomelandWonAway0": {
+    "description": "Y feed post by a fan of the manager's HOMELAND after he beat them. {manager} = the manager, {nation} = the nation he manages, {score} = the homeland's score first. Warm tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandWonAway1": "{score} to {nation}. Beaten by {manager}, of all people. Strange night.",
+  "@yHomelandWonAway1": {
+    "description": "Y feed post by a fan of the manager's HOMELAND after he beat them. {manager} = the manager, {nation} = the nation he manages, {score} = the homeland's score first. Neutral tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandWonAway2": "{score}. {manager} sold us out for {nation}. Don't bother coming home.",
+  "@yHomelandWonAway2": {
+    "description": "Y feed post by a fan of the manager's HOMELAND after he beat them. {manager} = the manager, {nation} = the nation he manages, {score} = the homeland's score first. Sour tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandLost0": "{score} against {nation}. A hard night for {manager}, it cannot have been easy. We go again.",
+  "@yHomelandLost0": {
+    "description": "Y feed post by one of OUR fans after our foreign manager LOST to his homeland. {manager} = our manager, {nation} = his homeland, {score} = our score first. Warm tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandLost1": "Lost {score} to {nation}, his own country. People will talk.",
+  "@yHomelandLost1": {
+    "description": "Y feed post by one of OUR fans after our foreign manager LOST to his homeland. {manager} = our manager, {nation} = his homeland, {score} = our score first. Neutral tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandLost2": "{score} against {nation}. Did {manager} even want to win this one? Just asking.",
+  "@yHomelandLost2": {
+    "description": "Y feed post by one of OUR fans after our foreign manager LOST to his homeland. {manager} = our manager, {nation} = his homeland, {score} = our score first. Sour tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandLostAway0": "{score}! Sorry, {manager}, but home comes first. Good luck with {nation} anyway.",
+  "@yHomelandLostAway0": {
+    "description": "Y feed post by a fan of the manager's HOMELAND after they beat him (gloating). {manager} = the manager, {nation} = the nation he manages, {score} = the homeland's score first. Warm tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandLostAway1": "{score}. {manager} came home with {nation} and left with nothing.",
+  "@yHomelandLostAway1": {
+    "description": "Y feed post by a fan of the manager's HOMELAND after they beat him (gloating). {manager} = the manager, {nation} = the nation he manages, {score} = the homeland's score first. Neutral tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandLostAway2": "{score}! {manager} turned his back on us and this is what he gets. Enjoy {nation}.",
+  "@yHomelandLostAway2": {
+    "description": "Y feed post by a fan of the manager's HOMELAND after they beat him (gloating). {manager} = the manager, {nation} = the nation he manages, {score} = the homeland's score first. Sour tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandDrew0": "{score} against {nation}. A fair result on an emotional night for {manager}.",
+  "@yHomelandDrew0": {
+    "description": "Y feed post by one of OUR fans after our foreign manager DREW with his homeland. {manager} = our manager, {nation} = his homeland, {score} = the score. Warm tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandDrew1": "{score} against his homeland. Nobody won, nobody lost, everybody has an opinion.",
+  "@yHomelandDrew1": {
+    "description": "Y feed post by one of OUR fans after our foreign manager DREW with his homeland. {manager} = our manager, {nation} = his homeland, {score} = the score. Neutral tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandDrew2": "{score} against {nation}. Convenient for {manager}, isn't it?",
+  "@yHomelandDrew2": {
+    "description": "Y feed post by one of OUR fans after our foreign manager DREW with his homeland. {manager} = our manager, {nation} = his homeland, {score} = the score. Sour tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandDrewAway0": "{score}. Honours even with our own son. Well played, {manager}.",
+  "@yHomelandDrewAway0": {
+    "description": "Y feed post by a fan of the manager's HOMELAND after a draw with him. {manager} = the manager, {nation} = the nation he manages, {score} = the score. Warm tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandDrewAway1": "{score} against {nation}. {manager} could not beat us and we could not beat him.",
+  "@yHomelandDrewAway1": {
+    "description": "Y feed post by a fan of the manager's HOMELAND after a draw with him. {manager} = the manager, {nation} = the nation he manages, {score} = the score. Neutral tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yHomelandDrewAway2": "{score}. Not even {manager} could beat us. Nice try.",
+  "@yHomelandDrewAway2": {
+    "description": "Y feed post by a fan of the manager's HOMELAND after a draw with him. {manager} = the manager, {nation} = the nation he manages, {score} = the score. Sour tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "yForeignAppointed0": "Welcome, {manager}! Born in {nation}, one of us from today. Let's go!",
+  "@yForeignAppointed0": {
+    "description": "Y feed post by one of our fans when a manager from another country is appointed. {manager} = the manager, {nation} = where he is from. Warm tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "yForeignAppointed1": "So the new boss is {manager}, from {nation}. A foreigner in our dugout. Interesting.",
+  "@yForeignAppointed1": {
+    "description": "Y feed post by one of our fans when a manager from another country is appointed. {manager} = the manager, {nation} = where he is from. Neutral tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "yForeignAppointed2": "A manager from {nation}? We could not find one of our own? {manager} had better be good.",
+  "@yForeignAppointed2": {
+    "description": "Y feed post by one of our fans when a manager from another country is appointed. {manager} = the manager, {nation} = where he is from. Sour tone.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
   }
 }

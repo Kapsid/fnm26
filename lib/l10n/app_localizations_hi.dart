@@ -22092,4 +22092,145 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get matchAtmosphereElectric => 'बिजली-सा';
+
+  @override
+  String get managerNationality => 'राष्ट्रीयता';
+
+  @override
+  String get managerNationalityChange => 'राष्ट्रीयता बदलें';
+
+  @override
+  String yHomelandLooms0(String manager, String nation) {
+    return 'अगला मुकाबला: $nation, वह देश जहाँ से $manager आते हैं। अब वे हमारे हैं और मुझे उन पर पूरा भरोसा है।';
+  }
+
+  @override
+  String yHomelandLooms1(String manager, String nation) {
+    return 'अजीब मैच आ रहा है। $manager अपने ही देश $nation के खिलाफ। दिलचस्प।';
+  }
+
+  @override
+  String yHomelandLooms2(String manager, String nation) {
+    return '$manager अपने ही देश $nation के खिलाफ। देखते हैं असल में वे किसकी तरफ हैं।';
+  }
+
+  @override
+  String yHomelandLoomsAway0(String manager, String nation) {
+    return 'हमारा अपना बेटा दूसरी बेंच पर, $nation के साथ। तुम पर गर्व है, $manager, पर इस बार नहीं।';
+  }
+
+  @override
+  String yHomelandLoomsAway1(String manager, String nation) {
+    return '$manager $nation को अपने ही देश के खिलाफ ला रहे हैं। सोचा नहीं था यह दिन देखूँगा।';
+  }
+
+  @override
+  String yHomelandLoomsAway2(String manager, String nation) {
+    return '$manager हमारे खिलाफ $nation को कोचिंग दे रहे हैं। हमारा अपना बेटा, हमारे खिलाफ। हम नहीं भूलेंगे।';
+  }
+
+  @override
+  String yHomelandWon0(String manager, String nation, String score) {
+    return '$manager ने अपने ही देश को $score से हराया। कभी शक नहीं किया। अब वे हम में से एक हैं!';
+  }
+
+  @override
+  String yHomelandWon1(String manager, String nation, String score) {
+    return '$nation के खिलाफ $score, उनकी जन्मभूमि। जो भी महसूस किया हो, उन्होंने हमारे लिए काम पूरा किया।';
+  }
+
+  @override
+  String yHomelandWon2(String manager, String nation, String score) {
+    return 'ठीक है, $nation के खिलाफ $score। शायद मैं $manager के बारे में गलत था। शायद।';
+  }
+
+  @override
+  String yHomelandWonAway0(String manager, String nation, String score) {
+    return '$score। अपने ही बेटे से हार गए। दर्द होता है, पर एक तरह से $manager ने हमें गर्व महसूस कराया।';
+  }
+
+  @override
+  String yHomelandWonAway1(String manager, String nation, String score) {
+    return '$nation के पक्ष में $score। और हराया भी $manager ने। अजीब रात।';
+  }
+
+  @override
+  String yHomelandWonAway2(String manager, String nation, String score) {
+    return '$score। $manager ने हमें $nation के हाथ बेच दिया। घर लौटने की ज़रूरत नहीं।';
+  }
+
+  @override
+  String yHomelandLost0(String manager, String nation, String score) {
+    return '$nation के खिलाफ $score। $manager के लिए मुश्किल रात, आसान नहीं रहा होगा। आगे बढ़ते हैं।';
+  }
+
+  @override
+  String yHomelandLost1(String manager, String nation, String score) {
+    return '$nation से $score से हारे, उनका अपना देश। लोग बातें करेंगे।';
+  }
+
+  @override
+  String yHomelandLost2(String manager, String nation, String score) {
+    return '$nation के खिलाफ $score। क्या $manager जीतना भी चाहते थे? बस पूछ रहा हूँ।';
+  }
+
+  @override
+  String yHomelandLostAway0(String manager, String nation, String score) {
+    return '$score! माफ़ करना, $manager, पर पहले वतन। फिर भी $nation के साथ शुभकामनाएँ।';
+  }
+
+  @override
+  String yHomelandLostAway1(String manager, String nation, String score) {
+    return '$score। $manager $nation के साथ घर आए और खाली हाथ लौटे।';
+  }
+
+  @override
+  String yHomelandLostAway2(String manager, String nation, String score) {
+    return '$score! $manager ने हमसे मुँह मोड़ा और यह मिला। $nation के साथ मज़े करो।';
+  }
+
+  @override
+  String yHomelandDrew0(String manager, String nation, String score) {
+    return '$nation के खिलाफ $score। $manager के लिए भावुक रात में एक निष्पक्ष नतीजा।';
+  }
+
+  @override
+  String yHomelandDrew1(String manager, String nation, String score) {
+    return 'उनकी जन्मभूमि के खिलाफ $score। कोई नहीं जीता, कोई नहीं हारा, सबकी अपनी राय है।';
+  }
+
+  @override
+  String yHomelandDrew2(String manager, String nation, String score) {
+    return '$nation के खिलाफ $score। $manager के लिए कितना सुविधाजनक, है ना?';
+  }
+
+  @override
+  String yHomelandDrewAway0(String manager, String nation, String score) {
+    return '$score। अपने ही बेटे से बराबरी। बढ़िया खेले, $manager।';
+  }
+
+  @override
+  String yHomelandDrewAway1(String manager, String nation, String score) {
+    return '$nation के खिलाफ $score। $manager हमें नहीं हरा सके और हम उन्हें नहीं।';
+  }
+
+  @override
+  String yHomelandDrewAway2(String manager, String nation, String score) {
+    return '$score। $manager भी हमें नहीं हरा सके। अच्छी कोशिश।';
+  }
+
+  @override
+  String yForeignAppointed0(String manager, String nation) {
+    return 'स्वागत है, $manager! $nation में जन्मे, आज से हम में से एक। चलो!';
+  }
+
+  @override
+  String yForeignAppointed1(String manager, String nation) {
+    return 'तो नए बॉस $manager हैं, $nation से। हमारी बेंच पर एक विदेशी। दिलचस्प।';
+  }
+
+  @override
+  String yForeignAppointed2(String manager, String nation) {
+    return '$nation से कोच? क्या हमें अपना कोई नहीं मिला? $manager अच्छे ही निकलें तो बेहतर।';
+  }
 }

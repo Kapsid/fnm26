@@ -111,7 +111,7 @@ class AppDatabase extends _$AppDatabase {
   /// full set of upgrade paths from it — see `schema_migration_test.dart`.
   /// A hand-written list of paths is a step somebody forgets on the bump that
   /// matters.
-  static const int currentSchemaVersion = 65;
+  static const int currentSchemaVersion = 66;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -481,6 +481,20 @@ class AppDatabase extends _$AppDatabase {
         // on 65. The growth profiles derive from the player id: no row.
         from64To65: (m, schema) async {
           await m.createTable(schema.growthBoosts);
+        },
+        // 65 -> 66: careers.manager_nationality_id, where the manager himself
+        // is from. Every existing career is stamped with the nation it
+        // manages today, so an upgraded manager is nobody's foreigner; from
+        // here the value is his and no longer follows a job.
+        from65To66: (m, schema) async {
+          await m.addColumn(
+            schema.careers,
+            schema.careers.managerNationalityId,
+          );
+          await m.database.customStatement(
+            'UPDATE careers SET manager_nationality_id = nation_id '
+            'WHERE manager_nationality_id IS NULL',
+          );
         },
       )(m, from, to);
     },

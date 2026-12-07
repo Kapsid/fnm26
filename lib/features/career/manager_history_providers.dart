@@ -10,6 +10,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/cycle_finish.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
+import 'package:fnm/domain/services/manager/manager_nationality.dart';
 import 'package:fnm/features/career/career_providers.dart';
 
 /// A nation's Nations Cup cycle: which cup (`cup`, its stored name — the
@@ -100,7 +101,12 @@ class ManagerHistory {
     this.trophyWins = const [],
     this.biggestWin,
     this.biggestLoss,
+    this.nationality,
   });
+
+  /// The nation the manager himself is from (see `CareerNationality`), or
+  /// null when it is not in the career's world. Never changes with a job.
+  final Nation? nationality;
 
   /// The manager's record win and record defeat across the whole career (by
   /// goal margin, then by goals scored/conceded), or null before any result.
@@ -330,6 +336,7 @@ managerHistoryProvider = FutureProvider.autoDispose.family<ManagerHistory?, int>
       trophyWins: trophyWins,
       biggestWin: biggestWin,
       biggestLoss: biggestLoss,
+      nationality: nations[career.managerNationality],
     );
   },
 );

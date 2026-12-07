@@ -83,5 +83,11 @@ abstract class Career with _$Career {
     /// save from before ages, until the one-time prompt is answered). Only
     /// ever shown; nothing in the sim reads it. See `ManagerAge`.
     int? managerBirthYear,
+
+    /// The nation the manager is FROM (a nation id), or null for a save the
+    /// schema-66 migration stamped before any was chosen and that somehow
+    /// has none: read through `CareerNationality.managerNationality`, which
+    /// treats null as the nation he manages. Never changes with a job.
+    int? managerNationalityId,
   }) = _Career;
 }

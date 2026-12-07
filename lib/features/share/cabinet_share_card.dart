@@ -61,7 +61,15 @@ class CabinetShareData {
     required this.nations,
     required this.trophies,
     this.record,
+    this.nationality,
   });
+
+  /// Where the manager himself is from: his flag beside the caption above
+  /// his name. Null leaves it out.
+  final ShareNation? nationality;
+
+  /// The flag beside the manager's caption.
+  static const Key nationalityKey = Key('cabinetShare.nationality');
 
   final String managerName;
 
@@ -281,7 +289,24 @@ class _Identity extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l.managerTitle.toUpperCase(), style: caption),
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          l.managerTitle.toUpperCase(),
+                          style: caption,
+                        ),
+                      ),
+                      if (data.nationality case final n?) ...[
+                        SizedBox(width: story ? 14 : 10),
+                        ShareFlag(
+                          n.code,
+                          key: CabinetShareData.nationalityKey,
+                          size: story ? 36 : 28,
+                        ),
+                      ],
+                    ],
+                  ),
                   const SizedBox(height: 6),
                   ShareFitText(
                     data.managerName.toUpperCase(),

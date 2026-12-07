@@ -22102,4 +22102,145 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get matchAtmosphereElectric => 'Elektrikli';
+
+  @override
+  String get managerNationality => 'Uyruk';
+
+  @override
+  String get managerNationalityChange => 'Uyruğu değiştir';
+
+  @override
+  String yHomelandLooms0(String manager, String nation) {
+    return 'Sıradaki rakip: $nation. $manager oralı. Artık bizim adamımız ve ona sonuna kadar güveniyorum.';
+  }
+
+  @override
+  String yHomelandLooms1(String manager, String nation) {
+    return 'Garip bir maç geliyor. $manager kendi ülkesine karşı. Rakip: $nation. Büyüleyici.';
+  }
+
+  @override
+  String yHomelandLooms2(String manager, String nation) {
+    return '$manager kendi ülkesine ($nation) karşı. Bakalım gerçekte kimin tarafında.';
+  }
+
+  @override
+  String yHomelandLoomsAway0(String manager, String nation) {
+    return 'Kendi evladımız öbür kulübede, yabancı bir takımla ($nation). Onunla gurur duyuyoruz ama bu sefer değil. $manager anlayacaktır.';
+  }
+
+  @override
+  String yHomelandLoomsAway1(String manager, String nation) {
+    return '$manager takımını ($nation) kendi ülkesine karşı getiriyor. Bunu göreceğimi hiç düşünmezdim.';
+  }
+
+  @override
+  String yHomelandLoomsAway2(String manager, String nation) {
+    return '$manager yabancı bir takımı ($nation) bize karşı çalıştırıyor. Kendi evladımız, bize karşı. Unutmayacağız.';
+  }
+
+  @override
+  String yHomelandWon0(String manager, String nation, String score) {
+    return '$manager kendi ülkesini $score yendi. Ondan hiç şüphe etmedim. Artık bizden biri!';
+  }
+
+  @override
+  String yHomelandWon1(String manager, String nation, String score) {
+    return 'Memleketine ($nation) karşı $score. Ne hissettiyse hissetti, işini bizim için yaptı.';
+  }
+
+  @override
+  String yHomelandWon2(String manager, String nation, String score) {
+    return 'Tamam, memleketine ($nation) karşı $score. Belki hocada yanıldım. Belki. $manager bunu hak etti.';
+  }
+
+  @override
+  String yHomelandWonAway0(String manager, String nation, String score) {
+    return '$score. Kendi evladımız bizi yendi. Acıtıyor ama bir bakıma $manager bizi gururlandırdı.';
+  }
+
+  @override
+  String yHomelandWonAway1(String manager, String nation, String score) {
+    return 'Rakip ($nation) lehine $score. Bizi de bir tek $manager yenecekti. Garip bir gece.';
+  }
+
+  @override
+  String yHomelandWonAway2(String manager, String nation, String score) {
+    return '$score. $manager bizi yabancılara ($nation) sattı. Eve dönmesine gerek yok.';
+  }
+
+  @override
+  String yHomelandLost0(String manager, String nation, String score) {
+    return 'Memleketine ($nation) karşı $score. $manager için zor bir geceydi, kolay olmamıştır. Yola devam.';
+  }
+
+  @override
+  String yHomelandLost1(String manager, String nation, String score) {
+    return 'Kendi ülkesine ($nation) $score yenildik. İnsanlar konuşacak.';
+  }
+
+  @override
+  String yHomelandLost2(String manager, String nation, String score) {
+    return 'Memleketine ($nation) karşı $score. $manager bu maçı kazanmak istedi mi ki? Sadece soruyorum.';
+  }
+
+  @override
+  String yHomelandLostAway0(String manager, String nation, String score) {
+    return '$score! Kusura bakma ama önce memleket. $manager anlayacaktır. Takımınla ($nation) bol şans yine de.';
+  }
+
+  @override
+  String yHomelandLostAway1(String manager, String nation, String score) {
+    return '$score. $manager yabancı bir takımla ($nation) eve geldi ve eli boş gidiyor.';
+  }
+
+  @override
+  String yHomelandLostAway2(String manager, String nation, String score) {
+    return '$score! $manager bize sırtını döndü, işte karşılığı. Orada ($nation) keyfini çıkarsın.';
+  }
+
+  @override
+  String yHomelandDrew0(String manager, String nation, String score) {
+    return 'Memleketine ($nation) karşı $score. $manager için duygusal bir gecede adil bir sonuç.';
+  }
+
+  @override
+  String yHomelandDrew1(String manager, String nation, String score) {
+    return 'Memleketine karşı $score. Kimse kazanmadı, kimse kaybetmedi, herkesin bir fikri var.';
+  }
+
+  @override
+  String yHomelandDrew2(String manager, String nation, String score) {
+    return 'Memleketine ($nation) karşı $score. Ne kadar da uygun. $manager memlekette kimseye hesap vermek zorunda kalmayacak.';
+  }
+
+  @override
+  String yHomelandDrewAway0(String manager, String nation, String score) {
+    return '$score. Kendi evladımızla berabere. $manager onuruyla çıktı.';
+  }
+
+  @override
+  String yHomelandDrewAway1(String manager, String nation, String score) {
+    return 'Rakiple ($nation) $score. $manager bizi yenemedi, biz de onu.';
+  }
+
+  @override
+  String yHomelandDrewAway2(String manager, String nation, String score) {
+    return '$score. $manager bile bizi yenemedi. Güzel deneme.';
+  }
+
+  @override
+  String yForeignAppointed0(String manager, String nation) {
+    return 'Hoş geldin! $manager başka bir ülkeden ($nation) ama bugünden itibaren bizim. Haydi!';
+  }
+
+  @override
+  String yForeignAppointed1(String manager, String nation) {
+    return 'Demek yeni patron $manager. Kulübemizde bir yabancı, memleketi: $nation. İlginç.';
+  }
+
+  @override
+  String yForeignAppointed2(String manager, String nation) {
+    return 'Yurt dışından ($nation) bir hoca mı? Kendimizden kimseyi bulamadık mı? $manager iyi olsa iyi olur.';
+  }
 }

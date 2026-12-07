@@ -21469,4 +21469,145 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get matchAtmosphereElectric => '열광';
+
+  @override
+  String get managerNationality => '국적';
+
+  @override
+  String get managerNationalityChange => '국적 변경';
+
+  @override
+  String yHomelandLooms0(String manager, String nation) {
+    return '다음 상대는 $nation, $manager의 고국이다. 이제 우리 사람이고 난 완전히 믿는다.';
+  }
+
+  @override
+  String yHomelandLooms1(String manager, String nation) {
+    return '묘한 경기가 다가온다. $manager가 자신의 조국 $nation과 맞붙는다. 흥미롭다.';
+  }
+
+  @override
+  String yHomelandLooms2(String manager, String nation) {
+    return '$manager가 조국 $nation과 맞대결. 진짜 누구 편인지 두고 보자.';
+  }
+
+  @override
+  String yHomelandLoomsAway0(String manager, String nation) {
+    return '우리 아들이 $nation을 이끌고 반대편 벤치에. 자랑스럽다, $manager. 하지만 이번만은 아니다.';
+  }
+
+  @override
+  String yHomelandLoomsAway1(String manager, String nation) {
+    return '$manager가 $nation을 이끌고 조국과 맞선다. 이런 날이 올 줄은 몰랐다.';
+  }
+
+  @override
+  String yHomelandLoomsAway2(String manager, String nation) {
+    return '$manager가 $nation을 이끌고 우리를 상대한다. 우리 아들이 우리를 상대로. 잊지 않겠다.';
+  }
+
+  @override
+  String yHomelandWon0(String manager, String nation, String score) {
+    return '$manager가 조국을 $score로 꺾었다. 한 번도 의심 안 했다. 이제 진짜 우리 사람이다!';
+  }
+
+  @override
+  String yHomelandWon1(String manager, String nation, String score) {
+    return '고국 $nation에 $score. 어떤 감정이었든, 우리를 위해 할 일을 해냈다.';
+  }
+
+  @override
+  String yHomelandWon2(String manager, String nation, String score) {
+    return '좋아, $nation에 $score. $manager를 오해했나 보다. 아마도.';
+  }
+
+  @override
+  String yHomelandWonAway0(String manager, String nation, String score) {
+    return '$score. 우리 아들에게 졌다. 아프지만 어떤 의미로는 $manager가 자랑스럽다.';
+  }
+
+  @override
+  String yHomelandWonAway1(String manager, String nation, String score) {
+    return '$nation에 $score. 하필 $manager에게 지다니. 묘한 밤이다.';
+  }
+
+  @override
+  String yHomelandWonAway2(String manager, String nation, String score) {
+    return '$score. $manager가 우리를 $nation에 팔아넘겼다. 돌아올 생각 마라.';
+  }
+
+  @override
+  String yHomelandLost0(String manager, String nation, String score) {
+    return '$nation에 $score. $manager에게 힘든 밤이었을 거다. 쉽지 않았겠지. 다시 가자.';
+  }
+
+  @override
+  String yHomelandLost1(String manager, String nation, String score) {
+    return '조국 $nation에 $score로 졌다. 말이 많겠군.';
+  }
+
+  @override
+  String yHomelandLost2(String manager, String nation, String score) {
+    return '$nation에 $score. $manager가 이기고 싶긴 했던 걸까? 그냥 묻는 거다.';
+  }
+
+  @override
+  String yHomelandLostAway0(String manager, String nation, String score) {
+    return '$score! 미안, $manager. 하지만 고향이 먼저다. 그래도 $nation에서 행운을 빈다.';
+  }
+
+  @override
+  String yHomelandLostAway1(String manager, String nation, String score) {
+    return '$score. $manager가 $nation을 데리고 고향에 왔다가 빈손으로 돌아간다.';
+  }
+
+  @override
+  String yHomelandLostAway2(String manager, String nation, String score) {
+    return '$score! 우리에게 등을 돌린 $manager가 받은 결과다. $nation에서 잘 지내라.';
+  }
+
+  @override
+  String yHomelandDrew0(String manager, String nation, String score) {
+    return '$nation과 $score. $manager에게 감정적인 밤, 공정한 결과다.';
+  }
+
+  @override
+  String yHomelandDrew1(String manager, String nation, String score) {
+    return '고국과 $score. 이긴 쪽도 진 쪽도 없고, 의견만 넘쳐난다.';
+  }
+
+  @override
+  String yHomelandDrew2(String manager, String nation, String score) {
+    return '$nation과 $score. $manager에겐 참 편한 결과네, 그렇지?';
+  }
+
+  @override
+  String yHomelandDrewAway0(String manager, String nation, String score) {
+    return '$score. 우리 아들과 무승부. 잘했다, $manager.';
+  }
+
+  @override
+  String yHomelandDrewAway1(String manager, String nation, String score) {
+    return '$nation과 $score. $manager는 우리를 못 이겼고 우리도 그를 못 이겼다.';
+  }
+
+  @override
+  String yHomelandDrewAway2(String manager, String nation, String score) {
+    return '$score. $manager조차 우리를 이기지 못했다. 좋은 시도였다.';
+  }
+
+  @override
+  String yForeignAppointed0(String manager, String nation) {
+    return '환영해, $manager! $nation 태생, 오늘부터 우리 사람이다. 가자!';
+  }
+
+  @override
+  String yForeignAppointed1(String manager, String nation) {
+    return '새 감독이 $nation 출신 $manager라고? 우리 벤치에 외국인이라. 흥미롭다.';
+  }
+
+  @override
+  String yForeignAppointed2(String manager, String nation) {
+    return '$nation 출신 감독? 우리 사람 중엔 아무도 없었나? $manager, 실력으로 보여줘라.';
+  }
 }

@@ -384,6 +384,35 @@ enum YTemplate {
   /// of the milestones and the supporters' mood: a youth title is good news,
   /// not a senior result.
   youthTitle,
+
+  /// A foreign manager about to face the country he is from (see
+  /// [YFeed.forHomelandMatch]), as OUR supporters see it: args the manager
+  /// and his homeland. Banded: the generous welcome the occasion, the sour
+  /// wonder whose side he is on.
+  homelandLooms,
+
+  /// ...and as HIS country's supporters see it (an away voice, their own
+  /// cast): args the manager and the nation he manages. "Our own son
+  /// against us", proud or bitter by the speaker.
+  homelandLoomsAway,
+
+  /// After a foreign manager's match against his homeland (see
+  /// [YFeed.forHomelandResult]), ours: won, lost or drawn. Args the manager,
+  /// his homeland and the score as we read it.
+  homelandWon,
+  homelandLost,
+  homelandDrew,
+
+  /// ...and his homeland's supporters: beaten by their own son (proud or
+  /// bitter), having beaten him (gloating), or level. Args the manager, the
+  /// nation he manages and the score as THEY read it.
+  homelandWonAway,
+  homelandLostAway,
+  homelandDrewAway,
+
+  /// A nation appointing a manager who is not one of its own (see
+  /// [YFeed.forForeignAppointment]): args the manager and his homeland.
+  foreignAppointed,
 }
 
 /// What the feed remembers when it writes about a match.
@@ -732,6 +761,15 @@ abstract final class YFeed {
     // The owner's lines, verbatim: one each, and POŠUK's three shouts.
     YTemplate.cameoMarena || YTemplate.cameoKralik => 1,
     YTemplate.cameoPosuk => posukVariantCount,
+    YTemplate.homelandLooms ||
+    YTemplate.homelandLoomsAway ||
+    YTemplate.homelandWon ||
+    YTemplate.homelandLost ||
+    YTemplate.homelandDrew ||
+    YTemplate.homelandWonAway ||
+    YTemplate.homelandLostAway ||
+    YTemplate.homelandDrewAway ||
+    YTemplate.foreignAppointed => homelandVariantCount,
     _ => variantCount,
   };
 
@@ -754,6 +792,24 @@ abstract final class YFeed {
 
   /// And a pundit's call before a tournament: two per band.
   static const int punditVariantCount = 6;
+
+  /// The homeland templates (see [homelandTemplates]): one wording per
+  /// band, so the welcome, the shrug and the doubt each have their line.
+  static const int homelandVariantCount = 3;
+
+  /// Every template a foreign manager's homeland draws (see
+  /// [forHomelandMatch], [forHomelandResult], [forForeignAppointment]).
+  static const Set<YTemplate> homelandTemplates = {
+    YTemplate.homelandLooms,
+    YTemplate.homelandLoomsAway,
+    YTemplate.homelandWon,
+    YTemplate.homelandLost,
+    YTemplate.homelandDrew,
+    YTemplate.homelandWonAway,
+    YTemplate.homelandLostAway,
+    YTemplate.homelandDrewAway,
+    YTemplate.foreignAppointed,
+  };
 
   /// How much a side may have been expected to win a knockout tie and still
   /// have its fans lose their minds over winning it (see [Expectation.of]):
@@ -2469,6 +2525,206 @@ abstract final class YFeed {
     ];
   }
 
+  /// How many days before a foreign manager's match against his homeland
+  /// the country starts talking about it (see [forHomelandMatch]).
+  static const int homelandLeadDays = 2;
+
+  /// Before a foreign manager's match against the country he is from: one
+  /// of OUR supporters (welcoming him, or asking whose side he is on, by his
+  /// tone) and one of HIS country's (their own away cast: "our own son
+  /// against us"), with the thread ours draws.
+  ///
+  /// Only for a foreigner and only against his homeland: [nationality] is
+  /// where the manager is from, [managedNationId] the side he runs and
+  /// [opponentId] who it plays (see `ManagerNationality.isHomelandMatch`).
+  /// Anything else posts nothing. Dated [homelandLeadDays] before
+  /// [matchDate], never before [notBefore] (the day his spell began).
+  ///
+  /// Every speaker comes through [personaFor], which falls back to the
+  /// built-in cast (and, with none, to the nation's own name) when an
+  /// account a custom world added has since been deleted: the post is never
+  /// lost to a missing account.
+  static List<YPost> forHomelandMatch({
+    required int nationality,
+    required int managedNationId,
+    required int opponentId,
+    required String manager,
+    required String nation,
+    required String homeland,
+    required DateTime matchDate,
+    required String key,
+    required int seed,
+    DateTime? notBefore,
+    ResultStanding standing = ResultStanding.par,
+    List<ResultStanding> history = const [],
+  }) {
+    if (!_isHomeland(nationality, managedNationId, opponentId)) {
+      return const [];
+    }
+    var date = matchDate.subtract(const Duration(days: homelandLeadDays));
+    if (notBefore != null && date.isBefore(notBefore)) date = notBefore;
+    return _homelandPair(
+      ours: YTemplate.homelandLooms,
+      theirs: YTemplate.homelandLoomsAway,
+      ourArgs: [manager, homeland],
+      theirArgs: [manager, nation],
+      date: date,
+      key: key,
+      nation: nation,
+      homeland: homeland,
+      seed: seed,
+      standing: standing,
+      history: history,
+    );
+  }
+
+  /// After a foreign manager's match against his homeland: what ours say
+  /// (delighted by a win, suspicious after a defeat) and what his country
+  /// says (proud or bitter at being beaten by him, gloating at beating him),
+  /// both banded by the speaker's tone, with the thread ours draws.
+  ///
+  /// [scored] and [conceded] are OURS; a tie settled on penalties is read
+  /// by [shootoutWon]. As [forHomelandMatch], nothing unless the manager is
+  /// a foreigner and [opponentId] is the nation he is from.
+  static List<YPost> forHomelandResult({
+    required int nationality,
+    required int managedNationId,
+    required int opponentId,
+    required String manager,
+    required String nation,
+    required String homeland,
+    required int scored,
+    required int conceded,
+    required DateTime date,
+    required String key,
+    required int seed,
+    bool? shootoutWon,
+    ResultStanding standing = ResultStanding.par,
+    List<ResultStanding> history = const [],
+  }) {
+    if (!_isHomeland(nationality, managedNationId, opponentId)) {
+      return const [];
+    }
+    final won = scored > conceded || (shootoutWon ?? false);
+    final lost = scored < conceded || shootoutWon == false;
+    final (ours, theirs) = won
+        ? (YTemplate.homelandWon, YTemplate.homelandWonAway)
+        : lost
+        ? (YTemplate.homelandLost, YTemplate.homelandLostAway)
+        : (YTemplate.homelandDrew, YTemplate.homelandDrewAway);
+    return _homelandPair(
+      ours: ours,
+      theirs: theirs,
+      ourArgs: [manager, homeland, '$scored–$conceded'],
+      // The score as the other lot read it.
+      theirArgs: [manager, nation, '$conceded–$scored'],
+      date: date,
+      key: key,
+      nation: nation,
+      homeland: homeland,
+      seed: seed,
+      standing: standing,
+      history: history,
+    );
+  }
+
+  /// A nation appointing a manager who is not its own: one of its
+  /// supporters on the man from [homeland], and the short thread under it.
+  /// Nothing for a manager of his own country.
+  static List<YPost> forForeignAppointment({
+    required int nationality,
+    required int managedNationId,
+    required String manager,
+    required String nation,
+    required String homeland,
+    required DateTime date,
+    required String key,
+    required int seed,
+  }) {
+    if (nationality == managedNationId) return const [];
+    const voice = YVoice.fan;
+    final persona = personaFor(voice, nation, seed, key);
+    final post = _post(
+      voice: voice,
+      template: YTemplate.foreignAppointed,
+      args: [manager, homeland],
+      date: date,
+      key: key,
+      nation: nation,
+      seed: seed,
+      tone: YCast.toneFor(
+        persona,
+        ResultStanding.par,
+        YCast.stance(persona, const []),
+      ),
+      as: persona,
+    );
+    return [
+      post,
+      ...repliesTo(post, mood: YMood.relief, nation: nation, seed: seed),
+    ];
+  }
+
+  static bool _isHomeland(int nationality, int managed, int opponent) =>
+      nationality != managed && opponent == nationality;
+
+  /// Ours and theirs on one homeland occasion, and ours' thread.
+  static List<YPost> _homelandPair({
+    required YTemplate ours,
+    required YTemplate theirs,
+    required List<String> ourArgs,
+    required List<String> theirArgs,
+    required DateTime date,
+    required String key,
+    required String nation,
+    required String homeland,
+    required int seed,
+    required ResultStanding standing,
+    required List<ResultStanding> history,
+  }) {
+    final fan = personaFor(YVoice.fan, nation, seed, key);
+    // His country's supporters: their own cast, as under any result.
+    final away = personaFor(YVoice.away, homeland, seed, key);
+    final first = _post(
+      voice: YVoice.fan,
+      template: ours,
+      args: ourArgs,
+      date: date,
+      key: key,
+      nation: nation,
+      seed: seed,
+      tone: YCast.toneFor(fan, standing, YCast.stance(fan, history)),
+      as: fan,
+    );
+    final second = _post(
+      voice: YVoice.away,
+      template: theirs,
+      args: theirArgs,
+      date: date,
+      key: key,
+      nation: homeland,
+      seed: seed,
+      tone: YCast.toneFor(
+        away,
+        mirrorOf(standing),
+        YCast.stance(away, const []),
+      ),
+      as: away,
+    );
+    return [
+      first,
+      second,
+      ...repliesTo(
+        first,
+        mood: moodOf(ours),
+        nation: nation,
+        seed: seed,
+        standing: standing,
+        history: history,
+      ),
+    ];
+  }
+
   /// One subject, said by each of [voices] in its own persona's tone, with the
   /// thread the loudest of them draws.
   ///
@@ -2901,6 +3157,14 @@ abstract final class YFeed {
     YTemplate.cameoPosuk => YMood.shrug,
     YTemplate.legendRetires => YMood.shrug,
     YTemplate.youthTitle => YMood.elation,
+    // A foreign manager and his homeland: nerves before, and after it the
+    // room reads the result (the away lines never draw a thread of ours).
+    YTemplate.homelandLooms ||
+    YTemplate.homelandLoomsAway ||
+    YTemplate.foreignAppointed => YMood.relief,
+    YTemplate.homelandWon || YTemplate.homelandLostAway => YMood.elation,
+    YTemplate.homelandLost || YTemplate.homelandWonAway => YMood.fury,
+    YTemplate.homelandDrew || YTemplate.homelandDrewAway => YMood.shrug,
     // A repeat is read by what it repeats: being done over by the same side
     // again is fury, and a familiar bad afternoon is weariness.
     YTemplate.againstThemAgain => YMood.fury,

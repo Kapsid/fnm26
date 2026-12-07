@@ -8,12 +8,16 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/manager/manager_age.dart';
+import 'package:fnm/domain/services/manager/manager_nationality.dart';
 import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/profanity/profanity_filter.dart';
 import 'package:fnm/features/federation/staff_card.dart';
 import 'package:fnm/features/manager/manager_age_widgets.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
+import 'package:fnm/features/manager/nationality_picker.dart';
+import 'package:fnm/features/nations/career_nations_providers.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -37,6 +41,10 @@ class ManagerScreen extends ConsumerWidget {
 
   /// The skills card on the tablet page.
   static const Key skillsKey = Key('manager.skills');
+
+  /// The manager's nationality under his name, and its pencil.
+  static const Key nationalityKey = Key('manager.nationality');
+  static const Key nationalityEditKey = Key('manager.nationalityEdit');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -132,6 +140,7 @@ class _NameCard extends ConsumerWidget {
                     const OwnSupporterTag(dense: true),
                   ],
                 ),
+                _NationalityRow(careerId: careerId),
                 if (age case final a?) ...[
                   Text(
                     l.tacticsAgeOnly(a),
@@ -175,6 +184,63 @@ class _NameCard extends ConsumerWidget {
     );
     if (next == null || next.trim() == name) return;
     await service.rename(careerId, next);
+  }
+}
+
+/// Where the manager is from: his flag and nation, under his name, with a
+/// pencil that opens the searchable list of every nation in the career's
+/// world. A new job never changes it (see `CareerNationality`).
+class _NationalityRow extends ConsumerWidget {
+  const _NationalityRow({required this.careerId});
+
+  final int careerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final career = ref.watch(managerViewProvider(careerId)).valueOrNull?.career;
+    final nations =
+        ref.watch(careerNationsProvider(careerId)).valueOrNull ??
+        const <Nation>[];
+    if (career == null) return const SizedBox.shrink();
+    final id = career.managerNationality;
+    final nation = nations.where((n) => n.id == id).firstOrNull;
+    if (nation == null) return const SizedBox.shrink();
+    return Row(
+      key: ManagerScreen.nationalityKey,
+      children: [
+        FlagDisc(nation.code, size: 20),
+        const SizedBox(width: AppSpacing.sm),
+        Flexible(
+          child: Text(
+            nation.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+        ),
+        IconButton(
+          key: ManagerScreen.nationalityEditKey,
+          tooltip: l.managerNationalityChange,
+          visualDensity: VisualDensity.compact,
+          iconSize: 18,
+          icon: const Icon(Icons.flag_outlined, color: AppColors.primary),
+          onPressed: () async {
+            // Read before the sheet: a resize can dispose this row.
+            final service = ref.read(managerServiceProvider);
+            final picked = await pickNationality(
+              context,
+              nations: nations,
+              selected: id,
+            );
+            if (picked == null || picked == id) return;
+            await service.setNationality(careerId, picked);
+          },
+        ),
+      ],
+    );
   }
 }
 

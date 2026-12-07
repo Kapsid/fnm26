@@ -33981,6 +33981,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Electric'**
   String get matchAtmosphereElectric;
+
+  /// Label for the manager's own nationality (where he is from), in new-career setup and on his profile card.
+  ///
+  /// In en, this message translates to:
+  /// **'Nationality'**
+  String get managerNationality;
+
+  /// Tooltip on the button that changes the manager's nationality on his profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Change nationality'**
+  String get managerNationalityChange;
+
+  /// Y feed post by one of OUR fans a couple of days before our foreign manager faces his own homeland. {manager} = our manager, {nation} = his homeland (the opponent). Warm tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Next up: {nation}, the country {manager} comes from. He is ours now and I trust him completely.'**
+  String yHomelandLooms0(String manager, String nation);
+
+  /// Y feed post by one of OUR fans a couple of days before our foreign manager faces his own homeland. {manager} = our manager, {nation} = his homeland (the opponent). Neutral tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Strange one coming up. {manager} against his own country, {nation}. Fascinating.'**
+  String yHomelandLooms1(String manager, String nation);
+
+  /// Y feed post by one of OUR fans a couple of days before our foreign manager faces his own homeland. {manager} = our manager, {nation} = his homeland (the opponent). Sour tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} against {nation}, his own country. Let\'s see whose side he is really on.'**
+  String yHomelandLooms2(String manager, String nation);
+
+  /// Y feed post by a fan of the manager's HOMELAND before he faces them with another nation. {manager} = the manager, {nation} = the nation he now manages. Warm tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Our own son in the other dugout, with {nation}. Proud of you, {manager}, just not this time.'**
+  String yHomelandLoomsAway0(String manager, String nation);
+
+  /// Y feed post by a fan of the manager's HOMELAND before he faces them with another nation. {manager} = the manager, {nation} = the nation he now manages. Neutral tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} brings {nation} to face his own country. Never thought I would see that.'**
+  String yHomelandLoomsAway1(String manager, String nation);
+
+  /// Y feed post by a fan of the manager's HOMELAND before he faces them with another nation. {manager} = the manager, {nation} = the nation he now manages. Sour tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} coaching {nation} against us. Our own son, against us. We will not forget.'**
+  String yHomelandLoomsAway2(String manager, String nation);
+
+  /// Y feed post by one of OUR fans after our foreign manager BEAT his homeland. {manager} = our manager, {nation} = his homeland, {score} = our score first. Warm tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} beats his own country {score}. Never doubted him. He is one of us now!'**
+  String yHomelandWon0(String manager, String nation, String score);
+
+  /// Y feed post by one of OUR fans after our foreign manager BEAT his homeland. {manager} = our manager, {nation} = his homeland, {score} = our score first. Neutral tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} against {nation}, his homeland. Whatever he felt, he did the job for us.'**
+  String yHomelandWon1(String manager, String nation, String score);
+
+  /// Y feed post by one of OUR fans after our foreign manager BEAT his homeland. {manager} = our manager, {nation} = his homeland, {score} = our score first. Sour tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine, {score} against {nation}. Maybe I was wrong about {manager}. Maybe.'**
+  String yHomelandWon2(String manager, String nation, String score);
+
+  /// Y feed post by a fan of the manager's HOMELAND after he beat them. {manager} = the manager, {nation} = the nation he manages, {score} = the homeland's score first. Warm tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}. Beaten by our own son. It hurts, but in a way {manager} made us proud.'**
+  String yHomelandWonAway0(String manager, String nation, String score);
+
+  /// Y feed post by a fan of the manager's HOMELAND after he beat them. {manager} = the manager, {nation} = the nation he manages, {score} = the homeland's score first. Neutral tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} to {nation}. Beaten by {manager}, of all people. Strange night.'**
+  String yHomelandWonAway1(String manager, String nation, String score);
+
+  /// Y feed post by a fan of the manager's HOMELAND after he beat them. {manager} = the manager, {nation} = the nation he manages, {score} = the homeland's score first. Sour tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}. {manager} sold us out for {nation}. Don\'t bother coming home.'**
+  String yHomelandWonAway2(String manager, String nation, String score);
+
+  /// Y feed post by one of OUR fans after our foreign manager LOST to his homeland. {manager} = our manager, {nation} = his homeland, {score} = our score first. Warm tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} against {nation}. A hard night for {manager}, it cannot have been easy. We go again.'**
+  String yHomelandLost0(String manager, String nation, String score);
+
+  /// Y feed post by one of OUR fans after our foreign manager LOST to his homeland. {manager} = our manager, {nation} = his homeland, {score} = our score first. Neutral tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost {score} to {nation}, his own country. People will talk.'**
+  String yHomelandLost1(String manager, String nation, String score);
+
+  /// Y feed post by one of OUR fans after our foreign manager LOST to his homeland. {manager} = our manager, {nation} = his homeland, {score} = our score first. Sour tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} against {nation}. Did {manager} even want to win this one? Just asking.'**
+  String yHomelandLost2(String manager, String nation, String score);
+
+  /// Y feed post by a fan of the manager's HOMELAND after they beat him (gloating). {manager} = the manager, {nation} = the nation he manages, {score} = the homeland's score first. Warm tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}! Sorry, {manager}, but home comes first. Good luck with {nation} anyway.'**
+  String yHomelandLostAway0(String manager, String nation, String score);
+
+  /// Y feed post by a fan of the manager's HOMELAND after they beat him (gloating). {manager} = the manager, {nation} = the nation he manages, {score} = the homeland's score first. Neutral tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}. {manager} came home with {nation} and left with nothing.'**
+  String yHomelandLostAway1(String manager, String nation, String score);
+
+  /// Y feed post by a fan of the manager's HOMELAND after they beat him (gloating). {manager} = the manager, {nation} = the nation he manages, {score} = the homeland's score first. Sour tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}! {manager} turned his back on us and this is what he gets. Enjoy {nation}.'**
+  String yHomelandLostAway2(String manager, String nation, String score);
+
+  /// Y feed post by one of OUR fans after our foreign manager DREW with his homeland. {manager} = our manager, {nation} = his homeland, {score} = the score. Warm tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} against {nation}. A fair result on an emotional night for {manager}.'**
+  String yHomelandDrew0(String manager, String nation, String score);
+
+  /// Y feed post by one of OUR fans after our foreign manager DREW with his homeland. {manager} = our manager, {nation} = his homeland, {score} = the score. Neutral tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} against his homeland. Nobody won, nobody lost, everybody has an opinion.'**
+  String yHomelandDrew1(String manager, String nation, String score);
+
+  /// Y feed post by one of OUR fans after our foreign manager DREW with his homeland. {manager} = our manager, {nation} = his homeland, {score} = the score. Sour tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} against {nation}. Convenient for {manager}, isn\'t it?'**
+  String yHomelandDrew2(String manager, String nation, String score);
+
+  /// Y feed post by a fan of the manager's HOMELAND after a draw with him. {manager} = the manager, {nation} = the nation he manages, {score} = the score. Warm tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}. Honours even with our own son. Well played, {manager}.'**
+  String yHomelandDrewAway0(String manager, String nation, String score);
+
+  /// Y feed post by a fan of the manager's HOMELAND after a draw with him. {manager} = the manager, {nation} = the nation he manages, {score} = the score. Neutral tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} against {nation}. {manager} could not beat us and we could not beat him.'**
+  String yHomelandDrewAway1(String manager, String nation, String score);
+
+  /// Y feed post by a fan of the manager's HOMELAND after a draw with him. {manager} = the manager, {nation} = the nation he manages, {score} = the score. Sour tone.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}. Not even {manager} could beat us. Nice try.'**
+  String yHomelandDrewAway2(String manager, String nation, String score);
+
+  /// Y feed post by one of our fans when a manager from another country is appointed. {manager} = the manager, {nation} = where he is from. Warm tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {manager}! Born in {nation}, one of us from today. Let\'s go!'**
+  String yForeignAppointed0(String manager, String nation);
+
+  /// Y feed post by one of our fans when a manager from another country is appointed. {manager} = the manager, {nation} = where he is from. Neutral tone.
+  ///
+  /// In en, this message translates to:
+  /// **'So the new boss is {manager}, from {nation}. A foreigner in our dugout. Interesting.'**
+  String yForeignAppointed1(String manager, String nation);
+
+  /// Y feed post by one of our fans when a manager from another country is appointed. {manager} = the manager, {nation} = where he is from. Sour tone.
+  ///
+  /// In en, this message translates to:
+  /// **'A manager from {nation}? We could not find one of our own? {manager} had better be good.'**
+  String yForeignAppointed2(String manager, String nation);
 }
 
 class _AppLocalizationsDelegate

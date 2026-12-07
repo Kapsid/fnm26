@@ -114,7 +114,23 @@ class _OverallCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(h.managerName, style: AppTypography.headlineMedium),
+          Row(
+            children: [
+              // Where he is from, beside his name (see `CareerNationality`).
+              if (h.nationality case final n?) ...[
+                FlagDisc(n.code, size: 24),
+                const SizedBox(width: AppSpacing.sm),
+              ],
+              Flexible(
+                child: Text(
+                  h.managerName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.headlineMedium,
+                ),
+              ),
+            ],
+          ),
           Text(
             l.careerCyclesNationsLed(h.cycles.length, h.nationsLed),
             style: AppTypography.labelSmall.copyWith(
