@@ -16133,7 +16133,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String editorYDeletedCount(int count) {
-    return 'Comptes supprimés : $count';
+    return 'Comptes supprimés : $count';
   }
 
   @override
@@ -20902,7 +20902,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String st2VenueVersus(String ground, String gate, String crowd) {
-    return 'Par rapport à $ground : recette $gate, affluence $crowd';
+    return 'Par rapport à $ground : recette $gate, affluence $crowd';
   }
 
   @override
@@ -20985,7 +20985,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get st2BoardRiskAutomatic =>
-      'Aucun stade sans risque n\'était disponible : la direction ne vous le reprochera pas.';
+      'Aucun stade sans risque n\'était disponible : la direction ne vous le reprochera pas.';
 
   @override
   String st2VenuesBoardTerm(String value) {
