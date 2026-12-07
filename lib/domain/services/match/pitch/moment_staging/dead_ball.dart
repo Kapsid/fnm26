@@ -601,9 +601,15 @@ class _CornerPlan extends _DeadBallPlan {
     if (!taken) {
       final ob = outBy;
       if (ob != null && now.carrierId == ob) {
-        // Off his foot and out.
+        // Off his head (or his foot) and out behind.
         outBy = null;
-        return place(t, now, out, speed: 18);
+        final d = now.ball.distanceTo(out);
+        return KickAction(
+          to: out,
+          arriveAt: t + math.max(d / 16, 0.3),
+          peak: outHigh ? 1.5 : 0.3,
+          fromHeight: outHigh ? headerHeight : 0,
+        );
       }
       if (ob != null && now.flight != null) return null;
       cutWanted ??= needCut(t, now);
@@ -648,6 +654,20 @@ class _CornerPlan extends _DeadBallPlan {
           if (r != null) return r;
         }
         wentOut = true;
+        // Out of play, and the taker fetches it and puts it on the arc
+        // himself: never a ball rolling there on its own, off the
+        // defender who put it out (2D, 2026-12-06: "the corners are
+        // weird").
+        if (!_inPlay(now.ball) && now.ball.distanceTo(ballSpot) > 1.5) {
+          final tp = now.players[taker];
+          if (tp == null || tp.distanceTo(now.ball) > 1.6) return null;
+          final d = now.ball.distanceTo(ballSpot);
+          return KickAction(
+            to: ballSpot,
+            byPlayerId: taker,
+            arriveAt: t + math.max(d / 5, 0.3),
+          );
+        }
         return place(t, now, ballSpot, speed: 12);
       }
       if (!set) return null;
@@ -727,14 +747,22 @@ class _CornerPlan extends _DeadBallPlan {
     if (d == null) return null;
     outBy = d;
     final dist = now.players[d]!.distanceTo(now.ball);
+    // A cross (or a shot) into the box that he gets to first, never a pass
+    // played to his feet: a long one he heads behind.
+    outHigh = dist >= 10;
     return KickAction(
       toPlayerId: d,
       arriveAt: t + math.max(dist / 20, 0.2),
+      peak: outHigh ? math.min(1.5 + 0.08 * dist, 3.5) : 0.2,
+      toHeight: outHigh ? headerHeight : 0,
     );
   }
 
   /// The defender who puts it out, while he is about it.
   int? outBy;
+
+  /// Whether the ball he puts out came to him in the air.
+  bool outHigh = false;
 
   /// Whether [b] lies on the pitch: a ball already over a line (a wide
   /// shot lying behind the goal) is never rolled back on to be put out
@@ -831,6 +859,14 @@ class _CornerPlan extends _DeadBallPlan {
     if (f != null && f.toId == id) return null;
     if (id == taker) {
       if (taken) return (target: now.players[id]!, maxSpeed: 1);
+      // The ball out of play off the arc: he goes and gets it.
+      if (
+          now.flight == null &&
+          now.carrierId == null &&
+          !_CornerPlan._inPlay(now.ball) &&
+          now.ball.distanceTo(ballSpot) > 1.5) {
+        return (target: now.ball, maxSpeed: 8);
+      }
       return (target: takerSpot, maxSpeed: 8);
     }
     final k = keeperOf(now, opp, shotMoment?.keeperId);
@@ -1659,6 +1695,14 @@ class _ThrowPlan extends _DeadBallPlan {
     if (f != null && f.toId == id) return null;
     if (id == taker) {
       if (taken) return (target: now.players[id]!, maxSpeed: 1);
+      // The ball out of play off the arc: he goes and gets it.
+      if (
+          now.flight == null &&
+          now.carrierId == null &&
+          !_CornerPlan._inPlay(now.ball) &&
+          now.ball.distanceTo(ballSpot) > 1.5) {
+        return (target: now.ball, maxSpeed: 8);
+      }
       return (target: takerSpot, maxSpeed: 8);
     }
     final k = keeperOf(now, opp, shotMoment?.keeperId);

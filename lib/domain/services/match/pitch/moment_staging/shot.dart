@@ -74,7 +74,14 @@ class _Shot {
         now.carrierId == m.shooterId) {
       sp = here;
     }
-    return sp + (p.goal - sp).unit * 2.2;
+    // In the shot's path, between the striker and the goal: well off the
+    // striker (a shot struck into a man at his elbow that then trickled
+    // in read as a pass into his own net: 2D, 2026-12-06, "the way own
+    // goals happen is weird"), nearer goal from further out, a man
+    // sliding in to block it.
+    final toGoal = sp.distanceTo(p.goal);
+    final off = (toGoal * 0.45).clamp(2.2, 7.0);
+    return sp + (p.goal - sp).unit * math.min(off, math.max(toGoal - 3, 2.2));
   }
 
   /// Where the shot is to be struck from, when the plan knows it ahead (an
@@ -98,6 +105,12 @@ class _Shot {
       if (rel.length < 3.5 && rel.x * ahead.x + rel.y * ahead.y > -1.5) {
         return og;
       }
+      // Or anywhere near it and not behind it: the record's man, never
+      // another (a team-mate, the keeper letting it squirm in) with the
+      // goal his.
+      final along = rel.x * ahead.x + rel.y * ahead.y;
+      final across = (rel.x * ahead.y - rel.y * ahead.x).abs();
+      if (along > 0 && along < 25 && across < 6) return og;
     }
     final in_ = pickBlocker(now, b);
     if (in_ != null && _inWay(now, b, in_)) return in_;
@@ -501,7 +514,8 @@ class _Shot {
     return KickAction(
       shot: true,
       to: to,
-      arriveAt: t + (d / 16).clamp(quickest, latest),
+      // A deflection keeps much of the shot's pace.
+      arriveAt: t + (d / 22).clamp(quickest, latest),
       peak: h > 1.2 ? 0 : 0.15,
       fromHeight: math.min(h, 1.1),
     );
