@@ -119,5 +119,6 @@ extension CareerRowMapper on CareerRow {
     viceCaptain1PlayerId: viceCaptain1PlayerId,
     viceCaptain2PlayerId: viceCaptain2PlayerId,
     managerBirthYear: managerBirthYear,
+    managerNationalityId: managerNationalityId,
   );
 }

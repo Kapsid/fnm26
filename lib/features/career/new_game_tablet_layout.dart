@@ -66,6 +66,8 @@ class _NewGameTabletLayout extends StatelessWidget {
                             children: [
                               state._nameAndAge(l),
                               const SizedBox(height: AppSpacing.md),
+                              state._nationality(),
+                              const SizedBox(height: AppSpacing.md),
                               Text(
                                 l.careerBeginsBlurb,
                                 style: AppTypography.bodySmall.copyWith(

@@ -21858,4 +21858,145 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get matchAtmosphereElectric => 'ร้อนแรง';
+
+  @override
+  String get managerNationality => 'สัญชาติ';
+
+  @override
+  String get managerNationalityChange => 'เปลี่ยนสัญชาติ';
+
+  @override
+  String yHomelandLooms0(String manager, String nation) {
+    return 'คู่แข่งนัดหน้า: $nation ประเทศบ้านเกิดของ $manager ตอนนี้เขาเป็นคนของเราแล้ว และผมเชื่อใจเขาเต็มที่';
+  }
+
+  @override
+  String yHomelandLooms1(String manager, String nation) {
+    return 'นัดแปลก ๆ กำลังมา $manager เจอกับประเทศบ้านเกิดตัวเอง $nation น่าติดตามมาก';
+  }
+
+  @override
+  String yHomelandLooms2(String manager, String nation) {
+    return '$manager เจอ $nation บ้านเกิดตัวเอง ไปดูกันว่าจริง ๆ แล้วเขาอยู่ข้างไหน';
+  }
+
+  @override
+  String yHomelandLoomsAway0(String manager, String nation) {
+    return 'ลูกหลานของเราเองนั่งม้านั่งฝั่งตรงข้ามกับ $nation ภูมิใจในตัวคุณนะ $manager แต่ไม่ใช่ครั้งนี้';
+  }
+
+  @override
+  String yHomelandLoomsAway1(String manager, String nation) {
+    return '$manager พา $nation มาเจอบ้านเกิดตัวเอง ไม่คิดว่าจะได้เห็นวันนี้';
+  }
+
+  @override
+  String yHomelandLoomsAway2(String manager, String nation) {
+    return '$manager คุม $nation มาเจอเรา ลูกหลานของเราเองมาเป็นศัตรู เราจะไม่ลืม';
+  }
+
+  @override
+  String yHomelandWon0(String manager, String nation, String score) {
+    return '$manager ชนะประเทศบ้านเกิดตัวเอง $score ไม่เคยสงสัยเขาเลย ตอนนี้เขาคือหนึ่งในพวกเราแล้ว!';
+  }
+
+  @override
+  String yHomelandWon1(String manager, String nation, String score) {
+    return '$score กับ $nation บ้านเกิดของเขา จะรู้สึกยังไงก็ตาม เขาทำหน้าที่เพื่อเราสำเร็จ';
+  }
+
+  @override
+  String yHomelandWon2(String manager, String nation, String score) {
+    return 'ก็ได้ $score กับ $nation บางทีผมอาจคิดผิดเรื่อง $manager บางทีนะ';
+  }
+
+  @override
+  String yHomelandWonAway0(String manager, String nation, String score) {
+    return '$score แพ้ลูกหลานของเราเอง เจ็บนะ แต่ในแง่หนึ่ง $manager ก็ทำให้เราภูมิใจ';
+  }
+
+  @override
+  String yHomelandWonAway1(String manager, String nation, String score) {
+    return '$score ให้ $nation แพ้ $manager ซะด้วย คืนที่แปลกประหลาด';
+  }
+
+  @override
+  String yHomelandWonAway2(String manager, String nation, String score) {
+    return '$score $manager ขายเราให้ $nation ไม่ต้องกลับบ้านแล้ว';
+  }
+
+  @override
+  String yHomelandLost0(String manager, String nation, String score) {
+    return '$score กับ $nation คืนที่หนักสำหรับ $manager คงไม่ง่ายเลย ไปต่อกัน';
+  }
+
+  @override
+  String yHomelandLost1(String manager, String nation, String score) {
+    return 'แพ้ $nation $score ประเทศบ้านเกิดของเขาเอง คนต้องพูดกันแน่';
+  }
+
+  @override
+  String yHomelandLost2(String manager, String nation, String score) {
+    return '$score กับ $nation $manager อยากชนะจริงหรือเปล่า แค่ถามเฉย ๆ';
+  }
+
+  @override
+  String yHomelandLostAway0(String manager, String nation, String score) {
+    return '$score! ขอโทษนะ $manager แต่บ้านเกิดต้องมาก่อน ยังไงก็ขอให้โชคดีกับ $nation';
+  }
+
+  @override
+  String yHomelandLostAway1(String manager, String nation, String score) {
+    return '$score $manager พา $nation กลับบ้านเกิดแล้วกลับไปมือเปล่า';
+  }
+
+  @override
+  String yHomelandLostAway2(String manager, String nation, String score) {
+    return '$score! $manager หันหลังให้เรา นี่คือสิ่งที่ได้ ขอให้สนุกกับ $nation';
+  }
+
+  @override
+  String yHomelandDrew0(String manager, String nation, String score) {
+    return '$score กับ $nation ผลที่ยุติธรรมในคืนที่เต็มไปด้วยอารมณ์ของ $manager';
+  }
+
+  @override
+  String yHomelandDrew1(String manager, String nation, String score) {
+    return '$score กับบ้านเกิดของเขา ไม่มีใครชนะ ไม่มีใครแพ้ ทุกคนมีความเห็น';
+  }
+
+  @override
+  String yHomelandDrew2(String manager, String nation, String score) {
+    return '$score กับ $nation สะดวกดีนะสำหรับ $manager ว่าไหม';
+  }
+
+  @override
+  String yHomelandDrewAway0(String manager, String nation, String score) {
+    return '$score เสมอกับลูกหลานของเราเอง เล่นได้ดี $manager';
+  }
+
+  @override
+  String yHomelandDrewAway1(String manager, String nation, String score) {
+    return '$score กับ $nation $manager เอาชนะเราไม่ได้ และเราก็ชนะเขาไม่ได้';
+  }
+
+  @override
+  String yHomelandDrewAway2(String manager, String nation, String score) {
+    return '$score ขนาด $manager ยังชนะเราไม่ได้ พยายามได้ดี';
+  }
+
+  @override
+  String yForeignAppointed0(String manager, String nation) {
+    return 'ยินดีต้อนรับ $manager! เกิดที่ $nation ตั้งแต่วันนี้เป็นหนึ่งในพวกเรา ลุยกัน!';
+  }
+
+  @override
+  String yForeignAppointed1(String manager, String nation) {
+    return 'บอสคนใหม่คือ $manager จาก $nation ชาวต่างชาติบนม้านั่งของเรา น่าสนใจ';
+  }
+
+  @override
+  String yForeignAppointed2(String manager, String nation) {
+    return 'โค้ชจาก $nation เหรอ หาคนของเราเองไม่ได้เลยหรือ $manager ต้องเก่งจริงนะ';
+  }
 }

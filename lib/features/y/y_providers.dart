@@ -26,6 +26,7 @@ import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/federation/sponsors.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
+import 'package:fnm/domain/services/manager/manager_nationality.dart';
 import 'package:fnm/domain/services/match/venue.dart' show isNeutralFinalsRound;
 import 'package:fnm/domain/services/press/expectation.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
@@ -670,6 +671,22 @@ Future<YTimeline> _feedOf(
     }
   }
 
+  // A foreign manager and the country he is from: the day he was appointed,
+  // the build-up to every meeting with his homeland in this spell and the
+  // reaction after each (see [YFeed.forHomelandMatch]). Nothing at all for a
+  // manager of his own nation, which every upgraded save is.
+  posts.addAll(
+    homelandPosts(
+      career: career,
+      nameOf: {for (final n in nations) n.id: n.name},
+      nation: nation,
+      since: since,
+      fixtures: nationFixtures,
+      judged: judged,
+      dated: datedStandings,
+    ),
+  );
+
   // The tournaments themselves. Every post above reacts to a SCORELINE,
   // which left the biggest things that happen to a nation — lifting the
   // trophy, going out, booking the place at all — passing without a word:
@@ -1038,6 +1055,100 @@ Future<YTimeline> _feedOf(
     added: YAccountsScope.current,
     addedWorld: addedWorld,
   );
+}
+
+/// What the feed says about a foreign manager and his homeland (see
+/// [YFeed.forForeignAppointment], [YFeed.forHomelandMatch] and
+/// [YFeed.forHomelandResult]): his appointment, dated [since] (the day his
+/// spell began), and before and after every fixture of [fixtures] in this
+/// spell against the nation he is from. Pure: [nameOf] names the nations,
+/// [judged] holds the results and [dated] the run each is toned by. Empty
+/// for a manager of his own nation, or one whose homeland is not in the
+/// career's world.
+@visibleForTesting
+List<YPost> homelandPosts({
+  required Career career,
+  required Map<int, String> nameOf,
+  required String nation,
+  required DateTime since,
+  required List<Fixture> fixtures,
+  required List<YJudged> judged,
+  required List<({DateTime date, ResultStanding standing})> dated,
+}) {
+  final homelandId = career.managerNationality;
+  if (!career.isForeignManager) return const [];
+  final homeland = nameOf[homelandId];
+  if (homeland == null) return const [];
+  final posts = <YPost>[
+    ...YFeed.forForeignAppointment(
+      nationality: homelandId,
+      managedNationId: career.nationId,
+      manager: career.managerName,
+      nation: nation,
+      homeland: homeland,
+      date: since,
+      // ':' and never '|': the detail view groups a conversation by the
+      // part before the first pipe.
+      key: 'foreignAppt:${career.nationId}:${since.year}',
+      seed: career.rngSeed,
+    ),
+  ];
+  final results = {for (final j in judged) j.key: j};
+  for (final f in fixtures) {
+    if (f.date.isBefore(since)) continue;
+    final opponent = f.homeNationId == career.nationId
+        ? f.awayNationId
+        : f.homeNationId;
+    if (!ManagerNationality.isHomelandMatch(
+      nationality: homelandId,
+      managedNationId: career.nationId,
+      opponentId: opponent,
+    )) {
+      continue;
+    }
+    final before = YFeed.standingsAsOf(
+      dated,
+      f.date.subtract(const Duration(days: 1)),
+    );
+    posts.addAll(
+      YFeed.forHomelandMatch(
+        nationality: homelandId,
+        managedNationId: career.nationId,
+        opponentId: opponent,
+        manager: career.managerName,
+        nation: nation,
+        homeland: homeland,
+        matchDate: f.date,
+        notBefore: since,
+        key: 'homeland:${f.id}',
+        seed: career.rngSeed,
+        standing: before.isEmpty ? ResultStanding.par : before.last,
+        history: before,
+      ),
+    );
+    final j = results['fx:${f.id}'];
+    if (j == null) continue;
+    final after = YFeed.standingsAsOf(dated, j.date);
+    posts.addAll(
+      YFeed.forHomelandResult(
+        nationality: homelandId,
+        managedNationId: career.nationId,
+        opponentId: opponent,
+        manager: career.managerName,
+        nation: nation,
+        homeland: homeland,
+        scored: j.scored,
+        conceded: j.conceded,
+        shootoutWon: j.shootoutWon,
+        date: j.date,
+        key: 'homelandFt:${f.id}',
+        seed: career.rngSeed,
+        standing: after.isEmpty ? ResultStanding.par : after.last,
+        history: after,
+      ),
+    );
+  }
+  return posts;
 }
 
 /// The manager's nation's local fans (see [YLocals.castFor]): named from the

@@ -22347,4 +22347,145 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get matchAtmosphereElectric => 'Elétrico';
+
+  @override
+  String get managerNationality => 'Nacionalidade';
+
+  @override
+  String get managerNationalityChange => 'Mudar nacionalidade';
+
+  @override
+  String yHomelandLooms0(String manager, String nation) {
+    return 'Próximo adversário: $nation, o país de onde vem $manager. Agora ele é nosso e confio nele totalmente.';
+  }
+
+  @override
+  String yHomelandLooms1(String manager, String nation) {
+    return 'Jogo estranho chegando. $manager contra o próprio país, $nation. Fascinante.';
+  }
+
+  @override
+  String yHomelandLooms2(String manager, String nation) {
+    return '$manager contra $nation, o próprio país. Vamos ver de que lado ele está de verdade.';
+  }
+
+  @override
+  String yHomelandLoomsAway0(String manager, String nation) {
+    return 'Nosso próprio filho no outro banco, com $nation. Orgulho de você, $manager, mas não desta vez.';
+  }
+
+  @override
+  String yHomelandLoomsAway1(String manager, String nation) {
+    return '$manager traz $nation para enfrentar o próprio país. Nunca achei que veria isso.';
+  }
+
+  @override
+  String yHomelandLoomsAway2(String manager, String nation) {
+    return '$manager comanda $nation contra nós. Nosso próprio filho, contra nós. Não vamos esquecer.';
+  }
+
+  @override
+  String yHomelandWon0(String manager, String nation, String score) {
+    return '$manager vence o próprio país por $score. Nunca duvidei dele. Agora ele é um de nós!';
+  }
+
+  @override
+  String yHomelandWon1(String manager, String nation, String score) {
+    return '$score contra $nation, a terra natal dele. O que quer que tenha sentido, fez o trabalho por nós.';
+  }
+
+  @override
+  String yHomelandWon2(String manager, String nation, String score) {
+    return 'Tá bom, $score contra $nation. Talvez eu estivesse errado sobre $manager. Talvez.';
+  }
+
+  @override
+  String yHomelandWonAway0(String manager, String nation, String score) {
+    return '$score. Derrotados pelo nosso próprio filho. Dói, mas de certa forma $manager nos deixou orgulhosos.';
+  }
+
+  @override
+  String yHomelandWonAway1(String manager, String nation, String score) {
+    return '$score para $nation. Derrotados justamente por $manager. Noite estranha.';
+  }
+
+  @override
+  String yHomelandWonAway2(String manager, String nation, String score) {
+    return '$score. $manager nos vendeu para $nation. Nem precisa voltar para casa.';
+  }
+
+  @override
+  String yHomelandLost0(String manager, String nation, String score) {
+    return '$score contra $nation. Noite dura para $manager, não deve ter sido fácil. Seguimos.';
+  }
+
+  @override
+  String yHomelandLost1(String manager, String nation, String score) {
+    return 'Derrota por $score para $nation, o próprio país dele. O povo vai falar.';
+  }
+
+  @override
+  String yHomelandLost2(String manager, String nation, String score) {
+    return '$score contra $nation. Será que $manager queria mesmo ganhar este? Só perguntando.';
+  }
+
+  @override
+  String yHomelandLostAway0(String manager, String nation, String score) {
+    return '$score! Desculpa, $manager, mas a casa vem primeiro. Boa sorte com $nation mesmo assim.';
+  }
+
+  @override
+  String yHomelandLostAway1(String manager, String nation, String score) {
+    return '$score. $manager voltou para casa com $nation e sai de mãos vazias.';
+  }
+
+  @override
+  String yHomelandLostAway2(String manager, String nation, String score) {
+    return '$score! $manager nos deu as costas e é isso que ganha. Aproveite $nation.';
+  }
+
+  @override
+  String yHomelandDrew0(String manager, String nation, String score) {
+    return '$score contra $nation. Um resultado justo numa noite emocionante para $manager.';
+  }
+
+  @override
+  String yHomelandDrew1(String manager, String nation, String score) {
+    return '$score contra a terra natal dele. Ninguém ganhou, ninguém perdeu, todo mundo tem opinião.';
+  }
+
+  @override
+  String yHomelandDrew2(String manager, String nation, String score) {
+    return '$score contra $nation. Conveniente para $manager, não?';
+  }
+
+  @override
+  String yHomelandDrewAway0(String manager, String nation, String score) {
+    return '$score. Empate com o nosso próprio filho. Bem jogado, $manager.';
+  }
+
+  @override
+  String yHomelandDrewAway1(String manager, String nation, String score) {
+    return '$score contra $nation. $manager não conseguiu nos vencer e nós não o vencemos.';
+  }
+
+  @override
+  String yHomelandDrewAway2(String manager, String nation, String score) {
+    return '$score. Nem $manager conseguiu nos vencer. Boa tentativa.';
+  }
+
+  @override
+  String yForeignAppointed0(String manager, String nation) {
+    return 'Bem-vindo, $manager! Nascido em $nation, um de nós a partir de hoje. Vamos!';
+  }
+
+  @override
+  String yForeignAppointed1(String manager, String nation) {
+    return 'Então o novo chefe é $manager, de $nation. Um estrangeiro no nosso banco. Interessante.';
+  }
+
+  @override
+  String yForeignAppointed2(String manager, String nation) {
+    return 'Um técnico de $nation? Não achamos ninguém daqui? É bom $manager ser bom mesmo.';
+  }
 }

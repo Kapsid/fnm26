@@ -22171,4 +22171,145 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get matchAtmosphereElectric => 'Fergeteges';
+
+  @override
+  String get managerNationality => 'Nemzetiség';
+
+  @override
+  String get managerNationalityChange => 'Nemzetiség módosítása';
+
+  @override
+  String yHomelandLooms0(String manager, String nation) {
+    return 'Következő ellenfél: $nation, az ország, ahonnan $manager származik. Most már a miénk, és teljesen megbízom benne.';
+  }
+
+  @override
+  String yHomelandLooms1(String manager, String nation) {
+    return 'Furcsa meccs jön. $manager a saját hazája ellen. Ellenfél: $nation. Izgalmas.';
+  }
+
+  @override
+  String yHomelandLooms2(String manager, String nation) {
+    return '$manager a saját hazája ($nation) ellen. Meglátjuk, valójában kinek az oldalán áll.';
+  }
+
+  @override
+  String yHomelandLoomsAway0(String manager, String nation) {
+    return 'A saját fiunk a másik kispadon, egy idegen csapattal ($nation). Büszkék vagyunk rá, csak most nem. $manager megérti.';
+  }
+
+  @override
+  String yHomelandLoomsAway1(String manager, String nation) {
+    return '$manager a csapatával ($nation) a saját hazája ellen lép pályára. Sosem hittem, hogy ezt megérem.';
+  }
+
+  @override
+  String yHomelandLoomsAway2(String manager, String nation) {
+    return '$manager egy idegen csapatot ($nation) vezet ellenünk. A saját fiunk, ellenünk. Nem felejtjük el.';
+  }
+
+  @override
+  String yHomelandWon0(String manager, String nation, String score) {
+    return '$manager legyőzte a saját hazáját. $score! Sosem kételkedtem benne. Most már közénk tartozik!';
+  }
+
+  @override
+  String yHomelandWon1(String manager, String nation, String score) {
+    return '$score a szülőhazája ($nation) ellen. Bármit érzett, elvégezte értünk a munkát.';
+  }
+
+  @override
+  String yHomelandWon2(String manager, String nation, String score) {
+    return 'Jó, $score a szülőhazája ($nation) ellen. Lehet, hogy tévedtem az edzővel kapcsolatban. Lehet. $manager rászolgált.';
+  }
+
+  @override
+  String yHomelandWonAway0(String manager, String nation, String score) {
+    return '$score. A saját fiunk vert meg minket. Fáj, de valahol $manager büszkévé tett minket.';
+  }
+
+  @override
+  String yHomelandWonAway1(String manager, String nation, String score) {
+    return '$score az ellenfélnek ($nation). És pont $manager vert meg minket. Furcsa este.';
+  }
+
+  @override
+  String yHomelandWonAway2(String manager, String nation, String score) {
+    return '$score. $manager eladott minket az idegeneknek ($nation). Haza se jöjjön.';
+  }
+
+  @override
+  String yHomelandLost0(String manager, String nation, String score) {
+    return '$score a szülőhazája ($nation) ellen. $manager nehéz estén van túl, nem lehetett könnyű. Megyünk tovább.';
+  }
+
+  @override
+  String yHomelandLost1(String manager, String nation, String score) {
+    return 'Vereség ($score) a saját hazája ($nation) ellen. Az emberek beszélni fognak.';
+  }
+
+  @override
+  String yHomelandLost2(String manager, String nation, String score) {
+    return '$score a szülőhazája ($nation) ellen. $manager egyáltalán nyerni akart? Csak kérdezem.';
+  }
+
+  @override
+  String yHomelandLostAway0(String manager, String nation, String score) {
+    return '$score! Bocs, de az otthon az első. $manager majd megérti. Sok sikert a csapattal ($nation).';
+  }
+
+  @override
+  String yHomelandLostAway1(String manager, String nation, String score) {
+    return '$score. $manager egy idegen csapattal ($nation) jött haza, és üres kézzel megy el.';
+  }
+
+  @override
+  String yHomelandLostAway2(String manager, String nation, String score) {
+    return '$score! $manager hátat fordított nekünk, és ezt kapja. Érezze jól magát ott ($nation).';
+  }
+
+  @override
+  String yHomelandDrew0(String manager, String nation, String score) {
+    return '$score a szülőhazája ($nation) ellen. Igazságos eredmény egy érzelmes estén, amikor $manager a sajátjai ellen állt.';
+  }
+
+  @override
+  String yHomelandDrew1(String manager, String nation, String score) {
+    return '$score a szülőhazája ellen. Senki sem nyert, senki sem vesztett, mindenkinek van véleménye.';
+  }
+
+  @override
+  String yHomelandDrew2(String manager, String nation, String score) {
+    return '$score a szülőhazája ($nation) ellen. Milyen kényelmes. $manager otthon senkinek sem tartozik magyarázattal.';
+  }
+
+  @override
+  String yHomelandDrewAway0(String manager, String nation, String score) {
+    return '$score. Döntetlen a saját fiunkkal. $manager becsülettel helytállt.';
+  }
+
+  @override
+  String yHomelandDrewAway1(String manager, String nation, String score) {
+    return '$score az ellenféllel ($nation). $manager nem vert meg minket, mi sem őt.';
+  }
+
+  @override
+  String yHomelandDrewAway2(String manager, String nation, String score) {
+    return '$score. Még $manager sem tudott legyőzni minket. Szép próbálkozás.';
+  }
+
+  @override
+  String yForeignAppointed0(String manager, String nation) {
+    return 'Isten hozott! $manager máshonnan jött ($nation), de mától a miénk. Hajrá!';
+  }
+
+  @override
+  String yForeignAppointed1(String manager, String nation) {
+    return 'Szóval az új főnök $manager. Külföldi a kispadunkon, származás: $nation. Érdekes.';
+  }
+
+  @override
+  String yForeignAppointed2(String manager, String nation) {
+    return 'Edző külföldről ($nation)? Nem találtunk saját embert? $manager legyen nagyon jó.';
+  }
 }

@@ -22266,4 +22266,145 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get matchAtmosphereElectric => 'Nag-aapoy';
+
+  @override
+  String get managerNationality => 'Nasyonalidad';
+
+  @override
+  String get managerNationalityChange => 'Palitan ang nasyonalidad';
+
+  @override
+  String yHomelandLooms0(String manager, String nation) {
+    return 'Susunod: $nation, ang bansang pinagmulan ni $manager. Atin na siya ngayon at buo ang tiwala ko sa kanya.';
+  }
+
+  @override
+  String yHomelandLooms1(String manager, String nation) {
+    return 'Kakaibang laro ang paparating. Si $manager laban sa sarili niyang bansa, $nation. Nakakaintriga.';
+  }
+
+  @override
+  String yHomelandLooms2(String manager, String nation) {
+    return 'Si $manager laban sa $nation, ang sarili niyang bansa. Tingnan natin kung kanino talaga siya kumakampi.';
+  }
+
+  @override
+  String yHomelandLoomsAway0(String manager, String nation) {
+    return 'Sariling anak namin sa kabilang bench, kasama ang $nation. Proud kami sa\'yo, $manager, pero hindi ngayon.';
+  }
+
+  @override
+  String yHomelandLoomsAway1(String manager, String nation) {
+    return 'Dinadala ni $manager ang $nation para harapin ang sarili niyang bansa. Hindi ko akalaing makikita ko \'to.';
+  }
+
+  @override
+  String yHomelandLoomsAway2(String manager, String nation) {
+    return 'Si $manager ang coach ng $nation laban sa amin. Sariling anak namin, laban sa amin. Hindi namin malilimutan.';
+  }
+
+  @override
+  String yHomelandWon0(String manager, String nation, String score) {
+    return 'Tinalo ni $manager ang sarili niyang bansa, $score. Hindi ako nagduda. Isa na siya sa atin!';
+  }
+
+  @override
+  String yHomelandWon1(String manager, String nation, String score) {
+    return '$score laban sa $nation, ang lupang sinilangan niya. Anuman ang naramdaman niya, ginawa niya ang trabaho para sa atin.';
+  }
+
+  @override
+  String yHomelandWon2(String manager, String nation, String score) {
+    return 'Sige na nga, $score laban sa $nation. Baka mali ako tungkol kay $manager. Baka.';
+  }
+
+  @override
+  String yHomelandWonAway0(String manager, String nation, String score) {
+    return '$score. Tinalo kami ng sarili naming anak. Masakit, pero sa isang banda pinagmalaki kami ni $manager.';
+  }
+
+  @override
+  String yHomelandWonAway1(String manager, String nation, String score) {
+    return '$score para sa $nation. At si $manager pa ang tumalo sa amin. Kakaibang gabi.';
+  }
+
+  @override
+  String yHomelandWonAway2(String manager, String nation, String score) {
+    return '$score. Ibinenta kami ni $manager sa $nation. \'Wag ka nang umuwi.';
+  }
+
+  @override
+  String yHomelandLost0(String manager, String nation, String score) {
+    return '$score laban sa $nation. Mabigat na gabi para kay $manager, hindi \'yon naging madali. Tuloy lang.';
+  }
+
+  @override
+  String yHomelandLost1(String manager, String nation, String score) {
+    return 'Natalo nang $score sa $nation, ang sarili niyang bansa. Pag-uusapan \'to ng mga tao.';
+  }
+
+  @override
+  String yHomelandLost2(String manager, String nation, String score) {
+    return '$score laban sa $nation. Gusto ba talagang manalo ni $manager? Nagtatanong lang.';
+  }
+
+  @override
+  String yHomelandLostAway0(String manager, String nation, String score) {
+    return '$score! Sorry, $manager, pero bayan muna. Good luck pa rin sa $nation.';
+  }
+
+  @override
+  String yHomelandLostAway1(String manager, String nation, String score) {
+    return '$score. Umuwi si $manager kasama ang $nation at umalis nang walang dala.';
+  }
+
+  @override
+  String yHomelandLostAway2(String manager, String nation, String score) {
+    return '$score! Tinalikuran kami ni $manager at ito ang napala niya. Enjoy sa $nation.';
+  }
+
+  @override
+  String yHomelandDrew0(String manager, String nation, String score) {
+    return '$score laban sa $nation. Patas na resulta sa emosyonal na gabi para kay $manager.';
+  }
+
+  @override
+  String yHomelandDrew1(String manager, String nation, String score) {
+    return '$score laban sa lupang sinilangan niya. Walang nanalo, walang natalo, lahat may opinyon.';
+  }
+
+  @override
+  String yHomelandDrew2(String manager, String nation, String score) {
+    return '$score laban sa $nation. Ang convenient para kay $manager, \'di ba?';
+  }
+
+  @override
+  String yHomelandDrewAway0(String manager, String nation, String score) {
+    return '$score. Tabla sa sarili naming anak. Magaling, $manager.';
+  }
+
+  @override
+  String yHomelandDrewAway1(String manager, String nation, String score) {
+    return '$score laban sa $nation. Hindi kami natalo ni $manager at hindi rin namin siya natalo.';
+  }
+
+  @override
+  String yHomelandDrewAway2(String manager, String nation, String score) {
+    return '$score. Kahit si $manager hindi kami natalo. Nice try.';
+  }
+
+  @override
+  String yForeignAppointed0(String manager, String nation) {
+    return 'Maligayang pagdating, $manager! Ipinanganak sa $nation, isa na sa atin mula ngayon. Tara na!';
+  }
+
+  @override
+  String yForeignAppointed1(String manager, String nation) {
+    return 'Kaya ang bagong boss ay si $manager, mula sa $nation. Isang dayuhan sa bench natin. Interesante.';
+  }
+
+  @override
+  String yForeignAppointed2(String manager, String nation) {
+    return 'Coach mula sa $nation? Wala ba tayong makitang sariling atin? Dapat lang na magaling si $manager.';
+  }
 }

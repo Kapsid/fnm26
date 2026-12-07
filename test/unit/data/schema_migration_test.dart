@@ -1,4 +1,5 @@
-import 'package:drift/drift.dart' show DriftSqlType, Table, TableInfo, Value;
+import 'package:drift/drift.dart'
+    show DriftSqlType, OrderingTerm, Table, TableInfo, Value;
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/db/app_database.dart';
@@ -18,6 +19,7 @@ import '../../generated_migrations/schema_v56.dart' as v56;
 import '../../generated_migrations/schema_v57.dart' as v57;
 import '../../generated_migrations/schema_v58.dart' as v58;
 import '../../generated_migrations/schema_v59.dart' as v59;
+import '../../generated_migrations/schema_v65.dart' as v65;
 
 /// Guards the promise that a save survives a schema bump.
 ///
@@ -669,6 +671,49 @@ void main() {
         ),
       );
       expect((f.homeWorldRank, f.awayWorldRank), (null, null));
+    },
+  );
+
+  test(
+    '65 -> 66 gives every manager the nation he manages as his nationality',
+    () async {
+      // 66 adds where the manager is from. An upgraded save stamps it with
+      // the nation each career runs today, so nobody is a foreigner by
+      // upgrade, and a later job no longer moves it.
+      expect(AppDatabase.currentSchemaVersion, greaterThanOrEqualTo(66));
+      final schema = await verifier.schemaAt(65);
+      final old = v65.DatabaseAtV65(schema.newConnection());
+      await old.customStatement('PRAGMA foreign_keys = OFF');
+      for (final (id, nation) in const [(1, 35), (2, 51)]) {
+        await old.customStatement(
+          'INSERT INTO careers (id, nation_id, manager_name, created_at, '
+          'in_game_date, rng_seed, cycle_pointer, budget) '
+          "VALUES ($id, $nation, 'M$id', 0, 0, 7, 1, 0)",
+        );
+      }
+      await old.close();
+
+      final db = AppDatabase.forTesting(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 66);
+      final rows = await (db.select(
+        db.careers,
+      )..orderBy([(t) => OrderingTerm(expression: t.id)])).get();
+      expect(
+        [for (final r in rows) (r.nationId, r.managerNationalityId)],
+        [(35, 35), (51, 51)],
+      );
+      // And it takes a write of its own, which a job change leaves alone.
+      await (db.update(db.careers)..where((t) => t.id.equals(1))).write(
+        const CareersCompanion(managerNationalityId: Value(51)),
+      );
+      await (db.update(db.careers)..where((t) => t.id.equals(1))).write(
+        const CareersCompanion(nationId: Value(60)),
+      );
+      final first = await (db.select(
+        db.careers,
+      )..where((t) => t.id.equals(1))).getSingle();
+      expect((first.nationId, first.managerNationalityId), (60, 51));
     },
   );
 

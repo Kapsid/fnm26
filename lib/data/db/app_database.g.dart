@@ -1372,6 +1372,16 @@ class $CareersTable extends Careers with TableInfo<$CareersTable, CareerRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _managerNationalityIdMeta =
+      const VerificationMeta('managerNationalityId');
+  @override
+  late final GeneratedColumn<int> managerNationalityId = GeneratedColumn<int>(
+    'manager_nationality_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1400,6 +1410,7 @@ class $CareersTable extends Careers with TableInfo<$CareersTable, CareerRow> {
     viceCaptain1PlayerId,
     viceCaptain2PlayerId,
     managerBirthYear,
+    managerNationalityId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1633,6 +1644,15 @@ class $CareersTable extends Careers with TableInfo<$CareersTable, CareerRow> {
         ),
       );
     }
+    if (data.containsKey('manager_nationality_id')) {
+      context.handle(
+        _managerNationalityIdMeta,
+        managerNationalityId.isAcceptableOrUnknown(
+          data['manager_nationality_id']!,
+          _managerNationalityIdMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1746,6 +1766,10 @@ class $CareersTable extends Careers with TableInfo<$CareersTable, CareerRow> {
         DriftSqlType.int,
         data['${effectivePrefix}manager_birth_year'],
       ),
+      managerNationalityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}manager_nationality_id'],
+      ),
     );
   }
 
@@ -1844,6 +1868,15 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
   /// Nothing in the sim reads it, so null is safe everywhere: it only puts an
   /// age beside the name.
   final int? managerBirthYear;
+
+  /// The nation the MANAGER is from (a `nations` id), chosen at career
+  /// creation and editable from his profile. Null only on a row written
+  /// before schema 66 that the migration has not yet reached; the upgrade
+  /// stamps every existing career with the nation it manages, so nobody
+  /// becomes a foreigner overnight. It never follows him to a new job: that
+  /// is what makes him a foreigner there. Nothing in the sim reads it, so
+  /// the match engine cannot tell; only the Y feed and the profile do.
+  final int? managerNationalityId;
   const CareerRow({
     required this.id,
     required this.managerName,
@@ -1871,6 +1904,7 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
     this.viceCaptain1PlayerId,
     this.viceCaptain2PlayerId,
     this.managerBirthYear,
+    this.managerNationalityId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1920,6 +1954,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
     }
     if (!nullToAbsent || managerBirthYear != null) {
       map['manager_birth_year'] = Variable<int>(managerBirthYear);
+    }
+    if (!nullToAbsent || managerNationalityId != null) {
+      map['manager_nationality_id'] = Variable<int>(managerNationalityId);
     }
     return map;
   }
@@ -1972,6 +2009,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
       managerBirthYear: managerBirthYear == null && nullToAbsent
           ? const Value.absent()
           : Value(managerBirthYear),
+      managerNationalityId: managerNationalityId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(managerNationalityId),
     );
   }
 
@@ -2015,6 +2055,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
         json['viceCaptain2PlayerId'],
       ),
       managerBirthYear: serializer.fromJson<int?>(json['managerBirthYear']),
+      managerNationalityId: serializer.fromJson<int?>(
+        json['managerNationalityId'],
+      ),
     );
   }
   @override
@@ -2047,6 +2090,7 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
       'viceCaptain1PlayerId': serializer.toJson<int?>(viceCaptain1PlayerId),
       'viceCaptain2PlayerId': serializer.toJson<int?>(viceCaptain2PlayerId),
       'managerBirthYear': serializer.toJson<int?>(managerBirthYear),
+      'managerNationalityId': serializer.toJson<int?>(managerNationalityId),
     };
   }
 
@@ -2077,6 +2121,7 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
     Value<int?> viceCaptain1PlayerId = const Value.absent(),
     Value<int?> viceCaptain2PlayerId = const Value.absent(),
     Value<int?> managerBirthYear = const Value.absent(),
+    Value<int?> managerNationalityId = const Value.absent(),
   }) => CareerRow(
     id: id ?? this.id,
     managerName: managerName ?? this.managerName,
@@ -2118,6 +2163,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
     managerBirthYear: managerBirthYear.present
         ? managerBirthYear.value
         : this.managerBirthYear,
+    managerNationalityId: managerNationalityId.present
+        ? managerNationalityId.value
+        : this.managerNationalityId,
   );
   CareerRow copyWithCompanion(CareersCompanion data) {
     return CareerRow(
@@ -2187,6 +2235,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
       managerBirthYear: data.managerBirthYear.present
           ? data.managerBirthYear.value
           : this.managerBirthYear,
+      managerNationalityId: data.managerNationalityId.present
+          ? data.managerNationalityId.value
+          : this.managerNationalityId,
     );
   }
 
@@ -2218,7 +2269,8 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
           ..write('lastCycleBoard: $lastCycleBoard, ')
           ..write('viceCaptain1PlayerId: $viceCaptain1PlayerId, ')
           ..write('viceCaptain2PlayerId: $viceCaptain2PlayerId, ')
-          ..write('managerBirthYear: $managerBirthYear')
+          ..write('managerBirthYear: $managerBirthYear, ')
+          ..write('managerNationalityId: $managerNationalityId')
           ..write(')'))
         .toString();
   }
@@ -2251,6 +2303,7 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
     viceCaptain1PlayerId,
     viceCaptain2PlayerId,
     managerBirthYear,
+    managerNationalityId,
   ]);
   @override
   bool operator ==(Object other) =>
@@ -2281,7 +2334,8 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
           other.lastCycleBoard == this.lastCycleBoard &&
           other.viceCaptain1PlayerId == this.viceCaptain1PlayerId &&
           other.viceCaptain2PlayerId == this.viceCaptain2PlayerId &&
-          other.managerBirthYear == this.managerBirthYear);
+          other.managerBirthYear == this.managerBirthYear &&
+          other.managerNationalityId == this.managerNationalityId);
 }
 
 class CareersCompanion extends UpdateCompanion<CareerRow> {
@@ -2311,6 +2365,7 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
   final Value<int?> viceCaptain1PlayerId;
   final Value<int?> viceCaptain2PlayerId;
   final Value<int?> managerBirthYear;
+  final Value<int?> managerNationalityId;
   const CareersCompanion({
     this.id = const Value.absent(),
     this.managerName = const Value.absent(),
@@ -2338,6 +2393,7 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
     this.viceCaptain1PlayerId = const Value.absent(),
     this.viceCaptain2PlayerId = const Value.absent(),
     this.managerBirthYear = const Value.absent(),
+    this.managerNationalityId = const Value.absent(),
   });
   CareersCompanion.insert({
     this.id = const Value.absent(),
@@ -2366,6 +2422,7 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
     this.viceCaptain1PlayerId = const Value.absent(),
     this.viceCaptain2PlayerId = const Value.absent(),
     this.managerBirthYear = const Value.absent(),
+    this.managerNationalityId = const Value.absent(),
   }) : managerName = Value(managerName),
        nationId = Value(nationId),
        rngSeed = Value(rngSeed),
@@ -2398,6 +2455,7 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
     Expression<int>? viceCaptain1PlayerId,
     Expression<int>? viceCaptain2PlayerId,
     Expression<int>? managerBirthYear,
+    Expression<int>? managerNationalityId,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -2431,6 +2489,8 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
       if (viceCaptain2PlayerId != null)
         'vice_captain2_player_id': viceCaptain2PlayerId,
       if (managerBirthYear != null) 'manager_birth_year': managerBirthYear,
+      if (managerNationalityId != null)
+        'manager_nationality_id': managerNationalityId,
     });
   }
 
@@ -2461,6 +2521,7 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
     Value<int?>? viceCaptain1PlayerId,
     Value<int?>? viceCaptain2PlayerId,
     Value<int?>? managerBirthYear,
+    Value<int?>? managerNationalityId,
   }) {
     return CareersCompanion(
       id: id ?? this.id,
@@ -2490,6 +2551,7 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
       viceCaptain1PlayerId: viceCaptain1PlayerId ?? this.viceCaptain1PlayerId,
       viceCaptain2PlayerId: viceCaptain2PlayerId ?? this.viceCaptain2PlayerId,
       managerBirthYear: managerBirthYear ?? this.managerBirthYear,
+      managerNationalityId: managerNationalityId ?? this.managerNationalityId,
     );
   }
 
@@ -2580,6 +2642,9 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
     if (managerBirthYear.present) {
       map['manager_birth_year'] = Variable<int>(managerBirthYear.value);
     }
+    if (managerNationalityId.present) {
+      map['manager_nationality_id'] = Variable<int>(managerNationalityId.value);
+    }
     return map;
   }
 
@@ -2611,7 +2676,8 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
           ..write('lastCycleBoard: $lastCycleBoard, ')
           ..write('viceCaptain1PlayerId: $viceCaptain1PlayerId, ')
           ..write('viceCaptain2PlayerId: $viceCaptain2PlayerId, ')
-          ..write('managerBirthYear: $managerBirthYear')
+          ..write('managerBirthYear: $managerBirthYear, ')
+          ..write('managerNationalityId: $managerNationalityId')
           ..write(')'))
         .toString();
   }
@@ -29277,6 +29343,7 @@ typedef $$CareersTableCreateCompanionBuilder =
       Value<int?> viceCaptain1PlayerId,
       Value<int?> viceCaptain2PlayerId,
       Value<int?> managerBirthYear,
+      Value<int?> managerNationalityId,
     });
 typedef $$CareersTableUpdateCompanionBuilder =
     CareersCompanion Function({
@@ -29306,6 +29373,7 @@ typedef $$CareersTableUpdateCompanionBuilder =
       Value<int?> viceCaptain1PlayerId,
       Value<int?> viceCaptain2PlayerId,
       Value<int?> managerBirthYear,
+      Value<int?> managerNationalityId,
     });
 
 final class $$CareersTableReferences
@@ -30364,6 +30432,11 @@ class $$CareersTableFilterComposer
 
   ColumnFilters<int> get managerBirthYear => $composableBuilder(
     column: $table.managerBirthYear,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get managerNationalityId => $composableBuilder(
+    column: $table.managerNationalityId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -31702,6 +31775,11 @@ class $$CareersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get managerNationalityId => $composableBuilder(
+    column: $table.managerNationalityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$NationsTableOrderingComposer get nationId {
     final $$NationsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -31847,6 +31925,11 @@ class $$CareersTableAnnotationComposer
 
   GeneratedColumn<int> get managerBirthYear => $composableBuilder(
     column: $table.managerBirthYear,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get managerNationalityId => $composableBuilder(
+    column: $table.managerNationalityId,
     builder: (column) => column,
   );
 
@@ -33159,6 +33242,7 @@ class $$CareersTableTableManager
                 Value<int?> viceCaptain1PlayerId = const Value.absent(),
                 Value<int?> viceCaptain2PlayerId = const Value.absent(),
                 Value<int?> managerBirthYear = const Value.absent(),
+                Value<int?> managerNationalityId = const Value.absent(),
               }) => CareersCompanion(
                 id: id,
                 managerName: managerName,
@@ -33186,6 +33270,7 @@ class $$CareersTableTableManager
                 viceCaptain1PlayerId: viceCaptain1PlayerId,
                 viceCaptain2PlayerId: viceCaptain2PlayerId,
                 managerBirthYear: managerBirthYear,
+                managerNationalityId: managerNationalityId,
               ),
           createCompanionCallback:
               ({
@@ -33215,6 +33300,7 @@ class $$CareersTableTableManager
                 Value<int?> viceCaptain1PlayerId = const Value.absent(),
                 Value<int?> viceCaptain2PlayerId = const Value.absent(),
                 Value<int?> managerBirthYear = const Value.absent(),
+                Value<int?> managerNationalityId = const Value.absent(),
               }) => CareersCompanion.insert(
                 id: id,
                 managerName: managerName,
@@ -33242,6 +33328,7 @@ class $$CareersTableTableManager
                 viceCaptain1PlayerId: viceCaptain1PlayerId,
                 viceCaptain2PlayerId: viceCaptain2PlayerId,
                 managerBirthYear: managerBirthYear,
+                managerNationalityId: managerNationalityId,
               ),
           withReferenceMapper: (p0) => p0
               .map(

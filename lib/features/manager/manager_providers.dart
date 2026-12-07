@@ -117,6 +117,16 @@ class ManagerService {
     return true;
   }
 
+  /// Records where the manager is from. Only ever shown and read by the Y
+  /// feed: nothing in the sim reads it, so no derived rating moves.
+  Future<void> setNationality(int careerId, int nationId) async {
+    await _ref
+        .read(careerRepositoryProvider)
+        .setManagerNationality(careerId, nationId);
+    _invalidate(careerId);
+    _ref.invalidate(hubDataProvider(careerId));
+  }
+
   Future<void> hire(int careerId, StaffRole role, int? candidateId) async {
     // The assistant he had, if this hire lets him go: read before the post
     // changes.

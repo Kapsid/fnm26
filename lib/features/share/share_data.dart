@@ -231,6 +231,10 @@ CabinetShareData? cabinetShareData(
     nations: nations,
     trophies: trophies,
     record: (played: h.played, won: h.won, drawn: h.drawn, lost: h.lost),
+    nationality: switch (h.nationality) {
+      final n? => (code: n.code, name: n.name),
+      null => null,
+    },
   );
 }
 
@@ -251,4 +255,5 @@ Iterable<Uint8List> cabinetShareImages(CabinetShareData d) => [
 Iterable<String> cabinetShareFlags(CabinetShareData d) => {
   for (final n in d.nations) n.code,
   for (final t in d.trophies) ...t.codes,
+  if (d.nationality case final n?) n.code,
 };

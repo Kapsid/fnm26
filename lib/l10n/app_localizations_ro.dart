@@ -22670,4 +22670,145 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get matchAtmosphereElectric => 'Electrizantă';
+
+  @override
+  String get managerNationality => 'Naționalitate';
+
+  @override
+  String get managerNationalityChange => 'Schimbă naționalitatea';
+
+  @override
+  String yHomelandLooms0(String manager, String nation) {
+    return 'Urmează: $nation, țara din care vine $manager. Acum e al nostru și am încredere totală în el.';
+  }
+
+  @override
+  String yHomelandLooms1(String manager, String nation) {
+    return 'Meci ciudat în față. $manager contra propriei țări. Adversar: $nation. Fascinant.';
+  }
+
+  @override
+  String yHomelandLooms2(String manager, String nation) {
+    return '$manager contra propriei țări ($nation). Să vedem de partea cui e de fapt.';
+  }
+
+  @override
+  String yHomelandLoomsAway0(String manager, String nation) {
+    return 'Propriul nostru fiu pe cealaltă bancă, cu o echipă străină ($nation). Suntem mândri de el, dar nu de data asta. $manager va înțelege.';
+  }
+
+  @override
+  String yHomelandLoomsAway1(String manager, String nation) {
+    return '$manager își aduce echipa ($nation) contra propriei țări. N-am crezut că o să văd asta.';
+  }
+
+  @override
+  String yHomelandLoomsAway2(String manager, String nation) {
+    return '$manager antrenează o echipă străină ($nation) contra noastră. Propriul nostru fiu, contra noastră. Nu vom uita.';
+  }
+
+  @override
+  String yHomelandWon0(String manager, String nation, String score) {
+    return '$manager își învinge propria țară cu $score. Nu m-am îndoit niciodată de el. Acum e unul de-al nostru!';
+  }
+
+  @override
+  String yHomelandWon1(String manager, String nation, String score) {
+    return '$score cu țara lui natală ($nation). Orice ar fi simțit, și-a făcut treaba pentru noi.';
+  }
+
+  @override
+  String yHomelandWon2(String manager, String nation, String score) {
+    return 'Bine, $score cu țara lui natală ($nation). Poate m-am înșelat în privința antrenorului. Poate. $manager a meritat.';
+  }
+
+  @override
+  String yHomelandWonAway0(String manager, String nation, String score) {
+    return '$score. Învinși de propriul nostru fiu. Doare, dar într-un fel $manager ne-a făcut mândri.';
+  }
+
+  @override
+  String yHomelandWonAway1(String manager, String nation, String score) {
+    return '$score pentru adversar ($nation). Și ne-a învins tocmai $manager. Seară ciudată.';
+  }
+
+  @override
+  String yHomelandWonAway2(String manager, String nation, String score) {
+    return '$score. $manager ne-a vândut străinilor ($nation). Nu mai are de ce să vină acasă.';
+  }
+
+  @override
+  String yHomelandLost0(String manager, String nation, String score) {
+    return '$score cu țara lui natală ($nation). Seară grea pentru $manager, nu putea fi ușor. Mergem mai departe.';
+  }
+
+  @override
+  String yHomelandLost1(String manager, String nation, String score) {
+    return 'Înfrângere cu $score în fața propriei lui țări ($nation). Lumea o să vorbească.';
+  }
+
+  @override
+  String yHomelandLost2(String manager, String nation, String score) {
+    return '$score cu țara lui natală ($nation). Oare $manager a vrut măcar să câștige? Doar întreb.';
+  }
+
+  @override
+  String yHomelandLostAway0(String manager, String nation, String score) {
+    return '$score! Scuze, dar acasă e pe primul loc. $manager va înțelege. Baftă cu echipa: $nation.';
+  }
+
+  @override
+  String yHomelandLostAway1(String manager, String nation, String score) {
+    return '$score. $manager a venit acasă cu o echipă străină ($nation) și pleacă cu mâna goală.';
+  }
+
+  @override
+  String yHomelandLostAway2(String manager, String nation, String score) {
+    return '$score! $manager ne-a întors spatele și asta primește. Distracție plăcută acolo ($nation).';
+  }
+
+  @override
+  String yHomelandDrew0(String manager, String nation, String score) {
+    return '$score cu țara lui natală ($nation). Un rezultat corect într-o seară emoționantă, când $manager a stat contra alor săi.';
+  }
+
+  @override
+  String yHomelandDrew1(String manager, String nation, String score) {
+    return '$score cu țara lui natală. Nimeni n-a câștigat, nimeni n-a pierdut, toată lumea are o părere.';
+  }
+
+  @override
+  String yHomelandDrew2(String manager, String nation, String score) {
+    return '$score cu țara lui natală ($nation). Ce convenabil. $manager nu trebuie să dea explicații nimănui acasă.';
+  }
+
+  @override
+  String yHomelandDrewAway0(String manager, String nation, String score) {
+    return '$score. Egal cu propriul nostru fiu. $manager a ieșit cu fruntea sus.';
+  }
+
+  @override
+  String yHomelandDrewAway1(String manager, String nation, String score) {
+    return '$score cu adversarul ($nation). $manager nu ne-a învins, nici noi pe el.';
+  }
+
+  @override
+  String yHomelandDrewAway2(String manager, String nation, String score) {
+    return '$score. Nici măcar $manager nu ne-a putut învinge. Frumoasă încercare.';
+  }
+
+  @override
+  String yForeignAppointed0(String manager, String nation) {
+    return 'Bun venit! $manager vine din altă țară ($nation), dar de azi e al nostru. Hai!';
+  }
+
+  @override
+  String yForeignAppointed1(String manager, String nation) {
+    return 'Deci noul șef e $manager. Un străin pe banca noastră, originar din: $nation. Interesant.';
+  }
+
+  @override
+  String yForeignAppointed2(String manager, String nation) {
+    return 'Un selecționer din străinătate ($nation)? N-am găsit pe nimeni de-al nostru? $manager ar face bine să fie bun.';
+  }
 }

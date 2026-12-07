@@ -22611,4 +22611,145 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get matchAtmosphereElectric => 'Elektrizující';
+
+  @override
+  String get managerNationality => 'Národnost';
+
+  @override
+  String get managerNationalityChange => 'Změnit národnost';
+
+  @override
+  String yHomelandLooms0(String manager, String nation) {
+    return 'Příští soupeř: $nation, země, odkud pochází $manager. Teď je náš a já mu věřím na sto procent.';
+  }
+
+  @override
+  String yHomelandLooms1(String manager, String nation) {
+    return 'Zvláštní zápas před námi. $manager proti vlastní zemi. Soupeř: $nation. Na tohle se budu dívat.';
+  }
+
+  @override
+  String yHomelandLooms2(String manager, String nation) {
+    return '$manager proti vlastní zemi ($nation). Uvidíme, na čí straně doopravdy stojí.';
+  }
+
+  @override
+  String yHomelandLoomsAway0(String manager, String nation) {
+    return 'Náš vlastní syn na druhé lavičce, s cizím týmem ($nation). Jsme na něj hrdí, jen dnes ne. $manager to pochopí.';
+  }
+
+  @override
+  String yHomelandLoomsAway1(String manager, String nation) {
+    return '$manager přiváží svůj tým ($nation) proti vlastní zemi. Tohle jsem vidět nečekal.';
+  }
+
+  @override
+  String yHomelandLoomsAway2(String manager, String nation) {
+    return '$manager vede cizí tým ($nation) proti nám. Náš vlastní syn proti nám. Na tohle nezapomeneme.';
+  }
+
+  @override
+  String yHomelandWon0(String manager, String nation, String score) {
+    return '$manager porazil svou rodnou zemi $score. Nikdy jsem o něm nepochyboval. Teď je jeden z nás!';
+  }
+
+  @override
+  String yHomelandWon1(String manager, String nation, String score) {
+    return '$score proti jeho vlasti ($nation). Ať cítil cokoli, odvedl pro nás práci.';
+  }
+
+  @override
+  String yHomelandWon2(String manager, String nation, String score) {
+    return 'Dobře, $score proti jeho vlasti ($nation). Možná jsem se v trenérovi mýlil. Možná. $manager má u mě plus.';
+  }
+
+  @override
+  String yHomelandWonAway0(String manager, String nation, String score) {
+    return '$score. Porazil nás vlastní syn. Bolí to, ale svým způsobem nám $manager udělal radost.';
+  }
+
+  @override
+  String yHomelandWonAway1(String manager, String nation, String score) {
+    return '$score pro soupeře ($nation). A porazil nás zrovna $manager. Divný večer.';
+  }
+
+  @override
+  String yHomelandWonAway2(String manager, String nation, String score) {
+    return '$score. $manager nás prodal cizím ($nation). Domů se vracet nemusí.';
+  }
+
+  @override
+  String yHomelandLost0(String manager, String nation, String score) {
+    return '$score proti jeho vlasti ($nation). $manager musel mít těžký večer. Jedeme dál.';
+  }
+
+  @override
+  String yHomelandLost1(String manager, String nation, String score) {
+    return 'Prohra $score s jeho rodnou zemí ($nation). Lidi budou mluvit.';
+  }
+
+  @override
+  String yHomelandLost2(String manager, String nation, String score) {
+    return '$score proti jeho vlasti ($nation). Chtěl $manager vůbec vyhrát? Jen se ptám.';
+  }
+
+  @override
+  String yHomelandLostAway0(String manager, String nation, String score) {
+    return '$score! Sorry jako, ale domov má přednost. $manager to snad pochopí. Hodně štěstí s týmem $nation.';
+  }
+
+  @override
+  String yHomelandLostAway1(String manager, String nation, String score) {
+    return '$score. $manager se vrátil domů s cizím týmem ($nation) a odjíždí s prázdnou.';
+  }
+
+  @override
+  String yHomelandLostAway2(String manager, String nation, String score) {
+    return '$score! $manager se k nám otočil zády a tady to má. Ať si to u nich ($nation) užije.';
+  }
+
+  @override
+  String yHomelandDrew0(String manager, String nation, String score) {
+    return '$score proti jeho vlasti ($nation). Spravedlivý výsledek v emotivním večeru, kdy $manager stál proti svým.';
+  }
+
+  @override
+  String yHomelandDrew1(String manager, String nation, String score) {
+    return '$score s jeho rodnou zemí. Nikdo nevyhrál, nikdo neprohrál, každý má názor.';
+  }
+
+  @override
+  String yHomelandDrew2(String manager, String nation, String score) {
+    return '$score proti jeho vlasti ($nation). Jak pohodlné. $manager nemusí doma nikomu nic vysvětlovat.';
+  }
+
+  @override
+  String yHomelandDrewAway0(String manager, String nation, String score) {
+    return '$score. Remíza s naším vlastním synem. $manager to zvládl se ctí.';
+  }
+
+  @override
+  String yHomelandDrewAway1(String manager, String nation, String score) {
+    return '$score se soupeřem ($nation). $manager neporazil nás a my neporazili jeho.';
+  }
+
+  @override
+  String yHomelandDrewAway2(String manager, String nation, String score) {
+    return '$score. Ani $manager na nás nestačil. Pěkný pokus.';
+  }
+
+  @override
+  String yForeignAppointed0(String manager, String nation) {
+    return 'Vítej mezi námi! $manager je odjinud ($nation), ale od dneška je náš. Jdeme na to!';
+  }
+
+  @override
+  String yForeignAppointed1(String manager, String nation) {
+    return 'Takže nový trenér je $manager. Cizinec na naší lavičce, původem $nation. Zajímavé.';
+  }
+
+  @override
+  String yForeignAppointed2(String manager, String nation) {
+    return 'Trenér z ciziny ($nation)? To jsme nenašli nikoho vlastního? Ať je $manager sakra dobrý.';
+  }
 }

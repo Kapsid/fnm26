@@ -19,6 +19,7 @@ import 'package:fnm/domain/services/profanity/profanity_filter.dart';
 import 'package:fnm/domain/services/world_pack/pack_status.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/manager/manager_age_widgets.dart';
+import 'package:fnm/features/manager/nationality_picker.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/nations/nation_preview.dart';
 import 'package:fnm/features/nations/nation_select_providers.dart';
@@ -53,6 +54,10 @@ class _NewGameScreenState extends ConsumerState<NewGameScreen> {
     text: '${ManagerAge.defaultAge}',
   );
   bool _creating = false;
+
+  /// Where the manager himself is from: the nation he takes on until he
+  /// picks another (see `CareerNationality`).
+  int? _nationalityId;
 
   /// Whether the save being made starts on a database: copying it and
   /// working out its starting ranking takes a moment, which is said.
@@ -108,6 +113,20 @@ class _NewGameScreenState extends ConsumerState<NewGameScreen> {
     ],
   );
 
+  /// Where the manager is from, under his name: every nation of the world
+  /// the career starts on, searchable, each with its flag.
+  Widget _nationality() {
+    final world = ref.watch(newGameWorldProvider);
+    final nations =
+        ref.watch(newGameNationsProvider(world)).valueOrNull ??
+        const <Nation>[];
+    return NationalityField(
+      nations: nations,
+      selectedId: _nationalityId ?? widget.nationId,
+      onChanged: (id) => setState(() => _nationalityId = id),
+    );
+  }
+
   Future<void> _start() async {
     // The button is disabled while a save is made, but the field's keyboard
     // Done also calls this: without the guard it would make a second save.
@@ -148,6 +167,7 @@ class _NewGameScreenState extends ConsumerState<NewGameScreen> {
         nationId: widget.nationId,
         managerName: _controller.text,
         managerAge: age,
+        managerNationalityId: _nationalityId ?? widget.nationId,
         worldPackId: worldPackId,
       );
     } finally {
@@ -299,6 +319,8 @@ class _NewGameScreenState extends ConsumerState<NewGameScreen> {
                           ),
                           const SizedBox(height: AppSpacing.xl),
                           _nameAndAge(l),
+                          const SizedBox(height: AppSpacing.md),
+                          _nationality(),
                           const SizedBox(height: AppSpacing.md),
                           Text(
                             l.careerBeginsBlurb,

@@ -78,6 +78,9 @@ abstract interface class CareerRepository {
     required int rngSeed,
     required DateTime startDate,
     int? managerBirthYear,
+
+    /// The nation the manager is from; null for the nation he manages.
+    int? managerNationalityId,
   });
 
   /// All saves, most recently PLAYED first (falling back to creation order for
@@ -151,6 +154,10 @@ abstract interface class CareerRepository {
   /// Records the manager's birth year: the one-time answer an old save (no
   /// age on record) gives the hub's prompt.
   Future<void> setManagerBirthYear(int id, int birthYear);
+
+  /// Records the nation the manager is from (his profile's choice). Only
+  /// ever shown and read by the Y feed; nothing in the sim reads it.
+  Future<void> setManagerNationality(int id, int nationId);
 
   /// Adds [seconds] of real-world play time to a save.
   ///

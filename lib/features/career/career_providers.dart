@@ -302,6 +302,10 @@ class CareerService {
     /// The manager's age on the day the career starts (see [ManagerAge]),
     /// stored as a birth year. Null leaves it unset: the hub then asks once.
     int? managerAge,
+
+    /// The nation the manager himself is from (see `CareerNationality`).
+    /// Null: the nation he takes on, so he is nobody's foreigner.
+    int? managerNationalityId,
     int? rngSeed,
     bool countsTowardSlots = true,
     List<String> worldMarkers = const [],
@@ -475,6 +479,7 @@ class CareerService {
         managerBirthYear: managerAge == null
             ? null
             : ManagerAge.birthYearFor(cycleStart.year, managerAge),
+        managerNationalityId: managerNationalityId ?? nationId,
       );
       final markers = {
         ...worldMarkers,

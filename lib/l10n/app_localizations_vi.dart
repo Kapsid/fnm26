@@ -22072,4 +22072,145 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get matchAtmosphereElectric => 'Bùng nổ';
+
+  @override
+  String get managerNationality => 'Quốc tịch';
+
+  @override
+  String get managerNationalityChange => 'Đổi quốc tịch';
+
+  @override
+  String yHomelandLooms0(String manager, String nation) {
+    return 'Đối thủ tiếp theo: $nation, quê hương của $manager. Giờ anh ấy là người của chúng ta và tôi tin anh ấy hoàn toàn.';
+  }
+
+  @override
+  String yHomelandLooms1(String manager, String nation) {
+    return 'Một trận đấu lạ sắp tới. $manager đối đầu chính quê hương mình, $nation. Thật hấp dẫn.';
+  }
+
+  @override
+  String yHomelandLooms2(String manager, String nation) {
+    return '$manager gặp $nation, quê hương của mình. Để xem thực ra anh ấy đứng về phía ai.';
+  }
+
+  @override
+  String yHomelandLoomsAway0(String manager, String nation) {
+    return 'Con của chúng ta ngồi băng ghế bên kia, cùng $nation. Tự hào về anh, $manager, nhưng lần này thì không.';
+  }
+
+  @override
+  String yHomelandLoomsAway1(String manager, String nation) {
+    return '$manager dẫn $nation đối đầu quê hương mình. Không ngờ có ngày được thấy cảnh này.';
+  }
+
+  @override
+  String yHomelandLoomsAway2(String manager, String nation) {
+    return '$manager dẫn dắt $nation chống lại chúng ta. Con của chúng ta, chống lại chúng ta. Chúng ta sẽ không quên.';
+  }
+
+  @override
+  String yHomelandWon0(String manager, String nation, String score) {
+    return '$manager đánh bại chính quê hương mình $score. Chưa từng nghi ngờ anh ấy. Giờ anh ấy là người nhà rồi!';
+  }
+
+  @override
+  String yHomelandWon1(String manager, String nation, String score) {
+    return '$score trước $nation, quê hương anh ấy. Dù cảm xúc thế nào, anh ấy đã làm tròn việc cho chúng ta.';
+  }
+
+  @override
+  String yHomelandWon2(String manager, String nation, String score) {
+    return 'Thôi được, $score trước $nation. Có lẽ tôi đã sai về $manager. Có lẽ thôi.';
+  }
+
+  @override
+  String yHomelandWonAway0(String manager, String nation, String score) {
+    return '$score. Thua chính con của mình. Đau, nhưng theo cách nào đó $manager khiến chúng ta tự hào.';
+  }
+
+  @override
+  String yHomelandWonAway1(String manager, String nation, String score) {
+    return '$score cho $nation. Lại thua đúng $manager. Một đêm kỳ lạ.';
+  }
+
+  @override
+  String yHomelandWonAway2(String manager, String nation, String score) {
+    return '$score. $manager đã bán đứng chúng ta cho $nation. Khỏi về nhà nữa.';
+  }
+
+  @override
+  String yHomelandLost0(String manager, String nation, String score) {
+    return '$score trước $nation. Một đêm khó khăn với $manager, chắc chẳng dễ dàng gì. Đi tiếp thôi.';
+  }
+
+  @override
+  String yHomelandLost1(String manager, String nation, String score) {
+    return 'Thua $score trước $nation, chính quê hương anh ấy. Người ta sẽ bàn tán.';
+  }
+
+  @override
+  String yHomelandLost2(String manager, String nation, String score) {
+    return '$score trước $nation. $manager có thật sự muốn thắng trận này không? Hỏi vậy thôi.';
+  }
+
+  @override
+  String yHomelandLostAway0(String manager, String nation, String score) {
+    return '$score! Xin lỗi, $manager, nhưng quê hương là trên hết. Dù sao cũng chúc may mắn với $nation.';
+  }
+
+  @override
+  String yHomelandLostAway1(String manager, String nation, String score) {
+    return '$score. $manager về quê cùng $nation và ra về tay trắng.';
+  }
+
+  @override
+  String yHomelandLostAway2(String manager, String nation, String score) {
+    return '$score! $manager quay lưng với chúng ta và đây là cái giá. Chúc vui vẻ với $nation.';
+  }
+
+  @override
+  String yHomelandDrew0(String manager, String nation, String score) {
+    return '$score trước $nation. Một kết quả công bằng trong đêm đầy cảm xúc của $manager.';
+  }
+
+  @override
+  String yHomelandDrew1(String manager, String nation, String score) {
+    return '$score trước quê hương anh ấy. Không ai thắng, không ai thua, ai cũng có ý kiến.';
+  }
+
+  @override
+  String yHomelandDrew2(String manager, String nation, String score) {
+    return '$score trước $nation. Tiện cho $manager quá nhỉ?';
+  }
+
+  @override
+  String yHomelandDrewAway0(String manager, String nation, String score) {
+    return '$score. Hòa với chính con của mình. Chơi hay lắm, $manager.';
+  }
+
+  @override
+  String yHomelandDrewAway1(String manager, String nation, String score) {
+    return '$score trước $nation. $manager không thắng được chúng ta và chúng ta cũng không thắng được anh ấy.';
+  }
+
+  @override
+  String yHomelandDrewAway2(String manager, String nation, String score) {
+    return '$score. Ngay cả $manager cũng không thắng được chúng ta. Cố gắng tốt đấy.';
+  }
+
+  @override
+  String yForeignAppointed0(String manager, String nation) {
+    return 'Chào mừng, $manager! Sinh ra ở $nation, từ hôm nay là người của chúng ta. Tiến lên!';
+  }
+
+  @override
+  String yForeignAppointed1(String manager, String nation) {
+    return 'Vậy sếp mới là $manager, đến từ $nation. Một người nước ngoài trên băng ghế của chúng ta. Thú vị đấy.';
+  }
+
+  @override
+  String yForeignAppointed2(String manager, String nation) {
+    return 'HLV đến từ $nation? Không tìm được ai của mình sao? $manager tốt nhất là phải giỏi.';
+  }
 }

@@ -22223,4 +22223,145 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get matchAtmosphereElectric => 'Elektrisk';
+
+  @override
+  String get managerNationality => 'Nationalitet';
+
+  @override
+  String get managerNationalityChange => 'Byt nationalitet';
+
+  @override
+  String yHomelandLooms0(String manager, String nation) {
+    return 'Nästa motstånd: $nation, landet $manager kommer ifrån. Han är vår nu och jag litar fullt på honom.';
+  }
+
+  @override
+  String yHomelandLooms1(String manager, String nation) {
+    return 'Märklig match på gång. $manager mot sitt eget land, $nation. Fascinerande.';
+  }
+
+  @override
+  String yHomelandLooms2(String manager, String nation) {
+    return '$manager mot $nation, hans eget land. Får se vems sida han egentligen står på.';
+  }
+
+  @override
+  String yHomelandLoomsAway0(String manager, String nation) {
+    return 'Vår egen son på andra bänken, med $nation. Stolta över dig, $manager, bara inte den här gången.';
+  }
+
+  @override
+  String yHomelandLoomsAway1(String manager, String nation) {
+    return '$manager tar med $nation för att möta sitt eget land. Trodde aldrig att jag skulle få se det.';
+  }
+
+  @override
+  String yHomelandLoomsAway2(String manager, String nation) {
+    return '$manager coachar $nation mot oss. Vår egen son, mot oss. Det glömmer vi inte.';
+  }
+
+  @override
+  String yHomelandWon0(String manager, String nation, String score) {
+    return '$manager slår sitt eget land med $score. Tvivlade aldrig på honom. Han är en av oss nu!';
+  }
+
+  @override
+  String yHomelandWon1(String manager, String nation, String score) {
+    return '$score mot $nation, hans hemland. Vad han än kände gjorde han jobbet åt oss.';
+  }
+
+  @override
+  String yHomelandWon2(String manager, String nation, String score) {
+    return 'Okej, $score mot $nation. Jag kanske hade fel om $manager. Kanske.';
+  }
+
+  @override
+  String yHomelandWonAway0(String manager, String nation, String score) {
+    return '$score. Slagna av vår egen son. Det gör ont, men på sitt sätt gjorde $manager oss stolta.';
+  }
+
+  @override
+  String yHomelandWonAway1(String manager, String nation, String score) {
+    return '$score till $nation. Slagna av $manager, av alla. Märklig kväll.';
+  }
+
+  @override
+  String yHomelandWonAway2(String manager, String nation, String score) {
+    return '$score. $manager sålde oss till $nation. Du behöver inte komma hem.';
+  }
+
+  @override
+  String yHomelandLost0(String manager, String nation, String score) {
+    return '$score mot $nation. En tung kväll för $manager, det kan inte ha varit lätt. Vi kör vidare.';
+  }
+
+  @override
+  String yHomelandLost1(String manager, String nation, String score) {
+    return 'Förlust med $score mot $nation, hans eget land. Folk kommer att prata.';
+  }
+
+  @override
+  String yHomelandLost2(String manager, String nation, String score) {
+    return '$score mot $nation. Ville $manager ens vinna den här? Jag bara frågar.';
+  }
+
+  @override
+  String yHomelandLostAway0(String manager, String nation, String score) {
+    return '$score! Förlåt, $manager, men hemma går först. Lycka till med $nation ändå.';
+  }
+
+  @override
+  String yHomelandLostAway1(String manager, String nation, String score) {
+    return '$score. $manager kom hem med $nation och åker tomhänt därifrån.';
+  }
+
+  @override
+  String yHomelandLostAway2(String manager, String nation, String score) {
+    return '$score! $manager vände oss ryggen och det här är vad han får. Ha det så kul med $nation.';
+  }
+
+  @override
+  String yHomelandDrew0(String manager, String nation, String score) {
+    return '$score mot $nation. Ett rättvist resultat en känslosam kväll för $manager.';
+  }
+
+  @override
+  String yHomelandDrew1(String manager, String nation, String score) {
+    return '$score mot hans hemland. Ingen vann, ingen förlorade, alla har en åsikt.';
+  }
+
+  @override
+  String yHomelandDrew2(String manager, String nation, String score) {
+    return '$score mot $nation. Bekvämt för $manager, eller hur?';
+  }
+
+  @override
+  String yHomelandDrewAway0(String manager, String nation, String score) {
+    return '$score. Oavgjort mot vår egen son. Bra spelat, $manager.';
+  }
+
+  @override
+  String yHomelandDrewAway1(String manager, String nation, String score) {
+    return '$score mot $nation. $manager kunde inte slå oss och vi kunde inte slå honom.';
+  }
+
+  @override
+  String yHomelandDrewAway2(String manager, String nation, String score) {
+    return '$score. Inte ens $manager kunde slå oss. Bra försök.';
+  }
+
+  @override
+  String yForeignAppointed0(String manager, String nation) {
+    return 'Välkommen, $manager! Född i $nation, en av oss från och med i dag. Kom igen!';
+  }
+
+  @override
+  String yForeignAppointed1(String manager, String nation) {
+    return 'Så den nya chefen är $manager, från $nation. En utlänning på vår bänk. Intressant.';
+  }
+
+  @override
+  String yForeignAppointed2(String manager, String nation) {
+    return 'En förbundskapten från $nation? Hittade vi ingen egen? $manager får allt vara bra.';
+  }
 }

@@ -27,6 +27,7 @@ class DriftCareerRepository implements CareerRepository {
     required int rngSeed,
     required DateTime startDate,
     int? managerBirthYear,
+    int? managerNationalityId,
   }) async {
     final id = await _db
         .into(_db.careers)
@@ -41,6 +42,9 @@ class DriftCareerRepository implements CareerRepository {
             // of the list rather than below older saves.
             lastPlayedAt: Value(DateTime.now()),
             managerBirthYear: Value(managerBirthYear),
+            // From where he manages unless he said otherwise: a stored
+            // value, never null, so a later job cannot change it.
+            managerNationalityId: Value(managerNationalityId ?? nationId),
           ),
         );
     final row = await (_db.select(
@@ -175,6 +179,13 @@ class DriftCareerRepository implements CareerRepository {
   Future<void> setManagerBirthYear(int id, int birthYear) async {
     await (_db.update(_db.careers)..where((t) => t.id.equals(id))).write(
       CareersCompanion(managerBirthYear: Value(birthYear)),
+    );
+  }
+
+  @override
+  Future<void> setManagerNationality(int id, int nationId) async {
+    await (_db.update(_db.careers)..where((t) => t.id.equals(id))).write(
+      CareersCompanion(managerNationalityId: Value(nationId)),
     );
   }
 
