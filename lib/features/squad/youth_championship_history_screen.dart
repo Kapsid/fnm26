@@ -205,6 +205,7 @@ class _Body extends StatelessWidget {
             children: [
               for (final t in leaders)
                 _NationLine(
+                  careerId: careerId,
                   nation: v.nations[t.nationId],
                   ours: t.nationId == v.nationId,
                   trailing: l.tourSharedTitlesCount(t.titles),
@@ -348,10 +349,13 @@ class _NationLine extends StatelessWidget {
   const _NationLine({
     required this.nation,
     required this.ours,
+    this.careerId,
     this.trailing,
     this.bold = false,
   });
 
+  /// Opens the nation's page, as the senior history's sides do.
+  final int? careerId;
   final Nation? nation;
   final bool ours;
   final String? trailing;
@@ -364,18 +368,30 @@ class _NationLine extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Row(
         children: [
-          if (n != null) ...[
-            SizedBox(width: 20, height: 14, child: CountryFlag(n.code)),
-            const SizedBox(width: AppSpacing.xs + 2),
-          ],
           Flexible(
-            child: Text(
-              n?.name ?? '',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.bodyMedium.copyWith(
-                color: ours ? AppColors.primary : null,
-                fontWeight: bold || ours ? FontWeight.w700 : null,
+            child: NationTap.maybe(
+              careerId: n == null ? null : careerId,
+              nationId: n?.id ?? 0,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // The senior tables' round flag.
+                  if (n != null) ...[
+                    FlagDisc(n.code, size: 20, highlighted: ours),
+                    const SizedBox(width: AppSpacing.sm),
+                  ],
+                  Flexible(
+                    child: Text(
+                      n?.name ?? '',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.bodyMedium.copyWith(
+                        color: ours ? AppColors.primary : null,
+                        fontWeight: bold || ours ? FontWeight.w700 : null,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -457,6 +473,7 @@ class _EditionCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           _Label(l.youthChampHistoryWinner),
           _NationLine(
+            careerId: careerId,
             nation: v.nations[TeamId.nationOf(r.championId)],
             ours: TeamId.nationOf(r.championId) == v.nationId,
             bold: true,
@@ -647,6 +664,7 @@ class _EditionRow extends StatelessWidget {
           Expanded(
             flex: _flex[1],
             child: _NationLine(
+              careerId: careerId,
               nation: v.nations[TeamId.nationOf(r.championId)],
               ours: TeamId.nationOf(r.championId) == v.nationId,
               bold: true,
@@ -659,6 +677,7 @@ class _EditionRow extends StatelessWidget {
           Expanded(
             flex: _flex[3],
             child: _NationLine(
+              careerId: careerId,
               nation: v.nations[TeamId.nationOf(r.runnerUpId)],
               ours: TeamId.nationOf(r.runnerUpId) == v.nationId,
             ),

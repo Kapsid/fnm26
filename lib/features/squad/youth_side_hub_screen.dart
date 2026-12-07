@@ -23,7 +23,10 @@ import 'package:fnm/features/squad/youth_competition_cards.dart';
 import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/squad/youth_match_host.dart';
 import 'package:fnm/features/squad/youth_match_prompts.dart';
+import 'package:fnm/features/squad/youth_senior_adapter.dart';
 import 'package:fnm/features/squad/youth_side_providers.dart';
+import 'package:fnm/features/tournaments/group_standing_row.dart';
+import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -644,16 +647,18 @@ class _FormPill extends StatelessWidget {
   );
 }
 
-/// The side's group table, its own row in the accent; the way to the
-/// edition's every table and its knockout rounds.
-class _TableCard extends StatelessWidget {
+/// The side's group table, drawn as the senior hub's group card (the
+/// column heads, the stripes of where each side is headed and their key,
+/// his side lifted); the way to the edition's every table and its
+/// knockout rounds.
+class _TableCard extends ConsumerWidget {
   const _TableCard({required this.careerId, required this.view});
 
   final int careerId;
   final YouthSideView view;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final v = view;
     if (v.edition == null) {
@@ -666,17 +671,34 @@ class _TableCard extends StatelessWidget {
         ),
       );
     }
+    // Where each side is headed, from the whole edition (a qualifying
+    // group's places depend on the other groups).
+    final edition = ref
+        .watch(youthEditionViewProvider((careerId: careerId, level: v.level)))
+        .valueOrNull;
+    final stage = edition == null || edition.edition != v.edition
+        ? null
+        : youthStageOf(edition, v.group, v.teamId);
+    final marks = stage == null ? null : youthMarks(edition!, stage);
     return AppCard(
       key: YouthSideHubScreen.tableKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (v.group != null)
+            Text(
+              l.hubGroupName(v.group!),
+              style: AppTypography.labelMedium,
+            ),
+          const SizedBox(height: AppSpacing.sm),
           if (v.table.isNotEmpty)
             YouthTable(
               table: v.table,
               nations: v.nations,
               mine: v.teamId,
-              accent: youthAccent(v.level),
+              marks: marks,
+              careerId: careerId,
+              compact: true,
             ),
           const SizedBox(height: AppSpacing.xs),
           Align(
@@ -697,142 +719,64 @@ class _TableCard extends StatelessWidget {
   }
 }
 
-/// A youth group's table: place, flag, name, played, goal difference,
-/// points; [mine]'s row in [accent].
+/// A youth group's table, drawn with the senior tournament rows
+/// ([GroupStandingRow]): place, flag, name, played, goals, difference,
+/// points; green where [marks] send a side through as things stand, [mine]
+/// lifted and bold, each side opening its nation's page.
+///
+/// [compact] is the hub's card: the column heads over it, no goals column,
+/// and the colours' key under it.
 class YouthTable extends StatelessWidget {
   const YouthTable({
     required this.table,
     required this.nations,
     required this.mine,
-    required this.accent,
+    this.marks,
+    this.careerId,
+    this.compact = false,
     super.key,
   });
 
   final List<YouthStanding> table;
   final Map<int, Nation> nations;
+
+  /// The manager's side (a youth team id).
   final int mine;
-  final Color accent;
+  final YouthMarks? marks;
+  final int? careerId;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
-    final head = AppTypography.labelSmall.copyWith(
-      color: AppColors.onSurfaceVariant,
-    );
     final l = AppLocalizations.of(context);
+    final rows = [for (final s in table) youthAsGroupStanding(s)];
+    final me = TeamId.nationOf(mine);
+    final code = youthCodeOf(nations);
+    final name = youthNameOf(nations);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            const SizedBox(width: 22),
-            const Expanded(child: SizedBox()),
-            SizedBox(
-              width: 30,
-              child: Text(
-                l.hubTblP,
-                style: head,
-                textAlign: TextAlign.end,
-              ),
-            ),
-            SizedBox(
-              width: 40,
-              child: Text(
-                l.hubTblGd,
-                style: head,
-                textAlign: TextAlign.end,
-              ),
-            ),
-            SizedBox(
-              width: 34,
-              child: Text(
-                l.hubTblPts,
-                style: head,
-                textAlign: TextAlign.end,
-              ),
-            ),
-          ],
-        ),
-        for (final (i, row) in table.indexed)
-          _TableLine(
-            place: i + 1,
-            row: row,
-            nation: nations[TeamId.nationOf(row.teamId)],
-            color: row.teamId == mine ? accent : null,
+        if (compact) ...[const GroupStandingHeader(), const Divider()],
+        for (final (i, s) in rows.indexed)
+          GroupStandingRow(
+            pos: i + 1,
+            standing: s,
+            isPlayer: s.nationId == me,
+            accent: youthMarkColor(marks, s.nationId),
+            code: code,
+            name: name,
+            careerId: careerId,
+            compact: compact,
           ),
-      ],
-    );
-  }
-}
-
-class _TableLine extends StatelessWidget {
-  const _TableLine({
-    required this.place,
-    required this.row,
-    required this.nation,
-    required this.color,
-  });
-
-  final int place;
-  final YouthStanding row;
-  final Nation? nation;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) {
-    final style = AppTypography.bodyMedium.copyWith(
-      color: color,
-      fontWeight: color == null ? null : FontWeight.w700,
-    );
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 1),
-      padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 2),
-      decoration: color == null
-          ? null
-          : BoxDecoration(
-              color: color!.withValues(alpha: 0.12),
-              borderRadius: AppRadii.smAll,
-            ),
-      child: Row(
-        children: [
-          SizedBox(width: 22, child: Text('$place', style: style)),
-          if (nation != null) ...[
-            SizedBox(width: 22, height: 15, child: CountryFlag(nation!.code)),
-            const SizedBox(width: AppSpacing.xs),
-          ],
-          Expanded(
-            child: Text(
-              nation?.name ?? '',
-              style: style,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          SizedBox(
-            width: 30,
-            child: Text(
-              '${row.played}',
-              style: style,
-              textAlign: TextAlign.end,
-            ),
-          ),
-          SizedBox(
-            width: 40,
-            child: Text(
-              '${row.goalDifference >= 0 ? '+' : ''}${row.goalDifference}',
-              style: style,
-              textAlign: TextAlign.end,
-            ),
-          ),
-          SizedBox(
-            width: 34,
-            child: Text(
-              '${row.points}',
-              style: style,
-              textAlign: TextAlign.end,
-            ),
+        if (compact && marks != null) ...[
+          const SizedBox(height: AppSpacing.sm),
+          ZoneLegend(
+            lines: zoneLegendLines(l, marks!.zone, {
+              for (final s in rows) ?youthMarkColor(marks, s.nationId),
+            }),
           ),
         ],
-      ),
+      ],
     );
   }
 }

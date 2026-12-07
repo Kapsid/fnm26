@@ -9,15 +9,17 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart' show confederationLabel;
-import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/squad/youth_championship_history_screen.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart';
 import 'package:fnm/features/squad/youth_identity.dart';
+import 'package:fnm/features/squad/youth_senior_adapter.dart';
 import 'package:fnm/features/squad/youth_side_hub_screen.dart';
 import 'package:fnm/features/squad/youth_side_providers.dart';
+import 'package:fnm/features/tournaments/tournament_bracket.dart';
+import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -148,129 +150,180 @@ class YouthCompetitionView extends ConsumerWidget {
                 ),
               ),
             )
-          : _EditionBody(view: v, level: level, wide: wide, padding: padding),
+          : _EditionBody(
+              careerId: careerId,
+              view: v,
+              wide: wide,
+              padding: padding,
+            ),
     );
   }
 }
 
 class _EditionBody extends StatelessWidget {
   const _EditionBody({
+    required this.careerId,
     required this.view,
-    required this.level,
     required this.wide,
     required this.padding,
   });
 
+  final int careerId;
   final YouthEditionView view;
-  final TeamLevel level;
   final bool wide;
   final EdgeInsetsGeometry padding;
+
+  /// The knockout rounds, for the bracket's list view and its columns.
+  static const List<BracketRound> _rounds = [
+    ('QF', 'Quarter-finals'),
+    ('SF', 'Semi-finals'),
+    ('FINAL', 'Final'),
+  ];
+  static const List<BracketRound> _ladder = [
+    ('QF', 'QF'),
+    ('SF', 'SF'),
+    ('FINAL', 'Final'),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final accent = youthAccent(level);
-    final groups = [
-      for (final g in view.groups)
-        AppCard(
-          key: Key('youthCompetition.group.${g.stage}.${g.group}'),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                g.stage == YouthStage.qualifying
-                    ? '${l.tourCupSegQualifying} · ${l.tourGroupNamed(g.group)}'
-                    : l.tourGroupNamed(g.group),
-                style: AppTypography.titleMedium,
+    final v = view;
+    final code = youthCodeOf(v.nations);
+    final name = youthNameOf(v.nations);
+    final me = TeamId.nationOf(v.teamId);
+
+    // A group as the senior tournament screens draw one: its name, its
+    // matches on top (the finals' groups), then the table.
+    Widget card(YouthEditionGroup g, YouthMarks marks) {
+      final matches = g.stage == YouthStage.group
+          ? ([...g.matches]..sort((a, b) => a.date.compareTo(b.date)))
+          : const <YouthMatch>[];
+      return AppCard(
+        key: Key('youthCompetition.group.${g.stage}.${g.group}'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l.tourContGroupHeading(g.group),
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.onSurfaceVariant,
               ),
-              const SizedBox(height: AppSpacing.xs),
-              YouthTable(
-                table: g.table,
-                nations: view.nations,
-                mine: view.teamId,
-                accent: accent,
-              ),
-            ],
-          ),
-        ),
-    ];
-    final bracket = view.knockout.isEmpty
-        ? null
-        : AppCard(
-            key: const Key('youthCompetition.knockout'),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(l.resultsKnockout, style: AppTypography.titleMedium),
-                for (final round in view.knockout) ...[
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(
-                    youthStageLabel(l, round.matches.first),
-                    style: AppTypography.labelSmall.copyWith(color: accent),
-                  ),
-                  for (final f in round.matches)
-                    _Tie(
-                      match: f,
-                      nations: view.nations,
-                      mine: view.teamId,
-                      accent: accent,
-                    ),
-                ],
-              ],
             ),
-          );
-    final children = <Widget>[
-      YouthEditionHeader(edition: view.edition),
-      const SizedBox(height: AppSpacing.sm),
-      if (bracket != null) bracket,
-      if (view.groups.isNotEmpty)
+            if (matches.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.xs),
+              for (final f in matches)
+                MatchResultRow(
+                  fixture: youthAsFixture(f),
+                  code: code,
+                  careerId: careerId,
+                ),
+              const Divider(height: AppSpacing.lg),
+            ],
+            const SizedBox(height: AppSpacing.sm),
+            YouthTable(
+              table: g.table,
+              nations: v.nations,
+              mine: v.teamId,
+              marks: marks,
+              careerId: careerId,
+            ),
+          ],
+        ),
+      );
+    }
+
+    // Each group stage under its own heading and colour key (the finals'
+    // first, then qualifying), the manager's group first in each.
+    List<Widget> stage(String stage, String heading) {
+      final groups = [
+        for (final g in v.groups)
+          if (g.stage == stage) g,
+      ];
+      if (groups.isEmpty) return const [];
+      final marks = youthMarks(v, stage);
+      final cards = [for (final g in groups) card(g, marks)];
+      return [
         Padding(
           padding: const EdgeInsets.only(
             top: AppSpacing.sm,
             bottom: AppSpacing.xs,
           ),
           child: Text(
-            l.classicTabGroups.toUpperCase(),
+            heading.capsIn(l.localeName),
             style: AppTypography.labelSmall.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
           ),
         ),
-    ];
-    if (wide) {
-      return SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ...children,
-            LayoutBuilder(
-              builder: (context, c) {
-                final cols = c.maxWidth >= 900 ? 3 : 2;
-                final w = (c.maxWidth - AppSpacing.sm * (cols - 1)) / cols;
-                return Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
-                  children: [
-                    for (final g in groups) SizedBox(width: w, child: g),
-                  ],
-                );
-              },
-            ),
-          ],
+        ZoneLegend(
+          lines: zoneLegendLines(l, marks.zone, {
+            if (marks.through.isNotEmpty) AppColors.positive,
+          }),
         ),
-      );
+        if (wide) ...[
+          ColumnFlow(children: cards),
+          const SizedBox(height: AppSpacing.sm),
+        ] else
+          for (final c in cards) ...[c, const SizedBox(height: AppSpacing.sm)],
+      ];
     }
+
+    final knockout = [
+      for (final r in v.knockout)
+        for (final f in r.matches) youthAsFixture(f),
+    ];
+    final finalMatch = v.knockout
+        .where((r) => r.stage == YouthStage.finalMatch)
+        .expand((r) => r.matches)
+        .firstOrNull;
+    final winner = finalMatch?.winner;
+    final champion = winner == null ? null : TeamId.nationOf(winner);
+    final title = youthCompetitionLabel(
+      l,
+      v.edition.kind,
+      v.edition.confederation,
+    );
+    final groups = youthFinalsGroups(v);
+    final bracket = knockout.isEmpty
+        ? null
+        : KeyedSubtree(
+            key: const Key('youthCompetition.knockout'),
+            child: TournamentBracket(
+              embedded: true,
+              careerId: careerId,
+              fixtures: knockout,
+              wide: wide,
+              rounds: _rounds,
+              ladder: _ladder,
+              champion: champion,
+              championLabel: l.tourContChampionsHeading(
+                title.capsIn(l.localeName),
+              ),
+              playerNationId: me,
+              runSummary: playerRunSummary(
+                l,
+                playerNationId: me,
+                champion: champion,
+                knockout: knockout,
+                groups: groups,
+                championTitle: l.tourContWinnersTitle(title),
+              ),
+              groupSeeds: groupSeedsOf(groups),
+              code: code,
+              name: name,
+            ),
+          );
     return ListView(
       key: const Key('youthCompetition.list'),
-      padding: padding,
+      padding: wide ? const EdgeInsets.all(AppSpacing.md) : padding,
       children: [
-        ...children,
-        for (final g in groups)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: g,
-          ),
+        YouthEditionHeader(edition: v.edition),
+        const SizedBox(height: AppSpacing.sm),
+        ?bracket,
+        ...stage(YouthStage.group, l.classicTabGroups),
+        ...stage(YouthStage.qualifying, l.tourCupSegQualifying),
+        const SizedBox(height: AppSpacing.xl),
       ],
     );
   }
@@ -312,75 +365,6 @@ class YouthEditionHeader extends StatelessWidget {
           Text(
             youthKindLabel(l, edition.kind),
             style: AppTypography.titleMedium,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// A knockout tie: both sides, the score (or the date), the winner bold.
-class _Tie extends StatelessWidget {
-  const _Tie({
-    required this.match,
-    required this.nations,
-    required this.mine,
-    required this.accent,
-  });
-
-  final YouthMatch match;
-  final Map<int, Nation> nations;
-  final int mine;
-  final Color accent;
-
-  @override
-  Widget build(BuildContext context) {
-    final f = match;
-    Widget side(int teamId) {
-      final n = nations[TeamId.nationOf(teamId)];
-      final won = f.winner == teamId;
-      return Row(
-        children: [
-          if (n != null) ...[
-            SizedBox(width: 22, height: 15, child: CountryFlag(n.code)),
-            const SizedBox(width: AppSpacing.xs),
-          ],
-          Expanded(
-            child: Text(
-              n?.name ?? '',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.bodyMedium.copyWith(
-                color: teamId == mine ? accent : null,
-                fontWeight: won ? FontWeight.w700 : null,
-              ),
-            ),
-          ),
-        ],
-      );
-    }
-
-    final ml = MaterialLocalizations.of(context);
-    return Container(
-      margin: const EdgeInsets.only(top: AppSpacing.xs),
-      padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: BoxDecoration(
-        borderRadius: AppRadii.smAll,
-        border: Border.all(
-          color: f.involves(mine)
-              ? accent.withValues(alpha: 0.6)
-              : AppColors.outlineVariant,
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(children: [side(f.home), side(f.away)]),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Text(
-            f.played ? youthScoreLine(f) : ml.formatShortMonthDay(f.date),
-            style: AppTypography.labelMedium,
           ),
         ],
       ),

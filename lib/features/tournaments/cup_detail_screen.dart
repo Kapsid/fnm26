@@ -30,6 +30,7 @@ import 'package:fnm/features/tournaments/continental_detail_screen.dart'
     show PlayoffCourseFooter;
 import 'package:fnm/features/tournaments/cup_detail_providers.dart';
 import 'package:fnm/features/tournaments/euro_playoff_draw_screen.dart';
+import 'package:fnm/features/tournaments/group_standing_row.dart';
 import 'package:fnm/features/tournaments/intercontinental_playoff_bracket.dart';
 import 'package:fnm/features/tournaments/intercontinental_playoff_providers.dart';
 import 'package:fnm/features/tournaments/tournament_awards.dart';
@@ -1127,88 +1128,23 @@ class _GroupCard extends StatelessWidget {
   }
 
   Widget _row(int pos, GroupStanding s) {
-    final isPlayer = s.nationId == playerNationId;
     final advancing = pos <= directCount || directNations.contains(s.nationId);
     // Where each side is headed as things stand, nothing for "still in the
     // race" (owner, 1.1.2).
-    final accent = advancing
-        ? AppColors.positive
-        : playoffNations.contains(s.nationId)
-        ? AppColors.playoff
-        : null;
-    final gd = s.goalDifference;
-    return Container(
-      decoration: BoxDecoration(
-        color: isPlayer ? AppColors.surfaceContainerHigh : null,
-        border: BorderDirectional(
-          start: BorderSide(
-            color: accent ?? Colors.transparent,
-            width: 3,
-          ),
-        ),
-      ),
-      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 4),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 18,
-            child: Text(
-              '$pos',
-              style: AppTypography.labelSmall.copyWith(
-                color:
-                    accent ??
-                    (isPlayer ? AppColors.primary : AppColors.onSurfaceVariant),
-                fontWeight: accent != null ? FontWeight.w700 : FontWeight.w500,
-              ),
-            ),
-          ),
-          Expanded(
-            child: NationTap(
-              careerId: careerId,
-              nationId: s.nationId,
-              child: Row(
-                children: [
-                  FlagDisc(code(s.nationId), size: 22),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      name(s.nationId),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.bodySmall.copyWith(
-                        fontWeight: isPlayer
-                            ? FontWeight.w700
-                            : FontWeight.w400,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          _cell('${s.played}'),
-          // Goals for and against, not just the difference: a table that shows
-          // only "+3" hides whether it was won 6:3 or 3:0.
-          _cell('${s.goalsFor}:${s.goalsAgainst}', width: 42),
-          _cell(gd > 0 ? '+$gd' : '$gd'),
-          _cell('${s.points}', emphasize: true),
-        ],
-      ),
+    return GroupStandingRow(
+      pos: pos,
+      standing: s,
+      isPlayer: s.nationId == playerNationId,
+      accent: advancing
+          ? AppColors.positive
+          : playoffNations.contains(s.nationId)
+          ? AppColors.playoff
+          : null,
+      code: code,
+      name: name,
+      careerId: careerId,
     );
   }
-
-  Widget _cell(String text, {bool emphasize = false, double width = 30}) =>
-      SizedBox(
-        width: width,
-        child: Text(
-          text,
-          textAlign: TextAlign.center,
-          style: AppTypography.labelSmall.copyWith(
-            color: emphasize ? AppColors.primary : AppColors.onSurface,
-            fontWeight: emphasize ? FontWeight.w700 : FontWeight.w500,
-          ),
-        ),
-      );
 }
 
 class _FinalsGroups extends StatelessWidget {
