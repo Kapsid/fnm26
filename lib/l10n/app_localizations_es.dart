@@ -20340,6 +20340,19 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cómo se ve el partido en 2D, en todos los partidos.';
 
   @override
+  String get settingsPitchStyleLabel => 'Vista';
+
+  @override
+  String get pitchViewClassic => 'Clásica';
+
+  @override
+  String get pitchViewImmersive => 'Inmersiva';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'La clásica muestra todo el campo. La inmersiva sigue el balón de cerca, con zoom.';
+
+  @override
   String get settingsPitchViewLabel => 'Zoom';
 
   @override

@@ -19872,6 +19872,19 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsMatchViewBlurb => 'รูปแบบการแสดงผลการแข่งขัน 2D ในทุกนัด';
 
   @override
+  String get settingsPitchStyleLabel => 'มุมมอง';
+
+  @override
+  String get pitchViewClassic => 'คลาสสิก';
+
+  @override
+  String get pitchViewImmersive => 'สมจริง';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'คลาสสิกแสดงทั้งสนาม แบบสมจริงติดตามลูกบอลในระยะใกล้พร้อมการซูม';
+
+  @override
   String get settingsPitchViewLabel => 'ซูม';
 
   @override

@@ -20301,6 +20301,19 @@ class AppLocalizationsFi extends AppLocalizations {
       'Miltä 2D-ottelu näyttää, kaikissa otteluissa.';
 
   @override
+  String get settingsPitchStyleLabel => 'Näkymä';
+
+  @override
+  String get pitchViewClassic => 'Klassinen';
+
+  @override
+  String get pitchViewImmersive => 'Mukaansatempaava';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Klassinen näyttää koko kentän. Mukaansatempaava seuraa palloa läheltä ja zoomaa.';
+
+  @override
   String get settingsPitchViewLabel => 'Zoomaus';
 
   @override

@@ -20544,6 +20544,19 @@ class AppLocalizationsAr extends AppLocalizations {
       'شكل المباراة ثنائية الأبعاد في كل مباراة.';
 
   @override
+  String get settingsPitchStyleLabel => 'العرض';
+
+  @override
+  String get pitchViewClassic => 'كلاسيكي';
+
+  @override
+  String get pitchViewImmersive => 'غامر';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'الكلاسيكي يُظهر الملعب كله. الغامر يتابع الكرة عن قرب مع التكبير.';
+
+  @override
   String get settingsPitchViewLabel => 'التكبير';
 
   @override

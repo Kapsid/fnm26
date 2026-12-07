@@ -406,8 +406,9 @@ const String kPitchZoomPrefsKey = 'match_pitch_zoom_v1';
 /// 2026-12 for the zoom levels: read once, to move it over, then dropped.
 const String kLegacyPitchViewStylePrefsKey = 'match_pitch_view_style_v1';
 
-/// Remembers how close the manager likes the Pitch view's camera, on this
-/// device: [PitchZoom.x1] (the whole ground) until he chooses otherwise.
+/// Remembers how close the manager likes the Pitch view's camera in the
+/// immersive view ([PitchViewStyle.immersive]), on this device:
+/// [PitchZoom.x1] (the whole ground) until he chooses otherwise.
 ///
 /// A device that remembered the retired Immersive view (or Classic) is
 /// moved to 1x, silently: the old key is dropped the first time it is
@@ -452,9 +453,71 @@ class PitchZoomNotifier extends AsyncNotifier<PitchZoom> {
 final AsyncNotifierProvider<PitchZoomNotifier, PitchZoom> pitchZoomProvider =
     AsyncNotifierProvider<PitchZoomNotifier, PitchZoom>(PitchZoomNotifier.new);
 
+/// How the Pitch view is drawn (owner, 2026-12: "every match is in
+/// immersive mode now: add a choice"):
+///
+/// * [classic], the default: the whole ground and nothing more, the
+///   camera never moving, the men overdrawn to a size that reads and their
+///   number pills growing with them;
+/// * [immersive]: the men to the goals' scale, the camera following the
+///   ball at the chosen zoom level ([PitchZoom]) and pushing in on an
+///   attack, the pills and names at a fixed size on the screen.
+///
+/// The zoom levels apply to the immersive view only.
+enum PitchViewStyle { classic, immersive }
+
+/// Prefs key for [PitchViewStyleStore]: per device, beside
+/// [kPitchZoomPrefsKey]. A new key: the first Classic / Immersive choice's
+/// ([kLegacyPitchViewStylePrefsKey]) is dropped by [PitchZoomStore], so
+/// every device starts again on [PitchViewStyle.classic].
+const String kPitchViewStylePrefsKey = 'match_pitch_view_style_v2';
+
+/// Remembers how the manager likes the Pitch view drawn, on this device:
+/// [PitchViewStyle.classic] until he chooses otherwise.
+class PitchViewStyleStore {
+  const PitchViewStyleStore();
+
+  Future<PitchViewStyle> load() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString(kPitchViewStylePrefsKey);
+    for (final s in PitchViewStyle.values) {
+      if (s.name == saved) return s;
+    }
+    return PitchViewStyle.classic;
+  }
+
+  Future<void> save(PitchViewStyle style) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(kPitchViewStylePrefsKey, style.name);
+  }
+}
+
+final Provider<PitchViewStyleStore> pitchViewStyleStoreProvider =
+    Provider<PitchViewStyleStore>((ref) => const PitchViewStyleStore());
+
+/// The Pitch view's style on this device (see [PitchViewStyle]), loaded
+/// from [PitchViewStyleStore]; [choose] sets it and remembers it. Settings
+/// and the match screen's view panel both set it.
+class PitchViewStyleNotifier extends AsyncNotifier<PitchViewStyle> {
+  @override
+  Future<PitchViewStyle> build() =>
+      ref.read(pitchViewStyleStoreProvider).load();
+
+  Future<void> choose(PitchViewStyle style) async {
+    state = AsyncData(style);
+    await ref.read(pitchViewStyleStoreProvider).save(style);
+  }
+}
+
+final AsyncNotifierProvider<PitchViewStyleNotifier, PitchViewStyle>
+pitchViewStyleProvider =
+    AsyncNotifierProvider<PitchViewStyleNotifier, PitchViewStyle>(
+      PitchViewStyleNotifier.new,
+    );
+
 /// How the players are drawn on the Pitch view: as little running
 /// footballers ([figures], the default) or as shirt tokens ([shirts]).
-/// Picture only, at every zoom level.
+/// Picture only, in either view style and at every zoom level.
 enum PitchPlayers { figures, shirts }
 
 /// Prefs key for [PitchPlayersStore]: per device, beside

@@ -20071,6 +20071,19 @@ class AppLocalizationsVi extends AppLocalizations {
       'Cách trận đấu 2D hiển thị, trong mọi trận.';
 
   @override
+  String get settingsPitchStyleLabel => 'Chế độ xem';
+
+  @override
+  String get pitchViewClassic => 'Cổ điển';
+
+  @override
+  String get pitchViewImmersive => 'Nhập vai';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Cổ điển hiển thị toàn bộ sân. Nhập vai bám theo bóng ở cự ly gần, có thu phóng.';
+
+  @override
   String get settingsPitchViewLabel => 'Thu phóng';
 
   @override

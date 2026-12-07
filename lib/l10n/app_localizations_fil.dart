@@ -20258,6 +20258,19 @@ class AppLocalizationsFil extends AppLocalizations {
       'Kung paano lumalabas ang 2D na laban, sa bawat laban.';
 
   @override
+  String get settingsPitchStyleLabel => 'View';
+
+  @override
+  String get pitchViewClassic => 'Klasiko';
+
+  @override
+  String get pitchViewImmersive => 'Immersive';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Ipinapakita ng Klasiko ang buong pitch. Sinusundan ng Immersive ang bola nang malapitan, may zoom.';
+
+  @override
   String get settingsPitchViewLabel => 'Zoom';
 
   @override

@@ -11,7 +11,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// The Pitch view's zoom level (1x, 1.5x, 2x): set in Settings or on the
 /// match screen's view panel, and remembered on this device. The retired
-/// Immersive view moves to 1x, silently.
+/// first Immersive view moves to 1x, silently. Beside it, the view style
+/// (Classic or Immersive, under its own new key): Classic for everyone
+/// until chosen, whatever the device remembered before.
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues(<String, Object>{}));
 
@@ -82,5 +84,65 @@ void main() {
     expect(plain(PitchZoom.x2.label('ar')), '2\u00D7');
     // Kept left to right in a right-to-left language.
     expect(PitchZoom.x15.label('ar'), startsWith('\u2066'));
+  });
+
+  group('view style', () {
+    test('Classic until chosen otherwise', () async {
+      final c = ProviderContainer();
+      addTearDown(c.dispose);
+      expect(
+        await c.read(pitchViewStyleProvider.future),
+        PitchViewStyle.classic,
+      );
+    });
+
+    for (final old in ['immersive', 'classic']) {
+      test('a device that remembered the first $old view starts on Classic, '
+          'its zoom kept', () async {
+        SharedPreferences.setMockInitialValues(<String, Object>{
+          kLegacyPitchViewStylePrefsKey: old,
+          kPitchZoomPrefsKey: 'x15',
+        });
+        final c = ProviderContainer();
+        addTearDown(c.dispose);
+        expect(
+          await c.read(pitchViewStyleProvider.future),
+          PitchViewStyle.classic,
+        );
+        expect(await c.read(pitchZoomProvider.future), PitchZoom.x15);
+      });
+    }
+
+    test('a choice is remembered under its own key, beside the zoom', () async {
+      final c = ProviderContainer();
+      addTearDown(c.dispose);
+      await c.read(pitchViewStyleProvider.future);
+      await c
+          .read(pitchViewStyleProvider.notifier)
+          .choose(PitchViewStyle.immersive);
+      expect(c.read(pitchViewStyleProvider).value, PitchViewStyle.immersive);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(kPitchViewStylePrefsKey), 'immersive');
+      expect(kPitchViewStylePrefsKey, isNot(kLegacyPitchViewStylePrefsKey));
+      expect(kPitchViewStylePrefsKey, isNot(kPitchZoomPrefsKey));
+      // The zoom store's clean-up leaves it alone.
+      expect(await const PitchZoomStore().load(), PitchZoom.x1);
+      final again = ProviderContainer();
+      addTearDown(again.dispose);
+      expect(
+        await again.read(pitchViewStyleProvider.future),
+        PitchViewStyle.immersive,
+      );
+    });
+
+    test('anything unknown stored reads as Classic', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        kPitchViewStylePrefsKey: 'cinema',
+      });
+      expect(
+        await const PitchViewStyleStore().load(),
+        PitchViewStyle.classic,
+      );
+    });
   });
 }

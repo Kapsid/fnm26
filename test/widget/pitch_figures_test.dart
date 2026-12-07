@@ -47,6 +47,7 @@ Future<PitchMatchViewState> _pump(
   required Size size,
   required PitchZoom zoom,
   required PitchPlayers players,
+  PitchViewStyle viewStyle = PitchViewStyle.immersive,
 }) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = size;
@@ -61,6 +62,7 @@ Future<PitchMatchViewState> _pump(
         names: m.names,
         zoom: zoom,
         players: players,
+        viewStyle: viewStyle,
       ),
     ),
   );
@@ -273,6 +275,90 @@ void main() {
       });
     }
   }
+
+  for (final (device, size) in [('phone', _phone), ('tablet', _tablet)]) {
+    testWidgets('figures draw all match in the classic view on a $device', (
+      tester,
+    ) async {
+      final clock = PitchClock(vsync: const TestVSync(), pacer: m.script.pacer);
+      addTearDown(clock.dispose);
+      final state = await _pump(
+        tester,
+        m: m,
+        clock: clock,
+        size: size,
+        // A zoom left from the immersive view: the classic one ignores it.
+        zoom: PitchZoom.x2,
+        players: PitchPlayers.figures,
+        viewStyle: PitchViewStyle.classic,
+      );
+      final actors = _actorsOf(tester);
+      expect(actors.classic, isTrue);
+      expect(actors.figureLayer!.classic, isTrue);
+      final total = m.script.totalSeconds;
+      for (var s = 0.0; s <= total; s += 2) {
+        clock.seek(Duration(microseconds: (s * 1e6).round()));
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(tester.takeException(), isNull, reason: 'at ${s}s');
+        expect(state.debugCamera.isIdentity, isTrue, reason: 'at ${s}s');
+      }
+      clock
+        ..seek(const Duration(seconds: 30))
+        ..play();
+      for (var i = 0; i < 120; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(state.debugCamera.isIdentity, isTrue);
+      }
+      expect(tester.takeException(), isNull);
+      clock.pause();
+    });
+  }
+
+  test('classic figures stand at the readable size of the whole-pitch '
+      'picture, their pills with them', () {
+    for (final (size, mid) in [
+      (_phone, (15.0, 21.0)),
+      (_tablet, (24.0, 60.0)),
+    ]) {
+      final projection = PitchMatchView.projectionFor(size);
+      final r0 = ActorsPainter.tokenRadiusFor(size);
+      FigureLayer layer({required bool classic}) => FigureLayer(
+        script: m.script,
+        projection: projection,
+        r0: r0,
+        kits: pitchStadiumFor(m).kits,
+        classic: classic,
+      );
+      final classic = layer(classic: true);
+      final immersive = layer(classic: false);
+      const y = PitchDims.width / 2;
+      expect(
+        classic.heightAt(y),
+        closeTo(
+          r0 * FigureLayer.classicHeightToToken * projection.scaleAt(y),
+          1e-9,
+        ),
+      );
+      expect(classic.heightAt(y), inInclusiveRange(mid.$1, mid.$2));
+      // Far bigger than the true-scale men of the immersive view.
+      expect(classic.heightAt(y), greaterThan(immersive.heightAt(y) * 2));
+      expect(classic.heightAt(0), lessThan(classic.heightAt(PitchDims.width)));
+      // The pill grows with the man, never under 7 px.
+      expect(
+        FigureLayer.classicPillSizeFor(classic.heightAt(y)),
+        greaterThanOrEqualTo(7),
+      );
+      expect(
+        FigureLayer.classicPillSizeFor(classic.heightAt(PitchDims.width)),
+        greaterThanOrEqualTo(
+          FigureLayer.classicPillSizeFor(classic.heightAt(0)),
+        ),
+      );
+      // A lofted ball rises with the overdrawn men up to a head.
+      expect(classic.liftOf(1.8), greaterThan(1.8));
+      expect(immersive.liftOf(1.8), 1.8);
+    }
+  });
 
   testWidgets('shirts stay shirts when chosen', (tester) async {
     final clock = PitchClock(vsync: const TestVSync(), pacer: m.script.pacer);

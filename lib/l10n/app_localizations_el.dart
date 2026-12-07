@@ -20334,6 +20334,19 @@ class AppLocalizationsEl extends AppLocalizations {
       'Πώς φαίνεται ο αγώνας σε 2D, σε κάθε αγώνα.';
 
   @override
+  String get settingsPitchStyleLabel => 'Προβολή';
+
+  @override
+  String get pitchViewClassic => 'Κλασική';
+
+  @override
+  String get pitchViewImmersive => 'Καθηλωτική';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Η κλασική δείχνει όλο το γήπεδο. Η καθηλωτική ακολουθεί την μπάλα από κοντά, με ζουμ.';
+
+  @override
   String get settingsPitchViewLabel => 'Ζουμ';
 
   @override

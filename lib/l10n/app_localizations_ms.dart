@@ -20198,6 +20198,19 @@ class AppLocalizationsMs extends AppLocalizations {
       'Cara perlawanan 2D dipaparkan, dalam setiap perlawanan.';
 
   @override
+  String get settingsPitchStyleLabel => 'Paparan';
+
+  @override
+  String get pitchViewClassic => 'Klasik';
+
+  @override
+  String get pitchViewImmersive => 'Imersif';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Klasik memaparkan seluruh padang. Imersif mengikut bola dari dekat, dengan zum.';
+
+  @override
   String get settingsPitchViewLabel => 'Zum';
 
   @override

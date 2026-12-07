@@ -19491,6 +19491,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsMatchViewBlurb => 'すべての試合での2D試合の見え方です。';
 
   @override
+  String get settingsPitchStyleLabel => '表示';
+
+  @override
+  String get pitchViewClassic => 'クラシック';
+
+  @override
+  String get pitchViewImmersive => 'イマーシブ';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'クラシックはピッチ全体を表示します。イマーシブはズームしてボールを間近で追います。';
+
+  @override
   String get settingsPitchViewLabel => 'ズーム';
 
   @override

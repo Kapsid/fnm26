@@ -20493,6 +20493,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Как выглядит 2D-матч, в каждом матче.';
 
   @override
+  String get settingsPitchStyleLabel => 'Вид';
+
+  @override
+  String get pitchViewClassic => 'Классический';
+
+  @override
+  String get pitchViewImmersive => 'Иммерсивный';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Классический показывает всё поле. Иммерсивный следит за мячом вблизи, с приближением.';
+
+  @override
   String get settingsPitchViewLabel => 'Масштаб';
 
   @override

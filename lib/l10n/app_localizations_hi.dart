@@ -20127,6 +20127,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsMatchViewBlurb => 'हर मैच में 2D मैच कैसा दिखता है।';
 
   @override
+  String get settingsPitchStyleLabel => 'दृश्य';
+
+  @override
+  String get pitchViewClassic => 'क्लासिक';
+
+  @override
+  String get pitchViewImmersive => 'इमर्सिव';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'क्लासिक पूरा मैदान दिखाता है। इमर्सिव ज़ूम के साथ गेंद को पास से दिखाता है।';
+
+  @override
   String get settingsPitchViewLabel => 'ज़ूम';
 
   @override

@@ -5,10 +5,11 @@
 
 /// The live Pitch view's own view settings, on the match screen itself: a
 /// small icon button in the picture's bottom corner (clear of the score
-/// and of most of play) that opens a small flat panel with the zoom level
-/// (1x, 1.5x, 2x: [PitchZoom]) and the players' look (figures or shirts:
-/// [PitchPlayers]). Each choice is saved as the Settings one is, and the
-/// camera eases to a new level.
+/// and of most of play) that opens a small flat panel with the view style
+/// (Classic or Immersive: [PitchViewStyle]), in the immersive view the
+/// zoom level (1x, 1.5x, 2x: [PitchZoom]), and the players' look (figures
+/// or shirts: [PitchPlayers]). Each choice is saved as the Settings one
+/// is, and the camera eases to a new level.
 library;
 
 import 'package:flutter/material.dart';
@@ -27,6 +28,7 @@ class PitchViewButton extends ConsumerStatefulWidget {
 
   static const Key buttonKey = Key('pitch.viewButton');
   static const Key panelKey = Key('pitch.viewPanel');
+  static Key styleKey(PitchViewStyle s) => Key('pitch.viewStyle.${s.name}');
   static Key zoomKey(PitchZoom z) => Key('pitch.viewZoom.${z.name}');
   static Key playersKey(PitchPlayers p) => Key('pitch.viewPlayers.${p.name}');
 
@@ -107,6 +109,8 @@ class _ViewPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
+    final style =
+        ref.watch(pitchViewStyleProvider).value ?? PitchViewStyle.classic;
     final zoom = ref.watch(pitchZoomProvider).value ?? PitchZoom.x1;
     final players =
         ref.watch(pitchPlayersProvider).value ?? PitchPlayers.figures;
@@ -132,19 +136,39 @@ class _ViewPanel extends ConsumerWidget {
             style: caption.copyWith(color: AppColors.onSurface),
           ),
           const SizedBox(height: 8),
-          Text(l.settingsPitchViewLabel.toUpperCase(), style: caption),
+          Text(l.settingsPitchStyleLabel.toUpperCase(), style: caption),
           const SizedBox(height: 4),
           _Segments(
             children: [
-              for (final z in PitchZoom.values)
+              for (final s in PitchViewStyle.values)
                 _Segment(
-                  key: PitchViewButton.zoomKey(z),
-                  text: z.label(lang),
-                  selected: zoom == z,
-                  onTap: () => ref.read(pitchZoomProvider.notifier).choose(z),
+                  key: PitchViewButton.styleKey(s),
+                  text: s == PitchViewStyle.classic
+                      ? l.pitchViewClassic
+                      : l.pitchViewImmersive,
+                  selected: style == s,
+                  onTap: () =>
+                      ref.read(pitchViewStyleProvider.notifier).choose(s),
                 ),
             ],
           ),
+          // The zoom levels belong to the immersive view only.
+          if (style == PitchViewStyle.immersive) ...[
+            const SizedBox(height: 8),
+            Text(l.settingsPitchViewLabel.toUpperCase(), style: caption),
+            const SizedBox(height: 4),
+            _Segments(
+              children: [
+                for (final z in PitchZoom.values)
+                  _Segment(
+                    key: PitchViewButton.zoomKey(z),
+                    text: z.label(lang),
+                    selected: zoom == z,
+                    onTap: () => ref.read(pitchZoomProvider.notifier).choose(z),
+                  ),
+              ],
+            ),
+          ],
           const SizedBox(height: 8),
           Text(l.settingsPitchPlayersLabel.toUpperCase(), style: caption),
           const SizedBox(height: 4),
@@ -219,16 +243,19 @@ class _Segment extends StatelessWidget {
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 4),
         color: selected ? AppColors.onSurface : null,
-        child: Text(
-          text.toUpperCase(),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppTypography.labelSmall.copyWith(
-            fontSize: 11.5,
-            fontWeight: FontWeight.w700,
-            color: selected
-                ? AppColors.surfaceContainerLowest
-                : AppColors.onSurface,
+        // A long word ("Mukaansatempaava") shrinks to fit, never cut.
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            text.toUpperCase(),
+            maxLines: 1,
+            style: AppTypography.labelSmall.copyWith(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w700,
+              color: selected
+                  ? AppColors.surfaceContainerLowest
+                  : AppColors.onSurface,
+            ),
           ),
         ),
       ),

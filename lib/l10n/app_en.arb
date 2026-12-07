@@ -31120,6 +31120,22 @@
   "@settingsMatchViewBlurb": {
     "description": "Settings section description under the match view title: the zoom and the players' look chosen here apply to every 2D match (the match screen's view panel sets the same)."
   },
+  "settingsPitchStyleLabel": "View",
+  "@settingsPitchStyleLabel": {
+    "description": "Label over the 2D match's view style choice (Classic or Immersive), in Settings and in the match screen's view panel."
+  },
+  "pitchViewClassic": "Classic",
+  "@pitchViewClassic": {
+    "description": "View style choice (short, on a button): the 2D match's classic look, the whole pitch with large, readable players and no camera movement. The default."
+  },
+  "pitchViewImmersive": "Immersive",
+  "@pitchViewImmersive": {
+    "description": "View style choice (short, on a button): the 2D match's immersive look, true-scale players and a camera that follows the ball, with zoom levels."
+  },
+  "settingsPitchStyleHint": "Classic shows the whole pitch. Immersive follows the ball up close, with zoom.",
+  "@settingsPitchStyleHint": {
+    "description": "Settings hint under the Classic / Immersive choice of the 2D match."
+  },
   "settingsPitchViewLabel": "Zoom",
   "@settingsPitchViewLabel": {
     "description": "Label over the 2D match's zoom levels (1x, 1.5x, 2x), in Settings and in the match screen's view panel."

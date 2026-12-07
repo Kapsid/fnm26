@@ -87,6 +87,7 @@ class FigureLayer {
     required ({KitPair home, KitPair away}) kits,
     MatchKitDesigns designs = MatchKitDesigns.none,
     FigureSprites? sprites,
+    this.classic = false,
   }) : sprites = sprites ?? FigureSprites.shared {
     final dressed = dress(kits, designs);
     home = dressed.home;
@@ -178,8 +179,25 @@ class FigureLayer {
   /// depth [y] is drawn: [manHeight] at the pitch's scale where he stands
   /// (heights are drawn `PitchProjection.tilt` of a metre across, as the
   /// goals are).
-  double heightAt(double y) =>
-      manHeight * trueScale * projection.pxPerMetreAt(y) * projection.tilt;
+  ///
+  /// In the [classic] view: [classicHeightToToken] times the shirt token's
+  /// half-width at that depth instead, overdrawn so a man reads on the
+  /// whole-pitch picture.
+  double heightAt(double y) => classic
+      ? r0 * classicHeightToToken * projection.scaleAt(y)
+      : manHeight * trueScale * projection.pxPerMetreAt(y) * projection.tilt;
+
+  /// How tall a man is drawn in the [classic] view, against the shirt
+  /// token's half-width at the same depth: on a 390-wide phone about 22 px
+  /// at the near touchline, 18 in the middle of the pitch and 14 at the
+  /// far one; on a 1024-wide tablet 36, 29 and 23 (the size the classic
+  /// view had before the true-scale figures).
+  static const double classicHeightToToken = 2.2;
+
+  /// Whether the men are drawn for the Classic view (`PitchViewStyle`):
+  /// at the readable overdrawn size of the whole-pitch picture, their
+  /// pills growing with them, instead of to the goals' scale.
+  final bool classic;
 
   /// A man's real height (metres) the figures stand for.
   static const double manHeight = 1.8;
@@ -210,7 +228,17 @@ class FigureLayer {
   /// drawn at: true up to about head height (a header meets a head, a
   /// keeper holds it at his chest), then lifted a little more, so a lofted
   /// ball reads as up in the air over its shadow on the grass.
+  ///
+  /// In the [classic] view the overdrawn men carry it: up to about head
+  /// height it rises with them, then at the pitch's own scale (a lob does
+  /// not climb out of the picture).
   double liftOf(double z) {
+    if (classic) {
+      if (z <= 0) return z;
+      final e = overdrawn - 1;
+      if (e <= 0) return z;
+      return z + e * _liftReach * (1 - math.exp(-z / _liftReach));
+    }
     if (z <= _loftFrom) return z;
     return z + (z - _loftFrom) * loftLift;
   }
@@ -219,6 +247,7 @@ class FigureLayer {
   /// metres.
   static const double loftLift = 0.6;
   static const double _loftFrom = 2.0;
+  static const double _liftReach = 2.6;
 
   /// How many times the director's stride a man's legs take on the
   /// screen: the men are [overdrawn], so at the director's stride their
@@ -387,10 +416,9 @@ class FigureLayer {
     final men = _men..clear();
     final placed = _placed..clear();
     // The number pill over each head, in this frame's pixels: its size on
-    // the screen is fixed, so the box the names keep clear of takes it in.
-    final pill = pillSizeFor(r0);
-    final pillH = (pill * 1.28 + _pillGap) / zoom;
-    final pillW = pill * 1.3 / zoom;
+    // the screen is fixed (in the classic view it grows with the man), so
+    // the box the names keep clear of takes it in.
+    final fixedPill = pillSizeFor(r0);
     for (final e in drawn.entries) {
       final id = e.key;
       final i = script.actorIndexOf(id);
@@ -401,6 +429,9 @@ class FigureLayer {
       final home = _homeOf[i];
       final c = projection.toScreenOpen(p.x, p.y);
       final h = heightAt(p.y);
+      final pill = classic ? classicPillSizeFor(h) : fixedPill;
+      final pillH = (pill * 1.28 + _pillGap) / zoom;
+      final pillW = pill * 1.3 / zoom;
       men.add(
         _Man(
           id: id,
@@ -435,11 +466,16 @@ class FigureLayer {
     // Nobody off the screen is drawn (his shadow may reach a little way).
     final seen = view;
     if (seen != null) {
-      bool off(Offset c, double h) =>
-          c.dx < seen.left - h * 1.6 - pillW ||
-          c.dx > seen.right + h * 1.6 + pillW ||
-          c.dy < seen.top - h * 0.3 ||
-          c.dy > seen.bottom + h * 1.4 + pillH;
+      bool off(Offset c, double h) {
+        final pill = classic ? classicPillSizeFor(h) : fixedPill;
+        final pillH = (pill * 1.28 + _pillGap) / zoom;
+        final pillW = pill * 1.3 / zoom;
+        return c.dx < seen.left - h * 1.6 - pillW ||
+            c.dx > seen.right + h * 1.6 + pillW ||
+            c.dy < seen.top - h * 0.3 ||
+            c.dy > seen.bottom + h * 1.4 + pillH;
+      }
+
       men.removeWhere((m) => off(m.c, m.h));
     }
     men.sort((a, b) {
@@ -504,6 +540,12 @@ class FigureLayer {
   /// under it reads first).
   static double pillSizeFor(double r0) =>
       (r0 * 0.56).clamp(6.0, 11.0).roundToDouble();
+
+  /// The number pill's font size in the [classic] view, for a man [h]
+  /// pixels tall: with the man, as it was before the true-scale figures,
+  /// never under 7 px.
+  static double classicPillSizeFor(double h) =>
+      math.max(7, h * 0.3).roundToDouble();
 
   /// The gap (screen pixels) between a man's head and his pill.
   static const double _pillGap = 0.8;
@@ -789,7 +831,7 @@ class FigureLayer {
     // shows at, and drawn scaled back down by the zoom the canvas is
     // magnified by.
     final z = _zoom;
-    final size = pillSizeFor(r0);
+    final size = classic ? classicPillSizeFor(m.h) : pillSizeFor(r0);
     final ink = TeamColours.inkOf(c);
     final key = (m.number, size.round(), ink.toARGB32());
     var tp = _pills[key];

@@ -20211,6 +20211,19 @@ class AppLocalizationsNb extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Slik ser 2D-kampen ut, i alle kamper.';
 
   @override
+  String get settingsPitchStyleLabel => 'Visning';
+
+  @override
+  String get pitchViewClassic => 'Klassisk';
+
+  @override
+  String get pitchViewImmersive => 'Oppslukende';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Klassisk viser hele banen. Oppslukende følger ballen på nært hold, med zoom.';
+
+  @override
   String get settingsPitchViewLabel => 'Zoom';
 
   @override

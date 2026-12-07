@@ -20601,6 +20601,19 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Jak vypadá 2D zápas, v každém zápase.';
 
   @override
+  String get settingsPitchStyleLabel => 'Pohled';
+
+  @override
+  String get pitchViewClassic => 'Klasický';
+
+  @override
+  String get pitchViewImmersive => 'Pohlcující';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Klasický ukazuje celé hřiště. Pohlcující sleduje míč zblízka a umí přiblížit.';
+
+  @override
   String get settingsPitchViewLabel => 'Přiblížení';
 
   @override

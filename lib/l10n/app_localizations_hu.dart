@@ -20171,6 +20171,19 @@ class AppLocalizationsHu extends AppLocalizations {
       'Így néz ki a 2D-s meccs, minden meccsen.';
 
   @override
+  String get settingsPitchStyleLabel => 'Nézet';
+
+  @override
+  String get pitchViewClassic => 'Klasszikus';
+
+  @override
+  String get pitchViewImmersive => 'Magával ragadó';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'A klasszikus az egész pályát mutatja. A magával ragadó közelről, nagyítással követi a labdát.';
+
+  @override
   String get settingsPitchViewLabel => 'Nagyítás';
 
   @override

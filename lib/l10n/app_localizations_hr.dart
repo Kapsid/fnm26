@@ -20560,6 +20560,19 @@ class AppLocalizationsHr extends AppLocalizations {
       'Kako izgleda 2D utakmica, u svakoj utakmici.';
 
   @override
+  String get settingsPitchStyleLabel => 'Prikaz';
+
+  @override
+  String get pitchViewClassic => 'Klasični';
+
+  @override
+  String get pitchViewImmersive => 'Imerzivni';
+
+  @override
+  String get settingsPitchStyleHint =>
+      'Klasični prikazuje cijeli teren. Imerzivni prati loptu izbliza, uz zumiranje.';
+
+  @override
   String get settingsPitchViewLabel => 'Zumiranje';
 
   @override
