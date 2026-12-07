@@ -5222,6 +5222,8 @@
   "st2VenuesRecent": "Последние домашние матчи",
   "st2VenuesNoRecent": "Домашних матчей ещё не было.",
   "st2VenueChosen": "ваш выбор",
+  "st2VenueAutomatic": "автоматически",
+  "st2BoardRiskAutomatic": "Стадиона без риска не нашлось, поэтому руководство не поставит вам это в вину.",
   "st2VenuesBoardTerm": "Руководство в этом цикле: {value}",
   "st2Friendly": "Товарищеский",
   "st2Competitive": "Официальный",

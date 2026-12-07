@@ -21087,6 +21087,13 @@ class AppLocalizationsHr extends AppLocalizations {
   String get st2VenueChosen => 'vaš izbor';
 
   @override
+  String get st2VenueAutomatic => 'automatski';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Nije bilo stadiona bez rizika, pa vam uprava ovo neće zamjeriti.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Uprava u ovom ciklusu: $value';
   }

@@ -20651,6 +20651,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get st2VenueChosen => 'आपकी पसंद';
 
   @override
+  String get st2VenueAutomatic => 'स्वचालित';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'कोई जोखिम-रहित स्टेडियम उपलब्ध नहीं था, इसलिए बोर्ड इसे आपके खिलाफ़ नहीं गिनेगा।';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'इस चक्र में प्रबंधन: $value';
   }

@@ -20854,6 +20854,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get st2VenueChosen => 'tua scelta';
 
   @override
+  String get st2VenueAutomatic => 'automatico';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Non c\'era nessuno stadio senza rischi, quindi la dirigenza non te lo rinfaccerà.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Dirigenza in questo ciclo: $value';
   }

@@ -5222,6 +5222,8 @@
   "st2VenuesRecent": "Ultimele meciuri de acasă",
   "st2VenuesNoRecent": "Niciun meci jucat acasă încă.",
   "st2VenueChosen": "alegerea ta",
+  "st2VenueAutomatic": "automat",
+  "st2BoardRiskAutomatic": "Nu exista niciun stadion fără risc, așa că acesta nu vă va fi reproșat.",
   "st2VenuesBoardTerm": "Conducerea în acest ciclu: {value}",
   "st2Friendly": "Amical",
   "st2Competitive": "Oficial",

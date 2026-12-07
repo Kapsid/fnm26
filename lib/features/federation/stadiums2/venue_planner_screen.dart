@@ -264,10 +264,12 @@ class VenuePlannerScreen extends ConsumerWidget {
       m.fixture,
       conf: v.nation?.confederation,
     );
-    final sub = StringBuffer(
-      '${l.st2VenueSub(g.stadium.city, formatSeats(l, d.seats))} ${l.st2Seats}',
-    );
-    if (s.chosen) sub.write(' · ${l.st2VenueChosen}');
+    // Whether he picked the ground or it is the automatic one, on every
+    // match: nothing is set for him unannounced.
+    final sub =
+        '${l.st2VenueSub(g.stadium.city, formatSeats(l, d.seats))} '
+        '${l.st2Seats} · '
+        '${s.chosen ? l.st2VenueChosen : l.st2VenueAutomatic}';
     return StadiumCard(
       key: matchKey(m.fixture.id),
       border: m.fixture.id == fixtureId
@@ -334,7 +336,7 @@ class VenuePlannerScreen extends ConsumerWidget {
                       ),
                     ),
                     Text(
-                      sub.toString(),
+                      sub,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.labelSmall.copyWith(

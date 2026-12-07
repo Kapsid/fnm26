@@ -5222,6 +5222,8 @@
   "st2VenuesRecent": "Seneste hjemmekampe",
   "st2VenuesNoRecent": "Ingen hjemmekamp spillet endnu.",
   "st2VenueChosen": "dit valg",
+  "st2VenueAutomatic": "automatisk",
+  "st2BoardRiskAutomatic": "Der var intet stadion uden risiko, så bestyrelsen vil ikke holde dette imod dig.",
   "st2VenuesBoardTerm": "Ledelsen i denne cyklus: {value}",
   "st2Friendly": "Venskabskamp",
   "st2Competitive": "Turneringskamp",

@@ -12,14 +12,14 @@ import 'package:fnm/features/federation/stadiums2_providers.dart';
 
 import '../helpers/seeded_save.dart';
 
-/// A scan over seeded saves (a big nation, a mid one, two small ones):
+/// A scan over seeded saves (big nations, a mid one, small ones):
 /// every ground of every home match ahead, checked for the illogical cases
 /// the owner found (2026-12-07). With `VENUE_SCAN=1` it also prints the
 /// table: seats, interest, crowd, fill, atmosphere, reach, gate, condition,
 /// tag (`*` the ground the match is set for).
 void main() {
   final print_ = Platform.environment['VENUE_SCAN'] == '1';
-  for (final code in const ['ENG', 'CZE', 'MLT', 'ISL']) {
+  for (final code in const ['ENG', 'CZE', 'MLT', 'ISL', 'ESP', 'FRO']) {
     testWidgets('venue verdicts make sense for $code', (tester) async {
       final id = realNations.where((n) => n.code == code).firstOrNull?.id;
       if (id == null) return;
@@ -48,6 +48,43 @@ void main() {
             '$code ${m.fixture.round} vs ${v.opponent?.code}'
             '#${v.opponent?.ranking}',
           );
+          // Nobody picked a ground in a fresh save: the match is set for the
+          // automatic one, and that is never a risk while a ground that is
+          // not one exists. Every option names the same automatic ground,
+          // and it is not "chosen".
+          final auto = v.options.first.automatic.ref;
+          expect(v.current, auto, reason: '$code ${m.fixture.id}');
+          for (final o in v.options) {
+            expect(o.automatic.ref, auto);
+            expect(o.chosen, o.ground.ref != auto);
+          }
+          final autoOption = v.options.firstWhere((o) => o.ground.ref == auto);
+          if (v.options.any((o) => o.risk == VenueRisk.none)) {
+            expect(
+              autoOption.risk,
+              VenueRisk.none,
+              reason:
+                  '$code ${m.fixture.id}: automatic '
+                  '${autoOption.ground.stadium.name} is a risk',
+            );
+          } else {
+            // Every ground a risk: the national stadium, and the board
+            // holds nothing against it.
+            expect(autoOption.ground.national, isTrue);
+            expect(
+              VenueVerdict.board((
+                tag: autoOption.tag,
+                chosen: autoOption.chosen,
+                fill: 0.9,
+                price: autoOption.price,
+                scored: 0,
+                conceded: 1,
+                badRun: false,
+                date: v.fixture.date,
+              )),
+              0,
+            );
+          }
           for (final o in v.options) {
             final d = o.demand;
             final what = '$code ${m.fixture.id} ${o.ground.stadium.name}';

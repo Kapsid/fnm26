@@ -21084,6 +21084,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get st2VenueChosen => 'ваш вибір';
 
   @override
+  String get st2VenueAutomatic => 'автоматично';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Стадіону без ризику не знайшлося, тож керівництво не ставитиме вам це на карб.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Керівництво в цьому циклі: $value';
   }

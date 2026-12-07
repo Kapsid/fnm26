@@ -5222,6 +5222,8 @@
   "st2VenuesRecent": "Mga huling home match",
   "st2VenuesNoRecent": "Wala pang nalalarong home match.",
   "st2VenueChosen": "pinili mo",
+  "st2VenueAutomatic": "awtomatiko",
+  "st2BoardRiskAutomatic": "Walang istadyum na walang panganib, kaya hindi ito isisisi sa iyo ng lupon.",
   "st2VenuesBoardTerm": "Pamunuan ngayong cycle: {value}",
   "st2Friendly": "Friendly",
   "st2Competitive": "Opisyal",

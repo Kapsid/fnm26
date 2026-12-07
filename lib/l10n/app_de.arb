@@ -5222,6 +5222,8 @@
   "st2VenuesRecent": "Letzte Heimspiele",
   "st2VenuesNoRecent": "Noch kein Heimspiel ausgetragen.",
   "st2VenueChosen": "Ihre Wahl",
+  "st2VenueAutomatic": "automatisch",
+  "st2BoardRiskAutomatic": "Es gab kein Stadion ohne Risiko, daher wird der Vorstand Ihnen dieses nicht anlasten.",
   "st2VenuesBoardTerm": "Vorstand in diesem Zyklus: {value}",
   "st2Friendly": "Testspiel",
   "st2Competitive": "Pflichtspiel",

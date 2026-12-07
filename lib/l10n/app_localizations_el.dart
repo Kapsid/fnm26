@@ -20862,6 +20862,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get st2VenueChosen => 'δική σας επιλογή';
 
   @override
+  String get st2VenueAutomatic => 'αυτόματα';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Δεν υπήρχε γήπεδο χωρίς ρίσκο, οπότε η διοίκηση δεν θα σας το χρεώσει.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Διοίκηση σε αυτόν τον κύκλο: $value';
   }

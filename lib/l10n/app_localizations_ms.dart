@@ -20726,6 +20726,13 @@ class AppLocalizationsMs extends AppLocalizations {
   String get st2VenueChosen => 'pilihan anda';
 
   @override
+  String get st2VenueAutomatic => 'automatik';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Tiada stadium tanpa risiko, jadi lembaga tidak akan mengira ini terhadap anda.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Pengurusan kitaran ini: $value';
   }

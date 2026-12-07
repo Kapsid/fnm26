@@ -20784,6 +20784,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get st2VenueChosen => 'pinili mo';
 
   @override
+  String get st2VenueAutomatic => 'awtomatiko';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Walang istadyum na walang panganib, kaya hindi ito isisisi sa iyo ng lupon.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Pamunuan ngayong cycle: $value';
   }

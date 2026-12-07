@@ -5222,6 +5222,8 @@
   "st2VenuesRecent": "최근 홈 경기",
   "st2VenuesNoRecent": "아직 치른 홈 경기가 없다.",
   "st2VenueChosen": "직접 선택",
+  "st2VenueAutomatic": "자동",
+  "st2BoardRiskAutomatic": "위험 없는 경기장이 없었으므로 이사회는 이 일을 당신 책임으로 묻지 않습니다.",
   "st2VenuesBoardTerm": "이번 주기 수뇌부: {value}",
   "st2Friendly": "친선 경기",
   "st2Competitive": "공식 경기",

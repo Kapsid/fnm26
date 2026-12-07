@@ -20659,6 +20659,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get st2VenueChosen => 'pilihan Anda';
 
   @override
+  String get st2VenueAutomatic => 'otomatis';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Tidak ada stadion tanpa risiko, jadi dewan tidak akan memperhitungkan ini padamu.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Pengurus siklus ini: $value';
   }

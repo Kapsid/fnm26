@@ -5222,6 +5222,8 @@
   "st2VenuesRecent": "Poslední domácí zápasy",
   "st2VenuesNoRecent": "Zatím se nehrál žádný domácí zápas.",
   "st2VenueChosen": "vaše volba",
+  "st2VenueAutomatic": "automaticky",
+  "st2BoardRiskAutomatic": "Žádný stadion bez rizika nebyl k dispozici, takže vám to vedení vyčítat nebude.",
   "st2VenuesBoardTerm": "Vedení v tomto cyklu: {value}",
   "st2Friendly": "Přátelský",
   "st2Competitive": "Soutěžní",

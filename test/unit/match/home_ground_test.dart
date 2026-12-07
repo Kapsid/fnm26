@@ -94,6 +94,41 @@ void main() {
     }
   });
 
+  test('the rotation order starts at its pick, then its pool, then the '
+      'rest', () {
+    final national = englandGrounds.first;
+    for (var id = 1; id <= 30; id++) {
+      for (final round in const [null, 'FRIENDLY']) {
+        final f = _fixture(home: england, id: id, round: round);
+        final pick = HomeGround.pick(
+          candidates: englandGrounds,
+          national: national,
+          fixture: f,
+          seed: 7,
+          bigMatch: false,
+        );
+        final order = HomeGround.rotationOrder(
+          candidates: englandGrounds,
+          national: national,
+          fixture: f,
+          seed: 7,
+          bigMatch: false,
+        );
+        expect(order.first, pick);
+        expect(order.toSet().length, order.length);
+        expect(order.toSet(), englandGrounds.toSet());
+        final pool = round == null
+            ? HomeGround.competitivePool
+            : HomeGround.friendlyPool;
+        expect(
+          order.take(pool).toSet(),
+          englandGrounds.take(pool).toSet(),
+          reason: 'fixture $id',
+        );
+      }
+    }
+  });
+
   test('home qualifiers rotate over the three biggest grounds', () {
     final used = _citiesOver(england);
     expect(used.length, greaterThan(1));

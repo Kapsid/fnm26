@@ -31942,6 +31942,14 @@
   "@st2VenueChosen": {
     "description": "Stadiums 1.2.0: venue planner, after a ground's city and seats: the manager picked this ground himself (not the automatic one)."
   },
+  "st2VenueAutomatic": "automatic",
+  "@st2VenueAutomatic": {
+    "description": "Stadiums 1.2.0: venue planner, after a ground's city and seats: the match is set for the automatic ground (the manager has not picked one)."
+  },
+  "st2BoardRiskAutomatic": "No ground without a risk was available, so the board will not hold this one against you.",
+  "@st2BoardRiskAutomatic": {
+    "description": "Stadiums 1.2.0: the board's line on the automatic ground when every ground is a risk: it does not count against the manager."
+  },
   "st2VenuesBoardTerm": "Board this cycle: {value}",
   "@st2VenuesBoardTerm": {
     "description": "Stadiums 1.2.0: venue planner, the board's stadium term so far this cycle; value is a signed number such as +2.",

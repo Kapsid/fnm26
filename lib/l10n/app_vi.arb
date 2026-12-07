@@ -5222,6 +5222,8 @@
   "st2VenuesRecent": "Các trận sân nhà gần đây",
   "st2VenuesNoRecent": "Chưa có trận sân nhà nào.",
   "st2VenueChosen": "bạn chọn",
+  "st2VenueAutomatic": "tự động",
+  "st2BoardRiskAutomatic": "Không có sân nào không rủi ro, nên ban lãnh đạo sẽ không tính việc này cho bạn.",
   "st2VenuesBoardTerm": "Ban lãnh đạo chu kỳ này: {value}",
   "st2Friendly": "Giao hữu",
   "st2Competitive": "Chính thức",

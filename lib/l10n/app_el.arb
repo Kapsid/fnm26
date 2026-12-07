@@ -5222,6 +5222,8 @@
   "st2VenuesRecent": "Τελευταίοι αγώνες εντός έδρας",
   "st2VenuesNoRecent": "Δεν έχει γίνει ακόμη αγώνας εντός έδρας.",
   "st2VenueChosen": "δική σας επιλογή",
+  "st2VenueAutomatic": "αυτόματα",
+  "st2BoardRiskAutomatic": "Δεν υπήρχε γήπεδο χωρίς ρίσκο, οπότε η διοίκηση δεν θα σας το χρεώσει.",
   "st2VenuesBoardTerm": "Διοίκηση σε αυτόν τον κύκλο: {value}",
   "st2Friendly": "Φιλικό",
   "st2Competitive": "Επίσημο",

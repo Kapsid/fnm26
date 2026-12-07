@@ -20908,6 +20908,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get st2VenueChosen => 'Ihre Wahl';
 
   @override
+  String get st2VenueAutomatic => 'automatisch';
+
+  @override
+  String get st2BoardRiskAutomatic =>
+      'Es gab kein Stadion ohne Risiko, daher wird der Vorstand Ihnen dieses nicht anlasten.';
+
+  @override
   String st2VenuesBoardTerm(String value) {
     return 'Vorstand in diesem Zyklus: $value';
   }
