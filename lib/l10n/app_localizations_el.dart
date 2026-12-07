@@ -22098,4 +22098,126 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get classicStageGroup => 'Όμιλος';
+
+  @override
+  String get ftourHeading => 'Φιλικό τουρνουά';
+
+  @override
+  String get ftourHostIntro =>
+      'Προσκαλέστε τρεις ομάδες σε όμιλο στο γήπεδό σας: τρεις αγωνιστικές σε ένα παράθυρο, όλοι οι αγώνες φιλικοί.';
+
+  @override
+  String get ftourHostButton => 'Διοργάνωση τουρνουά';
+
+  @override
+  String get ftourDueBody =>
+      'Φέτος είναι η σειρά της επόμενης διοργάνωσης. Διοργανώστε την, παραλείψτε την ή τερματίστε τη σειρά.';
+
+  @override
+  String get ftourHold => 'Διοργάνωση';
+
+  @override
+  String get ftourSkip => 'Παράλειψη διοργάνωσης';
+
+  @override
+  String get ftourEnd => 'Τέλος σειράς';
+
+  @override
+  String get ftourYours => 'Τα τουρνουά σας';
+
+  @override
+  String get ftourOneOff => 'Μία φορά';
+
+  @override
+  String ftourEveryYears(int years) {
+    return 'Κάθε $years χρόνια';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Επόμενο: $year';
+  }
+
+  @override
+  String get ftourEnded => 'Η σειρά έληξε';
+
+  @override
+  String get ftourSheetTitle => 'Νέο φιλικό τουρνουά';
+
+  @override
+  String get ftourName => 'Όνομα';
+
+  @override
+  String get ftourWindow => 'Παράθυρο';
+
+  @override
+  String get ftourFormat => 'Μορφή';
+
+  @override
+  String get ftourInvitations => 'Προσκλήσεις';
+
+  @override
+  String get ftourOpen => 'Ανοιχτό';
+
+  @override
+  String get ftourManual => 'Επιλογή ομάδων';
+
+  @override
+  String get ftourContinent => 'Ήπειρος';
+
+  @override
+  String get ftourAnyContinent => 'Οποιαδήποτε';
+
+  @override
+  String get ftourField => 'Συμμετέχοντες';
+
+  @override
+  String get ftourHostTag => 'Διοργανωτής';
+
+  @override
+  String get ftourAccepted => 'Δέχτηκε';
+
+  @override
+  String get ftourDeclined => 'Αρνήθηκε';
+
+  @override
+  String get ftourNoField =>
+      'Δεν υπάρχουν αρκετές ελεύθερες ομάδες σε αυτό το παράθυρο.';
+
+  @override
+  String get ftourCreate => 'Δημιουργία τουρνουά';
+
+  @override
+  String get ftourStandings => 'Βαθμολογία';
+
+  @override
+  String get ftourHistory => 'Ιστορικό';
+
+  @override
+  String get ftourNoHistory => 'Δεν έχει διεξαχθεί ακόμη καμία διοργάνωση.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Νικητής: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Πρώτος σκόρερ: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Η ομάδα σας: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'Επιβεβαίωση: $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'Διοργάνωση $year: διοργάνωση, παράλειψη ή τέλος της σειράς';
+  }
 }

@@ -30,13 +30,23 @@ class _FriendliesTabletLayout extends ConsumerWidget {
         data: (plan) {
           if (plan == null) {
             return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.xl),
-                child: PrimaryButton(
-                  label: l.friendliesContinue,
-                  icon: Icons.check_rounded,
-                  onPressed: () =>
-                      context.go('${Routes.hub}?careerId=$careerId'),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(AppSpacing.xl),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      FriendlyTournamentPanel(careerId: careerId, plan: null),
+                      PrimaryButton(
+                        label: l.friendliesContinue,
+                        icon: Icons.check_rounded,
+                        onPressed: () =>
+                            context.go('${Routes.hub}?careerId=$careerId'),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );
@@ -142,11 +152,17 @@ class _FriendliesTabletLayout extends ConsumerWidget {
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: SingleChildScrollView(
-                  child: ColumnFlow(
-                    minTileWidth: 260,
-                    maxColumns: 2,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      for (var i = 0; i < plan.windows.length; i++) card(i),
+                      FriendlyTournamentPanel(careerId: careerId, plan: plan),
+                      ColumnFlow(
+                        minTileWidth: 260,
+                        maxColumns: 2,
+                        children: [
+                          for (var i = 0; i < plan.windows.length; i++) card(i),
+                        ],
+                      ),
                     ],
                   ),
                 ),

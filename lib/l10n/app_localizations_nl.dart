@@ -22083,4 +22083,125 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get classicStageGroup => 'Groep';
+
+  @override
+  String get ftourHeading => 'Oefentoernooi';
+
+  @override
+  String get ftourHostIntro =>
+      'Nodig drie landen uit voor een groep in je eigen stadion: drie speelrondes in één interlandperiode, elke wedstrijd een oefenduel.';
+
+  @override
+  String get ftourHostButton => 'Toernooi organiseren';
+
+  @override
+  String get ftourDueBody =>
+      'Dit jaar is de volgende editie. Organiseer haar, sla haar over of stop met de reeks.';
+
+  @override
+  String get ftourHold => 'Organiseren';
+
+  @override
+  String get ftourSkip => 'Editie overslaan';
+
+  @override
+  String get ftourEnd => 'Reeks beëindigen';
+
+  @override
+  String get ftourYours => 'Jouw toernooien';
+
+  @override
+  String get ftourOneOff => 'Eenmalig';
+
+  @override
+  String ftourEveryYears(int years) {
+    return 'Elke $years jaar';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Volgende: $year';
+  }
+
+  @override
+  String get ftourEnded => 'Reeks beëindigd';
+
+  @override
+  String get ftourSheetTitle => 'Nieuw oefentoernooi';
+
+  @override
+  String get ftourName => 'Naam';
+
+  @override
+  String get ftourWindow => 'Periode';
+
+  @override
+  String get ftourFormat => 'Opzet';
+
+  @override
+  String get ftourInvitations => 'Uitnodigingen';
+
+  @override
+  String get ftourOpen => 'Open';
+
+  @override
+  String get ftourManual => 'Landen kiezen';
+
+  @override
+  String get ftourContinent => 'Continent';
+
+  @override
+  String get ftourAnyContinent => 'Alle';
+
+  @override
+  String get ftourField => 'Deelnemers';
+
+  @override
+  String get ftourHostTag => 'Gastheer';
+
+  @override
+  String get ftourAccepted => 'Geaccepteerd';
+
+  @override
+  String get ftourDeclined => 'Afgeslagen';
+
+  @override
+  String get ftourNoField => 'Er zijn in deze periode niet genoeg landen vrij.';
+
+  @override
+  String get ftourCreate => 'Toernooi aanmaken';
+
+  @override
+  String get ftourStandings => 'Stand';
+
+  @override
+  String get ftourHistory => 'Geschiedenis';
+
+  @override
+  String get ftourNoHistory => 'Nog geen editie gespeeld.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Winnaar: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Topscorer: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Jouw ploeg: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'Bevestig: $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'Editie $year: organiseren, overslaan of de reeks beëindigen';
+  }
 }

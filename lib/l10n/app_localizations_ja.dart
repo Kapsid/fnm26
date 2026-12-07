@@ -21191,4 +21191,123 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get classicStageGroup => 'グループ';
+
+  @override
+  String get ftourHeading => '親善トーナメント';
+
+  @override
+  String get ftourHostIntro => '3チームをホームスタジアムのグループに招待：1つのウィンドウで3節、全試合が親善試合です。';
+
+  @override
+  String get ftourHostButton => 'トーナメントを開催';
+
+  @override
+  String get ftourDueBody => '今年は次回大会の年です。開催、見送り、またはシリーズ終了を選んでください。';
+
+  @override
+  String get ftourHold => '開催する';
+
+  @override
+  String get ftourSkip => '今回を見送る';
+
+  @override
+  String get ftourEnd => 'シリーズを終了';
+
+  @override
+  String get ftourYours => 'あなたの大会';
+
+  @override
+  String get ftourOneOff => '単発';
+
+  @override
+  String ftourEveryYears(int years) {
+    return '$years年ごと';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return '次回：$year';
+  }
+
+  @override
+  String get ftourEnded => 'シリーズ終了';
+
+  @override
+  String get ftourSheetTitle => '新しい親善トーナメント';
+
+  @override
+  String get ftourName => '名前';
+
+  @override
+  String get ftourWindow => 'ウィンドウ';
+
+  @override
+  String get ftourFormat => '形式';
+
+  @override
+  String get ftourInvitations => '招待';
+
+  @override
+  String get ftourOpen => 'オープン';
+
+  @override
+  String get ftourManual => 'チームを選ぶ';
+
+  @override
+  String get ftourContinent => '大陸';
+
+  @override
+  String get ftourAnyContinent => '指定なし';
+
+  @override
+  String get ftourField => '参加チーム';
+
+  @override
+  String get ftourHostTag => '主催';
+
+  @override
+  String get ftourAccepted => '承諾';
+
+  @override
+  String get ftourDeclined => '辞退';
+
+  @override
+  String get ftourNoField => 'このウィンドウでは空いているチームが足りません。';
+
+  @override
+  String get ftourCreate => '大会を作成';
+
+  @override
+  String get ftourStandings => '順位表';
+
+  @override
+  String get ftourHistory => '歴史';
+
+  @override
+  String get ftourNoHistory => 'まだ開催された大会はありません。';
+
+  @override
+  String ftourWinner(String nation) {
+    return '優勝：$nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return '得点王：$player（$goals）';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'あなたのチーム：$position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return '$nameを確認';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return '$year年大会：開催、見送り、またはシリーズ終了';
+  }
 }

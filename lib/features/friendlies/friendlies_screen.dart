@@ -10,10 +10,16 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/nation_label.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/friendly_invites.dart';
+import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
+import 'package:fnm/domain/services/profanity/profanity_filter.dart';
 import 'package:fnm/features/friendlies/friendlies_providers.dart';
+import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -21,6 +27,7 @@ import 'package:go_router/go_router.dart';
 
 part 'friendlies_tablet_layout.dart';
 part 'friendly_invite_sheet.dart';
+part 'friendly_tournament_sheet.dart';
 
 /// Arrange up to three friendlies in the gap before the next competitive block.
 /// Pick an opponent for each window (or leave it free); confirming schedules
@@ -142,13 +149,25 @@ class _FriendliesScreenState extends ConsumerState<FriendliesScreen> {
         data: (plan) {
           if (plan == null) {
             return Center(
-              child: Padding(
+              child: SingleChildScrollView(
                 padding: const EdgeInsets.all(AppSpacing.xl),
-                child: PrimaryButton(
-                  label: l.friendliesContinue,
-                  icon: Icons.check_rounded,
-                  onPressed: () =>
-                      context.go('${Routes.hub}?careerId=${widget.careerId}'),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // His tournaments stay reachable with no window open.
+                    FriendlyTournamentPanel(
+                      careerId: widget.careerId,
+                      plan: null,
+                    ),
+                    PrimaryButton(
+                      label: l.friendliesContinue,
+                      icon: Icons.check_rounded,
+                      onPressed: () => context.go(
+                        '${Routes.hub}?careerId=${widget.careerId}',
+                      ),
+                    ),
+                  ],
                 ),
               ),
             );
@@ -201,6 +220,10 @@ class _FriendliesScreenState extends ConsumerState<FriendliesScreen> {
                     horizontal: AppSpacing.marginMobile,
                   ),
                   children: [
+                    FriendlyTournamentPanel(
+                      careerId: widget.careerId,
+                      plan: plan,
+                    ),
                     for (final (i, offered) in [
                       for (var i = 0; i < plan.windows.length; i++)
                         (

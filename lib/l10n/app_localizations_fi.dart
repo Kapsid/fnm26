@@ -22057,4 +22057,126 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get classicStageGroup => 'Lohko';
+
+  @override
+  String get ftourHeading => 'Ystävyysturnaus';
+
+  @override
+  String get ftourHostIntro =>
+      'Kutsu kolme joukkuetta lohkoon kotistadionillesi: kolme ottelupäivää yhdessä ikkunassa, kaikki ottelut ystävyysotteluita.';
+
+  @override
+  String get ftourHostButton => 'Järjestä turnaus';
+
+  @override
+  String get ftourDueBody =>
+      'Seuraava turnaus on tänä vuonna. Järjestä se, ohita se tai lopeta sarja.';
+
+  @override
+  String get ftourHold => 'Järjestä';
+
+  @override
+  String get ftourSkip => 'Ohita tämä kerta';
+
+  @override
+  String get ftourEnd => 'Lopeta sarja';
+
+  @override
+  String get ftourYours => 'Turnauksesi';
+
+  @override
+  String get ftourOneOff => 'Kertaluontoinen';
+
+  @override
+  String ftourEveryYears(int years) {
+    return '$years vuoden välein';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Seuraava: $year';
+  }
+
+  @override
+  String get ftourEnded => 'Sarja päättyi';
+
+  @override
+  String get ftourSheetTitle => 'Uusi ystävyysturnaus';
+
+  @override
+  String get ftourName => 'Nimi';
+
+  @override
+  String get ftourWindow => 'Ikkuna';
+
+  @override
+  String get ftourFormat => 'Muoto';
+
+  @override
+  String get ftourInvitations => 'Kutsut';
+
+  @override
+  String get ftourOpen => 'Avoin';
+
+  @override
+  String get ftourManual => 'Valitse joukkueet';
+
+  @override
+  String get ftourContinent => 'Maanosa';
+
+  @override
+  String get ftourAnyContinent => 'Mikä tahansa';
+
+  @override
+  String get ftourField => 'Osallistujat';
+
+  @override
+  String get ftourHostTag => 'Isäntä';
+
+  @override
+  String get ftourAccepted => 'Hyväksyi';
+
+  @override
+  String get ftourDeclined => 'Kieltäytyi';
+
+  @override
+  String get ftourNoField =>
+      'Tässä ikkunassa ei ole tarpeeksi vapaita joukkueita.';
+
+  @override
+  String get ftourCreate => 'Luo turnaus';
+
+  @override
+  String get ftourStandings => 'Sarjataulukko';
+
+  @override
+  String get ftourHistory => 'Historia';
+
+  @override
+  String get ftourNoHistory => 'Yhtään turnausta ei ole vielä pelattu.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Voittaja: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Paras maalintekijä: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Joukkueesi: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'Vahvista $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'Vuoden $year turnaus: järjestä, ohita tai lopeta sarja';
+  }
 }

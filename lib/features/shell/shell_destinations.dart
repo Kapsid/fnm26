@@ -139,7 +139,7 @@ const List<ShellDestination> shellDestinations = [
     section: ShellSection.competitions,
     icon: Icons.scoreboard,
     path: Routes.results,
-    alsoActiveOn: {Routes.friendlies},
+    alsoActiveOn: {Routes.friendlies, Routes.friendlyTournament},
   ),
   ShellDestination(
     id: ShellDestinationId.finances,

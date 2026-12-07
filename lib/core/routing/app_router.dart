@@ -50,6 +50,7 @@ import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart';
 import 'package:fnm/features/federation/stadiums2/venue_planner_screen.dart';
 import 'package:fnm/features/federation/youth_setup_screen.dart';
 import 'package:fnm/features/friendlies/friendlies_screen.dart';
+import 'package:fnm/features/friendlies/friendly_tournament_screen.dart';
 import 'package:fnm/features/friendlies/warm_up_offer_screen.dart';
 import 'package:fnm/features/home/home_screen.dart';
 import 'package:fnm/features/hub/board_objectives_screen.dart';
@@ -239,6 +240,10 @@ abstract final class Routes {
 
   /// Arrange friendlies for the current gap. Expects `?careerId=`.
   static const friendlies = '/friendlies';
+
+  /// A friendly tournament series: its latest edition and its history.
+  /// Expects `?careerId=&series=`.
+  static const friendlyTournament = '/friendly-tournament';
 
   /// End-of-cycle event: crowns the champion and starts the next cycle. Expects
   /// `?careerId=`.
@@ -1253,6 +1258,16 @@ final routerProvider = Provider<GoRouter>((ref) {
             ) ??
             0;
         return FriendliesScreen(careerId: id);
+      },
+    ),
+    GoRoute(
+      path: Routes.friendlyTournament,
+      builder: (context, state) {
+        final q = state.uri.queryParameters;
+        return FriendlyTournamentScreen(
+          careerId: int.tryParse(q['careerId'] ?? '') ?? 0,
+          seriesId: int.tryParse(q['series'] ?? '') ?? 0,
+        );
       },
     ),
     GoRoute(

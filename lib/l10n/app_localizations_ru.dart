@@ -22257,4 +22257,125 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get classicStageGroup => 'Группа';
+
+  @override
+  String get ftourHeading => 'Товарищеский турнир';
+
+  @override
+  String get ftourHostIntro =>
+      'Пригласите три сборные в группу на своём стадионе: три тура в одно окно, все матчи товарищеские.';
+
+  @override
+  String get ftourHostButton => 'Провести турнир';
+
+  @override
+  String get ftourDueBody =>
+      'В этом году очередной розыгрыш. Проведите его, пропустите или завершите серию.';
+
+  @override
+  String get ftourHold => 'Провести';
+
+  @override
+  String get ftourSkip => 'Пропустить розыгрыш';
+
+  @override
+  String get ftourEnd => 'Завершить серию';
+
+  @override
+  String get ftourYours => 'Ваши турниры';
+
+  @override
+  String get ftourOneOff => 'Разовый';
+
+  @override
+  String ftourEveryYears(int years) {
+    return 'Раз в $years года';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Следующий: $year';
+  }
+
+  @override
+  String get ftourEnded => 'Серия завершена';
+
+  @override
+  String get ftourSheetTitle => 'Новый товарищеский турнир';
+
+  @override
+  String get ftourName => 'Название';
+
+  @override
+  String get ftourWindow => 'Окно';
+
+  @override
+  String get ftourFormat => 'Формат';
+
+  @override
+  String get ftourInvitations => 'Приглашения';
+
+  @override
+  String get ftourOpen => 'Открытые';
+
+  @override
+  String get ftourManual => 'Выбрать соперников';
+
+  @override
+  String get ftourContinent => 'Континент';
+
+  @override
+  String get ftourAnyContinent => 'Любой';
+
+  @override
+  String get ftourField => 'Участники';
+
+  @override
+  String get ftourHostTag => 'Хозяин';
+
+  @override
+  String get ftourAccepted => 'Принял';
+
+  @override
+  String get ftourDeclined => 'Отказался';
+
+  @override
+  String get ftourNoField => 'В этом окне недостаточно свободных сборных.';
+
+  @override
+  String get ftourCreate => 'Создать турнир';
+
+  @override
+  String get ftourStandings => 'Таблица';
+
+  @override
+  String get ftourHistory => 'История';
+
+  @override
+  String get ftourNoHistory => 'Ещё не сыграно ни одного розыгрыша.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Победитель: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Лучший бомбардир: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Ваша команда: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'Подтвердите: $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'Розыгрыш $year: провести, пропустить или завершить серию';
+  }
 }

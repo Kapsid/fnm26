@@ -22343,4 +22343,126 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get classicStageGroup => 'Група';
+
+  @override
+  String get ftourHeading => 'Пријатељски турнир';
+
+  @override
+  String get ftourHostIntro =>
+      'Позовите три репрезентације у групу на свом стадиону: три кола у једном термину, свака утакмица пријатељска.';
+
+  @override
+  String get ftourHostButton => 'Организуј турнир';
+
+  @override
+  String get ftourDueBody =>
+      'Ове године је на реду ново издање. Организујте га, прескочите или завршите серију.';
+
+  @override
+  String get ftourHold => 'Организуј';
+
+  @override
+  String get ftourSkip => 'Прескочи издање';
+
+  @override
+  String get ftourEnd => 'Заврши серију';
+
+  @override
+  String get ftourYours => 'Ваши турнири';
+
+  @override
+  String get ftourOneOff => 'Једнократни';
+
+  @override
+  String ftourEveryYears(int years) {
+    return 'Сваке $years године';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Следећи: $year';
+  }
+
+  @override
+  String get ftourEnded => 'Серија завршена';
+
+  @override
+  String get ftourSheetTitle => 'Нови пријатељски турнир';
+
+  @override
+  String get ftourName => 'Назив';
+
+  @override
+  String get ftourWindow => 'Термин';
+
+  @override
+  String get ftourFormat => 'Формат';
+
+  @override
+  String get ftourInvitations => 'Позиви';
+
+  @override
+  String get ftourOpen => 'Отворено';
+
+  @override
+  String get ftourManual => 'Изабери противнике';
+
+  @override
+  String get ftourContinent => 'Континент';
+
+  @override
+  String get ftourAnyContinent => 'Било који';
+
+  @override
+  String get ftourField => 'Учесници';
+
+  @override
+  String get ftourHostTag => 'Домаћин';
+
+  @override
+  String get ftourAccepted => 'Прихватио';
+
+  @override
+  String get ftourDeclined => 'Одбио';
+
+  @override
+  String get ftourNoField =>
+      'У овом термину нема довољно слободних репрезентација.';
+
+  @override
+  String get ftourCreate => 'Направи турнир';
+
+  @override
+  String get ftourStandings => 'Табела';
+
+  @override
+  String get ftourHistory => 'Историја';
+
+  @override
+  String get ftourNoHistory => 'Још није одиграно ниједно издање.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Победник: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Најбољи стрелац: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Ваш тим: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'Потврдите: $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'Издање $year: организовати, прескочити или завршити серију';
+  }
 }

@@ -22360,4 +22360,125 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get classicStageGroup => 'Skupina';
+
+  @override
+  String get ftourHeading => 'Přátelský turnaj';
+
+  @override
+  String get ftourHostIntro =>
+      'Pozvěte tři týmy do skupiny na vlastním stadionu: tři hrací dny v jednom okně, každý zápas přátelský.';
+
+  @override
+  String get ftourHostButton => 'Uspořádat turnaj';
+
+  @override
+  String get ftourDueBody =>
+      'Letos je na řadě další ročník. Uspořádejte ho, vynechte, nebo sérii ukončete.';
+
+  @override
+  String get ftourHold => 'Uspořádat';
+
+  @override
+  String get ftourSkip => 'Vynechat ročník';
+
+  @override
+  String get ftourEnd => 'Ukončit sérii';
+
+  @override
+  String get ftourYours => 'Vaše turnaje';
+
+  @override
+  String get ftourOneOff => 'Jednorázový';
+
+  @override
+  String ftourEveryYears(int years) {
+    return 'Každé $years roky';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Další: $year';
+  }
+
+  @override
+  String get ftourEnded => 'Série ukončena';
+
+  @override
+  String get ftourSheetTitle => 'Nový přátelský turnaj';
+
+  @override
+  String get ftourName => 'Název';
+
+  @override
+  String get ftourWindow => 'Okno';
+
+  @override
+  String get ftourFormat => 'Formát';
+
+  @override
+  String get ftourInvitations => 'Pozvánky';
+
+  @override
+  String get ftourOpen => 'Otevřené';
+
+  @override
+  String get ftourManual => 'Vybrat soupeře';
+
+  @override
+  String get ftourContinent => 'Kontinent';
+
+  @override
+  String get ftourAnyContinent => 'Libovolný';
+
+  @override
+  String get ftourField => 'Účastníci';
+
+  @override
+  String get ftourHostTag => 'Pořadatel';
+
+  @override
+  String get ftourAccepted => 'Přijal';
+
+  @override
+  String get ftourDeclined => 'Odmítl';
+
+  @override
+  String get ftourNoField => 'V tomto okně nemá volno dost týmů.';
+
+  @override
+  String get ftourCreate => 'Vytvořit turnaj';
+
+  @override
+  String get ftourStandings => 'Tabulka';
+
+  @override
+  String get ftourHistory => 'Historie';
+
+  @override
+  String get ftourNoHistory => 'Zatím se neodehrál žádný ročník.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Vítěz: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Nejlepší střelec: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Váš tým: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'Potvrďte turnaj $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'Ročník $year: uspořádat, vynechat, nebo ukončit sérii';
+  }
 }

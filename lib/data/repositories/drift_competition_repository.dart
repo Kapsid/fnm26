@@ -15,6 +15,7 @@ import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/cycle_finish.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
+import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/real_history.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
@@ -864,6 +865,164 @@ class DriftCompetitionRepository implements CompetitionRepository {
         );
       }
     });
+  }
+
+  // --- Friendly tournaments ------------------------------------------------
+
+  /// A friendly competition that is a friendly tournament's: its series id
+  /// in `edition` (plain friendlies are 0).
+  Expression<bool> _friendlyTournamentRow($CompetitionsTable t, int careerId) =>
+      t.careerId.equals(careerId) &
+      t.kind.equalsValue(CompetitionKind.friendly) &
+      t.edition.isBiggerThanValue(0);
+
+  @override
+  Future<int> saveFriendlyTournamentSeries(
+    int careerId, {
+    required String stored,
+    int? seriesId,
+  }) async {
+    if (seriesId != null) {
+      await (_db.update(_db.competitions)..where(
+            (t) =>
+                _friendlyTournamentRow(t, careerId) &
+                t.cycle.equals(FriendlyTournaments.seriesCycle) &
+                t.edition.equals(seriesId),
+          ))
+          .write(CompetitionsCompanion(name: Value(stored)));
+      return seriesId;
+    }
+    final existing = await friendlyTournamentSeries(careerId);
+    final id = existing.fold(0, (m, s) => s.id > m ? s.id : m) + 1;
+    await _db
+        .into(_db.competitions)
+        .insert(
+          CompetitionsCompanion.insert(
+            careerId: careerId,
+            confederation: Confederation.northAmerica, // unused, as friendlies
+            name: stored,
+            kind: const Value(CompetitionKind.friendly),
+            cycle: const Value(FriendlyTournaments.seriesCycle),
+            edition: Value(id),
+          ),
+        );
+    return id;
+  }
+
+  @override
+  Future<List<({int id, String stored})>> friendlyTournamentSeries(
+    int careerId,
+  ) async {
+    final rows =
+        await (_db.select(_db.competitions)
+              ..where(
+                (t) =>
+                    _friendlyTournamentRow(t, careerId) &
+                    t.cycle.equals(FriendlyTournaments.seriesCycle),
+              )
+              ..orderBy([(t) => OrderingTerm(expression: t.edition)]))
+            .get();
+    return [for (final r in rows) (id: r.edition, stored: r.name)];
+  }
+
+  @override
+  Future<int> saveFriendlyTournamentEdition({
+    required int careerId,
+    required int cycle,
+    required int seriesId,
+    required String name,
+    required List<({DateTime date, int matchday, int homeId, int awayId})>
+    games,
+  }) async {
+    final compId = await _db
+        .into(_db.competitions)
+        .insert(
+          CompetitionsCompanion.insert(
+            careerId: careerId,
+            confederation: Confederation.northAmerica, // unused, as friendlies
+            name: name,
+            kind: const Value(CompetitionKind.friendly),
+            cycle: Value(cycle),
+            edition: Value(seriesId),
+          ),
+        );
+    await _db.batch((b) {
+      for (final g in games) {
+        b.insert(
+          _db.fixtures,
+          FixturesCompanion.insert(
+            careerId: careerId,
+            competitionId: compId,
+            matchday: g.matchday,
+            date: g.date,
+            homeNationId: g.homeId,
+            awayNationId: g.awayId,
+            round: const Value(Rounds.friendly),
+          ),
+        );
+      }
+    });
+    return compId;
+  }
+
+  @override
+  Future<
+    List<
+      ({
+        int competitionId,
+        int seriesId,
+        String name,
+        int cycle,
+        List<Fixture> fixtures,
+      })
+    >
+  >
+  friendlyTournamentEditions(int careerId) async {
+    final comps =
+        await (_db.select(_db.competitions)
+              ..where(
+                (t) =>
+                    _friendlyTournamentRow(t, careerId) &
+                    t.cycle.isBiggerOrEqualValue(0),
+              )
+              ..orderBy([(t) => OrderingTerm(expression: t.id)]))
+            .get();
+    if (comps.isEmpty) return const [];
+    final fixtures =
+        await (_db.select(_db.fixtures)
+              ..where(
+                (t) => t.competitionId.isIn([for (final c in comps) c.id]),
+              )
+              ..orderBy([
+                (t) => OrderingTerm(expression: t.matchday),
+                (t) => OrderingTerm(expression: t.date),
+                (t) => OrderingTerm(expression: t.id),
+              ]))
+            .get();
+    final byComp = <int, List<Fixture>>{};
+    for (final f in fixtures) {
+      (byComp[f.competitionId] ??= []).add(f.toDomain());
+    }
+    return [
+      for (final c in comps)
+        (
+          competitionId: c.id,
+          seriesId: c.edition,
+          name: c.name,
+          cycle: c.cycle,
+          fixtures: byComp[c.id] ?? const <Fixture>[],
+        ),
+    ];
+  }
+
+  @override
+  Future<List<ScorerTally>> scorersOfCompetitions(
+    int careerId,
+    Set<int> competitionIds,
+  ) async {
+    if (competitionIds.isEmpty) return const [];
+    return (await _scorerTally(careerId, competitionIds))
+      ..sort((a, b) => b.goals.compareTo(a.goals));
   }
 
   // --- World Cup finals -----------------------------------------------------

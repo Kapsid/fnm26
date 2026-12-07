@@ -22011,4 +22011,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get classicStageGroup => 'Group';
+
+  @override
+  String get ftourHeading => 'Friendly tournament';
+
+  @override
+  String get ftourHostIntro =>
+      'Invite three sides to a group at your home ground: three matchdays in one window, every game a friendly.';
+
+  @override
+  String get ftourHostButton => 'Host a tournament';
+
+  @override
+  String get ftourDueBody =>
+      'The next edition is due this year. Hold it, skip it or end the series.';
+
+  @override
+  String get ftourHold => 'Hold it';
+
+  @override
+  String get ftourSkip => 'Skip this edition';
+
+  @override
+  String get ftourEnd => 'End the series';
+
+  @override
+  String get ftourYours => 'Your tournaments';
+
+  @override
+  String get ftourOneOff => 'One-off';
+
+  @override
+  String ftourEveryYears(int years) {
+    return 'Every $years years';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Next: $year';
+  }
+
+  @override
+  String get ftourEnded => 'Series ended';
+
+  @override
+  String get ftourSheetTitle => 'New friendly tournament';
+
+  @override
+  String get ftourName => 'Name';
+
+  @override
+  String get ftourWindow => 'Window';
+
+  @override
+  String get ftourFormat => 'Format';
+
+  @override
+  String get ftourInvitations => 'Invitations';
+
+  @override
+  String get ftourOpen => 'Open';
+
+  @override
+  String get ftourManual => 'Pick sides';
+
+  @override
+  String get ftourContinent => 'Continent';
+
+  @override
+  String get ftourAnyContinent => 'Any';
+
+  @override
+  String get ftourField => 'Field';
+
+  @override
+  String get ftourHostTag => 'Host';
+
+  @override
+  String get ftourAccepted => 'Accepted';
+
+  @override
+  String get ftourDeclined => 'Declined';
+
+  @override
+  String get ftourNoField => 'Not enough sides are free in this window.';
+
+  @override
+  String get ftourCreate => 'Create tournament';
+
+  @override
+  String get ftourStandings => 'Standings';
+
+  @override
+  String get ftourHistory => 'History';
+
+  @override
+  String get ftourNoHistory => 'No edition has been played yet.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Winner: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Top scorer: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Your side: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'Confirm the $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'Edition $year: hold it, skip it or end the series';
+  }
 }

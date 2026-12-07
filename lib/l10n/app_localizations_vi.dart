@@ -21821,4 +21821,125 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get classicStageGroup => 'Bảng';
+
+  @override
+  String get ftourHeading => 'Giải giao hữu';
+
+  @override
+  String get ftourHostIntro =>
+      'Mời ba đội vào một bảng trên sân nhà: ba lượt trận trong một đợt, mọi trận đều là giao hữu.';
+
+  @override
+  String get ftourHostButton => 'Tổ chức giải';
+
+  @override
+  String get ftourDueBody =>
+      'Năm nay đến kỳ tiếp theo. Tổ chức, bỏ qua hoặc kết thúc chuỗi giải.';
+
+  @override
+  String get ftourHold => 'Tổ chức';
+
+  @override
+  String get ftourSkip => 'Bỏ qua kỳ này';
+
+  @override
+  String get ftourEnd => 'Kết thúc chuỗi giải';
+
+  @override
+  String get ftourYours => 'Giải của bạn';
+
+  @override
+  String get ftourOneOff => 'Một lần';
+
+  @override
+  String ftourEveryYears(int years) {
+    return '$years năm một lần';
+  }
+
+  @override
+  String ftourNext(int year) {
+    return 'Kỳ tới: $year';
+  }
+
+  @override
+  String get ftourEnded => 'Đã kết thúc';
+
+  @override
+  String get ftourSheetTitle => 'Giải giao hữu mới';
+
+  @override
+  String get ftourName => 'Tên';
+
+  @override
+  String get ftourWindow => 'Đợt';
+
+  @override
+  String get ftourFormat => 'Thể thức';
+
+  @override
+  String get ftourInvitations => 'Lời mời';
+
+  @override
+  String get ftourOpen => 'Mở';
+
+  @override
+  String get ftourManual => 'Chọn đội';
+
+  @override
+  String get ftourContinent => 'Châu lục';
+
+  @override
+  String get ftourAnyContinent => 'Bất kỳ';
+
+  @override
+  String get ftourField => 'Tham dự';
+
+  @override
+  String get ftourHostTag => 'Chủ nhà';
+
+  @override
+  String get ftourAccepted => 'Đồng ý';
+
+  @override
+  String get ftourDeclined => 'Từ chối';
+
+  @override
+  String get ftourNoField => 'Không đủ đội rảnh trong đợt này.';
+
+  @override
+  String get ftourCreate => 'Tạo giải';
+
+  @override
+  String get ftourStandings => 'Bảng xếp hạng';
+
+  @override
+  String get ftourHistory => 'Lịch sử';
+
+  @override
+  String get ftourNoHistory => 'Chưa có kỳ nào được thi đấu.';
+
+  @override
+  String ftourWinner(String nation) {
+    return 'Vô địch: $nation';
+  }
+
+  @override
+  String ftourTopScorer(String player, int goals) {
+    return 'Vua phá lưới: $player ($goals)';
+  }
+
+  @override
+  String ftourYourFinish(int position) {
+    return 'Đội của bạn: $position/4';
+  }
+
+  @override
+  String hubEventConfirmTournament(String name) {
+    return 'Xác nhận $name';
+  }
+
+  @override
+  String hubEventConfirmTournamentSub(int year) {
+    return 'Kỳ $year: tổ chức, bỏ qua hoặc kết thúc chuỗi giải';
+  }
 }

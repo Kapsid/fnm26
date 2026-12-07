@@ -474,6 +474,56 @@ abstract interface class CompetitionRepository {
     required List<({DateTime date, int opponentId, bool home})> friendlies,
   });
 
+  // --- Friendly tournaments (see FriendlyTournaments) ------------------------
+
+  /// Stores a friendly tournament series ([stored] is its encoded form) and
+  /// returns its id: a new one when [seriesId] is null, else [seriesId],
+  /// whose row is rewritten.
+  Future<int> saveFriendlyTournamentSeries(
+    int careerId, {
+    required String stored,
+    int? seriesId,
+  });
+
+  /// Every friendly tournament series of [careerId], by id: its encoded form.
+  Future<List<({int id, String stored})>> friendlyTournamentSeries(
+    int careerId,
+  );
+
+  /// Stores an edition of the series [seriesId] named [name] in [cycle]:
+  /// a friendly competition with [games] (round `FRIENDLY`). Returns its
+  /// competition id.
+  Future<int> saveFriendlyTournamentEdition({
+    required int careerId,
+    required int cycle,
+    required int seriesId,
+    required String name,
+    required List<({DateTime date, int matchday, int homeId, int awayId})>
+    games,
+  });
+
+  /// Every stored friendly tournament edition of [careerId], oldest first,
+  /// with its games.
+  Future<
+    List<
+      ({
+        int competitionId,
+        int seriesId,
+        String name,
+        int cycle,
+        List<Fixture> fixtures,
+      })
+    >
+  >
+  friendlyTournamentEditions(int careerId);
+
+  /// Every scorer in the competitions [competitionIds] with his goals, own
+  /// goals left out, best first.
+  Future<List<ScorerTally>> scorersOfCompetitions(
+    int careerId,
+    Set<int> competitionIds,
+  );
+
   // --- World Cup finals -----------------------------------------------------
 
   /// Whether every confederation's qualifying is fully played.
