@@ -5093,6 +5093,7 @@
   "st2Attendance": "Frekwencja",
   "st2FillChange": "{change} wobec ostatniego cyklu",
   "st2NoCrowdYet": "jeszcze bez meczu u siebie",
+  "st2NoCompareYet": "jeszcze nie ma z czym porównać",
   "st2GatePerMatch": "Wpływy/mecz",
   "st2ForWorks": "Na budowy",
   "st2FreeFunds": "wolne środki",

@@ -20471,6 +20471,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get st2NoCrowdYet => 'pas encore de match à domicile';
 
   @override
+  String get st2NoCompareYet => 'rien à comparer pour l’instant';
+
+  @override
   String get st2GatePerMatch => 'Recette/match';
 
   @override

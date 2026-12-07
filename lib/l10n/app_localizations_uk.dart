@@ -20612,6 +20612,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get st2NoCrowdYet => 'домашніх матчів ще не було';
 
   @override
+  String get st2NoCompareYet => 'поки нема з чим порівняти';
+
+  @override
   String get st2GatePerMatch => 'Збори/матч';
 
   @override

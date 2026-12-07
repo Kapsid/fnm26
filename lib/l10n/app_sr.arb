@@ -5093,6 +5093,7 @@
   "st2Attendance": "Посећеност",
   "st2FillChange": "{change} у односу на прошли циклус",
   "st2NoCrowdYet": "још нема домаће утакмице",
+  "st2NoCompareYet": "још нема са чим да се упореди",
   "st2GatePerMatch": "Улазнице/утакмица",
   "st2ForWorks": "За градњу",
   "st2FreeFunds": "слободна средства",

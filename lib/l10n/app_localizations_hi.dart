@@ -20181,6 +20181,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get st2NoCrowdYet => 'अभी कोई घरेलू मैच नहीं';
 
   @override
+  String get st2NoCompareYet => 'अभी तुलना के लिए कुछ नहीं';
+
+  @override
   String get st2GatePerMatch => 'टिकट/मैच';
 
   @override

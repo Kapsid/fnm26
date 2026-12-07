@@ -169,7 +169,7 @@ class StadiumsOverviewScreen extends ConsumerWidget {
                   label: l.st2Attendance,
                   value: v.fill == null ? '–' : '${percentOf(v.fill!)} %',
                   note: v.fillChange == null
-                      ? l.st2NoCrowdYet
+                      ? (v.fill == null ? l.st2NoCrowdYet : l.st2NoCompareYet)
                       : l.st2FillChange(_signed(v.fillChange!)),
                   noteColor: v.fillChange == null
                       ? null

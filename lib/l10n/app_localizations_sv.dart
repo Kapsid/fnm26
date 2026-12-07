@@ -20269,6 +20269,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get st2NoCrowdYet => 'ingen hemmamatch än';
 
   @override
+  String get st2NoCompareYet => 'inget att jämföra med än';
+
+  @override
   String get st2GatePerMatch => 'Biljettintäkt/match';
 
   @override

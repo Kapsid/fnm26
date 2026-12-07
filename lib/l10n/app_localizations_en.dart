@@ -20311,6 +20311,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get st2NoCrowdYet => 'no home match yet';
 
   @override
+  String get st2NoCompareYet => 'nothing to compare with yet';
+
+  @override
   String get st2GatePerMatch => 'Gate/match';
 
   @override

@@ -5093,6 +5093,7 @@
   "st2Attendance": "ผู้ชม",
   "st2FillChange": "{change} เทียบกับรอบที่แล้ว",
   "st2NoCrowdYet": "ยังไม่มีนัดเหย้า",
+  "st2NoCompareYet": "ยังไม่มีข้อมูลเปรียบเทียบ",
   "st2GatePerMatch": "ค่าตั๋ว/นัด",
   "st2ForWorks": "สำหรับก่อสร้าง",
   "st2FreeFunds": "เงินว่าง",

@@ -5093,6 +5093,7 @@
   "st2Attendance": "Affluence",
   "st2FillChange": "{change} sur le dernier cycle",
   "st2NoCrowdYet": "pas encore de match à domicile",
+  "st2NoCompareYet": "rien à comparer pour l’instant",
   "st2GatePerMatch": "Recette/match",
   "st2ForWorks": "Pour les travaux",
   "st2FreeFunds": "fonds libres",

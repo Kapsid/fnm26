@@ -20312,6 +20312,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get st2NoCrowdYet => 'wala pang home match';
 
   @override
+  String get st2NoCompareYet => 'wala pang maihahambing';
+
+  @override
   String get st2GatePerMatch => 'Tiket/laban';
 
   @override

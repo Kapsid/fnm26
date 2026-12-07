@@ -5093,6 +5093,7 @@
   "st2Attendance": "Nézőszám",
   "st2FillChange": "{change} az előző ciklushoz",
   "st2NoCrowdYet": "még nem volt hazai meccs",
+  "st2NoCompareYet": "még nincs mihez hasonlítani",
   "st2GatePerMatch": "Jegybevétel/meccs",
   "st2ForWorks": "Építkezésre",
   "st2FreeFunds": "szabad keret",

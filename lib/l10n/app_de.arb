@@ -5093,6 +5093,7 @@
   "st2Attendance": "Zuschauer",
   "st2FillChange": "{change} zum letzten Zyklus",
   "st2NoCrowdYet": "noch kein Heimspiel",
+  "st2NoCompareYet": "noch kein Vorzyklus zum Vergleich",
   "st2GatePerMatch": "Einnahme/Spiel",
   "st2ForWorks": "Für Bauten",
   "st2FreeFunds": "freie Mittel",

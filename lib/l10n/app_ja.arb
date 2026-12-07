@@ -5093,6 +5093,7 @@
   "st2Attendance": "観客動員",
   "st2FillChange": "前サイクル比 {change}",
   "st2NoCrowdYet": "ホーム試合はまだない",
+  "st2NoCompareYet": "まだ比較対象なし",
   "st2GatePerMatch": "入場料/試合",
   "st2ForWorks": "工事用",
   "st2FreeFunds": "自由資金",

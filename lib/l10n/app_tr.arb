@@ -5093,6 +5093,7 @@
   "st2Attendance": "Seyirci",
   "st2FillChange": "geçen döngüye göre {change}",
   "st2NoCrowdYet": "henüz iç saha maçı yok",
+  "st2NoCompareYet": "henüz karşılaştırılacak bir şey yok",
   "st2GatePerMatch": "Hasılat/maç",
   "st2ForWorks": "İnşaat için",
   "st2FreeFunds": "serbest fon",

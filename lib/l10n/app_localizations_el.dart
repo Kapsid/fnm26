@@ -20388,6 +20388,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get st2NoCrowdYet => 'κανένας εντός έδρας αγώνας ακόμη';
 
   @override
+  String get st2NoCompareYet => 'δεν υπάρχει προηγούμενος κύκλος για σύγκριση';
+
+  @override
   String get st2GatePerMatch => 'Εισιτήρια/αγώνα';
 
   @override

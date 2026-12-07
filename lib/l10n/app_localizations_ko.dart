@@ -19598,6 +19598,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get st2NoCrowdYet => '아직 홈 경기 없음';
 
   @override
+  String get st2NoCompareYet => '아직 비교 대상 없음';
+
+  @override
   String get st2GatePerMatch => '입장 수입/경기';
 
   @override

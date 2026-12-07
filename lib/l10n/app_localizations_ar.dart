@@ -20598,6 +20598,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get st2NoCrowdYet => 'لا مباراة على الأرض بعد';
 
   @override
+  String get st2NoCompareYet => 'لا دورة سابقة للمقارنة';
+
+  @override
   String get st2GatePerMatch => 'التذاكر/مباراة';
 
   @override

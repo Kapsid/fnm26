@@ -20547,6 +20547,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get st2NoCrowdYet => 'домашних матчей ещё не было';
 
   @override
+  String get st2NoCompareYet => 'пока не с чем сравнить';
+
+  @override
   String get st2GatePerMatch => 'Сборы/матч';
 
   @override

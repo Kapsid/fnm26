@@ -20635,6 +20635,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String get st2NoCrowdYet => 'још нема домаће утакмице';
 
   @override
+  String get st2NoCompareYet => 'још нема са чим да се упореди';
+
+  @override
   String get st2GatePerMatch => 'Улазнице/утакмица';
 
   @override

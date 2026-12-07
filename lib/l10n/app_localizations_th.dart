@@ -19926,6 +19926,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get st2NoCrowdYet => 'ยังไม่มีนัดเหย้า';
 
   @override
+  String get st2NoCompareYet => 'ยังไม่มีข้อมูลเปรียบเทียบ';
+
+  @override
   String get st2GatePerMatch => 'ค่าตั๋ว/นัด';
 
   @override

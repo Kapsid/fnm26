@@ -31209,6 +31209,10 @@
     }
   },
   "st2NoCrowdYet": "no home match yet",
+  "st2NoCompareYet": "nothing to compare with yet",
+  "@st2NoCompareYet": {
+    "description": "Stadiums 1.2.0: the attendance tile has a figure but no earlier cycle to compare it with."
+  },
   "@st2NoCrowdYet": {
     "description": "Stadiums 1.2.0: no crowd recorded yet."
   },

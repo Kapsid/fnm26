@@ -20265,6 +20265,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get st2NoCrowdYet => 'ingen hjemmekamp ennå';
 
   @override
+  String get st2NoCompareYet => 'ingenting å sammenligne med ennå';
+
+  @override
   String get st2GatePerMatch => 'Billettinntekt/kamp';
 
   @override

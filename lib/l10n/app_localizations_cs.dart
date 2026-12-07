@@ -20655,6 +20655,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get st2NoCrowdYet => 'zatím bez domácího zápasu';
 
   @override
+  String get st2NoCompareYet => 'zatím není s čím srovnat';
+
+  @override
   String get st2GatePerMatch => 'Příjem/záp.';
 
   @override

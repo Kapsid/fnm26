@@ -5093,6 +5093,7 @@
   "st2Attendance": "Yleisö",
   "st2FillChange": "{change} edelliseen sykliin",
   "st2NoCrowdYet": "ei vielä kotiottelua",
+  "st2NoCompareYet": "ei vielä vertailukohtaa",
   "st2GatePerMatch": "Lipputulo/ottelu",
   "st2ForWorks": "Rakentamiseen",
   "st2FreeFunds": "vapaat varat",

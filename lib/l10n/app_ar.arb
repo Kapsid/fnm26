@@ -5093,6 +5093,7 @@
   "st2Attendance": "الحضور",
   "st2FillChange": "{change} مقارنة بالدورة الماضية",
   "st2NoCrowdYet": "لا مباراة على الأرض بعد",
+  "st2NoCompareYet": "لا دورة سابقة للمقارنة",
   "st2GatePerMatch": "التذاكر/مباراة",
   "st2ForWorks": "للأعمال",
   "st2FreeFunds": "أموال متاحة",

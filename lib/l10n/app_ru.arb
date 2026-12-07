@@ -5093,6 +5093,7 @@
   "st2Attendance": "Посещаемость",
   "st2FillChange": "{change} к прошлому циклу",
   "st2NoCrowdYet": "домашних матчей ещё не было",
+  "st2NoCompareYet": "пока не с чем сравнить",
   "st2GatePerMatch": "Сборы/матч",
   "st2ForWorks": "На стройки",
   "st2FreeFunds": "свободные средства",

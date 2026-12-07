@@ -20125,6 +20125,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get st2NoCrowdYet => 'chưa có trận sân nhà';
 
   @override
+  String get st2NoCompareYet => 'chưa có gì để so sánh';
+
+  @override
   String get st2GatePerMatch => 'Tiền vé/trận';
 
   @override

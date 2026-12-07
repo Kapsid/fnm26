@@ -20435,6 +20435,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get st2NoCrowdYet => 'noch kein Heimspiel';
 
   @override
+  String get st2NoCompareYet => 'noch kein Vorzyklus zum Vergleich';
+
+  @override
   String get st2GatePerMatch => 'Einnahme/Spiel';
 
   @override

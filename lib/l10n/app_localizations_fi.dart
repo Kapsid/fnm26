@@ -20355,6 +20355,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get st2NoCrowdYet => 'ei vielä kotiottelua';
 
   @override
+  String get st2NoCompareYet => 'ei vielä vertailukohtaa';
+
+  @override
   String get st2GatePerMatch => 'Lipputulo/ottelu';
 
   @override

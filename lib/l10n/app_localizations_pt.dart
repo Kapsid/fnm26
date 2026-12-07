@@ -20393,6 +20393,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get st2NoCrowdYet => 'ainda sem jogo em casa';
 
   @override
+  String get st2NoCompareYet => 'ainda sem termo de comparação';
+
+  @override
   String get st2GatePerMatch => 'Bilheteira/jogo';
 
   @override

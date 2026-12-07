@@ -19546,6 +19546,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get st2NoCrowdYet => 'ホーム試合はまだない';
 
   @override
+  String get st2NoCompareYet => 'まだ比較対象なし';
+
+  @override
   String get st2GatePerMatch => '入場料/試合';
 
   @override

@@ -20191,6 +20191,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get st2NoCrowdYet => 'henüz iç saha maçı yok';
 
   @override
+  String get st2NoCompareYet => 'henüz karşılaştırılacak bir şey yok';
+
+  @override
   String get st2GatePerMatch => 'Hasılat/maç';
 
   @override

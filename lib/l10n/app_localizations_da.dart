@@ -20277,6 +20277,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get st2NoCrowdYet => 'ingen hjemmekamp endnu';
 
   @override
+  String get st2NoCompareYet => 'ingen tidligere cyklus at sammenligne med';
+
+  @override
   String get st2GatePerMatch => 'Billetindtægt/kamp';
 
   @override

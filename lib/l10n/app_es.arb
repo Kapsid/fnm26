@@ -5093,6 +5093,7 @@
   "st2Attendance": "Asistencia",
   "st2FillChange": "{change} respecto al último ciclo",
   "st2NoCrowdYet": "aún sin partido en casa",
+  "st2NoCompareYet": "aún sin ciclo previo para comparar",
   "st2GatePerMatch": "Taquilla/partido",
   "st2ForWorks": "Para obras",
   "st2FreeFunds": "fondos libres",

@@ -5093,6 +5093,7 @@
   "st2Attendance": "Tilskuere",
   "st2FillChange": "{change} i forhold til sidste cyklus",
   "st2NoCrowdYet": "ingen hjemmekamp endnu",
+  "st2NoCompareYet": "ingen tidligere cyklus at sammenligne med",
   "st2GatePerMatch": "Billetindtægt/kamp",
   "st2ForWorks": "Til byggeri",
   "st2FreeFunds": "frie midler",

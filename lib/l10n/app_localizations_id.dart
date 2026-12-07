@@ -20186,6 +20186,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get st2NoCrowdYet => 'belum ada laga kandang';
 
   @override
+  String get st2NoCompareYet => 'belum ada pembanding';
+
+  @override
   String get st2GatePerMatch => 'Tiket/laga';
 
   @override

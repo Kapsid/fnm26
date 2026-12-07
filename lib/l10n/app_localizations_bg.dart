@@ -20351,6 +20351,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get st2NoCrowdYet => 'още няма домакински мач';
 
   @override
+  String get st2NoCompareYet => 'няма предишен цикъл за сравнение';
+
+  @override
   String get st2GatePerMatch => 'Билети/мач';
 
   @override

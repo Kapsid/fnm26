@@ -20614,6 +20614,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get st2NoCrowdYet => 'još nema domaće utakmice';
 
   @override
+  String get st2NoCompareYet => 'još nema s čime usporediti';
+
+  @override
   String get st2GatePerMatch => 'Ulaznice/utakmica';
 
   @override

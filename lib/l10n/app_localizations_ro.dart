@@ -20709,6 +20709,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get st2NoCrowdYet => 'încă niciun meci acasă';
 
   @override
+  String get st2NoCompareYet => 'încă nimic de comparat';
+
+  @override
   String get st2GatePerMatch => 'Bilete/meci';
 
   @override

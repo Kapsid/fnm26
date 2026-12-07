@@ -20379,6 +20379,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get st2NoCrowdYet => 'nog geen thuiswedstrijd';
 
   @override
+  String get st2NoCompareYet => 'nog niets om mee te vergelijken';
+
+  @override
   String get st2GatePerMatch => 'Recette/duel';
 
   @override

@@ -20225,6 +20225,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get st2NoCrowdYet => 'még nem volt hazai meccs';
 
   @override
+  String get st2NoCompareYet => 'még nincs mihez hasonlítani';
+
+  @override
   String get st2GatePerMatch => 'Jegybevétel/meccs';
 
   @override

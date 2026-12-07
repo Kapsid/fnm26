@@ -30822,6 +30822,12 @@ abstract class AppLocalizations {
   /// **'no home match yet'**
   String get st2NoCrowdYet;
 
+  /// Stadiums 1.2.0: the attendance tile has a figure but no earlier cycle to compare it with.
+  ///
+  /// In en, this message translates to:
+  /// **'nothing to compare with yet'**
+  String get st2NoCompareYet;
+
   /// Stadiums 1.2.0: summary tile: mean ticket income per home match.
   ///
   /// In en, this message translates to:

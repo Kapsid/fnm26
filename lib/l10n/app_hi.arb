@@ -5093,6 +5093,7 @@
   "st2Attendance": "दर्शक संख्या",
   "st2FillChange": "पिछले चक्र से {change}",
   "st2NoCrowdYet": "अभी कोई घरेलू मैच नहीं",
+  "st2NoCompareYet": "अभी तुलना के लिए कुछ नहीं",
   "st2GatePerMatch": "टिकट/मैच",
   "st2ForWorks": "निर्माण के लिए",
   "st2FreeFunds": "उपलब्ध राशि",

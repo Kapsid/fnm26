@@ -20252,6 +20252,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get st2NoCrowdYet => 'belum ada perlawanan di laman sendiri';
 
   @override
+  String get st2NoCompareYet => 'belum ada perbandingan';
+
+  @override
   String get st2GatePerMatch => 'Tiket/perlawanan';
 
   @override
