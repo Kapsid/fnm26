@@ -21953,4 +21953,66 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Manalo ng titulong walang nag-akalang kaya ng koponan mo.';
+
+  @override
+  String get classicHistoryTitle => 'Aking mga torneo';
+
+  @override
+  String get classicHistoryEmpty =>
+      'Wala pang natapos na torneo. Bawat torneong matatapos mo sa edisyong ito, panalo man o talo, ay itatago rito.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'Lahat ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'Pinakamagandang tapos';
+
+  @override
+  String get classicHistoryRunsLabel => 'Mga torneo';
+
+  @override
+  String get classicHistoryTitlesLabel => 'Mga titulo';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '${won}P ${drawn}T ${lost}K';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'Rekord';
+
+  @override
+  String get classicHistoryGoalsLabel => 'Mga goal';
+
+  @override
+  String get classicHistoryEarlier => 'Dati';
+
+  @override
+  String get classicHistoryTopScorer => 'Top scorer';
+
+  @override
+  String get classicHistoryNoScorer => 'Walang naka-goal';
+
+  @override
+  String get classicHistoryDecider => 'Huling laro';
+
+  @override
+  String get classicHistoryPath => 'Laro-laro';
+
+  @override
+  String get classicStageWinner => 'Kampeon';
+
+  @override
+  String get classicStageThird => 'Ika-3';
+
+  @override
+  String get classicStageFourth => 'Ika-4';
+
+  @override
+  String get classicStageSecondRound => 'Ikalawang yugto';
+
+  @override
+  String get classicStageGroup => 'Grupo';
 }

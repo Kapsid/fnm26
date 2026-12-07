@@ -22021,4 +22021,66 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Win een titel waarop niemand je team een kans gaf.';
+
+  @override
+  String get classicHistoryTitle => 'Mijn toernooien';
+
+  @override
+  String get classicHistoryEmpty =>
+      'Nog geen afgeronde toernooien. Elk toernooi dat je in deze editie afrondt, gewonnen of verloren, staat hier.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'Alle ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'Beste resultaat';
+
+  @override
+  String get classicHistoryRunsLabel => 'Toernooien';
+
+  @override
+  String get classicHistoryTitlesLabel => 'Titels';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '${won}W ${drawn}G ${lost}V';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'Balans';
+
+  @override
+  String get classicHistoryGoalsLabel => 'Doelpunten';
+
+  @override
+  String get classicHistoryEarlier => 'Eerder';
+
+  @override
+  String get classicHistoryTopScorer => 'Topscorer';
+
+  @override
+  String get classicHistoryNoScorer => 'Niemand scoorde';
+
+  @override
+  String get classicHistoryDecider => 'Laatste wedstrijd';
+
+  @override
+  String get classicHistoryPath => 'Wedstrijd voor wedstrijd';
+
+  @override
+  String get classicStageWinner => 'Winnaar';
+
+  @override
+  String get classicStageThird => '3e';
+
+  @override
+  String get classicStageFourth => '4e';
+
+  @override
+  String get classicStageSecondRound => '2e ronde';
+
+  @override
+  String get classicStageGroup => 'Groep';
 }

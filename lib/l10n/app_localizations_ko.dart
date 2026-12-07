@@ -21188,4 +21188,66 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get achFairytaleDesc => '아무도 당신의 팀에게 기회를 주지 않은 타이틀을 차지하세요.';
+
+  @override
+  String get classicHistoryTitle => '나의 도전';
+
+  @override
+  String get classicHistoryEmpty =>
+      '아직 끝낸 대회가 없습니다. 이 대회에서 끝낸 도전은 이기든 지든 여기에 남습니다.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return '전체 ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => '최고 성적';
+
+  @override
+  String get classicHistoryRunsLabel => '도전';
+
+  @override
+  String get classicHistoryTitlesLabel => '우승';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '$won승 $drawn무 $lost패';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => '전적';
+
+  @override
+  String get classicHistoryGoalsLabel => '골';
+
+  @override
+  String get classicHistoryEarlier => '이전';
+
+  @override
+  String get classicHistoryTopScorer => '팀 최다 득점';
+
+  @override
+  String get classicHistoryNoScorer => '득점 없음';
+
+  @override
+  String get classicHistoryDecider => '마지막 경기';
+
+  @override
+  String get classicHistoryPath => '경기별';
+
+  @override
+  String get classicStageWinner => '우승';
+
+  @override
+  String get classicStageThird => '3위';
+
+  @override
+  String get classicStageFourth => '4위';
+
+  @override
+  String get classicStageSecondRound => '2차 리그';
+
+  @override
+  String get classicStageGroup => '조별';
 }

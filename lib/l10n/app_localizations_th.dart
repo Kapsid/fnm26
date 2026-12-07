@@ -21547,4 +21547,66 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get achFairytaleDesc => 'คว้าแชมป์ที่ไม่มีใครให้โอกาสทีมของคุณเลย';
+
+  @override
+  String get classicHistoryTitle => 'ทัวร์นาเมนต์ของฉัน';
+
+  @override
+  String get classicHistoryEmpty =>
+      'ยังไม่มีทัวร์นาเมนต์ที่จบแล้ว ทุกทัวร์นาเมนต์ที่คุณเล่นจบในครั้งนี้ ไม่ว่าชนะหรือแพ้ จะถูกเก็บไว้ที่นี่';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'ทั้งหมด ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'ผลงานดีที่สุด';
+
+  @override
+  String get classicHistoryRunsLabel => 'ทัวร์นาเมนต์';
+
+  @override
+  String get classicHistoryTitlesLabel => 'แชมป์';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return 'ชนะ $won เสมอ $drawn แพ้ $lost';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'สถิติ';
+
+  @override
+  String get classicHistoryGoalsLabel => 'ประตู';
+
+  @override
+  String get classicHistoryEarlier => 'ก่อนหน้านี้';
+
+  @override
+  String get classicHistoryTopScorer => 'ดาวซัลโว';
+
+  @override
+  String get classicHistoryNoScorer => 'ไม่มีใครยิงได้';
+
+  @override
+  String get classicHistoryDecider => 'นัดสุดท้าย';
+
+  @override
+  String get classicHistoryPath => 'ทีละนัด';
+
+  @override
+  String get classicStageWinner => 'แชมป์';
+
+  @override
+  String get classicStageThird => 'ที่ 3';
+
+  @override
+  String get classicStageFourth => 'ที่ 4';
+
+  @override
+  String get classicStageSecondRound => 'รอบสอง';
+
+  @override
+  String get classicStageGroup => 'กลุ่ม';
 }

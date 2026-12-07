@@ -21949,4 +21949,66 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Win a title nobody gave your side a chance of winning.';
+
+  @override
+  String get classicHistoryTitle => 'My runs';
+
+  @override
+  String get classicHistoryEmpty =>
+      'No finished runs here yet. Every run you finish at this edition, won or lost, is kept here.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'Best finish';
+
+  @override
+  String get classicHistoryRunsLabel => 'Runs';
+
+  @override
+  String get classicHistoryTitlesLabel => 'Titles';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '${won}W ${drawn}D ${lost}L';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'Record';
+
+  @override
+  String get classicHistoryGoalsLabel => 'Goals';
+
+  @override
+  String get classicHistoryEarlier => 'Earlier';
+
+  @override
+  String get classicHistoryTopScorer => 'Top scorer';
+
+  @override
+  String get classicHistoryNoScorer => 'Nobody scored';
+
+  @override
+  String get classicHistoryDecider => 'Last match';
+
+  @override
+  String get classicHistoryPath => 'Match by match';
+
+  @override
+  String get classicStageWinner => 'Winner';
+
+  @override
+  String get classicStageThird => '3rd';
+
+  @override
+  String get classicStageFourth => '4th';
+
+  @override
+  String get classicStageSecondRound => '2nd round';
+
+  @override
+  String get classicStageGroup => 'Group';
 }

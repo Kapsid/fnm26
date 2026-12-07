@@ -22239,4 +22239,66 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get achFairytaleDesc => 'افز بلقب لم يمنح أحد فريقك أي فرصة للفوز به.';
+
+  @override
+  String get classicHistoryTitle => 'بطولاتي';
+
+  @override
+  String get classicHistoryEmpty =>
+      'لا توجد بطولات منتهية بعد. كل بطولة تُنهيها في هذه النسخة، فوزًا أو خسارة، تُحفظ هنا.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'الكل ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'أفضل نتيجة';
+
+  @override
+  String get classicHistoryRunsLabel => 'البطولات';
+
+  @override
+  String get classicHistoryTitlesLabel => 'الألقاب';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return 'ف$won ت$drawn خ$lost';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'الحصيلة';
+
+  @override
+  String get classicHistoryGoalsLabel => 'الأهداف';
+
+  @override
+  String get classicHistoryEarlier => 'سابقًا';
+
+  @override
+  String get classicHistoryTopScorer => 'الهداف';
+
+  @override
+  String get classicHistoryNoScorer => 'لم يسجل أحد';
+
+  @override
+  String get classicHistoryDecider => 'آخر مباراة';
+
+  @override
+  String get classicHistoryPath => 'مباراة تلو الأخرى';
+
+  @override
+  String get classicStageWinner => 'البطل';
+
+  @override
+  String get classicStageThird => 'الثالث';
+
+  @override
+  String get classicStageFourth => 'الرابع';
+
+  @override
+  String get classicStageSecondRound => 'الدور الثاني';
+
+  @override
+  String get classicStageGroup => 'المجموعة';
 }

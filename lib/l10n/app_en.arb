@@ -33675,5 +33675,101 @@
   "achFairytaleDesc": "Win a title nobody gave your side a chance of winning.",
   "@achFairytaleDesc": {
     "description": "Achievement description."
+  },
+  "classicHistoryTitle": "My runs",
+  "@classicHistoryTitle": {
+    "description": "Classic Cups: heading of the list of the player's finished runs (attempts) at one edition, won or lost."
+  },
+  "classicHistoryEmpty": "No finished runs here yet. Every run you finish at this edition, won or lost, is kept here.",
+  "@classicHistoryEmpty": {
+    "description": "Classic Cups history: shown when no run of this edition has been finished yet."
+  },
+  "classicHistoryAll": "All ({count})",
+  "@classicHistoryAll": {
+    "description": "Classic Cups history: link opening every finished run of the edition. Short.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "classicHistoryBest": "Best finish",
+  "@classicHistoryBest": {
+    "description": "Classic Cups history summary: label over the best stage reached across the edition's runs. Short, shown in caps."
+  },
+  "classicHistoryRunsLabel": "Runs",
+  "@classicHistoryRunsLabel": {
+    "description": "Classic Cups history summary: label over the number of finished runs. One word, shown in caps."
+  },
+  "classicHistoryTitlesLabel": "Titles",
+  "@classicHistoryTitlesLabel": {
+    "description": "Classic Cups history summary: label over the number of titles won. One word, shown in caps."
+  },
+  "classicHistoryRecord": "{won}W {drawn}D {lost}L",
+  "@classicHistoryRecord": {
+    "description": "Classic Cups history: a run's wins, draws and losses, abbreviated (a shootout counts as a draw).",
+    "placeholders": {
+      "won": {
+        "type": "int",
+        "example": "4"
+      },
+      "drawn": {
+        "type": "int",
+        "example": "2"
+      },
+      "lost": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "classicHistoryRecordLabel": "Record",
+  "@classicHistoryRecordLabel": {
+    "description": "Classic Cups run detail: label over the wins-draws-losses line. Short, caps."
+  },
+  "classicHistoryGoalsLabel": "Goals",
+  "@classicHistoryGoalsLabel": {
+    "description": "Classic Cups run detail: label over the goals scored and conceded. Short, caps."
+  },
+  "classicHistoryEarlier": "Earlier",
+  "@classicHistoryEarlier": {
+    "description": "Classic Cups history: date shown for a run finished before the history was kept (its date is unknown)."
+  },
+  "classicHistoryTopScorer": "Top scorer",
+  "@classicHistoryTopScorer": {
+    "description": "Classic Cups run detail: label over the player's own best scorer of the run. Short, caps."
+  },
+  "classicHistoryNoScorer": "Nobody scored",
+  "@classicHistoryNoScorer": {
+    "description": "Classic Cups run detail: shown as top scorer when the side scored no goal."
+  },
+  "classicHistoryDecider": "Last match",
+  "@classicHistoryDecider": {
+    "description": "Classic Cups run detail: heading of the match that ended the run (the final, or the defeat that put the side out)."
+  },
+  "classicHistoryPath": "Match by match",
+  "@classicHistoryPath": {
+    "description": "Classic Cups run detail: heading of the list of every match of the run."
+  },
+  "classicStageWinner": "Winner",
+  "@classicStageWinner": {
+    "description": "Classic Cups history: tag of a run that won the edition. One short word, shown in caps."
+  },
+  "classicStageThird": "3rd",
+  "@classicStageThird": {
+    "description": "Classic Cups history: tag of a run that finished third. Very short, shown in caps."
+  },
+  "classicStageFourth": "4th",
+  "@classicStageFourth": {
+    "description": "Classic Cups history: tag of a run that finished fourth. Very short, shown in caps."
+  },
+  "classicStageSecondRound": "2nd round",
+  "@classicStageSecondRound": {
+    "description": "Classic Cups history: tag of a run that went out in the second group stage. Short, shown in caps."
+  },
+  "classicStageGroup": "Group",
+  "@classicStageGroup": {
+    "description": "Classic Cups history: tag of a run that went out in the group stage. One short word, shown in caps."
   }
 }

@@ -21811,4 +21811,66 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'ऐसा ख़िताब जीतें जिसके लिए किसी ने आपकी टीम को मौका नहीं दिया था।';
+
+  @override
+  String get classicHistoryTitle => 'मेरे टूर्नामेंट';
+
+  @override
+  String get classicHistoryEmpty =>
+      'अभी तक कोई पूरा टूर्नामेंट नहीं। इस संस्करण में आप जो भी टूर्नामेंट पूरा करेंगे, जीता हो या हारा, यहाँ रहेगा।';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'सभी ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'सबसे अच्छा प्रदर्शन';
+
+  @override
+  String get classicHistoryRunsLabel => 'टूर्नामेंट';
+
+  @override
+  String get classicHistoryTitlesLabel => 'खिताब';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '$wonजी $drawnड्रॉ $lostहा';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'रिकॉर्ड';
+
+  @override
+  String get classicHistoryGoalsLabel => 'गोल';
+
+  @override
+  String get classicHistoryEarlier => 'पहले';
+
+  @override
+  String get classicHistoryTopScorer => 'शीर्ष स्कोरर';
+
+  @override
+  String get classicHistoryNoScorer => 'किसी ने गोल नहीं किया';
+
+  @override
+  String get classicHistoryDecider => 'आख़िरी मैच';
+
+  @override
+  String get classicHistoryPath => 'मैच दर मैच';
+
+  @override
+  String get classicStageWinner => 'विजेता';
+
+  @override
+  String get classicStageThird => 'तीसरा';
+
+  @override
+  String get classicStageFourth => 'चौथा';
+
+  @override
+  String get classicStageSecondRound => 'दूसरा दौर';
+
+  @override
+  String get classicStageGroup => 'ग्रुप';
 }

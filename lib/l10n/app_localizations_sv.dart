@@ -21909,4 +21909,66 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Vinn en titel som ingen trodde att ditt lag kunde vinna.';
+
+  @override
+  String get classicHistoryTitle => 'Mina turneringar';
+
+  @override
+  String get classicHistoryEmpty =>
+      'Inga avslutade turneringar ännu. Varje turnering du avslutar i den här upplagan, vunnen eller förlorad, sparas här.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'Alla ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'Bästa placering';
+
+  @override
+  String get classicHistoryRunsLabel => 'Turneringar';
+
+  @override
+  String get classicHistoryTitlesLabel => 'Titlar';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '${won}V ${drawn}O ${lost}F';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'Facit';
+
+  @override
+  String get classicHistoryGoalsLabel => 'Mål';
+
+  @override
+  String get classicHistoryEarlier => 'Tidigare';
+
+  @override
+  String get classicHistoryTopScorer => 'Bäste målskytt';
+
+  @override
+  String get classicHistoryNoScorer => 'Ingen gjorde mål';
+
+  @override
+  String get classicHistoryDecider => 'Sista matchen';
+
+  @override
+  String get classicHistoryPath => 'Match för match';
+
+  @override
+  String get classicStageWinner => 'Vinnare';
+
+  @override
+  String get classicStageThird => '3:a';
+
+  @override
+  String get classicStageFourth => '4:a';
+
+  @override
+  String get classicStageSecondRound => 'Andra omgången';
+
+  @override
+  String get classicStageGroup => 'Grupp';
 }

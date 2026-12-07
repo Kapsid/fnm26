@@ -22356,4 +22356,66 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Câștigați un titlu pe care nimeni nu-l credea posibil pentru echipa dumneavoastră.';
+
+  @override
+  String get classicHistoryTitle => 'Turneele mele';
+
+  @override
+  String get classicHistoryEmpty =>
+      'Niciun turneu încheiat încă. Fiecare turneu încheiat la această ediție, câștigat sau pierdut, apare aici.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'Toate ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'Cel mai bun rezultat';
+
+  @override
+  String get classicHistoryRunsLabel => 'Turnee';
+
+  @override
+  String get classicHistoryTitlesLabel => 'Titluri';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '${won}V ${drawn}E $lostÎ';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'Bilanț';
+
+  @override
+  String get classicHistoryGoalsLabel => 'Goluri';
+
+  @override
+  String get classicHistoryEarlier => 'Mai demult';
+
+  @override
+  String get classicHistoryTopScorer => 'Golgheter';
+
+  @override
+  String get classicHistoryNoScorer => 'Nimeni nu a marcat';
+
+  @override
+  String get classicHistoryDecider => 'Ultimul meci';
+
+  @override
+  String get classicHistoryPath => 'Meci cu meci';
+
+  @override
+  String get classicStageWinner => 'Câștigător';
+
+  @override
+  String get classicStageThird => 'Locul 3';
+
+  @override
+  String get classicStageFourth => 'Locul 4';
+
+  @override
+  String get classicStageSecondRound => 'Turul 2';
+
+  @override
+  String get classicStageGroup => 'Grupă';
 }

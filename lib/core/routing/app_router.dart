@@ -410,6 +410,11 @@ abstract final class Routes {
   /// The Classic Cups medals; `?year=` for one edition's only.
   static const classicMedals = '/classic/medals';
 
+  /// One Classic Cup's finished runs. Expects `?year=`; `&run=` opens one
+  /// run's detail (`&from=edition` when its back arrow goes to the
+  /// edition).
+  static const classicHistory = '/classic/history';
+
   /// A database's Classic Cups section (see `EditorSection.classic`).
   /// Expects `?id=` (the pack); `&year=&nation=` for one team, or
   /// `&year=&stadiums=1` for one edition's stadiums.

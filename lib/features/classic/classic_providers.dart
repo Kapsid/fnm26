@@ -12,6 +12,7 @@ import 'package:fnm/data/classic/classic_world.dart';
 import 'package:fnm/domain/services/classic/classic_edition.dart';
 import 'package:fnm/domain/services/classic/classic_edits.dart';
 import 'package:fnm/domain/services/classic/classic_format.dart';
+import 'package:fnm/domain/services/classic/classic_history.dart';
 import 'package:fnm/domain/services/classic/classic_medals.dart';
 import 'package:fnm/domain/services/classic/classic_run.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
@@ -25,6 +26,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 abstract final class ClassicKeys {
   static String run(int year) => 'classic_run_v1:$year';
   static const records = 'classic_wins_v1';
+
+  /// Every finished run's history entry ([ClassicHistoryEntry]), all the
+  /// editions in one list. Absent on an install from before the history:
+  /// the first read seeds it from the finished runs still on the device.
+  static const history = 'classic_history_v1';
 
   /// Where the Classic Cups edits lived on the device before they moved
   /// into the databases ([WorldPack.classic]): never read again, and
@@ -87,6 +93,78 @@ class ClassicStore {
     _ref.invalidate(classicRecordsProvider);
   }
 
+  /// Every finished run's history entry, in the order they finished.
+  ///
+  /// An install from before the history has no list yet: it is seeded once
+  /// from the runs still on the device that are over (each edition keeps
+  /// its last run until a new one replaces it), dated unknown. Runs finished
+  /// before that and already replaced left only their medals' record,
+  /// which holds no path, so they are not listed.
+  Future<List<ClassicHistoryEntry>> history() async {
+    final prefs = await _prefs;
+    final raw = prefs.getString(ClassicKeys.history);
+    if (raw != null) {
+      try {
+        return [
+          for (final e
+              in (jsonDecode(raw) as List).cast<Map<String, Object?>>())
+            ClassicHistoryEntry.fromJson(e),
+        ];
+      } on Object catch (e, st) {
+        AppLog.error('classic-history', e, st);
+        return const [];
+      }
+    }
+    final seeded = await _seedHistory();
+    if (seeded == null) return const [];
+    await _writeHistory(seeded);
+    return seeded;
+  }
+
+  /// The entries of the finished runs on the device, or null when the
+  /// world cannot be read (the seeding is tried again next time).
+  Future<List<ClassicHistoryEntry>?> _seedHistory() async {
+    try {
+      final base = await _ref.read(classicWorldProvider.future);
+      final out = <ClassicHistoryEntry>[];
+      for (final year in base.allYears) {
+        final r = await run(year);
+        if (r == null || !r.finished) continue;
+        try {
+          final world = r.edits.isEmpty ? base : base.withEdits(r.edits);
+          final t = ClassicTournament(
+            edition: world.edition(year),
+            run: r,
+            squads: world.squads(year),
+          );
+          out.add(ClassicHistory.entryOf(t));
+        } on Object catch (e, st) {
+          AppLog.error('classic-history-seed', e, st);
+        }
+      }
+      return out;
+    } on Object catch (e, st) {
+      AppLog.error('classic-history-seed', e, st);
+      return null;
+    }
+  }
+
+  Future<void> _writeHistory(List<ClassicHistoryEntry> all) async {
+    await (await _prefs).setString(
+      ClassicKeys.history,
+      jsonEncode([for (final e in all) e.toJson()]),
+    );
+    _ref.invalidate(classicHistoryProvider);
+  }
+
+  /// Files [entry] in the history, once: a run already there (the same
+  /// edition, nation and seed) is not filed again.
+  Future<void> addHistory(ClassicHistoryEntry entry) async {
+    final all = await history();
+    if (all.any((e) => e.id == entry.id)) return;
+    await _writeHistory([...all, entry]);
+  }
+
   /// Removes the edits a build before 1.1.4 kept on the device for every
   /// Classic Cup: Classic Cups edits belong to a database now.
   Future<void> dropLegacyEdits() async {
@@ -104,6 +182,11 @@ final Provider<ClassicStore> classicStoreProvider = Provider(ClassicStore.new);
 final Provider<int Function()> classicSeedProvider = Provider(
   (ref) =>
       () => DateTime.now().microsecondsSinceEpoch & 0x7fffffff,
+);
+
+/// The clock a finished run is dated by. Tests pin it.
+final Provider<DateTime Function()> classicClockProvider = Provider(
+  (ref) => DateTime.now,
 );
 
 /// The salt of the manager's own match: a fresh draw each time it is played,
@@ -246,6 +329,13 @@ final FutureProvider<List<ClassicRecord>> classicRecordsProvider =
       (ref) => ref.read(classicStoreProvider).records(),
     );
 
+/// Every finished run's history entry, all editions (see
+/// [ClassicHistory.ofYear] for one edition's, newest first).
+final FutureProvider<List<ClassicHistoryEntry>> classicHistoryProvider =
+    FutureProvider<List<ClassicHistoryEntry>>(
+      (ref) => ref.read(classicStoreProvider).history(),
+    );
+
 /// Whether [edition] may be played now: free, or Unlimited is unlocked.
 bool classicPlayable(WidgetRef ref, ClassicEdition edition) =>
     edition.free || ref.watch(premiumUnlockedProvider);
@@ -279,6 +369,9 @@ class ClassicPlayService {
         AppLog.error('classic-world-name', e, st);
       }
     }
+    // An install from before the history seeds it from the finished run
+    // this start is about to replace.
+    await _store.history();
     final seed = _ref.read(classicSeedProvider)() ^ (nationId << 8);
     final run = ClassicTournament.start(
       edition,
@@ -329,6 +422,7 @@ class ClassicPlayService {
         goldenBoot: t.goldenBoot,
       );
       await _store.addRecord(record);
+      await _fileHistory(t);
     } else {
       t.playUntilMyMatch();
       if (t.run.finished) {
@@ -352,9 +446,15 @@ class ClassicPlayService {
       goldenBoot: t.goldenBoot,
     );
     await _store.addRecord(record);
+    await _fileHistory(t);
     await _store.saveRun(t.run);
     return record;
   }
+
+  /// Files [t]'s finished run in the history, dated now.
+  Future<void> _fileHistory(ClassicTournament t) => _store.addHistory(
+    ClassicHistory.entryOf(t, finishedAt: _ref.read(classicClockProvider)()),
+  );
 
   Future<void> saveLineup(ClassicRun run, ClassicLineup lineup) async {
     run.lineup = lineup;

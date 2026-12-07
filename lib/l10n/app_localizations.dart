@@ -33483,6 +33483,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Win a title nobody gave your side a chance of winning.'**
   String get achFairytaleDesc;
+
+  /// Classic Cups: heading of the list of the player's finished runs (attempts) at one edition, won or lost.
+  ///
+  /// In en, this message translates to:
+  /// **'My runs'**
+  String get classicHistoryTitle;
+
+  /// Classic Cups history: shown when no run of this edition has been finished yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No finished runs here yet. Every run you finish at this edition, won or lost, is kept here.'**
+  String get classicHistoryEmpty;
+
+  /// Classic Cups history: link opening every finished run of the edition. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String classicHistoryAll(int count);
+
+  /// Classic Cups history summary: label over the best stage reached across the edition's runs. Short, shown in caps.
+  ///
+  /// In en, this message translates to:
+  /// **'Best finish'**
+  String get classicHistoryBest;
+
+  /// Classic Cups history summary: label over the number of finished runs. One word, shown in caps.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs'**
+  String get classicHistoryRunsLabel;
+
+  /// Classic Cups history summary: label over the number of titles won. One word, shown in caps.
+  ///
+  /// In en, this message translates to:
+  /// **'Titles'**
+  String get classicHistoryTitlesLabel;
+
+  /// Classic Cups history: a run's wins, draws and losses, abbreviated (a shootout counts as a draw).
+  ///
+  /// In en, this message translates to:
+  /// **'{won}W {drawn}D {lost}L'**
+  String classicHistoryRecord(int won, int drawn, int lost);
+
+  /// Classic Cups run detail: label over the wins-draws-losses line. Short, caps.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get classicHistoryRecordLabel;
+
+  /// Classic Cups run detail: label over the goals scored and conceded. Short, caps.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get classicHistoryGoalsLabel;
+
+  /// Classic Cups history: date shown for a run finished before the history was kept (its date is unknown).
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get classicHistoryEarlier;
+
+  /// Classic Cups run detail: label over the player's own best scorer of the run. Short, caps.
+  ///
+  /// In en, this message translates to:
+  /// **'Top scorer'**
+  String get classicHistoryTopScorer;
+
+  /// Classic Cups run detail: shown as top scorer when the side scored no goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody scored'**
+  String get classicHistoryNoScorer;
+
+  /// Classic Cups run detail: heading of the match that ended the run (the final, or the defeat that put the side out).
+  ///
+  /// In en, this message translates to:
+  /// **'Last match'**
+  String get classicHistoryDecider;
+
+  /// Classic Cups run detail: heading of the list of every match of the run.
+  ///
+  /// In en, this message translates to:
+  /// **'Match by match'**
+  String get classicHistoryPath;
+
+  /// Classic Cups history: tag of a run that won the edition. One short word, shown in caps.
+  ///
+  /// In en, this message translates to:
+  /// **'Winner'**
+  String get classicStageWinner;
+
+  /// Classic Cups history: tag of a run that finished third. Very short, shown in caps.
+  ///
+  /// In en, this message translates to:
+  /// **'3rd'**
+  String get classicStageThird;
+
+  /// Classic Cups history: tag of a run that finished fourth. Very short, shown in caps.
+  ///
+  /// In en, this message translates to:
+  /// **'4th'**
+  String get classicStageFourth;
+
+  /// Classic Cups history: tag of a run that went out in the second group stage. Short, shown in caps.
+  ///
+  /// In en, this message translates to:
+  /// **'2nd round'**
+  String get classicStageSecondRound;
+
+  /// Classic Cups history: tag of a run that went out in the group stage. One short word, shown in caps.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get classicStageGroup;
 }
 
 class _AppLocalizationsDelegate

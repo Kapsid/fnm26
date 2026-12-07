@@ -21821,4 +21821,66 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Takımına kimsenin şans vermediği bir şampiyonluk kazan.';
+
+  @override
+  String get classicHistoryTitle => 'Turnuvalarım';
+
+  @override
+  String get classicHistoryEmpty =>
+      'Henüz bitmiş turnuva yok. Bu turnuvada bitirdiğin her deneme, kazanılsın ya da kaybedilsin, burada saklanır.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'Tümü ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'En iyi derece';
+
+  @override
+  String get classicHistoryRunsLabel => 'Turnuvalar';
+
+  @override
+  String get classicHistoryTitlesLabel => 'Şampiyonluklar';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '${won}G ${drawn}B ${lost}M';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'Karne';
+
+  @override
+  String get classicHistoryGoalsLabel => 'Goller';
+
+  @override
+  String get classicHistoryEarlier => 'Daha önce';
+
+  @override
+  String get classicHistoryTopScorer => 'En golcü';
+
+  @override
+  String get classicHistoryNoScorer => 'Kimse gol atmadı';
+
+  @override
+  String get classicHistoryDecider => 'Son maç';
+
+  @override
+  String get classicHistoryPath => 'Maç maç';
+
+  @override
+  String get classicStageWinner => 'Şampiyon';
+
+  @override
+  String get classicStageThird => '3.';
+
+  @override
+  String get classicStageFourth => '4.';
+
+  @override
+  String get classicStageSecondRound => '2. tur';
+
+  @override
+  String get classicStageGroup => 'Grup';
 }

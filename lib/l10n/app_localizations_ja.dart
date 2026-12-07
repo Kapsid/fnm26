@@ -21129,4 +21129,66 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get achFairytaleDesc => '誰もチームに期待していなかったタイトルを獲得する。';
+
+  @override
+  String get classicHistoryTitle => '自分の挑戦';
+
+  @override
+  String get classicHistoryEmpty =>
+      'まだ終えた大会はありません。この大会で終えた挑戦は、勝っても負けてもここに残ります。';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'すべて ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => '最高成績';
+
+  @override
+  String get classicHistoryRunsLabel => '挑戦';
+
+  @override
+  String get classicHistoryTitlesLabel => '優勝';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '$won勝 $drawn分 $lost敗';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => '戦績';
+
+  @override
+  String get classicHistoryGoalsLabel => '得点';
+
+  @override
+  String get classicHistoryEarlier => '以前';
+
+  @override
+  String get classicHistoryTopScorer => 'チーム得点王';
+
+  @override
+  String get classicHistoryNoScorer => '得点なし';
+
+  @override
+  String get classicHistoryDecider => '最後の試合';
+
+  @override
+  String get classicHistoryPath => '試合ごと';
+
+  @override
+  String get classicStageWinner => '優勝';
+
+  @override
+  String get classicStageThird => '3位';
+
+  @override
+  String get classicStageFourth => '4位';
+
+  @override
+  String get classicStageSecondRound => '2次リーグ';
+
+  @override
+  String get classicStageGroup => 'グループ';
 }

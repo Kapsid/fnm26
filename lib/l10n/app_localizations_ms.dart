@@ -21891,4 +21891,66 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Menangi gelaran yang tiada siapa sangka pasukan anda mampu menangi.';
+
+  @override
+  String get classicHistoryTitle => 'Kejohanan saya';
+
+  @override
+  String get classicHistoryEmpty =>
+      'Belum ada kejohanan yang tamat. Setiap kejohanan yang anda tamatkan dalam edisi ini, menang atau kalah, disimpan di sini.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'Semua ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'Keputusan terbaik';
+
+  @override
+  String get classicHistoryRunsLabel => 'Kejohanan';
+
+  @override
+  String get classicHistoryTitlesLabel => 'Gelaran';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '${won}M ${drawn}S ${lost}K';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'Rekod';
+
+  @override
+  String get classicHistoryGoalsLabel => 'Gol';
+
+  @override
+  String get classicHistoryEarlier => 'Sebelum ini';
+
+  @override
+  String get classicHistoryTopScorer => 'Penjaring terbanyak';
+
+  @override
+  String get classicHistoryNoScorer => 'Tiada yang menjaring';
+
+  @override
+  String get classicHistoryDecider => 'Perlawanan terakhir';
+
+  @override
+  String get classicHistoryPath => 'Perlawanan demi perlawanan';
+
+  @override
+  String get classicStageWinner => 'Juara';
+
+  @override
+  String get classicStageThird => 'Ke-3';
+
+  @override
+  String get classicStageFourth => 'Ke-4';
+
+  @override
+  String get classicStageSecondRound => 'Pusingan kedua';
+
+  @override
+  String get classicStageGroup => 'Kumpulan';
 }

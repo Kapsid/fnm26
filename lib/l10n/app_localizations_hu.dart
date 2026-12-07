@@ -21858,4 +21858,66 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Nyerj meg egy címet, amire senki sem adott esélyt a csapatodnak.';
+
+  @override
+  String get classicHistoryTitle => 'Tornáim';
+
+  @override
+  String get classicHistoryEmpty =>
+      'Még nincs befejezett torna. Minden itt befejezett torna, akár nyert, akár vesztett, ide kerül.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'Mind ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'Legjobb helyezés';
+
+  @override
+  String get classicHistoryRunsLabel => 'Tornák';
+
+  @override
+  String get classicHistoryTitlesLabel => 'Címek';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '${won}GY ${drawn}D ${lost}V';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'Mérleg';
+
+  @override
+  String get classicHistoryGoalsLabel => 'Gólok';
+
+  @override
+  String get classicHistoryEarlier => 'Korábban';
+
+  @override
+  String get classicHistoryTopScorer => 'Legjobb góllövő';
+
+  @override
+  String get classicHistoryNoScorer => 'Senki sem talált be';
+
+  @override
+  String get classicHistoryDecider => 'Utolsó meccs';
+
+  @override
+  String get classicHistoryPath => 'Meccsről meccsre';
+
+  @override
+  String get classicStageWinner => 'Győztes';
+
+  @override
+  String get classicStageThird => '3.';
+
+  @override
+  String get classicStageFourth => '4.';
+
+  @override
+  String get classicStageSecondRound => '2. kör';
+
+  @override
+  String get classicStageGroup => 'Csoport';
 }

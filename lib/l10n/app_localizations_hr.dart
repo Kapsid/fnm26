@@ -22261,4 +22261,66 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Osvoji naslov za koji tvojoj momčadi nitko nije davao šanse.';
+
+  @override
+  String get classicHistoryTitle => 'Moji turniri';
+
+  @override
+  String get classicHistoryEmpty =>
+      'Još nema završenih turnira. Svaki turnir koji završite na ovom izdanju, dobiven ili izgubljen, bit će ovdje.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'Svi ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'Najbolji plasman';
+
+  @override
+  String get classicHistoryRunsLabel => 'Turniri';
+
+  @override
+  String get classicHistoryTitlesLabel => 'Naslovi';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '${won}P ${drawn}N ${lost}I';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'Omjer';
+
+  @override
+  String get classicHistoryGoalsLabel => 'Golovi';
+
+  @override
+  String get classicHistoryEarlier => 'Ranije';
+
+  @override
+  String get classicHistoryTopScorer => 'Najbolji strijelac';
+
+  @override
+  String get classicHistoryNoScorer => 'Nitko nije zabio';
+
+  @override
+  String get classicHistoryDecider => 'Zadnja utakmica';
+
+  @override
+  String get classicHistoryPath => 'Utakmica po utakmica';
+
+  @override
+  String get classicStageWinner => 'Pobjednik';
+
+  @override
+  String get classicStageThird => '3.';
+
+  @override
+  String get classicStageFourth => '4.';
+
+  @override
+  String get classicStageSecondRound => '2. krug';
+
+  @override
+  String get classicStageGroup => 'Skupina';
 }

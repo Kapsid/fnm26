@@ -21994,4 +21994,66 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Спечели титла, за която никой не даваше шанс на твоя отбор.';
+
+  @override
+  String get classicHistoryTitle => 'Моите турнири';
+
+  @override
+  String get classicHistoryEmpty =>
+      'Все още няма завършени турнири. Всеки турнир, завършен в това издание, спечелен или загубен, се пази тук.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'Всички ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'Най-добро класиране';
+
+  @override
+  String get classicHistoryRunsLabel => 'Турнири';
+
+  @override
+  String get classicHistoryTitlesLabel => 'Титли';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '$wonП $drawnР $lostЗ';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'Баланс';
+
+  @override
+  String get classicHistoryGoalsLabel => 'Голове';
+
+  @override
+  String get classicHistoryEarlier => 'По-рано';
+
+  @override
+  String get classicHistoryTopScorer => 'Голмайстор';
+
+  @override
+  String get classicHistoryNoScorer => 'Никой не вкара';
+
+  @override
+  String get classicHistoryDecider => 'Последен мач';
+
+  @override
+  String get classicHistoryPath => 'Мач по мач';
+
+  @override
+  String get classicStageWinner => 'Победител';
+
+  @override
+  String get classicStageThird => '3-то';
+
+  @override
+  String get classicStageFourth => '4-то';
+
+  @override
+  String get classicStageSecondRound => '2-ра фаза';
+
+  @override
+  String get classicStageGroup => 'Група';
 }

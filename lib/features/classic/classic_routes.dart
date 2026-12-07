@@ -8,6 +8,7 @@ import 'package:fnm/domain/services/classic/classic_edition.dart';
 import 'package:fnm/features/classic/classic_cups_screen.dart';
 import 'package:fnm/features/classic/classic_edition_screen.dart';
 import 'package:fnm/features/classic/classic_editor_screen.dart';
+import 'package:fnm/features/classic/classic_history_screen.dart';
 import 'package:fnm/features/classic/classic_match_host.dart';
 import 'package:fnm/features/classic/classic_medals_screen.dart';
 import 'package:fnm/features/classic/classic_prematch_host.dart';
@@ -69,6 +70,17 @@ List<GoRoute> classicGoRoutes() {
         // One edition's medals in its colours; all of them in the app's.
         return y == null ? screen : themed(state, screen);
       },
+    ),
+    GoRoute(
+      path: Routes.classicHistory,
+      builder: (context, state) => themed(
+        state,
+        ClassicHistoryScreen(
+          year: year(state),
+          runId: state.uri.queryParameters['run'],
+          fromEdition: state.uri.queryParameters['from'] == 'edition',
+        ),
+      ),
     ),
     GoRoute(
       path: Routes.editorClassic,

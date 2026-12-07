@@ -22298,4 +22298,66 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Vyhrajte titul, na který vašemu týmu nikdo nedával šanci.';
+
+  @override
+  String get classicHistoryTitle => 'Moje turnaje';
+
+  @override
+  String get classicHistoryEmpty =>
+      'Zatím tu nemáte žádný dokončený turnaj. Každý turnaj, který na tomto ročníku dohrajete, vyhraný i prohraný, se uloží sem.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'Vše ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'Nejlepší umístění';
+
+  @override
+  String get classicHistoryRunsLabel => 'Turnaje';
+
+  @override
+  String get classicHistoryTitlesLabel => 'Tituly';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '${won}V ${drawn}R ${lost}P';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'Bilance';
+
+  @override
+  String get classicHistoryGoalsLabel => 'Skóre';
+
+  @override
+  String get classicHistoryEarlier => 'Dříve';
+
+  @override
+  String get classicHistoryTopScorer => 'Nejlepší střelec';
+
+  @override
+  String get classicHistoryNoScorer => 'Nikdo neskóroval';
+
+  @override
+  String get classicHistoryDecider => 'Poslední zápas';
+
+  @override
+  String get classicHistoryPath => 'Zápas po zápase';
+
+  @override
+  String get classicStageWinner => 'Vítěz';
+
+  @override
+  String get classicStageThird => '3.';
+
+  @override
+  String get classicStageFourth => '4.';
+
+  @override
+  String get classicStageSecondRound => '2. fáze';
+
+  @override
+  String get classicStageGroup => 'Skupina';
 }

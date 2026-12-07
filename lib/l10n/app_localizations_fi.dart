@@ -21995,4 +21995,66 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Voita mestaruus, johon kukaan ei uskonut joukkueesi pystyvän.';
+
+  @override
+  String get classicHistoryTitle => 'Omat turnaukset';
+
+  @override
+  String get classicHistoryEmpty =>
+      'Ei vielä päättyneitä turnauksia. Jokainen tässä turnauksessa päättynyt yritys, voitettu tai hävitty, näkyy täällä.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'Kaikki ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'Paras sijoitus';
+
+  @override
+  String get classicHistoryRunsLabel => 'Turnaukset';
+
+  @override
+  String get classicHistoryTitlesLabel => 'Mestaruudet';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '${won}V ${drawn}T ${lost}H';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'Saldo';
+
+  @override
+  String get classicHistoryGoalsLabel => 'Maalit';
+
+  @override
+  String get classicHistoryEarlier => 'Aiemmin';
+
+  @override
+  String get classicHistoryTopScorer => 'Paras maalintekijä';
+
+  @override
+  String get classicHistoryNoScorer => 'Kukaan ei tehnyt maalia';
+
+  @override
+  String get classicHistoryDecider => 'Viimeinen ottelu';
+
+  @override
+  String get classicHistoryPath => 'Ottelu ottelulta';
+
+  @override
+  String get classicStageWinner => 'Voittaja';
+
+  @override
+  String get classicStageThird => '3.';
+
+  @override
+  String get classicStageFourth => '4.';
+
+  @override
+  String get classicStageSecondRound => 'Toinen vaihe';
+
+  @override
+  String get classicStageGroup => 'Lohko';
 }

@@ -22036,4 +22036,66 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Κατάκτησε έναν τίτλο που κανείς δεν πίστευε ότι μπορούσε να πάρει η ομάδα σου.';
+
+  @override
+  String get classicHistoryTitle => 'Τα τουρνουά μου';
+
+  @override
+  String get classicHistoryEmpty =>
+      'Δεν υπάρχουν ακόμη ολοκληρωμένα τουρνουά. Κάθε τουρνουά που ολοκληρώνετε σε αυτή τη διοργάνωση, με νίκη ή ήττα, φυλάσσεται εδώ.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'Όλα ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'Καλύτερη θέση';
+
+  @override
+  String get classicHistoryRunsLabel => 'Τουρνουά';
+
+  @override
+  String get classicHistoryTitlesLabel => 'Τίτλοι';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '$wonΝ $drawnΙ $lostΗ';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'Ρεκόρ';
+
+  @override
+  String get classicHistoryGoalsLabel => 'Γκολ';
+
+  @override
+  String get classicHistoryEarlier => 'Παλαιότερα';
+
+  @override
+  String get classicHistoryTopScorer => 'Πρώτος σκόρερ';
+
+  @override
+  String get classicHistoryNoScorer => 'Κανείς δεν σκόραρε';
+
+  @override
+  String get classicHistoryDecider => 'Τελευταίος αγώνας';
+
+  @override
+  String get classicHistoryPath => 'Αγώνας προς αγώνα';
+
+  @override
+  String get classicStageWinner => 'Νικητής';
+
+  @override
+  String get classicStageThird => '3ος';
+
+  @override
+  String get classicStageFourth => '4ος';
+
+  @override
+  String get classicStageSecondRound => '2η φάση';
+
+  @override
+  String get classicStageGroup => 'Όμιλος';
 }

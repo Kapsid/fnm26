@@ -21759,4 +21759,66 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get achFairytaleDesc =>
       'Giành một danh hiệu mà không ai tin đội của bạn có thể giành được.';
+
+  @override
+  String get classicHistoryTitle => 'Giải đấu của tôi';
+
+  @override
+  String get classicHistoryEmpty =>
+      'Chưa có giải đấu nào hoàn thành. Mỗi giải đấu bạn hoàn thành ở kỳ này, thắng hay thua, đều được lưu ở đây.';
+
+  @override
+  String classicHistoryAll(int count) {
+    return 'Tất cả ($count)';
+  }
+
+  @override
+  String get classicHistoryBest => 'Thành tích tốt nhất';
+
+  @override
+  String get classicHistoryRunsLabel => 'Giải đấu';
+
+  @override
+  String get classicHistoryTitlesLabel => 'Danh hiệu';
+
+  @override
+  String classicHistoryRecord(int won, int drawn, int lost) {
+    return '${won}T ${drawn}H ${lost}B';
+  }
+
+  @override
+  String get classicHistoryRecordLabel => 'Thành tích';
+
+  @override
+  String get classicHistoryGoalsLabel => 'Bàn thắng';
+
+  @override
+  String get classicHistoryEarlier => 'Trước đây';
+
+  @override
+  String get classicHistoryTopScorer => 'Ghi bàn nhiều nhất';
+
+  @override
+  String get classicHistoryNoScorer => 'Không ai ghi bàn';
+
+  @override
+  String get classicHistoryDecider => 'Trận cuối';
+
+  @override
+  String get classicHistoryPath => 'Từng trận';
+
+  @override
+  String get classicStageWinner => 'Vô địch';
+
+  @override
+  String get classicStageThird => 'Hạng 3';
+
+  @override
+  String get classicStageFourth => 'Hạng 4';
+
+  @override
+  String get classicStageSecondRound => 'Vòng hai';
+
+  @override
+  String get classicStageGroup => 'Bảng';
 }
