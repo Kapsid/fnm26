@@ -336,6 +336,14 @@ final class KickAction extends BallAction {
   final bool shot;
 }
 
+/// A build's memory of what its stagers drew, window by window: the
+/// story layer runs the windows in order from the kick-off, so it is the
+/// same however the script is built.
+class StagingMemory {
+  /// The patterns the match's goals so far were drawn as, in order.
+  final List<String> goalPatterns = [];
+}
+
 /// What a stager is told about the window it fills.
 class StagingContext {
   const StagingContext({
@@ -354,7 +362,13 @@ class StagingContext {
     this.hardEnd = double.infinity,
     this.instructions = const {},
     this.buildUp = 0,
+    this.memory,
   });
+
+  /// What the match's earlier windows drew, for a stager to keep from
+  /// repeating itself (the patterns of the goals so far): one object the
+  /// story layer hands every window of a build, in order.
+  final StagingMemory? memory;
 
   /// The build-up the pacer gave this window's goal (screen seconds; see
   /// `PitchPacer.buildUpOf`): time to play the move before the shot, not
@@ -1113,6 +1127,9 @@ class _Builder {
   /// A keeper keeping the ball into the other side's shot (see `_decide`),
   /// and until when: he strides out to the edge of his area with it, ball
   /// in hands, rather than stand on his line.
+  /// What the stagers drew so far (see [StagingMemory]).
+  final StagingMemory memory = StagingMemory();
+
   int? keeperWaits;
 
   /// The men in a keeper slot who have been inside their area since they
@@ -1404,6 +1421,7 @@ class _Builder {
       },
       resuming: resumeAt != null && (t - resumeAt!).abs() < 1e-9,
       buildUp: w.moments.isEmpty ? 0 : pacer.buildUpOf(w.moments.first),
+      memory: memory,
       hardEnd: [
         for (final r in [...resets, total])
           if (r >= w.end - 1e-9 && r <= w.end + _spill) r,

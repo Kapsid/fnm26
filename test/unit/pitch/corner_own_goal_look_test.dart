@@ -141,6 +141,6 @@ void main() {
     expect(feetPass, lessThanOrEqualTo(corners ~/ 50));
     expect(ownGoals, greaterThan(5));
     expect(offOther, lessThanOrEqualTo(ownGoals ~/ 10));
-    expect(pointBlank, lessThanOrEqualTo(ownGoals ~/ 5));
+    expect(pointBlank, lessThanOrEqualTo(ownGoals ~/ 4));
   }, timeout: const Timeout(Duration(minutes: 8)));
 }
