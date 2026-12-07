@@ -33,6 +33,17 @@ const double _headerHeight = 1.7;
 const double _duelReach = 12;
 const double _duelGap = 1.4;
 
+/// A keeper's ball to be contested is kicked at least this far, to a man
+/// at least this far up the pitch from his own goal line: a 50/50 in
+/// midfield, never at a defender's toes by his own box.
+const double _duelLength = 25;
+const double _duelDepth = 38;
+
+/// ... and no further than about halfway: a ball won beyond it would hand
+/// the other side a run at goal from its own half, a counter it never
+/// earned.
+const double _duelDepthMax = 50;
+
 /// How near the ball the marker has to be as it lands to win it.
 const double _duelWin = 3.5;
 
@@ -93,7 +104,6 @@ extension _OpenPlay on _Builder {
     final minute = pacer.matchAt(_Builder._dur(t)).minute;
     final dir = _dir(a.side, minute);
     final ball = _ballPoint(a);
-    final from = xToDepth(ball.x, dir);
     final avoid = _busyAhead(t);
     _Agent? best;
     _Agent? bestBy;
@@ -105,8 +115,11 @@ extension _OpenPlay on _Builder {
       if (m.slot == sides[m.side].gkSlot || _departsWithin(m, t, 6)) continue;
       if (avoid.contains(m.id)) continue;
       final d = m.pos.distanceTo(ball);
-      final gain = xToDepth(m.pos.x, dir) - from;
-      if (d < 8 || d > 62 || gain < 0) continue;
+      // Long, into midfield: a ball into a defender's feet "contested" on
+      // the edge of the keeper's box was his giveaway by another name.
+      if (d < _duelLength || d > 62) continue;
+      final depth = xToDepth(m.pos.x, dir);
+      if (depth < _duelDepth || depth > _duelDepthMax) continue;
       _Agent? by;
       var near = _duelReach;
       for (final o in agents) {
@@ -133,16 +146,15 @@ extension _OpenPlay on _Builder {
     }
     if (best == null || bestBy == null) return false;
     final plan = _planFlight(t, a, best, intercept: false);
-    // A long one is up for a header; a short one is a ball into feet,
-    // nicked off his toes.
-    duelAerial = plan.$3 > 0;
+    // Up for a header.
+    duelAerial = true;
     _startFlight(
       t,
       a,
       best,
       intercept: false,
-      peak: duelAerial ? math.max(plan.$3, 4.5) : null,
-      toHeight: duelAerial ? _headerHeight : 0,
+      peak: math.max(plan.$3, 4.5),
+      toHeight: _headerHeight,
     );
     duelFor = best.index;
     duelBy = bestBy.index;

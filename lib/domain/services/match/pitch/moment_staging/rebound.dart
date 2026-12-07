@@ -4,10 +4,6 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 part of '../moment_staging.dart';
 
-/// The share of eligible goals (open play, on the ground, recorded in the
-/// box, not own goals) the picture draws as a rebound.
-const double reboundShare = 0.2;
-
 /// Whether [z] is inside the penalty area.
 bool _boxZone(PitchZone z) =>
     z == PitchZone.sixYard ||
@@ -62,17 +58,26 @@ class _Rebound {
     final m = p.m;
     final c = p.c;
     if (p.resumed || p.keeperAssist) return null;
-    if (m.outcome != ShotOutcome.goal ||
-        m.origin != ShotOrigin.openPlay ||
-        m.header ||
-        !_boxZone(m.zone)) {
+    // A rebound is drawn for chances that come to nothing as well as for
+    // goals (2D, 2026-12-06: "every time there is a rebound it goes in"):
+    // the follow-up saved, wide or off the woodwork.
+    final goal = m.outcome == ShotOutcome.goal;
+    if (!goal &&
+        m.outcome != ShotOutcome.saved &&
+        m.outcome != ShotOutcome.wide &&
+        m.outcome != ShotOutcome.woodwork) {
       return null;
     }
-    final g = m.goalEventIndex;
-    if (g == null || g < 0 || g >= c.events.length || c.events[g].ownGoal) {
+    if (m.origin != ShotOrigin.openPlay || m.header || !_boxZone(m.zone)) {
       return null;
     }
-    if (_unit(c.seed, 109) >= reboundShare) return null;
+    if (goal) {
+      final g = m.goalEventIndex;
+      if (g == null || g < 0 || g >= c.events.length || c.events[g].ownGoal) {
+        return null;
+      }
+    }
+    if (p.intent != 'rebound') return null;
     if (p.keeperOf(now, p.opp, m.keeperId) == null) return null;
     // The keeper the shot was at, on the pitch to parry it.
     if (m.keeperId == null || now.players[m.keeperId] == null) return null;
@@ -91,7 +96,9 @@ class _Rebound {
       // The assist's maker's shot it is: he still sets it up.
       if (now.keepers.contains(a)) return null;
       first = a;
-    } else if (mateRoll < 0.5) {
+    } else if (mateRoll < 0.5 || !goal) {
+      // (A chance that comes to nothing: always a team-mate's first, the
+      // recorded shot the follow-up.)
       first =
           p.nearest(
             now,
@@ -102,6 +109,7 @@ class _Rebound {
           ) ??
           s;
     }
+    if (!goal && first == s) return null;
     final Offset2 tap;
     if (first == s) {
       // Back off the keeper into his path, a few strides on.

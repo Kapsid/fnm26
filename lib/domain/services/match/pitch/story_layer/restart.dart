@@ -236,14 +236,19 @@ extension _Restarts on _Builder {
       wakeAt = math.min(wakeAt, t + 0.05);
       return;
     }
+    final goalKick = r.kind == PitchRestartKind.goalKick;
     if (taker.pos.distanceTo(at) > _takerReach) {
-      // He never got to the ball: no restart to show.
+      // He never got to the ball: no restart to show. A goal kick's ball is
+      // the keeper's all the same: he comes and gets it (left lying, the
+      // nearest man had it, a forward as often as not).
       restart = null;
+      if (goalKick) _toKeeper(t, taker, at);
       return;
     }
     final to = _restartReceiver(r, t, at);
     if (to == null) {
       restart = null;
+      if (goalKick) _toKeeper(t, taker, at);
       return;
     }
     final d = to.pos.distanceTo(at);
@@ -278,6 +283,18 @@ extension _Restarts on _Builder {
   /// Who a restart goes to: a team-mate in range and onside; for a throw
   /// the nearest sensible one up the line, for a goal kick a man well up
   /// the pitch.
+  /// A goal kick nobody takes: its ball rolled to the keeper [k], his to
+  /// play on from his feet.
+  void _toKeeper(double t, _Agent k, Offset2 at) {
+    _kick(
+      t,
+      KickAction(
+        toPlayerId: k.id,
+        arriveAt: t + math.max(0.3, k.pos.distanceTo(at) / 8),
+      ),
+    );
+  }
+
   _Agent? _restartReceiver(_Restart r, double t, Offset2 at) {
     final minute = pacer.matchAt(_Builder._dur(t)).minute;
     final dir = _dir(r.side, minute);

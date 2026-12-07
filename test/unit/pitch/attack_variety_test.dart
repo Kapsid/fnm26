@@ -314,6 +314,15 @@ void main() {
     // ignore: avoid_print
     print('breakaways $away of $n');
     expect(away['goal']! / n['goal']!, lessThan(0.35), reason: '$away $n');
-    expect(away['miss']!, greaterThanOrEqualTo(away['goal']!), reason: '$away');
+    // About as many come to nothing as are scored (a clear run on goal is
+    // a big chance). Since 2026-12-06 a run past a man is drawn for goals
+    // as well as for misses (it had been a miss's pattern, 5% scored, and
+    // the owner's tester saw it the other way round), so a few more goals
+    // read as breakaways: within a sixth of even.
+    expect(
+      away['miss']!,
+      greaterThanOrEqualTo(away['goal']! * 0.85),
+      reason: '$away',
+    );
   });
 }

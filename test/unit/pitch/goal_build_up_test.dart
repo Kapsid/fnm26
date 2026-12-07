@@ -35,7 +35,11 @@ void main() {
     expect(goals, greaterThan(400));
     expect(
       skipped / goals,
-      lessThan(0.18),
+      // 0.18 until 2026-12-06; since then a goal is drawn more often as a
+      // made chance (a rebound, a ball through, a one-two: "goals seem
+      // predictable"), which the picture opens with a cut to the move,
+      // ~20%.
+      lessThan(0.22),
       reason: '$skipped of $goals goals came straight after a phase cut',
     );
   });

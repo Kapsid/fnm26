@@ -111,6 +111,11 @@ Offset2 deadBallSpot(SetPieceMoment p, int dir) {
 class MomentStaging implements MomentStager {
   const MomentStaging();
 
+  /// Test hook: called once for each open-play shot as it is struck, with
+  /// the pattern the chance was drawn as (`takeOn`, `through`, `oneTwo`,
+  /// `cutBack`, `rebound`, `header`, `longShot`, `direct`).
+  static void Function(ShotMoment m, String pattern)? debugOnPattern;
+
   @override
   StagedPlan stage(StagingContext context) {
     final w = context.window;
