@@ -20245,6 +20245,48 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => '대회 역사';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      '아직 끝난 유소년 대회가 없습니다. 각 대회는 결승이 치러지면 여기에 표시됩니다.';
+
+  @override
+  String get youthChampHistoryAll => '전체';
+
+  @override
+  String get youthChampHistoryEdition => '대회';
+
+  @override
+  String get youthChampHistoryWinner => '우승';
+
+  @override
+  String get youthChampHistoryRunnerUp => '준우승';
+
+  @override
+  String get youthChampHistoryFinal => '결승';
+
+  @override
+  String get youthChampHistoryOurFinish => '우리 성적';
+
+  @override
+  String get youthChampHistoryOurScorer => '우리 득점왕';
+
+  @override
+  String get youthChampHistoryNotEntered => '불참';
+
+  @override
+  String get youthChampHistoryOurRecord => '우리 기록';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return '우승 $titles · 결승 $finals · 대회 $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => '트로피 진열장';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return '우승. 우리 $side 대표팀이 $competition 정상에 올랐다.';
   }

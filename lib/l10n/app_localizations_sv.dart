@@ -20930,6 +20930,48 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Mästerskapshistorik';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Inget ungdomsmästerskap har avslutats ännu. Varje upplaga visas här när finalen är spelad.';
+
+  @override
+  String get youthChampHistoryAll => 'Alla';
+
+  @override
+  String get youthChampHistoryEdition => 'UPPLAGA';
+
+  @override
+  String get youthChampHistoryWinner => 'VINNARE';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'TVÅA';
+
+  @override
+  String get youthChampHistoryFinal => 'FINAL';
+
+  @override
+  String get youthChampHistoryOurFinish => 'VÅR PLACERING';
+
+  @override
+  String get youthChampHistoryOurScorer => 'VÅR SKYTTEKUNG';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Deltog inte';
+
+  @override
+  String get youthChampHistoryOurRecord => 'VÅRT FACIT';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Titlar $titles · Finaler $finals · Upplagor $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'TROFÉSKÅP';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'MÄSTARE. Vårt $side har vunnit $competition.';
   }

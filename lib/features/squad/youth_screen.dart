@@ -21,6 +21,7 @@ import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/player/growth_read.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart';
+import 'package:fnm/features/squad/youth_championship_history_screen.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart';
 import 'package:fnm/features/squad/youth_competition_providers.dart';
 import 'package:fnm/features/squad/youth_match_prompts.dart';

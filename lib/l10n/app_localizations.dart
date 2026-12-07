@@ -31914,6 +31914,84 @@ abstract class AppLocalizations {
   /// **'Winner {champion}, runner-up {runnerUp}'**
   String youthHistoryFinal(String champion, String runnerUp);
 
+  /// Youth championship history: the screen's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Championship history'**
+  String get youthChampHistoryTitle;
+
+  /// Youth championship history: shown before any youth championship has finished.
+  ///
+  /// In en, this message translates to:
+  /// **'No youth championship has finished yet. Each edition appears here once its final is played.'**
+  String get youthChampHistoryEmpty;
+
+  /// Youth championship history: the filter showing every competition.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get youthChampHistoryAll;
+
+  /// Youth championship history: column label, the edition (competition and year).
+  ///
+  /// In en, this message translates to:
+  /// **'EDITION'**
+  String get youthChampHistoryEdition;
+
+  /// Youth championship history: column label, the edition's winner.
+  ///
+  /// In en, this message translates to:
+  /// **'WINNER'**
+  String get youthChampHistoryWinner;
+
+  /// Youth championship history: column label, the edition's runner-up.
+  ///
+  /// In en, this message translates to:
+  /// **'RUNNER-UP'**
+  String get youthChampHistoryRunnerUp;
+
+  /// Youth championship history: column label, the final's score.
+  ///
+  /// In en, this message translates to:
+  /// **'FINAL'**
+  String get youthChampHistoryFinal;
+
+  /// Youth championship history: column label, how far the manager's youth side went.
+  ///
+  /// In en, this message translates to:
+  /// **'OUR FINISH'**
+  String get youthChampHistoryOurFinish;
+
+  /// Youth championship history: column label, the manager's youth side's best scorer of the edition.
+  ///
+  /// In en, this message translates to:
+  /// **'OUR TOP SCORER'**
+  String get youthChampHistoryOurScorer;
+
+  /// Youth championship history: the manager's youth side did not play in this edition.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not take part'**
+  String get youthChampHistoryNotEntered;
+
+  /// Youth championship history: label over the manager's youth sides' titles and finals.
+  ///
+  /// In en, this message translates to:
+  /// **'OUR RECORD'**
+  String get youthChampHistoryOurRecord;
+
+  /// Youth championship history: the manager's youth sides' titles, finals and editions played.
+  ///
+  /// In en, this message translates to:
+  /// **'Titles {titles} · Finals {finals} · Editions {editions}'**
+  String youthChampHistoryRecordLine(int titles, int finals, int editions);
+
+  /// Youth history: the youth sides' trophies, by competition.
+  ///
+  /// In en, this message translates to:
+  /// **'TROPHY CABINET'**
+  String get youthTrophyCabinet;
+
   /// Y post (wire): one of our youth sides has won its championship. side is U-21 or U-19.
   ///
   /// In en, this message translates to:

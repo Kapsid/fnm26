@@ -21276,6 +21276,48 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Povijest prvenstava';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Još nije završilo nijedno omladinsko prvenstvo. Svako izdanje pojavit će se ovdje čim se odigra njegovo finale.';
+
+  @override
+  String get youthChampHistoryAll => 'Sve';
+
+  @override
+  String get youthChampHistoryEdition => 'IZDANJE';
+
+  @override
+  String get youthChampHistoryWinner => 'POBJEDNIK';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'FINALIST';
+
+  @override
+  String get youthChampHistoryFinal => 'FINALE';
+
+  @override
+  String get youthChampHistoryOurFinish => 'NAŠ PLASMAN';
+
+  @override
+  String get youthChampHistoryOurScorer => 'NAŠ NAJBOLJI STRIJELAC';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Nismo sudjelovali';
+
+  @override
+  String get youthChampHistoryOurRecord => 'NAŠ UČINAK';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Naslovi $titles · Finala $finals · Izdanja $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'VITRINA TROFEJA';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'PRVACI. Naša $side osvojila je $competition.';
   }

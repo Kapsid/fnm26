@@ -20849,6 +20849,48 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Şampiyona geçmişi';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Henüz biten bir gençler şampiyonası yok. Her turnuva, finali oynandığında burada görünür.';
+
+  @override
+  String get youthChampHistoryAll => 'Tümü';
+
+  @override
+  String get youthChampHistoryEdition => 'TURNUVA';
+
+  @override
+  String get youthChampHistoryWinner => 'ŞAMPİYON';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'FİNALİST';
+
+  @override
+  String get youthChampHistoryFinal => 'FİNAL';
+
+  @override
+  String get youthChampHistoryOurFinish => 'DERECEMİZ';
+
+  @override
+  String get youthChampHistoryOurScorer => 'GOL KRALIMIZ';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Katılmadık';
+
+  @override
+  String get youthChampHistoryOurRecord => 'KARNEMİZ';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Şampiyonluk $titles · Final $finals · Turnuva $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'KUPA DOLABI';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'ŞAMPİYON. $side takımımız $competition şampiyonu oldu.';
   }

@@ -21038,6 +21038,48 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Toernooigeschiedenis';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Er is nog geen jeugdtoernooi afgelopen. Elke editie verschijnt hier zodra de finale is gespeeld.';
+
+  @override
+  String get youthChampHistoryAll => 'Alle';
+
+  @override
+  String get youthChampHistoryEdition => 'EDITIE';
+
+  @override
+  String get youthChampHistoryWinner => 'WINNAAR';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'FINALIST';
+
+  @override
+  String get youthChampHistoryFinal => 'FINALE';
+
+  @override
+  String get youthChampHistoryOurFinish => 'ONZE EINDPLAATS';
+
+  @override
+  String get youthChampHistoryOurScorer => 'ONZE TOPSCORER';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Niet deelgenomen';
+
+  @override
+  String get youthChampHistoryOurRecord => 'ONZE BALANS';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Titels $titles · Finales $finals · Edities $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'PRIJZENKAST';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'KAMPIOEN. Onze $side wint het $competition.';
   }

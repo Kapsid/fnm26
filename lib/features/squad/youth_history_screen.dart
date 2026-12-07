@@ -10,6 +10,8 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_competition_repository.dart';
+import 'package:fnm/domain/services/youth/youth_calendar.dart';
+import 'package:fnm/features/squad/youth_championship_history_screen.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart';
 import 'package:fnm/features/squad/youth_history_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -75,6 +77,7 @@ class _HistoryBody extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final nothing =
         view.sides.every((s) => s.played == 0) && view.honours.isEmpty;
+    final cabinet = youthTrophyCabinet(view);
     return ListView(
       key: const Key('youthHistory.list'),
       padding: const EdgeInsets.all(AppSpacing.marginMobile),
@@ -88,12 +91,26 @@ class _HistoryBody extends StatelessWidget {
               ),
             ),
           ),
+        _ChampionshipsLink(careerId: careerId),
+        const SizedBox(height: AppSpacing.sm),
         for (final s in view.sides)
           if (s.played > 0)
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.sm),
               child: _SideCard(careerId: careerId, side: s),
             ),
+        if (cabinet.isNotEmpty) ...[
+          _Heading(l.youthTrophyCabinet),
+          AppCard(
+            key: const Key('youthHistory.trophies'),
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+            child: Column(
+              children: [
+                for (final t in cabinet) _TrophyRow(trophy: t),
+              ],
+            ),
+          ),
+        ],
         if (view.graduates.isNotEmpty) ...[
           _Heading(l.youthHistoryGraduates),
           AppCard(
@@ -269,6 +286,125 @@ class _HonourRow extends StatelessWidget {
         l.youthHistoryFinal(
           name(honour.championId),
           name(honour.runnerUpId),
+        ),
+      ),
+    );
+  }
+}
+
+/// A youth competition's trophies won (and finals lost) by the manager's
+/// nation's sides: the youth sides' trophy cabinet.
+typedef YouthTrophy = ({
+  String competition,
+  YouthEdition? edition,
+
+  /// Oldest first.
+  List<int> won,
+  List<int> runnerUp,
+});
+
+/// The trophy cabinet of [view]'s sides: each competition they have won or
+/// reached the final of, most titles first.
+List<YouthTrophy> youthTrophyCabinet(YouthHistoryView view) {
+  final by = <String, ({List<int> won, List<int> runnerUp, YouthHonour h})>{};
+  for (final h in view.honours) {
+    final won = TeamId.nationOf(h.championId) == view.nationId;
+    final lost = TeamId.nationOf(h.runnerUpId) == view.nationId;
+    if (!won && !lost) continue;
+    final e = by[h.competition] ??= (won: [], runnerUp: [], h: h);
+    (won ? e.won : e.runnerUp).add(h.year);
+  }
+  return [
+    for (final e in by.entries)
+      (
+        competition: e.key,
+        edition: youthHonourEdition(e.value.h),
+        won: e.value.won..sort(),
+        runnerUp: e.value.runnerUp..sort(),
+      ),
+  ]..sort((a, b) {
+    final w = b.won.length.compareTo(a.won.length);
+    if (w != 0) return w;
+    final r = b.runnerUp.length.compareTo(a.runnerUp.length);
+    return r != 0 ? r : a.competition.compareTo(b.competition);
+  });
+}
+
+class _TrophyRow extends StatelessWidget {
+  const _TrophyRow({required this.trophy});
+
+  final YouthTrophy trophy;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final t = trophy;
+    final e = t.edition;
+    return ListTile(
+      key: Key('youthHistory.trophy.${t.competition}'),
+      dense: true,
+      leading: Icon(
+        Icons.emoji_events_outlined,
+        color: t.won.isEmpty ? AppColors.medalSilver : AppColors.medalGold,
+      ),
+      title: Text(
+        e == null
+            ? t.competition
+            : youthCompetitionLabel(l, e.kind, e.confederation),
+        style: AppTypography.bodyMedium,
+      ),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (t.won.isNotEmpty)
+            Text(
+              '${l.finishChampions}: ${t.won.join(' · ')}',
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.medalGold,
+              ),
+            ),
+          if (t.runnerUp.isNotEmpty)
+            Text(
+              '${l.finishRunnersUp}: ${t.runnerUp.join(' · ')}',
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.medalSilver,
+              ),
+            ),
+        ],
+      ),
+      trailing: Text(
+        '${t.won.length}',
+        style: AppTypography.labelMedium.copyWith(
+          color: t.won.isEmpty ? AppColors.onSurfaceVariant : null,
+        ),
+      ),
+    );
+  }
+}
+
+/// The way on to the championships' past editions.
+class _ChampionshipsLink extends StatelessWidget {
+  const _ChampionshipsLink({required this.careerId});
+
+  final int careerId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return AppCard(
+      key: const Key('youthHistory.championships'),
+      padding: EdgeInsets.zero,
+      onTap: () => context.push(youthChampionshipHistoryRoute(careerId)),
+      child: ListTile(
+        dense: true,
+        leading: const Icon(Icons.history, color: AppColors.primary),
+        title: Text(
+          l.youthChampHistoryTitle,
+          style: AppTypography.bodyMedium,
+        ),
+        trailing: const Icon(
+          Icons.chevron_right,
+          color: AppColors.onSurfaceVariant,
         ),
       ),
     );

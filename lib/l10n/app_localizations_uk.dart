@@ -21274,6 +21274,48 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Історія чемпіонатів';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Жоден молодіжний чемпіонат ще не завершився. Кожен розіграш з’явиться тут після фіналу.';
+
+  @override
+  String get youthChampHistoryAll => 'Усі';
+
+  @override
+  String get youthChampHistoryEdition => 'РОЗІГРАШ';
+
+  @override
+  String get youthChampHistoryWinner => 'ПЕРЕМОЖЕЦЬ';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'ФІНАЛІСТ';
+
+  @override
+  String get youthChampHistoryFinal => 'ФІНАЛ';
+
+  @override
+  String get youthChampHistoryOurFinish => 'НАШЕ МІСЦЕ';
+
+  @override
+  String get youthChampHistoryOurScorer => 'НАШ НАЙКРАЩИЙ БОМБАРДИР';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Не брали участі';
+
+  @override
+  String get youthChampHistoryOurRecord => 'НАШ ДОРОБОК';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Титули $titles · Фінали $finals · Розіграші $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'ВІТРИНА ТРОФЕЇВ';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'ЧЕМПІОНИ. Наша $side виграла $competition.';
   }

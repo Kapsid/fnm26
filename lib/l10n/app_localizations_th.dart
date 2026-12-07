@@ -20584,6 +20584,48 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'ประวัติการแข่งขัน';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'ยังไม่มีการแข่งขันเยาวชนรายการใดจบลง แต่ละครั้งจะแสดงที่นี่เมื่อเตะนัดชิงชนะเลิศแล้ว';
+
+  @override
+  String get youthChampHistoryAll => 'ทั้งหมด';
+
+  @override
+  String get youthChampHistoryEdition => 'ครั้งที่';
+
+  @override
+  String get youthChampHistoryWinner => 'แชมป์';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'รองแชมป์';
+
+  @override
+  String get youthChampHistoryFinal => 'นัดชิง';
+
+  @override
+  String get youthChampHistoryOurFinish => 'อันดับของเรา';
+
+  @override
+  String get youthChampHistoryOurScorer => 'ดาวซัลโวของเรา';
+
+  @override
+  String get youthChampHistoryNotEntered => 'ไม่ได้เข้าร่วม';
+
+  @override
+  String get youthChampHistoryOurRecord => 'สถิติของเรา';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'แชมป์ $titles · เข้าชิง $finals · เข้าร่วม $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'ตู้ถ้วยรางวัล';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'แชมป์ ทีม $side ของเราคว้าแชมป์ $competition';
   }

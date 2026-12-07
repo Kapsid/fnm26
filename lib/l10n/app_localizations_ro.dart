@@ -21372,6 +21372,48 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Istoria campionatelor';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Niciun campionat de tineret nu s-a încheiat încă. Fiecare ediție apare aici după ce se joacă finala.';
+
+  @override
+  String get youthChampHistoryAll => 'Toate';
+
+  @override
+  String get youthChampHistoryEdition => 'EDIȚIE';
+
+  @override
+  String get youthChampHistoryWinner => 'CÂȘTIGĂTOARE';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'FINALISTĂ';
+
+  @override
+  String get youthChampHistoryFinal => 'FINALA';
+
+  @override
+  String get youthChampHistoryOurFinish => 'CLASAREA NOASTRĂ';
+
+  @override
+  String get youthChampHistoryOurScorer => 'GOLGHETERUL NOSTRU';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Nu a participat';
+
+  @override
+  String get youthChampHistoryOurRecord => 'BILANȚUL NOSTRU';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Titluri $titles · Finale $finals · Ediții $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'VITRINA CU TROFEE';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'CAMPIONI. Echipa noastră $side câștigă $competition.';
   }

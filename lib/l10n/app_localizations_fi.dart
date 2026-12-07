@@ -21015,6 +21015,48 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Turnaushistoria';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Yksikään nuorten turnaus ei ole vielä päättynyt. Jokainen turnaus näkyy täällä, kun sen finaali on pelattu.';
+
+  @override
+  String get youthChampHistoryAll => 'Kaikki';
+
+  @override
+  String get youthChampHistoryEdition => 'TURNAUS';
+
+  @override
+  String get youthChampHistoryWinner => 'VOITTAJA';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'FINALISTI';
+
+  @override
+  String get youthChampHistoryFinal => 'FINAALI';
+
+  @override
+  String get youthChampHistoryOurFinish => 'SIJOITUKSEMME';
+
+  @override
+  String get youthChampHistoryOurScorer => 'PARAS MAALINTEKIJÄMME';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Ei osallistunut';
+
+  @override
+  String get youthChampHistoryOurRecord => 'SAAVUTUKSEMME';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Mestaruudet $titles · Finaalit $finals · Turnaukset $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'PALKINTOKAAPPI';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'MESTARIT. $side voitti $competition.';
   }

@@ -20192,6 +20192,48 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => '大会の歴史';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      '終了したユース大会はまだありません。各大会は決勝が行われるとここに表示されます。';
+
+  @override
+  String get youthChampHistoryAll => 'すべて';
+
+  @override
+  String get youthChampHistoryEdition => '大会';
+
+  @override
+  String get youthChampHistoryWinner => '優勝';
+
+  @override
+  String get youthChampHistoryRunnerUp => '準優勝';
+
+  @override
+  String get youthChampHistoryFinal => '決勝';
+
+  @override
+  String get youthChampHistoryOurFinish => '自国の成績';
+
+  @override
+  String get youthChampHistoryOurScorer => '自国の得点王';
+
+  @override
+  String get youthChampHistoryNotEntered => '不参加';
+
+  @override
+  String get youthChampHistoryOurRecord => '自国の記録';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return '優勝 $titles · 決勝 $finals · 出場大会 $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'トロフィー棚';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return '優勝。$sideが$competitionを制した。';
   }

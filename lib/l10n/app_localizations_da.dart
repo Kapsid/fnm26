@@ -20937,6 +20937,48 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Mesterskabshistorik';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Intet ungdomsmesterskab er afsluttet endnu. Hver udgave vises her, når finalen er spillet.';
+
+  @override
+  String get youthChampHistoryAll => 'Alle';
+
+  @override
+  String get youthChampHistoryEdition => 'UDGAVE';
+
+  @override
+  String get youthChampHistoryWinner => 'VINDER';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'TOER';
+
+  @override
+  String get youthChampHistoryFinal => 'FINALE';
+
+  @override
+  String get youthChampHistoryOurFinish => 'VORES PLACERING';
+
+  @override
+  String get youthChampHistoryOurScorer => 'VORES TOPSCORER';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Deltog ikke';
+
+  @override
+  String get youthChampHistoryOurRecord => 'VORES REKORD';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Titler $titles · Finaler $finals · Udgaver $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'TROFÆSKAB';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'MESTRE. Vores $side har vundet $competition.';
   }

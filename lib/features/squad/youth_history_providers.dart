@@ -10,6 +10,7 @@ import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_competition_repository.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
+import 'package:fnm/domain/services/youth/youth_edition_history.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 
@@ -227,3 +228,66 @@ youthHistoryProvider = FutureProvider.autoDispose
 /// The edition of [h], to name it by.
 YouthEdition? youthHonourEdition(YouthHonour h) =>
     YouthEdition.parse('${h.competition}:${h.year}');
+
+/// The history of the youth championships the manager's nation belongs to
+/// (its confederation's U-21 and U-19 and the World U-20, and any other its
+/// sides have played in): every finished edition, newest first, with the
+/// names of his sides' best scorers. Read back from the save's fixtures,
+/// titles and reports ([YouthEditionHistory]), so an older save shows every
+/// edition it has finished; null while the youth teams are off.
+typedef YouthChampionshipHistoryView = ({
+  int nationId,
+  Map<int, Nation> nations,
+  List<YouthEditionRecord> editions,
+
+  /// The scorers of [editions], by player id.
+  Map<int, String> scorerNames,
+});
+
+final AutoDisposeFutureProviderFamily<YouthChampionshipHistoryView?, int>
+youthChampionshipHistoryProvider = FutureProvider.autoDispose
+    .family<YouthChampionshipHistoryView?, int>((ref, careerId) async {
+      if (!ref.watch(youthTeamsEnabledProvider)) return null;
+      final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+      if (career == null) return null;
+      final repo = ref.watch(youthCompetitionRepositoryProvider);
+      final nations = {
+        for (final n
+            in await ref.watch(nationRepositoryProvider).forCareer(careerId))
+          n.id: n,
+      };
+      final conf = nations[career.nationId]?.confederation;
+      final all = YouthEditionHistory.build(
+        fixtures: await repo.fixtures(careerId),
+        honours: await repo.honours(careerId),
+        nationId: career.nationId,
+      );
+      final editions = [
+        for (final r in all)
+          if (r.myFinish != null ||
+              r.edition.confederation == null ||
+              r.edition.confederation == conf)
+            r,
+      ];
+      final years = CareerService.agingYears(career);
+      final players = ref.watch(playerRepositoryProvider);
+      final names = <int, String>{};
+      for (final r in editions) {
+        final s = r.myTopScorer;
+        if (s == null || names.containsKey(s.playerId)) continue;
+        names[s.playerId] =
+            (await players.byId(
+              s.playerId,
+              agingYears: years,
+              saveSeed: career.rngSeed,
+              careerId: careerId,
+            ))?.name ??
+            '';
+      }
+      return (
+        nationId: career.nationId,
+        nations: nations,
+        editions: editions,
+        scorerNames: names,
+      );
+    });
