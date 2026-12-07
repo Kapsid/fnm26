@@ -620,9 +620,56 @@ class MatchResult {
   final FieldedPlan? awayPlan;
 
   /// The best individual performance of the match, or null if nobody played.
+  ///
+  /// Weighed by the minutes he was on the pitch: a mark earned in a cameo
+  /// counts only partly, so a substitute who scores in the 87th minute of a
+  /// won game does not take it from a starter who ran it for ninety. A
+  /// substitute who changes the game over half an hour still can.
   PlayerRating? get manOfTheMatch {
     if (ratings.isEmpty) return null;
-    return ratings.reduce((a, b) => b.rating > a.rating ? b : a);
+    final played = minutesPlayed;
+    double score(PlayerRating r) {
+      final share = min(
+        1.0,
+        (played[r.playerId] ?? motmFullMinutes) / motmFullMinutes,
+      );
+      return motmBaseline + (r.rating - motmBaseline) * share;
+    }
+
+    return ratings.reduce((a, b) => score(b) > score(a) ? b : a);
+  }
+
+  /// The minutes from which a mark counts in full for [manOfTheMatch].
+  static const int motmFullMinutes = 60;
+
+  /// The plain mark a cameo is pulled toward for [manOfTheMatch].
+  static const double motmBaseline = 6.0;
+
+  /// The minutes each player who appeared was on the pitch, read from the
+  /// substitutions and sendings-off (a starter not in either played it all).
+  Map<int, int> get minutesPlayed {
+    var end = 90;
+    for (final e in events) {
+      if (e.minute > end) end = e.minute;
+    }
+    final on = <int, int>{};
+    final off = <int, int>{};
+    for (final e in events) {
+      if (e.type == MatchEventType.substitution) {
+        on.putIfAbsent(e.playerId, () => e.minute);
+        final outId = e.secondaryPlayerId;
+        if (outId != null) off.putIfAbsent(outId, () => e.minute);
+      } else if (e.type == MatchEventType.redCard) {
+        off.putIfAbsent(e.playerId, () => e.minute);
+      }
+    }
+    return {
+      for (final r in ratings)
+        r.playerId: max(
+          1,
+          (off[r.playerId] ?? end) - (on[r.playerId] ?? 0),
+        ),
+    };
   }
 }
 
