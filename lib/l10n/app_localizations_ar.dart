@@ -20980,6 +20980,26 @@ class AppLocalizationsAr extends AppLocalizations {
       'منطقة جديدة. الفوز يكسبك الثقة، والخسارة تكلّف أكثر من المعتاد.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'يُتوقع امتلاء أقل من ثلاثة أرباع الملعب. النقاط المهدرة هنا ستُحسب عليك.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'مباراة كبيرة بعيدًا عن الملعب الوطني. النقاط المهدرة هنا ستُحسب عليك.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'مقارنة بـ $ground: الإيرادات $gate، الجمهور $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'افتراضي';
+
+  @override
+  String get st2VenueWeigh =>
+      'الملعب الأكبر يجلب إيرادات أكثر، والملعب الممتلئ أعلى صوتًا ويدفع الفريق. وازن ذلك في كل مباراة.';
+
+  @override
   String st2Confirm(String ground) {
     return 'اللعب في $ground';
   }

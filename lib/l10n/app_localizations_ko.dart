@@ -19975,6 +19975,26 @@ class AppLocalizationsKo extends AppLocalizations {
   String get st2BoardExperiment => '새 지역. 이기면 신뢰를 얻고, 지면 평소보다 큰 대가를 치른다.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      '관중이 4분의 3에 못 미칠 전망입니다. 여기서 잃은 승점은 당신 책임이 됩니다.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      '국립 경기장을 떠나 치르는 빅매치입니다. 여기서 잃은 승점은 당신 책임이 됩니다.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return '$ground 대비: 입장 수익 $gate, 관중 $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => '기본';
+
+  @override
+  String get st2VenueWeigh =>
+      '큰 경기장은 입장 수익이 더 많고, 꽉 찬 경기장은 더 시끄러워 팀을 밀어줍니다. 경기마다 따져 보세요.';
+
+  @override
   String st2Confirm(String ground) {
     return '$ground에서 경기';
   }

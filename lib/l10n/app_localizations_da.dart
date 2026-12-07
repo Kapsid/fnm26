@@ -20660,6 +20660,26 @@ class AppLocalizationsDa extends AppLocalizations {
       'En ny region. En sejr giver anerkendelse; et nederlag koster mere end normalt.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Ventes under tre fjerdedele fyldt. Tabte point her vil blive holdt imod dig.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'En stor kamp væk fra nationalstadion. Tabte point her vil blive holdt imod dig.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'I forhold til $ground: billetindtægt $gate, tilskuere $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'standard';
+
+  @override
+  String get st2VenueWeigh =>
+      'Et større stadion tjener mere i billetindtægt; et fyldt stadion er mere larmende og løfter holdet. Vej det til hver kamp.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Spil på $ground';
   }

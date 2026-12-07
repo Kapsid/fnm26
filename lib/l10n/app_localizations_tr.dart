@@ -20574,6 +20574,26 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yeni bir bölge. Galibiyet itibar kazandırır; mağlubiyet her zamankinden pahalıya patlar.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Doluluğun dörtte üçün altında kalması bekleniyor. Burada kaybedilen puanlar size yazılır.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Ulusal stadyumdan uzakta büyük bir maç. Burada kaybedilen puanlar size yazılır.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return '$ground ile karşılaştırıldığında: hasılat $gate, seyirci $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'varsayılan';
+
+  @override
+  String get st2VenueWeigh =>
+      'Daha büyük stadyum daha çok hasılat getirir; dolu stadyum daha gürültülüdür ve takımı iter. Her maç için tartın.';
+
+  @override
   String st2Confirm(String ground) {
     return '$ground statında oyna';
   }

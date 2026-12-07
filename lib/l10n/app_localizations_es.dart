@@ -20778,6 +20778,26 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una nueva región. Ganar da crédito; perder cuesta más de lo normal.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Se espera menos de tres cuartos de aforo. Los puntos perdidos aquí se te tendrán en cuenta.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Un partido grande lejos del estadio nacional. Los puntos perdidos aquí se te tendrán en cuenta.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'Frente a $ground: taquilla $gate, público $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'por defecto';
+
+  @override
+  String get st2VenueWeigh =>
+      'Un estadio más grande deja más taquilla; uno lleno suena más y empuja al equipo. Valóralo en cada partido.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Jugar en $ground';
   }

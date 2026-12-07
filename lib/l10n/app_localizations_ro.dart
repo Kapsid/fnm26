@@ -21095,6 +21095,26 @@ class AppLocalizationsRo extends AppLocalizations {
       'O regiune nouă. Victoria aduce credit; înfrângerea costă mai mult decât de obicei.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Se așteaptă un grad de umplere sub trei sferturi. Punctele pierdute aici vă vor fi reproșate.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Un meci mare departe de stadionul național. Punctele pierdute aici vă vor fi reproșate.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'Față de $ground: încasări $gate, spectatori $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'implicit';
+
+  @override
+  String get st2VenueWeigh =>
+      'Un stadion mai mare aduce încasări mai mari; unul plin e mai zgomotos și împinge echipa. Cântăriți la fiecare meci.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Joacă pe $ground';
   }

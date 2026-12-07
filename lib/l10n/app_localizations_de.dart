@@ -20820,6 +20820,26 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine neue Region. Ein Sieg bringt Ansehen, eine Niederlage kostet mehr als sonst.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Voraussichtlich weniger als drei Viertel voll. Verlorene Punkte hier werden Ihnen angelastet.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Ein großes Spiel fern vom Nationalstadion. Verlorene Punkte hier werden Ihnen angelastet.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'Gegenüber $ground: Einnahmen $gate, Zuschauer $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'Standard';
+
+  @override
+  String get st2VenueWeigh =>
+      'Ein größeres Stadion bringt mehr Einnahmen, ein volles ist lauter und trägt die Mannschaft. Wägen Sie es bei jedem Spiel ab.';
+
+  @override
   String st2Confirm(String ground) {
     return 'In $ground spielen';
   }

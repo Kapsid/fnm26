@@ -20309,6 +20309,26 @@ class AppLocalizationsTh extends AppLocalizations {
       'ภูมิภาคใหม่ ชนะได้ความเชื่อมั่น แพ้เสียมากกว่าปกติ';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'คาดว่าผู้ชมจะไม่ถึงสามในสี่ของความจุ แต้มที่เสียที่นี่จะถูกนับเป็นความผิดของคุณ';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'นัดใหญ่ที่ไม่ได้เล่นในสนามแห่งชาติ แต้มที่เสียที่นี่จะถูกนับเป็นความผิดของคุณ';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'เทียบกับ $ground: รายได้ค่าตั๋ว $gate ผู้ชม $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'ค่าเริ่มต้น';
+
+  @override
+  String get st2VenueWeigh =>
+      'สนามใหญ่กว่าได้ค่าตั๋วมากกว่า สนามที่เต็มเสียงดังกว่าและช่วยดันทีม ชั่งน้ำหนักทุกนัด';
+
+  @override
   String st2Confirm(String ground) {
     return 'เตะที่ $ground';
   }

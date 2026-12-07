@@ -20564,6 +20564,26 @@ class AppLocalizationsHi extends AppLocalizations {
       'नया क्षेत्र। जीत से साख बढ़ेगी; हार सामान्य से महँगी पड़ेगी।';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'तीन-चौथाई से कम भरने की उम्मीद है। यहाँ गँवाए अंक आपके खिलाफ़ गिने जाएँगे।';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'राष्ट्रीय स्टेडियम से दूर एक बड़ा मैच। यहाँ गँवाए अंक आपके खिलाफ़ गिने जाएँगे।';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return '$ground की तुलना में: टिकट आय $gate, दर्शक $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'डिफ़ॉल्ट';
+
+  @override
+  String get st2VenueWeigh =>
+      'बड़ा स्टेडियम ज़्यादा टिकट आय लाता है; भरा हुआ स्टेडियम ज़्यादा शोर करता है और टीम का हौसला बढ़ाता है। हर मैच के लिए इसे तौलें।';
+
+  @override
   String st2Confirm(String ground) {
     return '$ground में खेलें';
   }

@@ -12,9 +12,13 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/domain/repositories/stadium_repository.dart';
 import 'package:fnm/domain/services/federation/stadiums2/ticket_price.dart';
+import 'package:fnm/domain/services/match/match_atmosphere.dart';
+import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_widgets.dart';
 import 'package:fnm/features/federation/stadiums2/ticket_price_controls.dart';
+import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart';
 import 'package:fnm/features/federation/stadiums2_providers.dart';
+import 'package:fnm/features/match/atmosphere_line.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -285,10 +289,15 @@ class VenuePlannerScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              StadiumTag(
-                text: m.friendly ? l.st2Friendly : l.st2Competitive,
-                fg: m.friendly ? AppColors.onSurfaceVariant : AppColors.primary,
-                bg: StadiumColors.neutralBg,
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 120),
+                child: StadiumTag(
+                  text: m.friendly ? l.st2Friendly : l.st2Competitive,
+                  fg: m.friendly
+                      ? AppColors.onSurfaceVariant
+                      : AppColors.primary,
+                  bg: StadiumColors.neutralBg,
+                ),
               ),
             ],
           ),
@@ -326,7 +335,7 @@ class VenuePlannerScreen extends ConsumerWidget {
                     ),
                     Text(
                       sub.toString(),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.labelSmall.copyWith(
                         color: AppColors.onSurfaceVariant,
@@ -336,7 +345,10 @@ class VenuePlannerScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              StadiumTag.venue(l, s.tag),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 112),
+                child: StadiumTag.venue(l, s.tag),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -344,10 +356,31 @@ class VenuePlannerScreen extends ConsumerWidget {
           const SizedBox(height: 6),
           Text(
             l.st2VenueCardExpected(formatSeats(l, d.crowd), percentOf(fill)),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: AppTypography.labelMedium.copyWith(
               fontWeight: FontWeight.w700,
               color: StadiumColors.ofFill(fill),
             ),
+          ),
+          const SizedBox(height: 8),
+          VenueStats(
+            cells: [
+              (l.st2Gate, formatEuros(s.gate), null),
+              (
+                l.st2Atmosphere,
+                AtmosphereLine.label(
+                  l,
+                  MatchAtmosphere.band(s.atmosphereLevel),
+                ),
+                null,
+              ),
+              (
+                l.st2PartPitch,
+                '${s.pitch}',
+                StadiumColors.ofCondition(s.pitch),
+              ),
+            ],
           ),
           const SizedBox(height: 8),
           Container(
@@ -363,7 +396,7 @@ class VenuePlannerScreen extends ConsumerWidget {
                     text: '${l.st2Board} ',
                     style: const TextStyle(fontWeight: FontWeight.w800),
                   ),
-                  TextSpan(text: venueBoardLine(l, s.tag)),
+                  TextSpan(text: venueBoardLineOf(l, s)),
                 ],
               ),
               style: AppTypography.labelSmall.copyWith(color: fg),
@@ -503,7 +536,7 @@ class VenuePlannerEntryCard extends ConsumerWidget {
                   Text(
                     '${DateFormat.MMMd(l.localeName).format(v.fixture.date)}'
                     ' · ${o.ground.stadium.name}',
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: small,
                   ),
@@ -512,7 +545,7 @@ class VenuePlannerEntryCard extends ConsumerWidget {
                       formatSeats(l, o.demand.crowd),
                       percentOf(o.demand.fill),
                     ),
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.labelSmall.copyWith(
                       fontWeight: FontWeight.w700,
@@ -523,7 +556,7 @@ class VenuePlannerEntryCard extends ConsumerWidget {
                 const SizedBox(height: 2),
                 Text(
                   l.st2TicketsValue(priceLabel(l, price)),
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: small,
                 ),

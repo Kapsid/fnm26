@@ -11,16 +11,21 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_condition.dart';
+import 'package:fnm/domain/services/federation/stadiums2/venue_choice.dart';
+import 'package:fnm/domain/services/match/match_atmosphere.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_widgets.dart';
 import 'package:fnm/features/federation/stadiums2/venue_planner_screen.dart';
 import 'package:fnm/features/federation/stadiums2_providers.dart';
+import 'package:fnm/features/match/atmosphere_line.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 /// Before a home match: where to play it. Each ground with its predicted
-/// crowd, atmosphere and gate, the board's view of the choice, and confirm.
+/// crowd, fill, gate, atmosphere and pitch, and against the default ground
+/// what it gains or costs; no ground is singled out as the best one. The
+/// board's view of the choice, and confirm.
 class VenueChoiceScreen extends ConsumerStatefulWidget {
   const VenueChoiceScreen({required this.careerId, this.fixtureId, super.key});
 
@@ -114,6 +119,13 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
   }
 
   String _sub(AppLocalizations l, HomeMatchStadium o) {
+    final line = _subLine(l, o);
+    return o.ground.ref == o.automatic.ref
+        ? '$line · ${l.st2VenueDefault}'
+        : line;
+  }
+
+  String _subLine(AppLocalizations l, HomeMatchStadium o) {
     final g = o.ground;
     final seats = formatSeats(l, g.seats);
     if (g.national) return l.st2VenueSubNational(g.stadium.city, seats);
@@ -152,10 +164,19 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
                   fontWeight: FontWeight.w800,
                 ),
               ),
+              const SizedBox(height: 4),
+              Text(
+                l.st2VenueWeigh,
+                style: AppTypography.labelSmall.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ),
               const SizedBox(height: 10),
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _fact(l.st2FanInterest, _interest(l, v)),
+                  const SizedBox(width: 8),
                   _fact(
                     l.st2Form,
                     v.form.isEmpty
@@ -170,6 +191,7 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
                               )
                               .join(' '),
                   ),
+                  const SizedBox(width: 8),
                   _fact(
                     l.st2Opponent,
                     v.opponent == null ? '–' : '#${v.opponent!.ranking}',
@@ -186,32 +208,10 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
         ),
         Container(
           color: StadiumColors.card,
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: venueTagColours(picked.tag).$2,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: '${l.st2Board} ',
-                        style: const TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                      TextSpan(text: venueBoardLine(l, picked.tag)),
-                    ],
-                  ),
-                  style: AppTypography.labelMedium.copyWith(
-                    color: venueTagColours(picked.tag).$1,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
               FilledButton(
                 key: VenueChoiceScreen.confirmKey,
                 onPressed: _busy
@@ -234,7 +234,12 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label.toUpperCase(), style: stadiumOverline),
+        Text(
+          label.toUpperCase(),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: stadiumOverline,
+        ),
         const SizedBox(height: 2),
         Text(
           value,
@@ -252,6 +257,7 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
   Widget _option(AppLocalizations l, HomeMatchStadium o, bool on) {
     final d = o.demand;
     final fill = d.fill;
+    final base = o.automatic.ref == o.ground.ref ? null : _automaticOf(o);
     return StadiumCard(
       key: VenueChoiceScreen.optionKey(o.ground.key),
       border: on ? AppColors.primary : null,
@@ -262,6 +268,7 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: Column(
@@ -278,7 +285,7 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
                     ),
                     Text(
                       _sub(l, o),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.labelSmall.copyWith(
                         color: AppColors.onSurfaceVariant,
@@ -288,7 +295,10 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
                 ),
               ),
               const SizedBox(width: 8),
-              StadiumTag.venue(l, o.tag),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 112),
+                child: StadiumTag.venue(l, o.tag),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -307,35 +317,179 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
               ),
             ],
           ),
+          const SizedBox(height: 10),
+          Container(height: 1, color: AppColors.divider),
           const SizedBox(height: 8),
-          Row(
-            children: [
-              _small(l.st2Crowd, formatSeats(l, d.crowd)),
-              _small(l.st2Atmosphere, '${percentOf(d.atmosphere)} %'),
-              _small(l.st2Gate, formatEuros(o.gate)),
+          VenueStats(
+            cells: [
+              (l.st2Crowd, formatSeats(l, d.crowd), null),
+              (l.st2Gate, formatEuros(o.gate), null),
+              (
+                l.st2Atmosphere,
+                AtmosphereLine.label(
+                  l,
+                  MatchAtmosphere.band(o.atmosphereLevel),
+                ),
+                null,
+              ),
+              (
+                l.st2PartPitch,
+                '${o.pitch}',
+                StadiumColors.ofCondition(o.pitch),
+              ),
             ],
           ),
+          if (base != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              l.st2VenueVersus(
+                base.ground.stadium.name,
+                _signedEuros(o.gate - base.gate),
+                _signedSeats(l, d.crowd - base.demand.crowd),
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+          ],
+          if (on) ...[
+            const SizedBox(height: 10),
+            VenueBoardLine(stadium: o),
+          ],
         ],
       ),
     );
   }
 
-  Widget _small(String label, String value) => Expanded(
-    child: Row(
-      children: [
-        Flexible(
-          child: Text(
-            '$label ',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.onSurfaceVariant,
+  /// The default ground's own evaluation, from the options on screen.
+  HomeMatchStadium? _automaticOf(HomeMatchStadium o) => ref
+      .read(venueOptionsProvider(_arg))
+      .valueOrNull
+      ?.options
+      .where((x) => x.ground.ref == o.automatic.ref)
+      .firstOrNull;
+
+  static String _signedEuros(int n) =>
+      n > 0 ? '+${formatEuros(n)}' : (n < 0 ? '−${formatEuros(-n)}' : '±0');
+
+  static String _signedSeats(AppLocalizations l, int n) => n > 0
+      ? '+${formatSeats(l, n)}'
+      : (n < 0 ? '−${formatSeats(l, -n)}' : '±0');
+}
+
+/// The board's line on [o]: its tag's, and for a risk the reason it is one.
+String venueBoardLineOf(AppLocalizations l, HomeMatchStadium o) =>
+    o.tag != VenueTag.risk
+    ? venueBoardLine(l, o.tag)
+    : switch (o.risk) {
+        VenueRisk.halfEmpty => l.st2BoardRiskEmpty,
+        VenueRisk.bigMatchAway => l.st2BoardRiskBigMatch,
+        _ => l.st2BoardRisk,
+      };
+
+/// The board's view of a choice: a flat panel in the tag's colours.
+class VenueBoardLine extends StatelessWidget {
+  const VenueBoardLine({required this.stadium, super.key});
+
+  static const Key lineKey = Key('stadiums2.venue.board');
+
+  final HomeMatchStadium stadium;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final (fg, bg) = venueTagColours(stadium.tag);
+    return Container(
+      key: lineKey,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(
+              text: '${l.st2Board} ',
+              style: const TextStyle(fontWeight: FontWeight.w800),
             ),
+            TextSpan(text: venueBoardLineOf(l, stadium)),
+          ],
+        ),
+        style: AppTypography.labelSmall.copyWith(color: fg),
+      ),
+    );
+  }
+}
+
+/// A venue's numbers side by side: four abreast, or two by two when the
+/// card is narrow (a small phone, a large text size). Each a mono upper-case
+/// label over its value, which shrinks rather than overflows.
+class VenueStats extends StatelessWidget {
+  const VenueStats({required this.cells, super.key});
+
+  /// Width (at text scale 1) from which every cell stands in one row.
+  static const double oneRowFrom = 400;
+
+  /// Label, value and the value's colour (null: the usual).
+  final List<(String, String, Color?)> cells;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final scale = MediaQuery.textScalerOf(context).scale(10) / 10;
+      final perRow = box.maxWidth / scale >= oneRowFrom ? cells.length : 2;
+      final rows = <Widget>[];
+      for (var i = 0; i < cells.length; i += perRow) {
+        if (rows.isNotEmpty) rows.add(const SizedBox(height: 8));
+        rows.add(
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var j = i; j < i + perRow; j++) ...[
+                if (j > i) const SizedBox(width: 8),
+                Expanded(
+                  child: j < cells.length
+                      ? _cell(cells[j])
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ],
+          ),
+        );
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: rows,
+      );
+    },
+  );
+
+  Widget _cell((String, String, Color?) c) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        c.$1.toUpperCase(),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: stadiumOverline,
+      ),
+      const SizedBox(height: 2),
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(
+          c.$2,
+          maxLines: 1,
+          style: stadiumNumber.copyWith(
+            fontSize: 13,
+            color: c.$3 ?? AppColors.onSurface,
           ),
         ),
-        Text(value, style: stadiumNumber.copyWith(fontSize: 12)),
-      ],
-    ),
+      ),
+    ],
   );
 }
 

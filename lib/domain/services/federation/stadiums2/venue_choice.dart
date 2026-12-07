@@ -32,6 +32,21 @@ enum VenueTag {
   }
 }
 
+/// Why a ground is a [VenueTag.risk], for the board's line.
+enum VenueRisk {
+  none,
+
+  /// Falling apart: condition below [VenueVerdict.riskCondition].
+  condition,
+
+  /// Expected below [VenueVerdict.riskFill] full.
+  halfEmpty,
+
+  /// A big match (a knockout, a top visitor) taken away from the national
+  /// stadium to a ground far smaller than it.
+  bigMatchAway,
+}
+
 /// The manager's choice of ground for one home fixture, stored as a
 /// per-career marker in draws_watched (row cycle = the fixture's cycle):
 ///
@@ -123,6 +138,7 @@ abstract final class VenueVerdict {
             (experimentLossGiant - experimentLossMinnow) * t)
         .round();
   }
+
   static const int kotelWin = 1;
   static const int riskDropped = -2;
   static const int halfEmptyAfterBadRun = -2;
@@ -136,20 +152,56 @@ abstract final class VenueVerdict {
   /// How many recent home matches the price counts over (the mood's window).
   static const int priceWindow = 8;
 
+  /// A big match at a ground smaller than this share of the national
+  /// stadium is a [VenueRisk.bigMatchAway].
+  static const double bigMatchSeats = 0.6;
+
+  /// Why a ground is a risk, or [VenueRisk.none]: [bigMatch] (a knockout or
+  /// a top visitor, `HomeGround.isBigMatch`) at a ground of [seats] against
+  /// the national stadium's [nationalSeats].
+  static VenueRisk riskOf({
+    required bool national,
+    required DemandBreakdown demand,
+    required int conditionTotal,
+    bool bigMatch = false,
+    int? nationalSeats,
+  }) {
+    if (conditionTotal < riskCondition) return VenueRisk.condition;
+    if (bigMatch &&
+        !national &&
+        nationalSeats != null &&
+        demand.seats < nationalSeats * bigMatchSeats) {
+      return VenueRisk.bigMatchAway;
+    }
+    if (demand.fill < riskFill) return VenueRisk.halfEmpty;
+    return VenueRisk.none;
+  }
+
   /// The tag of a ground: [national] whether it is the national ground,
   /// [chosen] whether the manager picked it away from the automatic one,
-  /// [novel] whether the side has not played there lately.
+  /// [novel] whether the side has not played there lately; [bigMatch] and
+  /// [nationalSeats] as [riskOf].
   static VenueTag tagFor({
     required bool national,
     required bool chosen,
     required bool novel,
     required DemandBreakdown demand,
     required int conditionTotal,
+    bool bigMatch = false,
+    int? nationalSeats,
   }) {
+    final risk = riskOf(
+      national: national,
+      demand: demand,
+      conditionTotal: conditionTotal,
+      bigMatch: bigMatch,
+      nationalSeats: nationalSeats,
+    );
+    // A big match taken to a small ground is never an experiment the board
+    // credits: it is the risk.
+    if (risk == VenueRisk.bigMatchAway) return VenueTag.risk;
     if (chosen && !national && novel) return VenueTag.experiment;
-    if (demand.fill < riskFill || conditionTotal < riskCondition) {
-      return VenueTag.risk;
-    }
+    if (risk != VenueRisk.none) return VenueTag.risk;
     if (chosen && !national && demand.kotel) return VenueTag.kotel;
     return VenueTag.usual;
   }
@@ -183,10 +235,9 @@ abstract final class VenueVerdict {
 
   /// The board's stadium term over a cycle's [rows], held to
   /// [boardMin]..[boardMax].
-  static int boardTerm(Iterable<StadiumVerdictRow> rows, {int? ranking}) =>
-      rows
-          .fold(0, (s, r) => s + board(r, ranking: ranking))
-          .clamp(boardMin, boardMax);
+  static int boardTerm(Iterable<StadiumVerdictRow> rows, {int? ranking}) => rows
+      .fold(0, (s, r) => s + board(r, ranking: ranking))
+      .clamp(boardMin, boardMax);
 
   /// The fans' shift as of [asOf] from [rows] (any order): a chosen
   /// experiment won lifts them (fading over 240 days), and the price of the

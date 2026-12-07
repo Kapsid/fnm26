@@ -20931,6 +20931,26 @@ class AppLocalizationsRu extends AppLocalizations {
       'Новый регион. Победа принесёт доверие, поражение обойдётся дороже обычного.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Ожидается заполнение меньше трёх четвертей. Потерянные здесь очки вам припомнят.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Большой матч вдали от национального стадиона. Потерянные здесь очки вам припомнят.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'По сравнению с $ground: сборы $gate, зрители $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'по умолчанию';
+
+  @override
+  String get st2VenueWeigh =>
+      'Больший стадион приносит больше сборов, полный шумнее и подгоняет команду. Взвешивайте это перед каждым матчем.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Играть: $ground';
   }

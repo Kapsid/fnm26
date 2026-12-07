@@ -20695,6 +20695,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'A new region. A win earns credit; a defeat costs more than usual.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Expected under three quarters full. Dropped points here will be held against you.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'A big match away from the national stadium. Dropped points here will be held against you.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'Against $ground: gate $gate, crowd $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'default';
+
+  @override
+  String get st2VenueWeigh =>
+      'A bigger ground takes more at the gate; a full one is louder and lifts the side. Weigh it for every match.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Play at $ground';
   }

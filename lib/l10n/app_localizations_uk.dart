@@ -20996,6 +20996,26 @@ class AppLocalizationsUk extends AppLocalizations {
       'Новий регіон. Перемога додасть довіри, поразка коштуватиме більше, ніж зазвичай.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Очікується заповнення менше трьох чвертей. Втрачені тут очки вам пригадають.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Великий матч далеко від національного стадіону. Втрачені тут очки вам пригадають.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'Порівняно з $ground: збори $gate, глядачі $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'за замовчуванням';
+
+  @override
+  String get st2VenueWeigh =>
+      'Більший стадіон приносить більше зборів, повний гучніший і підганяє команду. Зважуйте це перед кожним матчем.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Грати: $ground';
   }

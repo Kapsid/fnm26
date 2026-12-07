@@ -21000,6 +21000,26 @@ class AppLocalizationsHr extends AppLocalizations {
       'Nova regija. Pobjeda donosi ugled; poraz košta više nego inače.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Očekuje se popunjenost ispod tri četvrtine. Izgubljeni bodovi ovdje bit će vam zamjereni.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Velika utakmica daleko od nacionalnog stadiona. Izgubljeni bodovi ovdje bit će vam zamjereni.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'U odnosu na $ground: ulaznice $gate, gledatelji $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'zadano';
+
+  @override
+  String get st2VenueWeigh =>
+      'Veći stadion donosi više od ulaznica; pun je glasniji i nosi momčad. Odvažite to za svaku utakmicu.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Igraj: $ground';
   }

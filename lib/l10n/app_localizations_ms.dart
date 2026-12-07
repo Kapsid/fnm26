@@ -20637,6 +20637,26 @@ class AppLocalizationsMs extends AppLocalizations {
       'Wilayah baharu. Kemenangan memberi kepercayaan; kekalahan lebih mahal daripada biasa.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Dijangka terisi kurang daripada tiga suku. Mata yang hilang di sini akan dikira terhadap anda.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Perlawanan besar jauh dari stadium kebangsaan. Mata yang hilang di sini akan dikira terhadap anda.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'Berbanding $ground: kutipan tiket $gate, penonton $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'lalai';
+
+  @override
+  String get st2VenueWeigh =>
+      'Stadium lebih besar membawa kutipan tiket lebih banyak; stadium penuh lebih bergema dan menaikkan semangat pasukan. Timbangkan untuk setiap perlawanan.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Main di $ground';
   }

@@ -20774,6 +20774,26 @@ class AppLocalizationsEl extends AppLocalizations {
       'Μια νέα περιοχή. Η νίκη φέρνει πίστωση· η ήττα κοστίζει περισσότερο απ\' ό,τι συνήθως.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Αναμένεται πληρότητα κάτω από τα τρία τέταρτα. Οι χαμένοι βαθμοί εδώ θα σας χρεωθούν.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'Μεγάλο ματς μακριά από το εθνικό στάδιο. Οι χαμένοι βαθμοί εδώ θα σας χρεωθούν.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'Έναντι $ground: έσοδα $gate, θεατές $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'προεπιλογή';
+
+  @override
+  String get st2VenueWeigh =>
+      'Ένα μεγαλύτερο γήπεδο φέρνει περισσότερα έσοδα· ένα γεμάτο είναι πιο θορυβώδες και σπρώχνει την ομάδα. Ζυγίστε το σε κάθε αγώνα.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Αγώνας στο $ground';
   }

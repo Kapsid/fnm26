@@ -20654,6 +20654,26 @@ class AppLocalizationsSv extends AppLocalizations {
       'En ny region. En seger ger förtroende; en förlust kostar mer än vanligt.';
 
   @override
+  String get st2BoardRiskEmpty =>
+      'Väntas bli mindre än tre fjärdedelar fullt. Tappade poäng här kommer att hållas emot dig.';
+
+  @override
+  String get st2BoardRiskBigMatch =>
+      'En stor match borta från nationalarenan. Tappade poäng här kommer att hållas emot dig.';
+
+  @override
+  String st2VenueVersus(String ground, String gate, String crowd) {
+    return 'Jämfört med $ground: biljettintäkt $gate, publik $crowd';
+  }
+
+  @override
+  String get st2VenueDefault => 'standard';
+
+  @override
+  String get st2VenueWeigh =>
+      'En större arena ger mer i biljettintäkter; en full arena låter mer och lyfter laget. Väg det inför varje match.';
+
+  @override
   String st2Confirm(String ground) {
     return 'Spela på $ground';
   }

@@ -24,6 +24,8 @@ import 'package:fnm/domain/services/federation/stadiums2/ticket_price.dart';
 import 'package:fnm/domain/services/federation/stadiums2/venue_choice.dart';
 import 'package:fnm/domain/services/match/attendance.dart' show MatchGround;
 import 'package:fnm/domain/services/match/home_ground.dart';
+import 'package:fnm/domain/services/match/match_atmosphere.dart';
+import 'package:fnm/domain/services/match/stadium/choreo.dart';
 import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/domain/services/match/venue.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
@@ -198,6 +200,8 @@ class HomeMatchStadium {
     required this.novelty,
     required this.badRun,
     required this.groundNationId,
+    this.risk = VenueRisk.none,
+    this.atmosphereLevel = 0,
     this.movedFrom,
   });
 
@@ -215,6 +219,15 @@ class HomeMatchStadium {
   final bool novelty;
   final bool badRun;
   final int groundNationId;
+
+  /// Why it is a [VenueTag.risk] (the board's line), [VenueRisk.none] if
+  /// it is not one.
+  final VenueRisk risk;
+
+  /// The match's atmosphere before kick-off here, 0..1, as the pre-match
+  /// line and the engine's small home edge read it ([MatchAtmosphere.base]:
+  /// fill, crowd size, stake).
+  final double atmosphereLevel;
 
   /// The ground the match was moved away from for its pitch, if any.
   final Ground2? movedFrom;
@@ -294,8 +307,16 @@ class _HomeContext {
         upgrades: g.stadium.upgrades,
         weather: weather,
         price: price,
+        regional: !g.national,
       ),
     );
+    final national = estate.where((e) => e.national).firstOrNull;
+    final bigMatch = HomeGround.isBigMatch(
+      fixture: fixture,
+      awayRanking: opponentRank,
+    );
+    final h = nationsById[fixture.homeNationId]?.code;
+    final a = nationsById[fixture.awayNationId]?.code;
     return HomeMatchStadium(
       ground: g,
       automatic: automatic,
@@ -314,6 +335,23 @@ class _HomeContext {
         novel: novelty,
         demand: demand,
         conditionTotal: g.condition.total,
+        bigMatch: bigMatch,
+        nationalSeats: national?.seats,
+      ),
+      risk: VenueVerdict.riskOf(
+        national: g.national,
+        demand: demand,
+        conditionTotal: g.condition.total,
+        bigMatch: bigMatch,
+        nationalSeats: national?.seats,
+      ),
+      atmosphereLevel: MatchAtmosphere.base(
+        attendance: demand.crowd,
+        capacity: demand.seats,
+        importance: MatchAtmosphere.importance(
+          fixture.round,
+          derby: h != null && a != null && Choreo.isDerby(h, a),
+        ),
       ),
       price: price,
       novelty: novelty,
@@ -474,8 +512,9 @@ Future<HomeMatchStadium?> resolveHomeStadium(
 }
 
 /// Every ground [fixture] could be played at, as the venue picker shows
-/// them (the automatic one first); empty when the flag is off or the match
-/// is not one the manager stages.
+/// them: the estate's order (biggest first), the automatic one not singled
+/// out, so the manager weighs crowd, money and atmosphere himself; empty
+/// when the flag is off or the match is not one the manager stages.
 Future<List<HomeMatchStadium>> venueOptions(
   Ref ref, {
   required Career career,
@@ -486,11 +525,7 @@ Future<List<HomeMatchStadium>> venueOptions(
   if (!isManagedHome(career, fixture, nations)) return const [];
   final ctx = await _context(ref, career, fixture, nations);
   if (ctx == null) return const [];
-  return [
-    ctx.evaluate(ctx.automatic),
-    for (final g in ctx.estate)
-      if (g.ref != ctx.automatic.ref) ctx.evaluate(g),
-  ];
+  return [for (final g in ctx.estate) ctx.evaluate(g)];
 }
 
 /// The ticket price [careerId]'s federation charges now (Normal when never
@@ -1283,7 +1318,7 @@ venueOptionsProvider = FutureProvider.autoDispose
             .where((n) => n.id == fixture!.awayNationId)
             .firstOrNull,
         options: options,
-        current: choice?.stadium ?? options.first.ground.ref,
+        current: choice?.stadium ?? options.first.automatic.ref,
         form: [
           for (final f in last)
             () {
