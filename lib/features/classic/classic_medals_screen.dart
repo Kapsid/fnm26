@@ -30,23 +30,58 @@ Widget classicMedalsWithRuns(
   AppLocalizations l, {
   required Widget medals,
   required Widget runs,
-}) => DefaultTabController(
-  length: 2,
-  child: Column(
-    children: [
-      TabBar(
-        tabs: [
-          Tab(
-            key: ClassicMedalsScreen.medalsTabKey,
-            text: l.classicMedalsTitle,
-          ),
-          Tab(key: ClassicMedalsScreen.runsTabKey, text: l.classicHistoryTitle),
-        ],
-      ),
-      Expanded(child: TabBarView(children: [medals, runs])),
-    ],
-  ),
-);
+}) => _MedalsRunsTabs(medals: medals, runs: runs);
+
+/// The two tabs, without a page view: the medals or the runs, the other
+/// kept as it was.
+class _MedalsRunsTabs extends StatefulWidget {
+  const _MedalsRunsTabs({required this.medals, required this.runs});
+
+  final Widget medals;
+  final Widget runs;
+
+  @override
+  State<_MedalsRunsTabs> createState() => _MedalsRunsTabsState();
+}
+
+class _MedalsRunsTabsState extends State<_MedalsRunsTabs>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabs = TabController(length: 2, vsync: this)
+    ..addListener(() {
+      if (!_tabs.indexIsChanging) setState(() {});
+    });
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Column(
+      children: [
+        TabBar(
+          controller: _tabs,
+          tabs: [
+            Tab(
+              key: ClassicMedalsScreen.medalsTabKey,
+              text: l.classicMedalsTitle,
+            ),
+            Tab(
+              key: ClassicMedalsScreen.runsTabKey,
+              text: l.classicHistoryTitle,
+            ),
+          ],
+        ),
+        Expanded(
+          child: _tabs.index == 0 ? widget.medals : widget.runs,
+        ),
+      ],
+    );
+  }
+}
 
 /// Every medal of one championship ([series]: the World's or Europe's): the
 /// medals across its editions, then each edition's own (only [year]'s when
