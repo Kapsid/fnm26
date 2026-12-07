@@ -23,7 +23,7 @@ import 'package:fnm/features/hub/schedule_widgets.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart';
 import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/squad/youth_side_hub_screen.dart'
-    show youthSideRoute;
+    show YouthQuickLinks, youthSideRoute;
 import 'package:fnm/features/squad/youth_side_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -74,6 +74,8 @@ class ScheduleScreen extends ConsumerStatefulWidget {
   static const Key todayKey = Key('schedule.today');
   static Key filterKey(ScheduleFilter f) => Key('schedule.filter.${f.name}');
   static Key teamKey(ScheduleTeam t) => Key('schedule.team.${t.name}');
+  static const Key youthMenuKey = Key('schedule.youthMenu');
+
   static Key youthRowKey(int fixtureId) => Key('schedule.youth.$fixtureId');
 
   final int careerId;
@@ -109,11 +111,13 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
         ? const Center(child: CircularProgressIndicator())
         : Center(child: _emptyLine(l.hubNoMoreFixtures));
     final hasYouth = _youth?.matches.isNotEmpty ?? false;
+    final youthMenu = _youthMenu();
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _chips(l),
         if (hasYouth) _teamChips(l),
+        if (hasYouth && youthMenu != null) youthMenu,
         Expanded(child: list),
       ],
     );
@@ -256,6 +260,31 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  /// The youth side's own menu when the calendar shows that side alone, so
+  /// its players are a tap away.
+  Widget? _youthMenu() {
+    final level = switch (_team) {
+      ScheduleTeam.u21 => TeamLevel.u21,
+      ScheduleTeam.u19 => TeamLevel.u19,
+      _ => null,
+    };
+    if (level == null) return null;
+    final view = ref
+        .watch(youthSideViewProvider((careerId: widget.careerId, level: level)))
+        .valueOrNull;
+    if (view == null) return null;
+    return Padding(
+      key: ScheduleScreen.youthMenuKey,
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        0,
+        AppSpacing.md,
+        AppSpacing.sm,
+      ),
+      child: YouthQuickLinks(careerId: widget.careerId, view: view),
     );
   }
 

@@ -195,6 +195,13 @@ void main() {
     expect(find.byType(YouthLevelBadge), findsWidgets);
     expect(find.byKey(YouthSideHubScreen.playKey), findsOneWidget);
     expect(find.byKey(YouthSideHubScreen.letPlayKey), findsOneWidget);
+    // The side's menu sits at the top, above the next match.
+    final squadLink = find.byKey(const Key('youthSide.squad.u21'));
+    expect(squadLink, findsOneWidget);
+    expect(
+      tester.getTopLeft(squadLink).dy,
+      lessThan(tester.getTopLeft(find.byKey(YouthSideHubScreen.playKey)).dy),
+    );
     await shot(tester, 'phone_04_u21_hub');
     await tester.drag(
       find.byKey(const Key('youthSide.list')),
@@ -222,10 +229,22 @@ void main() {
     await tester.tap(find.byKey(ScheduleScreen.teamKey(ScheduleTeam.u21)));
     await settle(tester);
     expect(find.byKey(ScheduleScreen.youthRowKey(pending.id)), findsOneWidget);
+    // The U-21's menu right above its calendar, its squad a tap away.
+    expect(find.byKey(ScheduleScreen.youthMenuKey), findsOneWidget);
+    expect(find.byKey(const Key('youthSide.squad.u21')), findsOneWidget);
+    expect(
+      tester.getBottomLeft(find.byKey(ScheduleScreen.youthMenuKey)).dy,
+      lessThanOrEqualTo(
+        tester
+            .getTopLeft(find.byKey(ScheduleScreen.youthRowKey(pending.id)))
+            .dy,
+      ),
+    );
     await shot(tester, 'phone_08_calendar_u21');
     await tester.tap(find.byKey(ScheduleScreen.teamKey(ScheduleTeam.senior)));
     await settle(tester);
     expect(find.byKey(ScheduleScreen.youthRowKey(pending.id)), findsNothing);
+    expect(find.byKey(ScheduleScreen.youthMenuKey), findsNothing);
     await tester.tap(find.byKey(ScheduleScreen.teamKey(ScheduleTeam.u19)));
     await settle(tester);
     expect(find.byKey(ScheduleScreen.youthRowKey(pending.id)), findsNothing);

@@ -175,6 +175,8 @@ class _SideBody extends StatelessWidget {
       ),
     );
     final left = <Widget>[
+      const SizedBox(height: AppSpacing.sm),
+      YouthQuickLinks(careerId: careerId, view: v),
       _Heading(l.youthSideNextMatch, v.level),
       _NextMatchCard(careerId: careerId, view: v),
       _Heading(l.youthCompetitionsTitle, v.level),
@@ -189,8 +191,6 @@ class _SideBody extends StatelessWidget {
       _ReportCard(careerId: careerId, view: v),
       _Heading(l.youthHistoryTopScorers, v.level),
       _ScorersCard(careerId: careerId, view: v),
-      const SizedBox(height: AppSpacing.md),
-      _QuickLinks(careerId: careerId, view: v),
       const SizedBox(height: AppSpacing.lg),
     ];
     return LayoutBuilder(
@@ -1119,8 +1119,14 @@ class _ScorersCard extends StatelessWidget {
 }
 
 /// Tactics, call-ups, squad and pool of the side.
-class _QuickLinks extends StatelessWidget {
-  const _QuickLinks({required this.careerId, required this.view});
+/// The side's own menu (tactics, call-ups, squad, pool): at the top of its
+/// hub and above the calendar when the calendar shows that side alone.
+class YouthQuickLinks extends StatelessWidget {
+  const YouthQuickLinks({
+    required this.careerId,
+    required this.view,
+    super.key,
+  });
 
   final int careerId;
   final YouthSideView view;
