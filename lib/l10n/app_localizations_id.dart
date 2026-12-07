@@ -20835,6 +20835,48 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Riwayat kejuaraan';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Belum ada kejuaraan junior yang selesai. Setiap edisi muncul di sini setelah finalnya dimainkan.';
+
+  @override
+  String get youthChampHistoryAll => 'Semua';
+
+  @override
+  String get youthChampHistoryEdition => 'EDISI';
+
+  @override
+  String get youthChampHistoryWinner => 'JUARA';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'RUNNER-UP';
+
+  @override
+  String get youthChampHistoryFinal => 'FINAL';
+
+  @override
+  String get youthChampHistoryOurFinish => 'POSISI KAMI';
+
+  @override
+  String get youthChampHistoryOurScorer => 'TOP SKOR KAMI';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Tidak ikut serta';
+
+  @override
+  String get youthChampHistoryOurRecord => 'REKOR KAMI';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Gelar $titles · Final $finals · Edisi $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'LEMARI TROFI';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'JUARA. $side kita menjuarai $competition.';
   }

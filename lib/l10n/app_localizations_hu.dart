@@ -20872,6 +20872,48 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Bajnokságok története';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Még egyetlen utánpótlás-bajnokság sem ért véget. Minden kiírás itt jelenik meg, amint lejátszották a döntőjét.';
+
+  @override
+  String get youthChampHistoryAll => 'Mind';
+
+  @override
+  String get youthChampHistoryEdition => 'KIÍRÁS';
+
+  @override
+  String get youthChampHistoryWinner => 'GYŐZTES';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'DÖNTŐS';
+
+  @override
+  String get youthChampHistoryFinal => 'DÖNTŐ';
+
+  @override
+  String get youthChampHistoryOurFinish => 'A MI HELYEZÉSÜNK';
+
+  @override
+  String get youthChampHistoryOurScorer => 'A MI GÓLKIRÁLYUNK';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Nem vettünk részt';
+
+  @override
+  String get youthChampHistoryOurRecord => 'A MI MÉRLEGÜNK';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Címek $titles · Döntők $finals · Kiírások $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'TRÓFEAVITRIN';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'BAJNOKOK. A $side megnyerte: $competition.';
   }

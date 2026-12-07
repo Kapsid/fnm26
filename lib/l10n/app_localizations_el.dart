@@ -21041,6 +21041,48 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Ιστορικό διοργανώσεων';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Καμία διοργάνωση νέων δεν έχει ολοκληρωθεί ακόμη. Κάθε διοργάνωση εμφανίζεται εδώ μόλις διεξαχθεί ο τελικός της.';
+
+  @override
+  String get youthChampHistoryAll => 'Όλα';
+
+  @override
+  String get youthChampHistoryEdition => 'ΔΙΟΡΓΑΝΩΣΗ';
+
+  @override
+  String get youthChampHistoryWinner => 'ΝΙΚΗΤΗΣ';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'ΦΙΝΑΛΙΣΤ';
+
+  @override
+  String get youthChampHistoryFinal => 'ΤΕΛΙΚΟΣ';
+
+  @override
+  String get youthChampHistoryOurFinish => 'Η ΘΕΣΗ ΜΑΣ';
+
+  @override
+  String get youthChampHistoryOurScorer => 'Ο ΣΚΟΡΕΡ ΜΑΣ';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Δεν συμμετείχαμε';
+
+  @override
+  String get youthChampHistoryOurRecord => 'ΤΟ ΡΕΚΟΡ ΜΑΣ';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Τίτλοι $titles · Τελικοί $finals · Διοργανώσεις $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'ΑΙΘΟΥΣΑ ΤΡΟΠΑΙΩΝ';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'ΠΡΩΤΑΘΛΗΤΕΣ. Η $side μας κατέκτησε το $competition.';
   }

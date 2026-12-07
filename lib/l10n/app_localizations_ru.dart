@@ -21195,6 +21195,48 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'История чемпионатов';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Ни один молодёжный чемпионат ещё не завершён. Каждый розыгрыш появится здесь после финала.';
+
+  @override
+  String get youthChampHistoryAll => 'Все';
+
+  @override
+  String get youthChampHistoryEdition => 'РОЗЫГРЫШ';
+
+  @override
+  String get youthChampHistoryWinner => 'ПОБЕДИТЕЛЬ';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'ФИНАЛИСТ';
+
+  @override
+  String get youthChampHistoryFinal => 'ФИНАЛ';
+
+  @override
+  String get youthChampHistoryOurFinish => 'НАШЕ МЕСТО';
+
+  @override
+  String get youthChampHistoryOurScorer => 'НАШ ЛУЧШИЙ БОМБАРДИР';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Не участвовали';
+
+  @override
+  String get youthChampHistoryOurRecord => 'НАШ ПОСЛУЖНОЙ СПИСОК';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Титулы $titles · Финалы $finals · Розыгрыши $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'ВИТРИНА ТРОФЕЕВ';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'ЧЕМПИОНЫ. Наша $side выиграла $competition.';
   }

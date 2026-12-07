@@ -21242,6 +21242,48 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'تاريخ البطولات';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'لم تنتهِ أي بطولة للشباب بعد. تظهر كل نسخة هنا بعد إقامة مباراتها النهائية.';
+
+  @override
+  String get youthChampHistoryAll => 'الكل';
+
+  @override
+  String get youthChampHistoryEdition => 'النسخة';
+
+  @override
+  String get youthChampHistoryWinner => 'البطل';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'الوصيف';
+
+  @override
+  String get youthChampHistoryFinal => 'النهائي';
+
+  @override
+  String get youthChampHistoryOurFinish => 'مركزنا';
+
+  @override
+  String get youthChampHistoryOurScorer => 'هدافنا';
+
+  @override
+  String get youthChampHistoryNotEntered => 'لم نشارك';
+
+  @override
+  String get youthChampHistoryOurRecord => 'سجلنا';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'الألقاب $titles · النهائيات $finals · النسخ $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'خزانة الكؤوس';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'أبطال. فريقنا $side يتوج بلقب $competition.';
   }

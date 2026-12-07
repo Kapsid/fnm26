@@ -7,6 +7,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/competition_label.dart' show confederationLabel;
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
@@ -20,17 +21,26 @@ import 'package:flutter/material.dart';
 
 /// The name of a youth championship's edition: "Continental U-21
 /// Championship (Europe) 2027".
-String youthEditionLabel(AppLocalizations l, YouthEdition e) {
-  final name = switch (e.kind) {
-    YouthCompKind.u21 => l.compYouthU21,
-    YouthCompKind.u19 => l.compYouthU19,
-    YouthCompKind.worldU20 => l.compWorldU20,
-  };
-  final conf = e.confederation;
-  return conf == null
-      ? '$name ${e.year}'
-      : '$name (${confederationLabel(l, conf)}) ${e.year}';
+String youthEditionLabel(AppLocalizations l, YouthEdition e) =>
+    '${youthCompetitionLabel(l, e.kind, e.confederation)} ${e.year}';
+
+/// The name of a youth championship without its year: "Continental U-21
+/// Championship (Europe)".
+String youthCompetitionLabel(
+  AppLocalizations l,
+  YouthCompKind kind,
+  Confederation? conf,
+) {
+  final name = youthKindLabel(l, kind);
+  return conf == null ? name : '$name (${confederationLabel(l, conf)})';
 }
+
+/// The name of a youth competition, whoever plays it.
+String youthKindLabel(AppLocalizations l, YouthCompKind kind) => switch (kind) {
+  YouthCompKind.u21 => l.compYouthU21,
+  YouthCompKind.u19 => l.compYouthU19,
+  YouthCompKind.worldU20 => l.compWorldU20,
+};
 
 /// A youth stage's name.
 String youthStageLabel(AppLocalizations l, YouthMatch f) => switch (f.stage) {

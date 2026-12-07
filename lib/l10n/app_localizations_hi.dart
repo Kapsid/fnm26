@@ -20826,6 +20826,48 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'चैंपियनशिप का इतिहास';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'अभी तक कोई युवा चैंपियनशिप पूरी नहीं हुई है। हर संस्करण उसका फ़ाइनल खेले जाने के बाद यहाँ दिखेगा।';
+
+  @override
+  String get youthChampHistoryAll => 'सभी';
+
+  @override
+  String get youthChampHistoryEdition => 'संस्करण';
+
+  @override
+  String get youthChampHistoryWinner => 'विजेता';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'उपविजेता';
+
+  @override
+  String get youthChampHistoryFinal => 'फ़ाइनल';
+
+  @override
+  String get youthChampHistoryOurFinish => 'हमारा स्थान';
+
+  @override
+  String get youthChampHistoryOurScorer => 'हमारा शीर्ष स्कोरर';
+
+  @override
+  String get youthChampHistoryNotEntered => 'भाग नहीं लिया';
+
+  @override
+  String get youthChampHistoryOurRecord => 'हमारा रिकॉर्ड';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'खिताब $titles · फ़ाइनल $finals · संस्करण $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'ट्रॉफ़ी कैबिनेट';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'चैंपियन। हमारी $side ने $competition जीत ली।';
   }

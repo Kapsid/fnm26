@@ -21129,6 +21129,48 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Historia mistrzostw';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Żadne mistrzostwa młodzieżowe jeszcze się nie zakończyły. Każda edycja pojawi się tutaj po rozegraniu finału.';
+
+  @override
+  String get youthChampHistoryAll => 'Wszystkie';
+
+  @override
+  String get youthChampHistoryEdition => 'EDYCJA';
+
+  @override
+  String get youthChampHistoryWinner => 'ZWYCIĘZCA';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'FINALISTA';
+
+  @override
+  String get youthChampHistoryFinal => 'FINAŁ';
+
+  @override
+  String get youthChampHistoryOurFinish => 'NASZE MIEJSCE';
+
+  @override
+  String get youthChampHistoryOurScorer => 'NASZ NAJLEPSZY STRZELEC';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Nie uczestniczyliśmy';
+
+  @override
+  String get youthChampHistoryOurRecord => 'NASZ BILANS';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Tytuły $titles · Finały $finals · Edycje $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'GABLOTA Z TROFEAMI';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'MISTRZOWIE. Nasza $side wygrywa $competition.';
   }

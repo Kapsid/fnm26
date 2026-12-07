@@ -64,6 +64,18 @@ class _YouthHubTabletLayoutState extends ConsumerState<_YouthHubTabletLayout> {
             ),
             const SizedBox(width: AppSpacing.sm),
             OutlinedButton.icon(
+              key: const Key('youthHub.championships'),
+              onPressed: () =>
+                  context.push(youthChampionshipHistoryRoute(careerId)),
+              icon: const Icon(Icons.history, size: 18),
+              label: Text(l.youthChampHistoryTitle),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.primary,
+                side: const BorderSide(color: AppColors.outlineVariant),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            OutlinedButton.icon(
               key: const Key('youthHub.settings'),
               onPressed: () =>
                   context.push('${Routes.youthSetup}?careerId=$careerId'),

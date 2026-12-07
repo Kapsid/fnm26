@@ -12,6 +12,8 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
+import 'package:fnm/domain/services/youth/youth_calendar.dart'
+    show YouthCompKind;
 import 'package:fnm/features/achievements/achievements_screen.dart';
 import 'package:fnm/features/achievements/challenges_screen.dart';
 import 'package:fnm/features/awards/awards_ceremony_screen.dart';
@@ -79,6 +81,7 @@ import 'package:fnm/features/shell/tablet_shell.dart';
 import 'package:fnm/features/squad/camp_scandal_screen.dart';
 import 'package:fnm/features/squad/injury_cover_screen.dart';
 import 'package:fnm/features/squad/training_camp_screen.dart';
+import 'package:fnm/features/squad/youth_championship_history_screen.dart';
 import 'package:fnm/features/squad/youth_competition_screen.dart';
 import 'package:fnm/features/squad/youth_history_screen.dart';
 import 'package:fnm/features/squad/youth_match_host.dart';
@@ -292,6 +295,11 @@ abstract final class Routes {
   /// The youth sides' history: records, titles, best players, graduates
   /// and the roll of honour. Expects `?careerId=`.
   static const youthHistory = '/youth-history';
+
+  /// The youth championships' past editions: winners, finals, the
+  /// manager's sides' finishes and scorers. Expects `?careerId=`, and
+  /// `&comp=u21|u19|worldU20` to open on one competition.
+  static const youthChampionshipHistory = '/youth-championship-history';
 
   /// One youth side's own hub: its next match, group, results, squad
   /// status and the coach / I run it switch. Expects `?careerId=` and
@@ -929,6 +937,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         careerId:
             int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
         onboarding: state.uri.queryParameters['onboarding'] == '1',
+      ),
+    ),
+    GoRoute(
+      path: Routes.youthChampionshipHistory,
+      builder: (context, state) => YouthChampionshipHistoryScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        initial: YouthCompKind.values
+            .asNameMap()[state.uri.queryParameters[youthCompQueryParam]],
       ),
     ),
     GoRoute(

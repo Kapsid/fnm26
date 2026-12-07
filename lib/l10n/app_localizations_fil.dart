@@ -20961,6 +20961,48 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Kasaysayan ng mga kampeonato';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Wala pang natatapos na kampeonato ng kabataan. Lalabas dito ang bawat edisyon kapag nalaro na ang final nito.';
+
+  @override
+  String get youthChampHistoryAll => 'Lahat';
+
+  @override
+  String get youthChampHistoryEdition => 'EDISYON';
+
+  @override
+  String get youthChampHistoryWinner => 'KAMPEON';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'IKALAWA';
+
+  @override
+  String get youthChampHistoryFinal => 'FINAL';
+
+  @override
+  String get youthChampHistoryOurFinish => 'AMING PUWESTO';
+
+  @override
+  String get youthChampHistoryOurScorer => 'AMING TOP SCORER';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Hindi lumahok';
+
+  @override
+  String get youthChampHistoryOurRecord => 'AMING REKORD';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Titulo $titles · Final $finals · Edisyon $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'LALAGYAN NG TROPEO';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'KAMPEON. Panalo ang ating $side sa $competition.';
   }

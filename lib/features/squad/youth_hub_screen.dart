@@ -59,6 +59,14 @@ class YouthHubScreen extends ConsumerWidget {
                   context.push('${Routes.youthHistory}?careerId=$careerId'),
             ),
             IconButton(
+              key: const Key('youthHub.championships'),
+              icon: const Icon(Icons.history),
+              color: AppColors.primary,
+              tooltip: l.youthChampHistoryTitle,
+              onPressed: () =>
+                  context.push(youthChampionshipHistoryRoute(careerId)),
+            ),
+            IconButton(
               key: const Key('youthHub.settings'),
               icon: const Icon(Icons.settings_outlined),
               color: AppColors.primary,

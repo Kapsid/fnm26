@@ -20772,6 +20772,48 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Lịch sử giải đấu';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Chưa có giải trẻ nào kết thúc. Mỗi kỳ giải sẽ hiện ở đây khi trận chung kết được đá xong.';
+
+  @override
+  String get youthChampHistoryAll => 'Tất cả';
+
+  @override
+  String get youthChampHistoryEdition => 'KỲ GIẢI';
+
+  @override
+  String get youthChampHistoryWinner => 'VÔ ĐỊCH';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'Á QUÂN';
+
+  @override
+  String get youthChampHistoryFinal => 'CHUNG KẾT';
+
+  @override
+  String get youthChampHistoryOurFinish => 'THÀNH TÍCH CỦA CHÚNG TA';
+
+  @override
+  String get youthChampHistoryOurScorer => 'VUA PHÁ LƯỚI CỦA CHÚNG TA';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Không tham dự';
+
+  @override
+  String get youthChampHistoryOurRecord => 'THÀNH TÍCH TỔNG';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Danh hiệu $titles · Chung kết $finals · Kỳ giải $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'TỦ DANH HIỆU';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'VÔ ĐỊCH. Đội $side của chúng ta vô địch $competition.';
   }

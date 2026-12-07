@@ -11,6 +11,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
+import 'package:fnm/features/squad/youth_championship_history_screen.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart';
 import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/squad/youth_side_hub_screen.dart';
@@ -48,6 +49,16 @@ class YouthCompetitionScreen extends ConsumerWidget {
     void back() => context.canPop()
         ? context.pop()
         : context.go(youthSideRoute(careerId, side));
+    // The championship's past editions (its history), on this competition.
+    final kind = async.valueOrNull?.edition.kind;
+    final history = IconButton(
+      key: const Key('youthCompetition.history'),
+      icon: const Icon(Icons.history),
+      color: AppColors.primary,
+      tooltip: l.youthChampHistoryTitle,
+      onPressed: () =>
+          context.push(youthChampionshipHistoryRoute(careerId, kind)),
+    );
     Widget body(bool wide) => async.when(
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (e, _) => Center(child: Text('$e')),
@@ -70,7 +81,14 @@ class YouthCompetitionScreen extends ConsumerWidget {
         scaffoldKey: tabletLayoutKey,
         title: title,
         onBack: back,
-        trailing: YouthLevelBadge(side),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            YouthLevelBadge(side),
+            const SizedBox(width: AppSpacing.sm),
+            history,
+          ],
+        ),
         child: body(true),
       );
     }
@@ -96,6 +114,7 @@ class YouthCompetitionScreen extends ConsumerWidget {
           ],
         ),
         centerTitle: true,
+        actions: [history],
       ),
       body: body(false),
     );

@@ -21303,6 +21303,48 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get youthChampHistoryTitle => 'Historie šampionátů';
+
+  @override
+  String get youthChampHistoryEmpty =>
+      'Zatím neskončil žádný mládežnický šampionát. Každý ročník se tu objeví, jakmile se odehraje jeho finále.';
+
+  @override
+  String get youthChampHistoryAll => 'Vše';
+
+  @override
+  String get youthChampHistoryEdition => 'ROČNÍK';
+
+  @override
+  String get youthChampHistoryWinner => 'VÍTĚZ';
+
+  @override
+  String get youthChampHistoryRunnerUp => 'FINALISTA';
+
+  @override
+  String get youthChampHistoryFinal => 'FINÁLE';
+
+  @override
+  String get youthChampHistoryOurFinish => 'NÁŠ VÝSLEDEK';
+
+  @override
+  String get youthChampHistoryOurScorer => 'NÁŠ NEJLEPŠÍ STŘELEC';
+
+  @override
+  String get youthChampHistoryNotEntered => 'Neúčastnili jsme se';
+
+  @override
+  String get youthChampHistoryOurRecord => 'NAŠE BILANCE';
+
+  @override
+  String youthChampHistoryRecordLine(int titles, int finals, int editions) {
+    return 'Tituly $titles · Finále $finals · Ročníky $editions';
+  }
+
+  @override
+  String get youthTrophyCabinet => 'SÍŇ TROFEJÍ';
+
+  @override
   String yYouthTitle0(String side, String competition) {
     return 'MISTŘI. Naše $side vyhrála $competition.';
   }
