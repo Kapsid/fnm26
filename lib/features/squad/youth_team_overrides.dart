@@ -30,6 +30,8 @@ import 'package:fnm/domain/services/squad/absence_outlook.dart';
 import 'package:fnm/domain/services/squad/youth_squad_selection.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/domain/services/tactics/youth_tactic_resolver.dart';
+import 'package:fnm/features/squad/youth_side_providers.dart'
+    show setYouthRunBy;
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart';
@@ -547,11 +549,14 @@ class YouthTeamRoute extends ConsumerWidget {
         ? null
         : (BuildContext context) => YouthReadOnlyBanner(
             coach: setup.hasCoach,
-            onAction: () => save(
-              setup.hasCoach
-                  ? setup.copyWith(runBy: YouthRunBy.manager)
-                  : setup.copyWith(tacticSource: YouthTacticSource.own),
-            ),
+            // "I'll run it myself" here is the same choice as on the setup
+            // step and the side's hub: he plays its matches, so they wait
+            // for him (`YouthTeamSetup.runningBy`). A bare runBy change
+            // kept the coach's `assistantPlays` on: the side read as his
+            // while his assistant played every match.
+            onAction: () => setup.hasCoach
+                ? setYouthRunBy(ref, careerId, level, YouthRunBy.manager)
+                : save(setup.copyWith(tacticSource: YouthTacticSource.own)),
           );
     return ProviderScope(
       // A fresh scope whenever who runs the side or where its tactic comes
