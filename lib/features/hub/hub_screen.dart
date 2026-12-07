@@ -51,6 +51,7 @@ import 'package:fnm/features/squad/youth_match_prompts.dart';
 import 'package:fnm/features/squad/youth_window_card.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
+import 'package:fnm/features/tournaments/group_standing_row.dart';
 import 'package:fnm/features/tournaments/wc_host_theme.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/features/y/y_providers.dart';
@@ -1119,14 +1120,7 @@ class _GroupTable extends StatelessWidget {
           ),
         Text(l.hubGroupName(group.name), style: AppTypography.labelMedium),
         const SizedBox(height: AppSpacing.sm),
-        _row(
-          '#',
-          l.hubTblTeam,
-          l.hubTblP,
-          l.hubTblGd,
-          l.hubTblPts,
-          header: true,
-        ),
+        const GroupStandingHeader(),
         const Divider(),
         for (var i = 0; i < group.standings.length; i++)
           _standingRow(i + 1, group.standings[i]),
@@ -1175,108 +1169,14 @@ class _GroupTable extends StatelessWidget {
         : null;
   }
 
-  Widget _standingRow(int pos, GroupStanding s) {
-    final isPlayer = s.nationId == playerNationId;
-    final zoneColor = _zoneColor(pos, s);
-    final gd = s.goalDifference;
-    return Container(
-      decoration: BoxDecoration(
-        color: isPlayer ? AppColors.surfaceContainerHigh : null,
-        border: BorderDirectional(
-          start: BorderSide(
-            color: zoneColor ?? Colors.transparent,
-            width: 3,
-          ),
-        ),
-      ),
-      padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 20,
-            child: Text(
-              '$pos',
-              style: AppTypography.labelSmall.copyWith(
-                color:
-                    zoneColor ??
-                    (isPlayer ? AppColors.primary : AppColors.onSurfaceVariant),
-                fontWeight: zoneColor == AppColors.positive
-                    ? FontWeight.w700
-                    : FontWeight.w500,
-              ),
-            ),
-          ),
-          Expanded(
-            child: NationTap(
-              careerId: careerId,
-              nationId: s.nationId,
-              child: Row(
-                children: [
-                  FlagDisc(code(s.nationId), size: 22),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      name(s.nationId),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.bodySmall.copyWith(
-                        fontWeight: isPlayer
-                            ? FontWeight.w700
-                            : FontWeight.w400,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          _cell('${s.played}'),
-          _cell(gd > 0 ? '+$gd' : '$gd'),
-          _cell('${s.points}', emphasize: true),
-        ],
-      ),
-    );
-  }
-
-  Widget _row(
-    String a,
-    String b,
-    String c,
-    String d,
-    String e, {
-    bool header = false,
-  }) {
-    final style = AppTypography.labelSmall.copyWith(
-      color: AppColors.onSurfaceVariant,
-    );
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 7),
-      child: Row(
-        children: [
-          SizedBox(width: 20, child: Text(a, style: style)),
-          const SizedBox(width: 22 + AppSpacing.sm),
-          Expanded(child: Text(b, style: style)),
-          _cell(c, header: true),
-          _cell(d, header: true),
-          _cell(e, header: true),
-        ],
-      ),
-    );
-  }
-
-  Widget _cell(String text, {bool header = false, bool emphasize = false}) {
-    return SizedBox(
-      width: 34,
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        style: AppTypography.labelSmall.copyWith(
-          color: header
-              ? AppColors.onSurfaceVariant
-              : (emphasize ? AppColors.primary : AppColors.onSurface),
-          fontWeight: emphasize ? FontWeight.w700 : FontWeight.w500,
-        ),
-      ),
-    );
-  }
+  Widget _standingRow(int pos, GroupStanding s) => GroupStandingRow(
+    pos: pos,
+    standing: s,
+    isPlayer: s.nationId == playerNationId,
+    accent: _zoneColor(pos, s),
+    code: code,
+    name: name,
+    careerId: careerId,
+    compact: true,
+  );
 }

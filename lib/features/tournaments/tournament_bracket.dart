@@ -48,6 +48,7 @@ class TournamentBracket extends StatefulWidget {
     this.extraHeader,
     this.wide = false,
     this.careerId,
+    this.embedded = false,
     super.key,
   });
 
@@ -81,6 +82,10 @@ class TournamentBracket extends StatefulWidget {
   /// When given, each team (flag and name) opens that nation's page.
   final int? careerId;
 
+  /// Laid into a page that scrolls already (a youth championship's, its
+  /// groups under the bracket): no scrolling or margin of its own.
+  final bool embedded;
+
   @override
   State<TournamentBracket> createState() => _TournamentBracketState();
 }
@@ -104,7 +109,11 @@ class _TournamentBracketState extends State<TournamentBracket> {
   Widget _buildLtr(BuildContext context) {
     final l = AppLocalizations.of(context);
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.marginMobile),
+      shrinkWrap: widget.embedded,
+      physics: widget.embedded ? const NeverScrollableScrollPhysics() : null,
+      padding: widget.embedded
+          ? EdgeInsets.zero
+          : const EdgeInsets.all(AppSpacing.marginMobile),
       children: [
         if (widget.runSummary != null)
           Padding(
@@ -184,7 +193,7 @@ class _TournamentBracketState extends State<TournamentBracket> {
         ),
         const SizedBox(height: AppSpacing.sm),
         if (_visual) _bracketView() else ..._listView(),
-        const SizedBox(height: AppSpacing.xl),
+        if (!widget.embedded) const SizedBox(height: AppSpacing.xl),
       ],
     );
   }
