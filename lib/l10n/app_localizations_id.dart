@@ -22060,4 +22060,27 @@ class AppLocalizationsId extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return 'Edisi $year: gelar, lewati, atau akhiri seri';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return '$count diperkirakan';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'Tiket habis';
+
+  @override
+  String get matchAtmosphereQuiet => 'Sepi';
+
+  @override
+  String get matchAtmosphereSubdued => 'Lesu';
+
+  @override
+  String get matchAtmosphereLively => 'Meriah';
+
+  @override
+  String get matchAtmosphereRoaring => 'Bergemuruh';
+
+  @override
+  String get matchAtmosphereElectric => 'Membara';
 }

@@ -27,10 +27,12 @@ import 'package:fnm/domain/services/match/ai_substitutions.dart';
 import 'package:fnm/domain/services/match/ai_tactics.dart';
 import 'package:fnm/domain/services/match/attendance.dart';
 import 'package:fnm/domain/services/match/big_game_difficulty.dart';
+import 'package:fnm/domain/services/match/match_atmosphere.dart';
 import 'package:fnm/domain/services/match/match_balance.dart';
 import 'package:fnm/domain/services/match/match_conditions.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/mid_tier_difficulty.dart';
+import 'package:fnm/domain/services/match/stadium/choreo.dart';
 import 'package:fnm/domain/services/match/venue.dart';
 import 'package:fnm/domain/services/nation/nation_identity.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
@@ -294,6 +296,53 @@ class MatchPreview {
   /// What the crowd is worth this match, as the engine is handed it.
   double get atmosphere =>
       (crowdAtmosphere ?? Attendance.atmosphere(ground)) * atmosphereScale;
+
+  /// The match's ATMOSPHERE before kick-off, 0..1 (see [MatchAtmosphere]):
+  /// the pre-match line, the 2D TV's stands and the stadium sound read it.
+  double get atmosphereLevel => atmosphereBaseFor(
+    fixture: fixture,
+    ground: ground,
+    nations: nations,
+    neutralGround: neutralGround,
+  );
+
+  /// The atmosphere the engine's small home edge is played on
+  /// (`MatchEngine.play`'s `crowdLevel`): [atmosphereLevel], scaled as the
+  /// crowd's worth is ([atmosphereScale]: half for the manager's own crowd
+  /// at a finals he hosts in a `difficulty2` cycle).
+  double get crowdEdgeLevel => atmosphereLevel * atmosphereScale;
+
+  /// The nation the crowd is behind: the home side, or at a neutral finals
+  /// the host when it plays; null at a ground that is nobody's.
+  int? get crowdNationId => !neutralVenue
+      ? homeTeam.nationId
+      : venueHostId == homeTeam.nationId
+      ? homeTeam.nationId
+      : venueHostId == awayTeam.nationId
+      ? awayTeam.nationId
+      : null;
+
+  /// [MatchAtmosphere.base] for [fixture] at [ground]: its stake by the
+  /// round, lifted for a derby between neighbours ([Choreo.isDerby]), and a
+  /// little flatter at a [neutralGround].
+  static double atmosphereBaseFor({
+    required Fixture fixture,
+    required MatchGround ground,
+    required Map<int, Nation> nations,
+    required bool neutralGround,
+  }) {
+    final h = nations[fixture.homeNationId]?.code;
+    final a = nations[fixture.awayNationId]?.code;
+    return MatchAtmosphere.base(
+      attendance: ground.attendance,
+      capacity: ground.capacity,
+      importance: MatchAtmosphere.importance(
+        fixture.round,
+        derby: h != null && a != null && Choreo.isDerby(h, a),
+      ),
+      neutral: neutralGround,
+    );
+  }
 
   final Fixture fixture;
   final MatchResult result;
@@ -843,6 +892,17 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
       bigMatch: bigMatch,
       atmosphere:
           (home?.atmosphere ?? Attendance.atmosphere(ground)) * atmosphereScale,
+      crowdLevel:
+          MatchPreview.atmosphereBaseFor(
+            fixture: fixture,
+            ground: ground,
+            nations: {for (final n in allNations) n.id: n},
+            neutralGround:
+                venue.neutral &&
+                venue.hostId != fixture.homeNationId &&
+                venue.hostId != fixture.awayNationId,
+          ) *
+          atmosphereScale,
       extraTimeIfLevel: Rounds.isKnockout(fixture.round),
       extraTimeAtMargin: secondLegMargin,
       conditions: MatchPreview.conditionsFor(

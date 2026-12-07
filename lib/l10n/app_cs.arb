@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Nejlepší střelec: {player} ({goals})",
   "ftourYourFinish": "Váš tým: {position}/4",
   "hubEventConfirmTournament": "Potvrďte turnaj {name}",
-  "hubEventConfirmTournamentSub": "Ročník {year}: uspořádat, vynechat, nebo ukončit sérii"
+  "hubEventConfirmTournamentSub": "Ročník {year}: uspořádat, vynechat, nebo ukončit sérii",
+  "matchCrowdExpected": "Očekává se {count}",
+  "matchCrowdSoldOut": "Vyprodáno",
+  "matchAtmosphereQuiet": "Tichá",
+  "matchAtmosphereSubdued": "Vlažná",
+  "matchAtmosphereLively": "Živá",
+  "matchAtmosphereRoaring": "Bouřlivá",
+  "matchAtmosphereElectric": "Elektrizující"
 }

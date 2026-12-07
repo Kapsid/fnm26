@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Pencetak gol terbanyak: {player} ({goals})",
   "ftourYourFinish": "Tim Anda: {position}/4",
   "hubEventConfirmTournament": "Konfirmasi {name}",
-  "hubEventConfirmTournamentSub": "Edisi {year}: gelar, lewati, atau akhiri seri"
+  "hubEventConfirmTournamentSub": "Edisi {year}: gelar, lewati, atau akhiri seri",
+  "matchCrowdExpected": "{count} diperkirakan",
+  "matchCrowdSoldOut": "Tiket habis",
+  "matchAtmosphereQuiet": "Sepi",
+  "matchAtmosphereSubdued": "Lesu",
+  "matchAtmosphereLively": "Meriah",
+  "matchAtmosphereRoaring": "Bergemuruh",
+  "matchAtmosphereElectric": "Membara"
 }

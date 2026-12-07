@@ -132,6 +132,60 @@ class GroundLive extends ChangeNotifier {
   double? goalAt;
   bool goalHome = true;
 
+  /// The match's atmosphere now, 0..1 (see `MatchAtmosphere`): how many
+  /// flags and scarves wave, how often the cameras flash and how big the
+  /// stands' reactions are. Set by the view as the minute moves on.
+  double get atmosphere => _atmosphere;
+  double _atmosphere = 0.5;
+  set atmosphere(double a) {
+    final v = a.clamp(0.0, 1.0);
+    if ((v - _atmosphere).abs() < 1e-3) return;
+    _atmosphere = v;
+    _refresh();
+  }
+
+  /// The screen seconds the big chances' moves start at, and whether the
+  /// home side makes each (a penalty, or a fifth of a goal or more): its fans
+  /// rise as each builds. In order.
+  List<({double t, bool home})> chances = const [];
+
+  /// Seconds since the latest big chance began building (for up to
+  /// [CrowdMoments.riseLength]), and whose it is; null when none is.
+  ({double since, bool home})? get chance {
+    if (shootout) return null;
+    final c = chances;
+    var lo = 0, hi = c.length - 1, at = -1;
+    while (lo <= hi) {
+      final mid = (lo + hi) >> 1;
+      if (c[mid].t <= t) {
+        at = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    if (at < 0) return null;
+    final since = t - c[at].t;
+    if (since >= CrowdMoments.riseLength) return null;
+    return (since: since, home: c[at].home);
+  }
+
+  /// How many of the stands wave flags and scarves (0 to 1): none in a
+  /// quiet ground, most of them at an electric one; never in a shootout's
+  /// hush or before kick-off.
+  double get flags {
+    if (shootout || minute <= 0 || _score == null) return 0;
+    return CrowdMoments.flagShare(_atmosphere);
+  }
+
+  /// Whether cameras flash in the stands: in play, at a ground louder than
+  /// [CrowdMoments.flashFrom].
+  bool get flashing =>
+      !shootout &&
+      minute > 0 &&
+      _score != null &&
+      _atmosphere > CrowdMoments.flashFrom;
+
   /// The screen second of the last [tick].
   double t = 0;
 
@@ -190,6 +244,13 @@ class GroundLive extends ChangeNotifier {
       },
       since != null && since < CrowdMoments.length ? (since * 2).floor() : -1,
       torches > 0 ? t.floor() : -1,
+      (_atmosphere * 20).round(),
+      // The flags wave and the cameras flash a few times a second.
+      flags > 0 || flashing ? (t * CrowdMoments.flagSteps).floor() : -1,
+      switch (chance) {
+        final c? => (c.since * 8).floor(),
+        null => -1,
+      },
     );
     if (!force && key == _key) return;
     _key = key;
@@ -220,6 +281,21 @@ class LiveGroundPainter extends CustomPainter {
     }
     final wave = live.waveAt;
     if (wave != null) CrowdMoments.wave(canvas, a.slices, wave);
+    final atmosphere = live.atmosphere;
+    final flags = live.flags;
+    if (flags > 0) {
+      CrowdMoments.flags(canvas, a.slices, live.kits, flags, live.t);
+    }
+    final chance = live.chance;
+    if (chance != null) {
+      CrowdMoments.rise(
+        canvas,
+        a.slices,
+        away: !chance.home,
+        since: chance.since,
+        strength: atmosphere,
+      );
+    }
     final since = live.sinceGoal;
     if (since != null) {
       CrowdMoments.celebrate(
@@ -228,7 +304,11 @@ class LiveGroundPainter extends CustomPainter {
         live.goalHome ? live.kits.home : live.kits.away,
         away: !live.goalHome,
         since: since,
+        strength: atmosphere,
       );
+    }
+    if (live.flashing) {
+      CrowdMoments.flashes(canvas, a.slices, atmosphere, live.t);
     }
     final torches = live._torches;
     if (torches != null && live.torches > 0) {

@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Król strzelców: {player} ({goals})",
   "ftourYourFinish": "Twoja drużyna: {position}/4",
   "hubEventConfirmTournament": "Potwierdź: {name}",
-  "hubEventConfirmTournamentSub": "Edycja {year}: zorganizuj, pomiń lub zakończ cykl"
+  "hubEventConfirmTournamentSub": "Edycja {year}: zorganizuj, pomiń lub zakończ cykl",
+  "matchCrowdExpected": "Spodziewane {count}",
+  "matchCrowdSoldOut": "Wyprzedane",
+  "matchAtmosphereQuiet": "Cicha",
+  "matchAtmosphereSubdued": "Stonowana",
+  "matchAtmosphereLively": "Żywa",
+  "matchAtmosphereRoaring": "Gorąca",
+  "matchAtmosphereElectric": "Elektryzująca"
 }

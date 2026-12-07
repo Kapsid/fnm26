@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Máximo goleador: {player} ({goals})",
   "ftourYourFinish": "Tu selección: {position}/4",
   "hubEventConfirmTournament": "Confirmar: {name}",
-  "hubEventConfirmTournamentSub": "Edición {year}: organizarla, saltarla o poner fin a la serie"
+  "hubEventConfirmTournamentSub": "Edición {year}: organizarla, saltarla o poner fin a la serie",
+  "matchCrowdExpected": "{count} esperados",
+  "matchCrowdSoldOut": "Agotado",
+  "matchAtmosphereQuiet": "Tranquilo",
+  "matchAtmosphereSubdued": "Apagado",
+  "matchAtmosphereLively": "Animado",
+  "matchAtmosphereRoaring": "Rugiente",
+  "matchAtmosphereElectric": "Eléctrico"
 }

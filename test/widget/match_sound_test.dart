@@ -202,15 +202,17 @@ void main() {
       lessThan(audio.cues.indexOf(SoundCue.groan)),
     );
 
-    // Paused: the bed ducks; played on: back up.
+    // Paused: the bed ducks; played on: back up. (The bed follows the
+    // atmosphere, which the goal lifted: the level just before the pause.)
+    final playing = Map.of(audio.loops);
     await tester.tap(find.byIcon(Icons.pause_rounded));
     await tester.pump();
     for (final e in audio.loops.entries) {
-      expect(e.value, lessThan(loud[e.key]!));
+      expect(e.value, lessThan(playing[e.key]!));
     }
     await tester.tap(find.byIcon(Icons.play_arrow_rounded).first);
     await tester.pump();
-    expect(audio.loops, loud);
+    expect(audio.loops, playing);
 
     // Half time: two short blasts, the bed low under the interval.
     await _until(tester, () => _halfTime(tester));

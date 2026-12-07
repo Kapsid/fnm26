@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/services/match/stadium/choreo.dart';
 import 'package:fnm/domain/services/match/stadium/daylight.dart';
 import 'package:fnm/domain/services/match/stadium/kick_off.dart';
+import 'package:fnm/features/match/pitch/crowd_live.dart';
 import 'package:fnm/features/match/pitch/ground_live.dart';
 import 'package:fnm/features/match/pitch/match_dressing.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
@@ -170,6 +171,103 @@ void main() {
       expect(ms, lessThanOrEqualTo(2));
       live.dispose();
       fra.dispose();
+    });
+  });
+
+  group('the atmosphere', () {
+    PitchScore score(int home, int away) => (home: home, away: away);
+
+    test('flags wave in a loud ground, none in a quiet one', () {
+      final m = pitchMatch(seed: 5);
+      final live = GroundLive(kits: pitchStadiumFor(m).kits)
+        ..setScore(score(0, 0), at: 0)
+        ..minute = 10
+        ..atmosphere = 0.2
+        ..tick(20);
+      expect(live.flags, 0);
+      live.atmosphere = 0.95;
+      expect(live.flags, greaterThan(0.5));
+      live.shootout = true;
+      expect(live.flags, 0, reason: 'the hush of a shootout');
+      live.dispose();
+    });
+
+    test("a big chance lifts its side's fans for a moment", () {
+      final m = pitchMatch(seed: 5);
+      final live = GroundLive(kits: pitchStadiumFor(m).kits)
+        ..chances = const [(t: 10, home: true), (t: 30, home: false)]
+        ..tick(9);
+      expect(live.chance, isNull);
+      live.tick(10.5);
+      expect(live.chance?.home, isTrue);
+      live.tick(10 + CrowdMoments.riseLength + 0.1);
+      expect(live.chance, isNull);
+      live.tick(30.2);
+      expect(live.chance?.home, isFalse);
+      live.dispose();
+    });
+
+    testWidgets('a half-empty quiet ground and a packed electric one', (
+      tester,
+    ) async {
+      final m = pitchMatch(seed: 5);
+      final empty = pitchStadiumFor(m, capacity: 40000, fill: 0.4);
+      final quiet = GroundLive(kits: empty.kits)
+        ..setScore(score(0, 0), at: 0)
+        ..minute = 30
+        ..atmosphere = 0.2
+        ..tick(60);
+      await stadiumShot(
+        tester,
+        'atmosphere_half_empty_quiet',
+        empty,
+        live: quiet,
+      );
+      final full = pitchStadiumFor(
+        m,
+        capacity: 62000,
+        fill: 1,
+        dressing: MatchDressing.theFinal,
+      );
+      final loud = GroundLive(kits: full.kits)
+        ..setScore(score(0, 0), at: 0)
+        ..chances = const [(t: 59.5, home: true)]
+        ..minute = 30
+        ..atmosphere = 1
+        ..tick(60);
+      await stadiumShot(tester, 'atmosphere_packed_electric', full, live: loud);
+      loud
+        ..setScore(score(1, 0), at: 61)
+        ..tick(62);
+      await stadiumShot(tester, 'atmosphere_electric_goal', full, live: loud);
+
+      // The live layer's cost with the loudest crowd: flags, flashes, a
+      // chance and a goal at once.
+      const size = Size(1024, 680);
+      final painter = LiveGroundPainter(loud);
+      double run(int frames) {
+        final sw = Stopwatch();
+        for (var i = 0; i < frames; i++) {
+          loud
+            ..goalAt = 62.0 + i * 0.016 - 1
+            ..chances = [(t: 62.0 + i * 0.016 - 0.5, home: true)]
+            ..tick(62.0 + i * 0.016);
+          sw.start();
+          final r = ui.PictureRecorder();
+          painter.paint(Canvas(r), size);
+          final p = r.endRecording();
+          sw.stop();
+          p.dispose();
+        }
+        return sw.elapsedMicroseconds / frames / 1000;
+      }
+
+      run(60);
+      final ms = run(300);
+      debugPrint('electric live layer: ${ms.toStringAsFixed(3)} ms per frame');
+      expect(ms, lessThanOrEqualTo(2));
+      quiet.dispose();
+      loud.dispose();
     });
   });
 }

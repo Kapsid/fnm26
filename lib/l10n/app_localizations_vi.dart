@@ -21997,4 +21997,27 @@ class AppLocalizationsVi extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return 'Kỳ $year: tổ chức, bỏ qua hoặc kết thúc chuỗi giải';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return 'Dự kiến $count';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'Cháy vé';
+
+  @override
+  String get matchAtmosphereQuiet => 'Yên ắng';
+
+  @override
+  String get matchAtmosphereSubdued => 'Trầm lắng';
+
+  @override
+  String get matchAtmosphereLively => 'Sôi động';
+
+  @override
+  String get matchAtmosphereRoaring => 'Cuồng nhiệt';
+
+  @override
+  String get matchAtmosphereElectric => 'Bùng nổ';
 }

@@ -22129,4 +22129,27 @@ class AppLocalizationsMs extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return 'Edisi $year: anjurkan, langkau atau tamatkan siri';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return '$count dijangka';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'Tiket habis dijual';
+
+  @override
+  String get matchAtmosphereQuiet => 'Sunyi';
+
+  @override
+  String get matchAtmosphereSubdued => 'Lesu';
+
+  @override
+  String get matchAtmosphereLively => 'Meriah';
+
+  @override
+  String get matchAtmosphereRoaring => 'Bergemuruh';
+
+  @override
+  String get matchAtmosphereElectric => 'Membara';
 }

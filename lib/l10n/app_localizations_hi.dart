@@ -22049,4 +22049,27 @@ class AppLocalizationsHi extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return 'संस्करण $year: आयोजित करें, छोड़ें या सीरीज़ ख़त्म करें';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return '$count अपेक्षित';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'हाउसफ़ुल';
+
+  @override
+  String get matchAtmosphereQuiet => 'शांत';
+
+  @override
+  String get matchAtmosphereSubdued => 'फीका';
+
+  @override
+  String get matchAtmosphereLively => 'जोशीला';
+
+  @override
+  String get matchAtmosphereRoaring => 'गरजता';
+
+  @override
+  String get matchAtmosphereElectric => 'बिजली-सा';
 }

@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Topscorer: {player} ({goals})",
   "ftourYourFinish": "Jouw ploeg: {position}/4",
   "hubEventConfirmTournament": "Bevestig: {name}",
-  "hubEventConfirmTournamentSub": "Editie {year}: organiseren, overslaan of de reeks beëindigen"
+  "hubEventConfirmTournamentSub": "Editie {year}: organiseren, overslaan of de reeks beëindigen",
+  "matchCrowdExpected": "{count} verwacht",
+  "matchCrowdSoldOut": "Uitverkocht",
+  "matchAtmosphereQuiet": "Stil",
+  "matchAtmosphereSubdued": "Ingetogen",
+  "matchAtmosphereLively": "Levendig",
+  "matchAtmosphereRoaring": "Kolkend",
+  "matchAtmosphereElectric": "Elektrisch"
 }

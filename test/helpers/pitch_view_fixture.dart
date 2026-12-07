@@ -123,13 +123,14 @@ PitchStadium pitchStadiumFor(
   DateTime? date,
   KickOffTime kickOff = const KickOffTime(18, 30),
   MatchDressing dressing = MatchDressing.none,
+  double fill = 0.9,
 }) => PitchStadium.forMatch(
   ground: (
     stadium: 'Mock Mid Arena',
     city: city,
     groundNationId: m.home.id,
     capacity: capacity,
-    attendance: (capacity * 0.9).round(),
+    attendance: (capacity * fill).round(),
     soldOut: false,
   ),
   home: m.home,

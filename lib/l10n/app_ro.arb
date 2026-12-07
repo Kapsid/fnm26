@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Golgheter: {player} ({goals})",
   "ftourYourFinish": "Echipa ta: {position}/4",
   "hubEventConfirmTournament": "Confirmă: {name}",
-  "hubEventConfirmTournamentSub": "Ediția {year}: organizează, sari peste ea sau încheie seria"
+  "hubEventConfirmTournamentSub": "Ediția {year}: organizează, sari peste ea sau încheie seria",
+  "matchCrowdExpected": "{count} așteptați",
+  "matchCrowdSoldOut": "Bilete epuizate",
+  "matchAtmosphereQuiet": "Liniștită",
+  "matchAtmosphereSubdued": "Reținută",
+  "matchAtmosphereLively": "Animată",
+  "matchAtmosphereRoaring": "Clocotitoare",
+  "matchAtmosphereElectric": "Electrizantă"
 }

@@ -22096,4 +22096,27 @@ class AppLocalizationsHu extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return '$year. évi kiírás: megrendezés, kihagyás vagy a sorozat lezárása';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return '$count várható néző';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'Telt ház';
+
+  @override
+  String get matchAtmosphereQuiet => 'Csendes';
+
+  @override
+  String get matchAtmosphereSubdued => 'Visszafogott';
+
+  @override
+  String get matchAtmosphereLively => 'Élénk';
+
+  @override
+  String get matchAtmosphereRoaring => 'Zúgó';
+
+  @override
+  String get matchAtmosphereElectric => 'Fergeteges';
 }

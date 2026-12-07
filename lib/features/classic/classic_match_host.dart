@@ -210,6 +210,7 @@ MatchResult _livePlay(MatchPreview preview, {required int salt}) =>
         venueHostId: preview.venueHostId,
         bigMatch: preview.bigMatch,
         atmosphere: preview.atmosphere,
+        crowdLevel: preview.crowdEdgeLevel,
         extraTimeIfLevel: Rounds.isKnockout(preview.fixture.round),
         conditions: preview.conditions,
       ),

@@ -22059,4 +22059,27 @@ class AppLocalizationsTr extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return '$year turnuvası: düzenle, atla ya da seriyi bitir';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return '$count bekleniyor';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'Kapalı gişe';
+
+  @override
+  String get matchAtmosphereQuiet => 'Sakin';
+
+  @override
+  String get matchAtmosphereSubdued => 'Durgun';
+
+  @override
+  String get matchAtmosphereLively => 'Canlı';
+
+  @override
+  String get matchAtmosphereRoaring => 'Gürleyen';
+
+  @override
+  String get matchAtmosphereElectric => 'Elektrikli';
 }

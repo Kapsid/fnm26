@@ -36,6 +36,7 @@ import 'package:fnm/domain/services/match/attendance.dart';
 import 'package:fnm/domain/services/match/card_status.dart';
 import 'package:fnm/domain/services/match/golden_goal.dart';
 import 'package:fnm/domain/services/match/live_rating.dart';
+import 'package:fnm/domain/services/match/match_atmosphere.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/penalty_takers.dart';
@@ -622,6 +623,22 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       homeFansNationId: !preview.neutralVenue
           ? preview.homeTeam.nationId
           : (host != null && playing.contains(host) ? host : null),
+    );
+  }
+
+  /// The match's atmosphere at the minute shown (see [MatchAtmosphere.at]):
+  /// its level before kick-off swung by the goals [shown] so far.
+  double _atmosphereNow(MatchPreview preview, Iterable<MatchEvent> shown) {
+    final crowd = preview.crowdNationId;
+    return MatchAtmosphere.at(
+      base: preview.atmosphereLevel,
+      minute: _minute,
+      goals: [
+        for (final e in shown)
+          if (e.type == MatchEventType.goal)
+            (minute: e.minute, forCrowd: e.teamNationId == crowd),
+      ],
+      partisan: crowd != null,
     );
   }
 
@@ -2285,6 +2302,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       // simulation did.
       bigMatch: preview.bigMatch,
       atmosphere: preview.atmosphere,
+      crowdLevel: preview.crowdEdgeLevel,
       extraTimeIfLevel: _isKnockoutFixture(preview.fixture),
       extraTimeAtMargin: TwoLegged.isSecondLeg(preview.fixture.round)
           ? preview.secondLegMargin
@@ -2623,6 +2641,10 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
               final awayScore = ft ? shownAway : liveAway;
               _setSoundGround(preview);
               _syncSound();
+              // The atmosphere as of the minute shown: the stands and the
+              // crowd's sound follow it.
+              final atmosphere = _atmosphereNow(preview, shown);
+              _sound.setAtmosphere(atmosphere, minute: _minute);
               if (ft && _started) {
                 final mine = preview.playerNationId == homeId
                     ? finalHome - finalAway
@@ -3184,6 +3206,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                             shootout: _stage,
                             // The fans follow the header's score.
                             score: (home: homeScore, away: awayScore),
+                            atmosphere: atmosphere,
                           ),
                         ),
                         // The view's own settings (Classic or Immersive,

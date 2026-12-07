@@ -22191,4 +22191,27 @@ class AppLocalizationsFil extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return 'Edisyon $year: i-host, laktawan o tapusin ang serye';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return '$count ang inaasahan';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'Ubos na ang tiket';
+
+  @override
+  String get matchAtmosphereQuiet => 'Tahimik';
+
+  @override
+  String get matchAtmosphereSubdued => 'Matamlay';
+
+  @override
+  String get matchAtmosphereLively => 'Masigla';
+
+  @override
+  String get matchAtmosphereRoaring => 'Dumadagundong';
+
+  @override
+  String get matchAtmosphereElectric => 'Nag-aapoy';
 }

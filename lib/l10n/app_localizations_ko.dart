@@ -21425,4 +21425,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return '$year 대회: 개최, 건너뛰기 또는 시리즈 종료';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return '예상 관중 $count명';
+  }
+
+  @override
+  String get matchCrowdSoldOut => '매진';
+
+  @override
+  String get matchAtmosphereQuiet => '조용함';
+
+  @override
+  String get matchAtmosphereSubdued => '차분함';
+
+  @override
+  String get matchAtmosphereLively => '활기참';
+
+  @override
+  String get matchAtmosphereRoaring => '함성';
+
+  @override
+  String get matchAtmosphereElectric => '열광';
 }

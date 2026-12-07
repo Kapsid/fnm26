@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "शीर्ष स्कोरर: {player} ({goals})",
   "ftourYourFinish": "आपकी टीम: {position}/4",
   "hubEventConfirmTournament": "{name} की पुष्टि करें",
-  "hubEventConfirmTournamentSub": "संस्करण {year}: आयोजित करें, छोड़ें या सीरीज़ ख़त्म करें"
+  "hubEventConfirmTournamentSub": "संस्करण {year}: आयोजित करें, छोड़ें या सीरीज़ ख़त्म करें",
+  "matchCrowdExpected": "{count} अपेक्षित",
+  "matchCrowdSoldOut": "हाउसफ़ुल",
+  "matchAtmosphereQuiet": "शांत",
+  "matchAtmosphereSubdued": "फीका",
+  "matchAtmosphereLively": "जोशीला",
+  "matchAtmosphereRoaring": "गरजता",
+  "matchAtmosphereElectric": "बिजली-सा"
 }

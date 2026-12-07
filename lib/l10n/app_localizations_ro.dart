@@ -22595,4 +22595,27 @@ class AppLocalizationsRo extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return 'Ediția $year: organizează, sari peste ea sau încheie seria';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return '$count așteptați';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'Bilete epuizate';
+
+  @override
+  String get matchAtmosphereQuiet => 'Liniștită';
+
+  @override
+  String get matchAtmosphereSubdued => 'Reținută';
+
+  @override
+  String get matchAtmosphereLively => 'Animată';
+
+  @override
+  String get matchAtmosphereRoaring => 'Clocotitoare';
+
+  @override
+  String get matchAtmosphereElectric => 'Electrizantă';
 }

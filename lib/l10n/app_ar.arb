@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "الهداف: ⁨{player}⁩ (⁨{goals}⁩)",
   "ftourYourFinish": "منتخبك: ⁨{position}⁩/4",
   "hubEventConfirmTournament": "أكّد ⁨{name}⁩",
-  "hubEventConfirmTournamentSub": "نسخة ⁨{year}⁩: نظّمها أو تخطّها أو أنهِ السلسلة"
+  "hubEventConfirmTournamentSub": "نسخة ⁨{year}⁩: نظّمها أو تخطّها أو أنهِ السلسلة",
+  "matchCrowdExpected": "متوقع {count} متفرج",
+  "matchCrowdSoldOut": "نفدت التذاكر",
+  "matchAtmosphereQuiet": "هادئة",
+  "matchAtmosphereSubdued": "فاترة",
+  "matchAtmosphereLively": "حماسية",
+  "matchAtmosphereRoaring": "صاخبة",
+  "matchAtmosphereElectric": "مشتعلة"
 }

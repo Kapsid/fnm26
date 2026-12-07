@@ -22536,4 +22536,27 @@ class AppLocalizationsCs extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return 'Ročník $year: uspořádat, vynechat, nebo ukončit sérii';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return 'Očekává se $count';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'Vyprodáno';
+
+  @override
+  String get matchAtmosphereQuiet => 'Tichá';
+
+  @override
+  String get matchAtmosphereSubdued => 'Vlažná';
+
+  @override
+  String get matchAtmosphereLively => 'Živá';
+
+  @override
+  String get matchAtmosphereRoaring => 'Bouřlivá';
+
+  @override
+  String get matchAtmosphereElectric => 'Elektrizující';
 }

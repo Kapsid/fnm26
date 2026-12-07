@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Paras maalintekijä: {player} ({goals})",
   "ftourYourFinish": "Joukkueesi: {position}/4",
   "hubEventConfirmTournament": "Vahvista {name}",
-  "hubEventConfirmTournamentSub": "Vuoden {year} turnaus: järjestä, ohita tai lopeta sarja"
+  "hubEventConfirmTournamentSub": "Vuoden {year} turnaus: järjestä, ohita tai lopeta sarja",
+  "matchCrowdExpected": "Odotettu yleisö {count}",
+  "matchCrowdSoldOut": "Loppuunmyyty",
+  "matchAtmosphereQuiet": "Hiljainen",
+  "matchAtmosphereSubdued": "Vaimea",
+  "matchAtmosphereLively": "Eloisa",
+  "matchAtmosphereRoaring": "Kuohuva",
+  "matchAtmosphereElectric": "Sähköinen"
 }

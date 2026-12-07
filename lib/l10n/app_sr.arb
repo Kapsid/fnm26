@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Најбољи стрелац: {player} ({goals})",
   "ftourYourFinish": "Ваш тим: {position}/4",
   "hubEventConfirmTournament": "Потврдите: {name}",
-  "hubEventConfirmTournamentSub": "Издање {year}: организовати, прескочити или завршити серију"
+  "hubEventConfirmTournamentSub": "Издање {year}: организовати, прескочити или завршити серију",
+  "matchCrowdExpected": "Очекује се {count}",
+  "matchCrowdSoldOut": "Распродато",
+  "matchAtmosphereQuiet": "Тиха",
+  "matchAtmosphereSubdued": "Пригушена",
+  "matchAtmosphereLively": "Жива",
+  "matchAtmosphereRoaring": "Громогласна",
+  "matchAtmosphereElectric": "Наелектрисана"
 }

@@ -214,8 +214,15 @@ class CrowdPainter {
     final central = 1 - (u - 0.5).abs() * 2;
     final front = 1 - v;
     final patch = _hash(s, r ~/ 3, j ~/ 7, 11);
-    final pref = 0.38 * central + 0.32 * front + 0.3 * patch;
-    final spread = 3.2 * math.min(fill, 1 - fill);
+    // Whole sections (a dozen seats by six rows) left shut in a ground that
+    // is far from full: the empty blocks a half-empty ground shows, not a
+    // thin scatter over every seat. They fade out as the ground fills.
+    final section = _hash(s, r ~/ 6, j ~/ 12, 12);
+    final shut = full >= 0.85 ? 0.0 : (0.85 - full) / 0.85;
+    final pref =
+        (1 - 0.4 * shut) * (0.38 * central + 0.32 * front + 0.3 * patch) +
+        0.4 * shut * section;
+    final spread = (3.2 + 1.6 * shut) * math.min(fill, 1 - fill);
     return (fill + (pref - 0.5) * spread).clamp(0.0, 1.0);
   }
 

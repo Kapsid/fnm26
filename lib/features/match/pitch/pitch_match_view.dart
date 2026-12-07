@@ -12,6 +12,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/util/text_variety.dart';
+import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/match_officials.dart';
 import 'package:fnm/domain/services/match/pitch/moment_staging.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
@@ -84,8 +85,14 @@ class PitchMatchView extends ConsumerStatefulWidget {
     this.zoom,
     this.players,
     this.viewStyle,
+    this.atmosphere,
     super.key,
   });
+
+  /// The match's atmosphere as of the minute shown, 0..1 (see
+  /// `MatchAtmosphere`): how many flags wave, how often cameras flash and
+  /// how big the stands' reactions are. Null: a middling ground.
+  final double? atmosphere;
 
   /// Classic or Immersive (see [PitchViewStyle]); null follows the
   /// manager's choice ([pitchViewStyleProvider]).
@@ -262,12 +269,24 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     _penalty = _penaltyFor(widget.script);
     _live
       ..setScore(widget.score, at: _seconds)
-      ..nets = NetRipples.of(widget.script);
+      ..nets = NetRipples.of(widget.script)
+      ..chances = _chancesOf(widget.script)
+      ..atmosphere = widget.atmosphere ?? 0.5;
     widget.clock.addListener(_onClock);
     _onClock();
   }
 
   double get _seconds => widget.clock.value.inMicroseconds / 1e6;
+
+  /// The screen seconds [script]'s big chances (a penalty, or a fifth of a
+  /// goal or more) start building at, and whether the home side makes each:
+  /// the fans rise as they come (see [GroundLive.chance]).
+  static List<({double t, bool home})> _chancesOf(PitchScript script) => [
+    for (final w in script.windows)
+      for (final m in w.moments)
+        if (m is ShotMoment && (m.origin == ShotOrigin.penalty || m.xg >= 0.2))
+          (t: w.start, home: m.teamNationId == script.homeNationId),
+  ]..sort((a, b) => a.t.compareTo(b.t));
 
   /// The match's own penalties, shown in the shootout's close-up; null when
   /// it has none.
@@ -301,7 +320,9 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     if (!identical(old.script, widget.script)) {
       _director = null;
       _cameraClock = double.nan;
-      _live.nets = NetRipples.of(widget.script);
+      _live
+        ..nets = NetRipples.of(widget.script)
+        ..chances = _chancesOf(widget.script);
       _penalty?.dispose();
       _penalty = _penaltyFor(widget.script);
       _penaltyPainter = null;
@@ -309,6 +330,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     if (old.score != widget.score) {
       _live.setScore(widget.score, at: _seconds);
     }
+    _live.atmosphere = widget.atmosphere ?? 0.5;
     _live
       ..kits = widget.stadium.kits
       ..sponsors = widget.stadium.sponsors;

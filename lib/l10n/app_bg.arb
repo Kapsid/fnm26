@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Голмайстор: {player} ({goals})",
   "ftourYourFinish": "Вашият отбор: {position}/4",
   "hubEventConfirmTournament": "Потвърдете: {name}",
-  "hubEventConfirmTournamentSub": "Издание {year}: организирайте, пропуснете или прекратете поредицата"
+  "hubEventConfirmTournamentSub": "Издание {year}: организирайте, пропуснете или прекратете поредицата",
+  "matchCrowdExpected": "Очаквани {count}",
+  "matchCrowdSoldOut": "Разпродадено",
+  "matchAtmosphereQuiet": "Тиха",
+  "matchAtmosphereSubdued": "Сдържана",
+  "matchAtmosphereLively": "Оживена",
+  "matchAtmosphereRoaring": "Бурна",
+  "matchAtmosphereElectric": "Наелектризирана"
 }

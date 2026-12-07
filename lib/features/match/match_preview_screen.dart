@@ -29,6 +29,7 @@ import 'package:fnm/domain/services/rating/overall_rating.dart';
 import 'package:fnm/domain/services/tactics/position_fit.dart';
 import 'package:fnm/features/federation/career_pool.dart';
 import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart';
+import 'package:fnm/features/match/atmosphere_line.dart';
 import 'package:fnm/features/match/conditions_note.dart';
 import 'package:fnm/features/match/ground_card.dart';
 import 'package:fnm/features/match/match_preview_host.dart';
@@ -447,6 +448,11 @@ class _PreviewParts {
         fans: preview.homeFans,
         kickOff: shown.kickOff,
         weather: shown.weather,
+      ),
+      // The crowd expected and the atmosphere in a word.
+      AtmosphereLine(
+        ground: preview.ground,
+        level: preview.atmosphereLevel,
       ),
       ConditionsNote(
         conditions: preview.conditions,

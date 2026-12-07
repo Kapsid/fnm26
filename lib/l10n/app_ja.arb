@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "得点王：{player}（{goals}）",
   "ftourYourFinish": "あなたのチーム：{position}/4",
   "hubEventConfirmTournament": "{name}を確認",
-  "hubEventConfirmTournamentSub": "{year}年大会：開催、見送り、またはシリーズ終了"
+  "hubEventConfirmTournamentSub": "{year}年大会：開催、見送り、またはシリーズ終了",
+  "matchCrowdExpected": "観客{count}人の見込み",
+  "matchCrowdSoldOut": "満員",
+  "matchAtmosphereQuiet": "静か",
+  "matchAtmosphereSubdued": "控えめ",
+  "matchAtmosphereLively": "活気あり",
+  "matchAtmosphereRoaring": "大歓声",
+  "matchAtmosphereElectric": "熱狂"
 }

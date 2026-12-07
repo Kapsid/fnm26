@@ -315,4 +315,56 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     expect(lost.cues, isEmpty);
   });
+
+  group('the atmosphere', () {
+    test('a sparse ground stirs only for the clearest chances', () {
+      on();
+      d
+        ..setAtmosphere(0.1)
+        ..pitchMoment(shot(xg: 0.25), build: true)
+        ..pitchMoment(shot(xg: 0.3, outcome: ShotOutcome.wide), build: false);
+      expect(audio.cues, isEmpty);
+      d
+        ..pitchMoment(shot(xg: 0.45), build: true)
+        ..pitchMoment(shot(outcome: ShotOutcome.woodwork), build: false);
+      expect(audio.cues, [SoundCue.swell, SoundCue.groan]);
+    });
+
+    test('a loud ground rises to every big chance, and is louder', () {
+      on();
+      d
+        ..setAtmosphere(1)
+        ..pitchMoment(shot(xg: 0.21), build: true);
+      expect(audio.cues, [SoundCue.swell]);
+      final loudBed = audio.loops.values.fold<double>(0, (a, b) => a + b);
+      d.setAtmosphere(0.1);
+      final quietBed = audio.loops.values.fold<double>(0, (a, b) => a + b);
+      expect(quietBed, lessThan(loudBed));
+    });
+
+    test('a loud ground sings now and then; a quiet one never', () {
+      expect(MatchSoundDirector.chantChance(0.4), 0);
+      expect(MatchSoundDirector.chantChance(1), closeTo(0.33, 1e-9));
+      on();
+      d.setAtmosphere(0.2, minute: 1);
+      for (var m = 2; m <= 90; m++) {
+        d.setAtmosphere(0.2, minute: m);
+      }
+      expect(audio.cues, isEmpty);
+      for (var m = 2; m <= 90; m++) {
+        d.setAtmosphere(1, minute: m);
+      }
+      expect(audio.cues, isNotEmpty);
+      expect(audio.cues.toSet(), {SoundCue.swell});
+    });
+
+    test('every call is answered by an existing cue, or by none', () {
+      expect(SoundCue.forCall(CrowdCall.goal), SoundCue.roar);
+      expect(SoundCue.forCall(CrowdCall.nearMiss), SoundCue.groan);
+      expect(SoundCue.forCall(CrowdCall.chant), SoundCue.swell);
+      expect(SoundCue.forCall(CrowdCall.netRipple), isNull);
+      expect(SoundCue.fallbackOf(SoundCue.groan), isNull);
+      expect(SoundCue.fallbackOf(SoundCue.whistleShort), isNull);
+    });
+  });
 }

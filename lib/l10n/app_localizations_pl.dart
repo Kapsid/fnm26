@@ -22360,4 +22360,27 @@ class AppLocalizationsPl extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return 'Edycja $year: zorganizuj, pomiń lub zakończ cykl';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return 'Spodziewane $count';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'Wyprzedane';
+
+  @override
+  String get matchAtmosphereQuiet => 'Cicha';
+
+  @override
+  String get matchAtmosphereSubdued => 'Stonowana';
+
+  @override
+  String get matchAtmosphereLively => 'Żywa';
+
+  @override
+  String get matchAtmosphereRoaring => 'Gorąca';
+
+  @override
+  String get matchAtmosphereElectric => 'Elektryzująca';
 }

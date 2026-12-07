@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Vua phá lưới: {player} ({goals})",
   "ftourYourFinish": "Đội của bạn: {position}/4",
   "hubEventConfirmTournament": "Xác nhận {name}",
-  "hubEventConfirmTournamentSub": "Kỳ {year}: tổ chức, bỏ qua hoặc kết thúc chuỗi giải"
+  "hubEventConfirmTournamentSub": "Kỳ {year}: tổ chức, bỏ qua hoặc kết thúc chuỗi giải",
+  "matchCrowdExpected": "Dự kiến {count}",
+  "matchCrowdSoldOut": "Cháy vé",
+  "matchAtmosphereQuiet": "Yên ắng",
+  "matchAtmosphereSubdued": "Trầm lắng",
+  "matchAtmosphereLively": "Sôi động",
+  "matchAtmosphereRoaring": "Cuồng nhiệt",
+  "matchAtmosphereElectric": "Bùng nổ"
 }

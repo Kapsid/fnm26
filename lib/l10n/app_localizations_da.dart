@@ -22154,4 +22154,27 @@ class AppLocalizationsDa extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return 'Udgave $year: afhold, spring over eller afslut serien';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return '$count ventet';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'Udsolgt';
+
+  @override
+  String get matchAtmosphereQuiet => 'Stille';
+
+  @override
+  String get matchAtmosphereSubdued => 'Dæmpet';
+
+  @override
+  String get matchAtmosphereLively => 'Livlig';
+
+  @override
+  String get matchAtmosphereRoaring => 'Brusende';
+
+  @override
+  String get matchAtmosphereElectric => 'Elektrisk';
 }

@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Torschützenkönig: {player} ({goals})",
   "ftourYourFinish": "Ihr Team: {position}/4",
   "hubEventConfirmTournament": "{name} bestätigen",
-  "hubEventConfirmTournamentSub": "Ausgabe {year}: ausrichten, aussetzen oder Reihe beenden"
+  "hubEventConfirmTournamentSub": "Ausgabe {year}: ausrichten, aussetzen oder Reihe beenden",
+  "matchCrowdExpected": "{count} erwartet",
+  "matchCrowdSoldOut": "Ausverkauft",
+  "matchAtmosphereQuiet": "Ruhig",
+  "matchAtmosphereSubdued": "Verhalten",
+  "matchAtmosphereLively": "Lebhaft",
+  "matchAtmosphereRoaring": "Tosend",
+  "matchAtmosphereElectric": "Elektrisierend"
 }

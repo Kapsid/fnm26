@@ -22520,4 +22520,27 @@ class AppLocalizationsSr extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return 'Издање $year: организовати, прескочити или завршити серију';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return 'Очекује се $count';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'Распродато';
+
+  @override
+  String get matchAtmosphereQuiet => 'Тиха';
+
+  @override
+  String get matchAtmosphereSubdued => 'Пригушена';
+
+  @override
+  String get matchAtmosphereLively => 'Жива';
+
+  @override
+  String get matchAtmosphereRoaring => 'Громогласна';
+
+  @override
+  String get matchAtmosphereElectric => 'Наелектрисана';
 }

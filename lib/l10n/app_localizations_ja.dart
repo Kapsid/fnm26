@@ -21365,4 +21365,27 @@ class AppLocalizationsJa extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return '$year年大会：開催、見送り、またはシリーズ終了';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return '観客$count人の見込み';
+  }
+
+  @override
+  String get matchCrowdSoldOut => '満員';
+
+  @override
+  String get matchAtmosphereQuiet => '静か';
+
+  @override
+  String get matchAtmosphereSubdued => '控えめ';
+
+  @override
+  String get matchAtmosphereLively => '活気あり';
+
+  @override
+  String get matchAtmosphereRoaring => '大歓声';
+
+  @override
+  String get matchAtmosphereElectric => '熱狂';
 }

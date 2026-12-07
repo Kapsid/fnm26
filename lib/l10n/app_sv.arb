@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Skyttekung: {player} ({goals})",
   "ftourYourFinish": "Ditt lag: {position}/4",
   "hubEventConfirmTournament": "Bekräfta {name}",
-  "hubEventConfirmTournamentSub": "Upplaga {year}: arrangera, hoppa över eller avsluta serien"
+  "hubEventConfirmTournamentSub": "Upplaga {year}: arrangera, hoppa över eller avsluta serien",
+  "matchCrowdExpected": "{count} väntas",
+  "matchCrowdSoldOut": "Utsålt",
+  "matchAtmosphereQuiet": "Stilla",
+  "matchAtmosphereSubdued": "Dämpad",
+  "matchAtmosphereLively": "Livlig",
+  "matchAtmosphereRoaring": "Dånande",
+  "matchAtmosphereElectric": "Elektrisk"
 }

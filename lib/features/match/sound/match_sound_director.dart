@@ -48,6 +48,18 @@ double crowdIntensity({
 /// ground, either side's goal is a fair roar). A big chance swells; woodwork,
 /// a big save or a sitter missed groans. Fouls and offsides that matter get a
 /// short whistle, never two within [whistleGap].
+///
+/// **The atmosphere.** Once told the match's atmosphere ([setAtmosphere],
+/// see `MatchAtmosphere`), it drives the bed and how reactive the crowd is:
+/// a full, loud ground is louder, leans on the full bed, rises to more of
+/// the chances, groans at more of the misses and, now and then, sings
+/// ([CrowdCall.chant]); a sparse one is thin, stirs only for the clearest
+/// chances ([swellFloorAt]) and the clearest misses. Until
+/// then the ground's size ([setGround]) stands in for it.
+///
+/// **Cues.** Every crowd sound is asked for by its [CrowdCall] and played by
+/// the newest [SoundCue] answering it (see [SoundCue]): a new cue is a file
+/// and an enum entry, and a call nothing answers is silent.
 class MatchSoundDirector {
   MatchSoundDirector(this._audio, {DateTime Function()? clock})
     : _now = clock ?? DateTime.now;
@@ -76,6 +88,14 @@ class MatchSoundDirector {
   double _intensity = 0.5;
   int? _crowdNationId;
 
+  /// The atmosphere now (see [setAtmosphere]); null until told.
+  double? _atmosphere;
+  int? _atmosphereMinute;
+
+  /// How loud and reactive the crowd is, 0..1: the atmosphere, or the
+  /// ground's size until it is known.
+  double get _mood => _atmosphere ?? _intensity;
+
   final Map<SoundLoop, double> _loopVolume = {};
   final List<Timer> _pending = [];
   DateTime? _lastWhistle;
@@ -88,6 +108,47 @@ class MatchSoundDirector {
     _intensity = intensity.clamp(0.0, 1.0);
     _crowdNationId = homeFansNationId;
     _applyBed();
+  }
+
+  /// The match's atmosphere at the [minute] shown, 0..1 (see
+  /// `MatchAtmosphere.at`). Idempotent: call it as the screen redraws. On a
+  /// new minute a loud ground may break into song ([chantChance]).
+  void setAtmosphere(double level, {int? minute}) {
+    if (_disposed) return;
+    final a = level.clamp(0.0, 1.0);
+    final was = _atmosphere;
+    _atmosphere = a;
+    if (was == null || (was - a).abs() > 0.01) _applyBed();
+    if (minute == null || minute == _atmosphereMinute) return;
+    final first = _atmosphereMinute == null;
+    _atmosphereMinute = minute;
+    // Not at kick-off, nor right after a reaction: a song fills a lull.
+    if (first || minute < 2 || !_bedOn) return;
+    final r = _lastReaction;
+    if (r != null && _now().difference(r) < const Duration(seconds: 4)) {
+      return;
+    }
+    if (_minuteRoll(minute) < chantChance(a)) {
+      _call(CrowdCall.chant, 0.16 + 0.22 * a);
+    }
+  }
+
+  /// The chance a minute of play brings a chant: none below a lively
+  /// ground (0.55), rising to one minute in three at an electric one.
+  static double chantChance(double atmosphere) =>
+      atmosphere <= 0.55 ? 0 : (atmosphere - 0.55) / 0.45 * 0.33;
+
+  /// The smallest chance (by xG) the crowd rises to at atmosphere [a]: a
+  /// fifth of a goal at a loud ground, twice that at an empty one.
+  static double swellFloorAt(double a) => 0.2 + 0.2 * (1 - a.clamp(0.0, 1.0));
+
+  /// A fixed roll in [0, 1) for [minute]: the same match sings at the same
+  /// minutes, and nothing is drawn from the simulation's random numbers.
+  static double _minuteRoll(int minute) {
+    var h = (minute * 0x9E3779B1) & 0x7fffffff;
+    h = (h ^ (h >> 15)) * 0x2c1b3c6d & 0x7fffffff;
+    h = (h ^ (h >> 12)) * 0x297a2d39 & 0x7fffffff;
+    return (h & 0xffff) / 0x10000;
   }
 
   /// How the screen stands: the setting ([enabled], [volume]), whether the
@@ -120,10 +181,13 @@ class MatchSoundDirector {
   /// The volume each loop should be at now (0 = stopped).
   Map<SoundLoop, double> _bedTargets() {
     if (!_bedOn) return const {SoundLoop.crowdFull: 0, SoundLoop.crowdThin: 0};
-    final level = (0.18 + 0.30 * _intensity) * _volume;
+    // The atmosphere sets how loud it is; with the ground's size, how full
+    // it sounds (a big ground half asleep still murmurs like a big one).
+    final level = (0.18 + 0.30 * _mood) * _volume;
     final duck = _ducked ? duckFactor : 1.0;
     // Smoothstep: a small ground is nearly all thin, a big one all full.
-    final t = _intensity;
+    final a = _atmosphere;
+    final t = a == null ? _intensity : 0.5 * _intensity + 0.5 * a;
     final full = t * t * (3 - 2 * t);
     return {
       SoundLoop.crowdFull: full < 0.05 ? 0 : level * full * duck,
@@ -167,6 +231,37 @@ class MatchSoundDirector {
     _play(cue, level);
   }
 
+  /// Plays the newest cue answering [call], if any.
+  void _call(CrowdCall call, double level, {bool reaction = false}) {
+    final cue = SoundCue.forCall(call);
+    if (cue == null) return;
+    if (reaction) {
+      _reaction(cue, level);
+    } else {
+      _play(cue, level);
+    }
+  }
+
+  /// Whether the crowd rises to [s] as it builds: a big chance, the bar
+  /// raised in a sparse ground ([swellFloorAt]).
+  bool _risesTo(ShotMoment s) {
+    if (!isBigChance(s)) return false;
+    final a = _atmosphere;
+    if (a == null || s.origin == ShotOrigin.penalty) return true;
+    return s.xg >= swellFloorAt(a);
+  }
+
+  /// Whether the crowd groans at [s]: a near miss; in a sparse ground only
+  /// the woodwork, a penalty or a sitter.
+  bool _groansAt(ShotMoment s) {
+    if (!isNearMiss(s)) return false;
+    final a = _atmosphere;
+    if (a == null || a >= 0.3) return true;
+    return s.outcome == ShotOutcome.woodwork ||
+        s.origin == ShotOrigin.penalty ||
+        s.xg >= 0.4;
+  }
+
   // --- whistles -----------------------------------------------------------
 
   /// The kick-off (and each restart after an interval): one blast.
@@ -184,15 +279,16 @@ class MatchSoundDirector {
   void goal(int scorerNationId) {
     _cancelPending();
     final home = _crowdNationId;
-    final i = _intensity;
+    final i = _mood;
     if (home == null) {
-      _reaction(SoundCue.roar, 0.4 + 0.35 * i);
+      _call(CrowdCall.goal, 0.4 + 0.35 * i, reaction: true);
     } else if (scorerNationId == home) {
-      _reaction(SoundCue.roar, 0.55 + 0.45 * i);
+      _call(CrowdCall.goal, 0.55 + 0.45 * i, reaction: true);
     } else {
-      _reaction(SoundCue.cheerAway, 0.35 + 0.25 * i);
-      _play(SoundCue.groan, 0.25 + 0.25 * i);
+      _call(CrowdCall.awayCheer, 0.35 + 0.25 * i, reaction: true);
+      _call(CrowdCall.groan, 0.25 + 0.25 * i);
     }
+    _call(CrowdCall.netRipple, 0.5);
   }
 
   /// Whether [s] gets the crowd going as it comes: a penalty, or a chance
@@ -223,9 +319,11 @@ class MatchSoundDirector {
   void pitchMoment(MatchMoment m, {required bool build}) {
     if (m is ShotMoment) {
       if (build) {
-        if (isBigChance(m)) _reaction(SoundCue.swell, 0.3 + 0.4 * _intensity);
-      } else if (isNearMiss(m)) {
-        _reaction(SoundCue.groan, 0.35 + 0.4 * _intensity);
+        if (_risesTo(m)) {
+          _call(CrowdCall.bigChance, 0.3 + 0.4 * _mood, reaction: true);
+        }
+      } else if (_groansAt(m)) {
+        _call(CrowdCall.nearMiss, 0.35 + 0.4 * _mood, reaction: true);
       }
       return;
     }
@@ -238,13 +336,13 @@ class MatchSoundDirector {
   void timelineMoments(Iterable<MatchMoment> moments, {int speed = 1}) {
     for (final m in moments) {
       if (m is ShotMoment) {
-        if (m.outcome.inNet || !isBigChance(m)) continue;
-        _reaction(SoundCue.swell, 0.3 + 0.4 * _intensity);
-        if (isNearMiss(m) && _oneShotsOn) {
-          final level = 0.35 + 0.4 * _intensity;
+        if (m.outcome.inNet || !_risesTo(m)) continue;
+        _call(CrowdCall.bigChance, 0.3 + 0.4 * _mood, reaction: true);
+        if (_groansAt(m) && _oneShotsOn) {
+          final level = 0.35 + 0.4 * _mood;
           _later(
             Duration(milliseconds: 650 ~/ math.max(1, speed)),
-            () => _reaction(SoundCue.groan, level),
+            () => _call(CrowdCall.nearMiss, level, reaction: true),
           );
         }
         // One chance per minute is plenty.
@@ -276,10 +374,10 @@ class MatchSoundDirector {
     if (_overSounded) return;
     _overSounded = true;
     if (!won) return;
-    final level = 0.45 + 0.4 * _intensity;
+    final level = 0.45 + 0.4 * _mood;
     _later(
       const Duration(milliseconds: 1400),
-      () => _play(SoundCue.winCheer, level),
+      () => _call(CrowdCall.winCheer, level),
     );
   }
 

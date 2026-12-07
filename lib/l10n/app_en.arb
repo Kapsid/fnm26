@@ -34028,5 +34028,38 @@
         "type": "int"
       }
     }
+  },
+  "matchCrowdExpected": "{count} expected",
+  "@matchCrowdExpected": {
+    "description": "Pre-match line: the crowd expected at the ground, before the atmosphere word.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "matchCrowdSoldOut": "Sold out",
+  "@matchCrowdSoldOut": {
+    "description": "Pre-match line: the ground is sold out (sentence case), before the atmosphere word."
+  },
+  "matchAtmosphereQuiet": "Quiet",
+  "@matchAtmosphereQuiet": {
+    "description": "Pre-match atmosphere word: a near-empty, quiet ground."
+  },
+  "matchAtmosphereSubdued": "Subdued",
+  "@matchAtmosphereSubdued": {
+    "description": "Pre-match atmosphere word: a subdued crowd."
+  },
+  "matchAtmosphereLively": "Lively",
+  "@matchAtmosphereLively": {
+    "description": "Pre-match atmosphere word: a lively crowd."
+  },
+  "matchAtmosphereRoaring": "Roaring",
+  "@matchAtmosphereRoaring": {
+    "description": "Pre-match atmosphere word: a loud, roaring crowd."
+  },
+  "matchAtmosphereElectric": "Electric",
+  "@matchAtmosphereElectric": {
+    "description": "Pre-match atmosphere word: the loudest, an electric atmosphere."
   }
 }

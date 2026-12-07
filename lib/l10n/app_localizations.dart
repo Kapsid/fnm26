@@ -33909,6 +33909,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edition {year}: hold it, skip it or end the series'**
   String hubEventConfirmTournamentSub(int year);
+
+  /// Pre-match line: the crowd expected at the ground, before the atmosphere word.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} expected'**
+  String matchCrowdExpected(String count);
+
+  /// Pre-match line: the ground is sold out (sentence case), before the atmosphere word.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold out'**
+  String get matchCrowdSoldOut;
+
+  /// Pre-match atmosphere word: a near-empty, quiet ground.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet'**
+  String get matchAtmosphereQuiet;
+
+  /// Pre-match atmosphere word: a subdued crowd.
+  ///
+  /// In en, this message translates to:
+  /// **'Subdued'**
+  String get matchAtmosphereSubdued;
+
+  /// Pre-match atmosphere word: a lively crowd.
+  ///
+  /// In en, this message translates to:
+  /// **'Lively'**
+  String get matchAtmosphereLively;
+
+  /// Pre-match atmosphere word: a loud, roaring crowd.
+  ///
+  /// In en, this message translates to:
+  /// **'Roaring'**
+  String get matchAtmosphereRoaring;
+
+  /// Pre-match atmosphere word: the loudest, an electric atmosphere.
+  ///
+  /// In en, this message translates to:
+  /// **'Electric'**
+  String get matchAtmosphereElectric;
 }
 
 class _AppLocalizationsDelegate

@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Лучший бомбардир: {player} ({goals})",
   "ftourYourFinish": "Ваша команда: {position}/4",
   "hubEventConfirmTournament": "Подтвердите: {name}",
-  "hubEventConfirmTournamentSub": "Розыгрыш {year}: провести, пропустить или завершить серию"
+  "hubEventConfirmTournamentSub": "Розыгрыш {year}: провести, пропустить или завершить серию",
+  "matchCrowdExpected": "Ожидается {count}",
+  "matchCrowdSoldOut": "Аншлаг",
+  "matchAtmosphereQuiet": "Тихая",
+  "matchAtmosphereSubdued": "Вялая",
+  "matchAtmosphereLively": "Живая",
+  "matchAtmosphereRoaring": "Ревущая",
+  "matchAtmosphereElectric": "Наэлектризованная"
 }

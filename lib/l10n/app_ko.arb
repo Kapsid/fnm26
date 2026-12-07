@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "득점왕: {player} ({goals})",
   "ftourYourFinish": "내 팀: {position}/4",
   "hubEventConfirmTournament": "{name} 확인",
-  "hubEventConfirmTournamentSub": "{year} 대회: 개최, 건너뛰기 또는 시리즈 종료"
+  "hubEventConfirmTournamentSub": "{year} 대회: 개최, 건너뛰기 또는 시리즈 종료",
+  "matchCrowdExpected": "예상 관중 {count}명",
+  "matchCrowdSoldOut": "매진",
+  "matchAtmosphereQuiet": "조용함",
+  "matchAtmosphereSubdued": "차분함",
+  "matchAtmosphereLively": "활기참",
+  "matchAtmosphereRoaring": "함성",
+  "matchAtmosphereElectric": "열광"
 }

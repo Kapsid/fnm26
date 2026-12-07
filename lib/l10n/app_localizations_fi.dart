@@ -22234,4 +22234,27 @@ class AppLocalizationsFi extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return 'Vuoden $year turnaus: järjestä, ohita tai lopeta sarja';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return 'Odotettu yleisö $count';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'Loppuunmyyty';
+
+  @override
+  String get matchAtmosphereQuiet => 'Hiljainen';
+
+  @override
+  String get matchAtmosphereSubdued => 'Vaimea';
+
+  @override
+  String get matchAtmosphereLively => 'Eloisa';
+
+  @override
+  String get matchAtmosphereRoaring => 'Kuohuva';
+
+  @override
+  String get matchAtmosphereElectric => 'Sähköinen';
 }

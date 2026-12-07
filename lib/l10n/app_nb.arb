@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Toppscorer: {player} ({goals})",
   "ftourYourFinish": "Laget ditt: {position}/4",
   "hubEventConfirmTournament": "Bekreft {name}",
-  "hubEventConfirmTournamentSub": "Utgave {year}: arranger, hopp over eller avslutt serien"
+  "hubEventConfirmTournamentSub": "Utgave {year}: arranger, hopp over eller avslutt serien",
+  "matchCrowdExpected": "{count} ventet",
+  "matchCrowdSoldOut": "Utsolgt",
+  "matchAtmosphereQuiet": "Stille",
+  "matchAtmosphereSubdued": "Dempet",
+  "matchAtmosphereLively": "Livlig",
+  "matchAtmosphereRoaring": "Brølende",
+  "matchAtmosphereElectric": "Elektrisk"
 }

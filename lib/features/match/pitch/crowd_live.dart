@@ -136,15 +136,23 @@ abstract final class CrowdMoments {
   /// over their heads and coloured smoke rising from their end.
   static const double length = 4.5;
 
+  ///
+  /// [strength] is the atmosphere (see `MatchAtmosphere`): a packed, loud
+  /// ground bounces harder and twirls a scarf in every block; at 0.5 it is
+  /// as it always was, and a sparse ground's reaction is a smaller one.
   static void celebrate(
     Canvas canvas,
     List<StandSlice> slices,
     KitPair kit, {
     required bool away,
     required double since,
+    double strength = 0.5,
   }) {
     if (since < 0 || since >= length) return;
-    final fade = since < length - 1.5 ? 1.0 : (length - since) / 1.5;
+    final fade =
+        (since < length - 1.5 ? 1.0 : (length - since) / 1.5) *
+        (0.6 + 0.8 * strength.clamp(0.0, 1.0)).clamp(0.0, 1.4);
+    final everyBlock = strength >= 0.7;
     // A slow, soft pulse (1.1.4 tuning: the 8-a-second strobe was too much).
     final beat = (since * 2).floor();
     final bounce = Paint()..blendMode = BlendMode.screen;
@@ -159,10 +167,10 @@ abstract final class CrowdMoments {
       final s = theirs[i];
       final up = (beat + i).isEven;
       bounce.color = kit.primary.withValues(
-        alpha: (up ? 0.16 : 0.08) * fade,
+        alpha: ((up ? 0.16 : 0.08) * fade).clamp(0.0, 1.0),
       );
       canvas.drawPath(s.path, bounce);
-      if (i.isEven) {
+      if (i.isEven || everyBlock) {
         final c = Offset.lerp(
           s.front,
           s.back,
@@ -173,7 +181,7 @@ abstract final class CrowdMoments {
         scarf
           ..strokeWidth = math.max(1, s.ppm * 0.25)
           ..color = (i.isEven ? kit.primary : kit.secondary).withValues(
-            alpha: 0.9 * fade,
+            alpha: (0.9 * fade).clamp(0.0, 1.0),
           );
         canvas.drawLine(
           c,
@@ -204,11 +212,156 @@ abstract final class CrowdMoments {
         r,
         Paint()
           ..shader = ui.Gradient.radial(c, r, [
-            colour.withValues(alpha: 0.6 * fade),
+            colour.withValues(alpha: (0.6 * fade).clamp(0.0, 1.0)),
             colour.withValues(alpha: 0),
           ]),
       );
     }
+  }
+
+  // --- the atmosphere ------------------------------------------------------
+
+  /// How many steps a second the flags wave and the cameras flash in: the
+  /// live layer repaints at this rate while either shows.
+  static const double flagSteps = 6;
+
+  /// The atmosphere above which cameras flash in the stands.
+  static const double flashFrom = 0.45;
+
+  /// The share of the stands' blocks waving a flag or a scarf at
+  /// atmosphere [a]: none at a quiet ground (below 0.3), about two in three
+  /// at an electric one.
+  static double flagShare(double a) =>
+      a <= 0.3 ? 0 : ((a - 0.3) / 0.7).clamp(0.0, 1.0) * 0.65;
+
+  /// Flags and scarves held up over [share] of the blocks in [slices],
+  /// each in its fans' colours, waving by screen second [t]. Flat strokes
+  /// only: a pole and two bands of colour for a flag, one band for a scarf
+  /// held overhead; nothing builds a path.
+  static void flags(
+    Canvas canvas,
+    List<StandSlice> slices,
+    ({KitPair home, KitPair away}) kits,
+    double share,
+    double t,
+  ) {
+    if (share <= 0.01) return;
+    final pole = Paint()
+      ..strokeWidth = 0.8
+      ..color = const Color(0xFF2A2A2A);
+    final band = Paint()..strokeCap = StrokeCap.butt;
+    final step = (t * flagSteps).floor();
+    for (var i = 0; i < slices.length; i++) {
+      final s = slices[i];
+      final pick = _unit(i * 7919 + 17);
+      if (pick >= share) continue;
+      final kit = s.away ? kits.away : kits.home;
+      final w = math.max(1.2, s.ppm * 0.45);
+      final at = Offset.lerp(
+        s.front,
+        s.back,
+        0.2 + 0.6 * _unit(i * 31 + 5),
+      )!.translate((_unit(i * 13 + 3) - 0.5) * s.ppm * 2.4, 0);
+      // Two in three a flag on a pole, the rest a scarf held overhead.
+      final swing = (step + i).isEven ? 1.0 : -1.0;
+      band.strokeWidth = w;
+      if (_unit(i * 101 + 9) < 0.66) {
+        final top = at.translate(0, -s.ppm * 2.6);
+        canvas.drawLine(at, top, pole);
+        final tip = top.translate(s.ppm * 1.6, swing * s.ppm * 0.25);
+        canvas
+          ..drawLine(top, tip, band..color = kit.primary)
+          ..drawLine(
+            top.translate(0, w),
+            tip.translate(0, w),
+            band..color = kit.secondary,
+          );
+      } else {
+        final lift = swing * s.ppm * 0.15;
+        final a = at.translate(-s.ppm * 0.9, -s.ppm * 1.7 + lift);
+        final b = at.translate(s.ppm * 0.9, -s.ppm * 1.7 - lift);
+        canvas.drawLine(a, b, band..color = kit.primary);
+        final mid = Offset.lerp(a, b, 0.5)!;
+        canvas.drawLine(
+          Offset.lerp(a, mid, 0.5)!,
+          Offset.lerp(mid, b, 0.5)!,
+          band..color = kit.secondary,
+        );
+      }
+    }
+  }
+
+  /// Camera flashes across the stands: a handful of white pin-points each
+  /// step, more of them the louder the ground ([atmosphere] above
+  /// [flashFrom]), none in a quiet one. Square points: no glow.
+  static void flashes(
+    Canvas canvas,
+    List<StandSlice> slices,
+    double atmosphere,
+    double t,
+  ) {
+    if (atmosphere <= flashFrom || slices.isEmpty) return;
+    final step = (t * flagSteps).floor();
+    // Up to about one block in eight flashing at an electric ground.
+    final chance = (atmosphere - flashFrom) / (1 - flashFrom) * 0.12;
+    final pts = <double>[];
+    for (var i = 0; i < slices.length; i++) {
+      if (_unit(step * 0x9E37 + i * 0x85EB) >= chance) continue;
+      final s = slices[i];
+      final o = Offset.lerp(s.front, s.back, _unit(step * 13 + i * 7))!;
+      pts.addAll([o.dx + (_unit(step + i * 3) - 0.5) * s.ppm * 3, o.dy]);
+    }
+    if (pts.isEmpty) return;
+    canvas.drawRawPoints(
+      ui.PointMode.points,
+      Float32List.fromList(pts),
+      Paint()
+        ..strokeCap = StrokeCap.square
+        ..strokeWidth = 1.8
+        ..color = const Color(0xFFFFFFFF),
+    );
+  }
+
+  /// How long the fans stay up as a big chance builds.
+  static const double riseLength = 1.8;
+
+  /// A big chance building: its side's fans [since] seconds into it rising
+  /// off their seats, the stands lifted and lightened, more the louder the
+  /// ground ([strength], the atmosphere). Flat: a plain wash, no gradient.
+  static void rise(
+    Canvas canvas,
+    List<StandSlice> slices, {
+    required bool away,
+    required double since,
+    double strength = 0.5,
+  }) {
+    if (since < 0 || since >= riseLength) return;
+    // Up in the first half second, held, then back down.
+    final k = since < 0.4
+        ? since / 0.4
+        : since > riseLength - 0.6
+        ? (riseLength - since) / 0.6
+        : 1.0;
+    final a = (0.4 + 0.8 * strength.clamp(0.0, 1.0)) * k;
+    final lift = Paint()
+      ..blendMode = BlendMode.screen
+      ..color = const Color(0xFFFFFFFF).withValues(alpha: 0.14 * a);
+    for (final s in slices) {
+      if (s.away != away) continue;
+      canvas
+        ..save()
+        ..translate(0, -s.ppm * 0.35 * a)
+        ..drawPath(s.path, lift)
+        ..restore();
+    }
+  }
+
+  /// A seeded value in [0, 1) for [x].
+  static double _unit(int x) {
+    var h = x & 0x7fffffff;
+    h = (h ^ (h >> 16)) * 0x45d9f3b & 0x7fffffff;
+    h = (h ^ (h >> 16)) * 0x45d9f3b & 0x7fffffff;
+    return ((h ^ (h >> 16)) & 0xffff) / 0x10000;
   }
 
   /// Phone torches across the stands, the two sets [spots] twinkling in

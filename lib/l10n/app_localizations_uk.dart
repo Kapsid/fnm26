@@ -22491,4 +22491,27 @@ class AppLocalizationsUk extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return 'Розіграш $year: провести, пропустити або завершити серію';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return 'Очікується $count';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'Аншлаг';
+
+  @override
+  String get matchAtmosphereQuiet => 'Тиха';
+
+  @override
+  String get matchAtmosphereSubdued => 'Млява';
+
+  @override
+  String get matchAtmosphereLively => 'Жвава';
+
+  @override
+  String get matchAtmosphereRoaring => 'Ревуча';
+
+  @override
+  String get matchAtmosphereElectric => 'Наелектризована';
 }

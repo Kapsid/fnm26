@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Top scorer: {player} ({goals})",
   "ftourYourFinish": "Koponan mo: {position}/4",
   "hubEventConfirmTournament": "Kumpirmahin ang {name}",
-  "hubEventConfirmTournamentSub": "Edisyon {year}: i-host, laktawan o tapusin ang serye"
+  "hubEventConfirmTournamentSub": "Edisyon {year}: i-host, laktawan o tapusin ang serye",
+  "matchCrowdExpected": "{count} ang inaasahan",
+  "matchCrowdSoldOut": "Ubos na ang tiket",
+  "matchAtmosphereQuiet": "Tahimik",
+  "matchAtmosphereSubdued": "Matamlay",
+  "matchAtmosphereLively": "Masigla",
+  "matchAtmosphereRoaring": "Dumadagundong",
+  "matchAtmosphereElectric": "Nag-aapoy"
 }

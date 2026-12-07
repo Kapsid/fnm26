@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Πρώτος σκόρερ: {player} ({goals})",
   "ftourYourFinish": "Η ομάδα σας: {position}/4",
   "hubEventConfirmTournament": "Επιβεβαίωση: {name}",
-  "hubEventConfirmTournamentSub": "Διοργάνωση {year}: διοργάνωση, παράλειψη ή τέλος της σειράς"
+  "hubEventConfirmTournamentSub": "Διοργάνωση {year}: διοργάνωση, παράλειψη ή τέλος της σειράς",
+  "matchCrowdExpected": "Αναμένονται {count}",
+  "matchCrowdSoldOut": "Πλήρες",
+  "matchAtmosphereQuiet": "Ήσυχη",
+  "matchAtmosphereSubdued": "Υποτονική",
+  "matchAtmosphereLively": "Ζωντανή",
+  "matchAtmosphereRoaring": "Βροντερή",
+  "matchAtmosphereElectric": "Ηλεκτρισμένη"
 }

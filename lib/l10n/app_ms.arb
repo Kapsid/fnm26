@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Penjaring terbanyak: {player} ({goals})",
   "ftourYourFinish": "Pasukan anda: {position}/4",
   "hubEventConfirmTournament": "Sahkan {name}",
-  "hubEventConfirmTournamentSub": "Edisi {year}: anjurkan, langkau atau tamatkan siri"
+  "hubEventConfirmTournamentSub": "Edisi {year}: anjurkan, langkau atau tamatkan siri",
+  "matchCrowdExpected": "{count} dijangka",
+  "matchCrowdSoldOut": "Tiket habis dijual",
+  "matchAtmosphereQuiet": "Sunyi",
+  "matchAtmosphereSubdued": "Lesu",
+  "matchAtmosphereLively": "Meriah",
+  "matchAtmosphereRoaring": "Bergemuruh",
+  "matchAtmosphereElectric": "Membara"
 }

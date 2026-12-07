@@ -70,8 +70,10 @@ class JustAudioMatchAudio implements MatchAudio {
         if (key is SoundLoop) _loops[key] = p;
         if (key is SoundCue) _cues[key] = p;
         return p;
-      } on Object catch (e, st) {
-        AppLog.error('match-audio-load', e, st);
+      } on Object catch (e) {
+        // A cue whose file is not (yet) in the bundle: noted once, and
+        // from then on silently stood in for (see [play]).
+        AppLog.info('match-audio', 'no sound for $asset: $e');
         unawaited(p.dispose());
         return null;
       }
@@ -162,7 +164,11 @@ class JustAudioMatchAudio implements MatchAudio {
   @override
   Future<void> play(SoundCue cue, double volume) async {
     final p = await _player(cue, cue.asset, loop: false);
-    if (p == null) return;
+    if (p == null) {
+      final instead = SoundCue.fallbackOf(cue);
+      if (instead != null) await play(instead, volume);
+      return;
+    }
     await _safe(() => p.setVolume(volume.clamp(0.0, 1.0)));
     await _safe(() => p.seek(Duration.zero));
     // play() completes only when playback ends: never awaited.

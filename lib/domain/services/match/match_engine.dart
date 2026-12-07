@@ -12,6 +12,7 @@ import 'package:fnm/domain/entities/player_attributes.dart';
 import 'package:fnm/domain/entities/player_role.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/services/match/live_rating.dart';
+import 'package:fnm/domain/services/match/match_atmosphere.dart';
 import 'package:fnm/domain/services/match/match_balance.dart';
 import 'package:fnm/domain/services/match/match_conditions.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
@@ -999,6 +1000,16 @@ class MatchEngine {
   /// loud the ground is (1.0 = a normal, well-filled house). A packed stadium
   /// is worth more than a half-empty one, and it is the only thing the crowd
   /// touches — a neutral or empty venue simply leaves the advantage at zero.
+  /// [crowdLevel] is the match's ATMOSPHERE before kick-off, 0..1 (see
+  /// [MatchAtmosphere.base]). Given, the side with the crowd behind it (the
+  /// home side; at a neutral finals only the host, when it plays) finishes
+  /// its open-play chances up to [MatchAtmosphere.maxEdge] (3 %) better and
+  /// the visitors up to [MatchAtmosphere.maxNerves] (1.5 %) worse, by the
+  /// atmosphere of the minute ([MatchAtmosphere.at]: lifted by the crowd's
+  /// side's goals, hushed by the other's). A probability factor only, never
+  /// a draw, so every random stream stays in step. Null (the default, and
+  /// every simulation that has no ground) leaves the match exactly as it
+  /// was; at a ground that is nobody's home there is no edge either.
   /// [talks] are timed team talks that shift a side's edge for the rest of the
   /// match; [talkScaleByNation] scales the lift (never the downside) a
   /// side's talks give it, 1.0 for any side not named.
@@ -1041,6 +1052,7 @@ class MatchEngine {
     int? venueHostId,
     bool bigMatch = false,
     double atmosphere = 1.0,
+    double? crowdLevel,
     bool extraTimeIfLevel = false,
     int? extraTimeAtMargin,
     MatchConditions conditions = MatchConditions.none,
@@ -1066,6 +1078,12 @@ class MatchEngine {
     // Who, if anyone, plays in front of a home crowd this match.
     final homeAdvantage = !neutralVenue || home.nationId == venueHostId;
     final awayAdvantage = neutralVenue && away.nationId == venueHostId;
+    // The crowd's small edge on finishing (see [crowdLevel]): the goals as
+    // the crowd felt them, and this minute's factors (1.0 with no crowd).
+    final crowdBase = crowdLevel;
+    final crowdEdge = crowdBase != null && (homeAdvantage || awayAdvantage);
+    final crowdGoals = <CrowdGoal>[];
+    var homeCrowdFinish = 1.0, awayCrowdFinish = 1.0;
 
     // Substitutions grouped by the minute they happen on, applied in order.
     final byMinute = <int, List<Substitution>>{};
@@ -1868,6 +1886,20 @@ class MatchEngine {
       homeEase *= _easeFade;
       awayEase *= _easeFade;
 
+      if (crowdEdge) {
+        final level = MatchAtmosphere.at(
+          base: crowdBase,
+          minute: manageMinute,
+          goals: crowdGoals,
+        );
+        homeCrowdFinish = homeAdvantage
+            ? MatchAtmosphere.edgeFor(level)
+            : MatchAtmosphere.nervesFor(level);
+        awayCrowdFinish = awayAdvantage
+            ? MatchAtmosphere.edgeFor(level)
+            : MatchAtmosphere.nervesFor(level);
+      }
+
       // Home advantage (+3 attack / +2 defence) goes to the side actually
       // playing at home — nobody at a neutral finals unless it's the host — plus
       // any team-talk swing, plus the running MOMENTUM (a goal lifts a side and
@@ -2014,7 +2046,8 @@ class MatchEngine {
                     _finishTrait(liveHome, shooter.id) *
                     _keeperTrait(liveAway) *
                     weather.finishing *
-                    weather.longRangeOn(baseP))
+                    weather.longRangeOn(baseP) *
+                    homeCrowdFinish)
                 .clamp(0.04, 0.44);
         // Drawn whatever the chance becomes, so one that ends in a foul
         // leaves the main stream in step.
@@ -2110,7 +2143,8 @@ class MatchEngine {
                     _finishTrait(liveAway, shooter.id) *
                     _keeperTrait(liveHome) *
                     weather.finishing *
-                    weather.longRangeOn(baseP))
+                    weather.longRangeOn(baseP) *
+                    awayCrowdFinish)
                 .clamp(0.04, 0.44);
         // Drawn whatever the chance becomes, so one that ends in a foul
         // leaves the main stream in step.
@@ -2358,6 +2392,14 @@ class MatchEngine {
       // reels. Deterministic — a pure function of the goals scored this minute.
       if (homeScore > homeBefore) {
         _swingMomentum(liveHome, liveAway, homeScore - homeBefore);
+      }
+      if (crowdEdge) {
+        for (var g = homeBefore; g < homeScore; g++) {
+          crowdGoals.add((minute: manageMinute, forCrowd: homeAdvantage));
+        }
+        for (var g = awayBefore; g < awayScore; g++) {
+          crowdGoals.add((minute: manageMinute, forCrowd: awayAdvantage));
+        }
       }
       if (awayScore > awayBefore) {
         _swingMomentum(liveAway, liveHome, awayScore - awayBefore);

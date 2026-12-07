@@ -5606,5 +5606,12 @@
   "ftourTopScorer": "Gólkirály: {player} ({goals})",
   "ftourYourFinish": "Csapatod: {position}/4",
   "hubEventConfirmTournament": "{name} megerősítése",
-  "hubEventConfirmTournamentSub": "{year}. évi kiírás: megrendezés, kihagyás vagy a sorozat lezárása"
+  "hubEventConfirmTournamentSub": "{year}. évi kiírás: megrendezés, kihagyás vagy a sorozat lezárása",
+  "matchCrowdExpected": "{count} várható néző",
+  "matchCrowdSoldOut": "Telt ház",
+  "matchAtmosphereQuiet": "Csendes",
+  "matchAtmosphereSubdued": "Visszafogott",
+  "matchAtmosphereLively": "Élénk",
+  "matchAtmosphereRoaring": "Zúgó",
+  "matchAtmosphereElectric": "Fergeteges"
 }

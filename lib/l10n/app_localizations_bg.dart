@@ -22232,4 +22232,27 @@ class AppLocalizationsBg extends AppLocalizations {
   String hubEventConfirmTournamentSub(int year) {
     return 'Издание $year: организирайте, пропуснете или прекратете поредицата';
   }
+
+  @override
+  String matchCrowdExpected(String count) {
+    return 'Очаквани $count';
+  }
+
+  @override
+  String get matchCrowdSoldOut => 'Разпродадено';
+
+  @override
+  String get matchAtmosphereQuiet => 'Тиха';
+
+  @override
+  String get matchAtmosphereSubdued => 'Сдържана';
+
+  @override
+  String get matchAtmosphereLively => 'Оживена';
+
+  @override
+  String get matchAtmosphereRoaring => 'Бурна';
+
+  @override
+  String get matchAtmosphereElectric => 'Наелектризирана';
 }
