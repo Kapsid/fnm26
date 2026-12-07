@@ -16105,6 +16105,38 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Supprimer le compte';
+
+  @override
+  String get editorYDeleteTitle => 'Supprimer ce compte Y ?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name ne publiera plus sur Y. Annuler le rétablit.';
+  }
+
+  @override
+  String get editorYDeleted => 'Supprimé';
+
+  @override
+  String get editorYDeletedNote =>
+      'Ce compte est supprimé et ne publie plus sur Y.';
+
+  @override
+  String get editorYRestore => 'Rétablir le compte';
+
+  @override
+  String get editorYRestoreAll => 'Tout rétablir';
+
+  @override
+  String get editorYRestoredAll => 'Comptes supprimés rétablis';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Comptes supprimés : $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Une base peut ajouter au plus $max clubs.';
   }

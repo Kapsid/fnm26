@@ -1772,7 +1772,7 @@ abstract final class YFeed {
     ({YVoice voice, YPersona persona, int stance})? worst;
     for (final voice in const [YVoice.expro, YVoice.pundit]) {
       final cast = YCast.of(
-        _namesFor(voice),
+        _liveNamesFor(voice),
         nation: nation,
         seed: seed,
         voiceKey: voice.name,
@@ -3564,6 +3564,10 @@ abstract final class YFeed {
   /// account says exactly what it would have said and in the same voice. A
   /// player posts under his own name and is never renamed here.
   ///
+  /// The posts of the game's accounts the world deleted
+  /// ([WorldPack.removedYAccounts], and [YAccountsScope.removed]) are left
+  /// out first ([withoutRemoved]).
+  ///
   /// Whenever a name can change, every other post carries the account that
   /// wrote it ([_accountOf]), so [personaOf] reads each by its identity even
   /// when two accounts show the same name in this language.
@@ -3573,8 +3577,13 @@ abstract final class YFeed {
     List<PackYAccount> added = const [],
     String? addedWorld,
   }) {
+    // A deleted account's posts go first, while each is under its own name.
+    final kept = withoutRemoved(feed, {
+      ...YAccountsScope.removed,
+      ...?world.pack?.removedYAccounts,
+    });
     final pack = world.pack;
-    if (pack == null) return feed;
+    if (pack == null) return kept;
     // An added account posts under its main name; lowest id first, should a
     // pack carry two under one name.
     final addedNames = <String, String>{};
@@ -3594,7 +3603,7 @@ abstract final class YFeed {
         addedHandles.isNotEmpty ||
         (world.language != null &&
             pack.localized.keys.any((k) => k.startsWith('yAccounts.')));
-    if (!renames) return feed;
+    if (!renames) return kept;
     YPost renamed(YPost p) {
       if (p.voice == YVoice.player) return p;
       final name = world.yAccount(p.displayName) ?? addedNames[p.displayName];
@@ -3620,9 +3629,39 @@ abstract final class YFeed {
     }
 
     return (
-      posts: [for (final p in feed.posts) renamed(p)],
-      reserveFrom: feed.reserveFrom,
+      posts: [for (final p in kept.posts) renamed(p)],
+      reserveFrom: kept.reserveFrom,
     );
+  }
+
+  /// [feed] without the posts of the game's accounts named in [removed]
+  /// (original names; `WorldPack.removedYAccounts`), and without the replies
+  /// under a post that goes, so no reply is left answering nothing. A cast
+  /// account deleted never gets here (another of its voice posts instead:
+  /// [personaFor]); what does is a fixed account's (the desks, the
+  /// streamer, a cameo), which has no one to stand in for it. A player's
+  /// own posts are never his account's to delete.
+  static YTimeline withoutRemoved(YTimeline feed, Set<String> removed) {
+    if (removed.isEmpty) return feed;
+    bool theirs(YPost p) =>
+        p.voice != YVoice.player && removed.contains(p.displayName);
+    final gone = {
+      for (final p in feed.posts)
+        if (theirs(p)) p.key,
+    };
+    final posts = <YPost>[];
+    final seam = feed.reserveFrom;
+    var reserveFrom = seam;
+    for (final (i, p) in feed.posts.indexed) {
+      if (theirs(p) || (p.replyTo != null && gone.contains(p.replyTo))) {
+        if (reserveFrom != null && i < seam!) reserveFrom--;
+        continue;
+      }
+      posts.add(p);
+    }
+    if (posts.length == feed.posts.length) return feed;
+    if (reserveFrom != null && reserveFrom >= posts.length) reserveFrom = null;
+    return (posts: posts, reserveFrom: reserveFrom);
   }
 
   /// The numbers desk: the stats voice's fixed account.
@@ -3688,12 +3727,16 @@ abstract final class YFeed {
     final added = YAccountsScope.current;
     if (voice == YVoice.stats) {
       // A world's own numbers accounts take turns with the desk; with none,
-      // the desk is the only one, as it always was.
+      // the desk is the only one, as it always was (a desk the world deleted
+      // still writes here, and [renamedIn] leaves its posts out).
       final more = [
         for (final a in added)
           if (a.voice == YVoice.stats) _addedPersona(a),
       ];
       if (more.isEmpty) return numbersDesk;
+      if (YAccountsScope.removed.contains(numbersDesk.displayName)) {
+        return YCast.pick(more, '$key|${voice.name}')!;
+      }
       return _pickWithAdded(const [numbersDesk], more, '$key|${voice.name}');
     }
     final fixed = switch (voice) {
@@ -3715,7 +3758,7 @@ abstract final class YFeed {
     };
     if (fixed != null) return fixed;
     final cast = YCast.of(
-      _namesFor(voice),
+      _liveNamesFor(voice),
       nation: nation,
       seed: seed,
       voiceKey: voice.name,
@@ -3750,6 +3793,19 @@ abstract final class YFeed {
     ..._awayNames,
     for (final c in czechCameos) c.displayName,
   });
+
+  /// [_namesFor] without the accounts the world deleted
+  /// ([YAccountsScope.removed]): the cast is drawn from the rest, so another
+  /// account of the voice posts in a deleted one's place.
+  static List<String> _liveNamesFor(YVoice voice) {
+    final names = _namesFor(voice);
+    final removed = YAccountsScope.removed;
+    if (removed.isEmpty) return names;
+    return [
+      for (final n in names)
+        if (!removed.contains(n)) n,
+    ];
+  }
 
   /// The names [voice]'s cast is drawn from.
   static List<String> _namesFor(YVoice voice) => switch (voice) {

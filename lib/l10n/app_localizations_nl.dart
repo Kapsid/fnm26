@@ -16024,6 +16024,38 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Account verwijderen';
+
+  @override
+  String get editorYDeleteTitle => 'Dit Y-account verwijderen?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name post niet meer op Y. Ongedaan maken haalt het terug.';
+  }
+
+  @override
+  String get editorYDeleted => 'Verwijderd';
+
+  @override
+  String get editorYDeletedNote =>
+      'Dit account is verwijderd en post niet meer op Y.';
+
+  @override
+  String get editorYRestore => 'Account herstellen';
+
+  @override
+  String get editorYRestoreAll => 'Alles herstellen';
+
+  @override
+  String get editorYRestoredAll => 'Verwijderde accounts hersteld';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Verwijderde accounts: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Een database kan maximaal $max clubs toevoegen.';
   }

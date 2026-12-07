@@ -15787,6 +15787,38 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Xóa tài khoản';
+
+  @override
+  String get editorYDeleteTitle => 'Xóa tài khoản Y này?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name sẽ không đăng trên Y nữa. Hoàn tác sẽ khôi phục.';
+  }
+
+  @override
+  String get editorYDeleted => 'Đã xóa';
+
+  @override
+  String get editorYDeletedNote =>
+      'Tài khoản này đã bị xóa và không còn đăng trên Y.';
+
+  @override
+  String get editorYRestore => 'Khôi phục tài khoản';
+
+  @override
+  String get editorYRestoreAll => 'Khôi phục tất cả';
+
+  @override
+  String get editorYRestoredAll => 'Đã khôi phục các tài khoản đã xóa';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Tài khoản đã xóa: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Mỗi cơ sở dữ liệu thêm được tối đa $max câu lạc bộ.';
   }

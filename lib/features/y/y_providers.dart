@@ -214,6 +214,7 @@ final AutoDisposeFutureProviderFamily<YTimeline, int> yFeedProvider =
       return YAccountsScope.run(
         added.accounts,
         () => _feedOf(ref, career, addedWorld: added.world),
+        removed: added.removed,
       );
     });
 
@@ -315,6 +316,7 @@ yManagerTiePostsProvider = FutureProvider.autoDispose.family<List<YPost>, int>((
       added: YAccountsScope.current,
       addedWorld: added.world,
     ).posts,
+    removed: added.removed,
   );
 });
 
@@ -343,16 +345,16 @@ Future<List<PackYAccount>> careerYAccountsForDisplay(
 
 /// [careerYAccountsForDisplay], with the uuid of the career's copy (null
 /// for a default-world career, or one whose world cannot be read): the
-/// world whose per-language names the accounts may show under.
-Future<({String? world, List<PackYAccount> accounts})> careerYForDisplay(
-  WorldPackRepository worlds,
-  Career career,
-) async {
+/// world whose per-language names the accounts may show under; and the
+/// game's own accounts that world deletes ([YAccountsScope.removed]).
+Future<({String? world, List<PackYAccount> accounts, Set<String> removed})>
+careerYForDisplay(WorldPackRepository worlds, Career career) async {
   try {
     final added = await worlds.addedYFor(career.id);
     return (
       world: added.world,
       accounts: YAccountsScope.forNation(added.yAccounts, career.nationId),
+      removed: added.removedY,
     );
   } on Object catch (e, st) {
     FlutterError.reportError(
@@ -365,7 +367,11 @@ Future<({String? world, List<PackYAccount> accounts})> careerYForDisplay(
         ),
       ),
     );
-    return (world: null, accounts: const <PackYAccount>[]);
+    return (
+      world: null,
+      accounts: const <PackYAccount>[],
+      removed: const <String>{},
+    );
   }
 }
 

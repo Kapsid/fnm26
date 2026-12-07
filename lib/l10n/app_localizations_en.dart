@@ -15970,6 +15970,38 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Delete account';
+
+  @override
+  String get editorYDeleteTitle => 'Delete this Y account?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name will no longer post on Y. Undo brings it back.';
+  }
+
+  @override
+  String get editorYDeleted => 'Deleted';
+
+  @override
+  String get editorYDeletedNote =>
+      'This account is deleted and no longer posts on Y.';
+
+  @override
+  String get editorYRestore => 'Restore account';
+
+  @override
+  String get editorYRestoreAll => 'Restore all';
+
+  @override
+  String get editorYRestoredAll => 'Deleted accounts restored';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Deleted accounts: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'A database can add at most $max clubs.';
   }

@@ -15954,6 +15954,38 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Burahin ang account';
+
+  @override
+  String get editorYDeleteTitle => 'Burahin ang Y account na ito?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return 'Hindi na magpo-post sa Y si $name. Maibabalik ito ng Undo.';
+  }
+
+  @override
+  String get editorYDeleted => 'Binura';
+
+  @override
+  String get editorYDeletedNote =>
+      'Binura na ang account na ito at hindi na nagpo-post sa Y.';
+
+  @override
+  String get editorYRestore => 'Ibalik ang account';
+
+  @override
+  String get editorYRestoreAll => 'Ibalik lahat';
+
+  @override
+  String get editorYRestoredAll => 'Naibalik ang mga binurang account';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Mga binurang account: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Hanggang $max club lang ang puwedeng idagdag ng isang database.';
   }

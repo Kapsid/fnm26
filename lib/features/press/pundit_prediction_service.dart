@@ -22,7 +22,7 @@ import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart'
     show worldPackRepositoryProvider;
-import 'package:fnm/features/y/y_providers.dart' show careerYAccountsForDisplay;
+import 'package:fnm/features/y/y_providers.dart' show careerYForDisplay;
 
 /// The pundits' say before a finals tournament: once its draw has been
 /// watched and before its opener, an inbox piece with the favourite, a dark
@@ -114,12 +114,12 @@ class PunditPredictionService {
       date: career.inGameDate,
     );
     // The pundits are the nation's Y accounts, its world's added ones too.
-    final accounts = await careerYAccountsForDisplay(
+    final y = await careerYForDisplay(
       _ref.read(worldPackRepositoryProvider),
       career,
     );
     final body = YAccountsScope.run(
-      accounts,
+      y.accounts,
       () => punditsMessageBody(
         call: call,
         nameOf: (id) => nations[id]?.name ?? '',
@@ -127,6 +127,7 @@ class PunditPredictionService {
         seed: career.rngSeed,
         key: key,
       ),
+      removed: y.removed,
     );
     await _ref
         .read(competitionRepositoryProvider)

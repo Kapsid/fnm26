@@ -16024,6 +16024,38 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Изтрий профила';
+
+  @override
+  String get editorYDeleteTitle => 'Да се изтрие ли този Y профил?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name вече няма да публикува в Y. „Отмени“ го връща.';
+  }
+
+  @override
+  String get editorYDeleted => 'Изтрит';
+
+  @override
+  String get editorYDeletedNote =>
+      'Този профил е изтрит и вече не публикува в Y.';
+
+  @override
+  String get editorYRestore => 'Възстанови профила';
+
+  @override
+  String get editorYRestoreAll => 'Възстанови всички';
+
+  @override
+  String get editorYRestoredAll => 'Изтритите профили са възстановени';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Изтрити профили: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Базата данни може да добави най-много $max клуба.';
   }

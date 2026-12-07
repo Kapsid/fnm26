@@ -24205,6 +24205,60 @@ abstract class AppLocalizations {
   /// **'{name} deleted'**
   String editorAddedRemoved(String name);
 
+  /// Button on one of the game's own Y accounts in the database editor: deletes it (after a confirmation).
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get editorYDelete;
+
+  /// Title of the dialog confirming a Y account is deleted in the database editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this Y account?'**
+  String get editorYDeleteTitle;
+
+  /// Body of the dialog confirming a Y account is deleted. {name} is the account's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will no longer post on Y. Undo brings it back.'**
+  String editorYDeleteBody(String name);
+
+  /// Short tag on a deleted Y account's row in the database editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get editorYDeleted;
+
+  /// Shown in the editor form of one of the game's Y accounts that the database deletes.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is deleted and no longer posts on Y.'**
+  String get editorYDeletedNote;
+
+  /// Button that brings a deleted Y account back in the database editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore account'**
+  String get editorYRestore;
+
+  /// Button that brings every deleted Y account back in the database editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore all'**
+  String get editorYRestoreAll;
+
+  /// Snackbar with Undo after every deleted Y account is brought back.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted accounts restored'**
+  String get editorYRestoredAll;
+
+  /// Line above the Y account list: how many of the game's accounts the database deletes.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted accounts: {count}'**
+  String editorYDeletedCount(int count);
+
   /// Said when the database has added as many clubs as it may.
   ///
   /// In en, this message translates to:

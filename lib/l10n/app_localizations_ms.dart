@@ -15903,6 +15903,38 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Padam akaun';
+
+  @override
+  String get editorYDeleteTitle => 'Padam akaun Y ini?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name tidak akan menyiarkan di Y lagi. Buat asal akan mengembalikannya.';
+  }
+
+  @override
+  String get editorYDeleted => 'Dipadam';
+
+  @override
+  String get editorYDeletedNote =>
+      'Akaun ini dipadam dan tidak lagi menyiarkan di Y.';
+
+  @override
+  String get editorYRestore => 'Pulihkan akaun';
+
+  @override
+  String get editorYRestoreAll => 'Pulihkan semua';
+
+  @override
+  String get editorYRestoredAll => 'Akaun yang dipadam dipulihkan';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Akaun yang dipadam: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Pangkalan data boleh menambah paling banyak $max kelab.';
   }

@@ -15948,6 +15948,38 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Slet konto';
+
+  @override
+  String get editorYDeleteTitle => 'Slet denne Y-konto?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name poster ikke længere på Y. Fortryd bringer den tilbage.';
+  }
+
+  @override
+  String get editorYDeleted => 'Slettet';
+
+  @override
+  String get editorYDeletedNote =>
+      'Denne konto er slettet og poster ikke længere på Y.';
+
+  @override
+  String get editorYRestore => 'Gendan konto';
+
+  @override
+  String get editorYRestoreAll => 'Gendan alle';
+
+  @override
+  String get editorYRestoredAll => 'Slettede konti gendannet';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Slettede konti: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'En database kan højst tilføje $max klubber.';
   }

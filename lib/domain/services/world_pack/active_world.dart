@@ -114,14 +114,36 @@ abstract final class WorldZone {
 /// its voice's cast. Outside a scope (every default career) [current] is
 /// empty and every cast is exactly what it was. Zone values carry across
 /// `await`.
+///
+/// The game's own accounts the world deletes ([WorldPack.removedYAccounts])
+/// ride along as [removed]: they leave their voice's cast, so another
+/// account of it posts in their place.
 abstract final class YAccountsScope {
   static const Symbol _key = #fnmYAccounts;
+  static const Symbol _removedKey = #fnmYRemoved;
 
-  /// Runs [body] with [accounts] posting in the feed.
-  static R run<R>(List<PackYAccount> accounts, R Function() body) => runZoned(
+  /// Runs [body] with [accounts] posting in the feed, and the game's
+  /// accounts named in [removed] (original names) posting nowhere.
+  static R run<R>(
+    List<PackYAccount> accounts,
+    R Function() body, {
+    Set<String> removed = const {},
+  }) => runZoned(
     body,
-    zoneValues: {_key: List<PackYAccount>.unmodifiable(accounts)},
+    zoneValues: {
+      _key: List<PackYAccount>.unmodifiable(accounts),
+      _removedKey: Set<String>.unmodifiable(removed),
+    },
   );
+
+  /// The game's own accounts (original names) deleted in the code running
+  /// now; empty outside a scope.
+  static Set<String> get removed {
+    current;
+    return _lastRemoved;
+  }
+
+  static Set<String> _lastRemoved = const {};
 
   /// The added accounts posting in the code running now; empty outside a
   /// scope.
@@ -129,6 +151,7 @@ abstract final class YAccountsScope {
     final zone = Zone.current;
     if (!identical(zone, _lastZone)) {
       _lastData = zone[_key] as List<PackYAccount>? ?? const [];
+      _lastRemoved = zone[_removedKey] as Set<String>? ?? const {};
       _lastZone = zone;
     }
     return _lastData;

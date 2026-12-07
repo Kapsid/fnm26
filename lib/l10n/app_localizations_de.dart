@@ -16078,6 +16078,38 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Account löschen';
+
+  @override
+  String get editorYDeleteTitle => 'Diesen Y-Account löschen?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name postet nicht mehr auf Y. Rückgängig holt ihn zurück.';
+  }
+
+  @override
+  String get editorYDeleted => 'Gelöscht';
+
+  @override
+  String get editorYDeletedNote =>
+      'Dieser Account ist gelöscht und postet nicht mehr auf Y.';
+
+  @override
+  String get editorYRestore => 'Account wiederherstellen';
+
+  @override
+  String get editorYRestoreAll => 'Alle wiederherstellen';
+
+  @override
+  String get editorYRestoredAll => 'Gelöschte Accounts wiederhergestellt';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Gelöschte Accounts: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Eine Datenbank kann höchstens $max Vereine hinzufügen.';
   }

@@ -15853,6 +15853,38 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Hesabı sil';
+
+  @override
+  String get editorYDeleteTitle => 'Bu Y hesabı silinsin mi?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name artık Y\'de paylaşım yapmayacak. Geri al onu geri getirir.';
+  }
+
+  @override
+  String get editorYDeleted => 'Silindi';
+
+  @override
+  String get editorYDeletedNote =>
+      'Bu hesap silindi ve artık Y\'de paylaşım yapmıyor.';
+
+  @override
+  String get editorYRestore => 'Hesabı geri getir';
+
+  @override
+  String get editorYRestoreAll => 'Tümünü geri getir';
+
+  @override
+  String get editorYRestoredAll => 'Silinen hesaplar geri getirildi';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Silinen hesaplar: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Bir veritabanı en fazla $max kulüp ekleyebilir.';
   }

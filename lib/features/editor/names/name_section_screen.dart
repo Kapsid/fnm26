@@ -79,6 +79,9 @@ class NameSectionScreen extends ConsumerStatefulWidget {
   static Key countryOptionKey(String key) => Key('editorNames.country.$key');
   static const Key undoKey = Key('editorNames.undo');
 
+  /// Brings back every game Y account the database deletes.
+  static const Key restoreAllYKey = Key('editorNames.restoreAllY');
+
   /// Add a club, sponsor, Y account, reporter or stadium (the phone's
   /// button, the tablet's header).
   static const Key addKey = Key('editorNames.add');
@@ -366,12 +369,25 @@ class _NameSectionScreenState extends ConsumerState<NameSectionScreen> {
           world: world,
           language: language,
           onDone: close,
+          onDeleted: _deleted,
         ),
       ),
     );
   }
 
-  /// Says an added item went, with Undo.
+  /// Brings back every game Y account the database deletes, with Undo.
+  void _restoreAllY() {
+    final editor = ref.read(packEditorProvider(_id).notifier)
+      ..update(NameEdits.restoreAllY);
+    if (!mounted) return;
+    showUndoSnackBar(
+      context,
+      editor,
+      AppLocalizations.of(context).editorYRestoredAll,
+    );
+  }
+
+  /// Says an added item (or a game Y account) went, with Undo.
   void _deleted(String name) {
     if (!mounted) return;
     showUndoSnackBar(
@@ -868,6 +884,49 @@ class _NameList extends StatelessWidget {
               ),
             ),
           ),
+        // The game's Y accounts the database deletes, and the way back.
+        if (section == NameSection.yAccounts &&
+            lang == null &&
+            view.pack.removedYAccounts.isNotEmpty)
+          SliverPadding(
+            padding: EdgeInsetsDirectional.fromSTEB(
+              padding.left,
+              0,
+              padding.right,
+              AppSpacing.sm,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.delete_outline,
+                    size: 16,
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      l.editorYDeletedCount(
+                        view.pack.removedYAccounts.length,
+                      ),
+                      style: AppTypography.bodySmall.copyWith(
+                        color: AppColors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                  TextButton.icon(
+                    key: NameSectionScreen.restoreAllYKey,
+                    onPressed: state._restoreAllY,
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(0, 44),
+                    ),
+                    icon: const Icon(Icons.restore, size: 18),
+                    label: Text(l.editorYRestoreAll),
+                  ),
+                ],
+              ),
+            ),
+          ),
         if (view.groups.isEmpty)
           SliverFillRemaining(
             hasScrollBody: false,
@@ -1062,6 +1121,12 @@ class _NameTile extends StatelessWidget {
           languages.map((c) => c.toUpperCase()).join(', '),
       ];
     }
+    // One of the game's Y accounts the database deletes: listed still, so
+    // it can be brought back, and marked.
+    final deleted =
+        section == NameSection.yAccounts &&
+        !entry.added &&
+        NameEdits.isRemovedY(pack, entry.key);
     final fix = toFix > 0;
     final stars = section == NameSection.clubs ? clubStarsIn(pack, entry) : 0;
     // A strength the database sets, against the game's: tinted.
@@ -1093,7 +1158,12 @@ class _NameTile extends StatelessWidget {
                   name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTypography.labelLarge,
+                  style: deleted
+                      ? AppTypography.labelLarge.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                          decoration: TextDecoration.lineThrough,
+                        )
+                      : AppTypography.labelLarge,
                 ),
                 if (about.isNotEmpty)
                   Text(
@@ -1114,6 +1184,8 @@ class _NameTile extends StatelessWidget {
           ],
           if (fix)
             _FixMark(text: l.editorCountToFix(toFix))
+          else if (deleted)
+            _DeletedMark(text: l.editorYDeleted)
           else if (changed && (lang != null || !entry.added))
             NameChangedMark(language: lang)
           // An added club's tag (added sponsors and accounts sit under a
@@ -1126,6 +1198,37 @@ class _NameTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A game Y account the database deletes.
+class _DeletedMark extends StatelessWidget {
+  const _DeletedMark({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      const Icon(
+        Icons.delete_outline,
+        size: 16,
+        color: AppColors.onSurfaceVariant,
+      ),
+      const SizedBox(width: AppSpacing.xs),
+      ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 110),
+        child: Text(
+          text,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTypography.labelSmall.copyWith(
+            color: AppColors.onSurfaceVariant,
+          ),
+        ),
+      ),
+    ],
+  );
 }
 
 class _FixMark extends StatelessWidget {

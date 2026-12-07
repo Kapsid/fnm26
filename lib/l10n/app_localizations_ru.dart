@@ -16179,6 +16179,38 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Удалить аккаунт';
+
+  @override
+  String get editorYDeleteTitle => 'Удалить этот аккаунт Y?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name больше не будет публиковать в Y. Отмена вернёт его.';
+  }
+
+  @override
+  String get editorYDeleted => 'Удалён';
+
+  @override
+  String get editorYDeletedNote =>
+      'Этот аккаунт удалён и больше не публикует в Y.';
+
+  @override
+  String get editorYRestore => 'Восстановить аккаунт';
+
+  @override
+  String get editorYRestoreAll => 'Восстановить все';
+
+  @override
+  String get editorYRestoredAll => 'Удалённые аккаунты восстановлены';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Удалённые аккаунты: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'В базу можно добавить не больше $max клубов.';
   }

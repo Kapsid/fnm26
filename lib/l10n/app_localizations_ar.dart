@@ -16232,6 +16232,37 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'حذف الحساب';
+
+  @override
+  String get editorYDeleteTitle => 'حذف حساب Y هذا؟';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return 'لن ينشر ⁨$name⁩ على Y بعد الآن. يمكنك استعادته بالتراجع.';
+  }
+
+  @override
+  String get editorYDeleted => 'محذوف';
+
+  @override
+  String get editorYDeletedNote => 'هذا الحساب محذوف ولم يعد ينشر على Y.';
+
+  @override
+  String get editorYRestore => 'استعادة الحساب';
+
+  @override
+  String get editorYRestoreAll => 'استعادة الكل';
+
+  @override
+  String get editorYRestoredAll => 'استُعيدت الحسابات المحذوفة';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'الحسابات المحذوفة: ⁨$count⁩';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'يمكن لقاعدة البيانات إضافة $max ناديًا على الأكثر.';
   }

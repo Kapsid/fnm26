@@ -16035,6 +16035,38 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Διαγραφή λογαριασμού';
+
+  @override
+  String get editorYDeleteTitle => 'Διαγραφή αυτού του λογαριασμού Y;';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return 'Ο $name δεν θα δημοσιεύει πια στο Y. Η αναίρεση τον επαναφέρει.';
+  }
+
+  @override
+  String get editorYDeleted => 'Διαγράφηκε';
+
+  @override
+  String get editorYDeletedNote =>
+      'Αυτός ο λογαριασμός έχει διαγραφεί και δεν δημοσιεύει πια στο Y.';
+
+  @override
+  String get editorYRestore => 'Επαναφορά λογαριασμού';
+
+  @override
+  String get editorYRestoreAll => 'Επαναφορά όλων';
+
+  @override
+  String get editorYRestoredAll => 'Οι διαγραμμένοι λογαριασμοί επανήλθαν';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Διαγραμμένοι λογαριασμοί: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Μια βάση δεδομένων προσθέτει έως $max συλλόγους.';
   }

@@ -16014,6 +16014,38 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get editorYDelete => 'Poista tili';
+
+  @override
+  String get editorYDeleteTitle => 'Poistetaanko tämä Y-tili?';
+
+  @override
+  String editorYDeleteBody(String name) {
+    return '$name ei enää julkaise Y:ssä. Kumoa tuo sen takaisin.';
+  }
+
+  @override
+  String get editorYDeleted => 'Poistettu';
+
+  @override
+  String get editorYDeletedNote =>
+      'Tämä tili on poistettu eikä julkaise enää Y:ssä.';
+
+  @override
+  String get editorYRestore => 'Palauta tili';
+
+  @override
+  String get editorYRestoreAll => 'Palauta kaikki';
+
+  @override
+  String get editorYRestoredAll => 'Poistetut tilit palautettu';
+
+  @override
+  String editorYDeletedCount(int count) {
+    return 'Poistetut tilit: $count';
+  }
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Tietokantaan voi lisätä enintään $max seuraa.';
   }
