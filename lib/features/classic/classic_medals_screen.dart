@@ -12,6 +12,7 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/data/classic/classic_world.dart';
 import 'package:fnm/domain/services/classic/classic_edition.dart';
 import 'package:fnm/domain/services/classic/classic_medals.dart';
+import 'package:fnm/features/classic/classic_history_screen.dart';
 import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_widgets.dart';
@@ -22,6 +23,30 @@ import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 part 'classic_medals_tablet_layout.dart';
+
+/// An edition's medals and, in a tab of its own beside them, the runs
+/// finished there (owner, 2026-12-07).
+Widget classicMedalsWithRuns(
+  AppLocalizations l, {
+  required Widget medals,
+  required Widget runs,
+}) => DefaultTabController(
+  length: 2,
+  child: Column(
+    children: [
+      TabBar(
+        tabs: [
+          Tab(
+            key: ClassicMedalsScreen.medalsTabKey,
+            text: l.classicMedalsTitle,
+          ),
+          Tab(key: ClassicMedalsScreen.runsTabKey, text: l.classicHistoryTitle),
+        ],
+      ),
+      Expanded(child: TabBarView(children: [medals, runs])),
+    ],
+  ),
+);
 
 /// Every medal of one championship ([series]: the World's or Europe's): the
 /// medals across its editions, then each edition's own (only [year]'s when
@@ -53,6 +78,10 @@ class ClassicMedalsScreen extends ConsumerWidget {
   static Key overallMedalKey(OverallMedal m) =>
       Key('classicMedal.all.${m.name}');
 
+  /// The edition's two tabs: its medals, and the runs finished there.
+  static const Key medalsTabKey = Key('classic.medals.tab.medals');
+  static const Key runsTabKey = Key('classic.medals.tab.runs');
+
   /// The landscape tablet layout's root.
   static const Key tabletLayoutKey = Key('classic.medals.tablet');
 
@@ -78,7 +107,7 @@ class ClassicMedalsScreen extends ConsumerWidget {
         records,
         world.confederationOf,
       );
-      body = ClassicPage(
+      final medals = ClassicPage(
         child: ListView(
           padding: const EdgeInsets.all(AppSpacing.marginMobile),
           children: [
@@ -103,6 +132,23 @@ class ClassicMedalsScreen extends ConsumerWidget {
           ],
         ),
       );
+      body = year == null
+          ? medals
+          : classicMedalsWithRuns(
+              l,
+              medals: medals,
+              runs: ClassicPage(
+                child: ListView(
+                  padding: const EdgeInsets.all(AppSpacing.marginMobile),
+                  children: [
+                    ClassicHistorySection(
+                      world: world,
+                      edition: world.edition(year!),
+                    ),
+                  ],
+                ),
+              ),
+            );
     }
     return Scaffold(
       appBar: classicAppBar(

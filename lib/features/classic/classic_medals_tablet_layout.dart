@@ -41,7 +41,19 @@ class _MedalsTabletLayout extends ConsumerWidget {
         ],
       );
       if (year != null) {
-        body = editions;
+        body = classicMedalsWithRuns(
+          l,
+          medals: editions,
+          runs: ListView(
+            padding: const EdgeInsets.all(AppSpacing.sm),
+            children: [
+              ClassicHistorySection(
+                world: world,
+                edition: world.edition(year),
+              ),
+            ],
+          ),
+        );
       } else {
         final overall = ClassicMedals.overall(
           [for (final y in world.yearsOf(series)) world.edition(y)],

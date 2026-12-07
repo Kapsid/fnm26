@@ -16,7 +16,6 @@ import 'package:fnm/domain/services/classic/classic_edition.dart';
 import 'package:fnm/domain/services/classic/classic_medals.dart';
 import 'package:fnm/domain/services/classic/classic_run.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
-import 'package:fnm/features/classic/classic_history_screen.dart';
 import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_widgets.dart';
@@ -228,9 +227,6 @@ class _EditionBody extends ConsumerWidget {
         const SizedBox(height: AppSpacing.sm),
         _RunCard(world: world, edition: edition, run: run),
       ],
-      // The runs finished here, newest first.
-      const SizedBox(height: AppSpacing.md),
-      ClassicHistorySection(world: world, edition: edition),
     ];
     final pick = <Widget>[
       // The database a new run is started on: its Classic Cups edits are

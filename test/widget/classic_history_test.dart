@@ -13,8 +13,8 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/domain/services/classic/classic_format.dart';
 import 'package:fnm/domain/services/classic/classic_history.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
-import 'package:fnm/features/classic/classic_edition_screen.dart';
 import 'package:fnm/features/classic/classic_history_screen.dart';
+import 'package:fnm/features/classic/classic_medals_screen.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/shared/widgets/app_error_state.dart';
 
@@ -143,10 +143,12 @@ void main() {
     expect(find.byType(AppErrorState), findsNothing);
   }
 
-  testWidgets('phone: the edition lists its runs newest first, with the '
-      'summary on top', (tester) async {
+  testWidgets('phone: the edition medals\' My runs tab lists its runs '
+      'newest first, with the summary on top', (tester) async {
     final save = await seed(tester);
-    await pumpRoute(tester, save, '${Routes.classicEdition}?year=2018');
+    await pumpRoute(tester, save, '${Routes.classicMedals}?year=2018');
+    await tester.tap(find.byKey(ClassicMedalsScreen.runsTabKey));
+    await settle(tester);
     clean(tester);
     final section = find.byKey(ClassicHistoryScreen.sectionKey);
     await tester.scrollUntilVisible(
@@ -182,7 +184,9 @@ void main() {
     tester,
   ) async {
     final save = await seed(tester);
-    await pumpRoute(tester, save, '${Routes.classicEdition}?year=2018');
+    await pumpRoute(tester, save, '${Routes.classicMedals}?year=2018');
+    await tester.tap(find.byKey(ClassicMedalsScreen.runsTabKey));
+    await settle(tester);
     final row = find.byKey(ClassicHistoryScreen.rowKey(title.id));
     await tester.scrollUntilVisible(
       row,
@@ -210,15 +214,17 @@ void main() {
     expect(find.text('1–1 · 4–3 pens'), findsOneWidget);
     expect(find.text('4–2'), findsNWidgets(2), reason: 'the final, twice');
     await _shot(tester, 'history_detail_phone');
-    // Back goes to the edition it came from.
+    // Back goes to the edition's list of runs.
     await tester.tap(find.byIcon(Icons.arrow_back));
     await settle(tester);
-    expect(find.byType(ClassicEditionScreen), findsOneWidget);
+    expect(find.byKey(ClassicHistoryScreen.rowKey(title.id)), findsOneWidget);
   });
 
   testWidgets('phone: no finished run, a line saying so', (tester) async {
     final save = await seed(tester, runs: false);
-    await pumpRoute(tester, save, '${Routes.classicEdition}?year=2018');
+    await pumpRoute(tester, save, '${Routes.classicMedals}?year=2018');
+    await tester.tap(find.byKey(ClassicMedalsScreen.runsTabKey));
+    await settle(tester);
     final empty = find.byKey(ClassicHistoryScreen.emptyKey);
     await tester.scrollUntilVisible(
       empty,
@@ -262,18 +268,22 @@ void main() {
     });
   }
 
-  testWidgets('tablet: the edition shows the history in its left column', (
+  testWidgets('tablet: the edition medals have a My runs tab', (
     tester,
   ) async {
     final save = await seed(tester, formFactor: FormFactor.tablet);
     await pumpRoute(
       tester,
       save,
-      '${Routes.classicEdition}?year=2018',
+      '${Routes.classicMedals}?year=2018',
       size: const Size(1366, 1024),
     );
     clean(tester);
-    expect(find.byKey(ClassicEditionScreen.tabletLayoutKey), findsOneWidget);
+    expect(find.byKey(ClassicMedalsScreen.tabletLayoutKey), findsOneWidget);
+    // Not on the edition's own page any more.
+    expect(find.byKey(ClassicHistoryScreen.sectionKey), findsNothing);
+    await tester.tap(find.byKey(ClassicMedalsScreen.runsTabKey));
+    await settle(tester);
     final row = find.byKey(ClassicHistoryScreen.rowKey(title.id));
     await tester.scrollUntilVisible(
       row,

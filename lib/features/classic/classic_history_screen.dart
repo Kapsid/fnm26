@@ -233,19 +233,22 @@ class ClassicHistoryRow extends StatelessWidget {
   }
 }
 
-/// The history on an edition's page: the summary and the latest runs, each
-/// opening its detail; "All runs" past [_shown] of them.
+/// An edition's history, as the "My runs" tab beside its medals shows it:
+/// the summary and the runs, each opening its detail. With a [limit], only
+/// that many, and "All runs" past it.
 class ClassicHistorySection extends ConsumerWidget {
   const ClassicHistorySection({
     required this.world,
     required this.edition,
+    this.limit,
     super.key,
   });
 
   final ClassicWorld world;
   final ClassicEdition edition;
 
-  static const int _shown = 5;
+  /// How many runs to list; null lists them all.
+  final int? limit;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -258,7 +261,7 @@ class ClassicHistorySection extends ConsumerWidget {
       key: ClassicHistoryScreen.sectionKey,
       title: l.classicHistoryTitle,
       padding: EdgeInsets.zero,
-      action: mine.length > _shown
+      action: limit != null && mine.length > limit!
           ? PanelLink(
               key: ClassicHistoryScreen.allKey,
               label: l.classicHistoryAll(mine.length),
@@ -285,14 +288,13 @@ class ClassicHistorySection extends ConsumerWidget {
               child: ClassicHistorySummaryStrip(mine),
             ),
             const Divider(height: 1, color: AppColors.outlineVariant),
-            for (final e in mine.take(_shown))
+            for (final e in limit == null ? mine : mine.take(limit!))
               ClassicHistoryRow(
                 world: world,
                 edition: edition,
                 entry: e,
                 onTap: () => context.go(
-                  '${Routes.classicHistory}?year=$year&run=${e.id}'
-                  '&from=edition',
+                  '${Routes.classicHistory}?year=$year&run=${e.id}',
                 ),
               ),
           ],
