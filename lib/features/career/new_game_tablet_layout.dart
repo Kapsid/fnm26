@@ -56,38 +56,60 @@ class _NewGameTabletLayout extends StatelessWidget {
                         const SizedBox(width: AppSpacing.md),
                         Expanded(
                           flex: 6,
-                          // Scrolls, so the keyboard never pushes the
-                          // button off the bottom.
-                          child: ListView(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.lg,
-                              vertical: AppSpacing.md,
-                            ),
+                          // The details scroll; Start stays pinned under
+                          // them, in sight with the keyboard up.
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              state._nameAndAge(l),
-                              const SizedBox(height: AppSpacing.md),
-                              state._nationality(),
-                              const SizedBox(height: AppSpacing.md),
-                              Text(
-                                l.careerBeginsBlurb,
-                                style: AppTypography.bodySmall.copyWith(
-                                  color: AppColors.onSurfaceVariant,
+                              Expanded(
+                                child: ListView(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: AppSpacing.lg,
+                                    vertical: AppSpacing.md,
+                                  ),
+                                  children: [
+                                    state._nameAndAge(l),
+                                    const SizedBox(height: AppSpacing.md),
+                                    state._nationality(),
+                                    const SizedBox(height: AppSpacing.md),
+                                    Text(
+                                      l.careerBeginsBlurb,
+                                      style: AppTypography.bodySmall.copyWith(
+                                        color: AppColors.onSurfaceVariant,
+                                      ),
+                                    ),
+                                    const SizedBox(height: AppSpacing.lg),
+                                    const _FreeCycleNote(gapBelow: 0),
+                                  ],
                                 ),
                               ),
-                              const SizedBox(height: AppSpacing.lg),
-                              const _FreeCycleNote(gapBelow: AppSpacing.lg),
-                              PrimaryButton(
-                                key: NewGameScreen.startKey,
-                                label: l.careerStartCareer,
-                                icon: Icons.play_arrow_rounded,
-                                isLoading: state._creating,
-                                onPressed:
-                                    state._creating || !state._canStart(l)
-                                    ? null
-                                    : state._start,
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(
+                                  AppSpacing.lg,
+                                  AppSpacing.sm,
+                                  AppSpacing.lg,
+                                  AppSpacing.md,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    PrimaryButton(
+                                      key: NewGameScreen.startKey,
+                                      label: l.careerStartCareer,
+                                      icon: Icons.play_arrow_rounded,
+                                      isLoading: state._creating,
+                                      onPressed:
+                                          state._creating || !state._canStart(l)
+                                          ? null
+                                          : state._start,
+                                    ),
+                                    if (state._creatingWorld)
+                                      const _WorldStartingNote(),
+                                  ],
+                                ),
                               ),
-                              if (state._creatingWorld)
-                                const _WorldStartingNote(),
                             ],
                           ),
                         ),

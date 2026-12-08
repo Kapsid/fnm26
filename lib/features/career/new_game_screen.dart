@@ -275,83 +275,93 @@ class _NewGameScreenState extends ConsumerState<NewGameScreen> {
               if (nation == null) {
                 return Center(child: Text(l.careerNationNotFound));
               }
-              // Scrolls (and keeps the Spacer layout via IntrinsicHeight) so
-              // the on-screen keyboard can't overflow the fixed content.
-              return LayoutBuilder(
-                builder: (context, constraints) => SingleChildScrollView(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight: constraints.maxHeight,
-                    ),
-                    child: IntrinsicHeight(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          const SizedBox(height: AppSpacing.lg),
-                          Center(child: FlagDisc(nation.code, size: 96)),
-                          const SizedBox(height: AppSpacing.md),
-                          Center(
-                            child: Text(
-                              nation.name,
-                              style: AppTypography.headlineMedium,
-                            ),
+              // The details scroll (keeping the Spacer layout via
+              // IntrinsicHeight); Start stays pinned under them, so it is
+              // always in sight, the keyboard up or not.
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (context, constraints) => SingleChildScrollView(
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: constraints.maxHeight,
                           ),
-                          if (NationIdentity.nicknameFor(nation, l.localeName)
-                              case final nick?)
-                            Center(
-                              child: Text(
-                                '“$nick”',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTypography.bodyMedium.copyWith(
-                                  color: AppColors.primary,
-                                  fontStyle: FontStyle.italic,
+                          child: IntrinsicHeight(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                const SizedBox(height: AppSpacing.lg),
+                                Center(child: FlagDisc(nation.code, size: 96)),
+                                const SizedBox(height: AppSpacing.md),
+                                Center(
+                                  child: Text(
+                                    nation.name,
+                                    style: AppTypography.headlineMedium,
+                                  ),
                                 ),
-                              ),
-                            ),
-                          Center(
-                            child: Text(
-                              l.careerWorldRankNum(nation.ranking),
-                              style: AppTypography.labelMedium.copyWith(
-                                color: AppColors.onSurfaceVariant,
-                              ),
+                                if (NationIdentity.nicknameFor(
+                                      nation,
+                                      l.localeName,
+                                    )
+                                    case final nick?)
+                                  Center(
+                                    child: Text(
+                                      '“$nick”',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: AppTypography.bodyMedium.copyWith(
+                                        color: AppColors.primary,
+                                        fontStyle: FontStyle.italic,
+                                      ),
+                                    ),
+                                  ),
+                                Center(
+                                  child: Text(
+                                    l.careerWorldRankNum(nation.ranking),
+                                    style: AppTypography.labelMedium.copyWith(
+                                      color: AppColors.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: AppSpacing.xl),
+                                _nameAndAge(l),
+                                const SizedBox(height: AppSpacing.md),
+                                _nationality(),
+                                const SizedBox(height: AppSpacing.md),
+                                Text(
+                                  l.careerBeginsBlurb,
+                                  style: AppTypography.bodySmall.copyWith(
+                                    color: AppColors.onSurfaceVariant,
+                                  ),
+                                ),
+                                const Spacer(),
+                                // What the manager is about to get for nothing, and
+                                // what the one payment is for. Said HERE, before the
+                                // save exists, rather than only at the wall four
+                                // years later: a player who finds out what is paid
+                                // for at the moment he is asked to pay reads it as a
+                                // trap, even when the free part was the whole game.
+                                const _FreeCycleNote(gapBelow: AppSpacing.md),
+                              ],
                             ),
                           ),
-                          const SizedBox(height: AppSpacing.xl),
-                          _nameAndAge(l),
-                          const SizedBox(height: AppSpacing.md),
-                          _nationality(),
-                          const SizedBox(height: AppSpacing.md),
-                          Text(
-                            l.careerBeginsBlurb,
-                            style: AppTypography.bodySmall.copyWith(
-                              color: AppColors.onSurfaceVariant,
-                            ),
-                          ),
-                          const Spacer(),
-                          // What the manager is about to get for nothing, and
-                          // what the one payment is for. Said HERE, before the
-                          // save exists, rather than only at the wall four
-                          // years later: a player who finds out what is paid
-                          // for at the moment he is asked to pay reads it as a
-                          // trap, even when the free part was the whole game.
-                          const _FreeCycleNote(gapBelow: AppSpacing.md),
-                          PrimaryButton(
-                            key: NewGameScreen.startKey,
-                            label: l.careerStartCareer,
-                            icon: Icons.play_arrow_rounded,
-                            isLoading: _creating,
-                            onPressed: _creating || !_canStart(l)
-                                ? null
-                                : _start,
-                          ),
-                          if (_creatingWorld) const _WorldStartingNote(),
-                          const SizedBox(height: AppSpacing.md),
-                        ],
+                        ),
                       ),
                     ),
                   ),
-                ),
+                  const SizedBox(height: AppSpacing.sm),
+                  PrimaryButton(
+                    key: NewGameScreen.startKey,
+                    label: l.careerStartCareer,
+                    icon: Icons.play_arrow_rounded,
+                    isLoading: _creating,
+                    onPressed: _creating || !_canStart(l) ? null : _start,
+                  ),
+                  if (_creatingWorld) const _WorldStartingNote(),
+                  const SizedBox(height: AppSpacing.md),
+                ],
               );
             },
           ),

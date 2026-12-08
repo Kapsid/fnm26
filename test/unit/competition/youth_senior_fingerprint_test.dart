@@ -77,7 +77,7 @@ import '../../helpers/test_database.dart';
 /// American result, and the ranking and every result after it, can move.
 /// Youth football still changes nothing. Before it, both were
 /// 102311_456a8a0ba93792d8.
-const String kSeniorCycleFingerprint = '102325_5775c9d798ff7e77';
+const String kSeniorCycleFingerprint = '102231_2ed232456f7fe038';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -93,7 +93,7 @@ const String kSeniorCycleFingerprint = '102325_5775c9d798ff7e77';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '102325_5775c9d798ff7e77';
+    '102231_2ed232456f7fe038';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

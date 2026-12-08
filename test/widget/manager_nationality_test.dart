@@ -113,6 +113,30 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
+    testWidgets('$label: Start stays in sight with the keyboard up', (
+      tester,
+    ) async {
+      final save = await seedSave(tester, formFactor: formFactor);
+      await pumpRoute(
+        tester,
+        save,
+        '${Routes.newGame}?nationId=${rivalNation.id}',
+        size: size,
+      );
+      final ratio = tester.view.devicePixelRatio;
+      const keyboard = 320.0;
+      tester.view.viewInsets = FakeViewPadding(bottom: keyboard * ratio);
+      addTearDown(tester.view.resetViewInsets);
+      await tester.pump();
+      await settle(tester);
+      final rect = tester.getRect(find.byKey(NewGameScreen.startKey));
+      expect(rect.bottom, lessThanOrEqualTo(size.height - keyboard));
+      expect(rect.top, greaterThan(0));
+      expect(tester.takeException(), isNull);
+      await stopPlayClock(tester, save);
+      await tester.pumpWidget(const SizedBox());
+    });
+
     testWidgets('$label: his page shows his flag and changes it', (
       tester,
     ) async {
