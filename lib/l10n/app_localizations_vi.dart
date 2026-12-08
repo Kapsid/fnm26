@@ -21947,7 +21947,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Mời ba đội vào một bảng trên sân nhà: ba lượt trận trong một đợt, mọi trận đều là giao hữu.';
+      'Mời các đội dự giải trên sân nhà: vòng tròn, chia bảng hoặc loại trực tiếp, tất cả trong một đợt, mọi trận đều là giao hữu.';
 
   @override
   String get ftourHostButton => 'Tổ chức giải';
@@ -22049,9 +22049,44 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Đội của bạn: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Đội của bạn: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Tần suất';
+
+  @override
+  String get ftourFormatRoundRobin => 'Vòng tròn';
+
+  @override
+  String get ftourFormatGroups => 'Chia bảng + loại trực tiếp';
+
+  @override
+  String get ftourFormatKnockout => 'Loại trực tiếp';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Mỗi đội gặp nhau một lần; bảng xếp hạng quyết định.';
+
+  @override
+  String get ftourHintGroups =>
+      'Hai bảng, rồi các đội tốt nhất mỗi bảng vào vòng loại trực tiếp.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Thua là bị loại. Hòa thì đá hiệp phụ và luân lưu.';
+
+  @override
+  String get ftourSides => 'Số đội';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Ngày thi đấu: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Giải giao hữu';
 
   @override
   String hubEventConfirmTournament(String name) {

@@ -22184,7 +22184,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Kutsu kolme joukkuetta lohkoon kotistadionillesi: kolme ottelupäivää yhdessä ikkunassa, kaikki ottelut ystävyysotteluita.';
+      'Kutsu joukkueita turnaukseen kotistadionillesi: sarjataulukko, lohkot tai pudotuspelit, kaikki yhdessä ikkunassa, kaikki ottelut ystävyysotteluita.';
 
   @override
   String get ftourHostButton => 'Järjestä turnaus';
@@ -22287,9 +22287,44 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Joukkueesi: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Joukkueesi: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Tiheys';
+
+  @override
+  String get ftourFormatRoundRobin => 'Kaikki kaikkia vastaan';
+
+  @override
+  String get ftourFormatGroups => 'Lohkot + pudotuspelit';
+
+  @override
+  String get ftourFormatKnockout => 'Pudotuspelit';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Kaikki pelaavat kaikkia vastaan kerran; taulukko ratkaisee.';
+
+  @override
+  String get ftourHintGroups =>
+      'Kaksi lohkoa, sitten kummankin parhaat jatkavat pudotuspeleihin.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Häviäjä putoaa. Tasapeli ratkaistaan jatkoajalla ja rangaistuspotkuilla.';
+
+  @override
+  String get ftourSides => 'Joukkueet';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Ottelupäivät: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Ystävyysturnaukset';
 
   @override
   String hubEventConfirmTournament(String name) {

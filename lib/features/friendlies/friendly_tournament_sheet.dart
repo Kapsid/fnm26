@@ -19,6 +19,16 @@ abstract final class FriendlyTournamentKeys {
   /// The "every [years] years" choice (0: a one-off).
   static Key every(int years) => Key('ftour.every.$years');
 
+  /// The format chip of [format].
+  static Key format(FriendlyCupFormat format) =>
+      Key('ftour.format.${format.name}');
+
+  /// The field-size chip of [size] sides.
+  static Key size(int size) => Key('ftour.size.$size');
+
+  /// The line naming the days of the window the cup is played on.
+  static const Key days = Key('ftour.days');
+
   /// The window chip of [window].
   static Key window(DateTime window) =>
       Key('ftour.window.${window.year}-${window.month}');
@@ -39,7 +49,7 @@ abstract final class FriendlyTournamentKeys {
 
 /// The windows of [plan] an edition can be played in: its free monthly
 /// windows (a finals warm-up date hangs off one opener and has no room for
-/// three matchdays).
+/// a cup's matchdays).
 List<DateTime> _tournamentWindows(FriendliesPlan plan) => [
   for (final w in plan.windows)
     if (w.day == friendlyWindowDay &&
@@ -320,6 +330,8 @@ class _FriendlyTournamentSheetState
   late DateTime _window;
   late int _every;
   late bool _open;
+  late FriendlyCupFormat _format;
+  late int _size;
   Confederation? _conf;
   final List<int> _picks = [];
   bool _saving = false;
@@ -337,6 +349,35 @@ class _FriendlyTournamentSheetState
     _every = series?.every ?? 0;
     _open = series?.open ?? true;
     _conf = series?.confederation;
+    final plan = series?.latestPlan ?? FriendlyCupPlan.standard;
+    _format = plan.format;
+    _size = plan.size;
+    _fitPlan();
+  }
+
+  /// The cup as chosen.
+  FriendlyCupPlan get _plan => FriendlyCupPlan(_format, _size);
+
+  /// Whether [plan]'s first game day in the chosen window is still to come.
+  bool _fits(FriendlyCupPlan plan) =>
+      plan.dateOf(_window, 1).isAfter(widget.data.today);
+
+  /// Keeps the chosen size one the window still has room for: the nearest
+  /// that fits, else as it is (nothing can be created then).
+  void _fitPlan() {
+    if (_fits(_plan)) return;
+    for (final size in _format.sizes) {
+      if (_fits(FriendlyCupPlan(_format, size))) {
+        _size = size;
+        return;
+      }
+    }
+  }
+
+  /// [_picks] cut down to the guests the chosen size has room for.
+  void _trimPicks() {
+    final room = _plan.guests;
+    if (_picks.length > room) _picks.removeRange(room, _picks.length);
   }
 
   @override
@@ -391,6 +432,7 @@ class _FriendlyTournamentSheetState
       host: host,
       salt: _salt,
       confederation: _conf,
+      want: _plan.guests,
     );
   }
 
@@ -412,18 +454,21 @@ class _FriendlyTournamentSheetState
     setState(() => _saving = true);
     final navigator = Navigator.of(context);
     try {
-      await ref.read(friendlyTournamentServiceProvider).host(
-        widget.careerId,
-        (
-          window: _window,
-          name: _name.text,
-          every: _every,
-          open: _open,
-          confederation: _open ? _conf : null,
-          guests: field.accepted,
-        ),
-        series: widget.series,
-      );
+      await ref
+          .read(friendlyTournamentServiceProvider)
+          .host(
+            widget.careerId,
+            (
+              window: _window,
+              name: _name.text,
+              every: _every,
+              open: _open,
+              confederation: _open ? _conf : null,
+              guests: field.accepted,
+            ),
+            series: widget.series,
+            plan: _plan,
+          );
       if (mounted) navigator.pop(true);
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -435,7 +480,8 @@ class _FriendlyTournamentSheetState
     final l = AppLocalizations.of(context);
     final field = _field();
     final nameOk = FriendlyTournaments.validName(_name.text);
-    final ready = nameOk && field.accepted.length == FriendlyTournaments.guests;
+    final plan = _plan;
+    final ready = nameOk && _fits(plan) && field.accepted.length == plan.guests;
     final heading = AppTypography.labelSmall.copyWith(
       color: AppColors.onSurfaceVariant,
     );
@@ -499,12 +545,82 @@ class _FriendlyTournamentSheetState
                       onTap: () => setState(() {
                         _window = w;
                         _picks.clear();
+                        _fitPlan();
                       }),
                     ),
                 ],
               ),
+              section(l.ftourFormat),
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: [
+                  for (final f in FriendlyCupFormat.values)
+                    _TourChip(
+                      key: FriendlyTournamentKeys.format(f),
+                      label: switch (f) {
+                        FriendlyCupFormat.roundRobin => l.ftourFormatRoundRobin,
+                        FriendlyCupFormat.groups => l.ftourFormatGroups,
+                        FriendlyCupFormat.knockout => l.ftourFormatKnockout,
+                      },
+                      selected: _format == f,
+                      onTap: f.sizes.any((n) => _fits(FriendlyCupPlan(f, n)))
+                          ? () => setState(() {
+                              _format = f;
+                              if (!f.sizes.contains(_size)) {
+                                _size = f.defaultSize;
+                              }
+                              _fitPlan();
+                              _trimPicks();
+                            })
+                          : null,
+                    ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.xs),
+                child: Text(
+                  switch (_format) {
+                    FriendlyCupFormat.roundRobin => l.ftourHintRoundRobin,
+                    FriendlyCupFormat.groups => l.ftourHintGroups,
+                    FriendlyCupFormat.knockout => l.ftourHintKnockout,
+                  },
+                  style: AppTypography.bodySmall.copyWith(
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              section(l.ftourSides),
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: [
+                  for (final n in _format.sizes)
+                    _TourChip(
+                      key: FriendlyTournamentKeys.size(n),
+                      label: '$n',
+                      selected: _size == n,
+                      onTap: _fits(FriendlyCupPlan(_format, n))
+                          ? () => setState(() {
+                              _size = n;
+                              _trimPicks();
+                            })
+                          : null,
+                    ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.xs),
+                child: Text(
+                  l.ftourMatchDays(plan.days.join(', ')).capsIn(l.localeName),
+                  key: FriendlyTournamentKeys.days,
+                  style: AppTypography.labelSmall.copyWith(
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+              ),
               if (widget.series == null) ...[
-                section(l.ftourFormat),
+                section(l.ftourRhythm),
                 Wrap(
                   spacing: AppSpacing.sm,
                   runSpacing: AppSpacing.sm,
@@ -580,11 +696,7 @@ class _FriendlyTournamentSheetState
                         : () => setState(() => _picks.remove(id)),
                   ),
               if (!_open)
-                for (
-                  var i = field.accepted.length;
-                  i < FriendlyTournaments.guests;
-                  i++
-                )
+                for (var i = field.accepted.length; i < plan.guests; i++)
                   _EmptySlot(
                     key: FriendlyTournamentKeys.slot(i),
                     label: l.friendliesInviteAny,
@@ -602,7 +714,7 @@ class _FriendlyTournamentSheetState
                         ? null
                         : () => setState(() => _picks.remove(id)),
                   ),
-              if (_open && field.accepted.length < FriendlyTournaments.guests)
+              if (_open && field.accepted.length < plan.guests)
                 Padding(
                   padding: const EdgeInsets.only(top: AppSpacing.sm),
                   child: Text(
@@ -646,12 +758,14 @@ class _TourChip extends StatelessWidget {
 
   final String label;
   final bool selected;
-  final VoidCallback onTap;
+
+  /// Null: not on offer (dimmed).
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return InkWell(
+    final chip = InkWell(
       onTap: onTap,
       borderRadius: AppRadii.smAll,
       child: Container(
@@ -678,6 +792,7 @@ class _TourChip extends StatelessWidget {
         ),
       ),
     );
+    return onTap == null ? Opacity(opacity: 0.4, child: chip) : chip;
   }
 }
 

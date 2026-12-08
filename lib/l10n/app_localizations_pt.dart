@@ -22223,7 +22223,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Convide três seleções para um grupo no seu estádio: três rodadas em uma janela, todos os jogos amistosos.';
+      'Convide seleções para um torneio no seu estádio: pontos corridos, grupos ou mata-mata, tudo em uma janela, todos os jogos amistosos.';
 
   @override
   String get ftourHostButton => 'Organizar um torneio';
@@ -22325,9 +22325,44 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Sua seleção: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Sua seleção: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Frequência';
+
+  @override
+  String get ftourFormatRoundRobin => 'Todos contra todos';
+
+  @override
+  String get ftourFormatGroups => 'Grupos + mata-mata';
+
+  @override
+  String get ftourFormatKnockout => 'Mata-mata';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Todos jogam contra todos uma vez; a tabela decide.';
+
+  @override
+  String get ftourHintGroups =>
+      'Dois grupos, depois os melhores de cada um vão ao mata-mata.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Perdeu, está fora. Um empate vai para a prorrogação e os pênaltis.';
+
+  @override
+  String get ftourSides => 'Seleções';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Dias de jogo: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Torneios amistosos';
 
   @override
   String hubEventConfirmTournament(String name) {

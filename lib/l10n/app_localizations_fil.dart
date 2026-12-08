@@ -22141,7 +22141,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Mag-imbita ng tatlong koponan sa isang grupo sa sariling istadyum: tatlong matchday sa isang window, friendly ang bawat laro.';
+      'Mag-imbita ng mga koponan sa isang torneo sa sariling istadyum: talaan, mga grupo o knockout, lahat sa isang window, friendly ang bawat laro.';
 
   @override
   String get ftourHostButton => 'Mag-host ng torneo';
@@ -22243,9 +22243,44 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Koponan mo: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Koponan mo: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Dalas';
+
+  @override
+  String get ftourFormatRoundRobin => 'Round robin';
+
+  @override
+  String get ftourFormatGroups => 'Mga grupo + knockout';
+
+  @override
+  String get ftourFormatKnockout => 'Knockout';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Maglalaro ang lahat laban sa lahat nang isang beses; ang talaan ang magpapasya.';
+
+  @override
+  String get ftourHintGroups =>
+      'Dalawang grupo, saka papasok sa knockout ang pinakamahuhusay ng bawat isa.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Ang matalo ay laglag. Ang tablang laro ay mapupunta sa extra time at penalty.';
+
+  @override
+  String get ftourSides => 'Mga koponan';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Mga araw ng laro: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Mga friendly na torneo';
 
   @override
   String hubEventConfirmTournament(String name) {

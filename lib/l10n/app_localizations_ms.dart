@@ -22079,7 +22079,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Jemput tiga pasukan ke satu kumpulan di stadium sendiri: tiga hari perlawanan dalam satu tetingkap, semua perlawanan persahabatan.';
+      'Jemput pasukan ke kejohanan di stadium sendiri: liga, kumpulan atau kalah mati, semuanya dalam satu tetingkap, semua perlawanan persahabatan.';
 
   @override
   String get ftourHostButton => 'Anjurkan kejohanan';
@@ -22181,9 +22181,44 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Pasukan anda: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Pasukan anda: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Kekerapan';
+
+  @override
+  String get ftourFormatRoundRobin => 'Liga satu pusingan';
+
+  @override
+  String get ftourFormatGroups => 'Kumpulan + kalah mati';
+
+  @override
+  String get ftourFormatKnockout => 'Kalah mati';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Semua pasukan bertemu sekali; kedudukan liga menentukan.';
+
+  @override
+  String get ftourHintGroups =>
+      'Dua kumpulan, kemudian yang terbaik dari setiap kumpulan ke peringkat kalah mati.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Kalah bermakna tersingkir. Perlawanan seri ke masa tambahan dan sepakan penalti.';
+
+  @override
+  String get ftourSides => 'Pasukan';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Hari perlawanan: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Kejohanan persahabatan';
 
   @override
   String hubEventConfirmTournament(String name) {

@@ -22010,7 +22010,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Üç takımı kendi stadyumunuzda bir gruba davet edin: tek pencerede üç maç günü, her maç hazırlık maçı.';
+      'Takımları kendi stadyumunuzda bir turnuvaya davet edin: lig usulü, gruplar ya da eleme, hepsi tek pencerede, her maç hazırlık maçı.';
 
   @override
   String get ftourHostButton => 'Turnuva düzenle';
@@ -22112,9 +22112,44 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Takımınız: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Takımınız: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Sıklık';
+
+  @override
+  String get ftourFormatRoundRobin => 'Lig usulü';
+
+  @override
+  String get ftourFormatGroups => 'Gruplar + eleme';
+
+  @override
+  String get ftourFormatKnockout => 'Tek maç eleme';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Herkes herkesle bir kez oynar; puan tablosu belirler.';
+
+  @override
+  String get ftourHintGroups =>
+      'İki grup, ardından her grubun en iyileri eleme turlarına çıkar.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Kaybeden elenir. Beraberlikte uzatma ve penaltılar oynanır.';
+
+  @override
+  String get ftourSides => 'Takımlar';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Maç günleri: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Hazırlık turnuvaları';
 
   @override
   String hubEventConfirmTournament(String name) {

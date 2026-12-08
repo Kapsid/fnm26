@@ -45,6 +45,12 @@ class _TournamentsTabletLayoutState
     final careerId = widget.careerId;
     final overviewAsync = ref.watch(tournamentsOverviewProvider(careerId));
     final side = standingsTeamOf(ref, careerId);
+    final cupData = ref
+        .watch(friendlyTournamentsProvider(careerId))
+        .valueOrNull;
+    final cups = cupData == null
+        ? const <FriendlyCupEntry>[]
+        : friendlyCupEntries(cupData);
     // The list's heading, with the Senior / U-21 switch under it while a
     // youth side has a championship to show: in the same place whichever
     // side is open.
@@ -102,6 +108,12 @@ class _TournamentsTabletLayoutState
         data: (overview) {
           final mine = TournamentsScreen._mineSpecs(careerId, overview);
           final others = TournamentsScreen._otherSpecs(careerId, overview);
+          _Pick cupPick(FriendlyCupEntry e) => (
+            kind: _PickKind.friendlyCup,
+            conf: null,
+            letter: '${e.series.id}',
+          );
+          final shownCup = cups.where((e) => cupPick(e) == _picked).firstOrNull;
           final shown =
               [
                 ...mine,
@@ -111,13 +123,14 @@ class _TournamentsTabletLayoutState
                 (s) => s.status?.phase == TournamentPhase.live,
                 orElse: () => mine.first,
               );
+          final pickedPick = shownCup == null ? shown.pick : cupPick(shownCup);
           Widget row(_Spec s) => _CompetitionListRow(
             key: Key(
               'competition.${s.pick.kind.name}.'
               '${s.pick.conf?.name ?? s.pick.letter ?? 'world'}',
             ),
             spec: s,
-            selected: s.pick == shown.pick,
+            selected: s.pick == pickedPick,
             onTap: () => _pick(s.pick),
           );
           return Padding(
@@ -141,24 +154,44 @@ class _TournamentsTabletLayoutState
                     for (final s in mine) row(s),
                     _ListLabel(l.tourOtherContinents),
                     for (final s in others) row(s),
+                    // Last of all: the friendly cups he has hosted.
+                    if (cups.isNotEmpty && cupData != null) ...[
+                      _ListLabel(l.standingsFriendlyCups),
+                      for (final e in cups)
+                        FriendlyCupListRow(
+                          key: Key('competition.friendlyCup.${e.series.id}'),
+                          title: '${e.series.name} ${e.latest.year}',
+                          status: friendlyCupStatus(l, cupData, e),
+                          selected: cupPick(e) == pickedPick,
+                          onTap: () => _pick(cupPick(e)),
+                        ),
+                    ],
                   ],
                 ),
               ),
               detail: PanelBox(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _PaneHeader(spec: shown),
-                    Expanded(
-                      child: KeyedSubtree(
-                        // Another competition is another set of tabs: no
-                        // tab index or scroll carried over from the last.
-                        key: ValueKey(shown.pick),
-                        child: _paneBody(l, shown),
+                child: shownCup != null && cupData != null
+                    ? FriendlyCupPane(
+                        key: ValueKey(cupPick(shownCup)),
+                        careerId: careerId,
+                        data: cupData,
+                        entry: shownCup,
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _PaneHeader(spec: shown),
+                          Expanded(
+                            child: KeyedSubtree(
+                              // Another competition is another set of tabs:
+                              // no tab index or scroll carried over from the
+                              // last.
+                              key: ValueKey(shown.pick),
+                              child: _paneBody(l, shown),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
-                ),
               ),
             ),
           );
@@ -187,6 +220,10 @@ class _TournamentsTabletLayoutState
       _PickKind.regional => RegionalCupView(
         careerId: careerId,
         letter: s.pick.letter ?? RegionalCups.gulf.letter,
+      ),
+      // Drawn by [FriendlyCupPane]; never a spec of its own.
+      _PickKind.friendlyCup => MasterDetailPlaceholder(
+        text: l.tourSharedComingSoon,
       ),
     };
   }

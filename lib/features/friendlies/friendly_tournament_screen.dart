@@ -9,15 +9,16 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
-import 'package:fnm/domain/entities/group_standing.dart';
+import 'package:fnm/features/friendlies/friendly_cup_view.dart';
 import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
-/// A friendly tournament's page: its latest edition (the table and the
-/// games, matchday by matchday) and its history, edition by edition.
+/// A friendly tournament's page: its latest edition (its table or groups
+/// and games, or its knockout; see [FriendlyCupView]) and its history,
+/// edition by edition.
 class FriendlyTournamentScreen extends ConsumerWidget {
   const FriendlyTournamentScreen({
     required this.careerId,
@@ -142,49 +143,13 @@ class _Body extends ConsumerWidget {
                   nationName: name,
                   code: code,
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                AppCard(
+                FriendlyCupView(
                   key: FriendlyTournamentScreen.tableKey,
-                  padding: const EdgeInsets.all(AppSpacing.sm + 4),
-                  child: _Table(
-                    careerId: careerId,
-                    table: latest.table,
-                    playerNationId: page.playerNationId,
-                    code: code,
-                    name: name,
-                  ),
+                  edition: latest.edition,
+                  nations: page.nations,
+                  playerNationId: page.playerNationId,
+                  careerId: careerId,
                 ),
-                for (var md = 1; md <= 3; md++) ...[
-                  const SizedBox(height: AppSpacing.md),
-                  Text(
-                    l.matchStageMatchday(md).capsIn(l.localeName),
-                    style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.onSurfaceVariant,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  AppCard(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm + 4,
-                      vertical: AppSpacing.xs,
-                    ),
-                    child: Column(
-                      children: [
-                        for (final f in latest.edition.fixtures)
-                          if (f.matchday == md)
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 4),
-                              child: MatchResultRow(
-                                fixture: f,
-                                code: code,
-                                careerId: careerId,
-                                emphasiseNationId: page.playerNationId,
-                              ),
-                            ),
-                      ],
-                    ),
-                  ),
-                ],
               ],
             ),
             played.isEmpty
@@ -209,13 +174,12 @@ class _Body extends ConsumerWidget {
                                 code: code,
                                 flat: true,
                               ),
-                              const SizedBox(height: AppSpacing.sm),
-                              _Table(
-                                careerId: careerId,
-                                table: r.table,
+                              FriendlyCupView(
+                                edition: r.edition,
+                                nations: page.nations,
                                 playerNationId: page.playerNationId,
-                                code: code,
-                                name: name,
+                                careerId: careerId,
+                                showMatchdays: false,
                               ),
                             ],
                           ),
@@ -267,18 +231,17 @@ class _EditionHead extends StatelessWidget {
       Text(
         winner != null
             ? l.ftourWinner(nationName(winner))
-            : l
-                  .matchStageMatchday(
-                    (record.edition.matchdaysPlayed + 1).clamp(1, 3),
-                  )
-                  .capsIn(l.localeName),
+            : friendlyCupNextRound(l, record.edition).capsIn(l.localeName),
         key: winner != null ? FriendlyTournamentScreen.winnerKey : null,
         style: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w700),
       ),
       if (top != null)
         Text(l.ftourTopScorer(top.name, top.goals), style: muted),
       if (record.playerFinish case final p? when winner != null)
-        Text(l.ftourYourFinish(p), style: muted),
+        Text(
+          l.ftourYourFinish(p, record.edition.plan.size),
+          style: muted,
+        ),
     ];
     final content = Row(
       children: [
@@ -293,125 +256,4 @@ class _EditionHead extends StatelessWidget {
     );
     return flat ? content : AppCard(child: content);
   }
-}
-
-/// An edition's table: position, side, played, goals, difference, points.
-class _Table extends StatelessWidget {
-  const _Table({
-    required this.careerId,
-    required this.table,
-    required this.playerNationId,
-    required this.code,
-    required this.name,
-  });
-
-  final int careerId;
-  final List<GroupStanding> table;
-  final int playerNationId;
-  final String Function(int) code;
-  final String Function(int) name;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final head = AppTypography.labelSmall.copyWith(
-      color: AppColors.onSurfaceVariant,
-    );
-    return Column(
-      children: [
-        Row(
-          children: [
-            const SizedBox(width: 18),
-            const Expanded(child: SizedBox.shrink()),
-            _cell(l.hubTblP, style: head),
-            _cell('', width: 42, style: head),
-            _cell(l.hubTblGd, style: head),
-            _cell(l.hubTblPts, style: head),
-          ],
-        ),
-        for (final (i, s) in table.indexed) _row(i + 1, s),
-      ],
-    );
-  }
-
-  Widget _row(int pos, GroupStanding s) {
-    final isPlayer = s.nationId == playerNationId;
-    final gd = s.goalDifference;
-    return Container(
-      decoration: BoxDecoration(
-        color: isPlayer ? AppColors.surfaceContainerHigh : null,
-        border: BorderDirectional(
-          start: BorderSide(
-            color: pos == 1 ? AppColors.positive : Colors.transparent,
-            width: 3,
-          ),
-          bottom: const BorderSide(color: AppColors.outlineVariant),
-        ),
-      ),
-      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 18,
-            child: Text(
-              '$pos',
-              style: AppTypography.labelSmall.copyWith(
-                color: pos == 1
-                    ? AppColors.positive
-                    : AppColors.onSurfaceVariant,
-              ),
-            ),
-          ),
-          Expanded(
-            child: NationTap(
-              careerId: careerId,
-              nationId: s.nationId,
-              child: Row(
-                children: [
-                  FlagDisc(code(s.nationId), size: 20),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      name(s.nationId),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.bodySmall.copyWith(
-                        fontWeight: isPlayer
-                            ? FontWeight.w700
-                            : FontWeight.w400,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          _cell('${s.played}'),
-          _cell('${s.goalsFor}:${s.goalsAgainst}', width: 42),
-          _cell(gd > 0 ? '+$gd' : '$gd'),
-          _cell('${s.points}', bold: true),
-        ],
-      ),
-    );
-  }
-
-  Widget _cell(
-    String t, {
-    bool bold = false,
-    double width = 30,
-    TextStyle? style,
-  }) => SizedBox(
-    width: width,
-    child: Text(
-      t,
-      textAlign: TextAlign.center,
-      maxLines: 1,
-      style:
-          style ??
-          AppTypography.labelSmall.copyWith(
-            fontWeight: bold ? FontWeight.w800 : FontWeight.w500,
-            fontFeatures: const [FontFeature.tabularFigures()],
-          ),
-    ),
-  );
 }

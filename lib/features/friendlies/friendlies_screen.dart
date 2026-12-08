@@ -15,6 +15,7 @@ import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/nation_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/competition/friendly_cup_format.dart';
 import 'package:fnm/domain/services/competition/friendly_invites.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/profanity/profanity_filter.dart';

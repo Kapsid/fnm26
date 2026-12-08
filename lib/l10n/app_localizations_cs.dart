@@ -22487,7 +22487,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Pozvěte tři týmy do skupiny na vlastním stadionu: tři hrací dny v jednom okně, každý zápas přátelský.';
+      'Pozvěte týmy na turnaj na vlastním stadionu: tabulka, skupiny nebo vyřazovací systém, vše v jednom okně, každý zápas přátelský.';
 
   @override
   String get ftourHostButton => 'Uspořádat turnaj';
@@ -22589,9 +22589,44 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Váš tým: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Váš tým: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Četnost';
+
+  @override
+  String get ftourFormatRoundRobin => 'Každý s každým';
+
+  @override
+  String get ftourFormatGroups => 'Skupiny + vyřazovací fáze';
+
+  @override
+  String get ftourFormatKnockout => 'Vyřazovací systém';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Každý hraje s každým jednou, rozhoduje tabulka.';
+
+  @override
+  String get ftourHintGroups =>
+      'Dvě skupiny, nejlepší z každé postupují do vyřazovací fáze.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Kdo prohraje, končí. Nerozhodný zápas jde do prodloužení a penalt.';
+
+  @override
+  String get ftourSides => 'Týmy';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Hrací dny: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Přátelské turnaje';
 
   @override
   String hubEventConfirmTournament(String name) {

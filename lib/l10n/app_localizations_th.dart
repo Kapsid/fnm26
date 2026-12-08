@@ -21734,7 +21734,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'เชิญสามทีมมาอยู่กลุ่มเดียวกันที่สนามเหย้าของคุณ: สามนัดในช่วงเดียว ทุกนัดเป็นนัดกระชับมิตร';
+      'เชิญทีมต่าง ๆ มาร่วมทัวร์นาเมนต์ที่สนามเหย้าของคุณ: แบบพบกันหมด แบบแบ่งกลุ่ม หรือแบบแพ้คัดออก ทั้งหมดในช่วงเดียว ทุกนัดเป็นนัดกระชับมิตร';
 
   @override
   String get ftourHostButton => 'จัดทัวร์นาเมนต์';
@@ -21835,9 +21835,44 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'ทีมของคุณ: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'ทีมของคุณ: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'ความถี่';
+
+  @override
+  String get ftourFormatRoundRobin => 'พบกันหมด';
+
+  @override
+  String get ftourFormatGroups => 'แบ่งกลุ่ม + น็อกเอาต์';
+
+  @override
+  String get ftourFormatKnockout => 'แพ้คัดออก';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'ทุกทีมพบกันหนึ่งครั้ง ตารางคะแนนเป็นตัวตัดสิน';
+
+  @override
+  String get ftourHintGroups =>
+      'แบ่งสองกลุ่ม แล้วทีมที่ดีที่สุดของแต่ละกลุ่มเข้ารอบน็อกเอาต์';
+
+  @override
+  String get ftourHintKnockout =>
+      'แพ้คือตกรอบ ถ้าเสมอจะต่อเวลาพิเศษและดวลจุดโทษ';
+
+  @override
+  String get ftourSides => 'ทีม';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'วันแข่ง: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'ทัวร์นาเมนต์กระชับมิตร';
 
   @override
   String hubEventConfirmTournament(String name) {

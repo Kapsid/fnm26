@@ -9,6 +9,7 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
+import 'package:fnm/domain/services/competition/friendly_cup_format.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
@@ -319,7 +320,16 @@ abstract final class MatchStage {
         ? FriendlyTournamentLabels.of(f.competitionId)
         : null;
     if (friendlyCup != null) {
-      return (competition: friendlyCup, stage: matchday);
+      return (
+        competition: friendlyCup,
+        stage: switch (FriendlyTournamentLabels.stageOf(f)) {
+          FriendlyCupStage.quarterFinal => l.matchTinyQuarterFinal,
+          FriendlyCupStage.semiFinal => l.matchTinySemiFinal,
+          FriendlyCupStage.thirdPlace => l.matchTinyThirdPlace,
+          FriendlyCupStage.finalMatch => l.matchTinyFinal,
+          _ => matchday,
+        },
+      );
     }
     final regional = RegionalCups.ofRound(round);
     if (regional != null) {
@@ -387,6 +397,17 @@ abstract final class MatchStage {
     return stage == null ? parts.competition : '${parts.competition} · $stage';
   }
 
+  /// A friendly cup game's round: its matchday in a table or a group, its
+  /// knockout round after.
+  static String friendlyCupStage(AppLocalizations l, Fixture f) =>
+      switch (FriendlyTournamentLabels.stageOf(f)) {
+        FriendlyCupStage.quarterFinal => l.resultsStageQuarterFinal,
+        FriendlyCupStage.semiFinal => l.resultsStageSemiFinal,
+        FriendlyCupStage.thirdPlace => l.resultsStageThirdPlace,
+        FriendlyCupStage.finalMatch => l.resultsStageFinal,
+        _ => l.matchStageMatchday(f.matchday),
+      };
+
   static String _label(
     AppLocalizations l,
     Fixture f,
@@ -401,7 +422,7 @@ abstract final class MatchStage {
       final cup = FriendlyTournamentLabels.of(f.competitionId);
       if (cup != null) {
         return '${cup.capsIn(l.localeName)} · '
-            '${l.matchStageMatchday(f.matchday).capsIn(l.localeName)}';
+            '${friendlyCupStage(l, f).capsIn(l.localeName)}';
       }
       return l.resultsStageFriendly.capsIn(l.localeName);
     }

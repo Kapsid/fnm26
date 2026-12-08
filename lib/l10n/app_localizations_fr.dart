@@ -22301,7 +22301,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Invitez trois équipes dans un groupe à domicile : trois journées dans une fenêtre, chaque match est amical.';
+      'Invitez des équipes à un tournoi à domicile : poule unique, groupes ou élimination directe, le tout dans une fenêtre, chaque match est amical.';
 
   @override
   String get ftourHostButton => 'Organiser un tournoi';
@@ -22403,9 +22403,44 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Votre équipe : $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Votre équipe : $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Fréquence';
+
+  @override
+  String get ftourFormatRoundRobin => 'Poule unique';
+
+  @override
+  String get ftourFormatGroups => 'Groupes + élimination';
+
+  @override
+  String get ftourFormatKnockout => 'Élimination directe';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Chacun affronte tous les autres une fois, le classement décide.';
+
+  @override
+  String get ftourHintGroups =>
+      'Deux groupes, puis les meilleurs de chacun en phase à élimination directe.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Qui perd est éliminé. Un match nul va en prolongation puis aux tirs au but.';
+
+  @override
+  String get ftourSides => 'Équipes';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Jours de match : $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Tournois amicaux';
 
   @override
   String hubEventConfirmTournament(String name) {

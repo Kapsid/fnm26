@@ -30,6 +30,7 @@ import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
+import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/federation/sponsors.dart' show Sponsor;
 import 'package:fnm/domain/services/match/attendance.dart';
@@ -1121,7 +1122,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
 
   /// Dismisses the injury overlay and resumes play a man down (only offered
   /// when no substitution can be made — subs spent or an empty bench).
-  bool _isKnockoutFixture(Fixture f) => Rounds.isKnockout(f.round);
+  bool _isKnockoutFixture(Fixture f) =>
+      Rounds.isKnockout(f.round) || FriendlyTournamentLabels.isKnockoutTie(f);
 
   /// The extra-time-and-shootout outcome of a level knockout, or null when the
   /// tie was decided in 90 minutes (or isn't a knockout). Extra time is the

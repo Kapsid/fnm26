@@ -236,6 +236,7 @@ extension SeasonCycle on SeasonService {
     await _progressNationsLeague(careerId);
     await _progressFinalissima(careerId);
     await _progressRegionalCups(careerId);
+    await _progressFriendlyCups(careerId);
   }
 
   /// Draws World Cup qualifying once the cycle reaches it.

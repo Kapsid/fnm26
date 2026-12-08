@@ -22544,7 +22544,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Invită trei echipe într-o grupă pe stadionul tău: trei etape într-o fereastră, fiecare meci amical.';
+      'Invită echipe la un turneu pe stadionul tău: clasament, grupe sau eliminare directă, totul într-o fereastră, fiecare meci amical.';
 
   @override
   String get ftourHostButton => 'Organizează un turneu';
@@ -22647,9 +22647,44 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Echipa ta: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Echipa ta: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Frecvență';
+
+  @override
+  String get ftourFormatRoundRobin => 'Fiecare cu fiecare';
+
+  @override
+  String get ftourFormatGroups => 'Grupe + eliminare';
+
+  @override
+  String get ftourFormatKnockout => 'Eliminare directă';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Fiecare joacă o dată cu fiecare; decide clasamentul.';
+
+  @override
+  String get ftourHintGroups =>
+      'Două grupe, apoi cele mai bune din fiecare merg în faza eliminatorie.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Cine pierde iese. La egalitate urmează prelungiri și lovituri de departajare.';
+
+  @override
+  String get ftourSides => 'Echipe';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Zile de meci: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Turnee amicale';
 
   @override
   String hubEventConfirmTournament(String name) {

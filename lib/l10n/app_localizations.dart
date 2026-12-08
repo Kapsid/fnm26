@@ -33817,7 +33817,7 @@ abstract class AppLocalizations {
   /// Friendlies screen: what hosting a friendly tournament means.
   ///
   /// In en, this message translates to:
-  /// **'Invite three sides to a group at your home ground: three matchdays in one window, every game a friendly.'**
+  /// **'Invite sides to a cup at your home ground: a table, groups or a knockout, all in one window, every game a friendly.'**
   String get ftourHostIntro;
 
   /// Friendlies screen: button that opens the sheet to create a friendly tournament.
@@ -33898,7 +33898,7 @@ abstract class AppLocalizations {
   /// **'Window'**
   String get ftourWindow;
 
-  /// Friendly tournament sheet: label of the one-off / recurring choice.
+  /// Friendly tournament sheet: label of the cup's format choice (round robin, groups, knockout).
   ///
   /// In en, this message translates to:
   /// **'Format'**
@@ -33934,7 +33934,7 @@ abstract class AppLocalizations {
   /// **'Any'**
   String get ftourAnyContinent;
 
-  /// Friendly tournament sheet: the four sides taking part.
+  /// Friendly tournament sheet: the sides taking part.
   ///
   /// In en, this message translates to:
   /// **'Field'**
@@ -34000,11 +34000,71 @@ abstract class AppLocalizations {
   /// **'Top scorer: {player} ({goals})'**
   String ftourTopScorer(String player, int goals);
 
-  /// Friendly tournament page: the manager's side's place in a four-team table.
+  /// Friendly tournament page: the manager's side's place in the cup and how many sides it had (e.g. 'Your side: 3/8').
   ///
   /// In en, this message translates to:
-  /// **'Your side: {position}/4'**
-  String ftourYourFinish(int position);
+  /// **'Your side: {position}/{size}'**
+  String ftourYourFinish(int position, int size);
+
+  /// Friendly tournament sheet: label of the one-off / every two years / every four years choice.
+  ///
+  /// In en, this message translates to:
+  /// **'How often'**
+  String get ftourRhythm;
+
+  /// Friendly tournament sheet: format chip, a single table where every side plays every other once.
+  ///
+  /// In en, this message translates to:
+  /// **'Round robin'**
+  String get ftourFormatRoundRobin;
+
+  /// Friendly tournament sheet: format chip, two groups then semi-finals (or straight to the final) and a final.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups + knockout'**
+  String get ftourFormatGroups;
+
+  /// Friendly tournament sheet: format chip, a knockout from the first game.
+  ///
+  /// In en, this message translates to:
+  /// **'Knockout'**
+  String get ftourFormatKnockout;
+
+  /// Friendly tournament sheet: one line under the format chips explaining the round robin.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone plays everyone once; the table decides.'**
+  String get ftourHintRoundRobin;
+
+  /// Friendly tournament sheet: one line under the format chips explaining groups then a knockout.
+  ///
+  /// In en, this message translates to:
+  /// **'Two groups, then the best of each into a knockout.'**
+  String get ftourHintGroups;
+
+  /// Friendly tournament sheet: one line under the format chips explaining the knockout.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose and you are out. A level game goes to extra time and penalties.'**
+  String get ftourHintKnockout;
+
+  /// Friendly tournament sheet: label of the choice of how many sides take part (the chips are bare numbers).
+  ///
+  /// In en, this message translates to:
+  /// **'Sides'**
+  String get ftourSides;
+
+  /// Friendly tournament sheet: the days of the window month the cup's games fall on, e.g. 'Match days: 8, 11, 14'.
+  ///
+  /// In en, this message translates to:
+  /// **'Match days: {days}'**
+  String ftourMatchDays(String days);
+
+  /// Standings screen: heading of the section at the bottom listing the manager's friendly cups.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendly cups'**
+  String get standingsFriendlyCups;
 
   /// Hub action: confirm the due edition of the manager's friendly tournament (name is the cup's name).
   ///

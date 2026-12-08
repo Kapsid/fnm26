@@ -22224,7 +22224,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Προσκαλέστε τρεις ομάδες σε όμιλο στο γήπεδό σας: τρεις αγωνιστικές σε ένα παράθυρο, όλοι οι αγώνες φιλικοί.';
+      'Προσκαλέστε ομάδες σε τουρνουά στο γήπεδό σας: βαθμολογία, όμιλοι ή νοκ άουτ, όλα σε ένα παράθυρο, όλοι οι αγώνες φιλικοί.';
 
   @override
   String get ftourHostButton => 'Διοργάνωση τουρνουά';
@@ -22327,9 +22327,44 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Η ομάδα σας: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Η ομάδα σας: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Συχνότητα';
+
+  @override
+  String get ftourFormatRoundRobin => 'Όλοι με όλους';
+
+  @override
+  String get ftourFormatGroups => 'Όμιλοι + νοκ άουτ';
+
+  @override
+  String get ftourFormatKnockout => 'Νοκ άουτ';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Όλοι παίζουν με όλους μία φορά· αποφασίζει η βαθμολογία.';
+
+  @override
+  String get ftourHintGroups =>
+      'Δύο όμιλοι, μετά οι καλύτεροι κάθε ομίλου περνούν στη φάση νοκ άουτ.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Όποιος χάνει αποκλείεται. Η ισοπαλία οδηγεί σε παράταση και πέναλτι.';
+
+  @override
+  String get ftourSides => 'Ομάδες';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Ημέρες αγώνων: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Φιλικά τουρνουά';
 
   @override
   String hubEventConfirmTournament(String name) {

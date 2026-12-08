@@ -22210,7 +22210,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Nodig drie landen uit voor een groep in je eigen stadion: drie speelrondes in één interlandperiode, elke wedstrijd een oefenduel.';
+      'Nodig landen uit voor een toernooi in je eigen stadion: halve competitie, groepen of knock-out, alles in één interlandperiode, elke wedstrijd een oefenduel.';
 
   @override
   String get ftourHostButton => 'Toernooi organiseren';
@@ -22312,9 +22312,44 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Jouw ploeg: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Jouw ploeg: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Ritme';
+
+  @override
+  String get ftourFormatRoundRobin => 'Halve competitie';
+
+  @override
+  String get ftourFormatGroups => 'Groepen + knock-out';
+
+  @override
+  String get ftourFormatKnockout => 'Knock-out';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Iedereen speelt één keer tegen iedereen; de stand beslist.';
+
+  @override
+  String get ftourHintGroups =>
+      'Twee groepen, daarna gaan de besten van elke groep door naar de knock-outfase.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Wie verliest, ligt eruit. Een gelijkspel gaat naar verlenging en strafschoppen.';
+
+  @override
+  String get ftourSides => 'Landen';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Speeldagen: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Oefentoernooien';
 
   @override
   String hubEventConfirmTournament(String name) {

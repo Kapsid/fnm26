@@ -946,13 +946,29 @@ class DriftCompetitionRepository implements CompetitionRepository {
             edition: Value(seriesId),
           ),
         );
+    await addFriendlyTournamentGames(
+      careerId: careerId,
+      competitionId: compId,
+      games: games,
+    );
+    return compId;
+  }
+
+  @override
+  Future<void> addFriendlyTournamentGames({
+    required int careerId,
+    required int competitionId,
+    required List<({DateTime date, int matchday, int homeId, int awayId})>
+    games,
+  }) async {
+    if (games.isEmpty) return;
     await _db.batch((b) {
       for (final g in games) {
         b.insert(
           _db.fixtures,
           FixturesCompanion.insert(
             careerId: careerId,
-            competitionId: compId,
+            competitionId: competitionId,
             matchday: g.matchday,
             date: g.date,
             homeNationId: g.homeId,
@@ -962,7 +978,6 @@ class DriftCompetitionRepository implements CompetitionRepository {
         );
       }
     });
-    return compId;
   }
 
   @override
