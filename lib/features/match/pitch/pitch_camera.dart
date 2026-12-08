@@ -13,18 +13,31 @@ import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
 
 /// How close the Pitch view's camera sits: 1x (the whole ground, the
-/// view's own framing), 1.5x or 2x, on a phone and on a tablet alike, as
-/// the view's key and Settings say (owner, 2026-12: a tablet's levels had
-/// been 1x, 1.25x and 1.5x under the same labels). Ported from the owner's
-/// other project's zoom levels. Above 1x the camera follows the ball
-/// ([CameraDirector]); at any level it pushes in a touch on a dangerous
-/// attack ([CameraDirector.maxPush]).
+/// view's own framing), 2x or 3x, on a phone and on a tablet alike, as
+/// the view's key and Settings say (owner, 2026-12: "three zooms, 1x, 2x
+/// and now 3x too"; the earlier 1.5x level is retired, and a device that
+/// remembered it reads as 2x, see [fromStored]). Above 1x the camera
+/// follows the ball ([CameraDirector]); at any level it pushes in a touch
+/// on a dangerous attack ([CameraDirector.maxPush]).
 enum PitchZoom {
   x1(1),
-  x15(1.5),
-  x2(2);
+  x2(2),
+  x3(3);
 
   const PitchZoom(this.phone);
+
+  /// The level after this one, round again: 1x, 2x, 3x, 1x.
+  PitchZoom get next => values[(index + 1) % values.length];
+
+  /// The level a stored [name] reads as: its own; the retired 1.5x
+  /// level as 2x, its nearest; anything else unknown (or nothing) as
+  /// null, for the caller's own fallback.
+  static PitchZoom? fromStored(String? name) {
+    for (final z in values) {
+      if (z.name == name) return z;
+    }
+    return name == 'x15' ? x2 : null;
+  }
 
   /// The magnification, on a phone and on a tablet alike (the level's
   /// label: [label]).
@@ -46,9 +59,9 @@ enum PitchZoom {
     'th',
   };
 
-  /// The level as the view's panel and Settings show it: "1.5\u00D7" ("1,5\u00D7"
-  /// where [languageCode] writes a decimal comma), kept left to right in
-  /// a right-to-left language.
+  /// The level as the view's panel and Settings show it: "2\u00D7" (a
+  /// fractional level written with a decimal comma where [languageCode]
+  /// writes one), kept left to right in a right-to-left language.
   String label(String languageCode) {
     final n = phone == phone.roundToDouble()
         ? phone.toStringAsFixed(0)
@@ -89,6 +102,16 @@ class ZoomCamera extends ChangeNotifier {
   /// The share of the visible window the ball may wander from the focus
   /// before the camera follows.
   static const double deadZone = 0.08;
+
+  /// The share of the visible window kept clear round the point [step]
+  /// is told to [keep] in frame (the ball): never nearer an edge than
+  /// this, however the spring lags.
+  static const double keepMargin = 0.1;
+
+  /// How much stiffer the focus spring is at [scale]: as it is up to 2x,
+  /// then in step with the closer window (1.5 times at 3x), so a narrow
+  /// window keeps up with play.
+  static double stiffnessAt(double scale) => math.max(1, scale / 2);
 
   /// The standard framing's size.
   Size get viewport => _viewport;
@@ -163,13 +186,16 @@ class ZoomCamera extends ChangeNotifier {
   /// Moves the camera on by [dt] seconds toward [target] (a point of the
   /// standard framing) at [targetScale]. With [snap] it goes straight
   /// there (a cut, a seek); with [instantZoom] the scale does (reduced
-  /// motion). Returns whether it is still moving.
+  /// motion). [keep] (the ball) is held inside the window, [keepMargin]
+  /// clear of its edges, as far as the frame and [bounds] allow. Returns
+  /// whether it is still moving.
   bool step(
     double dt,
     Offset target,
     double targetScale, {
     bool snap = false,
     bool instantZoom = false,
+    Offset? keep,
   }) {
     if (_viewport.isEmpty) return false;
     final oldF = _focus, oldS = _scale;
@@ -198,7 +224,8 @@ class ZoomCamera extends ChangeNotifier {
       // Back to the standard framing: straight for the centre.
       if (targetScale == 1) _aim = _viewport.center(Offset.zero);
       // The spring, critically damped: it settles without overshoot.
-      const wx = springX, wy = springY;
+      final k = stiffnessAt(_scale);
+      final wx = springX * k, wy = springY * k;
       _vx += (wx * wx * (_aim.dx - _focus.dx) - 2 * wx * _vx) * d;
       _vy += (wy * wy * (_aim.dy - _focus.dy) - 2 * wy * _vy) * d;
       final free = Offset(_focus.dx + _vx * d, _focus.dy + _vy * d);
@@ -212,6 +239,12 @@ class ZoomCamera extends ChangeNotifier {
         _vx = _vy = 0;
       }
     }
+    if (keep != null && _scale > 1) {
+      final held = _keepInFrame(_focus, keep, _scale);
+      if (held.dx != _focus.dx) _vx = 0;
+      if (held.dy != _focus.dy) _vy = 0;
+      _focus = held;
+    }
     if (_scale == 1) {
       _focus = _aim = _viewport.center(Offset.zero);
       _vx = _vy = 0;
@@ -219,6 +252,21 @@ class ZoomCamera extends ChangeNotifier {
     final moved = _focus != oldF || _scale != oldS;
     if (moved) notifyListeners();
     return _scale != targetScale || _focus != _aim;
+  }
+
+  /// [f] moved as little as it must for the window at [s] to hold [p]
+  /// [keepMargin] clear of its edges, then kept in the frame and the
+  /// bounds ([clampFocus]).
+  Offset _keepInFrame(Offset f, Offset p, double s) {
+    final hx = _viewport.width / 2 / s, hy = _viewport.height / 2 / s;
+    final ax = hx * (1 - 2 * keepMargin), ay = hy * (1 - 2 * keepMargin);
+    final x = p.dx > f.dx + ax
+        ? p.dx - ax
+        : (p.dx < f.dx - ax ? p.dx + ax : f.dx);
+    final y = p.dy > f.dy + ay
+        ? p.dy - ay
+        : (p.dy < f.dy - ay ? p.dy + ay : f.dy);
+    return clampFocus(Offset(x, y), s);
   }
 
   /// Where the standard framing's point [p] is drawn.
@@ -344,6 +392,14 @@ class CameraDirector {
     }
     for (final c in script.resets) {
       if (c > lo && c <= hi) return true;
+    }
+    return false;
+  }
+
+  /// Whether the camera is on the scorer after a goal at [t].
+  bool celebrating(double t) {
+    for (final c in _celebrations) {
+      if (t >= c.from && t < c.to && c.scorer != null) return true;
     }
     return false;
   }

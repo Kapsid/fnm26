@@ -64,6 +64,7 @@ class StadiumPainter extends CustomPainter {
     this.dressing = MatchDressing.none,
     this.sponsors = const [],
     this.standShadow = true,
+    this.goals = true,
   }) : look = SceneLook.at(light);
 
   final StadiumSpec spec;
@@ -85,6 +86,29 @@ class StadiumPainter extends CustomPainter {
   /// bakes its looks without it and lays it over them itself
   /// ([paintStandShadow]), moved with the sun minute by minute.
   final bool standShadow;
+
+  /// Whether the goals (their nets and frames) are drawn. The Pitch view
+  /// bakes its looks without them, the frames' shadows alone, and draws
+  /// each goal live over them: the classic goal as baked here
+  /// ([paintGoal]) or the immersive one (`GoalNetPainter`: a mesh that
+  /// ripples and a frame that shakes). Either way a change of view never
+  /// bakes the ground again.
+  final bool goals;
+
+  /// The [left] goal (or the right one) as the looks draw it, without its
+  /// shadow, graded as they grade it: for the classic view's live goal.
+  void paintGoal(Canvas canvas, {required bool left}) {
+    final half = Color.lerp(const Color(0xFFFFFFFF), look.grade, 0.45)!;
+    final graded = half != const Color(0xFFFFFFFF);
+    if (graded) {
+      canvas.saveLayer(
+        null,
+        Paint()..colorFilter = ColorFilter.mode(half, BlendMode.modulate),
+      );
+    }
+    _goal(canvas, left: left, shadow: false);
+    if (graded) canvas.restore();
+  }
 
   // --- The ground's plan, in metres -----------------------------------------
 
@@ -1690,7 +1714,7 @@ class StadiumPainter extends CustomPainter {
     GoalStyle.oldGround => const [(0, PitchDims.crossbarHeight), (1.3, 0)],
   };
 
-  void _goal(Canvas canvas, {required bool left}) {
+  void _goal(Canvas canvas, {required bool left, bool shadow = true}) {
     const w = PitchDims.width, half = PitchDims.goalHalfWidth;
     const bar = PitchDims.crossbarHeight;
     final style = spec.goalStyle;
@@ -1722,10 +1746,13 @@ class StadiumPainter extends CustomPainter {
             0.55 *
             shadows.sunLength.clamp(0.6, 1.6));
     final feet = [_p(x0, yf), _p(x0, yn)];
-    canvas.drawPath(
-      _poly([feet[0], feet[0] + fall, feet[1] + fall, feet[1]], close: false),
-      shade,
-    );
+    if (shadow) {
+      canvas.drawPath(
+        _poly([feet[0], feet[0] + fall, feet[1] + fall, feet[1]], close: false),
+        shade,
+      );
+    }
+    if (!goals) return;
     final net = Paint()..color = Colors.white.withValues(alpha: 0.07);
     // A fine mesh: the same rows and columns the moving net is drawn in
     // (`NetMesh`), so a ripple moves the lines the net already shows.

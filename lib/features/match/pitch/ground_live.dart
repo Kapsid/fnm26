@@ -114,8 +114,15 @@ class GroundLive extends ChangeNotifier {
   /// when a net stays as it hangs.
   NetHit? get net => still ? null : NetRipples.activeAt(nets, t);
 
+  /// Every time the picture's ball strikes a post or the bar (see
+  /// [NetRipples.frameHitsOf]).
+  List<FrameHit> frameHits = const [];
+
+  /// The frame shaking now, if any: none with reduced motion on ([still]).
+  FrameHit? get frame => still ? null : NetRipples.frameAt(frameHits, t);
+
   /// Reduced motion (the platform's accessibility setting): the nets do
-  /// not move.
+  /// not move, nor the frames shake.
   bool still = false;
 
   /// Ticks every frame a net moves, and once as it comes to rest: the
@@ -227,7 +234,7 @@ class GroundLive extends ChangeNotifier {
   }
 
   void _refresh({bool force = false}) {
-    final moving = net != null;
+    final moving = net != null || frame != null;
     if (moving || _netMoving) _netPing.ping();
     _netMoving = moving;
     final since = sinceGoal;

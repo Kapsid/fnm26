@@ -183,8 +183,8 @@ void main() {
     });
 
     test('a struck net bulges out, swings back and settles', () {
-      // About a second all told (the owner's 0.8 to 1.2 s).
-      expect(NetRipples.duration, inInclusiveRange(0.8, 1.2));
+      // A damped spring of under a second (the owner's 0.6 to 1 s).
+      expect(NetRipples.duration, inInclusiveRange(0.6, 1.0));
       expect(NetRipples.envelope(0), 0);
       // Out to its full bulge within an eighth of a second...
       expect(NetRipples.envelope(0.13), greaterThan(0.95));
@@ -192,11 +192,11 @@ void main() {
         expect(NetRipples.envelope(tau), lessThanOrEqualTo(1.0001));
       }
       // ...back past its rest...
-      expect(NetRipples.envelope(0.5), lessThan(-0.2));
+      expect(NetRipples.envelope(0.4), lessThan(-0.2));
       // ...each swing smaller than the last, and still at the end.
       expect(
-        NetRipples.envelope(0.85).abs(),
-        lessThan(NetRipples.envelope(0.5).abs()),
+        NetRipples.envelope(0.8).abs(),
+        lessThan(NetRipples.envelope(0.4).abs()),
       );
       expect(
         NetRipples.envelope(NetRipples.duration - 0.02).abs(),

@@ -400,10 +400,10 @@ void main() {
       final r0 = ActorsPainter.tokenRadiusFor(size);
       final pill = FigureLayer.pillSizeFor(r0);
       expect(pill, inInclusiveRange(6, 11));
-      // The names: the same on the screen at 1x, 1.5x and 2x, whatever the
+      // The names: the same on the screen at 1x, 2x and 3x, whatever the
       // men's size.
       final at1 = ActorsPainter.nameSizeAt(size, 1);
-      for (final z in [1.25, 1.5, 2.0, 2.25]) {
+      for (final z in [1.25, 1.5, 2.0, 2.25, 3.0, 3.25]) {
         expect(
           ActorsPainter.nameSizeAt(size, z) * z,
           closeTo(at1, 0.1),

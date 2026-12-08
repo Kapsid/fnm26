@@ -7,7 +7,7 @@
 /// small icon button in the picture's bottom corner (clear of the score
 /// and of most of play) that opens a small flat panel with the view style
 /// (Classic or Immersive: [PitchViewStyle]) and, in the immersive view
-/// only, the zoom level (1x, 1.5x, 2x: [PitchZoom]) and the players' look
+/// only, the zoom level (1x, 2x, 3x: [PitchZoom]) and the players' look
 /// (figures or shirts: [PitchPlayers]; the classic view is always shirts). Each choice is saved as the Settings one
 /// is, and the camera eases to a new level.
 library;

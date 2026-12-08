@@ -246,6 +246,7 @@ class PitchStadiumBaker {
     PitchLight light, {
     ui.Image? flag,
     double pixelRatio = 1,
+    bool goals = true,
   }) {
     final sw = Stopwatch()..start();
     final recorder = ui.PictureRecorder();
@@ -260,6 +261,8 @@ class PitchStadiumBaker {
       // The view lays the far stand's shadow over the looks itself, moved
       // with the sun (see `PitchMatchView`).
       standShadow: false,
+      // The immersive view draws its goals live (see `GoalNetPainter`).
+      goals: goals,
     ).paint(canvas, size);
     final picture = recorder.endRecording();
     lastRecordMs = sw.elapsedMicroseconds / 1000;
@@ -421,11 +424,9 @@ class PitchZoomStore {
     if (prefs.containsKey(kLegacyPitchViewStylePrefsKey)) {
       await prefs.remove(kLegacyPitchViewStylePrefsKey);
     }
-    final saved = prefs.getString(kPitchZoomPrefsKey);
-    for (final z in PitchZoom.values) {
-      if (z.name == saved) return z;
-    }
-    return PitchZoom.x1;
+    // The retired 1.5x reads as 2x; anything else unknown as 1x.
+    return PitchZoom.fromStored(prefs.getString(kPitchZoomPrefsKey)) ??
+        PitchZoom.x1;
   }
 
   Future<void> save(PitchZoom zoom) async {

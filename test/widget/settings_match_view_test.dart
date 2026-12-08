@@ -5,7 +5,7 @@
 
 /// The Settings Match view section (owner, 2026-12-04: "zoom and
 /// players/shirts directly in Settings"): the 2D match's view style
-/// (Classic, the default, or Immersive), its zoom (1x, 1.5x, 2x: in the
+/// (Classic, the default, or Immersive), its zoom (1x, 2x, 3x: in the
 /// immersive view only) and its players (figures or shirts: likewise in the
 /// immersive view only, the classic one always shirts), on the phone and
 /// the tablet, in step with the match screen's own view panel: each

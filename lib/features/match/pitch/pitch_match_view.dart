@@ -23,6 +23,7 @@ import 'package:fnm/domain/services/match/stadium/daylight.dart';
 import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/features/match/pitch/actors_painter.dart';
 import 'package:fnm/features/match/pitch/confetti_painter.dart';
+import 'package:fnm/features/match/pitch/goal_net_painter.dart';
 import 'package:fnm/features/match/pitch/ground_live.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_camera.dart';
@@ -60,10 +61,12 @@ import 'package:fnm/features/match/pitch/weather_painter.dart';
 /// picture and nothing more: the camera never moves, and the men are
 /// always shirt tokens, whatever the players' look. The
 /// [PitchViewStyle.immersive] view draws the men as that look sets (the
-/// figures to the goals' scale, or shirts) and lets the camera work: the 1.5x and 2x levels move and enlarge the same
-/// picture ([ZoomCamera], directed by [CameraDirector]) after the ball, its
-/// window always inside the baked frame and the ground baked sharper for
-/// it; at any level the camera pushes in a touch on a dangerous attack;
+/// figures to the goals' scale, or shirts) and lets the camera work: the
+/// 2x and 3x levels move and enlarge the same picture ([ZoomCamera],
+/// directed by [CameraDirector]) after the ball, its window always inside
+/// the baked frame (the ball always inside the window) and the ground
+/// baked sharper for it; the goals are drawn live over it, sharp at any
+/// level, their nets rippling after a goal; at any level the camera pushes in a touch on a dangerous attack;
 /// the numbers and names keep their size on the screen at any zoom. The
 /// weather, the video referee's caption and the confetti stay on the
 /// screen, outside the camera.
@@ -271,6 +274,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     _live
       ..setScore(widget.score, at: _seconds)
       ..nets = NetRipples.of(widget.script)
+      ..frameHits = NetRipples.frameHitsOf(widget.script)
       ..chances = _chancesOf(widget.script)
       ..atmosphere = widget.atmosphere ?? 0.5;
     widget.clock.addListener(_onClock);
@@ -323,6 +327,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       _cameraClock = double.nan;
       _live
         ..nets = NetRipples.of(widget.script)
+        ..frameHits = NetRipples.frameHitsOf(widget.script)
         ..chances = _chancesOf(widget.script);
       _penalty?.dispose();
       _penalty = _penaltyFor(widget.script);
@@ -427,15 +432,22 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     final director = _director ??= CameraDirector(widget.script);
     var scale = 1.0;
     var target = size.center(Offset.zero);
+    Offset? keep;
     final closeUp = _closeUp;
     final level = _zoom.magFor(size);
     if (!closeUp && (_follows || level > 1)) {
       final shot = director.shotAt(t, level: level);
       // Reduced motion: the level alone, never a push.
       scale = _still ? level : shot.scale;
-      target = PitchMatchView.projectionFor(
-        size,
-      ).toScreen(shot.aim.x, shot.aim.y);
+      final projection = PitchMatchView.projectionFor(size);
+      target = projection.toScreen(shot.aim.x, shot.aim.y);
+      // The ball itself never leaves the window, however close it is
+      // (3x) and however fast play goes; not while the camera is on the
+      // scorer after a goal.
+      if (widget.script.ballPhases.isNotEmpty && !director.celebrating(t)) {
+        final (ball, height) = widget.script.ballAt(t);
+        keep = projection.toScreenOpen(ball.x, ball.y, height);
+      }
     }
     final last = _cameraClock;
     _cameraClock = t;
@@ -448,6 +460,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       scale,
       snap: jump || last.isNaN,
       instantZoom: _still || closeUp,
+      keep: keep,
     );
     if (!moving && !widget.clock.playing) _cameraTicker.stop();
   }
@@ -472,11 +485,22 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
 
   /// The pixel ratio the ground is baked at for a [size] picture: the
   /// screen's at 1x, and above it as much sharper as the camera enlarges
-  /// it (its push-in too), up to 3.
-  double _bakeRatio(double dpr, Size size) {
-    final level = _zoom.magFor(size);
+  /// it (its push-in too), up to 3 (4 at 3x), and never wider than
+  /// [maxBakeWidth] pixels (three looks of it are held at once).
+  double _bakeRatio(double dpr, Size size) =>
+      bakeRatioFor(dpr, size, _zoom.magFor(size));
+
+  /// The widest a baked look may be, in pixels.
+  static const double maxBakeWidth = 4096;
+
+  /// [_bakeRatio] for a [level] (for tests).
+  @visibleForTesting
+  static double bakeRatioFor(double dpr, Size size, double level) {
     if (level <= 1) return dpr;
-    return math.min(dpr * (level + CameraDirector.maxPush), math.max(dpr, 3));
+    final cap = math.max(dpr, level >= 3 ? 4.0 : 3.0);
+    final want = math.min(dpr * (level + CameraDirector.maxPush), cap);
+    if (size.width <= 0) return want;
+    return math.max(dpr, math.min(want, maxBakeWidth / size.width));
   }
 
   /// Starts a bake for [size] if the ground is not baked for it yet.
@@ -535,6 +559,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
         StadiumLooks.keyLight(mode),
         flag: flag,
         pixelRatio: want.dpr,
+        // The goals are drawn live over the looks ([_netLayer]).
+        goals: false,
       );
       debugBakeTimes.add((
         recordMs: baker.lastRecordMs,
@@ -650,22 +676,38 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   /// The nets the ball settles in: none with reduced motion on.
   List<NetHit> get _netsShown => _live.still ? const [] : _live.nets;
 
-  final Map<(bool, Offset), NetRipplePainter> _netPainters = {};
+  final Map<(bool, Offset, bool, PitchStadium), CustomPainter> _netPainters =
+      {};
 
-  /// The [left] goal's net, moving in a layer of its own the size of the
-  /// goal (see [NetRipplePainter]): a ripple repaints nothing else.
+  /// The [left] goal, in a layer of its own the size of the goal (the
+  /// looks are baked without their goals): in the immersive view the goal
+  /// drawn live ([GoalNetPainter]: a mesh net rippling, the frame
+  /// shaking), in the classic one the simple goal as it always was, its
+  /// net rippling over it ([ClassicGoalPainter]). Either repaints nothing
+  /// else, and only while it moves or the light steps on.
   Widget _netLayer(Size drawSize, {required bool left}) {
     final region = NetRipples.regionOf(
       PitchMatchView.projectionFor(drawSize),
       widget.stadium.spec.goalStyle,
       left: left,
     );
-    final key = (left, region.topLeft);
-    final painter = _netPainters[key] ??= NetRipplePainter(
-      _live,
-      left: left,
-      origin: region.topLeft,
-    );
+    final immersive = !_classic;
+    final key = (left, region.topLeft, immersive, widget.stadium);
+    final painter = _netPainters[key] ??= immersive
+        ? GoalNetPainter(
+            _live,
+            left: left,
+            origin: region.topLeft,
+            light: _light,
+            gold: widget.stadium.dressing.isFinal,
+          )
+        : ClassicGoalPainter(
+            _live,
+            left: left,
+            origin: region.topLeft,
+            light: _light,
+            stadium: widget.stadium,
+          );
     if (_netPainters.length > 4) {
       _netPainters.removeWhere((k, _) => k != key && k.$1 == left);
     }

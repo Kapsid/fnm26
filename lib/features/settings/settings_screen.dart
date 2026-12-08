@@ -246,7 +246,7 @@ class _SoundHapticsCard extends ConsumerWidget {
 /// The Match view section: how the 2D match is drawn. The view style
 /// ([PitchViewStyle]: Classic, the whole pitch with readable men, the
 /// default; or Immersive, true-scale men and a camera after the ball),
-/// and, in the immersive view only, the zoom ([PitchZoom]: 1x, 1.5x or 2x)
+/// and, in the immersive view only, the zoom ([PitchZoom]: 1x, 2x or 3x)
 /// and the players' look ([PitchPlayers]: running figures or shirts; the
 /// classic view always draws shirts). The match
 /// screen's view panel (`PitchViewButton`) sets the same, and both read

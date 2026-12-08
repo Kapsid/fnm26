@@ -17,7 +17,7 @@ import '../helpers/seeded_save.dart';
 
 /// The live Pitch view's own view key: a small button on the picture that
 /// opens a flat panel with Classic or Immersive (Classic by default), the
-/// zoom (1x, 1.5x, 2x) and figures or shirts in the immersive view only,
+/// zoom (1x, 2x, 3x) and figures or shirts in the immersive view only,
 /// on a phone and a tablet, in English and in Arabic (right to left).
 Future<SeededSave> _open(
   WidgetTester tester, {

@@ -61,6 +61,49 @@ class NetHit {
   int get hashCode => Object.hash(t, left, y, z, side, until);
 }
 
+/// The ball striking a goal's frame: a post or the crossbar. The frame
+/// shakes, briefly; the net stays still.
+@immutable
+class FrameHit {
+  const FrameHit({
+    required this.t,
+    required this.left,
+    required this.y,
+    required this.z,
+    required this.bar,
+    this.until = double.infinity,
+  });
+
+  /// The screen second the ball strikes it.
+  final double t;
+
+  /// The left-hand goal (x = 0) or the right-hand one.
+  final bool left;
+
+  /// Where across the pitch (metres) and how high it strikes.
+  final double y;
+  final double z;
+
+  /// The crossbar (else a post).
+  final bool bar;
+
+  /// The screen second the picture cuts away (the shake stops there).
+  final double until;
+
+  @override
+  bool operator ==(Object other) =>
+      other is FrameHit &&
+      other.t == t &&
+      other.left == left &&
+      other.y == y &&
+      other.z == z &&
+      other.bar == bar &&
+      other.until == until;
+
+  @override
+  int get hashCode => Object.hash(t, left, y, z, bar, until);
+}
+
 /// The nets the picture's ball strikes, read off its flights, and the nets
 /// drawn moving: bulged out where the ball struck, a damped wave running
 /// back through the mesh and settling within [duration]. Everything
@@ -70,11 +113,17 @@ class NetHit {
 /// flight stops short of the line, or crosses it over the bar), so it
 /// ripples nothing.
 abstract final class NetRipples {
-  /// How long a net moves after it is struck, in seconds.
-  static const double duration = 1.1;
+  /// How long a net moves after it is struck, in seconds (owner, 2026-12:
+  /// a damped spring of 0.6 to 1 s).
+  static const double duration = 0.95;
 
-  /// The wave: how fast it swings (radians a second) and dies away.
-  static const double _swing = 9, _decay = 4;
+  /// The spring: how fast it swings (radians a second) and dies away.
+  static const double _swing = 11, _decay = 4.2;
+
+  /// How fast the ripple runs out through the mesh from where the ball
+  /// struck (metres a second), and how far round it the bulge reaches
+  /// (metres: the bulge's own width, the ripple dying away beyond it).
+  static const double waveSpeed = 5, spread = 1.5;
 
   /// How far wide of a post a shot may cross the line and still brush the
   /// side netting.
@@ -164,6 +213,88 @@ abstract final class NetRipples {
     // Eased to nothing over the last fifth, so it never stops with a jerk.
     final tail = ((duration - tau) / (duration * 0.2)).clamp(0.0, 1.0);
     return wave * (tail * tail * (3 - 2 * tail));
+  }
+
+  /// How far out the net stands [r] metres from where the ball struck it,
+  /// [tau] seconds after, as a share of its amplitude: the spring
+  /// ([envelope]) reaching each point as the ripple runs out to it at
+  /// [waveSpeed], smaller the further out it gets. Greatest at the point
+  /// struck, back at rest everywhere by [duration].
+  static double displacement(double r, double tau) {
+    final local = tau - r / waveSpeed;
+    if (local <= 0 || tau >= duration) return 0;
+    final q = r / spread;
+    final fall = math.exp(-q * q) * 0.8 + 0.2 * math.exp(-0.5 * q);
+    final wave = math.sin(_swing * local) * math.exp(-_decay * local) / _peak;
+    final tail = ((duration - tau) / (duration * 0.2)).clamp(0.0, 1.0);
+    return wave * fall * (tail * tail * (3 - 2 * tail));
+  }
+
+  /// The ball off a post or the bar: every flight of the ball's [phases]
+  /// that ends on the woodwork (a shot struck at the frame stops a hair
+  /// short of the line, on a post or under the bar), in time order. The
+  /// frame shakes; no net moves.
+  static List<FrameHit> frameHitsOf(PitchScript script) =>
+      frameHitsOfPhases(script.ballPhases, [...script.cuts, ...script.resets]);
+
+  /// [frameHitsOf] for the ball's [phases] and the picture's [cuts].
+  static List<FrameHit> frameHitsOfPhases(
+    List<BallPhase> phases,
+    List<double> cuts,
+  ) {
+    const l = PitchDims.length, mid = PitchDims.width / 2;
+    const half = PitchDims.goalHalfWidth, bar = PitchDims.crossbarHeight;
+    final sorted = [...cuts]..sort();
+    final out = <FrameHit>[];
+    for (final p in phases) {
+      if (p is! FlightPhase || p.resting || p.pass || p.toActor != null) {
+        continue;
+      }
+      final b = p.to;
+      final left = b.x < 0.5;
+      if (!left && b.x < l - 0.5) continue;
+      // Struck toward the goal, not a ball played out from it.
+      if (left ? p.from.x <= b.x : p.from.x >= b.x) continue;
+      if (b.x < -0.05 || b.x > l + 0.05) continue;
+      final off = (b.y - mid).abs();
+      final z = p.toHeight;
+      final onPost = (off - half).abs() < 0.3 && z <= bar + 0.15;
+      final onBar = (z - bar).abs() < 0.2 && off <= half + 0.3;
+      if (!onPost && !onBar) continue;
+      var until = double.infinity;
+      for (final c in sorted) {
+        if (c > p.t1 + 1e-6) {
+          until = c;
+          break;
+        }
+      }
+      out.add(
+        FrameHit(t: p.t1, left: left, y: b.y, z: z, bar: onBar, until: until),
+      );
+    }
+    out.sort((x, y) => x.t.compareTo(y.t));
+    return out;
+  }
+
+  /// How long the frame shakes after the ball strikes it, in seconds.
+  static const double shakeFor = 0.4;
+
+  /// The frame's shake [tau] seconds after the ball struck it, as a share
+  /// of its most (a quick buzz dying away): 0 before and after.
+  static double shake(double tau) {
+    if (tau <= 0 || tau >= shakeFor) return 0;
+    final tail = 1 - tau / shakeFor;
+    return math.sin(2 * math.pi * 14 * tau) * math.exp(-7 * tau) * tail;
+  }
+
+  /// The frame hit shaking its goal at screen second [t], if any.
+  static FrameHit? frameAt(List<FrameHit> hits, double t) {
+    FrameHit? found;
+    for (final h in hits) {
+      if (h.t > t) break;
+      if (t < h.t + shakeFor && t < h.until) found = h;
+    }
+    return found;
   }
 
   /// The ball settling in the net at screen second [t]: carried back with

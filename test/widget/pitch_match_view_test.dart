@@ -37,6 +37,7 @@ class _CountingBaker extends PitchStadiumBaker {
     PitchLight light, {
     ui.Image? flag,
     double pixelRatio = 1,
+    bool goals = true,
   }) {
     looks++;
     return super.look(
@@ -46,6 +47,7 @@ class _CountingBaker extends PitchStadiumBaker {
       light,
       flag: flag,
       pixelRatio: pixelRatio,
+      goals: goals,
     );
   }
 }
@@ -526,7 +528,7 @@ void main() {
         m: m,
         clock: clock,
         key: key,
-        zoom: PitchZoom.x15,
+        zoom: PitchZoom.x2,
       );
       clock.seek(const Duration(seconds: 40));
       for (var i = 0; i < 40; i++) {

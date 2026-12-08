@@ -65,6 +65,7 @@ class _InstantBaker extends PitchStadiumBaker {
     PitchLight light, {
     ui.Image? flag,
     double pixelRatio = 1,
+    bool goals = true,
   }) => Future.value(image.clone());
 
   @override
