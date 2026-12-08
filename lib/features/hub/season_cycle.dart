@@ -1502,6 +1502,13 @@ extension SeasonCycle on SeasonService {
           return;
         }
       }
+      // South America on its own day in the year it is played, with its
+      // guests (see [SouthAmericaCup]): it has no qualifying to wait on.
+      if (conf == SouthAmericaCup.confederation &&
+          await SouthAmericaCup.isOn(_comp, careerId, career.cyclePointer)) {
+        await _drawSouthAmericaCup(careerId);
+        return;
+      }
       // Asia on the five-round shape: its finals are made from its joint
       // qualifying (see [AfcQualifying]).
       if (conf == Confederation.asia &&
@@ -2156,6 +2163,15 @@ extension SeasonCycle on SeasonService {
             CompetitionKind.continentalFinals,
             confederation: entry.key,
           )).isNotEmpty) {
+        continue;
+      }
+
+      // South America drawn on its own day (see [SouthAmericaCup]): drawn
+      // here should it somehow never have been, and then played by the
+      // normal progression like any cup already drawn.
+      if (entry.key == SouthAmericaCup.confederation &&
+          await SouthAmericaCup.isOn(_comp, careerId, career.cyclePointer)) {
+        await _drawSouthAmericaCup(careerId);
         continue;
       }
 

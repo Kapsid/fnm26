@@ -62,6 +62,10 @@ void main() {
                     // Championship campaign drawn on the first day; this
                     // pins the lazy draw without it.
                     southAmericaEarly: false,
+                    // The South America Cup in its old shape: the sixteen-team
+                    // cup (`SouthAmericaCup.kind`) is won before the EURO, and
+                    // South America's late league is drawn the day it is.
+                    saCupLate: false,
                   ))
               .valueOrNull!;
 

@@ -43,6 +43,7 @@ import 'package:fnm/domain/services/competition/real_history.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/regional_history.dart';
 import 'package:fnm/domain/services/competition/schedule_generator.dart';
+import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/domain/services/competition/tournament_calendar.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
@@ -384,6 +385,13 @@ class CareerService {
     /// never moved on). Its rollovers stamp it as every save's do.
     bool southAmericaEarly = true,
 
+    /// Whether its first cycle draws the South America Cup in the year it
+    /// is played, with invited guests (`SouthAmericaCup.kind`; only with
+    /// [calendar2]). Defaults to true; a test whose world was pinned on the
+    /// cup drawn with the calendar passes false. Its rollovers stamp it as
+    /// every save's do.
+    bool saCupLate = true,
+
     /// Whether its first cycle plays the 1.1.2 difficulty (see
     /// `BigGameDifficulty.kind`). Defaults to true. A test passes false to
     /// play a first cycle as a save from before it does; its rollovers stamp
@@ -610,6 +618,11 @@ class CareerService {
       // asks: never moved on by a later advance.
       await comp.markDrawWatched(career.id, 0, Calendar2.southAmericaLateKind);
     }
+    // And the South America Cup drawn in its own year, with its guests,
+    // read by the calendar built below (see SouthAmericaCup).
+    if (calendar2 && saCupLate) {
+      await comp.markDrawWatched(career.id, 0, SouthAmericaCup.kind);
+    }
     // And its youth championships from the first cycle (1.2.0, while the
     // youth teams are on; see `YouthCalendar.kind`).
     if (youthCompetitions) {
@@ -788,6 +801,12 @@ class CareerService {
           rankById: rankById,
           nationsCupTiers: nationsCupTiers,
         );
+        continue;
+      }
+      // South America's cup is drawn in the year it is played, with its
+      // guests (see SouthAmericaCup), never with the calendar.
+      if (confederation == SouthAmericaCup.confederation &&
+          await SouthAmericaCup.isOn(comp, careerId, cycle)) {
         continue;
       }
       final contFinalsStart = DateTime(

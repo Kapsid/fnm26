@@ -56,6 +56,7 @@ import 'package:fnm/domain/services/competition/qualification_format.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/regional_history.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
+import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/domain/services/competition/tournament_calendar.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
 import 'package:fnm/domain/services/competition/world_pedigree.dart';
@@ -197,6 +198,7 @@ part 'season_finals.dart';
 part 'season_friendly_cups.dart';
 part 'season_regional_cups.dart';
 part 'season_rollover.dart';
+part 'season_sa_cup.dart';
 part 'season_wc_playoffs.dart';
 
 /// Everything the Hub screen needs for a save, in one fetch.
@@ -2863,6 +2865,15 @@ class SeasonService implements LiveMatchSeason {
     await _progress(careerId);
   }
 
+  /// The day of the South America Cup's draw a step of [career]'s clock to
+  /// [target] would stop on (see [_southAmericaCupDrawStopBefore]). For
+  /// tests.
+  @visibleForTesting
+  Future<DateTime?> southAmericaCupStopForTest(
+    Career career,
+    DateTime target,
+  ) => _southAmericaCupDrawStopBefore(career, target);
+
   /// Quick-sims the world to the player's next match, or — if the player has
   /// no fixture — fast-forwards through the rest of the cycle (other regions'
   /// qualifiers, the finals draw, and the knockout) to the champion.
@@ -2944,8 +2955,11 @@ class SeasonService implements LiveMatchSeason {
         final regional = await _regionalDrawStopBefore(career, target);
         final biennial = _earlier(
           _earlier(
-            await _biennialDrawStopBefore(career, target),
-            await _afcDrawStopBefore(career, target),
+            _earlier(
+              await _biennialDrawStopBefore(career, target),
+              await _afcDrawStopBefore(career, target),
+            ),
+            await _southAmericaCupDrawStopBefore(career, target),
           ),
           await _qualifyingDrawStopBefore(career, target),
         );

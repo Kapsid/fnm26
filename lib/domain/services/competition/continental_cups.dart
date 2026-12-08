@@ -28,6 +28,9 @@ abstract final class ContinentalCups {
         ),
         // CONMEBOL has only ten nations, so the whole confederation contests two
         // groups of five — nobody is left out, as at the real Copa América.
+        // That is the shape of a cycle drawn before `SouthAmericaCup.kind`; a
+        // marked cycle draws sixteen (the ten and six invited guests) in four
+        // groups of four, in the year it is played (see SouthAmericaCup).
         Confederation.southAmerica: (
           name: 'South America Cup',
           size: 10,
