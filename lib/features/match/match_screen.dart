@@ -2826,6 +2826,13 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   .watch(groupBeforeProvider(sameDayKey(preview.fixture)))
                   .valueOrNull;
               Widget? liveTable;
+              // A friendly cup's game: its table is marked as the cup's
+              // own pages mark it.
+              final cupPlan = preview.fixture.round == Rounds.friendly
+                  ? FriendlyTournamentLabels.planOf(
+                      preview.fixture.competitionId,
+                    )
+                  : null;
               if (groupBase != null) {
                 final kicked = _minute > 0 || ft;
                 final t = LiveGroupTable.compute(
@@ -2837,6 +2844,14 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   minute: ft ? null : _minute,
                   fullTime: ft,
                   winPoints: ref.watch(liveTableWinPointsProvider),
+                  // A friendly cup's table, by its own tiebreakers.
+                  order: cupPlan == null
+                      ? null
+                      : (members, fixtures) => FriendlyTournaments.table(
+                          members,
+                          fixtures,
+                          rankOf: (id) => preview.nations[id]?.ranking ?? 999,
+                        ),
                 );
                 // The group's marks as the hub's table draws them: the hub
                 // reads them for the manager's current group, which is this
@@ -2858,6 +2873,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   highlightId: preview.playerNationId,
                   zones: hostZones != null
                       ? hostZones(t.now)
+                      : cupPlan != null
+                      ? LiveTableZones(direct: cupPlan.directPlaces)
                       : hub != null &&
                             hubGroup != null &&
                             hubGroup.groupId == preview.fixture.groupId

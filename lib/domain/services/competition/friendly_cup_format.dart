@@ -90,6 +90,15 @@ class FriendlyCupPlan {
     FriendlyCupFormat.knockout => 0,
   };
 
+  /// The places of a table or a group marked as through (green): the title
+  /// in a single table, the semi-finals from a group of four, the final
+  /// from a group of three; none in a knockout.
+  int get directPlaces => switch (format) {
+    FriendlyCupFormat.roundRobin => 1,
+    FriendlyCupFormat.groups => size == 8 ? 2 : 1,
+    FriendlyCupFormat.knockout => 0,
+  };
+
   /// Matchdays of the table or the groups: an odd group needs one more,
   /// one side resting each.
   int get leagueMatchdays => switch (format) {

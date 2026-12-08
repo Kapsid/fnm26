@@ -255,6 +255,22 @@ class _GroupPanel extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    // A friendly cup the side is playing is the table while it is on.
+    if (hub.friendlyCup case final cup?) {
+      void open() => openFriendlyCup(context, careerId, cup.seriesId);
+      return Panel(
+        title: FriendlyCupDashboard.title(cup),
+        action: PanelLink(label: l.panelViewAll, onTap: open),
+        child: FriendlyCupDashboard(
+          framed: false,
+          edition: cup,
+          nations: hub.nations,
+          playerNationId: hub.career.nationId,
+          careerId: careerId,
+          onTap: open,
+        ),
+      );
+    }
     final g = hub.group;
     if (g == null) {
       final morale = ref.watch(moraleProvider(careerId)).valueOrNull ?? 50;

@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/domain/entities/fixture.dart';
+import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 
 /// How far the other matches of the day have got, read off OUR clock: the
@@ -151,14 +152,19 @@ abstract final class SameDayFixtures {
   ///    same round;
   ///  * with neither, the same matchday.
   ///
-  /// None for a friendly, and never a fixture of either of our sides or of
-  /// [managerNationId]. Oldest first, then by id.
+  /// None for a friendly, but for a friendly cup's game (see
+  /// [FriendlyTournamentLabels]): the cup's other games that day, both
+  /// groups' and a final's third-place game included. Never a fixture of
+  /// either of our sides or of [managerNationId]. Oldest first, then by id.
   static List<Fixture> select(
     Fixture ours,
     Iterable<Fixture> candidates, {
     int? managerNationId,
   }) {
-    if (ours.round == Rounds.friendly) return const [];
+    final cup =
+        ours.round == Rounds.friendly &&
+        FriendlyTournamentLabels.of(ours.competitionId) != null;
+    if (ours.round == Rounds.friendly && !cup) return const [];
     bool sameDay(DateTime d) =>
         d.year == ours.date.year &&
         d.month == ours.date.month &&
@@ -170,17 +176,18 @@ abstract final class SameDayFixtures {
             if (f.id != ours.id &&
                 f.careerId == ours.careerId &&
                 f.competitionId == ours.competitionId &&
-                f.round != Rounds.friendly &&
+                (cup || f.round != Rounds.friendly) &&
                 sameDay(f.date) &&
                 !ourSides.contains(f.homeNationId) &&
                 !ourSides.contains(f.awayNationId) &&
-                (ours.groupId != null
-                    ? f.groupId == ours.groupId
-                    : f.groupId == null &&
-                          (ours.round != null
-                              ? f.round == ours.round
-                              : f.round == null &&
-                                    f.matchday == ours.matchday)))
+                (cup ||
+                    (ours.groupId != null
+                        ? f.groupId == ours.groupId
+                        : f.groupId == null &&
+                              (ours.round != null
+                                  ? f.round == ours.round
+                                  : f.round == null &&
+                                        f.matchday == ours.matchday))))
               f,
         ]..sort((a, b) {
           final byDate = a.date.compareTo(b.date);

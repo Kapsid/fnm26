@@ -33,6 +33,7 @@ import 'package:fnm/features/campaign/campaign_providers.dart'
     show activeCampaignProvider;
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
+import 'package:fnm/features/friendlies/friendly_cup_view.dart';
 import 'package:fnm/features/hub/board_objectives_screen.dart';
 import 'package:fnm/features/hub/hub_event_button.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
@@ -51,6 +52,8 @@ import 'package:fnm/features/squad/youth_match_prompts.dart';
 import 'package:fnm/features/squad/youth_window_card.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
+import 'package:fnm/features/tournaments/friendly_cups_section.dart'
+    show openFriendlyCup;
 import 'package:fnm/features/tournaments/group_standing_row.dart';
 import 'package:fnm/features/tournaments/wc_host_theme.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
@@ -446,9 +449,20 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                   // The youth sides' next matches and the days to them.
                   YouthWindowHubCard(careerId: careerId, gapAbove: true),
                   const SizedBox(height: AppSpacing.md),
+                  // A friendly cup the side is playing is the table while it
+                  // is on, as a competition's group is the rest of the time.
+                  if (hub.friendlyCup case final cup?)
+                    FriendlyCupDashboard(
+                      edition: cup,
+                      nations: hub.nations,
+                      playerNationId: hub.career.nationId,
+                      careerId: careerId,
+                      onTap: () =>
+                          openFriendlyCup(context, careerId, cup.seriesId),
+                    )
                   // Always show the next group — but only reveal the table once its
                   // own draw has been watched; before then it's "to be drawn".
-                  if (hub.group != null)
+                  else if (hub.group != null)
                     if (hub.groupDrawWatched)
                       _GroupTable(
                         careerId: careerId,

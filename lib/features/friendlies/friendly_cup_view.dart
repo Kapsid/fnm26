@@ -291,3 +291,189 @@ String friendlyCupNextRound(
       ? FriendlyCupView.stageName(l, stage)
       : l.matchStageMatchday(md);
 }
+
+/// A friendly cup on the dashboard while it is on (see
+/// `activeFriendlyCup`), drawn as the hub draws a competition's group: its
+/// table (the manager's group, in a cup with two) while the table or the
+/// groups are being played, then its knockout round by round, a round
+/// still to be drawn marked open.
+///
+/// [framed] puts it in a card of its own under the cup's name and year
+/// (the phone); a tablet panel names the cup and draws the box itself.
+class FriendlyCupDashboard extends StatelessWidget {
+  const FriendlyCupDashboard({
+    required this.edition,
+    required this.nations,
+    required this.playerNationId,
+    this.careerId,
+    this.onTap,
+    this.framed = true,
+    super.key,
+  });
+
+  final FriendlyTournamentEdition edition;
+  final Map<int, Nation> nations;
+  final int playerNationId;
+  final int? careerId;
+  final VoidCallback? onTap;
+  final bool framed;
+
+  static const Key cardKey = Key('hub.friendlyCup');
+  static const Key tableKey = Key('hub.friendlyCup.table');
+  static const Key bracketKey = Key('hub.friendlyCup.bracket');
+
+  /// The cup's name and year, as its card and panel head it.
+  static String title(FriendlyTournamentEdition e) => '${e.name} ${e.year}';
+
+  /// Whether [e] has gone past its table or groups to its knockout (or is a
+  /// knockout from the start).
+  static bool inKnockout(FriendlyTournamentEdition e) =>
+      e.plan.format == FriendlyCupFormat.knockout ||
+      (e.plan.format == FriendlyCupFormat.groups &&
+          e.fixtures.any((f) => f.matchday > e.plan.leagueMatchdays));
+
+  int _rank(int id) => nations[id]?.ranking ?? 999;
+  String _code(int id) => nations[id]?.code ?? '??';
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final plan = edition.plan;
+    final label = AppTypography.labelSmall.copyWith(
+      color: AppColors.onSurfaceVariant,
+    );
+    final children = <Widget>[
+      if (framed)
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                title(edition).capsIn(l.localeName),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.labelSmall.copyWith(
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+            if (onTap != null)
+              const Icon(
+                Icons.chevron_right,
+                size: 18,
+                color: AppColors.onSurfaceVariant,
+              ),
+          ],
+        ),
+    ];
+    if (!inKnockout(edition)) {
+      final tables = FriendlyCups.tables(
+        plan,
+        edition.members,
+        edition.fixtures,
+        rankOf: _rank,
+      );
+      var index = tables.indexWhere(
+        (t) => t.any((s) => s.nationId == playerNationId),
+      );
+      if (index < 0) index = 0;
+      final table = tables.isEmpty ? const <GroupStanding>[] : tables[index];
+      children.addAll([
+        Text(
+          plan.format == FriendlyCupFormat.groups
+              ? l.tourSharedGroupName(String.fromCharCode(65 + index))
+              : friendlyCupNextRound(l, edition).capsIn(l.localeName),
+          style: AppTypography.labelMedium,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        KeyedSubtree(
+          key: tableKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const GroupStandingHeader(),
+              const Divider(),
+              for (final (i, s) in table.indexed)
+                GroupStandingRow(
+                  pos: i + 1,
+                  standing: s,
+                  isPlayer: s.nationId == playerNationId,
+                  accent: FriendlyCupView._accent(plan, i + 1),
+                  code: _code,
+                  name: (id) => nations[id]?.name ?? l.tourContUnknown,
+                  careerId: careerId,
+                  compact: true,
+                ),
+            ],
+          ),
+        ),
+      ]);
+    } else {
+      final rounds = <Widget>[];
+      for (final (i, stage) in plan.stages.indexed) {
+        if (!stage.knockout) continue;
+        final games = [
+          for (final f in edition.fixtures)
+            if (f.matchday == i + 1) f,
+        ];
+        rounds
+          ..add(
+            Padding(
+              padding: EdgeInsets.only(
+                top: rounds.isEmpty ? 0 : AppSpacing.sm,
+                bottom: 2,
+              ),
+              child: Text(
+                FriendlyCupView.stageName(l, stage).capsIn(l.localeName),
+                style: label,
+              ),
+            ),
+          )
+          ..add(
+            KeyedSubtree(
+              key: FriendlyCupView.stageKey(stage),
+              child: games.isEmpty
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      child: Text(
+                        l.campaignCupOpen.capsIn(l.localeName),
+                        style: label,
+                      ),
+                    )
+                  : Column(
+                      children: [
+                        for (final f in games)
+                          MatchResultRow(
+                            fixture: f,
+                            code: _code,
+                            careerId: careerId,
+                            emphasiseNationId: playerNationId,
+                          ),
+                      ],
+                    ),
+            ),
+          );
+      }
+      children.addAll([
+        Text(
+          friendlyCupNextRound(l, edition).capsIn(l.localeName),
+          style: AppTypography.labelMedium,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        KeyedSubtree(
+          key: bracketKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: rounds,
+          ),
+        ),
+      ]);
+    }
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: children,
+    );
+    return framed
+        ? AppCard(key: cardKey, onTap: onTap, child: content)
+        : InkWell(key: cardKey, onTap: onTap, child: content);
+  }
+}

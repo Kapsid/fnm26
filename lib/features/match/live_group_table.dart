@@ -22,7 +22,9 @@ import 'package:fnm/shared/widgets/widgets.dart';
 /// every side that has moved since kick-off. Pure arithmetic over what the
 /// match screen already has: nothing is stored.
 abstract final class LiveGroupTable {
-  /// The table now and the places each side held before the day.
+  /// The table now and the places each side held before the day, in the
+  /// order [order] puts a table in when given (else points, difference,
+  /// goals).
   static ({List<GroupStanding> now, Map<int, int> placeBefore}) compute({
     required List<int> members,
     required List<Fixture> before,
@@ -32,6 +34,8 @@ abstract final class LiveGroupTable {
     required int? minute,
     required bool fullTime,
     int winPoints = 3,
+    List<GroupStanding> Function(List<int> members, List<Fixture> fixtures)?
+    order,
   }) {
     final live = <Fixture>[...before];
     for (final s in sameDay) {
@@ -65,9 +69,14 @@ abstract final class LiveGroupTable {
         ),
       );
     }
-    final was = GroupStanding.table(members, before, winPoints: winPoints);
+    // A competition with tiebreakers of its own (a friendly cup's: see
+    // `FriendlyTournaments.table`) orders its table by them.
+    List<GroupStanding> table(List<Fixture> fixtures) =>
+        order?.call(members, fixtures) ??
+        GroupStanding.table(members, fixtures, winPoints: winPoints);
+    final was = table(before);
     return (
-      now: GroupStanding.table(members, live, winPoints: winPoints),
+      now: table(live),
       placeBefore: {for (final (i, s) in was.indexed) s.nationId: i},
     );
   }
