@@ -20171,6 +20171,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Her maçta 2D maçın görünüşü.';
 
   @override
+  String get kitDesignerTitle => 'Forma tasarımcısı';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Millî takımının iç saha, deplasman ve kaleci formalarını 2D maç için tasarla.';
+
+  @override
   String get settingsPitchStyleLabel => 'Görünüm';
 
   @override
@@ -21261,7 +21268,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Tam forma tasarımcısı · Desenler ve yakalar · Kaleci forması · 5 kayıtlı set';
+      'Satıştan kalkan paket: forma tasarımcısı artık herkese ücretsiz. Malzemeci rozetin sende kalıyor.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21506,11 +21513,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Tüm yuvalar dolu. Yenisini kaydetmek için bir seti sil.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Soluk seçeneklerin kilidini $tier bileti açar.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'Kullanımda: senin formaların';

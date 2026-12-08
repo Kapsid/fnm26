@@ -136,22 +136,6 @@ class KitSet {
     keeper: part == KitPart.keeper ? design : keeper,
   );
 
-  /// This set as a ticket covers it: without [patterns] every kit is plain,
-  /// without [fullDesigner] every collar is a crew neck and the keepers
-  /// keep the match's own shirts.
-  KitSet gated({required bool patterns, required bool fullDesigner}) {
-    KitDesign g(KitDesign d) => d.copyWith(
-      pattern: patterns ? null : KitPattern.plain,
-      collar: fullDesigner ? null : KitCollar.crew,
-    );
-    final k = keeper;
-    return KitSet(
-      home: g(home),
-      away: g(away),
-      keeper: fullDesigner && k != null ? g(k) : null,
-    );
-  }
-
   /// Whether the home shirt could be taken for the referee's.
   bool get homeNearReferee => kitNearReferee(home.base);
 

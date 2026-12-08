@@ -19904,6 +19904,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsMatchViewBlurb => 'รูปแบบการแสดงผลการแข่งขัน 2D ในทุกนัด';
 
   @override
+  String get kitDesignerTitle => 'ออกแบบชุดแข่ง';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'ออกแบบชุดเหย้า ชุดเยือน และชุดผู้รักษาประตูของทีมชาติคุณสำหรับการแข่งขัน 2D';
+
+  @override
   String get settingsPitchStyleLabel => 'มุมมอง';
 
   @override
@@ -20992,7 +20999,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'เครื่องมือออกแบบชุดเต็มรูปแบบ · ลวดลายและคอเสื้อ · ชุดผู้รักษาประตู · บันทึกได้ 5 ชุด';
+      'แพ็กที่เลิกขายแล้ว: ตัวออกแบบชุดแข่งใช้ฟรีสำหรับทุกคนแล้ว ตราคิทแมนยังเป็นของคุณ';
 
   @override
   String get studioTicketPerksCards =>
@@ -21235,11 +21242,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioKitsSlotsFull => 'ช่องเต็มแล้ว ลบชุดหนึ่งเพื่อบันทึกชุดใหม่';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'ตัวเลือกที่จางจะปลดล็อกด้วยตั๋ว $tier';
-  }
 
   @override
   String get studioKitsInUseCustom => 'ใช้อยู่: ชุดของคุณ';

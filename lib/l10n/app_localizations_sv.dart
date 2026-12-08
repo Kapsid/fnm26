@@ -20248,6 +20248,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Så ser 2D-matchen ut, i alla matcher.';
 
   @override
+  String get kitDesignerTitle => 'Matchställsdesigner';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Designa landslagets hemma-, borta- och målvaktsställ för 2D-matchen.';
+
+  @override
   String get settingsPitchStyleLabel => 'Vy';
 
   @override
@@ -21350,7 +21357,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Hela tröjdesignern · Mönster och kragar · Målvaktsdräkt · 5 sparade set';
+      'Utgånget paket: matchställsdesignern är nu gratis för alla. Ditt Materialare-märke är fortfarande ditt.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21595,11 +21602,6 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Alla platser är upptagna. Radera ett set för att spara ett nytt.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Nedtonade val låses upp med $tier-biljetten.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'Används: dina matchställ';

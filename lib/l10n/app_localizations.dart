@@ -30792,6 +30792,18 @@ abstract class AppLocalizations {
   /// **'How the 2D match looks, in every match.'**
   String get settingsMatchViewBlurb;
 
+  /// The kit designer's name: its page title and its row in Settings (Match view). Free for everyone.
+  ///
+  /// In en, this message translates to:
+  /// **'Kit designer'**
+  String get kitDesignerTitle;
+
+  /// Settings, Match view: under the kit designer row. Home, away and keeper kits of the manager's nation, worn in the 2D match.
+  ///
+  /// In en, this message translates to:
+  /// **'Design your nation\'s home, away and keeper kits for the 2D match.'**
+  String get settingsKitDesignerBlurb;
+
   /// Label over the 2D match's view style choice (Classic or Immersive), in Settings and in the match screen's view panel.
   ///
   /// In en, this message translates to:
@@ -32442,7 +32454,7 @@ abstract class AppLocalizations {
   /// **'Broadcast'**
   String get studioTabBroadcast;
 
-  /// Studio tab: the kit designer (coming in a later update).
+  /// Studio tab: the kit designer (free for everyone).
   ///
   /// In en, this message translates to:
   /// **'Kits'**
@@ -32568,10 +32580,10 @@ abstract class AppLocalizations {
   /// **'Every score bug style · Retro TV filter'**
   String get studioTicketPerksBroadcast;
 
-  /// What the kits pack unlocks. Follows the badge chip.
+  /// The retired kits pack's ticket, shown only to someone who bought it: the kit designer it held is now free for everyone, and the badge stays theirs. Follows the badge chip.
   ///
   /// In en, this message translates to:
-  /// **'The full kit designer · Patterns and collars · Keeper kit · 5 saved sets'**
+  /// **'Retired pack: the kit designer is now free for everyone. Your Kitman badge stays yours.'**
   String get studioTicketPerksKits;
 
   /// What the cards pack unlocks. Follows the badge chip.
@@ -33011,12 +33023,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every slot is in use. Delete a set to save another.'**
   String get studioKitsSlotsFull;
-
-  /// Studio, Kits tab: under the designer; {tier} is the ticket name (Supporter, Fan, Legend).
-  ///
-  /// In en, this message translates to:
-  /// **'Faded options unlock with the {tier} ticket.'**
-  String studioKitsLockedHint(String tier);
 
   /// Studio, Kits tab: the designed kits are worn.
   ///

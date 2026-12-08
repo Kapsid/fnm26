@@ -20367,6 +20367,13 @@ class AppLocalizationsEl extends AppLocalizations {
       'Πώς φαίνεται ο αγώνας σε 2D, σε κάθε αγώνα.';
 
   @override
+  String get kitDesignerTitle => 'Σχεδιαστής φανέλας';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Σχεδίασε τις φανέλες εντός, εκτός και τερματοφύλακα της εθνικής σου για τον αγώνα 2D.';
+
+  @override
   String get settingsPitchStyleLabel => 'Προβολή';
 
   @override
@@ -21474,7 +21481,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Ο πλήρης σχεδιαστής εμφανίσεων · Σχέδια και γιακάδες · Φανέλα τερματοφύλακα · 5 αποθηκευμένα σετ';
+      'Αποσυρμένο πακέτο: ο σχεδιαστής φανέλας είναι πλέον δωρεάν για όλους. Το σήμα Φροντιστής μένει δικό σου.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21719,11 +21726,6 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Όλες οι θέσεις είναι πιασμένες. Διαγράψτε ένα σετ για να αποθηκεύσετε άλλο.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Οι αχνές επιλογές ξεκλειδώνουν με το εισιτήριο $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'Σε χρήση: οι φανέλες σας';

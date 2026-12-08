@@ -140,6 +140,7 @@ Future<SeededSave> seedSave(
   bool managerStyle = false,
   bool withoutManagerAge = false,
   int salt = 0,
+  bool premium = true,
 }) async {
   // Matches on the Timeline, as before the Pitch view: no Pitch or
   // Timeline question before kick-off.
@@ -150,7 +151,7 @@ Future<SeededSave> seedSave(
   final container = ProviderContainer(
     overrides: [
       appDatabaseProvider.overrideWithValue(db),
-      premiumUnlockedProvider.overrideWith((ref) => true),
+      premiumUnlockedProvider.overrideWith((ref) => premium),
       matchAttemptSaltProvider.overrideWithValue(() => salt),
       seedSourceProvider.overrideWithValue(
         InMemorySeedSource(nationList: _nations, playerList: _players),

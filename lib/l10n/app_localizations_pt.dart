@@ -20373,6 +20373,13 @@ class AppLocalizationsPt extends AppLocalizations {
       'Como o jogo em 2D aparece, em todos os jogos.';
 
   @override
+  String get kitDesignerTitle => 'Criador de uniformes';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Crie os uniformes de casa, fora e de goleiro da sua seleção para o jogo em 2D.';
+
+  @override
   String get settingsPitchStyleLabel => 'Vista';
 
   @override
@@ -21474,7 +21481,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'O criador de uniformes completo · Padrões e golas · Uniforme de goleiro · 5 conjuntos salvos';
+      'Pacote descontinuado: o criador de uniformes agora é grátis para todos. Seu emblema de Roupeiro continua seu.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21719,11 +21726,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Todos os espaços estão ocupados. Exclua um conjunto para salvar outro.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'As opções esmaecidas são liberadas com o ingresso $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'Em uso: seus uniformes';

@@ -21,9 +21,9 @@ import '../helpers/pump_app.dart';
 import '../helpers/seeded_save.dart' show kTabletSizes;
 
 /// The Studio's Kits tab: the manager's nation's home, away and keeper kits,
-/// each ticket's part of the designer open and the rest a tap from the
-/// Support tab, Apply storing the kits by nation, the saved sets' slots, and
-/// the page fitting tablets and Arabic.
+/// all of the designer open to everyone (it is no longer a pack's), Apply
+/// storing the kits by nation, the saved sets' slots, and the page fitting
+/// tablets and Arabic.
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
@@ -100,13 +100,6 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> expectOpensSupport(WidgetTester tester, Key key) async {
-    await tapKey(tester, key);
-    expect(find.byType(StudioKitsTab), findsNothing);
-    expect(find.byType(StudioSupportTab), findsOneWidget);
-    expect(find.byType(Dialog), findsNothing);
-  }
-
   const kits = [SupporterPack.kits];
   const otherPacks = [
     SupporterPack.supporter,
@@ -120,7 +113,7 @@ void main() {
     await pumpTab(tester, packs: kits);
     expect(find.byKey(StudioKitsTab.previewKey), findsOneWidget);
     expect(find.byKey(StudioKitsTab.figureKey), findsOneWidget);
-    expect(find.byKey(StudioKitsTab.lockedHintKey), findsNothing);
+    expect(find.byType(SupporterTag), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -130,59 +123,27 @@ void main() {
     expect(find.byKey(StudioKitsTab.previewKey), findsNothing);
   });
 
-  group('without the kits pack', () {
+  group('without any pack', () {
     for (final packs in [const <SupporterPack>[], otherPacks]) {
-      testWidgets('owning ${packs.length} other packs: all of it wears '
-          'KITMAN; a colour opens Support', (tester) async {
-        await pumpTab(tester, packs: packs);
-        expect(find.byKey(StudioKitsTab.lockedHintKey), findsOneWidget);
-        expect(
-          find.descendant(
-            of: find.byKey(StudioKitsTab.lockedHintKey),
-            matching: find.byKey(SupporterTag.keyFor(SupporterPack.kits)),
-          ),
-          findsOneWidget,
-        );
-        for (final k in [
-          StudioKitsTab.patternLockKey,
-          StudioKitsTab.collarLockKey,
-          StudioKitsTab.setsLockKey,
-          StudioKitsTab.partLockKey(KitPart.keeper),
-        ]) {
-          expect(
-            find.descendant(
-              of: find.byKey(k),
-              matching: find.text('KITMAN'),
-              matchRoot: true,
-            ),
-            findsOneWidget,
-          );
-        }
-        await expectOpensSupport(
-          tester,
-          StudioKitsTab.swatchKey('base', black),
-        );
+      testWidgets('owning ${packs.length} packs: nothing locked, a colour '
+          'and a pattern apply', (tester) async {
+        final c = await pumpTab(tester, packs: packs);
+        expect(find.byType(SupporterTag), findsNothing);
+        await tapKey(tester, StudioKitsTab.swatchKey('base', black));
+        await tapKey(tester, StudioKitsTab.patternKey(KitPattern.stripes));
+        await tapKey(tester, StudioKitsTab.collarKey(KitCollar.polo));
+        await tapKey(tester, StudioKitsTab.partKey(KitPart.keeper));
+        expect(find.byType(StudioKitsTab), findsOneWidget);
+        expect(find.byType(StudioSupportTab), findsNothing);
+        await tapKey(tester, StudioKitsTab.applyKey);
+        final worn = c.read(studioWornKitsProvider)[12]!;
+        expect(worn.home.base, const Color(0xFF0C0E10));
+        expect(worn.home.pattern, KitPattern.stripes);
       });
     }
-
-    testWidgets('a pattern, a collar and the keeper open Support', (
-      tester,
-    ) async {
-      await pumpTab(tester, packs: otherPacks);
-      await expectOpensSupport(
-        tester,
-        StudioKitsTab.patternKey(KitPattern.stripes),
-      );
-      await tester.tap(find.byKey(StudioScreen.tabKey(StudioTab.kits)));
-      await tester.pumpAndSettle();
-      await expectOpensSupport(tester, StudioKitsTab.collarKey(KitCollar.polo));
-      await tester.tap(find.byKey(StudioScreen.tabKey(StudioTab.kits)));
-      await tester.pumpAndSettle();
-      await expectOpensSupport(tester, StudioKitsTab.partKey(KitPart.keeper));
-    });
   });
 
-  group('with the kits pack', () {
+  group('a former kits pack buyer', () {
     testWidgets('nothing locked; colours apply and are stored by nation', (
       tester,
     ) async {
@@ -252,7 +213,6 @@ void main() {
         'E',
       ]);
       expect(find.byKey(StudioKitsTab.setsFullKey), findsOneWidget);
-      expect(find.byKey(StudioKitsTab.setsLockKey), findsNothing);
       await tapKey(tester, StudioKitsTab.revertKey);
       await tapKey(tester, StudioKitsTab.loadSetKey(2));
       await tapKey(tester, StudioKitsTab.applyKey);
@@ -265,7 +225,9 @@ void main() {
     });
   });
 
-  testWidgets('a lost pack: own kits worn, the design kept', (tester) async {
+  testWidgets('a design applied under the old pack is still worn', (
+    tester,
+  ) async {
     final c = await pumpTab(tester, packs: otherPacks);
     const hoops = KitSet(
       home: KitDesign(
@@ -282,9 +244,8 @@ void main() {
     );
     c.read(storedStudioKitsProvider.notifier).state = {12: hoops};
     await tester.pumpAndSettle();
-    expect(c.read(studioWornKitsProvider), isEmpty);
-    expect(find.text("IN USE: THE NATION'S OWN KITS"), findsOneWidget);
-    expect(c.read(storedStudioKitsProvider)[12], hoops);
+    expect(c.read(studioWornKitsProvider)[12], hoops);
+    expect(find.text('IN USE: YOUR KITS'), findsOneWidget);
   });
 
   for (final size in kTabletSizes) {
@@ -316,7 +277,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('every language, a narrow phone, locked: KITMAN fits', (
+  testWidgets('every language, a narrow phone, no pack: the designer fits', (
     tester,
   ) async {
     for (final locale in AppLocalizations.supportedLocales) {

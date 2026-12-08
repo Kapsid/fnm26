@@ -20451,6 +20451,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'apparence du match en 2D, pour tous les matchs.';
 
   @override
+  String get kitDesignerTitle => 'Créateur de maillots';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Dessinez les maillots domicile, extérieur et gardien de votre sélection pour le match en 2D.';
+
+  @override
   String get settingsPitchStyleLabel => 'Vue';
 
   @override
@@ -21550,7 +21557,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Le créateur de maillots complet · Motifs et cols · Maillot de gardien · 5 ensembles enregistrés';
+      'Pack retiré, le créateur de maillots est désormais gratuit pour tous. Votre badge Intendant reste le vôtre.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21795,11 +21802,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Tous les emplacements sont pris. Supprimez un ensemble pour en enregistrer un autre.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Les options estompées se débloquent avec le billet $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'Utilisé : vos maillots';

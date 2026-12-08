@@ -256,6 +256,9 @@ class MatchViewCard extends ConsumerWidget {
 
   static const Key cardKey = Key('settings.matchView');
 
+  /// The way into the kit designer (free for everyone).
+  static const Key kitDesignerKey = Key('settings.kitDesigner');
+
   /// The view style's choices, by [PitchViewStyle].
   static Key styleKey(PitchViewStyle s) => Key('settings.pitchStyle.${s.name}');
 
@@ -392,6 +395,20 @@ class MatchViewCard extends ConsumerWidget {
                 ],
               ],
             ),
+          ),
+          const Divider(height: 1, color: AppColors.surfaceContainerHigh),
+          // The kit designer: what the manager's sides wear in the 2D match.
+          // Part of the game for everyone, no ticket needed.
+          ListTile(
+            key: kitDesignerKey,
+            onTap: () => unawaited(context.push(Routes.kitDesigner)),
+            leading: const Icon(
+              Icons.checkroom_rounded,
+              color: AppColors.primary,
+            ),
+            title: Text(l.kitDesignerTitle, style: AppTypography.bodyMedium),
+            subtitle: Text(l.settingsKitDesignerBlurb, style: caption),
+            trailing: const Icon(Icons.chevron_right, color: AppColors.primary),
           ),
         ],
       ),

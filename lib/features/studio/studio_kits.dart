@@ -9,41 +9,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/theme/kit_design.dart';
 import 'package:fnm/domain/entities/nation.dart';
-import 'package:fnm/domain/services/entitlement/supporter.dart';
+import 'package:fnm/domain/services/entitlement/supporter.dart'
+    show kKitSavedSetSlots;
 import 'package:shared_preferences/shared_preferences.dart';
 
 export 'package:fnm/core/theme/kit_design.dart';
 
-/// The Studio's Kits tab: the kits the player designed for his nation, the
-/// sets he saved, whether his pack still covers them, and what his side
-/// runs out in.
+/// The kit designer: the kits the player designed for his nation, the sets
+/// he saved, and what his side runs out in. Part of the game, free for
+/// everyone (it was the Studio's kits pack until 2026-12).
 ///
 /// Per device and keyed by nation id: a kit designed for one nation stays
 /// with it when he takes over another, and returns when he goes back.
-
-/// The perk a kit part needs: the keeper's kit is the full designer's.
-SupporterPerk kitPartPerk(KitPart part) => part == KitPart.keeper
-    ? SupporterPerk.kitFullDesigner
-    : SupporterPerk.kitColours;
-
-/// The perk a pattern needs, or null for Plain (with the colours).
-SupporterPerk? kitPatternPerk(KitPattern p) =>
-    p == KitPattern.plain ? null : SupporterPerk.kitPatterns;
-
-/// The perk a collar needs, or null for the crew neck.
-SupporterPerk? kitCollarPerk(KitCollar c) =>
-    c == KitCollar.crew ? null : SupporterPerk.kitFullDesigner;
-
-/// [set] as [perks] let it be worn: null without the colours (the nation's
-/// own kits), else with whatever the kits pack does not cover taken back to
-/// plain, crew neck and the match's own keeper shirts.
-KitSet? kitSetWorn(KitSet? set, SupporterPerks perks) {
-  if (set == null || !perks.kitColours) return null;
-  return set.gated(
-    patterns: perks.kitPatterns,
-    fullDesigner: perks.kitFullDesigner,
-  );
-}
 
 /// Where the applied kits and the saved sets are kept.
 const String kStudioKitsPrefKey = 'studio.kits';
@@ -54,23 +31,14 @@ const String kStudioKitSetsPrefKey = 'studio.kits.saved';
 final StateProvider<Map<int, KitSet>> storedStudioKitsProvider =
     StateProvider<Map<int, KitSet>>((ref) => const {});
 
-/// The sets the player saved, oldest first. Kept whatever the packs; only
-/// the first [SupporterPerks.kitSavedSetSlots] may be loaded.
+/// The sets the player saved, oldest first: up to [kKitSavedSetSlots].
 final StateProvider<List<NamedKitSet>> savedKitSetsProvider =
     StateProvider<List<NamedKitSet>>((ref) => const []);
 
-/// The kits in force, by nation id: each applied set as the owned packs
-/// covers it. Empty without the pack: every side wears its own kit, and the
-/// designs are kept for when the pack returns.
+/// The kits in force, by nation id: every applied set, whatever packs are
+/// owned (the kit designer is free).
 final Provider<Map<int, KitSet>> studioWornKitsProvider =
-    Provider<Map<int, KitSet>>((ref) {
-      final perks = ref.watch(supporterPerksProvider);
-      if (!perks.kitColours) return const {};
-      return {
-        for (final e in ref.watch(storedStudioKitsProvider).entries)
-          e.key: kitSetWorn(e.value, perks)!,
-      };
-    });
+    Provider<Map<int, KitSet>>((ref) => ref.watch(storedStudioKitsProvider));
 
 /// [n] in the home kit its manager designed (the colours the tactics pitch
 /// and the line-ups show his discs in), or [n] itself.
@@ -164,21 +132,16 @@ Future<void> applyStudioKits(WidgetRef ref, int nationId, KitSet? set) async {
   await _storeKits(now);
 }
 
-/// Saves [set] as [name] when a slot is free under [perks] (a set of the
-/// same name is replaced in place). Returns whether it was saved.
-Future<bool> saveKitSet(
-  WidgetRef ref,
-  String name,
-  KitSet set,
-  SupporterPerks perks,
-) async {
+/// Saves [set] as [name] when one of the [kKitSavedSetSlots] is free (a
+/// set of the same name is replaced in place). Returns whether it was saved.
+Future<bool> saveKitSet(WidgetRef ref, String name, KitSet set) async {
   final trimmed = name.trim();
   if (trimmed.isEmpty) return false;
   final sets = [...ref.read(savedKitSetsProvider)];
   final at = sets.indexWhere((s) => s.name == trimmed);
-  if (at >= 0 && at < perks.kitSavedSetSlots) {
+  if (at >= 0 && at < kKitSavedSetSlots) {
     sets[at] = NamedKitSet(trimmed, set);
-  } else if (sets.length < perks.kitSavedSetSlots) {
+  } else if (sets.length < kKitSavedSetSlots) {
     sets.add(NamedKitSet(trimmed, set));
   } else {
     return false;

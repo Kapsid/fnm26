@@ -136,6 +136,11 @@ class FigureKit {
     Color(0xFFFF4FA3), // pink
     Color(0xFF9B5CF6), // purple
     Color(0xFFE53935), // red
+    // Late choices, for a match whose two shirts and referee already use
+    // the bright ones up (a red side against a dark green one).
+    Color(0xFF3D7BFF), // blue
+    Color(0xFFF2F2EE), // white
+    Color(0xFF8A6BFF), // lavender
   ];
 
   /// The two keepers' shirts for sides in [home] and [away]: the first
@@ -154,7 +159,15 @@ class FigureKit {
         final c = keeperColours[(start + i) % keeperColours.length];
         if (clear(c, others)) return c;
       }
-      return keeperColours[start % keeperColours.length];
+      // None clears every shirt: the one furthest from the nearest.
+      double nearest(Color c) => others
+          .map((o) => KitClash.deltaE(c, o))
+          .reduce((x, y) => x < y ? x : y);
+      var best = keeperColours[start % keeperColours.length];
+      for (final c in keeperColours) {
+        if (nearest(c) > nearest(best)) best = c;
+      }
+      return best;
     }
 
     final h = pick([home, away, ref], 0);

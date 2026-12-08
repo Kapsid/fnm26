@@ -20459,6 +20459,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Jak wygląda mecz 2D, w każdym meczu.';
 
   @override
+  String get kitDesignerTitle => 'Projektant strojów';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Zaprojektuj domowy, wyjazdowy i bramkarski strój swojej reprezentacji do meczu 2D.';
+
+  @override
   String get settingsPitchStyleLabel => 'Widok';
 
   @override
@@ -21562,7 +21569,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Pełny projektant strojów · Wzory i kołnierze · Strój bramkarza · 5 zapisanych zestawów';
+      'Wycofany pakiet: projektant strojów jest teraz darmowy dla wszystkich. Odznaka Magazynier zostaje Twoja.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21807,11 +21814,6 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Wszystkie miejsca są zajęte. Usuń zestaw, aby zapisać kolejny.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Wyblakłe opcje odblokowuje bilet $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'W użyciu: twoje stroje';

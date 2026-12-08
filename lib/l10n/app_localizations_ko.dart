@@ -19576,6 +19576,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsMatchViewBlurb => '모든 경기에서 2D 경기가 보이는 방식입니다.';
 
   @override
+  String get kitDesignerTitle => '유니폼 디자이너';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      '2D 경기에서 입을 대표팀의 홈, 원정, 골키퍼 유니폼을 디자인하세요.';
+
+  @override
   String get settingsPitchStyleLabel => '보기';
 
   @override
@@ -20644,7 +20651,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      '유니폼 디자이너 전체 · 무늬와 칼라 · 골키퍼 유니폼 · 저장 세트 5개';
+      '판매 종료 팩: 유니폼 디자이너는 이제 모두에게 무료입니다. 키트맨 배지는 그대로 유지됩니다.';
 
   @override
   String get studioTicketPerksCards => '레전드 카드 · 모든 프레임 · 앨범 · 공유';
@@ -20883,11 +20890,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioKitsSlotsFull => '모든 슬롯이 사용 중입니다. 새로 저장하려면 세트를 삭제하세요.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return '흐리게 표시된 항목은 $tier 티켓으로 열립니다.';
-  }
 
   @override
   String get studioKitsInUseCustom => '사용 중: 내 유니폼';

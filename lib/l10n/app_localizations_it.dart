@@ -20360,6 +20360,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Come appare la partita in 2D, in ogni partita.';
 
   @override
+  String get kitDesignerTitle => 'Creatore di divise';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Disegna le divise di casa, trasferta e portiere della tua nazionale per la partita in 2D.';
+
+  @override
   String get settingsPitchStyleLabel => 'Vista';
 
   @override
@@ -21464,7 +21471,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'L’editor completo delle divise · Motivi e colletti · Divisa del portiere · 5 set salvati';
+      'Pacchetto ritirato: il creatore di divise ora è gratis per tutti. Il tuo distintivo da Magazziniere resta tuo.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21709,11 +21716,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Tutti gli slot sono occupati. Elimina un set per salvarne un altro.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Le opzioni sbiadite si sbloccano con il biglietto $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'In uso: le tue divise';

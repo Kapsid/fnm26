@@ -3515,13 +3515,20 @@ class _DressedMatch {
   final KitSet? kit;
   final DressedSides? sides;
 
-  /// The nation [id] as the match dresses it.
+  /// The nation [id] as the match dresses it: in the manager's Studio kit
+  /// when it is his side, and in the kit the clash rule puts it in (an away
+  /// side in red against a home side in red wears its change kit), so the
+  /// discs, the line-ups and the bar show what the side is wearing.
   Nation? byId(int id) {
-    final s = sides;
-    if (s != null) {
-      if (s.home.id == id) return s.home;
-      if (s.away.id == id) return s.away;
+    final f = preview.fixture;
+    final home = sides?.home ?? preview.nations[f.homeNationId];
+    final away = sides?.away ?? preview.nations[f.awayNationId];
+    if (home != null && away != null && (id == home.id || id == away.id)) {
+      final (h, a) = _wearing ??= KitClash.wearing(home, away);
+      return id == h.id ? h : a;
     }
     return preview.nations[id];
   }
+
+  (Nation, Nation)? _wearing;
 }

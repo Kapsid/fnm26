@@ -6,19 +6,24 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/config/testing_flags.dart';
 
-/// The Supporter Studio's entitlement: five independent, cosmetic-only
-/// packs a player who already owns Unlimited may buy to chip in. Each is
-/// bought on its own, unlocks one Studio tab (or, for
-/// [SupporterPack.supporter], nothing but its badge) and carries its own
-/// badge.
+/// The Supporter Studio's entitlement: independent, cosmetic-only packs a
+/// player who already owns Unlimited may buy to chip in. Each is bought on
+/// its own, unlocks one Studio tab (or, for [SupporterPack.supporter],
+/// nothing but its badge) and carries its own badge.
+///
+/// The kit designer used to be a pack of its own ([SupporterPack.kits]). It
+/// is now part of the game, free for everyone (owner, 2026-12), so that pack
+/// unlocks nothing any more and is no longer sold ([SupporterPack.onSale]).
+/// Whoever bought it keeps it: it is still read from the store and restored,
+/// still owned, and its Kitman badge is still theirs to show.
 ///
 /// Nothing here touches gameplay. The whole API for the Studio's tabs is:
 ///
 ///  * [supporterOwnedPacksProvider]: the packs this install owns, in the
 ///    order they were obtained.
 ///  * [supporterPerksProvider]: what those packs let the player use, either
-///    by name (`perks.kitPatterns`) or by [SupporterPerk]
-///    (`perks.allows(SupporterPerk.kitPatterns)`).
+///    by name (`perks.legendCards`) or by [SupporterPerk]
+///    (`perks.allows(SupporterPerk.legendCards)`).
 ///  * [supporterBadgeProvider]: the one badge shown beside the manager's
 ///    name and on shared cards.
 ///
@@ -38,7 +43,9 @@ enum SupporterPack {
   /// Every score bug style and the retro TV filter. EUR 0.99.
   broadcast(99),
 
-  /// The full kit designer and five saved sets. EUR 0.99.
+  /// Retired: it held the kit designer, which is now free for everyone.
+  /// No longer sold ([onSale]); bought before, it is still owned and still
+  /// shows its badge.
   kits(99),
 
   /// Legend cards, every frame, the album and sharing. EUR 0.99.
@@ -56,11 +63,28 @@ enum SupporterPack {
 
   /// The store product id that sells this pack.
   String get productId => '${SupporterProducts.prefix}$name';
+
+  /// Whether the pack is still sold. A retired pack ([kits]) is no longer
+  /// offered or priced, but a purchase of it is still read and restored.
+  bool get onSale => !retired.contains(this);
+
+  /// Packs no longer sold. Their product ids are never reused for another
+  /// pack: a new pack gets its own enum value and so its own id.
+  static const Set<SupporterPack> retired = {kits};
+
+  /// The packs still sold, in the order the Studio lists them.
+  static final List<SupporterPack> sold = List.unmodifiable([
+    for (final p in values)
+      if (p.onSale) p,
+  ]);
 }
 
-/// The store product ids of the five packs, in one place. Each must match a
-/// NON-CONSUMABLE product in App Store Connect and a one-time (managed)
-/// product in the Play Console; see docs/store/supporter-packs-setup.md.
+/// The store product ids of the packs, in one place. Each pack still sold
+/// must match a NON-CONSUMABLE product in App Store Connect and a one-time
+/// (managed) product in the Play Console; see
+/// docs/store/supporter-packs-setup.md. A retired pack's id
+/// ([SupporterPack.kits]) is no longer listed for sale but is still read
+/// from purchases ([packOf]), so its buyers keep it.
 abstract final class SupporterProducts {
   /// Every pack's id is this plus the pack's name.
   static const String prefix = 'com.fnm.fnm.supporter.pack.';
@@ -71,9 +95,10 @@ abstract final class SupporterProducts {
   static const String legacyTier2 = 'com.fnm.fnm.supporter.tier2';
   static const String legacyTier3 = 'com.fnm.fnm.supporter.tier3';
 
-  /// All five, in the order the Studio lists them.
+  /// The ids of every pack still sold, in the order the Studio lists them:
+  /// what the store is asked to price.
   static final List<String> all = List.unmodifiable([
-    for (final p in SupporterPack.values) p.productId,
+    for (final p in SupporterPack.sold) p.productId,
   ]);
 
   /// The pack a current product id sells, or null when it is not one.
@@ -125,7 +150,8 @@ List<SupporterPack> packsFromOwned(Iterable<String> productIds) {
 }
 
 /// One thing a pack unlocks, with the pack that unlocks it. A pack unlocks
-/// its whole tab: nothing inside a tab is graded.
+/// its whole tab: nothing inside a tab is graded. The kit designer is not
+/// here: it is free for everyone.
 enum SupporterPerk {
   /// Every nation's colour theme.
   allNationThemes(SupporterPack.themes),
@@ -135,18 +161,6 @@ enum SupporterPerk {
 
   /// The retro TV picture filter.
   retroTvFilter(SupporterPack.broadcast),
-
-  /// The kit designer's colours.
-  kitColours(SupporterPack.kits),
-
-  /// The kit designer's patterns.
-  kitPatterns(SupporterPack.kits),
-
-  /// Collars and the keeper's kit.
-  kitFullDesigner(SupporterPack.kits),
-
-  /// [kKitSavedSetSlots] saved kit sets.
-  kitSavedSets(SupporterPack.kits),
 
   /// Legend cards, every frame, the album and sharing them.
   legendCards(SupporterPack.cards);
@@ -201,14 +215,6 @@ class SupporterPerks {
   bool get canUseAllThemes => allows(SupporterPerk.allNationThemes);
   bool get broadcastStylesAvailable => allows(SupporterPerk.broadcastStyles);
   bool get retroFilter => allows(SupporterPerk.retroTvFilter);
-  bool get kitColours => allows(SupporterPerk.kitColours);
-  bool get kitPatterns => allows(SupporterPerk.kitPatterns);
-  bool get kitFullDesigner => allows(SupporterPerk.kitFullDesigner);
-
-  /// How many kit sets may be saved: [kKitSavedSetSlots] with the kits
-  /// pack, none without.
-  int get kitSavedSetSlots =>
-      allows(SupporterPerk.kitSavedSets) ? kKitSavedSetSlots : 0;
 
   /// The card frames unlocked: every one with the cards pack.
   Set<CardFrame> get cardFrames =>
@@ -228,7 +234,7 @@ class SupporterPerks {
   int get hashCode => Object.hashAllUnordered(owned);
 }
 
-/// Saved kit sets the kits pack allows.
+/// Saved kit sets the kit designer keeps (free for everyone).
 const int kKitSavedSetSlots = 5;
 
 /// The supporter product ids this install owns, as the store (or, offline,

@@ -20593,6 +20593,13 @@ class AppLocalizationsHr extends AppLocalizations {
       'Kako izgleda 2D utakmica, u svakoj utakmici.';
 
   @override
+  String get kitDesignerTitle => 'Dizajner dresova';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Osmisli domaći, gostujući i vratarski dres svoje reprezentacije za 2D utakmicu.';
+
+  @override
   String get settingsPitchStyleLabel => 'Prikaz';
 
   @override
@@ -21700,7 +21707,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Cijeli dizajner dresova · Uzorci i ovratnici · Vratarski dres · 5 spremljenih kompleta';
+      'Povučeni paket: dizajner dresova sada je besplatan za sve. Značka Ekonom ostaje tvoja.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21945,11 +21952,6 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Sva su mjesta zauzeta. Obrišite komplet da biste spremili novi.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Izblijeđene opcije otključava ulaznica $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'U uporabi: vaši dresovi';

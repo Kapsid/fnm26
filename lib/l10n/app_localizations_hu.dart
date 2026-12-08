@@ -20204,6 +20204,13 @@ class AppLocalizationsHu extends AppLocalizations {
       'Így néz ki a 2D-s meccs, minden meccsen.';
 
   @override
+  String get kitDesignerTitle => 'Meztervező';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Tervezd meg válogatottad hazai, idegenbeli és kapusmezét a 2D-s meccshez.';
+
+  @override
   String get settingsPitchStyleLabel => 'Nézet';
 
   @override
@@ -21299,7 +21306,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'A teljes mezszerkesztő · Minták és gallérok · Kapusmez · 5 mentett szett';
+      'Kivezetett csomag: a meztervező most mindenkinek ingyenes. A Szertáros jelvényed megmarad.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21544,11 +21551,6 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Minden hely foglalt. Törölj egy szettet, hogy újat menthess.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'A halványított lehetőségeket a $tier jegy nyitja meg.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'Használatban: a saját mezeid';

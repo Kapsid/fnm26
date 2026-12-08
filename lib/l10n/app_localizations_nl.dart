@@ -20359,6 +20359,13 @@ class AppLocalizationsNl extends AppLocalizations {
       'Hoe de 2D-wedstrijd eruitziet, in elke wedstrijd.';
 
   @override
+  String get kitDesignerTitle => 'Tenue-ontwerper';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Ontwerp het thuis-, uit- en keepertenue van je land voor de 2D-wedstrijd.';
+
+  @override
   String get settingsPitchStyleLabel => 'Weergave';
 
   @override
@@ -21460,7 +21467,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'De volledige tenueontwerper · Patronen en kragen · Keepertenue · 5 opgeslagen sets';
+      'Gestopt pakket: de tenue-ontwerper is nu gratis voor iedereen. Je Materiaalman-badge blijft van jou.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21705,11 +21712,6 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Alle plekken zijn bezet. Verwijder een set om een nieuwe op te slaan.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Vervaagde opties worden ontgrendeld met het $tier-ticket.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'In gebruik: jouw tenues';

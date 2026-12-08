@@ -20635,6 +20635,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Jak vypadá 2D zápas, v každém zápase.';
 
   @override
+  String get kitDesignerTitle => 'Návrhář dresů';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Navrhni domácí, venkovní a brankářský dres své reprezentace pro 2D zápas.';
+
+  @override
   String get settingsPitchStyleLabel => 'Pohled';
 
   @override
@@ -21740,7 +21747,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Celý návrhář dresů · Vzory a límce · Brankářský dres · 5 uložených sad';
+      'Vyřazený balíček: návrhář dresů je teď zdarma pro všechny. Odznak Kustod ti zůstává.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21984,11 +21991,6 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Všechna místa jsou obsazená. Smažte sadu, abyste mohli uložit další.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Vybledlé možnosti odemkne vstupenka $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'Používá se: vaše dresy';

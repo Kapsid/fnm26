@@ -20335,6 +20335,13 @@ class AppLocalizationsFi extends AppLocalizations {
       'Miltä 2D-ottelu näyttää, kaikissa otteluissa.';
 
   @override
+  String get kitDesignerTitle => 'Peliasusuunnittelija';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Suunnittele maajoukkueesi koti-, vieras- ja maalivahdin peliasut 2D-otteluun.';
+
+  @override
   String get settingsPitchStyleLabel => 'Näkymä';
 
   @override
@@ -21435,7 +21442,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Koko pelipaitasuunnittelija · Kuviot ja kaulukset · Maalivahdin asu · 5 tallennettua sarjaa';
+      'Poistunut paketti: peliasusuunnittelija on nyt kaikille ilmainen. Huoltaja-merkkisi pysyy sinulla.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21680,11 +21687,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Kaikki paikat ovat käytössä. Poista sarja tallentaaksesi uuden.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Himmennetyt valinnat avautuvat $tier-lipulla.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'Käytössä: omat peliasusi';

@@ -20373,6 +20373,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cómo se ve el partido en 2D, en todos los partidos.';
 
   @override
+  String get kitDesignerTitle => 'Diseñador de equipaciones';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Diseña las equipaciones local, visitante y de portero de tu selección para el partido en 2D.';
+
+  @override
   String get settingsPitchStyleLabel => 'Vista';
 
   @override
@@ -21475,7 +21482,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'El diseñador de equipaciones completo · Diseños y cuellos · Equipación de portero · 5 conjuntos guardados';
+      'Paquete retirado: el diseñador de equipaciones ahora es gratis para todos. Tu insignia de Utilero sigue siendo tuya.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21720,11 +21727,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Todas las ranuras están ocupadas. Elimina un conjunto para guardar otro.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Las opciones atenuadas se desbloquean con la entrada $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'En uso: tus equipaciones';

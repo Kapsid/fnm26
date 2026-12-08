@@ -20526,6 +20526,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Как выглядит 2D-матч, в каждом матче.';
 
   @override
+  String get kitDesignerTitle => 'Конструктор формы';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Создайте домашнюю, гостевую и вратарскую форму своей сборной для 2D-матча.';
+
+  @override
   String get settingsPitchStyleLabel => 'Вид';
 
   @override
@@ -21635,7 +21642,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Полный редактор формы · Узоры и воротники · Форма вратаря · 5 сохранённых комплектов';
+      'Пакет снят с продажи: конструктор формы теперь бесплатен для всех. Значок «Администратор» остаётся у вас.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21880,11 +21887,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Все места заняты. Удалите комплект, чтобы сохранить новый.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Бледные варианты открывает билет «$tier».';
-  }
 
   @override
   String get studioKitsInUseCustom => 'Используется: ваша форма';

@@ -77,7 +77,7 @@ class _StudioScreenState extends ConsumerState<StudioScreen> {
     StudioTab.support => const StudioSupportTab(),
     StudioTab.theme => StudioThemeTab(onOpenSupport: _openSupport),
     StudioTab.broadcast => StudioBroadcastTab(onOpenSupport: _openSupport),
-    StudioTab.kits => StudioKitsTab(onOpenSupport: _openSupport),
+    StudioTab.kits => const StudioKitsTab(),
     StudioTab.cards => StudioCardsTab(onOpenSupport: _openSupport),
   };
 
@@ -144,7 +144,7 @@ class _StudioScreenState extends ConsumerState<StudioScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _PhoneHeader(title: l.studioTitle, onBack: _back),
+            StudioPhoneHeader(title: l.studioTitle, onBack: _back),
             if (premium) ...[
               _TabStrip(
                 tabs: studioVisibleTabs,
@@ -162,8 +162,13 @@ class _StudioScreenState extends ConsumerState<StudioScreen> {
 
 /// The phone's header: a back arrow and the title in monospace capitals,
 /// over a hairline.
-class _PhoneHeader extends StatelessWidget {
-  const _PhoneHeader({required this.title, required this.onBack});
+/// The phone header the Studio and the kit designer share: back and title.
+class StudioPhoneHeader extends StatelessWidget {
+  const StudioPhoneHeader({
+    required this.title,
+    required this.onBack,
+    super.key,
+  });
 
   final String title;
   final VoidCallback onBack;

@@ -20577,6 +20577,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'شكل المباراة ثنائية الأبعاد في كل مباراة.';
 
   @override
+  String get kitDesignerTitle => 'مصمم الأطقم';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'صمّم أطقم منتخبك للأرض والخارج وحارس المرمى في مباراة العرض ثنائي الأبعاد.';
+
+  @override
   String get settingsPitchStyleLabel => 'العرض';
 
   @override
@@ -21687,7 +21694,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'مصمم الأطقم الكامل · النقوش والياقات · طقم الحارس · 5 مجموعات محفوظة';
+      'حزمة متوقفة: مصمم الأطقم أصبح مجانيًا للجميع. تبقى شارة المجهِّز لك.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21930,11 +21937,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'كل الخانات مشغولة. احذف مجموعة لتحفظ أخرى.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'الخيارات الباهتة تُفتح بتذكرة $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'قيد الاستخدام: أطقمك';

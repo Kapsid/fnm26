@@ -20414,6 +20414,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'So sieht das 2D-Spiel aus, in jedem Spiel.';
 
   @override
+  String get kitDesignerTitle => 'Trikot-Designer';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Gestalte Heim-, Auswärts- und Torwarttrikot deiner Nationalelf für das 2D-Spiel.';
+
+  @override
   String get settingsPitchStyleLabel => 'Ansicht';
 
   @override
@@ -21517,7 +21524,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Der volle Trikot-Designer · Muster und Kragen · Torwarttrikot · 5 gespeicherte Sets';
+      'Eingestelltes Paket: Der Trikot-Designer ist jetzt für alle kostenlos. Dein Zeugwart-Abzeichen bleibt dir.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21762,11 +21769,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Alle Plätze sind belegt. Lösche ein Set, um ein neues zu speichern.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Ausgegraute Optionen schaltet das $tier-Ticket frei.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'Aktiv: deine Trikots';

@@ -353,7 +353,8 @@ class SupporterService {
   /// flow could not start.
   Future<bool> buy(ProductDetails details) async {
     final pack = SupporterProducts.packOf(details.id);
-    if (pack == null) return false;
+    // A retired pack (the kits pack) is no longer sold.
+    if (pack == null || !pack.onSale) return false;
     lastError = null;
     _buying = pack;
     _setFlow(SupporterFlowState.pending);

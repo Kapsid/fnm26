@@ -7,6 +7,23 @@ Connect and the Google Play Console. The ids live in code in one place:
 `SupporterPack` and `SupporterProducts` in
 `lib/domain/services/entitlement/supporter.dart`.
 
+## The kits pack is retired (2026-12)
+
+The kit designer is now part of the game, free for everyone (Settings >
+Match view > Kit designer, and the Studio's Kits tab, nothing locked). The
+kits pack therefore unlocks nothing and is **no longer sold**:
+
+- App Store Connect: `com.fnm.fnm.supporter.pack.kits` → *Remove from Sale*
+  (do not delete it: buyers must still be able to restore it).
+- Play Console: `com.fnm.fnm.supporter.pack.kits` → *Deactivate* (likewise,
+  not delete).
+- Never reuse that id for another product. A new pack gets its own id.
+
+The app no longer asks the store to price it nor offers it, but still reads
+it from purchases and restores: whoever bought it keeps it, its ticket stub
+(serial, "Retired pack" note) and its KITMAN badge. The tables below keep
+its row for reference.
+
 ## Test switches (read first)
 
 While the store purchases are not wired yet, every ticket in the Studio's

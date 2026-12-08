@@ -16,7 +16,6 @@ import 'package:fnm/features/match/pitch/actors_painter.dart';
 import 'package:fnm/features/match/pitch/figure_painter.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
-import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 String kitPartName(AppLocalizations l, KitPart p) => switch (p) {
@@ -45,36 +44,29 @@ String kitCollarName(AppLocalizations l, KitCollar c) => switch (c) {
 /// Which colour of a kit a row of swatches sets.
 enum _Ink { base, detail, number }
 
-/// The Studio's Kits tab: the home, away and keeper kits of the manager's
-/// own nation, each with its colours, pattern and collar, a big shirt and
-/// a figure as the 2D match draws him, and the saved sets. Picking
-/// previews; Apply makes his sides wear it.
+/// The kit designer: the home, away and keeper kits of the manager's own
+/// nation, each with its colours, pattern and collar, a big shirt and a
+/// figure as the 2D match draws him, and the saved sets. Picking previews;
+/// Apply makes his sides wear it.
 ///
-/// What the owned packs does not cover is shown faded with the ticket's
-/// tag, and tapping it opens the Support tab. Nothing pops up.
+/// Part of the game and free for everyone: it is the Studio's Kits tab and
+/// its own page from Settings and the nation page ([KitDesignerScreen]).
+/// It was the kits pack's until 2026-12; nothing in it is locked.
 class StudioKitsTab extends ConsumerStatefulWidget {
-  const StudioKitsTab({required this.onOpenSupport, super.key});
-
-  /// Opens the Support tab, where the tickets are.
-  final VoidCallback onOpenSupport;
+  const StudioKitsTab({super.key});
 
   static const Key previewKey = Key('studio.kits.preview');
   static const Key figureKey = Key('studio.kits.figure');
   static const Key applyKey = Key('studio.kits.apply');
   static const Key revertKey = Key('studio.kits.revert');
   static const Key resetKey = Key('studio.kits.reset');
-  static const Key lockedHintKey = Key('studio.kits.lockedHint');
   static const Key refereeWarningKey = Key('studio.kits.refereeWarning');
   static const Key awayLikeHomeKey = Key('studio.kits.awayLikeHome');
   static const Key noNationKey = Key('studio.kits.noNation');
-  static const Key patternLockKey = Key('studio.kits.patternLock');
-  static const Key collarLockKey = Key('studio.kits.collarLock');
-  static const Key setsLockKey = Key('studio.kits.setsLock');
   static const Key setNameKey = Key('studio.kits.setName');
   static const Key saveSetKey = Key('studio.kits.saveSet');
   static const Key setsFullKey = Key('studio.kits.setsFull');
   static Key partKey(KitPart p) => Key('studio.kits.part.${p.name}');
-  static Key partLockKey(KitPart p) => Key('studio.kits.partLock.${p.name}');
   static Key swatchKey(String row, int i) => Key('studio.kits.$row.$i');
   static Key patternKey(KitPattern p) => Key('studio.kits.pattern.${p.name}');
   static Key collarKey(KitCollar c) => Key('studio.kits.collar.${c.name}');
@@ -107,15 +99,14 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
     if (mounted) _revert();
   }
 
-  Future<void> _save(KitSet set, SupporterPerks perks) async {
-    final ok = await saveKitSet(ref, _name.text, set, perks);
+  Future<void> _save(KitSet set) async {
+    final ok = await saveKitSet(ref, _name.text, set);
     if (ok && mounted) setState(_name.clear);
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final perks = ref.watch(supporterPerksProvider);
     final ownId = ref.watch(studioOwnNationProvider).valueOrNull;
     final nations =
         ref.watch(studioThemeNationsProvider).valueOrNull ?? const <Nation>[];
@@ -131,13 +122,8 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
     final custom = ref.watch(studioWornKitsProvider)[nation.id] != null;
     final set = _draft ?? appliedSet;
     final dirty = _draft != null && _draft != appliedSet;
-    // What the match will draw: the set as the kits pack covers it.
-    final worn =
-        kitSetWorn(set, perks) ??
-        defaults.gated(
-          patterns: false,
-          fullDesigner: false,
-        );
+    // What the match will draw.
+    final worn = set;
     final part = _part;
     final design = set[part] ?? defaults[part]!;
     final shown = part == KitPart.keeper
@@ -147,13 +133,6 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
     final sets = ref.watch(savedKitSetsProvider);
 
     void edit(KitDesign d) => setState(() => _draft = set.withPart(part, d));
-
-    bool open(SupporterPerk? p) => p == null || perks.allows(p);
-    void gate(SupporterPerk? p, VoidCallback then) =>
-        open(p) && perks.kitColours ? then() : widget.onOpenSupport();
-
-    // The pack that unlocks this whole page, while it is not owned.
-    final missing = perks.has(SupporterPack.kits) ? null : SupporterPack.kits;
 
     final label = AppTypography.labelSmall.copyWith(
       fontSize: 11,
@@ -176,54 +155,46 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
         _Ink.detail => design.detail,
         _Ink.number => design.number,
       };
-      return Opacity(
-        opacity: perks.kitColours ? 1 : 0.45,
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-          color: AppColors.surfaceContainerLow,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                name,
-                style: AppTypography.bodyMedium.copyWith(
-                  fontSize: 14,
-                  color: AppColors.onSurface,
-                ),
+      return Container(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+        color: AppColors.surfaceContainerLow,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              name,
+              style: AppTypography.bodyMedium.copyWith(
+                fontSize: 14,
+                color: AppColors.onSurface,
               ),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: [
-                  for (var i = 0; i < palette.length; i++)
-                    _Swatch(
-                      key: StudioKitsTab.swatchKey(ink.name, i),
-                      colour: palette[i],
-                      selected: palette[i] == current,
-                      onTap: () => gate(
-                        null,
-                        () => edit(switch (ink) {
-                          _Ink.base => design.copyWith(base: palette[i]),
-                          _Ink.detail => design.copyWith(detail: palette[i]),
-                          _Ink.number => design.copyWith(number: palette[i]),
-                        }),
-                      ),
-                    ),
-                ],
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (var i = 0; i < palette.length; i++)
+                  _Swatch(
+                    key: StudioKitsTab.swatchKey(ink.name, i),
+                    colour: palette[i],
+                    selected: palette[i] == current,
+                    onTap: () => edit(switch (ink) {
+                      _Ink.base => design.copyWith(base: palette[i]),
+                      _Ink.detail => design.copyWith(detail: palette[i]),
+                      _Ink.number => design.copyWith(number: palette[i]),
+                    }),
+                  ),
+              ],
+            ),
+          ],
         ),
       );
     }
 
-    final slots = perks.kitSavedSetSlots;
+    const slots = kKitSavedSetSlots;
     final nameTaken = sets.take(slots).any((s) => s.name == _name.text.trim());
     final canSave =
-        slots > 0 &&
-        _name.text.trim().isNotEmpty &&
-        (sets.length < slots || nameTaken);
+        _name.text.trim().isNotEmpty && (sets.length < slots || nameTaken);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -246,13 +217,7 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
                         key: StudioKitsTab.partKey(p),
                         label: kitPartName(l, p),
                         selected: p == part,
-                        lockedBy: perks.allows(kitPartPerk(p))
-                            ? null
-                            : kitPartPerk(p).pack,
-                        lockKey: StudioKitsTab.partLockKey(p),
-                        onTap: () => perks.allows(kitPartPerk(p))
-                            ? setState(() => _part = p)
-                            : widget.onOpenSupport(),
+                        onTap: () => setState(() => _part = p),
                         expand: true,
                       ),
                     ),
@@ -273,16 +238,7 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
               swatches(_Ink.detail, l.studioKitsDetail),
               const SizedBox(height: 6),
               swatches(_Ink.number, l.studioKitsNumber),
-              heading(
-                l.studioKitsPattern,
-                trailing: perks.kitPatterns
-                    ? null
-                    : SupporterTag(
-                        SupporterPerk.kitPatterns.pack,
-                        key: StudioKitsTab.patternLockKey,
-                        dense: true,
-                      ),
-              ),
+              heading(l.studioKitsPattern),
               LayoutBuilder(
                 builder: (context, box) {
                   final across = box.maxWidth >= 440 ? 7 : 4;
@@ -301,46 +257,24 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
                             design: design,
                             name: kitPatternName(l, p),
                             selected: p == design.pattern,
-                            locked:
-                                !open(kitPatternPerk(p)) || !perks.kitColours,
-                            onTap: () => gate(
-                              kitPatternPerk(p),
-                              () => edit(design.copyWith(pattern: p)),
-                            ),
+                            onTap: () => edit(design.copyWith(pattern: p)),
                           ),
                         ),
                     ],
                   );
                 },
               ),
-              heading(
-                l.studioKitsCollar,
-                trailing: perks.kitFullDesigner
-                    ? null
-                    : SupporterTag(
-                        SupporterPerk.kitFullDesigner.pack,
-                        key: StudioKitsTab.collarLockKey,
-                        dense: true,
-                      ),
-              ),
+              heading(l.studioKitsCollar),
               Wrap(
                 spacing: 6,
                 runSpacing: 6,
                 children: [
                   for (final c in KitCollar.values)
-                    Opacity(
-                      opacity: open(kitCollarPerk(c)) && perks.kitColours
-                          ? 1
-                          : 0.45,
-                      child: _Chip(
-                        key: StudioKitsTab.collarKey(c),
-                        label: kitCollarName(l, c),
-                        selected: c == design.collar,
-                        onTap: () => gate(
-                          kitCollarPerk(c),
-                          () => edit(design.copyWith(collar: c)),
-                        ),
-                      ),
+                    _Chip(
+                      key: StudioKitsTab.collarKey(c),
+                      label: kitCollarName(l, c),
+                      selected: c == design.collar,
+                      onTap: () => edit(design.copyWith(collar: c)),
                     ),
                 ],
               ),
@@ -356,22 +290,9 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
                 ),
               heading(
                 l.studioKitsSavedSets,
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      l.studioKitsSlots(math.min(sets.length, slots), slots),
-                      style: label,
-                    ),
-                    if (slots < kKitSavedSetSlots) ...[
-                      const SizedBox(width: 8),
-                      SupporterTag(
-                        SupporterPerk.kitSavedSets.pack,
-                        key: StudioKitsTab.setsLockKey,
-                        dense: true,
-                      ),
-                    ],
-                  ],
+                trailing: Text(
+                  l.studioKitsSlots(math.min(sets.length, slots), slots),
+                  style: label,
                 ),
               ),
               for (var i = 0; i < sets.length; i++)
@@ -381,68 +302,61 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
                   usable: i < slots,
                   loadKey: StudioKitsTab.loadSetKey(i),
                   deleteKey: StudioKitsTab.deleteSetKey(i),
-                  onLoad: () => i < slots
-                      ? setState(() => _draft = sets[i].set)
-                      : widget.onOpenSupport(),
+                  onLoad: () =>
+                      i < slots ? setState(() => _draft = sets[i].set) : null,
                   onDelete: () => unawaited(deleteKitSet(ref, i)),
                 ),
-              Opacity(
-                opacity: slots > 0 ? 1 : 0.45,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: SizedBox(
-                        height: AppSpacing.minHitArea,
-                        child: TextField(
-                          key: StudioKitsTab.setNameKey,
-                          controller: _name,
-                          enabled: slots > 0,
-                          maxLength: 24,
-                          onChanged: (_) => setState(() {}),
-                          style: AppTypography.bodyMedium.copyWith(
-                            color: AppColors.onSurface,
+              Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      height: AppSpacing.minHitArea,
+                      child: TextField(
+                        key: StudioKitsTab.setNameKey,
+                        controller: _name,
+                        maxLength: 24,
+                        onChanged: (_) => setState(() {}),
+                        style: AppTypography.bodyMedium.copyWith(
+                          color: AppColors.onSurface,
+                        ),
+                        decoration: InputDecoration(
+                          hintText: l.studioKitsSetName,
+                          counterText: '',
+                          isDense: true,
+                          filled: true,
+                          fillColor: AppColors.surfaceContainerLow,
+                          border: const OutlineInputBorder(
+                            borderRadius: BorderRadius.zero,
+                            borderSide: BorderSide(
+                              color: AppColors.outlineVariant,
+                            ),
                           ),
-                          decoration: InputDecoration(
-                            hintText: l.studioKitsSetName,
-                            counterText: '',
-                            isDense: true,
-                            filled: true,
-                            fillColor: AppColors.surfaceContainerLow,
-                            border: const OutlineInputBorder(
-                              borderRadius: BorderRadius.zero,
-                              borderSide: BorderSide(
-                                color: AppColors.outlineVariant,
-                              ),
+                          enabledBorder: const OutlineInputBorder(
+                            borderRadius: BorderRadius.zero,
+                            borderSide: BorderSide(
+                              color: AppColors.outlineVariant,
                             ),
-                            enabledBorder: const OutlineInputBorder(
-                              borderRadius: BorderRadius.zero,
-                              borderSide: BorderSide(
-                                color: AppColors.outlineVariant,
-                              ),
-                            ),
-                            focusedBorder: const OutlineInputBorder(
-                              borderRadius: BorderRadius.zero,
-                              borderSide: BorderSide(
-                                color: AppColors.onSurface,
-                              ),
+                          ),
+                          focusedBorder: const OutlineInputBorder(
+                            borderRadius: BorderRadius.zero,
+                            borderSide: BorderSide(
+                              color: AppColors.onSurface,
                             ),
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 6),
-                    _Chip(
-                      key: StudioKitsTab.saveSetKey,
-                      label: l.studioKitsSave,
-                      selected: false,
-                      onTap: canSave
-                          ? () => unawaited(_save(set, perks))
-                          : (slots == 0 ? widget.onOpenSupport : null),
-                    ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(width: 6),
+                  _Chip(
+                    key: StudioKitsTab.saveSetKey,
+                    label: l.studioKitsSave,
+                    selected: false,
+                    onTap: canSave ? () => unawaited(_save(set)) : null,
+                  ),
+                ],
               ),
-              if (slots > 0 && sets.length >= slots && !nameTaken)
+              if (sets.length >= slots && !nameTaken)
                 Padding(
                   key: StudioKitsTab.setsFullKey,
                   padding: const EdgeInsets.only(top: 6),
@@ -461,7 +375,7 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
                   height: 1.5,
                 ),
               ),
-              if (perks.kitColours && set != defaults) ...[
+              if (set != defaults) ...[
                 const SizedBox(height: AppSpacing.sm),
                 Align(
                   alignment: AlignmentDirectional.centerStart,
@@ -473,30 +387,12 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
                   ),
                 ),
               ],
-              if (missing != null) ...[
-                const SizedBox(height: AppSpacing.md),
-                Row(
-                  key: StudioKitsTab.lockedHintKey,
-                  children: [
-                    SupporterTag(missing, dense: true),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        l.studioKitsLockedHint(supporterPackName(l, missing)),
-                        style: AppTypography.bodySmall.copyWith(
-                          color: AppColors.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
             ],
           ),
         ),
         _ApplyBar(
           inUse: custom ? l.studioKitsInUseCustom : l.studioKitsInUseDefault,
-          dirty: dirty && perks.kitColours,
+          dirty: dirty,
           onRevert: _revert,
           onApply: () => unawaited(_apply(nation!.id, set, defaults)),
         ),
@@ -904,7 +800,6 @@ class _PatternTile extends StatelessWidget {
     required this.design,
     required this.name,
     required this.selected,
-    required this.locked,
     required this.onTap,
     super.key,
   });
@@ -913,7 +808,6 @@ class _PatternTile extends StatelessWidget {
   final KitDesign design;
   final String name;
   final bool selected;
-  final bool locked;
   final VoidCallback onTap;
 
   @override
@@ -922,43 +816,40 @@ class _PatternTile extends StatelessWidget {
       button: true,
       selected: selected,
       label: name,
-      child: Opacity(
-        opacity: locked ? 0.45 : 1,
-        child: InkWell(
-          onTap: onTap,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Container(
-                height: 52,
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    width: selected ? 2 : 1,
-                    color: selected
-                        ? AppColors.onSurface
-                        : AppColors.outlineVariant,
-                  ),
-                ),
-                child: ClipRect(
-                  child: CustomPaint(
-                    painter: _PatternSwatchPainter(pattern, design),
-                  ),
+      child: InkWell(
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              height: 52,
+              decoration: BoxDecoration(
+                border: Border.all(
+                  width: selected ? 2 : 1,
+                  color: selected
+                      ? AppColors.onSurface
+                      : AppColors.outlineVariant,
                 ),
               ),
-              const SizedBox(height: 4),
-              Text(
-                name.toUpperCase(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: AppTypography.labelSmall.copyWith(
-                  fontSize: 9,
-                  letterSpacing: 0.6,
-                  color: selected ? AppColors.onSurface : AppColors.outline,
+              child: ClipRect(
+                child: CustomPaint(
+                  painter: _PatternSwatchPainter(pattern, design),
                 ),
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              name.toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: AppTypography.labelSmall.copyWith(
+                fontSize: 9,
+                letterSpacing: 0.6,
+                color: selected ? AppColors.onSurface : AppColors.outline,
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -989,8 +880,6 @@ class _Chip extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
-    this.lockedBy,
-    this.lockKey,
     this.expand = false,
     super.key,
   });
@@ -998,8 +887,6 @@ class _Chip extends StatelessWidget {
   final String label;
   final bool selected;
   final VoidCallback? onTap;
-  final SupporterPack? lockedBy;
-  final Key? lockKey;
   final bool expand;
 
   @override
@@ -1016,7 +903,6 @@ class _Chip extends StatelessWidget {
             : AppColors.onSurfaceVariant,
       ),
     );
-    final locked = lockedBy;
     return Semantics(
       button: true,
       selected: selected,
@@ -1038,27 +924,7 @@ class _Chip extends StatelessWidget {
               mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                if (expand)
-                  Flexible(
-                    flex: 2,
-                    child: Opacity(
-                      opacity: locked == null ? 1 : 0.45,
-                      child: text,
-                    ),
-                  )
-                else
-                  text,
-                if (locked != null) ...[
-                  const SizedBox(width: 6),
-                  // A long badge name shrinks rather than overflow the chip.
-                  Flexible(
-                    flex: 3,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: SupporterTag(locked, key: lockKey, dense: true),
-                    ),
-                  ),
-                ],
+                if (expand) Flexible(child: text) else text,
               ],
             ),
           ),

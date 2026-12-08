@@ -6,6 +6,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
 import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/match_stage.dart';
@@ -132,8 +133,20 @@ MatchShareData matchShareData(
   final l = AppLocalizations.of(context);
   final homeId = fixture.homeNationId;
   final awayId = fixture.awayNationId;
+  // The colours each side wore: an away side that changed kit for the
+  // clash is shown in its change kit, as it played.
+  final (
+    homeWore,
+    awayWore,
+  ) = nations[homeId] != null && nations[awayId] != null
+      ? KitClash.wearing(nations[homeId]!, nations[awayId]!)
+      : (nations[homeId], nations[awayId]);
   ShareSide side(int id, int goals) {
-    final n = nations[id];
+    final n = id == homeId
+        ? homeWore
+        : id == awayId
+        ? awayWore
+        : nations[id];
     return ShareSide(
       name: n?.name ?? '',
       code: n?.code ?? '',

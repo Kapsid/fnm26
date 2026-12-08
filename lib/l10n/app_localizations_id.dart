@@ -20166,6 +20166,13 @@ class AppLocalizationsId extends AppLocalizations {
       'Cara pertandingan 2D ditampilkan, di setiap pertandingan.';
 
   @override
+  String get kitDesignerTitle => 'Desainer jersey';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Rancang jersey kandang, tandang, dan kiper timnasmu untuk pertandingan 2D.';
+
+  @override
   String get settingsPitchStyleLabel => 'Tampilan';
 
   @override
@@ -21260,7 +21267,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Desainer jersey lengkap · Motif dan kerah · Jersey kiper · 5 set tersimpan';
+      'Paket dihentikan: desainer jersey kini gratis untuk semua. Lencana Kitman tetap milikmu.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21505,11 +21512,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Semua slot terpakai. Hapus satu set untuk menyimpan yang lain.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Opsi yang pudar terbuka dengan tiket $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'Dipakai: jersimu';

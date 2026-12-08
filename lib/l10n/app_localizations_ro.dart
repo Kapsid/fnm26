@@ -20688,6 +20688,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Cum arată meciul 2D, în fiecare meci.';
 
   @override
+  String get kitDesignerTitle => 'Designer de echipamente';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Creează echipamentele de acasă, din deplasare și de portar ale naționalei tale pentru meciul 2D.';
+
+  @override
   String get settingsPitchStyleLabel => 'Vizualizare';
 
   @override
@@ -21796,7 +21803,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Designerul complet de echipamente · Modele și gulere · Echipament de portar · 5 seturi salvate';
+      'Pachet retras: designerul de echipamente este acum gratuit pentru toți. Insigna de Magazioner rămâne a ta.';
 
   @override
   String get studioTicketPerksCards =>
@@ -22041,11 +22048,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Toate locurile sunt ocupate. Șterge un set pentru a salva altul.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Opțiunile estompate se deblochează cu biletul $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'În uz: echipamentele tale';

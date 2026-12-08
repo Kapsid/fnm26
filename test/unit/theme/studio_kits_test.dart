@@ -13,9 +13,8 @@ import 'package:fnm/features/match/pitch/figure_painter.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The Studio's kit designer as data: what each ticket lets a kit wear,
-/// the silent fall back to the nation's own kits when the ticket is gone,
-/// the designs stored across launches, the saved sets' slots, and which kit
+/// The kit designer as data: free for everyone (no ticket gates it), the
+/// designs stored across launches, the saved sets' slots, and which kit
 /// the manager's side runs out in against a given opponent.
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -54,37 +53,14 @@ void main() {
     secondaryColor: secondary,
   );
 
-  final kits = SupporterPerks(const [SupporterPack.kits]);
-
-  group('gating', () {
-    test('perks: every part of the designer is the kits pack', () {
-      expect(kitPartPerk(KitPart.home), SupporterPerk.kitColours);
-      expect(kitPartPerk(KitPart.away), SupporterPerk.kitColours);
-      expect(kitPartPerk(KitPart.keeper), SupporterPerk.kitFullDesigner);
-      expect(kitPatternPerk(KitPattern.plain), isNull);
-      for (final p in KitPattern.values.skip(1)) {
-        expect(kitPatternPerk(p)!.pack, SupporterPack.kits);
-      }
-      expect(kitCollarPerk(KitCollar.crew), isNull);
-      for (final c in KitCollar.values.skip(1)) {
-        expect(kitCollarPerk(c)!.pack, SupporterPack.kits);
-      }
-      expect(kits.kitSavedSetSlots, kKitSavedSetSlots);
+  group('free for everyone', () {
+    test('no perk gates the designer and the kits pack is no longer sold', () {
       expect(kKitSavedSetSlots, 5);
-      expect(SupporterPerks.none.kitSavedSetSlots, 0);
-      for (final p in SupporterPack.values) {
-        if (p == SupporterPack.kits) continue;
-        expect(SupporterPerks([p]).kitSavedSetSlots, 0, reason: p.name);
-        expect(kitSetWorn(striped, SupporterPerks([p])), isNull);
+      expect(SupporterPack.kits.onSale, isFalse);
+      expect(SupporterPack.sold, isNot(contains(SupporterPack.kits)));
+      for (final perk in SupporterPerk.values) {
+        expect(perk.pack, isNot(SupporterPack.kits), reason: perk.name);
       }
-    });
-
-    test('no kits pack wears nothing of it', () {
-      expect(kitSetWorn(striped, SupporterPerks.none), isNull);
-    });
-
-    test('the kits pack: all of it', () {
-      expect(kitSetWorn(striped, kits), striped);
     });
   });
 
@@ -98,22 +74,19 @@ void main() {
       return c;
     }
 
-    test('a lost pack falls back to the own kits; the design is kept', () {
-      final c = container(const [SupporterPack.cards]);
-      expect(c.read(studioWornKitsProvider), isEmpty);
-      expect(c.read(storedStudioKitsProvider)[12], striped);
+    test('with no pack at all, the design is worn whole', () {
+      final c = container(const []);
+      expect(c.read(studioWornKitsProvider)[12], striped);
     });
 
-    test('with the pack, the design is worn whole', () {
+    test('a former kits pack buyer keeps his design', () {
       final c = container(const [SupporterPack.kits]);
       expect(c.read(studioWornKitsProvider)[12], striped);
     });
 
     test('the tactics discs follow the designed home kit', () {
       final n = nation(12, '#0000FF', '#FFFFFF');
-      final worn = container(const [
-        SupporterPack.kits,
-      ]).read(studioWornKitsProvider);
+      final worn = container(const []).read(studioWornKitsProvider);
       expect(nationInStudioKit(n, worn).primaryColor, kitHex(red));
       expect(nationInStudioKit(nation(13, '#000000', '#FFFFFF'), worn).id, 13);
       expect(
@@ -216,14 +189,13 @@ void main() {
       final c = ProviderContainer();
       addTearDown(c.dispose);
       final ref = await harness(tester, c);
-      expect(await saveKitSet(ref, 'A', striped, SupporterPerks.none), false);
-      expect(await saveKitSet(ref, 'A', striped, kits), true);
-      expect(await saveKitSet(ref, 'A', striped, kits), true);
-      expect(await saveKitSet(ref, '  ', striped, kits), false);
+      expect(await saveKitSet(ref, 'A', striped), true);
+      expect(await saveKitSet(ref, 'A', striped), true);
+      expect(await saveKitSet(ref, '  ', striped), false);
       for (final n in ['B', 'C', 'D', 'E']) {
-        expect(await saveKitSet(ref, n, striped, kits), true);
+        expect(await saveKitSet(ref, n, striped), true);
       }
-      expect(await saveKitSet(ref, 'F', striped, kits), false);
+      expect(await saveKitSet(ref, 'F', striped), false);
       expect(c.read(savedKitSetsProvider).map((s) => s.name), [
         'A',
         'B',

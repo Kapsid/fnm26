@@ -20161,6 +20161,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsMatchViewBlurb => 'हर मैच में 2D मैच कैसा दिखता है।';
 
   @override
+  String get kitDesignerTitle => 'किट डिज़ाइनर';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      '2D मैच के लिए अपनी राष्ट्रीय टीम की होम, अवे और गोलकीपर किट डिज़ाइन करें।';
+
+  @override
   String get settingsPitchStyleLabel => 'दृश्य';
 
   @override
@@ -21253,7 +21260,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'पूरा किट डिज़ाइनर · पैटर्न और कॉलर · गोलकीपर किट · 5 सहेजे गए सेट';
+      'बंद किया गया पैक: किट डिज़ाइनर अब सबके लिए मुफ़्त है। आपका किटमैन बैज आपका ही रहेगा।';
 
   @override
   String get studioTicketPerksCards =>
@@ -21498,11 +21505,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'सभी स्लॉट भरे हैं। नया सेट सहेजने के लिए कोई सेट हटाएँ।';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'धुँधले विकल्प $tier टिकट से खुलते हैं।';
-  }
 
   @override
   String get studioKitsInUseCustom => 'उपयोग में: आपकी किट';

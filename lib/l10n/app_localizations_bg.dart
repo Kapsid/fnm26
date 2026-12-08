@@ -20331,6 +20331,13 @@ class AppLocalizationsBg extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Как изглежда 2D мачът, във всеки мач.';
 
   @override
+  String get kitDesignerTitle => 'Дизайнер на екипи';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Създай домакинския, гостуващия и вратарския екип на своя национален отбор за 2D мача.';
+
+  @override
   String get settingsPitchStyleLabel => 'Изглед';
 
   @override
@@ -21433,7 +21440,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Пълният дизайнер на екипи · Шарки и яки · Вратарски екип · 5 запазени комплекта';
+      'Спрян пакет: дизайнерът на екипи вече е безплатен за всички. Значката Екипировчик остава твоя.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21678,11 +21685,6 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Всички места са заети. Изтрийте комплект, за да запазите нов.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Избледнелите опции се отключват с билета $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'В употреба: вашите екипи';

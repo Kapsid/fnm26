@@ -20104,6 +20104,13 @@ class AppLocalizationsVi extends AppLocalizations {
       'Cách trận đấu 2D hiển thị, trong mọi trận.';
 
   @override
+  String get kitDesignerTitle => 'Thiết kế áo đấu';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Thiết kế áo sân nhà, sân khách và thủ môn của đội tuyển bạn cho trận đấu 2D.';
+
+  @override
   String get settingsPitchStyleLabel => 'Chế độ xem';
 
   @override
@@ -21196,7 +21203,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Trình thiết kế áo đầy đủ · Họa tiết và cổ áo · Áo thủ môn · 5 bộ đã lưu';
+      'Gói đã ngừng bán: công cụ thiết kế áo đấu nay miễn phí cho mọi người. Huy hiệu Hậu cần vẫn là của bạn.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21441,11 +21448,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Đã dùng hết chỗ. Hãy xóa một bộ để lưu bộ khác.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Các lựa chọn mờ được mở bằng vé $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'Đang dùng: áo của bạn';

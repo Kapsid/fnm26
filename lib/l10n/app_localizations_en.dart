@@ -20290,6 +20290,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'How the 2D match looks, in every match.';
 
   @override
+  String get kitDesignerTitle => 'Kit designer';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Design your nation\'s home, away and keeper kits for the 2D match.';
+
+  @override
   String get settingsPitchStyleLabel => 'View';
 
   @override
@@ -21390,7 +21397,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'The full kit designer · Patterns and collars · Keeper kit · 5 saved sets';
+      'Retired pack: the kit designer is now free for everyone. Your Kitman badge stays yours.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21635,11 +21642,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Every slot is in use. Delete a set to save another.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Faded options unlock with the $tier ticket.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'In use: your kits';

@@ -20244,6 +20244,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Slik ser 2D-kampen ut, i alle kamper.';
 
   @override
+  String get kitDesignerTitle => 'Draktdesigner';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Design landslagets hjemme-, borte- og keeperdrakt til 2D-kampen.';
+
+  @override
   String get settingsPitchStyleLabel => 'Visning';
 
   @override
@@ -21345,7 +21352,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Hele draktdesigneren · Mønstre og krager · Keeperdrakt · 5 lagrede sett';
+      'Utgått pakke: draktdesigneren er nå gratis for alle. Materialmann-merket ditt beholder du.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21590,11 +21597,6 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Alle plassene er i bruk. Slett et sett for å lagre et nytt.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Nedtonede valg låses opp med $tier-billetten.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'I bruk: dine drakter';

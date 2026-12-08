@@ -90,6 +90,7 @@ import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/squad/youth_side_hub_screen.dart';
 import 'package:fnm/features/squad/youth_team_overrides.dart';
 import 'package:fnm/features/stats/team_stats_screen.dart';
+import 'package:fnm/features/studio/kit_designer_screen.dart';
 import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart';
 import 'package:fnm/features/tactics/tactics_screen.dart';
@@ -129,6 +130,10 @@ abstract final class Routes {
   /// styles, kits and cards). Reached from Settings, by Unlimited owners
   /// only.
   static const studio = '/studio';
+
+  /// The kit designer: free for everyone, reached from Settings (Match
+  /// view). The Studio's Kits tab is the same designer.
+  static const kitDesigner = '/kits';
 
   /// Save-game list.
   static const saves = '/saves';
@@ -504,6 +509,7 @@ abstract final class Routes {
     saves,
     settings,
     studio,
+    kitDesigner,
     diagnostics,
     startFromBottom,
     newGame,
@@ -631,6 +637,10 @@ final routerProvider = Provider<GoRouter>((ref) {
     GoRoute(
       path: Routes.studio,
       builder: (context, state) => const StudioScreen(),
+    ),
+    GoRoute(
+      path: Routes.kitDesigner,
+      builder: (context, state) => const KitDesignerScreen(),
     ),
     GoRoute(
       path: Routes.diagnostics,

@@ -20257,6 +20257,13 @@ class AppLocalizationsDa extends AppLocalizations {
   String get settingsMatchViewBlurb => 'Sådan ser 2D-kampen ud, i alle kampe.';
 
   @override
+  String get kitDesignerTitle => 'Spilledragtsdesigner';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Design dit landsholds hjemme-, ude- og målmandsdragter til 2D-kampen.';
+
+  @override
   String get settingsPitchStyleLabel => 'Visning';
 
   @override
@@ -21358,7 +21365,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Hele trøjedesigneren · Mønstre og kraver · Målmandstrøje · 5 gemte sæt';
+      'Udgået pakke: spilledragtsdesigneren er nu gratis for alle. Dit Materialemand-mærke er stadig dit.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21603,11 +21610,6 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Alle pladser er brugt. Slet et sæt for at gemme et nyt.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Nedtonede muligheder låses op med $tier-billetten.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'I brug: dine dragter';

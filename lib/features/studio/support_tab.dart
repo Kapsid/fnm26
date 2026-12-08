@@ -147,20 +147,23 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
           ),
           const SizedBox(height: 12),
         ],
-        for (final p in SupporterPack.values) ...[
-          SupporterTicket(
-            pack: p,
-            owned: owned.contains(p),
-            serial: owned.contains(p) ? serials[p.productId] : null,
-            product: products?[p.productId],
-            enabled: !busy,
-            onBuy: (d) => unawaited(service.buy(d)),
-            onToggle: testing
-                ? (on) => unawaited(service.setTestPack(p, on: on))
-                : null,
-          ),
-          const SizedBox(height: 12),
-        ],
+        // The packs on sale, and a retired one (the kits pack) only as the
+        // stub its buyer keeps.
+        for (final p in SupporterPack.values)
+          if (p.onSale || owned.contains(p)) ...[
+            SupporterTicket(
+              pack: p,
+              owned: owned.contains(p),
+              serial: owned.contains(p) ? serials[p.productId] : null,
+              product: products?[p.productId],
+              enabled: !busy,
+              onBuy: (d) => unawaited(service.buy(d)),
+              onToggle: testing
+                  ? (on) => unawaited(service.setTestPack(p, on: on))
+                  : null,
+            ),
+            const SizedBox(height: 12),
+          ],
         if (noPrices) ...[
           Text(
             l.studioPricesUnavailable,

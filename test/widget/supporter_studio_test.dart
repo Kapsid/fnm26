@@ -156,14 +156,17 @@ void main() {
   });
 
   group('tickets, with the store', () {
-    testWidgets('five tickets, each with its own price and badge', (
-      tester,
-    ) async {
+    testWidgets('four tickets on sale, each with its own price and badge; '
+        'no kits ticket (the designer is free)', (tester) async {
       await pumpStudio(tester, toggles: false, products: allProducts());
-      expect(find.byType(SupporterTicket), findsNWidgets(5));
-      expect(find.text('€0.99'), findsNWidgets(5));
+      expect(find.byType(SupporterTicket), findsNWidgets(4));
+      expect(find.text('€0.99'), findsNWidgets(4));
       expect(find.textContaining('€3'), findsNothing);
-      for (final p in SupporterPack.values) {
+      expect(
+        find.byKey(SupporterTicket.keyFor(SupporterPack.kits)),
+        findsNothing,
+      );
+      for (final p in SupporterPack.sold) {
         expect(
           find.descendant(
             of: find.byKey(SupporterTicket.keyFor(p)),
@@ -176,7 +179,6 @@ void main() {
         'SUPPORTER',
         'ULTRAS',
         'COMMENTATOR',
-        'KITMAN',
         'COLLECTOR',
       ]) {
         expect(
@@ -202,7 +204,7 @@ void main() {
       tester,
     ) async {
       await pumpStudio(tester, toggles: false);
-      expect(find.byType(SupporterTicket), findsNWidgets(5));
+      expect(find.byType(SupporterTicket), findsNWidgets(4));
       expect(find.textContaining('€'), findsNothing);
       expect(find.byKey(StudioSupportTab.noPricesKey), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -229,6 +231,15 @@ void main() {
       );
       // One pack: no picker, nothing to choose.
       expect(find.byKey(StudioSupportTab.badgePickerKey), findsNothing);
+      // The retired kits pack: its buyer keeps the stub and the badge, told
+      // the designer is free now.
+      expect(
+        find.textContaining(
+          'Retired pack: the kit designer is now free for everyone.',
+          findRichText: true,
+        ),
+        findsOneWidget,
+      );
     });
   });
 
@@ -310,13 +321,13 @@ void main() {
   });
 
   group('the test switches', () {
-    testWidgets('five tickets, each with its list price and an Off switch; '
+    testWidgets('four tickets, each with its list price and an Off switch; '
         'no store, no restore', (tester) async {
       await pumpStudio(tester, toggles: true);
-      expect(find.byType(SupporterTicket), findsNWidgets(5));
-      expect(find.byType(Switch), findsNWidgets(5));
-      expect(find.text('OFF'), findsNWidgets(5));
-      expect(find.text('€0.99'), findsNWidgets(5));
+      expect(find.byType(SupporterTicket), findsNWidgets(4));
+      expect(find.byType(Switch), findsNWidgets(4));
+      expect(find.text('OFF'), findsNWidgets(4));
+      expect(find.text('€0.99'), findsNWidgets(4));
       expect(find.byKey(StudioSupportTab.testNoteKey), findsOneWidget);
       expect(find.byKey(StudioSupportTab.restoreKey), findsNothing);
       expect(find.byKey(StudioSupportTab.noPricesKey), findsNothing);
@@ -328,18 +339,18 @@ void main() {
     ) async {
       await pumpStudio(tester, toggles: true);
       final c = containerOf(tester);
-      await tapKey(tester, SupporterTicket.toggleKeyFor(SupporterPack.kits));
-      expect(c.read(supporterOwnedPacksProvider), [SupporterPack.kits]);
-      expect(c.read(supporterPerksProvider).kitFullDesigner, isTrue);
-      expect(c.read(supporterBadgeProvider), SupporterPack.kits);
+      await tapKey(tester, SupporterTicket.toggleKeyFor(SupporterPack.cards));
+      expect(c.read(supporterOwnedPacksProvider), [SupporterPack.cards]);
+      expect(c.read(supporterPerksProvider).legendCards, isTrue);
+      expect(c.read(supporterBadgeProvider), SupporterPack.cards);
       expect(find.text('ON'), findsOneWidget);
       expect(find.textContaining('NO. '), findsOneWidget);
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getStringList('supporter.testPacks'), ['kits']);
+      expect(prefs.getStringList('supporter.testPacks'), ['cards']);
 
-      await tapKey(tester, SupporterTicket.toggleKeyFor(SupporterPack.kits));
+      await tapKey(tester, SupporterTicket.toggleKeyFor(SupporterPack.cards));
       expect(c.read(supporterOwnedPacksProvider), isEmpty);
-      expect(c.read(supporterPerksProvider).kitColours, isFalse);
+      expect(c.read(supporterPerksProvider).legendCards, isFalse);
       expect(prefs.getStringList('supporter.testPacks'), isEmpty);
     });
 

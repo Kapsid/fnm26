@@ -20291,6 +20291,13 @@ class AppLocalizationsFil extends AppLocalizations {
       'Kung paano lumalabas ang 2D na laban, sa bawat laban.';
 
   @override
+  String get kitDesignerTitle => 'Disenyo ng uniporme';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Idisenyo ang home, away at keeper na uniporme ng iyong bansa para sa 2D na laban.';
+
+  @override
   String get settingsPitchStyleLabel => 'View';
 
   @override
@@ -21389,7 +21396,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Ang buong kit designer · Mga disenyo at kuwelyo · Kit ng goalkeeper · 5 naka-save na set';
+      'Retiradong pack: libre na sa lahat ang disenyo ng uniporme. Sa iyo pa rin ang Kitman badge mo.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21634,11 +21641,6 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Puno na ang lahat ng slot. Magbura ng isang set para makapag-save ng bago.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Nabubuksan ang malalabong opsyon gamit ang tiket na $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'Ginagamit: ang mga uniporme mo';

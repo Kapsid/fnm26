@@ -31166,6 +31166,14 @@
   "@settingsMatchViewBlurb": {
     "description": "Settings section description under the match view title: the zoom and the players' look chosen here apply to every 2D match (the match screen's view panel sets the same)."
   },
+  "kitDesignerTitle": "Kit designer",
+  "@kitDesignerTitle": {
+    "description": "The kit designer's name: its page title and its row in Settings (Match view). Free for everyone."
+  },
+  "settingsKitDesignerBlurb": "Design your nation's home, away and keeper kits for the 2D match.",
+  "@settingsKitDesignerBlurb": {
+    "description": "Settings, Match view: under the kit designer row. Home, away and keeper kits of the manager's nation, worn in the 2D match."
+  },
   "settingsPitchStyleLabel": "View",
   "@settingsPitchStyleLabel": {
     "description": "Label over the 2D match's view style choice (Classic or Immersive), in Settings and in the match screen's view panel."
@@ -32766,7 +32774,7 @@
   },
   "studioTabKits": "Kits",
   "@studioTabKits": {
-    "description": "Studio tab: the kit designer (coming in a later update)."
+    "description": "Studio tab: the kit designer (free for everyone)."
   },
   "studioTabCards": "Cards",
   "@studioTabCards": {
@@ -32848,9 +32856,9 @@
   "@studioTicketPerksBroadcast": {
     "description": "What the broadcast pack unlocks. Follows the badge chip."
   },
-  "studioTicketPerksKits": "The full kit designer · Patterns and collars · Keeper kit · 5 saved sets",
+  "studioTicketPerksKits": "Retired pack: the kit designer is now free for everyone. Your Kitman badge stays yours.",
   "@studioTicketPerksKits": {
-    "description": "What the kits pack unlocks. Follows the badge chip."
+    "description": "The retired kits pack's ticket, shown only to someone who bought it: the kit designer it held is now free for everyone, and the badge stays theirs. Follows the badge chip."
   },
   "studioTicketPerksCards": "Legend cards · Every frame · The album · Sharing",
   "@studioTicketPerksCards": {
@@ -33192,15 +33200,6 @@
   "studioKitsSlotsFull": "Every slot is in use. Delete a set to save another.",
   "@studioKitsSlotsFull": {
     "description": "Studio, Kits tab: every saved-set slot is taken."
-  },
-  "studioKitsLockedHint": "Faded options unlock with the {tier} ticket.",
-  "@studioKitsLockedHint": {
-    "description": "Studio, Kits tab: under the designer; {tier} is the ticket name (Supporter, Fan, Legend).",
-    "placeholders": {
-      "tier": {
-        "type": "String"
-      }
-    }
   },
   "studioKitsInUseCustom": "In use: your kits",
   "@studioKitsInUseCustom": {

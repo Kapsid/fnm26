@@ -91,6 +91,7 @@ const Set<String> tabletReadyPaths = <String>{
   Routes.cycleRollover,
   Routes.settings,
   Routes.studio,
+  Routes.kitDesigner,
   Routes.diagnostics,
   Routes.friendlies,
   Routes.friendlyTournament,

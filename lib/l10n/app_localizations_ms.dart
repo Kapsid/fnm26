@@ -20231,6 +20231,13 @@ class AppLocalizationsMs extends AppLocalizations {
       'Cara perlawanan 2D dipaparkan, dalam setiap perlawanan.';
 
   @override
+  String get kitDesignerTitle => 'Pereka jersi';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      'Reka jersi laman sendiri, pelawat dan penjaga gol pasukan kebangsaan anda untuk perlawanan 2D.';
+
+  @override
   String get settingsPitchStyleLabel => 'Paparan';
 
   @override
@@ -21328,7 +21335,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'Pereka jersi penuh · Corak dan kolar · Jersi penjaga gol · 5 set disimpan';
+      'Pek ditamatkan: pereka jersi kini percuma untuk semua. Lencana Kitman anda kekal milik anda.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21573,11 +21580,6 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get studioKitsSlotsFull =>
       'Semua slot telah digunakan. Padam satu set untuk menyimpan yang lain.';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return 'Pilihan yang pudar dibuka dengan tiket $tier.';
-  }
 
   @override
   String get studioKitsInUseCustom => 'Digunakan: jersi anda';

@@ -19523,6 +19523,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsMatchViewBlurb => 'すべての試合での2D試合の見え方です。';
 
   @override
+  String get kitDesignerTitle => 'ユニフォームデザイナー';
+
+  @override
+  String get settingsKitDesignerBlurb =>
+      '2D試合で着る代表のホーム、アウェイ、GKのユニフォームをデザインしよう。';
+
+  @override
   String get settingsPitchStyleLabel => '表示';
 
   @override
@@ -20584,7 +20591,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioTicketPerksKits =>
-      'ユニフォームデザイナー全機能 · 柄と襟 · GKユニフォーム · 保存5セット';
+      '販売終了パック：ユニフォームデザイナーは全員無料になりました。キットマンのバッジはそのままです。';
 
   @override
   String get studioTicketPerksCards => 'レジェンドカード · 全フレーム · アルバム · 共有';
@@ -20822,11 +20829,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioKitsSlotsFull => 'すべての枠が使用中です。新しく保存するにはセットを削除してください。';
-
-  @override
-  String studioKitsLockedHint(String tier) {
-    return '薄く表示された項目は$tierチケットで解放されます。';
-  }
 
   @override
   String get studioKitsInUseCustom => '使用中：あなたのユニフォーム';
