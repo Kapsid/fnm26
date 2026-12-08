@@ -669,6 +669,14 @@ class ClassicTournament {
       }
     }
     final knockRng = SeededRng(run.seed ^ (f.id * 0x2545F491));
+    // The men sent off for a second booking: the two cautions are the red
+    // card's, and neither goes on the tally. The first used to, so a man
+    // with no booking before the match left it banned AND on a yellow, one
+    // more caution from a second ban.
+    final secondBooked = {
+      for (final e in r.events)
+        if (e.type == MatchEventType.redCard && e.secondYellow) e.playerId,
+    };
     for (final e in r.events) {
       switch (e.type) {
         case MatchEventType.goal:
@@ -680,6 +688,8 @@ class ClassicTournament {
               nation: e.teamNationId,
             ));
           }
+        case MatchEventType.yellowCard when secondBooked.contains(e.playerId):
+          break;
         case MatchEventType.yellowCard:
           final n = (run.yellows[e.playerId] ?? 0) + 1;
           if (n >= 2) {

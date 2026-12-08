@@ -161,9 +161,43 @@ void main() {
         from: now,
         nationId: 1,
       )!;
-      // Out of the first qualifier, free for the friendly: one match.
-      expect(o.matches, 1);
+      // Out of the first qualifier, free for the friendly, and out of the
+      // June opener too: two matches still to sit out, not one (he is back
+      // in the side for the friendly, all the same).
+      expect(o.matches, 2);
       expect(o.returnDate, DateTime(2026, 3, 29));
+    });
+
+    test('a ban with friendlies around it counts only the qualifiers', () {
+      final o = AbsenceOutlooks.forAbsence(
+        const PlayerAbsence(playerId: 9, banMatches: 2),
+        upcoming: [
+          fx(1, DateTime(2026, 3, 25)),
+          fx(2, DateTime(2026, 3, 29), round: 'FRIENDLY', competition: 9),
+          fx(3, DateTime(2026, 6, 2), round: 'FRIENDLY', competition: 9),
+          fx(4, DateTime(2026, 6, 6), competition: 4),
+          fx(5, DateTime(2026, 6, 10), competition: 4),
+        ],
+        from: now,
+        nationId: 1,
+        competitionNames: const {1: 'Qualifying', 4: 'Nations Cup'},
+      )!;
+      expect(o.matches, 2);
+      // Named for the first match it rules him out of.
+      expect(o.banCompetition, 'Qualifying');
+    });
+
+    test('a ban longer than the calendar counts what is left', () {
+      final o = AbsenceOutlooks.forAbsence(
+        const PlayerAbsence(playerId: 9, banMatches: 3),
+        upcoming: [
+          fx(1, DateTime(2026, 3, 25)),
+          fx(2, DateTime(2026, 3, 29), round: 'FRIENDLY'),
+        ],
+        from: now,
+        nationId: 1,
+      )!;
+      expect(o.matches, 3);
     });
 
     test('a knock still keeps him out of a friendly', () {
@@ -174,7 +208,10 @@ void main() {
         nationId: 1,
       )!;
       expect(o.injured, isTrue);
-      expect(o.matches, 1);
+      // The first friendly to the knock; then, fit, the ban still rules him
+      // out of the first competitive match after the second friendly.
+      expect(o.matches, 2);
+      expect(o.returnDate, DateTime(2026, 3, 29));
       expect(o.banCompetition, isNull);
     });
   });

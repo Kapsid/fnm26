@@ -1143,6 +1143,7 @@ class SeasonService implements LiveMatchSeason {
     required SeededRng rng,
     required bool competitive,
     required int competitionId,
+    bool wipeYellows = false,
   }) async {
     final all = await _ensureAbsences(careerId);
     if (_carryYouthInjuries) {
@@ -1162,6 +1163,7 @@ class SeasonService implements LiveMatchSeason {
       rng: rng,
       competitive: competitive,
       competitionId: competitionId,
+      wipeYellows: wipeYellows,
     );
     all
       ..removeWhere((id, _) => mine.contains(id))
@@ -1843,6 +1845,7 @@ class SeasonService implements LiveMatchSeason {
       fixtureId: f.id,
       date: f.date,
       wide: hard,
+      friendly: friendly,
     );
     final asAway = await _withManagerTactics(
       f.careerId,
@@ -1853,6 +1856,7 @@ class SeasonService implements LiveMatchSeason {
       fixtureId: f.id,
       date: f.date,
       wide: hard,
+      friendly: friendly,
     );
     final homeStrength = asHome?.strength ?? homeBase;
     final awayStrength = asAway?.strength ?? awayBase;
@@ -2292,6 +2296,7 @@ class SeasonService implements LiveMatchSeason {
         rng: SeededRng.forFixture(rngSeed, f.id ^ 0x0AB5 ^ nationId),
         competitive: competitive,
         competitionId: f.competitionId,
+        wipeYellows: Rounds.wipesYellows(f.round),
       );
     }
   }
@@ -2357,6 +2362,9 @@ class SeasonService implements LiveMatchSeason {
     /// A `difficulty2` cycle: the mid-tier band reaches higher
     /// ([MidTierDifficulty.weight]).
     bool wide = false,
+
+    /// The match is a friendly: the opponent's banned men may play it.
+    bool friendly = false,
   }) async {
     final setup = await _ensureManagerSetup(careerId);
     if (setup == null || setup.nationId != nationId) return null;
@@ -2365,7 +2373,11 @@ class SeasonService implements LiveMatchSeason {
     // The opponent read as the live match reads it: its best eleven by
     // overall among the men fit to play (`AiTactics.readStrength`).
     final oppPool = await _pool(opponent.id);
-    final oppAvailable = selectable(oppPool, await _ensureAbsences(careerId));
+    final oppAbsences = await _ensureAbsences(careerId);
+    final oppAvailable = selectable(
+      oppPool,
+      friendly ? absencesForFriendly(oppAbsences) : oppAbsences,
+    );
     final oppStrength = AiTactics.readStrength(oppAvailable);
     final oppStyle = NationIdentity.styleOf(opponent.code);
     // The opponent's manager on the fixture's day, as the live match reads
@@ -2600,9 +2612,12 @@ class SeasonService implements LiveMatchSeason {
     // does field a weaker side, because `_squadStrength` reads this XI.
     // The same [selectable] the manager's own XI is filtered through, so "can
     // he play the next match" has one answer in the whole game.
+    // A friendly: a card ban keeps nobody out of it (see
+    // absencesForFriendly), for any nation, as on the live screen.
+    final stored = await _absencesFor(careerId, nationId);
     final available = selectable(
       pool,
-      await _absencesFor(careerId, nationId),
+      friendly ? absencesForFriendly(stored) : stored,
     );
     // Never field nobody: a pool decimated by absences still puts out its best
     // available eleven, and a pool somehow entirely absent falls back to itself
@@ -2632,7 +2647,8 @@ class SeasonService implements LiveMatchSeason {
     if (xi.isEmpty) return const [];
     final pool = await _pool(nationId);
     final onPitch = xi.map((p) => p.id).toSet();
-    final absences = await _absencesFor(careerId, nationId);
+    final stored = await _absencesFor(careerId, nationId);
+    final absences = friendly ? absencesForFriendly(stored) : stored;
     // The manager's bench is drawn from the squad HE named, like his XI — a
     // man he left at home does not come on in the 60th minute of a match he
     // skipped. Every other nation benches its best available.
@@ -3769,7 +3785,7 @@ class SeasonService implements LiveMatchSeason {
 
     // Update the squad's suspensions and injuries from this match's cards and
     // knocks (players who sat this one out have now served a game). Scoped to
-    // the manager's own nation — the rest of the world now carries absences
+    // the two sides that played it — the rest of the world carries absences
     // too, and they are not served by a game they had no part in.
     var after = await _applyDiscipline(
       careerId: careerId,
@@ -3778,6 +3794,26 @@ class SeasonService implements LiveMatchSeason {
       rng: SeededRng.forFixture(career.rngSeed, fixture.id ^ 0x0AB5),
       competitive: fixture.round != Rounds.friendly,
       competitionId: fixture.competitionId,
+      wipeYellows: Rounds.wipesYellows(fixture.round),
+    );
+    // …and the opponent's. The world's catch-up leaves this fixture to him,
+    // so nothing else applies it: the opponent's banned man sat the match out
+    // (the live screen does not field him) but never served it, and stayed
+    // banned for every match after; its cards here earned nothing.
+    final opponentId = fixture.homeNationId == career.nationId
+        ? fixture.awayNationId
+        : fixture.homeNationId;
+    await _applyDiscipline(
+      careerId: careerId,
+      nationId: opponentId,
+      events: result.events,
+      rng: SeededRng.forFixture(
+        career.rngSeed,
+        fixture.id ^ 0x0AB5 ^ opponentId,
+      ),
+      competitive: fixture.round != Rounds.friendly,
+      competitionId: fixture.competitionId,
+      wipeYellows: Rounds.wipesYellows(fixture.round),
     );
     // A base camp with a proper medical set-up turns knocks round faster (see
     // `TrainingCamps`), so a knee picked up in the group stage can cost a
@@ -4349,8 +4385,9 @@ class SeasonService implements LiveMatchSeason {
   /// day its qualifying is played out, with no fixture of the manager's to
   /// show for it when he is not in the play-offs.
   Future<int> _storedDrawsShown(Career career) async {
-    final conf = (await _nationsById(career.id))[career.nationId]
-        ?.confederation;
+    final conf = (await _nationsById(
+      career.id,
+    ))[career.nationId]?.confederation;
     final draws = <(CompetitionKind, Confederation?)>[
       if (conf == Confederation.europe)
         (CompetitionKind.continentalPlayoff, Confederation.europe),

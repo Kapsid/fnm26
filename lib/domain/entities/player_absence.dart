@@ -24,8 +24,9 @@ class PlayerAbsence {
   final int yellows;
 
   /// The competition (its id) [yellows] were picked up in; 0 when unknown (a
-  /// row from before 1.2.0, or a youth side's, which keeps one tally). Stored
-  /// packed into the `yellows` column ([packYellows]), so no migration.
+  /// row from before 1.2.0). A youth side's rows hold its competition phase
+  /// instead (`YouthDiscipline.tallyKey`). Stored packed into the `yellows`
+  /// column ([packYellows]), so no migration.
   final int yellowsCompetition;
 
   final int banMatches;

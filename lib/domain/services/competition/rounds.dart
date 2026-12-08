@@ -42,4 +42,13 @@ abstract final class Rounds {
   /// prefix and are not.
   static bool isWorldFinalsKnockout(String? round) =>
       round != null && knockoutSuffixes.contains(round);
+
+  /// Whether a side's single bookings are wiped once it has played [round]:
+  /// a finals quarter-final, of the World Championship ('QF'), a continental
+  /// finals ('CQF') or the Nations Cup ('NQF'). As in the real finals
+  /// tournaments, a caution short of a ban does not follow a side into the
+  /// semi-final, so nobody misses a final for bookings spread over the whole
+  /// tournament. A ban the quarter-final earned still stands.
+  static bool wipesYellows(String? round) =>
+      round != null && round.endsWith('QF');
 }

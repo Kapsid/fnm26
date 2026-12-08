@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/core/rng/seeded_rng.dart';
+import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/services/competition/round_robin.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 
@@ -306,5 +307,36 @@ abstract final class YouthCompetitions {
       add(s.teamId);
     }
     return order;
+  }
+}
+
+/// How a youth side's bookings are counted.
+abstract final class YouthDiscipline {
+  /// The competition phase a booking in [f] counts toward, as the number
+  /// stored with a pending tally ([PlayerAbsence.yellowsCompetition]): one
+  /// for an edition's qualifying, another for its finals. A youth side's
+  /// single cautions used to make one running tally across everything it
+  /// played, so a booking in the qualifiers and one at the finals months
+  /// later, or one at the continental finals and one at the World U-20, made
+  /// a ban; the real competitions start the finals afresh.
+  static int tallyKey(YouthMatch f) =>
+      f.edition.year * 10 +
+      f.edition.kind.index * 2 +
+      (f.stage == YouthStage.qualifying ? 0 : 1);
+
+  /// Bookings in one phase that make a one-match ban.
+  static const int yellowsPerBan = 2;
+
+  /// [a] booked once in the phase [tally] ([tallyKey]): a tally from another
+  /// phase is dropped first, and the second booking of one is a ban.
+  static PlayerAbsence book(PlayerAbsence a, int tally) {
+    final yellows = (a.yellowsCompetition == tally ? a.yellows : 0) + 1;
+    return yellows >= yellowsPerBan
+        ? a.copyWith(
+            yellows: 0,
+            yellowsCompetition: tally,
+            banMatches: a.banMatches + 1,
+          )
+        : a.copyWith(yellows: yellows, yellowsCompetition: tally);
   }
 }

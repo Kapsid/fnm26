@@ -17,7 +17,9 @@ typedef AbsenceOutlook = ({
   /// be nursed; a ban simply has to be served).
   bool injured,
 
-  /// Matches still to sit out.
+  /// Matches still to sit out, every one of them until he is clear of both
+  /// the knock and the ban: a friendly he may play while banned is not one,
+  /// and does not end the count either (the ban is still there after it).
   int matches,
 
   /// Whole weeks until the return match, 0 when no fixture is scheduled that
@@ -63,27 +65,47 @@ abstract final class AbsenceOutlooks {
     // match. So the first match back is the first one that the knock no
     // longer rules out and the ban does not cover: a friendly, or a
     // competitive match after the ban is served.
+    //
+    // [matches] is every match he misses until he is clear of BOTH, which
+    // can run past that first match back: a man banned for two qualifiers
+    // with a friendly between plays the friendly and still misses the second
+    // qualifier. Counting only up to the friendly read "1 game" for a man
+    // with two to serve, and the badge came back after the friendly.
     var served = 0;
     var back = -1;
+    var misses = 0;
+    var clear = false;
     int? banCompetitionId;
     for (var i = 0; i < fixtures.length; i++) {
       final friendly = fixtures[i].round == Rounds.friendly;
       final banned = !friendly && served < absence.banMatches;
-      if (i >= absence.injuryMatches && !banned) {
-        back = i;
+      final injured = i < absence.injuryMatches;
+      if (!injured && served >= absence.banMatches) {
+        back = back < 0 ? i : back;
+        clear = true;
         break;
       }
+      if (!injured && !banned) {
+        if (back < 0) back = i;
+        continue;
+      }
+      misses++;
       if (banned) {
         banCompetitionId ??= fixtures[i].competitionId;
         served++;
       }
     }
-    // Nothing on the calendar that far ahead: the bare match count.
-    final misses = back >= 0
-        ? back
-        : absence.injuryMatches > absence.banMatches
-        ? absence.injuryMatches
-        : absence.banMatches;
+    // Nothing on the calendar that far ahead: what is left is counted as
+    // bare matches (a ban and a knock still running concurrently).
+    if (!clear) {
+      final banLeft = absence.banMatches - served;
+      final injuryLeft = absence.injuryMatches - fixtures.length;
+      misses += banLeft > injuryLeft
+          ? banLeft
+          : injuryLeft > 0
+          ? injuryLeft
+          : 0;
+    }
     // Available for the very next match (only a ban, and a friendly next):
     // nothing to show. He serves it in the next competitive game.
     if (back == 0) return null;

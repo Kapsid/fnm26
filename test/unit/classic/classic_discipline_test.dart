@@ -101,6 +101,43 @@ void main() {
     expect(ids(t.sideFor(t.nextMatch!, me).team.xi), isNot(contains(man)));
   });
 
+  test('a second booking is a one-match ban and leaves no yellow behind', () {
+    final t = fresh(2014, 'BRA')..playUntilMyMatch();
+    final me = t.me;
+    final man = t.myLineup()[8]!;
+    t
+      ..record(
+        t.nextMatch!,
+        result([
+          card(MatchEventType.yellowCard, me, man),
+          MatchEvent(
+            minute: 70,
+            type: MatchEventType.redCard,
+            teamNationId: me,
+            playerId: man,
+            playerName: '',
+            secondYellow: true,
+          ),
+        ]),
+      )
+      ..playUntilMyMatch();
+    expect(t.run.suspended[man], 1);
+    // The booking that sent him off is the red card's, not the tally's: one
+    // more caution after his ban must not be a second ban.
+    expect(t.run.yellows[man] ?? 0, 0);
+    t
+      ..record(t.nextMatch!, result(const []))
+      ..playUntilMyMatch();
+    expect(t.run.available(man), isTrue);
+    t
+      ..record(
+        t.nextMatch!,
+        result([card(MatchEventType.yellowCard, me, man)]),
+      )
+      ..playUntilMyMatch();
+    expect(t.run.available(man), isTrue);
+  });
+
   test('an AI side leaves its banned man out and serves the ban', () {
     final t = fresh(2014, 'ESP');
     final f = t.run.fixtures.firstWhere((f) => !f.involves(t.me));

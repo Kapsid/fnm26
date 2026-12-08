@@ -870,7 +870,7 @@ class YouthSeasonService {
     if (report == null) return;
     await _recordStats(career, report);
     await _recordDevelopment(career, f, report, devMultiplier);
-    await _applyDiscipline(career, report);
+    await _applyDiscipline(career, report, YouthDiscipline.tallyKey(f));
     await _fileReport(career, world, f, report, playedBy: playedBy);
   }
 
@@ -920,6 +920,10 @@ class YouthSeasonService {
   /// The youth side's own discipline (owner answer 2): its rows of
   /// `player_absences`, never the senior side's. A ban is served by the
   /// side's next match; two bookings make a one-match ban, a red card one.
+  /// The bookings count within one competition's phase ([tally], see
+  /// [YouthDiscipline.tallyKey]): a caution from the qualifiers does not add
+  /// up with one at the finals, nor a continental finals' with the World
+  /// U-20's.
   ///
   /// An injury is stored on the youth side's row too, and CARRIES OVER
   /// (owner, 2026-12-03): every other side reads it
@@ -929,7 +933,11 @@ class YouthSeasonService {
   /// senior side's (`SeasonService`). It is the one way a youth match can
   /// change a senior one (`youth_senior_fingerprint_test.dart`); bans stay
   /// with the side that earned them.
-  Future<void> _applyDiscipline(Career career, YouthMatchReport r) async {
+  Future<void> _applyDiscipline(
+    Career career,
+    YouthMatchReport r,
+    int tally,
+  ) async {
     final db = _ref.read(appDatabaseProvider);
     final repo = DriftAbsenceRepository(db, team: r.teamId);
     final before = await repo.forCareer(career.id);
@@ -942,10 +950,7 @@ class YouthSeasonService {
     }
     PlayerAbsence of(int id) => after[id] ?? PlayerAbsence(playerId: id);
     for (final id in r.yellows) {
-      final a = of(id);
-      after[id] = a.yellows + 1 >= 2
-          ? a.copyWith(yellows: 0, banMatches: a.banMatches + 1)
-          : a.copyWith(yellows: a.yellows + 1);
+      after[id] = YouthDiscipline.book(of(id), tally);
     }
     for (final id in r.reds) {
       after[id] = of(id).copyWith(banMatches: of(id).banMatches + 1);
