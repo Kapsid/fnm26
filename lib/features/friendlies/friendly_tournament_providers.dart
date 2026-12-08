@@ -154,12 +154,13 @@ friendlyTournamentsProvider = FutureProvider.autoDispose
     });
 
 /// One edition's record for the history page: its tables (none for a
-/// knockout), its winner, its top scorer and where the manager's side
-/// finished.
+/// knockout), its winner, where every side placed (once it is over), its
+/// top scorer and where the manager's side finished.
 typedef FriendlyTournamentRecord = ({
   FriendlyTournamentEdition edition,
   List<List<GroupStanding>> tables,
   int? winnerId,
+  Map<int, int> placings,
   ({String name, int nationId, int goals})? topScorer,
   int? playerFinish,
 });
@@ -215,6 +216,7 @@ friendlyTournamentPageProvider = FutureProvider.autoDispose
           edition: e,
           tables: data.tablesOf(e),
           winnerId: data.winnerOf(e),
+          placings: data.placingsOf(e),
           topScorer: top,
           playerFinish: data.placingsOf(e)[data.playerNationId],
         ));

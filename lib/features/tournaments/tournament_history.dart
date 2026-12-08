@@ -226,8 +226,14 @@ class TournamentHistory extends StatelessWidget {
     this.emptyMessage = 'No past winners yet.',
     this.header,
     this.careerId,
+    this.resultOf,
     super.key,
   });
+
+  /// What an edition card shows between its champion and runner-up when the
+  /// edition had no final (a cup decided by its table): null, or a null
+  /// answer, keeps the final's scoreline.
+  final String? Function(Honour h)? resultOf;
 
   /// The save, for the badge on a title of its own that went down as a
   /// surprise or a fairytale (see [HistoricHonourBadge]); null shows none.
@@ -348,9 +354,10 @@ class TournamentHistory extends StatelessWidget {
   Widget _editionCard(AppLocalizations l, Honour h) {
     final scored = h.finalHomeScore != null && h.finalAwayScore != null;
     final pens = scored && h.finalHomeScore == h.finalAwayScore;
-    final score = !scored
+    final finalScore = !scored
         ? ''
         : '${h.finalHomeScore}–${h.finalAwayScore}${pens ? ' (pens)' : ''}';
+    final score = resultOf?.call(h) ?? finalScore;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),

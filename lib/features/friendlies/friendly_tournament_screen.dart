@@ -9,8 +9,11 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/friendly_cup_format.dart';
 import 'package:fnm/features/friendlies/friendly_cup_view.dart';
 import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
+import 'package:fnm/features/tournaments/tournament_history.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -33,9 +36,6 @@ class FriendlyTournamentScreen extends ConsumerWidget {
   static const Key tableKey = Key('ftour.table');
   static const Key historyKey = Key('ftour.history');
   static const Key winnerKey = Key('ftour.winner');
-
-  /// The history card of the edition of [year].
-  static Key editionKey(int year) => Key('ftour.edition.$year');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -128,10 +128,6 @@ class _Body extends ConsumerWidget {
         String code(int id) => page.nations[id]?.code ?? '??';
         String name(int id) => page.nations[id]?.name ?? l.tourContUnknown;
         final latest = page.records.first;
-        final played = [
-          for (final r in page.records)
-            if (r.winnerId != null) r,
-        ];
         return TabBarView(
           children: [
             ListView(
@@ -152,42 +148,18 @@ class _Body extends ConsumerWidget {
                 ),
               ],
             ),
-            played.isEmpty
-                ? Center(child: Text(l.ftourNoHistory))
-                : ListView(
-                    key: FriendlyTournamentScreen.historyKey,
-                    padding: const EdgeInsets.all(AppSpacing.marginMobile),
-                    children: [
-                      for (final r in played) ...[
-                        AppCard(
-                          key: FriendlyTournamentScreen.editionKey(
-                            r.edition.year,
-                          ),
-                          padding: const EdgeInsets.all(AppSpacing.sm + 4),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              _EditionHead(
-                                record: r,
-                                name: page.series.name,
-                                nationName: name,
-                                code: code,
-                                flat: true,
-                              ),
-                              FriendlyCupView(
-                                edition: r.edition,
-                                nations: page.nations,
-                                playerNationId: page.playerNationId,
-                                careerId: careerId,
-                                showMatchdays: false,
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.sm),
-                      ],
-                    ],
-                  ),
+            KeyedSubtree(
+              key: FriendlyTournamentScreen.historyKey,
+              // The roll of honour every competition has: the medal table,
+              // then each edition's podium.
+              child: TournamentHistory(
+                honours: friendlyCupHonours(page),
+                name: name,
+                code: code,
+                emptyMessage: l.ftourNoHistory,
+                resultOf: (h) => _tableResult(l, page, h),
+              ),
+            ),
           ],
         );
       },
@@ -203,16 +175,12 @@ class _EditionHead extends StatelessWidget {
     required this.name,
     required this.nationName,
     required this.code,
-    this.flat = false,
   });
 
   final FriendlyTournamentRecord record;
   final String name;
   final String Function(int) nationName;
   final String Function(int) code;
-
-  /// Without a panel of its own (inside a history card).
-  final bool flat;
 
   @override
   Widget build(BuildContext context) {
@@ -254,6 +222,77 @@ class _EditionHead extends StatelessWidget {
         if (winner != null) FlagDisc(code(winner), size: 28),
       ],
     );
-    return flat ? content : AppCard(child: content);
+    return AppCard(child: content);
   }
+}
+
+/// The roll of honour of [page]'s finished editions, newest first, as every
+/// other competition records one: the champion, the runner-up and third,
+/// the host (the manager's side, every edition), and the final's score
+/// champion first (none for a cup decided by its table).
+List<Honour> friendlyCupHonours(FriendlyTournamentPage page) {
+  final out = <Honour>[];
+  for (final r in page.records) {
+    final champion = r.winnerId;
+    if (champion == null) continue;
+    int? at(int place) {
+      for (final e in r.placings.entries) {
+        if (e.value == place) return e.key;
+      }
+      return null;
+    }
+
+    final runnerUp = at(2);
+    if (runnerUp == null) continue;
+    final e = r.edition;
+    final finalMd = e.plan.stages.indexOf(FriendlyCupStage.finalMatch) + 1;
+    final fin = finalMd == 0
+        ? null
+        : e.fixtures.where((f) => f.matchday == finalMd).firstOrNull;
+    final champIsHome = fin?.homeNationId == champion;
+    final host = e.members.firstOrNull;
+    out.add((
+      year: e.year,
+      competition: page.series.name,
+      championId: champion,
+      coChampionId: null,
+      runnerUpId: runnerUp,
+      thirdId: at(3),
+      thirdId2: null,
+      hostId: host,
+      hostIds: [?host],
+      finalHomeScore: fin == null
+          ? null
+          : champIsHome
+          ? fin.shownHomeScore
+          : fin.shownAwayScore,
+      finalAwayScore: fin == null
+          ? null
+          : champIsHome
+          ? fin.shownAwayScore
+          : fin.shownHomeScore,
+      topScorerName: r.topScorer?.name,
+      topScorerGoals: r.topScorer?.goals,
+    ));
+  }
+  return out;
+}
+
+/// A table's edition, between its champion and runner-up: their points
+/// ("9–6 PTS"); null for an edition with a final.
+String? _tableResult(
+  AppLocalizations l,
+  FriendlyTournamentPage page,
+  Honour h,
+) {
+  if (h.finalHomeScore != null) return null;
+  final r = page.records.where((r) => r.edition.year == h.year).firstOrNull;
+  final table = r?.tables.firstOrNull;
+  if (table == null) return null;
+  int? points(int id) =>
+      table.where((s) => s.nationId == id).firstOrNull?.points;
+  final a = points(h.championId);
+  final b = points(h.runnerUpId);
+  if (a == null || b == null) return null;
+  return '$a–$b ${l.hubTblPts}';
 }

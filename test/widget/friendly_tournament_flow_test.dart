@@ -19,6 +19,7 @@ import 'package:fnm/features/friendlies/friendlies_providers.dart';
 import 'package:fnm/features/friendlies/friendlies_screen.dart';
 import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
 import 'package:fnm/features/friendlies/friendly_tournament_screen.dart';
+import 'package:fnm/features/tournaments/tournament_history.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
 import '../helpers/competition_fixtures.dart';
@@ -387,43 +388,39 @@ void main() {
       '${Routes.friendlyTournament}?careerId=${save.careerId}'
       '&series=$seriesId',
     );
-    await tester.tap(find.text(enL.ftourHistory));
-    await settle(tester);
-    expect(find.byKey(FriendlyTournamentScreen.historyKey), findsOneWidget);
-    expect(find.byKey(FriendlyTournamentScreen.editionKey(2026)), findsOne);
     final hostName = realNationsById[save.nationId]!.name;
     final guestName = realNationsById[guest]!.name;
+    // The latest edition heads its Standings tab.
+    expect(find.text(enL.ftourWinner(guestName)), findsOneWidget);
+    await tester.tap(find.text(enL.ftourHistory));
+    await settle(tester);
+    // The History tab is every competition's roll of honour: the medal
+    // table, then each edition's podium, newest first.
+    final history = find.byKey(FriendlyTournamentScreen.historyKey);
+    expect(history, findsOneWidget);
     expect(
-      find.descendant(
-        of: find.byKey(FriendlyTournamentScreen.editionKey(2026)),
-        matching: find.text(enL.ftourWinner(guestName)),
-      ),
+      find.descendant(of: history, matching: find.byType(TournamentHistory)),
       findsOneWidget,
     );
-    await tester.scrollUntilVisible(
-      find.byKey(FriendlyTournamentScreen.editionKey(2024)),
-      200,
-      scrollable: find.descendant(
-        of: find.byKey(FriendlyTournamentScreen.historyKey),
-        matching: find.byType(Scrollable),
-      ),
+    expect(find.text(enL.tourMedalTable), findsOneWidget);
+    final list = find.descendant(
+      of: history,
+      matching: find.byType(Scrollable),
     );
+    await tester.scrollUntilVisible(find.text('2024'), 200, scrollable: list);
+    expect(find.text('2026'), findsOneWidget);
     expect(
-      find.descendant(
-        of: find.byKey(FriendlyTournamentScreen.editionKey(2024)),
-        matching: find.text(enL.ftourWinner(hostName)),
-      ),
-      findsOneWidget,
+      tester.getTopLeft(find.text('2026')).dy,
+      lessThan(tester.getTopLeft(find.text('2024')).dy),
     );
-    expect(find.text(enL.ftourYourFinish(1, 4)), findsOneWidget);
-    expect(find.textContaining('Top scorer:'), findsWidgets);
+    // Both champions on the medal table and on their editions.
+    expect(find.text(guestName), findsWidgets);
+    expect(find.text(hostName), findsWidgets);
+    expect(find.text(enL.tourHostLine(hostName)), findsNWidgets(2));
     await tester.scrollUntilVisible(
-      find.byKey(FriendlyTournamentScreen.editionKey(2026)),
+      find.text(enL.tourMedalTable),
       -200,
-      scrollable: find.descendant(
-        of: find.byKey(FriendlyTournamentScreen.historyKey),
-        matching: find.byType(Scrollable),
-      ),
+      scrollable: list,
     );
     await _shot(tester, 'history');
     await tester.pumpWidget(const SizedBox());

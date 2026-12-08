@@ -222,7 +222,13 @@ class HubData {
     this.groupRelegateCount = 0,
     this.groupUndecided = const {},
     this.groupMarksFor,
+    this.friendlyCup,
   });
+
+  /// The friendly cup the manager's side is playing, from its first game
+  /// day until its last game is played: while it is on, the dashboard's
+  /// table is its (see [activeFriendlyCup]). Null otherwise.
+  final FriendlyTournamentEdition? friendlyCup;
 
   /// [groupDirectNations], [groupPlayoffNations] and [groupUndecided] worked
   /// out again with [group]'s table replaced by [now] (the group as it stands
@@ -317,6 +323,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
   // The cups of the manager's friendly tournaments, so their games are
   // labelled by name and round (see FriendlyTournamentLabels).
   final cupEditions = await compRepo.friendlyTournamentEditions(careerId);
+  FriendlyTournamentEdition? friendlyCup;
   if (cupEditions.isEmpty) {
     FriendlyTournamentLabels.setAll(const {});
   } else {
@@ -324,15 +331,30 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
       for (final r in await compRepo.friendlyTournamentSeries(careerId))
         r.id: ?FriendlyTournamentSeries.decode(r.id, r.stored),
     };
-    FriendlyTournamentLabels.setAll(
-      {for (final e in cupEditions) e.competitionId: e.name},
-      plans: {
+    final plans = {
+      for (final e in cupEditions)
+        if (e.fixtures.isNotEmpty)
+          e.competitionId:
+              cupSeries[e.seriesId]?.planFor(e.fixtures.first.date.year) ??
+              FriendlyCupPlan.standard,
+    };
+    FriendlyTournamentLabels.setAll({
+      for (final e in cupEditions) e.competitionId: e.name,
+    }, plans: plans);
+    friendlyCup = activeFriendlyCup(
+      [
         for (final e in cupEditions)
-          if (e.fixtures.isNotEmpty)
-            e.competitionId:
-                cupSeries[e.seriesId]?.planFor(e.fixtures.first.date.year) ??
-                FriendlyCupPlan.standard,
-      },
+          FriendlyTournamentEdition(
+            competitionId: e.competitionId,
+            seriesId: e.seriesId,
+            name: e.name,
+            cycle: e.cycle,
+            fixtures: e.fixtures,
+            plan: plans[e.competitionId] ?? FriendlyCupPlan.standard,
+          ),
+      ],
+      nationId: career.nationId,
+      today: career.inGameDate,
     );
   }
   final nations = {
@@ -572,8 +594,32 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
     groupRelegateCount: groupRelegate,
     groupUndecided: groupUndecided,
     groupMarksFor: groupMarksFor,
+    friendlyCup: friendlyCup,
   );
 });
+
+/// The edition of [editions] the dashboard shows while it is on: one
+/// [nationId] plays in, from its first game day (by [today]) until every
+/// game of it is played. The latest such, should two ever overlap; null
+/// when none is on.
+FriendlyTournamentEdition? activeFriendlyCup(
+  List<FriendlyTournamentEdition> editions, {
+  required int nationId,
+  required DateTime today,
+}) {
+  final day = DateTime(today.year, today.month, today.day);
+  FriendlyTournamentEdition? out;
+  for (final e in editions) {
+    if (e.fixtures.isEmpty || e.finished) continue;
+    if (!e.members.contains(nationId)) continue;
+    final first = e.fixtures
+        .map((f) => DateTime(f.date.year, f.date.month, f.date.day))
+        .reduce((a, b) => a.isBefore(b) ? a : b);
+    if (day.isBefore(first)) continue;
+    if (out == null || e.competitionId > out.competitionId) out = e;
+  }
+  return out;
+}
 
 /// The marks of a group that depend on the other groups too, as of one
 /// version of its table (see [HubData.groupMarksFor]).
@@ -2047,6 +2093,11 @@ class SeasonService implements LiveMatchSeason {
     int careerId,
     Fixture ours,
   ) async {
+    // A friendly cup's table or group: its own table, from its games.
+    if (FriendlyTournamentLabels.planOf(ours.competitionId) != null &&
+        ours.round == Rounds.friendly) {
+      return _friendlyCupBefore(careerId, ours);
+    }
     final group = ours.groupId;
     if (group == null || ours.round == Rounds.friendly) return null;
     final day = DateTime(ours.date.year, ours.date.month, ours.date.day);
@@ -2074,6 +2125,47 @@ class SeasonService implements LiveMatchSeason {
       }
     }
     return (members: members.toList()..sort(), before: byId.values.toList());
+  }
+
+  /// [ours]'s table in its friendly cup as it stood before its day: the
+  /// sides of the table (the whole field) or of its group, and their games
+  /// among them already played on an earlier day. Null for a knockout game,
+  /// which has no table to follow.
+  Future<({List<int> members, List<Fixture> before})?> _friendlyCupBefore(
+    int careerId,
+    Fixture ours,
+  ) async {
+    final plan = FriendlyTournamentLabels.planOf(ours.competitionId);
+    if (plan == null || plan.stageOf(ours.matchday).knockout) return null;
+    final edition = (await _comp.friendlyTournamentEditions(
+      careerId,
+    )).where((e) => e.competitionId == ours.competitionId).firstOrNull;
+    if (edition == null) return null;
+    final league = [
+      for (final f in edition.fixtures)
+        if (f.matchday <= plan.leagueMatchdays) f,
+    ];
+    final members = plan.format == FriendlyCupFormat.groups
+        ? FriendlyCups.groupsOf(
+            plan,
+            league,
+          ).where((g) => g.contains(ours.homeNationId)).firstOrNull
+        : {
+            for (final f in league) ...[f.homeNationId, f.awayNationId],
+          }.toList();
+    if (members == null || members.length < 3) return null;
+    final day = DateTime(ours.date.year, ours.date.month, ours.date.day);
+    return (
+      members: [...members]..sort(),
+      before: [
+        for (final f in league)
+          if (f.hasResult &&
+              f.date.isBefore(day) &&
+              members.contains(f.homeNationId) &&
+              members.contains(f.awayNationId))
+            f,
+      ],
+    );
   }
 
   @override

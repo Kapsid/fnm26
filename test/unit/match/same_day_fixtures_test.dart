@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/entities/fixture.dart';
+import 'package:fnm/domain/services/competition/friendly_cup_format.dart';
+import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/match/same_day_results.dart';
 
@@ -86,6 +88,38 @@ void main() {
       final ours = fx(round: Rounds.friendly, home: 1, away: 2);
       expect(
         SameDayFixtures.select(ours, [fx(round: Rounds.friendly)]),
+        isEmpty,
+      );
+    });
+
+    test("a friendly cup's game: the cup's other games that day", () {
+      FriendlyTournamentLabels.setAll(
+        {42: 'Harbour Trophy'},
+        plans: {42: const FriendlyCupPlan(FriendlyCupFormat.knockout, 4)},
+      );
+      addTearDown(() => FriendlyTournamentLabels.setAll(const {}));
+      final ours = fx(
+        competitionId: 42,
+        round: Rounds.friendly,
+        matchday: 3,
+        home: 1,
+        away: 2,
+      );
+      // The third-place game, the same day as the final.
+      final third = fx(competitionId: 42, round: Rounds.friendly);
+      final earlier = fx(
+        competitionId: 42,
+        round: Rounds.friendly,
+        date: DateTime(2030, 6, 11),
+      );
+      final plain = fx(competitionId: 43, round: Rounds.friendly);
+      expect(
+        SameDayFixtures.select(ours, [ours, earlier, plain, third]),
+        [third],
+      );
+      // A plain friendly still has none.
+      expect(
+        SameDayFixtures.select(plain, [ours, third, earlier]),
         isEmpty,
       );
     });
