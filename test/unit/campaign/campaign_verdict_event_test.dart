@@ -66,6 +66,13 @@ void main() {
         // different qualifying and part ways at the first window's press.
         continentalBiennial: true,
         afcQualifying: true,
+        // And the South America Cup drawn in its own year with its guests,
+        // as every new career (a campaign run included) has it from cycle 0.
+        saCupLate: true,
+        // And South America's league from the September before it, as every
+        // new career has it: the late league is drawn the day that cup is
+        // won, which a sixteen-team cup now does in the middle of the EURO.
+        southAmericaEarly: true,
       );
       // Less the general sponsor's stops: a campaign run has no sponsor (it
       // is played on the money it was set), and declining one changes

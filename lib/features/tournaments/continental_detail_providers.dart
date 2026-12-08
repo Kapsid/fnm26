@@ -16,6 +16,7 @@ import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/qualification.dart';
+import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/domain/services/competition/schedule_generator.dart';
 import 'package:fnm/domain/services/competition/tournament_holders.dart';
 import 'package:fnm/domain/services/competition/tournament_identity.dart';
@@ -346,7 +347,16 @@ continentalDrawProvider = FutureProvider.autoDispose.family<ContinentalDrawData?
 
   // The hosts are needed either way: to reserve berths in the recomputation
   // below, and to put a host at the top of pot 1 when reading the stored draw.
-  final hostIds = config.qualifying
+  // A South America Cup drawn in its own year puts its hosts at the head of
+  // pot 1, as a qualifying cup's draw does (see SouthAmericaCup).
+  final hostIds =
+      config.qualifying ||
+          (key.confederation == SouthAmericaCup.confederation &&
+              await SouthAmericaCup.isOn(
+                comp,
+                key.careerId,
+                career.cyclePointer,
+              ))
       ? WorldCupHosts.continentalHostsFor(
           confederation: key.confederation,
           cycle: career.cyclePointer,

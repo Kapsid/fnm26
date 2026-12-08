@@ -61,7 +61,14 @@ void main() {
     final career =
         (await container
                 .read(careerServiceProvider)
-                .create(nationId: player.id, managerName: 'M'))
+                .create(
+                  nationId: player.id,
+                  managerName: 'M',
+                  // The cup drawn with the calendar, so its group games are
+                  // there to lose from day one (a cycle marked
+                  // `SouthAmericaCup.kind` draws it in April 2028).
+                  saCupLate: false,
+                ))
             .valueOrNull!;
 
     final comp = container.read(competitionRepositoryProvider);
@@ -153,7 +160,14 @@ void main() {
     final career =
         (await container
                 .read(careerServiceProvider)
-                .create(nationId: player.id, managerName: 'M'))
+                .create(
+                  nationId: player.id,
+                  managerName: 'M',
+                  // The cup drawn with the calendar, so its group games are
+                  // there to lose from day one (a cycle marked
+                  // `SouthAmericaCup.kind` draws it in April 2028).
+                  saCupLate: false,
+                ))
             .valueOrNull!;
     final comp = container.read(competitionRepositoryProvider);
     final season = container.read(seasonServiceProvider);

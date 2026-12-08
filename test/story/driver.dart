@@ -309,6 +309,11 @@ class StoryDriver {
     /// championship (`Calendar2.southAmericaEarlyKind`) from cycle 0. Off by
     /// default, as [afcQualifying].
     bool southAmericaEarly = false,
+
+    /// The South America Cup drawn in its own year with guests
+    /// (`SouthAmericaCup.kind`) from cycle 0. Off by default, as
+    /// [afcQualifying].
+    bool saCupLate = false,
   }) async {
     await c.read(seedLoaderProvider).ensureSeeded();
     final career =
@@ -329,6 +334,7 @@ class StoryDriver {
                   continentalBiennial: continentalBiennial,
                   afcQualifying: afcQualifying,
                   southAmericaEarly: southAmericaEarly,
+                  saCupLate: saCupLate,
                   difficulty2: difficulty2,
                   balance3: balance3,
                 ))

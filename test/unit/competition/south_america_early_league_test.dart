@@ -119,6 +119,10 @@ void main() {
                     managerName: 'M',
                     rngSeed: 4242,
                     southAmericaEarly: early,
+                    // Pinned on the championship drawn with the calendar
+                    // (see south_america_cup_test for the cup drawn in its
+                    // own year).
+                    saCupLate: false,
                   ))
               .valueOrNull!;
       await c

@@ -364,6 +364,10 @@ extension SeasonRollover on SeasonService {
     );
     // And Asia's five-round qualifying (see AfcQualifying).
     await _comp.markDrawWatched(careerId, nextCycle, AfcQualifying.kind);
+    // And the South America Cup drawn in the year it is played, with its
+    // invited guests (see SouthAmericaCup): from the next cycle on, never
+    // the one under way, whose draw is made.
+    await _comp.markDrawWatched(careerId, nextCycle, SouthAmericaCup.kind);
     // Its big games and its own talent's growth follow the 1.1.2 difficulty
     // (see BigGameDifficulty), with the manager's hand in its intake
     // recorded as it stands when the cycle opens (see stampYouthHand).
