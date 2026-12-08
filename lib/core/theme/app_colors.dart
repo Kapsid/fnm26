@@ -177,6 +177,12 @@ abstract final class AppColors {
   /// Text on [badgeCollector].
   static const onBadgeCollector = Color(0xFFFAF5FF);
 
+  /// The manager pack's GAFFER badge: dugout teal.
+  static const badgeGaffer = Color(0xFF15676B);
+
+  /// Text on [badgeGaffer].
+  static const onBadgeGaffer = Color(0xFFF0FBFB);
+
   // --- Supporter tickets (the Studio) ---------------------------------------
   /// A ticket's cream paper.
   static const ticketPaper = Color(0xFFE9E2CF);

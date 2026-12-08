@@ -22824,4 +22824,110 @@ class AppLocalizationsRo extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Un selecționer din străinătate ($nation)? N-am găsit pe nimeni de-al nostru? $manager ar face bine să fie bun.';
   }
+
+  @override
+  String get studioTabManager => 'Selecționer';
+
+  @override
+  String get supporterBadgeGaffer => 'Șeful';
+
+  @override
+  String get studioTicketSeatManager => 'Banca tehnică';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Ținutele selecționerului · Rame de carte · Semnătura ta';
+
+  @override
+  String get studioManagerCard => 'Cartea ta de selecționer';
+
+  @override
+  String get studioManagerBlurb =>
+      'Pe cartea ta de selecționer și pe imaginile distribuite. Steagul naționalității tale rămâne mereu.';
+
+  @override
+  String get studioManagerOutfit => 'Ținută';
+
+  @override
+  String get studioManagerFrame => 'Ramă de carte';
+
+  @override
+  String get studioManagerSignature => 'Semnătură';
+
+  @override
+  String get studioOutfitShirt => 'Cămașă și cravată';
+
+  @override
+  String get studioOutfitSuit => 'Costum';
+
+  @override
+  String get studioOutfitScarf => 'Costum și fular';
+
+  @override
+  String get studioOutfitTracksuit => 'Trening';
+
+  @override
+  String get studioOutfitCoat => 'Palton lung';
+
+  @override
+  String get studioOutfitPuffer => 'Geacă matlasată';
+
+  @override
+  String get studioOutfitWaistcoat => 'Vestă';
+
+  @override
+  String get studioFramePlain => 'Simplă';
+
+  @override
+  String get studioFrameDouble => 'Linie dublă';
+
+  @override
+  String get studioFrameCorners => 'Colțuri';
+
+  @override
+  String get studioFrameBand => 'Banderolă de căpitan';
+
+  @override
+  String get studioFrameStitch => 'Cusută';
+
+  @override
+  String get studioFrameGold => 'Aur';
+
+  @override
+  String get studioSignatureNone => 'Niciuna';
+
+  @override
+  String get studioSignatureDraw => 'Desenează';
+
+  @override
+  String get studioSignatureType => 'Scrie';
+
+  @override
+  String get studioSignatureDrawHint => 'Semnează cu degetul în casetă.';
+
+  @override
+  String get studioSignatureClear => 'Șterge';
+
+  @override
+  String get studioSignatureText => 'Semnătura ta';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Fluentă';
+
+  @override
+  String get studioSignatureStyleBold => 'Groasă';
+
+  @override
+  String get studioSignatureStyleHurried => 'Grăbită';
+
+  @override
+  String get studioSignatureStyleFormal => 'Formală';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Elementele estompate se deblochează cu biletul $tier.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Selecționerul tău';
 }

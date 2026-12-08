@@ -12,7 +12,8 @@ import 'package:fnm/l10n/app_localizations.dart';
 /// The supporter badge (the Studio's "tag style A"): a solid rectangle with
 /// the pack's badge name in bold monospace capitals, the same family as the
 /// youth sides' U-21 / U-19 badge. Each pack has its own colour: bronze
-/// SUPPORTER, red ULTRAS, blue COMMENTATOR, green KITMAN, violet COLLECTOR;
+/// SUPPORTER, red ULTRAS, blue COMMENTATOR, green KITMAN, violet COLLECTOR,
+/// teal GAFFER;
 /// no gradient, no glow.
 
 /// [pack]'s badge fill.
@@ -22,6 +23,7 @@ Color supporterMetal(SupporterPack pack) => switch (pack) {
   SupporterPack.broadcast => AppColors.badgeCommentator,
   SupporterPack.kits => AppColors.badgeKitman,
   SupporterPack.cards => AppColors.badgeCollector,
+  SupporterPack.manager => AppColors.badgeGaffer,
 };
 
 /// The ink on [pack]'s badge (4.5:1 or better on each).
@@ -31,10 +33,11 @@ Color supporterInk(SupporterPack pack) => switch (pack) {
   SupporterPack.broadcast => AppColors.onBadgeCommentator,
   SupporterPack.kits => AppColors.onBadgeKitman,
   SupporterPack.cards => AppColors.onBadgeCollector,
+  SupporterPack.manager => AppColors.onBadgeGaffer,
 };
 
 /// [pack]'s badge name in the current language: "Supporter", "Ultras",
-/// "Commentator", "Kitman", "Collector".
+/// "Commentator", "Kitman", "Collector", "Gaffer".
 String supporterBadgeName(AppLocalizations l, SupporterPack pack) =>
     switch (pack) {
       SupporterPack.supporter => l.supporterBadgeSupporter,
@@ -42,6 +45,7 @@ String supporterBadgeName(AppLocalizations l, SupporterPack pack) =>
       SupporterPack.broadcast => l.supporterBadgeCommentator,
       SupporterPack.kits => l.supporterBadgeKitman,
       SupporterPack.cards => l.supporterBadgeCollector,
+      SupporterPack.manager => l.supporterBadgeGaffer,
     };
 
 /// [pack]'s name on its ticket: "Supporter", or the Studio tab it unlocks.
@@ -52,6 +56,7 @@ String supporterPackName(AppLocalizations l, SupporterPack pack) =>
       SupporterPack.broadcast => l.studioTabBroadcast,
       SupporterPack.kits => l.studioTabKits,
       SupporterPack.cards => l.studioTabCards,
+      SupporterPack.manager => l.studioTabManager,
     };
 
 /// The badge itself. Draws nothing for a null [pack].

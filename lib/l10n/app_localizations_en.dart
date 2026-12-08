@@ -22416,4 +22416,110 @@ class AppLocalizationsEn extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'A manager from $nation? We could not find one of our own? $manager had better be good.';
   }
+
+  @override
+  String get studioTabManager => 'Manager';
+
+  @override
+  String get supporterBadgeGaffer => 'Gaffer';
+
+  @override
+  String get studioTicketSeatManager => 'Dugout · Bench';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Your manager\'s outfits · Card frames · Your signature';
+
+  @override
+  String get studioManagerCard => 'Your manager card';
+
+  @override
+  String get studioManagerBlurb =>
+      'Shown on your manager card and on shared images. Your nationality flag always stays.';
+
+  @override
+  String get studioManagerOutfit => 'Outfit';
+
+  @override
+  String get studioManagerFrame => 'Card frame';
+
+  @override
+  String get studioManagerSignature => 'Signature';
+
+  @override
+  String get studioOutfitShirt => 'Shirt and tie';
+
+  @override
+  String get studioOutfitSuit => 'Suit';
+
+  @override
+  String get studioOutfitScarf => 'Suit and scarf';
+
+  @override
+  String get studioOutfitTracksuit => 'Tracksuit';
+
+  @override
+  String get studioOutfitCoat => 'Long coat';
+
+  @override
+  String get studioOutfitPuffer => 'Padded jacket';
+
+  @override
+  String get studioOutfitWaistcoat => 'Waistcoat';
+
+  @override
+  String get studioFramePlain => 'Plain';
+
+  @override
+  String get studioFrameDouble => 'Double line';
+
+  @override
+  String get studioFrameCorners => 'Corners';
+
+  @override
+  String get studioFrameBand => 'Captain\'s band';
+
+  @override
+  String get studioFrameStitch => 'Stitched';
+
+  @override
+  String get studioFrameGold => 'Gold';
+
+  @override
+  String get studioSignatureNone => 'None';
+
+  @override
+  String get studioSignatureDraw => 'Draw';
+
+  @override
+  String get studioSignatureType => 'Type';
+
+  @override
+  String get studioSignatureDrawHint => 'Sign in the box with your finger.';
+
+  @override
+  String get studioSignatureClear => 'Clear';
+
+  @override
+  String get studioSignatureText => 'Your signature';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Flowing';
+
+  @override
+  String get studioSignatureStyleBold => 'Bold';
+
+  @override
+  String get studioSignatureStyleHurried => 'Hurried';
+
+  @override
+  String get studioSignatureStyleFormal => 'Formal';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Faded items unlock with the $tier ticket.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Your manager';
 }

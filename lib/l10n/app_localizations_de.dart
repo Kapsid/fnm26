@@ -22544,4 +22544,111 @@ class AppLocalizationsDe extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Ein Trainer aus $nation? Wir haben keinen von uns gefunden? $manager sollte besser gut sein.';
   }
+
+  @override
+  String get studioTabManager => 'Trainer';
+
+  @override
+  String get supporterBadgeGaffer => 'Chef';
+
+  @override
+  String get studioTicketSeatManager => 'Trainerbank';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Outfits des Trainers · Kartenrahmen · Ihre Unterschrift';
+
+  @override
+  String get studioManagerCard => 'Ihre Trainerkarte';
+
+  @override
+  String get studioManagerBlurb =>
+      'Auf Ihrer Trainerkarte und auf geteilten Bildern. Die Flagge Ihrer Nationalität bleibt immer sichtbar.';
+
+  @override
+  String get studioManagerOutfit => 'Outfit';
+
+  @override
+  String get studioManagerFrame => 'Kartenrahmen';
+
+  @override
+  String get studioManagerSignature => 'Unterschrift';
+
+  @override
+  String get studioOutfitShirt => 'Hemd und Krawatte';
+
+  @override
+  String get studioOutfitSuit => 'Anzug';
+
+  @override
+  String get studioOutfitScarf => 'Anzug und Schal';
+
+  @override
+  String get studioOutfitTracksuit => 'Trainingsanzug';
+
+  @override
+  String get studioOutfitCoat => 'Langer Mantel';
+
+  @override
+  String get studioOutfitPuffer => 'Steppjacke';
+
+  @override
+  String get studioOutfitWaistcoat => 'Weste';
+
+  @override
+  String get studioFramePlain => 'Schlicht';
+
+  @override
+  String get studioFrameDouble => 'Doppellinie';
+
+  @override
+  String get studioFrameCorners => 'Ecken';
+
+  @override
+  String get studioFrameBand => 'Kapitänsbinde';
+
+  @override
+  String get studioFrameStitch => 'Genäht';
+
+  @override
+  String get studioFrameGold => 'Gold';
+
+  @override
+  String get studioSignatureNone => 'Keine';
+
+  @override
+  String get studioSignatureDraw => 'Zeichnen';
+
+  @override
+  String get studioSignatureType => 'Tippen';
+
+  @override
+  String get studioSignatureDrawHint =>
+      'Unterschreiben Sie mit dem Finger im Feld.';
+
+  @override
+  String get studioSignatureClear => 'Löschen';
+
+  @override
+  String get studioSignatureText => 'Ihre Unterschrift';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Schwungvoll';
+
+  @override
+  String get studioSignatureStyleBold => 'Kräftig';
+
+  @override
+  String get studioSignatureStyleHurried => 'Eilig';
+
+  @override
+  String get studioSignatureStyleFormal => 'Förmlich';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Ausgegraute Elemente schaltet das $tier-Ticket frei.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Ihr Trainer';
 }

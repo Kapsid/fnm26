@@ -22226,4 +22226,110 @@ class AppLocalizationsVi extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'HLV đến từ $nation? Không tìm được ai của mình sao? $manager tốt nhất là phải giỏi.';
   }
+
+  @override
+  String get studioTabManager => 'Huấn luyện viên';
+
+  @override
+  String get supporterBadgeGaffer => 'Sếp';
+
+  @override
+  String get studioTicketSeatManager => 'Băng ghế chỉ đạo';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Trang phục HLV · Khung thẻ · Chữ ký của bạn';
+
+  @override
+  String get studioManagerCard => 'Thẻ HLV của bạn';
+
+  @override
+  String get studioManagerBlurb =>
+      'Hiển thị trên thẻ HLV và ảnh chia sẻ. Cờ quốc tịch của bạn luôn được giữ nguyên.';
+
+  @override
+  String get studioManagerOutfit => 'Trang phục';
+
+  @override
+  String get studioManagerFrame => 'Khung thẻ';
+
+  @override
+  String get studioManagerSignature => 'Chữ ký';
+
+  @override
+  String get studioOutfitShirt => 'Sơ mi và cà vạt';
+
+  @override
+  String get studioOutfitSuit => 'Com-lê';
+
+  @override
+  String get studioOutfitScarf => 'Com-lê và khăn quàng';
+
+  @override
+  String get studioOutfitTracksuit => 'Bộ đồ thể thao';
+
+  @override
+  String get studioOutfitCoat => 'Áo khoác dài';
+
+  @override
+  String get studioOutfitPuffer => 'Áo phao';
+
+  @override
+  String get studioOutfitWaistcoat => 'Áo gi-lê';
+
+  @override
+  String get studioFramePlain => 'Đơn giản';
+
+  @override
+  String get studioFrameDouble => 'Viền đôi';
+
+  @override
+  String get studioFrameCorners => 'Góc';
+
+  @override
+  String get studioFrameBand => 'Băng đội trưởng';
+
+  @override
+  String get studioFrameStitch => 'Đường may';
+
+  @override
+  String get studioFrameGold => 'Vàng';
+
+  @override
+  String get studioSignatureNone => 'Không';
+
+  @override
+  String get studioSignatureDraw => 'Vẽ';
+
+  @override
+  String get studioSignatureType => 'Gõ';
+
+  @override
+  String get studioSignatureDrawHint => 'Ký bằng ngón tay trong khung.';
+
+  @override
+  String get studioSignatureClear => 'Xóa';
+
+  @override
+  String get studioSignatureText => 'Chữ ký của bạn';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Mềm mại';
+
+  @override
+  String get studioSignatureStyleBold => 'Đậm';
+
+  @override
+  String get studioSignatureStyleHurried => 'Vội vàng';
+
+  @override
+  String get studioSignatureStyleFormal => 'Trang trọng';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Các mục mờ được mở bằng vé $tier.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'HLV của bạn';
 }

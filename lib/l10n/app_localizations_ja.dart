@@ -21590,4 +21590,108 @@ class AppLocalizationsJa extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return '$nation出身の監督？自国から誰も見つからなかったのか？$manager、結果で示してくれよ。';
   }
+
+  @override
+  String get studioTabManager => '監督';
+
+  @override
+  String get supporterBadgeGaffer => 'ボス';
+
+  @override
+  String get studioTicketSeatManager => 'ベンチ';
+
+  @override
+  String get studioTicketPerksManager => '監督の服装 · カードのフレーム · あなたのサイン';
+
+  @override
+  String get studioManagerCard => 'あなたの監督カード';
+
+  @override
+  String get studioManagerBlurb => '監督カードと共有画像に表示されます。国籍の国旗はいつでも表示されたままです。';
+
+  @override
+  String get studioManagerOutfit => '服装';
+
+  @override
+  String get studioManagerFrame => 'カードのフレーム';
+
+  @override
+  String get studioManagerSignature => 'サイン';
+
+  @override
+  String get studioOutfitShirt => 'シャツとネクタイ';
+
+  @override
+  String get studioOutfitSuit => 'スーツ';
+
+  @override
+  String get studioOutfitScarf => 'スーツとマフラー';
+
+  @override
+  String get studioOutfitTracksuit => 'ジャージ';
+
+  @override
+  String get studioOutfitCoat => 'ロングコート';
+
+  @override
+  String get studioOutfitPuffer => 'ダウンジャケット';
+
+  @override
+  String get studioOutfitWaistcoat => 'ベスト';
+
+  @override
+  String get studioFramePlain => 'シンプル';
+
+  @override
+  String get studioFrameDouble => '二重線';
+
+  @override
+  String get studioFrameCorners => 'コーナー';
+
+  @override
+  String get studioFrameBand => 'キャプテンマーク';
+
+  @override
+  String get studioFrameStitch => 'ステッチ';
+
+  @override
+  String get studioFrameGold => 'ゴールド';
+
+  @override
+  String get studioSignatureNone => 'なし';
+
+  @override
+  String get studioSignatureDraw => '手書き';
+
+  @override
+  String get studioSignatureType => '入力';
+
+  @override
+  String get studioSignatureDrawHint => '枠の中に指でサインしてください。';
+
+  @override
+  String get studioSignatureClear => '消去';
+
+  @override
+  String get studioSignatureText => 'あなたのサイン';
+
+  @override
+  String get studioSignatureStyleFlowing => '流麗';
+
+  @override
+  String get studioSignatureStyleBold => '太字';
+
+  @override
+  String get studioSignatureStyleHurried => '走り書き';
+
+  @override
+  String get studioSignatureStyleFormal => '端正';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return '薄く表示された項目は$tierチケットで解放されます。';
+  }
+
+  @override
+  String get studioManagerSampleName => 'あなたの監督';
 }

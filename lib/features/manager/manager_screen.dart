@@ -18,6 +18,8 @@ import 'package:fnm/features/manager/manager_age_widgets.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
 import 'package:fnm/features/manager/nationality_picker.dart';
 import 'package:fnm/features/nations/career_nations_providers.dart';
+import 'package:fnm/features/studio/manager_look_widgets.dart';
+import 'package:fnm/features/studio/studio_manager.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -115,60 +117,74 @@ class _NameCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    return AppCard(
-      child: Row(
-        children: [
-          const Icon(Icons.person, color: AppColors.primary),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.titleMedium,
+    // The look picked in the Studio's Manager tab, as far as the manager
+    // pack covers it; everyone else sees the free one (shirt and tie, the
+    // plain card, no signature).
+    final look = ref.watch(managerLookProvider);
+    final accent = managerLookAccent(context);
+    return ManagerFramed(
+      frame: look.frame,
+      accent: accent,
+      child: AppCard(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ManagerPortrait(outfit: look.outfit, accent: accent),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.titleMedium,
+                        ),
                       ),
-                    ),
-                    // The supporter badge lives here and on share cards
-                    // only (owner, 2026-12-06).
-                    const SizedBox(width: AppSpacing.sm),
-                    const OwnSupporterTag(dense: true),
-                  ],
-                ),
-                _NationalityRow(careerId: careerId),
-                if (age case final a?) ...[
-                  Text(
-                    l.tacticsAgeOnly(a),
-                    key: ageKey,
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.onSurfaceVariant,
-                    ),
+                      // The supporter badge lives here and on share cards
+                      // only (owner, 2026-12-06).
+                      const SizedBox(width: AppSpacing.sm),
+                      const OwnSupporterTag(dense: true),
+                    ],
                   ),
-                  // Flavour only: nothing ends a career at any age.
-                  if (a >= ManagerAge.successionAge)
+                  _NationalityRow(careerId: careerId),
+                  if (age case final a?) ...[
                     Text(
-                      l.managerSuccession,
-                      key: successionKey,
+                      l.tacticsAgeOnly(a),
+                      key: ageKey,
                       style: AppTypography.bodySmall.copyWith(
                         color: AppColors.onSurfaceVariant,
-                        fontStyle: FontStyle.italic,
                       ),
                     ),
+                    // Flavour only: nothing ends a career at any age.
+                    if (a >= ManagerAge.successionAge)
+                      Text(
+                        l.managerSuccession,
+                        key: successionKey,
+                        style: AppTypography.bodySmall.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                  ],
+                  if (look.signature case final s?) ...[
+                    const SizedBox(height: AppSpacing.xs),
+                    SignatureView(signature: s, height: 30),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-          IconButton(
-            tooltip: l.managerRename,
-            icon: const Icon(Icons.edit, color: AppColors.primary),
-            onPressed: () => _rename(context, ref),
-          ),
-        ],
+            IconButton(
+              tooltip: l.managerRename,
+              icon: const Icon(Icons.edit, color: AppColors.primary),
+              onPressed: () => _rename(context, ref),
+            ),
+          ],
+        ),
       ),
     );
   }

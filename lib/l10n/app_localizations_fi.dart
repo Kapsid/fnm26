@@ -22464,4 +22464,110 @@ class AppLocalizationsFi extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Valmentaja ulkomailta ($nation)? Eikö omaa löytynyt? $manager saa olla tosi hyvä.';
   }
+
+  @override
+  String get studioTabManager => 'Valmentaja';
+
+  @override
+  String get supporterBadgeGaffer => 'Pomo';
+
+  @override
+  String get studioTicketSeatManager => 'Vaihtopenkki';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Valmentajan asut · Korttikehykset · Allekirjoituksesi';
+
+  @override
+  String get studioManagerCard => 'Valmentajakorttisi';
+
+  @override
+  String get studioManagerBlurb =>
+      'Valmentajakortissasi ja jaetuissa kuvissa. Kansallisuutesi lippu näkyy aina.';
+
+  @override
+  String get studioManagerOutfit => 'Asu';
+
+  @override
+  String get studioManagerFrame => 'Korttikehys';
+
+  @override
+  String get studioManagerSignature => 'Allekirjoitus';
+
+  @override
+  String get studioOutfitShirt => 'Kauluspaita ja solmio';
+
+  @override
+  String get studioOutfitSuit => 'Puku';
+
+  @override
+  String get studioOutfitScarf => 'Puku ja kaulahuivi';
+
+  @override
+  String get studioOutfitTracksuit => 'Verryttelyasu';
+
+  @override
+  String get studioOutfitCoat => 'Pitkä takki';
+
+  @override
+  String get studioOutfitPuffer => 'Toppatakki';
+
+  @override
+  String get studioOutfitWaistcoat => 'Liivi';
+
+  @override
+  String get studioFramePlain => 'Pelkkä';
+
+  @override
+  String get studioFrameDouble => 'Kaksoisviiva';
+
+  @override
+  String get studioFrameCorners => 'Kulmat';
+
+  @override
+  String get studioFrameBand => 'Kapteeninnauha';
+
+  @override
+  String get studioFrameStitch => 'Tikattu';
+
+  @override
+  String get studioFrameGold => 'Kulta';
+
+  @override
+  String get studioSignatureNone => 'Ei mitään';
+
+  @override
+  String get studioSignatureDraw => 'Piirrä';
+
+  @override
+  String get studioSignatureType => 'Kirjoita';
+
+  @override
+  String get studioSignatureDrawHint => 'Allekirjoita sormella ruutuun.';
+
+  @override
+  String get studioSignatureClear => 'Tyhjennä';
+
+  @override
+  String get studioSignatureText => 'Allekirjoituksesi';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Sulava';
+
+  @override
+  String get studioSignatureStyleBold => 'Lihava';
+
+  @override
+  String get studioSignatureStyleHurried => 'Kiireinen';
+
+  @override
+  String get studioSignatureStyleFormal => 'Muodollinen';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Haalistetut kohteet avautuvat $tier-lipulla.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Valmentajasi';
 }

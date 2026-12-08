@@ -22766,4 +22766,110 @@ class AppLocalizationsCs extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Trenér z ciziny ($nation)? To jsme nenašli nikoho vlastního? Ať je $manager sakra dobrý.';
   }
+
+  @override
+  String get studioTabManager => 'Trenér';
+
+  @override
+  String get supporterBadgeGaffer => 'Kouč';
+
+  @override
+  String get studioTicketSeatManager => 'Lavička · Střídačka';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Oblečení trenéra · Rámečky karty · Váš podpis';
+
+  @override
+  String get studioManagerCard => 'Vaše trenérská karta';
+
+  @override
+  String get studioManagerBlurb =>
+      'Na vaší trenérské kartě a na sdílených obrázcích. Vlajka vaší národnosti zůstává vždy.';
+
+  @override
+  String get studioManagerOutfit => 'Oblečení';
+
+  @override
+  String get studioManagerFrame => 'Rámeček karty';
+
+  @override
+  String get studioManagerSignature => 'Podpis';
+
+  @override
+  String get studioOutfitShirt => 'Košile a kravata';
+
+  @override
+  String get studioOutfitSuit => 'Oblek';
+
+  @override
+  String get studioOutfitScarf => 'Oblek a šála';
+
+  @override
+  String get studioOutfitTracksuit => 'Tepláková souprava';
+
+  @override
+  String get studioOutfitCoat => 'Dlouhý kabát';
+
+  @override
+  String get studioOutfitPuffer => 'Prošívaná bunda';
+
+  @override
+  String get studioOutfitWaistcoat => 'Vesta';
+
+  @override
+  String get studioFramePlain => 'Prostý';
+
+  @override
+  String get studioFrameDouble => 'Dvojitá linka';
+
+  @override
+  String get studioFrameCorners => 'Rohy';
+
+  @override
+  String get studioFrameBand => 'Kapitánská páska';
+
+  @override
+  String get studioFrameStitch => 'Prošívaný';
+
+  @override
+  String get studioFrameGold => 'Zlatý';
+
+  @override
+  String get studioSignatureNone => 'Žádný';
+
+  @override
+  String get studioSignatureDraw => 'Kreslit';
+
+  @override
+  String get studioSignatureType => 'Psát';
+
+  @override
+  String get studioSignatureDrawHint => 'Podepište se prstem do rámečku.';
+
+  @override
+  String get studioSignatureClear => 'Smazat';
+
+  @override
+  String get studioSignatureText => 'Váš podpis';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Plynulý';
+
+  @override
+  String get studioSignatureStyleBold => 'Tučný';
+
+  @override
+  String get studioSignatureStyleHurried => 'Spěšný';
+
+  @override
+  String get studioSignatureStyleFormal => 'Formální';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Vybledlé položky odemkne vstupenka $tier.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Váš trenér';
 }

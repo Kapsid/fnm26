@@ -1,6 +1,6 @@
 # Supporter packs: store setup
 
-The Supporter Studio sells five optional, cosmetic-only packs to players
+The Supporter Studio sells five optional (six counting the retired kits pack), cosmetic-only packs to players
 who already own Unlimited. Each pack is bought on its own, unlocks one thing
 and carries its own badge. This page is everything to type into App Store
 Connect and the Google Play Console. The ids live in code in one place:
@@ -23,6 +23,39 @@ The app no longer asks the store to price it nor offers it, but still reads
 it from purchases and restores: whoever bought it keeps it, its ticket stub
 (serial, "Retired pack" note) and its KITMAN badge. The tables below keep
 its row for reference.
+
+## The manager pack (new, 2026-12)
+
+The kits pack's place on sale goes to a new pack with **its own id**:
+
+| Pack | Product id (both stores) | Type | Price | Badge |
+|---|---|---|---|---|
+| Manager | `com.fnm.fnm.supporter.pack.manager` | Non-consumable | €0.99 | GAFFER (teal) |
+
+It unlocks the Studio's Manager tab: six outfits for the manager on his
+manager card (suit, suit and scarf, tracksuit, long coat, padded jacket,
+waistcoat), five card frames (double line, corners, captain's band,
+stitched, gold) and a signature, drawn with a finger or typed in one of
+four letterings, shown on the manager card and on every share card beside
+the brand. The free look (shirt and tie, the plain card, no signature)
+stays everyone's, and the manager's nationality flag is always shown. All
+choices are kept per device. A pack refunded or revoked keeps the choices
+but shows the free look until it returns, as the broadcast styles do.
+
+- App Store Connect: new Non-Consumable, reference name *Manager pack*,
+  €0.99 tier, Family Sharing off. Name / description: *Manager pack* /
+  *Outfits, card frames, your signature*; Czech *Balíček Trenér* /
+  *Oblečení, rámečky karty, váš podpis*.
+- Play Console: new one-time product, €0.99. English: "Your manager's look
+  on his manager card: six outfits, five card frames and your own
+  signature, drawn or typed, also on the images you share, plus the teal
+  GAFFER badge. Cosmetic only." Czech: "Vzhled vašeho trenéra na trenérské
+  kartě: šest oblečení, pět rámečků a váš vlastní podpis, kreslený nebo
+  psaný, i na obrázcích, které sdílíte, k tomu tyrkysový odznak KOUČ. Jen
+  vzhled."
+- The old Legend ticket (`tier3`) stood for every pack, so it now grants
+  the manager pack too (`SupporterProducts.packsOf`). Fan and Supporter do
+  not.
 
 ## Test switches (read first)
 
@@ -50,6 +83,7 @@ at all.
 | Broadcast | `com.fnm.fnm.supporter.pack.broadcast` | Non-consumable | €1.99 | COMMENTATOR (blue) |
 | Kits | `com.fnm.fnm.supporter.pack.kits` | Non-consumable | €1.99 | KITMAN (green) |
 | Cards | `com.fnm.fnm.supporter.pack.cards` | Non-consumable | €0.99 | COLLECTOR (violet) |
+| Manager | `com.fnm.fnm.supporter.pack.manager` | Non-consumable | €0.99 | GAFFER (teal) |
 
 - The ids follow Unlimited's own (`com.fnm.fnm.premium`). They must match
   exactly, in both stores, or the Studio shows the tickets without prices
@@ -85,6 +119,8 @@ any result.
 - **Cards**: the Cards tab: legend cards in every frame (the titles and
   records frames still need the achievement on the card), the album and
   sharing them.
+- **Manager**: the Manager tab: the manager's outfits on his card, the
+  card's frames and his signature (see above).
 
 ## App Store Connect
 
@@ -118,7 +154,8 @@ Review notes (paste into each product's Review Notes):
 
 > Cosmetic only. These packs unlock no gameplay: they change how the game
 > looks (a supporter badge beside the manager's name, colour themes,
-> broadcast styles, kit designs, legend cards). They are offered only to
+> broadcast styles, kit designs, legend cards, the manager's outfit, card
+> frame and signature). They are offered only to
 > players who already own the Unlimited in-app purchase, from Settings >
 > Studio; without Unlimited the Studio is not shown at all. To review: buy
 > Unlimited in the sandbox (Settings > the "One free four-year cycle"
@@ -172,7 +209,7 @@ asked, use the App Store text above.
 With the test switches (`kSupporterPackTestToggles = true`):
 
 1. An install that owns Unlimited. Settings > Studio > Support: five
-   tickets, each with its list price and an Off switch.
+   tickets (Supporter, Themes, Broadcast, Cards, Manager), each with its list price and an Off switch.
 2. Switch Kits on: the KITMAN badge appears in the hub header, and the Kits
    tab is fully open. Switch Themes on too: "Your badge" appears; pick one.
 3. Close and reopen the app: the switches and the picked badge are kept.

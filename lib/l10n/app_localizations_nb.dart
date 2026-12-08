@@ -22371,4 +22371,110 @@ class AppLocalizationsNb extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'En landslagstrener fra $nation? Fant vi ingen av våre egne? $manager får være god.';
   }
+
+  @override
+  String get studioTabManager => 'Trener';
+
+  @override
+  String get supporterBadgeGaffer => 'Sjefen';
+
+  @override
+  String get studioTicketSeatManager => 'Innbytterbenk';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Trenerens antrekk · Kortrammer · Din signatur';
+
+  @override
+  String get studioManagerCard => 'Trenerkortet ditt';
+
+  @override
+  String get studioManagerBlurb =>
+      'På trenerkortet ditt og på delte bilder. Flagget for nasjonaliteten din blir alltid stående.';
+
+  @override
+  String get studioManagerOutfit => 'Antrekk';
+
+  @override
+  String get studioManagerFrame => 'Kortramme';
+
+  @override
+  String get studioManagerSignature => 'Signatur';
+
+  @override
+  String get studioOutfitShirt => 'Skjorte og slips';
+
+  @override
+  String get studioOutfitSuit => 'Dress';
+
+  @override
+  String get studioOutfitScarf => 'Dress og skjerf';
+
+  @override
+  String get studioOutfitTracksuit => 'Treningsdress';
+
+  @override
+  String get studioOutfitCoat => 'Lang frakk';
+
+  @override
+  String get studioOutfitPuffer => 'Boblejakke';
+
+  @override
+  String get studioOutfitWaistcoat => 'Vest';
+
+  @override
+  String get studioFramePlain => 'Enkel';
+
+  @override
+  String get studioFrameDouble => 'Dobbel linje';
+
+  @override
+  String get studioFrameCorners => 'Hjørner';
+
+  @override
+  String get studioFrameBand => 'Kapteinsbind';
+
+  @override
+  String get studioFrameStitch => 'Sydd';
+
+  @override
+  String get studioFrameGold => 'Gull';
+
+  @override
+  String get studioSignatureNone => 'Ingen';
+
+  @override
+  String get studioSignatureDraw => 'Tegn';
+
+  @override
+  String get studioSignatureType => 'Skriv';
+
+  @override
+  String get studioSignatureDrawHint => 'Signer med fingeren i feltet.';
+
+  @override
+  String get studioSignatureClear => 'Tøm';
+
+  @override
+  String get studioSignatureText => 'Signaturen din';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Flytende';
+
+  @override
+  String get studioSignatureStyleBold => 'Fet';
+
+  @override
+  String get studioSignatureStyleHurried => 'Rask';
+
+  @override
+  String get studioSignatureStyleFormal => 'Formell';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Falmede ting låses opp med $tier-billetten.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Treneren din';
 }

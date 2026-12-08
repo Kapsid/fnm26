@@ -22589,4 +22589,110 @@ class AppLocalizationsPl extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Trener z zagranicy ($nation)? Nie znaleźliśmy nikogo swojego? Oby $manager był naprawdę dobry.';
   }
+
+  @override
+  String get studioTabManager => 'Selekcjoner';
+
+  @override
+  String get supporterBadgeGaffer => 'Szef';
+
+  @override
+  String get studioTicketSeatManager => 'Ławka rezerwowych';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Stroje selekcjonera · Ramki karty · Twój podpis';
+
+  @override
+  String get studioManagerCard => 'Twoja karta selekcjonera';
+
+  @override
+  String get studioManagerBlurb =>
+      'Na twojej karcie selekcjonera i udostępnianych obrazach. Flaga twojej narodowości zostaje zawsze.';
+
+  @override
+  String get studioManagerOutfit => 'Strój';
+
+  @override
+  String get studioManagerFrame => 'Ramka karty';
+
+  @override
+  String get studioManagerSignature => 'Podpis';
+
+  @override
+  String get studioOutfitShirt => 'Koszula i krawat';
+
+  @override
+  String get studioOutfitSuit => 'Garnitur';
+
+  @override
+  String get studioOutfitScarf => 'Garnitur i szalik';
+
+  @override
+  String get studioOutfitTracksuit => 'Dres';
+
+  @override
+  String get studioOutfitCoat => 'Długi płaszcz';
+
+  @override
+  String get studioOutfitPuffer => 'Kurtka pikowana';
+
+  @override
+  String get studioOutfitWaistcoat => 'Kamizelka';
+
+  @override
+  String get studioFramePlain => 'Zwykła';
+
+  @override
+  String get studioFrameDouble => 'Podwójna linia';
+
+  @override
+  String get studioFrameCorners => 'Narożniki';
+
+  @override
+  String get studioFrameBand => 'Opaska kapitana';
+
+  @override
+  String get studioFrameStitch => 'Przeszywana';
+
+  @override
+  String get studioFrameGold => 'Złota';
+
+  @override
+  String get studioSignatureNone => 'Brak';
+
+  @override
+  String get studioSignatureDraw => 'Rysuj';
+
+  @override
+  String get studioSignatureType => 'Pisz';
+
+  @override
+  String get studioSignatureDrawHint => 'Podpisz się palcem w ramce.';
+
+  @override
+  String get studioSignatureClear => 'Wyczyść';
+
+  @override
+  String get studioSignatureText => 'Twój podpis';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Płynny';
+
+  @override
+  String get studioSignatureStyleBold => 'Gruby';
+
+  @override
+  String get studioSignatureStyleHurried => 'Pośpieszny';
+
+  @override
+  String get studioSignatureStyleFormal => 'Elegancki';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Wyblakłe elementy odblokowuje bilet $tier.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Twój selekcjoner';
 }

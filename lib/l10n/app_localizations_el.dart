@@ -22504,4 +22504,111 @@ class AppLocalizationsEl extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Προπονητής από το εξωτερικό ($nation); Δεν βρήκαμε δικό μας; Ο $manager καλά θα κάνει να είναι καλός.';
   }
+
+  @override
+  String get studioTabManager => 'Προπονητής';
+
+  @override
+  String get supporterBadgeGaffer => 'Αφεντικό';
+
+  @override
+  String get studioTicketSeatManager => 'Πάγκος';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Ενδυμασίες προπονητή · Πλαίσια κάρτας · Η υπογραφή σου';
+
+  @override
+  String get studioManagerCard => 'Η κάρτα προπονητή σου';
+
+  @override
+  String get studioManagerBlurb =>
+      'Στην κάρτα προπονητή σου και στις εικόνες που μοιράζεσαι. Η σημαία της εθνικότητάς σου μένει πάντα.';
+
+  @override
+  String get studioManagerOutfit => 'Ενδυμασία';
+
+  @override
+  String get studioManagerFrame => 'Πλαίσιο κάρτας';
+
+  @override
+  String get studioManagerSignature => 'Υπογραφή';
+
+  @override
+  String get studioOutfitShirt => 'Πουκάμισο και γραβάτα';
+
+  @override
+  String get studioOutfitSuit => 'Κοστούμι';
+
+  @override
+  String get studioOutfitScarf => 'Κοστούμι και κασκόλ';
+
+  @override
+  String get studioOutfitTracksuit => 'Φόρμα';
+
+  @override
+  String get studioOutfitCoat => 'Μακρύ παλτό';
+
+  @override
+  String get studioOutfitPuffer => 'Καπιτονέ μπουφάν';
+
+  @override
+  String get studioOutfitWaistcoat => 'Γιλέκο';
+
+  @override
+  String get studioFramePlain => 'Απλό';
+
+  @override
+  String get studioFrameDouble => 'Διπλή γραμμή';
+
+  @override
+  String get studioFrameCorners => 'Γωνίες';
+
+  @override
+  String get studioFrameBand => 'Περιβραχιόνιο αρχηγού';
+
+  @override
+  String get studioFrameStitch => 'Ραφτό';
+
+  @override
+  String get studioFrameGold => 'Χρυσό';
+
+  @override
+  String get studioSignatureNone => 'Καμία';
+
+  @override
+  String get studioSignatureDraw => 'Σχεδίαση';
+
+  @override
+  String get studioSignatureType => 'Πληκτρολόγηση';
+
+  @override
+  String get studioSignatureDrawHint =>
+      'Υπόγραψε με το δάχτυλο μέσα στο πλαίσιο.';
+
+  @override
+  String get studioSignatureClear => 'Καθαρισμός';
+
+  @override
+  String get studioSignatureText => 'Η υπογραφή σου';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Ρέουσα';
+
+  @override
+  String get studioSignatureStyleBold => 'Έντονη';
+
+  @override
+  String get studioSignatureStyleHurried => 'Βιαστική';
+
+  @override
+  String get studioSignatureStyleFormal => 'Επίσημη';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Τα αχνά στοιχεία ξεκλειδώνουν με το εισιτήριο $tier.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Ο προπονητής σου';
 }

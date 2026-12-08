@@ -22290,4 +22290,110 @@ class AppLocalizationsId extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Pelatih dari $nation? Tidak ada orang kita sendiri? $manager sebaiknya memang bagus.';
   }
+
+  @override
+  String get studioTabManager => 'Pelatih';
+
+  @override
+  String get supporterBadgeGaffer => 'Bos';
+
+  @override
+  String get studioTicketSeatManager => 'Bangku cadangan';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Pakaian pelatih · Bingkai kartu · Tanda tanganmu';
+
+  @override
+  String get studioManagerCard => 'Kartu pelatihmu';
+
+  @override
+  String get studioManagerBlurb =>
+      'Di kartu pelatihmu dan di gambar yang dibagikan. Bendera kewarganegaraanmu selalu tetap tampil.';
+
+  @override
+  String get studioManagerOutfit => 'Pakaian';
+
+  @override
+  String get studioManagerFrame => 'Bingkai kartu';
+
+  @override
+  String get studioManagerSignature => 'Tanda tangan';
+
+  @override
+  String get studioOutfitShirt => 'Kemeja dan dasi';
+
+  @override
+  String get studioOutfitSuit => 'Jas';
+
+  @override
+  String get studioOutfitScarf => 'Jas dan syal';
+
+  @override
+  String get studioOutfitTracksuit => 'Baju training';
+
+  @override
+  String get studioOutfitCoat => 'Mantel panjang';
+
+  @override
+  String get studioOutfitPuffer => 'Jaket tebal';
+
+  @override
+  String get studioOutfitWaistcoat => 'Rompi';
+
+  @override
+  String get studioFramePlain => 'Polos';
+
+  @override
+  String get studioFrameDouble => 'Garis ganda';
+
+  @override
+  String get studioFrameCorners => 'Sudut';
+
+  @override
+  String get studioFrameBand => 'Ban kapten';
+
+  @override
+  String get studioFrameStitch => 'Berjahit';
+
+  @override
+  String get studioFrameGold => 'Emas';
+
+  @override
+  String get studioSignatureNone => 'Tidak ada';
+
+  @override
+  String get studioSignatureDraw => 'Gambar';
+
+  @override
+  String get studioSignatureType => 'Ketik';
+
+  @override
+  String get studioSignatureDrawHint => 'Tanda tangani kotak dengan jarimu.';
+
+  @override
+  String get studioSignatureClear => 'Hapus';
+
+  @override
+  String get studioSignatureText => 'Tanda tanganmu';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Mengalir';
+
+  @override
+  String get studioSignatureStyleBold => 'Tebal';
+
+  @override
+  String get studioSignatureStyleHurried => 'Terburu-buru';
+
+  @override
+  String get studioSignatureStyleFormal => 'Resmi';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Item pudar terbuka dengan tiket $tier.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Pelatihmu';
 }

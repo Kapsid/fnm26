@@ -22420,4 +22420,110 @@ class AppLocalizationsFil extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Coach mula sa $nation? Wala ba tayong makitang sariling atin? Dapat lang na magaling si $manager.';
   }
+
+  @override
+  String get studioTabManager => 'Manager';
+
+  @override
+  String get supporterBadgeGaffer => 'Boss';
+
+  @override
+  String get studioTicketSeatManager => 'Dugout';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Mga suot ng manager · Mga frame ng card · Iyong pirma';
+
+  @override
+  String get studioManagerCard => 'Ang iyong manager card';
+
+  @override
+  String get studioManagerBlurb =>
+      'Nasa iyong manager card at sa mga ibinahaging larawan. Laging nananatili ang watawat ng iyong nasyonalidad.';
+
+  @override
+  String get studioManagerOutfit => 'Suot';
+
+  @override
+  String get studioManagerFrame => 'Frame ng card';
+
+  @override
+  String get studioManagerSignature => 'Pirma';
+
+  @override
+  String get studioOutfitShirt => 'Polo at kurbata';
+
+  @override
+  String get studioOutfitSuit => 'Amerikana';
+
+  @override
+  String get studioOutfitScarf => 'Amerikana at bandana';
+
+  @override
+  String get studioOutfitTracksuit => 'Tracksuit';
+
+  @override
+  String get studioOutfitCoat => 'Mahabang coat';
+
+  @override
+  String get studioOutfitPuffer => 'Padded jacket';
+
+  @override
+  String get studioOutfitWaistcoat => 'Tsaleko';
+
+  @override
+  String get studioFramePlain => 'Simple';
+
+  @override
+  String get studioFrameDouble => 'Dobleng linya';
+
+  @override
+  String get studioFrameCorners => 'Mga sulok';
+
+  @override
+  String get studioFrameBand => 'Banda ng kapitan';
+
+  @override
+  String get studioFrameStitch => 'Tinahi';
+
+  @override
+  String get studioFrameGold => 'Ginto';
+
+  @override
+  String get studioSignatureNone => 'Wala';
+
+  @override
+  String get studioSignatureDraw => 'Iguhit';
+
+  @override
+  String get studioSignatureType => 'I-type';
+
+  @override
+  String get studioSignatureDrawHint => 'Pumirma sa kahon gamit ang daliri.';
+
+  @override
+  String get studioSignatureClear => 'Burahin';
+
+  @override
+  String get studioSignatureText => 'Iyong pirma';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Dumadaloy';
+
+  @override
+  String get studioSignatureStyleBold => 'Makapal';
+
+  @override
+  String get studioSignatureStyleHurried => 'Nagmamadali';
+
+  @override
+  String get studioSignatureStyleFormal => 'Pormal';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Nabubuksan ang malalabong item gamit ang $tier ticket.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Iyong manager';
 }

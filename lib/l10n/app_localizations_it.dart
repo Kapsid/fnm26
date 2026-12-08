@@ -22493,4 +22493,110 @@ class AppLocalizationsIt extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Un CT da $nation? Non abbiamo trovato nessuno dei nostri? $manager farà meglio a essere bravo.';
   }
+
+  @override
+  String get studioTabManager => 'CT';
+
+  @override
+  String get supporterBadgeGaffer => 'Mister';
+
+  @override
+  String get studioTicketSeatManager => 'Panchina';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Look del CT · Cornici della carta · La tua firma';
+
+  @override
+  String get studioManagerCard => 'La tua carta del CT';
+
+  @override
+  String get studioManagerBlurb =>
+      'Sulla tua carta del CT e sulle immagini condivise. La bandiera della tua nazionalità resta sempre.';
+
+  @override
+  String get studioManagerOutfit => 'Abito';
+
+  @override
+  String get studioManagerFrame => 'Cornice della carta';
+
+  @override
+  String get studioManagerSignature => 'Firma';
+
+  @override
+  String get studioOutfitShirt => 'Camicia e cravatta';
+
+  @override
+  String get studioOutfitSuit => 'Completo';
+
+  @override
+  String get studioOutfitScarf => 'Completo e sciarpa';
+
+  @override
+  String get studioOutfitTracksuit => 'Tuta';
+
+  @override
+  String get studioOutfitCoat => 'Cappotto lungo';
+
+  @override
+  String get studioOutfitPuffer => 'Piumino';
+
+  @override
+  String get studioOutfitWaistcoat => 'Gilet';
+
+  @override
+  String get studioFramePlain => 'Semplice';
+
+  @override
+  String get studioFrameDouble => 'Doppia linea';
+
+  @override
+  String get studioFrameCorners => 'Angoli';
+
+  @override
+  String get studioFrameBand => 'Fascia da capitano';
+
+  @override
+  String get studioFrameStitch => 'Cucita';
+
+  @override
+  String get studioFrameGold => 'Oro';
+
+  @override
+  String get studioSignatureNone => 'Nessuna';
+
+  @override
+  String get studioSignatureDraw => 'Disegna';
+
+  @override
+  String get studioSignatureType => 'Scrivi';
+
+  @override
+  String get studioSignatureDrawHint => 'Firma nel riquadro con il dito.';
+
+  @override
+  String get studioSignatureClear => 'Cancella';
+
+  @override
+  String get studioSignatureText => 'La tua firma';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Fluida';
+
+  @override
+  String get studioSignatureStyleBold => 'Marcata';
+
+  @override
+  String get studioSignatureStyleHurried => 'Frettolosa';
+
+  @override
+  String get studioSignatureStyleFormal => 'Formale';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Gli elementi sbiaditi si sbloccano con il biglietto $tier.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Il tuo CT';
 }

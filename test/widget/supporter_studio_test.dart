@@ -156,11 +156,17 @@ void main() {
   });
 
   group('tickets, with the store', () {
-    testWidgets('four tickets on sale, each with its own price and badge; '
-        'no kits ticket (the designer is free)', (tester) async {
+    testWidgets('five tickets on sale, each with its own price and badge; '
+        'no kits ticket (the designer is free), the manager pack instead', (
+      tester,
+    ) async {
       await pumpStudio(tester, toggles: false, products: allProducts());
-      expect(find.byType(SupporterTicket), findsNWidgets(4));
-      expect(find.text('€0.99'), findsNWidgets(4));
+      expect(find.byType(SupporterTicket), findsNWidgets(5));
+      expect(find.text('€0.99'), findsNWidgets(5));
+      expect(
+        find.byKey(SupporterTicket.keyFor(SupporterPack.manager)),
+        findsOneWidget,
+      );
       expect(find.textContaining('€3'), findsNothing);
       expect(
         find.byKey(SupporterTicket.keyFor(SupporterPack.kits)),
@@ -180,6 +186,7 @@ void main() {
         'ULTRAS',
         'COMMENTATOR',
         'COLLECTOR',
+        'GAFFER',
       ]) {
         expect(
           find.descendant(
@@ -204,7 +211,7 @@ void main() {
       tester,
     ) async {
       await pumpStudio(tester, toggles: false);
-      expect(find.byType(SupporterTicket), findsNWidgets(4));
+      expect(find.byType(SupporterTicket), findsNWidgets(5));
       expect(find.textContaining('€'), findsNothing);
       expect(find.byKey(StudioSupportTab.noPricesKey), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -221,7 +228,7 @@ void main() {
       );
       expect(find.text('OWNED'), findsOneWidget);
       expect(find.textContaining('NO. '), findsOneWidget);
-      expect(find.text('€0.99'), findsNWidgets(4));
+      expect(find.text('€0.99'), findsNWidgets(5));
       expect(
         find.ancestor(
           of: find.byKey(SupporterTicket.keyFor(SupporterPack.kits)),
@@ -321,13 +328,13 @@ void main() {
   });
 
   group('the test switches', () {
-    testWidgets('four tickets, each with its list price and an Off switch; '
+    testWidgets('five tickets, each with its list price and an Off switch; '
         'no store, no restore', (tester) async {
       await pumpStudio(tester, toggles: true);
-      expect(find.byType(SupporterTicket), findsNWidgets(4));
-      expect(find.byType(Switch), findsNWidgets(4));
-      expect(find.text('OFF'), findsNWidgets(4));
-      expect(find.text('€0.99'), findsNWidgets(4));
+      expect(find.byType(SupporterTicket), findsNWidgets(5));
+      expect(find.byType(Switch), findsNWidgets(5));
+      expect(find.text('OFF'), findsNWidgets(5));
+      expect(find.text('€0.99'), findsNWidgets(5));
       expect(find.byKey(StudioSupportTab.testNoteKey), findsOneWidget);
       expect(find.byKey(StudioSupportTab.restoreKey), findsNothing);
       expect(find.byKey(StudioSupportTab.noPricesKey), findsNothing);
@@ -502,6 +509,7 @@ void main() {
       SupporterPack.broadcast: AppColors.badgeCommentator,
       SupporterPack.kits: AppColors.badgeKitman,
       SupporterPack.cards: AppColors.badgeCollector,
+      SupporterPack.manager: AppColors.badgeGaffer,
     };
     const names = {
       SupporterPack.supporter: 'SUPPORTER',
@@ -509,6 +517,7 @@ void main() {
       SupporterPack.broadcast: 'COMMENTATOR',
       SupporterPack.kits: 'KITMAN',
       SupporterPack.cards: 'COLLECTOR',
+      SupporterPack.manager: 'GAFFER',
     };
 
     testWidgets('one solid colour and name per pack, nothing for none', (
@@ -527,8 +536,8 @@ void main() {
       expect(find.byType(Text), findsNothing);
     });
 
-    test('five distinct colours', () {
-      expect(colours.values.toSet(), hasLength(5));
+    test('six distinct colours', () {
+      expect(colours.values.toSet(), hasLength(6));
       for (final p in SupporterPack.values) {
         expect(supporterMetal(p), colours[p]);
       }

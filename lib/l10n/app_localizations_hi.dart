@@ -22279,4 +22279,110 @@ class AppLocalizationsHi extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return '$nation से कोच? क्या हमें अपना कोई नहीं मिला? $manager अच्छे ही निकलें तो बेहतर।';
   }
+
+  @override
+  String get studioTabManager => 'मैनेजर';
+
+  @override
+  String get supporterBadgeGaffer => 'बॉस';
+
+  @override
+  String get studioTicketSeatManager => 'डगआउट';
+
+  @override
+  String get studioTicketPerksManager =>
+      'मैनेजर के पहनावे · कार्ड फ़्रेम · आपके हस्ताक्षर';
+
+  @override
+  String get studioManagerCard => 'आपका मैनेजर कार्ड';
+
+  @override
+  String get studioManagerBlurb =>
+      'आपके मैनेजर कार्ड और साझा की गई तस्वीरों पर। आपकी राष्ट्रीयता का झंडा हमेशा दिखता है।';
+
+  @override
+  String get studioManagerOutfit => 'पहनावा';
+
+  @override
+  String get studioManagerFrame => 'कार्ड फ़्रेम';
+
+  @override
+  String get studioManagerSignature => 'हस्ताक्षर';
+
+  @override
+  String get studioOutfitShirt => 'शर्ट और टाई';
+
+  @override
+  String get studioOutfitSuit => 'सूट';
+
+  @override
+  String get studioOutfitScarf => 'सूट और मफ़लर';
+
+  @override
+  String get studioOutfitTracksuit => 'ट्रैकसूट';
+
+  @override
+  String get studioOutfitCoat => 'लंबा कोट';
+
+  @override
+  String get studioOutfitPuffer => 'पैडेड जैकेट';
+
+  @override
+  String get studioOutfitWaistcoat => 'वेस्टकोट';
+
+  @override
+  String get studioFramePlain => 'सादा';
+
+  @override
+  String get studioFrameDouble => 'दोहरी रेखा';
+
+  @override
+  String get studioFrameCorners => 'कोने';
+
+  @override
+  String get studioFrameBand => 'कप्तान की पट्टी';
+
+  @override
+  String get studioFrameStitch => 'सिलाईदार';
+
+  @override
+  String get studioFrameGold => 'सुनहरा';
+
+  @override
+  String get studioSignatureNone => 'कोई नहीं';
+
+  @override
+  String get studioSignatureDraw => 'बनाएँ';
+
+  @override
+  String get studioSignatureType => 'लिखें';
+
+  @override
+  String get studioSignatureDrawHint => 'बॉक्स में उँगली से हस्ताक्षर करें।';
+
+  @override
+  String get studioSignatureClear => 'मिटाएँ';
+
+  @override
+  String get studioSignatureText => 'आपके हस्ताक्षर';
+
+  @override
+  String get studioSignatureStyleFlowing => 'प्रवाही';
+
+  @override
+  String get studioSignatureStyleBold => 'मोटा';
+
+  @override
+  String get studioSignatureStyleHurried => 'जल्दबाज़';
+
+  @override
+  String get studioSignatureStyleFormal => 'औपचारिक';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'धुँधली चीज़ें $tier टिकट से खुलती हैं।';
+  }
+
+  @override
+  String get studioManagerSampleName => 'आपका मैनेजर';
 }

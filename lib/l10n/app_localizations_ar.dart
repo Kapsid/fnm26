@@ -22706,4 +22706,110 @@ class AppLocalizationsAr extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'مدرب من $nation؟ ألم نجد واحدًا منا؟ من الأفضل أن يكون $manager جيدًا.';
   }
+
+  @override
+  String get studioTabManager => 'المدرب';
+
+  @override
+  String get supporterBadgeGaffer => 'المعلّم';
+
+  @override
+  String get studioTicketSeatManager => 'دكة البدلاء';
+
+  @override
+  String get studioTicketPerksManager =>
+      'أزياء المدرب · إطارات البطاقة · توقيعك';
+
+  @override
+  String get studioManagerCard => 'بطاقة مدربك';
+
+  @override
+  String get studioManagerBlurb =>
+      'على بطاقة مدربك وعلى الصور التي تشاركها. يبقى علم جنسيتك ظاهرًا دائمًا.';
+
+  @override
+  String get studioManagerOutfit => 'الزي';
+
+  @override
+  String get studioManagerFrame => 'إطار البطاقة';
+
+  @override
+  String get studioManagerSignature => 'التوقيع';
+
+  @override
+  String get studioOutfitShirt => 'قميص وربطة عنق';
+
+  @override
+  String get studioOutfitSuit => 'بدلة';
+
+  @override
+  String get studioOutfitScarf => 'بدلة ووشاح';
+
+  @override
+  String get studioOutfitTracksuit => 'بدلة رياضية';
+
+  @override
+  String get studioOutfitCoat => 'معطف طويل';
+
+  @override
+  String get studioOutfitPuffer => 'سترة مبطنة';
+
+  @override
+  String get studioOutfitWaistcoat => 'صدرية';
+
+  @override
+  String get studioFramePlain => 'بسيط';
+
+  @override
+  String get studioFrameDouble => 'خط مزدوج';
+
+  @override
+  String get studioFrameCorners => 'زوايا';
+
+  @override
+  String get studioFrameBand => 'شارة القائد';
+
+  @override
+  String get studioFrameStitch => 'مُخاط';
+
+  @override
+  String get studioFrameGold => 'ذهبي';
+
+  @override
+  String get studioSignatureNone => 'بلا';
+
+  @override
+  String get studioSignatureDraw => 'ارسم';
+
+  @override
+  String get studioSignatureType => 'اكتب';
+
+  @override
+  String get studioSignatureDrawHint => 'وقّع بإصبعك داخل المربع.';
+
+  @override
+  String get studioSignatureClear => 'امسح';
+
+  @override
+  String get studioSignatureText => 'توقيعك';
+
+  @override
+  String get studioSignatureStyleFlowing => 'انسيابي';
+
+  @override
+  String get studioSignatureStyleBold => 'عريض';
+
+  @override
+  String get studioSignatureStyleHurried => 'مستعجل';
+
+  @override
+  String get studioSignatureStyleFormal => 'رسمي';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'تُفتح العناصر الباهتة بتذكرة $tier.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'مدربك';
 }

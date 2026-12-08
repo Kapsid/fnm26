@@ -34233,6 +34233,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A manager from {nation}? We could not find one of our own? {manager} had better be good.'**
   String yForeignAppointed2(String manager, String nation);
+
+  /// Studio tab: the manager's own look (outfit, card frame, signature). Also the manager pack's name on its ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager'**
+  String get studioTabManager;
+
+  /// Supporter badge of the manager pack, in capitals on a teal tag: a colloquial word for the boss of a football team. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaffer'**
+  String get supporterBadgeGaffer;
+
+  /// Studio ticket: the 'seat' printed on the manager pack's ticket (flavour: where the manager sits).
+  ///
+  /// In en, this message translates to:
+  /// **'Dugout · Bench'**
+  String get studioTicketSeatManager;
+
+  /// Studio ticket: what the manager pack unlocks, items separated by ' · '.
+  ///
+  /// In en, this message translates to:
+  /// **'Your manager\'s outfits · Card frames · Your signature'**
+  String get studioTicketPerksManager;
+
+  /// Studio, Manager tab: caption over the preview of the manager card.
+  ///
+  /// In en, this message translates to:
+  /// **'Your manager card'**
+  String get studioManagerCard;
+
+  /// Studio, Manager tab: under the preview; where the look is shown, and that the nationality flag never goes.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown on your manager card and on shared images. Your nationality flag always stays.'**
+  String get studioManagerBlurb;
+
+  /// Studio, Manager tab: section caption over the outfits.
+  ///
+  /// In en, this message translates to:
+  /// **'Outfit'**
+  String get studioManagerOutfit;
+
+  /// Studio, Manager tab: section caption over the manager card frames.
+  ///
+  /// In en, this message translates to:
+  /// **'Card frame'**
+  String get studioManagerFrame;
+
+  /// Studio, Manager tab: section caption over the signature.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature'**
+  String get studioManagerSignature;
+
+  /// Manager outfit (free): a shirt and a tie.
+  ///
+  /// In en, this message translates to:
+  /// **'Shirt and tie'**
+  String get studioOutfitShirt;
+
+  /// Manager outfit: a dark suit.
+  ///
+  /// In en, this message translates to:
+  /// **'Suit'**
+  String get studioOutfitSuit;
+
+  /// Manager outfit: a suit with a scarf in the nation's colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Suit and scarf'**
+  String get studioOutfitScarf;
+
+  /// Manager outfit: a training tracksuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracksuit'**
+  String get studioOutfitTracksuit;
+
+  /// Manager outfit: a long overcoat.
+  ///
+  /// In en, this message translates to:
+  /// **'Long coat'**
+  String get studioOutfitCoat;
+
+  /// Manager outfit: a padded (quilted) winter jacket.
+  ///
+  /// In en, this message translates to:
+  /// **'Padded jacket'**
+  String get studioOutfitPuffer;
+
+  /// Manager outfit: shirtsleeves and a waistcoat.
+  ///
+  /// In en, this message translates to:
+  /// **'Waistcoat'**
+  String get studioOutfitWaistcoat;
+
+  /// Manager card frame (free): the card's own plain edge.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain'**
+  String get studioFramePlain;
+
+  /// Manager card frame: a double line.
+  ///
+  /// In en, this message translates to:
+  /// **'Double line'**
+  String get studioFrameDouble;
+
+  /// Manager card frame: brackets at the four corners.
+  ///
+  /// In en, this message translates to:
+  /// **'Corners'**
+  String get studioFrameCorners;
+
+  /// Manager card frame: a solid band down one edge, like a captain's armband.
+  ///
+  /// In en, this message translates to:
+  /// **'Captain\'s band'**
+  String get studioFrameBand;
+
+  /// Manager card frame: a dashed line like stitching.
+  ///
+  /// In en, this message translates to:
+  /// **'Stitched'**
+  String get studioFrameStitch;
+
+  /// Manager card frame: gold lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get studioFrameGold;
+
+  /// Signature choice: no signature.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get studioSignatureNone;
+
+  /// Signature choice: draw it with a finger.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get studioSignatureDraw;
+
+  /// Signature choice: type it and pick a lettering style.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get studioSignatureType;
+
+  /// Signature: under the box the player signs in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in the box with your finger.'**
+  String get studioSignatureDrawHint;
+
+  /// Signature: button that wipes the drawn signature.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get studioSignatureClear;
+
+  /// Signature: label of the text field for a typed signature.
+  ///
+  /// In en, this message translates to:
+  /// **'Your signature'**
+  String get studioSignatureText;
+
+  /// Typed signature lettering style: light, flowing, slanted.
+  ///
+  /// In en, this message translates to:
+  /// **'Flowing'**
+  String get studioSignatureStyleFlowing;
+
+  /// Typed signature lettering style: heavy, marker-like.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get studioSignatureStyleBold;
+
+  /// Typed signature lettering style: tight and strongly slanted, written in a hurry.
+  ///
+  /// In en, this message translates to:
+  /// **'Hurried'**
+  String get studioSignatureStyleHurried;
+
+  /// Typed signature lettering style: neat and spaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Formal'**
+  String get studioSignatureStyleFormal;
+
+  /// Studio, Manager tab: under the outfits; {tier} is the pack's name on its ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'Faded items unlock with the {tier} ticket.'**
+  String studioManagerLockedHint(String tier);
+
+  /// Studio, Manager tab: the name shown on the preview of the manager card (the Studio has no career, so no real name).
+  ///
+  /// In en, this message translates to:
+  /// **'Your manager'**
+  String get studioManagerSampleName;
 }
 
 class _AppLocalizationsDelegate

@@ -22662,4 +22662,110 @@ class AppLocalizationsRu extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Тренер из-за границы ($nation)? Своего не нашли? Пусть $manager окажется очень хорош.';
   }
+
+  @override
+  String get studioTabManager => 'Тренер';
+
+  @override
+  String get supporterBadgeGaffer => 'Шеф';
+
+  @override
+  String get studioTicketSeatManager => 'Скамейка';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Наряды тренера · Рамки карточки · Твоя подпись';
+
+  @override
+  String get studioManagerCard => 'Твоя карточка тренера';
+
+  @override
+  String get studioManagerBlurb =>
+      'На твоей карточке тренера и на изображениях, которыми ты делишься. Флаг твоего гражданства остаётся всегда.';
+
+  @override
+  String get studioManagerOutfit => 'Наряд';
+
+  @override
+  String get studioManagerFrame => 'Рамка карточки';
+
+  @override
+  String get studioManagerSignature => 'Подпись';
+
+  @override
+  String get studioOutfitShirt => 'Рубашка и галстук';
+
+  @override
+  String get studioOutfitSuit => 'Костюм';
+
+  @override
+  String get studioOutfitScarf => 'Костюм и шарф';
+
+  @override
+  String get studioOutfitTracksuit => 'Спортивный костюм';
+
+  @override
+  String get studioOutfitCoat => 'Длинное пальто';
+
+  @override
+  String get studioOutfitPuffer => 'Стёганая куртка';
+
+  @override
+  String get studioOutfitWaistcoat => 'Жилет';
+
+  @override
+  String get studioFramePlain => 'Простая';
+
+  @override
+  String get studioFrameDouble => 'Двойная линия';
+
+  @override
+  String get studioFrameCorners => 'Уголки';
+
+  @override
+  String get studioFrameBand => 'Капитанская повязка';
+
+  @override
+  String get studioFrameStitch => 'Строчка';
+
+  @override
+  String get studioFrameGold => 'Золотая';
+
+  @override
+  String get studioSignatureNone => 'Нет';
+
+  @override
+  String get studioSignatureDraw => 'Рисовать';
+
+  @override
+  String get studioSignatureType => 'Печатать';
+
+  @override
+  String get studioSignatureDrawHint => 'Распишись пальцем в рамке.';
+
+  @override
+  String get studioSignatureClear => 'Стереть';
+
+  @override
+  String get studioSignatureText => 'Твоя подпись';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Плавный';
+
+  @override
+  String get studioSignatureStyleBold => 'Жирный';
+
+  @override
+  String get studioSignatureStyleHurried => 'Торопливый';
+
+  @override
+  String get studioSignatureStyleFormal => 'Строгий';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Бледные элементы открывает билет $tier.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Твой тренер';
 }

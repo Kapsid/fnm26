@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/studio/broadcast_tab.dart';
 import 'package:fnm/features/studio/cards_tab.dart';
 import 'package:fnm/features/studio/kits_tab.dart';
+import 'package:fnm/features/studio/manager_tab.dart';
 import 'package:fnm/features/studio/support_tab.dart';
 import 'package:fnm/features/studio/theme_tab.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -21,7 +22,7 @@ import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:go_router/go_router.dart';
 
 /// The Supporter Studio's tabs, in the order they are listed.
-enum StudioTab { support, theme, broadcast, kits, cards }
+enum StudioTab { support, theme, broadcast, kits, cards, manager }
 
 /// The tabs that are built: since stage 5, all of them.
 const Set<StudioTab> kStudioLiveTabs = {
@@ -30,6 +31,7 @@ const Set<StudioTab> kStudioLiveTabs = {
   StudioTab.broadcast,
   StudioTab.kits,
   StudioTab.cards,
+  StudioTab.manager,
 };
 
 /// The tabs the Studio lists: the live ones, in order.
@@ -44,6 +46,7 @@ String studioTabLabel(AppLocalizations l, StudioTab tab) => switch (tab) {
   StudioTab.broadcast => l.studioTabBroadcast,
   StudioTab.kits => l.studioTabKits,
   StudioTab.cards => l.studioTabCards,
+  StudioTab.manager => l.studioTabManager,
 };
 
 /// The Supporter Studio: cosmetic extras for players who already own
@@ -79,6 +82,7 @@ class _StudioScreenState extends ConsumerState<StudioScreen> {
     StudioTab.broadcast => StudioBroadcastTab(onOpenSupport: _openSupport),
     StudioTab.kits => const StudioKitsTab(),
     StudioTab.cards => StudioCardsTab(onOpenSupport: _openSupport),
+    StudioTab.manager => StudioManagerTab(onOpenSupport: _openSupport),
   };
 
   @override

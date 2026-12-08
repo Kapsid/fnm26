@@ -22489,4 +22489,111 @@ class AppLocalizationsNl extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Een bondscoach uit $nation? Konden we niemand van onszelf vinden? $manager moet maar goed zijn.';
   }
+
+  @override
+  String get studioTabManager => 'Bondscoach';
+
+  @override
+  String get supporterBadgeGaffer => 'Baas';
+
+  @override
+  String get studioTicketSeatManager => 'Dug-out';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Outfits van de coach · Kaartranden · Je handtekening';
+
+  @override
+  String get studioManagerCard => 'Je coachkaart';
+
+  @override
+  String get studioManagerBlurb =>
+      'Op je coachkaart en op gedeelde afbeeldingen. De vlag van je nationaliteit blijft altijd staan.';
+
+  @override
+  String get studioManagerOutfit => 'Outfit';
+
+  @override
+  String get studioManagerFrame => 'Kaartrand';
+
+  @override
+  String get studioManagerSignature => 'Handtekening';
+
+  @override
+  String get studioOutfitShirt => 'Overhemd en das';
+
+  @override
+  String get studioOutfitSuit => 'Pak';
+
+  @override
+  String get studioOutfitScarf => 'Pak en sjaal';
+
+  @override
+  String get studioOutfitTracksuit => 'Trainingspak';
+
+  @override
+  String get studioOutfitCoat => 'Lange jas';
+
+  @override
+  String get studioOutfitPuffer => 'Gewatteerde jas';
+
+  @override
+  String get studioOutfitWaistcoat => 'Gilet';
+
+  @override
+  String get studioFramePlain => 'Eenvoudig';
+
+  @override
+  String get studioFrameDouble => 'Dubbele lijn';
+
+  @override
+  String get studioFrameCorners => 'Hoeken';
+
+  @override
+  String get studioFrameBand => 'Aanvoerdersband';
+
+  @override
+  String get studioFrameStitch => 'Gestikt';
+
+  @override
+  String get studioFrameGold => 'Goud';
+
+  @override
+  String get studioSignatureNone => 'Geen';
+
+  @override
+  String get studioSignatureDraw => 'Tekenen';
+
+  @override
+  String get studioSignatureType => 'Typen';
+
+  @override
+  String get studioSignatureDrawHint =>
+      'Zet je handtekening met je vinger in het vak.';
+
+  @override
+  String get studioSignatureClear => 'Wissen';
+
+  @override
+  String get studioSignatureText => 'Je handtekening';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Vloeiend';
+
+  @override
+  String get studioSignatureStyleBold => 'Vet';
+
+  @override
+  String get studioSignatureStyleHurried => 'Gehaast';
+
+  @override
+  String get studioSignatureStyleFormal => 'Formeel';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Vervaagde items ontgrendel je met het $tier-ticket.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Je coach';
 }

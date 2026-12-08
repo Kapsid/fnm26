@@ -21654,4 +21654,108 @@ class AppLocalizationsKo extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return '$nation 출신 감독? 우리 사람 중엔 아무도 없었나? $manager, 실력으로 보여줘라.';
   }
+
+  @override
+  String get studioTabManager => '감독';
+
+  @override
+  String get supporterBadgeGaffer => '보스';
+
+  @override
+  String get studioTicketSeatManager => '벤치';
+
+  @override
+  String get studioTicketPerksManager => '감독 의상 · 카드 프레임 · 내 서명';
+
+  @override
+  String get studioManagerCard => '내 감독 카드';
+
+  @override
+  String get studioManagerBlurb => '감독 카드와 공유 이미지에 표시됩니다. 국적 국기는 항상 그대로 표시됩니다.';
+
+  @override
+  String get studioManagerOutfit => '의상';
+
+  @override
+  String get studioManagerFrame => '카드 프레임';
+
+  @override
+  String get studioManagerSignature => '서명';
+
+  @override
+  String get studioOutfitShirt => '셔츠와 넥타이';
+
+  @override
+  String get studioOutfitSuit => '정장';
+
+  @override
+  String get studioOutfitScarf => '정장과 머플러';
+
+  @override
+  String get studioOutfitTracksuit => '트레이닝복';
+
+  @override
+  String get studioOutfitCoat => '롱코트';
+
+  @override
+  String get studioOutfitPuffer => '패딩 재킷';
+
+  @override
+  String get studioOutfitWaistcoat => '조끼';
+
+  @override
+  String get studioFramePlain => '기본';
+
+  @override
+  String get studioFrameDouble => '이중선';
+
+  @override
+  String get studioFrameCorners => '모서리';
+
+  @override
+  String get studioFrameBand => '주장 완장';
+
+  @override
+  String get studioFrameStitch => '스티치';
+
+  @override
+  String get studioFrameGold => '골드';
+
+  @override
+  String get studioSignatureNone => '없음';
+
+  @override
+  String get studioSignatureDraw => '그리기';
+
+  @override
+  String get studioSignatureType => '입력';
+
+  @override
+  String get studioSignatureDrawHint => '상자 안에 손가락으로 서명하세요.';
+
+  @override
+  String get studioSignatureClear => '지우기';
+
+  @override
+  String get studioSignatureText => '내 서명';
+
+  @override
+  String get studioSignatureStyleFlowing => '유려체';
+
+  @override
+  String get studioSignatureStyleBold => '굵은체';
+
+  @override
+  String get studioSignatureStyleHurried => '흘림체';
+
+  @override
+  String get studioSignatureStyleFormal => '정자체';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return '흐린 항목은 $tier 티켓으로 열립니다.';
+  }
+
+  @override
+  String get studioManagerSampleName => '내 감독';
 }

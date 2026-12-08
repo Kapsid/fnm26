@@ -22325,4 +22325,110 @@ class AppLocalizationsHu extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Edző külföldről ($nation)? Nem találtunk saját embert? $manager legyen nagyon jó.';
   }
+
+  @override
+  String get studioTabManager => 'Kapitány';
+
+  @override
+  String get supporterBadgeGaffer => 'Főnök';
+
+  @override
+  String get studioTicketSeatManager => 'Kispad';
+
+  @override
+  String get studioTicketPerksManager =>
+      'A kapitány öltözékei · Kártyakeretek · Az aláírásod';
+
+  @override
+  String get studioManagerCard => 'A kapitányi kártyád';
+
+  @override
+  String get studioManagerBlurb =>
+      'A kapitányi kártyádon és a megosztott képeken. Az állampolgárságod zászlaja mindig látszik.';
+
+  @override
+  String get studioManagerOutfit => 'Öltözék';
+
+  @override
+  String get studioManagerFrame => 'Kártyakeret';
+
+  @override
+  String get studioManagerSignature => 'Aláírás';
+
+  @override
+  String get studioOutfitShirt => 'Ing és nyakkendő';
+
+  @override
+  String get studioOutfitSuit => 'Öltöny';
+
+  @override
+  String get studioOutfitScarf => 'Öltöny és sál';
+
+  @override
+  String get studioOutfitTracksuit => 'Melegítő';
+
+  @override
+  String get studioOutfitCoat => 'Hosszú kabát';
+
+  @override
+  String get studioOutfitPuffer => 'Steppelt dzseki';
+
+  @override
+  String get studioOutfitWaistcoat => 'Mellény';
+
+  @override
+  String get studioFramePlain => 'Egyszerű';
+
+  @override
+  String get studioFrameDouble => 'Dupla vonal';
+
+  @override
+  String get studioFrameCorners => 'Sarkok';
+
+  @override
+  String get studioFrameBand => 'Csapatkapitányi karszalag';
+
+  @override
+  String get studioFrameStitch => 'Varrott';
+
+  @override
+  String get studioFrameGold => 'Arany';
+
+  @override
+  String get studioSignatureNone => 'Nincs';
+
+  @override
+  String get studioSignatureDraw => 'Rajzolás';
+
+  @override
+  String get studioSignatureType => 'Gépelés';
+
+  @override
+  String get studioSignatureDrawHint => 'Írd alá az ujjaddal a mezőben.';
+
+  @override
+  String get studioSignatureClear => 'Törlés';
+
+  @override
+  String get studioSignatureText => 'Az aláírásod';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Folyó';
+
+  @override
+  String get studioSignatureStyleBold => 'Vastag';
+
+  @override
+  String get studioSignatureStyleHurried => 'Sietős';
+
+  @override
+  String get studioSignatureStyleFormal => 'Hivatalos';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'A halvány elemeket a(z) $tier jegy oldja fel.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'A kapitányod';
 }

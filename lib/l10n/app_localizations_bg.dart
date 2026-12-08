@@ -22462,4 +22462,110 @@ class AppLocalizationsBg extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Треньор от $nation? Не намерихме ли наш човек? $manager дано да е добър.';
   }
+
+  @override
+  String get studioTabManager => 'Селекционер';
+
+  @override
+  String get supporterBadgeGaffer => 'Шефа';
+
+  @override
+  String get studioTicketSeatManager => 'Резервна скамейка';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Облекла на селекционера · Рамки на картата · Твоят подпис';
+
+  @override
+  String get studioManagerCard => 'Твоята карта на селекционер';
+
+  @override
+  String get studioManagerBlurb =>
+      'На твоята карта на селекционер и в споделените изображения. Знамето на твоята националност остава винаги.';
+
+  @override
+  String get studioManagerOutfit => 'Облекло';
+
+  @override
+  String get studioManagerFrame => 'Рамка на картата';
+
+  @override
+  String get studioManagerSignature => 'Подпис';
+
+  @override
+  String get studioOutfitShirt => 'Риза и вратовръзка';
+
+  @override
+  String get studioOutfitSuit => 'Костюм';
+
+  @override
+  String get studioOutfitScarf => 'Костюм и шал';
+
+  @override
+  String get studioOutfitTracksuit => 'Анцуг';
+
+  @override
+  String get studioOutfitCoat => 'Дълго палто';
+
+  @override
+  String get studioOutfitPuffer => 'Ватирано яке';
+
+  @override
+  String get studioOutfitWaistcoat => 'Жилетка';
+
+  @override
+  String get studioFramePlain => 'Обикновена';
+
+  @override
+  String get studioFrameDouble => 'Двойна линия';
+
+  @override
+  String get studioFrameCorners => 'Ъгли';
+
+  @override
+  String get studioFrameBand => 'Капитанска лента';
+
+  @override
+  String get studioFrameStitch => 'Шита';
+
+  @override
+  String get studioFrameGold => 'Златна';
+
+  @override
+  String get studioSignatureNone => 'Без';
+
+  @override
+  String get studioSignatureDraw => 'Рисувай';
+
+  @override
+  String get studioSignatureType => 'Пиши';
+
+  @override
+  String get studioSignatureDrawHint => 'Подпиши се с пръст в полето.';
+
+  @override
+  String get studioSignatureClear => 'Изчисти';
+
+  @override
+  String get studioSignatureText => 'Твоят подпис';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Плавен';
+
+  @override
+  String get studioSignatureStyleBold => 'Удебелен';
+
+  @override
+  String get studioSignatureStyleHurried => 'Забързан';
+
+  @override
+  String get studioSignatureStyleFormal => 'Официален';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Избледнелите елементи се отключват с билета $tier.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Твоят селекционер';
 }

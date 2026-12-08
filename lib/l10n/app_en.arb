@@ -34535,5 +34535,146 @@
         "type": "String"
       }
     }
+  },
+  "studioTabManager": "Manager",
+  "@studioTabManager": {
+    "description": "Studio tab: the manager's own look (outfit, card frame, signature). Also the manager pack's name on its ticket."
+  },
+  "supporterBadgeGaffer": "Gaffer",
+  "@supporterBadgeGaffer": {
+    "description": "Supporter badge of the manager pack, in capitals on a teal tag: a colloquial word for the boss of a football team. Keep it short."
+  },
+  "studioTicketSeatManager": "Dugout · Bench",
+  "@studioTicketSeatManager": {
+    "description": "Studio ticket: the 'seat' printed on the manager pack's ticket (flavour: where the manager sits)."
+  },
+  "studioTicketPerksManager": "Your manager's outfits · Card frames · Your signature",
+  "@studioTicketPerksManager": {
+    "description": "Studio ticket: what the manager pack unlocks, items separated by ' · '."
+  },
+  "studioManagerCard": "Your manager card",
+  "@studioManagerCard": {
+    "description": "Studio, Manager tab: caption over the preview of the manager card."
+  },
+  "studioManagerBlurb": "Shown on your manager card and on shared images. Your nationality flag always stays.",
+  "@studioManagerBlurb": {
+    "description": "Studio, Manager tab: under the preview; where the look is shown, and that the nationality flag never goes."
+  },
+  "studioManagerOutfit": "Outfit",
+  "@studioManagerOutfit": {
+    "description": "Studio, Manager tab: section caption over the outfits."
+  },
+  "studioManagerFrame": "Card frame",
+  "@studioManagerFrame": {
+    "description": "Studio, Manager tab: section caption over the manager card frames."
+  },
+  "studioManagerSignature": "Signature",
+  "@studioManagerSignature": {
+    "description": "Studio, Manager tab: section caption over the signature."
+  },
+  "studioOutfitShirt": "Shirt and tie",
+  "@studioOutfitShirt": {
+    "description": "Manager outfit (free): a shirt and a tie."
+  },
+  "studioOutfitSuit": "Suit",
+  "@studioOutfitSuit": {
+    "description": "Manager outfit: a dark suit."
+  },
+  "studioOutfitScarf": "Suit and scarf",
+  "@studioOutfitScarf": {
+    "description": "Manager outfit: a suit with a scarf in the nation's colour."
+  },
+  "studioOutfitTracksuit": "Tracksuit",
+  "@studioOutfitTracksuit": {
+    "description": "Manager outfit: a training tracksuit."
+  },
+  "studioOutfitCoat": "Long coat",
+  "@studioOutfitCoat": {
+    "description": "Manager outfit: a long overcoat."
+  },
+  "studioOutfitPuffer": "Padded jacket",
+  "@studioOutfitPuffer": {
+    "description": "Manager outfit: a padded (quilted) winter jacket."
+  },
+  "studioOutfitWaistcoat": "Waistcoat",
+  "@studioOutfitWaistcoat": {
+    "description": "Manager outfit: shirtsleeves and a waistcoat."
+  },
+  "studioFramePlain": "Plain",
+  "@studioFramePlain": {
+    "description": "Manager card frame (free): the card's own plain edge."
+  },
+  "studioFrameDouble": "Double line",
+  "@studioFrameDouble": {
+    "description": "Manager card frame: a double line."
+  },
+  "studioFrameCorners": "Corners",
+  "@studioFrameCorners": {
+    "description": "Manager card frame: brackets at the four corners."
+  },
+  "studioFrameBand": "Captain's band",
+  "@studioFrameBand": {
+    "description": "Manager card frame: a solid band down one edge, like a captain's armband."
+  },
+  "studioFrameStitch": "Stitched",
+  "@studioFrameStitch": {
+    "description": "Manager card frame: a dashed line like stitching."
+  },
+  "studioFrameGold": "Gold",
+  "@studioFrameGold": {
+    "description": "Manager card frame: gold lines."
+  },
+  "studioSignatureNone": "None",
+  "@studioSignatureNone": {
+    "description": "Signature choice: no signature."
+  },
+  "studioSignatureDraw": "Draw",
+  "@studioSignatureDraw": {
+    "description": "Signature choice: draw it with a finger."
+  },
+  "studioSignatureType": "Type",
+  "@studioSignatureType": {
+    "description": "Signature choice: type it and pick a lettering style."
+  },
+  "studioSignatureDrawHint": "Sign in the box with your finger.",
+  "@studioSignatureDrawHint": {
+    "description": "Signature: under the box the player signs in."
+  },
+  "studioSignatureClear": "Clear",
+  "@studioSignatureClear": {
+    "description": "Signature: button that wipes the drawn signature."
+  },
+  "studioSignatureText": "Your signature",
+  "@studioSignatureText": {
+    "description": "Signature: label of the text field for a typed signature."
+  },
+  "studioSignatureStyleFlowing": "Flowing",
+  "@studioSignatureStyleFlowing": {
+    "description": "Typed signature lettering style: light, flowing, slanted."
+  },
+  "studioSignatureStyleBold": "Bold",
+  "@studioSignatureStyleBold": {
+    "description": "Typed signature lettering style: heavy, marker-like."
+  },
+  "studioSignatureStyleHurried": "Hurried",
+  "@studioSignatureStyleHurried": {
+    "description": "Typed signature lettering style: tight and strongly slanted, written in a hurry."
+  },
+  "studioSignatureStyleFormal": "Formal",
+  "@studioSignatureStyleFormal": {
+    "description": "Typed signature lettering style: neat and spaced."
+  },
+  "studioManagerLockedHint": "Faded items unlock with the {tier} ticket.",
+  "@studioManagerLockedHint": {
+    "description": "Studio, Manager tab: under the outfits; {tier} is the pack's name on its ticket.",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "studioManagerSampleName": "Your manager",
+  "@studioManagerSampleName": {
+    "description": "Studio, Manager tab: the name shown on the preview of the manager card (the Studio has no career, so no real name)."
   }
 }

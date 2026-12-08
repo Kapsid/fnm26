@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/features/studio/manager_look_widgets.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/features/world_pack/trophy_image.dart';
 import 'package:fnm/shared/widgets/country_flag.dart';
@@ -461,6 +462,9 @@ class ShareRule extends StatelessWidget {
 class ShareWatermark extends StatelessWidget {
   const ShareWatermark({required this.format, super.key});
 
+  /// The sharer's signature beside the brand, when he has one.
+  static const Key signatureKey = Key('share.signature');
+
   final ShareFormat format;
 
   @override
@@ -468,6 +472,8 @@ class ShareWatermark extends StatelessWidget {
     final story = format.isStory;
     final logo = story ? 84.0 : 72.0;
     final badge = SupporterTagScope.of(context);
+    // The sharer's signature (the Studio's manager pack), when he has one.
+    final signature = ManagerLookScope.of(context)?.signature;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -518,6 +524,20 @@ class ShareWatermark extends StatelessWidget {
                 ),
               ],
             ),
+            if (signature != null) ...[
+              const SizedBox(width: 28),
+              // Gives way before the brand does on a long line.
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SignatureView(
+                    key: ShareWatermark.signatureKey,
+                    signature: signature,
+                    height: logo,
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ],

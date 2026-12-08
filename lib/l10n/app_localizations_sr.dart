@@ -22749,4 +22749,110 @@ class AppLocalizationsSr extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Селектор из иностранства ($nation)? Нисмо нашли никог свог? Нека $manager буде стварно добар.';
   }
+
+  @override
+  String get studioTabManager => 'Селектор';
+
+  @override
+  String get supporterBadgeGaffer => 'Шеф';
+
+  @override
+  String get studioTicketSeatManager => 'Клупа';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Одећа селектора · Оквири картице · Твој потпис';
+
+  @override
+  String get studioManagerCard => 'Твоја картица селектора';
+
+  @override
+  String get studioManagerBlurb =>
+      'На твојој картици селектора и на подељеним сликама. Застава твоје националности увек остаје.';
+
+  @override
+  String get studioManagerOutfit => 'Одећа';
+
+  @override
+  String get studioManagerFrame => 'Оквир картице';
+
+  @override
+  String get studioManagerSignature => 'Потпис';
+
+  @override
+  String get studioOutfitShirt => 'Кошуља и кравата';
+
+  @override
+  String get studioOutfitSuit => 'Одело';
+
+  @override
+  String get studioOutfitScarf => 'Одело и шал';
+
+  @override
+  String get studioOutfitTracksuit => 'Тренерка';
+
+  @override
+  String get studioOutfitCoat => 'Дуги капут';
+
+  @override
+  String get studioOutfitPuffer => 'Перјана јакна';
+
+  @override
+  String get studioOutfitWaistcoat => 'Прслук';
+
+  @override
+  String get studioFramePlain => 'Обичан';
+
+  @override
+  String get studioFrameDouble => 'Двострука линија';
+
+  @override
+  String get studioFrameCorners => 'Углови';
+
+  @override
+  String get studioFrameBand => 'Капитенска трака';
+
+  @override
+  String get studioFrameStitch => 'Прошивен';
+
+  @override
+  String get studioFrameGold => 'Златни';
+
+  @override
+  String get studioSignatureNone => 'Без потписа';
+
+  @override
+  String get studioSignatureDraw => 'Цртај';
+
+  @override
+  String get studioSignatureType => 'Пиши';
+
+  @override
+  String get studioSignatureDrawHint => 'Потпиши се прстом у оквиру.';
+
+  @override
+  String get studioSignatureClear => 'Обриши';
+
+  @override
+  String get studioSignatureText => 'Твој потпис';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Течни';
+
+  @override
+  String get studioSignatureStyleBold => 'Подебљани';
+
+  @override
+  String get studioSignatureStyleHurried => 'Ужурбани';
+
+  @override
+  String get studioSignatureStyleFormal => 'Свечани';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Избледеле ставке откључава улазница $tier.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Твој селектор';
 }

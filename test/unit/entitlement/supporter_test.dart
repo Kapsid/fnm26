@@ -15,13 +15,14 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('packs and products', () {
-    test('five packs, each its own non-consumable id; four still sold', () {
+    test('six packs, each its own non-consumable id; five still sold', () {
       expect(SupporterPack.values.map((p) => p.name), [
         'supporter',
         'themes',
         'broadcast',
         'kits',
         'cards',
+        'manager',
       ]);
       // The kits pack is retired (its kit designer is free for everyone):
       // no longer priced or sold, but its id still reads as the pack, so
@@ -31,14 +32,27 @@ void main() {
         'com.fnm.fnm.supporter.pack.themes',
         'com.fnm.fnm.supporter.pack.broadcast',
         'com.fnm.fnm.supporter.pack.cards',
+        'com.fnm.fnm.supporter.pack.manager',
       ]);
       expect(SupporterPack.kits.onSale, isFalse);
+      // The manager pack replaces the kits pack on sale with an id of its
+      // own: the retired id is never reused.
+      expect(
+        SupporterPack.manager.productId,
+        'com.fnm.fnm.supporter.pack.manager',
+      );
+      expect(
+        SupporterPack.manager.productId,
+        isNot(SupporterPack.kits.productId),
+      );
+      expect(SupporterPack.manager.onSale, isTrue);
       expect(SupporterPack.retired, {SupporterPack.kits});
       expect(SupporterPack.sold, [
         SupporterPack.supporter,
         SupporterPack.themes,
         SupporterPack.broadcast,
         SupporterPack.cards,
+        SupporterPack.manager,
       ]);
       expect(
         SupporterProducts.packOf('com.fnm.fnm.supporter.pack.kits'),
@@ -60,6 +74,7 @@ void main() {
           SupporterPack.broadcast: '€0.99',
           SupporterPack.kits: '€0.99',
           SupporterPack.cards: '€0.99',
+          SupporterPack.manager: '€0.99',
         },
       );
     });
@@ -76,6 +91,15 @@ void main() {
       expect(
         SupporterProducts.packsOf(SupporterProducts.legacyTier3),
         SupporterPack.values,
+      );
+      // Legend stood for every pack: it now stands for the manager pack too.
+      expect(
+        SupporterProducts.packsOf(SupporterProducts.legacyTier3),
+        contains(SupporterPack.manager),
+      );
+      expect(
+        SupporterProducts.packsOf(SupporterProducts.legacyTier2),
+        isNot(contains(SupporterPack.manager)),
       );
       expect(
         SupporterProducts.migrate([
@@ -166,7 +190,23 @@ void main() {
       expect(p.canUseAllThemes, isFalse);
     });
 
-    test('all five unlock everything; equality ignores order', () {
+    test('Manager: outfits, frames and the signature; nothing else', () {
+      final p = SupporterPerks(const [SupporterPack.manager]);
+      expect(p.managerOutfits, isTrue);
+      expect(p.managerFrames, isTrue);
+      expect(p.managerSignature, isTrue);
+      expect(p.legendCards, isFalse);
+      expect(p.canUseAllThemes, isFalse);
+      expect(p.broadcastStylesAvailable, isFalse);
+      expect(SupporterPerks.none.managerOutfits, isFalse);
+      expect(SupporterPerks.none.managerSignature, isFalse);
+      expect(
+        SupporterPerks(const [SupporterPack.cards]).managerFrames,
+        isFalse,
+      );
+    });
+
+    test('all six unlock everything; equality ignores order', () {
       expect(SupporterPerks.all.unlocked, SupporterPerk.values.toSet());
       expect(
         SupporterPerks(const [SupporterPack.kits, SupporterPack.cards]),
@@ -575,6 +615,77 @@ void main() {
       expect(c.read(supporterFlowProvider), SupporterFlowState.error);
       expect(s.lastError, SupporterError.nothingToRestore);
     });
+
+    final manager = SupporterPack.manager.productId;
+
+    test('the manager pack is listed, bought, and unlocks the look', () async {
+      final c = launch();
+      final s = c.read(supporterServiceProvider);
+      await s.init();
+      final found = await s.products();
+      expect(found, contains(manager));
+      expect(await s.buy(found[manager]!), isTrue);
+      expect(store.bought, [manager]);
+      store.emit(manager, PurchaseStatus.purchased);
+      await drain();
+      expect(c.read(supporterOwnedPacksProvider), [SupporterPack.manager]);
+      expect(c.read(supporterPerksProvider).managerSignature, isTrue);
+      expect(c.read(supporterThanksProvider), SupporterPack.manager);
+      expect(c.read(supporterBadgeProvider), SupporterPack.manager);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getStringList('supporter.owned'), [manager]);
+    });
+
+    test('the manager pack is restored, without a thank-you', () async {
+      final c = launch();
+      final s = c.read(supporterServiceProvider);
+      await s.init();
+      await s.restore();
+      store.emit(manager, PurchaseStatus.restored);
+      await drain();
+      expect(c.read(supporterOwnedPacksProvider), [SupporterPack.manager]);
+      expect(c.read(supporterThanksProvider), isNull);
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+    });
+
+    test('a fresh install is entitled to the manager pack at launch', () async {
+      final c = launch(storeOwns: {manager});
+      await c.read(supporterServiceProvider).init();
+      expect(c.read(supporterOwnedPacksProvider), [SupporterPack.manager]);
+    });
+
+    test(
+      'an old Legend ticket from the store grants the manager pack',
+      () async {
+        final c = launch(storeOwns: {SupporterProducts.legacyTier3});
+        await c.read(supporterServiceProvider).init();
+        expect(
+          c.read(supporterOwnedPacksProvider),
+          contains(SupporterPack.manager),
+        );
+        expect(c.read(supporterPerksProvider).managerOutfits, isTrue);
+      },
+    );
+
+    test(
+      'refunded: once the grace runs out, the manager pack is gone',
+      () async {
+        final day = DateTime(2026, 12, 5);
+        final c = launch(
+          storeOwns: {},
+          prefs: {
+            'supporter.owned': [manager],
+            'supporter.confirmedAtMs': day
+                .subtract(const Duration(days: 10))
+                .millisecondsSinceEpoch,
+          },
+          now: day,
+        );
+        await c.read(supporterServiceProvider).init();
+        expect(c.read(supporterOwnedPacksProvider), isEmpty);
+        expect(c.read(supporterPerksProvider).managerSignature, isFalse);
+      },
+    );
 
     test('purchases of other products are not ours', () async {
       final c = launch();

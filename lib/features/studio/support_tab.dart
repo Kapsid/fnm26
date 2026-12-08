@@ -286,6 +286,7 @@ class SupporterTicket extends StatelessWidget {
       SupporterPack.broadcast => l.studioTicketSeatBroadcast,
       SupporterPack.kits => l.studioTicketSeatKits,
       SupporterPack.cards => l.studioTicketSeatCards,
+      SupporterPack.manager => l.studioTicketSeatManager,
     };
     final perks = switch (pack) {
       SupporterPack.supporter => l.studioTicketPerksSupporter,
@@ -293,6 +294,7 @@ class SupporterTicket extends StatelessWidget {
       SupporterPack.broadcast => l.studioTicketPerksBroadcast,
       SupporterPack.kits => l.studioTicketPerksKits,
       SupporterPack.cards => l.studioTicketPerksCards,
+      SupporterPack.manager => l.studioTicketPerksManager,
     };
     final footer = owned
         ? l.studioTicketSerial((serial ?? 0).toString().padLeft(6, '0'))

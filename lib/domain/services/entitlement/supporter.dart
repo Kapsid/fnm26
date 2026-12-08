@@ -49,7 +49,13 @@ enum SupporterPack {
   kits(99),
 
   /// Legend cards, every frame, the album and sharing. EUR 0.99.
-  cards(99);
+  cards(99),
+
+  /// The manager's own look: his outfits on the manager card, its frames
+  /// and his signature (drawn or typed), on the card and on shared images.
+  /// EUR 0.99. It replaces the retired [kits] on sale with an id of its own
+  /// (`...pack.manager`); the kits id is never reused.
+  manager(99);
 
   const SupporterPack(this.euroCents);
 
@@ -115,6 +121,10 @@ abstract final class SupporterProducts {
   /// The packs a product id stands for: its own pack, or for a retired
   /// ticket what that ticket held (Supporter: the badge; Fan: badge, themes
   /// and broadcast; Legend: everything). Empty when it is neither.
+  ///
+  /// Legend stood for every pack, so it keeps standing for every pack,
+  /// packs added later included ([SupporterPack.manager], 2026-12): an old
+  /// Legend holder is given the manager pack too.
   static List<SupporterPack> packsOf(String productId) {
     final own = packOf(productId);
     if (own != null) return [own];
@@ -163,7 +173,16 @@ enum SupporterPerk {
   retroTvFilter(SupporterPack.broadcast),
 
   /// Legend cards, every frame, the album and sharing them.
-  legendCards(SupporterPack.cards);
+  legendCards(SupporterPack.cards),
+
+  /// Every manager outfit beyond the free one.
+  managerOutfits(SupporterPack.manager),
+
+  /// Every manager card frame beyond the plain one.
+  managerFrames(SupporterPack.manager),
+
+  /// A signature on the manager card and the share cards.
+  managerSignature(SupporterPack.manager);
 
   const SupporterPerk(this.pack);
 
@@ -215,6 +234,9 @@ class SupporterPerks {
   bool get canUseAllThemes => allows(SupporterPerk.allNationThemes);
   bool get broadcastStylesAvailable => allows(SupporterPerk.broadcastStyles);
   bool get retroFilter => allows(SupporterPerk.retroTvFilter);
+  bool get managerOutfits => allows(SupporterPerk.managerOutfits);
+  bool get managerFrames => allows(SupporterPerk.managerFrames);
+  bool get managerSignature => allows(SupporterPerk.managerSignature);
 
   /// The card frames unlocked: every one with the cards pack.
   Set<CardFrame> get cardFrames =>

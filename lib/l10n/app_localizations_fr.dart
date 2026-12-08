@@ -22580,4 +22580,111 @@ class AppLocalizationsFr extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Un sélectionneur venu de $nation ? On n\'a trouvé personne chez nous ? $manager a intérêt à être bon.';
   }
+
+  @override
+  String get studioTabManager => 'Sélectionneur';
+
+  @override
+  String get supporterBadgeGaffer => 'Le Boss';
+
+  @override
+  String get studioTicketSeatManager => 'Banc de touche';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Tenues du sélectionneur · Cadres de carte · Votre signature';
+
+  @override
+  String get studioManagerCard => 'Votre carte de sélectionneur';
+
+  @override
+  String get studioManagerBlurb =>
+      'Sur votre carte de sélectionneur et les images partagées. Le drapeau de votre nationalité reste toujours affiché.';
+
+  @override
+  String get studioManagerOutfit => 'Tenue';
+
+  @override
+  String get studioManagerFrame => 'Cadre de carte';
+
+  @override
+  String get studioManagerSignature => 'Signature';
+
+  @override
+  String get studioOutfitShirt => 'Chemise et cravate';
+
+  @override
+  String get studioOutfitSuit => 'Costume';
+
+  @override
+  String get studioOutfitScarf => 'Costume et écharpe';
+
+  @override
+  String get studioOutfitTracksuit => 'Survêtement';
+
+  @override
+  String get studioOutfitCoat => 'Manteau long';
+
+  @override
+  String get studioOutfitPuffer => 'Doudoune';
+
+  @override
+  String get studioOutfitWaistcoat => 'Gilet';
+
+  @override
+  String get studioFramePlain => 'Simple';
+
+  @override
+  String get studioFrameDouble => 'Double trait';
+
+  @override
+  String get studioFrameCorners => 'Coins';
+
+  @override
+  String get studioFrameBand => 'Brassard de capitaine';
+
+  @override
+  String get studioFrameStitch => 'Surpiqué';
+
+  @override
+  String get studioFrameGold => 'Or';
+
+  @override
+  String get studioSignatureNone => 'Aucune';
+
+  @override
+  String get studioSignatureDraw => 'Dessiner';
+
+  @override
+  String get studioSignatureType => 'Écrire';
+
+  @override
+  String get studioSignatureDrawHint =>
+      'Signez dans le cadre avec votre doigt.';
+
+  @override
+  String get studioSignatureClear => 'Effacer';
+
+  @override
+  String get studioSignatureText => 'Votre signature';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Déliée';
+
+  @override
+  String get studioSignatureStyleBold => 'Grasse';
+
+  @override
+  String get studioSignatureStyleHurried => 'Pressée';
+
+  @override
+  String get studioSignatureStyleFormal => 'Soignée';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Les éléments estompés se débloquent avec le billet $tier.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Votre sélectionneur';
 }

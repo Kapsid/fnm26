@@ -22289,4 +22289,110 @@ class AppLocalizationsTr extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'Yurt dışından ($nation) bir hoca mı? Kendimizden kimseyi bulamadık mı? $manager iyi olsa iyi olur.';
   }
+
+  @override
+  String get studioTabManager => 'Teknik Direktör';
+
+  @override
+  String get supporterBadgeGaffer => 'Hoca';
+
+  @override
+  String get studioTicketSeatManager => 'Yedek kulübesi';
+
+  @override
+  String get studioTicketPerksManager =>
+      'Teknik direktörün kıyafetleri · Kart çerçeveleri · İmzan';
+
+  @override
+  String get studioManagerCard => 'Teknik direktör kartın';
+
+  @override
+  String get studioManagerBlurb =>
+      'Teknik direktör kartında ve paylaşılan görsellerde. Uyruğunun bayrağı her zaman kalır.';
+
+  @override
+  String get studioManagerOutfit => 'Kıyafet';
+
+  @override
+  String get studioManagerFrame => 'Kart çerçevesi';
+
+  @override
+  String get studioManagerSignature => 'İmza';
+
+  @override
+  String get studioOutfitShirt => 'Gömlek ve kravat';
+
+  @override
+  String get studioOutfitSuit => 'Takım elbise';
+
+  @override
+  String get studioOutfitScarf => 'Takım elbise ve atkı';
+
+  @override
+  String get studioOutfitTracksuit => 'Eşofman';
+
+  @override
+  String get studioOutfitCoat => 'Uzun palto';
+
+  @override
+  String get studioOutfitPuffer => 'Şişme mont';
+
+  @override
+  String get studioOutfitWaistcoat => 'Yelek';
+
+  @override
+  String get studioFramePlain => 'Sade';
+
+  @override
+  String get studioFrameDouble => 'Çift çizgi';
+
+  @override
+  String get studioFrameCorners => 'Köşeler';
+
+  @override
+  String get studioFrameBand => 'Kaptanlık pazubendi';
+
+  @override
+  String get studioFrameStitch => 'Dikişli';
+
+  @override
+  String get studioFrameGold => 'Altın';
+
+  @override
+  String get studioSignatureNone => 'Yok';
+
+  @override
+  String get studioSignatureDraw => 'Çiz';
+
+  @override
+  String get studioSignatureType => 'Yaz';
+
+  @override
+  String get studioSignatureDrawHint => 'Kutunun içine parmağınla imza at.';
+
+  @override
+  String get studioSignatureClear => 'Temizle';
+
+  @override
+  String get studioSignatureText => 'İmzan';
+
+  @override
+  String get studioSignatureStyleFlowing => 'Akıcı';
+
+  @override
+  String get studioSignatureStyleBold => 'Kalın';
+
+  @override
+  String get studioSignatureStyleHurried => 'Aceleci';
+
+  @override
+  String get studioSignatureStyleFormal => 'Resmî';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'Soluk öğelerin kilidini $tier bileti açar.';
+  }
+
+  @override
+  String get studioManagerSampleName => 'Teknik direktörün';
 }

@@ -22012,4 +22012,110 @@ class AppLocalizationsTh extends AppLocalizations {
   String yForeignAppointed2(String manager, String nation) {
     return 'โค้ชจาก $nation เหรอ หาคนของเราเองไม่ได้เลยหรือ $manager ต้องเก่งจริงนะ';
   }
+
+  @override
+  String get studioTabManager => 'ผู้จัดการทีม';
+
+  @override
+  String get supporterBadgeGaffer => 'บอส';
+
+  @override
+  String get studioTicketSeatManager => 'ม้านั่งสำรอง';
+
+  @override
+  String get studioTicketPerksManager =>
+      'ชุดของผู้จัดการทีม · กรอบการ์ด · ลายเซ็นของคุณ';
+
+  @override
+  String get studioManagerCard => 'การ์ดผู้จัดการทีมของคุณ';
+
+  @override
+  String get studioManagerBlurb =>
+      'แสดงบนการ์ดผู้จัดการทีมและภาพที่แชร์ ธงสัญชาติของคุณยังคงแสดงอยู่เสมอ';
+
+  @override
+  String get studioManagerOutfit => 'ชุด';
+
+  @override
+  String get studioManagerFrame => 'กรอบการ์ด';
+
+  @override
+  String get studioManagerSignature => 'ลายเซ็น';
+
+  @override
+  String get studioOutfitShirt => 'เชิ้ตและเนกไท';
+
+  @override
+  String get studioOutfitSuit => 'สูท';
+
+  @override
+  String get studioOutfitScarf => 'สูทและผ้าพันคอ';
+
+  @override
+  String get studioOutfitTracksuit => 'ชุดวอร์ม';
+
+  @override
+  String get studioOutfitCoat => 'โค้ตยาว';
+
+  @override
+  String get studioOutfitPuffer => 'แจ็กเก็ตบุนวม';
+
+  @override
+  String get studioOutfitWaistcoat => 'เสื้อกั๊ก';
+
+  @override
+  String get studioFramePlain => 'เรียบ';
+
+  @override
+  String get studioFrameDouble => 'เส้นคู่';
+
+  @override
+  String get studioFrameCorners => 'มุม';
+
+  @override
+  String get studioFrameBand => 'ปลอกแขนกัปตัน';
+
+  @override
+  String get studioFrameStitch => 'ตะเข็บ';
+
+  @override
+  String get studioFrameGold => 'ทอง';
+
+  @override
+  String get studioSignatureNone => 'ไม่มี';
+
+  @override
+  String get studioSignatureDraw => 'วาด';
+
+  @override
+  String get studioSignatureType => 'พิมพ์';
+
+  @override
+  String get studioSignatureDrawHint => 'เซ็นชื่อด้วยนิ้วในกรอบ';
+
+  @override
+  String get studioSignatureClear => 'ล้าง';
+
+  @override
+  String get studioSignatureText => 'ลายเซ็นของคุณ';
+
+  @override
+  String get studioSignatureStyleFlowing => 'พลิ้วไหว';
+
+  @override
+  String get studioSignatureStyleBold => 'ตัวหนา';
+
+  @override
+  String get studioSignatureStyleHurried => 'รีบร้อน';
+
+  @override
+  String get studioSignatureStyleFormal => 'เป็นทางการ';
+
+  @override
+  String studioManagerLockedHint(String tier) {
+    return 'รายการที่จางปลดล็อกได้ด้วยตั๋ว $tier';
+  }
+
+  @override
+  String get studioManagerSampleName => 'ผู้จัดการทีมของคุณ';
 }

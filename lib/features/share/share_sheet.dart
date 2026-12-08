@@ -16,6 +16,8 @@ import 'package:fnm/core/util/share_origin.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/features/share/share_capture.dart';
 import 'package:fnm/features/share/share_card_kit.dart';
+import 'package:fnm/features/studio/manager_look_widgets.dart';
+import 'package:fnm/features/studio/studio_manager.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
@@ -56,8 +58,12 @@ Future<void> shareCard(
   // The card is drawn off screen, outside any provider scope: the sharer's
   // supporter tag reaches its watermark through an inherited scope instead.
   final badge = container.read(supporterBadgeProvider);
-  Widget tagged(ShareFormat f) =>
-      SupporterTagScope(pack: badge, child: card(f));
+  // And the manager's look (his signature), the same way.
+  final look = container.read(managerLookProvider);
+  Widget tagged(ShareFormat f) => ManagerLookScope(
+    look: look,
+    child: SupporterTagScope(pack: badge, child: card(f)),
+  );
   final sink = container.read(shareImageSinkProvider);
   final saver = container.read(shareImageSaverProvider);
   final choice = await showAdaptiveSheet<(ShareFormat, ShareAction)>(
