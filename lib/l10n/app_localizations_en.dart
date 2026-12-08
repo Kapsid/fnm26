@@ -22137,7 +22137,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Invite three sides to a group at your home ground: three matchdays in one window, every game a friendly.';
+      'Invite sides to a cup at your home ground: a table, groups or a knockout, all in one window, every game a friendly.';
 
   @override
   String get ftourHostButton => 'Host a tournament';
@@ -22239,9 +22239,44 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Your side: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Your side: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'How often';
+
+  @override
+  String get ftourFormatRoundRobin => 'Round robin';
+
+  @override
+  String get ftourFormatGroups => 'Groups + knockout';
+
+  @override
+  String get ftourFormatKnockout => 'Knockout';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Everyone plays everyone once; the table decides.';
+
+  @override
+  String get ftourHintGroups =>
+      'Two groups, then the best of each into a knockout.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Lose and you are out. A level game goes to extra time and penalties.';
+
+  @override
+  String get ftourSides => 'Sides';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Match days: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Friendly cups';
 
   @override
   String hubEventConfirmTournament(String name) {

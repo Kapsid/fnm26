@@ -21376,7 +21376,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      '세 팀을 홈 경기장의 한 조로 초대하세요: 한 소집 기간에 3라운드, 모든 경기는 친선 경기입니다.';
+      '홈 경기장 대회에 팀들을 초대하세요: 풀리그, 조별, 토너먼트 중 선택하며, 한 소집 기간에 열리는 모든 경기는 친선 경기입니다.';
 
   @override
   String get ftourHostButton => '토너먼트 개최';
@@ -21477,9 +21477,41 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return '내 팀: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return '내 팀: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => '개최 주기';
+
+  @override
+  String get ftourFormatRoundRobin => '풀리그';
+
+  @override
+  String get ftourFormatGroups => '조별 + 토너먼트';
+
+  @override
+  String get ftourFormatKnockout => '토너먼트';
+
+  @override
+  String get ftourHintRoundRobin => '모든 팀이 한 번씩 맞붙고 순위표로 결정됩니다.';
+
+  @override
+  String get ftourHintGroups => '두 개 조로 나뉘고, 각 조 상위 팀이 토너먼트에 진출합니다.';
+
+  @override
+  String get ftourHintKnockout => '지면 탈락입니다. 무승부면 연장전과 승부차기로 가립니다.';
+
+  @override
+  String get ftourSides => '참가 팀';
+
+  @override
+  String ftourMatchDays(String days) {
+    return '경기일: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => '친선 대회';
 
   @override
   String hubEventConfirmTournament(String name) {

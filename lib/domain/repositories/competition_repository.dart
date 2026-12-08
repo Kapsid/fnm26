@@ -502,6 +502,16 @@ abstract interface class CompetitionRepository {
     games,
   });
 
+  /// Adds [games] (round `FRIENDLY`) to the friendly tournament edition
+  /// [competitionId]: a knockout round drawn once the one before it is
+  /// played.
+  Future<void> addFriendlyTournamentGames({
+    required int careerId,
+    required int competitionId,
+    required List<({DateTime date, int matchday, int homeId, int awayId})>
+    games,
+  });
+
   /// Every stored friendly tournament edition of [careerId], oldest first,
   /// with its games.
   Future<

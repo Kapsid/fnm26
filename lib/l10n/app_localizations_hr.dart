@@ -22449,7 +22449,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Pozovite tri reprezentacije u skupinu na svom stadionu: tri kola u jednom terminu, svaka utakmica prijateljska.';
+      'Pozovite reprezentacije na turnir na svom stadionu: tablica, skupine ili nokaut, sve u jednom terminu, svaka utakmica prijateljska.';
 
   @override
   String get ftourHostButton => 'Organiziraj turnir';
@@ -22552,9 +22552,44 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Vaša momčad: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Vaša momčad: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Učestalost';
+
+  @override
+  String get ftourFormatRoundRobin => 'Svatko sa svakim';
+
+  @override
+  String get ftourFormatGroups => 'Skupine + nokaut';
+
+  @override
+  String get ftourFormatKnockout => 'Nokaut';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Svatko igra sa svakim jednom; odlučuje tablica.';
+
+  @override
+  String get ftourHintGroups =>
+      'Dvije skupine, zatim najbolji iz svake idu u nokaut fazu.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Tko izgubi, ispada. Neriješena utakmica ide u produžetke i jedanaesterce.';
+
+  @override
+  String get ftourSides => 'Reprezentacije';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Dani utakmica: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Prijateljski turniri';
 
   @override
   String hubEventConfirmTournament(String name) {

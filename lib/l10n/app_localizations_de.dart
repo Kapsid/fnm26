@@ -22265,7 +22265,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Laden Sie drei Teams zu einer Gruppe in Ihr Heimstadion ein: drei Spieltage in einem Fenster, jedes Spiel ein Testspiel.';
+      'Laden Sie Teams zu einem Turnier in Ihr Heimstadion ein: Tabelle, Gruppen oder K.-o.-System, alles in einem Fenster, jedes Spiel ein Testspiel.';
 
   @override
   String get ftourHostButton => 'Turnier ausrichten';
@@ -22367,9 +22367,44 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Ihr Team: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Ihr Team: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Turnus';
+
+  @override
+  String get ftourFormatRoundRobin => 'Jeder gegen jeden';
+
+  @override
+  String get ftourFormatGroups => 'Gruppen + K.-o.-Runde';
+
+  @override
+  String get ftourFormatKnockout => 'K.-o.-System';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Jeder spielt einmal gegen jeden; die Tabelle entscheidet.';
+
+  @override
+  String get ftourHintGroups =>
+      'Zwei Gruppen, die Besten jeder Gruppe ziehen in die K.-o.-Runde ein.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Wer verliert, scheidet aus. Bei Unentschieden folgen Verlängerung und Elfmeterschießen.';
+
+  @override
+  String get ftourSides => 'Teams';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Spieltage: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Testspielturniere';
 
   @override
   String hubEventConfirmTournament(String name) {

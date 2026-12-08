@@ -22310,7 +22310,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Zaproś trzy drużyny do grupy na własnym stadionie: trzy kolejki w jednym oknie, każdy mecz towarzyski.';
+      'Zaproś drużyny na turniej na własnym stadionie: tabela, grupy lub system pucharowy, wszystko w jednym oknie, każdy mecz towarzyski.';
 
   @override
   String get ftourHostButton => 'Zorganizuj turniej';
@@ -22412,9 +22412,43 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Twoja drużyna: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Twoja drużyna: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Częstotliwość';
+
+  @override
+  String get ftourFormatRoundRobin => 'Każdy z każdym';
+
+  @override
+  String get ftourFormatGroups => 'Grupy + faza pucharowa';
+
+  @override
+  String get ftourFormatKnockout => 'System pucharowy';
+
+  @override
+  String get ftourHintRoundRobin => 'Każdy gra z każdym raz; decyduje tabela.';
+
+  @override
+  String get ftourHintGroups =>
+      'Dwie grupy, potem najlepsze z każdej przechodzą do fazy pucharowej.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Przegrany odpada. Remis oznacza dogrywkę i rzuty karne.';
+
+  @override
+  String get ftourSides => 'Drużyny';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Dni meczowe: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Turnieje towarzyskie';
 
   @override
   String hubEventConfirmTournament(String name) {

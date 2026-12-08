@@ -22213,7 +22213,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Invita tre squadre in un girone nel tuo stadio: tre giornate in una finestra, ogni partita un\'amichevole.';
+      'Invita squadre a un torneo nel tuo stadio: girone unico, gironi o eliminazione diretta, tutto in una finestra, ogni partita un\'amichevole.';
 
   @override
   String get ftourHostButton => 'Organizza un torneo';
@@ -22316,9 +22316,44 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'La tua squadra: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'La tua squadra: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Cadenza';
+
+  @override
+  String get ftourFormatRoundRobin => 'Girone all\'italiana';
+
+  @override
+  String get ftourFormatGroups => 'Gironi + eliminazione';
+
+  @override
+  String get ftourFormatKnockout => 'Eliminazione diretta';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Tutti contro tutti una volta; decide la classifica.';
+
+  @override
+  String get ftourHintGroups =>
+      'Due gironi, poi le migliori di ciascuno alla fase a eliminazione diretta.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Chi perde è fuori. In caso di pareggio si va ai supplementari e ai rigori.';
+
+  @override
+  String get ftourSides => 'Squadre';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Giorni di gara: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Tornei amichevoli';
 
   @override
   String hubEventConfirmTournament(String name) {

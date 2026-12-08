@@ -22092,7 +22092,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Inviter tre lag til en gruppe på hjemmebanen: tre runder i ett vindu, alle kamper vennskapskamper.';
+      'Inviter lag til en turnering på hjemmebanen: tabell, grupper eller utslag, alt i ett vindu, alle kamper vennskapskamper.';
 
   @override
   String get ftourHostButton => 'Arranger en turnering';
@@ -22194,9 +22194,43 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Laget ditt: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Laget ditt: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Hyppighet';
+
+  @override
+  String get ftourFormatRoundRobin => 'Alle mot alle';
+
+  @override
+  String get ftourFormatGroups => 'Grupper + utslag';
+
+  @override
+  String get ftourFormatKnockout => 'Utslagsturnering';
+
+  @override
+  String get ftourHintRoundRobin => 'Alle møter alle én gang; tabellen avgjør.';
+
+  @override
+  String get ftourHintGroups =>
+      'To grupper, deretter går de beste fra hver videre til utslagsrunder.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Taper du, er du ute. Uavgjort går til ekstraomganger og straffespark.';
+
+  @override
+  String get ftourSides => 'Lag';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Kampdager: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Vennskapsturneringer';
 
   @override
   String hubEventConfirmTournament(String name) {

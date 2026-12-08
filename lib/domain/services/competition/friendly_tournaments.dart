@@ -9,12 +9,17 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/competition/friendly_cup_format.dart';
 import 'package:fnm/domain/services/competition/friendly_invites.dart';
 import 'package:fnm/domain/services/profanity/profanity_filter.dart';
 
-/// A friendly tournament the manager hosts: four sides, one group, a single
-/// round-robin over three matchdays of one international window, every
-/// game a friendly (round `FRIENDLY`) for every purpose but its own table.
+/// A friendly tournament the manager hosts, every game a friendly (round
+/// `FRIENDLY`) for every purpose but its own table and bracket, all of it
+/// inside one international window. Each edition has its format (see
+/// [FriendlyCupPlan]): a single table (four sides over three matchdays,
+/// the cup as it always was, or six), two groups and a knockout, or a
+/// knockout from the start. An edition stored without one is the four-side
+/// table.
 ///
 /// Stored without a table of its own. Every edition is a competition of
 /// kind [CompetitionKind.friendly], like any batch of friendlies, told
@@ -37,6 +42,7 @@ class FriendlyTournamentSeries {
     this.open = true,
     this.confederation,
     this.skipped = const [],
+    this.formats = const {},
   });
 
   /// The series id (the editions' `edition` column), from 1.
@@ -71,6 +77,28 @@ class FriendlyTournamentSeries {
   /// Editions skipped, by year.
   final List<int> skipped;
 
+  /// Each edition's format (a [FriendlyCupPlan.code]) by its year; an
+  /// edition not listed is [FriendlyCupPlan.standard].
+  final Map<int, String> formats;
+
+  /// The format of the edition of [year].
+  FriendlyCupPlan planFor(int year) =>
+      FriendlyCupPlan.parse(formats[year]) ?? FriendlyCupPlan.standard;
+
+  /// The format of the latest edition, the one a new edition is offered.
+  FriendlyCupPlan get latestPlan {
+    if (formats.isEmpty) return FriendlyCupPlan.standard;
+    final year = formats.keys.reduce((a, b) => a > b ? a : b);
+    return planFor(year);
+  }
+
+  /// This series with the edition of [year] played as [plan].
+  FriendlyTournamentSeries withPlan(int year, FriendlyCupPlan plan) {
+    final next = {...formats}..remove(year);
+    if (plan != FriendlyCupPlan.standard) next[year] = plan.code;
+    return copyWith(formats: next);
+  }
+
   bool get recurring => every > 0;
 
   /// Whether an edition is still to come.
@@ -85,6 +113,7 @@ class FriendlyTournamentSeries {
     Confederation? confederation,
     bool clearConfederation = false,
     List<int>? skipped,
+    Map<int, String>? formats,
   }) => FriendlyTournamentSeries(
     id: id,
     name: name ?? this.name,
@@ -98,6 +127,7 @@ class FriendlyTournamentSeries {
         ? null
         : confederation ?? this.confederation,
     skipped: skipped ?? this.skipped,
+    formats: formats ?? this.formats,
   );
 
   /// The stored form (the series row's name).
@@ -112,6 +142,8 @@ class FriendlyTournamentSeries {
     'open': open,
     'conf': ?confederation?.name,
     if (skipped.isNotEmpty) 'skipped': skipped,
+    if (formats.isNotEmpty)
+      'fmt': {for (final e in formats.entries) '${e.key}': e.value},
   });
 
   /// The series stored as [stored] under [id], or null when it cannot be
@@ -121,6 +153,7 @@ class FriendlyTournamentSeries {
       final m = jsonDecode(stored);
       if (m is! Map<String, dynamic>) return null;
       final conf = m['conf'];
+      final fmt = m['fmt'];
       return FriendlyTournamentSeries(
         id: id,
         name: m['name'] as String,
@@ -137,6 +170,12 @@ class FriendlyTournamentSeries {
           for (final y in (m['skipped'] as List?) ?? const [])
             (y as num).toInt(),
         ],
+        formats: {
+          if (fmt is Map)
+            for (final e in fmt.entries)
+              if (int.tryParse('${e.key}') case final y? when e.value is String)
+                y: e.value as String,
+        },
       );
     } on Object {
       return null;
@@ -152,6 +191,7 @@ class FriendlyTournamentEdition {
     required this.name,
     required this.cycle,
     required this.fixtures,
+    this.plan = FriendlyCupPlan.standard,
   });
 
   final int competitionId;
@@ -159,12 +199,16 @@ class FriendlyTournamentEdition {
   final String name;
   final int cycle;
 
-  /// Its six games, by matchday then date.
+  /// Its games so far, by matchday then date (a knockout's later rounds
+  /// are added as the earlier ones are played).
   final List<Fixture> fixtures;
+
+  /// Its format.
+  final FriendlyCupPlan plan;
 
   int get year => fixtures.isEmpty ? 0 : fixtures.first.date.year;
 
-  /// The four sides, the host (home in every one of his games) first.
+  /// The sides, the host (home in every one of his games) first.
   List<int> get members {
     final out = <int>[];
     for (final f in fixtures) {
@@ -175,8 +219,7 @@ class FriendlyTournamentEdition {
     return out;
   }
 
-  bool get finished =>
-      fixtures.isNotEmpty && fixtures.every((f) => f.hasResult);
+  bool get finished => FriendlyCups.finished(plan, fixtures);
 
   /// The highest matchday played, 0 before the first.
   int get matchdaysPlayed => fixtures
@@ -200,18 +243,20 @@ abstract final class FriendlyTournaments {
   /// The cycle the series rows are stored under: no real cycle is negative.
   static const int seriesCycle = -1;
 
-  /// Sides in an edition, the host included.
+  /// Sides in a [FriendlyCupPlan.standard] edition, the host included
+  /// (other formats: [FriendlyCupPlan.size]).
   static const int size = 4;
 
-  /// Guests the host invites.
+  /// Guests the host invites to a [FriendlyCupPlan.standard] edition.
   static const int guests = size - 1;
 
   /// The months of the windows an edition can be played in (those a
   /// friendly can be arranged in).
   static const List<int> windowMonths = [3, 6, 9, 10, 11];
 
-  /// The days of the window month the three matchdays are played on, the
-  /// last on the day the window's friendly is.
+  /// The days of the window month the three matchdays of a
+  /// [FriendlyCupPlan.standard] edition are played on, the last on the day
+  /// the window's friendly is (other formats: [FriendlyCupPlan.days]).
   static const List<int> matchdayDays = [8, 11, 14];
 
   /// The longest name a cup may carry.
@@ -242,26 +287,23 @@ abstract final class FriendlyTournaments {
         ProfanityFilter.isClean(n);
   }
 
-  /// The six games of an edition in [window] hosted by [hostId] against
-  /// [guestIds] (three, best placed first). The host plays every matchday
-  /// at home, the strongest guest last; the other two guests meet on the
-  /// same day, the better ranked of them at home.
+  /// The six games of a four-side table ([FriendlyCupPlan.standard]) in
+  /// [window] hosted by [hostId] against [guestIds] (three, best placed
+  /// first). The host plays every matchday at home, the strongest guest
+  /// last; the other two guests meet on the same day, the better ranked of
+  /// them at home. Other formats: [FriendlyCups.opening].
   static List<FriendlyTournamentGame> schedule(
     DateTime window,
     int hostId,
     List<int> guestIds,
   ) {
     assert(guestIds.length == guests, 'an edition has three guests');
-    final [a, b, c] = guestIds;
-    final days = datesIn(window);
-    return [
-      (date: days[0], matchday: 1, homeId: hostId, awayId: c),
-      (date: days[0], matchday: 1, homeId: a, awayId: b),
-      (date: days[1], matchday: 2, homeId: hostId, awayId: b),
-      (date: days[1], matchday: 2, homeId: a, awayId: c),
-      (date: days[2], matchday: 3, homeId: hostId, awayId: a),
-      (date: days[2], matchday: 3, homeId: b, awayId: c),
-    ];
+    return FriendlyCups.opening(
+      FriendlyCupPlan.standard,
+      window,
+      hostId,
+      guestIds,
+    );
   }
 
   /// The table of an edition: points, then goal difference, then goals
@@ -465,24 +507,56 @@ abstract final class FriendlyTournaments {
       });
 }
 
-/// The cup names of the stored editions, by competition id, so a fixture's
-/// label can name its cup where it would otherwise say "Friendly" (see
-/// `MatchStage`). Filled from the save when the hub reads it, and as an
-/// edition is made; empty for a save that hosts none.
+/// The cup names and formats of the stored editions, by competition id, so
+/// a fixture's label can name its cup and round where it would otherwise
+/// say "Friendly" (see `MatchStage`), and a knockout game level after
+/// ninety minutes goes to extra time and penalties. Filled from the save
+/// when the hub reads it, each time the season moves its cups on, and as
+/// an edition is made; empty for a save that hosts none.
 abstract final class FriendlyTournamentLabels {
   static final Map<int, String> _names = {};
+  static final Map<int, FriendlyCupPlan> _plans = {};
 
   /// The cup the competition [competitionId] is an edition of, or null.
   static String? of(int competitionId) => _names[competitionId];
 
-  /// Replaces what is known with [names].
-  static void setAll(Map<int, String> names) {
+  /// The format of the edition [competitionId], or null when it is none.
+  static FriendlyCupPlan? planOf(int competitionId) =>
+      _names.containsKey(competitionId)
+      ? _plans[competitionId] ?? FriendlyCupPlan.standard
+      : null;
+
+  /// The stage of [f] when it is a game of a friendly cup, else null.
+  static FriendlyCupStage? stageOf(Fixture f) {
+    if (f.round != 'FRIENDLY') return null;
+    return planOf(f.competitionId)?.stageOf(f.matchday);
+  }
+
+  /// Whether [f] is a friendly cup's knockout game: level after ninety, it
+  /// goes to extra time and penalties.
+  static bool isKnockoutTie(Fixture f) => stageOf(f)?.knockout ?? false;
+
+  /// Replaces what is known with [names] and their [plans] (an edition not
+  /// in [plans] is [FriendlyCupPlan.standard]).
+  static void setAll(
+    Map<int, String> names, {
+    Map<int, FriendlyCupPlan> plans = const {},
+  }) {
     _names
       ..clear()
       ..addAll(names);
+    _plans
+      ..clear()
+      ..addAll(plans);
   }
 
   /// Adds one edition.
-  static void add(int competitionId, String name) =>
-      _names[competitionId] = name;
+  static void add(
+    int competitionId,
+    String name, {
+    FriendlyCupPlan plan = FriendlyCupPlan.standard,
+  }) {
+    _names[competitionId] = name;
+    _plans[competitionId] = plan;
+  }
 }

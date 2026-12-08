@@ -44,6 +44,18 @@ Future<void> _shot(WidgetTester tester, String name) async {
   });
 }
 
+/// Scrolls the open tournament sheet to its end, where the field is.
+Future<void> _toField(WidgetTester tester) async {
+  await tester.drag(
+    find.descendant(
+      of: find.byType(FriendlyTournamentSheet),
+      matching: find.byType(ListView),
+    ),
+    const Offset(0, -3000),
+  );
+  await settle(tester);
+}
+
 FriendliesPlan _plan(List<DateTime> windows) {
   final base = fakeFriendliesPlan();
   return FriendliesPlan(
@@ -169,10 +181,19 @@ void main() {
 
     // The open field, three accepted, before anything is stored.
     expect(find.byKey(FriendlyTournamentKeys.name), findsOneWidget);
+    await _toField(tester);
     expect(
       find.text(enL.ftourAccepted.toUpperCase()),
       findsNWidgets(FriendlyTournaments.guests),
     );
+    await tester.drag(
+      find.descendant(
+        of: find.byType(FriendlyTournamentSheet),
+        matching: find.byType(ListView),
+      ),
+      const Offset(0, 3000),
+    );
+    await settle(tester);
     await tester.enterText(
       find.byKey(FriendlyTournamentKeys.name),
       'Lakeside Cup',
@@ -246,8 +267,10 @@ void main() {
     await tester.ensureVisible(host);
     await tester.tap(host);
     await settle(tester);
+    await tester.ensureVisible(find.byKey(FriendlyTournamentKeys.manual));
     await tester.tap(find.byKey(FriendlyTournamentKeys.manual));
     await settle(tester);
+    await _toField(tester);
     // Three open places, nobody yet.
     for (var i = 0; i < FriendlyTournaments.guests; i++) {
       expect(find.byKey(FriendlyTournamentKeys.slot(i)), findsOneWidget);
@@ -392,7 +415,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text(enL.ftourYourFinish(1)), findsOneWidget);
+    expect(find.text(enL.ftourYourFinish(1, 4)), findsOneWidget);
     expect(find.textContaining('Top scorer:'), findsWidgets);
     await tester.scrollUntilVisible(
       find.byKey(FriendlyTournamentScreen.editionKey(2026)),

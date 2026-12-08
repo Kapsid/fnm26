@@ -18,6 +18,7 @@ import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/federation/building_split.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
@@ -412,7 +413,9 @@ class MatchPreview {
   /// The ninety-minute margin (home less away) at which this match goes to
   /// extra time and penalties: level for a knockout, [secondLegMargin] for a
   /// second leg, never for anything else.
-  int? get tieMargin => Rounds.isKnockout(fixture.round)
+  int? get tieMargin =>
+      Rounds.isKnockout(fixture.round) ||
+          FriendlyTournamentLabels.isKnockoutTie(fixture)
       ? 0
       : TwoLegged.isSecondLeg(fixture.round)
       ? secondLegMargin
@@ -903,7 +906,9 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
                 venue.hostId != fixture.awayNationId,
           ) *
           atmosphereScale,
-      extraTimeIfLevel: Rounds.isKnockout(fixture.round),
+      extraTimeIfLevel:
+          Rounds.isKnockout(fixture.round) ||
+          FriendlyTournamentLabels.isKnockoutTie(fixture),
       extraTimeAtMargin: secondLegMargin,
       conditions: MatchPreview.conditionsFor(
         fixture,

@@ -33943,7 +33943,7 @@
   "@ftourHeading": {
     "description": "Friendlies screen: heading of the panel for hosting a friendly tournament (four sides, one group)."
   },
-  "ftourHostIntro": "Invite three sides to a group at your home ground: three matchdays in one window, every game a friendly.",
+  "ftourHostIntro": "Invite sides to a cup at your home ground: a table, groups or a knockout, all in one window, every game a friendly.",
   "@ftourHostIntro": {
     "description": "Friendlies screen: what hosting a friendly tournament means."
   },
@@ -34011,7 +34011,7 @@
   },
   "ftourFormat": "Format",
   "@ftourFormat": {
-    "description": "Friendly tournament sheet: label of the one-off / recurring choice."
+    "description": "Friendly tournament sheet: label of the cup's format choice (round robin, groups, knockout)."
   },
   "ftourInvitations": "Invitations",
   "@ftourInvitations": {
@@ -34035,7 +34035,7 @@
   },
   "ftourField": "Field",
   "@ftourField": {
-    "description": "Friendly tournament sheet: the four sides taking part."
+    "description": "Friendly tournament sheet: the sides taking part."
   },
   "ftourHostTag": "Host",
   "@ftourHostTag": {
@@ -34090,14 +34090,62 @@
       }
     }
   },
-  "ftourYourFinish": "Your side: {position}/4",
+  "ftourYourFinish": "Your side: {position}/{size}",
   "@ftourYourFinish": {
-    "description": "Friendly tournament page: the manager's side's place in a four-team table.",
+    "description": "Friendly tournament page: the manager's side's place in the cup and how many sides it had (e.g. 'Your side: 3/8').",
     "placeholders": {
       "position": {
         "type": "int"
+      },
+      "size": {
+        "type": "int"
       }
     }
+  },
+  "ftourRhythm": "How often",
+  "@ftourRhythm": {
+    "description": "Friendly tournament sheet: label of the one-off / every two years / every four years choice."
+  },
+  "ftourFormatRoundRobin": "Round robin",
+  "@ftourFormatRoundRobin": {
+    "description": "Friendly tournament sheet: format chip, a single table where every side plays every other once."
+  },
+  "ftourFormatGroups": "Groups + knockout",
+  "@ftourFormatGroups": {
+    "description": "Friendly tournament sheet: format chip, two groups then semi-finals (or straight to the final) and a final."
+  },
+  "ftourFormatKnockout": "Knockout",
+  "@ftourFormatKnockout": {
+    "description": "Friendly tournament sheet: format chip, a knockout from the first game."
+  },
+  "ftourHintRoundRobin": "Everyone plays everyone once; the table decides.",
+  "@ftourHintRoundRobin": {
+    "description": "Friendly tournament sheet: one line under the format chips explaining the round robin."
+  },
+  "ftourHintGroups": "Two groups, then the best of each into a knockout.",
+  "@ftourHintGroups": {
+    "description": "Friendly tournament sheet: one line under the format chips explaining groups then a knockout."
+  },
+  "ftourHintKnockout": "Lose and you are out. A level game goes to extra time and penalties.",
+  "@ftourHintKnockout": {
+    "description": "Friendly tournament sheet: one line under the format chips explaining the knockout."
+  },
+  "ftourSides": "Sides",
+  "@ftourSides": {
+    "description": "Friendly tournament sheet: label of the choice of how many sides take part (the chips are bare numbers)."
+  },
+  "ftourMatchDays": "Match days: {days}",
+  "@ftourMatchDays": {
+    "description": "Friendly tournament sheet: the days of the window month the cup's games fall on, e.g. 'Match days: 8, 11, 14'.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "standingsFriendlyCups": "Friendly cups",
+  "@standingsFriendlyCups": {
+    "description": "Standings screen: heading of the section at the bottom listing the manager's friendly cups."
   },
   "hubEventConfirmTournament": "Confirm the {name}",
   "@hubEventConfirmTournament": {

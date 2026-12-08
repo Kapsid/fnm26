@@ -22441,7 +22441,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Запросіть три збірні до групи на своєму стадіоні: три тури в одне вікно, усі матчі товариські.';
+      'Запросіть збірні на турнір на своєму стадіоні: коловий турнір, групи або плей-оф, усе в одне вікно, усі матчі товариські.';
 
   @override
   String get ftourHostButton => 'Провести турнір';
@@ -22543,9 +22543,44 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Ваша команда: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Ваша команда: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Періодичність';
+
+  @override
+  String get ftourFormatRoundRobin => 'Коловий турнір';
+
+  @override
+  String get ftourFormatGroups => 'Групи + плей-оф';
+
+  @override
+  String get ftourFormatKnockout => 'Плей-оф';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Кожен грає з кожним по разу; усе вирішує таблиця.';
+
+  @override
+  String get ftourHintGroups =>
+      'Дві групи, потім найкращі з кожної виходять у плей-оф.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Хто програв, вибуває. За нічиєї буде додатковий час і пенальті.';
+
+  @override
+  String get ftourSides => 'Збірні';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Ігрові дні: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Товариські турніри';
 
   @override
   String hubEventConfirmTournament(String name) {

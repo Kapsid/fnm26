@@ -22427,7 +22427,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'ادعُ ثلاثة منتخبات إلى مجموعة على ملعبك: ثلاث جولات في نافذة واحدة، وكل المباريات ودية.';
+      'ادعُ منتخبات إلى بطولة على ملعبك: دوري أو مجموعات أو خروج المغلوب، كلها في نافذة واحدة، وكل المباريات ودية.';
 
   @override
   String get ftourHostButton => 'نظّم بطولة';
@@ -22529,9 +22529,44 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'منتخبك: ⁨$position⁩/4';
+  String ftourYourFinish(int position, int size) {
+    return 'منتخبك: ⁨$position⁩/⁨$size⁩';
   }
+
+  @override
+  String get ftourRhythm => 'التكرار';
+
+  @override
+  String get ftourFormatRoundRobin => 'دوري من دور واحد';
+
+  @override
+  String get ftourFormatGroups => 'مجموعات + إقصائيات';
+
+  @override
+  String get ftourFormatKnockout => 'خروج المغلوب';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'يلعب كل منتخب مع الجميع مرة واحدة، والترتيب يحسم البطل.';
+
+  @override
+  String get ftourHintGroups =>
+      'مجموعتان، ثم يتأهل الأفضل من كل مجموعة إلى الأدوار الإقصائية.';
+
+  @override
+  String get ftourHintKnockout =>
+      'الخاسر يودّع. المباراة المتعادلة تذهب إلى أشواط إضافية وركلات ترجيح.';
+
+  @override
+  String get ftourSides => 'المنتخبات';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'أيام المباريات: ⁨$days⁩';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'البطولات الودية';
 
   @override
   String hubEventConfirmTournament(String name) {

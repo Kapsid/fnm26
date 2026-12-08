@@ -18,10 +18,12 @@ import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
+import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
 import 'package:fnm/features/squad/youth_competition_screen.dart';
 import 'package:fnm/features/tournaments/continental_clash_screen.dart';
 import 'package:fnm/features/tournaments/continental_detail_screen.dart';
 import 'package:fnm/features/tournaments/cup_detail_screen.dart';
+import 'package:fnm/features/tournaments/friendly_cups_section.dart';
 import 'package:fnm/features/tournaments/nations_cup_screen.dart';
 import 'package:fnm/features/tournaments/regional_cup_screen.dart';
 import 'package:fnm/features/tournaments/standings_team.dart';
@@ -122,10 +124,17 @@ String _zoneSoutheastAsia(AppLocalizations l) => l.tourZoneSoutheastAsia;
 String _zoneSouthernAfrica(AppLocalizations l) => l.tourZoneSouthernAfrica;
 
 /// What the overview can open.
-enum _PickKind { worldChampionship, continental, nationsCup, clash, regional }
+enum _PickKind {
+  worldChampionship,
+  continental,
+  nationsCup,
+  clash,
+  regional,
+  friendlyCup,
+}
 
 /// One openable competition: its kind, and whose it is where that matters.
-/// [letter] names a regional cup.
+/// [letter] names a regional cup, or a friendly cup's series (its id).
 typedef _Pick = ({_PickKind kind, Confederation? conf, String? letter});
 
 /// One competition as both layouts list it: how its tile looks, where it
@@ -287,6 +296,8 @@ class TournamentsScreen extends ConsumerWidget {
                         for (final s in _otherSpecs(careerId, overview))
                           _specTile(context, s),
                       ]),
+                      // Last of all: the friendly cups he has hosted.
+                      FriendlyCupsSection(careerId: careerId),
                       const SizedBox(height: AppSpacing.lg),
                     ],
                   ),

@@ -105,8 +105,10 @@ List<(Color?, String)> zoneLegendLines(
     if (painted.contains(AppColors.error))
       (AppColors.error, l.ncLegendLastDown),
     if (hostNote != null)
-      (painted.contains(AppColors.hostPlace) ? AppColors.hostPlace : null,
-          hostNote),
+      (
+        painted.contains(AppColors.hostPlace) ? AppColors.hostPlace : null,
+        hostNote,
+      ),
     if (note != null) (null, note),
   ];
 }

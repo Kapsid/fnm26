@@ -5,9 +5,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/friendly_cup_format.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/friendlies/friendlies_providers.dart';
@@ -64,13 +66,62 @@ class FriendlyTournamentsData {
     return null;
   }
 
-  /// The table of [e], its host's ranking breaking the last ties.
+  /// A side's world ranking, the last tiebreaker of every table.
+  int rankOf(int nationId) => nations[nationId]?.ranking ?? 999;
+
+  /// The tables of [e]: its one table, or its groups (the host's first);
+  /// none for a knockout.
+  List<List<GroupStanding>> tablesOf(FriendlyTournamentEdition e) =>
+      FriendlyCups.tables(e.plan, e.members, e.fixtures, rankOf: rankOf);
+
+  /// The first table of [e] (the whole table of a single round robin),
+  /// empty for a knockout.
   List<GroupStanding> tableOf(FriendlyTournamentEdition e) =>
-      FriendlyTournaments.table(
-        e.members,
-        e.fixtures,
-        rankOf: (id) => nations[id]?.ranking ?? 999,
-      );
+      tablesOf(e).firstOrNull ?? const [];
+
+  /// Where each side of [e] placed, once it is over.
+  Map<int, int> placingsOf(FriendlyTournamentEdition e) =>
+      FriendlyCups.placings(e.plan, e.members, e.fixtures, rankOf: rankOf);
+
+  /// The winner of [e], once it is over.
+  int? winnerOf(FriendlyTournamentEdition e) {
+    for (final p in placingsOf(e).entries) {
+      if (p.value == 1) return p.key;
+    }
+    return null;
+  }
+}
+
+/// [rows] as editions, each with the format its series stored for its
+/// year.
+List<FriendlyTournamentEdition> friendlyEditionsOf(
+  List<
+    ({
+      int competitionId,
+      int seriesId,
+      String name,
+      int cycle,
+      List<Fixture> fixtures,
+    })
+  >
+  rows,
+  List<FriendlyTournamentSeries> series,
+) {
+  final byId = {for (final s in series) s.id: s};
+  return [
+    for (final e in rows)
+      FriendlyTournamentEdition(
+        competitionId: e.competitionId,
+        seriesId: e.seriesId,
+        name: e.name,
+        cycle: e.cycle,
+        fixtures: e.fixtures,
+        plan: e.fixtures.isEmpty
+            ? FriendlyCupPlan.standard
+            : byId[e.seriesId]?.planFor(e.fixtures.first.date.year) ??
+                  FriendlyCupPlan.standard,
+      ),
+  ];
 }
 
 final AutoDisposeFutureProviderFamily<FriendlyTournamentsData?, int>
@@ -83,16 +134,10 @@ friendlyTournamentsProvider = FutureProvider.autoDispose
         for (final row in await comp.friendlyTournamentSeries(careerId))
           ?FriendlyTournamentSeries.decode(row.id, row.stored),
       ];
-      final editions = [
-        for (final e in await comp.friendlyTournamentEditions(careerId))
-          FriendlyTournamentEdition(
-            competitionId: e.competitionId,
-            seriesId: e.seriesId,
-            name: e.name,
-            cycle: e.cycle,
-            fixtures: e.fixtures,
-          ),
-      ];
+      final editions = friendlyEditionsOf(
+        await comp.friendlyTournamentEditions(careerId),
+        series,
+      );
       final nations = {
         for (final n
             in await ref.watch(nationRepositoryProvider).forCareer(careerId))
@@ -108,11 +153,12 @@ friendlyTournamentsProvider = FutureProvider.autoDispose
       );
     });
 
-/// One edition's record for the history page: its table, its winner, its
-/// top scorer and where the manager's side finished.
+/// One edition's record for the history page: its tables (none for a
+/// knockout), its winner, its top scorer and where the manager's side
+/// finished.
 typedef FriendlyTournamentRecord = ({
   FriendlyTournamentEdition edition,
-  List<GroupStanding> table,
+  List<List<GroupStanding>> tables,
   int? winnerId,
   ({String name, int nationId, int goals})? topScorer,
   int? playerFinish,
@@ -149,7 +195,6 @@ friendlyTournamentPageProvider = FutureProvider.autoDispose
       final players = ref.watch(playerRepositoryProvider);
       final records = <FriendlyTournamentRecord>[];
       for (final e in data.editionsOf(series.id).reversed) {
-        final table = data.tableOf(e);
         final scorers = await comp.scorersOfCompetitions(key.careerId, {
           e.competitionId,
         });
@@ -166,15 +211,12 @@ friendlyTournamentPageProvider = FutureProvider.autoDispose
             top = (name: p.name, nationId: s.nationId, goals: s.goals);
           }
         }
-        final finish = table.indexWhere(
-          (s) => s.nationId == data.playerNationId,
-        );
         records.add((
           edition: e,
-          table: table,
-          winnerId: e.finished ? table.first.nationId : null,
+          tables: data.tablesOf(e),
+          winnerId: data.winnerOf(e),
           topScorer: top,
-          playerFinish: finish < 0 ? null : finish + 1,
+          playerFinish: data.placingsOf(e)[data.playerNationId],
         ));
       }
       return (
@@ -203,7 +245,8 @@ class FriendlyTournamentService {
 
   CompetitionRepository get _comp => _ref.read(competitionRepositoryProvider);
 
-  /// Stores an edition of [request] hosted by the career's nation: a new
+  /// Stores an edition of [request] hosted by the career's nation, played
+  /// as [plan] (its size must be the host and the request's guests): a new
   /// series, or the next edition of [series] when it is given (its rhythm
   /// and its field rules stay; its name follows the request). Its window
   /// is decided, as a friendly arranged there would be. Returns the series
@@ -212,7 +255,14 @@ class FriendlyTournamentService {
     int careerId,
     FriendlyTournamentRequest request, {
     FriendlyTournamentSeries? series,
+    FriendlyCupPlan plan = FriendlyCupPlan.standard,
   }) async {
+    if (!plan.valid || request.guests.length != plan.guests) {
+      throw ArgumentError(
+        'a ${plan.code} cup has ${plan.guests} guests, '
+        'not ${request.guests.length}',
+      );
+    }
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     if (career == null) throw StateError('no career $careerId');
     final name = FriendlyTournaments.tidyName(request.name);
@@ -244,7 +294,10 @@ class FriendlyTournamentService {
           open: request.open,
           confederation: request.confederation,
         );
-    stored = FriendlyTournaments.afterEdition(stored, window.year);
+    stored = FriendlyTournaments.afterEdition(
+      stored.withPlan(window.year, plan),
+      window.year,
+    );
     late int seriesId;
     await _comp.transact(() async {
       seriesId = await _comp.saveFriendlyTournamentSeries(
@@ -257,9 +310,9 @@ class FriendlyTournamentService {
         cycle: career.cyclePointer,
         seriesId: seriesId,
         name: name,
-        games: FriendlyTournaments.schedule(window, career.nationId, guests),
+        games: FriendlyCups.opening(plan, window, career.nationId, guests),
       );
-      FriendlyTournamentLabels.add(compId, name);
+      FriendlyTournamentLabels.add(compId, name, plan: plan);
       await _comp.markDrawWatched(
         careerId,
         career.cyclePointer,

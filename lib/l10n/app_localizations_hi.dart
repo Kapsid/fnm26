@@ -22000,7 +22000,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'अपने घरेलू मैदान पर तीन टीमों को एक ग्रुप में बुलाएँ: एक विंडो में तीन मैचडे, हर मैच दोस्ताना।';
+      'अपने घरेलू मैदान पर टीमों को एक टूर्नामेंट में बुलाएँ: तालिका, ग्रुप या नॉकआउट, सब एक विंडो में, हर मैच दोस्ताना।';
 
   @override
   String get ftourHostButton => 'टूर्नामेंट आयोजित करें';
@@ -22102,9 +22102,44 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'आपकी टीम: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'आपकी टीम: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'आवृत्ति';
+
+  @override
+  String get ftourFormatRoundRobin => 'राउंड रॉबिन';
+
+  @override
+  String get ftourFormatGroups => 'ग्रुप + नॉकआउट';
+
+  @override
+  String get ftourFormatKnockout => 'नॉकआउट';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'हर टीम बाकी सभी से एक बार खेलती है; तालिका फ़ैसला करती है।';
+
+  @override
+  String get ftourHintGroups =>
+      'दो ग्रुप, फिर हर ग्रुप की सबसे अच्छी टीमें नॉकआउट में।';
+
+  @override
+  String get ftourHintKnockout =>
+      'हारे तो बाहर। बराबरी पर अतिरिक्त समय और पेनल्टी।';
+
+  @override
+  String get ftourSides => 'टीमें';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'मैच के दिन: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'दोस्ताना टूर्नामेंट';
 
   @override
   String hubEventConfirmTournament(String name) {

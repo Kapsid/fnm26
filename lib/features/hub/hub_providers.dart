@@ -43,6 +43,7 @@ import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
+import 'package:fnm/domain/services/competition/friendly_cup_format.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
@@ -193,6 +194,7 @@ part 'season_confed_playoffs.dart';
 part 'season_cycle.dart';
 part 'season_euro_playoffs.dart';
 part 'season_finals.dart';
+part 'season_friendly_cups.dart';
 part 'season_regional_cups.dart';
 part 'season_rollover.dart';
 part 'season_wc_playoffs.dart';
@@ -311,11 +313,26 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
   final next = await nextRead;
   final fixtures = await fixturesRead;
   // The cups of the manager's friendly tournaments, so their games are
-  // labelled by name (see FriendlyTournamentLabels).
-  FriendlyTournamentLabels.setAll({
-    for (final e in await compRepo.friendlyTournamentEditions(careerId))
-      e.competitionId: e.name,
-  });
+  // labelled by name and round (see FriendlyTournamentLabels).
+  final cupEditions = await compRepo.friendlyTournamentEditions(careerId);
+  if (cupEditions.isEmpty) {
+    FriendlyTournamentLabels.setAll(const {});
+  } else {
+    final cupSeries = {
+      for (final r in await compRepo.friendlyTournamentSeries(careerId))
+        r.id: ?FriendlyTournamentSeries.decode(r.id, r.stored),
+    };
+    FriendlyTournamentLabels.setAll(
+      {for (final e in cupEditions) e.competitionId: e.name},
+      plans: {
+        for (final e in cupEditions)
+          if (e.fixtures.isNotEmpty)
+            e.competitionId:
+                cupSeries[e.seriesId]?.planFor(e.fixtures.first.date.year) ??
+                FriendlyCupPlan.standard,
+      },
+    );
+  }
   final nations = {
     for (final n
         in await ref.watch(nationRepositoryProvider).forCareer(careerId))
@@ -4303,6 +4320,8 @@ class SeasonService implements LiveMatchSeason {
   /// is in (see [TwoLegged]); null for every other match, a draw standing.
   Future<int?> _tieMargin(Fixture f) async {
     if (Rounds.isKnockout(f.round)) return 0;
+    // A friendly cup's knockout game: a friendly in every other way.
+    if (FriendlyTournamentLabels.isKnockoutTie(f)) return 0;
     if (!TwoLegged.isSecondLeg(f.round)) return null;
     final first = TwoLegged.firstLegAmong(f, [
       for (final c in await _comp.fixturesForNation(f.careerId, f.homeNationId))

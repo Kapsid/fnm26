@@ -22046,7 +22046,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get ftourHostIntro =>
-      'Hívj meg három csapatot egy csoportba a hazai stadionodba: három játéknap egy ablakban, minden meccs barátságos.';
+      'Hívj meg csapatokat egy tornára a hazai stadionodba: tabella, csoportok vagy egyenes kiesés, mind egy ablakban, minden meccs barátságos.';
 
   @override
   String get ftourHostButton => 'Torna rendezése';
@@ -22148,9 +22148,44 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'Csapatod: $position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'Csapatod: $position/$size';
   }
+
+  @override
+  String get ftourRhythm => 'Gyakoriság';
+
+  @override
+  String get ftourFormatRoundRobin => 'Körmérkőzés';
+
+  @override
+  String get ftourFormatGroups => 'Csoportok + kieséses szakasz';
+
+  @override
+  String get ftourFormatKnockout => 'Egyenes kiesés';
+
+  @override
+  String get ftourHintRoundRobin =>
+      'Mindenki mindenkivel egyszer játszik; a tabella dönt.';
+
+  @override
+  String get ftourHintGroups =>
+      'Két csoport, aztán mindkettő legjobbjai a kieséses szakaszba jutnak.';
+
+  @override
+  String get ftourHintKnockout =>
+      'Aki kikap, kiesik. Döntetlennél hosszabbítás és tizenegyesek jönnek.';
+
+  @override
+  String get ftourSides => 'Csapatok';
+
+  @override
+  String ftourMatchDays(String days) {
+    return 'Játéknapok: $days';
+  }
+
+  @override
+  String get standingsFriendlyCups => 'Barátságos tornák';
 
   @override
   String hubEventConfirmTournament(String name) {

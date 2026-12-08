@@ -21312,7 +21312,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ftourHeading => '親善トーナメント';
 
   @override
-  String get ftourHostIntro => '3チームをホームスタジアムのグループに招待：1つのウィンドウで3節、全試合が親善試合です。';
+  String get ftourHostIntro =>
+      'ホームスタジアムでの大会に各国を招待：総当たり、グループ、ノックアウトから選べ、1つのウィンドウで行う全試合が親善試合です。';
 
   @override
   String get ftourHostButton => 'トーナメントを開催';
@@ -21413,9 +21414,41 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String ftourYourFinish(int position) {
-    return 'あなたのチーム：$position/4';
+  String ftourYourFinish(int position, int size) {
+    return 'あなたのチーム：$position/$size';
   }
+
+  @override
+  String get ftourRhythm => '開催間隔';
+
+  @override
+  String get ftourFormatRoundRobin => '総当たり';
+
+  @override
+  String get ftourFormatGroups => 'グループ＋ノックアウト';
+
+  @override
+  String get ftourFormatKnockout => 'ノックアウト';
+
+  @override
+  String get ftourHintRoundRobin => '全チームが1回ずつ対戦し、順位表で決まります。';
+
+  @override
+  String get ftourHintGroups => '2つのグループの上位がノックアウトステージへ進みます。';
+
+  @override
+  String get ftourHintKnockout => '負ければ敗退。同点なら延長戦とPK戦で決着します。';
+
+  @override
+  String get ftourSides => '参加数';
+
+  @override
+  String ftourMatchDays(String days) {
+    return '試合日：$days';
+  }
+
+  @override
+  String get standingsFriendlyCups => '親善大会';
 
   @override
   String hubEventConfirmTournament(String name) {
