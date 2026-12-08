@@ -3579,14 +3579,14 @@ class AppLocalizationsSr extends AppLocalizations {
   String get gateExit => 'ИЗЛАЗ';
 
   @override
-  String get gateSaveTitle => 'ОВА ИГРА ЗАХТЕВА PRO';
+  String get gateSaveTitle => 'ОВА ИГРА ЗАХТЕВА UNLIMITED';
 
   @override
   String get gateSaveLead =>
-      'Игре после бесплатног циклуса и Pro кампање настављају се уз Pro. Ништа се не губи: игра те чека тачно онаква каквом си је оставио.';
+      'Игре после бесплатног циклуса и Unlimited кампање настављају се уз Unlimited. Ништа се не губи: игра те чека тачно онаква каквом си је оставио.';
 
   @override
-  String get careerSaveLockedNote => 'За наставак ове игре треба ти Pro';
+  String get careerSaveLockedNote => 'За наставак ове игре треба ти Unlimited';
 
   @override
   String get federationNaturalisation => 'НАТУРАЛИЗАЦИЈА';
@@ -12139,7 +12139,7 @@ class AppLocalizationsSr extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Освоји Светско првенство';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19927,6 +19927,17 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Сви класични турнири: поново одиграј и светска првенства 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002. и 2010, са правим жребовима.';
+
+  @override
+  String get paywallUnlocksLabel => 'ШТА ОТКЉУЧАВА UNLIMITED';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Сваки циклус каријере после бесплатног, докле год желиш да водиш тим.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Свака кампања, укључујући оне из пакета Unlimited, од првог брифинга до коначне пресуде.';
 
   @override
   String get editorClassicBlurb =>

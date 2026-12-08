@@ -3471,14 +3471,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gateExit => 'बाहर निकलें';
 
   @override
-  String get gateSaveTitle => 'इस सेव के लिए Pro चाहिए';
+  String get gateSaveTitle => 'इस सेव के लिए अनलिमिटेड चाहिए';
 
   @override
   String get gateSaveLead =>
-      'मुफ़्त चक्र के बाद के सेव और Pro अभियान Pro के साथ आगे बढ़ते हैं। कुछ भी नहीं खोता: यह सेव ठीक वैसा ही आपका इंतज़ार कर रहा है जैसा आपने छोड़ा था।';
+      'मुफ़्त चक्र के बाद के सेव और अनलिमिटेड अभियान अनलिमिटेड के साथ आगे बढ़ते हैं। कुछ भी नहीं खोता: यह सेव ठीक वैसा ही आपका इंतज़ार कर रहा है जैसा आपने छोड़ा था।';
 
   @override
-  String get careerSaveLockedNote => 'इस सेव को जारी रखने के लिए Pro चाहिए';
+  String get careerSaveLockedNote =>
+      'इस सेव को जारी रखने के लिए अनलिमिटेड चाहिए';
 
   @override
   String get federationNaturalisation => 'नागरिकता';
@@ -11726,7 +11727,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get campaignStars3Zanzibar => 'विश्व चैंपियनशिप जीतें';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19469,6 +19470,17 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'हर क्लासिक कप: 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 और 2010 की विश्व चैंपियनशिप भी उनके असली ड्रॉ के साथ फिर से खेलें।';
+
+  @override
+  String get paywallUnlocksLabel => 'अनलिमिटेड से क्या खुलता है';
+
+  @override
+  String get paywallBenefitCareer =>
+      'मुफ़्त चक्र के बाद करियर का हर चक्र, जब तक आप मैनेजर बने रहना चाहें।';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'हर अभियान, अनलिमिटेड वाले भी, पहली ब्रीफ़िंग से अंतिम फ़ैसले तक।';
 
   @override
   String get editorClassicBlurb =>

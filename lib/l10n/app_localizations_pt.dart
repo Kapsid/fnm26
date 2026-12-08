@@ -3561,14 +3561,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get gateExit => 'SAIR';
 
   @override
-  String get gateSaveTitle => 'ESTE JOGO PRECISA DO PRO';
+  String get gateSaveTitle => 'ESTE JOGO PRECISA DO MODO SEM LIMITES';
 
   @override
   String get gateSaveLead =>
-      'Jogos além do ciclo gratuito e campanhas Pro continuam com o Pro. Nada se perde: este jogo espera por você exatamente como você o deixou.';
+      'Jogos além do ciclo gratuito e campanhas do modo sem limites continuam com o modo sem limites. Nada se perde: este jogo espera por você exatamente como você o deixou.';
 
   @override
-  String get careerSaveLockedNote => 'É preciso o Pro para continuar este jogo';
+  String get careerSaveLockedNote =>
+      'É preciso o modo sem limites para continuar este jogo';
 
   @override
   String get federationNaturalisation => 'NATURALIZAÇÃO';
@@ -11889,7 +11890,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Vencer o Campeonato Mundial';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19679,6 +19680,17 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Todas as taças clássicas: reviva também os Campeonatos Mundiais de 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 e 2010, com os sorteios reais.';
+
+  @override
+  String get paywallUnlocksLabel => 'O QUE O MODO SEM LIMITES DESBLOQUEIA';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Cada ciclo de carreira depois do gratuito, por quanto tempo você quiser continuar treinando.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Todas as campanhas, inclusive as do modo sem limites, do primeiro briefing ao veredito final.';
 
   @override
   String get editorClassicBlurb =>

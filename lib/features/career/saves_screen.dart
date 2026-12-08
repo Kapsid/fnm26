@@ -267,7 +267,9 @@ class _SavesScreenState extends ConsumerState<SavesScreen> {
               ? () => context.go(Routes.nations)
               : premium
               ? null
-              : () => unawaited(showPaywall(context)),
+              : () => unawaited(
+                  showPaywall(context, reason: PaywallContext.saveSlots),
+                ),
         ),
         if (full && !premium)
           Padding(
@@ -536,7 +538,14 @@ Future<void> _importCareer(BuildContext context, WidgetRef ref) async {
       action: sellable && context.mounted
           ? SnackBarAction(
               label: l.paywallGoPro,
-              onPressed: () => unawaited(showPaywall(context)),
+              onPressed: () => unawaited(
+                showPaywall(
+                  context,
+                  reason: refusal == BundleRejection.slotsFull
+                      ? PaywallContext.saveSlots
+                      : PaywallContext.general,
+                ),
+              ),
             )
           : null,
     ),

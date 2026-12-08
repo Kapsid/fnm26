@@ -3549,15 +3549,15 @@ class AppLocalizationsEl extends AppLocalizations {
   String get gateExit => 'ΕΞΟΔΟΣ';
 
   @override
-  String get gateSaveTitle => 'ΑΥΤΗ Η ΑΠΟΘΗΚΕΥΣΗ ΘΕΛΕΙ PRO';
+  String get gateSaveTitle => 'ΑΥΤΗ Η ΑΠΟΘΗΚΕΥΣΗ ΘΕΛΕΙ ΤΟ ΑΠΕΡΙΟΡΙΣΤΟ';
 
   @override
   String get gateSaveLead =>
-      'Οι αποθηκεύσεις μετά τον δωρεάν κύκλο και οι εκστρατείες Pro συνεχίζουν με Pro. Τίποτα δεν χάνεται: η αποθήκευση σε περιμένει όπως ακριβώς την άφησες.';
+      'Οι αποθηκεύσεις μετά τον δωρεάν κύκλο και οι εκστρατείες του Απεριόριστου συνεχίζουν με το Απεριόριστο. Τίποτα δεν χάνεται: η αποθήκευση σε περιμένει όπως ακριβώς την άφησες.';
 
   @override
   String get careerSaveLockedNote =>
-      'Χρειάζεσαι Pro για να συνεχίσεις αυτή την αποθήκευση';
+      'Χρειάζεσαι το Απεριόριστο για να συνεχίσεις αυτή την αποθήκευση';
 
   @override
   String get federationNaturalisation => 'ΠΟΛΙΤΟΓΡΑΦΗΣΗ';
@@ -11869,7 +11869,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Κατάκτηση του Παγκόσμιου Πρωταθλήματος';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19672,6 +19672,17 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Όλες οι κλασικές διοργανώσεις: ξαναπαίξε και τα Παγκόσμια Πρωταθλήματα του 1930, του 1958, του 1962, του 1970, του 1982, του 1986, του 1990, του 2002 και του 2010, με τις πραγματικές κληρώσεις.';
+
+  @override
+  String get paywallUnlocksLabel => 'ΤΙ ΞΕΚΛΕΙΔΩΝΕΙ ΤΟ ΑΠΕΡΙΟΡΙΣΤΟ';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Κάθε κύκλος καριέρας μετά τον δωρεάν, για όσο θέλεις να συνεχίσεις να προπονείς.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Κάθε εκστρατεία, μαζί και αυτές του Απεριόριστου, από την πρώτη ενημέρωση ως την τελική ετυμηγορία.';
 
   @override
   String get editorClassicBlurb =>

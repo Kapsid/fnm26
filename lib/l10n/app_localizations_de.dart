@@ -3564,14 +3564,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get gateExit => 'BEENDEN';
 
   @override
-  String get gateSaveTitle => 'DIESER SPIELSTAND BRAUCHT PRO';
+  String get gateSaveTitle => 'DIESER SPIELSTAND BRAUCHT UNLIMITED';
 
   @override
   String get gateSaveLead =>
-      'Spielstände nach dem kostenlosen Zyklus und Pro-Kampagnen gehen mit Pro weiter. Nichts geht verloren: Der Spielstand wartet genau so, wie Sie ihn verlassen haben.';
+      'Spielstände nach dem kostenlosen Zyklus und Unlimited-Kampagnen gehen mit Unlimited weiter. Nichts geht verloren: Der Spielstand wartet genau so, wie Sie ihn verlassen haben.';
 
   @override
-  String get careerSaveLockedNote => 'Zum Weiterspielen brauchen Sie Pro';
+  String get careerSaveLockedNote => 'Zum Weiterspielen brauchen Sie Unlimited';
 
   @override
   String get federationNaturalisation => 'EINBÜRGERUNG';
@@ -11904,7 +11904,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Die Weltmeisterschaft gewinnen';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19720,6 +19720,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Jedes klassische Turnier: Spiel auch die Weltmeisterschaften 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 und 2010 nach, mit ihren echten Auslosungen.';
+
+  @override
+  String get paywallUnlocksLabel => 'DAS SCHALTET UNLIMITED FREI';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Jeder weitere Karrierezyklus nach dem kostenlosen, so lange Sie Lust aufs Trainieren haben.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Jede Kampagne, auch die mit Unlimited, vom ersten Briefing bis zum letzten Urteil.';
 
   @override
   String get editorClassicBlurb =>

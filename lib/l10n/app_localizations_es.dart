@@ -3545,15 +3545,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gateExit => 'SALIR';
 
   @override
-  String get gateSaveTitle => 'ESTA PARTIDA NECESITA PRO';
+  String get gateSaveTitle => 'ESTA PARTIDA NECESITA ILIMITADO';
 
   @override
   String get gateSaveLead =>
-      'Las partidas que superan el ciclo gratuito y las campañas Pro continúan con Pro. No se pierde nada: la partida te espera tal como la dejaste.';
+      'Las partidas que superan el ciclo gratuito y las campañas de Ilimitado continúan con Ilimitado. No se pierde nada: la partida te espera tal como la dejaste.';
 
   @override
   String get careerSaveLockedNote =>
-      'Necesitas Pro para seguir con esta partida';
+      'Necesitas Ilimitado para seguir con esta partida';
 
   @override
   String get federationNaturalisation => 'NACIONALIZACIÓN';
@@ -11875,7 +11875,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Ganar el Campeonato del Mundo';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19675,6 +19675,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Todas las copas clásicas: revive también los Campeonatos del Mundo de 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 y 2010, con sus sorteos reales.';
+
+  @override
+  String get paywallUnlocksLabel => 'LO QUE DESBLOQUEA ILIMITADO';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Cada ciclo de carrera después del gratuito, durante todo el tiempo que quieras seguir entrenando.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Todas las campañas, también las de Ilimitado, desde el primer informe hasta el veredicto final.';
 
   @override
   String get editorClassicBlurb =>

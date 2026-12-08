@@ -3377,14 +3377,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gateExit => '終了';
 
   @override
-  String get gateSaveTitle => 'このセーブにはProが必要です';
+  String get gateSaveTitle => 'このセーブには無制限版が必要です';
 
   @override
   String get gateSaveLead =>
-      '無料サイクルを過ぎたセーブとProキャンペーンは、Proで続けられます。データは失われません。このセーブは中断したときのまま残っています。';
+      '無料サイクルを過ぎたセーブと無制限版のキャンペーンは、無制限版で続けられます。データは失われません。このセーブは中断したときのまま残っています。';
 
   @override
-  String get careerSaveLockedNote => 'このセーブを続けるにはProが必要です';
+  String get careerSaveLockedNote => 'このセーブを続けるには無制限版が必要です';
 
   @override
   String get federationNaturalisation => '帰化';
@@ -11399,7 +11399,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get campaignStars3Zanzibar => '世界選手権優勝';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -18867,6 +18867,16 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'すべてのクラシックカップ: 1930年、1958年、1962年、1970年、1982年、1986年、1990年、2002年、2010年の世界選手権も実際の組み合わせで再現してプレイできます。';
+
+  @override
+  String get paywallUnlocksLabel => '無制限版で解除されるもの';
+
+  @override
+  String get paywallBenefitCareer => '無料サイクルの後も、監督を続けたいだけキャリアのすべてのサイクルを遊べます。';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      '無制限版のものを含むすべてのキャンペーンを、最初のブリーフィングから最終評価まで遊べます。';
 
   @override
   String get editorClassicBlurb => '過去のすべての世界選手権と欧州選手権の代表: 実力、ユニフォーム、選手。';

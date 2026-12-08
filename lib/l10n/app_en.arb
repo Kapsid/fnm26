@@ -4749,17 +4749,17 @@
   "@gateExit": {
     "description": "Button that leaves the end-of-cycle wall without buying."
   },
-  "gateSaveTitle": "THIS SAVE NEEDS PRO",
+  "gateSaveTitle": "THIS SAVE NEEDS UNLIMITED",
   "@gateSaveTitle": {
-    "description": "Premium gate title when the player opens a save that needs Pro (past the free cycle or a Pro campaign). All caps, short."
+    "description": "Premium gate title when the player opens a save that needs Unlimited (past the free cycle or an Unlimited campaign). All caps, short. Unlimited is the product name: write it as this language's paywall does."
   },
-  "gateSaveLead": "Saves past the free cycle, and Pro campaigns, carry on with Pro. Nothing is lost: this save waits exactly as you left it.",
+  "gateSaveLead": "Saves past the free cycle, and Unlimited campaigns, carry on with Unlimited. Nothing is lost: this save waits exactly as you left it.",
   "@gateSaveLead": {
-    "description": "Premium gate lead when the player opens a save that needs Pro: reassures that the save is kept unchanged."
+    "description": "Premium gate lead when the player opens a save that needs Unlimited: reassures that the save is kept unchanged. Unlimited is the product name: write it as this language's paywall does."
   },
-  "careerSaveLockedNote": "Pro needed to continue this save",
+  "careerSaveLockedNote": "Unlimited needed to continue this save",
   "@careerSaveLockedNote": {
-    "description": "Saves list and home continue card: one-line note under a save that cannot be opened without Pro (past the free cycle, or a Pro campaign). Short."
+    "description": "Saves list and home continue card: one-line note under a save that cannot be opened without Unlimited (past the free cycle, or an Unlimited campaign). Short."
   },
   "federationNaturalisation": "NATURALISATION",
   "@federationNaturalisation": {
@@ -17924,7 +17924,7 @@
     "description": "Button starting a campaign."
   },
   "@campaignPartOfUnlimited": {
-    "description": "Label of the Start button on a Pro-only campaign card while Unlimited is not owned; tapping it opens the paywall. Short: a button."
+    "description": "Label of the Start button on an Unlimited-only campaign card while Unlimited is not owned; tapping it opens the paywall. Short: a button."
   },
   "campaignResume": "Resume",
   "@campaignResume": {
@@ -18160,9 +18160,9 @@
   "@campaignStars3Zanzibar": {
     "description": "What earns the third star in the Zanzibar campaign: win the World Championship (an African title does not count), in any cycle."
   },
-  "campaignPro": "Pro",
+  "campaignPro": "Unlimited",
   "@campaignPro": {
-    "description": "Badge on a campaign that needs the full game (Pro)."
+    "description": "Badge on a campaign that needs the Unlimited unlock: the screen-reader label of its padlock. The product name, written as on the Classic Cups badge."
   },
   "campaignProgressCup": "{cup} {year}: {status}",
   "@campaignProgressCup": {
@@ -30154,7 +30154,19 @@
   },
   "paywallBenefitClassicCups": "Every Classic Cup: replay the 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 and 2010 World Championships too, with their real draws.",
   "@paywallBenefitClassicCups": {
-    "description": "Paywall benefit line: the Classic Cups editions that need Unlimited (1982, 1986, 1990, 2002, 2010)."
+    "description": "Paywall benefit line: the Classic Cups editions that need Unlimited (1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010)."
+  },
+  "paywallUnlocksLabel": "WHAT UNLIMITED UNLOCKS",
+  "@paywallUnlocksLabel": {
+    "description": "Paywall: the small monospace label above the list of what the Unlimited unlock gives. Written in capitals in the copy itself (not uppercased in code)."
+  },
+  "paywallBenefitCareer": "Every career cycle after the free one, for as long as you care to keep managing.",
+  "@paywallBenefitCareer": {
+    "description": "Paywall benefit line, shown where no save is in hand (settings, Classic Cups, campaigns): careers go on past the one free four-year cycle. A sentence, not a label."
+  },
+  "paywallBenefitCampaigns": "Every campaign, the Unlimited ones included, from the first brief to the final verdict.",
+  "@paywallBenefitCampaigns": {
+    "description": "Paywall benefit line: every campaign is playable, including those that need Unlimited, from the opening brief to the verdict at the end. A sentence, not a label."
   },
   "editorClassicBlurb": "The teams of every past World and European Championship: strength, kit and players.",
   "@editorClassicBlurb": {

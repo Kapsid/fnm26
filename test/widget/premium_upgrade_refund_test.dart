@@ -102,6 +102,10 @@ void main() {
     await pumpRoute(tester, save, '${Routes.classicEdition}?year=2010');
     await tap(tester, find.byKey(ClassicEditionScreen.resumeKey));
     expect(find.byType(PaywallSheet), findsOneWidget);
+    expect(
+      tester.widget<PaywallSheet>(find.byType(PaywallSheet)).reason,
+      PaywallContext.classic,
+    );
     expect(find.byType(ClassicRunScreen), findsNothing);
     final kept = await tester.runAsync(
       () => save.container.read(classicStoreProvider).run(2010),

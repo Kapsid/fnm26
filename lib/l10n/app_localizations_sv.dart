@@ -3521,15 +3521,15 @@ class AppLocalizationsSv extends AppLocalizations {
   String get gateExit => 'AVSLUTA';
 
   @override
-  String get gateSaveTitle => 'DEN HÄR SPARFILEN KRÄVER PRO';
+  String get gateSaveTitle => 'DEN HÄR SPARFILEN KRÄVER UNLIMITED';
 
   @override
   String get gateSaveLead =>
-      'Sparfiler efter den gratis cykeln och Pro-kampanjer fortsätter med Pro. Inget går förlorat: sparfilen väntar precis som du lämnade den.';
+      'Sparfiler efter den gratis cykeln och Unlimited-kampanjer fortsätter med Unlimited. Inget går förlorat: sparfilen väntar precis som du lämnade den.';
 
   @override
   String get careerSaveLockedNote =>
-      'Pro krävs för att fortsätta den här sparfilen';
+      'Unlimited krävs för att fortsätta den här sparfilen';
 
   @override
   String get federationNaturalisation => 'NATURALISERING';
@@ -11795,7 +11795,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Vinn Världsmästerskapet';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19558,6 +19558,17 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Alla klassiska turneringar: spela också om världsmästerskapen 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 och 2010, med de riktiga lottningarna.';
+
+  @override
+  String get paywallUnlocksLabel => 'DET HÄR LÅSER UNLIMITED UPP';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Varje karriärcykel efter den gratis, så länge du vill fortsätta leda laget.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Alla kampanjer, även de med Unlimited, från den första genomgången till slutdomen.';
 
   @override
   String get editorClassicBlurb =>

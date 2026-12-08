@@ -25,12 +25,16 @@ import 'package:fnm/l10n/app_localizations.dart';
 class PremiumGateScreen extends ConsumerWidget {
   const PremiumGateScreen({this.fromSave = false, this.onResult, super.key});
 
-  /// Whether the manager arrived by opening a Pro-locked save (see
-  /// `save_lock.dart`), rather than at the end of the free cycle: the title
-  /// and lead then speak about the save.
+  /// Whether the manager arrived by opening a save locked behind Unlimited
+  /// (see `save_lock.dart`), rather than at the end of the free cycle: the
+  /// title and lead then speak about the save.
   final bool fromSave;
 
-  /// Called with the outcome (true: Pro is owned now) instead of popping.
+  /// The door this page is, for what the benefits lead with.
+  PaywallContext get reason =>
+      fromSave ? PaywallContext.save : PaywallContext.cycle;
+
+  /// Called with the outcome (true: Unlimited is owned now) instead of popping.
   /// Set when the gate is a route of its own rather than a pushed page.
   final ValueChanged<bool>? onResult;
 
@@ -113,7 +117,7 @@ class PremiumGateScreen extends ConsumerWidget {
                                 ),
                               ),
                               const SizedBox(height: AppSpacing.lg),
-                              const PaywallBenefits(iconSize: 22),
+                              PaywallBenefits(reason: reason, iconSize: 22),
                             ],
                           ),
                         ),

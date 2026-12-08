@@ -5976,22 +5976,22 @@ abstract class AppLocalizations {
   /// **'EXIT'**
   String get gateExit;
 
-  /// Premium gate title when the player opens a save that needs Pro (past the free cycle or a Pro campaign). All caps, short.
+  /// Premium gate title when the player opens a save that needs Unlimited (past the free cycle or an Unlimited campaign). All caps, short. Unlimited is the product name: write it as this language's paywall does.
   ///
   /// In en, this message translates to:
-  /// **'THIS SAVE NEEDS PRO'**
+  /// **'THIS SAVE NEEDS UNLIMITED'**
   String get gateSaveTitle;
 
-  /// Premium gate lead when the player opens a save that needs Pro: reassures that the save is kept unchanged.
+  /// Premium gate lead when the player opens a save that needs Unlimited: reassures that the save is kept unchanged. Unlimited is the product name: write it as this language's paywall does.
   ///
   /// In en, this message translates to:
-  /// **'Saves past the free cycle, and Pro campaigns, carry on with Pro. Nothing is lost: this save waits exactly as you left it.'**
+  /// **'Saves past the free cycle, and Unlimited campaigns, carry on with Unlimited. Nothing is lost: this save waits exactly as you left it.'**
   String get gateSaveLead;
 
-  /// Saves list and home continue card: one-line note under a save that cannot be opened without Pro (past the free cycle, or a Pro campaign). Short.
+  /// Saves list and home continue card: one-line note under a save that cannot be opened without Unlimited (past the free cycle, or an Unlimited campaign). Short.
   ///
   /// In en, this message translates to:
-  /// **'Pro needed to continue this save'**
+  /// **'Unlimited needed to continue this save'**
   String get careerSaveLockedNote;
 
   /// App-bar title on the naturalisation decision screen.
@@ -17899,7 +17899,7 @@ abstract class AppLocalizations {
   /// **'Start'**
   String get campaignStart;
 
-  /// Label of the Start button on a Pro-only campaign card while Unlimited is not owned; tapping it opens the paywall. Short: a button.
+  /// Label of the Start button on an Unlimited-only campaign card while Unlimited is not owned; tapping it opens the paywall. Short: a button.
   ///
   /// In en, this message translates to:
   /// **'Part of Unlimited'**
@@ -18205,10 +18205,10 @@ abstract class AppLocalizations {
   /// **'Win the World Championship'**
   String get campaignStars3Zanzibar;
 
-  /// Badge on a campaign that needs the full game (Pro).
+  /// Badge on a campaign that needs the Unlimited unlock: the screen-reader label of its padlock. The product name, written as on the Classic Cups badge.
   ///
   /// In en, this message translates to:
-  /// **'Pro'**
+  /// **'Unlimited'**
   String get campaignPro;
 
   /// Hub campaign card: one cycle of the continental championship. {cup} is its name, {year} its year, {status} how it went.
@@ -29665,11 +29665,29 @@ abstract class AppLocalizations {
   /// **'Golden goal in extra time'**
   String get classicRuleGoldenGoal;
 
-  /// Paywall benefit line: the Classic Cups editions that need Unlimited (1982, 1986, 1990, 2002, 2010).
+  /// Paywall benefit line: the Classic Cups editions that need Unlimited (1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002, 2010).
   ///
   /// In en, this message translates to:
   /// **'Every Classic Cup: replay the 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 and 2010 World Championships too, with their real draws.'**
   String get paywallBenefitClassicCups;
+
+  /// Paywall: the small monospace label above the list of what the Unlimited unlock gives. Written in capitals in the copy itself (not uppercased in code).
+  ///
+  /// In en, this message translates to:
+  /// **'WHAT UNLIMITED UNLOCKS'**
+  String get paywallUnlocksLabel;
+
+  /// Paywall benefit line, shown where no save is in hand (settings, Classic Cups, campaigns): careers go on past the one free four-year cycle. A sentence, not a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Every career cycle after the free one, for as long as you care to keep managing.'**
+  String get paywallBenefitCareer;
+
+  /// Paywall benefit line: every campaign is playable, including those that need Unlimited, from the opening brief to the verdict at the end. A sentence, not a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Every campaign, the Unlimited ones included, from the first brief to the final verdict.'**
+  String get paywallBenefitCampaigns;
 
   /// Editor section blurb for Classic Cups.
   ///

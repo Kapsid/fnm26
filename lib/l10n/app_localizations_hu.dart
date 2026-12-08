@@ -3494,14 +3494,14 @@ class AppLocalizationsHu extends AppLocalizations {
   String get gateExit => 'KILÉPÉS';
 
   @override
-  String get gateSaveTitle => 'EHHEZ A MENTÉSHEZ PRO KELL';
+  String get gateSaveTitle => 'EHHEZ A MENTÉSHEZ UNLIMITED KELL';
 
   @override
   String get gateSaveLead =>
-      'Az ingyenes cikluson túli mentések és a Pro kampányok Pro-val folytatódnak. Semmi sem vész el: a mentés pontosan úgy vár, ahogy hagytad.';
+      'Az ingyenes cikluson túli mentések és az Unlimited kampányok az Unlimiteddel folytatódnak. Semmi sem vész el: a mentés pontosan úgy vár, ahogy hagytad.';
 
   @override
-  String get careerSaveLockedNote => 'A mentés folytatásához Pro kell';
+  String get careerSaveLockedNote => 'A mentés folytatásához Unlimited kell';
 
   @override
   String get federationNaturalisation => 'HONOSÍTÁS';
@@ -11744,7 +11744,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Megnyerni a világbajnokságot';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19511,6 +19511,17 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Minden klasszikus torna: játszd újra az 1930-as, az 1958-as, az 1962-es, az 1970-es, az 1982-es, az 1986-os, az 1990-es, a 2002-es és a 2010-es világbajnokságot is, a valódi sorsolásokkal.';
+
+  @override
+  String get paywallUnlocksLabel => 'AMIT AZ UNLIMITED FELOLD';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Minden további karrierciklus az ingyenes után, ameddig csak kedved van irányítani.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Minden kampány, az Unlimited kampányokkal együtt, az első eligazítástól a végső ítéletig.';
 
   @override
   String get editorClassicBlurb =>

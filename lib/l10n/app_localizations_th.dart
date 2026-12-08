@@ -3437,14 +3437,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gateExit => 'ออก';
 
   @override
-  String get gateSaveTitle => 'เซฟนี้ต้องใช้ Pro';
+  String get gateSaveTitle => 'เซฟนี้ต้องใช้ Unlimited';
 
   @override
   String get gateSaveLead =>
-      'เซฟที่เลยรอบฟรีไปแล้วและแคมเปญ Pro จะเล่นต่อได้ด้วย Pro ไม่มีอะไรหายไป เซฟนี้ยังรอคุณอยู่เหมือนตอนที่คุณออกไป';
+      'เซฟที่เลยรอบฟรีไปแล้วและแคมเปญ Unlimited จะเล่นต่อได้ด้วย Unlimited ไม่มีอะไรหายไป เซฟนี้ยังรอคุณอยู่เหมือนตอนที่คุณออกไป';
 
   @override
-  String get careerSaveLockedNote => 'ต้องใช้ Pro เพื่อเล่นเซฟนี้ต่อ';
+  String get careerSaveLockedNote => 'ต้องใช้ Unlimited เพื่อเล่นเซฟนี้ต่อ';
 
   @override
   String get federationNaturalisation => 'การโอนสัญชาติ';
@@ -11578,7 +11578,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get campaignStars3Zanzibar => 'คว้าแชมป์ชิงแชมป์โลก';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19227,6 +19227,17 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'ทัวร์นาเมนต์คลาสสิกทุกรายการ: เล่นชิงแชมป์โลกปี 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 และ 2010 อีกครั้งด้วยผลจับสลากจริง';
+
+  @override
+  String get paywallUnlocksLabel => 'สิ่งที่ Unlimited ปลดล็อก';
+
+  @override
+  String get paywallBenefitCareer =>
+      'ทุกรอบของอาชีพหลังรอบฟรี เล่นต่อได้นานเท่าที่คุณอยากคุมทีม';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'ทุกแคมเปญ รวมถึงแคมเปญ Unlimited ตั้งแต่การบรีฟครั้งแรกจนถึงคำตัดสินสุดท้าย';
 
   @override
   String get editorClassicBlurb =>

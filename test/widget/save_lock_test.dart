@@ -19,6 +19,7 @@ import 'package:fnm/features/career/saves_screen.dart';
 import 'package:fnm/features/home/home_screen.dart';
 import 'package:fnm/features/hub/hub_screen.dart';
 import 'package:fnm/features/onboarding/tour_providers.dart';
+import 'package:fnm/features/paywall/paywall_sheet.dart';
 import 'package:fnm/features/paywall/premium_gate_screen.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -89,13 +90,27 @@ void main() {
 
     expect(find.byKey(SaveTile.lockedBadgeKey), findsOneWidget);
     expect(find.text(enL.careerSaveLockedNote), findsOneWidget);
+    // The product is called Unlimited, never "Pro".
+    expect(
+      find.text('Unlimited needed to continue this save'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byType(SaveTile));
     await settle(tester);
     expect(_uri(save).path, Routes.saveLocked);
     expect(find.byType(PremiumGateScreen), findsOneWidget);
     expect(find.text(enL.gateSaveTitle), findsOneWidget);
+    expect(find.text('THIS SAVE NEEDS UNLIMITED'), findsOneWidget);
     expect(find.text(enL.gateSaveLead), findsOneWidget);
+    // A save in hand: the wall leads with the career, and says the save
+    // carries on.
+    expect(
+      tester.widget<PremiumGateScreen>(find.byType(PremiumGateScreen)).reason,
+      PaywallContext.save,
+    );
+    expect(find.text(enL.paywallBenefitCarryOn), findsOneWidget);
+    expect(find.textContaining(RegExp(r'\bP[Rr][Oo]\b')), findsNothing);
 
     // Leaving the gate goes back to the list, with the save still on it.
     await tester.tap(find.byKey(PremiumGateScreen.exitKey));

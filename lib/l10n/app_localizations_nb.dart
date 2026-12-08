@@ -3517,15 +3517,15 @@ class AppLocalizationsNb extends AppLocalizations {
   String get gateExit => 'AVSLUTT';
 
   @override
-  String get gateSaveTitle => 'DENNE LAGRINGEN KREVER PRO';
+  String get gateSaveTitle => 'DENNE LAGRINGEN KREVER UNLIMITED';
 
   @override
   String get gateSaveLead =>
-      'Lagringer etter den gratis syklusen og Pro-kampanjer fortsetter med Pro. Ingenting går tapt: lagringen venter akkurat slik du forlot den.';
+      'Lagringer etter den gratis syklusen og Unlimited-kampanjer fortsetter med Unlimited. Ingenting går tapt: lagringen venter akkurat slik du forlot den.';
 
   @override
   String get careerSaveLockedNote =>
-      'Pro kreves for å fortsette denne lagringen';
+      'Unlimited kreves for å fortsette denne lagringen';
 
   @override
   String get federationNaturalisation => 'NATURALISERING';
@@ -11798,7 +11798,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Vinn Verdensmesterskapet';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19558,6 +19558,17 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Alle klassiske turneringer: spill også verdensmesterskapene i 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 og 2010 på nytt, med de ekte trekningene.';
+
+  @override
+  String get paywallUnlocksLabel => 'DETTE LÅSER UNLIMITED OPP';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Hver karrieresyklus etter den gratis, så lenge du har lyst til å fortsette.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Alle kampanjer, også de med Unlimited, fra den første briefingen til den endelige dommen.';
 
   @override
   String get editorClassicBlurb =>

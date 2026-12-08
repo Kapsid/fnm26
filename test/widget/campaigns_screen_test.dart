@@ -265,7 +265,7 @@ void main() {
     await tester.pump();
   });
 
-  testWidgets("a free manager: the lock on Pro tiles, and the brief's Start "
+  testWidgets("a free manager: the lock on Unlimited tiles, and the brief's Start "
       'says Part of Unlimited and opens the paywall, never a run', (
     tester,
   ) async {
@@ -278,15 +278,26 @@ void main() {
         matching: find.byKey(CampaignTile.proBadgeKey),
       );
       expect(badge, findsOneWidget, reason: id);
-      // A lock, not the word "Pro", which stays as its semantics label.
+      // A lock, not the word "Unlimited", which stays as its semantics
+      // label. The product is Unlimited: no "Pro" anywhere.
       expect(
         find.descendant(of: badge, matching: find.byIcon(Icons.lock)),
         findsOneWidget,
       );
       expect(
-        find.descendant(of: badge, matching: find.text('Pro')),
+        find.descendant(of: badge, matching: find.text('Unlimited')),
         findsNothing,
       );
+      expect(
+        find.descendant(
+          of: badge,
+          matching: find.byWidgetPredicate(
+            (w) => w is Semantics && w.properties.label == 'Unlimited',
+          ),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Pro'), findsNothing);
       expect(
         find.descendant(of: tile(id), matching: find.text('Free')),
         findsNothing,
@@ -313,6 +324,11 @@ void main() {
     await tester.tap(start);
     await settle(tester);
     expect(find.byType(PaywallSheet), findsOneWidget);
+    // Opened from a campaign, the sheet leads with the campaigns line.
+    expect(
+      tester.widget<PaywallSheet>(find.byType(PaywallSheet)).reason,
+      PaywallContext.campaign,
+    );
     final runs = await tester.runAsync(
       () => save.container.read(campaignRunsProvider.future),
     );

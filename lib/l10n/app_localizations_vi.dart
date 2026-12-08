@@ -3480,14 +3480,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get gateExit => 'THOÁT';
 
   @override
-  String get gateSaveTitle => 'BẢN LƯU NÀY CẦN PRO';
+  String get gateSaveTitle => 'BẢN LƯU NÀY CẦN UNLIMITED';
 
   @override
   String get gateSaveLead =>
-      'Các bản lưu đã qua chu kỳ miễn phí và các chiến dịch Pro sẽ tiếp tục với Pro. Không mất gì cả: bản lưu này vẫn chờ bạn đúng như lúc bạn rời đi.';
+      'Các bản lưu đã qua chu kỳ miễn phí và các chiến dịch Unlimited sẽ tiếp tục với Unlimited. Không mất gì cả: bản lưu này vẫn chờ bạn đúng như lúc bạn rời đi.';
 
   @override
-  String get careerSaveLockedNote => 'Cần Pro để chơi tiếp bản lưu này';
+  String get careerSaveLockedNote => 'Cần Unlimited để chơi tiếp bản lưu này';
 
   @override
   String get federationNaturalisation => 'NHẬP TỊCH';
@@ -11675,7 +11675,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Vô địch Giải vô địch thế giới';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19412,6 +19412,17 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Mọi giải đấu kinh điển: chơi lại cả các Giải vô địch thế giới 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 và 2010 với lễ bốc thăm thật.';
+
+  @override
+  String get paywallUnlocksLabel => 'NHỮNG GÌ UNLIMITED MỞ KHÓA';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Mọi chu kỳ sự nghiệp sau chu kỳ miễn phí, chừng nào bạn còn muốn dẫn dắt đội.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Mọi chiến dịch, kể cả các chiến dịch Unlimited, từ buổi giao nhiệm vụ đầu tiên đến phán quyết cuối cùng.';
 
   @override
   String get editorClassicBlurb =>

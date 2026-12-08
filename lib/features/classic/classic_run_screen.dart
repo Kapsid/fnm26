@@ -124,7 +124,8 @@ class ClassicRunScreen extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.md),
               FilledButton.icon(
-                onPressed: () => showPaywall(context),
+                onPressed: () =>
+                    showPaywall(context, reason: PaywallContext.classic),
                 icon: const Icon(Icons.lock_open_rounded),
                 label: Text(l.classicUnlimited),
               ),

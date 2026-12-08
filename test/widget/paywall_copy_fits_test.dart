@@ -16,37 +16,40 @@ import '../helpers/expect_whole.dart';
 void main() {
   for (final locale in [const Locale('en'), const Locale('cs')]) {
     for (final width in [320.0, 360.0, 400.0]) {
-      testWidgets(
-        '${locale.languageCode}: the benefits fit at ${width.toInt()}px',
-        (tester) async {
-          await tester.binding.setSurfaceSize(Size(width, 900));
-          addTearDown(() => tester.binding.setSurfaceSize(null));
+      for (final reason in PaywallContext.values) {
+        testWidgets(
+          '${locale.languageCode}: the ${reason.name} benefits fit at '
+          '${width.toInt()}px',
+          (tester) async {
+            await tester.binding.setSurfaceSize(Size(width, 900));
+            addTearDown(() => tester.binding.setSurfaceSize(null));
 
-          await tester.pumpWidget(
-            MaterialApp(
-              theme: AppTheme.theme,
-              locale: locale,
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
-              supportedLocales: AppLocalizations.supportedLocales,
-              home: const Scaffold(
-                body: SingleChildScrollView(
-                  child: Padding(
-                    padding: EdgeInsets.all(AppSpacing.marginMobile),
-                    child: PaywallBenefits(),
+            await tester.pumpWidget(
+              MaterialApp(
+                theme: AppTheme.theme,
+                locale: locale,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                home: Scaffold(
+                  body: SingleChildScrollView(
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.marginMobile),
+                      child: PaywallBenefits(reason: reason),
+                    ),
                   ),
                 ),
               ),
-            ),
-          );
-          await tester.pumpAndSettle();
+            );
+            await tester.pumpAndSettle();
 
-          expect(tester.takeException(), isNull);
-          expectNoBrokenWord(
-            find.byType(Text),
-            'a benefit line in ${locale.languageCode} at ${width.toInt()}px',
-          );
-        },
-      );
+            expect(tester.takeException(), isNull);
+            expectNoBrokenWord(
+              find.byType(Text),
+              'a benefit line in ${locale.languageCode} at ${width.toInt()}px',
+            );
+          },
+        );
+      }
     }
 
     testWidgets('${locale.languageCode}: the pitch says more than a label', (
@@ -61,7 +64,10 @@ void main() {
         l.paywallBenefitCarryOn,
         l.paywallBenefitClassicCups,
         l.paywallBenefitNoAds,
+        l.paywallBenefitCareer,
+        l.paywallBenefitCampaigns,
         l.gateLead,
+        l.gateSaveLead,
       ]) {
         expect(
           line.split(' ').length,

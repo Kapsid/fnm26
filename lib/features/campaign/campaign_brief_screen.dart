@@ -102,7 +102,7 @@ class _CampaignBriefScreenState extends ConsumerState<CampaignBriefScreen> {
     if (ProfanityFilter.isOffensive(_controller.text)) return;
     // A Pro campaign for a manager without Pro: the paywall, never a run.
     if (campaignNeedsPaywall(ref, def)) {
-      await showPaywall(context);
+      await showPaywall(context, reason: PaywallContext.campaign);
       return;
     }
     setState(() => _starting = true);

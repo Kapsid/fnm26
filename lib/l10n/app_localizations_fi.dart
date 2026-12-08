@@ -3536,14 +3536,15 @@ class AppLocalizationsFi extends AppLocalizations {
   String get gateExit => 'POISTU';
 
   @override
-  String get gateSaveTitle => 'TÄMÄ TALLENNUS VAATII PRON';
+  String get gateSaveTitle => 'TÄMÄ TALLENNUS VAATII UNLIMITEDIN';
 
   @override
   String get gateSaveLead =>
-      'Ilmaisen kauden jälkeiset tallennukset ja Pro-kampanjat jatkuvat Prolla. Mitään ei menetetä: tallennus odottaa juuri sellaisena kuin jätit sen.';
+      'Ilmaisen kauden jälkeiset tallennukset ja Unlimited-kampanjat jatkuvat Unlimitedillä. Mitään ei menetetä: tallennus odottaa juuri sellaisena kuin jätit sen.';
 
   @override
-  String get careerSaveLockedNote => 'Tallennuksen jatkaminen vaatii Pron';
+  String get careerSaveLockedNote =>
+      'Tallennuksen jatkaminen vaatii Unlimitedin';
 
   @override
   String get federationNaturalisation => 'KANSALAISTAMINEN';
@@ -11871,7 +11872,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Voita MM-kisat';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19640,6 +19641,17 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Kaikki klassikkoturnaukset: pelaa myös vuosien 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 ja 2010 MM-kisat uudelleen todellisilla arvonnoilla.';
+
+  @override
+  String get paywallUnlocksLabel => 'MITÄ UNLIMITED AVAA';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Jokainen urakausi ilmaisen jälkeen, niin kauan kuin haluat jatkaa valmentamista.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Jokainen kampanja, myös Unlimited-kampanjat, ensimmäisestä tehtävänannosta loppuarvioon asti.';
 
   @override
   String get editorClassicBlurb =>

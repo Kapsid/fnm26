@@ -3597,14 +3597,15 @@ class AppLocalizationsCs extends AppLocalizations {
   String get gateExit => 'ODEJÍT';
 
   @override
-  String get gateSaveTitle => 'TATO HRA VYŽADUJE PRO';
+  String get gateSaveTitle => 'TATO HRA VYŽADUJE NEOMEZENÉ FNM';
 
   @override
   String get gateSaveLead =>
-      'Hry za bezplatným cyklem a Pro kampaně pokračují s Pro. Nic se neztratí: hra na vás počká přesně tak, jak jste ji opustil.';
+      'Hry za bezplatným cyklem a kampaně neomezeného FNM pokračují s neomezeným FNM. Nic se neztratí: hra na vás počká přesně tak, jak jste ji opustil.';
 
   @override
-  String get careerSaveLockedNote => 'K pokračování v této hře potřebujete Pro';
+  String get careerSaveLockedNote =>
+      'K pokračování v této hře potřebujete neomezené FNM';
 
   @override
   String get federationNaturalisation => 'NATURALIZACE';
@@ -12166,7 +12167,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Vyhrát mistrovství světa';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19948,6 +19949,17 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Všechny klasické poháry: zahrajte si znovu i mistrovství světa 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 a 2010 se skutečnými losy.';
+
+  @override
+  String get paywallUnlocksLabel => 'CO ODEMKNE NEOMEZENÉ FNM';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Každý další cyklus kariéry po tom bezplatném, dokud vás bude trénování bavit.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Všechny kampaně včetně těch z neomezeného FNM, od prvního zadání až po závěrečný verdikt.';
 
   @override
   String get editorClassicBlurb =>

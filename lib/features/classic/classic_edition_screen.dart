@@ -198,7 +198,7 @@ class _EditionBody extends ConsumerWidget {
         AppCard(
           key: ClassicEditionScreen.lockedNoteKey,
           color: AppColors.warning.withValues(alpha: 0.08),
-          onTap: () => showPaywall(context),
+          onTap: () => showPaywall(context, reason: PaywallContext.classic),
           child: Row(
             children: [
               const Icon(Icons.lock_rounded, color: AppColors.warning),
@@ -218,7 +218,7 @@ class _EditionBody extends ConsumerWidget {
           style: FilledButton.styleFrom(
             minimumSize: const Size.fromHeight(AppSpacing.minHitArea),
           ),
-          onPressed: () => showPaywall(context),
+          onPressed: () => showPaywall(context, reason: PaywallContext.classic),
           icon: const Icon(Icons.lock_open_rounded),
           label: Text(l.classicUnlimited),
         ),
@@ -386,7 +386,8 @@ class _RunCard extends ConsumerWidget {
                   // A run of an Unlimited edition whose purchase has gone
                   // (refunded) waits for it: the paywall, not the run.
                   onPressed: classicRunLocked(ref, edition)
-                      ? () => showPaywall(context)
+                      ? () =>
+                            showPaywall(context, reason: PaywallContext.classic)
                       : () => context.go(
                           '${Routes.classicRun}?year=${edition.year}',
                         ),
@@ -542,7 +543,7 @@ class _NationSheetState extends ConsumerState<_NationSheet> {
   Future<void> _start() async {
     final edition = widget.edition;
     if (!edition.free && !ref.read(premiumUnlockedProvider)) {
-      await showPaywall(context);
+      await showPaywall(context, reason: PaywallContext.classic);
       return;
     }
     final existing = await ref.read(classicRunProvider(edition.year).future);

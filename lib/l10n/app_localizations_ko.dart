@@ -3385,14 +3385,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gateExit => '나가기';
 
   @override
-  String get gateSaveTitle => '이 저장 파일은 Pro가 필요합니다';
+  String get gateSaveTitle => '이 저장 파일은 무제한이 필요합니다';
 
   @override
   String get gateSaveLead =>
-      '무료 주기가 지난 저장 파일과 Pro 캠페인은 Pro로 계속할 수 있습니다. 잃는 것은 없습니다. 저장 파일은 떠날 때 그대로 남아 있습니다.';
+      '무료 주기가 지난 저장 파일과 무제한 캠페인은 무제한으로 계속할 수 있습니다. 잃는 것은 없습니다. 저장 파일은 떠날 때 그대로 남아 있습니다.';
 
   @override
-  String get careerSaveLockedNote => '이 저장 파일을 계속하려면 Pro가 필요합니다';
+  String get careerSaveLockedNote => '이 저장 파일을 계속하려면 무제한이 필요합니다';
 
   @override
   String get federationNaturalisation => '귀화';
@@ -11423,7 +11423,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get campaignStars3Zanzibar => '세계 선수권 우승';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -18917,6 +18917,17 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       '모든 클래식 컵: 1930년, 1958년, 1962년, 1970년, 1982년, 1986년, 1990년, 2002년, 2010년 세계 선수권도 실제 조 추첨 그대로 다시 플레이하세요.';
+
+  @override
+  String get paywallUnlocksLabel => '무제한으로 열리는 것';
+
+  @override
+  String get paywallBenefitCareer =>
+      '무료 주기 이후의 모든 커리어 주기를, 감독을 계속하고 싶은 만큼 즐길 수 있습니다.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      '무제한 캠페인을 포함한 모든 캠페인을 첫 브리핑부터 최종 판정까지 플레이할 수 있습니다.';
 
   @override
   String get editorClassicBlurb => '지난 모든 세계 선수권과 유럽 선수권의 대표팀: 전력, 유니폼, 선수.';

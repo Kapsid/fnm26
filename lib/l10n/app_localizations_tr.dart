@@ -3475,14 +3475,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gateExit => 'ÇIKIŞ';
 
   @override
-  String get gateSaveTitle => 'BU KAYIT PRO GEREKTİRİYOR';
+  String get gateSaveTitle => 'BU KAYIT UNLIMITED GEREKTİRİYOR';
 
   @override
   String get gateSaveLead =>
-      'Ücretsiz dönemi geçen kayıtlar ve Pro senaryoları Pro ile devam eder. Hiçbir şey kaybolmaz: bu kayıt seni bıraktığın gibi bekliyor.';
+      'Ücretsiz dönemi geçen kayıtlar ve Unlimited kampanyaları Unlimited ile devam eder. Hiçbir şey kaybolmaz: bu kayıt seni bıraktığın gibi bekliyor.';
 
   @override
-  String get careerSaveLockedNote => 'Bu kayda devam etmek için Pro gerekli';
+  String get careerSaveLockedNote =>
+      'Bu kayda devam etmek için Unlimited gerekli';
 
   @override
   String get federationNaturalisation => 'VATANDAŞLIĞA GEÇİRME';
@@ -11715,7 +11716,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Dünya Şampiyonası\'nı kazan';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19478,6 +19479,17 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Tüm klasik turnuvalar: 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 ve 2010 Dünya Şampiyonalarını da gerçek kuralarıyla yeniden oyna.';
+
+  @override
+  String get paywallUnlocksLabel => 'UNLIMITED\'IN AÇTIKLARI';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Ücretsiz dönemden sonraki her kariyer dönemi, teknik direktörlüğe devam etmek istediğin sürece.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Unlimited kampanyaları dahil tüm kampanyalar, ilk brifingden son karara kadar.';
 
   @override
   String get editorClassicBlurb =>

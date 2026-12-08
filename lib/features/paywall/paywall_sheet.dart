@@ -12,14 +12,22 @@ import 'package:fnm/features/paywall/paywall_parts.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 
+export 'package:fnm/features/paywall/paywall_parts.dart' show PaywallContext;
+
 /// Opens the premium paywall as a bottom sheet. Resolves once the sheet is
 /// dismissed; check [premiumUnlockedProvider] afterwards for the outcome.
-Future<void> showPaywall(BuildContext context) {
+///
+/// [reason] is the door it was opened from: the sheet leads with what that
+/// door was locked on (see [paywallBenefitsFor]).
+Future<void> showPaywall(
+  BuildContext context, {
+  PaywallContext reason = PaywallContext.general,
+}) {
   return showAdaptiveSheet<void>(
     context: context,
     backgroundColor: AppColors.surfaceContainer,
     isScrollControlled: true,
-    builder: (_) => const PaywallSheet(),
+    builder: (_) => PaywallSheet(reason: reason),
   );
 }
 
@@ -33,7 +41,10 @@ Future<void> showPaywall(BuildContext context) {
 /// the same widgets the gate page builds, so there is one wall with two
 /// doors rather than two walls telling different stories.
 class PaywallSheet extends ConsumerWidget {
-  const PaywallSheet({super.key});
+  const PaywallSheet({this.reason = PaywallContext.general, super.key});
+
+  /// Where the sheet was opened from.
+  final PaywallContext reason;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -44,7 +55,9 @@ class PaywallSheet extends ConsumerWidget {
       if (now && context.mounted) Navigator.of(context).pop();
     });
 
-    return Padding(
+    // Scrolls only once the words genuinely do not fit: a long language at a
+    // large text size on a small phone must not cost anybody the buttons.
+    return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.marginMobile,
         AppSpacing.lg,
@@ -73,7 +86,7 @@ class PaywallSheet extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          const PaywallBenefits(),
+          PaywallBenefits(reason: reason),
           const SizedBox(height: AppSpacing.lg),
           const PaywallActions(),
         ],

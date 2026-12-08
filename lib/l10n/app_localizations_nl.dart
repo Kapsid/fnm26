@@ -3541,14 +3541,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get gateExit => 'STOPPEN';
 
   @override
-  String get gateSaveTitle => 'DIT SPEL HEEFT PRO NODIG';
+  String get gateSaveTitle => 'DIT SPEL HEEFT UNLIMITED NODIG';
 
   @override
   String get gateSaveLead =>
-      'Spellen na de gratis cyclus en Pro-campagnes gaan verder met Pro. Er gaat niets verloren: dit spel wacht precies zoals je het achterliet.';
+      'Spellen na de gratis cyclus en Unlimited-campagnes gaan verder met Unlimited. Er gaat niets verloren: dit spel wacht precies zoals je het achterliet.';
 
   @override
-  String get careerSaveLockedNote => 'Pro nodig om dit spel voort te zetten';
+  String get careerSaveLockedNote =>
+      'Unlimited nodig om dit spel voort te zetten';
 
   @override
   String get federationNaturalisation => 'NATURALISATIE';
@@ -11863,7 +11864,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Win het Wereldkampioenschap';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19666,6 +19667,17 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Elk klassiek toernooi: speel ook de Wereldkampioenschappen van 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 en 2010 opnieuw, met hun echte lotingen.';
+
+  @override
+  String get paywallUnlocksLabel => 'WAT UNLIMITED ONTGRENDELT';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Elke carrièrecyclus na de gratis cyclus, zolang je zin hebt om door te gaan.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Alle campagnes, ook die van Unlimited, van de eerste briefing tot het eindoordeel.';
 
   @override
   String get editorClassicBlurb =>

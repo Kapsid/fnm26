@@ -3613,14 +3613,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gateExit => 'خروج';
 
   @override
-  String get gateSaveTitle => 'هذا الحفظ يحتاج إلى الإصدار الكامل';
+  String get gateSaveTitle => 'هذا الحفظ يحتاج إلى الإصدار غير المحدود';
 
   @override
   String get gateSaveLead =>
-      'ملفات الحفظ بعد الدورة المجانية، والحملات الخاصة بالإصدار الكامل، تستمر معه. لا شيء يضيع: هذا الحفظ ينتظرك تمامًا كما تركته.';
+      'ملفات الحفظ بعد الدورة المجانية، وحملات الإصدار غير المحدود، تستمر معه. لا شيء يضيع: هذا الحفظ ينتظرك تمامًا كما تركته.';
 
   @override
-  String get careerSaveLockedNote => 'يلزم الإصدار الكامل لمتابعة هذا الحفظ';
+  String get careerSaveLockedNote =>
+      'يلزم الإصدار غير المحدود لمتابعة هذا الحفظ';
 
   @override
   String get federationNaturalisation => 'التجنيس';
@@ -12020,7 +12021,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get campaignStars3Zanzibar => 'الفوز ببطولة العالم';
 
   @override
-  String get campaignPro => 'كاملة';
+  String get campaignPro => 'غير المحدود';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19887,6 +19888,17 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'كل الكؤوس الكلاسيكية: أعد خوض بطولات العالم 1930 و1958 و1962 و1970 و1982 و1986 و1990 و2002 و2010 أيضًا، بقرعاتها الحقيقية.';
+
+  @override
+  String get paywallUnlocksLabel => 'ما يفتحه الإصدار غير المحدود';
+
+  @override
+  String get paywallBenefitCareer =>
+      'كل دورة مهنية بعد الدورة المجانية، لأطول مدة تريد أن تواصل فيها الإدارة.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'كل الحملات، بما فيها حملات الإصدار غير المحدود، من الإحاطة الأولى حتى الحكم الأخير.';
 
   @override
   String get editorClassicBlurb =>

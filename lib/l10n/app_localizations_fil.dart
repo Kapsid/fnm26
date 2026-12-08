@@ -3502,15 +3502,15 @@ class AppLocalizationsFil extends AppLocalizations {
   String get gateExit => 'LUMABAS';
 
   @override
-  String get gateSaveTitle => 'KAILANGAN NG PRO ANG SAVE NA ITO';
+  String get gateSaveTitle => 'KAILANGAN NG UNLIMITED ANG SAVE NA ITO';
 
   @override
   String get gateSaveLead =>
-      'Ang mga save na lampas na sa libreng cycle, at ang mga Pro na kampanya, ay itinutuloy gamit ang Pro. Walang nawawala: naghihintay ang save na ito gaya ng iniwan mo.';
+      'Ang mga save na lampas na sa libreng cycle, at ang mga Unlimited na kampanya, ay itinutuloy gamit ang Unlimited. Walang nawawala: naghihintay ang save na ito gaya ng iniwan mo.';
 
   @override
   String get careerSaveLockedNote =>
-      'Kailangan ng Pro para ituloy ang save na ito';
+      'Kailangan ng Unlimited para ituloy ang save na ito';
 
   @override
   String get federationNaturalisation => 'NATURALISASYON';
@@ -11797,7 +11797,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Ipanalo ang Kampeonato ng Mundo';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19592,6 +19592,17 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Bawat klasikong torneo: laruin muli pati ang Kampeonato ng Mundo ng 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 at 2010, kasama ang tunay nilang mga draw.';
+
+  @override
+  String get paywallUnlocksLabel => 'ANG MGA BINUBUKSAN NG UNLIMITED';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Bawat career cycle pagkatapos ng libre, hangga\'t gusto mong magpatuloy sa pagma-manage.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Bawat kampanya, kasama ang mga Unlimited, mula sa unang briefing hanggang sa huling hatol.';
 
   @override
   String get editorClassicBlurb =>

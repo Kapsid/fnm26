@@ -3527,14 +3527,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gateExit => 'EXIT';
 
   @override
-  String get gateSaveTitle => 'THIS SAVE NEEDS PRO';
+  String get gateSaveTitle => 'THIS SAVE NEEDS UNLIMITED';
 
   @override
   String get gateSaveLead =>
-      'Saves past the free cycle, and Pro campaigns, carry on with Pro. Nothing is lost: this save waits exactly as you left it.';
+      'Saves past the free cycle, and Unlimited campaigns, carry on with Unlimited. Nothing is lost: this save waits exactly as you left it.';
 
   @override
-  String get careerSaveLockedNote => 'Pro needed to continue this save';
+  String get careerSaveLockedNote => 'Unlimited needed to continue this save';
 
   @override
   String get federationNaturalisation => 'NATURALISATION';
@@ -11826,7 +11826,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Win the World Championship';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19601,6 +19601,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Every Classic Cup: replay the 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 and 2010 World Championships too, with their real draws.';
+
+  @override
+  String get paywallUnlocksLabel => 'WHAT UNLIMITED UNLOCKS';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Every career cycle after the free one, for as long as you care to keep managing.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Every campaign, the Unlimited ones included, from the first brief to the final verdict.';
 
   @override
   String get editorClassicBlurb =>

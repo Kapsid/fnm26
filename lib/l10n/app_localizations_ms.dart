@@ -3493,15 +3493,15 @@ class AppLocalizationsMs extends AppLocalizations {
   String get gateExit => 'KELUAR';
 
   @override
-  String get gateSaveTitle => 'SIMPANAN INI MEMERLUKAN PRO';
+  String get gateSaveTitle => 'SIMPANAN INI MEMERLUKAN TANPA HAD';
 
   @override
   String get gateSaveLead =>
-      'Simpanan yang melepasi kitaran percuma, dan kempen Pro, diteruskan dengan Pro. Tiada apa yang hilang: simpanan ini menunggu tepat seperti yang anda tinggalkan.';
+      'Simpanan yang melepasi kitaran percuma, dan kempen Tanpa Had, diteruskan dengan Tanpa Had. Tiada apa yang hilang: simpanan ini menunggu tepat seperti yang anda tinggalkan.';
 
   @override
   String get careerSaveLockedNote =>
-      'Pro diperlukan untuk meneruskan simpanan ini';
+      'Tanpa Had diperlukan untuk meneruskan simpanan ini';
 
   @override
   String get federationNaturalisation => 'NATURALISASI';
@@ -11760,7 +11760,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Menangi Kejohanan Dunia';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19536,6 +19536,17 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Setiap kejohanan klasik: main semula juga Kejohanan Dunia 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 dan 2010, dengan cabutan undi sebenar.';
+
+  @override
+  String get paywallUnlocksLabel => 'APA YANG DIBUKA OLEH TANPA HAD';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Setiap kitaran kerjaya selepas kitaran percuma, selama mana anda mahu terus mengurus pasukan.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Semua kempen, termasuk kempen Tanpa Had, dari taklimat pertama hingga keputusan akhir.';
 
   @override
   String get editorClassicBlurb =>

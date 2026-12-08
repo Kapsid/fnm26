@@ -3594,14 +3594,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gateExit => 'ВЫЙТИ';
 
   @override
-  String get gateSaveTitle => 'ЭТОМУ СОХРАНЕНИЮ НУЖЕН PRO';
+  String get gateSaveTitle => 'ЭТОМУ СОХРАНЕНИЮ НУЖЕН UNLIMITED';
 
   @override
   String get gateSaveLead =>
-      'Сохранения после бесплатного цикла и кампании Pro продолжаются с Pro. Ничего не теряется: сохранение ждёт тебя ровно таким, каким ты его оставил.';
+      'Сохранения после бесплатного цикла и кампании Unlimited продолжаются с Unlimited. Ничего не теряется: сохранение ждёт тебя ровно таким, каким ты его оставил.';
 
   @override
-  String get careerSaveLockedNote => 'Для продолжения нужен Pro';
+  String get careerSaveLockedNote => 'Для продолжения нужен Unlimited';
 
   @override
   String get federationNaturalisation => 'НАТУРАЛИЗАЦИЯ';
@@ -11981,7 +11981,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Выиграть чемпионат мира';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19837,6 +19837,17 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Все классические кубки: переиграй также чемпионаты мира 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 и 2010 годов с их настоящими жеребьёвками.';
+
+  @override
+  String get paywallUnlocksLabel => 'ЧТО ОТКРЫВАЕТ UNLIMITED';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Каждый цикл карьеры после бесплатного, сколько бы ты ни хотел оставаться у руля.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Все кампании, включая кампании Unlimited, от первого брифинга до финального вердикта.';
 
   @override
   String get editorClassicBlurb =>

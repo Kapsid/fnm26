@@ -285,6 +285,16 @@ void main() {
     await tester.tap(find.byKey(ClassicEditionScreen.startKey));
     await settle(tester);
     expect(find.byType(PaywallSheet), findsOneWidget);
+    // Opened from Classic Cups: the editions line leads, and nothing talks
+    // about a save the manager may not have.
+    expect(
+      tester.widget<PaywallSheet>(find.byType(PaywallSheet)).reason,
+      PaywallContext.classic,
+    );
+    final l = lookupAppLocalizations(const Locale('en'));
+    expect(find.text(l.paywallBenefitClassicCups), findsOneWidget);
+    expect(find.text(l.paywallBenefitCampaigns), findsOneWidget);
+    expect(find.text(l.paywallBenefitCarryOn), findsNothing);
     final run = await tester.runAsync(
       () => save.container.read(classicStoreProvider).run(2010),
     );
@@ -354,6 +364,10 @@ void main() {
     await pumpRoute(tester, save, '${Routes.classicEdition}?year=1986');
     await tap(tester, find.byKey(ClassicEditionScreen.unlimitedKey));
     expect(find.byType(PaywallSheet), findsOneWidget);
+    expect(
+      tester.widget<PaywallSheet>(find.byType(PaywallSheet)).reason,
+      PaywallContext.classic,
+    );
   });
 
   testWidgets('with Unlimited no edition has the button', (tester) async {

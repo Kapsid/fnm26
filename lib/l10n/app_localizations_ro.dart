@@ -3578,15 +3578,15 @@ class AppLocalizationsRo extends AppLocalizations {
   String get gateExit => 'IEȘIȚI';
 
   @override
-  String get gateSaveTitle => 'ACEASTĂ SALVARE NECESITĂ PRO';
+  String get gateSaveTitle => 'ACEASTĂ SALVARE NECESITĂ UNLIMITED';
 
   @override
   String get gateSaveLead =>
-      'Salvările trecute de ciclul gratuit și campaniile Pro continuă cu Pro. Nu se pierde nimic: salvarea vă așteaptă exact cum ați lăsat-o.';
+      'Salvările trecute de ciclul gratuit și campaniile Unlimited continuă cu Unlimited. Nu se pierde nimic: salvarea vă așteaptă exact cum ați lăsat-o.';
 
   @override
   String get careerSaveLockedNote =>
-      'Aveți nevoie de Pro pentru a continua această salvare';
+      'Aveți nevoie de Unlimited pentru a continua această salvare';
 
   @override
   String get federationNaturalisation => 'NATURALIZARE';
@@ -12148,7 +12148,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get campaignStars3Zanzibar => 'Câștigarea Campionatului Mondial';
 
   @override
-  String get campaignPro => 'Pro';
+  String get campaignPro => 'Unlimited';
 
   @override
   String campaignProgressCup(String cup, String year, String status) {
@@ -19995,6 +19995,17 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get paywallBenefitClassicCups =>
       'Toate cupele clasice: rejoacă și Campionatele Mondiale din 1930, 1958, 1962, 1970, 1982, 1986, 1990, 2002 și 2010, cu tragerile lor la sorți reale.';
+
+  @override
+  String get paywallUnlocksLabel => 'CE DEBLOCHEAZĂ UNLIMITED';
+
+  @override
+  String get paywallBenefitCareer =>
+      'Fiecare ciclu de carieră după cel gratuit, cât timp doriți să antrenați în continuare.';
+
+  @override
+  String get paywallBenefitCampaigns =>
+      'Toate campaniile, inclusiv cele din Unlimited, de la primul briefing până la verdictul final.';
 
   @override
   String get editorClassicBlurb =>
