@@ -112,12 +112,15 @@ class SupporterService {
     await _loadSerials();
     await _loadLocal();
     if (_ref.read(supporterPackTestTogglesProvider)) return;
-    if (_certificateTrusted) await _decideAtLaunch();
+    // Listened to before the store is asked: the purchase stream is a
+    // broadcast stream, and a purchase delivered while nobody listens is
+    // neither granted nor acknowledged (see `EntitlementService.init`).
     try {
       _sub ??= _iap.purchaseStream.listen(_onPurchases);
     } on Object {
       // No store on this device: the Studio shows its tickets unpriced.
     }
+    if (_certificateTrusted) await _decideAtLaunch();
   }
 
   Future<void> _decideAtLaunch() async {
@@ -397,6 +400,18 @@ class SupporterService {
 
   Future<void> _onPurchases(List<PurchaseDetails> purchases) async {
     for (final p in purchases) {
+      // Play's cancelled or failed billing flow, carrying no purchase: an
+      // empty product id. Ours while a pack is being bought; skipped, it
+      // left the ticket pending until the app restarted.
+      if (p.productID.isEmpty && _buying != null) {
+        _buying = null;
+        if (p.status == PurchaseStatus.canceled) {
+          _setFlow(SupporterFlowState.idle);
+        } else if (p.status == PurchaseStatus.error) {
+          _fail(SupporterError.failed);
+        }
+        continue;
+      }
       // A retired ticket can still be restored: it grants its packs.
       if (SupporterProducts.packsOf(p.productID).isEmpty) continue;
       final pack = SupporterProducts.packOf(p.productID);

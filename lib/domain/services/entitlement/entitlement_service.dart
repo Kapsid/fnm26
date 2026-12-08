@@ -123,18 +123,23 @@ class EntitlementService {
       policy: _policy,
       integrity: _integrity,
     );
-    if (_certificateTrusted) await _decideAtLaunch();
-    // Only now does a `false` premium mean "not owned": saves past the free
-    // cycle may lock from here on (see [entitlementSettledProvider]). Set
-    // after the grant, never before it, so a paying player is never shown a
-    // padlock for the moment between the two.
-    _ref.read(entitlementSettledProvider.notifier).state = true;
+    // Listened to BEFORE the store is asked, not after. Play's purchase
+    // stream is a broadcast stream: a purchase it delivers while nobody is
+    // listening is gone, neither granted nor acknowledged in this session,
+    // and the store read below may take seconds (it times out at five). The
+    // certificate is decided by now, so nothing is honoured ahead of it.
     try {
       _sub ??= _iap.purchaseStream.listen(_onPurchases);
     } on Object {
       // No store on this device (or it refused to start). The game runs; the
       // paywall will simply report the store as unavailable.
     }
+    if (_certificateTrusted) await _decideAtLaunch();
+    // Only now does a `false` premium mean "not owned": saves past the free
+    // cycle may lock from here on (see [entitlementSettledProvider]). Set
+    // after the grant, never before it, so a paying player is never shown a
+    // padlock for the moment between the two.
+    _ref.read(entitlementSettledProvider.notifier).state = true;
     if (_recheck) {
       _recheck = false;
       try {
@@ -280,27 +285,49 @@ class EntitlementService {
 
   /// Starts the store purchase flow. Completion arrives via the purchase
   /// stream (see [_onPurchases]); returns false if the flow could not start.
+  ///
+  /// Every way it can fail ends the flow in [PurchaseFlowState.error]. A flow
+  /// left `loading` or `pending` disables both Buy and Restore on the paywall
+  /// for the rest of the session, and for a player whose payment has not
+  /// unlocked anything that is the one screen he needs.
   Future<bool> buy() async {
     _setFlow(PurchaseFlowState.loading);
-    final details = await product();
-    if (details == null) {
-      lastError =
-          storeDiagnostic ??
-          'The store is unavailable right now. Try again later.';
-      _setFlow(PurchaseFlowState.error);
-      return false;
+    final ProductDetails? details;
+    try {
+      details = await product();
+    } on Object {
+      return _failToStart(null);
     }
+    if (details == null) return _failToStart(storeDiagnostic);
     _setFlow(PurchaseFlowState.pending);
-    return _iap.buyNonConsumable(
-      purchaseParam: PurchaseParam(productDetails: details),
-    );
+    try {
+      final started = await _iap.buyNonConsumable(
+        purchaseParam: PurchaseParam(productDetails: details),
+      );
+      return started || _failToStart(null);
+    } on Object {
+      return _failToStart(null);
+    }
+  }
+
+  /// Ends a flow that could not start, with [reason] for the paywall.
+  bool _failToStart(String? reason) {
+    lastError =
+        reason ?? 'The store is unavailable right now. Try again later.';
+    _setFlow(PurchaseFlowState.error);
+    return false;
   }
 
   /// Asks the store to replay past purchases (reinstall / new device). The
   /// grant, if any, arrives via the purchase stream.
   Future<void> restore() async {
     _setFlow(PurchaseFlowState.pending);
-    await _iap.restorePurchases();
+    try {
+      await _iap.restorePurchases();
+    } on Object {
+      _failToStart(null);
+      return;
+    }
     // No purchases to replay ends the flow silently — reflect that instead of
     // spinning forever. A replayed purchase flips this to idle via _grant.
     Timer(const Duration(seconds: 8), () {
@@ -314,7 +341,22 @@ class EntitlementService {
 
   Future<void> _onPurchases(List<PurchaseDetails> purchases) async {
     for (final p in purchases) {
-      if (p.productID != kPremiumProductId) continue;
+      if (p.productID != kPremiumProductId) {
+        // Play reports a cancelled or failed billing flow that carries no
+        // purchase as one entry with an empty product id. While our flow is
+        // waiting that entry is ours: skipped, it left the paywall reading
+        // "Contacting the store" with Buy and Restore both off (an "already
+        // owned" answer to a second Buy included) until the app restarted.
+        if (p.productID.isEmpty && _flowBusy) {
+          if (p.status == PurchaseStatus.canceled) {
+            _setFlow(PurchaseFlowState.idle);
+          } else if (p.status == PurchaseStatus.error) {
+            lastError = p.error?.message ?? 'Purchase failed.';
+            _setFlow(PurchaseFlowState.error);
+          }
+        }
+        continue;
+      }
       switch (p.status) {
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
@@ -335,10 +377,22 @@ class EntitlementService {
       // Stores require every delivered purchase to be acknowledged, or they
       // refund it (Play) / redeliver it forever (StoreKit).
       if (p.pendingCompletePurchase) {
-        await _iap.completePurchase(p);
+        try {
+          await _iap.completePurchase(p);
+        } on Object {
+          // Redelivered (StoreKit) or acknowledged by the next launch's
+          // entitlement read (Play, see `ownedPlayProducts`). Thrown from
+          // here it skipped every purchase after it in the batch.
+        }
       }
     }
   }
+
+  /// Whether a purchase or restore this service started is still waiting.
+  bool get _flowBusy => switch (_ref.read(purchaseFlowProvider)) {
+    PurchaseFlowState.loading || PurchaseFlowState.pending => true,
+    _ => false,
+  };
 
   /// Whether a purchase the stream delivered may unlock this install: the
   /// certificate is ours, and a Play purchase carries Play's signature.

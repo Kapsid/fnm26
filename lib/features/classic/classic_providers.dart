@@ -340,6 +340,20 @@ final FutureProvider<List<ClassicHistoryEntry>> classicHistoryProvider =
 bool classicPlayable(WidgetRef ref, ClassicEdition edition) =>
     edition.free || ref.watch(premiumUnlockedProvider);
 
+/// Whether an unfinished run of [edition] may not be played on: an Unlimited
+/// edition, started while Unlimited was owned, which no longer is (a refund).
+///
+/// [ClassicPlayService.start] only guards the start, so a run begun before
+/// the refund used to resume and play to the final for nothing. Locked is not
+/// lost: the run stays, can be abandoned, and resumes the moment Unlimited is
+/// owned again. Not until the launch entitlement has settled, so a paying
+/// player is never padlocked while the store is still being asked (see
+/// [entitlementSettledProvider]).
+bool classicRunLocked(WidgetRef ref, ClassicEdition edition) =>
+    !edition.free &&
+    ref.watch(entitlementSettledProvider) &&
+    !ref.watch(premiumUnlockedProvider);
+
 /// Runs a Classic Cup from the screens: starts, plays and finishes it, and
 /// files the medals' record when it ends.
 class ClassicPlayService {

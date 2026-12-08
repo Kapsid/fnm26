@@ -383,8 +383,13 @@ class _RunCard extends ConsumerWidget {
               Expanded(
                 child: FilledButton(
                   key: ClassicEditionScreen.resumeKey,
-                  onPressed: () =>
-                      context.go('${Routes.classicRun}?year=${edition.year}'),
+                  // A run of an Unlimited edition whose purchase has gone
+                  // (refunded) waits for it: the paywall, not the run.
+                  onPressed: classicRunLocked(ref, edition)
+                      ? () => showPaywall(context)
+                      : () => context.go(
+                          '${Routes.classicRun}?year=${edition.year}',
+                        ),
                   child: Text(l.campaignResume),
                 ),
               ),

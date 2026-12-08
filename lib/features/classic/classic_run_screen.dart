@@ -29,6 +29,7 @@ import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_widgets.dart';
 import 'package:fnm/features/classic/scenes/classic_scene_view.dart';
+import 'package:fnm/features/paywall/paywall_sheet.dart';
 import 'package:fnm/features/tactics/tactics_screen.dart' show playstyleLabel;
 import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/bracket_tree.dart';
@@ -50,6 +51,10 @@ class ClassicRunScreen extends ConsumerWidget {
 
   static const Key playKey = Key('classic.play');
   static const Key noRunKey = Key('classic.noRun');
+
+  /// Shown in place of an unfinished run of an Unlimited edition once
+  /// Unlimited is no longer owned (see [classicRunLocked]).
+  static const Key lockedKey = Key('classic.runLocked');
   static const Key resultKey = Key('classic.result');
   static const Key groupsTabKey = Key('classic.tab.groups');
   static const Key tacticsTabKey = Key('classic.tab.tactics');
@@ -97,6 +102,33 @@ class ClassicRunScreen extends ConsumerWidget {
             l.classicNoRun,
             textAlign: TextAlign.center,
             style: AppTypography.bodyMedium,
+          ),
+        ),
+      );
+    } else if (!run.value!.finished && classicRunLocked(ref, edition)) {
+      // Unlimited refunded mid-run: the run waits, untouched, behind the
+      // wall. A finished run is history and stays open to read.
+      body = Center(
+        key: lockedKey,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.lock_rounded, color: AppColors.warning),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                l.classicLockedNote,
+                textAlign: TextAlign.center,
+                style: AppTypography.bodyMedium,
+              ),
+              const SizedBox(height: AppSpacing.md),
+              FilledButton.icon(
+                onPressed: () => showPaywall(context),
+                icon: const Icon(Icons.lock_open_rounded),
+                label: Text(l.classicUnlimited),
+              ),
+            ],
           ),
         ),
       );
