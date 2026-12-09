@@ -23,11 +23,8 @@ class DriftAbsenceRepository implements AbsenceRepository {
 
   static const String _insertSql =
       'INSERT INTO "player_absences" ("career_id", "player_id", "yellows", '
-      '"ban_matches", "injury_matches") VALUES (?, ?, ?, ?, ?)';
-
-  static const String _insertTeamSql =
-      'INSERT INTO "player_absences" ("career_id", "player_id", "yellows", '
-      '"ban_matches", "injury_matches", "team_id") VALUES (?, ?, ?, ?, ?, ?)';
+      '"ban_matches", "injury_matches", "ban_reason", "ban_competition", '
+      '"injury_length", "team_id") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)';
 
   @override
   Future<Map<int, PlayerAbsence>> forCareer(int careerId) async {
@@ -42,6 +39,11 @@ class DriftAbsenceRepository implements AbsenceRepository {
           yellowsCompetition: unpackYellows(r.yellows).competition,
           banMatches: r.banMatches,
           injuryMatches: r.injuryMatches,
+          banReason: r.banMatches > 0
+              ? BanReason.fromStored(r.banReason)
+              : BanReason.unknown,
+          banCompetition: r.banMatches > 0 ? r.banCompetition : 0,
+          injuryLength: r.injuryMatches > 0 ? r.injuryLength : 0,
         ),
     };
   }
@@ -68,6 +70,7 @@ class DriftAbsenceRepository implements AbsenceRepository {
         playerId: r.playerId,
         injuryMatches: r.injuryMatches,
         injuryTeam: r.teamId,
+        injuryLength: r.injuryLength,
       );
     }
     return out;
@@ -120,18 +123,17 @@ class DriftAbsenceRepository implements AbsenceRepository {
       await _db.batch((b) {
         for (final a in absences) {
           if (!a.isNotable) continue;
-          b.customStatement(
-            team == 0 ? _insertSql : _insertTeamSql,
-            [
-              careerId,
-              a.playerId,
-              packYellows(a),
-              a.banMatches,
-              a.injuryMatches,
-              if (team != 0) team,
-            ],
-            inserted,
-          );
+          b.customStatement(_insertSql, [
+            careerId,
+            a.playerId,
+            packYellows(a),
+            a.banMatches,
+            a.injuryMatches,
+            if (a.banMatches > 0) a.banReason.index else 0,
+            if (a.banMatches > 0) a.banCompetition else 0,
+            if (a.injuryMatches > 0) a.injuryLength else 0,
+            team,
+          ], inserted);
         }
       });
     });

@@ -22373,4 +22373,122 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'HLV của bạn';
+
+  @override
+  String get absenceReasonRed => 'Thẻ đỏ';
+
+  @override
+  String get absenceReasonSecondYellow => 'Thẻ vàng thứ hai';
+
+  @override
+  String get absenceReasonAccumulation => '3 thẻ vàng (tích lũy)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 thẻ vàng (tích lũy, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Chấn thương nhẹ';
+
+  @override
+  String get absenceInjuryModerate => 'Chấn thương vừa';
+
+  @override
+  String get absenceInjurySerious => 'Chấn thương nặng';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return 'gặp $opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Vắng: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Trở lại ở trận: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vắng $count trận chính thức kế tiếp',
+      one: 'Vắng trận chính thức kế tiếp',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count trận chưa có lịch',
+      one: '+1 trận chưa có lịch',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Trở lại ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nghỉ thêm $count trận',
+      one: 'Nghỉ thêm 1 trận',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Lý do';
+
+  @override
+  String get absenceSheetReturn => 'Trở lại';
+
+  @override
+  String get absenceYellowWarning => 'Thêm một thẻ vàng = treo giò';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Thêm một thẻ vàng = treo giò ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Tình trạng';
+
+  @override
+  String get absenceUnavailableTitle => 'Vắng mặt';
+
+  @override
+  String get absenceTapForDetails => 'Chạm để xem chi tiết';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'nhận thẻ vàng thứ ba ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'nhận thẻ vàng thứ ba';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches trận',
+      one: 'một trận',
+    );
+    return '$name $how và bị treo giò $_temp0.';
+  }
 }

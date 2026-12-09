@@ -34732,5 +34732,173 @@
   "studioManagerSampleName": "Your manager",
   "@studioManagerSampleName": {
     "description": "Studio, Manager tab: the name shown on the preview of the manager card (the Studio has no career, so no real name)."
+  },
+  "absenceReasonRed": "Red card",
+  "@absenceReasonRed": {
+    "description": "Why a player is suspended: a straight red card."
+  },
+  "absenceReasonSecondYellow": "Second yellow",
+  "@absenceReasonSecondYellow": {
+    "description": "Why a player is suspended: sent off for a second yellow card in one match."
+  },
+  "absenceReasonAccumulation": "3 yellow cards (accumulation)",
+  "@absenceReasonAccumulation": {
+    "description": "Why a player is suspended: his third yellow card in one competition (accumulation ban), competition unknown."
+  },
+  "absenceReasonAccumulationIn": "3 yellow cards (accumulation, {competition})",
+  "@absenceReasonAccumulationIn": {
+    "description": "Why a player is suspended: his third yellow card in {competition} (accumulation ban).",
+    "placeholders": {
+      "competition": {
+        "type": "String",
+        "example": "Qualifying"
+      }
+    }
+  },
+  "absenceInjuryMinor": "Minor injury",
+  "@absenceInjuryMinor": {
+    "description": "Injury severity: out for one match."
+  },
+  "absenceInjuryModerate": "Moderate injury",
+  "@absenceInjuryModerate": {
+    "description": "Injury severity: out for two or three matches."
+  },
+  "absenceInjurySerious": "Serious injury",
+  "@absenceInjurySerious": {
+    "description": "Injury severity: out for four matches or more."
+  },
+  "absenceVsDate": "vs {opponent} ({date})",
+  "@absenceVsDate": {
+    "description": "One match a player misses or comes back for: the opponent (a nation name or code, nominative) and its short date.",
+    "placeholders": {
+      "opponent": {
+        "type": "String",
+        "example": "Norway"
+      },
+      "date": {
+        "type": "String",
+        "example": "12 Mar"
+      }
+    }
+  },
+  "absenceMissesList": "Misses: {matches}",
+  "@absenceMissesList": {
+    "description": "The matches a suspended or injured player misses; {matches} is one or more absenceVsDate joined with commas.",
+    "placeholders": {
+      "matches": {
+        "type": "String",
+        "example": "vs Norway (25 Mar)"
+      }
+    }
+  },
+  "absenceBackForMatch": "Back for: {match}",
+  "@absenceBackForMatch": {
+    "description": "The first match a player is available again for; {match} is an absenceVsDate.",
+    "placeholders": {
+      "match": {
+        "type": "String",
+        "example": "vs Spain (6 Jun)"
+      }
+    }
+  },
+  "absenceMissesNextCompetitive": "{count, plural, =1{Misses the next competitive match} other{Misses the next {count} competitive matches}}",
+  "@absenceMissesNextCompetitive": {
+    "description": "A ban still to serve when no competitive match is scheduled yet.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "absenceMissesMore": "{count, plural, =1{+1 match not yet scheduled} other{+{count} matches not yet scheduled}}",
+  "@absenceMissesMore": {
+    "description": "After the scheduled matches a player misses: more he misses that are not on the calendar yet.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "absenceBackAround": "Back ~{date}",
+  "@absenceBackAround": {
+    "description": "When an injured player is expected back; {date} is a short date.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "12 Mar"
+      }
+    }
+  },
+  "absenceOutMatches": "{count, plural, =1{Out for 1 more match} other{Out for {count} more matches}}",
+  "@absenceOutMatches": {
+    "description": "An injury with no return match on the calendar yet: matches still to miss.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "absenceSheetReason": "Reason",
+  "@absenceSheetReason": {
+    "description": "Mono label in the absence details: why the player is out."
+  },
+  "absenceSheetReturn": "Return",
+  "@absenceSheetReturn": {
+    "description": "Mono label in the absence details: when the player is back."
+  },
+  "absenceYellowWarning": "One more yellow = ban",
+  "@absenceYellowWarning": {
+    "description": "Warning on a player with two yellow cards in a competition: one more and he is suspended."
+  },
+  "absenceYellowWarningIn": "One more yellow = ban ({competition})",
+  "@absenceYellowWarningIn": {
+    "description": "Warning on a player with two yellow cards in {competition}: one more and he is suspended.",
+    "placeholders": {
+      "competition": {
+        "type": "String",
+        "example": "Qualifying"
+      }
+    }
+  },
+  "absenceAvailabilityTitle": "Availability",
+  "@absenceAvailabilityTitle": {
+    "description": "Player page: the block saying why he is out and when he is back."
+  },
+  "absenceUnavailableTitle": "Unavailable",
+  "@absenceUnavailableTitle": {
+    "description": "Match preview: the card listing the players who are suspended or injured."
+  },
+  "absenceTapForDetails": "Tap for details",
+  "@absenceTapForDetails": {
+    "description": "Tooltip on an absence badge: tap it to see why the player is out and when he is back."
+  },
+  "hubBanHowAccumulation": "picked up a third yellow card ({competition})",
+  "@hubBanHowAccumulation": {
+    "description": "Inbox: how a player earned a ban, read into hubBanBodyReason after his name: his third booking in {competition}.",
+    "placeholders": {
+      "competition": {
+        "type": "String",
+        "example": "Qualifying"
+      }
+    }
+  },
+  "hubBanHowAccumulationPlain": "picked up a third yellow card",
+  "@hubBanHowAccumulationPlain": {
+    "description": "Inbox: how a player earned a ban, read into hubBanBodyReason after his name: his third booking (competition unknown)."
+  },
+  "hubBanBodyReason": "{name} {how} and is banned for {matches, plural, =1{one match} other{{matches} matches}}.",
+  "@hubBanBodyReason": {
+    "description": "Inbox: a new suspension. {how} is one of the hubBanHow* strings. The matches he misses follow it.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "how": {
+        "type": "String"
+      },
+      "matches": {
+        "type": "int"
+      }
+    }
   }
 }

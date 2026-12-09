@@ -22728,4 +22728,122 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'Votre sélectionneur';
+
+  @override
+  String get absenceReasonRed => 'Carton rouge';
+
+  @override
+  String get absenceReasonSecondYellow => 'Second avertissement';
+
+  @override
+  String get absenceReasonAccumulation => '3 cartons jaunes (cumul)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 cartons jaunes (cumul, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Blessure légère';
+
+  @override
+  String get absenceInjuryModerate => 'Blessure moyenne';
+
+  @override
+  String get absenceInjurySerious => 'Blessure grave';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return 'contre $opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Absent : $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'De retour pour : $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Manque les $count prochains matchs officiels',
+      one: 'Manque le prochain match officiel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count matchs pas encore programmés',
+      one: '+1 match pas encore programmé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Retour ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Absent encore $count matchs',
+      one: 'Absent encore 1 match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Motif';
+
+  @override
+  String get absenceSheetReturn => 'Retour';
+
+  @override
+  String get absenceYellowWarning => 'Encore un jaune = suspension';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Encore un jaune = suspension ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Disponibilité';
+
+  @override
+  String get absenceUnavailableTitle => 'Indisponibles';
+
+  @override
+  String get absenceTapForDetails => 'Touchez pour les détails';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'a reçu un troisième carton jaune ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'a reçu un troisième carton jaune';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches matchs',
+      one: 'un match',
+    );
+    return '$name $how et est suspendu pour $_temp0.';
+  }
 }

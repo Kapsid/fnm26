@@ -22426,4 +22426,122 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'आपका मैनेजर';
+
+  @override
+  String get absenceReasonRed => 'रेड कार्ड';
+
+  @override
+  String get absenceReasonSecondYellow => 'दूसरा येलो';
+
+  @override
+  String get absenceReasonAccumulation => '3 येलो कार्ड (संचय)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 येलो कार्ड (संचय, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'मामूली चोट';
+
+  @override
+  String get absenceInjuryModerate => 'मध्यम चोट';
+
+  @override
+  String get absenceInjurySerious => 'गंभीर चोट';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return '$opponent के ख़िलाफ़ ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'बाहर रहेगा: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'वापसी: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'अगले $count प्रतिस्पर्धी मैच नहीं खेलेगा',
+      one: 'अगला प्रतिस्पर्धी मैच नहीं खेलेगा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count मैच अभी तय नहीं',
+      one: '+1 मैच अभी तय नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'वापसी ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count और मैच बाहर',
+      one: '1 और मैच बाहर',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'कारण';
+
+  @override
+  String get absenceSheetReturn => 'वापसी';
+
+  @override
+  String get absenceYellowWarning => 'एक और येलो = प्रतिबंध';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'एक और येलो = प्रतिबंध ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'उपलब्धता';
+
+  @override
+  String get absenceUnavailableTitle => 'अनुपलब्ध';
+
+  @override
+  String get absenceTapForDetails => 'विवरण के लिए टैप करें';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'को तीसरा येलो कार्ड मिला ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'को तीसरा येलो कार्ड मिला';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches मैचों',
+      one: 'एक मैच',
+    );
+    return '$name $how और $_temp0 के लिए प्रतिबंधित है।';
+  }
 }

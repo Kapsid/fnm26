@@ -22913,4 +22913,126 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'Váš trenér';
+
+  @override
+  String get absenceReasonRed => 'Červená karta';
+
+  @override
+  String get absenceReasonSecondYellow => 'Druhá žlutá';
+
+  @override
+  String get absenceReasonAccumulation => '3 žluté karty (akumulace)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 žluté karty (akumulace, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Lehké zranění';
+
+  @override
+  String get absenceInjuryModerate => 'Středně těžké zranění';
+
+  @override
+  String get absenceInjurySerious => 'Těžké zranění';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return '$opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Chybí: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Zpět na zápas: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Chybí v příštích $count soutěžních zápasech',
+      few: 'Chybí v příštích $count soutěžních zápasech',
+      one: 'Chybí v příštím soutěžním zápase',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count zápasů zatím bez termínu',
+      few: '+$count zápasy zatím bez termínu',
+      one: '+1 zápas zatím bez termínu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Zpět ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Chybí ještě $count zápasů',
+      few: 'Chybí ještě $count zápasy',
+      one: 'Chybí ještě 1 zápas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Důvod';
+
+  @override
+  String get absenceSheetReturn => 'Návrat';
+
+  @override
+  String get absenceYellowWarning => 'Ještě jedna žlutá = stop';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Ještě jedna žlutá = stop ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Dostupnost';
+
+  @override
+  String get absenceUnavailableTitle => 'Chybí';
+
+  @override
+  String get absenceTapForDetails => 'Klepnutím zobrazíte podrobnosti';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'dostal třetí žlutou kartu ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'dostal třetí žlutou kartu';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches zápasů',
+      few: '$matches zápasy',
+      one: 'jeden zápas',
+    );
+    return '$name $how a má stop na $_temp0.';
+  }
 }

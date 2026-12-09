@@ -34515,6 +34515,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your manager'**
   String get studioManagerSampleName;
+
+  /// Why a player is suspended: a straight red card.
+  ///
+  /// In en, this message translates to:
+  /// **'Red card'**
+  String get absenceReasonRed;
+
+  /// Why a player is suspended: sent off for a second yellow card in one match.
+  ///
+  /// In en, this message translates to:
+  /// **'Second yellow'**
+  String get absenceReasonSecondYellow;
+
+  /// Why a player is suspended: his third yellow card in one competition (accumulation ban), competition unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'3 yellow cards (accumulation)'**
+  String get absenceReasonAccumulation;
+
+  /// Why a player is suspended: his third yellow card in {competition} (accumulation ban).
+  ///
+  /// In en, this message translates to:
+  /// **'3 yellow cards (accumulation, {competition})'**
+  String absenceReasonAccumulationIn(String competition);
+
+  /// Injury severity: out for one match.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor injury'**
+  String get absenceInjuryMinor;
+
+  /// Injury severity: out for two or three matches.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate injury'**
+  String get absenceInjuryModerate;
+
+  /// Injury severity: out for four matches or more.
+  ///
+  /// In en, this message translates to:
+  /// **'Serious injury'**
+  String get absenceInjurySerious;
+
+  /// One match a player misses or comes back for: the opponent (a nation name or code, nominative) and its short date.
+  ///
+  /// In en, this message translates to:
+  /// **'vs {opponent} ({date})'**
+  String absenceVsDate(String opponent, String date);
+
+  /// The matches a suspended or injured player misses; {matches} is one or more absenceVsDate joined with commas.
+  ///
+  /// In en, this message translates to:
+  /// **'Misses: {matches}'**
+  String absenceMissesList(String matches);
+
+  /// The first match a player is available again for; {match} is an absenceVsDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Back for: {match}'**
+  String absenceBackForMatch(String match);
+
+  /// A ban still to serve when no competitive match is scheduled yet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Misses the next competitive match} other{Misses the next {count} competitive matches}}'**
+  String absenceMissesNextCompetitive(int count);
+
+  /// After the scheduled matches a player misses: more he misses that are not on the calendar yet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{+1 match not yet scheduled} other{+{count} matches not yet scheduled}}'**
+  String absenceMissesMore(int count);
+
+  /// When an injured player is expected back; {date} is a short date.
+  ///
+  /// In en, this message translates to:
+  /// **'Back ~{date}'**
+  String absenceBackAround(String date);
+
+  /// An injury with no return match on the calendar yet: matches still to miss.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Out for 1 more match} other{Out for {count} more matches}}'**
+  String absenceOutMatches(int count);
+
+  /// Mono label in the absence details: why the player is out.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get absenceSheetReason;
+
+  /// Mono label in the absence details: when the player is back.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get absenceSheetReturn;
+
+  /// Warning on a player with two yellow cards in a competition: one more and he is suspended.
+  ///
+  /// In en, this message translates to:
+  /// **'One more yellow = ban'**
+  String get absenceYellowWarning;
+
+  /// Warning on a player with two yellow cards in {competition}: one more and he is suspended.
+  ///
+  /// In en, this message translates to:
+  /// **'One more yellow = ban ({competition})'**
+  String absenceYellowWarningIn(String competition);
+
+  /// Player page: the block saying why he is out and when he is back.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability'**
+  String get absenceAvailabilityTitle;
+
+  /// Match preview: the card listing the players who are suspended or injured.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get absenceUnavailableTitle;
+
+  /// Tooltip on an absence badge: tap it to see why the player is out and when he is back.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap for details'**
+  String get absenceTapForDetails;
+
+  /// Inbox: how a player earned a ban, read into hubBanBodyReason after his name: his third booking in {competition}.
+  ///
+  /// In en, this message translates to:
+  /// **'picked up a third yellow card ({competition})'**
+  String hubBanHowAccumulation(String competition);
+
+  /// Inbox: how a player earned a ban, read into hubBanBodyReason after his name: his third booking (competition unknown).
+  ///
+  /// In en, this message translates to:
+  /// **'picked up a third yellow card'**
+  String get hubBanHowAccumulationPlain;
+
+  /// Inbox: a new suspension. {how} is one of the hubBanHow* strings. The matches he misses follow it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {how} and is banned for {matches, plural, =1{one match} other{{matches} matches}}.'**
+  String hubBanBodyReason(String name, String how, int matches);
 }
 
 class _AppLocalizationsDelegate

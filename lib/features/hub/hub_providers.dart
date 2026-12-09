@@ -86,6 +86,7 @@ import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/press/playoff_draw_note.dart';
 import 'package:fnm/domain/services/ranking/elo.dart';
 import 'package:fnm/domain/services/ranking/world_position.dart';
+import 'package:fnm/domain/services/squad/absence_outlook.dart';
 import 'package:fnm/domain/services/squad/friendly_rotation.dart';
 import 'package:fnm/domain/services/squad/nomination.dart';
 import 'package:fnm/domain/services/stats/spot_lines.dart';
@@ -1201,7 +1202,8 @@ class SeasonService implements LiveMatchSeason {
   /// handed, so the career-wide map is narrowed to this nation's own players
   /// first. Handing it the whole world would tick a game off every suspension
   /// on the planet every time any match anywhere was played.
-  Future<Map<int, PlayerAbsence>> _applyDiscipline({
+  Future<({Map<int, PlayerAbsence> before, Map<int, PlayerAbsence> after})>
+  _applyDiscipline({
     required int careerId,
     required int nationId,
     required List<MatchEvent> events,
@@ -1218,11 +1220,12 @@ class SeasonService implements LiveMatchSeason {
       }
     }
     final mine = {for (final p in await _pool(nationId)) p.id};
+    final before = {
+      for (final e in all.entries)
+        if (mine.contains(e.key)) e.key: e.value,
+    };
     final after = Discipline.applyMatch(
-      before: {
-        for (final e in all.entries)
-          if (mine.contains(e.key)) e.key: e.value,
-      },
+      before: before,
       events: events,
       nationId: nationId,
       rng: rng,
@@ -1233,7 +1236,162 @@ class SeasonService implements LiveMatchSeason {
     all
       ..removeWhere((id, _) => mine.contains(id))
       ..addAll(after);
-    return after;
+    return (before: before, after: after);
+  }
+
+  /// Tells the manager about the bans and knocks [f] just gave his side,
+  /// so neither comes as a silent surprise at the next selection: WHY (the
+  /// straight red, the second booking, the third booking in a competition)
+  /// and WHICH matches he misses or is back for.
+  ///
+  /// A ban is found by what the match added, not by a red card in
+  /// [events]: an accumulation ban has no red card behind it, and was never
+  /// announced at all, which is how a tester came to read "suspended after
+  /// one match, and he didn't get a red card" as a bug. [before] is the
+  /// side's standing going into the match, [after] coming out of it.
+  ///
+  /// Nothing for a ban served out quietly: its end is on every badge, and a
+  /// note per man per match would bury the news that matters.
+  Future<void> _fileAbsenceNews({
+    required int careerId,
+    required Fixture f,
+    required int nationId,
+    required List<MatchEvent> events,
+    required Map<int, PlayerAbsence> before,
+    required Map<int, PlayerAbsence> after,
+  }) async {
+    final competitive = f.round != Rounds.friendly;
+    final names = <int, String>{
+      for (final e in events)
+        if (e.teamNationId == nationId) e.playerId: e.playerName,
+    };
+    final injured = {
+      for (final e in events)
+        if (e.teamNationId == nationId && e.type == MatchEventType.injury)
+          e.playerId,
+    };
+    final banned = <int>[];
+    for (final e in after.entries) {
+      final was = before[e.key]?.banMatches ?? 0;
+      final served = competitive ? (was - 1).clamp(0, 99) : was;
+      if (e.value.banMatches > served && names.containsKey(e.key)) {
+        banned.add(e.key);
+      }
+    }
+    if (banned.isEmpty && injured.isEmpty) return;
+    final upcoming = [
+      for (final x in await _comp.fixturesForNation(careerId, nationId))
+        if (!x.hasResult && x.id != f.id) x,
+    ];
+    final nations = await _nationsById(careerId);
+    final competitions = await _comp.competitionNames(careerId);
+    MsgPart vs(Fixture x) => MsgText(MsgKey.absenceVsDate, [
+      nations[AbsenceOutlooks.opponentOf(x, nationId)]?.name ?? '?',
+      MsgDate(x.date),
+    ]);
+    final year = f.date.year;
+    for (final id in banned) {
+      final a = after[id]!;
+      final was = before[id]?.banMatches ?? 0;
+      final added = a.banMatches - (competitive ? (was - 1).clamp(0, 99) : was);
+      final earnedIn = competitions[f.competitionId];
+      final MsgPart how = switch (a.banReason) {
+        BanReason.secondYellow => const MsgText(MsgKey.hubBanHowSecondYellow),
+        BanReason.accumulation =>
+          earnedIn == null
+              ? const MsgText(MsgKey.hubBanHowAccumulationPlain)
+              : MsgText(MsgKey.hubBanHowAccumulation, [MsgComp(earnedIn)]),
+        _ when added >= 3 => const MsgText(MsgKey.hubBanHowViolent),
+        _ => const MsgText(MsgKey.hubBanHowRed),
+      };
+      final MsgPart reason = switch (a.banReason) {
+        BanReason.secondYellow => const MsgText(
+          MsgKey.absenceReasonSecondYellow,
+        ),
+        BanReason.accumulation =>
+          earnedIn == null
+              ? const MsgText(MsgKey.absenceReasonAccumulation)
+              : MsgText(MsgKey.absenceReasonAccumulationIn, [
+                  MsgComp(earnedIn),
+                ]),
+        _ => const MsgText(MsgKey.absenceReasonRed),
+      };
+      final ban = AbsenceOutlooks.banFixtures(upcoming, a.banMatches);
+      final MsgPart misses = ban.matches.isEmpty
+          ? MsgText(MsgKey.absenceMissesNextCompetitive, [ban.unscheduled])
+          : MsgJoin([
+              MsgText(MsgKey.absenceMissesList, [
+                MsgJoin([
+                  for (final x in ban.matches) vs(x),
+                ], separator: ', '),
+              ]),
+              if (ban.unscheduled > 0) ...[
+                ' ',
+                MsgText(MsgKey.absenceMissesMore, [ban.unscheduled]),
+              ],
+            ]);
+      await _comp.addTextMessage(
+        l: _l,
+        careerId: careerId,
+        dedupKey: 'ban:${f.id}:$id',
+        category: 'discipline',
+        title: MsgJoin([
+          MsgText(MsgKey.hubBanTitle, [names[id]]),
+          ' · ',
+          reason,
+        ]),
+        body: MsgJoin([
+          MsgText(MsgKey.hubBanBodyReason, [names[id], how, added]),
+          ' ',
+          misses,
+          '.',
+        ]),
+        year: year,
+      );
+    }
+    for (final id in injured) {
+      final a = after[id];
+      final out = a?.injuryMatches ?? 1;
+      final o = a == null
+          ? null
+          : AbsenceOutlooks.forAbsence(
+              a.copyWith(banMatches: 0),
+              upcoming: upcoming,
+              from: f.date,
+              nationId: nationId,
+            );
+      final back = o?.back;
+      final severity = switch (InjurySeverity.ofLength(a?.injuryLength ?? 0)) {
+        InjurySeverity.minor => MsgKey.absenceInjuryMinor,
+        InjurySeverity.moderate => MsgKey.absenceInjuryModerate,
+        InjurySeverity.serious => MsgKey.absenceInjurySerious,
+        InjurySeverity.unknown => null,
+      };
+      await _comp.addTextMessage(
+        l: _l,
+        careerId: careerId,
+        dedupKey: 'inj:${f.id}:$id',
+        category: 'injury',
+        title: MsgJoin([
+          MsgText(MsgKey.hubInjuryTitle, [names[id]]),
+          if (severity != null) ...[' · ', MsgText(severity)],
+        ]),
+        body: MsgJoin([
+          MsgText(MsgKey.hubInjuryBody, [names[id], out]),
+          if (back != null) ...[
+            ' ',
+            MsgText(MsgKey.absenceBackForMatch, [
+              MsgText(MsgKey.absenceVsDate, [
+                nations[back.opponentId]?.name ?? '?',
+                MsgDate(back.date),
+              ]),
+            ]),
+            '.',
+          ],
+        ]),
+        year: year,
+      );
+    }
   }
 
   /// Loads (seeding if needed) the ranking points for [careerId].
@@ -1796,6 +1954,7 @@ class SeasonService implements LiveMatchSeason {
           for (final g in goals) g.playerId,
       ],
       rngSeed: rngSeed,
+      managerNationId: play.managers ? career.nationId : null,
     );
     // One of HIS matches, skipped rather than played: it drills (and reads)
     // his side exactly as playing it would have. Recorded after the result,
@@ -2326,6 +2485,7 @@ class SeasonService implements LiveMatchSeason {
     required int awayStrength,
     required List<int> scorers,
     required int rngSeed,
+    int? managerNationId,
   }) async {
     if (homeXi.isEmpty || awayXi.isEmpty) return;
     final goalsByPlayer = <int, int>{};
@@ -2400,7 +2560,7 @@ class SeasonService implements LiveMatchSeason {
     // Both sides' cards and knocks, through the same rules the manager's own
     // squad lives under — so a rival really can lose its striker to a ban.
     for (final nationId in [f.homeNationId, f.awayNationId]) {
-      await _applyDiscipline(
+      final d = await _applyDiscipline(
         careerId: f.careerId,
         nationId: nationId,
         events: detail.events,
@@ -2409,6 +2569,19 @@ class SeasonService implements LiveMatchSeason {
         competitionId: f.competitionId,
         wipeYellows: Rounds.wipesYellows(f.round),
       );
+      // His own match, skipped: its bans and knocks are his news as much
+      // as a played one's. They used to arrive unannounced, a red card
+      // included, and a man was simply "suspended" at the next selection.
+      if (nationId == managerNationId) {
+        await _fileAbsenceNews(
+          careerId: f.careerId,
+          f: f,
+          nationId: nationId,
+          events: detail.events,
+          before: d.before,
+          after: d.after,
+        );
+      }
     }
   }
 
@@ -3761,6 +3934,14 @@ class SeasonService implements LiveMatchSeason {
   }) async {
     final career = await _careers.byId(careerId);
     if (career == null) return;
+    // A fixture whose result is already stored is not played a second time.
+    // The commit is queued, never dropped ([_exclusive]), so a second commit
+    // of the same match (a Continue that ran twice, the world's catch-up
+    // having played it meanwhile) booked every card of it again: a man
+    // cautioned once was on two, and a third booking in the next game
+    // banned him for what the manager saw as one yellow.
+    final mine = await _comp.fixturesForNation(careerId, career.nationId);
+    if (mine.any((f) => f.id == fixture.id && f.hasResult)) return;
     // Before this match's transfer windows are read (see
     // CareerService.settleClubs).
     await _ref.read(careerServiceProvider).settleClubs(careerId);
@@ -3910,7 +4091,7 @@ class SeasonService implements LiveMatchSeason {
     // knocks (players who sat this one out have now served a game). Scoped to
     // the two sides that played it — the rest of the world carries absences
     // too, and they are not served by a game they had no part in.
-    var after = await _applyDiscipline(
+    final discipline = await _applyDiscipline(
       careerId: careerId,
       nationId: career.nationId,
       events: result.events,
@@ -3919,6 +4100,7 @@ class SeasonService implements LiveMatchSeason {
       competitionId: fixture.competitionId,
       wipeYellows: Rounds.wipesYellows(fixture.round),
     );
+    var after = discipline.after;
     // …and the opponent's. The world's catch-up leaves this fixture to him,
     // so nothing else applies it: the opponent's banned man sat the match out
     // (the live screen does not field him) but never served it, and stayed
@@ -3960,44 +4142,16 @@ class SeasonService implements LiveMatchSeason {
     }
 
     // Notify the manager of new suspensions and knocks from this match, so a
-    // ban or injury never comes as a silent surprise next selection.
-    final discYear = fixture.date.year;
-    final competitive = fixture.round != Rounds.friendly;
-    for (final e in result.events) {
-      if (e.teamNationId != career.nationId) continue;
-      if (e.type == MatchEventType.redCard && competitive) {
-        final ban = after[e.playerId]?.banMatches ?? 1;
-        // How he went is a phrase inside the sentence, so it is stored as one
-        // rather than as words: see `core/util/message_text.dart`.
-        final how = MsgText(
-          e.secondYellow
-              ? MsgKey.hubBanHowSecondYellow
-              : ban >= 3
-              ? MsgKey.hubBanHowViolent
-              : MsgKey.hubBanHowRed,
-        );
-        await _comp.addTextMessage(
-          l: _l,
-          careerId: careerId,
-          dedupKey: 'ban:${fixture.id}:${e.playerId}',
-          category: 'discipline',
-          title: MsgText(MsgKey.hubBanTitle, [e.playerName]),
-          body: MsgText(MsgKey.hubBanBody, [e.playerName, how, ban]),
-          year: discYear,
-        );
-      } else if (e.type == MatchEventType.injury) {
-        final out = after[e.playerId]?.injuryMatches ?? 1;
-        await _comp.addTextMessage(
-          l: _l,
-          careerId: careerId,
-          dedupKey: 'inj:${fixture.id}:${e.playerId}',
-          category: 'injury',
-          title: MsgText(MsgKey.hubInjuryTitle, [e.playerName]),
-          body: MsgText(MsgKey.hubInjuryBody, [e.playerName, out]),
-          year: discYear,
-        );
-      }
-    }
+    // ban or injury never comes as a silent surprise next selection: why,
+    // and which matches it costs.
+    await _fileAbsenceNews(
+      careerId: careerId,
+      f: fixture,
+      nationId: career.nationId,
+      events: result.events,
+      before: discipline.before,
+      after: after,
+    );
 
     // Persist every player's full stat line for this fixture (both teams),
     // powering match history, career aggregates and all-time records.

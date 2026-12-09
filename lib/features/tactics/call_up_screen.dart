@@ -30,6 +30,7 @@ import 'package:fnm/features/player/player_detail_screen.dart'
     show PlayerTraitGlyphs;
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/squad/camp_scandal_providers.dart';
+import 'package:fnm/features/tactics/absence_details.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/age_cap_banner.dart';
 import 'package:fnm/features/tactics/call_up_advice_sheet.dart';
@@ -919,6 +920,9 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
     int saveSeed = 0,
   }) {
     final l = AppLocalizations.of(context);
+    final warnings =
+        ref.watch(yellowWarningsProvider(widget.careerId)).valueOrNull ??
+        const <int, String?>{};
     final position = _positionFor(pool, category);
     final players =
         pool
@@ -954,6 +958,8 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
                 selected: selected.contains(p.id),
                 absence: absences[p.id],
                 outlook: outlooks[p.id],
+                yellowWarning: warnings.containsKey(p.id),
+                yellowCompetition: warnings[p.id],
                 condition: condition[p.id],
                 coverage: coverage,
                 saveSeed: saveSeed,
@@ -1175,7 +1181,13 @@ class _PlayerToggle extends StatelessWidget {
     this.outlook,
     this.condition,
     this.coverage = 1,
+    this.yellowWarning = false,
+    this.yellowCompetition,
   });
+
+  /// One booking from a ban ("one more yellow = ban"), and in what.
+  final bool yellowWarning;
+  final String? yellowCompetition;
 
   final Player player;
   final bool selected;
@@ -1202,7 +1214,7 @@ class _PlayerToggle extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final out = outlook;
     final reason = out != null
-        ? absenceLabel(l, out)
+        ? absenceLabel(context, out)
         : absenceShortLabel(l, absence);
     final isInjury = (absence?.injuryMatches ?? 0) > 0;
     // What this absence costs THIS squad. A three-game ban is a different
@@ -1283,6 +1295,9 @@ class _PlayerToggle extends StatelessWidget {
               color: AppColors.onSurfaceVariant,
             ),
           ),
+          // One booking from a ban: on this line, which wraps, not beside
+          // the name, which on a narrow phone has no room to spare.
+          if (yellowWarning) YellowWarningMark(competition: yellowCompetition),
           // A LINE OF ITS OWN. Sharing a run with the age and value left the
           // badge roughly a hundred and forty pixels on a 400px phone, which
           // is under what "Suspended · 1 game" needs — so the one thing on the
@@ -1294,7 +1309,16 @@ class _PlayerToggle extends StatelessWidget {
               width: double.infinity,
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: _AbsenceBadge(reason: reason, isInjury: isInjury),
+                child: _AbsenceBadge(
+                  reason: reason,
+                  isInjury: isInjury,
+                  onOpen: () => showAbsenceDetails(
+                    context,
+                    name: player.name,
+                    outlook: out,
+                    absence: absence,
+                  ),
+                ),
               ),
             ),
           // How much of THIS camp he actually misses. Only worth saying when
@@ -1405,10 +1429,18 @@ class _FatigueTag extends StatelessWidget {
 }
 
 class _AbsenceBadge extends StatelessWidget {
-  const _AbsenceBadge({required this.reason, required this.isInjury});
+  const _AbsenceBadge({
+    required this.reason,
+    required this.isInjury,
+    this.onOpen,
+  });
 
   final String reason;
   final bool isInjury;
+
+  /// Opens the whole story (the reason, every match he misses, the one he
+  /// is back for), which a narrow row cuts short.
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -1418,7 +1450,7 @@ class _AbsenceBadge extends StatelessWidget {
     // the icon gap were taking 28 of them — enough that "Suspended · 1 game"
     // came up half a pixel short and ellipsised the word the badge exists to
     // say. Trimmed to what still reads as a chip.
-    return Container(
+    final chip = Container(
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.16),
@@ -1445,6 +1477,19 @@ class _AbsenceBadge extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+    final open = onOpen;
+    if (open == null) return chip;
+    return Semantics(
+      button: true,
+      hint: AppLocalizations.of(context).absenceTapForDetails,
+      child: GestureDetector(
+        key: AbsenceBadge.tapKey,
+        behavior: HitTestBehavior.opaque,
+        onTap: open,
+        onLongPress: open,
+        child: chip,
       ),
     );
   }

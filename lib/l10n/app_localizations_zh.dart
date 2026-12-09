@@ -21722,4 +21722,122 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => '你的主帅';
+
+  @override
+  String get absenceReasonRed => '红牌';
+
+  @override
+  String get absenceReasonSecondYellow => '两黄变一红';
+
+  @override
+  String get absenceReasonAccumulation => '累计3张黄牌';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '累计3张黄牌（$competition）';
+  }
+
+  @override
+  String get absenceInjuryMinor => '轻伤';
+
+  @override
+  String get absenceInjuryModerate => '中度伤';
+
+  @override
+  String get absenceInjurySerious => '重伤';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return '对阵$opponent（$date）';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return '缺席：$matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return '复出：$match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '缺席接下来$count场正式比赛',
+      one: '缺席下一场正式比赛',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count场比赛尚未排期',
+      one: '+1场比赛尚未排期',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return '预计$date复出';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '还将缺席$count场',
+      one: '还将缺席1场',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => '原因';
+
+  @override
+  String get absenceSheetReturn => '复出';
+
+  @override
+  String get absenceYellowWarning => '再吃一张黄牌即停赛';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return '再吃一张黄牌即停赛（$competition）';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => '出场状态';
+
+  @override
+  String get absenceUnavailableTitle => '无法出场';
+
+  @override
+  String get absenceTapForDetails => '点击查看详情';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return '累计第三张黄牌（$competition）';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => '累计第三张黄牌';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches场',
+      one: '一场',
+    );
+    return '$name$how，停赛$_temp0。';
+  }
 }

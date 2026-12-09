@@ -22472,4 +22472,122 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'A kapitányod';
+
+  @override
+  String get absenceReasonRed => 'Piros lap';
+
+  @override
+  String get absenceReasonSecondYellow => 'Második sárga';
+
+  @override
+  String get absenceReasonAccumulation => '3 sárga lap (halmozás)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 sárga lap (halmozás, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Könnyű sérülés';
+
+  @override
+  String get absenceInjuryModerate => 'Közepes sérülés';
+
+  @override
+  String get absenceInjurySerious => 'Súlyos sérülés';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return '$opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Kihagyja: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Visszatér: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kihagyja a következő $count tétmeccset',
+      one: 'Kihagyja a következő tétmeccset',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count meccs, még nincs kiírva',
+      one: '+1 meccs, még nincs kiírva',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Visszatér ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Még $count meccset kihagy',
+      one: 'Még 1 meccset kihagy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Ok';
+
+  @override
+  String get absenceSheetReturn => 'Visszatérés';
+
+  @override
+  String get absenceYellowWarning => 'Még egy sárga = eltiltás';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Még egy sárga = eltiltás ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Bevethetőség';
+
+  @override
+  String get absenceUnavailableTitle => 'Nem bevethetők';
+
+  @override
+  String get absenceTapForDetails => 'Koppints a részletekért';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'megkapta harmadik sárga lapját ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'megkapta harmadik sárga lapját';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches meccsre',
+      one: 'egy meccsre',
+    );
+    return '$name $how, és $_temp0 eltiltották.';
+  }
 }

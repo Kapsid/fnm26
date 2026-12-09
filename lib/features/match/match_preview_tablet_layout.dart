@@ -124,6 +124,10 @@ class _MatchPreviewTabletLayout extends ConsumerWidget {
                             p.xiHeader(),
                             const SizedBox(height: AppSpacing.sm),
                             p.xiCard(),
+                            if (p.career) ...[
+                              const SizedBox(height: AppSpacing.lg),
+                              p.unavailable(),
+                            ],
                           ],
                         ),
                       ),

@@ -17,6 +17,7 @@ import 'package:fnm/domain/services/squad/absence_outlook.dart';
 import 'package:fnm/domain/services/squad/condition.dart';
 import 'package:fnm/features/player/player_detail_screen.dart'
     show PlayerTraitGlyphs;
+import 'package:fnm/features/tactics/absence_details.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart';
 import 'package:fnm/features/tactics/condition_mark.dart';
@@ -114,20 +115,29 @@ class _SquadTabletLayoutState extends ConsumerState<SquadTabletLayout> {
   AppLocalizations? _setsL;
   NationSquadData? _setsData;
   Map<int, AbsenceOutlook>? _setsOutlooks;
+  Map<int, String?>? _setsWarnings;
   List<GridColumnSet<NationSquadRow>> _sets = const [];
 
   List<GridColumnSet<NationSquadRow>> _setsFor(
     AppLocalizations l,
     NationSquadData data,
     Map<int, AbsenceOutlook> outlooks,
+    Map<int, String?> warnings,
   ) {
     if (_setsL != l ||
         !identical(_setsData, data) ||
-        !identical(_setsOutlooks, outlooks)) {
+        !identical(_setsOutlooks, outlooks) ||
+        !identical(_setsWarnings, warnings)) {
       _setsL = l;
       _setsData = data;
       _setsOutlooks = outlooks;
-      _sets = squadColumnSets(l, outlooks: outlooks, saveSeed: data.saveSeed);
+      _setsWarnings = warnings;
+      _sets = squadColumnSets(
+        l,
+        outlooks: outlooks,
+        warnings: warnings,
+        saveSeed: data.saveSeed,
+      );
     }
     return _sets;
   }
@@ -146,6 +156,9 @@ class _SquadTabletLayoutState extends ConsumerState<SquadTabletLayout> {
     final outlooks =
         ref.watch(absenceOutlookProvider(widget.careerId)).valueOrNull ??
         const <int, AbsenceOutlook>{};
+    final warnings =
+        ref.watch(yellowWarningsProvider(widget.careerId)).valueOrNull ??
+        const <int, String?>{};
     return Scaffold(
       key: SquadTabletLayout.layoutKey,
       body: dataAsync.when(
@@ -155,7 +168,7 @@ class _SquadTabletLayoutState extends ConsumerState<SquadTabletLayout> {
         data: (data) {
           if (data == null) return Center(child: Text(l.tacticsNoSquad));
           final rows = _rowsFor(data);
-          final sets = _setsFor(l, data, outlooks);
+          final sets = _setsFor(l, data, outlooks, warnings);
           return Padding(
             padding: const EdgeInsets.all(AppSpacing.md),
             child: PanelBox(
@@ -255,6 +268,7 @@ List<GridColumnSet<NationSquadRow>> squadColumnSets(
   AppLocalizations l, {
   required Map<int, AbsenceOutlook> outlooks,
   required int saveSeed,
+  Map<int, String?> warnings = const {},
 }) {
   // Every header in capitals: the strings arrive in mixed case ("POS" and
   // "CLUB" beside "Name" and "Age"), and the table reads as one only when
@@ -295,6 +309,12 @@ List<GridColumnSet<NationSquadRow>> squadColumnSets(
         // The name takes most of the room, the marks what is left: an even
         // split cut names short beside an empty half.
         Flexible(flex: 4, child: Text(r.player.name)),
+        // One booking from a ban.
+        if (warnings.containsKey(r.player.id))
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 6),
+            child: YellowWarningMark(competition: warnings[r.player.id]),
+          ),
         // Shrinks rather than overflows when the name column is squeezed.
         Flexible(
           child: FittedBox(
@@ -369,12 +389,24 @@ List<GridColumnSet<NationSquadRow>> squadColumnSets(
     cell: (r) {
       if (r.absence?.isAvailable ?? true) return const SizedBox.shrink();
       final injured = (r.absence?.injuryMatches ?? 0) > 0;
-      return Text(
-        switch (outlooks[r.player.id]) {
-          final o? => absenceLabel(l, o),
-          _ => absenceShortLabel(l, r.absence) ?? l.tacticsOut,
-        },
-        style: TextStyle(color: injured ? AppColors.warning : AppColors.error),
+      final outlook = outlooks[r.player.id];
+      // The reason and the way back, cut short in a narrow column and
+      // whole on a tap.
+      return Builder(
+        builder: (context) => AbsenceBadge(
+          text: switch (outlook) {
+            final o? => absenceLabel(context, o),
+            _ => absenceShortLabel(l, r.absence) ?? l.tacticsOut,
+          },
+          injured: injured,
+          style: TextStyle(color: absenceColor(injured: injured)),
+          onOpen: () => showAbsenceDetails(
+            context,
+            name: r.player.name,
+            outlook: outlook,
+            absence: r.absence,
+          ),
+        ),
       );
     },
   );

@@ -22652,4 +22652,122 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'Ο προπονητής σου';
+
+  @override
+  String get absenceReasonRed => 'Κόκκινη κάρτα';
+
+  @override
+  String get absenceReasonSecondYellow => 'Δεύτερη κίτρινη';
+
+  @override
+  String get absenceReasonAccumulation => '3 κίτρινες κάρτες (συσσώρευση)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 κίτρινες κάρτες (συσσώρευση, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Ελαφρύς τραυματισμός';
+
+  @override
+  String get absenceInjuryModerate => 'Μέτριος τραυματισμός';
+
+  @override
+  String get absenceInjurySerious => 'Σοβαρός τραυματισμός';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return 'με $opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Χάνει: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Επιστρέφει για: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Χάνει τους επόμενους $count επίσημους αγώνες',
+      one: 'Χάνει τον επόμενο επίσημο αγώνα',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count αγώνες χωρίς ημερομηνία ακόμη',
+      one: '+1 αγώνας χωρίς ημερομηνία ακόμη',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Επιστροφή ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Εκτός για $count ακόμη αγώνες',
+      one: 'Εκτός για 1 ακόμη αγώνα',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Αιτία';
+
+  @override
+  String get absenceSheetReturn => 'Επιστροφή';
+
+  @override
+  String get absenceYellowWarning => 'Μία ακόμη κίτρινη = τιμωρία';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Μία ακόμη κίτρινη = τιμωρία ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Διαθεσιμότητα';
+
+  @override
+  String get absenceUnavailableTitle => 'Μη διαθέσιμοι';
+
+  @override
+  String get absenceTapForDetails => 'Πατήστε για λεπτομέρειες';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'είδε την τρίτη κίτρινη κάρτα ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'είδε την τρίτη κίτρινη κάρτα';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches αγώνες',
+      one: 'έναν αγώνα',
+    );
+    return 'Ο $name $how και τιμωρείται για $_temp0.';
+  }
 }

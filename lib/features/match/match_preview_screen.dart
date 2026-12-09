@@ -19,13 +19,16 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/match/match_engine.dart' show MatchTeam;
+import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/match/stadium/kick_off.dart';
 import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/domain/services/match/strength_factors.dart';
 import 'package:fnm/domain/services/nation/nation_identity.dart';
 import 'package:fnm/domain/services/rating/overall_rating.dart';
+import 'package:fnm/domain/services/squad/absence_outlook.dart';
 import 'package:fnm/domain/services/tactics/position_fit.dart';
 import 'package:fnm/features/federation/career_pool.dart';
 import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart';
@@ -43,7 +46,10 @@ import 'package:fnm/features/player/player_detail_screen.dart'
     show PlayerTraitGlyphs;
 import 'package:fnm/features/records/head_to_head_providers.dart';
 import 'package:fnm/features/squad/youth_identity.dart';
+import 'package:fnm/features/tactics/absence_details.dart';
+import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
+import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/features/tournaments/wc_host_theme.dart';
 import 'package:fnm/features/world_managers/manager_row.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
@@ -222,6 +228,10 @@ class MatchPreviewScreen extends ConsumerWidget {
               p.xiHeader(),
               const SizedBox(height: AppSpacing.sm),
               p.xiCard(),
+              if (p.career) ...[
+                const SizedBox(height: AppSpacing.lg),
+                p.unavailable(),
+              ],
               const SizedBox(height: AppSpacing.xl),
             ],
           );
@@ -510,22 +520,44 @@ class _PreviewParts {
   Widget xiCard() {
     final xi = team.xi;
     final positions = team.positions;
-    return AppCard(
-      padding: const EdgeInsets.symmetric(
-        vertical: AppSpacing.sm,
-        horizontal: AppSpacing.md,
-      ),
-      child: Column(
-        children: [
-          for (var i = 0; i < xi.length; i++)
-            _XiRow(
-              player: xi[i],
-              slot: i < positions.length ? positions[i] : xi[i].position,
-            ),
-        ],
-      ),
+    // A starter one booking from a ban in THIS competition wears the
+    // warning: a booking here costs him the next match. A friendly books
+    // nobody toward anything, and a tally from another competition is
+    // safe here.
+    return Consumer(
+      builder: (context, ref, _) {
+        final tallies = !career || fixture.round == Rounds.friendly
+            ? const <int, ({int competitionId, String? competition})>{}
+            : ref.watch(yellowTalliesProvider(careerId)).valueOrNull ??
+                  const <int, ({int competitionId, String? competition})>{};
+        bool warned(int id) => switch (tallies[id]) {
+          final t? =>
+            t.competitionId == 0 || t.competitionId == fixture.competitionId,
+          _ => false,
+        };
+        return AppCard(
+          padding: const EdgeInsets.symmetric(
+            vertical: AppSpacing.sm,
+            horizontal: AppSpacing.md,
+          ),
+          child: Column(
+            children: [
+              for (var i = 0; i < xi.length; i++)
+                _XiRow(
+                  player: xi[i],
+                  slot: i < positions.length ? positions[i] : xi[i].position,
+                  yellowWarning: warned(xi[i].id),
+                  yellowCompetition: tallies[xi[i].id]?.competition,
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
+
+  /// Who in the squad cannot play this one, why, and when each is back.
+  Widget unavailable() => MatchUnavailableCard(careerId: careerId);
 }
 
 /// The opponent briefing: head to head and the scouting report as two tabs of
@@ -1248,11 +1280,156 @@ class _Side extends StatelessWidget {
 
 /// One starting-XI row: the slot the player fills, their name and rating, with
 /// a colour cue when they're fielded out of position.
+/// The match preview's list of the manager's men who cannot play: each
+/// with why (the card or the knock) and the way back, a tap away from every
+/// match he misses ([showAbsenceDetails]). Nothing when everybody is fit.
+class MatchUnavailableCard extends ConsumerWidget {
+  const MatchUnavailableCard({required this.careerId, super.key});
+
+  final int careerId;
+
+  static const Key cardKey = Key('matchPreview.unavailable');
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final data = ref.watch(squadDataProvider(careerId)).valueOrNull;
+    if (data == null) return const SizedBox.shrink();
+    final outlooks =
+        ref.watch(absenceOutlookProvider(careerId)).valueOrNull ??
+        const <int, AbsenceOutlook>{};
+    // The squad he named; the whole pool while none is named.
+    final squad = data.callUps.isEmpty
+        ? data.pool
+        : [
+            for (final p in data.pool)
+              if (data.callUps.contains(p.id)) p,
+          ];
+    final out = [
+      for (final p in squad)
+        if (!(data.absences[p.id]?.isAvailable ?? true)) p,
+    ]..sort((a, b) => b.overall.compareTo(a.overall));
+    if (out.isEmpty) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    return Column(
+      key: cardKey,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l.absenceUnavailableTitle,
+          style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        AppCard(
+          padding: const EdgeInsets.symmetric(
+            vertical: AppSpacing.sm,
+            horizontal: AppSpacing.md,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final p in out)
+                _UnavailableRow(
+                  player: p,
+                  absence: data.absences[p.id]!,
+                  outlook: outlooks[p.id],
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// One man out: his place and name, and under them the reason and the way
+/// back on a line of their own, so a phone row has room for the date.
+class _UnavailableRow extends StatelessWidget {
+  const _UnavailableRow({
+    required this.player,
+    required this.absence,
+    required this.outlook,
+  });
+
+  final Player player;
+  final PlayerAbsence absence;
+  final AbsenceOutlook? outlook;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final injured = absence.injuryMatches > 0;
+    void open() => showAbsenceDetails(
+      context,
+      name: player.name,
+      outlook: outlook,
+      absence: absence,
+    );
+    return InkWell(
+      onTap: open,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 34,
+              child: Text(
+                player.position.label,
+                style: AppTypography.labelSmall.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    player.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.bodyMedium.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                  AbsenceBadge(
+                    text: switch (outlook) {
+                      final o? => absenceLabel(context, o),
+                      _ => absenceShortLabel(l, absence) ?? l.tacticsOut,
+                    },
+                    injured: injured,
+                    onOpen: open,
+                  ),
+                ],
+              ),
+            ),
+            const Icon(
+              Icons.chevron_right,
+              size: 16,
+              color: AppColors.onSurfaceVariant,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _XiRow extends StatelessWidget {
-  const _XiRow({required this.player, required this.slot});
+  const _XiRow({
+    required this.player,
+    required this.slot,
+    this.yellowWarning = false,
+    this.yellowCompetition,
+  });
 
   final Player player;
   final PlayerPosition slot;
+
+  /// One booking from a ban in this match's competition.
+  final bool yellowWarning;
+  final String? yellowCompetition;
 
   @override
   Widget build(BuildContext context) {
@@ -1292,6 +1469,10 @@ class _XiRow extends StatelessWidget {
               style: AppTypography.bodyMedium,
             ),
           ),
+          if (yellowWarning) ...[
+            YellowWarningMark(competition: yellowCompetition),
+            const SizedBox(width: AppSpacing.sm),
+          ],
           Text(
             '${player.overall}',
             style: AppTypography.labelMedium.copyWith(

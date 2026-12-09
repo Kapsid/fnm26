@@ -8718,6 +8718,42 @@ class $PlayerAbsencesTable extends PlayerAbsences
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _banReasonMeta = const VerificationMeta(
+    'banReason',
+  );
+  @override
+  late final GeneratedColumn<int> banReason = GeneratedColumn<int>(
+    'ban_reason',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _banCompetitionMeta = const VerificationMeta(
+    'banCompetition',
+  );
+  @override
+  late final GeneratedColumn<int> banCompetition = GeneratedColumn<int>(
+    'ban_competition',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _injuryLengthMeta = const VerificationMeta(
+    'injuryLength',
+  );
+  @override
+  late final GeneratedColumn<int> injuryLength = GeneratedColumn<int>(
+    'injury_length',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     careerId,
@@ -8726,6 +8762,9 @@ class $PlayerAbsencesTable extends PlayerAbsences
     banMatches,
     injuryMatches,
     teamId,
+    banReason,
+    banCompetition,
+    injuryLength,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -8782,6 +8821,30 @@ class $PlayerAbsencesTable extends PlayerAbsences
         teamId.isAcceptableOrUnknown(data['team_id']!, _teamIdMeta),
       );
     }
+    if (data.containsKey('ban_reason')) {
+      context.handle(
+        _banReasonMeta,
+        banReason.isAcceptableOrUnknown(data['ban_reason']!, _banReasonMeta),
+      );
+    }
+    if (data.containsKey('ban_competition')) {
+      context.handle(
+        _banCompetitionMeta,
+        banCompetition.isAcceptableOrUnknown(
+          data['ban_competition']!,
+          _banCompetitionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('injury_length')) {
+      context.handle(
+        _injuryLengthMeta,
+        injuryLength.isAcceptableOrUnknown(
+          data['injury_length']!,
+          _injuryLengthMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -8815,6 +8878,18 @@ class $PlayerAbsencesTable extends PlayerAbsences
         DriftSqlType.int,
         data['${effectivePrefix}team_id'],
       )!,
+      banReason: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ban_reason'],
+      )!,
+      banCompetition: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ban_competition'],
+      )!,
+      injuryLength: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}injury_length'],
+      )!,
     );
   }
 
@@ -8844,6 +8919,18 @@ class PlayerAbsenceRow extends DataClass
   /// per player and live on the team 0 row, whichever side he was hurt for.
   /// Every row before 61 is a senior row, team 0.
   final int teamId;
+
+  /// Why the ban in [banMatches] was given (schema 67): a `BanReason` index
+  /// (0 unknown, 1 straight red, 2 second yellow, 3 three bookings). Every
+  /// row before 67 reads 0 and is shown as a plain "Suspended".
+  final int banReason;
+
+  /// The competition the ban was earned in (schema 67), 0 when unknown.
+  final int banCompetition;
+
+  /// How many matches the injury in [injuryMatches] ruled him out for when
+  /// it happened (schema 67): its severity. 0 before 67.
+  final int injuryLength;
   const PlayerAbsenceRow({
     required this.careerId,
     required this.playerId,
@@ -8851,6 +8938,9 @@ class PlayerAbsenceRow extends DataClass
     required this.banMatches,
     required this.injuryMatches,
     required this.teamId,
+    required this.banReason,
+    required this.banCompetition,
+    required this.injuryLength,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -8861,6 +8951,9 @@ class PlayerAbsenceRow extends DataClass
     map['ban_matches'] = Variable<int>(banMatches);
     map['injury_matches'] = Variable<int>(injuryMatches);
     map['team_id'] = Variable<int>(teamId);
+    map['ban_reason'] = Variable<int>(banReason);
+    map['ban_competition'] = Variable<int>(banCompetition);
+    map['injury_length'] = Variable<int>(injuryLength);
     return map;
   }
 
@@ -8872,6 +8965,9 @@ class PlayerAbsenceRow extends DataClass
       banMatches: Value(banMatches),
       injuryMatches: Value(injuryMatches),
       teamId: Value(teamId),
+      banReason: Value(banReason),
+      banCompetition: Value(banCompetition),
+      injuryLength: Value(injuryLength),
     );
   }
 
@@ -8887,6 +8983,9 @@ class PlayerAbsenceRow extends DataClass
       banMatches: serializer.fromJson<int>(json['banMatches']),
       injuryMatches: serializer.fromJson<int>(json['injuryMatches']),
       teamId: serializer.fromJson<int>(json['teamId']),
+      banReason: serializer.fromJson<int>(json['banReason']),
+      banCompetition: serializer.fromJson<int>(json['banCompetition']),
+      injuryLength: serializer.fromJson<int>(json['injuryLength']),
     );
   }
   @override
@@ -8899,6 +8998,9 @@ class PlayerAbsenceRow extends DataClass
       'banMatches': serializer.toJson<int>(banMatches),
       'injuryMatches': serializer.toJson<int>(injuryMatches),
       'teamId': serializer.toJson<int>(teamId),
+      'banReason': serializer.toJson<int>(banReason),
+      'banCompetition': serializer.toJson<int>(banCompetition),
+      'injuryLength': serializer.toJson<int>(injuryLength),
     };
   }
 
@@ -8909,6 +9011,9 @@ class PlayerAbsenceRow extends DataClass
     int? banMatches,
     int? injuryMatches,
     int? teamId,
+    int? banReason,
+    int? banCompetition,
+    int? injuryLength,
   }) => PlayerAbsenceRow(
     careerId: careerId ?? this.careerId,
     playerId: playerId ?? this.playerId,
@@ -8916,6 +9021,9 @@ class PlayerAbsenceRow extends DataClass
     banMatches: banMatches ?? this.banMatches,
     injuryMatches: injuryMatches ?? this.injuryMatches,
     teamId: teamId ?? this.teamId,
+    banReason: banReason ?? this.banReason,
+    banCompetition: banCompetition ?? this.banCompetition,
+    injuryLength: injuryLength ?? this.injuryLength,
   );
   PlayerAbsenceRow copyWithCompanion(PlayerAbsencesCompanion data) {
     return PlayerAbsenceRow(
@@ -8929,6 +9037,13 @@ class PlayerAbsenceRow extends DataClass
           ? data.injuryMatches.value
           : this.injuryMatches,
       teamId: data.teamId.present ? data.teamId.value : this.teamId,
+      banReason: data.banReason.present ? data.banReason.value : this.banReason,
+      banCompetition: data.banCompetition.present
+          ? data.banCompetition.value
+          : this.banCompetition,
+      injuryLength: data.injuryLength.present
+          ? data.injuryLength.value
+          : this.injuryLength,
     );
   }
 
@@ -8940,7 +9055,10 @@ class PlayerAbsenceRow extends DataClass
           ..write('yellows: $yellows, ')
           ..write('banMatches: $banMatches, ')
           ..write('injuryMatches: $injuryMatches, ')
-          ..write('teamId: $teamId')
+          ..write('teamId: $teamId, ')
+          ..write('banReason: $banReason, ')
+          ..write('banCompetition: $banCompetition, ')
+          ..write('injuryLength: $injuryLength')
           ..write(')'))
         .toString();
   }
@@ -8953,6 +9071,9 @@ class PlayerAbsenceRow extends DataClass
     banMatches,
     injuryMatches,
     teamId,
+    banReason,
+    banCompetition,
+    injuryLength,
   );
   @override
   bool operator ==(Object other) =>
@@ -8963,7 +9084,10 @@ class PlayerAbsenceRow extends DataClass
           other.yellows == this.yellows &&
           other.banMatches == this.banMatches &&
           other.injuryMatches == this.injuryMatches &&
-          other.teamId == this.teamId);
+          other.teamId == this.teamId &&
+          other.banReason == this.banReason &&
+          other.banCompetition == this.banCompetition &&
+          other.injuryLength == this.injuryLength);
 }
 
 class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
@@ -8973,6 +9097,9 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
   final Value<int> banMatches;
   final Value<int> injuryMatches;
   final Value<int> teamId;
+  final Value<int> banReason;
+  final Value<int> banCompetition;
+  final Value<int> injuryLength;
   final Value<int> rowid;
   const PlayerAbsencesCompanion({
     this.careerId = const Value.absent(),
@@ -8981,6 +9108,9 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
     this.banMatches = const Value.absent(),
     this.injuryMatches = const Value.absent(),
     this.teamId = const Value.absent(),
+    this.banReason = const Value.absent(),
+    this.banCompetition = const Value.absent(),
+    this.injuryLength = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   PlayerAbsencesCompanion.insert({
@@ -8990,6 +9120,9 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
     this.banMatches = const Value.absent(),
     this.injuryMatches = const Value.absent(),
     this.teamId = const Value.absent(),
+    this.banReason = const Value.absent(),
+    this.banCompetition = const Value.absent(),
+    this.injuryLength = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : careerId = Value(careerId),
        playerId = Value(playerId);
@@ -9000,6 +9133,9 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
     Expression<int>? banMatches,
     Expression<int>? injuryMatches,
     Expression<int>? teamId,
+    Expression<int>? banReason,
+    Expression<int>? banCompetition,
+    Expression<int>? injuryLength,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -9009,6 +9145,9 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
       if (banMatches != null) 'ban_matches': banMatches,
       if (injuryMatches != null) 'injury_matches': injuryMatches,
       if (teamId != null) 'team_id': teamId,
+      if (banReason != null) 'ban_reason': banReason,
+      if (banCompetition != null) 'ban_competition': banCompetition,
+      if (injuryLength != null) 'injury_length': injuryLength,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -9020,6 +9159,9 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
     Value<int>? banMatches,
     Value<int>? injuryMatches,
     Value<int>? teamId,
+    Value<int>? banReason,
+    Value<int>? banCompetition,
+    Value<int>? injuryLength,
     Value<int>? rowid,
   }) {
     return PlayerAbsencesCompanion(
@@ -9029,6 +9171,9 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
       banMatches: banMatches ?? this.banMatches,
       injuryMatches: injuryMatches ?? this.injuryMatches,
       teamId: teamId ?? this.teamId,
+      banReason: banReason ?? this.banReason,
+      banCompetition: banCompetition ?? this.banCompetition,
+      injuryLength: injuryLength ?? this.injuryLength,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -9054,6 +9199,15 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
     if (teamId.present) {
       map['team_id'] = Variable<int>(teamId.value);
     }
+    if (banReason.present) {
+      map['ban_reason'] = Variable<int>(banReason.value);
+    }
+    if (banCompetition.present) {
+      map['ban_competition'] = Variable<int>(banCompetition.value);
+    }
+    if (injuryLength.present) {
+      map['injury_length'] = Variable<int>(injuryLength.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -9069,6 +9223,9 @@ class PlayerAbsencesCompanion extends UpdateCompanion<PlayerAbsenceRow> {
           ..write('banMatches: $banMatches, ')
           ..write('injuryMatches: $injuryMatches, ')
           ..write('teamId: $teamId, ')
+          ..write('banReason: $banReason, ')
+          ..write('banCompetition: $banCompetition, ')
+          ..write('injuryLength: $injuryLength, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -40448,6 +40605,9 @@ typedef $$PlayerAbsencesTableCreateCompanionBuilder =
       Value<int> banMatches,
       Value<int> injuryMatches,
       Value<int> teamId,
+      Value<int> banReason,
+      Value<int> banCompetition,
+      Value<int> injuryLength,
       Value<int> rowid,
     });
 typedef $$PlayerAbsencesTableUpdateCompanionBuilder =
@@ -40458,6 +40618,9 @@ typedef $$PlayerAbsencesTableUpdateCompanionBuilder =
       Value<int> banMatches,
       Value<int> injuryMatches,
       Value<int> teamId,
+      Value<int> banReason,
+      Value<int> banCompetition,
+      Value<int> injuryLength,
       Value<int> rowid,
     });
 
@@ -40522,6 +40685,21 @@ class $$PlayerAbsencesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get banReason => $composableBuilder(
+    column: $table.banReason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get banCompetition => $composableBuilder(
+    column: $table.banCompetition,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get injuryLength => $composableBuilder(
+    column: $table.injuryLength,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$CareersTableFilterComposer get careerId {
     final $$CareersTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -40580,6 +40758,21 @@ class $$PlayerAbsencesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get banReason => $composableBuilder(
+    column: $table.banReason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get banCompetition => $composableBuilder(
+    column: $table.banCompetition,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get injuryLength => $composableBuilder(
+    column: $table.injuryLength,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$CareersTableOrderingComposer get careerId {
     final $$CareersTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -40631,6 +40824,19 @@ class $$PlayerAbsencesTableAnnotationComposer
 
   GeneratedColumn<int> get teamId =>
       $composableBuilder(column: $table.teamId, builder: (column) => column);
+
+  GeneratedColumn<int> get banReason =>
+      $composableBuilder(column: $table.banReason, builder: (column) => column);
+
+  GeneratedColumn<int> get banCompetition => $composableBuilder(
+    column: $table.banCompetition,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get injuryLength => $composableBuilder(
+    column: $table.injuryLength,
+    builder: (column) => column,
+  );
 
   $$CareersTableAnnotationComposer get careerId {
     final $$CareersTableAnnotationComposer composer = $composerBuilder(
@@ -40692,6 +40898,9 @@ class $$PlayerAbsencesTableTableManager
                 Value<int> banMatches = const Value.absent(),
                 Value<int> injuryMatches = const Value.absent(),
                 Value<int> teamId = const Value.absent(),
+                Value<int> banReason = const Value.absent(),
+                Value<int> banCompetition = const Value.absent(),
+                Value<int> injuryLength = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PlayerAbsencesCompanion(
                 careerId: careerId,
@@ -40700,6 +40909,9 @@ class $$PlayerAbsencesTableTableManager
                 banMatches: banMatches,
                 injuryMatches: injuryMatches,
                 teamId: teamId,
+                banReason: banReason,
+                banCompetition: banCompetition,
+                injuryLength: injuryLength,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -40710,6 +40922,9 @@ class $$PlayerAbsencesTableTableManager
                 Value<int> banMatches = const Value.absent(),
                 Value<int> injuryMatches = const Value.absent(),
                 Value<int> teamId = const Value.absent(),
+                Value<int> banReason = const Value.absent(),
+                Value<int> banCompetition = const Value.absent(),
+                Value<int> injuryLength = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PlayerAbsencesCompanion.insert(
                 careerId: careerId,
@@ -40718,6 +40933,9 @@ class $$PlayerAbsencesTableTableManager
                 banMatches: banMatches,
                 injuryMatches: injuryMatches,
                 teamId: teamId,
+                banReason: banReason,
+                banCompetition: banCompetition,
+                injuryLength: injuryLength,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

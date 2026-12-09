@@ -22654,4 +22654,122 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'Tu seleccionador';
+
+  @override
+  String get absenceReasonRed => 'Tarjeta roja';
+
+  @override
+  String get absenceReasonSecondYellow => 'Doble amarilla';
+
+  @override
+  String get absenceReasonAccumulation => '3 amarillas (acumulación)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 amarillas (acumulación, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Lesión leve';
+
+  @override
+  String get absenceInjuryModerate => 'Lesión moderada';
+
+  @override
+  String get absenceInjurySerious => 'Lesión grave';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return 'vs. $opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Se pierde: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Vuelve para: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se pierde los próximos $count partidos oficiales',
+      one: 'Se pierde el próximo partido oficial',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count partidos aún sin fecha',
+      one: '+1 partido aún sin fecha',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Vuelve ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Baja $count partidos más',
+      one: 'Baja 1 partido más',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Motivo';
+
+  @override
+  String get absenceSheetReturn => 'Regreso';
+
+  @override
+  String get absenceYellowWarning => 'Una amarilla más = sanción';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Una amarilla más = sanción ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Disponibilidad';
+
+  @override
+  String get absenceUnavailableTitle => 'Bajas';
+
+  @override
+  String get absenceTapForDetails => 'Toca para ver detalles';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'vio su tercera amarilla ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'vio su tercera amarilla';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches partidos',
+      one: 'un partido',
+    );
+    return '$name $how y está sancionado $_temp0.';
+  }
 }

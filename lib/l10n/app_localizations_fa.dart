@@ -22509,4 +22509,122 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'سرمربی شما';
+
+  @override
+  String get absenceReasonRed => 'کارت قرمز';
+
+  @override
+  String get absenceReasonSecondYellow => 'زرد دوم';
+
+  @override
+  String get absenceReasonAccumulation => '3 کارت زرد (تجمعی)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 کارت زرد (تجمعی، $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'مصدومیت جزئی';
+
+  @override
+  String get absenceInjuryModerate => 'مصدومیت متوسط';
+
+  @override
+  String get absenceInjurySerious => 'مصدومیت شدید';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return 'مقابل $opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'غایب: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'بازگشت برای: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بازی رسمی بعدی را از دست می‌دهد',
+      one: 'بازی رسمی بعدی را از دست می‌دهد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count بازی هنوز زمان‌بندی نشده',
+      one: '+1 بازی هنوز زمان‌بندی نشده',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'بازگشت حدود $date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بازی دیگر غایب است',
+      one: '1 بازی دیگر غایب است',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'دلیل';
+
+  @override
+  String get absenceSheetReturn => 'بازگشت';
+
+  @override
+  String get absenceYellowWarning => 'یک زرد دیگر = محرومیت';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'یک زرد دیگر = محرومیت ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'وضعیت آمادگی';
+
+  @override
+  String get absenceUnavailableTitle => 'غایب';
+
+  @override
+  String get absenceTapForDetails => 'برای جزئیات بزنید';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'سومین کارت زردش را گرفت ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'سومین کارت زردش را گرفت';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches بازی',
+      one: 'یک بازی',
+    );
+    return '$name $how و $_temp0 محروم است.';
+  }
 }

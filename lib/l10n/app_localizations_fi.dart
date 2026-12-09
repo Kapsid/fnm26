@@ -22611,4 +22611,122 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'Valmentajasi';
+
+  @override
+  String get absenceReasonRed => 'Punainen kortti';
+
+  @override
+  String get absenceReasonSecondYellow => 'Toinen keltainen';
+
+  @override
+  String get absenceReasonAccumulation => '3 keltaista korttia (kertymä)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 keltaista korttia (kertymä, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Lievä vamma';
+
+  @override
+  String get absenceInjuryModerate => 'Keskivaikea vamma';
+
+  @override
+  String get absenceInjurySerious => 'Vakava vamma';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return '$opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Jää pois: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Palaa otteluun: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Jää pois seuraavista $count kilpailuottelusta',
+      one: 'Jää pois seuraavasta kilpailuottelusta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count ottelua, joita ei ole vielä sovittu',
+      one: '+1 ottelu, jota ei ole vielä sovittu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Palaa ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sivussa vielä $count ottelua',
+      one: 'Sivussa vielä 1 ottelun',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Syy';
+
+  @override
+  String get absenceSheetReturn => 'Paluu';
+
+  @override
+  String get absenceYellowWarning => 'Vielä yksi keltainen = pelikielto';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Vielä yksi keltainen = pelikielto ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Saatavuus';
+
+  @override
+  String get absenceUnavailableTitle => 'Poissa';
+
+  @override
+  String get absenceTapForDetails => 'Napauta nähdäksesi tiedot';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'sai kolmannen keltaisen korttinsa ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'sai kolmannen keltaisen korttinsa';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches ottelua',
+      one: 'yhden ottelun',
+    );
+    return '$name $how ja on pelikiellossa $_temp0.';
+  }
 }

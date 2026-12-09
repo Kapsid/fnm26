@@ -39,6 +39,8 @@ import 'package:fnm/features/player/club_history_providers.dart';
 import 'package:fnm/features/player/growth_history.dart';
 import 'package:fnm/features/player/growth_read.dart';
 import 'package:fnm/features/squad/youth_development_card.dart';
+import 'package:fnm/features/tactics/absence_details.dart';
+import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart'
     show clubStandingLabel;
 import 'package:fnm/features/tactics/condition_mark.dart';
@@ -462,6 +464,14 @@ _playerSections(
   return (
     header: header,
     overview: [
+      // Why he is out and when he is back, first: the question the manager
+      // opened his page with. Nothing for a man who is fit and not one
+      // booking from a ban.
+      _AvailabilityBlock(
+        careerId: careerId,
+        playerId: p.id,
+        nationId: p.nationId,
+      ),
       // Abilities as bars with the number at the end: a lopsided player
       // reads as lopsided at a glance.
       ProfileBlock(
@@ -828,6 +838,65 @@ class _AttributeBars extends StatelessWidget {
 
 /// The header's fitness dot: how fresh his legs are, green to red, for a
 /// player the squad's condition covers; a quiet grey dot for anyone else.
+/// His availability for the manager's side: why he is out and when he is
+/// back ([AbsenceDetailsView]), or the "one more yellow = ban" warning. Only
+/// for a man of the manager's own nation: the outlook reads that nation's
+/// fixtures, which say nothing about anybody else's.
+class _AvailabilityBlock extends ConsumerWidget {
+  const _AvailabilityBlock({
+    required this.careerId,
+    required this.playerId,
+    required this.nationId,
+  });
+
+  final int careerId;
+  final int playerId;
+  final int nationId;
+
+  static const Key blockKey = Key('player.availability');
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final career = ref.watch(careerByIdProvider(careerId)).valueOrNull;
+    if (career == null || career.nationId != nationId) {
+      return const SizedBox.shrink();
+    }
+    final outlook = ref
+        .watch(absenceOutlookProvider(careerId))
+        .valueOrNull?[playerId];
+    final warnings =
+        ref.watch(yellowWarningsProvider(careerId)).valueOrNull ??
+        const <int, String?>{};
+    if (outlook == null && !warnings.containsKey(playerId)) {
+      return const SizedBox.shrink();
+    }
+    final l = AppLocalizations.of(context);
+    return ProfileBlock(
+      key: blockKey,
+      title: l.absenceAvailabilityTitle,
+      child: outlook != null
+          ? AbsenceDetailsView(outlook: outlook)
+          : Row(
+              children: [
+                YellowWarningMark(competition: warnings[playerId], size: 14),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(
+                    switch (warnings[playerId]) {
+                      final c? => l.absenceYellowWarningIn(
+                        competitionLabel(l, c),
+                      ),
+                      _ => l.absenceYellowWarning,
+                    },
+                    style: AppTypography.bodySmall,
+                  ),
+                ),
+              ],
+            ),
+    );
+  }
+}
+
 class _FitnessDot extends ConsumerWidget {
   const _FitnessDot({required this.careerId, required this.playerId});
 

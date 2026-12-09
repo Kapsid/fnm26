@@ -111,7 +111,7 @@ class AppDatabase extends _$AppDatabase {
   /// full set of upgrade paths from it — see `schema_migration_test.dart`.
   /// A hand-written list of paths is a step somebody forgets on the bump that
   /// matters.
-  static const int currentSchemaVersion = 66;
+  static const int currentSchemaVersion = 67;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -495,6 +495,20 @@ class AppDatabase extends _$AppDatabase {
             'UPDATE careers SET manager_nationality_id = nation_id '
             'WHERE manager_nationality_id IS NULL',
           );
+        },
+        // 66 -> 67: why a man is out. `player_absences` keeps the reason of
+        // a ban (red, second yellow, three bookings), the competition it was
+        // earned in, and the length an injury had when it happened. Every
+        // existing row reads 0 for all three: a ban from before reads as a
+        // plain "Suspended", a knock as "Injured", exactly as they did.
+        from66To67: (m, schema) async {
+          for (final column in [
+            schema.playerAbsences.banReason,
+            schema.playerAbsences.banCompetition,
+            schema.playerAbsences.injuryLength,
+          ]) {
+            await m.addColumn(schema.playerAbsences, column);
+          }
         },
       )(m, from, to);
     },
