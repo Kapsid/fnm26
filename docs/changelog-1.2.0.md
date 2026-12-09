@@ -112,6 +112,7 @@ Texty do obchodů jsou v `docs/release-notes-1.2.0.md`.
 ## Editor
 
 - Mazání účtů na Y (herních i přidaných).
+- Mazání výchozích sponzorů: jde to, dokud zůstane aspoň jeden sponzor každého typu smlouvy nabízený všem národům (vlastní sponzoři konkrétní země jdou smazat vždy). Smazaný sponzor se už nenabídne ani neobjeví na tabulích; smlouva uzavřená dřív platí dál. Formát balíčku 12, starší soubory se čtou beze změny.
 - Web editor: sekce Classic Cups.
 
 ## Rychlost, velikost, Android
