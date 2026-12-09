@@ -12,6 +12,7 @@ import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/squad/youth_competition_screen.dart';
+import 'package:fnm/features/squad/youth_history_providers.dart';
 import 'package:fnm/features/squad/youth_senior_adapter.dart';
 import 'package:fnm/features/squad/youth_side_hub_screen.dart';
 import 'package:fnm/features/squad/youth_side_providers.dart';
@@ -122,6 +123,9 @@ void main() {
       ProviderScope(
         overrides: [
           youthEditionViewProvider.overrideWith((ref, key) async => view),
+          youthCompetitionRecordsProvider.overrideWith(
+            (ref, key) async => youthNoRecords,
+          ),
         ],
         child: MaterialApp(
           theme: AppTheme.theme,
@@ -153,16 +157,18 @@ void main() {
           findsOneWidget,
         );
         expect(find.byType(TournamentBracket), findsOneWidget);
+
+        // The finals groups under their own tab, as the seniors'.
+        final finals = find.byKey(
+          YouthCompetitionView.tabKey(YouthCompetitionTab.finals),
+        );
+        await tester.ensureVisible(finals);
+        await tester.pumpAndSettle();
+        await tester.tap(finals);
+        await tester.pumpAndSettle();
         // The colour key over the finals groups.
         expect(find.byType(ZoneLegend), findsWidgets);
-
         final groupCard = find.byKey(const Key('youthCompetition.group.G.A'));
-        await tester.scrollUntilVisible(
-          groupCard,
-          200,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await tester.pumpAndSettle();
         expect(groupCard, findsOneWidget);
         final rows = tester
             .widgetList<GroupStandingRow>(

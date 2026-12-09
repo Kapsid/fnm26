@@ -128,16 +128,20 @@ class YouthSideHubScreen extends ConsumerWidget {
                 context.push('${Routes.youthHistory}?careerId=$careerId'),
           ),
         ],
+        // The switch as the app bar's tab strip, as every other one.
         bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(44),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.marginMobile,
-              0,
-              AppSpacing.marginMobile,
-              AppSpacing.sm,
+          preferredSize: const Size.fromHeight(AppSegmentedTabBar.height),
+          child: SizedBox(
+            height: AppSegmentedTabBar.height,
+            child: Center(
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: AppSegmentedTabBar.maxTextScale,
+                child: Padding(
+                  padding: AppSegmentedTabs.defaultPadding,
+                  child: switcher,
+                ),
+              ),
             ),
-            child: SizedBox(width: double.infinity, child: switcher),
           ),
         ),
       ),
@@ -1062,15 +1066,19 @@ class _ScorersCard extends StatelessWidget {
   }
 }
 
-/// Tactics, call-ups, squad and pool of the side.
-/// The side's own menu (tactics, call-ups, squad, pool): at the top of its
-/// hub and above the calendar when the calendar shows that side alone.
+/// The side's own menu (tactics, call-ups, squad, and the squad's count):
+/// at the top of its hub and above the calendar when the calendar shows
+/// that side alone.
 class YouthQuickLinks extends StatelessWidget {
   const YouthQuickLinks({
     required this.careerId,
     required this.view,
     super.key,
   });
+
+  /// The tile with the side's count (players / the most it may hold).
+  static Key poolCountKey(TeamLevel level) =>
+      Key('youthSide.poolCount.${level.name}');
 
   final int careerId;
   final YouthSideView view;
@@ -1110,11 +1118,25 @@ class YouthQuickLinks extends StatelessWidget {
         '${Routes.youthHub}?careerId=$careerId'
         '&tab=${level == TeamLevel.u21 ? 1 : 2}',
       ),
-      link(
-        Key('youthSide.pool.${level.name}'),
-        Icons.playlist_remove_rounded,
-        l.youthPoolCount(view.poolSize ?? 0, YouthPools.maxPool(level)),
-        '${Routes.youthPool}?careerId=$careerId&team=${level.name}',
+      // A youth side has no wider squad to open (owner, 2026-12-09): just
+      // its count against the most it may hold, as the senior squad's
+      // count reads.
+      Container(
+        key: YouthQuickLinks.poolCountKey(level),
+        constraints: const BoxConstraints(minHeight: 40),
+        alignment: Alignment.center,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+        decoration: BoxDecoration(
+          border: Border.all(color: AppColors.outlineVariant),
+          borderRadius: AppRadii.smAll,
+        ),
+        child: Text(
+          '${view.poolSize ?? 0}/${YouthPools.maxPool(level)}',
+          maxLines: 1,
+          style: AppTypography.labelMedium.copyWith(
+            color: AppColors.onSurfaceVariant,
+          ),
+        ),
       ),
     ];
     return LayoutBuilder(

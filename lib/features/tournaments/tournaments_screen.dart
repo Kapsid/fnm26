@@ -174,7 +174,6 @@ class TournamentsScreen extends ConsumerWidget {
     final overviewAsync = ref.watch(tournamentsOverviewProvider(careerId));
     // Senior / U-21: only while a youth side has a championship to show.
     final side = standingsTeamOf(ref, careerId);
-    final switchHeight = MediaQuery.textScalerOf(context).scale(28);
     final cups = _friendlyCupSpecs(
       l,
       careerId,
@@ -185,18 +184,34 @@ class TournamentsScreen extends ConsumerWidget {
       appBar: AppBar(
         bottom: side == null
             ? null
+            // The app bar's tab strip, as every other one in the app: a
+            // fixed height, the text scale held where the strip fits it.
             : PreferredSize(
-                preferredSize: Size.fromHeight(switchHeight + AppSpacing.sm),
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: StandingsTeamSwitch(
-                    selected: side.team,
-                    youth: side.youth,
-                    onSelected: (t) =>
-                        ref
-                                .read(standingsTeamProvider(careerId).notifier)
-                                .state =
-                            t,
+                preferredSize: const Size.fromHeight(
+                  AppSegmentedTabBar.height,
+                ),
+                child: SizedBox(
+                  height: AppSegmentedTabBar.height,
+                  child: Center(
+                    child: MediaQuery.withClampedTextScaling(
+                      maxScaleFactor: AppSegmentedTabBar.maxTextScale,
+                      child: Padding(
+                        padding: AppSegmentedTabs.defaultPadding,
+                        child: StandingsTeamSwitch(
+                          selected: side.team,
+                          youth: side.youth,
+                          onSelected: (t) =>
+                              ref
+                                      .read(
+                                        standingsTeamProvider(
+                                          careerId,
+                                        ).notifier,
+                                      )
+                                      .state =
+                                  t,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),

@@ -28,6 +28,7 @@ import 'package:fnm/features/squad/youth_side_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/app_card.dart';
+import 'package:fnm/shared/widgets/app_segmented_tabs.dart';
 import 'package:fnm/shared/widgets/flag_disc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -204,61 +205,27 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     );
   }
 
-  /// All / Senior / U-21 / U-19: whose matches the schedule shows, each
-  /// youth chip in its side's accent.
+  /// All / Senior / U-21 / U-19: whose matches the schedule shows, in the
+  /// app's one tab control, as every other Senior / youth switch.
   Widget _teamChips(AppLocalizations l) {
-    Widget chip(ScheduleTeam t, String label, Color accent) {
-      final active = _team == t;
-      return Padding(
-        padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-        child: Semantics(
-          button: true,
-          selected: active,
-          child: InkWell(
-            key: ScheduleScreen.teamKey(t),
-            onTap: () => setState(() => _team = t),
-            borderRadius: AppRadii.smAll,
-            child: Container(
-              alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.sm + 2,
-              ),
-              decoration: BoxDecoration(
-                color: active ? accent : Colors.transparent,
-                borderRadius: AppRadii.smAll,
-                border: Border.all(
-                  color: active ? accent : accent.withValues(alpha: 0.5),
-                ),
-              ),
-              child: Text(
-                label,
-                maxLines: 1,
-                style: AppTypography.labelSmall.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: active ? AppColors.onYouth : accent,
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
+    String label(ScheduleTeam t) => switch (t) {
+      ScheduleTeam.all => l.youthFilterAll,
+      ScheduleTeam.senior => l.teamSeniorLabel,
+      ScheduleTeam.u21 => l.teamU21Label,
+      ScheduleTeam.u19 => l.teamU19Label,
+    };
+    const teams = ScheduleTeam.values;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: SizedBox(
-        height: MediaQuery.textScalerOf(context).scale(28),
-        child: ListView(
-          key: const Key('schedule.teams'),
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-          children: [
-            chip(ScheduleTeam.all, l.youthFilterAll, AppColors.onSurface),
-            chip(ScheduleTeam.senior, l.teamSeniorLabel, AppColors.primary),
-            chip(ScheduleTeam.u21, l.teamU21Label, AppColors.youthU21),
-            chip(ScheduleTeam.u19, l.teamU19Label, AppColors.youthU19),
-          ],
-        ),
+      child: AppSegmentedControl(
+        key: const Key('schedule.teams'),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+        tabs: [
+          for (final t in teams)
+            SegmentTab(label(t), key: ScheduleScreen.teamKey(t)),
+        ],
+        selected: teams.indexOf(_team),
+        onSelect: (i) => setState(() => _team = teams[i]),
       ),
     );
   }

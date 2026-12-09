@@ -11,12 +11,14 @@ import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/squad/youth_competition_screen.dart';
+import 'package:fnm/features/squad/youth_history_providers.dart';
 import 'package:fnm/features/squad/youth_side_providers.dart';
 import 'package:fnm/features/tournaments/standings_team.dart';
 import 'package:fnm/features/tournaments/tournaments_providers.dart';
 import 'package:fnm/features/tournaments/tournaments_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
+import 'package:fnm/shared/widgets/app_segmented_tabs.dart';
 
 import '../helpers/fixtures.dart';
 
@@ -78,6 +80,9 @@ void main() {
     youthEditionViewProvider.overrideWith(
       (ref, key) async => youth && key.level == TeamLevel.u21 ? u21View : null,
     ),
+    youthCompetitionRecordsProvider.overrideWith(
+      (ref, key) async => youthNoRecords,
+    ),
   ];
 
   Future<ProviderContainer> pump(
@@ -138,7 +143,15 @@ void main() {
       expect(segment(TeamLevel.senior), findsOneWidget);
       expect(segment(TeamLevel.u21), findsOneWidget);
       expect(segment(TeamLevel.u19), findsNothing);
-      expect(find.text('SENIOR'), findsOneWidget);
+      // The app's one tab control, as every other tab strip.
+      expect(
+        find.descendant(
+          of: find.byKey(StandingsTeamSwitch.switchKey),
+          matching: find.byType(AppTabSegment),
+        ),
+        findsNWidgets(2),
+      );
+      expect(find.text('Senior'), findsOneWidget);
       expect(groupA, findsNothing);
       if (tablet) expect(find.byType(MasterDetail), findsOneWidget);
 

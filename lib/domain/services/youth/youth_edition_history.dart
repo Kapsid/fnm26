@@ -163,12 +163,9 @@ abstract final class YouthEditionHistory {
     return YouthFinish.didNotQualify;
   }
 
-  /// [teamId]'s best scorer in [fixtures], from the coach's reports (ties to
-  /// the lower player id); null without a goal.
-  static ({int playerId, int goals})? topScorerOf(
-    int teamId,
-    List<YouthMatch> fixtures,
-  ) {
+  /// [teamId]'s goals in [fixtures] by player id, from the coach's reports
+  /// (the other sides' scorers are never kept).
+  static Map<int, int> goalsOf(int teamId, Iterable<YouthMatch> fixtures) {
     final goals = <int, int>{};
     for (final f in fixtures) {
       final raw = f.report;
@@ -184,6 +181,16 @@ abstract final class YouthEditionHistory {
         goals[id] = (goals[id] ?? 0) + 1;
       }
     }
+    return goals;
+  }
+
+  /// [teamId]'s best scorer in [fixtures], from the coach's reports (ties to
+  /// the lower player id); null without a goal.
+  static ({int playerId, int goals})? topScorerOf(
+    int teamId,
+    List<YouthMatch> fixtures,
+  ) {
+    final goals = goalsOf(teamId, fixtures);
     if (goals.isEmpty) return null;
     final best = goals.entries.reduce(
       (a, b) =>
