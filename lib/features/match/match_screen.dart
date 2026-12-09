@@ -280,6 +280,13 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// when the views hand a minute over.
   final Set<MatchEventKey> _goalsAnnounced = {};
 
+  /// Every goal already felt. On the Pitch the buzz comes as the ball goes
+  /// in (the net starting to ripple), ahead of the goal's flash, which waits
+  /// for the ripple (see `PitchPlayback.holdAt`): buzzed at the flash, it
+  /// came a second after the goal the eye had seen. The Timeline buzzes
+  /// with its flash, as before.
+  final Set<MatchEventKey> _goalsFelt = {};
+
   /// The substitution on its pop-up (null when hidden). Play never waits
   /// for it. A red card never comes here: it has its own banner.
   MatchEvent? _eventFlash;
@@ -927,7 +934,9 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// next goal waiting has its turn, or play goes on.
   void _showGoalFlash(MatchEvent e) {
     _goalFlash = e;
-    MatchFeedback.goal(ref.read(soundHapticsEnabledProvider));
+    if (_goalsFelt.add(_keyOf(e))) {
+      MatchFeedback.goal(ref.read(soundHapticsEnabledProvider));
+    }
     _pitchClock?.pause();
     _flashTimer?.cancel();
     _flashTimer = Timer(kGoalFlashHold, () {
@@ -1671,6 +1680,17 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                 events[i],
           ]
         : const <MatchEvent>[];
+    // The goals whose ball has just gone in: felt now, flashed at the hold.
+    if (announce) {
+      for (var i = 0; i < events.length; i++) {
+        if (_goesInAsGoal(events[i]) &&
+            _pitch!.stopReached(i, t) &&
+            !_goalsAnnounced.contains(_keyOf(events[i])) &&
+            _goalsFelt.add(_keyOf(events[i]))) {
+          MatchFeedback.goal(ref.read(soundHapticsEnabledProvider));
+        }
+      }
+    }
     final changed =
         dueGoals.isNotEmpty ||
         now.minute != _minute ||
