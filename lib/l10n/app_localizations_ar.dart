@@ -16264,6 +16264,41 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'حذف الراعي';
+
+  @override
+  String get editorSponsorDeleteTitle => 'حذف هذا الراعي؟';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return 'لن يعرض ⁨$name⁩ أي عقد بعد الآن. يمكنك استعادته بالتراجع.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'محذوف';
+
+  @override
+  String get editorSponsorDeletedNote => 'هذا الراعي محذوف ولم يعد يعرض عقدًا.';
+
+  @override
+  String get editorSponsorRestore => 'استعادة الراعي';
+
+  @override
+  String get editorSponsorRestoreAll => 'استعادة الكل';
+
+  @override
+  String get editorSponsorRestoredAll => 'استُعيد الرعاة المحذوفون';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'الرعاة المحذوفون: ⁨$count⁩';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'يحتاج كل نوع من العقود إلى راعٍ واحد على الأقل، وهذا آخر راعٍ من نوعه. أضف راعيًا آخر أو استعده أولًا.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'يمكن لقاعدة البيانات إضافة $max ناديًا على الأكثر.';
   }

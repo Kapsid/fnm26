@@ -148,7 +148,8 @@ abstract final class PackCodec {
     }
     final withClassic = !classic.isEmpty;
     final json = jsonEncode({
-      // A pack of format 11 on (a deleted game Y account) says so itself.
+      // A pack of format 11 on (a deleted game Y account or, from 12, a
+      // deleted game sponsor) says so itself.
       'format': withClassic && written.formatVersion < classicFormat
           ? classicFormat
           : written.formatVersion,
@@ -338,6 +339,8 @@ abstract final class PackCodec {
         p.addedYAccounts.length > PackRules.addedYMax ||
         p.removedYAccounts.length > PackRules.removedYMax ||
         p.removedYAccounts.any((k) => k.length > keyMax) ||
+        p.removedSponsors.length > PackRules.removedSponsorsMax ||
+        p.removedSponsors.any((k) => k.length > keyMax) ||
         p.addedReporters.length > PackRules.addedReportersMax ||
         p.addedStadiums.length > PackRules.addedStadiumsMax) {
       return false;

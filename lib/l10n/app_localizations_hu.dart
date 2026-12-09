@@ -15923,6 +15923,42 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Szponzor törlése';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Törlöd ezt a szponzort?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name többé nem ajánl szerződést. A Visszavonás visszahozza.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Törölve';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Ez a szponzor törölve van, és már nem ajánl szerződést.';
+
+  @override
+  String get editorSponsorRestore => 'Szponzor visszaállítása';
+
+  @override
+  String get editorSponsorRestoreAll => 'Összes visszaállítása';
+
+  @override
+  String get editorSponsorRestoredAll => 'Törölt szponzorok visszaállítva';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Törölt szponzorok: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Minden szerződéstípushoz kell legalább egy szponzor, és ez az utolsó a típusából. Előbb adj hozzá vagy állíts vissza egy másikat.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Egy adatbázis legfeljebb $max klubot adhat hozzá.';
   }

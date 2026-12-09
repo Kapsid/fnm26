@@ -15886,6 +15886,42 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Sponsoru sil';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Bu sponsor silinsin mi?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name artık anlaşma teklif etmeyecek. Geri al onu geri getirir.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Silindi';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Bu sponsor silindi ve artık anlaşma teklif etmiyor.';
+
+  @override
+  String get editorSponsorRestore => 'Sponsoru geri getir';
+
+  @override
+  String get editorSponsorRestoreAll => 'Tümünü geri getir';
+
+  @override
+  String get editorSponsorRestoredAll => 'Silinen sponsorlar geri getirildi';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Silinen sponsorlar: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Her anlaşma türünde en az bir sponsor kalmalı ve bu, türünün son sponsoru. Önce başka bir sponsor ekleyin ya da geri getirin.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Bir veritabanı en fazla $max kulüp ekleyebilir.';
   }

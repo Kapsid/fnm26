@@ -15882,6 +15882,42 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Hapus sponsor';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Hapus sponsor ini?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name tidak akan menawarkan kontrak lagi. Urungkan akan mengembalikannya.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Dihapus';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Sponsor ini dihapus dan tidak lagi menawarkan kontrak.';
+
+  @override
+  String get editorSponsorRestore => 'Pulihkan sponsor';
+
+  @override
+  String get editorSponsorRestoreAll => 'Pulihkan semua';
+
+  @override
+  String get editorSponsorRestoredAll => 'Sponsor yang dihapus dipulihkan';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Sponsor yang dihapus: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Setiap jenis kontrak perlu setidaknya satu sponsor, dan ini yang terakhir dari jenisnya. Tambahkan atau pulihkan sponsor lain dulu.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Satu database bisa menambah maksimal $max klub.';
   }

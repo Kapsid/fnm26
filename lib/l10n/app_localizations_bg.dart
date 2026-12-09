@@ -16057,6 +16057,42 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Изтрий спонсора';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Да се изтрие ли този спонсор?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name вече няма да предлага договор. „Отмени“ го връща.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Изтрит';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Този спонсор е изтрит и вече не предлага договор.';
+
+  @override
+  String get editorSponsorRestore => 'Възстанови спонсора';
+
+  @override
+  String get editorSponsorRestoreAll => 'Възстанови всички';
+
+  @override
+  String get editorSponsorRestoredAll => 'Изтритите спонсори са възстановени';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Изтрити спонсори: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Всеки вид договор трябва да има поне един спонсор, а този е последният от своя вид. Първо добави или възстанови друг.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Базата данни може да добави най-много $max клуба.';
   }

@@ -16047,6 +16047,42 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Poista sponsori';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Poistetaanko tämä sponsori?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name ei enää tarjoa sopimusta. Kumoa tuo sen takaisin.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Poistettu';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Tämä sponsori on poistettu eikä tarjoa enää sopimusta.';
+
+  @override
+  String get editorSponsorRestore => 'Palauta sponsori';
+
+  @override
+  String get editorSponsorRestoreAll => 'Palauta kaikki';
+
+  @override
+  String get editorSponsorRestoredAll => 'Poistetut sponsorit palautettu';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Poistetut sponsorit: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Jokainen sopimustyyppi tarvitsee vähintään yhden sponsorin, ja tämä on tyyppinsä viimeinen. Lisää tai palauta ensin toinen.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Tietokantaan voi lisätä enintään $max seuraa.';
   }

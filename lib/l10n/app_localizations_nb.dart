@@ -15974,6 +15974,42 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Slett sponsor';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Slette denne sponsoren?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name tilbyr ikke lenger avtaler. Angre henter den tilbake.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Slettet';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Denne sponsoren er slettet og tilbyr ikke lenger avtaler.';
+
+  @override
+  String get editorSponsorRestore => 'Gjenopprett sponsor';
+
+  @override
+  String get editorSponsorRestoreAll => 'Gjenopprett alle';
+
+  @override
+  String get editorSponsorRestoredAll => 'Slettede sponsorer gjenopprettet';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Slettede sponsorer: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Hver avtaletype trenger minst én sponsor, og dette er den siste av sin type. Legg til eller gjenopprett en annen først.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'En database kan legge til maks $max klubber.';
   }

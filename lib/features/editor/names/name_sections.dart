@@ -513,6 +513,10 @@ abstract final class NameEdits {
     if (section == NameSection.yAccounts && !e.added) {
       main = restoreY(main, e.key);
     }
+    // So is a deleted game sponsor.
+    if (section == NameSection.sponsors && !e.added) {
+      main = restoreSponsor(main, e.key);
+    }
     final paths = pathsOf(section, e);
     if (!paths.any(main.localized.containsKey)) return main;
     return main.copyWith(
@@ -585,6 +589,62 @@ abstract final class NameEdits {
   static WorldPack restoreAllY(WorldPack pack) => pack.removedYAccounts.isEmpty
       ? pack
       : pack.copyWith(removedYAccounts: const {});
+
+  /// Whether [pack] deletes the game's own sponsor [brand] (its
+  /// `SponsorBrand.name`; [WorldPack.removedSponsors]).
+  static bool isRemovedSponsor(WorldPack pack, String brand) =>
+      pack.removedSponsors.contains(brand);
+
+  /// How many sponsors of [deal] every nation is offered in a world on
+  /// [pack]: the game's own it keeps and the ones it adds
+  /// ([Sponsors.onOfferToAll]).
+  static int sponsorsOnOffer(WorldPack pack, SponsorDeal deal) =>
+      Sponsors.onOfferToAll(
+        deal,
+        removed: pack.removedSponsors,
+        added: [for (final s in pack.addedSponsors) s.deal],
+      );
+
+  /// Whether one sponsor of [deal] can leave [pack]'s offers (deleted, or
+  /// an added one moved to another shape) and still leave
+  /// [Sponsors.minPerDeal] of it.
+  static bool canSpareSponsor(WorldPack pack, SponsorDeal deal) =>
+      sponsorsOnOffer(pack, deal) > Sponsors.minPerDeal;
+
+  /// Whether the game's own sponsor [brand] may be deleted from [pack]: it
+  /// is not already, and its shape keeps [Sponsors.minPerDeal] without it.
+  /// A Czech-only brand never counts toward the floor, so it always may.
+  static bool canRemoveSponsor(WorldPack pack, String brand) {
+    final b = SponsorBrand.byName(brand);
+    if (b == null || isRemovedSponsor(pack, brand)) return false;
+    return b.czechOnly || canSpareSponsor(pack, b.deal);
+  }
+
+  /// [pack] with the game's own sponsor [brand] deleted: no world on [pack]
+  /// offers it or puts it on a board. Its rename, industry and per-language
+  /// names stay, so [restoreSponsor] brings it back as it was. [pack]
+  /// itself when the floor ([canRemoveSponsor]) keeps it.
+  static WorldPack removeSponsor(WorldPack pack, String brand) {
+    if (!canRemoveSponsor(pack, brand)) return pack;
+    return pack.copyWith(removedSponsors: {...pack.removedSponsors, brand});
+  }
+
+  /// [pack] with the game's own sponsor [brand] back, if deleted.
+  static WorldPack restoreSponsor(WorldPack pack, String brand) {
+    if (!isRemovedSponsor(pack, brand)) return pack;
+    return pack.copyWith(
+      removedSponsors: {
+        for (final k in pack.removedSponsors)
+          if (k != brand) k,
+      },
+    );
+  }
+
+  /// [pack] with every deleted game sponsor back.
+  static WorldPack restoreAllSponsors(WorldPack pack) =>
+      pack.removedSponsors.isEmpty
+      ? pack
+      : pack.copyWith(removedSponsors: const {});
 
   /// [pack] with built-in Y account [original] under @[handle] (stored
   /// form, without the `@`), or back under the one its name gives when
@@ -970,6 +1030,8 @@ int changedCount(NameSection section, WorldPack pack) {
     if (section == NameSection.clubs) ...pack.clubStrengths.keys,
     // So is a game Y account it deletes.
     if (section == NameSection.yAccounts) ...pack.removedYAccounts,
+    // And a game sponsor.
+    if (section == NameSection.sponsors) ...pack.removedSponsors,
     for (final path in pack.localized.keys)
       if (_localizedKey(section, path) case final key?
           when section.addedRoot == null ||

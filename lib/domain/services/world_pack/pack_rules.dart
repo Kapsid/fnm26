@@ -192,6 +192,11 @@ abstract final class PackRules {
   /// more than the game has, and still a bound on a hostile file.
   static const removedYMax = 200;
 
+  /// The most of the game's own sponsors a pack deletes (format 12): more
+  /// than the game has, and still a bound on a hostile file. How many a
+  /// database may delete in the editor is `Sponsors.minPerDeal`'s business.
+  static const removedSponsorsMax = 100;
+
   /// The most press reporters and stadiums a pack adds (format 6): a press
   /// room several times the game's own, and a few grounds for every nation.
   static const addedReportersMax = 50, addedStadiumsMax = 500;

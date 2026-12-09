@@ -82,6 +82,11 @@ class NameSectionScreen extends ConsumerStatefulWidget {
   /// Brings back every game Y account the database deletes.
   static const Key restoreAllYKey = Key('editorNames.restoreAllY');
 
+  /// Brings back every game sponsor the database deletes.
+  static const Key restoreAllSponsorsKey = Key(
+    'editorNames.restoreAllSponsors',
+  );
+
   /// Add a club, sponsor, Y account, reporter or stadium (the phone's
   /// button, the tablet's header).
   static const Key addKey = Key('editorNames.add');
@@ -387,7 +392,19 @@ class _NameSectionScreenState extends ConsumerState<NameSectionScreen> {
     );
   }
 
-  /// Says an added item (or a game Y account) went, with Undo.
+  /// Brings back every game sponsor the database deletes, with Undo.
+  void _restoreAllSponsors() {
+    final editor = ref.read(packEditorProvider(_id).notifier)
+      ..update(NameEdits.restoreAllSponsors);
+    if (!mounted) return;
+    showUndoSnackBar(
+      context,
+      editor,
+      AppLocalizations.of(context).editorSponsorRestoredAll,
+    );
+  }
+
+  /// Says an added item (or a game Y account or sponsor) went, with Undo.
   void _deleted(String name) {
     if (!mounted) return;
     showUndoSnackBar(
@@ -884,10 +901,14 @@ class _NameList extends StatelessWidget {
               ),
             ),
           ),
-        // The game's Y accounts the database deletes, and the way back.
-        if (section == NameSection.yAccounts &&
-            lang == null &&
-            view.pack.removedYAccounts.isNotEmpty)
+        // The game's Y accounts or sponsors the database deletes, and the
+        // way back.
+        if (lang == null &&
+            switch (section) {
+              NameSection.yAccounts => view.pack.removedYAccounts.isNotEmpty,
+              NameSection.sponsors => view.pack.removedSponsors.isNotEmpty,
+              _ => false,
+            })
           SliverPadding(
             padding: EdgeInsetsDirectional.fromSTEB(
               padding.left,
@@ -906,23 +927,38 @@ class _NameList extends StatelessWidget {
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(
-                      l.editorYDeletedCount(
-                        view.pack.removedYAccounts.length,
-                      ),
+                      section == NameSection.sponsors
+                          ? l.editorSponsorDeletedCount(
+                              view.pack.removedSponsors.length,
+                            )
+                          : l.editorYDeletedCount(
+                              view.pack.removedYAccounts.length,
+                            ),
                       style: AppTypography.bodySmall.copyWith(
                         color: AppColors.onSurfaceVariant,
                       ),
                     ),
                   ),
-                  TextButton.icon(
-                    key: NameSectionScreen.restoreAllYKey,
-                    onPressed: state._restoreAllY,
-                    style: TextButton.styleFrom(
-                      minimumSize: const Size(0, 44),
+                  if (section == NameSection.sponsors)
+                    TextButton.icon(
+                      key: NameSectionScreen.restoreAllSponsorsKey,
+                      onPressed: state._restoreAllSponsors,
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(0, 44),
+                      ),
+                      icon: const Icon(Icons.restore, size: 18),
+                      label: Text(l.editorSponsorRestoreAll),
+                    )
+                  else
+                    TextButton.icon(
+                      key: NameSectionScreen.restoreAllYKey,
+                      onPressed: state._restoreAllY,
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(0, 44),
+                      ),
+                      icon: const Icon(Icons.restore, size: 18),
+                      label: Text(l.editorYRestoreAll),
                     ),
-                    icon: const Icon(Icons.restore, size: 18),
-                    label: Text(l.editorYRestoreAll),
-                  ),
                 ],
               ),
             ),
@@ -1121,12 +1157,15 @@ class _NameTile extends StatelessWidget {
           languages.map((c) => c.toUpperCase()).join(', '),
       ];
     }
-    // One of the game's Y accounts the database deletes: listed still, so
-    // it can be brought back, and marked.
+    // One of the game's Y accounts or sponsors the database deletes:
+    // listed still, so it can be brought back, and marked.
     final deleted =
-        section == NameSection.yAccounts &&
         !entry.added &&
-        NameEdits.isRemovedY(pack, entry.key);
+        switch (section) {
+          NameSection.yAccounts => NameEdits.isRemovedY(pack, entry.key),
+          NameSection.sponsors => NameEdits.isRemovedSponsor(pack, entry.key),
+          _ => false,
+        };
     final fix = toFix > 0;
     final stars = section == NameSection.clubs ? clubStarsIn(pack, entry) : 0;
     // A strength the database sets, against the game's: tinted.
@@ -1185,7 +1224,11 @@ class _NameTile extends StatelessWidget {
           if (fix)
             _FixMark(text: l.editorCountToFix(toFix))
           else if (deleted)
-            _DeletedMark(text: l.editorYDeleted)
+            _DeletedMark(
+              text: section == NameSection.sponsors
+                  ? l.editorSponsorDeleted
+                  : l.editorYDeleted,
+            )
           else if (changed && (lang != null || !entry.added))
             NameChangedMark(language: lang)
           // An added club's tag (added sponsors and accounts sit under a
@@ -1200,7 +1243,7 @@ class _NameTile extends StatelessWidget {
   }
 }
 
-/// A game Y account the database deletes.
+/// A game Y account or sponsor the database deletes.
 class _DeletedMark extends StatelessWidget {
   const _DeletedMark({required this.text});
 

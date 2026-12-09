@@ -24496,6 +24496,56 @@
       }
     }
   },
+  "editorSponsorDelete": "Delete sponsor",
+  "@editorSponsorDelete": {
+    "description": "Button on one of the game's own sponsors in the database editor: deletes it (after a confirmation)."
+  },
+  "editorSponsorDeleteTitle": "Delete this sponsor?",
+  "@editorSponsorDeleteTitle": {
+    "description": "Title of the dialog confirming a sponsor is deleted in the database editor."
+  },
+  "editorSponsorDeleteBody": "{name} will no longer offer a deal. Undo brings it back.",
+  "@editorSponsorDeleteBody": {
+    "description": "Body of the dialog confirming a sponsor is deleted. {name} is the sponsor's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorSponsorDeleted": "Deleted",
+  "@editorSponsorDeleted": {
+    "description": "Short tag on a deleted sponsor's row in the database editor."
+  },
+  "editorSponsorDeletedNote": "This sponsor is deleted and no longer offers a deal.",
+  "@editorSponsorDeletedNote": {
+    "description": "Shown in the editor form of one of the game's sponsors that the database deletes."
+  },
+  "editorSponsorRestore": "Restore sponsor",
+  "@editorSponsorRestore": {
+    "description": "Button that brings a deleted sponsor back in the database editor."
+  },
+  "editorSponsorRestoreAll": "Restore all",
+  "@editorSponsorRestoreAll": {
+    "description": "Button that brings every deleted sponsor back in the database editor."
+  },
+  "editorSponsorRestoredAll": "Deleted sponsors restored",
+  "@editorSponsorRestoredAll": {
+    "description": "Snackbar with Undo after every deleted sponsor is brought back."
+  },
+  "editorSponsorDeletedCount": "Deleted sponsors: {count}",
+  "@editorSponsorDeletedCount": {
+    "description": "Line above the sponsor list: how many of the game's sponsors the database deletes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editorSponsorKeepLast": "Every deal type needs at least one sponsor, and this is the last of its type. Add or restore another one first.",
+  "@editorSponsorKeepLast": {
+    "description": "Shown under a sponsor that cannot be deleted (or, when added, moved to another deal type): it is the last one of its deal type every nation is offered."
+  },
   "editorAddedClubsFull": "A database can add at most {max} clubs.",
   "@editorAddedClubsFull": {
     "description": "Said when the database has added as many clubs as it may.",

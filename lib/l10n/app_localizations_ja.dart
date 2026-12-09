@@ -15370,6 +15370,41 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'スポンサーを削除';
+
+  @override
+  String get editorSponsorDeleteTitle => 'このスポンサーを削除しますか？';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$nameは契約を提示しなくなります。元に戻すで復元できます。';
+  }
+
+  @override
+  String get editorSponsorDeleted => '削除済み';
+
+  @override
+  String get editorSponsorDeletedNote => 'このスポンサーは削除されており、契約を提示しません。';
+
+  @override
+  String get editorSponsorRestore => 'スポンサーを復元';
+
+  @override
+  String get editorSponsorRestoreAll => 'すべて復元';
+
+  @override
+  String get editorSponsorRestoredAll => '削除したスポンサーを復元しました';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return '削除したスポンサー: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      '契約タイプごとに少なくとも1社のスポンサーが必要で、これはそのタイプの最後の1社です。先に別のスポンサーを追加または復元してください。';
+
+  @override
   String editorAddedClubsFull(int max) {
     return '1つのデータベースで追加できるクラブは最大$maxです。';
   }

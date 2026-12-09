@@ -15960,6 +15960,42 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'حذف اسپانسر';
+
+  @override
+  String get editorSponsorDeleteTitle => 'این اسپانسر حذف شود؟';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name دیگر قراردادی پیشنهاد نمی‌دهد. واگرد آن را برمی‌گرداند.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'حذف‌شده';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'این اسپانسر حذف شده و دیگر قراردادی پیشنهاد نمی‌دهد.';
+
+  @override
+  String get editorSponsorRestore => 'بازگرداندن اسپانسر';
+
+  @override
+  String get editorSponsorRestoreAll => 'بازگرداندن همه';
+
+  @override
+  String get editorSponsorRestoredAll => 'اسپانسرهای حذف‌شده بازگردانده شدند';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'اسپانسرهای حذف‌شده: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'هر نوع قرارداد دست‌کم به یک اسپانسر نیاز دارد و این آخرین اسپانسر از نوع خودش است. اول اسپانسر دیگری اضافه یا بازگردانی کنید.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'یک پایگاه داده حداکثر $max باشگاه می‌تواند اضافه کند.';
   }

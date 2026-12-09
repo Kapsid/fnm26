@@ -16305,6 +16305,42 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Izbriši sponzora';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Izbrisati ovog sponzora?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name više neće nuditi ugovor. Poništi ga vraća.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Izbrisano';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Ovaj je sponzor izbrisan i više ne nudi ugovor.';
+
+  @override
+  String get editorSponsorRestore => 'Vrati sponzora';
+
+  @override
+  String get editorSponsorRestoreAll => 'Vrati sve';
+
+  @override
+  String get editorSponsorRestoredAll => 'Izbrisani sponzori vraćeni';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Izbrisani sponzori: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Svaka vrsta ugovora treba barem jednog sponzora, a ovo je posljednji svoje vrste. Najprije dodaj ili vrati drugog.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Baza može dodati najviše $max klubova.';
   }

@@ -274,11 +274,11 @@ void main() {
     }
   });
 
-  test('migrate refuses format 12', () {
+  test('migrate refuses format 13', () {
     final json = _pack().toJson();
-    expect(kPackFormatVersion, 11);
+    expect(kPackFormatVersion, 12);
     expect(
-      () => WorldPack.migrate({...json, 'formatVersion': 12}),
+      () => WorldPack.migrate({...json, 'formatVersion': 13}),
       throwsFormatException,
     );
   });
