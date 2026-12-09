@@ -132,8 +132,16 @@ abstract final class Routes {
   static const studio = '/studio';
 
   /// The kit designer: free for everyone, reached from Settings (Match
-  /// view). The Studio's Kits tab is the same designer.
+  /// view). The Studio's Kits tab is the same designer. Full screen, the
+  /// nation of the save played last; with `?careerId=` it redirects to
+  /// [teamKits].
   static const kitDesigner = '/kits';
+
+  /// The same kit designer inside a career, dressing that career's nation:
+  /// the sidebar's Kits on a tablet, the Squad tab's kits row on a phone.
+  /// Expects `?careerId=`. A path of its own because a route is either in
+  /// the tablet shell or full screen, never both.
+  static const teamKits = '/team-kits';
 
   /// Save-game list.
   static const saves = '/saves';
@@ -640,7 +648,19 @@ final routerProvider = Provider<GoRouter>((ref) {
     ),
     GoRoute(
       path: Routes.kitDesigner,
+      // Opened from a career, it is the career's page, in the shell.
+      redirect: (context, state) {
+        final id = state.uri.queryParameters['careerId'];
+        return id == null ? null : '${Routes.teamKits}?careerId=$id';
+      },
       builder: (context, state) => const KitDesignerScreen(),
+    ),
+    GoRoute(
+      path: Routes.teamKits,
+      builder: (context, state) => KitDesignerScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+      ),
     ),
     GoRoute(
       path: Routes.diagnostics,

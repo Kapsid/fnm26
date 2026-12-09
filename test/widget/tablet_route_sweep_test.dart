@@ -62,6 +62,7 @@ Future<void> _sweepShell(WidgetTester tester, Size size) async {
     Routes.messages: '',
     Routes.finances: '',
     Routes.youth: '',
+    Routes.teamKits: '',
     Routes.youthHub: '',
     Routes.youthSetup: '',
     Routes.youthPool: '&team=u19',

@@ -12,9 +12,12 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/club_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/squad/absence_outlook.dart';
+import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/player/player_detail_screen.dart'
     show PlayerTraitGlyphs;
 import 'package:fnm/features/squad/captain_providers.dart';
+import 'package:fnm/features/studio/kits_tab.dart' show KitShirtPainter;
+import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart';
 import 'package:fnm/features/tactics/condition_mark.dart';
@@ -44,6 +47,9 @@ class NationSquadTab extends ConsumerStatefulWidget {
   const NationSquadTab({required this.careerId, super.key});
 
   final int careerId;
+
+  /// The kits row, which opens the kit designer for this career's nation.
+  static const Key kitsKey = Key('squad.kits');
 
   @override
   ConsumerState<NationSquadTab> createState() => _NationSquadTabState();
@@ -126,6 +132,13 @@ class _NationSquadTabState extends ConsumerState<NationSquadTab> {
               careerId: widget.careerId,
               career: host.career,
             ),
+            // What the side runs out in: the kit designer, where a manager
+            // looking at his team looks for it. A Classic Cup run keeps its
+            // historical kits.
+            if (host.career) ...[
+              const SizedBox(height: AppSpacing.sm),
+              _KitsRow(careerId: widget.careerId),
+            ],
             const SizedBox(height: AppSpacing.sm),
             // The controls used to be four stacked blocks — a search box, then
             // a row of slice chips, then a row of line chips, then a labelled
@@ -395,6 +408,90 @@ class _PoolSummary extends ConsumerWidget {
                 value: l.squadGoalsValue(scorer.player.name, scorer.goals),
               ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// The side's kits as it wears them, home and away, and the way into the
+/// kit designer.
+class _KitsRow extends ConsumerWidget {
+  const _KitsRow({required this.careerId});
+
+  final int careerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final career = ref.watch(careerByIdProvider(careerId)).valueOrNull;
+    final nation = career == null
+        ? null
+        : ref.watch(nationByIdProvider(career.nationId)).valueOrNull;
+    final set = nation == null
+        ? null
+        : ref.watch(studioWornKitsProvider)[nation.id] ??
+              KitSet.defaultsFor(nation);
+    Widget shirt(KitDesign d) => Padding(
+      padding: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
+      child: SizedBox(
+        width: 28,
+        height: 32,
+        child: CustomPaint(painter: KitShirtPainter(d)),
+      ),
+    );
+    return AppCard(
+      key: NationSquadTab.kitsKey,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      onTap: () => context.push('${Routes.teamKits}?careerId=$careerId'),
+      child: Row(
+        children: [
+          if (set == null)
+            const Padding(
+              padding: EdgeInsetsDirectional.only(end: AppSpacing.sm),
+              child: Icon(
+                Icons.checkroom,
+                size: 20,
+                color: AppColors.onSurfaceVariant,
+              ),
+            )
+          else ...[
+            shirt(set.home),
+            shirt(set.away),
+            const SizedBox(width: AppSpacing.xs),
+          ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.kitDesignerTitle.capsIn(
+                    Localizations.localeOf(context).languageCode,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.labelMedium.copyWith(
+                    color: AppColors.primary,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  l.settingsKitDesignerBlurb,
+                  style: AppTypography.bodySmall.copyWith(
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Icon(
+            Icons.chevron_right,
+            size: 20,
+            color: AppColors.onSurfaceVariant,
+          ),
         ],
       ),
     );
