@@ -52,6 +52,7 @@ const _locales = [
   'sr',
   'ru',
   'ar',
+  'sk',
 ];
 
 void main() {

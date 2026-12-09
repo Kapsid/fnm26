@@ -28,6 +28,7 @@ import 'package:fnm/domain/services/nation/nation_names_ro.dart';
 import 'package:fnm/domain/services/nation/nation_names_sr.dart';
 import 'package:fnm/domain/services/nation/nation_names_ru.dart';
 import 'package:fnm/domain/services/nation/nation_names_ar.dart';
+import 'package:fnm/domain/services/nation/nation_names_sk.dart';
 import 'package:fnm/domain/services/nation/nation_names_sv.dart';
 import 'package:fnm/domain/services/nation/nation_names_th.dart';
 import 'package:fnm/domain/services/nation/nation_names_tr.dart';
@@ -81,6 +82,7 @@ void main() {
     'sr': nationNamesSr,
     'ru': nationNamesRu,
     'ar': nationNamesAr,
+    'sk': nationNamesSk,
   };
 
   for (final MapEntry(key: language, value: table) in tables.entries) {

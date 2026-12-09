@@ -30,6 +30,7 @@ import 'app_localizations_pl.dart';
 import 'app_localizations_pt.dart';
 import 'app_localizations_ro.dart';
 import 'app_localizations_ru.dart';
+import 'app_localizations_sk.dart';
 import 'app_localizations_sr.dart';
 import 'app_localizations_sv.dart';
 import 'app_localizations_th.dart';
@@ -148,6 +149,7 @@ abstract class AppLocalizations {
     Locale('pt'),
     Locale('ro'),
     Locale('ru'),
+    Locale('sk'),
     Locale('sr'),
     Locale('sv'),
     Locale('th'),
@@ -34535,6 +34537,7 @@ class _AppLocalizationsDelegate
     'pt',
     'ro',
     'ru',
+    'sk',
     'sr',
     'sv',
     'th',
@@ -34600,6 +34603,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsRo();
     case 'ru':
       return AppLocalizationsRu();
+    case 'sk':
+      return AppLocalizationsSk();
     case 'sr':
       return AppLocalizationsSr();
     case 'sv':

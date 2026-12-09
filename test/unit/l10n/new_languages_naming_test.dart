@@ -39,6 +39,7 @@ void main() {
     'sr': ['Светски куп', 'Мундијал'],
     'ru': ['Кубок мира', 'мундиаль'],
     'ar': ['كأس العالم', 'المونديال', 'مونديال', 'فيفا'],
+    'sk': ['Svetový pohár', 'mundiál'],
   };
 
   // Every phrase is checked in every new language: a Dutch translator quoting
