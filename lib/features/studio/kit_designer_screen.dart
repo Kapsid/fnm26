@@ -15,10 +15,16 @@ import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:go_router/go_router.dart';
 
 /// The kit designer as a page of the game, for everyone: opened from
-/// Settings (Match view). The same designer as the Studio's Kits tab, with
-/// nothing locked and no Unlimited or supporter pack needed.
+/// Settings (Match view), and inside a career from the tablet sidebar's
+/// Kits and the phone's Squad tab ([careerId]). The same designer as the
+/// Studio's Kits tab, with nothing locked and no Unlimited or supporter pack
+/// needed.
 class KitDesignerScreen extends ConsumerWidget {
-  const KitDesignerScreen({super.key});
+  const KitDesignerScreen({this.careerId, super.key});
+
+  /// The career whose nation it dresses ([Routes.teamKits]); null outside a
+  /// career ([Routes.kitDesigner]): the nation of the save played last.
+  final int? careerId;
 
   static const Key tabletLayoutKey = Key('kitDesigner.tabletLayout');
   static const Key phoneLayoutKey = Key('kitDesigner.phoneLayout');
@@ -26,8 +32,18 @@ class KitDesignerScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    void back() =>
-        context.canPop() ? context.pop() : context.go(Routes.settings);
+    final id = careerId;
+    // Back to where he came from; opened cold (the tablet sidebar goes, it
+    // does not push), to Settings outside a career and to the hub inside
+    // one, as every other in-career page.
+    void back() => context.canPop()
+        ? context.pop()
+        : context.go(
+            id == null
+                ? Routes.settings
+                : '${Routes.hub}?careerId=$id',
+          );
+    final tab = StudioKitsTab(careerId: id);
     if (useTabletLayout(context, ref)) {
       return Scaffold(
         key: tabletLayoutKey,
@@ -44,7 +60,7 @@ class KitDesignerScreen extends ConsumerWidget {
                     alignment: Alignment.topCenter,
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 560),
-                      child: const StudioKitsTab(),
+                      child: tab,
                     ),
                   ),
                 ),
@@ -63,7 +79,7 @@ class KitDesignerScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             StudioPhoneHeader(title: l.kitDesignerTitle, onBack: back),
-            const Expanded(child: StudioKitsTab()),
+            Expanded(child: tab),
           ],
         ),
       ),

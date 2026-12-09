@@ -17,6 +17,7 @@ enum ShellDestinationId {
   tactics,
   callUps,
   youth,
+  kits,
   tournaments,
   ranking,
   results,
@@ -111,6 +112,15 @@ const List<ShellDestination> shellDestinations = [
     section: ShellSection.team,
     icon: Icons.child_care,
     path: Routes.youth,
+  ),
+  // The kit designer, as the career's own page: the side runs out in what
+  // its manager designs.
+  ShellDestination(
+    id: ShellDestinationId.kits,
+    section: ShellSection.team,
+    icon: Icons.checkroom,
+    path: Routes.teamKits,
+    alsoActiveOn: {Routes.kitDesigner},
   ),
   ShellDestination(
     id: ShellDestinationId.tournaments,
@@ -240,6 +250,7 @@ String shellDestinationLabel(AppLocalizations l, ShellDestinationId id) =>
       ShellDestinationId.tactics => l.sideTactics,
       ShellDestinationId.callUps => l.sideCallUps,
       ShellDestinationId.youth => l.youthTitle,
+      ShellDestinationId.kits => l.studioTabKits,
       ShellDestinationId.tournaments => l.sideTournaments,
       ShellDestinationId.ranking => l.sideRanking,
       ShellDestinationId.results => l.sideResults,

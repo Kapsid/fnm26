@@ -92,6 +92,7 @@ const Set<String> tabletReadyPaths = <String>{
   Routes.settings,
   Routes.studio,
   Routes.kitDesigner,
+  Routes.teamKits,
   Routes.diagnostics,
   Routes.friendlies,
   Routes.friendlyTournament,

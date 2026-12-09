@@ -12,6 +12,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
+import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/match/pitch/actors_painter.dart';
 import 'package:fnm/features/match/pitch/figure_painter.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
@@ -50,10 +51,15 @@ enum _Ink { base, detail, number }
 /// Apply makes his sides wear it.
 ///
 /// Part of the game and free for everyone: it is the Studio's Kits tab and
-/// its own page from Settings and the nation page ([KitDesignerScreen]).
+/// its own page ([KitDesignerScreen]) from Settings, the tablet sidebar and
+/// the phone's Squad tab.
 /// It was the kits pack's until 2026-12; nothing in it is locked.
 class StudioKitsTab extends ConsumerStatefulWidget {
-  const StudioKitsTab({super.key});
+  const StudioKitsTab({this.careerId, super.key});
+
+  /// The career whose nation it dresses; null: the nation of the save
+  /// played last (the Studio and Settings, outside any career).
+  final int? careerId;
 
   static const Key previewKey = Key('studio.kits.preview');
   static const Key figureKey = Key('studio.kits.figure');
@@ -107,7 +113,12 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final ownId = ref.watch(studioOwnNationProvider).valueOrNull;
+    final careerId = widget.careerId;
+    // Inside a career, that career's nation (its manager may run several
+    // saves); outside one, the save played last.
+    final ownId = careerId == null
+        ? ref.watch(studioOwnNationProvider).valueOrNull
+        : ref.watch(careerByIdProvider(careerId)).valueOrNull?.nationId;
     final nations =
         ref.watch(studioThemeNationsProvider).valueOrNull ?? const <Nation>[];
     Nation? nation;
