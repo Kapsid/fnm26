@@ -217,7 +217,7 @@ void main() {
 
   // The longest the wall gets: a narrow phone, large text, and the languages
   // that run longest (cs, de, ru) or right to left (ar).
-  for (final code in ['cs', 'de', 'ru', 'ar']) {
+  for (final code in ['cs', 'de', 'ru', 'ar', 'fa']) {
     for (final door in _Door.values) {
       testWidgets('$code: the ${door.name} door fits at 320px and 1.3 text', (
         tester,

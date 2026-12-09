@@ -31,7 +31,13 @@ import '../helpers/seeded_save.dart';
 /// broken or clipped.
 void main() {
   const phoneWidths = [320.0, 360.0, 393.0];
-  const locales = [Locale('cs'), Locale('de'), Locale('ru'), Locale('ar')];
+  const locales = [
+    Locale('cs'),
+    Locale('de'),
+    Locale('ru'),
+    Locale('ar'),
+    Locale('fa'),
+  ];
   const scales = [1.0, 1.3];
 
   /// Six-figure crowds and gates in millions at the national ground, a

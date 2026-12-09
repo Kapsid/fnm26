@@ -41,6 +41,7 @@ void main() {
     'ar': ['كأس العالم', 'المونديال', 'مونديال', 'فيفا'],
     'sk': ['Svetový pohár', 'mundiál'],
     'zh': ['世界杯', '欧洲杯', '美洲杯', '非洲国家杯', '亚洲杯', '金杯赛', '国际足联', '欧足联'],
+    'fa': ['جام جهانی', 'جام‌جهانی', 'جام‌ جهانی', 'موندیال', 'فیفا', 'یوفا'],
   };
 
   // Every phrase is checked in every new language: a Dutch translator quoting

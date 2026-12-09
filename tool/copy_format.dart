@@ -47,6 +47,7 @@ const List<String> kColumns = [
   'ar',
   'sk',
   'zh',
+  'fa',
 ];
 
 /// The language columns, in order — each is `lib/l10n/app_<code>.arb`.
@@ -84,6 +85,7 @@ const List<String> kLanguages = [
   'ar',
   'sk',
   'zh',
+  'fa',
 ];
 
 /// The column index of language [code] in a row.

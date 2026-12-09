@@ -38,6 +38,7 @@ const _locales = [
   'ms',
   'ar',
   'zh',
+  'fa',
 ];
 
 /// The first id of the worst-case rows, far above any seeded fixture.

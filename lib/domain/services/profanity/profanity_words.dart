@@ -650,6 +650,18 @@ const Map<String, List<String>> profanityWords = {
     '*王八蛋*',
     '*狗日*',
   ],
+  'fa': [
+    'کیر',
+    'کیری',
+    'کسکش',
+    'کسخل',
+    'کسننت',
+    'جنده*',
+    'مادرجنده',
+    'کونی',
+    'گاییدم',
+    'حرومزاده',
+  ],
 };
 
 /// Real words and names that hold a refused stem, compared after folding

@@ -23,7 +23,7 @@ const String _kSoundHapticsKey = 'settings.soundHaptics';
 /// Prefs key for the chosen text size (the option's name; absent = normal).
 const String _kTextSizeKey = 'settings.textSize';
 
-/// Prefs key for the chosen UI language ('en', 'cs', 'fr', 'it', 'pl', 'es', 'de', 'pt', 'tr', 'nl', 'id', 'el', 'sv', 'nb', 'vi', 'bg', 'da', 'fi', 'hu', 'hr', 'uk', 'fil', 'hi', 'ja', 'ko', 'ro', 'th', 'ms', 'sr', 'ru', 'ar', 'sk', 'zh', or absent = follow device).
+/// Prefs key for the chosen UI language ('en', 'cs', 'fr', 'it', 'pl', 'es', 'de', 'pt', 'tr', 'nl', 'id', 'el', 'sv', 'nb', 'vi', 'bg', 'da', 'fi', 'hu', 'hr', 'uk', 'fil', 'hi', 'ja', 'ko', 'ro', 'th', 'ms', 'sr', 'ru', 'ar', 'sk', 'zh', 'fa', or absent = follow device).
 const String _kLocaleKey = 'settings.locale';
 
 /// Prefs key for the default world New Game starts on: a world pack's uuid
@@ -65,6 +65,7 @@ const List<Locale> supportedAppLocales = [
   Locale('ar'),
   Locale('sk'),
   Locale('zh'),
+  Locale('fa'),
 ];
 
 /// Whether match sound effects and haptics are on (default on). Read across the

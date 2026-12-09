@@ -13,6 +13,7 @@ import 'package:fnm/app.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/theme/app_theme.dart';
+import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/shared/widgets/app_crash_box.dart';
 import 'package:fnm/shared/widgets/save_open_gate.dart';
 
@@ -27,6 +28,8 @@ void main() {
   runZonedGuarded(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
+      // Western digits in Arabic and Persian dates and numbers.
+      AppDate.westernDigits();
       await AppLog.init();
       // A build failure shows a legible card rather than the framework's grey
       // "red screen" text, and is recorded on the way past.

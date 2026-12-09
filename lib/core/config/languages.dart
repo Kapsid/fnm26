@@ -42,6 +42,7 @@ const List<String> supportedLanguageCodes = [
   'ar',
   'sk',
   'zh',
+  'fa',
 ];
 
 /// Each language in its own tongue, never translated: a manager who has landed
@@ -80,4 +81,5 @@ const Map<String, String> languageEndonyms = {
   'ar': 'العربية',
   'sk': 'Slovenčina',
   'zh': '简体中文',
+  'fa': 'فارسی',
 };

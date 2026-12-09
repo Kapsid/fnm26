@@ -58,6 +58,7 @@ void main() {
       'ar',
       'sk',
       'zh',
+      'fa',
     ]) {
       // The list is lazy and capped in height: scroll each row into view.
       await tester.scrollUntilVisible(

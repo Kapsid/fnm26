@@ -65,7 +65,7 @@ void main() {
   ) async {
     // One test on one language would pass on an accident of alphabetisation:
     // any of these sorting before "cs" would be read as a fix that is not one.
-    for (final code in ['sw', 'is', 'ka', 'fa', 'ab']) {
+    for (final code in ['sw', 'is', 'ka', 'ps', 'ab']) {
       final rendered = await render(tester, [Locale(code)]);
       expect(
         rendered.greeting,
@@ -134,6 +134,23 @@ void main() {
       final rendered = await render(tester, [device]);
       expect(rendered.locale.languageCode, 'zh', reason: '$device');
       expect(rendered.greeting, '赛前前瞻', reason: '$device');
+    }
+  });
+
+  testWidgets('a Persian phone reads Persian, in Iran and in Afghanistan', (
+    tester,
+  ) async {
+    // "پیش‌نمایش بازی", with the zero-width non-joiner Persian writes
+    // between the two halves of the first word.
+    const preview = 'پیش\u200Cنمایش بازی';
+    for (final device in const [
+      Locale('fa'),
+      Locale('fa', 'IR'),
+      Locale('fa', 'AF'),
+    ]) {
+      final persian = await render(tester, [device]);
+      expect(persian.locale.languageCode, 'fa', reason: '$device');
+      expect(persian.greeting, preview, reason: '$device');
     }
   });
 

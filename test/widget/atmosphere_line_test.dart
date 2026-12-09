@@ -79,7 +79,7 @@ void main() {
   testWidgets('translated, and it fits a phone at a large text size', (
     tester,
   ) async {
-    for (final code in ['de', 'fi', 'ro', 'ru', 'ja', 'ar']) {
+    for (final code in ['de', 'fi', 'ro', 'ru', 'ja', 'ar', 'fa']) {
       await _pump(
         tester,
         _halfEmpty,

@@ -55,6 +55,7 @@ const _locales = [
   'ar',
   'sk',
   'zh',
+  'fa',
 ];
 
 Future<void> _pump(
