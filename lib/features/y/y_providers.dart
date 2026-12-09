@@ -1536,7 +1536,7 @@ final AutoDisposeFutureProviderFamily<FanMoodReading, int> fanMoodProvider =
 /// The game languages whose names are written family name first, so a
 /// protest hashtag chants the first word of the manager's name (see
 /// [YFeed.hashtagOf]).
-const Set<String> familyFirstLanguages = {'hu', 'ja', 'ko', 'vi'};
+const Set<String> familyFirstLanguages = {'hu', 'ja', 'ko', 'vi', 'zh'};
 
 /// This cycle's failed qualifications for the manager's nation (see
 /// [YTournaments.missedQualifications]), read off the current World

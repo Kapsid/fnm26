@@ -27,6 +27,7 @@ import 'package:fnm/domain/services/nation/nation_names_sr.dart';
 import 'package:fnm/domain/services/nation/nation_names_ru.dart';
 import 'package:fnm/domain/services/nation/nation_names_ar.dart';
 import 'package:fnm/domain/services/nation/nation_names_sk.dart';
+import 'package:fnm/domain/services/nation/nation_names_zh.dart';
 import 'package:fnm/domain/services/nation/nation_names_sv.dart';
 import 'package:fnm/domain/services/nation/nation_names_th.dart';
 import 'package:fnm/domain/services/nation/nation_names_tr.dart';
@@ -582,6 +583,7 @@ abstract final class NationNames {
       'ru' => nationNamesRu,
       'ar' => nationNamesAr,
       'sk' => nationNamesSk,
+      'zh' => nationNamesZh,
       _ => null,
     };
     return table?[key] ?? enByCode[key] ?? seedName;

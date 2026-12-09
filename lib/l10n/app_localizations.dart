@@ -37,6 +37,7 @@ import 'app_localizations_th.dart';
 import 'app_localizations_tr.dart';
 import 'app_localizations_uk.dart';
 import 'app_localizations_vi.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -156,6 +157,7 @@ abstract class AppLocalizations {
     Locale('tr'),
     Locale('uk'),
     Locale('vi'),
+    Locale('zh'),
   ];
 
   /// App-bar title on the pre-match preview screen.
@@ -34544,6 +34546,7 @@ class _AppLocalizationsDelegate
     'tr',
     'uk',
     'vi',
+    'zh',
   ].contains(locale.languageCode);
 
   @override
@@ -34617,6 +34620,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsUk();
     case 'vi':
       return AppLocalizationsVi();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(

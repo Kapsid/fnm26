@@ -56,6 +56,7 @@ const _locales = [
   'ru',
   'ar',
   'sk',
+  'zh',
 ];
 
 /// The year the ceremony headings print beside themselves. Four digits wide in

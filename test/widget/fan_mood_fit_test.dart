@@ -44,6 +44,7 @@ void main() {
     'ru',
     'ar',
     'sk',
+    'zh',
   ]) {
     testWidgets('$code: the stands fit at 360 and 1.4', (tester) async {
       tester.view.physicalSize = const Size(360, 800);

@@ -383,10 +383,16 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
               ),
               Row(
                 children: [
-                  Text(
-                    l.youthRowAge(p.age),
-                    style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.onSurfaceVariant,
+                  // Gives way on a narrow phone (360 px) rather than
+                  // overflowing the row.
+                  Flexible(
+                    child: Text(
+                      l.youthRowAge(p.age),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.labelSmall.copyWith(
+                        color: AppColors.onSurfaceVariant,
+                      ),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.xs),

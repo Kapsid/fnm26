@@ -34,6 +34,7 @@ import 'package:fnm/domain/services/nation/nation_names_th.dart';
 import 'package:fnm/domain/services/nation/nation_names_tr.dart';
 import 'package:fnm/domain/services/nation/nation_names_uk.dart';
 import 'package:fnm/domain/services/nation/nation_names_vi.dart';
+import 'package:fnm/domain/services/nation/nation_names_zh.dart';
 
 /// Every language's table names every nation in the seed.
 ///
@@ -83,6 +84,7 @@ void main() {
     'ru': nationNamesRu,
     'ar': nationNamesAr,
     'sk': nationNamesSk,
+    'zh': nationNamesZh,
   };
 
   for (final MapEntry(key: language, value: table) in tables.entries) {

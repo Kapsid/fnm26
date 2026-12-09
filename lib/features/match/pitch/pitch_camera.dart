@@ -57,6 +57,7 @@ enum PitchZoom {
     'ko',
     'ms',
     'th',
+    'zh',
   };
 
   /// The level as the view's panel and Settings show it: "2\u00D7" (a

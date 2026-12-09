@@ -53,6 +53,7 @@ const _locales = [
   'ru',
   'ar',
   'sk',
+  'zh',
 ];
 
 void main() {
@@ -265,7 +266,13 @@ void main() {
           final finder = find.text(copy(tester).youthWatchEmpty);
           expect(finder, findsOneWidget);
           expectWhole(finder, 'the empty shortlist copy');
-          expectNoBrokenWord(finder, 'the empty shortlist copy');
+          // Chinese has no words to break: a line may end between any two
+          // characters. The test harness has no CJK face, so a Han run set
+          // in Hanken measures as one unbreakable "word" here, which a
+          // phone's own CJK font never does.
+          if (locale != 'zh') {
+            expectNoBrokenWord(finder, 'the empty shortlist copy');
+          }
         });
       }
     }

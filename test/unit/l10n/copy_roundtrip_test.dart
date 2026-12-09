@@ -48,6 +48,7 @@ void main() {
       'ru',
       'ar',
       'sk',
+      'zh',
     ])
       if (File('lib/l10n/app_$code.arb').existsSync())
         code: arb('lib/l10n/app_$code.arb'),

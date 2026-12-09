@@ -80,11 +80,11 @@ abstract final class AppDate {
     required String cs,
   }) {
     final locale = _locale(context);
-    // Japanese, Korean and Hungarian put the year first (`2030年9月1日`,
-    // `2030년 9월 1일`, `2030. szept. 1.`), so they take intl's own skeleton
-    // for the same fields.
+    // Japanese, Korean, Hungarian and Chinese put the year first
+    // (`2030年9月1日`, `2030년 9월 1일`, `2030. szept. 1.`), so they take
+    // intl's own skeleton for the same fields.
     final yearFirst = _yearFirst[en];
-    if (yearFirst != null && const {'ja', 'ko', 'hu'}.contains(locale)) {
+    if (yearFirst != null && const {'ja', 'ko', 'hu', 'zh'}.contains(locale)) {
       return yearFirst(locale).format(date);
     }
     // German writes its day as an ordinal too (`1. Sep. 2030`), so it takes
@@ -124,7 +124,7 @@ abstract final class AppDate {
   /// Japanese, Korean and Hungarian write the month first (`3/6`), as they
   /// write the rest of their dates.
   static String dayMonthNumeric(BuildContext context, DateTime date) =>
-      const {'ja', 'ko', 'hu'}.contains(_locale(context))
+      const {'ja', 'ko', 'hu', 'zh'}.contains(_locale(context))
       ? '${date.month}/${date.day}'
       : '${date.day}/${date.month}';
 
@@ -174,7 +174,7 @@ abstract final class AppDate {
   /// the nominative (`září`, `wrzesień`), not the genitive a date uses.
   static String monthYearLongCaps(BuildContext context, DateTime date) {
     final locale = _locale(context);
-    final text = const {'ja', 'ko', 'hu'}.contains(locale)
+    final text = const {'ja', 'ko', 'hu', 'zh'}.contains(locale)
         ? DateFormat.yMMMM(locale).format(date)
         : DateFormat('LLLL yyyy', locale).format(date);
     return text.capsIn(Localizations.localeOf(context).languageCode);

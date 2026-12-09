@@ -159,6 +159,7 @@ void main() {
       'hi': ['chutiya', 'madarchod', 'bhenchod'],
       'ko': ['씨발'],
       'ar': ['شرموطة', 'قحبة', 'منيوك', 'كسمك'],
+      'zh': ['傻逼', '操你妈', '他妈的', '婊子'],
     };
     for (final MapEntry(key: language, value: words) in offensive.entries) {
       test(language, () {

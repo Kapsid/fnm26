@@ -134,6 +134,7 @@ void main() {
       'ru',
       'ar',
       'sk',
+      'zh',
     },
   };
 
