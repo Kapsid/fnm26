@@ -315,19 +315,24 @@ class SupporterTicket extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
             children: [
+              // Shrinks to fit rather than clipping: a long name
+              // ("PODPOROVATEL") must stay whole on a narrow ticket.
               Expanded(
-                child: Text(
-                  name.toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontFamily: AppFonts.sans,
-                    fontFamilyFallback: AppFonts.fallback,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 22,
-                    height: 1,
-                    letterSpacing: -0.4,
-                    color: AppColors.ticketInk,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    name.toUpperCase(),
+                    maxLines: 1,
+                    style: const TextStyle(
+                      fontFamily: AppFonts.sans,
+                      fontFamilyFallback: AppFonts.fallback,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      height: 1,
+                      letterSpacing: -0.4,
+                      color: AppColors.ticketInk,
+                    ),
                   ),
                 ),
               ),

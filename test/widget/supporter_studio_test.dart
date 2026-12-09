@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/layout/form_factor.dart';
@@ -458,6 +459,25 @@ void main() {
         expect(tester.takeException(), isNull, reason: '$code $toggles');
       }
     }
+  });
+
+  testWidgets('a long pack name stays whole on its ticket (cs, 320 px)', (
+    tester,
+  ) async {
+    await pumpStudio(
+      tester,
+      toggles: false,
+      products: allProducts(),
+      size: const Size(320, 2000),
+      locale: const Locale('cs'),
+    );
+    final name = find.text('PODPOROVATEL');
+    expect(name, findsWidgets);
+    for (final e in name.evaluate()) {
+      final p = e.renderObject! as RenderParagraph;
+      expect(p.didExceedMaxLines, isFalse);
+    }
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('every tab is live and listed; Cards opens its own page', (
