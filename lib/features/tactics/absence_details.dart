@@ -106,12 +106,49 @@ class AbsenceCopy {
     return l.absenceOutMatches(o.matches);
   }
 
-  /// The badge: "Red card · Back for: vs NOR (6 Jun)".
-  String badge(AbsenceOutlook o) => '${reason(o)} · ${end(o)}';
+  /// The reason in a word or two, for a badge whose icon already says knock
+  /// or ban: "Red card", "Second yellow", "Suspended", "Injured". Both at
+  /// once reads as the knock (it is the one that lasts); the rest, with the
+  /// severity and the competition, is in [details], a tap away.
+  String shortReason({
+    required bool injured,
+    required bool banned,
+    required BanReason banReason,
+    int injuryTeam = 0,
+  }) {
+    if (injured || !banned) {
+      return injuryTeam != 0 && TeamId.isYouth(injuryTeam)
+          ? injury(InjurySeverity.unknown, injuryTeam: injuryTeam)
+          : l.absenceInjured;
+    }
+    return switch (banReason) {
+      BanReason.straightRed => l.absenceReasonRed,
+      BanReason.secondYellow => l.absenceReasonSecondYellow,
+      _ => l.absenceSuspended,
+    };
+  }
+
+  /// The badge, short enough for a phone row: "Red card · 1 game",
+  /// "Injured · ~6 Jun". Who he misses and the match he is back for are in
+  /// the details sheet the badge opens.
+  String badge(AbsenceOutlook o) {
+    final why = shortReason(
+      injured: o.injured,
+      banned: o.banned,
+      banReason: o.banReason,
+      injuryTeam: o.injuryTeam,
+    );
+    final back = o.back;
+    final when = o.injured && back != null
+        ? '~${_day(back.date)}'
+        : l.absenceGames(o.matches);
+    return '$why · $when';
+  }
 
   /// The badge for an absence with no outlook: the reason and the bare count.
   String badgeOf(PlayerAbsence a) =>
-      '${reasonOf(a)} · ${l.absenceGames(SquadSelection.matchesMissed(a))}';
+      '${shortReason(injured: a.injuryMatches > 0, banned: a.banMatches > 0, banReason: a.banReason, injuryTeam: a.injuryTeam)}'
+      ' · ${l.absenceGames(SquadSelection.matchesMissed(a))}';
 
   /// Every line of the way back, in full: what he misses, when a knock should
   /// be healed, and the first match he is back for.

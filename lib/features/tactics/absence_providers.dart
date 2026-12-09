@@ -112,10 +112,9 @@ String absenceLabel(BuildContext context, AbsenceOutlook o) =>
 /// available, so a badge can never outlive the absence it describes.
 String? absenceShortLabel(AppLocalizations l, PlayerAbsence? a) {
   if (a == null || a.isAvailable) return null;
-  final what = [
-    if (a.injuryMatches > 0) _injured(l, a),
-    if (a.banMatches > 0) _banned(l, a.banReason),
-  ].join(' + ');
+  // One reason, short: the knock when there is one (it is what lasts), the
+  // ban otherwise. Severity and competition are in the details sheet.
+  final what = a.injuryMatches > 0 ? _injured(l, a) : _banned(l, a.banReason);
   return '$what · ${l.absenceGames(SquadSelection.matchesMissed(a))}';
 }
 
@@ -125,7 +124,7 @@ String _banned(AppLocalizations l, BanReason r) => switch (r) {
   BanReason.unknown => l.absenceSuspended,
   BanReason.straightRed => l.absenceReasonRed,
   BanReason.secondYellow => l.absenceReasonSecondYellow,
-  BanReason.accumulation => l.absenceReasonAccumulation,
+  BanReason.accumulation => l.absenceSuspended,
 };
 
 /// The men one booking from a ban, each with the competition the bookings
@@ -185,12 +184,7 @@ int yellowWarningCount({required bool youth}) =>
 String _injured(AppLocalizations l, PlayerAbsence a) {
   final injuryTeam = a.injuryTeam;
   if (injuryTeam == 0 || !TeamId.isYouth(injuryTeam)) {
-    return switch (a.injurySeverity) {
-      InjurySeverity.unknown => l.absenceInjured,
-      InjurySeverity.minor => l.absenceInjuryMinor,
-      InjurySeverity.moderate => l.absenceInjuryModerate,
-      InjurySeverity.serious => l.absenceInjurySerious,
-    };
+    return l.absenceInjured;
   }
   return l.absenceInjuredWith(
     TeamId.levelOf(injuryTeam) == TeamLevel.u21

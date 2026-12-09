@@ -243,7 +243,7 @@ void main() {
             banReason: BanReason.accumulation,
           ),
         ),
-        '3 yellow cards (accumulation) · 1 game',
+        'Suspended · 1 game',
       );
     });
   });

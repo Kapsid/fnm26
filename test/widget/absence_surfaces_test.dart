@@ -123,19 +123,19 @@ void main() {
             matching: find.byType(Scrollable),
           )
           .first;
-      final red = find.textContaining('Red card · Back for: vs ');
+      final red = find.textContaining('Red card · ');
       for (var i = 0; i < 20 && red.evaluate().isEmpty; i++) {
         await tester.drag(list, const Offset(0, -200));
         await tester.pump();
       }
       await settle(tester);
-      // The badge names the card and the match he is back for.
-      expect(find.textContaining('Red card · Back for: vs '), findsWidgets);
+      // The badge: the card and how long, short enough for a phone row.
+      expect(find.textContaining('Red card · '), findsWidgets);
       expect(
-        find.textContaining('3 yellow cards (accumulation, '),
+        find.textContaining('Suspended · '),
         findsWidgets,
       );
-      expect(find.textContaining('Moderate injury · Back ~'), findsWidgets);
+      expect(find.textContaining('Injured · ~'), findsWidgets);
       // The man on two bookings wears the warning.
       expect(find.byKey(YellowWarningMark.markKey), findsWidgets);
       if (scale == 1.0) await shot(tester, 'squad_badge_phone');
@@ -178,7 +178,7 @@ void main() {
     );
     await settle(tester);
     expect(tester.takeException(), isNull);
-    expect(find.textContaining('Red card · Back for: vs '), findsWidgets);
+    expect(find.textContaining('Red card · '), findsWidgets);
     expect(find.byKey(YellowWarningMark.markKey), findsWidgets);
     await tester.tap(find.byKey(AbsenceBadge.tapKey).first);
     await settle(tester);
@@ -259,14 +259,14 @@ void main() {
       expect(
         find.descendant(
           of: card,
-          matching: find.textContaining('Red card · Back for: vs '),
+          matching: find.textContaining('Red card · '),
         ),
         findsOneWidget,
       );
       expect(
         find.descendant(
           of: card,
-          matching: find.textContaining('3 yellow cards (accumulation'),
+          matching: find.textContaining('Suspended · '),
         ),
         findsOneWidget,
       );
