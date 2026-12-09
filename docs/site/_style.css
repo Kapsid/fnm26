@@ -534,7 +534,7 @@ footer .legal { flex-basis: 100%; margin: 0; font-size: 12px; line-height: 1.5; 
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(16, auto);
+  grid-template-rows: repeat(17, auto);
   grid-auto-flow: column;
   gap: 1px 4px;
   width: min(380px, calc(100vw - 2 * var(--pad)));
@@ -615,13 +615,14 @@ footer .legal { flex-basis: 100%; margin: 0; font-size: 12px; line-height: 1.5; 
 :lang(zh) :is(h1, h2, h3, .claim, .device, .lang summary) { letter-spacing: 0; }
 :lang(zh) :is(h1, h2, h3) { line-height: 1.3; }
 
-/* ---------- Arabic: the one right-to-left language ---------- */
+/* ---------- Arabic and Persian: the right-to-left languages ---------- */
 
 /* Platform Arabic faces vary a lot (and some Android browsers have only a
-   Naskh), so the Arabic pages carry their own Noto Sans Arabic, served from
-   this origin like Hanken (licence in fonts-license.txt). The unicode-range
-   keeps a Latin page from ever downloading it: only the menu's one Arabic
-   entry would use it there. */
+   Naskh), so the Arabic and Persian pages carry their own Noto Sans Arabic
+   (it has the Persian letters and digits too), served from this origin like
+   Hanken (licence in fonts-license.txt). The unicode-range
+   keeps a Latin page from ever downloading it: only the menu's Arabic and
+   Persian entries would use it there. */
 @font-face {
   font-family: 'Noto Sans Arabic';
   src: url('NotoSansArabic-400.woff2') format('woff2');
@@ -636,13 +637,13 @@ footer .legal { flex-basis: 100%; margin: 0; font-size: 12px; line-height: 1.5; 
   font-display: swap;
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2066-2069;
 }
-:lang(ar) {
+:lang(ar), :lang(fa) {
   font-family: 'Noto Sans Arabic', 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Geeza Pro', 'Segoe UI', Tahoma, sans-serif;
 }
 /* Tracking pulls joined Arabic letters apart; its marks want more leading. */
-:lang(ar) :is(h1, h2, h3, .claim, .device, .lang summary, .lang li) { letter-spacing: 0; }
-:lang(ar) :is(h1, h2, h3) { line-height: 1.4; }
-:lang(ar) .hero h1 { letter-spacing: -0.015em; line-height: 1.08; }
+:is(:lang(ar), :lang(fa)) :is(h1, h2, h3, .claim, .device, .lang summary, .lang li) { letter-spacing: 0; }
+:is(:lang(ar), :lang(fa)) :is(h1, h2, h3) { line-height: 1.4; }
+:is(:lang(ar), :lang(fa)) .hero h1 { letter-spacing: -0.015em; line-height: 1.08; }
 
 /* Right to left: what is pinned to a side moves to the other one. Flex rows,
    grids and text alignment mirror on their own; these are the absolute
