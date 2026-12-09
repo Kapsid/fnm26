@@ -101,16 +101,13 @@ class _TournamentScorersState extends State<TournamentScorers> {
               AppSpacing.marginMobile,
               0,
             ),
-            child: SegmentedButton<bool>(
-              segments: [
-                ButtonSegment(
-                  value: false,
-                  label: Text(l.tourSharedThisEdition),
-                ),
-                ButtonSegment(value: true, label: Text(l.tourSharedAllTime)),
+            child: AppSegmentedControl(
+              tabs: [
+                SegmentTab(l.tourSharedThisEdition),
+                SegmentTab(l.tourSharedAllTime),
               ],
-              selected: {_allTime},
-              onSelectionChanged: (s) => setState(() => _allTime = s.first),
+              selected: _allTime ? 1 : 0,
+              onSelect: (i) => setState(() => _allTime = i == 1),
             ),
           ),
         Expanded(

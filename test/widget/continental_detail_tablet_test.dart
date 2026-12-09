@@ -128,7 +128,9 @@ void main() {
     await openCup(tester, Confederation.southAmerica, kTabletSize);
     expect(tester.takeException(), isNull);
     expect(
-      tester.widget<AppSegmentedControl>(find.byType(AppSegmentedControl)).tabs,
+      tester
+          .widget<AppSegmentedControl>(find.byType(AppSegmentedControl).first)
+          .tabs,
       hasLength(7),
     );
     expect(find.text(enL.tourContTabQualifying), findsNothing);
