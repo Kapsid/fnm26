@@ -23,6 +23,11 @@ bool sheetIsDialog(BuildContext context) => context.isTabletWindow;
 /// (a tall sheet with the keyboard up would otherwise run under it, its
 /// drag handle with it); a dialog is always inset.
 ///
+/// A phone sheet's content always stops above the system navigation bar
+/// ([SheetBottomSafeArea]): Android 15 draws the app edge to edge, so the
+/// 3-button bar (48 dp) lies over the foot of a sheet, and Flutter's sheet
+/// pads only its top. The sheet's colour still runs on under the bar.
+///
 /// On a tablet the sheet is a root dialog, not a route of the screen's own
 /// navigator. Inside [builder], pop with the sheet's own context
 /// (`Navigator.of(sheetContext).pop(x)`), never the screen's, which would pop
@@ -45,7 +50,7 @@ Future<T?> showAdaptiveSheet<T>({
   if (!sheetIsDialog(context)) {
     return showModalBottomSheet<T>(
       context: context,
-      builder: builder,
+      builder: (_) => SheetBottomSafeArea(child: Builder(builder: builder)),
       backgroundColor: backgroundColor,
       isScrollControlled: isScrollControlled,
       isDismissible: isDismissible,
@@ -80,4 +85,25 @@ Future<T?> showAdaptiveSheet<T>({
       );
     },
   );
+}
+
+/// Keeps a bottom sheet's content above the system navigation bar (Android's
+/// 3-button bar or gesture handle, the iPhone's home indicator), while the
+/// sheet's own colour runs on beneath it.
+///
+/// Pads by [MediaQueryData.padding], not the view padding: with the keyboard
+/// up the bar is under the keyboard and the padding is zero, so a sheet that
+/// lifts itself by [MediaQueryData.viewInsets] is not lifted twice. The
+/// padding is consumed, so a list inside does not add it again.
+///
+/// [showAdaptiveSheet] wraps every phone sheet in one; a sheet shown with
+/// [showModalBottomSheet] directly must wrap its content itself.
+class SheetBottomSafeArea extends StatelessWidget {
+  const SheetBottomSafeArea({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      SafeArea(top: false, left: false, right: false, child: child);
 }

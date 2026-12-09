@@ -536,6 +536,11 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
           )
         else
           const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.lg)),
+        // A CustomScrollView adds no inset of its own: the last month clears
+        // the system navigation bar (Android draws it over the screen).
+        SliverToBoxAdapter(
+          child: SizedBox(height: MediaQuery.paddingOf(context).bottom),
+        ),
       ],
     );
   }

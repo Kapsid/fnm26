@@ -182,22 +182,26 @@ Future<void> showPlayerSlotSheet(
       barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
       barrierColor: Colors.black38,
       transitionDuration: const Duration(milliseconds: 220),
-      pageBuilder: (dialogContext, _, _) => Align(
-        alignment: AlignmentDirectional.centerEnd,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Material(
-            color: AppColors.surfaceContainerHigh,
-            borderRadius: AppRadii.lgAll,
-            clipBehavior: Clip.antiAlias,
-            child: SizedBox(
-              // A third of the window or so: room for the cards, and the
-              // pitch beside it left whole down to a 1024 window.
-              width: (MediaQuery.sizeOf(dialogContext).width * 0.36).clamp(
-                360.0,
-                480.0,
+      // Clear of the system bars: an Android tablet's navigation bar lies
+      // over the foot of the window, the panel's last row with it.
+      pageBuilder: (dialogContext, _, _) => SafeArea(
+        child: Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Material(
+              color: AppColors.surfaceContainerHigh,
+              borderRadius: AppRadii.lgAll,
+              clipBehavior: Clip.antiAlias,
+              child: SizedBox(
+                // A third of the window or so: room for the cards, and the
+                // pitch beside it left whole down to a 1024 window.
+                width: (MediaQuery.sizeOf(dialogContext).width * 0.36).clamp(
+                  360.0,
+                  480.0,
+                ),
+                child: body(panel: true),
               ),
-              child: body(panel: true),
             ),
           ),
         ),

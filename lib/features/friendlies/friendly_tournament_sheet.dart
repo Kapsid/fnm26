@@ -293,9 +293,13 @@ Future<bool?> showFriendlyTournamentSheet(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
       ),
-      child: SizedBox(
-        height: MediaQuery.of(context).size.height * 0.9,
-        child: sheet,
+      // Above the system navigation bar, which Android draws over the
+      // sheet's foot; with the keyboard up the inset above lifts it instead.
+      child: SheetBottomSafeArea(
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height * 0.9,
+          child: sheet,
+        ),
       ),
     ),
   );
