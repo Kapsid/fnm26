@@ -1,0 +1,107 @@
+{
+  "identifier": "FNMIAP01",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "12.99",
+      "familyShareable": false,
+      "internalID": "10401461",
+      "localizations": [
+        {
+          "description": "FNM Unlimited",
+          "displayName": "FNM Unlimited",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.fnm.fnm.premium",
+      "referenceName": "Unlimited",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "1E72CE08",
+      "localizations": [
+        {
+          "description": "Supporter pack supporter",
+          "displayName": "Supporter pack supporter",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.fnm.fnm.supporter.pack.supporter",
+      "referenceName": "Pack supporter",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "518A9136",
+      "localizations": [
+        {
+          "description": "Supporter pack themes",
+          "displayName": "Supporter pack themes",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.fnm.fnm.supporter.pack.themes",
+      "referenceName": "Pack themes",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "D227AB15",
+      "localizations": [
+        {
+          "description": "Supporter pack broadcast",
+          "displayName": "Supporter pack broadcast",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.fnm.fnm.supporter.pack.broadcast",
+      "referenceName": "Pack broadcast",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "40F04436",
+      "localizations": [
+        {
+          "description": "Supporter pack cards",
+          "displayName": "Supporter pack cards",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.fnm.fnm.supporter.pack.cards",
+      "referenceName": "Pack cards",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "3129CC71",
+      "localizations": [
+        {
+          "description": "Supporter pack manager",
+          "displayName": "Supporter pack manager",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.fnm.fnm.supporter.pack.manager",
+      "referenceName": "Pack manager",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

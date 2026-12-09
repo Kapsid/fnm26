@@ -79,6 +79,61 @@ Future<Set<String>?> readAppleEntitlements() async {
   }
 }
 
+/// Answers which product ids the store says were REFUNDED on this account:
+/// a product with a revoked transaction and no live one. Unlike an owned set
+/// that simply leaves a product out, this is positive evidence, so it may
+/// lock at once where an empty answer waits out the grace window
+/// (`kEntitlementGrace`). An empty set means "no refund on record", never
+/// "not owned".
+typedef StoreRevocationReader = Future<Set<String>> Function();
+
+/// The refunds StoreKit 2 has on record (see [StoreRevocationReader]).
+///
+/// Apple keeps a refunded transaction in `Transaction.all` with a revocation
+/// date on it. An offline iPhone cannot invent one: it only appears once the
+/// App Store has told the device about a refund, so trusting it costs an
+/// offline buyer nothing. Android has no counterpart (Play drops a refunded
+/// purchase), and answers nothing here. Never throws.
+Future<Set<String>> readStoreRevocations() async {
+  if (kIsWeb || !Platform.isIOS) return const {};
+  if (!InAppPurchaseStoreKitPlatform.isStoreKit2Enabled) return const {};
+  try {
+    final transactions = await SK2Transaction.transactions().timeout(
+      kStoreEntitlementTimeout,
+    );
+    return revokedProducts([
+      for (final t in transactions) (t.productId, t.jsonRepresentation),
+    ]);
+  } on Object {
+    return const {};
+  }
+}
+
+/// The products in [transactions] (product id, Apple's JSON) that carry a
+/// revoked transaction and no live one. A product refunded and then bought
+/// again is owned, not refunded.
+@visibleForTesting
+Set<String> revokedProducts(Iterable<(String, String?)> transactions) {
+  final revoked = <String>{};
+  final live = <String>{};
+  for (final (product, json) in transactions) {
+    (isRevokedTransaction(json) ? revoked : live).add(product);
+  }
+  return revoked.difference(live);
+}
+
+/// Whether a purchase the stream delivered is a refund, not a purchase.
+///
+/// StoreKit 2 reports every `Transaction.updates` entry as "purchased",
+/// including the revocation Apple sends when a purchase is refunded (while
+/// the app runs, or at its next launch). Granted, that refund re-stamped the
+/// store's last "owned" and handed the refunder a fresh grace window. The
+/// transaction's own JSON (the plugin's local verification data) carries the
+/// revocation date. Play never delivers a refund this way.
+bool isRefundedPurchase(PurchaseDetails p) =>
+    p is SK2PurchaseDetails &&
+    isRevokedTransaction(p.verificationData.localVerificationData);
+
 /// The premium entitlement as Google Play knows it.
 ///
 /// `queryPastPurchases` wraps Play Billing's `queryPurchasesAsync`, which

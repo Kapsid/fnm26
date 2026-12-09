@@ -58,6 +58,7 @@ class SupporterService {
     this._ref, {
     InAppPurchase? iap,
     StoreEntitlementReader? storeEntitlements,
+    StoreRevocationReader? storeRevocations,
     AppIntegrity? integrity,
     IntegrityPolicy? policy,
     DateTime Function()? now,
@@ -68,7 +69,8 @@ class SupporterService {
        _integrity = integrity ?? const ChannelAppIntegrity(),
        _policy = policy ?? IntegrityPolicy.current(),
        _random = random ?? math.Random(),
-       _injectedStoreEntitlements = storeEntitlements;
+       _injectedStoreEntitlements = storeEntitlements,
+       _storeRevocations = storeRevocations ?? readStoreRevocations;
 
   final Ref _ref;
   final DateTime Function() _now;
@@ -77,6 +79,7 @@ class SupporterService {
   final IntegrityPolicy _policy;
   final math.Random _random;
   final StoreEntitlementReader? _injectedStoreEntitlements;
+  final StoreRevocationReader _storeRevocations;
 
   /// How long a restore that replays nothing waits before saying so.
   final Duration restoreTimeout;
@@ -124,8 +127,12 @@ class SupporterService {
   }
 
   Future<void> _decideAtLaunch() async {
-    final cached = await _cachedOwned();
     final store = await _storeOwned();
+    // A pack refunded on record (Apple's revocation date) is not kept on the
+    // grace window: that is positive evidence, which no offline device can
+    // produce. An answer that merely leaves a pack out still waits it out.
+    final refunded = store == null ? const <String>{} : await _refunded();
+    final cached = (await _cachedOwned()).difference(refunded);
     if (store != null) {
       // Cached first, so the order packs were obtained in survives.
       final storeIds = SupporterProducts.migrate(store);
@@ -142,6 +149,14 @@ class SupporterService {
       await _writeCache(keep);
     } else if (cached.isNotEmpty) {
       _setOwned(cached);
+    }
+  }
+
+  Future<Set<String>> _refunded() async {
+    try {
+      return SupporterProducts.migrate(await _storeRevocations()).toSet();
+    } on Object {
+      return const {};
     }
   }
 
@@ -417,6 +432,13 @@ class SupporterService {
       if (SupporterProducts.packsOf(p.productID).isEmpty) continue;
       final pack = SupporterProducts.packOf(p.productID);
       switch (p.status) {
+        case PurchaseStatus.purchased || PurchaseStatus.restored
+            when isRefundedPurchase(p):
+          // Apple's refund notice, reported as "purchased": the pack goes
+          // (cosmetic, so at once) and the grace window is not renewed.
+          await _revoke(p.productID);
+          if (pack != null && _buying == pack) _buying = null;
+          _setFlow(SupporterFlowState.idle);
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
           if (await _honours(p)) {
@@ -465,6 +487,14 @@ class SupporterService {
     };
     _setOwned(owned);
     await _confirmNow();
+    await _writeCache(owned);
+  }
+
+  Future<void> _revoke(String productId) async {
+    final owned = _ref
+        .read(supporterOwnedProductsProvider)
+        .difference(SupporterProducts.migrate([productId]).toSet());
+    _setOwned(owned);
     await _writeCache(owned);
   }
 

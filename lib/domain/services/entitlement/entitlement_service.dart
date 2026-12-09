@@ -70,10 +70,12 @@ class EntitlementService {
     this._ref, {
     InAppPurchase? iap,
     StoreEntitlementReader? storeEntitlements,
+    StoreRevocationReader? storeRevocations,
     AppIntegrity? integrity,
     IntegrityPolicy? policy,
     DateTime Function()? now,
   }) : _now = now ?? DateTime.now,
+       _storeRevocations = storeRevocations ?? readStoreRevocations,
        _iap = iap ?? InAppPurchase.instance,
        _integrity = integrity ?? const ChannelAppIntegrity(),
        _policy = policy ?? IntegrityPolicy.current(),
@@ -91,6 +93,7 @@ class EntitlementService {
   final AppIntegrity _integrity;
   final IntegrityPolicy _policy;
   final StoreEntitlementReader? _injectedStoreEntitlements;
+  final StoreRevocationReader _storeRevocations;
   StreamSubscription<List<PurchaseDetails>>? _sub;
 
   /// Whether this install's signing certificate allows premium at all. Set
@@ -163,7 +166,11 @@ class EntitlementService {
       if (owned.contains(kPremiumProductId)) {
         await _grant();
       } else if (cached) {
-        if (await _withinGrace()) {
+        if (await _refunded()) {
+          // A refund on record (Apple's revocation date): positive evidence,
+          // which an offline device cannot produce, so no grace window.
+          await _forgetCachedGrant();
+        } else if (await _withinGrace()) {
           // Not owned, by an answer that cannot be trusted alone (see
           // [kEntitlementGrace]). Keep the unlock and the cache, and ask
           // again a second way.
@@ -196,6 +203,16 @@ class EntitlementService {
       return await read();
     } on Object {
       return null;
+    }
+  }
+
+  /// Whether the store has a refund of premium on record. Never throws: no
+  /// answer is no evidence.
+  Future<bool> _refunded() async {
+    try {
+      return (await _storeRevocations()).contains(kPremiumProductId);
+    } on Object {
+      return false;
     }
   }
 
@@ -358,6 +375,14 @@ class EntitlementService {
         continue;
       }
       switch (p.status) {
+        case PurchaseStatus.purchased || PurchaseStatus.restored
+            when isRefundedPurchase(p):
+          // Apple's refund notice, which StoreKit 2 reports as "purchased".
+          // Granting it renewed the grace window for the refunder. The cache
+          // goes, so the next launch is locked even with the store silent;
+          // this session keeps what it has (nothing locks mid-play).
+          await _forgetCachedGrant();
+          if (_flowBusy) _setFlow(PurchaseFlowState.idle);
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
           if (await _honours(p)) {
