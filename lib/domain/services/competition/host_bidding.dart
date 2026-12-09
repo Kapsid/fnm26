@@ -355,6 +355,35 @@ abstract final class HostBidding {
   /// (`wc:` / `cont:`), a partner key (`wcp:`) nor a rules key.
   static String forcedWcKey(int cycle) => 'wcf:$cycle';
 
+  /// Prefix of the forced continental championship host markers: the
+  /// counterpart of [forcedWcPrefix] for a confederation's championship. It
+  /// starts with none of the other prefixes, so no other read sees one.
+  static const String forcedContPrefix = 'hostForcedCont:';
+
+  /// Stamped (row cycle = [cycle]) at a new save's creation when [cycle]'s
+  /// championship of [nationId]'s confederation is handed to it, [order] 0
+  /// the lead: the first cycle's real hosts (see `RealFirstHosts`).
+  static String forcedContKind(int cycle, int nationId, int order) =>
+      '$forcedContPrefix$cycle:$nationId:$order';
+
+  /// The cycle, nation and order a forced continental marker names, or null
+  /// for any other kind.
+  static ({int cycle, int nationId, int order})? decodeForcedCont(
+    String kind,
+  ) {
+    if (!kind.startsWith(forcedContPrefix)) return null;
+    final parts = kind.substring(forcedContPrefix.length).split(':');
+    if (parts.length != 3) return null;
+    final nums = [for (final p in parts) int.tryParse(p)];
+    if (nums.contains(null)) return null;
+    return (cycle: nums[0]!, nationId: nums[1]!, order: nums[2]!);
+  }
+
+  /// `Nation.hostBids` key carrying a [forcedContKind] marker on the nation
+  /// it names, its order plus one as the value. A nation belongs to one
+  /// confederation, so the key needs none.
+  static String forcedContKey(int cycle) => 'cof:$cycle';
+
   /// Whether [kinds] (a career's marker kinds) hold a bid or a pledge lodged
   /// by an older build for an edition of [editionCycle]: such an edition is
   /// not stamped with [rules2Kind], so the bid is decided under the rules it

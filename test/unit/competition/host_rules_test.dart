@@ -418,7 +418,13 @@ void main() {
       final career =
           (await c
                   .read(careerServiceProvider)
-                  .create(nationId: nationId, managerName: 'M', rngSeed: seed))
+                  .create(
+                    nationId: nationId,
+                    managerName: 'M',
+                    rngSeed: seed,
+                    // The drawn first cycle these were found on.
+                    realFirstHosts: false,
+                  ))
               .valueOrNull!;
       return (c: c, careerId: career.id);
     }

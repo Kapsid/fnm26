@@ -36,6 +36,7 @@ import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
+import 'package:fnm/domain/services/competition/real_first_hosts.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
@@ -335,6 +336,11 @@ class CareerService {
     /// the build before them decided it (`HostBidding.rules2OffKind`).
     bool stadiumHostRules = true,
 
+    /// Whether its first cycle takes the real hosts (`RealFirstHosts`) in
+    /// place of drawn ones. New Game passes true; off by default, so a test
+    /// world pinned on drawn hosts and a campaign's designed one keep them.
+    bool realFirstHosts = false,
+
     /// Whether its first cycle plays the 1.1.2 calendar (see calendar2Kind).
     /// Defaults to true. A test passes false to open a world on the calendar
     /// a save from before it has; its rollovers stamp the mark as every
@@ -508,6 +514,17 @@ class CareerService {
           0,
           HostBidding.rulesKind(0, nationId),
         );
+        // The first cycle's hosts are the real ones (see `RealFirstHosts`),
+        // never drawn.
+        final world = await _ref
+            .read(nationRepositoryProvider)
+            .newCareerWorld();
+        for (final marker
+            in realFirstHosts
+                ? RealFirstHosts.markers(world)
+                : const <String>[]) {
+          await comp.markDrawWatched(career.id, 0, marker);
+        }
         // And under the stadium bars (host rules v2): a new save holds no
         // bid of an older build.
         if (stadiumHostRules) {

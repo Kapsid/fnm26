@@ -97,6 +97,7 @@ Future<_World> _world({
                 managerName: 'M',
                 rngSeed: seed,
                 stadiumHostRules: stadiumHostRules,
+                realFirstHosts: false,
               ))
           .valueOrNull!;
   return (c: c, careerId: career.id);

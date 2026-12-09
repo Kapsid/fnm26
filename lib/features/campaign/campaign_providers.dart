@@ -884,6 +884,9 @@ class CampaignService {
           // ([CampaignDef.worldHostNationIds], stamped above).
           currentHostRules: true,
           stadiumHostRules: true,
+          // Its hosts are the ones its seed was searched on: a designed
+          // run never takes the real first-cycle hosts of a new career.
+          realFirstHosts: false,
           // A custom database, when one was chosen: its squads and names,
           // never its ranking (create keeps a run's designed one).
           worldPackId: worldPackId,

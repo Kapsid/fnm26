@@ -314,6 +314,10 @@ class StoryDriver {
     /// (`SouthAmericaCup.kind`) from cycle 0. Off by default, as
     /// [afcQualifying].
     bool saCupLate = false,
+
+    /// The real first-cycle hosts (`RealFirstHosts`). Off by default: the
+    /// stories were found on drawn ones.
+    bool realFirstHosts = false,
   }) async {
     await c.read(seedLoaderProvider).ensureSeeded();
     final career =
@@ -327,6 +331,7 @@ class StoryDriver {
                   currentHostRules: currentHostRules,
                   newCareerNations: newCareerNations,
                   stadiumHostRules: stadiumHostRules,
+                  realFirstHosts: realFirstHosts,
                   tournamentSpacing: tournamentSpacing,
                   calendar2: calendar2,
                   euroQuali2: euroQuali2,

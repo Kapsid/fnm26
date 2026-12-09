@@ -191,6 +191,22 @@ abstract final class WorldCupHosts {
     return [for (final m in marked) m.id];
   }
 
+  /// The hosts handed [cycle]'s championship of [confederation] (see
+  /// `HostBidding.forcedContKind`), the lead first; empty when it is drawn.
+  static List<int> forcedContinentalHosts(
+    Confederation confederation,
+    int cycle,
+    List<Nation> nations,
+  ) {
+    final key = HostBidding.forcedContKey(cycle);
+    final marked = [
+      for (final n in nations)
+        if (n.confederation == confederation)
+          if (n.hostBids[key] case final order?) (id: n.id, order: order),
+    ]..sort((a, b) => a.order.compareTo(b.order));
+    return [for (final m in marked) m.id];
+  }
+
   /// The manager's nation for [cycle] under the current rules, or null when
   /// [cycle] keeps the legacy ones (no marker at or before it).
   static int? _managerFor(Map<int, int> managers, int cycle) {
@@ -369,7 +385,15 @@ abstract final class WorldCupHosts {
               nations,
               (id) => _contEligible(id, nations, conf, exclude),
             );
-        final hosts = bids.isEmpty
+        // A championship handed to its hosts (the first cycle's real ones,
+        // see `RealFirstHosts`) is theirs whatever the draw would name.
+        final forcedC = forcedContinentalHosts(conf, c, nations);
+        if (forcedC.isNotEmpty) {
+          bars = v2 ? _Bars(HostBidComp.continental, c, nations) : null;
+        }
+        final hosts = forcedC.isNotEmpty
+            ? forcedC
+            : bids.isEmpty
             ? const <int>[]
             : _decide(
                 bids,
@@ -391,12 +415,18 @@ abstract final class WorldCupHosts {
                 seed,
               );
         contDraws[conf] = _Draw(
-          bids: _withLodged(
-            bids,
-            lodgedC,
-            eligible: eligible,
-            partnerEligible: jointOk,
-          ),
+          bids: forcedC.isNotEmpty
+              ? [
+                  forcedC,
+                  for (final b in bids)
+                    if (!b.any(forcedC.contains)) b,
+                ]
+              : _withLodged(
+                  bids,
+                  lodgedC,
+                  eligible: eligible,
+                  partnerEligible: jointOk,
+                ),
           hosts: hosts,
           plan: settled?.plan,
           broken: settled?.broken ?? const {},

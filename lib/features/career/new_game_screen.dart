@@ -169,6 +169,8 @@ class _NewGameScreenState extends ConsumerState<NewGameScreen> {
         managerAge: age,
         managerNationalityId: _nationalityId ?? widget.nationId,
         worldPackId: worldPackId,
+        // The first cycle's hosts are the real ones, never drawn.
+        realFirstHosts: true,
       );
     } finally {
       // A create that throws must give Start back, not leave it spinning.
