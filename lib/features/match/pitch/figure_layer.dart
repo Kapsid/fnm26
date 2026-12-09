@@ -20,11 +20,13 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/theme/kit_design.dart';
+import 'package:fnm/domain/services/match/card_status.dart';
 import 'package:fnm/domain/services/match/pitch/match_officials.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/domain/services/match/pitch/referee_card.dart';
 import 'package:fnm/features/match/pitch/actors_painter.dart';
+import 'package:fnm/features/match/pitch/card_marks.dart';
 import 'package:fnm/features/match/pitch/figure_director.dart';
 import 'package:fnm/features/match/pitch/figure_painter.dart';
 import 'package:fnm/features/match/pitch/figure_sprites.dart';
@@ -265,6 +267,16 @@ class FigureLayer {
   /// over the heads keep their size on the screen.
   double _zoom = 1;
 
+  /// The screen second of the frame being drawn.
+  double _t = 0;
+
+  /// The cards the men carry (see [PitchBookings]): each mark drawn beside
+  /// his number pill. Null draws none.
+  PitchBookings? bookings;
+
+  /// The card mark each man wore in the last frame drawn, by player id.
+  final Map<int, MatchCard> lastCards = {};
+
   /// Whether a cut or a reset fell since the last frame drawn.
   bool _cut = false;
 
@@ -315,6 +327,7 @@ class FigureLayer {
   /// whether a cut fell since the last one.
   void beginFrame(double t, {double zoom = 1}) {
     _zoom = zoom;
+    _t = t;
     final last = _lastT;
     _lastT = t;
     _cut = last != null && t > last && director.cutBetween(last, t);
@@ -391,6 +404,7 @@ class FigureLayer {
     final pill = pillSizeFor(r0);
     final pillH = (pill * 1.28 + _pillGap) / zoom;
     final pillW = pill * 1.3 / zoom;
+    lastCards.clear();
     for (final e in drawn.entries) {
       final id = e.key;
       final i = script.actorIndexOf(id);
@@ -418,6 +432,11 @@ class FigureLayer {
         ),
       );
       final half = math.max(h * 0.24, pillW / 2);
+      // A card beside the pill widens what the names keep clear of.
+      final card = bookings?.markAt(id, t);
+      final cardW = card == null
+          ? 0.0
+          : (PitchBookings.widthOf(card, pill * 1.2) + pill * 0.3) / zoom;
       placed.add((
         id: id,
         index: i,
@@ -426,7 +445,7 @@ class FigureLayer {
         box: Rect.fromLTRB(
           c.dx - half,
           c.dy - h * 1.06 - pillH,
-          c.dx + half,
+          math.max(c.dx + half, c.dx + pillW / 2 + cardW),
           c.dy + h * 0.06,
         ),
       ));
@@ -841,6 +860,17 @@ class FigureLayer {
       canvas,
       Offset(box.center.dx - tp.width / 2, box.center.dy - tp.height / 2),
     );
+    // His card, as the pill: beside it, the same size on the screen.
+    final card = bookings?.markAt(m.id, _t);
+    if (card != null) {
+      PitchBookings.paint(
+        canvas,
+        Offset(box.right + size * 0.3, box.center.dy),
+        size * 1.2,
+        card,
+      );
+      lastCards[m.id] = card;
+    }
     canvas.restore();
   }
 
