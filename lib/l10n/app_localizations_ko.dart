@@ -15414,6 +15414,41 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => '스폰서 삭제';
+
+  @override
+  String get editorSponsorDeleteTitle => '이 스폰서를 삭제할까요?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name은(는) 더 이상 계약을 제안하지 않습니다. 실행 취소로 되돌릴 수 있습니다.';
+  }
+
+  @override
+  String get editorSponsorDeleted => '삭제됨';
+
+  @override
+  String get editorSponsorDeletedNote => '이 스폰서는 삭제되어 더 이상 계약을 제안하지 않습니다.';
+
+  @override
+  String get editorSponsorRestore => '스폰서 복원';
+
+  @override
+  String get editorSponsorRestoreAll => '모두 복원';
+
+  @override
+  String get editorSponsorRestoredAll => '삭제된 스폰서를 복원했습니다';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return '삭제된 스폰서: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      '계약 유형마다 스폰서가 최소 하나는 있어야 하며, 이 스폰서가 해당 유형의 마지막입니다. 먼저 다른 스폰서를 추가하거나 복원하세요.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return '데이터베이스에는 클럽을 최대 $max개까지 추가할 수 있습니다.';
   }

@@ -998,6 +998,9 @@ abstract final class PackMerge {
         // A game Y account deleted in one and not the other.
         a.removedYAccounts.difference(b.removedYAccounts).length +
         b.removedYAccounts.difference(a.removedYAccounts).length +
+        // A game sponsor deleted in one and not the other.
+        a.removedSponsors.difference(b.removedSponsors).length +
+        b.removedSponsors.difference(a.removedSponsors).length +
         keys(a.reporters, b.reporters) +
         keys(a.nameLists, b.nameLists) +
         keys(a.managers, b.managers) +

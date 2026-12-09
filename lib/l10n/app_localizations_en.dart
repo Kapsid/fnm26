@@ -16002,6 +16002,42 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Delete sponsor';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Delete this sponsor?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name will no longer offer a deal. Undo brings it back.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Deleted';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'This sponsor is deleted and no longer offers a deal.';
+
+  @override
+  String get editorSponsorRestore => 'Restore sponsor';
+
+  @override
+  String get editorSponsorRestoreAll => 'Restore all';
+
+  @override
+  String get editorSponsorRestoredAll => 'Deleted sponsors restored';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Deleted sponsors: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Every deal type needs at least one sponsor, and this is the last of its type. Add or restore another one first.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'A database can add at most $max clubs.';
   }

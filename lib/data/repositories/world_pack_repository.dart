@@ -22,6 +22,7 @@ String worldPackMarker(String uuid) => 'world:$uuid';
 typedef _Added = ({
   String? world,
   List<PackSponsor> sponsors,
+  Set<String> removedSponsors,
   List<PackYAccount> yAccounts,
   Set<String> removedY,
   Map<int, ({String name, String nationality, int? age})> managers,
@@ -357,14 +358,20 @@ class WorldPackRepository {
     return pack;
   }
 
-  /// The sponsors career [careerId]'s world added, with that world's uuid;
-  /// none (and no uuid) for the default world. See [_addedFor] for the cost;
-  /// a world that cannot be read throws.
-  Future<({String? world, List<PackSponsor> sponsors})> addedSponsorsFor(
-    int careerId,
-  ) async {
+  /// The sponsors career [careerId]'s world added, with that world's uuid,
+  /// and the game's own it deletes (`WorldPack.removedSponsors`,
+  /// `SponsorBrand.name`s); none (and no uuid) for the default world. See
+  /// [_addedFor] for the cost; a world that cannot be read throws.
+  Future<
+    ({String? world, List<PackSponsor> sponsors, Set<String> removed})
+  >
+  addedSponsorsFor(int careerId) async {
     final added = await _addedFor(careerId);
-    return (world: added.world, sponsors: added.sponsors);
+    return (
+      world: added.world,
+      sponsors: added.sponsors,
+      removed: added.removedSponsors,
+    );
   }
 
   /// The Y accounts career [careerId]'s world added, every nation's; none
@@ -424,6 +431,7 @@ class WorldPackRepository {
     final value = (
       world: pack.uuid,
       sponsors: List<PackSponsor>.unmodifiable(pack.addedSponsors),
+      removedSponsors: Set<String>.unmodifiable(pack.removedSponsors),
       yAccounts: List<PackYAccount>.unmodifiable(pack.addedYAccounts),
       removedY: Set<String>.unmodifiable(pack.removedYAccounts),
       managers:
@@ -439,6 +447,7 @@ class WorldPackRepository {
   static const _Added _none = (
     world: null,
     sponsors: <PackSponsor>[],
+    removedSponsors: <String>{},
     yAccounts: <PackYAccount>[],
     removedY: <String>{},
     managers: <int, ({String name, String nationality, int? age})>{},

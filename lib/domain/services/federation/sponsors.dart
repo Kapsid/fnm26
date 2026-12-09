@@ -278,6 +278,35 @@ abstract final class Sponsors {
   /// Three offers a cycle.
   static const int offerCount = 3;
 
+  /// The fewest sponsors of each deal shape a world must leave on offer to
+  /// every nation: the floor under deleting the game's own brands in the
+  /// editor (`WorldPack.removedSponsors`), and under deleting an added one
+  /// or moving it to another shape.
+  ///
+  /// Where it comes from: every round of [brandsFor] draws one risky brand
+  /// and one brand each of two plain shapes, the two picked by a seeded
+  /// shuffle of all four, so over the cycles every [SponsorDeal] is drawn
+  /// and each needs a brand to draw ([_draw] has nothing to pick from an
+  /// empty shape). One is enough: "never a brand offered the cycle before"
+  /// gives way when its shape has no other. Only brands offered to every
+  /// nation count, so Czechia's own ([SponsorBrand.czechOnly]) do not.
+  static const int minPerDeal = 1;
+
+  /// How many sponsors of [deal] every nation is offered in a world that
+  /// deletes the game's brands named in [removed] (`SponsorBrand.name`) and
+  /// adds sponsors of the shapes [added]: see [minPerDeal].
+  static int onOfferToAll(
+    SponsorDeal deal, {
+    Set<String> removed = const {},
+    Iterable<SponsorDeal> added = const [],
+  }) =>
+      SponsorBrand.values
+          .where(
+            (b) => b.deal == deal && !b.czechOnly && !removed.contains(b.name),
+          )
+          .length +
+      added.where((d) => d == deal).length;
+
   /// The year the game's first cycle opens in.
   static const int firstEverYear = 2026;
 
@@ -421,18 +450,41 @@ abstract final class Sponsors {
   /// is as likely as one built-in, and however many a pack adds, they take
   /// at most half of their shape's slot. Without [extra] the draw is exactly
   /// the one before packs could add sponsors.
+  ///
+  /// The game's brands named in [removed] (`WorldPack.removedSponsors`, the
+  /// career world's) are never drawn. Should a world delete every brand of
+  /// a shape anyway (a file the editor's floor, [minPerDeal], never saw),
+  /// that shape's game brands stay in the pool rather than leave a round
+  /// with nothing to offer. Without [removed] the draw is exactly the one
+  /// before worlds could delete sponsors.
   static List<Sponsor> brandsFor({
     required int seed,
     required int cycle,
     required bool czech,
     List<Sponsor> extra = const [],
+    Set<String> removed = const {},
   }) {
-    final pool = <Sponsor>[
+    bool offered(Sponsor s) => !s.czechOnly || czech;
+    final kept = <Sponsor>[
       for (final b in SponsorBrand.values)
-        if (!b.czechOnly || czech) b,
+        if (offered(b) && !removed.contains(b.name)) b,
       for (final s in extra)
-        if (!s.czechOnly || czech) s,
+        if (offered(s)) s,
     ];
+    final emptied = {
+      for (final d in SponsorDeal.values)
+        if (!kept.any((s) => s.deal == d)) d,
+    };
+    final pool = emptied.isEmpty
+        ? kept
+        : <Sponsor>[
+            for (final b in SponsorBrand.values)
+              if (offered(b) &&
+                  (!removed.contains(b.name) || emptied.contains(b.deal)))
+                b,
+            for (final s in extra)
+              if (offered(s)) s,
+          ];
     var last = const <Sponsor>{};
     var picks = const <Sponsor>[];
     for (var c = 0; c <= cycle; c++) {
@@ -490,19 +542,21 @@ abstract final class Sponsors {
   /// The round offered to a nation ([nationCode], so the Czech brands find
   /// Czechia) in [cycle] of the save seeded [seed], sized by its [worldRank]
   /// at the cycle's start. [extra] are the career world's added sponsors
-  /// (see [brandsFor]).
+  /// and [removed] the game's brands it deletes (see [brandsFor]).
   static List<SponsorOffer> offersFor({
     required int seed,
     required int cycle,
     required String nationCode,
     required int worldRank,
     List<Sponsor> extra = const [],
+    Set<String> removed = const {},
   }) {
     final brands = brandsFor(
       seed: seed,
       cycle: cycle,
       czech: nationCode == 'CZE',
       extra: extra,
+      removed: removed,
     );
     return [
       for (var i = 0; i < brands.length; i++)

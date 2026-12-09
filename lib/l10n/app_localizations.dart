@@ -24265,6 +24265,66 @@ abstract class AppLocalizations {
   /// **'Deleted accounts: {count}'**
   String editorYDeletedCount(int count);
 
+  /// Button on one of the game's own sponsors in the database editor: deletes it (after a confirmation).
+  ///
+  /// In en, this message translates to:
+  /// **'Delete sponsor'**
+  String get editorSponsorDelete;
+
+  /// Title of the dialog confirming a sponsor is deleted in the database editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this sponsor?'**
+  String get editorSponsorDeleteTitle;
+
+  /// Body of the dialog confirming a sponsor is deleted. {name} is the sponsor's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will no longer offer a deal. Undo brings it back.'**
+  String editorSponsorDeleteBody(String name);
+
+  /// Short tag on a deleted sponsor's row in the database editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get editorSponsorDeleted;
+
+  /// Shown in the editor form of one of the game's sponsors that the database deletes.
+  ///
+  /// In en, this message translates to:
+  /// **'This sponsor is deleted and no longer offers a deal.'**
+  String get editorSponsorDeletedNote;
+
+  /// Button that brings a deleted sponsor back in the database editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore sponsor'**
+  String get editorSponsorRestore;
+
+  /// Button that brings every deleted sponsor back in the database editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore all'**
+  String get editorSponsorRestoreAll;
+
+  /// Snackbar with Undo after every deleted sponsor is brought back.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted sponsors restored'**
+  String get editorSponsorRestoredAll;
+
+  /// Line above the sponsor list: how many of the game's sponsors the database deletes.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted sponsors: {count}'**
+  String editorSponsorDeletedCount(int count);
+
+  /// Shown under a sponsor that cannot be deleted (or, when added, moved to another deal type): it is the last one of its deal type every nation is offered.
+  ///
+  /// In en, this message translates to:
+  /// **'Every deal type needs at least one sponsor, and this is the last of its type. Add or restore another one first.'**
+  String get editorSponsorKeepLast;
+
   /// Said when the database has added as many clubs as it may.
   ///
   /// In en, this message translates to:

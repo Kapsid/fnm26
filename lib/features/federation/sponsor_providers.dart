@@ -48,10 +48,13 @@ typedef SponsorRound = ({
 /// the press row signing left (every deal has one, as every deal costs the
 /// board or the room).
 ///
-/// The brands are the game's own plus the sponsors the career's OWN copy of
-/// its world added ([careerSponsorsOf]): never the world on screen, since
-/// the offers move money, and never the pack on the device, which may have
-/// been edited or deleted since.
+/// The brands are the game's own, less those the career's OWN copy of its
+/// world deletes, plus the sponsors that copy added ([careerSponsorPoolOf]):
+/// never the world on screen, since the offers move money, and never the
+/// pack on the device, which may have been edited or deleted since. The copy
+/// is written once, at the career's start, so a round never changes under a
+/// signed marker; and a deal signed with a brand is read back off its press
+/// row whatever the world deletes.
 ///
 /// The nation is the one the career holds now: the rollover changes nation
 /// before the cycle that follows, so for the current cycle it is always the
@@ -74,13 +77,14 @@ Future<SponsorRound?> sponsorRoundOf({
   final me = world.where((n) => n.id == career.nationId).firstOrNull;
   if (me == null) return null;
   final rank = (await seedRanks.forCycle(career.id, c))[me.id] ?? me.ranking;
-  final extra = await careerSponsorsOf(worlds, career.id);
+  final (:extra, :removed) = await careerSponsorPoolOf(worlds, career.id);
   final offers = Sponsors.offersFor(
     seed: career.rngSeed,
     cycle: c,
     nationCode: me.code,
     worldRank: rank,
     extra: extra,
+    removed: removed,
   );
   SponsorOffer? chosen;
   var decided = false;
@@ -142,11 +146,23 @@ Future<SponsorRound?> sponsorRoundOf({
 Future<List<Sponsor>> careerSponsorsOf(
   WorldPackRepository worlds,
   int careerId,
+) async => (await careerSponsorPoolOf(worlds, careerId)).extra;
+
+/// [careerSponsorsOf], with the game's own brands career [careerId]'s world
+/// deletes (`WorldPack.removedSponsors`): what a round is drawn from
+/// ([Sponsors.brandsFor]). None deleted for a default-world career; a world
+/// that cannot be read throws.
+Future<({List<Sponsor> extra, Set<String> removed})> careerSponsorPoolOf(
+  WorldPackRepository worlds,
+  int careerId,
 ) async {
   final added = await worlds.addedSponsorsFor(careerId);
-  return [
-    for (final s in added.sponsors) Sponsor.added(s, world: added.world),
-  ];
+  return (
+    extra: [
+      for (final s in added.sponsors) Sponsor.added(s, world: added.world),
+    ],
+    removed: added.removed,
+  );
 }
 
 /// [careerSponsorsOf] for what only DISPLAYS a sponsor (the Y feed's

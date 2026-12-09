@@ -16391,6 +16391,42 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Ștergeți sponsorul';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Ștergeți acest sponsor?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name nu va mai oferi un contract. Anularea îl readuce.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Șters';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Acest sponsor este șters și nu mai oferă un contract.';
+
+  @override
+  String get editorSponsorRestore => 'Restabiliți sponsorul';
+
+  @override
+  String get editorSponsorRestoreAll => 'Restabiliți tot';
+
+  @override
+  String get editorSponsorRestoredAll => 'Sponsorii șterși au fost restabiliți';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Sponsori șterși: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Fiecare tip de contract are nevoie de cel puțin un sponsor, iar acesta este ultimul de tipul său. Adăugați sau restabiliți mai întâi altul.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'O bază de date poate adăuga cel mult $max de cluburi.';
   }

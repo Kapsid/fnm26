@@ -16211,6 +16211,42 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Удалить спонсора';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Удалить этого спонсора?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name больше не будет предлагать контракт. Отмена вернёт его.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Удалён';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Этот спонсор удалён и больше не предлагает контракт.';
+
+  @override
+  String get editorSponsorRestore => 'Восстановить спонсора';
+
+  @override
+  String get editorSponsorRestoreAll => 'Восстановить всех';
+
+  @override
+  String get editorSponsorRestoredAll => 'Удалённые спонсоры восстановлены';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Удалённые спонсоры: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Для каждого типа контракта нужен хотя бы один спонсор, а этот последний в своём типе. Сначала добавьте или восстановите другого.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'В базу можно добавить не больше $max клубов.';
   }

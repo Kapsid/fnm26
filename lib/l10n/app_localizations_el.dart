@@ -16067,6 +16067,42 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Διαγραφή χορηγού';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Διαγραφή αυτού του χορηγού;';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return 'Ο $name δεν θα προσφέρει πια συμβόλαιο. Η αναίρεση τον επαναφέρει.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Διαγράφηκε';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Αυτός ο χορηγός έχει διαγραφεί και δεν προσφέρει πια συμβόλαιο.';
+
+  @override
+  String get editorSponsorRestore => 'Επαναφορά χορηγού';
+
+  @override
+  String get editorSponsorRestoreAll => 'Επαναφορά όλων';
+
+  @override
+  String get editorSponsorRestoredAll => 'Οι διαγραμμένοι χορηγοί επανήλθαν';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Διαγραμμένοι χορηγοί: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Κάθε τύπος συμβολαίου χρειάζεται τουλάχιστον έναν χορηγό, και αυτός είναι ο τελευταίος του τύπου του. Πρόσθεσε ή επανάφερε πρώτα έναν άλλον.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Μια βάση δεδομένων προσθέτει έως $max συλλόγους.';
   }

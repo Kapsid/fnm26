@@ -153,9 +153,16 @@ void main() {
       }
     });
 
-    test('a file format past 11 is newerFormat', () async {
+    test('a file format past the newest is newerFormat', () async {
       expect(
-        await _reason(_file(_raw(format: 12, classic: _edits().toJson()))),
+        await _reason(
+          _file(
+            _raw(
+              format: PackCodec.maxFileFormat + 1,
+              classic: _edits().toJson(),
+            ),
+          ),
+        ),
         PackRejection.newerFormat,
       );
     });

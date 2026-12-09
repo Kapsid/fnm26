@@ -50,6 +50,8 @@ import 'package:fnm/domain/services/match/stadium/kick_off.dart';
 import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
+import 'package:fnm/domain/services/world_pack/active_world.dart'
+    show ActiveWorld;
 import 'package:fnm/features/achievements/achievement_popup.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/classic/classic_match_host.dart'
@@ -1399,7 +1401,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
 
   /// The brands on the ground's boards, as printed: the federation's own
   /// sponsor at its own ground, then the ground's pick of the game's
-  /// fictional brands (cosmetic only).
+  /// fictional brands, never one the world deletes (cosmetic only).
   List<String> _boardSponsors(MatchPreview preview) {
     final l = AppLocalizations.of(context);
     final ground = preview.ground.groundNationId;
@@ -1411,6 +1413,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         stadium: preview.ground.stadium,
         groundCode: preview.nations[ground]?.code ?? '',
         career: career,
+        removed: ActiveWorld.current.pack?.removedSponsors ?? const {},
       ))
         sponsorBrandName(l, s).toUpperCase(),
     ];

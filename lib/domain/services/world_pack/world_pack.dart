@@ -29,8 +29,9 @@ import 'pack_classic.dart';
 /// or a picture for every trophy past the first nine (see `PackCodec.encode`);
 /// format 10 (1.1.3) adds a player's picked secondary positions
 /// ([PackPlayer.secondaries]); format 11 adds the game's own Y accounts a
-/// pack deletes ([WorldPack.removedYAccounts]).
-/// [WorldPack.migrate] lifts a format-1 to 10 pack to it, step by step.
+/// pack deletes ([WorldPack.removedYAccounts]); format 12 adds the game's
+/// own sponsors a pack deletes ([WorldPack.removedSponsors]).
+/// [WorldPack.migrate] lifts a format-1 to 11 pack to it, step by step.
 ///
 /// A pack is written in the oldest format that holds it ([WorldPack.asWritten]):
 /// format 3 when it names no managers, so a 1.1.x build without managers still
@@ -40,10 +41,11 @@ import 'pack_classic.dart';
 /// day-one manager an age, format 9 only when it adds more than
 /// [kLegacySponsorsMax] sponsors, format 10 only when it picks a player's
 /// secondary positions, format 11 only when it deletes one of the game's Y
-/// accounts. A build
+/// accounts, format 12 only when it deletes one of the game's sponsors. A
+/// build
 /// that reads only an older format says the file is from a newer version
 /// rather than calling it broken.
-const int kPackFormatVersion = 11;
+const int kPackFormatVersion = 12;
 
 /// The added-sponsor cap before format 9 (1.1.2 and older refuse more).
 const int kLegacySponsorsMax = 50;
@@ -654,6 +656,7 @@ class WorldPack {
     this.addedStadiums = const [],
     this.rankings = const {},
     this.removedYAccounts = const {},
+    this.removedSponsors = const {},
     this.classic = const ClassicEdits(),
   });
 
@@ -738,6 +741,14 @@ class WorldPack {
   /// were. Written only when there are any.
   final Set<String> removedYAccounts;
 
+  /// The `SponsorBrand.name`s of the game's own sponsors the pack deletes
+  /// (format 12): never offered in a career on it (`Sponsors.brandsFor`)
+  /// nor shown on a ground's boards (`GroundSponsors.forGround`). A deal a
+  /// save already signed with one stands. Their renames and industries stay
+  /// in the pack, so a restore brings them back as they were. Written only
+  /// when there are any.
+  final Set<String> removedSponsors;
+
   /// The database's Classic Cups edits ([PackClassic]): what a Classic Cup
   /// started on this database plays. Kept in the stored pack under
   /// `classic` only when there are any. A `.fnmdb` file carries them as its
@@ -748,6 +759,10 @@ class WorldPack {
   /// Whether the pack uses what only format 11 holds: a deleted game Y
   /// account.
   bool get _needsFormat11 => removedYAccounts.isNotEmpty;
+
+  /// Whether the pack uses what only format 12 holds: a deleted game
+  /// sponsor.
+  bool get _needsFormat12 => removedSponsors.isNotEmpty;
 
   /// Whether the pack uses what only format 10 holds: a player's picked
   /// secondary positions.
@@ -781,11 +796,14 @@ class WorldPack {
   /// industry or a Y handle, 6 when it adds a reporter or a stadium, 7 when
   /// it sets a starting ranking, 8 when it gives a day-one manager an age,
   /// 9 only when it adds more than [kLegacySponsorsMax] sponsors, 10 only
-  /// when it picks a player's secondary positions, and [kPackFormatVersion]
-  /// (11) only when it deletes one of the game's Y accounts.
+  /// when it picks a player's secondary positions, 11 only when it deletes
+  /// one of the game's Y accounts, and [kPackFormatVersion] (12) only when it
+  /// deletes one of the game's sponsors.
   WorldPack get asWritten => copyWith(
-    formatVersion: _needsFormat11
+    formatVersion: _needsFormat12
         ? kPackFormatVersion
+        : _needsFormat11
+        ? 11
         : _needsFormat10
         ? 10
         : _needsFormat9
@@ -860,6 +878,7 @@ class WorldPack {
     List<PackStadium>? addedStadiums,
     Map<int, int>? rankings,
     Set<String>? removedYAccounts,
+    Set<String>? removedSponsors,
     ClassicEdits? classic,
   }) => WorldPack(
     uuid: uuid ?? this.uuid,
@@ -890,6 +909,7 @@ class WorldPack {
     addedStadiums: addedStadiums ?? this.addedStadiums,
     rankings: rankings ?? this.rankings,
     removedYAccounts: removedYAccounts ?? this.removedYAccounts,
+    removedSponsors: removedSponsors ?? this.removedSponsors,
     classic: classic ?? this.classic,
   );
 
@@ -932,7 +952,10 @@ class WorldPack {
     },
     // Written from format 4 on (see [asWritten]): a format-3 reader knows
     // no such key.
-    if (formatVersion >= 4 || managers.isNotEmpty || _needsFormat11)
+    if (formatVersion >= 4 ||
+        managers.isNotEmpty ||
+        _needsFormat11 ||
+        _needsFormat12)
       'managers': {
         for (final e in managers.entries)
           '${e.key}': {
@@ -949,7 +972,8 @@ class WorldPack {
         _needsFormat6 ||
         _needsFormat7 ||
         _needsFormat8 ||
-        _needsFormat11) ...{
+        _needsFormat11 ||
+        _needsFormat12) ...{
       'sponsorIndustries': sponsorIndustries,
       'yHandles': yHandles,
     },
@@ -958,7 +982,8 @@ class WorldPack {
         _needsFormat6 ||
         _needsFormat7 ||
         _needsFormat8 ||
-        _needsFormat11) ...{
+        _needsFormat11 ||
+        _needsFormat12) ...{
       'addedReporters': [for (final r in addedReporters) r.toJson()],
       'addedStadiums': [for (final s in addedStadiums) s.toJson()],
     },
@@ -966,12 +991,17 @@ class WorldPack {
     if (formatVersion >= 7 ||
         _needsFormat7 ||
         _needsFormat8 ||
-        _needsFormat11)
+        _needsFormat11 ||
+        _needsFormat12)
       'rankings': {for (final e in rankings.entries) '${e.key}': e.value},
     // Format 11's key, only when there are any: a pack deleting none of the
     // game's Y accounts is stored byte for byte as before.
     if (removedYAccounts.isNotEmpty)
       'removedYAccounts': removedYAccounts.toList()..sort(),
+    // Format 12's key, only when there are any: a pack deleting none of the
+    // game's sponsors is stored byte for byte as before.
+    if (removedSponsors.isNotEmpty)
+      'removedSponsors': removedSponsors.toList()..sort(),
     // Only when there are any: a pack without Classic Cups edits is stored
     // byte for byte as before.
     if (!classic.isEmpty) 'classic': classic.toJson(),
@@ -1006,6 +1036,7 @@ class WorldPack {
     'addedStadiums',
     'rankings',
     'removedYAccounts',
+    'removedSponsors',
     'classic',
   };
 
@@ -1095,6 +1126,9 @@ class WorldPack {
       removedYAccounts: json.containsKey('removedYAccounts')
           ? _strList(json['removedYAccounts'], 'removedYAccounts').toSet()
           : const {},
+      removedSponsors: json.containsKey('removedSponsors')
+          ? _strList(json['removedSponsors'], 'removedSponsors').toSet()
+          : const {},
       classic: json.containsKey('classic')
           ? PackClassic.read(json['classic']) ??
                 (throw const FormatException('classic: unreadable'))
@@ -1102,7 +1136,7 @@ class WorldPack {
     );
   }
 
-  /// Upgrades older JSON step by step to [kPackFormatVersion]. Identity at v11
+  /// Upgrades older JSON step by step to [kPackFormatVersion]. Identity at v12
   /// for a pack naming no renamed club ([_retiredClubs]).
   /// Throws [FormatException] for a missing or newer version. Never changes
   /// [json] itself.
@@ -1130,6 +1164,7 @@ class WorldPack {
     if (v <= 8) out = _from8To9(out, v);
     if (v <= 9) out = _from9To10(out, v);
     if (v <= 10) out = _from10To11(out, v);
+    if (v <= 11) out = _from11To12(out, v);
     return _retiredClubs(out);
   }
 
@@ -1340,6 +1375,18 @@ class WorldPack {
       );
     }
     return {...json, 'formatVersion': 11};
+  }
+
+  /// Format 11 to 12: none of the game's sponsors deleted, so every one is
+  /// offered as it was. A pack of format [from] that already holds
+  /// `removedSponsors` is not a file of that format.
+  static Map<String, Object?> _from11To12(Map<String, Object?> json, int from) {
+    if (json.containsKey('removedSponsors')) {
+      throw FormatException(
+        'Format $from pack has the format 12 key "removedSponsors"',
+      );
+    }
+    return {...json, 'formatVersion': 12};
   }
 
   static ({String name, String nationality, int? age}) _manager(Object? raw) {

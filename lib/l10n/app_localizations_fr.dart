@@ -16138,6 +16138,42 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Supprimer le sponsor';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Supprimer ce sponsor ?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name ne proposera plus de contrat. Annuler le rétablit.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Supprimé';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Ce sponsor est supprimé et ne propose plus de contrat.';
+
+  @override
+  String get editorSponsorRestore => 'Rétablir le sponsor';
+
+  @override
+  String get editorSponsorRestoreAll => 'Tout rétablir';
+
+  @override
+  String get editorSponsorRestoredAll => 'Sponsors supprimés rétablis';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Sponsors supprimés : $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Chaque type de contrat doit garder au moins un sponsor, et celui-ci est le dernier de son type. Ajoutez-en ou rétablissez-en un autre d\'abord.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Une base peut ajouter au plus $max clubs.';
   }

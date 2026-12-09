@@ -72,6 +72,11 @@ class NameEditForm extends ConsumerStatefulWidget {
   static const Key deleteYKey = Key('editorNames.form.deleteY');
   static const Key restoreYKey = Key('editorNames.form.restoreY');
 
+  /// Deletes one of the game's sponsors (once confirmed, and only while
+  /// enough stay: `Sponsors.minPerDeal`), and brings a deleted one back.
+  static const Key deleteSponsorKey = Key('editorNames.form.deleteSponsor');
+  static const Key restoreSponsorKey = Key('editorNames.form.restoreSponsor');
+
   final int packId;
   final NameSection section;
   final NameEntry entry;
@@ -86,8 +91,8 @@ class NameEditForm extends ConsumerStatefulWidget {
   /// Closes the form (the phone's sheet); null shows no Done button.
   final VoidCallback? onDone;
 
-  /// Told the name of the game Y account just deleted (an undo snackbar
-  /// goes there).
+  /// Told the name of the game Y account or sponsor just deleted (an undo
+  /// snackbar goes there).
   final void Function(String name)? onDeleted;
 
   @override
@@ -414,10 +419,11 @@ class _NameEditFormState extends ConsumerState<NameEditForm> {
     _mine = ref.read(packEditorProvider(widget.packId)).valueOrNull;
   }
 
-  /// The name the game Y account shows in the database: its main one,
-  /// else the game's.
+  /// The name the game Y account or sponsor shows in the database: its
+  /// main one, else the game's.
   String _shownName(WorldPack pack) =>
-      ActiveWorld.textOrNull(pack.yAccounts[_e.key]) ?? _e.original;
+      ActiveWorld.textOrNull(nameOverride(_section, pack, _e)?.name) ??
+      _e.original;
 
   /// Deletes the game Y account once the player confirms: it posts nowhere
   /// in a world on this database. One undo step.
@@ -444,9 +450,43 @@ class _NameEditFormState extends ConsumerState<NameEditForm> {
     setState(() {});
   }
 
-  /// What the form shows for a game Y account the database deletes: that
-  /// it is deleted, and Restore.
-  Widget _deletedY(AppLocalizations l, String? lang, bool changed) => Column(
+  /// Deletes the game sponsor once the player confirms: no world on this
+  /// database offers it or shows it on a board. One undo step. Only while
+  /// its deal type keeps enough without it ([NameEdits.canRemoveSponsor]).
+  Future<void> _deleteSponsor() async {
+    final pack = ref.read(packEditorProvider(widget.packId)).valueOrNull;
+    if (pack == null || !NameEdits.canRemoveSponsor(pack, _e.key)) return;
+    final name = _shownName(pack);
+    if (!await confirmSponsorDelete(context, name)) return;
+    if (!mounted) return;
+    _write((p) => NameEdits.removeSponsor(p, _e.key));
+    _group = Object();
+    widget.onDeleted?.call(name);
+    if (widget.onDone case final done?) {
+      done();
+    } else if (mounted) {
+      setState(() {});
+    }
+  }
+
+  /// Brings the deleted game sponsor back. One undo step.
+  void _restoreSponsor() {
+    _write((p) => NameEdits.restoreSponsor(p, _e.key));
+    _group = Object();
+    setState(() {});
+  }
+
+  /// What the form shows for a game Y account or sponsor the database
+  /// deletes: that it is deleted, and Restore.
+  Widget _deleted(
+    AppLocalizations l,
+    String? lang,
+    bool changed, {
+    required String note,
+    required String restore,
+    required Key restoreKey,
+    required VoidCallback onRestore,
+  }) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     mainAxisSize: MainAxisSize.min,
     children: [
@@ -467,7 +507,7 @@ class _NameEditFormState extends ConsumerState<NameEditForm> {
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
-              l.editorYDeletedNote,
+              note,
               style: AppTypography.bodyMedium.copyWith(
                 color: AppColors.onSurfaceVariant,
               ),
@@ -483,11 +523,11 @@ class _NameEditFormState extends ConsumerState<NameEditForm> {
         runSpacing: AppSpacing.sm,
         children: [
           OutlinedButton.icon(
-            key: NameEditForm.restoreYKey,
-            onPressed: _restoreY,
+            key: restoreKey,
+            onPressed: onRestore,
             style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
             icon: const Icon(Icons.restore),
-            label: Text(l.editorYRestore),
+            label: Text(restore),
           ),
           if (widget.onDone != null)
             FilledButton(
@@ -540,8 +580,32 @@ class _NameEditFormState extends ConsumerState<NameEditForm> {
     };
 
     if (_isBuiltInY && NameEdits.isRemovedY(pack, _e.key)) {
-      return _deletedY(l, lang, changed);
+      return _deleted(
+        l,
+        lang,
+        changed,
+        note: l.editorYDeletedNote,
+        restore: l.editorYRestore,
+        restoreKey: NameEditForm.restoreYKey,
+        onRestore: _restoreY,
+      );
     }
+    if (_isBuiltInSponsor && NameEdits.isRemovedSponsor(pack, _e.key)) {
+      return _deleted(
+        l,
+        lang,
+        changed,
+        note: l.editorSponsorDeletedNote,
+        restore: l.editorSponsorRestore,
+        restoreKey: NameEditForm.restoreSponsorKey,
+        onRestore: _restoreSponsor,
+      );
+    }
+    // The last of its deal type every nation is offered: it stays.
+    final keepSponsor =
+        _isBuiltInSponsor &&
+        lang == null &&
+        !NameEdits.canRemoveSponsor(pack, _e.key);
 
     final fields = switch (_section) {
       NameSection.nameLists => _listFields(l),
@@ -639,6 +703,23 @@ class _NameEditFormState extends ConsumerState<NameEditForm> {
                 icon: const Icon(Icons.delete_outline),
                 label: Text(l.editorYDelete),
               ),
+            // Deleted under All languages, while enough stay.
+            if (_isBuiltInSponsor && lang == null)
+              OutlinedButton.icon(
+                key: NameEditForm.deleteSponsorKey,
+                onPressed: keepSponsor ? null : _deleteSponsor,
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(0, 44),
+                  foregroundColor: AppColors.error,
+                  side: keepSponsor
+                      ? null
+                      : BorderSide(
+                          color: AppColors.error.withValues(alpha: 0.6),
+                        ),
+                ),
+                icon: const Icon(Icons.delete_outline),
+                label: Text(l.editorSponsorDelete),
+              ),
             if (widget.onDone != null)
               FilledButton(
                 key: NameEditForm.doneKey,
@@ -648,6 +729,10 @@ class _NameEditFormState extends ConsumerState<NameEditForm> {
               ),
           ],
         ),
+        if (keepSponsor) ...[
+          const SizedBox(height: AppSpacing.sm),
+          const SponsorFloorNote(),
+        ],
       ],
     );
   }

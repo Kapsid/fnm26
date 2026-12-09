@@ -263,7 +263,8 @@ abstract final class AddedEdits {
   }
 
   /// [p] with added sponsor [id] as given. A deal this build does not know
-  /// stays until another is picked.
+  /// stays until another is picked. Its deal stays, too, while it is the
+  /// last of its shape the floor keeps ([canMoveSponsor]).
   static WorldPack editSponsor(
     WorldPack p,
     int id,
@@ -274,13 +275,16 @@ abstract final class AddedEdits {
   ) {
     final s = p.addedSponsors.where((x) => x.id == id).firstOrNull;
     if (s == null) return p;
+    final kept = deal != s.deal && !NameEdits.canSpareSponsor(p, s.deal)
+        ? s.deal
+        : deal;
     final next = PackSponsor(
       id: id,
       name: name.trim(),
-      deal: deal,
+      deal: kept,
       industry: industry,
       description: description.trim(),
-      unknownDeal: deal == s.deal ? s.unknownDeal : null,
+      unknownDeal: kept == s.deal ? s.unknownDeal : null,
     );
     if (next == s) return p;
     return p.copyWith(
@@ -290,10 +294,17 @@ abstract final class AddedEdits {
     );
   }
 
+  /// Whether added sponsor [id] may leave [p]'s offers, deleted or moved to
+  /// another deal shape: its shape keeps [Sponsors.minPerDeal] without it.
+  static bool canMoveSponsor(WorldPack p, int id) {
+    final s = p.addedSponsors.where((x) => x.id == id).firstOrNull;
+    return s != null && NameEdits.canSpareSponsor(p, s.deal);
+  }
+
   /// [p] without added sponsor [id], its name and its description in every
-  /// language.
+  /// language; [p] itself when the floor keeps it ([canMoveSponsor]).
   static WorldPack removeSponsor(WorldPack p, int id) {
-    if (!p.addedSponsors.any((s) => s.id == id)) return p;
+    if (!canMoveSponsor(p, id)) return p;
     return p.copyWith(
       addedSponsors: [
         for (final s in p.addedSponsors)
@@ -911,21 +922,57 @@ typedef AddedErrors = ({
 /// deleted: true once the player confirms. The game's own accounts and the
 /// ones a database adds are deleted the same way, and Undo brings either
 /// back.
-Future<bool> confirmYAccountDelete(BuildContext context, String name) async {
+Future<bool> confirmYAccountDelete(BuildContext context, String name) {
+  final l = AppLocalizations.of(context);
+  return _confirmDelete(
+    context,
+    title: l.editorYDeleteTitle,
+    body: l.editorYDeleteBody(ProfanityFilter.mask(name)),
+    confirmKey: yDeleteConfirmKey,
+  );
+}
+
+/// The Delete button of [confirmYAccountDelete]'s dialog.
+const Key yDeleteConfirmKey = Key('editorY.deleteConfirm');
+
+/// Asks whether sponsor [name] (as the database shows it) is to be
+/// deleted: true once the player confirms. The game's own sponsors and the
+/// ones a database adds are deleted the same way, and Undo brings either
+/// back.
+Future<bool> confirmSponsorDelete(BuildContext context, String name) {
+  final l = AppLocalizations.of(context);
+  return _confirmDelete(
+    context,
+    title: l.editorSponsorDeleteTitle,
+    body: l.editorSponsorDeleteBody(ProfanityFilter.mask(name)),
+    confirmKey: sponsorDeleteConfirmKey,
+  );
+}
+
+/// The Delete button of [confirmSponsorDelete]'s dialog.
+const Key sponsorDeleteConfirmKey = Key('editorSponsor.deleteConfirm');
+
+/// The dialog of [confirmYAccountDelete] and [confirmSponsorDelete].
+Future<bool> _confirmDelete(
+  BuildContext context, {
+  required String title,
+  required String body,
+  required Key confirmKey,
+}) async {
   final l = AppLocalizations.of(context);
   final sure = await showDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
       backgroundColor: AppColors.surfaceContainer,
-      title: Text(l.editorYDeleteTitle),
-      content: Text(l.editorYDeleteBody(ProfanityFilter.mask(name))),
+      title: Text(title),
+      content: Text(body),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(false),
           child: Text(l.editorCancel),
         ),
         TextButton(
-          key: yDeleteConfirmKey,
+          key: confirmKey,
           onPressed: () => Navigator.of(dialogContext).pop(true),
           style: TextButton.styleFrom(foregroundColor: AppColors.error),
           child: Text(l.editorDelete),
@@ -936,12 +983,28 @@ Future<bool> confirmYAccountDelete(BuildContext context, String name) async {
   return sure ?? false;
 }
 
-/// The Delete button of [confirmYAccountDelete]'s dialog.
-const Key yDeleteConfirmKey = Key('editorY.deleteConfirm');
+/// Says a sponsor stays: the last of its deal type every nation is offered
+/// ([Sponsors.minPerDeal]), so it is neither deleted nor, when the database
+/// adds it, moved to another type.
+class SponsorFloorNote extends StatelessWidget {
+  const SponsorFloorNote({super.key});
+
+  /// The note, wherever it shows.
+  static const Key noteKey = Key('editorSponsor.floor');
+
+  @override
+  Widget build(BuildContext context) => _Note(
+    key: noteKey,
+    icon: Icons.lock_outline,
+    color: AppColors.onSurfaceVariant,
+    text: AppLocalizations.of(context).editorSponsorKeepLast,
+  );
+}
 
 /// Adds a club, sponsor, Y account, reporter or stadium to a database ([id]
-/// null), or edits and deletes one it adds (a Y account once confirmed:
-/// [confirmYAccountDelete]).
+/// null), or edits and deletes one it adds (a Y account or a sponsor once
+/// confirmed: [confirmYAccountDelete], [confirmSponsorDelete]; a sponsor
+/// only while [Sponsors.minPerDeal] of its deal type stay without it).
 ///
 /// Adding takes everything in one go, with the Add button. Editing saves as
 /// it is typed, a name that cannot be used (one its country or the other
@@ -1373,11 +1436,12 @@ class _AddedItemFormState extends ConsumerState<AddedItemForm> {
     final id = widget.id;
     if (id == null) return;
     final name = _name.text.trim();
-    if (_section == NameSection.yAccounts &&
-        !await confirmYAccountDelete(context, name)) {
-      return;
-    }
-    if (!mounted) return;
+    final ask = switch (_section) {
+      NameSection.yAccounts => confirmYAccountDelete(context, name),
+      NameSection.sponsors => confirmSponsorDelete(context, name),
+      _ => Future.value(true),
+    };
+    if (!await ask || !mounted) return;
     _write(
       (p) => switch (_section) {
         NameSection.clubs => AddedEdits.removeClub(p, id),
@@ -1502,6 +1566,11 @@ class _AddedItemFormState extends ConsumerState<AddedItemForm> {
     }
     final errors = _errors(l, pack);
     final full = _adding && AddedEdits.isFull(_section, pack);
+    // The last sponsor of its deal type: it stays, and stays of its type.
+    final keepSponsor =
+        !_adding &&
+        _section == NameSection.sponsors &&
+        !AddedEdits.canMoveSponsor(pack, widget.id!);
     final muted = AppTypography.bodySmall.copyWith(
       color: AppColors.onSurfaceVariant,
     );
@@ -1560,7 +1629,13 @@ class _AddedItemFormState extends ConsumerState<AddedItemForm> {
         const SizedBox(height: AppSpacing.sm),
         ...switch (_section) {
           NameSection.clubs => _clubFields(l, pack, muted),
-          NameSection.sponsors => _sponsorFields(l, errors, fieldStyle, muted),
+          NameSection.sponsors => _sponsorFields(
+            l,
+            errors,
+            fieldStyle,
+            muted,
+            keep: keepSponsor,
+          ),
           NameSection.yAccounts => _yFields(l, muted),
           NameSection.press => _reporterFields(l, errors, fieldStyle, muted),
           NameSection.stadiums => _stadiumFields(l, errors, fieldStyle, muted),
@@ -1576,13 +1651,15 @@ class _AddedItemFormState extends ConsumerState<AddedItemForm> {
             if (!_adding)
               OutlinedButton.icon(
                 key: AddedItemForm.deleteKey,
-                onPressed: _delete,
+                onPressed: keepSponsor ? null : _delete,
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(0, 44),
                   foregroundColor: AppColors.error,
-                  side: BorderSide(
-                    color: AppColors.error.withValues(alpha: 0.6),
-                  ),
+                  side: keepSponsor
+                      ? null
+                      : BorderSide(
+                          color: AppColors.error.withValues(alpha: 0.6),
+                        ),
                 ),
                 icon: const Icon(Icons.delete_outline),
                 label: Text(l.editorAddedDelete),
@@ -1604,6 +1681,10 @@ class _AddedItemFormState extends ConsumerState<AddedItemForm> {
               ),
           ],
         ),
+        if (keepSponsor) ...[
+          const SizedBox(height: AppSpacing.sm),
+          const SponsorFloorNote(),
+        ],
       ],
     );
   }
@@ -1792,12 +1873,15 @@ class _AddedItemFormState extends ConsumerState<AddedItemForm> {
     ];
   }
 
+  /// An added sponsor's fields. With [keep] (the last of its deal type,
+  /// [AddedEdits.canMoveSponsor]) its type stays as it is.
   List<Widget> _sponsorFields(
     AppLocalizations l,
     AddedErrors errors,
     TextStyle fieldStyle,
-    TextStyle muted,
-  ) {
+    TextStyle muted, {
+    bool keep = false,
+  }) {
     final industry = _industry;
     return [
       Text(l.editorAddedDeal, style: AppTypography.labelLarge),
@@ -1811,11 +1895,13 @@ class _AddedItemFormState extends ConsumerState<AddedItemForm> {
               key: AddedItemForm.dealKey(d),
               label: Text(sponsorDealLabel(l, d)),
               selected: _deal == d,
-              onSelected: (_) {
-                if (_deal == d) return;
-                _deal = d;
-                _changed(typed: false);
-              },
+              onSelected: keep && _deal != d
+                  ? null
+                  : (_) {
+                      if (_deal == d) return;
+                      _deal = d;
+                      _changed(typed: false);
+                    },
             ),
         ],
       ),

@@ -15384,6 +15384,40 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => '删除赞助商';
+
+  @override
+  String get editorSponsorDeleteTitle => '删除这个赞助商？';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name将不再提供合同。撤销可以恢复。';
+  }
+
+  @override
+  String get editorSponsorDeleted => '已删除';
+
+  @override
+  String get editorSponsorDeletedNote => '该赞助商已删除，不再提供合同。';
+
+  @override
+  String get editorSponsorRestore => '恢复赞助商';
+
+  @override
+  String get editorSponsorRestoreAll => '全部恢复';
+
+  @override
+  String get editorSponsorRestoredAll => '已恢复删除的赞助商';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return '已删除的赞助商：$count';
+  }
+
+  @override
+  String get editorSponsorKeepLast => '每种合同类型至少需要一个赞助商，而这是该类型的最后一个。请先添加或恢复另一个。';
+
+  @override
   String editorAddedClubsFull(int max) {
     return '一个数据库最多添加$max个俱乐部。';
   }

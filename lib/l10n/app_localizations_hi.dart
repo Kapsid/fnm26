@@ -15887,6 +15887,42 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'स्पॉन्सर हटाएँ';
+
+  @override
+  String get editorSponsorDeleteTitle => 'यह स्पॉन्सर हटाएँ?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name अब कोई डील पेश नहीं करेगा। पूर्ववत करने से यह वापस आ जाएगा।';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'हटाया गया';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'यह स्पॉन्सर हटा दिया गया है और अब कोई डील पेश नहीं करता।';
+
+  @override
+  String get editorSponsorRestore => 'स्पॉन्सर वापस लाएँ';
+
+  @override
+  String get editorSponsorRestoreAll => 'सभी वापस लाएँ';
+
+  @override
+  String get editorSponsorRestoredAll => 'हटाए गए स्पॉन्सर वापस आ गए';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'हटाए गए स्पॉन्सर: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'हर तरह की डील के लिए कम से कम एक स्पॉन्सर चाहिए, और यह अपनी तरह का आख़िरी है। पहले कोई दूसरा जोड़ें या वापस लाएँ।';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'एक डेटाबेस ज़्यादा से ज़्यादा $max क्लब जोड़ सकता है।';
   }

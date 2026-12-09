@@ -16075,6 +16075,42 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Borrar patrocinador';
+
+  @override
+  String get editorSponsorDeleteTitle => '¿Borrar este patrocinador?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name dejará de ofrecer contratos. Deshacer lo recupera.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Borrado';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Este patrocinador está borrado y ya no ofrece contratos.';
+
+  @override
+  String get editorSponsorRestore => 'Restaurar patrocinador';
+
+  @override
+  String get editorSponsorRestoreAll => 'Restaurar todos';
+
+  @override
+  String get editorSponsorRestoredAll => 'Patrocinadores borrados restaurados';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Patrocinadores borrados: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Cada tipo de contrato necesita al menos un patrocinador, y este es el último de su tipo. Añade o restaura otro primero.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Una base de datos puede añadir como máximo $max clubes.';
   }

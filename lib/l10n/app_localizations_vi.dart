@@ -15819,6 +15819,42 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Xóa nhà tài trợ';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Xóa nhà tài trợ này?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name sẽ không đưa ra hợp đồng nữa. Hoàn tác sẽ khôi phục.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Đã xóa';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Nhà tài trợ này đã bị xóa và không còn đưa ra hợp đồng.';
+
+  @override
+  String get editorSponsorRestore => 'Khôi phục nhà tài trợ';
+
+  @override
+  String get editorSponsorRestoreAll => 'Khôi phục tất cả';
+
+  @override
+  String get editorSponsorRestoredAll => 'Đã khôi phục các nhà tài trợ đã xóa';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Nhà tài trợ đã xóa: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Mỗi loại hợp đồng cần ít nhất một nhà tài trợ, và đây là nhà tài trợ cuối cùng của loại này. Hãy thêm hoặc khôi phục nhà tài trợ khác trước.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Mỗi cơ sở dữ liệu thêm được tối đa $max câu lạc bộ.';
   }

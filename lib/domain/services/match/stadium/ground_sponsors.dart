@@ -16,16 +16,22 @@ abstract final class GroundSponsors {
   /// The brands on the boards of [stadium] in the country [groundCode],
   /// with [career] (the manager's federation's sponsor at its own ground)
   /// first when given. The dubious brands (betting, crypto and the like)
-  /// stay off the boards; the Czech in-jokes only at a Czech ground.
+  /// stay off the boards; the Czech in-jokes only at a Czech ground; and
+  /// the game's brands the world deletes ([removed], `SponsorBrand.name`s:
+  /// `WorldPack.removedSponsors`) on no board at all.
   static List<Sponsor> forGround({
     required String stadium,
     required String groundCode,
     Sponsor? career,
+    Set<String> removed = const {},
   }) {
     final code = groundCode.toUpperCase();
     final pool = [
       for (final b in SponsorBrand.values)
-        if (!b.risky && (!b.czechOnly || code == 'CZE') && b.id != career?.id)
+        if (!b.risky &&
+            (!b.czechOnly || code == 'CZE') &&
+            b.id != career?.id &&
+            !removed.contains(b.name))
           b,
     ];
     // A stable shuffle: each brand ranked by a hash of the ground.

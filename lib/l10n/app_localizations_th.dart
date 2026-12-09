@@ -15668,6 +15668,42 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'ลบสปอนเซอร์';
+
+  @override
+  String get editorSponsorDeleteTitle => 'ลบสปอนเซอร์นี้ใช่ไหม';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name จะไม่เสนอสัญญาอีกต่อไป เลิกทำเพื่อนำกลับมาได้';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'ลบแล้ว';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'สปอนเซอร์นี้ถูกลบแล้วและไม่เสนอสัญญาอีกต่อไป';
+
+  @override
+  String get editorSponsorRestore => 'กู้คืนสปอนเซอร์';
+
+  @override
+  String get editorSponsorRestoreAll => 'กู้คืนทั้งหมด';
+
+  @override
+  String get editorSponsorRestoredAll => 'กู้คืนสปอนเซอร์ที่ลบแล้ว';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'สปอนเซอร์ที่ลบ: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'สัญญาแต่ละประเภทต้องมีสปอนเซอร์อย่างน้อยหนึ่งราย และรายนี้เป็นรายสุดท้ายของประเภทนี้ เพิ่มหรือกู้คืนรายอื่นก่อน';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'ฐานข้อมูลหนึ่งเพิ่มสโมสรได้ไม่เกิน $max แห่ง';
   }

@@ -16353,6 +16353,42 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Smazat sponzora';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Smazat tohoto sponzora?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name už nebude nabízet smlouvu. Zpět ho vrátí.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Smazáno';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Tento sponzor je smazaný a už nenabízí smlouvu.';
+
+  @override
+  String get editorSponsorRestore => 'Obnovit sponzora';
+
+  @override
+  String get editorSponsorRestoreAll => 'Obnovit vše';
+
+  @override
+  String get editorSponsorRestoredAll => 'Smazaní sponzoři obnoveni';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Smazaní sponzoři: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Každý typ smlouvy potřebuje aspoň jednoho sponzora a tento je poslední svého typu. Nejdřív přidejte nebo obnovte jiného.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Databáze může přidat nejvýše $max klubů.';
   }

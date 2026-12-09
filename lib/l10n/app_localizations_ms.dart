@@ -15935,6 +15935,42 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String get editorSponsorDelete => 'Padam penaja';
+
+  @override
+  String get editorSponsorDeleteTitle => 'Padam penaja ini?';
+
+  @override
+  String editorSponsorDeleteBody(String name) {
+    return '$name tidak akan menawarkan kontrak lagi. Buat asal akan mengembalikannya.';
+  }
+
+  @override
+  String get editorSponsorDeleted => 'Dipadam';
+
+  @override
+  String get editorSponsorDeletedNote =>
+      'Penaja ini dipadam dan tidak lagi menawarkan kontrak.';
+
+  @override
+  String get editorSponsorRestore => 'Pulihkan penaja';
+
+  @override
+  String get editorSponsorRestoreAll => 'Pulihkan semua';
+
+  @override
+  String get editorSponsorRestoredAll => 'Penaja yang dipadam dipulihkan';
+
+  @override
+  String editorSponsorDeletedCount(int count) {
+    return 'Penaja yang dipadam: $count';
+  }
+
+  @override
+  String get editorSponsorKeepLast =>
+      'Setiap jenis kontrak memerlukan sekurang-kurangnya satu penaja, dan ini yang terakhir bagi jenisnya. Tambah atau pulihkan penaja lain dahulu.';
+
+  @override
   String editorAddedClubsFull(int max) {
     return 'Pangkalan data boleh menambah paling banyak $max kelab.';
   }
