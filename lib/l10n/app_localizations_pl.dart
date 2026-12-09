@@ -17226,6 +17226,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'SŁUPEK';
+
+  @override
+  String get pitchCalloutCrossbar => 'POPRZECZKA';
+
+  @override
+  String get pitchCalloutYellowCard => 'ŻÓŁTA KARTKA';
+
+  @override
+  String get pitchCalloutRedCard => 'CZERWONA KARTKA';
+
+  @override
   String get pitchVarCheckingGoal => 'Weryfikacja gola';
 
   @override

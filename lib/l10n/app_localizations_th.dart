@@ -16735,6 +16735,18 @@ class AppLocalizationsTh extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'เสาประตู';
+
+  @override
+  String get pitchCalloutCrossbar => 'คานประตู';
+
+  @override
+  String get pitchCalloutYellowCard => 'ใบเหลือง';
+
+  @override
+  String get pitchCalloutRedCard => 'ใบแดง';
+
+  @override
   String get pitchVarCheckingGoal => 'ตรวจสอบประตู';
 
   @override

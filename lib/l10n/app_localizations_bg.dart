@@ -17129,6 +17129,18 @@ class AppLocalizationsBg extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'ШТАНГА';
+
+  @override
+  String get pitchCalloutCrossbar => 'ГРЕДА';
+
+  @override
+  String get pitchCalloutYellowCard => 'ЖЪЛТ КАРТОН';
+
+  @override
+  String get pitchCalloutRedCard => 'ЧЕРВЕН КАРТОН';
+
+  @override
   String get pitchVarCheckingGoal => 'Проверка на гола';
 
   @override

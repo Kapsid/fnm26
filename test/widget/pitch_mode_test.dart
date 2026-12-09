@@ -893,8 +893,8 @@ void main() {
     final r = _result(tester);
     final pb = _pb(tester);
 
-    // The goal: flashed as the ball goes in, the clock held under it, then
-    // on again.
+    // The goal: flashed once the ball is in and the net has rippled (see
+    // `PitchPlayback.holdAt`), the clock held under it, then on again.
     final gi = r.events.indexWhere((e) => e.type == MatchEventType.goal);
     final goal = r.events[gi];
     await _seek(tester, _secs(pb.revealAt(gi) - 0.2));
@@ -904,7 +904,7 @@ void main() {
     );
     final clock = _clock(tester);
     expect(clock.playing, isFalse);
-    expect(clock.value.inMicroseconds / 1e6, closeTo(pb.revealAt(gi), 0.05));
+    expect(clock.value.inMicroseconds / 1e6, closeTo(pb.holdAt(gi), 0.05));
     expect(
       _seen(tester).events,
       contains(
@@ -1463,7 +1463,7 @@ void main() {
     );
     expect(
       _clock(tester).value.inMicroseconds / 1e6,
-      closeTo(reveal, 0.02),
+      closeTo(_pb(tester).holdAt(gi), 0.02),
     );
   });
 
@@ -1485,15 +1485,16 @@ void main() {
     await _until(tester, () => _ready(tester) && _clock(tester).playing);
     final r = _result(tester);
     final gi = r.events.indexWhere((e) => e.type == MatchEventType.goal);
-    final reveal = _pb(tester).revealAt(gi);
-    await _seek(tester, _secs(reveal - 0.3));
+    // Where the goal holds play: the ball in, the net rippled.
+    final hold = _pb(tester).holdAt(gi);
+    await _seek(tester, _secs(hold - 0.3));
     await tester.pump(const Duration(milliseconds: 16));
-    // A janky frame: 900 ms in one go, across the goal.
+    // A janky frame: 900 ms in one go, across the goal's hold.
     await tester.pump(const Duration(milliseconds: 900));
     expect(find.text(enL.matchGoalShout), findsOneWidget);
     expect(
       _clock(tester).value.inMicroseconds / 1e6,
-      closeTo(reveal, 0.001),
+      closeTo(hold, 0.001),
     );
   });
 
@@ -1540,7 +1541,7 @@ void main() {
     expect(pair, hasLength(2), reason: 'the screen plays the same match');
     final goal = r.events[pair[0]];
     final pb = _pb(tester);
-    final second = pb.revealAt(pair[1]);
+    final second = pb.holdAt(pair[1]);
     final homeScored = goal.teamNationId == preview.homeTeam.nationId;
     int scored() {
       final s = _seen(tester);

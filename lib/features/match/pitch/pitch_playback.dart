@@ -12,9 +12,11 @@ import 'dart:math' as math;
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/match_officials.dart';
+import 'package:fnm/domain/services/match/pitch/moment_staging.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_pacer.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/domain/services/match/pitch/story_layer.dart';
+import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_commentary.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
@@ -39,6 +41,7 @@ class PitchPlayback {
       for (final v in varChecks)
         if (v.disallowed) v.eventIndex: v.goalAt,
     };
+    _hold = _goalHolds(script, _reveal, _ballIn);
     _lines = _commentaryCues(script, varChecks);
   }
 
@@ -71,6 +74,7 @@ class PitchPlayback {
   final List<VarCheckShow> varChecks;
   late final List<double> _reveal;
   late final Map<int, double> _ballIn;
+  late final Map<int, double> _hold;
   late final List<_Cue> _lines;
 
   MatchResult get result => script.result;
@@ -135,6 +139,59 @@ class PitchPlayback {
   /// Whether play has reached [stopAt] for `result.events[i]` by screen
   /// time [t].
   bool stopReached(int i, Duration t) => stopAt(i) <= _secs(t) + _slack;
+
+  /// When the screen holds play for `result.events[i]` (its flash, its
+  /// pause): a goal once the ball has gone in and the net has rippled
+  /// ([goalRunOn] past [stopAt]), so the picture never freezes on the ball
+  /// at the line with the net still; any other event at [stopAt].
+  double holdAt(int i) => _hold[i] ?? stopAt(i);
+
+  /// Whether play has reached [holdAt] for `result.events[i]` by screen
+  /// time [t].
+  bool holdReached(int i, Duration t) => holdAt(i) <= _secs(t) + _slack;
+
+  /// How long play runs on after the ball goes in before the goal's hold:
+  /// the net's whole ripple. Never past the cut to the kick-off (the hold
+  /// comes just before it), a penalty's close-up, nor out of the goal's
+  /// own minute.
+  static const double goalRunOn = NetRipples.duration;
+
+  static Map<int, double> _goalHolds(
+    PitchScript s,
+    List<double> reveal,
+    Map<int, double> ballIn,
+  ) {
+    final cuts = [...s.cuts, ...s.resets]..sort();
+    final penalties = InMatchPenalty.of(s);
+    final out = <int, double>{};
+    final events = s.result.events;
+    for (var i = 0; i < events.length; i++) {
+      final e = events[i];
+      if (e.type != MatchEventType.goal &&
+          e.type != MatchEventType.disallowedGoal) {
+        continue;
+      }
+      final base = ballIn[i] ?? reveal[i];
+      var hold = base + goalRunOn;
+      for (final c in cuts) {
+        if (c > base + 1e-6) {
+          hold = math.min(hold, c - 0.02);
+          break;
+        }
+      }
+      // A penalty is watched in its close-up, net and all: held before
+      // the close-up hands back to the pitch.
+      for (final pen in penalties) {
+        if (base >= pen.strike - 1e-6 && base <= pen.to) {
+          hold = math.min(hold, pen.to - 0.05);
+        }
+      }
+      final end = _secs(s.pacer.screenAt(e.minute, e.stoppage, within: 1));
+      hold = math.min(hold, end - 2e-6);
+      out[i] = math.max(hold, base);
+    }
+    return out;
+  }
 
   /// Whether `result.events[i]` is a goal still to be chalked off that has
   /// gone in by screen time [t], its call not yet made (see [ballInAt]).

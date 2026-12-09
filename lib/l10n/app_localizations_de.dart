@@ -17187,6 +17187,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'PFOSTEN';
+
+  @override
+  String get pitchCalloutCrossbar => 'LATTE';
+
+  @override
+  String get pitchCalloutYellowCard => 'GELBE KARTE';
+
+  @override
+  String get pitchCalloutRedCard => 'ROTE KARTE';
+
+  @override
   String get pitchVarCheckingGoal => 'Tor wird geprüft';
 
   @override

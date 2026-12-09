@@ -16956,6 +16956,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'TIANG GAWANG';
+
+  @override
+  String get pitchCalloutCrossbar => 'MISTAR GAWANG';
+
+  @override
+  String get pitchCalloutYellowCard => 'KARTU KUNING';
+
+  @override
+  String get pitchCalloutRedCard => 'KARTU MERAH';
+
+  @override
   String get pitchVarCheckingGoal => 'Memeriksa gol';
 
   @override

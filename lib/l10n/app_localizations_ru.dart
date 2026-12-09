@@ -17290,6 +17290,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'ШТАНГА';
+
+  @override
+  String get pitchCalloutCrossbar => 'ПЕРЕКЛАДИНА';
+
+  @override
+  String get pitchCalloutYellowCard => 'ЖЁЛТАЯ КАРТОЧКА';
+
+  @override
+  String get pitchCalloutRedCard => 'КРАСНАЯ КАРТОЧКА';
+
+  @override
   String get pitchVarCheckingGoal => 'Проверка гола';
 
   @override

@@ -17064,6 +17064,18 @@ class AppLocalizationsFil extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'POSTE';
+
+  @override
+  String get pitchCalloutCrossbar => 'CROSSBAR';
+
+  @override
+  String get pitchCalloutYellowCard => 'DILAW NA KARD';
+
+  @override
+  String get pitchCalloutRedCard => 'PULANG KARD';
+
+  @override
   String get pitchVarCheckingGoal => 'Sinusuri ang goal';
 
   @override

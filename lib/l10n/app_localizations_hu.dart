@@ -16998,6 +16998,18 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'KAPUFA';
+
+  @override
+  String get pitchCalloutCrossbar => 'LÉC';
+
+  @override
+  String get pitchCalloutYellowCard => 'SÁRGA LAP';
+
+  @override
+  String get pitchCalloutRedCard => 'PIROS LAP';
+
+  @override
   String get pitchVarCheckingGoal => 'Gól ellenőrzése';
 
   @override

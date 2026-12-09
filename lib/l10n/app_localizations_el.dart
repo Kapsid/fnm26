@@ -17145,6 +17145,18 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'ΔΟΚΑΡΙ';
+
+  @override
+  String get pitchCalloutCrossbar => 'ΟΡΙΖΟΝΤΙΟ ΔΟΚΑΡΙ';
+
+  @override
+  String get pitchCalloutYellowCard => 'ΚΙΤΡΙΝΗ ΚΑΡΤΑ';
+
+  @override
+  String get pitchCalloutRedCard => 'ΚΟΚΚΙΝΗ ΚΑΡΤΑ';
+
+  @override
   String get pitchVarCheckingGoal => 'Έλεγχος γκολ';
 
   @override

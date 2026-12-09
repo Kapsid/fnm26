@@ -867,6 +867,20 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     return _goalFlash != null;
   }
 
+  /// Left for the Timeline in the moment between a goal going in and its
+  /// hold (see `PitchPlayback.holdAt`): it is flashed and felt now, as the
+  /// Timeline would have, not lost.
+  void _flashPendingGoals() {
+    final pending = [
+      for (final e in _result?.events ?? const <MatchEvent>[])
+        if (e.type == MatchEventType.goal &&
+            _reached(e) &&
+            !_goalsAnnounced.contains(_keyOf(e)))
+          e,
+    ];
+    if (pending.isNotEmpty) setState(() => pending.forEach(_flashGoal));
+  }
+
   /// Whether [e] went in as a goal: one that stands, or one the video
   /// referee chalks off later (flashed and felt the same, see
   /// [_provisional]).
@@ -1498,6 +1512,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     if (_mode == mode || !mounted) return;
     _stopClock();
     setState(() => _mode = mode);
+    if (mode != MatchViewMode.pitch) _flashPendingGoals();
     if (mode == MatchViewMode.pitch) {
       final r = _result;
       // Past the last minute the speed paces nothing: a picture of this
@@ -1606,15 +1621,14 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     } else {
       // So does a goal, or an injury or red card to one of his own, which pause play
       // as they show: on its own minute, never a frame into the next, however
-      // long the frame.
+      // long the frame. A goal holds play once the ball is in and the net
+      // has rippled (see `PitchPlayback.holdAt`), never on the ball at the
+      // line with the net still.
       final stop = _pc.dueStop(
         clock.value,
-        (e) =>
-            !_reached(e) &&
-            (e.type == MatchEventType.goal ||
-                (e.type == MatchEventType.disallowedGoal &&
-                    !_goalsAnnounced.contains(_keyOf(e))) ||
-                _stopsForSquad(e)),
+        (e) => _goesInAsGoal(e)
+            ? !_goalsAnnounced.contains(_keyOf(e))
+            : !_reached(e) && _stopsForSquad(e),
       );
       if (stop != null) _pc.jump(stop);
     }
@@ -1644,7 +1658,21 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       for (var i = 0; i < events.length; i++)
         if (_pitch!.provisional(i, t)) _keyOf(events[i]),
     };
+    // The goals whose hold play has reached (the ball in, the net rippled:
+    // see `PitchPlayback.holdAt`), not yet flashed: each flashed and felt
+    // as the goal it looks like, once ([_flashGoal] never announces a goal
+    // twice, so neither his call nor a switch of view buzzes for it again).
+    final dueGoals = announce
+        ? [
+            for (var i = 0; i < events.length; i++)
+              if (_goesInAsGoal(events[i]) &&
+                  _pitch!.holdReached(i, t) &&
+                  !_goalsAnnounced.contains(_keyOf(events[i])))
+                events[i],
+          ]
+        : const <MatchEvent>[];
     final changed =
+        dueGoals.isNotEmpty ||
         now.minute != _minute ||
         now.added != _added ||
         now.held.length != _held.length ||
@@ -1657,31 +1685,21 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       _minute = now.minute;
       _added = now.added;
       _held = now.held;
-      final wasIn = _pitchBallIn;
       _pitchBallIn = ballIn;
       if (before == null) return;
       _checkElsewhere();
-      final goals = <MatchEvent>[];
       MatchEvent? notice;
       MatchEvent? red;
       for (final e in events) {
-        // As it goes in it is flashed and felt as the goal it looks like
-        // (once: [_flashGoal] never announces a goal twice, so neither his
-        // call nor a switch of view buzzes for it again).
         final key = _keyOf(e);
-        if (ballIn.contains(key) && !wasIn.contains(key)) {
-          goals.add(e);
-          continue;
-        }
         if (!_reached(e) || before.contains(key)) continue;
-        if (e.type == MatchEventType.goal) goals.add(e);
         if (flashesAsEvent(e)) notice = e;
         if (e.type == MatchEventType.redCard) red = e;
         arrived.add(e);
       }
       if (notice != null) _flashEvent(notice);
       // Each goal its own flash and buzz, in match order.
-      goals.forEach(_flashGoal);
+      dueGoals.forEach(_flashGoal);
       if (red != null) _showRedCard(red);
     });
     for (final e in arrived) {

@@ -17380,6 +17380,18 @@ class AppLocalizationsHr extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'STATIVA';
+
+  @override
+  String get pitchCalloutCrossbar => 'PREČKA';
+
+  @override
+  String get pitchCalloutYellowCard => 'ŽUTI KARTON';
+
+  @override
+  String get pitchCalloutRedCard => 'CRVENI KARTON';
+
+  @override
   String get pitchVarCheckingGoal => 'Provjera gola';
 
   @override

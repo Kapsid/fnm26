@@ -26,6 +26,7 @@ import 'package:fnm/features/match/pitch/confetti_painter.dart';
 import 'package:fnm/features/match/pitch/goal_net_painter.dart';
 import 'package:fnm/features/match/pitch/ground_live.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
+import 'package:fnm/features/match/pitch/pitch_callouts.dart';
 import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
@@ -37,6 +38,7 @@ import 'package:fnm/features/match/pitch/stadium_looks.dart';
 import 'package:fnm/features/match/pitch/stadium_painter.dart';
 import 'package:fnm/features/match/pitch/var_check_overlay.dart';
 import 'package:fnm/features/match/pitch/weather_painter.dart';
+import 'package:fnm/l10n/app_localizations.dart';
 
 /// The live Pitch view: the match's ground, baked once, and over it the
 /// players and the ball as [clock] runs through [script].
@@ -862,6 +864,57 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     );
   }
 
+  /// The callouts of the script on show (the woodwork, the cards), and
+  /// their painter.
+  ({PitchScript script, List<PitchCallout> callouts})? _callouts;
+  PitchCalloutPainter? _calloutPainter;
+
+  /// The callout layer: over the picture, outside the camera (its own
+  /// size at any zoom), in both views; nothing while a close-up is on.
+  Widget _calloutLayer(BuildContext context, Size drawSize) {
+    var c = _callouts;
+    if (c == null || !identical(c.script, widget.script)) {
+      c = _callouts = (
+        script: widget.script,
+        callouts: PitchCallouts.of(widget.script),
+      );
+    }
+    final l = AppLocalizations.of(context);
+    final labels = (
+      post: l.pitchCalloutPost,
+      crossbar: l.pitchCalloutCrossbar,
+      yellowCard: l.pitchCalloutYellowCard,
+      redCard: l.pitchCalloutRedCard,
+    );
+    final projection = PitchMatchView.projectionFor(drawSize);
+    final p = _calloutPainter;
+    final painter =
+        p != null &&
+            identical(p.script, widget.script) &&
+            identical(p.callouts, c.callouts) &&
+            identical(p.clock, widget.clock) &&
+            p.projection.viewport == drawSize &&
+            p.labels == labels
+        ? p
+        : _calloutPainter = PitchCalloutPainter(
+            script: widget.script,
+            callouts: c.callouts,
+            clock: widget.clock,
+            projection: projection,
+            camera: _camera,
+            labels: labels,
+            hidden: () => _closeUp,
+          );
+    return IgnorePointer(
+      child: RepaintBoundary(child: CustomPaint(painter: painter)),
+    );
+  }
+
+  /// The callout the last frame drew ("POST", "YELLOW CARD"...), or null
+  /// (for tests).
+  @visibleForTesting
+  String? get debugLastCallout => _calloutPainter?.debugLastLabel;
+
   /// The goals the video referee checks in the script on show.
   ({PitchScript script, List<VarCheckShow> checks})? _varChecks;
 
@@ -999,6 +1052,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
                             ),
                           ),
                         ),
+                      // The post, the bar, a card: named on the pitch.
+                      _calloutLayer(context, drawSize),
                     ],
                   ),
                 ),

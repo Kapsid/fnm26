@@ -17433,6 +17433,18 @@ class AppLocalizationsCs extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'TYČ';
+
+  @override
+  String get pitchCalloutCrossbar => 'BŘEVNO';
+
+  @override
+  String get pitchCalloutYellowCard => 'ŽLUTÁ KARTA';
+
+  @override
+  String get pitchCalloutRedCard => 'ČERVENÁ KARTA';
+
+  @override
   String get pitchVarCheckingGoal => 'Kontrola gólu';
 
   @override

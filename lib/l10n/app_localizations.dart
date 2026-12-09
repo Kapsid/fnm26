@@ -25729,6 +25729,30 @@ abstract class AppLocalizations {
   /// **'VAR'**
   String get pitchVarTag;
 
+  /// Pitch view: short on-pitch callout when a shot hits a goalpost. Shown in capitals (write it in capitals where the script has them); one or two words.
+  ///
+  /// In en, this message translates to:
+  /// **'POST'**
+  String get pitchCalloutPost;
+
+  /// Pitch view: short on-pitch callout when a shot hits the crossbar. Shown in capitals (write it in capitals where the script has them); one or two words.
+  ///
+  /// In en, this message translates to:
+  /// **'CROSSBAR'**
+  String get pitchCalloutCrossbar;
+
+  /// Pitch view: short on-pitch callout when the referee shows a yellow card. Shown in capitals (write it in capitals where the script has them).
+  ///
+  /// In en, this message translates to:
+  /// **'YELLOW CARD'**
+  String get pitchCalloutYellowCard;
+
+  /// Pitch view: short on-pitch callout when the referee shows a red card (also a second yellow). Shown in capitals (write it in capitals where the script has them).
+  ///
+  /// In en, this message translates to:
+  /// **'RED CARD'**
+  String get pitchCalloutRedCard;
+
   /// Pitch view broadcast caption: the video referee is checking a goal that has just gone in.
   ///
   /// In en, this message translates to:

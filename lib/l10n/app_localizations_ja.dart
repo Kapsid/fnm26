@@ -16422,6 +16422,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'ポスト';
+
+  @override
+  String get pitchCalloutCrossbar => 'クロスバー';
+
+  @override
+  String get pitchCalloutYellowCard => 'イエローカード';
+
+  @override
+  String get pitchCalloutRedCard => 'レッドカード';
+
+  @override
   String get pitchVarCheckingGoal => 'ゴールを確認中';
 
   @override

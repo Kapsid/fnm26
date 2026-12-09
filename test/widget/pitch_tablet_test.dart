@@ -196,8 +196,9 @@ void main() {
           }
           expect(strip, findsNothing);
         }
+        // Shown once the ball is in and the net has rippled.
         screen.seekPitch(
-          Duration(microseconds: ((pb.revealAt(gi) + 0.05) * 1e6).round()),
+          Duration(microseconds: ((pb.holdAt(gi) + 0.05) * 1e6).round()),
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 600));

@@ -16430,6 +16430,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => '门柱';
+
+  @override
+  String get pitchCalloutCrossbar => '横梁';
+
+  @override
+  String get pitchCalloutYellowCard => '黄牌';
+
+  @override
+  String get pitchCalloutRedCard => '红牌';
+
+  @override
   String get pitchVarCheckingGoal => '检查进球';
 
   @override

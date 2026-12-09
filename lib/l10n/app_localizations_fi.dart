@@ -17120,6 +17120,18 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'TOLPPA';
+
+  @override
+  String get pitchCalloutCrossbar => 'YLÄRIMA';
+
+  @override
+  String get pitchCalloutYellowCard => 'KELTAINEN KORTTI';
+
+  @override
+  String get pitchCalloutRedCard => 'PUNAINEN KORTTI';
+
+  @override
   String get pitchVarCheckingGoal => 'Maalia tarkistetaan';
 
   @override

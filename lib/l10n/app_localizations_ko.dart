@@ -16468,6 +16468,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => '골포스트';
+
+  @override
+  String get pitchCalloutCrossbar => '크로스바';
+
+  @override
+  String get pitchCalloutYellowCard => '옐로카드';
+
+  @override
+  String get pitchCalloutRedCard => '레드카드';
+
+  @override
   String get pitchVarCheckingGoal => '골 판독 중';
 
   @override

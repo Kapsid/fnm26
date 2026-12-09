@@ -17033,6 +17033,18 @@ class AppLocalizationsFa extends AppLocalizations {
   String get pitchVarTag => 'وی‌ای‌آر';
 
   @override
+  String get pitchCalloutPost => 'تیرک دروازه';
+
+  @override
+  String get pitchCalloutCrossbar => 'تیر افقی';
+
+  @override
+  String get pitchCalloutYellowCard => 'کارت زرد';
+
+  @override
+  String get pitchCalloutRedCard => 'کارت قرمز';
+
+  @override
   String get pitchVarCheckingGoal => 'بررسی گل';
 
   @override

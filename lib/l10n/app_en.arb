@@ -26319,6 +26319,22 @@
   "@pitchVarTag": {
     "description": "Pitch view broadcast caption: the short tag naming the video referee (VAR), shown in the tag block of the caption; also marks a card the video referee changed in the match Timeline and TV strip (\"Novák (VAR)\"). Keep it as short as the local abbreviation."
   },
+  "pitchCalloutPost": "POST",
+  "@pitchCalloutPost": {
+    "description": "Pitch view: short on-pitch callout when a shot hits a goalpost. Shown in capitals (write it in capitals where the script has them); one or two words."
+  },
+  "pitchCalloutCrossbar": "CROSSBAR",
+  "@pitchCalloutCrossbar": {
+    "description": "Pitch view: short on-pitch callout when a shot hits the crossbar. Shown in capitals (write it in capitals where the script has them); one or two words."
+  },
+  "pitchCalloutYellowCard": "YELLOW CARD",
+  "@pitchCalloutYellowCard": {
+    "description": "Pitch view: short on-pitch callout when the referee shows a yellow card. Shown in capitals (write it in capitals where the script has them)."
+  },
+  "pitchCalloutRedCard": "RED CARD",
+  "@pitchCalloutRedCard": {
+    "description": "Pitch view: short on-pitch callout when the referee shows a red card (also a second yellow). Shown in capitals (write it in capitals where the script has them)."
+  },
   "pitchVarCheckingGoal": "Checking goal",
   "@pitchVarCheckingGoal": {
     "description": "Pitch view broadcast caption: the video referee is checking a goal that has just gone in."

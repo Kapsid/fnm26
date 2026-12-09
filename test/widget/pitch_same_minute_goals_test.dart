@@ -47,14 +47,26 @@ void main() {
     }
 
     var pins = 0;
+    // The goals held for (the screen's announced goals): each holds play
+    // once, after the ball has gone in (see `PitchPlayback.holdAt`).
+    final announced = <MatchEventKey>{};
     void onTick() {
       final stop = pc.dueStop(
         pc.clock!.value,
-        (e) => !reached(e) && e.type == MatchEventType.goal,
+        (e) =>
+            e.type == MatchEventType.goal &&
+            !announced.contains(matchEventKey(events, e)),
       );
       if (stop != null) {
         pins++;
         pc.jump(stop);
+        final pb = pc.playback!;
+        for (var i = 0; i < events.length; i++) {
+          if (events[i].type == MatchEventType.goal &&
+              pb.holdReached(i, stop)) {
+            announced.add(matchEventKey(events, events[i]));
+          }
+        }
       }
       pc.markRead();
       final now = pc.read(minute: minute, added: added, held: held);
@@ -85,7 +97,9 @@ void main() {
     pc.clock!.play();
     for (var i = 0; i < 1200; i++) {
       await tester.pump(const Duration(milliseconds: 16));
-      if (pc.clock!.value.inMicroseconds / 1e6 > second + 1) break;
+      if (pc.clock!.value.inMicroseconds / 1e6 > pb.holdAt(pair[1]) + 1) {
+        break;
+      }
     }
     pc.clock!.pause();
 
@@ -96,7 +110,8 @@ void main() {
     );
     expect(reached(events[pair[0]]), isTrue);
     expect(reached(events[pair[1]]), isTrue);
-    // Each goal stops play once, as it goes in; nothing pins.
+    // Each goal stops play once, once it is in; nothing pins.
     expect(pins, lessThanOrEqualTo(2));
+    expect(announced, hasLength(greaterThanOrEqualTo(2)));
   });
 }

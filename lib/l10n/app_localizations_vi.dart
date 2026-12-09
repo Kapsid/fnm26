@@ -16893,6 +16893,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'CỘT DỌC';
+
+  @override
+  String get pitchCalloutCrossbar => 'XÀ NGANG';
+
+  @override
+  String get pitchCalloutYellowCard => 'THẺ VÀNG';
+
+  @override
+  String get pitchCalloutRedCard => 'THẺ ĐỎ';
+
+  @override
   String get pitchVarCheckingGoal => 'Kiểm tra bàn thắng';
 
   @override

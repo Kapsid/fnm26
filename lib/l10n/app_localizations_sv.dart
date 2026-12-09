@@ -17042,6 +17042,18 @@ class AppLocalizationsSv extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'STOLPE';
+
+  @override
+  String get pitchCalloutCrossbar => 'RIBBA';
+
+  @override
+  String get pitchCalloutYellowCard => 'GULT KORT';
+
+  @override
+  String get pitchCalloutRedCard => 'RÖTT KORT';
+
+  @override
   String get pitchVarCheckingGoal => 'Mål kontrolleras';
 
   @override

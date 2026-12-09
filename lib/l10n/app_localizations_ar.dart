@@ -17341,6 +17341,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pitchVarTag => 'الفيديو';
 
   @override
+  String get pitchCalloutPost => 'القائم';
+
+  @override
+  String get pitchCalloutCrossbar => 'العارضة';
+
+  @override
+  String get pitchCalloutYellowCard => 'بطاقة صفراء';
+
+  @override
+  String get pitchCalloutRedCard => 'بطاقة حمراء';
+
+  @override
   String get pitchVarCheckingGoal => 'مراجعة الهدف';
 
   @override

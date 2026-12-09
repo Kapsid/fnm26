@@ -16962,6 +16962,18 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'गोलपोस्ट';
+
+  @override
+  String get pitchCalloutCrossbar => 'क्रॉसबार';
+
+  @override
+  String get pitchCalloutYellowCard => 'पीला कार्ड';
+
+  @override
+  String get pitchCalloutRedCard => 'लाल कार्ड';
+
+  @override
   String get pitchVarCheckingGoal => 'गोल की जाँच';
 
   @override

@@ -17135,6 +17135,18 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pitchVarTag => 'VAR';
 
   @override
+  String get pitchCalloutPost => 'PAAL';
+
+  @override
+  String get pitchCalloutCrossbar => 'LAT';
+
+  @override
+  String get pitchCalloutYellowCard => 'GELE KAART';
+
+  @override
+  String get pitchCalloutRedCard => 'RODE KAART';
+
+  @override
   String get pitchVarCheckingGoal => 'Doelpunt wordt gecheckt';
 
   @override
