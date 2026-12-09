@@ -28,19 +28,19 @@ import 'package:fnm/domain/repositories/player_repository.dart'
         namePoolsV5Kind,
         namePoolsV6Kind,
         namePoolsV7Kind;
+import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
-import 'package:fnm/domain/services/competition/afc_qualifying.dart';
-import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
-import 'package:fnm/domain/services/competition/real_first_hosts.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
+import 'package:fnm/domain/services/competition/real_first_hosts.dart';
 import 'package:fnm/domain/services/competition/real_history.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/regional_history.dart';
@@ -67,6 +67,8 @@ import 'package:fnm/features/hub/objective_providers.dart'
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/tournaments/city_providers.dart'
     show hostVenuesV2Kind;
+import 'package:fnm/features/tournaments/host_draw_providers.dart'
+    show continentalHostDrawKind, worldCupHostDrawKind;
 import 'package:fnm/features/world_managers/world_manager_markers.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart'
     show
@@ -525,6 +527,20 @@ class CareerService {
                 ? RealFirstHosts.markers(world)
                 : const <String>[]) {
           await comp.markDrawWatched(career.id, 0, marker);
+        }
+        // Hosts already known need no host ceremony: they are public from
+        // day one (the inbox still names them). Europe's only for a European
+        // side, whose championship it is; any other side watches its own.
+        if (realFirstHosts) {
+          final forced = RealFirstHosts.markers(world);
+          final mine = world.where((n) => n.id == nationId).firstOrNull;
+          if (mine?.confederation == Confederation.europe &&
+              forced.any((m) => m.startsWith(HostBidding.forcedContPrefix))) {
+            await comp.markDrawWatched(career.id, 0, continentalHostDrawKind);
+          }
+          if (forced.any((m) => m.startsWith(HostBidding.forcedWcPrefix))) {
+            await comp.markDrawWatched(career.id, 0, worldCupHostDrawKind);
+          }
         }
         // And under the stadium bars (host rules v2): a new save holds no
         // bid of an older build.

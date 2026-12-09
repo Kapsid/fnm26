@@ -4,6 +4,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/real_first_hosts.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/tournaments/host_draw_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/test_database.dart';
@@ -55,6 +56,17 @@ void main() {
             seed: career.rngSeed,
           ),
           [for (final x in RealFirstHosts.world) code[x]],
+        );
+        // Known hosts need no ceremony: Europe's is skipped only for the
+        // European side, the World Championship's for both.
+        final comp = c.read(competitionRepositoryProvider);
+        expect(
+          await comp.hasWatchedDraw(career.id, 0, continentalHostDrawKind),
+          nationId == code['ENG'],
+        );
+        expect(
+          await comp.hasWatchedDraw(career.id, 0, worldCupHostDrawKind),
+          isTrue,
         );
         // The draw takes over from the next cycle: someone else hosts it.
         final next = WorldCupHosts.continentalHostsFor(
