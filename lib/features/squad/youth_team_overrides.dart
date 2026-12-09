@@ -449,6 +449,13 @@ List<Override> youthTeamOverrides({
     absenceOutlookProvider.overrideWith(
       (ref, id) async => const <int, AbsenceOutlook>{},
     ),
+    // The side's own bookings, at its own threshold: unscoped, these may not
+    // read the repository rebound above.
+    yellowTalliesProvider.overrideWith(yellowTalliesFor),
+    yellowWarningsProvider.overrideWith((ref, id) async {
+      final tallies = await yellowTalliesFor(ref, id);
+      return {for (final e in tallies.entries) e.key: e.value.competition};
+    }),
     shapeDrillingProvider.overrideWith((ref, id) async {
       final stored = await ref
           .watch(tacticFamiliarityRepositoryProvider)

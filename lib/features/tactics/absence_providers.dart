@@ -137,32 +137,40 @@ final AutoDisposeFutureProviderFamily<
   int
 >
 yellowTalliesProvider = FutureProvider.autoDispose
-    .family<Map<int, ({int competitionId, String? competition})>, int>((
-      ref,
-      careerId,
-    ) async {
-      final repo = ref.watch(absenceRepositoryProvider);
-      final youth = repo is DriftAbsenceRepository && repo.team != 0;
-      final threshold = yellowWarningCount(youth: youth);
-      final rows = await repo.forCareer(careerId);
-      final warned = [
-        for (final a in rows.values)
-          if (a.yellows == threshold && a.isAvailable) a,
-      ];
-      if (warned.isEmpty) return const {};
-      final names = youth
-          ? const <int, String>{}
-          : await ref
-                .watch(competitionRepositoryProvider)
-                .competitionNames(careerId);
-      return {
-        for (final a in warned)
-          a.playerId: (
-            competitionId: youth ? 0 : a.yellowsCompetition,
-            competition: names[a.yellowsCompetition],
-          ),
-      };
-    });
+    .family<Map<int, ({int competitionId, String? competition})>, int>(
+      yellowTalliesFor,
+    );
+
+/// The body of [yellowTalliesProvider], for a scope that rebinds
+/// [absenceRepositoryProvider] (a youth side's, see `youthTeamOverrides`)
+/// to override it with: a provider left unscoped there may not read the
+/// rebound repository.
+Future<Map<int, ({int competitionId, String? competition})>> yellowTalliesFor(
+  Ref ref,
+  int careerId,
+) async {
+  final repo = ref.watch(absenceRepositoryProvider);
+  final youth = repo is DriftAbsenceRepository && repo.team != 0;
+  final threshold = yellowWarningCount(youth: youth);
+  final rows = await repo.forCareer(careerId);
+  final warned = [
+    for (final a in rows.values)
+      if (a.yellows == threshold && a.isAvailable) a,
+  ];
+  if (warned.isEmpty) return const {};
+  final names = youth
+      ? const <int, String>{}
+      : await ref
+            .watch(competitionRepositoryProvider)
+            .competitionNames(careerId);
+  return {
+    for (final a in warned)
+      a.playerId: (
+        competitionId: youth ? 0 : a.yellowsCompetition,
+        competition: names[a.yellowsCompetition],
+      ),
+  };
+}
 
 /// [yellowTalliesProvider] as player id -> the competition's stored name
 /// (null when unknown): what the squad lists mark.
