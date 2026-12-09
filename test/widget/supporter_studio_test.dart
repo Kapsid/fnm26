@@ -447,7 +447,7 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'supporter.testPacks': ['kits', 'broadcast', 'cards'],
     });
-    for (final code in ['cs', 'de', 'fr', 'ru', 'ar', 'el', 'hi', 'vi']) {
+    for (final code in ['cs', 'de', 'fr', 'ru', 'ar', 'el', 'hi', 'vi', 'fa']) {
       for (final toggles in [true, false]) {
         await pumpStudio(
           tester,

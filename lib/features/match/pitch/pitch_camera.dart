@@ -51,6 +51,7 @@ enum PitchZoom {
   static const Set<String> _point = {
     'ar',
     'en',
+    'fa',
     'fil',
     'hi',
     'ja',

@@ -349,7 +349,7 @@ void main() {
   ) async {
     tester.platformDispatcher.textScaleFactorTestValue = 1.3;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    for (final code in ['cs', 'de', 'ru', 'ar']) {
+    for (final code in ['cs', 'de', 'ru', 'ar', 'fa']) {
       for (final packs in [
         <String>[],
         ['manager'],
@@ -459,7 +459,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
-    for (final code in ['cs', 'de', 'ru', 'ar']) {
+    for (final code in ['cs', 'de', 'ru', 'ar', 'fa']) {
       testWidgets('320 px at 1.3x in $code: nothing overflows', (
         tester,
       ) async {

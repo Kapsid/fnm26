@@ -16,7 +16,8 @@ abstract final class AppFonts {
   /// Monospace for technical read-outs (stats, timers, positions).
   static const mono = 'JetBrains Mono';
 
-  /// Drawn where neither face above has the glyph: Arabic, the one script
+  /// Drawn where neither face above has the glyph: the Arabic script (Arabic,
+  /// and Persian, whose letters and ZWNJ this face also carries), the one script
   /// the platform fallback cannot be trusted with (an older Android draws it
   /// unshaped in a few fonts, and a widget test has no platform fonts at
   /// all). Latin text never reaches it.

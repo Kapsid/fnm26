@@ -17,7 +17,13 @@ import '../helpers/seeded_save.dart';
 /// longest languages, at a large text size, and on a tablet.
 void main() {
   const phones = [Size(320, 640), Size(360, 740), Size(393, 852)];
-  const locales = [Locale('cs'), Locale('de'), Locale('ru'), Locale('ar')];
+  const locales = [
+    Locale('cs'),
+    Locale('de'),
+    Locale('ru'),
+    Locale('ar'),
+    Locale('fa'),
+  ];
   const scales = [1.0, 1.3];
 
   /// The texts under [of] that were cut short (an ellipsis, a lost line).

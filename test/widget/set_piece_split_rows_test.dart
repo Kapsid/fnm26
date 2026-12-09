@@ -90,6 +90,7 @@ void main() {
     Locale('ru'),
     Locale('fr'),
     Locale('ar'),
+    Locale('fa'),
   ]) {
     testWidgets('four badges fit a 390 phone in ${locale.languageCode}', (
       tester,
@@ -111,7 +112,7 @@ void main() {
       }
       expect(find.byType(SetPieceTakerRow), findsNWidgets(11));
       expectRowsFit(tester, size);
-      if (locale.languageCode == 'ar') {
+      if (const {'ar', 'fa'}.contains(locale.languageCode)) {
         // Right to left: the badges sit on the left, the name on the right.
         final row = find.byType(SetPieceTakerRow).first;
         final id = tester.widget<SetPieceTakerRow>(row).player.id;

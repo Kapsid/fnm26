@@ -6,6 +6,8 @@ import 'package:flutter/widgets.dart';
 import 'package:fnm/core/config/ui_language.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:intl/intl.dart';
+import 'package:intl/number_symbols.dart';
+import 'package:intl/number_symbols_data.dart';
 
 /// Every date the manager reads, written in the manager's own language.
 ///
@@ -57,10 +59,38 @@ abstract final class AppDate {
   /// Arabic is written with Western digits (0-9) everywhere in the app, as
   /// every other figure it prints is; CLDR's Arabic dates otherwise come out
   /// in Arabic-Indic digits (٢٠٢٦), the one place they would.
+  ///
+  /// Persian likewise: CLDR writes Persian dates AND numbers in Extended
+  /// Arabic-Indic digits (۲۰۲۶, ۷۱٬۵۴۶), so `fa` number formatting is given
+  /// Western digits and separators too ("71,546", "86%"), matching the scores
+  /// and figures the app prints itself. Called once at startup (`main`) and
+  /// again, harmlessly, wherever a date is written.
   static void westernDigits() {
     if (_westernDigits) return;
     _westernDigits = true;
     DateFormat.useNativeDigitsByDefaultFor('ar', false);
+    DateFormat.useNativeDigitsByDefaultFor('fa', false);
+    final fa = numberFormatSymbols['fa'];
+    if (fa is NumberSymbols) {
+      numberFormatSymbols['fa'] = NumberSymbols(
+        NAME: fa.NAME,
+        DECIMAL_SEP: '.',
+        GROUP_SEP: ',',
+        PERCENT: '%',
+        ZERO_DIGIT: '0',
+        PLUS_SIGN: '+',
+        MINUS_SIGN: '-',
+        EXP_SYMBOL: 'E',
+        PERMILL: fa.PERMILL,
+        INFINITY: fa.INFINITY,
+        NAN: fa.NAN,
+        DECIMAL_PATTERN: fa.DECIMAL_PATTERN,
+        SCIENTIFIC_PATTERN: fa.SCIENTIFIC_PATTERN,
+        PERCENT_PATTERN: fa.PERCENT_PATTERN,
+        CURRENCY_PATTERN: fa.CURRENCY_PATTERN,
+        DEF_CURRENCY_CODE: fa.DEF_CURRENCY_CODE,
+      );
+    }
   }
 
   static bool _westernDigits = false;

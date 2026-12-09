@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/util/app_date.dart';
 
 /// Loads the app's OWN typefaces before any test runs.
 ///
@@ -31,6 +32,8 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
       'assets/fonts/NotoSansArabic-$weight.ttf',
     );
   }
+  // Western digits in Arabic and Persian dates and numbers, as `main` sets.
+  AppDate.westernDigits();
   await testMain();
 }
 

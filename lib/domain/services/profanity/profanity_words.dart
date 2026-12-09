@@ -635,6 +635,18 @@ const Map<String, List<String>> profanityWords = {
   'ja': ['*まんこ*', '*ちんぽ*'],
   'th': ['*เย็ด*', '*ควย*'],
   'ar': ['شرموط*', 'قحبة', 'قحبه', 'منيوك', 'كسمك', 'عرص', 'نيك'],
+  'fa': [
+    'کیر',
+    'کیری',
+    'کسکش',
+    'کسخل',
+    'کسننت',
+    'جنده*',
+    'مادرجنده',
+    'کونی',
+    'گاییدم',
+    'حرومزاده',
+  ],
 };
 
 /// Real words and names that hold a refused stem, compared after folding
