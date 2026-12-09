@@ -34070,6 +34070,18 @@ abstract class AppLocalizations {
   /// **'Friendly cups'**
   String get standingsFriendlyCups;
 
+  /// Friendly tournament guest search: heading over the sides the game suggests, shown first.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get ftourInviteSuggested;
+
+  /// Friendly tournament guest search: heading over every other nation in the world, after the suggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Every nation'**
+  String get ftourInviteEveryone;
+
   /// Hub action: confirm the due edition of the manager's friendly tournament (name is the cup's name).
   ///
   /// In en, this message translates to:

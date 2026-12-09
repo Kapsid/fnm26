@@ -22188,6 +22188,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get standingsFriendlyCups => 'Barátságos tornák';
 
   @override
+  String get ftourInviteSuggested => 'Javasolt';
+
+  @override
+  String get ftourInviteEveryone => 'Minden válogatott';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return '$name megerősítése';
   }

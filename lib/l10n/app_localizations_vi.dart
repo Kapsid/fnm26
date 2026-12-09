@@ -22089,6 +22089,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get standingsFriendlyCups => 'Giải giao hữu';
 
   @override
+  String get ftourInviteSuggested => 'Gợi ý';
+
+  @override
+  String get ftourInviteEveryone => 'Mọi đội tuyển';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return 'Xác nhận $name';
   }

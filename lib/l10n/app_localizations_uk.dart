@@ -22583,6 +22583,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get standingsFriendlyCups => 'Товариські турніри';
 
   @override
+  String get ftourInviteSuggested => 'Рекомендовані';
+
+  @override
+  String get ftourInviteEveryone => 'Усі збірні';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return 'Підтвердіть: $name';
   }

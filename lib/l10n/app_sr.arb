@@ -5633,6 +5633,8 @@
   "ftourSides": "Репрезентације",
   "ftourMatchDays": "Дани утакмица: {days}",
   "standingsFriendlyCups": "Пријатељски турнири",
+  "ftourInviteSuggested": "Предлози",
+  "ftourInviteEveryone": "Све репрезентације",
   "hubEventConfirmTournament": "Потврдите: {name}",
   "hubEventConfirmTournamentSub": "Издање {year}: организовати, прескочити или завршити серију",
   "matchCrowdExpected": "Очекује се {count}",

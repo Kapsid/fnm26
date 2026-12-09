@@ -5704,5 +5704,7 @@
   "studioSignatureStyleHurried": "Uponáhľaný",
   "studioSignatureStyleFormal": "Formálny",
   "studioManagerLockedHint": "Vyblednuté položky odomkne vstupenka {tier}.",
-  "studioManagerSampleName": "Váš tréner"
+  "studioManagerSampleName": "Váš tréner",
+  "ftourInviteSuggested": "Odporúčané",
+  "ftourInviteEveryone": "Všetky reprezentácie"
 }

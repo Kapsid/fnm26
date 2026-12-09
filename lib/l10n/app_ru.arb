@@ -5633,6 +5633,8 @@
   "ftourSides": "Сборные",
   "ftourMatchDays": "Игровые дни: {days}",
   "standingsFriendlyCups": "Товарищеские турниры",
+  "ftourInviteSuggested": "Рекомендуемые",
+  "ftourInviteEveryone": "Все сборные",
   "hubEventConfirmTournament": "Подтвердите: {name}",
   "hubEventConfirmTournamentSub": "Розыгрыш {year}: провести, пропустить или завершить серию",
   "matchCrowdExpected": "Ожидается {count}",

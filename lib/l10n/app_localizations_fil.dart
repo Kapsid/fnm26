@@ -22283,6 +22283,12 @@ class AppLocalizationsFil extends AppLocalizations {
   String get standingsFriendlyCups => 'Mga friendly na torneo';
 
   @override
+  String get ftourInviteSuggested => 'Mungkahi';
+
+  @override
+  String get ftourInviteEveryone => 'Lahat ng bansa';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return 'Kumpirmahin ang $name';
   }

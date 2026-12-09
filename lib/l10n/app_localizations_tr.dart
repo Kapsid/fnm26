@@ -22152,6 +22152,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get standingsFriendlyCups => 'Hazırlık turnuvaları';
 
   @override
+  String get ftourInviteSuggested => 'Önerilenler';
+
+  @override
+  String get ftourInviteEveryone => 'Tüm milli takımlar';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return 'Onayla: $name';
   }

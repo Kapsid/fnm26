@@ -5633,6 +5633,8 @@
   "ftourSides": "टीमें",
   "ftourMatchDays": "मैच के दिन: {days}",
   "standingsFriendlyCups": "दोस्ताना टूर्नामेंट",
+  "ftourInviteSuggested": "सुझाए गए",
+  "ftourInviteEveryone": "सभी देश",
   "hubEventConfirmTournament": "{name} की पुष्टि करें",
   "hubEventConfirmTournamentSub": "संस्करण {year}: आयोजित करें, छोड़ें या सीरीज़ ख़त्म करें",
   "matchCrowdExpected": "{count} अपेक्षित",

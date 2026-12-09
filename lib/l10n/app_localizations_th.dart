@@ -21875,6 +21875,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get standingsFriendlyCups => 'ทัวร์นาเมนต์กระชับมิตร';
 
   @override
+  String get ftourInviteSuggested => 'แนะนำ';
+
+  @override
+  String get ftourInviteEveryone => 'ทุกชาติ';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return 'ยืนยัน $name';
   }

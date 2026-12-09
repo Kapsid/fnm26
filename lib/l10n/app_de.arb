@@ -5633,6 +5633,8 @@
   "ftourSides": "Teams",
   "ftourMatchDays": "Spieltage: {days}",
   "standingsFriendlyCups": "Testspielturniere",
+  "ftourInviteSuggested": "Vorschläge",
+  "ftourInviteEveryone": "Alle Nationen",
   "hubEventConfirmTournament": "{name} bestätigen",
   "hubEventConfirmTournamentSub": "Ausgabe {year}: ausrichten, aussetzen oder Reihe beenden",
   "matchCrowdExpected": "{count} erwartet",

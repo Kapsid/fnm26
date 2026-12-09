@@ -22142,6 +22142,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get standingsFriendlyCups => 'दोस्ताना टूर्नामेंट';
 
   @override
+  String get ftourInviteSuggested => 'सुझाए गए';
+
+  @override
+  String get ftourInviteEveryone => 'सभी देश';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return '$name की पुष्टि करें';
   }

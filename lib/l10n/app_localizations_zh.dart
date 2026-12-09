@@ -21440,6 +21440,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get standingsFriendlyCups => '友谊杯赛';
 
   @override
+  String get ftourInviteSuggested => '推荐';
+
+  @override
+  String get ftourInviteEveryone => '所有国家队';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return '确认$name';
   }

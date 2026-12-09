@@ -5633,6 +5633,8 @@
   "ftourSides": "Pasukan",
   "ftourMatchDays": "Hari perlawanan: {days}",
   "standingsFriendlyCups": "Kejohanan persahabatan",
+  "ftourInviteSuggested": "Dicadangkan",
+  "ftourInviteEveryone": "Semua negara",
   "hubEventConfirmTournament": "Sahkan {name}",
   "hubEventConfirmTournamentSub": "Edisi {year}: anjurkan, langkau atau tamatkan siri",
   "matchCrowdExpected": "{count} dijangka",

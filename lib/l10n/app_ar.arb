@@ -5633,6 +5633,8 @@
   "ftourSides": "المنتخبات",
   "ftourMatchDays": "أيام المباريات: ⁨{days}⁩",
   "standingsFriendlyCups": "البطولات الودية",
+  "ftourInviteSuggested": "مقترحة",
+  "ftourInviteEveryone": "كل المنتخبات",
   "hubEventConfirmTournament": "أكّد ⁨{name}⁩",
   "hubEventConfirmTournamentSub": "نسخة ⁨{year}⁩: نظّمها أو تخطّها أو أنهِ السلسلة",
   "matchCrowdExpected": "متوقع {count} متفرج",

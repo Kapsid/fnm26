@@ -5633,6 +5633,8 @@
   "ftourSides": "Số đội",
   "ftourMatchDays": "Ngày thi đấu: {days}",
   "standingsFriendlyCups": "Giải giao hữu",
+  "ftourInviteSuggested": "Gợi ý",
+  "ftourInviteEveryone": "Mọi đội tuyển",
   "hubEventConfirmTournament": "Xác nhận {name}",
   "hubEventConfirmTournamentSub": "Kỳ {year}: tổ chức, bỏ qua hoặc kết thúc chuỗi giải",
   "matchCrowdExpected": "Dự kiến {count}",

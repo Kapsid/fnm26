@@ -22629,6 +22629,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String get standingsFriendlyCups => 'Přátelské turnaje';
 
   @override
+  String get ftourInviteSuggested => 'Doporučené';
+
+  @override
+  String get ftourInviteEveryone => 'Všechny reprezentace';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return 'Potvrďte turnaj $name';
   }

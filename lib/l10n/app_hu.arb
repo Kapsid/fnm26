@@ -5633,6 +5633,8 @@
   "ftourSides": "Csapatok",
   "ftourMatchDays": "Játéknapok: {days}",
   "standingsFriendlyCups": "Barátságos tornák",
+  "ftourInviteSuggested": "Javasolt",
+  "ftourInviteEveryone": "Minden válogatott",
   "hubEventConfirmTournament": "{name} megerősítése",
   "hubEventConfirmTournamentSub": "{year}. évi kiírás: megrendezés, kihagyás vagy a sorozat lezárása",
   "matchCrowdExpected": "{count} várható néző",

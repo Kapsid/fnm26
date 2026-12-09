@@ -34147,6 +34147,14 @@
   "@standingsFriendlyCups": {
     "description": "Standings screen: heading of the section at the bottom listing the manager's friendly cups."
   },
+  "ftourInviteSuggested": "Suggested",
+  "@ftourInviteSuggested": {
+    "description": "Friendly tournament guest search: heading over the sides the game suggests, shown first."
+  },
+  "ftourInviteEveryone": "Every nation",
+  "@ftourInviteEveryone": {
+    "description": "Friendly tournament guest search: heading over every other nation in the world, after the suggestions."
+  },
   "hubEventConfirmTournament": "Confirm the {name}",
   "@hubEventConfirmTournament": {
     "description": "Hub action: confirm the due edition of the manager's friendly tournament (name is the cup's name).",

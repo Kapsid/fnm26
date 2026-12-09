@@ -22525,6 +22525,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get standingsFriendlyCups => 'Товарищеские турниры';
 
   @override
+  String get ftourInviteSuggested => 'Рекомендуемые';
+
+  @override
+  String get ftourInviteEveryone => 'Все сборные';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return 'Подтвердите: $name';
   }

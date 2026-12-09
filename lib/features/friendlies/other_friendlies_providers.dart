@@ -40,7 +40,8 @@ otherFriendliesProvider = FutureProvider.autoDispose
           ? last.awayNationId
           : last.homeNationId;
 
-      // Whoever has a competitive match this window is busy with it.
+      // Whoever has a match on the calendar this window is busy with it: a
+      // competitive one, or a game of a friendly cup (stored as friendlies).
       final windowStart = DateTime(last.date.year, last.date.month);
       final windowEnd = DateTime(last.date.year, last.date.month + 1);
       final busy = <int>{career.nationId, opponentId};
@@ -49,7 +50,6 @@ otherFriendliesProvider = FutureProvider.autoDispose
         windowStart,
         windowEnd,
       )) {
-        if (f.round == Rounds.friendly) continue;
         busy
           ..add(f.homeNationId)
           ..add(f.awayNationId);

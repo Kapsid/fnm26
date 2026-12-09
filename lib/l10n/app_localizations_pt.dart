@@ -22365,6 +22365,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get standingsFriendlyCups => 'Torneios amistosos';
 
   @override
+  String get ftourInviteSuggested => 'Sugeridas';
+
+  @override
+  String get ftourInviteEveryone => 'Todas as seleções';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return 'Confirmar: $name';
   }

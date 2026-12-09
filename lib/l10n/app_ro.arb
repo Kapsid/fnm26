@@ -5633,6 +5633,8 @@
   "ftourSides": "Echipe",
   "ftourMatchDays": "Zile de meci: {days}",
   "standingsFriendlyCups": "Turnee amicale",
+  "ftourInviteSuggested": "Sugerate",
+  "ftourInviteEveryone": "Toate naționalele",
   "hubEventConfirmTournament": "Confirmă: {name}",
   "hubEventConfirmTournamentSub": "Ediția {year}: organizează, sari peste ea sau încheie seria",
   "matchCrowdExpected": "{count} așteptați",

@@ -5633,6 +5633,8 @@
   "ftourSides": "Ομάδες",
   "ftourMatchDays": "Ημέρες αγώνων: {days}",
   "standingsFriendlyCups": "Φιλικά τουρνουά",
+  "ftourInviteSuggested": "Προτάσεις",
+  "ftourInviteEveryone": "Όλες οι εθνικές",
   "hubEventConfirmTournament": "Επιβεβαίωση: {name}",
   "hubEventConfirmTournamentSub": "Διοργάνωση {year}: διοργάνωση, παράλειψη ή τέλος της σειράς",
   "matchCrowdExpected": "Αναμένονται {count}",

@@ -5633,6 +5633,8 @@
   "ftourSides": "Tim",
   "ftourMatchDays": "Hari pertandingan: {days}",
   "standingsFriendlyCups": "Turnamen persahabatan",
+  "ftourInviteSuggested": "Disarankan",
+  "ftourInviteEveryone": "Semua negara",
   "hubEventConfirmTournament": "Konfirmasi {name}",
   "hubEventConfirmTournamentSub": "Edisi {year}: gelar, lewati, atau akhiri seri",
   "matchCrowdExpected": "{count} diperkirakan",

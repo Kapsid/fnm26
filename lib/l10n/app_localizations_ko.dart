@@ -21514,6 +21514,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get standingsFriendlyCups => '친선 대회';
 
   @override
+  String get ftourInviteSuggested => '추천';
+
+  @override
+  String get ftourInviteEveryone => '모든 국가';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return '$name 확인';
   }

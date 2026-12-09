@@ -5704,5 +5704,7 @@
   "studioSignatureStyleHurried": "潦草",
   "studioSignatureStyleFormal": "正式",
   "studioManagerLockedHint": "淡色项目需{tier}门票解锁。",
-  "studioManagerSampleName": "你的主帅"
+  "studioManagerSampleName": "你的主帅",
+  "ftourInviteSuggested": "推荐",
+  "ftourInviteEveryone": "所有国家队"
 }

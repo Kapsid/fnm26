@@ -16,6 +16,9 @@ abstract final class FriendlyTournamentKeys {
   static const Key open = Key('ftour.open');
   static const Key manual = Key('ftour.manual');
 
+  /// "Invite any team" under an open field.
+  static const Key inviteAny = Key('ftour.inviteAny');
+
   /// The "every [years] years" choice (0: a one-off).
   static Key every(int years) => Key('ftour.every.$years');
 
@@ -395,44 +398,34 @@ class _FriendlyTournamentSheetState
   Map<int, FriendlyInviteBlock> get _blocked =>
       widget.plan.unavailable[_window] ?? const {};
 
-  bool _accepts(int id) {
+  /// The sides free to come in the chosen window (the host aside).
+  List<Nation> _available() {
     final host = _host;
-    final n = widget.plan.nations[id];
-    if (host == null || n == null) return false;
-    return FriendlyTournaments.accepts(
-      hostRank: host.ranking,
-      guestRank: n.ranking,
-      guestId: id,
-      salt: _salt,
+    if (host == null) return const [];
+    return FriendlyTournaments.available(
+      widget.plan.nations.values,
+      hostId: host.id,
+      blocked: _blocked,
     );
   }
 
-  /// The field as it stands: who comes and who said no.
+  /// The field as it stands: who comes and who said no. A side the manager
+  /// invites by hand always comes, whatever its ranking or continent; only
+  /// an open field, which the game asks round, hears a no.
   FriendlyTournamentField _field() {
     final host = _host;
     if (host == null) return (accepted: const [], declined: const []);
     if (!_open) {
-      final picks = [
-        for (final id in _picks)
-          if (!_blocked.containsKey(id)) id,
-      ];
       return (
         accepted: [
-          for (final id in picks)
-            if (_accepts(id)) id,
+          for (final id in _picks)
+            if (!_blocked.containsKey(id) && id != host.id) id,
         ],
-        declined: [
-          for (final id in picks)
-            if (!_accepts(id)) id,
-        ],
+        declined: const [],
       );
     }
     return FriendlyTournaments.openField(
-      FriendlyTournaments.available(
-        widget.plan.nations.values,
-        hostId: host.id,
-        blocked: _blocked,
-      ),
+      _available(),
       host: host,
       salt: _salt,
       confederation: _conf,
@@ -440,17 +433,67 @@ class _FriendlyTournamentSheetState
     );
   }
 
-  Future<void> _invite(AppLocalizations l) async {
+  /// How many suggestions head the guest search.
+  static const int _suggestions = 6;
+
+  /// The sides the guest search suggests first: those the game would ask
+  /// (the free sides nearest the host in the ranking, the chosen continent
+  /// in an open field), less any already in the field.
+  List<int> _suggested(Set<int> taken) {
+    final host = _host;
+    if (host == null) return const [];
+    return FriendlyTournaments.openField(
+      _available(),
+      host: host,
+      salt: _salt,
+      confederation: _open ? _conf : null,
+      want: _suggestions,
+      exclude: taken,
+    ).accepted;
+  }
+
+  /// Searches every nation in the world for one more guest; null when the
+  /// manager backs out or picks one that cannot come.
+  Future<int?> _search(AppLocalizations l, Set<int> taken) async {
     final id = await showFriendlyInviteSearch(
       context,
       plan: widget.plan,
       window: _window,
       windowLabel: _label(l, _window),
       selected: null,
+      suggested: _suggested(taken),
+      taken: taken,
+      showVenue: false,
     );
-    if (id == null || !mounted || _picks.contains(id)) return;
-    if (_blocked.containsKey(id)) return;
-    setState(() => _picks.add(id));
+    if (id == null || !mounted || taken.contains(id)) return null;
+    if (_blocked.containsKey(id) || id == _host?.id) return null;
+    return id;
+  }
+
+  Future<void> _invite(AppLocalizations l) async {
+    final id = await _search(l, {..._picks});
+    if (id == null) return;
+    setState(() {
+      _picks.add(id);
+      _trimPicks();
+    });
+  }
+
+  /// From an open field: the manager invites a side of his own. It takes
+  /// the place of the last side the game found, the others staying, and
+  /// the field is his to pick from then on.
+  Future<void> _inviteIntoOpen(AppLocalizations l) async {
+    final found = _field().accepted;
+    final id = await _search(l, {...found});
+    if (id == null) return;
+    setState(() {
+      _open = false;
+      _picks
+        ..clear()
+        ..add(id)
+        ..addAll(found.take(_plan.guests - 1));
+      _trimPicks();
+    });
   }
 
   Future<void> _create(FriendlyTournamentField field) async {
@@ -718,6 +761,16 @@ class _FriendlyTournamentSheetState
                         ? null
                         : () => setState(() => _picks.remove(id)),
                   ),
+              if (_open)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    key: FriendlyTournamentKeys.inviteAny,
+                    onPressed: () => unawaited(_inviteIntoOpen(l)),
+                    icon: const Icon(Icons.search_rounded, size: 18),
+                    label: Text(l.friendliesInviteAny.capsIn(l.localeName)),
+                  ),
+                ),
               if (_open && field.accepted.length < plan.guests)
                 Padding(
                   padding: const EdgeInsets.only(top: AppSpacing.sm),

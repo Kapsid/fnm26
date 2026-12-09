@@ -5633,6 +5633,8 @@
   "ftourSides": "ทีม",
   "ftourMatchDays": "วันแข่ง: {days}",
   "standingsFriendlyCups": "ทัวร์นาเมนต์กระชับมิตร",
+  "ftourInviteSuggested": "แนะนำ",
+  "ftourInviteEveryone": "ทุกชาติ",
   "hubEventConfirmTournament": "ยืนยัน {name}",
   "hubEventConfirmTournamentSub": "ครั้งที่ {year}: จัด ข้าม หรือยุติรายการ",
   "matchCrowdExpected": "คาดว่า {count} คน",

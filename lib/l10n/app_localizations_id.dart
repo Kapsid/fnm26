@@ -22153,6 +22153,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get standingsFriendlyCups => 'Turnamen persahabatan';
 
   @override
+  String get ftourInviteSuggested => 'Disarankan';
+
+  @override
+  String get ftourInviteEveryone => 'Semua negara';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return 'Konfirmasi $name';
   }

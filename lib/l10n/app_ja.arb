@@ -5633,6 +5633,8 @@
   "ftourSides": "参加数",
   "ftourMatchDays": "試合日：{days}",
   "standingsFriendlyCups": "親善大会",
+  "ftourInviteSuggested": "おすすめ",
+  "ftourInviteEveryone": "すべての国",
   "hubEventConfirmTournament": "{name}を確認",
   "hubEventConfirmTournamentSub": "{year}年大会：開催、見送り、またはシリーズ終了",
   "matchCrowdExpected": "観客{count}人の見込み",

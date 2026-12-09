@@ -18,6 +18,7 @@ import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
+import 'package:fnm/features/friendlies/friendly_cup_view.dart';
 import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
 import 'package:fnm/features/squad/youth_competition_screen.dart';
 import 'package:fnm/features/tournaments/continental_clash_screen.dart';
@@ -50,9 +51,14 @@ class _Championship {
     required this.zone,
     required this.icon,
     this.confederation,
+    this.custom = false,
   });
 
   final String name;
+
+  /// A name the manager wrote (a friendly cup's): printed as it stands,
+  /// never read as a known competition's or given its trophy.
+  final bool custom;
 
   /// Reads the zone strap out of the copy: "GLOBAL", "S. AMERICA", … It takes
   /// the localisations rather than holding a string because the list of tiles
@@ -122,6 +128,8 @@ String _zoneIntercontinental(AppLocalizations l) => l.tourZoneIntercontinental;
 String _zoneGulf(AppLocalizations l) => l.tourZoneGulf;
 String _zoneSoutheastAsia(AppLocalizations l) => l.tourZoneSoutheastAsia;
 String _zoneSouthernAfrica(AppLocalizations l) => l.tourZoneSouthernAfrica;
+String _zoneFriendlyCup(AppLocalizations l) =>
+    l.ftourHeading.capsIn(l.localeName);
 
 /// What the overview can open.
 enum _PickKind {
@@ -167,6 +175,11 @@ class TournamentsScreen extends ConsumerWidget {
     // Senior / U-21: only while a youth side has a championship to show.
     final side = standingsTeamOf(ref, careerId);
     final switchHeight = MediaQuery.textScalerOf(context).scale(28);
+    final cups = _friendlyCupSpecs(
+      l,
+      careerId,
+      ref.watch(friendlyTournamentsProvider(careerId)).valueOrNull,
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -296,8 +309,22 @@ class TournamentsScreen extends ConsumerWidget {
                         for (final s in _otherSpecs(careerId, overview))
                           _specTile(context, s),
                       ]),
-                      // Last of all: the friendly cups he has hosted.
-                      FriendlyCupsSection(careerId: careerId),
+                      // Last of all: the friendly cups he has hosted, a
+                      // tile each like every competition above.
+                      if (cups.isNotEmpty) ...[
+                        const SizedBox(height: AppSpacing.lg),
+                        Text(
+                          l.standingsFriendlyCups.capsIn(l.localeName),
+                          key: friendlyCupsKey,
+                          style: AppTypography.labelMedium.copyWith(
+                            color: AppColors.primary,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        _tileGrid(context, [
+                          for (final s in cups) _specTile(context, s),
+                        ]),
+                      ],
                       const SizedBox(height: AppSpacing.lg),
                     ],
                   ),
@@ -478,15 +505,89 @@ class TournamentsScreen extends ConsumerWidget {
     ];
   }
 
-  /// A spec as the phone draws it: a tile opening the competition's page.
+  /// A spec as the phone draws it: a tile opening the competition's page
+  /// (a friendly cup's over the list, as the friendlies open it).
   Widget _specTile(BuildContext context, _Spec s) => _ChampionshipTile(
+    key: s.pick.kind == _PickKind.friendlyCup
+        ? friendlyCupTileKey(int.parse(s.pick.letter!))
+        : null,
     championship: s.championship,
     status: s.status,
     championName: s.championName,
     championCode: s.championCode,
     championYear: s.championYear,
-    onView: () => context.go(s.route),
+    onView: s.pick.kind == _PickKind.friendlyCup
+        ? () => openFriendlyCup(context, careerId, int.parse(s.pick.letter!))
+        : () => context.go(s.route),
   );
+
+  /// The tile of the friendly cup [seriesId] on the phone.
+  static Key friendlyCupTileKey(int seriesId) =>
+      Key('standings.friendlyCup.$seriesId');
+
+  /// The heading over the friendly cups on the phone.
+  static const Key friendlyCupsKey = Key('standings.friendlyCups');
+
+  /// The friendly cups the manager's side hosts or plays, each as a
+  /// competition like any other: its name, "friendly tournament" under it,
+  /// where its latest edition stands (green while it is on), its winner
+  /// once it is over; its own page on a tap.
+  static List<_Spec> _friendlyCupSpecs(
+    AppLocalizations l,
+    int careerId,
+    FriendlyTournamentsData? data,
+  ) {
+    if (data == null) return const [];
+    return [
+      for (final e in friendlyCupEntries(data))
+        _friendlyCupSpec(l, careerId, data, e),
+    ];
+  }
+
+  static _Spec _friendlyCupSpec(
+    AppLocalizations l,
+    int careerId,
+    FriendlyTournamentsData data,
+    FriendlyCupEntry e,
+  ) {
+    final edition = e.latest;
+    final winner = data.winnerOf(edition);
+    final started = edition.fixtures.any((f) => f.hasResult);
+    final champion = winner == null ? null : data.nations[winner];
+    return (
+      championship: _Championship(
+        name: e.series.name,
+        zone: _zoneFriendlyCup,
+        icon: Icons.emoji_events_outlined,
+        custom: true,
+      ),
+      status: TournamentStatus(
+        phase: winner != null
+            ? TournamentPhase.decided
+            : started
+            ? TournamentPhase.live
+            : TournamentPhase.history,
+        label: winner != null
+            ? l.tourStatusDecided
+            : started
+            ? friendlyCupNextRound(l, edition).capsIn(l.localeName)
+            : l.tourStatusUpcoming,
+        championId: winner,
+        championYear: winner == null ? null : edition.year,
+      ),
+      championName: champion?.name,
+      championCode: champion?.code,
+      championYear: winner == null ? null : edition.year,
+      route:
+          '${Routes.friendlyTournament}?careerId=$careerId'
+          '&series=${e.series.id}',
+      pick: (
+        kind: _PickKind.friendlyCup,
+        conf: null,
+        letter: '${e.series.id}',
+      ),
+    );
+  }
 
   /// Championships ordered by current relevance: competitions being contested
   /// now come first (the player's own region, then the World Championship, then
@@ -542,6 +643,7 @@ class _ChampionshipTile extends StatelessWidget {
     required this.onView,
     this.championCode,
     this.championYear,
+    super.key,
   });
 
   final _Championship championship;
@@ -573,9 +675,10 @@ class _ChampionshipTile extends StatelessWidget {
         ? AppColors.positive
         : AppColors.primary;
     // A Nations Cup row says just that: the zone names the continent.
-    final name =
-        NationsCups.isNationsCup(c.name) &&
-            ActiveWorld.current.competition(c.name) == null
+    final name = c.custom
+        ? c.name
+        : NationsCups.isNationsCup(c.name) &&
+              ActiveWorld.current.competition(c.name) == null
         ? l.compNationsCup
         : competitionLabel(l, c.name);
     final holder = championName;
@@ -614,7 +717,9 @@ class _ChampionshipTile extends StatelessWidget {
             SizedBox.square(
               dimension: _trophy,
               child: () {
-                final trophy = Trophies.keyForCompetitionName(c.name);
+                final trophy = c.custom
+                    ? null
+                    : Trophies.keyForCompetitionName(c.name);
                 final icon = Icon(c.icon, size: 26, color: accent);
                 if (trophy == null) return Center(child: icon);
                 // The trophy artwork, dimmed until this competition is live.

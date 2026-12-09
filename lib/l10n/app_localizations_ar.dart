@@ -22569,6 +22569,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get standingsFriendlyCups => 'البطولات الودية';
 
   @override
+  String get ftourInviteSuggested => 'مقترحة';
+
+  @override
+  String get ftourInviteEveryone => 'كل المنتخبات';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return 'أكّد ⁨$name⁩';
   }
