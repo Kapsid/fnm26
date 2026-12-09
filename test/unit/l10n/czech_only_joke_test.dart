@@ -111,6 +111,7 @@ void main() {
       'sr',
       'ru',
       'ar',
+      'sk',
     ]) {
       final offenders = [
         for (final e in copy(locale).entries)
@@ -190,6 +191,7 @@ void main() {
         'sr',
         'ru',
         'ar',
+        'sk',
       ]) {
         final c = copy(locale);
         expect(

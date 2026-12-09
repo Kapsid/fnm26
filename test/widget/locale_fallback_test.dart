@@ -65,7 +65,7 @@ void main() {
   ) async {
     // One test on one language would pass on an accident of alphabetisation:
     // any of these sorting before "cs" would be read as a fix that is not one.
-    for (final code in ['sw', 'sk', 'ka', 'fa', 'ab']) {
+    for (final code in ['sw', 'is', 'ka', 'fa', 'ab']) {
       final rendered = await render(tester, [Locale(code)]);
       expect(
         rendered.greeting,
@@ -91,6 +91,13 @@ void main() {
 
     expect(russian.locale.languageCode, 'ru');
     expect(russian.greeting, 'ПРЕВЬЮ МАТЧА');
+  });
+
+  testWidgets('a Slovak phone reads Slovak', (tester) async {
+    final slovak = await render(tester, [const Locale('sk', 'SK')]);
+
+    expect(slovak.locale.languageCode, 'sk');
+    expect(slovak.greeting, 'NÁHĽAD ZÁPASU');
   });
 
   testWidgets('a supported language further down the device list still wins', (
