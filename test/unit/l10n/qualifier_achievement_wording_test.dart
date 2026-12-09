@@ -46,6 +46,7 @@ void main() {
     'sr',
     'ru',
     'ar',
+    'zh',
   ];
   const keys = ['achQualWcDesc', 'achQualContDesc'];
   // Every locale's word for a final, a finals stage or a final tournament.

@@ -51,6 +51,10 @@ void main() {
     'كأس العالم',
     'مونديال',
     'فيفا',
+    '世界杯',
+    '国际足联',
+    '欧足联',
+    '欧洲杯',
     'mascot',
     // The European organiser and its tournament's trademarked short names.
     'uefa',

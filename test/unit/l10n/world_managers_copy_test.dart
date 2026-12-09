@@ -133,6 +133,7 @@ void main() {
       'sr',
       'ru',
       'ar',
+      'zh',
     },
   };
 

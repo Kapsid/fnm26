@@ -607,6 +607,13 @@ footer .legal { flex-basis: 100%; margin: 0; font-size: 12px; line-height: 1.5; 
 .hero h1 { letter-spacing: -0.015em; }
 :lang(ja) { word-break: auto-phrase; line-break: strict; }
 :lang(ko) { word-break: keep-all; }
+/* Simplified Chinese: the platform's CJK face, set like Japanese. */
+:lang(zh) {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
+  line-break: strict;
+}
+:lang(zh) :is(h1, h2, h3, .claim, .device, .lang summary) { letter-spacing: 0; }
+:lang(zh) :is(h1, h2, h3) { line-height: 1.3; }
 
 /* ---------- Arabic: the one right-to-left language ---------- */
 

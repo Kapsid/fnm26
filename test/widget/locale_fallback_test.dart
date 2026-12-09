@@ -93,6 +93,43 @@ void main() {
     expect(russian.greeting, 'ПРЕВЬЮ МАТЧА');
   });
 
+  testWidgets('a Simplified Chinese phone reads Chinese, however it is '
+      'tagged', (tester) async {
+    for (final device in [
+      const Locale('zh'),
+      const Locale('zh', 'CN'),
+      const Locale.fromSubtags(
+        languageCode: 'zh',
+        scriptCode: 'Hans',
+        countryCode: 'CN',
+      ),
+      const Locale('zh', 'SG'),
+    ]) {
+      final rendered = await render(tester, [device]);
+      expect(rendered.locale.languageCode, 'zh', reason: '$device');
+      expect(rendered.greeting, '赛前前瞻', reason: '$device');
+    }
+  });
+
+  testWidgets('a Traditional Chinese phone reads the Simplified Chinese '
+      'translation rather than English', (tester) async {
+    // The game ships one Chinese, Simplified. A reader of Traditional
+    // characters reads it far more easily than English, so zh-Hant phones
+    // (Taiwan, Hong Kong, Macau) fall back to it on the language code alone.
+    for (final device in [
+      const Locale.fromSubtags(
+        languageCode: 'zh',
+        scriptCode: 'Hant',
+        countryCode: 'TW',
+      ),
+      const Locale('zh', 'HK'),
+    ]) {
+      final rendered = await render(tester, [device]);
+      expect(rendered.locale.languageCode, 'zh', reason: '$device');
+      expect(rendered.greeting, '赛前前瞻', reason: '$device');
+    }
+  });
+
   testWidgets('a supported language further down the device list still wins', (
     tester,
   ) async {
