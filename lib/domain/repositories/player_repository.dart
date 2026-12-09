@@ -98,6 +98,19 @@ const clubExportsKind = 'clubExports1';
 /// has already shown reads exactly as it did. See `ClubService.clubSeason`.
 const clubSettledKind = 'clubSettled1';
 
+/// The abroad rule: a player who has moved abroad mostly stays abroad when
+/// his deal runs out, moving on to another club there rather than straight
+/// back home (see `ClubService.stayRollFor`). Before it every new deal
+/// asked home or abroad afresh, and a minnow's export came home at his next
+/// move, a pack's European-based man often the very next season.
+///
+/// Like [clubSettledKind], its `cycle` holds an AGING YEAR: the first season
+/// whose new deals it covers. A career created with it is stamped 1, so the
+/// clubs its first season shows are the ones the nation screens showed
+/// before it was created; an older save is stamped with the season after
+/// the one it stands in, the first time it is opened or stepped.
+const clubAbroadKind = 'clubAbroad1';
+
 /// Read access to the player reference data.
 ///
 /// `agingYears` ages the returned players by that many years (0 = the base seed
@@ -181,9 +194,10 @@ abstract interface class PlayerRepository {
     bool friendly = false,
   });
 
-  /// Stamps [careerId] with [clubSettledKind] from aging year [fromAging],
-  /// unless it already carries the mark (a mark already there is never
-  /// moved: the seasons it settled stay settled).
+  /// Stamps [careerId] with [clubSettledKind] and [clubAbroadKind] from
+  /// aging year [fromAging], each unless it already carries that mark (a
+  /// mark already there is never moved: the seasons it settled stay
+  /// settled).
   Future<void> settleClubsFrom(int careerId, int fromAging);
 
   /// The international retirements (and comebacks) [careerId] has seen, by

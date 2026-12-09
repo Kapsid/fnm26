@@ -18,6 +18,7 @@ import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/repositories/player_repository.dart'
     show
+        clubAbroadKind,
         clubExportsKind,
         clubSettledKind,
         clubStrengthKind,
@@ -590,6 +591,9 @@ class CareerService {
     // And each club stands from the season a deal is signed, from its first
     // season on (see clubSettledKind).
     await comp.markDrawWatched(career.id, 0, clubSettledKind);
+    // And a player who moves abroad mostly stays abroad, for the deals
+    // signed from its second season on (see clubAbroadKind).
+    await comp.markDrawWatched(career.id, 1, clubAbroadKind);
     await comp.markDrawWatched(career.id, 0, briefRulesV2Kind);
     await comp.markDrawWatched(career.id, 0, briefRulesV3Kind);
     await comp.markDrawWatched(career.id, 0, briefRulesV4Kind);

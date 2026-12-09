@@ -102,6 +102,14 @@ abstract final class ClubService {
   /// ([PlayerAging.profileGain]), so a breakout season waits for the deal to
   /// run out like any other rise. Null (the legacy draw) reads the plain
   /// curve alone, exactly as before player growth (1.2.0).
+  ///
+  /// [abroadFromAge] is the 1.2.x abroad rule's (`clubAbroadKind`, see
+  /// [stayRollFor]): the age he was in the first season it covers. A deal he
+  /// signs at that age or later mostly keeps the side of the border his
+  /// last deal was on, instead of asking home or abroad afresh. [packDeal]
+  /// is the deal a world pack placed him on day one and whether that club is
+  /// abroad, so a man the pack starts abroad carries on from there. Null,
+  /// every deal is drawn exactly as before.
   static ClubSide clubForSeed(
     Player p,
     int saveSeed, {
@@ -115,6 +123,8 @@ abstract final class ClubService {
     bool avoidReturns = false,
     int? settledAge,
     int? grownFrom,
+    int? abroadFromAge,
+    ({int deal, bool abroad})? packDeal,
   }) {
     final clubs =
         world ?? (added.isEmpty ? ClubWorld.none : ClubWorld(added: added));
@@ -125,6 +135,8 @@ abstract final class ClubService {
       age: age,
       settledAge: settledAge,
       grownFrom: grownFrom,
+      abroadFromAge: abroadFromAge,
+      packDeal: packDeal,
       homeCode: homeCode,
       homeCities: homeCities,
       clubs: clubs,
@@ -181,6 +193,73 @@ abstract final class ClubService {
   /// before it is let stand (a small league can hold nothing else).
   static const int _returnRedraws = 4;
 
+  /// The home-or-abroad roll of deal [deal]: under 100, and he stays home
+  /// when it falls under his [_staysHome] share.
+  static int _ownStayRoll(int playerId, int saveSeed, int deal) =>
+      _hash(playerId * 0x27D4EB2D ^ saveSeed ^ (deal * 0x9E3779B9)) % 100;
+
+  /// The home-or-abroad roll of the deal [playerId] is on at [age].
+  ///
+  /// Every new deal used to ask home or abroad afresh, as if he had never
+  /// left. For a country that keeps 96% of its players at home that made a
+  /// move abroad a one-deal affair: the next deal almost always brought him
+  /// back, and a man a world pack started at a European club was home by
+  /// the time his first deal ran out, often the very next season. A player
+  /// who has made it abroad stays abroad: he moves on to another club there,
+  /// up or down, and comes home now and then, more often as he gets older.
+  ///
+  /// So under the abroad rule ([abroadFromAge], `clubAbroadKind`) a deal
+  /// signed at that age or later carries on his last deal's roll, and with
+  /// it which side of the border he was on, unless the [_abroadRerollPercent]
+  /// draw asks the question afresh (the homecoming, the late move abroad).
+  /// His share at home still moves with his level, so a player who falls
+  /// away is likelier to be taken back by his own league. A deal [packDeal]
+  /// names starts the chain abroad when the pack put him there. Without the
+  /// rule, or for a deal signed before it, the roll is the deal's own,
+  /// exactly as before.
+  @visibleForTesting
+  static int stayRollFor(
+    int playerId,
+    int saveSeed,
+    int age, {
+    int? settledAge,
+    int? abroadFromAge,
+    ({int deal, bool abroad})? packDeal,
+  }) {
+    var contract = contractAt(playerId, age, settledAge: settledAge);
+    if (abroadFromAge == null) {
+      return _ownStayRoll(playerId, saveSeed, contract.index);
+    }
+    while (true) {
+      final deal = contract.index;
+      if (packDeal != null && packDeal.deal == deal && packDeal.abroad) {
+        return _abroadRoll;
+      }
+      if (deal == 0 || contract.joined < abroadFromAge) {
+        return _ownStayRoll(playerId, saveSeed, deal);
+      }
+      final reroll =
+          _hash(playerId * 0x4CF5AD43 ^ saveSeed ^ (deal * 0x6C8E9CF5)) % 100;
+      if (reroll < _abroadRerollPercent(contract.joined)) {
+        return _ownStayRoll(playerId, saveSeed, deal);
+      }
+      contract = contractAt(
+        playerId,
+        contract.joined - 1,
+        settledAge: settledAge,
+      );
+    }
+  }
+
+  /// A roll no home share reaches ([_staysHome] tops out at 96): abroad.
+  static const int _abroadRoll = 99;
+
+  /// The chance (%) that a deal signed at [age] asks home or abroad afresh
+  /// rather than carrying on from his last one. Small in his prime, rising
+  /// from thirty: the veteran who goes home to finish where he started.
+  static int _abroadRerollPercent(int age) =>
+      age < 30 ? 15 : (15 + (age - 29) * 12).clamp(0, 75);
+
   /// One draw of [clubForSeed], for [p] as he was at [age] (his own age,
   /// or the age he signed an earlier deal at: his level then is read back
   /// off his rating now). [redraw] 0 is the draw itself, and each other
@@ -192,6 +271,8 @@ abstract final class ClubService {
     required int age,
     required int? settledAge,
     int? grownFrom,
+    int? abroadFromAge,
+    ({int deal, bool abroad})? packDeal,
     required String homeCode,
     required List<String> homeCities,
     required ClubWorld clubs,
@@ -236,8 +317,14 @@ abstract final class ClubService {
     // it drew a mean percentile of 61 rather than 50 across every squad
     // measured, so every retention figure came out well under target — the
     // clubs were right and the dice were loaded.
-    final stayRoll =
-        _hash(p.id * 0x27D4EB2D ^ saveSeed ^ (deal * 0x9E3779B9)) % 100;
+    final stayRoll = stayRollFor(
+      p.id,
+      saveSeed,
+      age,
+      settledAge: settledAge,
+      abroadFromAge: abroadFromAge,
+      packDeal: packDeal,
+    );
     // The boy floor is read off the age he SIGNED at, not the age he is: a
     // seventeen-year-old on a three-year academy deal leaves when it runs out,
     // not on his nineteenth birthday. Reading it live emptied every academy in
