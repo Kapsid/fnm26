@@ -15,6 +15,7 @@ import 'package:fnm/domain/services/squad/absence_outlook.dart';
 import 'package:fnm/features/player/player_detail_screen.dart'
     show PlayerTraitGlyphs;
 import 'package:fnm/features/squad/captain_providers.dart';
+import 'package:fnm/features/tactics/absence_details.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart';
 import 'package:fnm/features/tactics/condition_mark.dart';
@@ -106,6 +107,9 @@ class _NationSquadTabState extends ConsumerState<NationSquadTab> {
     final outlooks =
         ref.watch(absenceOutlookProvider(widget.careerId)).valueOrNull ??
         const <int, AbsenceOutlook>{};
+    final warnings =
+        ref.watch(yellowWarningsProvider(widget.careerId)).valueOrNull ??
+        const <int, String?>{};
     final host = ref.watch(tacticsHostProvider);
 
     return dataAsync.when(
@@ -241,6 +245,8 @@ class _NationSquadTabState extends ConsumerState<NationSquadTab> {
                       _PlayerRow(
                         row: r,
                         outlook: outlooks[r.player.id],
+                        yellowWarning: warnings.containsKey(r.player.id),
+                        yellowCompetition: warnings[r.player.id],
                         saveSeed: data.saveSeed,
                         caps: data.tracksCaps,
                         // Generated players (a Classic Cup's) have no page.
@@ -588,10 +594,16 @@ class _PlayerRow extends StatelessWidget {
     required this.saveSeed,
     required this.caps,
     required this.onOpen,
+    this.yellowWarning = false,
+    this.yellowCompetition,
   });
 
   final NationSquadRow row;
   final AbsenceOutlook? outlook;
+
+  /// One booking from a ban ("one more yellow = ban"), and in what.
+  final bool yellowWarning;
+  final String? yellowCompetition;
   final int saveSeed;
 
   /// Whether his caps are shown (a pool that keeps them).
@@ -614,138 +626,142 @@ class _PlayerRow extends StatelessWidget {
           horizontal: AppSpacing.md,
           vertical: AppSpacing.sm,
         ),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(width: 38, child: TacticalChip(p.position.label)),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+            Row(
+              children: [
+                SizedBox(width: 38, child: TacticalChip(p.position.label)),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // In the XI, then merely in the squad — the two states a
-                      // manager scans this list for.
-                      if (row.starting)
-                        const Padding(
-                          padding: EdgeInsetsDirectional.only(end: 4),
-                          child: Icon(
-                            Icons.star_rounded,
-                            size: 13,
-                            color: AppColors.primary,
-                          ),
-                        )
-                      else if (row.calledUp)
-                        const Padding(
-                          padding: EdgeInsetsDirectional.only(end: 4),
-                          child: Icon(
-                            Icons.check_circle,
-                            size: 12,
-                            color: AppColors.positive,
-                          ),
-                        ),
-                      Flexible(
-                        // Never ellipsised: a surname that ends in "…" is not
-                        // a name, and this list is how the manager knows who
-                        // is in his squad.
-                        child: WholeText(
-                          p.name,
-                          maxLines: 1,
-                          // Squeezed for room, the forename goes first: a
-                          // surname is what names a footballer.
-                          shortText: initialledName(p.name),
-                          style: AppTypography.bodyMedium.copyWith(
-                            color: out ? AppColors.onSurfaceVariant : null,
-                          ),
-                        ),
-                      ),
-                      // Tired legs and his own shift next match, on the
-                      // line, so nobody has to open forty profiles to pick
-                      // a side. Nothing for a fresh man in ordinary form.
-                      if (conditionNoteworthy(c)) ...[
-                        const SizedBox(width: 4),
-                        ConditionMark(condition: c),
-                      ],
-                      PlayerTraitGlyphs(player: p, saveSeed: saveSeed),
-                    ],
-                  ),
-                  const SizedBox(height: 1),
-                  Row(
-                    children: [
-                      // The positions he also plays: "LW" on the chip,
-                      // "(LB)" here.
-                      if (SecondaryTag.textOf(p) != null)
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(end: 6),
-                          child: SecondaryTag(p),
-                        ),
-                      Flexible(
-                        child: Text(
-                          l.squadAgeClub(p.age, clubName(l, p.club)),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTypography.labelSmall.copyWith(
-                            color: AppColors.onSurfaceVariant,
-                          ),
-                        ),
-                      ),
-                      if (p.clubStars > 0) ...[
-                        const SizedBox(width: 3),
-                        ClubStars(p.clubStars, size: 9),
-                      ],
-                      if (out) ...[
-                        const SizedBox(width: AppSpacing.xs),
-                        Icon(
-                          injured ? Icons.personal_injury : Icons.gavel_rounded,
-                          size: 11,
-                          color: injured ? AppColors.warning : AppColors.error,
-                        ),
-                        const SizedBox(width: 2),
-                        // Flexible: an absence reads "Out 6 weeks · back for
-                        // the semi-final", which on a narrow phone is wider
-                        // than the room left beside the age and club.
-                        Flexible(
-                          child: Text(
-                            switch (outlook) {
-                              final o? => absenceLabel(l, o),
-                              _ =>
-                                absenceShortLabel(l, row.absence) ??
-                                    l.tacticsOut,
-                            },
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTypography.labelSmall.copyWith(
-                              color: injured
-                                  ? AppColors.warning
-                                  : AppColors.error,
+                      Row(
+                        children: [
+                          // In the XI, then merely in the squad — the two states a
+                          // manager scans this list for.
+                          if (row.starting)
+                            const Padding(
+                              padding: EdgeInsetsDirectional.only(end: 4),
+                              child: Icon(
+                                Icons.star_rounded,
+                                size: 13,
+                                color: AppColors.primary,
+                              ),
+                            )
+                          else if (row.calledUp)
+                            const Padding(
+                              padding: EdgeInsetsDirectional.only(end: 4),
+                              child: Icon(
+                                Icons.check_circle,
+                                size: 12,
+                                color: AppColors.positive,
+                              ),
+                            ),
+                          Flexible(
+                            // Never ellipsised: a surname that ends in "…" is not
+                            // a name, and this list is how the manager knows who
+                            // is in his squad.
+                            child: WholeText(
+                              p.name,
+                              maxLines: 1,
+                              // Squeezed for room, the forename goes first: a
+                              // surname is what names a footballer.
+                              shortText: initialledName(p.name),
+                              style: AppTypography.bodyMedium.copyWith(
+                                color: out ? AppColors.onSurfaceVariant : null,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                          // Tired legs and his own shift next match, on the
+                          // line, so nobody has to open forty profiles to pick
+                          // a side. Nothing for a fresh man in ordinary form.
+                          if (conditionNoteworthy(c)) ...[
+                            const SizedBox(width: 4),
+                            ConditionMark(condition: c),
+                          ],
+                          if (yellowWarning) ...[
+                            const SizedBox(width: 4),
+                            YellowWarningMark(competition: yellowCompetition),
+                          ],
+                          PlayerTraitGlyphs(player: p, saveSeed: saveSeed),
+                        ],
+                      ),
+                      const SizedBox(height: 1),
+                      Row(
+                        children: [
+                          // The positions he also plays: "LW" on the chip,
+                          // "(LB)" here.
+                          if (SecondaryTag.textOf(p) != null)
+                            Padding(
+                              padding: const EdgeInsetsDirectional.only(end: 6),
+                              child: SecondaryTag(p),
+                            ),
+                          Flexible(
+                            child: Text(
+                              l.squadAgeClub(p.age, clubName(l, p.club)),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTypography.labelSmall.copyWith(
+                                color: AppColors.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                          if (p.clubStars > 0) ...[
+                            const SizedBox(width: 3),
+                            ClubStars(p.clubStars, size: 9),
+                          ],
+                        ],
+                      ),
                     ],
                   ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                // The international record, which is the thing this screen exists
+                // to show and the thing the old one never did.
+                if (caps) ...[
+                  _Tally(label: l.squadCapsShort, value: row.caps),
+                  const SizedBox(width: AppSpacing.sm),
                 ],
-              ),
+                _Tally(label: l.squadGoalsShort, value: row.goals),
+                const SizedBox(width: AppSpacing.sm),
+                SizedBox(
+                  width: 26,
+                  child: Text(
+                    '${p.overall}',
+                    textAlign: TextAlign.end,
+                    style: AppTypography.labelMedium.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: AppSpacing.sm),
-            // The international record, which is the thing this screen exists
-            // to show and the thing the old one never did.
-            if (caps) ...[
-              _Tally(label: l.squadCapsShort, value: row.caps),
-              const SizedBox(width: AppSpacing.sm),
-            ],
-            _Tally(label: l.squadGoalsShort, value: row.goals),
-            const SizedBox(width: AppSpacing.sm),
-            SizedBox(
-              width: 26,
-              child: Text(
-                '${p.overall}',
-                textAlign: TextAlign.end,
-                style: AppTypography.labelMedium.copyWith(
-                  fontWeight: FontWeight.w800,
+            // An absence on a line of its own, under the name and on across
+            // the tallies: "Red card · Back for: vs NOR (6 Jun)" does not fit
+            // beside the age and club on a phone. Cut short even so, the
+            // whole of it is a tap away.
+            if (out)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  start: 38 + AppSpacing.sm,
+                  top: 1,
+                ),
+                child: AbsenceBadge(
+                  text: switch (outlook) {
+                    final o? => absenceLabel(context, o),
+                    _ => absenceShortLabel(l, row.absence) ?? l.tacticsOut,
+                  },
+                  injured: injured,
+                  onOpen: () => showAbsenceDetails(
+                    context,
+                    name: p.name,
+                    outlook: outlook,
+                    absence: row.absence,
+                  ),
                 ),
               ),
-            ),
           ],
         ),
       ),

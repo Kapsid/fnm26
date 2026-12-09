@@ -22153,4 +22153,122 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'ผู้จัดการทีมของคุณ';
+
+  @override
+  String get absenceReasonRed => 'ใบแดง';
+
+  @override
+  String get absenceReasonSecondYellow => 'ใบเหลืองใบที่สอง';
+
+  @override
+  String get absenceReasonAccumulation => 'ใบเหลืองสะสม 3 ใบ';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return 'ใบเหลืองสะสม 3 ใบ ($competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'บาดเจ็บเล็กน้อย';
+
+  @override
+  String get absenceInjuryModerate => 'บาดเจ็บปานกลาง';
+
+  @override
+  String get absenceInjurySerious => 'บาดเจ็บหนัก';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return 'พบ $opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'พลาด: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'กลับมาในนัด: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'พลาดนัดทางการ $count นัดถัดไป',
+      one: 'พลาดนัดทางการนัดถัดไป',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count นัดที่ยังไม่มีกำหนด',
+      one: '+1 นัดที่ยังไม่มีกำหนด',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'กลับมา ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'พักอีก $count นัด',
+      one: 'พักอีก 1 นัด',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'สาเหตุ';
+
+  @override
+  String get absenceSheetReturn => 'การกลับมา';
+
+  @override
+  String get absenceYellowWarning => 'อีกหนึ่งใบเหลือง = ติดโทษแบน';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'อีกหนึ่งใบเหลือง = ติดโทษแบน ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'ความพร้อม';
+
+  @override
+  String get absenceUnavailableTitle => 'ไม่พร้อมลงเล่น';
+
+  @override
+  String get absenceTapForDetails => 'แตะเพื่อดูรายละเอียด';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'ได้รับใบเหลืองใบที่สาม ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'ได้รับใบเหลืองใบที่สาม';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches นัด',
+      one: '1 นัด',
+    );
+    return '$name $how และติดโทษแบน $_temp0';
+  }
 }

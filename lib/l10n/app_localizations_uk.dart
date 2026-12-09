@@ -22861,4 +22861,130 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'Твій тренер';
+
+  @override
+  String get absenceReasonRed => 'Червона картка';
+
+  @override
+  String get absenceReasonSecondYellow => 'Друга жовта';
+
+  @override
+  String get absenceReasonAccumulation => '3 жовті картки (накопичення)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 жовті картки (накопичення, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Легка травма';
+
+  @override
+  String get absenceInjuryModerate => 'Травма середньої тяжкості';
+
+  @override
+  String get absenceInjurySerious => 'Важка травма';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return '$opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Пропустить: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Повернеться на матч: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Пропустить наступні $count офіційного матчу',
+      many: 'Пропустить наступні $count офіційних матчів',
+      few: 'Пропустить наступні $count офіційні матчі',
+      one: 'Пропустить наступний офіційний матч',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count матчу ще без дати',
+      many: '+$count матчів ще без дати',
+      few: '+$count матчі ще без дати',
+      one: '+$count матч ще без дати',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Повернеться ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Пропустить ще $count матчу',
+      many: 'Пропустить ще $count матчів',
+      few: 'Пропустить ще $count матчі',
+      one: 'Пропустить ще $count матч',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Причина';
+
+  @override
+  String get absenceSheetReturn => 'Повернення';
+
+  @override
+  String get absenceYellowWarning => 'Ще одна жовта = дискваліфікація';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Ще одна жовта = дискваліфікація ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Доступність';
+
+  @override
+  String get absenceUnavailableTitle => 'Не можуть зіграти';
+
+  @override
+  String get absenceTapForDetails => 'Торкніться, щоб побачити подробиці';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'отримав третю жовту картку ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'отримав третю жовту картку';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches матчу',
+      many: '$matches матчів',
+      few: '$matches матчі',
+      one: '$matches матч',
+    );
+    return '$name $how і дискваліфікований на $_temp0.';
+  }
 }

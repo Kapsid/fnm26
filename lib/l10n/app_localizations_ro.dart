@@ -22965,4 +22965,127 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'Selecționerul tău';
+
+  @override
+  String get absenceReasonRed => 'Cartonaș roșu';
+
+  @override
+  String get absenceReasonSecondYellow => 'Al doilea galben';
+
+  @override
+  String get absenceReasonAccumulation => '3 cartonașe galbene (cumul)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 cartonașe galbene (cumul, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Accidentare ușoară';
+
+  @override
+  String get absenceInjuryModerate => 'Accidentare moderată';
+
+  @override
+  String get absenceInjurySerious => 'Accidentare gravă';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return 'cu $opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Ratează: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Revine pentru: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ratează următoarele $count de meciuri oficiale',
+      few: 'Ratează următoarele $count meciuri oficiale',
+      one: 'Ratează următorul meci oficial',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count de meciuri încă neprogramate',
+      few: '+$count meciuri încă neprogramate',
+      one: '+1 meci încă neprogramat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Revine ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Absent încă $count de meciuri',
+      few: 'Absent încă $count meciuri',
+      one: 'Absent încă 1 meci',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Motiv';
+
+  @override
+  String get absenceSheetReturn => 'Revenire';
+
+  @override
+  String get absenceYellowWarning => 'Încă un galben = suspendare';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Încă un galben = suspendare ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Disponibilitate';
+
+  @override
+  String get absenceUnavailableTitle => 'Indisponibili';
+
+  @override
+  String get absenceTapForDetails => 'Atinge pentru detalii';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'a primit al treilea cartonaș galben ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain =>
+      'a primit al treilea cartonaș galben';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches de meciuri',
+      few: '$matches meciuri',
+      one: 'un meci',
+    );
+    return '$name $how și este suspendat $_temp0.';
+  }
 }

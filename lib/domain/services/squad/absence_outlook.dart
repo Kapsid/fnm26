@@ -6,6 +6,17 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 
+/// One scheduled match a player sits out, or comes back for: its date and
+/// who it is against, by id and as the [AbsenceOutlooks.forAbsence] caller's
+/// `nationNames` / `nationCodes` give them (null when not given).
+typedef AbsenceMatch = ({
+  DateTime date,
+  int opponentId,
+  String? opponentName,
+  String? opponentCode,
+  bool friendly,
+});
+
 /// How long a player is actually out for, in the terms a manager thinks in.
 ///
 /// [PlayerAbsence] counts in MATCHES, which is what the engine needs but not
@@ -39,6 +50,30 @@ typedef AbsenceOutlook = ({
   /// [AbsenceOutlooks.forAbsence]) of the next match a SUSPENSION keeps him
   /// out of: what he is banned for. Null for an injury, or when unknown.
   String? banCompetition,
+
+  /// Whether a ban is part of it (a man can be injured AND banned).
+  bool banned,
+
+  /// Why he is banned ([BanReason.unknown] when not, or for a ban stored
+  /// before schema 67), and the competition the ban was EARNED in (its stored
+  /// name, null when unknown): "3 yellow cards (qualifiers)".
+  BanReason banReason,
+  String? banEarnedIn,
+
+  /// How bad the injury is ([InjurySeverity.unknown] when not injured).
+  InjurySeverity injurySeverity,
+
+  /// Every scheduled match he sits out, in order: what "Misses: vs X (date)"
+  /// lists. A friendly a banned man may play is not one of them.
+  List<AbsenceMatch> missed,
+
+  /// Matches he still misses beyond the calendar ([missed] runs out of
+  /// fixtures): "Misses the next competitive match".
+  int unscheduled,
+
+  /// The first match back, as [missed] names its matches; null when none is
+  /// scheduled that far ahead.
+  AbsenceMatch? back,
 });
 
 abstract final class AbsenceOutlooks {
@@ -56,6 +91,8 @@ abstract final class AbsenceOutlooks {
     required DateTime from,
     required int nationId,
     Map<int, String> competitionNames = const {},
+    Map<int, String> nationNames = const {},
+    Map<int, String> nationCodes = const {},
   }) {
     if (absence == null || absence.isAvailable) return null;
     final fixtures = [...upcoming]..sort((a, b) => a.date.compareTo(b.date));
@@ -76,6 +113,18 @@ abstract final class AbsenceOutlooks {
     var misses = 0;
     var clear = false;
     int? banCompetitionId;
+    final missed = <AbsenceMatch>[];
+    AbsenceMatch at(Fixture f) {
+      final opp = opponentOf(f, nationId);
+      return (
+        date: f.date,
+        opponentId: opp,
+        opponentName: nationNames[opp],
+        opponentCode: nationCodes[opp],
+        friendly: f.round == Rounds.friendly,
+      );
+    }
+
     for (var i = 0; i < fixtures.length; i++) {
       final friendly = fixtures[i].round == Rounds.friendly;
       final banned = !friendly && served < absence.banMatches;
@@ -90,6 +139,7 @@ abstract final class AbsenceOutlooks {
         continue;
       }
       misses++;
+      missed.add(at(fixtures[i]));
       if (banned) {
         banCompetitionId ??= fixtures[i].competitionId;
         served++;
@@ -97,14 +147,16 @@ abstract final class AbsenceOutlooks {
     }
     // Nothing on the calendar that far ahead: what is left is counted as
     // bare matches (a ban and a knock still running concurrently).
+    var unscheduled = 0;
     if (!clear) {
       final banLeft = absence.banMatches - served;
       final injuryLeft = absence.injuryMatches - fixtures.length;
-      misses += banLeft > injuryLeft
+      unscheduled = banLeft > injuryLeft
           ? banLeft
           : injuryLeft > 0
           ? injuryLeft
           : 0;
+      misses += unscheduled;
     }
     // Available for the very next match (only a ban, and a friendly next):
     // nothing to show. He serves it in the next competitive game.
@@ -124,7 +176,33 @@ abstract final class AbsenceOutlooks {
       banCompetition: absence.injuryMatches > 0 || banCompetitionId == null
           ? null
           : competitionNames[banCompetitionId],
+      banned: absence.banMatches > 0,
+      banReason: absence.banMatches > 0 ? absence.banReason : BanReason.unknown,
+      banEarnedIn: absence.banMatches > 0 && absence.banCompetition != 0
+          ? competitionNames[absence.banCompetition]
+          : null,
+      injurySeverity: absence.injurySeverity,
+      missed: List.unmodifiable(missed),
+      unscheduled: unscheduled,
+      back: ret == null ? null : at(ret),
     );
+  }
+
+  /// The matches a ban of [banMatches] rules a man out of, from [upcoming]
+  /// (the nation's unplayed fixtures, any order): the next competitive ones,
+  /// in order, friendlies skipped (a ban neither keeps him out of one nor is
+  /// served by it). [unscheduled] is what is left of the ban past the last
+  /// competitive fixture on the calendar.
+  static ({List<Fixture> matches, int unscheduled}) banFixtures(
+    List<Fixture> upcoming,
+    int banMatches,
+  ) {
+    final competitive = [
+      for (final f in upcoming)
+        if (f.round != Rounds.friendly) f,
+    ]..sort((a, b) => a.date.compareTo(b.date));
+    final matches = competitive.take(banMatches.clamp(0, 99)).toList();
+    return (matches: matches, unscheduled: banMatches - matches.length);
   }
 
   /// The opponent of [f] from [nationId]'s point of view.

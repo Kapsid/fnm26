@@ -21727,4 +21727,122 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'あなたの監督';
+
+  @override
+  String get absenceReasonRed => 'レッドカード';
+
+  @override
+  String get absenceReasonSecondYellow => '2枚目の警告';
+
+  @override
+  String get absenceReasonAccumulation => '警告3枚（累積）';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '警告3枚（累積・$competition）';
+  }
+
+  @override
+  String get absenceInjuryMinor => '軽傷';
+
+  @override
+  String get absenceInjuryModerate => '中程度の負傷';
+
+  @override
+  String get absenceInjurySerious => '重傷';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return '$opponent戦（$date）';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return '欠場：$matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return '復帰予定：$match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '次の公式戦$count試合を欠場',
+      one: '次の公式戦を欠場',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '＋未定の$count試合',
+      one: '＋未定の1試合',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return '復帰 ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'あと$count試合欠場',
+      one: 'あと1試合欠場',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => '理由';
+
+  @override
+  String get absenceSheetReturn => '復帰';
+
+  @override
+  String get absenceYellowWarning => 'あと1枚で出場停止';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'あと1枚で出場停止（$competition）';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => '出場可否';
+
+  @override
+  String get absenceUnavailableTitle => '欠場者';
+
+  @override
+  String get absenceTapForDetails => 'タップで詳細';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return '3枚目の警告を受けた（$competition）';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => '3枚目の警告を受けた';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches試合',
+      one: '1試合',
+    );
+    return '$nameは$howため、$_temp0の出場停止。';
+  }
 }

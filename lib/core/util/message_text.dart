@@ -23,9 +23,11 @@ library;
 
 import 'dart:convert';
 
+import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 
 /// Every string a stored message can be made of.
 ///
@@ -254,6 +256,23 @@ enum MsgKey {
   hubBanHowRed,
   hubInjuryTitle,
   hubInjuryBody,
+  hubBanBodyReason,
+  hubBanHowAccumulation,
+  hubBanHowAccumulationPlain,
+  absenceReasonRed,
+  absenceReasonSecondYellow,
+  absenceReasonAccumulation,
+  absenceReasonAccumulationIn,
+  absenceInjuryMinor,
+  absenceInjuryModerate,
+  absenceInjurySerious,
+  absenceVsDate,
+  absenceMissesList,
+  absenceBackForMatch,
+  absenceMissesNextCompetitive,
+  absenceMissesMore,
+  absenceBackAround,
+  absenceOutMatches,
   hubRunnerUpTitle1,
   hubRunnerUpTitle2,
   hubRunnerUpTitle3,
@@ -695,6 +714,25 @@ String renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.hubBanHowRed => l.hubBanHowRed,
     MsgKey.hubInjuryTitle => l.hubInjuryTitle(s(0)),
     MsgKey.hubInjuryBody => l.hubInjuryBody(s(0), n(1)),
+    MsgKey.hubBanBodyReason => l.hubBanBodyReason(s(0), s(1), n(2)),
+    MsgKey.hubBanHowAccumulation => l.hubBanHowAccumulation(s(0)),
+    MsgKey.hubBanHowAccumulationPlain => l.hubBanHowAccumulationPlain,
+    MsgKey.absenceReasonRed => l.absenceReasonRed,
+    MsgKey.absenceReasonSecondYellow => l.absenceReasonSecondYellow,
+    MsgKey.absenceReasonAccumulation => l.absenceReasonAccumulation,
+    MsgKey.absenceReasonAccumulationIn => l.absenceReasonAccumulationIn(s(0)),
+    MsgKey.absenceInjuryMinor => l.absenceInjuryMinor,
+    MsgKey.absenceInjuryModerate => l.absenceInjuryModerate,
+    MsgKey.absenceInjurySerious => l.absenceInjurySerious,
+    MsgKey.absenceVsDate => l.absenceVsDate(s(0), s(1)),
+    MsgKey.absenceMissesList => l.absenceMissesList(s(0)),
+    MsgKey.absenceBackForMatch => l.absenceBackForMatch(s(0)),
+    MsgKey.absenceMissesNextCompetitive => l.absenceMissesNextCompetitive(
+      n(0),
+    ),
+    MsgKey.absenceMissesMore => l.absenceMissesMore(n(0)),
+    MsgKey.absenceBackAround => l.absenceBackAround(s(0)),
+    MsgKey.absenceOutMatches => l.absenceOutMatches(n(0)),
     MsgKey.hubRunnerUpTitle1 => l.hubRunnerUpTitle1,
     MsgKey.hubRunnerUpTitle2 => l.hubRunnerUpTitle2,
     MsgKey.hubRunnerUpTitle3 => l.hubRunnerUpTitle3,
@@ -920,6 +958,15 @@ final class MsgComp extends MsgPart {
   final String stored;
 }
 
+/// A day of the calendar ("12 Mar"), written in the reader's language when
+/// the message is read: the match a ban rules a man out of.
+final class MsgDate extends MsgPart {
+  const MsgDate(this.date);
+
+  /// The day (its time of day is ignored).
+  final DateTime date;
+}
+
 /// Several pieces one after another.
 ///
 /// The copy this stores was written as concatenation: a suffix that opens with
@@ -949,11 +996,27 @@ final class MsgLower extends MsgPart {
 String renderMsgPart(AppLocalizations l, MsgPart part) => switch (part) {
   MsgText() => renderMsgKey(l, part),
   MsgComp() => competitionLabel(l, part.stored),
+  MsgDate() => _msgDay(l, part.date),
   MsgJoin() => [
     for (final p in part.parts) _renderArg(l, p),
   ].join(part.separator),
   MsgLower() => renderMsgPart(l, part.part).toLowerCase(),
 };
+
+/// [date] as a short day and month in [l]'s language, as `AppDate.dayMonth`
+/// writes it on the screens (a message is read without a `BuildContext`).
+String _msgDay(AppLocalizations l, DateTime date) {
+  AppDate.westernDigits();
+  // The date symbols are loaded with the app's localizations
+  // (`GlobalMaterialLocalizations.delegate`); a message written before they
+  // are (a background step, a test) falls back to the day and month in
+  // figures, which every reader reads.
+  try {
+    return DateFormat.MMMd(l.localeName).format(date);
+  } on Object {
+    return '${date.day}/${date.month}';
+  }
+}
 
 /// An argument as text: a nested piece is rendered, anything else printed.
 String _renderArg(AppLocalizations l, Object? arg) =>
@@ -1039,6 +1102,9 @@ Map<String, Object?> _encodePart(MsgPart part) => switch (part) {
     if (part.args.isNotEmpty) 'a': [for (final a in part.args) _encodeArg(a)],
   },
   MsgComp() => {'c': part.stored},
+  MsgDate() => {
+    'd': [part.date.year, part.date.month, part.date.day],
+  },
   MsgJoin() => {
     'j': [for (final p in part.parts) _encodeArg(p)],
     if (part.separator.isNotEmpty) 's': part.separator,
@@ -1061,6 +1127,9 @@ MsgPart? _decodePart(Object? json) {
     ]);
   }
   if (json['c'] case final String stored) return MsgComp(stored);
+  if (json['d'] case [final int y, final int m, final int d]) {
+    return MsgDate(DateTime(y, m, d));
+  }
   if (json['j'] case final List<Object?> parts) {
     return MsgJoin([
       for (final p in parts) _decodeArg(p),

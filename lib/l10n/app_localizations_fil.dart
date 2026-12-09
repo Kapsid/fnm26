@@ -22561,4 +22561,123 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'Iyong manager';
+
+  @override
+  String get absenceReasonRed => 'Red card';
+
+  @override
+  String get absenceReasonSecondYellow => 'Ikalawang dilaw';
+
+  @override
+  String get absenceReasonAccumulation => '3 dilaw na card (akumulasyon)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 dilaw na card (akumulasyon, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Bahagyang injury';
+
+  @override
+  String get absenceInjuryModerate => 'Katamtamang injury';
+
+  @override
+  String get absenceInjurySerious => 'Malubhang injury';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return 'vs $opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Hindi makakalaro: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Babalik para sa: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hindi makakalaro sa susunod na $count competitive na laro',
+      one: 'Hindi makakalaro sa susunod na competitive na laro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count laro na wala pang iskedyul',
+      one: '+1 laro na wala pang iskedyul',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Babalik ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Wala pa sa $count laro',
+      one: 'Wala pa sa 1 laro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Dahilan';
+
+  @override
+  String get absenceSheetReturn => 'Pagbabalik';
+
+  @override
+  String get absenceYellowWarning => 'Isa pang dilaw = suspensyon';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Isa pang dilaw = suspensyon ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Availability';
+
+  @override
+  String get absenceUnavailableTitle => 'Hindi available';
+
+  @override
+  String get absenceTapForDetails => 'I-tap para sa detalye';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'ay nakatanggap ng ikatlong dilaw na card ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain =>
+      'ay nakatanggap ng ikatlong dilaw na card';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches laro',
+      one: 'isang laro',
+    );
+    return 'Si $name $how at suspendido sa $_temp0.';
+  }
 }

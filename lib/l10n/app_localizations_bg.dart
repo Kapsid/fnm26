@@ -22603,4 +22603,122 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'Твоят селекционер';
+
+  @override
+  String get absenceReasonRed => 'Червен картон';
+
+  @override
+  String get absenceReasonSecondYellow => 'Втори жълт';
+
+  @override
+  String get absenceReasonAccumulation => '3 жълти картона (натрупване)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 жълти картона (натрупване, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Лека контузия';
+
+  @override
+  String get absenceInjuryModerate => 'Средна контузия';
+
+  @override
+  String get absenceInjurySerious => 'Тежка контузия';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return 'срещу $opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Пропуска: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Връща се за: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Пропуска следващите $count официални мача',
+      one: 'Пропуска следващия официален мач',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count мача, още без дата',
+      one: '+1 мач, още без дата',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Връща се ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Извън игра още $count мача',
+      one: 'Извън игра още 1 мач',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Причина';
+
+  @override
+  String get absenceSheetReturn => 'Завръщане';
+
+  @override
+  String get absenceYellowWarning => 'Още един жълт = наказание';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Още един жълт = наказание ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Наличност';
+
+  @override
+  String get absenceUnavailableTitle => 'Неналични';
+
+  @override
+  String get absenceTapForDetails => 'Докоснете за подробности';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'получи трети жълт картон ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'получи трети жълт картон';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches мача',
+      one: 'един мач',
+    );
+    return '$name $how и е наказан за $_temp0.';
+  }
 }

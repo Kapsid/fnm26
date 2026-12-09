@@ -22557,4 +22557,122 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'Your manager';
+
+  @override
+  String get absenceReasonRed => 'Red card';
+
+  @override
+  String get absenceReasonSecondYellow => 'Second yellow';
+
+  @override
+  String get absenceReasonAccumulation => '3 yellow cards (accumulation)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 yellow cards (accumulation, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Minor injury';
+
+  @override
+  String get absenceInjuryModerate => 'Moderate injury';
+
+  @override
+  String get absenceInjurySerious => 'Serious injury';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return 'vs $opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Misses: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Back for: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Misses the next $count competitive matches',
+      one: 'Misses the next competitive match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count matches not yet scheduled',
+      one: '+1 match not yet scheduled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Back ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Out for $count more matches',
+      one: 'Out for 1 more match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Reason';
+
+  @override
+  String get absenceSheetReturn => 'Return';
+
+  @override
+  String get absenceYellowWarning => 'One more yellow = ban';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'One more yellow = ban ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Availability';
+
+  @override
+  String get absenceUnavailableTitle => 'Unavailable';
+
+  @override
+  String get absenceTapForDetails => 'Tap for details';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'picked up a third yellow card ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'picked up a third yellow card';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches matches',
+      one: 'one match',
+    );
+    return '$name $how and is banned for $_temp0.';
+  }
 }

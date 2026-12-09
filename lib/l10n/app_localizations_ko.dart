@@ -21790,4 +21790,122 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => '내 감독';
+
+  @override
+  String get absenceReasonRed => '레드카드';
+
+  @override
+  String get absenceReasonSecondYellow => '두 번째 경고';
+
+  @override
+  String get absenceReasonAccumulation => '경고 3회 누적';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '경고 3회 누적 ($competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => '경미한 부상';
+
+  @override
+  String get absenceInjuryModerate => '중간 부상';
+
+  @override
+  String get absenceInjurySerious => '심각한 부상';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return '$opponent전 ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return '결장: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return '복귀: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '다음 공식 경기 $count경기 결장',
+      one: '다음 공식 경기 결장',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+미정 $count경기',
+      one: '+미정 1경기',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return '복귀 ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count경기 더 결장',
+      one: '1경기 더 결장',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => '사유';
+
+  @override
+  String get absenceSheetReturn => '복귀';
+
+  @override
+  String get absenceYellowWarning => '경고 한 장 더 = 출전 정지';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return '경고 한 장 더 = 출전 정지 ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => '출전 가능 여부';
+
+  @override
+  String get absenceUnavailableTitle => '결장자';
+
+  @override
+  String get absenceTapForDetails => '눌러서 자세히 보기';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return '세 번째 경고를 받아 ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => '세 번째 경고를 받아';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches경기',
+      one: '1경기',
+    );
+    return '$name은(는) $how $_temp0 출전 정지를 받았습니다.';
+  }
 }

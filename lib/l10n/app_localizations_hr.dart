@@ -22870,4 +22870,126 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'Tvoj izbornik';
+
+  @override
+  String get absenceReasonRed => 'Crveni karton';
+
+  @override
+  String get absenceReasonSecondYellow => 'Drugi žuti';
+
+  @override
+  String get absenceReasonAccumulation => '3 žuta kartona (nakupljanje)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 žuta kartona (nakupljanje, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Lakša ozljeda';
+
+  @override
+  String get absenceInjuryModerate => 'Srednja ozljeda';
+
+  @override
+  String get absenceInjurySerious => 'Teška ozljeda';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return '$opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Propušta: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Vraća se za: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Propušta sljedećih $count natjecateljskih utakmica',
+      few: 'Propušta sljedeće $count natjecateljske utakmice',
+      one: 'Propušta sljedeću natjecateljsku utakmicu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count utakmica još bez termina',
+      few: '+$count utakmice još bez termina',
+      one: '+$count utakmica još bez termina',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Vraća se ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Izvan terena još $count utakmica',
+      few: 'Izvan terena još $count utakmice',
+      one: 'Izvan terena još $count utakmicu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Razlog';
+
+  @override
+  String get absenceSheetReturn => 'Povratak';
+
+  @override
+  String get absenceYellowWarning => 'Još jedan žuti = kazna';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Još jedan žuti = kazna ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Dostupnost';
+
+  @override
+  String get absenceUnavailableTitle => 'Nedostupni';
+
+  @override
+  String get absenceTapForDetails => 'Dodirnite za pojedinosti';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'dobio je treći žuti karton ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'dobio je treći žuti karton';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches utakmica',
+      few: '$matches utakmice',
+      one: '$matches utakmicu',
+    );
+    return '$name $how i kažnjen je na $_temp0.';
+  }
 }

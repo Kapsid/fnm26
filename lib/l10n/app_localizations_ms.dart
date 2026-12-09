@@ -22500,4 +22500,122 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'Jurulatih anda';
+
+  @override
+  String get absenceReasonRed => 'Kad merah';
+
+  @override
+  String get absenceReasonSecondYellow => 'Kad kuning kedua';
+
+  @override
+  String get absenceReasonAccumulation => '3 kad kuning (pengumpulan)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 kad kuning (pengumpulan, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Kecederaan ringan';
+
+  @override
+  String get absenceInjuryModerate => 'Kecederaan sederhana';
+
+  @override
+  String get absenceInjurySerious => 'Kecederaan serius';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return 'lwn $opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Terlepas: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Kembali untuk: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Terlepas $count perlawanan rasmi seterusnya',
+      one: 'Terlepas perlawanan rasmi seterusnya',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count perlawanan belum dijadualkan',
+      one: '+1 perlawanan belum dijadualkan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Kembali ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tidak beraksi $count perlawanan lagi',
+      one: 'Tidak beraksi 1 perlawanan lagi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Sebab';
+
+  @override
+  String get absenceSheetReturn => 'Kembali';
+
+  @override
+  String get absenceYellowWarning => 'Satu kad kuning lagi = penggantungan';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Satu kad kuning lagi = penggantungan ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Ketersediaan';
+
+  @override
+  String get absenceUnavailableTitle => 'Tidak tersedia';
+
+  @override
+  String get absenceTapForDetails => 'Ketik untuk butiran';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'menerima kad kuning ketiga ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'menerima kad kuning ketiga';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches perlawanan',
+      one: 'satu perlawanan',
+    );
+    return '$name $how dan digantung $_temp0.';
+  }
 }

@@ -20,6 +20,7 @@ import '../../generated_migrations/schema_v57.dart' as v57;
 import '../../generated_migrations/schema_v58.dart' as v58;
 import '../../generated_migrations/schema_v59.dart' as v59;
 import '../../generated_migrations/schema_v65.dart' as v65;
+import '../../generated_migrations/schema_v66.dart' as v66;
 
 /// Guards the promise that a save survives a schema bump.
 ///
@@ -714,6 +715,57 @@ void main() {
         db.careers,
       )..where((t) => t.id.equals(1))).getSingle();
       expect((first.nationId, first.managerNationalityId), (60, 51));
+    },
+  );
+
+  test(
+    '66 -> 67 keeps every absence and reads its reason as unknown',
+    () async {
+      // 67 stores why a man is out: the reason of a ban, the competition it
+      // was earned in, and how long a knock was when it happened. A row from
+      // before reads 0 for all three, which the screens show as the plain
+      // "Suspended" / "Injured" they always did.
+      expect(AppDatabase.currentSchemaVersion, greaterThanOrEqualTo(67));
+      final schema = await verifier.schemaAt(66);
+      final old = v66.DatabaseAtV66(schema.newConnection());
+      await old.customStatement('PRAGMA foreign_keys = OFF');
+      await old.customStatement(
+        'INSERT INTO careers (id, nation_id, manager_name, created_at, '
+        'in_game_date, rng_seed, cycle_pointer, budget) '
+        "VALUES (1, 35, 'M', 0, 0, 7, 1, 0)",
+      );
+      await old.customStatement(
+        'INSERT INTO player_absences (career_id, player_id, yellows, '
+        'ban_matches, injury_matches, team_id) VALUES '
+        '(1, 10, 0, 2, 0, 0), (1, 11, 0, 0, 3, 0), (1, 12, 4002, 0, 0, 0)',
+      );
+      await old.close();
+
+      final db = AppDatabase.forTesting(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 67);
+      final rows = await (db.select(
+        db.playerAbsences,
+      )..orderBy([(t) => OrderingTerm(expression: t.playerId)])).get();
+      expect(
+        [
+          for (final r in rows)
+            (
+              r.playerId,
+              r.banMatches,
+              r.injuryMatches,
+              r.yellows,
+              r.banReason,
+              r.banCompetition,
+              r.injuryLength,
+            ),
+        ],
+        [
+          (10, 2, 0, 0, 0, 0, 0),
+          (11, 0, 3, 0, 0, 0, 0),
+          (12, 0, 0, 4002, 0, 0, 0),
+        ],
+      );
     },
   );
 

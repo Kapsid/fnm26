@@ -520,6 +520,18 @@ class PlayerAbsences extends Table {
   /// Every row before 61 is a senior row, team 0.
   IntColumn get teamId => integer().withDefault(const Constant(0))();
 
+  /// Why the ban in [banMatches] was given (schema 67): a `BanReason` index
+  /// (0 unknown, 1 straight red, 2 second yellow, 3 three bookings). Every
+  /// row before 67 reads 0 and is shown as a plain "Suspended".
+  IntColumn get banReason => integer().withDefault(const Constant(0))();
+
+  /// The competition the ban was earned in (schema 67), 0 when unknown.
+  IntColumn get banCompetition => integer().withDefault(const Constant(0))();
+
+  /// How many matches the injury in [injuryMatches] ruled him out for when
+  /// it happened (schema 67): its severity. 0 before 67.
+  IntColumn get injuryLength => integer().withDefault(const Constant(0))();
+
   @override
   Set<Column> get primaryKey => {careerId, teamId, playerId};
 }

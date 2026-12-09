@@ -943,22 +943,44 @@ class YouthSeasonService {
     final before = await repo.forCareer(career.id);
     final after = <int, PlayerAbsence>{};
     for (final a in before.values) {
+      final ban = a.banMatches > 0 ? a.banMatches - 1 : 0;
+      final injury = a.injuryMatches > 0 ? a.injuryMatches - 1 : 0;
       after[a.playerId] = a.copyWith(
-        banMatches: a.banMatches > 0 ? a.banMatches - 1 : 0,
-        injuryMatches: a.injuryMatches > 0 ? a.injuryMatches - 1 : 0,
+        banMatches: ban,
+        injuryMatches: injury,
+        banReason: ban > 0 ? null : BanReason.unknown,
+        banCompetition: ban > 0 ? null : 0,
+        injuryLength: injury > 0 ? null : 0,
       );
     }
     PlayerAbsence of(int id) => after[id] ?? PlayerAbsence(playerId: id);
+    // A man sent off in a match the manager played live carries the booking
+    // before his second one in [YouthMatchReport.yellows] too: that booking
+    // is the red card's, not the tally's (the senior rule, `Discipline`).
+    // Counted, a boy on one caution served two matches for one sending-off.
+    final sentOff = {...r.reds};
     for (final id in r.yellows) {
-      after[id] = YouthDiscipline.book(of(id), tally);
+      if (sentOff.contains(id)) continue;
+      final booked = YouthDiscipline.book(of(id), tally);
+      after[id] = booked.banMatches > of(id).banMatches
+          ? booked.copyWith(banReason: BanReason.accumulation)
+          : booked;
     }
     for (final id in r.reds) {
-      after[id] = of(id).copyWith(banMatches: of(id).banMatches + 1);
+      after[id] = of(id).copyWith(
+        banMatches: of(id).banMatches + 1,
+        banReason: r.yellows.contains(id)
+            ? BanReason.secondYellow
+            : BanReason.straightRed,
+      );
     }
     for (final e in r.injuries.entries) {
       final a = of(e.key);
       if (e.value > a.injuryMatches) {
-        after[e.key] = a.copyWith(injuryMatches: e.value);
+        after[e.key] = a.copyWith(
+          injuryMatches: e.value,
+          injuryLength: e.value,
+        );
       }
     }
     await repo.replace(career.id, [

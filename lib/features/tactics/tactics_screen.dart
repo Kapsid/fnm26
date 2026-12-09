@@ -31,6 +31,7 @@ import 'package:fnm/features/match/match_preview_screen.dart'
 import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/features/squad/captain_providers.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
+import 'package:fnm/features/tactics/absence_details.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/condition_mark.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
@@ -753,18 +754,35 @@ class TacticsScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
+                // Why each is out and when he is back; a tap for every
+                // match he misses.
                 for (final p in outStarters)
-                  Text(
-                    l.tacticsPlayerOut(
-                      p.name,
-                      switch (outlooks[p.id]) {
-                        final o? => absenceLabel(l, o),
-                        _ =>
-                          absenceShortLabel(l, data.absences[p.id]) ??
-                              l.tacticsOut,
-                      },
-                    ),
-                    style: AppTypography.bodySmall,
+                  Builder(
+                    builder: (context) {
+                      final o = outlooks[p.id];
+                      return GestureDetector(
+                        key: ValueKey('tactics.out.${p.id}'),
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => showAbsenceDetails(
+                          context,
+                          name: p.name,
+                          outlook: o,
+                          absence: data.absences[p.id],
+                        ),
+                        child: Text(
+                          l.tacticsPlayerOut(
+                            p.name,
+                            switch (o) {
+                              final o? => absenceLabel(context, o),
+                              _ =>
+                                absenceShortLabel(l, data.absences[p.id]) ??
+                                    l.tacticsOut,
+                            },
+                          ),
+                          style: AppTypography.bodySmall,
+                        ),
+                      );
+                    },
                   ),
                 const SizedBox(height: 2),
                 Text(

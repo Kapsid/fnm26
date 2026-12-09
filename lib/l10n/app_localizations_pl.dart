@@ -22729,4 +22729,130 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'Twój selekcjoner';
+
+  @override
+  String get absenceReasonRed => 'Czerwona kartka';
+
+  @override
+  String get absenceReasonSecondYellow => 'Druga żółta';
+
+  @override
+  String get absenceReasonAccumulation => '3 żółte kartki (kumulacja)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 żółte kartki (kumulacja, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Lekki uraz';
+
+  @override
+  String get absenceInjuryModerate => 'Średni uraz';
+
+  @override
+  String get absenceInjurySerious => 'Poważny uraz';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return '$opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Opuści: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Wraca na: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Opuści najbliższe $count meczu o punkty',
+      many: 'Opuści najbliższych $count meczów o punkty',
+      few: 'Opuści najbliższe $count mecze o punkty',
+      one: 'Opuści najbliższy mecz o punkty',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count meczu jeszcze bez terminu',
+      many: '+$count meczów jeszcze bez terminu',
+      few: '+$count mecze jeszcze bez terminu',
+      one: '+1 mecz jeszcze bez terminu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Wraca ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pauzuje jeszcze $count meczu',
+      many: 'Pauzuje jeszcze $count meczów',
+      few: 'Pauzuje jeszcze $count mecze',
+      one: 'Pauzuje jeszcze 1 mecz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Powód';
+
+  @override
+  String get absenceSheetReturn => 'Powrót';
+
+  @override
+  String get absenceYellowWarning => 'Jeszcze jedna żółta = pauza';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Jeszcze jedna żółta = pauza ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Dostępność';
+
+  @override
+  String get absenceUnavailableTitle => 'Niedostępni';
+
+  @override
+  String get absenceTapForDetails => 'Stuknij, by zobaczyć szczegóły';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'zobaczył trzecią żółtą kartkę ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'zobaczył trzecią żółtą kartkę';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches meczu',
+      many: '$matches meczów',
+      few: '$matches mecze',
+      one: 'jeden mecz',
+    );
+    return '$name $how i pauzuje $_temp0.';
+  }
 }

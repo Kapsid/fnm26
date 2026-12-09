@@ -22517,4 +22517,122 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get studioManagerSampleName => 'Din förbundskapten';
+
+  @override
+  String get absenceReasonRed => 'Rött kort';
+
+  @override
+  String get absenceReasonSecondYellow => 'Andra gula kortet';
+
+  @override
+  String get absenceReasonAccumulation => '3 gula kort (avstängning)';
+
+  @override
+  String absenceReasonAccumulationIn(String competition) {
+    return '3 gula kort (avstängning, $competition)';
+  }
+
+  @override
+  String get absenceInjuryMinor => 'Lättare skada';
+
+  @override
+  String get absenceInjuryModerate => 'Måttlig skada';
+
+  @override
+  String get absenceInjurySerious => 'Allvarlig skada';
+
+  @override
+  String absenceVsDate(String opponent, String date) {
+    return 'mot $opponent ($date)';
+  }
+
+  @override
+  String absenceMissesList(String matches) {
+    return 'Missar: $matches';
+  }
+
+  @override
+  String absenceBackForMatch(String match) {
+    return 'Tillbaka till: $match';
+  }
+
+  @override
+  String absenceMissesNextCompetitive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Missar de nästa $count tävlingsmatcherna',
+      one: 'Missar nästa tävlingsmatch',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceMissesMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count matcher ännu inte inplanerade',
+      one: '+1 match ännu inte inplanerad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String absenceBackAround(String date) {
+    return 'Tillbaka ~$date';
+  }
+
+  @override
+  String absenceOutMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Borta $count matcher till',
+      one: 'Borta 1 match till',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get absenceSheetReason => 'Orsak';
+
+  @override
+  String get absenceSheetReturn => 'Comeback';
+
+  @override
+  String get absenceYellowWarning => 'Ett gult kort till = avstängning';
+
+  @override
+  String absenceYellowWarningIn(String competition) {
+    return 'Ett gult kort till = avstängning ($competition)';
+  }
+
+  @override
+  String get absenceAvailabilityTitle => 'Tillgänglighet';
+
+  @override
+  String get absenceUnavailableTitle => 'Ej tillgängliga';
+
+  @override
+  String get absenceTapForDetails => 'Tryck för detaljer';
+
+  @override
+  String hubBanHowAccumulation(String competition) {
+    return 'fick sitt tredje gula kort ($competition)';
+  }
+
+  @override
+  String get hubBanHowAccumulationPlain => 'fick sitt tredje gula kort';
+
+  @override
+  String hubBanBodyReason(String name, String how, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches matcher',
+      one: 'en match',
+    );
+    return '$name $how och är avstängd i $_temp0.';
+  }
 }

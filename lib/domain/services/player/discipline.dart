@@ -47,6 +47,14 @@ abstract final class Discipline {
   /// than a regular starter sitting out every few games.
   static const int _yellowsPerBan = 3;
 
+  /// [_yellowsPerBan], for the screens: a man on one fewer is one booking
+  /// from a ban in that competition ("one more yellow = ban").
+  static const int yellowsPerBan = _yellowsPerBan;
+
+  /// Whether [a] is one booking from an accumulation ban.
+  static bool onFinalWarning(PlayerAbsence? a) =>
+      a != null && a.yellows == _yellowsPerBan - 1;
+
   /// The ban length for a straight red, by severity (deterministic from [rng]):
   /// mostly one match, sometimes two, rarely three.
   static int _straightRedBan(SeededRng rng) {
@@ -54,6 +62,25 @@ abstract final class Discipline {
     if (r < 0.12) return 3; // violent conduct / off-the-ball assault
     if (r < 0.40) return 2; // serious foul play
     return 1; // last-man / professional foul
+  }
+
+  /// [a] with one match served: off the ban when [competitive] (a friendly
+  /// serves none), off the injury always. A ban or a knock served down to
+  /// nothing forgets its reason and its length with it.
+  static PlayerAbsence _served(PlayerAbsence a, bool competitive) {
+    final ban = competitive ? (a.banMatches - 1).clamp(0, 99) : a.banMatches;
+    final injury = (a.injuryMatches - 1).clamp(0, 99);
+    return PlayerAbsence(
+      playerId: a.playerId,
+      yellows: a.yellows,
+      yellowsCompetition: a.yellowsCompetition,
+      banMatches: ban,
+      injuryMatches: injury,
+      injuryTeam: a.injuryTeam,
+      banReason: ban > 0 ? a.banReason : BanReason.unknown,
+      banCompetition: ban > 0 ? a.banCompetition : 0,
+      injuryLength: injury > 0 ? a.injuryLength : 0,
+    );
   }
 
   /// Returns the nation's new standings after [events], having first served one
@@ -83,14 +110,7 @@ abstract final class Discipline {
     bool wipeYellows = false,
   }) {
     final next = <int, PlayerAbsence>{
-      for (final a in before.values)
-        a.playerId: a.copyWith(
-          // A friendly does not count toward serving a competitive ban.
-          banMatches: competitive
-              ? (a.banMatches - 1).clamp(0, 99)
-              : a.banMatches,
-          injuryMatches: (a.injuryMatches - 1).clamp(0, 99),
-        ),
+      for (final a in before.values) a.playerId: _served(a, competitive),
     };
 
     PlayerAbsence current(int id) => next[id] ?? PlayerAbsence(playerId: id);
@@ -130,6 +150,10 @@ abstract final class Discipline {
               yellows: yellows - _yellowsPerBan,
               yellowsCompetition: comp,
               banMatches: a.banMatches + 1,
+              // Named as what it is: testers read a ban with no red card
+              // behind it as a bug ("suspended after one match, no red").
+              banReason: BanReason.accumulation,
+              banCompetition: competitionId ?? 0,
             );
           } else {
             next[e.playerId] = a.copyWith(
@@ -144,13 +168,22 @@ abstract final class Discipline {
           // stay on the tally, as in real football (this game's cautions of a
           // man sent off for a second booking were never added, above).
           final ban = e.secondYellow ? 1 : _straightRedBan(rng);
-          next[e.playerId] = a.copyWith(banMatches: a.banMatches + ban);
+          next[e.playerId] = a.copyWith(
+            banMatches: a.banMatches + ban,
+            banReason: e.secondYellow
+                ? BanReason.secondYellow
+                : BanReason.straightRed,
+            banCompetition: competitionId ?? 0,
+          );
         case MatchEventType.injury:
           final a = current(e.playerId);
           final weeks = 1 + rng.nextInt(4); // 1..4 matches
-          next[e.playerId] = a.copyWith(
-            injuryMatches: weeks > a.injuryMatches ? weeks : a.injuryMatches,
-          );
+          next[e.playerId] = weeks > a.injuryMatches
+              ? a.copyWith(
+                  injuryMatches: weeks,
+                  injuryLength: weeks,
+                )
+              : a;
         case MatchEventType.goal:
         case MatchEventType.substitution:
         case MatchEventType.disallowedGoal:
