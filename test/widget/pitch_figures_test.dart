@@ -202,11 +202,21 @@ void main() {
   });
 
   group('the setting', () {
-    test('defaults to figures and remembers the choice', () async {
+    // Owner, 2026-12-09: a device that never chose sees shirts.
+    test('defaults to shirts and remembers the choice', () async {
       SharedPreferences.setMockInitialValues({});
       final c = ProviderContainer();
       addTearDown(c.dispose);
-      expect(await c.read(pitchPlayersProvider.future), PitchPlayers.figures);
+      expect(await c.read(pitchPlayersProvider.future), PitchPlayers.shirts);
+      await c.read(pitchPlayersProvider.notifier).choose(PitchPlayers.figures);
+      final stored = await SharedPreferences.getInstance();
+      expect(stored.getString(kPitchPlayersPrefsKey), 'figures');
+      final reread = ProviderContainer();
+      addTearDown(reread.dispose);
+      expect(
+        await reread.read(pitchPlayersProvider.future),
+        PitchPlayers.figures,
+      );
       await c.read(pitchPlayersProvider.notifier).choose(PitchPlayers.shirts);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString(kPitchPlayersPrefsKey), 'shirts');
@@ -224,11 +234,11 @@ void main() {
       expect(prefs.getString(kPitchPlayersPrefsKey), 'figures');
     });
 
-    test('an unknown saved value falls back to figures', () async {
+    test('an unknown saved value falls back to the default', () async {
       SharedPreferences.setMockInitialValues({kPitchPlayersPrefsKey: 'blobs'});
       final c = ProviderContainer();
       addTearDown(c.dispose);
-      expect(await c.read(pitchPlayersProvider.future), PitchPlayers.figures);
+      expect(await c.read(pitchPlayersProvider.future), PitchPlayers.shirts);
     });
   });
 

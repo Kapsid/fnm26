@@ -278,7 +278,7 @@ class MatchViewCard extends ConsumerWidget {
     final zoom = ref.watch(pitchZoomProvider).value ?? PitchZoom.x1;
     final lang = Localizations.localeOf(context).languageCode;
     final players =
-        ref.watch(pitchPlayersProvider).value ?? PitchPlayers.figures;
+        ref.watch(pitchPlayersProvider).value ?? kDefaultPitchPlayers;
     final caption = AppTypography.labelSmall.copyWith(
       color: AppColors.onSurfaceVariant,
     );

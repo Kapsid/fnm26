@@ -129,25 +129,27 @@ void main() {
       final figures = MatchViewCard.playersKey(PitchPlayers.figures);
       final shirts = MatchViewCard.playersKey(PitchPlayers.shirts);
       expect(on(tester, x1), isTrue);
-      expect(on(tester, figures), isTrue);
+      // Shirts by default (owner, 2026-12-09: "1x, classic, in shirts").
+      expect(on(tester, shirts), isTrue);
+      expect(on(tester, figures), isFalse);
 
       await tester.tap(find.byKey(x2));
       await settle(tester);
-      await tester.tap(find.byKey(shirts));
+      await tester.tap(find.byKey(figures));
       await settle(tester);
       expect(on(tester, x2), isTrue);
-      expect(on(tester, shirts), isTrue);
+      expect(on(tester, figures), isTrue);
       expect(
         save.container.read(pitchZoomProvider).value,
         PitchZoom.x2,
       );
       expect(
         save.container.read(pitchPlayersProvider).value,
-        PitchPlayers.shirts,
+        PitchPlayers.figures,
       );
       final p = await prefs(tester);
       expect(p.getString(kPitchZoomPrefsKey), 'x2');
-      expect(p.getString(kPitchPlayersPrefsKey), 'shirts');
+      expect(p.getString(kPitchPlayersPrefsKey), 'figures');
       expect(p.getString(kPitchViewStylePrefsKey), 'immersive');
 
       // A choice remembered elsewhere shows here too.
@@ -163,13 +165,13 @@ void main() {
       await settle(tester);
       expect(on(tester, classic), isTrue);
       expect(find.byKey(x1), findsNothing);
-      expect(find.byKey(shirts), findsNothing);
+      expect(find.byKey(figures), findsNothing);
       expect(find.text(enL.settingsPitchPlayersLabel), findsNothing);
       expect(p.getString(kPitchViewStylePrefsKey), 'classic');
-      expect(p.getString(kPitchPlayersPrefsKey), 'shirts');
+      expect(p.getString(kPitchPlayersPrefsKey), 'figures');
       await tester.tap(find.byKey(immersive));
       await settle(tester);
-      expect(on(tester, shirts), isTrue);
+      expect(on(tester, figures), isTrue);
       await tester.tap(find.byKey(classic));
       await settle(tester);
 

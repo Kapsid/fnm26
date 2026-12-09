@@ -56,6 +56,12 @@ final Provider<String?> matchOccasionLabelProvider = Provider<String?>(
   (ref) => null,
 );
 
+/// The year of the edition the live match belongs to, written after the
+/// competition in its top bar ("WORLD CHAMPIONSHIP 1970 · FINAL"): a
+/// Classic Cups match's historical edition only (owner, 2026-12-09). Null
+/// for a career's match, whose title stays as it is.
+final Provider<int?> matchEditionYearProvider = Provider<int?>((ref) => null);
+
 /// Whether the live match may open a player's page (the player of the
 /// match's card). A career's players live in its save; a Classic Cup's are
 /// generated for the run and have no page.

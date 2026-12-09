@@ -24,6 +24,7 @@ import 'package:fnm/features/match/match_feedback.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/match/penalty_order_sheet.dart';
+import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
 import 'package:fnm/features/match/pitch/pitch_mode_controller.dart';
@@ -327,22 +328,27 @@ void main() {
     _image = await createTestImage(width: 4, height: 4);
   });
 
-  testWidgets('choose Pitch before kick-off and the pitch shows', (
+  testWidgets('never having chosen, the match opens on the pitch', (
     tester,
   ) async {
     await _pump(tester, preview: _preview(), salt: 7);
-    // Never having chosen, the manager is asked where the Timeline goes, and
-    // the match waits for him.
-    expect(find.byType(MatchViewChooser), findsOneWidget);
-    expect(find.byType(PitchMatchView), findsNothing);
-    await tester.pump(const Duration(seconds: 2));
-    expect(_seen(tester).clock, '0');
-
-    await tester.tap(find.byKey(MatchViewChooser.pitchKey));
     await tester.pump();
     await tester.pump();
+    // Owner, 2026-12-09: the default is the 2D pitch, the classic view at
+    // 1x, in shirts; no question before kick-off, and nothing remembered
+    // until he chooses.
     expect(find.byType(MatchViewChooser), findsNothing);
     expect(find.byType(PitchMatchView), findsOneWidget);
+    expect(_screen(tester).mode, MatchViewMode.pitch);
+    final c = ProviderScope.containerOf(
+      tester.element(find.byType(PitchMatchView)),
+    );
+    expect(c.read(pitchViewStyleProvider).value, PitchViewStyle.classic);
+    expect(c.read(pitchZoomProvider).value, PitchZoom.x1);
+    expect(c.read(pitchPlayersProvider).value, PitchPlayers.shirts);
+    final stored = await SharedPreferences.getInstance();
+    expect(stored.getString(kMatchViewModePrefsKey), isNull);
+    expect(stored.getString(kPitchPlayersPrefsKey), isNull);
     expect(find.byType(PitchCommentaryLine), findsOneWidget);
     // Pitch mode drops the Timeline tab: the pitch and its line stand in.
     expect(find.text(enL.matchTabTimeline), findsNothing);
@@ -368,7 +374,8 @@ void main() {
         throw StateError('the isolate died');
       },
     );
-    await tester.tap(find.byKey(MatchViewChooser.pitchKey));
+    // The pitch by default: no question first.
+    await tester.pump();
     await tester.pump();
     await tester.pump();
     // The worker threw, yet the picture is built and the match plays on.
@@ -429,7 +436,8 @@ void main() {
       builder: (b) async => throw StateError('the isolate died'),
       inPlace: (b) => throw StateError('and so did the fallback'),
     );
-    await tester.tap(find.byKey(MatchViewChooser.pitchKey));
+    // The pitch by default: no question first.
+    await tester.pump();
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 16));
     }
@@ -449,16 +457,15 @@ void main() {
   });
 
   testWidgets('the choice is remembered', (tester) async {
-    await _pump(tester, preview: _preview(), salt: 7);
-    await tester.tap(find.byKey(MatchViewChooser.pitchKey));
-    await tester.pump();
-    await tester.pump();
+    await _pump(
+      tester,
+      preview: _preview(),
+      salt: 7,
+      prefs: {kMatchViewModePrefsKey: 'pitch'},
+    );
     final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getString(kMatchViewModePrefsKey), 'pitch');
 
-    // The next match opens straight on the pitch: no question asked.
-    await tester.pumpWidget(const SizedBox());
-    await _pump(tester, preview: _preview(), salt: 8, resetPrefs: false);
+    // A stored choice opens straight on it: no question asked.
     expect(find.byType(MatchViewChooser), findsNothing);
     expect(find.byType(PitchMatchView), findsOneWidget);
 
@@ -617,6 +624,27 @@ void main() {
       );
     });
   }
+
+  testWidgets('a stored choice of the Timeline outlives the new default', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      preview: _preview(),
+      salt: 7,
+      prefs: {
+        kMatchViewModePrefsKey: 'timeline',
+        kPitchPlayersPrefsKey: 'figures',
+      },
+    );
+    await tester.pump();
+    expect(find.byType(PitchMatchView), findsNothing);
+    expect(_screen(tester).mode, MatchViewMode.timeline);
+    final c = ProviderScope.containerOf(
+      tester.element(find.byType(MatchScreen)),
+    );
+    expect(await c.read(pitchPlayersProvider.future), PitchPlayers.figures);
+  });
 
   testWidgets('an older save is never asked again', (tester) async {
     await _pump(

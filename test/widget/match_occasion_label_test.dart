@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/theme/app_theme.dart';
+import 'package:fnm/features/match/live_match_season.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
@@ -24,9 +25,17 @@ void main() {
     kMatchViewModePrefsKey: 'timeline',
   });
 
-  Future<void> pump(WidgetTester tester) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    int? editionYear,
+    String? occasion,
+  }) async {
     final c = ProviderContainer(
       overrides: [
+        if (editionYear != null)
+          matchEditionYearProvider.overrideWithValue(editionYear),
+        if (occasion != null)
+          matchOccasionLabelProvider.overrideWithValue(occasion),
         matchPreviewProvider(
           1,
         ).overrideWith((ref) async => levelKnockout(saveSeed: 42)),
@@ -62,5 +71,45 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  // Owner, 2026-12-09: a Classic Cups match's title names its historical
+  // edition ("World Championship 1970"); a career's stays without a year.
+  testWidgets('a career match names no year', (tester) async {
+    await pump(tester);
+    expect(find.textContaining(RegExp(r'\d{4}')), findsNothing);
+  });
+
+  testWidgets('a Classic edition names its year after the competition', (
+    tester,
+  ) async {
+    await pump(tester, editionYear: 1970);
+    final l = await AppLocalizations.delegate.load(const Locale('en'));
+    expect(
+      find.text(
+        '${l.resultsCategoryWorldCupFinals.toUpperCase()} 1970 · '
+        '${l.resultsStageSemiFinal.toUpperCase()}',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets("a Classic host's own banner takes the year once", (
+    tester,
+  ) async {
+    await pump(tester, editionYear: 1984, occasion: 'CONTINENTAL CUP · FINAL');
+    expect(find.text('CONTINENTAL CUP 1984 · FINAL'), findsOneWidget);
+  });
+
+  testWidgets('a banner that names its year is never given a second', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      editionYear: 1984,
+      occasion: 'CONTINENTAL CUP 1984 · FINAL',
+    );
+    expect(find.text('CONTINENTAL CUP 1984 · FINAL'), findsOneWidget);
+    expect(find.textContaining('1984 1984'), findsNothing);
   });
 }

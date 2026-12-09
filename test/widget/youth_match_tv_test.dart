@@ -141,8 +141,9 @@ Future<void> pumpMatch(
   MatchPreview preview, {
   Size size = const Size(390, 844),
   FormFactor? formFactor,
+  MatchViewMode mode = MatchViewMode.pitch,
 }) async {
-  SharedPreferences.setMockInitialValues({kMatchViewModePrefsKey: 'pitch'});
+  SharedPreferences.setMockInitialValues({kMatchViewModePrefsKey: mode.name});
   tester.view
     ..physicalSize = size
     ..devicePixelRatio = 1.0;
@@ -241,6 +242,54 @@ void main() {
     for (final e in named.evaluate()) {
       expect((e.widget as Text).data, endsWith('U-21'));
     }
+  });
+
+  // Owner, 2026-12-09: in the text view a youth side was marked U-21 on
+  // some rows and not on others. Every code it prints carries the level.
+  for (final (level, label) in [
+    (TeamLevel.u21, 'U-21'),
+    (TeamLevel.u19, 'U-19'),
+  ]) {
+    testWidgets('text view: every code reads "CZE $label"', (tester) async {
+      await pumpMatch(
+        tester,
+        youthPreview(level),
+        mode: MatchViewMode.timeline,
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.byType(MatchTimeline), findsOneWidget);
+      // The momentum under the score.
+      expect(find.text('CZE $label'), findsWidgets);
+      expect(find.text('POR $label'), findsWidgets);
+      // No code anywhere without its level.
+      expect(find.text('CZE'), findsNothing);
+      expect(find.text('POR'), findsNothing);
+      // The Stats (with the ratings) and the Line-ups tabs alike.
+      final l = await AppLocalizations.delegate.load(const Locale('en'));
+      for (final tab in [l.matchTabStats, l.matchTabLineups]) {
+        await tester.tap(find.text(tab));
+        for (var i = 0; i < 20; i++) {
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+        expect(tester.takeException(), isNull);
+        expect(find.text('CZE $label'), findsWidgets);
+        expect(find.text('POR $label'), findsWidgets);
+        expect(find.text('CZE'), findsNothing);
+        expect(find.text('POR'), findsNothing);
+      }
+    });
+  }
+
+  testWidgets('text view: a senior side is its code alone', (tester) async {
+    await pumpMatch(
+      tester,
+      youthPreview(TeamLevel.senior),
+      mode: MatchViewMode.timeline,
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.text('CZE'), findsWidgets);
+    expect(find.textContaining('U-2'), findsNothing);
+    expect(find.textContaining('U-19'), findsNothing);
   });
 
   testWidgets('a senior match draws no level anywhere', (tester) async {
