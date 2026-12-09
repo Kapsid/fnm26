@@ -27,6 +27,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// youth hub's Teams view and release sheet, the hub-load pool review, and
 /// the depth boys in the pyramid. The schema and the domain code are there
 /// either way and change nothing a player sees.
+/// Whether the Supporter Studio is in the app: its packs (sold in the
+/// store), the themes, broadcast and card styles they unlock, the supporter
+/// badge, and the manager's look (his figure, frame and signature on the
+/// manager card and share cards).
+///
+/// Held back from 1.2.0 to get the release out (owner, 2026-12-09); the code
+/// stays. Off: no Studio row in Settings or link on the paywall, the pack
+/// service never starts (nothing is asked of the store, nothing is owned, so
+/// every perk is off), and the manager card shows no figure or frame. The kit
+/// designer is free and reached from Settings and the squad, so it stays.
+const bool kSupporterStudio = false;
+
+final supporterStudioEnabledProvider = Provider<bool>(
+  (ref) => kSupporterStudio,
+);
+
 const bool kYouthTeams = true;
 
 /// [kYouthTeams] as a provider, so a widget test can turn the feature off

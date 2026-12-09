@@ -8,6 +8,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/config/contact.dart';
 import 'package:fnm/core/config/languages.dart';
 import 'package:fnm/core/layout/form_factor.dart';
@@ -664,7 +665,10 @@ class StudioSettingsRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!ref.watch(premiumUnlockedProvider)) return const SizedBox.shrink();
+    if (!ref.watch(premiumUnlockedProvider) ||
+        !ref.watch(supporterStudioEnabledProvider)) {
+      return const SizedBox.shrink();
+    }
     final l = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),

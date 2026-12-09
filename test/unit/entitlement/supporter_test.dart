@@ -215,9 +215,9 @@ void main() {
     });
   });
 
-  test('the test switches are on, as the owner asked, in one constant', () {
-    // Flip to false before release (docs/store/supporter-packs-setup.md).
-    expect(kSupporterPackTestToggles, isTrue);
+  test('the test switches are off for release, in one constant', () {
+    // Off since 1.2.0 (owner, 2026-12-09): on, they hand out every pack.
+    expect(kSupporterPackTestToggles, isFalse);
     final c = ProviderContainer();
     addTearDown(c.dispose);
     expect(c.read(supporterPackTestTogglesProvider), kSupporterPackTestToggles);

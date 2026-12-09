@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -122,15 +123,19 @@ class _NameCard extends ConsumerWidget {
     // plain card, no signature).
     final look = ref.watch(managerLookProvider);
     final accent = managerLookAccent(context);
+    // No figure and no frame while the Studio is held back (kSupporterStudio).
+    final studio = ref.watch(supporterStudioEnabledProvider);
     return ManagerFramed(
-      frame: look.frame,
+      frame: studio ? look.frame : ManagerFrame.plain,
       accent: accent,
       child: AppCard(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ManagerPortrait(outfit: look.outfit, accent: accent),
-            const SizedBox(width: AppSpacing.md),
+            if (studio) ...[
+              ManagerPortrait(outfit: look.outfit, accent: accent),
+              const SizedBox(width: AppSpacing.md),
+            ],
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

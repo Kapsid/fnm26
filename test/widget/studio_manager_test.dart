@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_theme.dart';
@@ -387,6 +388,9 @@ void main() {
         tester,
         formFactor: formFactor,
         overrides: [
+          // The Studio is held back from 1.2.0 (kSupporterStudio); these
+          // tests are about the card with it on.
+          supporterStudioEnabledProvider.overrideWithValue(true),
           moraleProvider(kSeededCareerId).overrideWith((ref) async => 50),
           supporterOwnedPacksProvider.overrideWithValue(packs),
           storedManagerOutfitProvider.overrideWith(

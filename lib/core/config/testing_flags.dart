@@ -58,4 +58,4 @@ const bool kShowStoreDiagnostics = false;
 /// SET THIS TO `false` BEFORE RELEASE. The tickets then show the store's
 /// price and buy as normal, the restore link returns, and the switches and
 /// the packs they granted are gone.
-const bool kSupporterPackTestToggles = true;
+const bool kSupporterPackTestToggles = false;

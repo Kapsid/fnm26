@@ -8,6 +8,7 @@ import 'dart:ui' show AppExitResponse;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/routing/back_navigation.dart';
 import 'package:fnm/core/theme/text_size.dart';
@@ -54,7 +55,9 @@ class _FnmAppState extends ConsumerState<FnmApp> {
     // purchase stream (buys/restores land there) — safe when offline.
     unawaited(ref.read(entitlementServiceProvider).init());
     // The Supporter Studio's tickets, by the same rules.
-    unawaited(ref.read(supporterServiceProvider).init());
+    if (ref.read(supporterStudioEnabledProvider)) {
+      unawaited(ref.read(supporterServiceProvider).init());
+    }
     // Load persisted settings (sound & haptics) into their providers.
     unawaited(loadSettings(ref));
     // The Studio theme the player applied, if any (see [appThemeProvider]).

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_theme.dart';
@@ -113,6 +114,17 @@ void main() {
       expect(find.textContaining('Supporter'), findsNothing);
     });
 
+    testWidgets('held back from 1.2.0: even with Unlimited, Settings does '
+        'not list the Studio', (tester) async {
+      expect(kSupporterStudio, isFalse);
+      await tester.pumpApp(
+        const SettingsScreen(),
+        overrides: [premiumUnlockedProvider.overrideWith((ref) => true)],
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(StudioSettingsRow.rowKey), findsNothing);
+    });
+
     testWidgets(
       'with Unlimited, Settings lists the Studio, no badge beside it',
       (
@@ -121,6 +133,7 @@ void main() {
         await tester.pumpApp(
           const SettingsScreen(),
           overrides: [
+            supporterStudioEnabledProvider.overrideWithValue(true),
             premiumUnlockedProvider.overrideWith((ref) => true),
             supporterOwnedPacksProvider.overrideWithValue(const [
               SupporterPack.kits,

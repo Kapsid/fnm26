@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/config/testing_flags.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
@@ -287,15 +288,16 @@ class _PaywallActionsState extends ConsumerState<PaywallActions> {
             ),
           ),
           // A quiet way on to the Studio, for owners only.
-          TextButton(
-            key: PaywallActions.studioKey,
-            onPressed: () {
-              final router = GoRouter.of(context);
-              Navigator.of(context).maybePop();
-              unawaited(router.push(Routes.studio));
-            },
-            child: Text(l.studioTitle),
-          ),
+          if (ref.watch(supporterStudioEnabledProvider))
+            TextButton(
+              key: PaywallActions.studioKey,
+              onPressed: () {
+                final router = GoRouter.of(context);
+                Navigator.of(context).maybePop();
+                unawaited(router.push(Routes.studio));
+              },
+              child: Text(l.studioTitle),
+            ),
         ],
       );
     }
