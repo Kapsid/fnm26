@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
@@ -13,6 +14,28 @@ import 'package:fnm/core/theme/rating_colors.dart';
 ///
 /// The app is dark-only by design, so a single [theme] is exposed.
 abstract final class AppTheme {
+  /// The system bars over the dark UI: light icons on both, nothing painted
+  /// behind them.
+  ///
+  /// Android draws the app edge to edge (forced from Android 15; asked for
+  /// in `main.dart` before that), so the status bar and the navigation bar
+  /// lie over the app, and the app pads its content clear of them. Their
+  /// own colours are transparent, without the scrim Android lays under a
+  /// 3-button bar, which on this dark UI read as a grey band.
+  ///
+  /// The status bar fields are the ones a dark [AppBar] already chose, so on
+  /// iOS (which reads only [SystemUiOverlayStyle.statusBarBrightness]) nothing
+  /// changes; iOS ignores the navigation bar fields.
+  static const SystemUiOverlayStyle systemBars = SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.dark,
+    systemNavigationBarColor: Colors.transparent,
+    systemNavigationBarDividerColor: Colors.transparent,
+    systemNavigationBarIconBrightness: Brightness.light,
+    systemNavigationBarContrastEnforced: false,
+  );
+
   /// [theme] with a nation's colour theme laid over it (the Studio's Theme
   /// tab); [theme] itself for null, the default look.
   static ThemeData themed(NationPalette? palette) =>
@@ -47,6 +70,10 @@ abstract final class AppTheme {
         margin: EdgeInsets.zero,
       ),
       appBarTheme: AppBarTheme(
+        // Without it an AppBar sets SystemUiOverlayStyle.light, whose black
+        // navigation bar Android paints over the foot of the screen before
+        // Android 15.
+        systemOverlayStyle: systemBars,
         backgroundColor: scheme.surface,
         foregroundColor: scheme.onSurface,
         elevation: 0,

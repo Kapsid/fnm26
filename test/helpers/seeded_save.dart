@@ -260,7 +260,8 @@ Future<void> settle(
 /// Opens [location] in the real app router at [size] and settles.
 ///
 /// The router comes from [routerProvider], so the shell is there exactly when
-/// the save was seeded with [FormFactor.tablet].
+/// the save was seeded with [FormFactor.tablet]. [size] is in logical pixels,
+/// drawn at [devicePixelRatio].
 Future<void> pumpRoute(
   WidgetTester tester,
   SeededSave save,
@@ -269,9 +270,10 @@ Future<void> pumpRoute(
   bool allowSpinner = false,
   Locale locale = const Locale('en'),
   double textScale = 1,
+  double devicePixelRatio = 1,
 }) async {
-  tester.view.physicalSize = size;
-  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = size * devicePixelRatio;
+  tester.view.devicePixelRatio = devicePixelRatio;
   addTearDown(tester.view.reset);
   final router = save.container.read(routerProvider)..go(location);
   await tester.pumpWidget(

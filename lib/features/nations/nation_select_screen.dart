@@ -143,11 +143,18 @@ class _NationSelectScreenState extends ConsumerState<NationSelectScreen> {
                     Expanded(
                       child: GridView.builder(
                         key: NationSelectScreen.gridKey,
-                        padding: const EdgeInsets.fromLTRB(
+                        // Its own padding drops the inset a bare grid adds:
+                        // with no pick bar below (which keeps itself above
+                        // it), the last row has to clear the system
+                        // navigation bar by itself.
+                        padding: EdgeInsets.fromLTRB(
                           AppSpacing.marginMobile,
                           AppSpacing.sm,
                           AppSpacing.marginMobile,
-                          AppSpacing.xl,
+                          AppSpacing.xl +
+                              (picked == null
+                                  ? MediaQuery.paddingOf(context).bottom
+                                  : 0),
                         ),
                         gridDelegate: _phoneTileGrid(context),
                         itemCount: filtered.length,

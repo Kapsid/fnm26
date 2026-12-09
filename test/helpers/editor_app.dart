@@ -61,9 +61,10 @@ Future<void> pumpEditorRoute(
   String location, {
   Size size = kPhoneSize,
   Locale locale = const Locale('en'),
+  double devicePixelRatio = 1,
 }) async {
-  tester.view.physicalSize = size;
-  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = size * devicePixelRatio;
+  tester.view.devicePixelRatio = devicePixelRatio;
   addTearDown(tester.view.reset);
   final router = container.read(routerProvider)..go(location);
   await tester.pumpWidget(

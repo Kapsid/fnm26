@@ -5,12 +5,14 @@
 import 'dart:async';
 import 'dart:ui' show PlatformDispatcher;
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/app.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/layout/form_factor.dart';
+import 'package:fnm/core/theme/app_theme.dart';
 import 'package:fnm/shared/widgets/app_crash_box.dart';
 import 'package:fnm/shared/widgets/save_open_gate.dart';
 
@@ -58,6 +60,15 @@ void main() {
               ]
             : const [DeviceOrientation.portraitUp],
       );
+      // Android: edge to edge on every version, as Android 15 forces it, so
+      // the app looks and pads the same on all of them; the bars over it
+      // are see-through with light icons (AppTheme.systemBars). Every
+      // screen and sheet keeps its controls above the navigation bar
+      // (SafeArea, SheetBottomSafeArea). iOS is left as it was.
+      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+        await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+        SystemChrome.setSystemUIOverlayStyle(AppTheme.systemBars);
+      }
       runApp(FnmRoot(formFactor: formFactor));
     },
     (e, st) => AppLog.error('zone', e, st),

@@ -50,9 +50,13 @@ Future<int?> showFriendlyInviteSearch(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
       ),
-      child: SizedBox(
-        height: MediaQuery.of(context).size.height * 0.8,
-        child: search,
+      // Above the system navigation bar, which Android draws over the
+      // sheet's foot; with the keyboard up the inset above lifts it instead.
+      child: SheetBottomSafeArea(
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height * 0.8,
+          child: search,
+        ),
       ),
     ),
   );
