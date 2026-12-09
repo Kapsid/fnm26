@@ -10,11 +10,13 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/theme/kit_design.dart';
+import 'package:fnm/domain/services/match/card_status.dart';
 import 'package:fnm/domain/services/match/pitch/display_spacing.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_view_geometry.dart';
 import 'package:fnm/domain/services/match/stadium/daylight.dart';
+import 'package:fnm/features/match/pitch/card_marks.dart';
 import 'package:fnm/features/match/pitch/figure_layer.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_camera.dart';
@@ -133,6 +135,7 @@ class ActorsPainter extends CustomPainter {
     this.nets = const [],
     this.camera,
     this.figures = false,
+    this.cardMarks = false,
     this.netDepth = 1.3,
   }) : r0 = tokenRadiusFor(projection.viewport),
        super(
@@ -146,6 +149,13 @@ class ActorsPainter extends CustomPainter {
         kits: kits,
         designs: designs,
       );
+    }
+    if (cardMarks) {
+      final b = PitchBookings.of(script);
+      if (!b.isEmpty) {
+        _bookings = b;
+        figureLayer?.bookings = b;
+      }
     }
     _towers = [
       for (final (x, y) in StadiumPainter.towers) projection.toScreenOpen(x, y),
@@ -235,6 +245,18 @@ class ActorsPainter extends CustomPainter {
 
   /// The figures, when [figures].
   FigureLayer? figureLayer;
+
+  /// Whether each booked man wears a small yellow mark beside his number
+  /// (and a man sent off his red as he walks off): the immersive view's
+  /// figures and shirts ([PitchBookings]).
+  final bool cardMarks;
+
+  PitchBookings? _bookings;
+
+  final Map<int, MatchCard> _lastCards = {};
+
+  /// The card marks drawn in the last frame, by player id.
+  Map<int, MatchCard> get lastCards => figureLayer?.lastCards ?? _lastCards;
 
   late final List<Offset> _towers;
   late final List<ActorDress> _dressOf;
@@ -334,8 +356,8 @@ class ActorsPainter extends CustomPainter {
   }
 
   /// How long the offside line stays after the flag goes up, in screen
-  /// seconds.
-  static const double offsideLineHold = 1.8;
+  /// seconds (fading out over the last of it).
+  static const double offsideLineHold = 2.0;
 
   /// A keeper moving across his goal faster than a man can run sideways
   /// is in a dive: by how much (0 to 1) and along which screen angle.
@@ -368,65 +390,113 @@ class ActorsPainter extends CustomPainter {
   static const double _diveLookSeconds = 0.06;
   static const Duration _diveLook = Duration(milliseconds: 60);
 
-  /// The offside line: as the flag goes up, a line across the pitch at the
-  /// defending side's last outfield man (where the flagged man was beyond),
-  /// fading out over [offsideLineHold].
+  /// The offside line, VAR-style: as the flag goes up, a thin line
+  /// across the pitch at the defending side's second-last man (keeper
+  /// included) as the ball was played to the flagged man, for
+  /// [offsideLineHold] screen seconds and fading out (cut short at the
+  /// next cut, the free kick's picture).
   void _offsideLine(Canvas canvas, double t) {
-    final w = script.windowAt(t);
-    if (w == null) return;
-    for (final c in w.cues) {
-      if (c.kind != PitchCueKind.offsideFlag) continue;
-      final age = t - c.t;
-      if (age < 0 || age > offsideLineHold) continue;
-      final x = _offsideX(c);
-      if (x == null) continue;
-      final alpha = age < 0.15
-          ? age / 0.15
-          : 1 - ((age - 0.15) / (offsideLineHold - 0.15)).clamp(0.0, 1.0);
-      final paint = Paint()
-        ..color = const Color(0xFFFFD54F).withValues(alpha: 0.9 * alpha)
-        ..strokeWidth = math.max(1.5, r0 * 0.18)
-        ..strokeCap = StrokeCap.round;
-      const steps = 34;
-      for (var i = 0; i < steps; i += 2) {
-        final y0 = PitchDims.width * i / steps;
-        final y1 = PitchDims.width * (i + 1) / steps;
-        canvas.drawLine(
-          projection.toScreenOpen(x, y0),
-          projection.toScreenOpen(x, y1),
-          paint,
-        );
+    final line = offsideLineAt(t);
+    if (line == null) return;
+    final paint = Paint()
+      ..color = offsideLineColor.withValues(alpha: line.alpha)
+      ..strokeWidth = 1.25 / _zoom;
+    canvas.drawLine(
+      projection.toScreenOpen(line.x, 0),
+      projection.toScreenOpen(line.x, PitchDims.width),
+      paint,
+    );
+  }
+
+  /// The offside line's colour: a cool blue, clear of the grass, the
+  /// lines and either card.
+  static const Color offsideLineColor = Color(0xFF6CC6F2);
+
+  /// The offside flags in the script, in time order, each to the next cut
+  /// after it (or the hold's end).
+  late final List<({PitchCue cue, double end})> _offsideFlags = () {
+    final out = <({PitchCue cue, double end})>[];
+    for (final w in script.windows) {
+      for (final c in w.cues) {
+        if (c.kind != PitchCueKind.offsideFlag) continue;
+        var end = c.t + offsideLineHold;
+        for (final cut in [...script.cuts, ...script.resets]) {
+          if (cut > c.t + 0.05 && cut < end) end = cut;
+        }
+        out.add((cue: c, end: end));
       }
     }
+    out.sort((a, b) => a.cue.t.compareTo(b.cue.t));
+    return out;
+  }();
+
+  /// The offside line at screen second [t]: where across the pitch
+  /// (metres from the left goal line) and how strongly (0 to 1); null
+  /// when no flag is up.
+  ({double x, double alpha})? offsideLineAt(double t) {
+    for (final o in _offsideFlags) {
+      if (o.cue.t > t) break;
+      if (t > o.end) continue;
+      final x = _offsideX(o.cue);
+      if (x == null) continue;
+      final age = t - o.cue.t;
+      final left = o.end - t;
+      const fadeIn = 0.15, fadeOut = 0.6;
+      final alpha = math.min(
+        (age / fadeIn).clamp(0.0, 1.0),
+        (left / fadeOut).clamp(0.0, 1.0),
+      );
+      if (alpha <= 0) continue;
+      return (x: x, alpha: 0.95 * alpha);
+    }
+    return null;
   }
 
   final Map<double, double?> _offsideXs = {};
 
-  /// Where the line is drawn for [cue]: the flagged man's opponents' last
-  /// outfield man as the flag went up, measured from their own goal (the
-  /// one their keeper stands in front of).
+  /// Where the line is drawn for [cue]: the flagged man's opponents'
+  /// second-last man (counted from their own goal, the one their keeper
+  /// stands in front of), as the ball was played to him; as the flag went
+  /// up where no pass to him is found.
   double? _offsideX(PitchCue cue) => _offsideXs.putIfAbsent(cue.t, () {
-    final f = script.sample(Duration(microseconds: (cue.t * 1e6).round()));
     final i = script.actorIndexOf(cue.playerId);
     if (i == null) return null;
+    final f = script.sample(
+      Duration(microseconds: (_offsideJudgedAt(cue, i) * 1e6).round()),
+    );
     final side = script.actorList[i].teamNationId;
     double? goalX;
-    final outfield = <double>[];
+    final xs = <double>[];
     for (final a in script.actorList) {
       if (a.teamNationId == side) continue;
       final p = f.players[a.playerId];
       if (p == null) continue;
       if (f.keepers.contains(a.playerId)) {
         goalX = p.x < PitchDims.length / 2 ? 0 : PitchDims.length;
-      } else {
-        outfield.add(p.x);
+      }
+      xs.add(p.x);
+    }
+    if (goalX == null || xs.length < 2) return null;
+    final g = goalX;
+    xs.sort((a, b) => (a - g).abs().compareTo((b - g).abs()));
+    return xs[1];
+  });
+
+  /// The screen second the ball was played to the man flagged by [cue]
+  /// (actor [actor]): the start of the last pass to him before the flag.
+  double _offsideJudgedAt(PitchCue cue, int actor) {
+    double? at;
+    for (final p in script.ballPhases) {
+      if (p.t0 > cue.t + 0.05) break;
+      if (p is FlightPhase &&
+          p.toActor == actor &&
+          p.t1 <= cue.t + 0.05 &&
+          cue.t - p.t0 < 6) {
+        at = p.t0;
       }
     }
-    if (goalX == null || outfield.isEmpty) return null;
-    final g = goalX;
-    outfield.sort((a, b) => (a - g).abs().compareTo((b - g).abs()));
-    return outfield.first;
-  });
+    return at ?? cue.t;
+  }
 
   void _frame(Canvas canvas, double t) {
     final at = Duration(microseconds: (t * 1e6).round());
@@ -535,9 +605,31 @@ class ActorsPainter extends CustomPainter {
         WeatherOverlay.paintBreath(canvas, m.c, m.r, m.facing, t, m.index);
       }
     }
+    _cards(canvas, men, t);
     drawBall(canvas, lifted, br);
 
     _names(canvas, f, men, lifted, br);
+  }
+
+  /// Each booked man's card on his shirt's shoulder, at a fixed size on
+  /// the screen as the names are (see [cardMarks]).
+  void _cards(Canvas canvas, List<_Token> men, double t) {
+    _lastCards.clear();
+    final b = _bookings;
+    if (b == null) return;
+    final z = _zoom;
+    final h = (r0 * 0.75).clamp(7.0, 11.0);
+    for (final m in men) {
+      final card = b.markAt(m.id, t);
+      if (card == null) continue;
+      canvas
+        ..save()
+        ..translate(m.c.dx + m.r * 0.62, m.c.dy - m.r * 0.78)
+        ..scale(1 / z);
+      PitchBookings.paint(canvas, Offset.zero, h, card);
+      canvas.restore();
+      _lastCards[m.id] = card;
+    }
   }
 
   /// The names: last, clear of every man, the ball and each other, at

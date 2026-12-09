@@ -640,6 +640,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     final figures = _figures;
     if (a != null &&
         a.figures == figures &&
+        a.cardMarks == !_classic &&
         identical(a.script, widget.script) &&
         identical(a.clock, widget.clock) &&
         mapEquals(a.names, widget.names) &&
@@ -664,6 +665,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       nets: _netsShown,
       camera: _camera,
       figures: figures,
+      cardMarks: !_classic,
       netDepth: _netDepth,
     );
   }
