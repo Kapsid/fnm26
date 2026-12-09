@@ -5633,6 +5633,8 @@
   "ftourSides": "Takımlar",
   "ftourMatchDays": "Maç günleri: {days}",
   "standingsFriendlyCups": "Hazırlık turnuvaları",
+  "ftourInviteSuggested": "Önerilenler",
+  "ftourInviteEveryone": "Tüm milli takımlar",
   "hubEventConfirmTournament": "Onayla: {name}",
   "hubEventConfirmTournamentSub": "{year} turnuvası: düzenle, atla ya da seriyi bitir",
   "matchCrowdExpected": "{count} bekleniyor",

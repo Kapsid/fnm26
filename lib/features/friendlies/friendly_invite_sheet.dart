@@ -10,24 +10,41 @@ abstract final class FriendlyInviteKeys {
 
   /// The row of the side [nationId].
   static Key row(int nationId) => Key('friendlies.invite.row.$nationId');
+
+  /// The heading over the suggested sides (a cup's guest search).
+  static const Key suggested = Key('friendlies.invite.suggested');
+
+  /// The heading over every other side (a cup's guest search).
+  static const Key everyone = Key('friendlies.invite.everyone');
 }
 
 /// Searches every side for [window] and returns the id of the one chosen, or
 /// null when the manager backs out. A side that cannot come that window is
 /// shown greyed with the reason and cannot be chosen. A sheet on a phone, a
 /// dialog on a tablet; no route of its own.
+///
+/// A friendly cup's guest search passes [suggested] (the sides the game
+/// would invite, shown first under their own heading while nothing is
+/// typed, then every other nation) and [taken] (the sides already in its
+/// field, shown picked and not chosen again).
 Future<int?> showFriendlyInviteSearch(
   BuildContext context, {
   required FriendliesPlan plan,
   required DateTime window,
   required String windowLabel,
   required int? selected,
+  List<int> suggested = const [],
+  Set<int> taken = const {},
+  bool showVenue = true,
 }) {
   final search = _InviteSearch(
     plan: plan,
     window: window,
     windowLabel: windowLabel,
     selected: selected,
+    suggested: suggested,
+    taken: taken,
+    showVenue: showVenue,
   );
   if (TabletShellScope.isActive(context)) {
     return showDialog<int>(
@@ -64,12 +81,20 @@ class _InviteSearch extends StatefulWidget {
     required this.window,
     required this.windowLabel,
     required this.selected,
+    this.suggested = const [],
+    this.taken = const {},
+    this.showVenue = true,
   });
 
   final FriendliesPlan plan;
   final DateTime window;
   final String windowLabel;
   final int? selected;
+  final List<int> suggested;
+  final Set<int> taken;
+
+  /// Whether the home/away badge shows (a cup is always at home).
+  final bool showVenue;
 
   @override
   State<_InviteSearch> createState() => _InviteSearchState();
@@ -88,6 +113,50 @@ class _InviteSearchState extends State<_InviteSearch> {
       _query,
       playerNationId: plan.playerNationId,
     );
+    // While nothing is typed, the suggestions head the list under their own
+    // heading, and every other nation follows under its own.
+    final suggested = _query.trim().isEmpty
+        ? [
+            for (final id in widget.suggested)
+              if (plan.nations[id] case final n?
+                  when n.id != plan.playerNationId)
+                n,
+          ]
+        : const <Nation>[];
+    final suggestedIds = {for (final n in suggested) n.id};
+    final rest = suggested.isEmpty
+        ? found
+        : [
+            for (final n in found)
+              if (!suggestedIds.contains(n.id)) n,
+          ];
+    final heading = AppTypography.labelSmall.copyWith(
+      color: AppColors.onSurfaceVariant,
+    );
+    Widget head(Key key, String text) => Padding(
+      key: key,
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.sm,
+        AppSpacing.md,
+        AppSpacing.xs,
+      ),
+      child: Text(text.capsIn(l.localeName), style: heading),
+    );
+    Widget row(Nation n) => _InviteRow(
+      nation: n,
+      block: blocked[n.id],
+      picked: widget.selected == n.id || widget.taken.contains(n.id),
+      taken: widget.taken.contains(n.id),
+    );
+    final items = <Widget Function()>[
+      if (suggested.isNotEmpty) ...[
+        () => head(FriendlyInviteKeys.suggested, l.ftourInviteSuggested),
+        for (final n in suggested) () => row(n),
+        () => head(FriendlyInviteKeys.everyone, l.ftourInviteEveryone),
+      ],
+      for (final n in rest) () => row(n),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -115,8 +184,10 @@ class _InviteSearchState extends State<_InviteSearch> {
                   color: AppColors.onSurfaceVariant,
                 ),
               ),
-              const SizedBox(width: AppSpacing.sm),
-              _VenueBadge(home: friendlyIsHome(widget.window)),
+              if (widget.showVenue) ...[
+                const SizedBox(width: AppSpacing.sm),
+                _VenueBadge(home: friendlyIsHome(widget.window)),
+              ],
             ],
           ),
         ),
@@ -153,15 +224,8 @@ class _InviteSearchState extends State<_InviteSearch> {
                   ),
                 )
               : ListView.builder(
-                  itemCount: found.length,
-                  itemBuilder: (context, i) {
-                    final n = found[i];
-                    return _InviteRow(
-                      nation: n,
-                      block: blocked[n.id],
-                      picked: widget.selected == n.id,
-                    );
-                  },
+                  itemCount: items.length,
+                  itemBuilder: (context, i) => items[i](),
                 ),
         ),
       ],
@@ -176,11 +240,15 @@ class _InviteRow extends StatelessWidget {
     required this.nation,
     required this.block,
     required this.picked,
+    this.taken = false,
   });
 
   final Nation nation;
   final FriendlyInviteBlock? block;
   final bool picked;
+
+  /// Already in the field being made: shown picked, not chosen again.
+  final bool taken;
 
   @override
   Widget build(BuildContext context) {
@@ -196,7 +264,9 @@ class _InviteRow extends StatelessWidget {
       opacity: free ? 1 : 0.45,
       child: InkWell(
         key: FriendlyInviteKeys.row(nation.id),
-        onTap: free ? () => Navigator.of(context).pop(nation.id) : null,
+        onTap: free && !taken
+            ? () => Navigator.of(context).pop(nation.id)
+            : null,
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.md,

@@ -12,16 +12,23 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/friendly_cup_format.dart';
+import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
+import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
+import 'package:fnm/features/friendlies/friendly_cup_view.dart';
+import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
 import 'package:fnm/features/friendlies/other_friendlies_providers.dart';
+import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/wc_host_berths.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
@@ -116,6 +123,145 @@ Widget roundZoneLegend(AppLocalizations l, RoundResultsView view) {
   );
 }
 
+/// The title over a round's group: "GROUP A", or the cup's "STANDINGS"
+/// over a friendly cup's single table (stored with no name).
+String roundGroupTitle(AppLocalizations l, String name) =>
+    name.isEmpty ? l.ftourStandings.capsIn(l.localeName) : l.resultsGroup(name);
+
+/// The matchday of a friendly cup that [ours] (the manager's game, played)
+/// was part of, as the round results show any competition's: the table or
+/// each group with that matchday's scores and the table as it now stands
+/// (by the cup's own tiebreakers, [rankOf] the last), or, in its knockout,
+/// every tie of the cup played that day (a final's third-place game too).
+/// Only results the save keeps are read. [stageName] names a knockout
+/// round.
+RoundResults friendlyCupRoundResults(
+  FriendlyTournamentEdition edition,
+  Fixture ours, {
+  required int Function(int nationId) rankOf,
+  required String Function(FriendlyCupStage stage) stageName,
+}) {
+  final plan = edition.plan;
+  final stage = plan.stageOf(ours.matchday);
+  final fixtures = edition.fixtures;
+  bool sameDay(DateTime d) =>
+      d.year == ours.date.year &&
+      d.month == ours.date.month &&
+      d.day == ours.date.day;
+  int byMatchdayThenId(Fixture a, Fixture b) {
+    final m = a.matchday.compareTo(b.matchday);
+    return m != 0 ? m : a.id.compareTo(b.id);
+  }
+
+  if (stage.knockout) {
+    return (
+      competition: edition.name,
+      kind: CompetitionKind.friendly,
+      groupCount: 0,
+      matchday: ours.matchday,
+      groups: const <RoundResultGroup>[],
+      stage: stageName(stage),
+      knockoutFixtures: [
+        for (final f in fixtures)
+          if (f.hasResult &&
+              sameDay(f.date) &&
+              plan.stageOf(f.matchday).knockout)
+            f,
+      ]..sort(byMatchdayThenId),
+      firstLegs: const <Fixture>[],
+    );
+  }
+  final members = plan.format == FriendlyCupFormat.groups
+      ? FriendlyCups.groupsOf(plan, fixtures)
+      : [edition.members];
+  final tables = FriendlyCups.tables(
+    plan,
+    edition.members,
+    fixtures,
+    rankOf: rankOf,
+  );
+  final groups =
+      <RoundResultGroup>[
+          for (var i = 0; i < members.length && i < tables.length; i++)
+            (
+              name: plan.format == FriendlyCupFormat.groups
+                  ? String.fromCharCode(0x41 + i)
+                  : '',
+              standings: tables[i],
+              fixtures: [
+                for (final f in fixtures)
+                  if (f.hasResult &&
+                      f.matchday == ours.matchday &&
+                      members[i].contains(f.homeNationId) &&
+                      members[i].contains(f.awayNationId))
+                    f,
+              ]..sort(byMatchdayThenId),
+            ),
+        ]
+        // The manager's group first (the host's, which the cup draws first).
+        ..sort((a, b) {
+          bool mine(RoundResultGroup g) => g.standings.any(
+            (s) =>
+                s.nationId == ours.homeNationId ||
+                s.nationId == ours.awayNationId,
+          );
+          if (mine(a) == mine(b)) return a.name.compareTo(b.name);
+          return mine(a) ? -1 : 1;
+        });
+  return (
+    competition: edition.name,
+    kind: CompetitionKind.friendly,
+    groupCount: groups.length,
+    matchday: ours.matchday,
+    groups: groups,
+    stage: null,
+    knockoutFixtures: const <Fixture>[],
+    firstLegs: const <Fixture>[],
+  );
+}
+
+/// The round results of the manager's last game when it was a friendly
+/// cup's, else null.
+Future<RoundResultsView?> _friendlyCupRoundView(
+  Ref ref,
+  int careerId,
+  int playerNationId,
+) async {
+  final played =
+      (await ref
+              .watch(competitionRepositoryProvider)
+              .fixturesForNation(careerId, playerNationId))
+          .where((f) => f.hasResult)
+          .toList()
+        ..sort((a, b) => b.date.compareTo(a.date));
+  final last = played.firstOrNull;
+  if (last == null || last.round != Rounds.friendly) return null;
+  final data = await ref.watch(friendlyTournamentsProvider(careerId).future);
+  final edition = data?.editions
+      .where((e) => e.competitionId == last.competitionId)
+      .firstOrNull;
+  if (data == null || edition == null) return null;
+  final l = ref.watch(appLocalizationsProvider);
+  final results = friendlyCupRoundResults(
+    edition,
+    last,
+    rankOf: data.rankOf,
+    stageName: (s) => FriendlyCupView.stageName(l, s),
+  );
+  return (
+    results: results,
+    nations: data.nations,
+    playerNationId: playerNationId,
+    // Through from a table or group as the cup's own pages mark it.
+    directCount: edition.plan.directPlaces,
+    playoffNations: const <int>{},
+    relegateCount: 0,
+    noRelegationGroups: const <String>{},
+    directNations: const <int>{},
+    zone: null,
+  );
+}
+
 /// The last round the manager played, grouped, with the zones each table
 /// colours. Public so a test can hand the screen a round without playing one.
 final AutoDisposeFutureProviderFamily<RoundResultsView?, int>
@@ -126,6 +272,9 @@ roundResultsViewProvider = FutureProvider.autoDispose
     ) async {
       final career = await ref.watch(careerRepositoryProvider).byId(careerId);
       if (career == null) return null;
+      // A friendly cup's game: the cup's matchday, as any competition's.
+      final cup = await _friendlyCupRoundView(ref, careerId, career.nationId);
+      if (cup != null) return cup;
       final results = await ref
           .watch(competitionRepositoryProvider)
           .lastRoundResults(careerId, career.nationId);
@@ -508,7 +657,7 @@ class _GroupBlock extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              l.resultsGroup(group.name),
+              roundGroupTitle(l, group.name),
               style: AppTypography.labelSmall.copyWith(
                 color: AppColors.onSurfaceVariant,
               ),

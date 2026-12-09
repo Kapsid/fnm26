@@ -5633,6 +5633,8 @@
   "ftourSides": "Landen",
   "ftourMatchDays": "Speeldagen: {days}",
   "standingsFriendlyCups": "Oefentoernooien",
+  "ftourInviteSuggested": "Voorgesteld",
+  "ftourInviteEveryone": "Alle landen",
   "hubEventConfirmTournament": "Bevestig: {name}",
   "hubEventConfirmTournamentSub": "Editie {year}: organiseren, overslaan of de reeks beëindigen",
   "matchCrowdExpected": "{count} verwacht",

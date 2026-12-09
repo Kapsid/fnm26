@@ -124,6 +124,11 @@ class _TournamentsTabletLayoutState
                 orElse: () => mine.first,
               );
           final pickedPick = shownCup == null ? shown.pick : cupPick(shownCup);
+          final cupSpecs = TournamentsScreen._friendlyCupSpecs(
+            l,
+            careerId,
+            cupData,
+          );
           Widget row(_Spec s) => _CompetitionListRow(
             key: Key(
               'competition.${s.pick.kind.name}.'
@@ -154,17 +159,11 @@ class _TournamentsTabletLayoutState
                     for (final s in mine) row(s),
                     _ListLabel(l.tourOtherContinents),
                     for (final s in others) row(s),
-                    // Last of all: the friendly cups he has hosted.
-                    if (cups.isNotEmpty && cupData != null) ...[
+                    // Last of all: the friendly cups he has hosted, a row
+                    // each like every competition above.
+                    if (cupSpecs.isNotEmpty) ...[
                       _ListLabel(l.standingsFriendlyCups),
-                      for (final e in cups)
-                        FriendlyCupListRow(
-                          key: Key('competition.friendlyCup.${e.series.id}'),
-                          title: '${e.series.name} ${e.latest.year}',
-                          status: friendlyCupStatus(l, cupData, e),
-                          selected: cupPick(e) == pickedPick,
-                          onTap: () => _pick(cupPick(e)),
-                        ),
+                      for (final s in cupSpecs) row(s),
                     ],
                   ],
                 ),
@@ -314,7 +313,7 @@ class _CompetitionListRow extends StatelessWidget {
     final c = spec.championship;
     final available = spec.status?.available ?? false;
     final accent = _accentOf(spec.status);
-    final trophy = Trophies.keyForCompetitionName(c.name);
+    final trophy = c.custom ? null : Trophies.keyForCompetitionName(c.name);
     return Material(
       color: selected ? AppColors.surfaceContainerHighest : Colors.transparent,
       child: InkWell(
@@ -346,8 +345,10 @@ class _CompetitionListRow extends StatelessWidget {
                     Text(
                       // As on the phone tile: a Nations Cup says just that,
                       // and its strap names the continent.
-                      NationsCups.isNationsCup(c.name) &&
-                              ActiveWorld.current.competition(c.name) == null
+                      c.custom
+                          ? c.name
+                          : NationsCups.isNationsCup(c.name) &&
+                                ActiveWorld.current.competition(c.name) == null
                           ? l.compNationsCup
                           : competitionLabel(l, c.name),
                       maxLines: 1,

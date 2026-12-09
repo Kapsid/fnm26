@@ -5633,6 +5633,8 @@
   "ftourSides": "Mga koponan",
   "ftourMatchDays": "Mga araw ng laro: {days}",
   "standingsFriendlyCups": "Mga friendly na torneo",
+  "ftourInviteSuggested": "Mungkahi",
+  "ftourInviteEveryone": "Lahat ng bansa",
   "hubEventConfirmTournament": "Kumpirmahin ang {name}",
   "hubEventConfirmTournamentSub": "Edisyon {year}: i-host, laktawan o tapusin ang serye",
   "matchCrowdExpected": "{count} ang inaasahan",

@@ -5633,6 +5633,8 @@
   "ftourSides": "Збірні",
   "ftourMatchDays": "Ігрові дні: {days}",
   "standingsFriendlyCups": "Товариські турніри",
+  "ftourInviteSuggested": "Рекомендовані",
+  "ftourInviteEveryone": "Усі збірні",
   "hubEventConfirmTournament": "Підтвердіть: {name}",
   "hubEventConfirmTournamentSub": "Розіграш {year}: провести, пропустити або завершити серію",
   "matchCrowdExpected": "Очікується {count}",

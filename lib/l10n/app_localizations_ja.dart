@@ -21451,6 +21451,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get standingsFriendlyCups => '親善大会';
 
   @override
+  String get ftourInviteSuggested => 'おすすめ';
+
+  @override
+  String get ftourInviteEveryone => 'すべての国';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return '$nameを確認';
   }

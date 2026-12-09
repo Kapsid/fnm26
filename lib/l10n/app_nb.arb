@@ -5633,6 +5633,8 @@
   "ftourSides": "Lag",
   "ftourMatchDays": "Kampdager: {days}",
   "standingsFriendlyCups": "Vennskapsturneringer",
+  "ftourInviteSuggested": "Forslag",
+  "ftourInviteEveryone": "Alle nasjoner",
   "hubEventConfirmTournament": "Bekreft {name}",
   "hubEventConfirmTournamentSub": "Utgave {year}: arranger, hopp over eller avslutt serien",
   "matchCrowdExpected": "{count} ventet",

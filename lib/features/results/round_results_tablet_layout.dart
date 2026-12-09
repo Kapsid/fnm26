@@ -224,7 +224,7 @@ class _GroupResultsPanel extends StatelessWidget {
     final results = view.results;
     final undecided = results == null ? const <int>{} : roundUndecided(results);
     return Panel(
-      title: l.resultsGroup(group.name),
+      title: roundGroupTitle(l, group.name),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

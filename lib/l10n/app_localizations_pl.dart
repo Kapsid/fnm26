@@ -22451,6 +22451,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get standingsFriendlyCups => 'Turnieje towarzyskie';
 
   @override
+  String get ftourInviteSuggested => 'Proponowane';
+
+  @override
+  String get ftourInviteEveryone => 'Wszystkie reprezentacje';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return 'Potwierdź: $name';
   }

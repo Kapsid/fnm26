@@ -5633,6 +5633,8 @@
   "ftourSides": "Joukkueet",
   "ftourMatchDays": "Ottelupäivät: {days}",
   "standingsFriendlyCups": "Ystävyysturnaukset",
+  "ftourInviteSuggested": "Ehdotetut",
+  "ftourInviteEveryone": "Kaikki maat",
   "hubEventConfirmTournament": "Vahvista {name}",
   "hubEventConfirmTournamentSub": "Vuoden {year} turnaus: järjestä, ohita tai lopeta sarja",
   "matchCrowdExpected": "Odotettu yleisö {count}",

@@ -5633,6 +5633,8 @@
   "ftourSides": "Týmy",
   "ftourMatchDays": "Hrací dny: {days}",
   "standingsFriendlyCups": "Přátelské turnaje",
+  "ftourInviteSuggested": "Doporučené",
+  "ftourInviteEveryone": "Všechny reprezentace",
   "hubEventConfirmTournament": "Potvrďte turnaj {name}",
   "hubEventConfirmTournamentSub": "Ročník {year}: uspořádat, vynechat, nebo ukončit sérii",
   "matchCrowdExpected": "Očekává se {count}",

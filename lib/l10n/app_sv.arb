@@ -5633,6 +5633,8 @@
   "ftourSides": "Lag",
   "ftourMatchDays": "Matchdagar: {days}",
   "standingsFriendlyCups": "Vänskapsturneringar",
+  "ftourInviteSuggested": "Förslag",
+  "ftourInviteEveryone": "Alla nationer",
   "hubEventConfirmTournament": "Bekräfta {name}",
   "hubEventConfirmTournamentSub": "Upplaga {year}: arrangera, hoppa över eller avsluta serien",
   "matchCrowdExpected": "{count} väntas",

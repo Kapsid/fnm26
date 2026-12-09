@@ -5633,6 +5633,8 @@
   "ftourSides": "Squadre",
   "ftourMatchDays": "Giorni di gara: {days}",
   "standingsFriendlyCups": "Tornei amichevoli",
+  "ftourInviteSuggested": "Suggerite",
+  "ftourInviteEveryone": "Tutte le nazionali",
   "hubEventConfirmTournament": "Conferma: {name}",
   "hubEventConfirmTournamentSub": "Edizione {year}: organizzala, saltala o chiudi la serie",
   "matchCrowdExpected": "{count} attesi",

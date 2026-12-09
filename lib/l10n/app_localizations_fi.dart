@@ -22327,6 +22327,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get standingsFriendlyCups => 'Ystävyysturnaukset';
 
   @override
+  String get ftourInviteSuggested => 'Ehdotetut';
+
+  @override
+  String get ftourInviteEveryone => 'Kaikki maat';
+
+  @override
   String hubEventConfirmTournament(String name) {
     return 'Vahvista $name';
   }

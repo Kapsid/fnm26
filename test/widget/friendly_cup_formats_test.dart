@@ -178,7 +178,7 @@ Future<FriendlyTournamentsData> _data(
 
 Future<void> _toStandingsSection(WidgetTester tester) async {
   await tester.scrollUntilVisible(
-    find.byKey(FriendlyCupsSection.sectionKey),
+    find.byKey(TournamentsScreen.friendlyCupsKey),
     300,
     scrollable: find
         .descendant(
@@ -339,8 +339,10 @@ void main() {
       return (save: save, groups: groups, knockout: knockout);
     }
 
-    testWidgets('phone: the last section shows each cup, its groups and its '
-        'knockout, and the finished bracket with its winner', (tester) async {
+    testWidgets('phone: the last section lists each cup as a competition '
+        'tile, its status line, no tables; a tile opens the cup', (
+      tester,
+    ) async {
       final s = await seed(tester);
       final data = await _data(tester, s.save);
       final cupG = data.editionsOf(s.groups).single;
@@ -359,72 +361,73 @@ void main() {
         '${Routes.tournaments}?careerId=${s.save.careerId}',
       );
       await _toStandingsSection(tester);
-      expect(find.text(enL.standingsFriendlyCups), findsOneWidget);
-      // The cup with the latest edition first.
-      final head = find.byKey(FriendlyCupsSection.cupKey(s.groups));
-      expect(head, findsOneWidget);
-      await tester.ensureVisible(head);
-      await settle(tester);
-      expect(find.text('LAKESIDE CUP 2026'), findsOneWidget);
-      await _shot(tester, 'standings_phone');
-      expect(find.byKey(FriendlyCupView.tableKey(0)), findsWidgets);
-      expect(find.text(enL.tourSharedGroupName('A')), findsOneWidget);
-      await tester.scrollUntilVisible(
-        find.byKey(FriendlyCupView.stageKey(FriendlyCupStage.semiFinal)).first,
-        300,
-        scrollable: find
-            .descendant(
-              of: find.byType(ListView).first,
-              matching: find.byType(Scrollable),
-            )
-            .first,
+      expect(find.text(enL.standingsFriendlyCups.toUpperCase()), findsOneWidget);
+      final tileG = find.byKey(TournamentsScreen.friendlyCupTileKey(s.groups));
+      final tileK = find.byKey(
+        TournamentsScreen.friendlyCupTileKey(s.knockout),
       );
+      await tester.ensureVisible(tileK);
       await settle(tester);
-      await _shot(tester, 'standings_phone_knockout');
-      // The knockout cup: its final and its winner, the host.
-      await tester.scrollUntilVisible(
-        find.byKey(FriendlyCupsSection.cupKey(s.knockout)),
-        300,
-        scrollable: find
-            .descendant(
-              of: find.byType(ListView).first,
-              matching: find.byType(Scrollable),
-            )
-            .first,
+      // One tile per cup, the latest edition first, drawn as every other
+      // competition's: the cup on, with the round it is at.
+      expect(tileG, findsOneWidget);
+      expect(tileK, findsOneWidget);
+      expect(
+        tester.getTopLeft(tileG).dy,
+        lessThan(tester.getTopLeft(tileK).dy),
       );
-      await settle(tester);
-      final hostName = data.nations[s.save.nationId]!.name;
+      expect(
+        find.descendant(of: tileG, matching: find.text('Lakeside Cup')),
+        findsOneWidget,
+      );
       expect(
         find.descendant(
-          of: find.byKey(FriendlyCupsSection.cupKey(s.knockout)),
-          matching: find.text(enL.ftourWinner(hostName).toUpperCase()),
+          of: tileG,
+          matching: find.text(enL.resultsStageSemiFinal.toUpperCase()),
         ),
         findsOneWidget,
       );
-      await tester.scrollUntilVisible(
-        find.byKey(FriendlyCupView.stageKey(FriendlyCupStage.finalMatch)).last,
-        300,
-        scrollable: find
-            .descendant(
-              of: find.byType(ListView).first,
-              matching: find.byType(Scrollable),
-            )
-            .first,
+      expect(
+        find.descendant(
+          of: tileG,
+          matching: find.text(enL.ftourHeading.toUpperCase()),
+        ),
+        findsOneWidget,
       );
-      await settle(tester);
-      await _shot(tester, 'standings_phone_bracket');
-      // Its page opens from the heading.
-      await tester.ensureVisible(
-        find.byKey(FriendlyCupsSection.cupKey(s.knockout)),
+      // The finished one: its winner and the year, as a past competition.
+      final hostName = data.nations[s.save.nationId]!.name;
+      expect(
+        find.descendant(of: tileK, matching: find.text(hostName)),
+        findsOneWidget,
       );
-      await tester.tap(find.byKey(FriendlyCupsSection.cupKey(s.knockout)));
+      expect(
+        find.descendant(of: tileK, matching: find.text(' · 2026')),
+        findsOneWidget,
+      );
+      // No table, group or bracket in the list.
+      expect(find.byType(FriendlyCupView), findsNothing);
+      expect(find.byKey(FriendlyCupView.tableKey(0)), findsNothing);
+      // The tile is the very widget every competition above uses.
+      expect(
+        tester.widget(tileK).runtimeType.toString(),
+        '_ChampionshipTile',
+      );
+      expect(
+        find.byWidgetPredicate(
+          (w) => w.runtimeType.toString() == '_ChampionshipTile',
+        ),
+        findsAtLeastNWidgets(3),
+      );
+      await _shot(tester, 'standings_phone');
+      // Its page opens from the tile.
+      await tester.tap(tileK);
       await settle(tester);
       expect(find.text('HARBOUR TROPHY'), findsWidgets);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('phone, 320 wide at 1.3x text: the section lays out without '
+    testWidgets('phone, 320 wide at 1.3x text: the tiles lay out without '
         'overflow', (tester) async {
       final s = await seed(tester);
       await pumpRoute(
@@ -435,22 +438,16 @@ void main() {
         textScale: 1.3,
       );
       await _toStandingsSection(tester);
-      await tester.ensureVisible(
-        find.byKey(FriendlyCupsSection.cupKey(s.groups)),
+      final tileK = find.byKey(
+        TournamentsScreen.friendlyCupTileKey(s.knockout),
       );
+      await tester.ensureVisible(tileK);
       await settle(tester);
+      expect(
+        find.byKey(TournamentsScreen.friendlyCupTileKey(s.groups)),
+        findsOneWidget,
+      );
       await _shot(tester, 'standings_phone_320');
-      await tester.scrollUntilVisible(
-        find.byKey(FriendlyCupView.stageKey(FriendlyCupStage.finalMatch)).last,
-        300,
-        scrollable: find
-            .descendant(
-              of: find.byType(ListView).first,
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
-      await settle(tester);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     });
@@ -466,8 +463,8 @@ void main() {
       );
       await tester.drag(find.byType(ListView).first, const Offset(0, -5000));
       await settle(tester);
-      expect(find.byKey(FriendlyCupsSection.sectionKey), findsNothing);
-      expect(find.text(enL.standingsFriendlyCups), findsNothing);
+      expect(find.byKey(TournamentsScreen.friendlyCupsKey), findsNothing);
+      expect(find.text(enL.standingsFriendlyCups.toUpperCase()), findsNothing);
       await tester.pumpWidget(const SizedBox());
     });
 
