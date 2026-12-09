@@ -240,7 +240,8 @@ class _Body extends StatelessWidget {
   }
 }
 
-/// The competition filter: every one, or the U-21, U-19 or World U-20.
+/// The competition filter: every one, or the U-21, U-19 or World U-20, in
+/// the app's one tab control, as every other Senior / youth switch.
 class _Filters extends StatelessWidget {
   const _Filters({required this.kind, required this.onKind});
 
@@ -250,40 +251,19 @@ class _Filters extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    Widget chip(YouthCompKind? k, String label) {
-      final on = k == kind;
-      final lang = Localizations.localeOf(context).languageCode;
-      return InkWell(
-        key: Key('youthChampHistory.filter.${k?.name ?? 'all'}'),
-        onTap: () => onKind(k),
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm,
-            vertical: AppSpacing.xs + 2,
+    const kinds = <YouthCompKind?>[null, ...YouthCompKind.values];
+    return AppSegmentedControl(
+      tabs: [
+        for (final k in kinds)
+          SegmentTab(
+            k == null ? l.youthChampHistoryAll : youthKindLabel(l, k),
+            key: Key('youthChampHistory.filter.${k?.name ?? 'all'}'),
           ),
-          decoration: BoxDecoration(
-            color: on ? AppColors.surfaceContainerHigh : null,
-            border: Border.all(
-              color: on ? AppColors.primary : AppColors.outlineVariant,
-            ),
-          ),
-          child: Text(
-            label.capsIn(lang),
-            style: AppTypography.labelSmall.copyWith(
-              color: on ? AppColors.primary : AppColors.onSurfaceVariant,
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Wrap(
-      spacing: AppSpacing.xs,
-      runSpacing: AppSpacing.xs,
-      children: [
-        chip(null, l.youthChampHistoryAll),
-        for (final k in YouthCompKind.values) chip(k, youthKindLabel(l, k)),
       ],
+      selected: kinds.indexOf(kind),
+      onSelect: (i) {
+        if (kinds[i] != kind) onKind(kinds[i]);
+      },
     );
   }
 }

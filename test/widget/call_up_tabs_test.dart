@@ -259,7 +259,15 @@ void main() {
       ),
     );
     expect(after.dy, lessThanOrEqualTo(before.dy));
-    expect(find.byType(AppSegmentedControl), findsOneWidget);
+    // One strip of line tabs (the Senior / U-21 / U-19 switch above it is
+    // the same control, and not this one).
+    expect(
+      find.ancestor(
+        of: find.text('DEF'),
+        matching: find.byType(AppSegmentedControl),
+      ),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
     expectNothingCut(tester);
   });

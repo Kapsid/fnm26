@@ -103,6 +103,9 @@ PreferredSizeWidget? teamSwitcherBar(
     callUps: callUps,
   );
   if (switcher == null) return below;
+  // The app's segmented control at its least height (36) and a little
+  // room: the text scale is held where a segment keeps that height, as an
+  // app bar's tab strip holds its own, so the pool under it keeps the screen.
   const switcherHeight = 40.0;
   return PreferredSize(
     preferredSize: Size.fromHeight(
@@ -114,8 +117,13 @@ PreferredSizeWidget? teamSwitcherBar(
         SizedBox(
           height: switcherHeight,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: Align(child: switcher),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+            child: Align(
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.3,
+                child: switcher,
+              ),
+            ),
           ),
         ),
         ?below,

@@ -3,10 +3,9 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
-import 'package:fnm/core/theme/app_colors.dart';
-import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/widgets/app_segmented_tabs.dart';
 
 /// The query parameter that names a youth side on the tactics and call-up
 /// routes (`team=u21`, `team=u19`); absent for the senior side.
@@ -54,33 +53,16 @@ class TeamSwitcher extends StatelessWidget {
       TeamLevel.u21 => l.teamU21Label,
       TeamLevel.u19 => l.teamU19Label,
     };
-    return SegmentedButton<TeamLevel>(
+    // The app's one tab control, as every other Senior / youth switch.
+    const teams = TeamLevel.values;
+    return AppSegmentedControl(
       key: switcherKey,
-      showSelectedIcon: false,
-      style: SegmentedButton.styleFrom(
-        visualDensity: VisualDensity.compact,
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        selectedBackgroundColor: AppColors.primary,
-        selectedForegroundColor: AppColors.onPrimary,
-        foregroundColor: AppColors.primary,
-        textStyle: AppTypography.labelSmall,
-      ),
-      segments: [
-        for (final t in TeamLevel.values)
-          ButtonSegment(
-            value: t,
-            label: Text(
-              label(t),
-              key: segmentKey(t),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
+      tabs: [
+        for (final t in teams) SegmentTab(label(t), key: segmentKey(t)),
       ],
-      selected: {selected},
-      onSelectionChanged: (v) {
-        if (v.first != selected) onSelected(v.first);
+      selected: teams.indexOf(selected),
+      onSelect: (i) {
+        if (teams[i] != selected) onSelected(teams[i]);
       },
     );
   }

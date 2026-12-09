@@ -47,40 +47,57 @@ class TournamentHoldersRow extends StatelessWidget {
           vertical: AppSpacing.sm,
           horizontal: AppSpacing.md,
         ),
-        child: Row(
-          children: [
-            Text(
-              l.tourHolders,
-              style: AppTypography.labelSmall.copyWith(
-                color: AppColors.primary,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            FlagDisc(code(h.nationId), size: 20),
-            const SizedBox(width: AppSpacing.sm),
-            // The nation's name is the part that can run long (Czech names
-            // longest of all), so it is the part that gives way first — the
-            // year beside it stays whole at 360px in either language.
-            Expanded(
-              child: Text(
-                name(h.nationId),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTypography.bodyMedium.copyWith(
-                  fontWeight: FontWeight.w700,
+        // The label and the year keep their natural width, up to a share
+        // of the line each: at 320px with a long German or Russian label
+        // they ellipsize rather than run off the card.
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final cap = BoxConstraints(maxWidth: c.maxWidth * 0.3);
+            return Row(
+              children: [
+                ConstrainedBox(
+                  constraints: cap,
+                  child: Text(
+                    l.tourHolders,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.labelSmall.copyWith(
+                      color: AppColors.primary,
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Text(
-              l.tourHoldersSince(h.year),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.labelSmall.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
-            ),
-          ],
+                const SizedBox(width: AppSpacing.sm),
+                FlagDisc(code(h.nationId), size: 20),
+                const SizedBox(width: AppSpacing.sm),
+                // The nation's name is the part that can run long (Czech
+                // names longest of all), so it is the part that gives way
+                // first: the year beside it stays whole at 360px in either
+                // language.
+                Expanded(
+                  child: Text(
+                    name(h.nationId),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.bodyMedium.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                ConstrainedBox(
+                  constraints: cap,
+                  child: Text(
+                    l.tourHoldersSince(h.year),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.labelSmall.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );

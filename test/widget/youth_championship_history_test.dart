@@ -88,9 +88,18 @@ void main() {
     expect(find.text(enL.finishChampions), findsOneWidget);
     expect(find.text(enL.youthChampHistoryRecordLine(1, 1, 1)), findsOneWidget);
     // The U-19 alone: nothing finished there yet.
+    // The filter is the app's tab strip, which scrolls on a phone.
+    await tester.ensureVisible(
+      find.byKey(const Key('youthChampHistory.filter.u19')),
+    );
+    await settle(tester);
     await tester.tap(find.byKey(const Key('youthChampHistory.filter.u19')));
     await settle(tester);
     expect(find.byKey(const Key('youthChampHistory.empty')), findsOneWidget);
+    await tester.ensureVisible(
+      find.byKey(const Key('youthChampHistory.filter.all')),
+    );
+    await settle(tester);
     await tester.tap(find.byKey(const Key('youthChampHistory.filter.all')));
     await settle(tester);
     expect(find.byKey(Key('youthChampHistory.edition.$key')), findsOneWidget);
