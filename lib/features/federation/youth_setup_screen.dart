@@ -52,19 +52,43 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
   bool? _popups;
   bool _busy = false;
 
+  /// Whether this career has confirmed its youth setup before. Until it
+  /// has, both sides start on the federation's coach (owner, 2026-12-09:
+  /// "default choice should be that coach is leading"); the manager takes a
+  /// side himself only by choosing to.
+  bool? _confirmedBefore;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.onboarding) {
+      _confirmedBefore = false;
+    } else {
+      ref
+          .read(competitionRepositoryProvider)
+          .hasWatchedDraw(widget.careerId, 0, youthSetupKind)
+          .then((v) {
+            if (mounted) setState(() => _confirmedBefore = v);
+          });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final teams = ref.watch(youthTeamsProvider(widget.careerId)).valueOrNull;
     final tier = ref.watch(youthCoachTierProvider(widget.careerId)).valueOrNull;
     final prefs = ref.watch(youthPrefsProvider(widget.careerId)).valueOrNull;
-    if (teams == null || prefs == null) {
+    if (teams == null || prefs == null || _confirmedBefore == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     final follow = _follow ?? prefs.follow;
     final popups = _popups ?? prefs.popups;
     for (final t in teams) {
-      _choice.putIfAbsent(t.level, () => t.setup.runBy);
+      _choice.putIfAbsent(
+        t.level,
+        () => _confirmedBefore! ? t.setup.runBy : YouthRunBy.coach,
+      );
     }
     final intro = [
       Text(l.youthSetupStepTitle, style: AppTypography.headlineMedium),

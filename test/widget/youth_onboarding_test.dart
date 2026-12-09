@@ -17,6 +17,7 @@ import 'package:fnm/features/federation/youth_setup_screen.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
+import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
 import '../helpers/seeded_save.dart';
@@ -54,8 +55,14 @@ void main() {
     );
     await confirmBudget(tester);
     expect(find.byType(YouthSetupScreen), findsOneWidget);
-    // The defaults: both sides the manager's.
     expect(find.text(enL.youthSetupRunMyself), findsNWidgets(2));
+    // The default: the federation's coach leads both sides (owner,
+    // 2026-12-09); the manager takes one only by choosing to.
+    final groups = tester.widgetList<RadioGroup<YouthRunBy>>(
+      find.byType(RadioGroup<YouthRunBy>),
+    );
+    expect(groups, hasLength(2));
+    expect(groups.every((g) => g.groupValue == YouthRunBy.coach), isTrue);
     await tester.tap(find.byKey(const Key('youthSetup.continue')));
     await settle(tester);
     final router = save.container.read(routerProvider);
@@ -63,6 +70,14 @@ void main() {
     await tester.runAsync(() async {
       final comp = save.container.read(competitionRepositoryProvider);
       expect(await comp.hasWatchedDraw(id, 0, youthSetupKind), isTrue);
+      final career = await save.container
+          .read(careerRepositoryProvider)
+          .byId(id);
+      final repo = save.container.read(youthTeamRepositoryProvider);
+      for (final level in youthLevels) {
+        final setup = await repo.setup(id, TeamId.of(career!.nationId, level));
+        expect(setup.runBy, YouthRunBy.coach, reason: level.name);
+      }
     });
   });
 

@@ -157,7 +157,7 @@ void main() {
     );
   });
 
-  testWidgets('setup: hand the U-21 to the coach, keep the U-19', (
+  testWidgets('setup: both start with the coach; take the U-19 himself', (
     tester,
   ) async {
     final save = await seedSave(tester);
@@ -172,7 +172,8 @@ void main() {
       find.text(enL.youthCoachQuality(enL.managerTierBasic)),
       findsOneWidget,
     );
-    await tester.tap(find.byKey(const Key('youthSetup.coach.u21')));
+    await tester.ensureVisible(find.byKey(const Key('youthSetup.self.u19')));
+    await tester.tap(find.byKey(const Key('youthSetup.self.u19')));
     await tester.pump();
     await tester.ensureVisible(find.byKey(const Key('youthSetup.continue')));
     await tester.tap(find.byKey(const Key('youthSetup.continue')));
