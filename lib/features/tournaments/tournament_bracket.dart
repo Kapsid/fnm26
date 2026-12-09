@@ -182,14 +182,13 @@ class _TournamentBracketState extends State<TournamentBracket> {
           widget.extraHeader!,
         ],
         const SizedBox(height: AppSpacing.md),
-        SegmentedButton<bool>(
-          showSelectedIcon: false,
-          segments: [
-            ButtonSegment(value: false, label: Text(l.tourSharedList)),
-            ButtonSegment(value: true, label: Text(l.tourSharedBracket)),
+        AppSegmentedControl(
+          tabs: [
+            SegmentTab(l.tourSharedList),
+            SegmentTab(l.tourSharedBracket),
           ],
-          selected: {_visual},
-          onSelectionChanged: (s) => setState(() => _visual = s.first),
+          selected: _visual ? 1 : 0,
+          onSelect: (i) => setState(() => _visual = i == 1),
         ),
         const SizedBox(height: AppSpacing.sm),
         if (_visual) _bracketView() else ..._listView(),

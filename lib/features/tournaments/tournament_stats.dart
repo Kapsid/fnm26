@@ -244,17 +244,10 @@ class _LeaderboardState extends State<_Leaderboard> {
         ),
         const SizedBox(height: AppSpacing.xs),
         if (boards.length > 1)
-          SegmentedButton<int>(
-            showSelectedIcon: false,
-            style: SegmentedButton.styleFrom(
-              visualDensity: VisualDensity.compact,
-            ),
-            segments: [
-              for (var i = 0; i < boards.length; i++)
-                ButtonSegment(value: i, label: Text(boards[i].label)),
-            ],
-            selected: {tab},
-            onSelectionChanged: (s) => setState(() => _tab = s.first),
+          AppSegmentedControl(
+            tabs: [for (final b in boards) SegmentTab(b.label)],
+            selected: tab,
+            onSelect: (i) => setState(() => _tab = i),
           ),
         const SizedBox(height: AppSpacing.sm),
         AppCard(

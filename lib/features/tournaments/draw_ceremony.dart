@@ -322,27 +322,14 @@ class DrawCeremonyState extends State<DrawCeremony> {
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.marginMobile,
         ),
-        child: SegmentedButton<_DrawGrain>(
-          showSelectedIcon: false,
-          style: SegmentedButton.styleFrom(
-            visualDensity: VisualDensity.compact,
-          ),
-          segments: [
-            ButtonSegment(
-              value: _DrawGrain.ball,
-              label: Text(l.tourSharedBall),
-            ),
-            ButtonSegment(
-              value: _DrawGrain.pot,
-              label: Text(l.tourSharedPot),
-            ),
-            ButtonSegment(
-              value: _DrawGrain.all,
-              label: Text(l.tourSharedAll),
-            ),
+        child: AppSegmentedControl(
+          tabs: [
+            SegmentTab(l.tourSharedBall),
+            SegmentTab(l.tourSharedPot),
+            SegmentTab(l.tourSharedAll),
           ],
-          selected: {_grain},
-          onSelectionChanged: (s) => setState(() => _grain = s.first),
+          selected: _grain.index,
+          onSelect: (i) => setState(() => _grain = _DrawGrain.values[i]),
         ),
       ),
       const SizedBox(height: AppSpacing.xs),

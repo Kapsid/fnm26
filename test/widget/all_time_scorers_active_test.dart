@@ -163,7 +163,7 @@ void main() {
       await pumpAt(tester, statsTab(topGames: records, topCups: records));
 
       expect(
-        find.byType(SegmentedButton<int>),
+        find.byType(AppSegmentedControl),
         findsOneWidget,
         reason: 'all three boards should be on offer',
       );
@@ -180,7 +180,7 @@ void main() {
         await tester.tap(
           find
               .descendant(
-                of: find.byType(SegmentedButton<int>),
+                of: find.byType(AppSegmentedControl),
                 matching: find.byType(Text),
               )
               .at(segment),
@@ -215,7 +215,7 @@ void main() {
         await tester.tap(
           find
               .descendant(
-                of: find.byType(SegmentedButton<bool>),
+                of: find.byType(AppSegmentedControl),
                 matching: find.byType(Text),
               )
               .at(1),

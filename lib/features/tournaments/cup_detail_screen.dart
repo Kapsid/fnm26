@@ -107,10 +107,7 @@ class CupDetailScreen extends ConsumerWidget {
             style: AppTypography.labelMedium.copyWith(color: accent),
           ),
           centerTitle: true,
-          bottom: AppSegmentedTabBar(
-            tabs: _cupTabs(l),
-            selectedColor: themed ? accent : null,
-          ),
+          bottom: AppSegmentedTabBar(tabs: _cupTabs(l)),
         ),
         body: dataAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -1341,15 +1338,14 @@ class _ScorersState extends State<_Scorers> {
       children: [
         Padding(
           padding: const EdgeInsets.all(AppSpacing.marginMobile),
-          child: SegmentedButton<int>(
-            segments: [
-              ButtonSegment(value: 0, label: Text(l.tourCupSegQualifying)),
-              ButtonSegment(value: 1, label: Text(l.tourCupSegFinals)),
-              ButtonSegment(value: 2, label: Text(l.tourCupSegAllTime)),
+          child: AppSegmentedControl(
+            tabs: [
+              SegmentTab(l.tourCupSegQualifying),
+              SegmentTab(l.tourCupSegFinals),
+              SegmentTab(l.tourCupSegAllTime),
             ],
-            selected: {_tab},
-            showSelectedIcon: false,
-            onSelectionChanged: (s) => setState(() => _tab = s.first),
+            selected: _tab,
+            onSelect: (i) => setState(() => _tab = i),
           ),
         ),
         if (showAllTime)
@@ -1524,19 +1520,10 @@ class _HistoryState extends State<_History> {
         if (comps.length > 1)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.md),
-            child: SegmentedButton<String>(
-              showSelectedIcon: false,
-              segments: [
-                for (final c in comps)
-                  ButtonSegment(
-                    value: c,
-                    label: Text(
-                      competitionLabel(l, c),
-                    ),
-                  ),
-              ],
-              selected: {selected!},
-              onSelectionChanged: (s) => setState(() => _competition = s.first),
+            child: AppSegmentedControl(
+              tabs: [for (final c in comps) SegmentTab(competitionLabel(l, c))],
+              selected: comps.indexOf(selected!),
+              onSelect: (i) => setState(() => _competition = comps[i]),
             ),
           ),
 

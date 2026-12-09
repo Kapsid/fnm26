@@ -22,7 +22,6 @@ class CupDetailView extends ConsumerWidget {
     // Once the opening ceremony has run, the WC takes on the host's colours.
     final host = ref.watch(wcHostThemeProvider(careerId)).valueOrNull;
     final themed = host?.active ?? false;
-    final accent = themed ? host!.accent : AppColors.primary;
     return DefaultTabController(
       // See CupDetailScreen: initialIndex is read once, before the data lands.
       key: ValueKey(liveTab),
@@ -31,10 +30,7 @@ class CupDetailView extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TabletTabBar(
-            selectedColor: themed ? accent : null,
-            tabs: _cupTabs(l),
-          ),
+          TabletTabBar(tabs: _cupTabs(l)),
           Expanded(
             child: dataAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
