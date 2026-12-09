@@ -361,6 +361,8 @@ void main() {
     const everyday = {
       // Croatian "puta": times ("deset puta").
       'hr': {'puta'},
+      // Polish "paska": of the bar ("styl paska wyniku"); Finnish slang.
+      'pl': {'paska'},
     };
     final refused = <String>[];
     for (final f in Directory('lib/l10n').listSync()) {
