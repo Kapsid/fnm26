@@ -371,6 +371,7 @@ class DriftPlayerRepository implements PlayerRepository {
       careerId,
       newCareer: newCareerNames,
     );
+    final abroadFrom = await _clubsAbroadFrom(careerId);
     Player finish(
       Player p, {
       int? settledAge,
@@ -388,6 +389,7 @@ class DriftPlayerRepository implements PlayerRepository {
       strength: strength,
       exports: exports,
       avoidReturns: avoidReturns,
+      abroadFrom: abroadFrom,
     );
     return _withLearned(
       await _settledClubs(
@@ -609,6 +611,7 @@ class DriftPlayerRepository implements PlayerRepository {
     final home = await _home(nationId);
     final strength = await _drawsByStrength(careerId);
     final exports = await _exportsByRegion(careerId);
+    final abroadFrom = await _clubsAbroadFrom(careerId);
     Player finish(
       Player p, {
       int? settledAge,
@@ -626,6 +629,7 @@ class DriftPlayerRepository implements PlayerRepository {
       strength: strength,
       exports: exports,
       avoidReturns: avoidReturns,
+      abroadFrom: abroadFrom,
     );
     return _withLearned(
       await _settledClubs(
@@ -768,19 +772,42 @@ class DriftPlayerRepository implements PlayerRepository {
     return from;
   }
 
+  /// The first season (aging year) whose new deals [careerId]'s abroad rule
+  /// covers ([clubAbroadKind]), once known; null for no career or one not
+  /// yet stamped. Only a yes is kept, as for [_clubsSettledFrom].
+  Future<int?> _clubsAbroadFrom(int? careerId) async {
+    if (careerId == null) return null;
+    if (_clubsAbroad[careerId] case final known?) return known;
+    final t = _db.drawsWatched;
+    final first = t.cycle.min();
+    final from =
+        await (_db.selectOnly(t)
+              ..addColumns([first])
+              ..where(
+                t.careerId.equals(careerId) & t.kind.equals(clubAbroadKind),
+              ))
+            .map((r) => r.read(first))
+            .getSingle();
+    if (from != null) _clubsAbroad[careerId] = from;
+    return from;
+  }
+
+  final Map<int, int> _clubsAbroad = {};
+
   @override
   Future<void> settleClubsFrom(int careerId, int fromAging) async {
-    if (await _clubsSettledFrom(careerId) != null) return;
-    await _db
-        .into(_db.drawsWatched)
-        .insert(
-          DrawWatchedRow(
-            careerId: careerId,
-            cycle: fromAging,
-            kind: clubSettledKind,
-          ),
-          mode: InsertMode.insertOrIgnore,
-        );
+    for (final (kind, known) in [
+      (clubSettledKind, await _clubsSettledFrom(careerId)),
+      (clubAbroadKind, await _clubsAbroadFrom(careerId)),
+    ]) {
+      if (known != null) continue;
+      await _db
+          .into(_db.drawsWatched)
+          .insert(
+            DrawWatchedRow(careerId: careerId, cycle: fromAging, kind: kind),
+            mode: InsertMode.insertOrIgnore,
+          );
+    }
   }
 
   /// The last layer of every read: attaches the player's (cosmetic) club and
@@ -817,8 +844,10 @@ class DriftPlayerRepository implements PlayerRepository {
     bool exports = false,
     bool avoidReturns = false,
     int? settledAge,
+    int? abroadFrom,
   }) {
     final clubs = world?.clubWorld ?? ClubWorld.none;
+    final dayOne = world?.packPlayer(p.id);
     var c = ClubService.clubForSeed(
       p,
       saveSeed,
@@ -833,8 +862,24 @@ class DriftPlayerRepository implements PlayerRepository {
       grownFrom: agingYears == null
           ? null
           : PlayerLifecycle.grownFromAge(p.id, p.age, agingYears),
+      abroadFromAge: abroadFrom == null || agingYears == null
+          ? null
+          : p.age - (agingYears - abroadFrom),
+      packDeal: dayOne?.club == null
+          ? null
+          : (
+              deal: ClubService.contractAt(
+                p.id,
+                dayOne!.age,
+                settledAge: settledAge,
+              ).index,
+              abroad: switch (dayOne.clubCountry) {
+                final country? when country.isNotEmpty =>
+                  country.toLowerCase() != homeCode.toLowerCase(),
+                _ => false,
+              },
+            ),
     );
-    final dayOne = world?.packPlayer(p.id);
     if (dayOne != null &&
         dayOne.club != null &&
         ClubService.contractAt(p.id, p.age, settledAge: settledAge).index ==
@@ -1281,6 +1326,7 @@ class DriftPlayerRepository implements PlayerRepository {
       careerId,
       newCareer: newCareerNames,
     );
+    final abroadFrom = await _clubsAbroadFrom(careerId);
     // His age in the first season the 1.1.4 club rule covers, once this
     // season is one of them (see ClubService.contractAt).
     final from = await _clubsSettledFrom(careerId);
@@ -1317,6 +1363,7 @@ class DriftPlayerRepository implements PlayerRepository {
         strength: strength,
         exports: exports,
         avoidReturns: avoidReturns,
+        abroadFrom: abroadFrom,
       );
     }
     if (PlayerLifecycle.isNewgenId(id)) {
@@ -1355,6 +1402,7 @@ class DriftPlayerRepository implements PlayerRepository {
         strength: strength,
         exports: exports,
         avoidReturns: avoidReturns,
+        abroadFrom: abroadFrom,
       );
     }
     // A career on a custom world reads its core players from the world: an
@@ -1414,6 +1462,7 @@ class DriftPlayerRepository implements PlayerRepository {
       strength: strength,
       exports: exports,
       avoidReturns: avoidReturns,
+      abroadFrom: abroadFrom,
     );
   }
 

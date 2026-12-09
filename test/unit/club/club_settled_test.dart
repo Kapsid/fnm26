@@ -213,9 +213,23 @@ void main() {
 
   test('an older save keeps every season it has shown', () async {
     final career = await newCareer();
-    // A career from before the rule: no mark, standing in its sixth season.
+    Future<List<int>> marksOf(String kind) async => [
+      for (final m
+          in await (db.select(db.drawsWatched)..where(
+                (t) => t.careerId.equals(career.id) & t.kind.equals(kind),
+              ))
+              .get())
+        m.cycle,
+    ];
+    // A career created now covers the deals signed from its second season
+    // with the abroad rule, so its first season reads as the nation screens
+    // showed it before it was created.
+    expect(await marksOf(clubAbroadKind), [1]);
+    // A career from before the rules: no marks, standing in its sixth season.
     await (db.delete(db.drawsWatched)..where(
-          (t) => t.careerId.equals(career.id) & t.kind.equals(clubSettledKind),
+          (t) =>
+              t.careerId.equals(career.id) &
+              t.kind.isIn(const [clubSettledKind, clubAbroadKind]),
         ))
         .go();
     await container
@@ -238,13 +252,9 @@ void main() {
         .read(careerRepositoryProvider)
         .updateInGameDate(career.id, DateTime(2036, 3));
     await container.read(careerServiceProvider).settleClubs(career.id);
-    final marks =
-        await (db.select(db.drawsWatched)..where(
-              (t) =>
-                  t.careerId.equals(career.id) & t.kind.equals(clubSettledKind),
-            ))
-            .get();
-    expect([for (final m in marks) m.cycle], [now + 1]);
+    expect(await marksOf(clubSettledKind), [now + 1]);
+    // And the abroad rule with it, from the same season.
+    expect(await marksOf(clubAbroadKind), [now + 1]);
 
     for (final id in ids) {
       final after = await clubsOf(career, id);
