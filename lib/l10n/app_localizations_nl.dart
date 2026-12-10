@@ -22859,6 +22859,43 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String msgSaCupInviteTitle(String cup, int year) {
+    return '$cup $year: een uitnodiging';
+  }
+
+  @override
+  String msgSaCupInviteBody(
+    String nation,
+    String cup,
+    String host,
+    String opener,
+    String draw,
+  ) {
+    return '$nation is als gast uitgenodigd voor de $cup, gespeeld in $host vanaf $opener. Neem de uitnodiging aan of sla haar af vóór de loting op $draw. Zonder antwoord geldt dat als afslaan en neemt een ander land de plaats in. Neem je aan, houd dan de weken van het toernooi vrij: een eigen wedstrijd in die periode kost de plaats.';
+  }
+
+  @override
+  String msgSaCupInviteOffTitle(String cup, String nation) {
+    return '$cup: $nation doet niet mee';
+  }
+
+  @override
+  String msgSaCupInviteLapsedBody(String cup, String nation) {
+    return 'Vóór de loting kwam geen antwoord, dus de uitnodiging voor $nation is vervallen. De $cup heeft een ander land in de plaats uitgenodigd.';
+  }
+
+  @override
+  String msgSaCupInviteWithdrawnBody(String cup, String nation) {
+    return '$nation heeft nu eigen wedstrijden in de weken van de $cup: de uitnodiging wordt ingetrokken en een ander land neemt de plaats in.';
+  }
+
+  @override
+  String get saCupInviteAccepted => 'Uitnodiging aangenomen';
+
+  @override
+  String get saCupInviteDeclined => 'Uitnodiging afgeslagen';
+
+  @override
   String get youthSquadSortPosition => 'Positie';
 
   @override

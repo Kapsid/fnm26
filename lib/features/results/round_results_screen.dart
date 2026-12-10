@@ -88,19 +88,24 @@ Color? roundZoneColor({
 /// for any other round.
 Set<int> roundGuests(RoundResultsView view) {
   final results = view.results;
-  final own = view.nations[view.playerNationId]?.confederation;
-  if (results == null ||
-      own == null ||
-      results.kind != CompetitionKind.continentalFinals) {
+  if (results == null || results.kind != CompetitionKind.continentalFinals) {
     return const {};
   }
-  return SouthAmericaCup.guestsIn(
-    [
-      for (final g in results.groups)
-        for (final s in g.standings) s.nationId,
-    ],
+  // The championship's own confederation, read off its sides rather than
+  // the manager's: his nation may be the guest.
+  final ids = [
+    for (final g in results.groups)
+      for (final s in g.standings) s.nationId,
+  ];
+  final of = SouthAmericaCup.hostConfederationOf(
+    ids,
     (id) => view.nations[id]?.confederation,
-    of: own,
+  );
+  if (of == null) return const {};
+  return SouthAmericaCup.guestsIn(
+    ids,
+    (id) => view.nations[id]?.confederation,
+    of: of,
   );
 }
 

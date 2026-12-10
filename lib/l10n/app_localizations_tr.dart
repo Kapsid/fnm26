@@ -22658,6 +22658,43 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String msgSaCupInviteTitle(String cup, int year) {
+    return '$cup $year: bir davet';
+  }
+
+  @override
+  String msgSaCupInviteBody(
+    String nation,
+    String cup,
+    String host,
+    String opener,
+    String draw,
+  ) {
+    return '$nation, $cup turnuvasına konuk olarak davet edildi; turnuva $opener tarihinden itibaren oynanacak (ev sahibi: $host). $draw tarihindeki kuradan önce kabul edin ya da reddedin. O zamana kadar yanıt gelmezse ret sayılır ve yerini başka bir millî takım alır. Kabul ederseniz turnuva haftalarını boş tutun: bu dönemde kendi maçınız olursa yerinizi kaybedersiniz.';
+  }
+
+  @override
+  String msgSaCupInviteOffTitle(String cup, String nation) {
+    return '$cup: $nation katılmayacak';
+  }
+
+  @override
+  String msgSaCupInviteLapsedBody(String cup, String nation) {
+    return 'Kuraya kadar yanıt gelmedi, bu yüzden $nation için yapılan davet düştü. $cup yerine başka bir millî takımı davet etti.';
+  }
+
+  @override
+  String msgSaCupInviteWithdrawnBody(String cup, String nation) {
+    return '$nation artık $cup haftalarında kendi maçlarına sahip; davet geri çekildi ve yerini başka bir millî takım alıyor.';
+  }
+
+  @override
+  String get saCupInviteAccepted => 'Davet kabul edildi';
+
+  @override
+  String get saCupInviteDeclined => 'Davet reddedildi';
+
+  @override
   String get youthSquadSortPosition => 'Mevki';
 
   @override

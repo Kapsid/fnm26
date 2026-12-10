@@ -22380,6 +22380,43 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String msgSaCupInviteTitle(String cup, int year) {
+    return '$cup $year: คำเชิญ';
+  }
+
+  @override
+  String msgSaCupInviteBody(
+    String nation,
+    String cup,
+    String host,
+    String opener,
+    String draw,
+  ) {
+    return '$nation ได้รับเชิญเข้าร่วม $cup ในฐานะทีมรับเชิญ แข่งที่ $host ตั้งแต่ $opener ตอบรับหรือปฏิเสธก่อนการจับสลากวันที่ $draw หากไม่ตอบภายในเวลานั้นจะถือว่าปฏิเสธ และชาติอื่นจะได้สิทธิ์แทน หากตอบรับ ให้เว้นช่วงสัปดาห์การแข่งขันไว้ หากมีนัดของตัวเองในช่วงนั้นจะเสียสิทธิ์';
+  }
+
+  @override
+  String msgSaCupInviteOffTitle(String cup, String nation) {
+    return '$cup: $nation จะไม่เข้าร่วม';
+  }
+
+  @override
+  String msgSaCupInviteLapsedBody(String cup, String nation) {
+    return 'ไม่มีคำตอบก่อนการจับสลาก คำเชิญของ $nation จึงสิ้นผล และชาติอื่นได้รับเชิญเข้าร่วม $cup แทน';
+  }
+
+  @override
+  String msgSaCupInviteWithdrawnBody(String cup, String nation) {
+    return '$nation มีนัดของตัวเองในช่วงสัปดาห์ของ $cup แล้ว จึงถอนคำเชิญ และชาติอื่นจะได้สิทธิ์แทน';
+  }
+
+  @override
+  String get saCupInviteAccepted => 'ตอบรับคำเชิญแล้ว';
+
+  @override
+  String get saCupInviteDeclined => 'ปฏิเสธคำเชิญแล้ว';
+
+  @override
   String get youthSquadSortPosition => 'ตำแหน่ง';
 
   @override

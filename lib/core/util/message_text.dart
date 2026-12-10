@@ -442,6 +442,11 @@ enum MsgKey {
   msgSaCupNextBody,
   msgSaCupGuestSwapTitle,
   msgSaCupGuestSwapBody,
+  msgSaCupInviteTitle,
+  msgSaCupInviteBody,
+  msgSaCupInviteOffTitle,
+  msgSaCupInviteLapsedBody,
+  msgSaCupInviteWithdrawnBody,
 }
 
 /// The words for one [MsgText], in the language of [l].
@@ -475,6 +480,21 @@ String renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.msgSaCupNextTitle => l.msgSaCupNextTitle(s(0), n(1), n(2)),
     MsgKey.msgSaCupGuestSwapTitle => l.msgSaCupGuestSwapTitle(s(0)),
     MsgKey.msgSaCupGuestSwapBody => l.msgSaCupGuestSwapBody(s(0), s(1), s(2)),
+    // The cycle (argument 2) rides along for the message's buttons only.
+    MsgKey.msgSaCupInviteTitle => l.msgSaCupInviteTitle(s(0), n(1)),
+    MsgKey.msgSaCupInviteBody => l.msgSaCupInviteBody(
+      s(0),
+      s(1),
+      s(2),
+      s(3),
+      s(4),
+    ),
+    MsgKey.msgSaCupInviteOffTitle => l.msgSaCupInviteOffTitle(s(0), s(1)),
+    MsgKey.msgSaCupInviteLapsedBody => l.msgSaCupInviteLapsedBody(s(0), s(1)),
+    MsgKey.msgSaCupInviteWithdrawnBody => l.msgSaCupInviteWithdrawnBody(
+      s(0),
+      s(1),
+    ),
     MsgKey.msgSaCupNextBody => l.msgSaCupNextBody(
       s(0),
       s(1),

@@ -34819,6 +34819,54 @@ abstract class AppLocalizations {
   /// **'{out} cannot take part, with fixtures of their own in the cup’s weeks. {added} invited to the {cup} in their place.'**
   String msgSaCupGuestSwapBody(String out, String added, String cup);
 
+  /// Inbox: the manager's own nation is invited to the South America Cup as a guest, title (cup name, its year).
+  ///
+  /// In en, this message translates to:
+  /// **'{cup} {year}: an invitation for you'**
+  String msgSaCupInviteTitle(String cup, int year);
+
+  /// Inbox: the invitation of the manager's nation to the South America Cup, body: the nation, the cup, its hosts, its opening day and the draw day (the deadline to answer; no answer counts as a decline).
+  ///
+  /// In en, this message translates to:
+  /// **'{nation} are invited to the {cup} as a guest, played in {host} from {opener}. Accept or decline before the draw on {draw}. No answer by then counts as a decline, and another nation takes the place. If you accept, keep the cup’s weeks clear: a fixture of your own in them costs you the place.'**
+  String msgSaCupInviteBody(
+    String nation,
+    String cup,
+    String host,
+    String opener,
+    String draw,
+  );
+
+  /// Inbox: the manager's nation, invited to the South America Cup, will not play it after all, title.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup}: {nation} will not take part'**
+  String msgSaCupInviteOffTitle(String cup, String nation);
+
+  /// Inbox: the manager never answered the South America Cup invitation by the draw, so it counts as declined and another nation is invited.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came by the draw, so the invitation for {nation} lapsed. The {cup} has invited another nation in their place.'**
+  String msgSaCupInviteLapsedBody(String cup, String nation);
+
+  /// Inbox: the manager accepted the South America Cup invitation, but his nation now has fixtures in the cup's weeks, so it is withdrawn and another nation is invited.
+  ///
+  /// In en, this message translates to:
+  /// **'{nation} now have fixtures of their own in the {cup}’s weeks, so the invitation is withdrawn and another nation takes the place.'**
+  String msgSaCupInviteWithdrawnBody(String cup, String nation);
+
+  /// Status under the South America Cup invitation once the manager accepted it.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation accepted'**
+  String get saCupInviteAccepted;
+
+  /// Status under the South America Cup invitation once the manager (or the deadline) declined it.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation declined'**
+  String get saCupInviteDeclined;
+
   /// Youth side squad sort toggle: by position line (GK, DEF, MID, FWD).
   ///
   /// In en, this message translates to:

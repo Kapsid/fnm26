@@ -22832,6 +22832,43 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String msgSaCupInviteTitle(String cup, int year) {
+    return '$cup $year: kutsu';
+  }
+
+  @override
+  String msgSaCupInviteBody(
+    String nation,
+    String cup,
+    String host,
+    String opener,
+    String draw,
+  ) {
+    return '$nation on kutsuttu vieraaksi turnaukseen $cup, joka pelataan alkaen $opener (isäntä: $host). Hyväksy tai hylkää ennen arvontaa $draw. Jos vastausta ei tule siihen mennessä, kutsu katsotaan hylätyksi ja toinen maa saa paikan. Jos hyväksyt, pidä turnauksen viikot vapaina: oma ottelu sillä välin maksaa paikan.';
+  }
+
+  @override
+  String msgSaCupInviteOffTitle(String cup, String nation) {
+    return '$cup: $nation ei osallistu';
+  }
+
+  @override
+  String msgSaCupInviteLapsedBody(String cup, String nation) {
+    return 'Vastausta ei tullut ennen arvontaa, joten kutsu raukesi ($nation). Turnaus $cup kutsui toisen maan tilalle.';
+  }
+
+  @override
+  String msgSaCupInviteWithdrawnBody(String cup, String nation) {
+    return '$nation: omia otteluita turnauksen $cup viikoilla, joten kutsu perutaan ja toinen maa saa paikan.';
+  }
+
+  @override
+  String get saCupInviteAccepted => 'Kutsu hyväksytty';
+
+  @override
+  String get saCupInviteDeclined => 'Kutsu hylätty';
+
+  @override
   String get youthSquadSortPosition => 'Pelipaikka';
 
   @override

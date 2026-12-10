@@ -182,6 +182,48 @@ void main() {
       expect(again, isNot(contains(manager)));
     });
 
+    test("the manager's nation is a candidate like any other; one that "
+        'could never be invited changes nothing', () {
+      final allowed = SouthAmericaCup.guestConfederations(2030, biennial: true);
+      final best = [
+        for (final n in nations)
+          if (allowed.contains(n.confederation)) n,
+      ]..sort((a, b) => a.ranking.compareTo(b.ranking));
+      final pool = {for (final n in best.take(12)) n.id};
+      for (final seed in [1, 2, 3, 77, 4242]) {
+        final open = guestsFor(seed, 2030);
+        // Outside the pool (a European side, a South American one, a weak
+        // one): leaving it out, as the draw's day does, picks the same six.
+        for (final name in ['England', 'Brazil', 'Fiji']) {
+          final id = nations.firstWhere((n) => n.name == name).id;
+          expect(pool, isNot(contains(id)));
+          expect(guestsFor(seed, 2030, excluded: {id}), open);
+        }
+      }
+      // In the pool, some seeds invite it and some do not: the same odds as
+      // any side there.
+      final japan = nations.firstWhere((n) => n.name == 'Japan').id;
+      expect(pool, contains(japan));
+      final invited = [
+        for (var seed = 1; seed <= 40; seed++)
+          if (guestsFor(seed, 2030).contains(japan)) seed,
+      ];
+      expect(invited, isNotEmpty);
+      expect(invited.length, lessThan(40));
+    });
+
+    test("a field's championship: the South America Cup's wherever a "
+        'South American side is in it, else its one confederation', () {
+      Confederation? of(List<String> names) =>
+          SouthAmericaCup.hostConfederationOf([
+            for (final n in names) nations.firstWhere((x) => x.name == n).id,
+          ], (id) => confOf[id]);
+      expect(of(['Japan', 'Brazil', 'Senegal', 'Iran']), sa);
+      expect(of(['Japan', 'Brazil', 'Chile', 'Iran']), sa);
+      expect(of(['Japan', 'Iran', 'South Korea']), Confederation.asia);
+      expect(of(const []), isNull);
+    });
+
     test('a world short of free sides fills from any other confederation', () {
       final allowed = SouthAmericaCup.guestConfederations(2030, biennial: true);
       final busy = {
@@ -618,7 +660,9 @@ void main() {
       return out;
     }
 
-    void expectSixteen(_Edition e, String why) {
+    /// [hears]: whether the manager is told of the cup (his confederation's
+    /// own); a manager of another whose nation is not invited is not.
+    void expectSixteen(_Edition e, String why, {bool hears = true}) {
       expect(e.marked, isTrue, reason: why);
       expect(e.sizes, [4, 4, 4, 4], reason: why);
       expect(e.announced, hasLength(6), reason: why);
@@ -637,6 +681,11 @@ void main() {
       ];
       expect(out, hasLength(added.length), reason: why);
       expect(out.length, lessThanOrEqualTo(2), reason: why);
+      if (!hears) {
+        expect(e.message, isNull, reason: why);
+        expect(e.swap, isNull, reason: why);
+        return;
+      }
       if (out.isEmpty) {
         expect(e.swap, isNull, reason: why);
       } else {
@@ -689,7 +738,7 @@ void main() {
               expect(e.swap, isNull);
               continue;
             }
-            expectSixteen(e, 'cycle $i');
+            expectSixteen(e, 'cycle $i', hears: name == 'Brazil');
           }
         },
         timeout: const Timeout(Duration(minutes: 10)),

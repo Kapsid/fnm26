@@ -23179,6 +23179,43 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
+  String msgSaCupInviteTitle(String cup, int year) {
+    return '$cup $year: pozvánka';
+  }
+
+  @override
+  String msgSaCupInviteBody(
+    String nation,
+    String cup,
+    String host,
+    String opener,
+    String draw,
+  ) {
+    return 'Reprezentácia $nation je pozvaná na $cup ako hosť; turnaj sa hrá od $opener (usporiadateľ: $host). Prijmite alebo odmietnite pred žrebom $draw. Bez odpovede dovtedy to platí ako odmietnutie a miesto dostane iná reprezentácia. Ak prijmete, nechajte týždne turnaja voľné: vlastný zápas v tom čase vás pripraví o miesto.';
+  }
+
+  @override
+  String msgSaCupInviteOffTitle(String cup, String nation) {
+    return '$cup: $nation sa nezúčastní';
+  }
+
+  @override
+  String msgSaCupInviteLapsedBody(String cup, String nation) {
+    return 'Do žrebu neprišla odpoveď, pozvánka pre reprezentáciu $nation prepadla. Na $cup bola namiesto nej pozvaná iná reprezentácia.';
+  }
+
+  @override
+  String msgSaCupInviteWithdrawnBody(String cup, String nation) {
+    return 'Reprezentácia $nation má teraz v týždňoch turnaja $cup vlastné zápasy, pozvánka sa ruší a miesto dostane iná reprezentácia.';
+  }
+
+  @override
+  String get saCupInviteAccepted => 'Pozvánka prijatá';
+
+  @override
+  String get saCupInviteDeclined => 'Pozvánka odmietnutá';
+
+  @override
   String get youthSquadSortPosition => 'Pozícia';
 
   @override

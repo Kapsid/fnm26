@@ -22693,6 +22693,43 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String msgSaCupInviteTitle(String cup, int year) {
+    return '$cup $year: meghívás';
+  }
+
+  @override
+  String msgSaCupInviteBody(
+    String nation,
+    String cup,
+    String host,
+    String opener,
+    String draw,
+  ) {
+    return '$nation vendégként meghívást kapott a(z) $cup tornára, amely $opener napján kezdődik (házigazda: $host). Fogadja el vagy utasítsa el a sorsolás ($draw) előtt. Ha addig nem válaszol, az elutasításnak számít, és egy másik válogatott kapja a helyet. Ha elfogadja, tartsa szabadon a torna heteit: ha ebben az időben saját mérkőzése van, elveszíti a helyet.';
+  }
+
+  @override
+  String msgSaCupInviteOffTitle(String cup, String nation) {
+    return '$cup: $nation nem vesz részt';
+  }
+
+  @override
+  String msgSaCupInviteLapsedBody(String cup, String nation) {
+    return 'A sorsolásig nem érkezett válasz, így $nation meghívása lejárt. A(z) $cup helyette egy másik válogatottat hívott meg.';
+  }
+
+  @override
+  String msgSaCupInviteWithdrawnBody(String cup, String nation) {
+    return '$nation csapatának most saját mérkőzései vannak a(z) $cup heteiben, ezért a meghívást visszavonják, és egy másik válogatott kapja a helyet.';
+  }
+
+  @override
+  String get saCupInviteAccepted => 'Meghívás elfogadva';
+
+  @override
+  String get saCupInviteDeclined => 'Meghívás elutasítva';
+
+  @override
   String get youthSquadSortPosition => 'Poszt';
 
   @override

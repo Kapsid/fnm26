@@ -22016,6 +22016,43 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String msgSaCupInviteTitle(String cup, int year) {
+    return '$cup $year: 초청장';
+  }
+
+  @override
+  String msgSaCupInviteBody(
+    String nation,
+    String cup,
+    String host,
+    String opener,
+    String draw,
+  ) {
+    return '$nation이(가) 초청국으로 $cup에 초대되었습니다. 대회는 $opener부터 $host에서 열립니다. $draw 조 추첨 전까지 수락 또는 거절하세요. 그때까지 답이 없으면 거절로 간주되며 다른 나라가 자리를 대신합니다. 수락하면 대회 기간을 비워 두세요. 그 기간에 자체 경기가 있으면 자리를 잃습니다.';
+  }
+
+  @override
+  String msgSaCupInviteOffTitle(String cup, String nation) {
+    return '$cup: $nation 불참';
+  }
+
+  @override
+  String msgSaCupInviteLapsedBody(String cup, String nation) {
+    return '조 추첨까지 답이 없어 $nation에 대한 초청이 만료되었습니다. 대신 다른 나라가 $cup에 초청되었습니다.';
+  }
+
+  @override
+  String msgSaCupInviteWithdrawnBody(String cup, String nation) {
+    return '$nation에 $cup 기간 중 자체 경기가 생겨 초청이 철회되었고, 다른 나라가 자리를 대신합니다.';
+  }
+
+  @override
+  String get saCupInviteAccepted => '초청 수락함';
+
+  @override
+  String get saCupInviteDeclined => '초청 거절함';
+
+  @override
   String get youthSquadSortPosition => '포지션';
 
   @override

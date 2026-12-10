@@ -22873,6 +22873,43 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String msgSaCupInviteTitle(String cup, int year) {
+    return '$cup $year: μια πρόσκληση';
+  }
+
+  @override
+  String msgSaCupInviteBody(
+    String nation,
+    String cup,
+    String host,
+    String opener,
+    String draw,
+  ) {
+    return 'Η εθνική $nation προσκαλείται στο $cup ως φιλοξενούμενη· διεξάγεται από $opener (διοργανώτρια: $host). Αποδεχτείτε ή απορρίψτε πριν από την κλήρωση της $draw. Χωρίς απάντηση ως τότε, θεωρείται άρνηση και τη θέση παίρνει άλλη εθνική. Αν αποδεχτείτε, κρατήστε ελεύθερες τις εβδομάδες του τουρνουά: δικός σας αγώνας εκείνες τις μέρες θα σας κοστίσει τη θέση.';
+  }
+
+  @override
+  String msgSaCupInviteOffTitle(String cup, String nation) {
+    return '$cup: η $nation δεν θα συμμετάσχει';
+  }
+
+  @override
+  String msgSaCupInviteLapsedBody(String cup, String nation) {
+    return 'Δεν δόθηκε απάντηση ως την κλήρωση, οπότε η πρόσκληση της $nation έληξε. Το $cup προσκάλεσε άλλη εθνική στη θέση της.';
+  }
+
+  @override
+  String msgSaCupInviteWithdrawnBody(String cup, String nation) {
+    return 'Η $nation έχει πλέον δικούς της αγώνες στις εβδομάδες του $cup, οπότε η πρόσκληση αποσύρεται και τη θέση παίρνει άλλη εθνική.';
+  }
+
+  @override
+  String get saCupInviteAccepted => 'Η πρόσκληση έγινε δεκτή';
+
+  @override
+  String get saCupInviteDeclined => 'Η πρόσκληση απορρίφθηκε';
+
+  @override
   String get youthSquadSortPosition => 'Θέση';
 
   @override

@@ -278,20 +278,26 @@ class HubData {
   final Set<int> groupUndecided;
 
   /// The invited guests in [group] when it is the manager's continental
-  /// finals group (the South America Cup's, see [SouthAmericaCup]): tagged
-  /// in the hub's table. Empty for any other table.
+  /// finals group (the South America Cup's, see [SouthAmericaCup]), his own
+  /// nation among them when it is the guest: tagged in the hub's table.
+  /// Empty for any other table.
   Set<int> get groupGuests {
     final g = group;
-    final own = nations[career.nationId]?.confederation;
-    if (g == null ||
-        own == null ||
-        g.kind != CompetitionKind.continentalFinals) {
+    if (g == null || g.kind != CompetitionKind.continentalFinals) {
       return const {};
     }
-    return SouthAmericaCup.guestsIn(
-      [for (final s in g.standings) s.nationId],
+    // The championship's own confederation, read off the group's sides
+    // rather than the manager's: his nation may be the guest.
+    final ids = [for (final s in g.standings) s.nationId];
+    final of = SouthAmericaCup.hostConfederationOf(
+      ids,
       (id) => nations[id]?.confederation,
-      of: own,
+    );
+    if (of == null) return const {};
+    return SouthAmericaCup.guestsIn(
+      ids,
+      (id) => nations[id]?.confederation,
+      of: of,
     );
   }
 

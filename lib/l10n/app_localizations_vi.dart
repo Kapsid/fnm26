@@ -22594,6 +22594,43 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String msgSaCupInviteTitle(String cup, int year) {
+    return '$cup $year: một lời mời';
+  }
+
+  @override
+  String msgSaCupInviteBody(
+    String nation,
+    String cup,
+    String host,
+    String opener,
+    String draw,
+  ) {
+    return '$nation được mời dự $cup với tư cách khách mời, diễn ra tại $host từ $opener. Hãy nhận lời hoặc từ chối trước lễ bốc thăm ngày $draw. Nếu đến lúc đó chưa trả lời, coi như từ chối và một đội khác sẽ thế chỗ. Nếu nhận lời, hãy để trống các tuần diễn ra giải: một trận của riêng đội trong thời gian đó sẽ khiến đội mất suất.';
+  }
+
+  @override
+  String msgSaCupInviteOffTitle(String cup, String nation) {
+    return '$cup: $nation sẽ không tham dự';
+  }
+
+  @override
+  String msgSaCupInviteLapsedBody(String cup, String nation) {
+    return 'Không có câu trả lời trước lễ bốc thăm nên lời mời dành cho $nation đã hết hiệu lực. Một đội khác đã được mời dự $cup thay thế.';
+  }
+
+  @override
+  String msgSaCupInviteWithdrawnBody(String cup, String nation) {
+    return '$nation giờ có trận đấu riêng trong các tuần diễn ra $cup, nên lời mời bị rút lại và một đội khác sẽ thế chỗ.';
+  }
+
+  @override
+  String get saCupInviteAccepted => 'Đã nhận lời';
+
+  @override
+  String get saCupInviteDeclined => 'Đã từ chối';
+
+  @override
   String get youthSquadSortPosition => 'Vị trí';
 
   @override

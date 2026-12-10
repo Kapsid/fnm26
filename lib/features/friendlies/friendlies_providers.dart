@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/friendly_invites.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
+import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/domain/services/competition/warm_ups.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
@@ -425,6 +426,33 @@ Future<Set<(int, int)>> _finalsWindows(
       ? null
       : await _undrawnContinentalStart(comp, career, conf);
   if (start != null) blocked.add((start.year, start.month));
+
+  // The South America Cup, for a manager whose nation is invited and has
+  // not declined (see [SouthAmericaCup.invitation]): a friendly in its weeks
+  // would cost him the place, so none is offered there before its draw.
+  if (conf != SouthAmericaCup.confederation &&
+      !await comp.hasTournament(
+        career.id,
+        CompetitionKind.continentalFinals,
+        confederation: SouthAmericaCup.confederation,
+      )) {
+    final answer = await SouthAmericaCup.invitation(
+      comp,
+      career.id,
+      career.cyclePointer,
+      career.nationId,
+    );
+    if (answer != null && answer != InviteAnswer.declined) {
+      final span = SouthAmericaCup.busySpan(wcYear);
+      for (
+        var m = DateTime(span.from.year, span.from.month);
+        !m.isAfter(span.until);
+        m = DateTime(m.year, m.month + 1)
+      ) {
+        blocked.add((m.year, m.month));
+      }
+    }
+  }
   return blocked;
 }
 

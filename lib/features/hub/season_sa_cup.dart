@@ -11,9 +11,10 @@ part of 'hub_providers.dart';
 extension SeasonSouthAmericaCup on SeasonService {
   /// The day of the South America Cup's draw that a step of the clock from
   /// [career]'s date to [target] would pass over, or null. Only for a
-  /// manager of the confederation: its draw ceremony and base camp are his
+  /// manager of the confederation (its draw ceremony and base camp are his
   /// next events, and he must see them on the day rather than at his next
-  /// match.
+  /// match) or one whose nation is invited and has not declined (his answer
+  /// is due that day, and once in, the cup's matches are his next).
   Future<DateTime?> _southAmericaCupDrawStopBefore(
     Career career,
     DateTime target,
@@ -26,7 +27,15 @@ extension SeasonSouthAmericaCup on SeasonService {
       SeasonService.finalsYear(career.cyclePointer),
     );
     if (!career.inGameDate.isBefore(day) || !target.isAfter(day)) return null;
-    if (await _managerConfederation(career.id) != conf) return null;
+    if (await _managerConfederation(career.id) != conf) {
+      final answer = await SouthAmericaCup.invitation(
+        _comp,
+        career.id,
+        career.cyclePointer,
+        career.nationId,
+      );
+      if (answer == null || answer == InviteAnswer.declined) return null;
+    }
     final drawn = await _comp.hasTournament(
       career.id,
       CompetitionKind.continentalFinals,
@@ -113,6 +122,49 @@ extension SeasonSouthAmericaCup on SeasonService {
       field.ids,
       (id) => nations[id]?.confederation,
     );
+    String name(int id) => nations[id]?.name ?? _l.msgANation;
+    // The manager's own nation invited: no answer by the draw is a
+    // decline; one accepted but since tied up in the cup's weeks is
+    // replaced like any guest. Either way he is told.
+    final me = career.nationId;
+    if (announced.contains(me)) {
+      final answer = await SouthAmericaCup.invitation(
+        _comp,
+        careerId,
+        cycle,
+        me,
+      );
+      if (answer == InviteAnswer.pending) {
+        await _comp.markDrawWatched(
+          careerId,
+          cycle,
+          SouthAmericaCup.declinedKind,
+        );
+      }
+      if (answer != InviteAnswer.declined && !drawn.contains(me)) {
+        final lapsed = answer == InviteAnswer.pending;
+        await _comp.addTextMessage(
+          l: _l,
+          careerId: careerId,
+          dedupKey: 'saCupInviteOff:$cycle',
+          category: 'draw',
+          title: MsgText(MsgKey.msgSaCupInviteOffTitle, [
+            MsgComp(cont.name),
+            name(me),
+          ]),
+          body: MsgText(
+            lapsed
+                ? MsgKey.msgSaCupInviteLapsedBody
+                : MsgKey.msgSaCupInviteWithdrawnBody,
+            [MsgComp(cont.name), name(me)],
+          ),
+          year: career.inGameDate.year,
+        );
+      }
+    }
+    // The guest list's changes are news to the confederation's manager
+    // only.
+    if (nations[me]?.confederation != conf) return;
     final out = [
       for (final g in announced)
         if (!drawn.contains(g)) g,
@@ -122,7 +174,6 @@ extension SeasonSouthAmericaCup on SeasonService {
         if (drawn.contains(g) && !announced.contains(g)) g,
     ];
     if (out.isEmpty || added.isEmpty) return;
-    String name(int id) => nations[id]?.name ?? _l.msgANation;
     await _comp.addTextMessage(
       l: _l,
       careerId: careerId,
@@ -142,7 +193,10 @@ extension SeasonSouthAmericaCup on SeasonService {
   /// [SouthAmericaCup]) once, well before its draw: its invited guests are
   /// chosen here, off the ranking the cycle opened on, and recorded
   /// ([SouthAmericaCup.guestsKind]) so the draw on 15 April invites the
-  /// sides the inbox named; the manager hears its format, dates, hosts and
+  /// sides the inbox named. The manager's own nation is a candidate like
+  /// any other: invited, he is asked to accept or decline before the draw
+  /// (see [SouthAmericaCup.invitation]). Only a manager of the
+  /// confederation, or one invited, hears its format, dates, hosts and
   /// guests. Nothing for a cycle without the mark, nor once its draw day is
   /// reached (a save that comes to it late is drawn at once, as before).
   Future<void> _announceSouthAmericaCup(int careerId) async {
@@ -181,6 +235,7 @@ extension SeasonSouthAmericaCup on SeasonService {
       nations: nations,
       rankById: rankById,
       memberCount: members.length,
+      inviteManager: true,
     );
     await _comp.markDrawWatched(
       careerId,
@@ -196,6 +251,10 @@ extension SeasonSouthAmericaCup on SeasonService {
     // A world without the sides to fill the field (a custom world) plays
     // the members alone, as before: nothing new to announce.
     if (members.length + guests.length != SouthAmericaCup.size) return;
+    // News for the confederation's manager, and for one whose nation is
+    // invited: nobody else's.
+    final invited = guests.contains(career.nationId);
+    if (nations[career.nationId]?.confederation != conf && !invited) return;
     String name(int id) => nations[id]?.name ?? _l.msgANation;
     final hostPart = hosts.isEmpty
         ? _l.msgAHostNation
@@ -222,6 +281,29 @@ extension SeasonSouthAmericaCup on SeasonService {
       ]),
       year: career.inGameDate.year,
     );
+    if (!invited) return;
+    // The invitation itself, its answer asked for by the draw. The cycle
+    // rides along as an argument the words never read: it is how the
+    // message's buttons know which edition they answer.
+    await _comp.addTextMessage(
+      l: _l,
+      careerId: careerId,
+      dedupKey: 'saCupInvite:$cycle',
+      category: SouthAmericaCup.inviteCategory,
+      title: MsgText(MsgKey.msgSaCupInviteTitle, [
+        MsgComp(cont.name),
+        wcYear - 2,
+        cycle,
+      ]),
+      body: MsgText(MsgKey.msgSaCupInviteBody, [
+        name(career.nationId),
+        MsgComp(cont.name),
+        hostPart,
+        MsgDate(SouthAmericaCup.opener(wcYear)),
+        MsgDate(SouthAmericaCup.drawDay(wcYear)),
+      ]),
+      year: career.inGameDate.year,
+    );
   }
 
   /// The confederation's members, best ranked first by [rankById].
@@ -239,12 +321,21 @@ extension SeasonSouthAmericaCup on SeasonService {
   /// The guests to invite to [career]'s cycle's cup (see
   /// [SouthAmericaCup.guests]): [keep] first (the guests the announcement
   /// named that are still free), then as many more as the field needs.
+  ///
+  /// The manager's own nation is a candidate only where [inviteManager]
+  /// (the announcement, which asks him), and is kept only where
+  /// [keepManager] (he accepted); a guest chosen on the draw's day is never
+  /// his, with no time left to ask. Excluded, it is left out of the pool
+  /// before it is drawn from, so a career whose nation could never be
+  /// invited picks exactly the guests it always did.
   Future<List<int>> _southAmericaCupGuests({
     required Career career,
     required Map<int, Nation> nations,
     required Map<int, int> rankById,
     required int memberCount,
     List<int> keep = const [],
+    bool inviteManager = false,
+    bool keepManager = false,
   }) async {
     final cycle = career.cyclePointer;
     final wcYear = SeasonService.finalsYear(cycle);
@@ -260,7 +351,7 @@ extension SeasonSouthAmericaCup on SeasonService {
     final kept = [
       for (final id in keep)
         if (!busy.contains(id) &&
-            id != career.nationId &&
+            (id != career.nationId || keepManager) &&
             nations[id] != null &&
             nations[id]!.confederation != SouthAmericaCup.confederation)
           id,
@@ -281,7 +372,7 @@ extension SeasonSouthAmericaCup on SeasonService {
         biennial: biennial,
       ),
       busy: busy,
-      excluded: {career.nationId, ...kept},
+      excluded: {if (!inviteManager) career.nationId, ...kept},
       count: count - kept.length,
       seed: career.rngSeed ^ (cycle * 0x3C1) ^ 0x5A0C,
     );
@@ -312,12 +403,19 @@ extension SeasonSouthAmericaCup on SeasonService {
       career.id,
       career.cyclePointer,
     );
+    final answer = await SouthAmericaCup.invitation(
+      _comp,
+      career.id,
+      career.cyclePointer,
+      career.nationId,
+    );
     final guests = await _southAmericaCupGuests(
       career: career,
       nations: nations,
       rankById: rankById,
       memberCount: members.length,
       keep: announced ?? const [],
+      keepManager: answer == InviteAnswer.accepted,
     );
     final field = SouthAmericaCup.field(
       hosts: hosts,

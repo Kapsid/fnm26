@@ -22647,6 +22647,43 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String msgSaCupInviteTitle(String cup, int year) {
+    return '$cup $year: आपके लिए निमंत्रण';
+  }
+
+  @override
+  String msgSaCupInviteBody(
+    String nation,
+    String cup,
+    String host,
+    String opener,
+    String draw,
+  ) {
+    return '$nation को मेहमान के रूप में $cup में आमंत्रित किया गया है, जो $opener से $host में खेला जाएगा। $draw के ड्रॉ से पहले स्वीकार या अस्वीकार करें। तब तक जवाब न मिलने पर इसे अस्वीकार माना जाएगा और कोई दूसरा राष्ट्र जगह लेगा। स्वीकार करें तो टूर्नामेंट के हफ़्ते खाली रखें: उस दौरान आपका अपना कोई मैच होने पर जगह चली जाएगी।';
+  }
+
+  @override
+  String msgSaCupInviteOffTitle(String cup, String nation) {
+    return '$cup: $nation भाग नहीं लेगा';
+  }
+
+  @override
+  String msgSaCupInviteLapsedBody(String cup, String nation) {
+    return 'ड्रॉ तक कोई जवाब नहीं मिला, इसलिए $nation का निमंत्रण रद्द हो गया। उसकी जगह दूसरे राष्ट्र को $cup में आमंत्रित किया गया।';
+  }
+
+  @override
+  String msgSaCupInviteWithdrawnBody(String cup, String nation) {
+    return '$nation के अब $cup के हफ़्तों में अपने मैच हैं, इसलिए निमंत्रण वापस लिया गया और कोई दूसरा राष्ट्र जगह लेगा।';
+  }
+
+  @override
+  String get saCupInviteAccepted => 'निमंत्रण स्वीकार किया';
+
+  @override
+  String get saCupInviteDeclined => 'निमंत्रण अस्वीकार किया';
+
+  @override
   String get youthSquadSortPosition => 'पोज़िशन';
 
   @override

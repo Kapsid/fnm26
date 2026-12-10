@@ -17,6 +17,7 @@ import 'package:fnm/domain/services/world_managers/manager_news.dart';
 import 'package:fnm/features/messages/manager_changes_report.dart';
 import 'package:fnm/features/messages/poach_actions.dart';
 import 'package:fnm/features/messages/poty_card.dart';
+import 'package:fnm/features/messages/sa_cup_invite_actions.dart';
 import 'package:fnm/features/messages/squad_dev_report.dart';
 import 'package:fnm/features/messages/transfer_report.dart';
 import 'package:fnm/features/nations/career_nations_providers.dart';
@@ -60,6 +61,7 @@ import 'package:go_router/go_router.dart';
         icon: Icons.person_search_rounded,
         color: AppColors.warning,
       ),
+      'saCupInvite' => (icon: Icons.mail_rounded, color: AppColors.primary),
       'cycle' => (icon: Icons.flag_rounded, color: AppColors.primary),
       'transfer' => (icon: Icons.swap_horiz_rounded, color: AppColors.primary),
       'manager' => (icon: Icons.badge_outlined, color: AppColors.primary),
@@ -240,6 +242,12 @@ class MessageSheet extends StatelessWidget {
               if (_careerId(context) case final careerId?)
                 if (poachPlayerIdOf(message.spec) case final playerId?)
                   PoachActions(careerId: careerId, playerId: playerId),
+            // The manager's nation invited to the South America Cup: accept
+            // or decline while the draw is still to come (see
+            // [SaCupInviteActions]).
+            if (saCupInviteCycleOf(message.spec) case final cycle?)
+              if (_careerId(context) case final careerId?)
+                SaCupInviteActions(careerId: careerId, cycle: cycle),
             // The youth coach's trim: the way to the pool he trimmed.
             if (youthCutLevelOf(message.spec) case final level?)
               if (_careerId(context) case final careerId?) ...[

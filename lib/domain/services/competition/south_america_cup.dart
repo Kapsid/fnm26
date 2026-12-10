@@ -26,16 +26,21 @@ import 'package:fnm/domain/services/competition/continental_cups.dart';
 ///   of five. The guests are strong nations of the confederations with no
 ///   championship of their own that summer ([guestConfederations]): free
 ///   of every fixture across the cup's weeks, never a South American side
-///   (the hosts are always members, so they are never counted twice), never
-///   the manager's own nation. Chosen deterministically from the save seed,
-///   the cycle and the ranking (see [guests]).
+///   (the hosts are always members, so they are never counted twice). The
+///   manager's own nation is a candidate like any other: invited, he is
+///   asked to accept or decline ([acceptedKind], [declinedKind]) before the
+///   draw, no answer by then counting as a decline; a decline, or a clash
+///   with his own fixtures in the cup's weeks, gives his place to the next
+///   free side. Chosen deterministically from the save seed, the cycle and
+///   the ranking (see [guests]).
 /// * **Announced.** Every edition is announced in the inbox at the first
 ///   step of its cycle, long before the draw: its format, field, hosts,
-///   dates and guests. The guests are chosen then, off the ranking the
-///   cycle opened on, and recorded ([guestsKind]); the draw invites them,
-///   replacing only one tied up in the cup's weeks since. An edition never
-///   announced (a save that reached the draw day first) chooses them on
-///   the day, off that day's ranking.
+///   dates and guests. Only a manager of the confederation, or one whose
+///   nation is invited, hears of it. The guests are chosen then, off the
+///   ranking the cycle opened on, and recorded ([guestsKind]); the draw
+///   invites them, replacing only one tied up in the cup's weeks since. An
+///   edition never announced (a save that reached the draw day first)
+///   chooses them on the day, off that day's ranking.
 /// * **Always sixteen.** Every cycle from the mark on plays the sixteen:
 ///   the field falls back to the members alone only in a world without
 ///   the free sides to fill it (a custom world).
@@ -253,6 +258,70 @@ abstract final class SouthAmericaCup {
     return null;
   }
 
+  /// The inbox category of the invitation sent to a manager whose nation is
+  /// one of the guests; its message carries the accept and decline buttons.
+  static const String inviteCategory = 'saCupInvite';
+
+  /// The manager's answer to his nation's invitation, stamped per cycle
+  /// (`draws_watched`): accepted, or declined (by him, or by the draw for
+  /// want of an answer).
+  static const String acceptedKind = 'saCupInviteYes1';
+  static const String declinedKind = 'saCupInviteNo1';
+
+  /// Where the invitation of career [careerId]'s manager, leading
+  /// [nationId], stands in [cycle]: null when his nation was not invited.
+  static Future<InviteAnswer?> invitation(
+    CompetitionRepository comp,
+    int careerId,
+    int cycle,
+    int nationId,
+  ) async {
+    final guests = await announcedGuests(comp, careerId, cycle);
+    if (guests == null || !guests.contains(nationId)) return null;
+    if (await comp.hasWatchedDraw(careerId, cycle, declinedKind)) {
+      return InviteAnswer.declined;
+    }
+    if (await comp.hasWatchedDraw(careerId, cycle, acceptedKind)) {
+      return InviteAnswer.accepted;
+    }
+    return InviteAnswer.pending;
+  }
+
+  /// Records the manager's answer to his nation's invitation to [cycle]'s
+  /// edition: read by the draw, which keeps his nation only on an accept.
+  static Future<void> answerInvitation(
+    CompetitionRepository comp,
+    int careerId,
+    int cycle, {
+    required bool accept,
+  }) => comp.markDrawWatched(
+    careerId,
+    cycle,
+    accept ? acceptedKind : declinedKind,
+  );
+
+  /// The confederation whose continental championship [field] (all of it,
+  /// or one group of it) is. Only this cup invites guests, and never a
+  /// South American one, so a field with a South American side in it is
+  /// this cup's; any other is its one confederation's (the most common, for
+  /// safety).
+  static Confederation? hostConfederationOf(
+    Iterable<int> field,
+    Confederation? Function(int id) confederationOf,
+  ) {
+    final count = <Confederation, int>{};
+    for (final id in field) {
+      final c = confederationOf(id);
+      if (c == confederation) return c;
+      if (c != null) count[c] = (count[c] ?? 0) + 1;
+    }
+    Confederation? best;
+    for (final e in count.entries) {
+      if (best == null || e.value > count[best]!) best = e.key;
+    }
+    return best;
+  }
+
   /// The invited guests of a drawn edition of [of]'s championship (this
   /// cup's by default): every side of [field] from outside it. Read off the
   /// field itself, so an edition drawn before its guests were recorded
@@ -266,3 +335,7 @@ abstract final class SouthAmericaCup {
       if (confederationOf(id) case final c? when c != of) id,
   };
 }
+
+/// The manager's answer to his nation's invitation to the South America Cup
+/// (see [SouthAmericaCup.invitation]).
+enum InviteAnswer { pending, accepted, declined }
