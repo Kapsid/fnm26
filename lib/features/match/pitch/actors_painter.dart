@@ -406,11 +406,32 @@ class ActorsPainter extends CustomPainter {
       projection.toScreenOpen(line.x, PitchDims.width),
       paint,
     );
+    // The flag's red at both ends, by the touchlines: the assistant's
+    // flag laid along the line, flat and thin.
+    paint.color = offsideAccentColor.withValues(alpha: line.alpha);
+    for (final (a, b) in const [
+      (0.0, offsideAccentLength),
+      (PitchDims.width - offsideAccentLength, PitchDims.width),
+    ]) {
+      canvas.drawLine(
+        projection.toScreenOpen(line.x, a),
+        projection.toScreenOpen(line.x, b),
+        paint,
+      );
+    }
   }
 
-  /// The offside line's colour: a cool blue, clear of the grass, the
-  /// lines and either card.
-  static const Color offsideLineColor = Color(0xFF6CC6F2);
+  /// The offside line's colour: the assistant's flag yellow, a lemon
+  /// brighter and greener than the yellow card's gold (the callout's
+  /// `kYellowCardColor`), clear of the grass and the white lines.
+  static const Color offsideLineColor = Color(0xFFFFEA1F);
+
+  /// The flag's red, at the line's two ends (see [offsideAccentLength]).
+  static const Color offsideAccentColor = Color(0xFFE0262B);
+
+  /// How far in from each touchline the line is drawn in the flag's red,
+  /// in metres.
+  static const double offsideAccentLength = 3;
 
   /// The offside flags in the script, in time order, each to the next cut
   /// after it (or the hold's end).

@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "{competition} kurası",
   "scheduleDrawCeremony": "Kura töreni",
   "scheduleNoDraws": "Yaklaşan kura yok",
+  "scheduleFinalsOpen": "Katılım henüz belli değil",
+  "scheduleFinalsQualified": "Katılım kesin",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{Kadro bildirimi bugün kapanıyor} =1{Kadro bildirimi yarın kapanıyor} other{Kadro bildirimi {count} gün içinde kapanıyor}}",
   "hubNextWindowLabel": "{month}: {count, plural, =1{1 maç daha} other{{count} maç daha}}",
   "careerManagerAge": "Yaş",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Ayrıntılar için dokunun",
   "hubBanHowAccumulation": "üçüncü sarı kartını gördü ({competition})",
   "hubBanHowAccumulationPlain": "üçüncü sarı kartını gördü",
-  "hubBanBodyReason": "{name} {how} ve {matches, plural, =1{bir maç} other{{matches} maç}} ceza aldı."
+  "hubBanBodyReason": "{name} {how} ve {matches, plural, =1{bir maç} other{{matches} maç}} ceza aldı.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} millî takım",
+  "msgSaCupNextBody": "{cup}, {opener} tarihinden itibaren {host} ev sahipliğinde oynanır: konfederasyonun {members} millî takımı ve {guests} davetli konuk, dörder takımlı {groups} grupta; her gruptan ilk iki takım çeyrek finale çıkar. Kura çekimi {draw} tarihinde. Davetliler: {list}.",
+  "tourGuestTag": "DAVETLİ",
+  "tourLegendGuests": "DAVETLİ: başka bir konfederasyondan davet edildi",
+  "msgSaCupGuestSwapTitle": "{cup}: davetli listesi değişiyor",
+  "msgSaCupGuestSwapBody": "{out}, turnuva haftalarında kendi maçları olduğu için katılamıyor. Yerine {cup} için davet edilen: {added}.",
+  "youthSquadSortPosition": "Mevki",
+  "youthSquadSortQuality": "Kalite",
+  "youthSquadTopProspectsLegend": "Tahmini potansiyele göre en iyi 3 genç",
+  "youthSquadTopProspectTip": "En iyi genç, potansiyel {stars}/5 (gözlemci tahmini)"
 }

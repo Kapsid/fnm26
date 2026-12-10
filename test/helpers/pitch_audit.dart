@@ -455,12 +455,24 @@ class PitchAudit {
             toD > PitchDims.length + 2.5) {
           fail(shot.t0, 'goal not in the net: ${shot.to} h $crossH');
         }
-        // It lies there until the kick-off.
-        final after = s.ballPhases.indexOf(shot) + 1;
-        if (after < s.ballPhases.length) {
-          final rest = s.ballPhases[after];
-          if (rest is! FlightPhase || !rest.resting && rest.t0 < w.end - 1e-6) {
+        // It stays in the net until the kick-off: on into it, dropping
+        // and rolling there (see `_Shot._inNet`), never out of it.
+        for (
+          var i = s.ballPhases.indexOf(shot) + 1;
+          i < s.ballPhases.length;
+          i++
+        ) {
+          final rest = s.ballPhases[i];
+          if (rest.t0 >= w.end - 1e-6) break;
+          final inNet =
+              rest is FlightPhase &&
+              rest.toActor == null &&
+              depth(rest.to, dir) > PitchDims.length &&
+              lat(rest.to, dir).abs() < PitchDims.goalHalfWidth &&
+              rest.toHeight < PitchDims.crossbarHeight;
+          if (!inNet) {
             fail(shot.t1, 'the ball leaves the net before the kick-off');
+            break;
           }
         }
         final restart = s.cuts.any((r) => (r - w.end).abs() < 1e-6);
@@ -694,14 +706,16 @@ class PitchAudit {
     final all = flights(w.start, _until(w));
     for (final f in all) {
       if (f.fromActor != ti) continue;
-      // A ball merely set down on the spot is not the kick.
+      // A ball merely set down on the spot is not the kick (on the pitch,
+      // or a stride's touch onto a corner's arc by the man who fetched it).
       final onPitch =
           f.to.x > 1 &&
           f.to.x < PitchDims.length - 1 &&
           f.to.y > 0 &&
           f.to.y < PitchDims.width;
+      final setDown = f.from.distanceTo(f.to) < 1.5;
       if (f.toActor == null &&
-          onPitch &&
+          (onPitch || setDown) &&
           all.any(
             (g) => g.t0 > f.t0 && g.fromActor == ti && g.from == f.to,
           )) {
@@ -846,8 +860,17 @@ class PitchAudit {
   /// A corner: his ball from the arc.
   FlightPhase? _cornerKick(StagedWindow w, SetPieceMoment sp) {
     final cdir = dirOf(sp.teamNationId, w.start);
-    for (final f in flights(w.start, _until(w))) {
+    final all = flights(w.start, _until(w));
+    for (final f in all) {
+      // The man who fetched the ball setting it down on the arc first.
+      final setDown =
+          f.toActor == null &&
+          f.from.distanceTo(f.to) < 1.5 &&
+          all.any(
+            (g) => g.t0 > f.t0 && g.fromActor == f.fromActor && g.from == f.to,
+          );
       if (f.fromActor == idx(sp.takerId) &&
+          !setDown &&
           depth(f.from, cdir) > PitchDims.length - 1.5 &&
           lat(f.from, cdir).abs() > 32.5) {
         return f;

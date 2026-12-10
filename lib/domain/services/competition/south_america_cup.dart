@@ -28,7 +28,17 @@ import 'package:fnm/domain/services/competition/continental_cups.dart';
 ///   of every fixture across the cup's weeks, never a South American side
 ///   (the hosts are always members, so they are never counted twice), never
 ///   the manager's own nation. Chosen deterministically from the save seed,
-///   the cycle and the ranking on the day of the draw (see [guests]).
+///   the cycle and the ranking (see [guests]).
+/// * **Announced.** Every edition is announced in the inbox at the first
+///   step of its cycle, long before the draw: its format, field, hosts,
+///   dates and guests. The guests are chosen then, off the ranking the
+///   cycle opened on, and recorded ([guestsKind]); the draw invites them,
+///   replacing only one tied up in the cup's weeks since. An edition never
+///   announced (a save that reached the draw day first) chooses them on
+///   the day, off that day's ranking.
+/// * **Always sixteen.** Every cycle from the mark on plays the sixteen:
+///   the field falls back to the members alone only in a world without
+///   the free sides to fill it (a custom world).
 ///
 /// A cycle without the marker keeps the old shape: drawn with its calendar,
 /// the ten members in two groups of five.
@@ -202,4 +212,57 @@ abstract final class SouthAmericaCup {
 
   /// How many guests a confederation of [memberCount] needs to fill [size].
   static int guestCount(int memberCount) => (size - memberCount).clamp(0, size);
+
+  /// The groups of the field: four.
+  static const int groupCount = size ~/ groupSize;
+
+  /// The prefix of the per-cycle record of the guests invited when the
+  /// edition is announced (`draws_watched`, see [guestsKind]).
+  static const String guestsPrefix = 'saCupGuests1:';
+
+  /// The record of [guestIds] invited to [cycle]'s edition: stamped once,
+  /// at the announcement, so the draw invites the sides the inbox named.
+  static String guestsKind(int cycle, List<int> guestIds) =>
+      '$guestsPrefix$cycle:${guestIds.join(',')}';
+
+  /// The guests a [guestsKind] record of [cycle] names, or null when
+  /// [kind] is no such record.
+  static List<int>? parseGuests(String kind, int cycle) {
+    final head = '$guestsPrefix$cycle:';
+    if (!kind.startsWith(head)) return null;
+    final rest = kind.substring(head.length);
+    if (rest.isEmpty) return const [];
+    final ids = [for (final p in rest.split(',')) int.tryParse(p)];
+    if (ids.any((id) => id == null)) return null;
+    return [for (final id in ids) id!];
+  }
+
+  /// The guests announced for career [careerId]'s [cycle], in the order
+  /// they were invited; null when that edition was never announced (a cup
+  /// drawn before announcements were made, or one not announced yet).
+  static Future<List<int>?> announcedGuests(
+    CompetitionRepository comp,
+    int careerId,
+    int cycle,
+  ) async {
+    for (final row in await comp.watchedKindsWithPrefix(guestsPrefix)) {
+      if (row.careerId != careerId) continue;
+      final ids = parseGuests(row.kind, cycle);
+      if (ids != null) return ids;
+    }
+    return null;
+  }
+
+  /// The invited guests of a drawn edition of [of]'s championship (this
+  /// cup's by default): every side of [field] from outside it. Read off the
+  /// field itself, so an edition drawn before its guests were recorded
+  /// marks them all the same, and a championship with no guests marks none.
+  static Set<int> guestsIn(
+    Iterable<int> field,
+    Confederation? Function(int id) confederationOf, {
+    Confederation of = confederation,
+  }) => {
+    for (final id in field)
+      if (confederationOf(id) case final c? when c != of) id,
+  };
 }

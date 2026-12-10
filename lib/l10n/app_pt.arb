@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "Sorteio: {competition}",
   "scheduleDrawCeremony": "Cerimônia do sorteio",
   "scheduleNoDraws": "Nenhum sorteio por vir",
+  "scheduleFinalsOpen": "Qualificação ainda em aberto",
+  "scheduleFinalsQualified": "Qualificado",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{A convocação fecha hoje} =1{A convocação fecha amanhã} other{A convocação fecha em {count} dias}}",
   "hubNextWindowLabel": "{month}: {count, plural, =1{mais 1 jogo} other{mais {count} jogos}}",
   "careerManagerAge": "Idade",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Toque para detalhes",
   "hubBanHowAccumulation": "recebeu o terceiro amarelo ({competition})",
   "hubBanHowAccumulationPlain": "recebeu o terceiro amarelo",
-  "hubBanBodyReason": "{name} {how} e está suspenso por {matches, plural, =1{um jogo} other{{matches} jogos}}."
+  "hubBanBodyReason": "{name} {how} e está suspenso por {matches, plural, =1{um jogo} other{{matches} jogos}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} seleções",
+  "msgSaCupNextBody": "A {cup} é disputada em {host} a partir de {opener}: as {members} seleções da confederação e {guests} convidados, em {groups} grupos de quatro, os dois primeiros de cada grupo para as quartas de final. O sorteio é em {draw}. Convidados: {list}.",
+  "tourGuestTag": "CONVIDADO",
+  "tourLegendGuests": "CONVIDADO: convidado de outra confederação",
+  "msgSaCupGuestSwapTitle": "{cup}: a lista de convidados muda",
+  "msgSaCupGuestSwapBody": "{out} não pode participar, com jogos próprios nas semanas do torneio. {added}, convidado para a {cup} em seu lugar.",
+  "youthSquadSortPosition": "Posição",
+  "youthSquadSortQuality": "Qualidade",
+  "youthSquadTopProspectsLegend": "Os 3 maiores talentos pelo potencial estimado",
+  "youthSquadTopProspectTip": "Grande talento, potencial {stars}/5 (avaliação do olheiro)"
 }

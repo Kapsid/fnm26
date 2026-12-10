@@ -614,6 +614,11 @@ abstract final class StoryLayer {
   @visibleForTesting
   static void Function(double t)? debugOnKeeperError;
 
+  /// Told of every take-on the quiet play stages (see `_maybeDribble`): the
+  /// screen second it starts, the man on the ball and the man he takes on.
+  @visibleForTesting
+  static void Function(double t, int dribblerId, int markerId)? debugOnDribble;
+
   static void _report(Object error, StackTrace stack) {
     final hook = onStagingError;
     if (hook != null) {

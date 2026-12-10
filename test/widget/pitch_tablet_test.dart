@@ -435,14 +435,12 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('a tablet that never chose is asked, and Pitch lands in the '
-      'pitch layout', (tester) async {
+  testWidgets('a tablet that never chose opens on the pitch layout, '
+      'unasked', (tester) async {
+    // Owner, 2026-12-09: the default is the 2D pitch.
     await _open(tester, null, kTabletSize);
     expect(tester.takeException(), isNull);
     expect(find.byKey(MatchScreen.tabletLayoutKey), findsOneWidget);
-    expect(find.byType(MatchViewChooser), findsOneWidget);
-    expect(find.byType(PitchMatchView), findsNothing);
-    await tester.tap(find.byKey(MatchViewChooser.pitchKey));
     await tester.pump();
     for (
       var i = 0;

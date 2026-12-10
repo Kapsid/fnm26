@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "Auslosung: {competition}",
   "scheduleDrawCeremony": "Auslosungszeremonie",
   "scheduleNoDraws": "Keine anstehenden Auslosungen",
+  "scheduleFinalsOpen": "Qualifikation noch offen",
+  "scheduleFinalsQualified": "Qualifiziert",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{Nominierung endet heute} =1{Nominierung endet morgen} other{Nominierung endet in {count} Tagen}}",
   "hubNextWindowLabel": "{month}: {count, plural, =1{noch 1 Spiel} other{noch {count} Spiele}}",
   "careerManagerAge": "Alter",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Für Details antippen",
   "hubBanHowAccumulation": "sah seine dritte Gelbe Karte ({competition})",
   "hubBanHowAccumulationPlain": "sah seine dritte Gelbe Karte",
-  "hubBanBodyReason": "{name} {how} und ist für {matches, plural, =1{ein Spiel} other{{matches} Spiele}} gesperrt."
+  "hubBanBodyReason": "{name} {how} und ist für {matches, plural, =1{ein Spiel} other{{matches} Spiele}} gesperrt.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} Nationen",
+  "msgSaCupNextBody": "Der {cup} wird ab dem {opener} in {host} gespielt: die {members} Nationen des Verbands und {guests} eingeladene Gäste, in {groups} Vierergruppen, die ersten zwei jeder Gruppe ins Viertelfinale. Die Auslosung ist am {draw}. Eingeladen: {list}.",
+  "tourGuestTag": "GAST",
+  "tourLegendGuests": "GAST: aus einem anderen Kontinentalverband eingeladen",
+  "msgSaCupGuestSwapTitle": "{cup}: Die Gästeliste ändert sich",
+  "msgSaCupGuestSwapBody": "{out} kann nicht teilnehmen, mit eigenen Spielen in den Wochen des Turniers. {added} an seiner Stelle zum {cup} eingeladen.",
+  "youthSquadSortPosition": "Position",
+  "youthSquadSortQuality": "Qualität",
+  "youthSquadTopProspectsLegend": "Top-3-Talente nach geschätztem Potenzial",
+  "youthSquadTopProspectTip": "Top-Talent, Potenzial {stars}/5 (Einschätzung des Scouts)"
 }

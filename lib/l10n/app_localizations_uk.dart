@@ -18871,6 +18871,17 @@ class AppLocalizationsUk extends AppLocalizations {
   String get scheduleNoDraws => 'Немає майбутніх жеребкувань';
 
   @override
+  String get scheduleFinalsOpen => 'Відбір ще не вирішено';
+
+  @override
+  String get scheduleFinalsQualified => 'Путівку здобуто';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -23040,5 +23051,55 @@ class AppLocalizationsUk extends AppLocalizations {
       one: '$matches матч',
     );
     return '$name $how і дискваліфікований на $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count збірних';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup пройде в $host з $opener: $members збірних конфедерації та $guests запрошених гостей, $groups групи по чотири команди, по дві найкращі з кожної виходять до чвертьфіналу. Жеребкування: $draw. Запрошені: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'ГІСТЬ';
+
+  @override
+  String get tourLegendGuests => 'ГІСТЬ: запрошений з іншої конфедерації';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: список гостей змінюється';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out не може взяти участь: у збірної свої матчі в дні турніру. Замість неї на $cup запрошено: $added.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Позиція';
+
+  @override
+  String get youthSquadSortQuality => 'Якість';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 найкращі таланти за оцінкою потенціалу';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Найкращий талант, потенціал $stars/5 (оцінка скаута)';
   }
 }

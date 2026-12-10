@@ -8,10 +8,17 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
+import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/finals_participation.dart';
+import 'package:fnm/domain/services/competition/finals_placeholder.dart';
+import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/match_schedule.dart';
 import 'package:fnm/domain/services/competition/tournament_calendar.dart';
+import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/draw_reveal.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
+import 'package:fnm/features/hub/objective_providers.dart';
 
 /// The cycle's fixtures for the player's nation, folded into schedule blocks.
 typedef ScheduleData = ({
@@ -112,4 +119,177 @@ scheduleGroupNamesProvider = FutureProvider.autoDispose
     .family<Map<int, String>, int>((ref, careerId) async {
       await ref.watch(hubDataProvider(careerId).future);
       return ref.watch(competitionRepositoryProvider).groupNames(careerId);
+    });
+
+/// A finals of the cycle the nation may still play in, with no fixture of
+/// its own in it yet: the calendar's placeholder (see [FinalsPlaceholder]).
+typedef ScheduleFinals = ({
+  /// Null for the World Championship, else the continental championship's
+  /// confederation.
+  Confederation? confederation,
+  int year,
+  DateTime from,
+  DateTime until,
+
+  /// The nation's place is already won (a host, a side drawn in early, a
+  /// championship the whole confederation plays); else still to be decided.
+  bool qualified,
+
+  /// The hosts, the lead first, for the host banner; empty when unknown.
+  List<int> hostIds,
+});
+
+/// The cycle's finals the nation may still reach but has no fixture of yet,
+/// in date order: the World Championship and its own continental
+/// championship (the edition under way). Gone once the nation's fixtures in
+/// it exist, once it is drawn without the nation, once the nation's run is
+/// over, or once it is played.
+///
+/// Awaits [hubDataProvider] as [scheduleProvider] does, so a sim step or a
+/// draw refreshes it.
+final AutoDisposeFutureProviderFamily<List<ScheduleFinals>, int>
+scheduleFinalsProvider = FutureProvider.autoDispose
+    .family<List<ScheduleFinals>, int>((ref, careerId) async {
+      final hub = await ref.watch(hubDataProvider(careerId).future);
+      if (hub == null) return const [];
+      final comp = ref.watch(competitionRepositoryProvider);
+      final career = hub.career;
+      final nationId = career.nationId;
+      final cycle = career.cyclePointer;
+      final wcYear = CareerService.worldCupYear(cycle);
+      final today = career.inGameDate;
+      final nations = hub.nations.values.toList();
+      final fixtures = await comp.cycleFixturesForNation(careerId, nationId);
+      final out = <ScheduleFinals>[];
+
+      // The World Championship.
+      final world = FinalsPlaceholder.span(
+        FinalsPlaceholder.worldOpener(wcYear),
+        TournamentCalendar.worldChampionship,
+      );
+      final inWorld = fixtures.any(
+        (f) => FinalsRounds.worldChampionship.contains(f.round),
+      );
+      if (!inWorld && !world.until.isBefore(today)) {
+        final drawn = await comp.hasFinals(careerId);
+        final run = drawn
+            ? null
+            : await worldRun(
+                comp: comp,
+                careerId: careerId,
+                nationId: nationId,
+                fixtures: fixtures,
+                cycle: cycle,
+              );
+        final over =
+            run == null ||
+            run.over ||
+            await comp.worldChampion(careerId) != null;
+        if (FinalsPlaceholder.shows(
+          inField: inWorld,
+          drawnWithout: drawn,
+          over: over,
+          until: world.until,
+          today: today,
+        )) {
+          final hosts = WorldCupHosts.hostsFor(
+            year: wcYear,
+            nations: nations,
+            seed: career.rngSeed,
+          );
+          out.add((
+            confederation: null,
+            year: wcYear,
+            from: world.from,
+            until: world.until,
+            qualified: hosts.contains(nationId) || (run?.ordinal ?? 0) >= 2,
+            hostIds: hosts,
+          ));
+        }
+      }
+
+      // The nation's own continental championship, the edition under way.
+      final conf = hub.nations[nationId]?.confederation;
+      final cup = conf == null ? null : ContinentalCups.byConfederation[conf];
+      if (conf != null && cup != null) {
+        final biennial =
+            ContinentalBiennial.twoEditions(conf) &&
+            await ContinentalBiennial.isOn(comp, careerId, cycle);
+        final current = await ContinentalBiennial.current(
+          comp,
+          careerId,
+          cycle,
+          wcYear,
+          conf,
+          cup.name,
+        );
+        final span = FinalsPlaceholder.span(
+          ContinentalBiennial.opener(
+            conf,
+            wcYear,
+            current.edition,
+            cup.month,
+            biennial: biennial,
+          ),
+          TournamentCalendar.templateFor(
+            groups: cup.size ~/ cup.groupSize,
+            groupSize: cup.groupSize,
+          ),
+        );
+        // This edition's finals only: a biennial cycle's first edition is
+        // long played by the time the second is the one under way.
+        bool thisEdition(Fixture f) =>
+            FinalsRounds.continental.contains(f.round) &&
+            f.date.year == span.from.year;
+        final inCup = fixtures.any(thisEdition);
+        if (!inCup &&
+            !span.until.isBefore(today) &&
+            !await comp.hasHonour(careerId, cup.name, current.year)) {
+          final drawn = (await comp.fixturesByRound(
+            careerId,
+            'CGROUP',
+            kind: CompetitionKind.continentalFinals,
+            confederation: conf,
+          )).any(thisEdition);
+          // The run is read for the first edition only: the second's would
+          // be read off the first's finals.
+          final run = drawn || current.edition > 0
+              ? null
+              : await continentalRun(
+                  comp: comp,
+                  careerId: careerId,
+                  nationId: nationId,
+                  confederation: conf,
+                  fixtures: fixtures,
+                  cycle: cycle,
+                );
+          if (FinalsPlaceholder.shows(
+            inField: inCup,
+            drawnWithout: drawn,
+            over: run?.over ?? false,
+            until: span.until,
+            today: today,
+          )) {
+            final hosts = WorldCupHosts.continentalHostsFor(
+              confederation: conf,
+              cycle: cycle,
+              seed: career.rngSeed,
+              nations: nations,
+            );
+            out.add((
+              confederation: conf,
+              year: current.year,
+              from: span.from,
+              until: span.until,
+              qualified:
+                  !cup.qualifying ||
+                  hosts.contains(nationId) ||
+                  (run?.ordinal ?? 0) >= 2,
+              hostIds: hosts,
+            ));
+          }
+        }
+      }
+      out.sort((a, b) => a.from.compareTo(b.from));
+      return out;
     });

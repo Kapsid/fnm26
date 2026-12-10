@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "Arvonta: {competition}",
   "scheduleDrawCeremony": "Arvontaseremonia",
   "scheduleNoDraws": "Ei tulevia arvontoja",
+  "scheduleFinalsOpen": "Karsinta vielä kesken",
+  "scheduleFinalsQualified": "Paikka varmistettu",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{Valinnat sulkeutuvat tänään} =1{Valinnat sulkeutuvat huomenna} other{Valinnat sulkeutuvat {count} päivän päästä}}",
   "hubNextWindowLabel": "{month}: {count, plural, =1{vielä 1 ottelu} other{vielä {count} ottelua}}",
   "careerManagerAge": "Ikä",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Napauta nähdäksesi tiedot",
   "hubBanHowAccumulation": "sai kolmannen keltaisen korttinsa ({competition})",
   "hubBanHowAccumulationPlain": "sai kolmannen keltaisen korttinsa",
-  "hubBanBodyReason": "{name} {how} ja on pelikiellossa {matches, plural, =1{yhden ottelun} other{{matches} ottelua}}."
+  "hubBanBodyReason": "{name} {how} ja on pelikiellossa {matches, plural, =1{yhden ottelun} other{{matches} ottelua}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} maata",
+  "msgSaCupNextBody": "{cup} pelataan maassa {host} alkaen {opener}: liiton {members} maata ja {guests} kutsuvierasta, {groups} neljän joukkueen lohkossa, joista kaksi parasta etenee puolivälieriin. Arvonta on {draw}. Kutsutut: {list}.",
+  "tourGuestTag": "VIERAS",
+  "tourLegendGuests": "VIERAS: kutsuttu toisesta maanosaliitosta",
+  "msgSaCupGuestSwapTitle": "{cup}: vieraslista muuttuu",
+  "msgSaCupGuestSwapBody": "{out} ei voi osallistua, sillä sillä on omia otteluita turnauksen viikoilla. {added} kutsuttu turnaukseen {cup} tilalle.",
+  "youthSquadSortPosition": "Pelipaikka",
+  "youthSquadSortQuality": "Laatu",
+  "youthSquadTopProspectsLegend": "3 parasta lupausta arvioidun potentiaalin mukaan",
+  "youthSquadTopProspectTip": "Huippulupaus, potentiaali {stars}/5 (kykyjenetsijän arvio)"
 }

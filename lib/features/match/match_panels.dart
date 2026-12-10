@@ -592,9 +592,9 @@ class MatchStatsPanel extends StatelessWidget {
             style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
           ),
           const SizedBox(height: AppSpacing.sm),
-          _ratingsBlock(homeCode, homeNationId),
+          _ratingsBlock(context, homeCode, homeNationId),
           const SizedBox(height: AppSpacing.md),
-          _ratingsBlock(awayCode, null),
+          _ratingsBlock(context, awayCode, null),
         ],
       ],
     );
@@ -619,7 +619,7 @@ class MatchStatsPanel extends StatelessWidget {
 
   /// A team's players and their match marks, best first. [teamId] is the home
   /// nation id for the home block, or null for the away block.
-  Widget _ratingsBlock(String teamCode, int? teamId) {
+  Widget _ratingsBlock(BuildContext context, String teamCode, int? teamId) {
     // The away side's id is not held here: read it off its own marks.
     final nationId =
         teamId ??
@@ -653,7 +653,8 @@ class MatchStatsPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            nationCodeLabel(teamCode),
+            // A youth side's code keeps its level, as every row's.
+            matchSideCode(context, nationCodeLabel(teamCode)),
             style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -1633,9 +1634,9 @@ class _ShootoutStrip extends StatelessWidget {
               ),
             ),
           const SizedBox(height: AppSpacing.xs),
-          _kicks(homeCode, homeKicks, d),
+          _kicks(context, homeCode, homeKicks, d),
           const SizedBox(height: 2),
-          _kicks(awayCode, awayKicks, d),
+          _kicks(context, awayCode, awayKicks, d),
           if (lastName != null && lastScored != null) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(
@@ -1664,13 +1665,23 @@ class _ShootoutStrip extends StatelessWidget {
     );
   }
 
-  Widget _kicks(String code, List<bool> kicks, BroadcastDress? d) => Row(
+  Widget _kicks(
+    BuildContext context,
+    String code,
+    List<bool> kicks,
+    BroadcastDress? d,
+  ) => Row(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
       SizedBox(
-        width: d == null ? 34 : 44,
+        // A youth side's code keeps its level ("CZE U-21"): room for it.
+        width:
+            (d == null ? 34 : 44) +
+            (MatchTeamLevel.of(context) == TeamLevel.senior ? 0 : 34),
         child: Text(
-          nationCodeLabel(code),
+          matchSideCode(context, nationCodeLabel(code)),
+          maxLines: 1,
+          softWrap: false,
           style: d?.text(12) ?? AppTypography.labelSmall,
           textAlign: TextAlign.center,
         ),

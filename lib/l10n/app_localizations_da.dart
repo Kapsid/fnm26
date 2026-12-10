@@ -18544,6 +18544,17 @@ class AppLocalizationsDa extends AppLocalizations {
   String get scheduleNoDraws => 'Ingen kommende lodtrækninger';
 
   @override
+  String get scheduleFinalsOpen => 'Kvalifikationen er stadig åben';
+
+  @override
+  String get scheduleFinalsQualified => 'Kvalificeret';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22696,5 +22707,55 @@ class AppLocalizationsDa extends AppLocalizations {
       one: 'én kamp',
     );
     return '$name $how og er udelukket i $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count nationer';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup spilles i $host fra $opener: konføderationens $members nationer og $guests inviterede gæster, i $groups grupper med fire, de to bedste fra hver gruppe til kvartfinalerne. Lodtrækningen er $draw. Inviteret: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'GÆST';
+
+  @override
+  String get tourLegendGuests => 'GÆST: inviteret fra en anden konføderation';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: gæstelisten ændres';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out kan ikke deltage med egne kampe i turneringens uger. $added inviteret til $cup i stedet.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Position';
+
+  @override
+  String get youthSquadSortQuality => 'Kvalitet';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'Top 3-talenter efter vurderet potentiale';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Toptalent, potentiale $stars/5 (spejderens vurdering)';
   }
 }

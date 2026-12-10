@@ -18714,6 +18714,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scheduleNoDraws => 'Aucun tirage à venir';
 
   @override
+  String get scheduleFinalsOpen => 'Qualification encore ouverte';
+
+  @override
+  String get scheduleFinalsQualified => 'Qualifié';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22893,5 +22904,55 @@ class AppLocalizationsFr extends AppLocalizations {
       one: 'un match',
     );
     return '$name $how et est suspendu pour $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year : $count nations';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return 'La $cup se joue en $host à partir du $opener : les $members nations de la confédération et $guests invités, en $groups groupes de quatre, les deux premiers de chaque groupe en quarts de finale. Le tirage a lieu le $draw. Invités : $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'INVITÉ';
+
+  @override
+  String get tourLegendGuests => 'INVITÉ : invité d’une autre confédération';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup : la liste des invités change';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out ne peut pas participer, avec ses propres matchs pendant la compétition. $added invité à la $cup à sa place.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Poste';
+
+  @override
+  String get youthSquadSortQuality => 'Qualité';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'Les 3 meilleurs espoirs selon le potentiel estimé';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Grand espoir, potentiel $stars/5 (avis du recruteur)';
   }
 }

@@ -25,6 +25,9 @@ const double _crossOdds = 0.95;
 /// on: a dribble before he looks for the pass.
 const double _dribbleOdds = 0.22;
 
+/// How near an opponent has to be for a man to take him on, in metres.
+const double _dribbleReach = 9;
+
 /// The height a cross is met at, and a header cleared from.
 const double _headerHeight = 1.7;
 
@@ -290,15 +293,17 @@ extension _OpenPlay on _Builder {
     if (!attacker || _namedAhead(t, to)) return 1;
     var near = double.infinity;
     Offset2? at;
+    _Agent? marker;
     for (final o in agents) {
       if (!o.present || o.side == to.side || o.walkStart != null) continue;
       final d = o.pos.distanceTo(to.pos);
       if (d < near) {
         near = d;
         at = o.pos;
+        marker = o;
       }
     }
-    if (at == null || near > 9) return 1;
+    if (at == null || marker == null || near > _dribbleReach) return 1;
     if (rng.nextDouble() >= _dribbleOdds) return 1;
     final rel = at - to.pos;
     final minute = pacer.matchAt(_Builder._dur(t)).minute;
@@ -312,6 +317,7 @@ extension _OpenPlay on _Builder {
         : (across > 0 ? 1.0 : -1.0);
     dribbleUntil = t + 1.1 + 0.5 * rng.nextDouble();
     dribbler = to.index;
+    StoryLayer.debugOnDribble?.call(t, to.id, marker.id);
     return 1.9;
   }
 

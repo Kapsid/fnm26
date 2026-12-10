@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "Tragerea la sorți: {competition}",
   "scheduleDrawCeremony": "Ceremonia tragerii la sorți",
   "scheduleNoDraws": "Nicio tragere la sorți în curând",
+  "scheduleFinalsOpen": "Calificarea încă deschisă",
+  "scheduleFinalsQualified": "Calificată",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{Convocările se închid azi} =1{Convocările se închid mâine} few{Convocările se închid în {count} zile} other{Convocările se închid în {count} de zile}}",
   "hubNextWindowLabel": "{month}: {count, plural, =1{încă 1 meci} few{încă {count} meciuri} other{încă {count} de meciuri}}",
   "careerManagerAge": "Vârstă",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Atinge pentru detalii",
   "hubBanHowAccumulation": "a primit al treilea cartonaș galben ({competition})",
   "hubBanHowAccumulationPlain": "a primit al treilea cartonaș galben",
-  "hubBanBodyReason": "{name} {how} și este suspendat {matches, plural, =1{un meci} few{{matches} meciuri} other{{matches} de meciuri}}."
+  "hubBanBodyReason": "{name} {how} și este suspendat {matches, plural, =1{un meci} few{{matches} meciuri} other{{matches} de meciuri}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} naționale",
+  "msgSaCupNextBody": "{cup} se joacă în {host} începând cu {opener}: cele {members} naționale ale confederației și {guests} invitați, în {groups} grupe de câte patru, primele două din fiecare grupă în sferturi. Tragerea la sorți are loc pe {draw}. Invitați: {list}.",
+  "tourGuestTag": "INVITAT",
+  "tourLegendGuests": "INVITAT: invitat din altă confederație",
+  "msgSaCupGuestSwapTitle": "{cup}: lista invitaților se schimbă",
+  "msgSaCupGuestSwapBody": "{out} nu poate participa, având meciuri proprii în săptămânile turneului. {added}, invitat la {cup} în locul său.",
+  "youthSquadSortPosition": "Post",
+  "youthSquadSortQuality": "Calitate",
+  "youthSquadTopProspectsLegend": "Primele 3 talente după potențialul estimat",
+  "youthSquadTopProspectTip": "Mare talent, potențial {stars}/5 (estimarea scoutului)"
 }

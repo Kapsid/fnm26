@@ -11,6 +11,7 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/bidi.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
@@ -21,6 +22,7 @@ import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/schedule_providers.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart';
+import 'package:fnm/features/tournaments/wc_host_theme.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/app_card.dart';
 import 'package:fnm/shared/widgets/dashed_outline.dart';
@@ -261,11 +263,15 @@ class ScheduleDrawRow extends StatelessWidget {
   const ScheduleDrawRow({
     required this.title,
     required this.subtitle,
+    this.icon = Icons.casino_outlined,
     super.key,
   });
 
   final String title;
   final String subtitle;
+
+  /// The mark where a fixture has its date: the draw's dice by default.
+  final IconData icon;
 
   @override
   Widget build(BuildContext context) {
@@ -279,11 +285,7 @@ class ScheduleDrawRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            const Icon(
-              Icons.casino_outlined,
-              size: 20,
-              color: AppColors.medalGold,
-            ),
+            Icon(icon, size: 20, color: AppColors.medalGold),
             const SizedBox(width: AppSpacing.sm + 4),
             Expanded(
               child: Column(
@@ -318,6 +320,67 @@ class SchedulePendingRow extends StatelessWidget {
           ? l.scheduleKnockoutPending
           : l.scheduleNextRoundPending,
       subtitle: l.scheduleFromDate(AppDate.dayMonth(context, pending.from)),
+    );
+  }
+}
+
+/// A finals the nation may still play in, before it has a fixture in it
+/// ([scheduleFinalsProvider]): the championship's host banner (the header
+/// its own screens wear once it is under way), then its dates and where the
+/// nation stands. Without known hosts, the row alone, named.
+class ScheduleFinalsRow extends StatelessWidget {
+  const ScheduleFinalsRow({
+    required this.finals,
+    required this.nations,
+    super.key,
+  });
+
+  static Key keyOf(ScheduleFinals f) =>
+      Key('schedule.finals.${f.confederation?.name ?? 'world'}.${f.year}');
+
+  final ScheduleFinals finals;
+  final Map<int, Nation> nations;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final conf = finals.confederation;
+    final name = conf == null
+        ? competitionLabel(l, 'World Championship')
+        : continentalCupLabel(l, conf);
+    final theme = hostThemeOf(
+      hostIds: finals.hostIds,
+      byId: nations,
+      competitionLabel: l.tourHostCompetitionYear(
+        name.capsIn(l.localeName),
+        finals.year,
+      ),
+      year: finals.year,
+      localeName: l.localeName,
+    );
+    final span = l.scheduleDateSpan(
+      AppDate.dayMonth(context, finals.from),
+      AppDate.dayMonth(context, finals.until),
+    );
+    return Column(
+      key: keyOf(finals),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (theme != null) ...[
+          WcHostBanner(
+            theme: theme,
+            code: (id) => nations[id]?.code ?? '??',
+          ),
+          const SizedBox(height: AppSpacing.xs),
+        ],
+        ScheduleDrawRow(
+          icon: Icons.stadium_outlined,
+          title: theme == null ? '$name ${finals.year} · $span' : span,
+          subtitle: finals.qualified
+              ? l.scheduleFinalsQualified
+              : l.scheduleFinalsOpen,
+        ),
+      ],
     );
   }
 }

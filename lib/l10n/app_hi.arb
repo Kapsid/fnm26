@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "{competition} ड्रॉ",
   "scheduleDrawCeremony": "ड्रॉ समारोह",
   "scheduleNoDraws": "कोई आगामी ड्रॉ नहीं",
+  "scheduleFinalsOpen": "क्वालिफ़िकेशन अभी तय नहीं",
+  "scheduleFinalsQualified": "क्वालिफ़ाई कर लिया",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{कॉल-अप आज बंद होगा} =1{कॉल-अप कल बंद होगा} other{कॉल-अप {count} दिनों में बंद होगा}}",
   "hubNextWindowLabel": "{month}: {count, plural, =1{1 और मैच} other{{count} और मैच}}",
   "careerManagerAge": "उम्र",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "विवरण के लिए टैप करें",
   "hubBanHowAccumulation": "को तीसरा येलो कार्ड मिला ({competition})",
   "hubBanHowAccumulationPlain": "को तीसरा येलो कार्ड मिला",
-  "hubBanBodyReason": "{name} {how} और {matches, plural, =1{एक मैच} other{{matches} मैचों}} के लिए प्रतिबंधित है।"
+  "hubBanBodyReason": "{name} {how} और {matches, plural, =1{एक मैच} other{{matches} मैचों}} के लिए प्रतिबंधित है।",
+  "msgSaCupNextTitle": "{cup} {year}: {count} राष्ट्र",
+  "msgSaCupNextBody": "{cup} {opener} से {host} में खेला जाएगा: परिसंघ के {members} राष्ट्र और {guests} आमंत्रित मेहमान, चार-चार टीमों के {groups} समूहों में, हर समूह की शीर्ष दो टीमें क्वार्टर फ़ाइनल में। ड्रॉ {draw} को होगा। आमंत्रित: {list}।",
+  "tourGuestTag": "अतिथि",
+  "tourLegendGuests": "अतिथि: दूसरे परिसंघ से आमंत्रित",
+  "msgSaCupGuestSwapTitle": "{cup}: मेहमानों की सूची बदली",
+  "msgSaCupGuestSwapBody": "{out} भाग नहीं ले सकता, टूर्नामेंट के हफ़्तों में उसके अपने मैच हैं। उसकी जगह {added} को {cup} में आमंत्रित किया गया।",
+  "youthSquadSortPosition": "पोज़िशन",
+  "youthSquadSortQuality": "गुणवत्ता",
+  "youthSquadTopProspectsLegend": "आँकी गई क्षमता के अनुसार शीर्ष 3 प्रतिभाएँ",
+  "youthSquadTopProspectTip": "शीर्ष प्रतिभा, क्षमता {stars}/5 (स्काउट का आकलन)"
 }

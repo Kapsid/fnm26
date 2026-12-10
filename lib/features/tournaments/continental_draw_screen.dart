@@ -9,12 +9,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/draw_ceremony.dart';
+import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
@@ -105,7 +108,16 @@ class _ContinentalDrawScreenState extends ConsumerState<ContinentalDrawScreen> {
           }
           final pathLetter = data.playerPathLetter;
           final pathGroup = data.playerPathGroup;
-          final ceremony = DrawCeremony(
+          // The South America Cup's invited guests, tagged in the groups
+          // and named in the key over them (see SouthAmericaCup).
+          final guests = SouthAmericaCup.guestsIn(
+            [
+              for (final g in data.draw.groups) ...g.nationIds,
+            ],
+            (id) => data.nations[id]?.confederation,
+            of: widget.confederation,
+          );
+          final drawn = DrawCeremony(
             groups: [
               for (final g in data.draw.groups)
                 (name: g.name, nationIds: g.nationIds),
@@ -134,7 +146,24 @@ class _ContinentalDrawScreenState extends ConsumerState<ContinentalDrawScreen> {
             // than stopping at four.
             onContinue: leave,
             landscape: useTabletLayout(context, ref),
+            guestIds: guests,
           );
+          final ceremony = guests.isEmpty
+              ? drawn
+              : Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.marginMobile,
+                        AppSpacing.sm,
+                        AppSpacing.marginMobile,
+                        0,
+                      ),
+                      child: ZoneLegend(lines: [(null, l.tourLegendGuests)]),
+                    ),
+                    Expanded(child: drawn),
+                  ],
+                );
           // A manager in the play-offs follows his path's winner: say so.
           if (pathLetter == null || pathGroup == null) return ceremony;
           return Column(

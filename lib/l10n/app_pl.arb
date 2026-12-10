@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "Losowanie: {competition}",
   "scheduleDrawCeremony": "Ceremonia losowania",
   "scheduleNoDraws": "Brak nadchodzących losowań",
+  "scheduleFinalsOpen": "Awans wciąż otwarty",
+  "scheduleFinalsQualified": "Awans wywalczony",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{Powołania zamykają się dziś} =1{Powołania zamykają się jutro} few{Powołania zamykają się za {count} dni} many{Powołania zamykają się za {count} dni} other{Powołania zamykają się za {count} dni}}",
   "hubNextWindowLabel": "{month}: {count, plural, =1{jeszcze 1 mecz} few{jeszcze {count} mecze} many{jeszcze {count} meczów} other{jeszcze {count} meczu}}",
   "careerManagerAge": "Wiek",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Stuknij, by zobaczyć szczegóły",
   "hubBanHowAccumulation": "zobaczył trzecią żółtą kartkę ({competition})",
   "hubBanHowAccumulationPlain": "zobaczył trzecią żółtą kartkę",
-  "hubBanBodyReason": "{name} {how} i pauzuje {matches, plural, =1{jeden mecz} few{{matches} mecze} many{{matches} meczów} other{{matches} meczu}}."
+  "hubBanBodyReason": "{name} {how} i pauzuje {matches, plural, =1{jeden mecz} few{{matches} mecze} many{{matches} meczów} other{{matches} meczu}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} reprezentacji",
+  "msgSaCupNextBody": "{cup} odbywa się w {host} od {opener}: {members} reprezentacji konfederacji i {guests} zaproszonych gości, w {groups} grupach po cztery, dwie najlepsze z każdej do ćwierćfinałów. Losowanie odbędzie się {draw}. Zaproszeni: {list}.",
+  "tourGuestTag": "GOŚĆ",
+  "tourLegendGuests": "GOŚĆ: zaproszony z innej konfederacji",
+  "msgSaCupGuestSwapTitle": "{cup}: zmiana listy gości",
+  "msgSaCupGuestSwapBody": "{out} nie może wystąpić, ma własne mecze w tygodniach turnieju. {added} zaproszony na {cup} w zastępstwie.",
+  "youthSquadSortPosition": "Pozycja",
+  "youthSquadSortQuality": "Jakość",
+  "youthSquadTopProspectsLegend": "3 największe talenty według szacowanego potencjału",
+  "youthSquadTopProspectTip": "Wielki talent, potencjał {stars}/5 (ocena skauta)"
 }

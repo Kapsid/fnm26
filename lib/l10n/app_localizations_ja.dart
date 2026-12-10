@@ -17873,6 +17873,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scheduleNoDraws => '予定されている抽選はありません';
 
   @override
+  String get scheduleFinalsOpen => '出場はまだ未確定';
+
+  @override
+  String get scheduleFinalsQualified => '出場決定';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -21897,5 +21908,54 @@ class AppLocalizationsJa extends AppLocalizations {
       one: '1試合',
     );
     return '$nameは$howため、$_temp0の出場停止。';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year：$countか国';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cupは$openerから$hostで開催：連盟の$membersか国と招待国$guestsか国が4チームずつ$groups組に分かれ、各組上位2チームが準々決勝へ。抽選は$draw。招待国：$list。';
+  }
+
+  @override
+  String get tourGuestTag => '招待';
+
+  @override
+  String get tourLegendGuests => '招待：他の大陸連盟から招待';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup：招待国が変更';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$outは大会期間中に自国の試合があるため参加できません。代わりに$addedが$cupに招待されました。';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'ポジション';
+
+  @override
+  String get youthSquadSortQuality => '能力';
+
+  @override
+  String get youthSquadTopProspectsLegend => 'スカウト評価の潜在能力による上位3人の有望株';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return '有望株、潜在能力 $stars/5(スカウトの評価)';
   }
 }

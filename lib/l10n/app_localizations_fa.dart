@@ -18523,6 +18523,17 @@ class AppLocalizationsFa extends AppLocalizations {
   String get scheduleNoDraws => 'قرعه‌کشی دیگری در پیش نیست';
 
   @override
+  String get scheduleFinalsOpen => 'صعود هنوز قطعی نشده';
+
+  @override
+  String get scheduleFinalsQualified => 'صعود کرده';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22674,5 +22685,55 @@ class AppLocalizationsFa extends AppLocalizations {
       one: 'یک بازی',
     );
     return '$name $how و $_temp0 محروم است.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count تیم ملی';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup از $opener در $host برگزار می‌شود: $members تیم ملی کنفدراسیون و $guests مهمان دعوت‌شده، در $groups گروه چهارتایی، دو تیم اول هر گروه به یک‌چهارم نهایی می‌روند. قرعه‌کشی در $draw است. دعوت‌شدگان: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'مهمان';
+
+  @override
+  String get tourLegendGuests => 'مهمان: دعوت‌شده از کنفدراسیونی دیگر';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: فهرست مهمانان تغییر می‌کند';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out نمی‌تواند شرکت کند، چون در هفته‌های مسابقات بازی‌های خودش را دارد. $added به جای آن به $cup دعوت شد.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'پست';
+
+  @override
+  String get youthSquadSortQuality => 'کیفیت';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '۳ استعداد برتر بر اساس پتانسیل برآوردشده';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'استعداد برتر، پتانسیل $stars/5 (برآورد استعدادیاب)';
   }
 }

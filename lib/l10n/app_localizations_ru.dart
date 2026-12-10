@@ -18794,6 +18794,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scheduleNoDraws => 'Жеребьёвок впереди нет';
 
   @override
+  String get scheduleFinalsOpen => 'Отбор ещё не решён';
+
+  @override
+  String get scheduleFinalsQualified => 'Путёвка получена';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22982,5 +22993,55 @@ class AppLocalizationsRu extends AppLocalizations {
       one: '$matches матч',
     );
     return '$name $how и дисквалифицирован на $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count сборных';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup пройдёт в $host с $opener: $members сборных конфедерации и $guests приглашённых гостей, $groups группы по четыре команды, по две лучших из каждой выходят в четвертьфинал. Жеребьёвка: $draw. Приглашены: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'ГОСТЬ';
+
+  @override
+  String get tourLegendGuests => 'ГОСТЬ: приглашён из другой конфедерации';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: список гостей меняется';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out не может принять участие: у сборной свои матчи в дни турнира. Вместо неё на $cup приглашены: $added.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Позиция';
+
+  @override
+  String get youthSquadSortQuality => 'Качество';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 лучших таланта по оценке потенциала';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Лучший талант, потенциал $stars/5 (оценка скаута)';
   }
 }

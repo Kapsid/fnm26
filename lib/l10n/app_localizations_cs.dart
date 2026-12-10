@@ -18925,6 +18925,17 @@ class AppLocalizationsCs extends AppLocalizations {
   String get scheduleNoDraws => 'Žádné nadcházející losy';
 
   @override
+  String get scheduleFinalsOpen => 'Postup se ještě rozhoduje';
+
+  @override
+  String get scheduleFinalsQualified => 'Postup jistý';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -23082,5 +23093,55 @@ class AppLocalizationsCs extends AppLocalizations {
       one: 'jeden zápas',
     );
     return '$name $how a má stop na $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count reprezentací';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup se hraje v $host od $opener: $members reprezentací konfederace a $guests pozvaných hostů, ve $groups skupinách po čtyřech, první dva z každé do čtvrtfinále. Los proběhne $draw. Pozváni: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'HOST';
+
+  @override
+  String get tourLegendGuests => 'HOST: pozván z jiné konfederace';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: změna seznamu hostů';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out se nemůže zúčastnit, v týdnech turnaje hraje vlastní zápasy. $added pozván na $cup místo něj.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Pozice';
+
+  @override
+  String get youthSquadSortQuality => 'Kvalita';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 největší talenty podle odhadu potenciálu';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Velký talent, potenciál $stars/5 (odhad skauta)';
   }
 }

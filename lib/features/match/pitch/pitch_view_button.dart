@@ -113,7 +113,7 @@ class _ViewPanel extends ConsumerWidget {
         ref.watch(pitchViewStyleProvider).value ?? PitchViewStyle.classic;
     final zoom = ref.watch(pitchZoomProvider).value ?? PitchZoom.x1;
     final players =
-        ref.watch(pitchPlayersProvider).value ?? PitchPlayers.figures;
+        ref.watch(pitchPlayersProvider).value ?? kDefaultPitchPlayers;
     final caption = AppTypography.labelSmall.copyWith(
       fontSize: 10.5,
       color: AppColors.onSurfaceVariant,

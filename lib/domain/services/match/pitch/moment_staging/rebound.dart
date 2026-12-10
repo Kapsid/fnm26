@@ -96,7 +96,7 @@ class _Rebound {
       // The assist's maker's shot it is: he still sets it up.
       if (now.keepers.contains(a)) return null;
       first = a;
-    } else if (mateRoll < 0.5 || !goal) {
+    } else if (mateRoll < _mateFirst || !goal) {
       // (A chance that comes to nothing: always a team-mate's first, the
       // recorded shot the follow-up.)
       first =
@@ -123,6 +123,12 @@ class _Rebound {
     }
     return _Rebound(p, first, from, tap);
   }
+
+  /// The share of rebound goals with no assist drawn as a team-mate's
+  /// first shot; the rest the scorer's own, back off the keeper to him.
+  /// Mostly a team-mate's (2D, 2026-12-09: "the keeper parries, the ball
+  /// comes straight back to the same player").
+  static const double _mateFirst = 0.8;
 
   /// Screen seconds a rebound needs from the cut to the goal.
   static const double _needs = 3;

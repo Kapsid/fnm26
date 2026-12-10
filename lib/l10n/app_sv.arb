@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "Lottning: {competition}",
   "scheduleDrawCeremony": "Lottningsceremoni",
   "scheduleNoDraws": "Inga kommande lottningar",
+  "scheduleFinalsOpen": "Kvalet är fortfarande öppet",
+  "scheduleFinalsQualified": "Kvalificerade",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{Uttagningen stänger i dag} =1{Uttagningen stänger i morgon} other{Uttagningen stänger om {count} dagar}}",
   "hubNextWindowLabel": "{month}: {count, plural, =1{1 match till} other{{count} matcher till}}",
   "careerManagerAge": "Ålder",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Tryck för detaljer",
   "hubBanHowAccumulation": "fick sitt tredje gula kort ({competition})",
   "hubBanHowAccumulationPlain": "fick sitt tredje gula kort",
-  "hubBanBodyReason": "{name} {how} och är avstängd i {matches, plural, =1{en match} other{{matches} matcher}}."
+  "hubBanBodyReason": "{name} {how} och är avstängd i {matches, plural, =1{en match} other{{matches} matcher}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} nationer",
+  "msgSaCupNextBody": "{cup} spelas i {host} från {opener}: konfederationens {members} nationer och {guests} inbjudna gäster, i {groups} grupper om fyra, de två bästa i varje grupp till kvartsfinal. Lottningen är {draw}. Inbjudna: {list}.",
+  "tourGuestTag": "GÄST",
+  "tourLegendGuests": "GÄST: inbjuden från en annan konfederation",
+  "msgSaCupGuestSwapTitle": "{cup}: gästlistan ändras",
+  "msgSaCupGuestSwapBody": "{out} kan inte delta, med egna matcher under turneringens veckor. {added} inbjuden till {cup} i stället.",
+  "youthSquadSortPosition": "Position",
+  "youthSquadSortQuality": "Kvalitet",
+  "youthSquadTopProspectsLegend": "Topp 3-talanger efter bedömd potential",
+  "youthSquadTopProspectTip": "Topptalang, potential {stars}/5 (scoutens bedömning)"
 }

@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "Cabutan {competition}",
   "scheduleDrawCeremony": "Majlis cabutan",
   "scheduleNoDraws": "Tiada cabutan akan datang",
+  "scheduleFinalsOpen": "Kelayakan masih terbuka",
+  "scheduleFinalsQualified": "Layak",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{Panggilan skuad ditutup hari ini} =1{Panggilan skuad ditutup esok} other{Panggilan skuad ditutup dalam {count} hari}}",
   "hubNextWindowLabel": "{month}: {count, plural, other{{count} perlawanan lagi}}",
   "careerManagerAge": "Umur",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Ketik untuk butiran",
   "hubBanHowAccumulation": "menerima kad kuning ketiga ({competition})",
   "hubBanHowAccumulationPlain": "menerima kad kuning ketiga",
-  "hubBanBodyReason": "{name} {how} dan digantung {matches, plural, =1{satu perlawanan} other{{matches} perlawanan}}."
+  "hubBanBodyReason": "{name} {how} dan digantung {matches, plural, =1{satu perlawanan} other{{matches} perlawanan}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} negara",
+  "msgSaCupNextBody": "{cup} dimainkan di {host} mulai {opener}: {members} negara konfederasi dan {guests} tetamu jemputan, dalam {groups} kumpulan berempat, dua teratas setiap kumpulan ke suku akhir. Cabutan undi pada {draw}. Dijemput: {list}.",
+  "tourGuestTag": "TETAMU",
+  "tourLegendGuests": "TETAMU: dijemput dari konfederasi lain",
+  "msgSaCupGuestSwapTitle": "{cup}: senarai tetamu berubah",
+  "msgSaCupGuestSwapBody": "{out} tidak dapat menyertai kerana ada perlawanan sendiri pada minggu-minggu kejohanan. {added} dijemput ke {cup} sebagai ganti.",
+  "youthSquadSortPosition": "Posisi",
+  "youthSquadSortQuality": "Kualiti",
+  "youthSquadTopProspectsLegend": "3 prospek terbaik mengikut potensi anggaran",
+  "youthSquadTopProspectTip": "Prospek terbaik, potensi {stars}/5 (anggaran pencari bakat)"
 }

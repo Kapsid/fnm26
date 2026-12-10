@@ -77,7 +77,15 @@ import '../../helpers/test_database.dart';
 /// American result, and the ranking and every result after it, can move.
 /// Youth football still changes nothing. Before it, both were
 /// 102311_456a8a0ba93792d8.
-const String kSeniorCycleFingerprint = '102379_62293bda660bd465';
+///
+/// Both re-pinned again on 2026-12-10 for the South America Cup announced
+/// at the opening of its cycle (`SouthAmericaCup`): its six guests are now
+/// chosen then, off the ranking the cycle opened on, rather than off the
+/// ranking of its draw day, so the field it plays (and every result that
+/// follows from it) can differ. Youth on, off, with coaches and reports,
+/// and with youth injuries carrying over still agree on the new value.
+/// Before it, both were 102379_62293bda660bd465.
+const String kSeniorCycleFingerprint = '102365_2050f31efba7b008';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -93,7 +101,7 @@ const String kSeniorCycleFingerprint = '102379_62293bda660bd465';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '102379_62293bda660bd465';
+    '102365_2050f31efba7b008';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

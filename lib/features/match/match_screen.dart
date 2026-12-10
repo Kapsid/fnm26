@@ -2474,12 +2474,16 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
               final r = _result!;
               _stoppage = r.stoppage;
               _ensureKnockoutSetup(preview, r);
-              // The tablet watches the Timeline for now; a phone the way the
-              // manager last chose, or, never having chosen, the way he picks
-              // before kick-off.
-              // Never having chosen, the manager is asked before kick-off, on
-              // a tablet as on a phone; the match waits for him.
-              final wanted = remembered.valueOrNull;
+              // The way the manager last chose to watch, on a tablet as on a
+              // phone. Never having chosen, he watches the Pitch view (the
+              // classic 2D picture at 1x, in shirts: see the Pitch view's
+              // stores), and the choice stays his to make from the bar. Only
+              // a new career's first match asks before kick-off (see
+              // MatchViewModeStore.markFirstMatchAsk); the match waits for
+              // him.
+              final wanted = remembered.hasValue
+                  ? remembered.value ?? kDefaultMatchViewMode
+                  : null;
               if (wanted != null && _mode == null && !asking) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (mounted) _applyMode(preview, wanted);
@@ -2489,7 +2493,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   _mode == null &&
                   !remembered.isLoading &&
                   _firstAskRead &&
-                  (_firstAsk || wanted == null);
+                  _firstAsk;
               if (!_started && _mode != null) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (mounted && !_started) _begin();
@@ -2591,17 +2595,24 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                     preview.fixture.round,
                     preview.nations[preview.playerNationId]?.confederation,
                   );
+              // A Classic Cups match names its historical edition's year
+              // ("WORLD CHAMPIONSHIP 1970 · FINAL"), never twice; a career's
+              // title stays as it is (no year: see
+              // matchEditionYearProvider).
+              final editionYear = ref.watch(matchEditionYearProvider);
+              final occasionOverride = ref.watch(matchOccasionLabelProvider);
               final topBar = _TopBar(
                 theme: finalsTheme,
-                occasion:
-                    ref.watch(matchOccasionLabelProvider) ??
-                    MatchStage.label(
-                      l,
-                      preview.fixture,
-                      conf: preview
-                          .nations[preview.playerNationId]
-                          ?.confederation,
-                    ),
+                occasion: occasionOverride != null
+                    ? MatchStage.bannerWithYear(occasionOverride, editionYear)
+                    : MatchStage.label(
+                        l,
+                        preview.fixture,
+                        conf: preview
+                            .nations[preview.playerNationId]
+                            ?.confederation,
+                        year: editionYear,
+                      ),
               );
               // The colours each side is WEARING on the pitch: the bar reads the
               // same clash decision the 2D view dresses the players from, so it

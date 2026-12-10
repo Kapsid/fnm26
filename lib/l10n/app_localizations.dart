@@ -28105,6 +28105,24 @@ abstract class AppLocalizations {
   /// **'No draws to come'**
   String get scheduleNoDraws;
 
+  /// Calendar placeholder for a finals tournament the manager may still qualify for: his place is not yet decided.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualification still open'**
+  String get scheduleFinalsOpen;
+
+  /// Calendar placeholder for a finals tournament whose fixtures are not drawn yet, when the manager's side is already in it (host, or qualified).
+  ///
+  /// In en, this message translates to:
+  /// **'Qualified'**
+  String get scheduleFinalsQualified;
+
+  /// A span of two dates, e.g. the days a tournament is played.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {until}'**
+  String scheduleDateSpan(String from, String until);
+
   /// Hub, under the upcoming fixtures: warning that the squad call-up must be named within this many days. Set in capitals.
   ///
   /// In en, this message translates to:
@@ -34743,6 +34761,75 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} {how} and is banned for {matches, plural, =1{one match} other{{matches} matches}}.'**
   String hubBanBodyReason(String name, String how, int matches);
+
+  /// Inbox: the next South America Cup announced, title (cup name, its year, the number of teams).
+  ///
+  /// In en, this message translates to:
+  /// **'{cup} {year}: {count} nations'**
+  String msgSaCupNextTitle(String cup, int year, int count);
+
+  /// Inbox: the next South America Cup announced, body: its hosts, opening day, format, draw day and invited guest nations.
+  ///
+  /// In en, this message translates to:
+  /// **'The {cup} is played in {host} from {opener}: the {members} nations of the confederation and {guests} invited guests, in {groups} groups of four, the top two of each into the quarter-finals. The draw is made on {draw}. Invited: {list}.'**
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  );
+
+  /// Short tag beside a nation invited to another confederation's championship (a guest), in tables and draws. Keep it very short.
+  ///
+  /// In en, this message translates to:
+  /// **'GUEST'**
+  String get tourGuestTag;
+
+  /// Table legend line explaining the guest tag.
+  ///
+  /// In en, this message translates to:
+  /// **'GUEST: invited from another confederation'**
+  String get tourLegendGuests;
+
+  /// Inbox: an invited guest of the South America Cup had to be replaced before the draw, title.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup}: the guest list changes'**
+  String msgSaCupGuestSwapTitle(String cup);
+
+  /// Inbox: the guest(s) who cannot take part (out), the side(s) invited instead (added), and the cup.
+  ///
+  /// In en, this message translates to:
+  /// **'{out} cannot take part, with fixtures of their own in the cup’s weeks. {added} invited to the {cup} in their place.'**
+  String msgSaCupGuestSwapBody(String out, String added, String cup);
+
+  /// Youth side squad sort toggle: by position line (GK, DEF, MID, FWD).
+  ///
+  /// In en, this message translates to:
+  /// **'Position'**
+  String get youthSquadSortPosition;
+
+  /// Youth side squad sort toggle: by overall.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality'**
+  String get youthSquadSortQuality;
+
+  /// Legend under the youth squad sort toggle: what the gold stars beside names mean.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 3 prospects by scouted potential'**
+  String get youthSquadTopProspectsLegend;
+
+  /// Tooltip on the stars beside a top prospect in the youth squad.
+  ///
+  /// In en, this message translates to:
+  /// **'Top prospect, potential {stars}/5 (scout\'s read)'**
+  String youthSquadTopProspectTip(int stars);
 }
 
 class _AppLocalizationsDelegate

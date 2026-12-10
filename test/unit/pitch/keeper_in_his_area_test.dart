@@ -113,6 +113,9 @@ void main() {
         double? kick;
         for (final p in s.ballPhases) {
           if (p.t0 < w.start - 1e-6 || p.t0 > w.end) continue;
+          // (Not a ball he plays before the picture cuts to the set piece
+          // ready: the play that puts it out for the corner.)
+          if (s.cuts.any((c) => c > p.t0 + 1e-6 && c <= w.end)) continue;
           if (p is FlightPhase && !p.resting && p.fromActor == taker) {
             kick = p.t0;
             break;

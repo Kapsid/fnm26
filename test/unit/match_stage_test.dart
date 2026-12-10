@@ -215,4 +215,52 @@ void main() {
     final tag = MatchStage.tinyParts(l, f, Confederation.africa).competition;
     expect(tag.toUpperCase(), isNot(startsWith('AFC')));
   });
+
+  group('the edition year (Classic Cups titles)', () {
+    Fixture at(String? round) => Fixture(
+      id: 1,
+      careerId: 1,
+      competitionId: 1,
+      matchday: 2,
+      date: DateTime(1970, 6),
+      homeNationId: 1,
+      awayNationId: 2,
+      round: round,
+    );
+
+    test('follows the competition, before the stage', () {
+      expect(
+        MatchStage.label(l, at('FINAL'), year: 1970),
+        '${l.resultsCategoryWorldCupFinals.toUpperCase()} 1970 · '
+        '${l.resultsStageFinal.toUpperCase()}',
+      );
+      expect(
+        MatchStage.label(l, at('GROUP'), year: 1970),
+        '${l.resultsCategoryWorldCupFinals.toUpperCase()} 1970',
+      );
+    });
+
+    test('is left out without a year, and never on a plain friendly', () {
+      expect(MatchStage.label(l, at('FINAL')), isNot(contains('1970')));
+      expect(
+        MatchStage.label(l, at('FRIENDLY'), year: 1970),
+        isNot(contains('1970')),
+      );
+    });
+
+    test('is never written twice', () {
+      expect(MatchStage.withYear('Cup 1970', 1970), 'Cup 1970');
+      expect(MatchStage.withYear('Cup', 1970), 'Cup 1970');
+      expect(
+        MatchStage.bannerWithYear('CUP · FINAL', 1984),
+        'CUP 1984 · FINAL',
+      );
+      expect(MatchStage.bannerWithYear('CUP', 1984), 'CUP 1984');
+      expect(
+        MatchStage.bannerWithYear('CUP 1984 · FINAL', 1984),
+        'CUP 1984 · FINAL',
+      );
+      expect(MatchStage.bannerWithYear('CUP · FINAL', null), 'CUP · FINAL');
+    });
+  });
 }

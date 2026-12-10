@@ -18889,6 +18889,17 @@ class AppLocalizationsSr extends AppLocalizations {
   String get scheduleNoDraws => 'Нема предстојећих жребова';
 
   @override
+  String get scheduleFinalsOpen => 'Квалификације су још отворене';
+
+  @override
+  String get scheduleFinalsQualified => 'Квалификовани';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -23065,5 +23076,55 @@ class AppLocalizationsSr extends AppLocalizations {
       one: '$matches утакмицу',
     );
     return '$name $how и суспендован је на $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count репрезентација';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup игра се у $host од $opener: $members репрезентација конфедерације и $guests позваних гостију, у $groups групе по четири, прве две из сваке у четвртфинале. Жреб је $draw. Позвани: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'ГОСТ';
+
+  @override
+  String get tourLegendGuests => 'ГОСТ: позван из друге конфедерације';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: мења се списак гостију';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out не може да учествује, има своје утакмице у недељама турнира. $added позван на $cup уместо њега.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Pozicija';
+
+  @override
+  String get youthSquadSortQuality => 'Kvalitet';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 najveća talenta po procenjenom potencijalu';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Veliki talenat, potencijal $stars/5 (procena skauta)';
   }
 }

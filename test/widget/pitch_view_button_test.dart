@@ -154,12 +154,12 @@ void main() {
       );
 
       await tester.tap(
-        find.byKey(PitchViewButton.playersKey(PitchPlayers.shirts)),
+        find.byKey(PitchViewButton.playersKey(PitchPlayers.figures)),
       );
       await tester.pump();
       expect(
         save.container.read(pitchPlayersProvider).value,
-        PitchPlayers.shirts,
+        PitchPlayers.figures,
       );
 
       // Back to Classic: the zoom and players rows go, the camera eases
@@ -171,12 +171,12 @@ void main() {
       await tester.pump();
       expect(find.byKey(PitchViewButton.zoomKey(PitchZoom.x2)), findsNothing);
       expect(
-        find.byKey(PitchViewButton.playersKey(PitchPlayers.shirts)),
+        find.byKey(PitchViewButton.playersKey(PitchPlayers.figures)),
         findsNothing,
       );
       expect(
         save.container.read(pitchPlayersProvider).value,
-        PitchPlayers.shirts,
+        PitchPlayers.figures,
       );
       for (var i = 0; i < 400 && !state.debugCamera.isIdentity; i++) {
         await tester.pump(const Duration(milliseconds: 16));

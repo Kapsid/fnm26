@@ -276,3 +276,32 @@ class HostTag extends StatelessWidget {
     ),
   );
 }
+
+/// A small "Guest" tag after a nation's name: a side invited to another
+/// confederation's championship (the South America Cup's guests, see
+/// `SouthAmericaCup`). Flat, a 1px outline, as [HostTag].
+class GuestTag extends StatelessWidget {
+  const GuestTag({super.key});
+
+  static const Key tagKey = Key('tournament.guestTag');
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    key: tagKey,
+    padding: const EdgeInsetsDirectional.only(start: AppSpacing.xs),
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.outline),
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Text(
+        AppLocalizations.of(context).tourGuestTag,
+        style: AppTypography.labelSmall.copyWith(
+          color: AppColors.onSurfaceVariant,
+          fontSize: 9,
+        ),
+      ),
+    ),
+  );
+}

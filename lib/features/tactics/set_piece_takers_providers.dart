@@ -161,9 +161,9 @@ class SetPieceTakersStore {
 
   /// Records that the manager is content to let the coach pick.
   ///
-  /// Naming anybody afterwards is a change of mind, and the warning goes back
-  /// to judging the named man — see [setPieceAutoAcceptedProvider] for why the
-  /// acknowledgement only holds while nobody is named.
+  /// It speaks for the duties left to the coach only: a man named afterwards
+  /// is still judged on whether he can play (see
+  /// [setPieceAutoAcceptedProvider]).
   Future<void> acceptAuto(int careerId) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_autoKey(careerId, team), true);
@@ -262,10 +262,13 @@ setPieceTakersProvider = FutureProvider.autoDispose.family<SetPieceTakers, int>(
 
 /// Whether the manager has accepted automatic takers for this save.
 ///
-/// Read alongside the stored pair rather than instead of it. The
-/// acknowledgement means "nobody named is fine", so it holds only while
-/// nobody IS named: a manager who later picks a penalty taker and then loses
-/// him to a ban must be told, and an old acknowledgement must not swallow it.
+/// Read alongside the stored takers rather than instead of them. The
+/// acknowledgement means "a duty left to the coach is fine", so it covers the
+/// UNNAMED duties only: a manager who later picks a penalty taker and then
+/// loses him to a ban must still be told, and an old acknowledgement must not
+/// swallow it. It once held only while nobody at all was named, so naming a
+/// penalty taker and leaving corners to the coach brought the pre-match strip
+/// back for good, with its "leave it to the coach" button doing nothing.
 final AutoDisposeFutureProviderFamily<bool, int> setPieceAutoAcceptedProvider =
     FutureProvider.autoDispose.family<bool, int>(
       (ref, careerId) => _loadAuto(careerId),

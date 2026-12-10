@@ -18958,6 +18958,17 @@ class AppLocalizationsSk extends AppLocalizations {
   String get scheduleNoDraws => 'Žiadne nadchádzajúce žreby';
 
   @override
+  String get scheduleFinalsOpen => 'Postup sa ešte rozhoduje';
+
+  @override
+  String get scheduleFinalsQualified => 'Postup istý';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -23123,5 +23134,55 @@ class AppLocalizationsSk extends AppLocalizations {
       one: 'jeden zápas',
     );
     return '$name $how a má stop na $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count reprezentácií';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup sa hrá v $host od $opener: $members reprezentácií konfederácie a $guests pozvaných hostí, v $groups skupinách po štyroch, prví dvaja z každej do štvrťfinále. Žreb bude $draw. Pozvaní: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'HOSŤ';
+
+  @override
+  String get tourLegendGuests => 'HOSŤ: pozvaný z inej konfederácie';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: zmena zoznamu hostí';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out sa nemôže zúčastniť, v týždňoch turnaja hrá vlastné zápasy. $added pozvaný na $cup namiesto neho.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Pozícia';
+
+  @override
+  String get youthSquadSortQuality => 'Kvalita';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 najväčšie talenty podľa odhadu potenciálu';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Veľký talent, potenciál $stars/5 (odhad skauta)';
   }
 }

@@ -18962,6 +18962,17 @@ class AppLocalizationsRo extends AppLocalizations {
   String get scheduleNoDraws => 'Nicio tragere la sorți în curând';
 
   @override
+  String get scheduleFinalsOpen => 'Calificarea încă deschisă';
+
+  @override
+  String get scheduleFinalsQualified => 'Calificată';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -23141,5 +23152,55 @@ class AppLocalizationsRo extends AppLocalizations {
       one: 'un meci',
     );
     return '$name $how și este suspendat $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count naționale';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup se joacă în $host începând cu $opener: cele $members naționale ale confederației și $guests invitați, în $groups grupe de câte patru, primele două din fiecare grupă în sferturi. Tragerea la sorți are loc pe $draw. Invitați: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'INVITAT';
+
+  @override
+  String get tourLegendGuests => 'INVITAT: invitat din altă confederație';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: lista invitaților se schimbă';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out nu poate participa, având meciuri proprii în săptămânile turneului. $added, invitat la $cup în locul său.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Post';
+
+  @override
+  String get youthSquadSortQuality => 'Calitate';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'Primele 3 talente după potențialul estimat';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Mare talent, potențial $stars/5 (estimarea scoutului)';
   }
 }

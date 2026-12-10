@@ -634,7 +634,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       !_classic &&
       (widget.players ??
               ref.watch(pitchPlayersProvider).value ??
-              PitchPlayers.figures) ==
+              kDefaultPitchPlayers) ==
           PitchPlayers.figures;
 
   ActorsPainter _actorsFor(Size size) {

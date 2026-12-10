@@ -123,7 +123,8 @@ void main() {
             clean.add('$where: never in the net');
             continue;
           }
-          final balls = a.flights(w.start, goalAt + 1e-6);
+          // (The balls before it is in: not its own moving in the net.)
+          final balls = a.flights(w.start, goalAt - 1e-6);
           final last = balls.lastOrNull;
           final shot = balls.length > 1 ? balls[balls.length - 2] : null;
           final off = last?.fromActor;

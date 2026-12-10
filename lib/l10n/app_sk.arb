@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "Žreb: {competition}",
   "scheduleDrawCeremony": "Ceremoniál žrebu",
   "scheduleNoDraws": "Žiadne nadchádzajúce žreby",
+  "scheduleFinalsOpen": "Postup sa ešte rozhoduje",
+  "scheduleFinalsQualified": "Postup istý",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{Nominácia sa uzatvára dnes} =1{Nominácia sa uzatvára zajtra} few{Nominácia sa uzatvára o {count} dni} other{Nominácia sa uzatvára o {count} dní}}",
   "hubNextWindowLabel": "{month}: {count, plural, =1{ešte 1 zápas} few{ešte {count} zápasy} other{ešte {count} zápasov}}",
   "careerManagerAge": "Vek",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Ťuknutím zobrazíte podrobnosti",
   "hubBanHowAccumulation": "dostal tretiu žltú kartu ({competition})",
   "hubBanHowAccumulationPlain": "dostal tretiu žltú kartu",
-  "hubBanBodyReason": "{name} {how} a má stop na {matches, plural, =1{jeden zápas} few{{matches} zápasy} other{{matches} zápasov}}."
+  "hubBanBodyReason": "{name} {how} a má stop na {matches, plural, =1{jeden zápas} few{{matches} zápasy} other{{matches} zápasov}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} reprezentácií",
+  "msgSaCupNextBody": "{cup} sa hrá v {host} od {opener}: {members} reprezentácií konfederácie a {guests} pozvaných hostí, v {groups} skupinách po štyroch, prví dvaja z každej do štvrťfinále. Žreb bude {draw}. Pozvaní: {list}.",
+  "tourGuestTag": "HOSŤ",
+  "tourLegendGuests": "HOSŤ: pozvaný z inej konfederácie",
+  "msgSaCupGuestSwapTitle": "{cup}: zmena zoznamu hostí",
+  "msgSaCupGuestSwapBody": "{out} sa nemôže zúčastniť, v týždňoch turnaja hrá vlastné zápasy. {added} pozvaný na {cup} namiesto neho.",
+  "youthSquadSortPosition": "Pozícia",
+  "youthSquadSortQuality": "Kvalita",
+  "youthSquadTopProspectsLegend": "3 najväčšie talenty podľa odhadu potenciálu",
+  "youthSquadTopProspectTip": "Veľký talent, potenciál {stars}/5 (odhad skauta)"
 }

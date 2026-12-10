@@ -17877,6 +17877,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scheduleNoDraws => '没有即将进行的抽签';
 
   @override
+  String get scheduleFinalsOpen => '出线尚未确定';
+
+  @override
+  String get scheduleFinalsQualified => '已获参赛资格';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -21885,5 +21896,54 @@ class AppLocalizationsZh extends AppLocalizations {
       one: '一场',
     );
     return '$name$how，停赛$_temp0。';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year：$count支球队';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup自$opener起在$host举行：本洲联合会$members支球队与$guests支受邀球队，分为$groups个四队小组，各组前两名晋级四分之一决赛。抽签日期：$draw。受邀球队：$list。';
+  }
+
+  @override
+  String get tourGuestTag => '受邀';
+
+  @override
+  String get tourLegendGuests => '受邀：来自其他洲际联合会的邀请球队';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup：受邀名单变更';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out在赛事期间有自己的比赛，无法参赛。$added替补受邀参加$cup。';
+  }
+
+  @override
+  String get youthSquadSortPosition => '位置';
+
+  @override
+  String get youthSquadSortQuality => '能力';
+
+  @override
+  String get youthSquadTopProspectsLegend => '按球探评估潜力排名前 3 的新星';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return '顶尖新星,潜力 $stars/5(球探评估)';
   }
 }

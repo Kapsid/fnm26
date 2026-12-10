@@ -90,6 +90,7 @@ WcHostTheme _host(MatchPreview p) => (
   colors: const [_accent, Color(0xFFFFC400)],
   hostIds: [p.fixture.awayNationId],
   hostLabel: p.nations[p.fixture.awayNationId]!.name.toUpperCase(),
+  hostCodes: [p.nations[p.fixture.awayNationId]!.shortCode],
   competitionLabel: 'WORLD CHAMPIONSHIP 2030',
   year: 2030,
 );

@@ -18874,6 +18874,17 @@ class AppLocalizationsHr extends AppLocalizations {
   String get scheduleNoDraws => 'Nema nadolazećih ždrijebova';
 
   @override
+  String get scheduleFinalsOpen => 'Kvalifikacije još otvorene';
+
+  @override
+  String get scheduleFinalsQualified => 'Kvalificirani';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -23045,5 +23056,55 @@ class AppLocalizationsHr extends AppLocalizations {
       one: '$matches utakmicu',
     );
     return '$name $how i kažnjen je na $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count reprezentacija';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup igra se u $host od $opener: $members reprezentacija konfederacije i $guests pozvanih gostiju, u $groups skupine po četiri, prve dvije iz svake u četvrtfinale. Ždrijeb je $draw. Pozvani: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'GOST';
+
+  @override
+  String get tourLegendGuests => 'GOST: pozvan iz druge konfederacije';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: mijenja se popis gostiju';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out ne može sudjelovati, ima vlastite utakmice u tjednima turnira. $added pozvan na $cup umjesto njega.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Pozicija';
+
+  @override
+  String get youthSquadSortQuality => 'Kvaliteta';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 najveća talenta po procijenjenom potencijalu';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Veliki talent, potencijal $stars/5 (procjena skauta)';
   }
 }

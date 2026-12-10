@@ -40,6 +40,11 @@ typedef WcHostTheme = ({
   List<Color> colors,
   List<int> hostIds,
   String hostLabel,
+
+  /// Each host's 3-letter code, in [hostIds] order: what the banner prints
+  /// instead of [hostLabel] when the full names will not fit (three hosts or
+  /// more, a narrow phone, a large text size).
+  List<String> hostCodes,
   String competitionLabel,
   int year,
 });
@@ -51,6 +56,7 @@ WcHostTheme _inactive() => (
   colors: const <Color>[],
   hostIds: const <int>[],
   hostLabel: '',
+  hostCodes: const <String>[],
   competitionLabel: '',
   year: 0,
 );
@@ -71,6 +77,39 @@ Color usableHostAccent(Nation host) =>
 
 /// Readable text/icon colour to sit on top of [accent].
 Color onHostAccent(Color accent) => KitColors.onAccent(accent);
+
+/// An ACTIVE host theme for [hostIds] (the lead host first), whatever the
+/// tournament's state: what the two providers below build once their gates
+/// pass, and what the schedule's placeholder for a finals still to come is
+/// dressed in. Null when the lead host does not resolve in [byId].
+WcHostTheme? hostThemeOf({
+  required List<int> hostIds,
+  required Map<int, Nation> byId,
+  required String competitionLabel,
+  required int year,
+  required String localeName,
+}) {
+  if (hostIds.isEmpty || byId[hostIds.first] == null) return null;
+  final hostNations = hostIds
+      .map((id) => byId[id])
+      .whereType<Nation>()
+      .toList();
+  final accent = usableHostAccent(hostNations.first);
+  return (
+    active: true,
+    accent: accent,
+    onAccent: onHostAccent(accent),
+    colors: hostGradientColors(hostNations),
+    hostIds: [for (final n in hostNations) n.id],
+    hostLabel: hostNations
+        .map((n) => n.name.capsIn(localeName))
+        .where((s) => s.isNotEmpty)
+        .join(' · '),
+    hostCodes: [for (final n in hostNations) n.shortCode],
+    competitionLabel: competitionLabel,
+    year: year,
+  );
+}
 
 /// The active host theme for [careerId], or an inactive one until the World Cup
 /// ceremony has been watched and while a champion is undecided.
@@ -101,32 +140,18 @@ final wcHostThemeProvider = FutureProvider.autoDispose.family<WcHostTheme, int>(
       nations: nations,
       seed: career.rngSeed,
     );
-    if (hostIds.isEmpty) return _inactive();
     final byId = {for (final n in nations) n.id: n};
-    final primary = byId[hostIds.first];
-    if (primary == null) return _inactive();
-    final hostNations = hostIds
-        .map((id) => byId[id])
-        .whereType<Nation>()
-        .toList();
-
-    final accent = usableHostAccent(primary);
-    return (
-      active: true,
-      accent: accent,
-      onAccent: onHostAccent(accent),
-      colors: hostGradientColors(hostNations),
-      hostIds: hostIds,
-      hostLabel: hostIds
-          .map((h) => byId[h]?.name.capsIn(l.localeName) ?? '')
-          .where((s) => s.isNotEmpty)
-          .join(' · '),
-      competitionLabel: l.tourHostCompetitionYear(
-        competitionLabel(l, 'World Championship').capsIn(l.localeName),
-        year,
-      ),
-      year: year,
-    );
+    return hostThemeOf(
+          hostIds: hostIds,
+          byId: byId,
+          competitionLabel: l.tourHostCompetitionYear(
+            competitionLabel(l, 'World Championship').capsIn(l.localeName),
+            year,
+          ),
+          year: year,
+          localeName: l.localeName,
+        ) ??
+        _inactive();
   },
 );
 
@@ -178,13 +203,7 @@ final continentalHostThemeProvider = FutureProvider.autoDispose
         seed: career.rngSeed,
         nations: nations,
       );
-      if (hostIds.isEmpty) return _inactive();
-      final primary = byId[hostIds.first];
-      if (primary == null) return _inactive();
-      final hostNations = hostIds
-          .map((id) => byId[id])
-          .whereType<Nation>()
-          .toList();
+      if (hostIds.isEmpty || byId[hostIds.first] == null) return _inactive();
 
       // The finals sit two years before the World Championship; North
       // America's and Africa's twice a cycle, the edition under way.
@@ -196,23 +215,17 @@ final continentalHostThemeProvider = FutureProvider.autoDispose
         me.confederation,
         cup.name,
       )).year;
-      final accent = usableHostAccent(primary);
-      return (
-        active: true,
-        accent: accent,
-        onAccent: onHostAccent(accent),
-        colors: hostGradientColors(hostNations),
-        hostIds: hostIds,
-        hostLabel: hostIds
-            .map((h) => byId[h]?.name.capsIn(l.localeName) ?? '')
-            .where((s) => s.isNotEmpty)
-            .join(' · '),
-        competitionLabel: l.tourHostCompetitionYear(
-          continentalCupLabel(l, me.confederation).capsIn(l.localeName),
-          year,
-        ),
-        year: year,
-      );
+      return hostThemeOf(
+            hostIds: hostIds,
+            byId: byId,
+            competitionLabel: l.tourHostCompetitionYear(
+              continentalCupLabel(l, me.confederation).capsIn(l.localeName),
+              year,
+            ),
+            year: year,
+            localeName: l.localeName,
+          ) ??
+          _inactive();
     });
 
 /// A bold host banner shown atop the World Cup screens once the theme is
@@ -221,6 +234,9 @@ final continentalHostThemeProvider = FutureProvider.autoDispose
 /// that keeps the text legible whatever the kit. Nothing when theme is inactive.
 class WcHostBanner extends StatelessWidget {
   const WcHostBanner({required this.theme, required this.code, super.key});
+
+  /// The row of flag-and-code tags a banner of three hosts or more shows.
+  static const Key compactKey = Key('wcHostBanner.compact');
 
   final WcHostTheme theme;
   final String Function(int) code;
@@ -269,47 +285,127 @@ class WcHostBanner extends StatelessWidget {
             horizontal: AppSpacing.md,
             vertical: AppSpacing.sm + 2,
           ),
-          child: Row(
-            children: [
-              for (final h in theme.hostIds) ...[
-                FlagDisc(code(h), size: 26),
-                const SizedBox(width: 6),
-              ],
-              const SizedBox(width: AppSpacing.xs),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      theme.hostLabel,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.labelMedium.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.6,
-                      ),
-                    ),
-                    Text(
-                      theme.competitionLabel,
-                      style: AppTypography.labelSmall.copyWith(
-                        color: Colors.white.withValues(alpha: 0.82),
-                        letterSpacing: 2,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                Icons.stadium_rounded,
-                size: 22,
-                color: Colors.white.withValues(alpha: 0.95),
-              ),
-            ],
+          child: LayoutBuilder(
+            builder: (context, box) => _content(context, box.maxWidth),
           ),
         ),
       ),
     );
   }
+
+  static const double _flag = 26;
+  static const double _flagGap = 6;
+  static const double _icon = 22;
+  static const double _tagFlag = 18;
+
+  /// The hosts' line: bold white caps.
+  static final TextStyle _hostStyle = AppTypography.labelMedium.copyWith(
+    color: Colors.white,
+    fontWeight: FontWeight.w800,
+    letterSpacing: 0.6,
+  );
+
+  /// Whether [text] fits on one line in [width], at the reader's text size.
+  static bool _fits(BuildContext context, String text, double width) {
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: _hostStyle),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final fits = painter.width <= width;
+    painter.dispose();
+    return fits;
+  }
+
+  /// The banner's row at [width].
+  ///
+  /// Two hosts or fewer, while their names fit: their flags lead and their
+  /// names follow. Three or more (Spain, Portugal and Morocco; a five-nation
+  /// European championship), or names that will not fit (a narrow phone, a
+  /// large text size): one flag-and-code tag per host, wrapping onto a second
+  /// line rather than ever running out of room. Five full names never fit
+  /// beside five flags on a phone, and a line of names cut off mid-word named
+  /// nobody.
+  Widget _content(BuildContext context, double width) {
+    final competition = Text(
+      theme.competitionLabel,
+      style: AppTypography.labelSmall.copyWith(
+        color: Colors.white.withValues(alpha: 0.82),
+        letterSpacing: 2,
+      ),
+    );
+    final stadium = Icon(
+      Icons.stadium_rounded,
+      size: _icon,
+      color: Colors.white.withValues(alpha: 0.95),
+    );
+    final hosts = theme.hostIds.length;
+    final room = width - hosts * (_flag + _flagGap) - AppSpacing.xs * 2 - _icon;
+    if (hosts >= 3 || !_fits(context, theme.hostLabel, room)) {
+      return Row(
+        key: WcHostBanner.compactKey,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs,
+                  children: [
+                    for (var i = 0; i < hosts; i++)
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          FlagDisc(code(theme.hostIds[i]), size: _tagFlag),
+                          const SizedBox(width: AppSpacing.xs),
+                          Text(_codeAt(i), maxLines: 1, style: _hostStyle),
+                        ],
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                competition,
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpacing.xs),
+          stadium,
+        ],
+      );
+    }
+    return Row(
+      children: [
+        for (final h in theme.hostIds) ...[
+          FlagDisc(code(h), size: _flag),
+          const SizedBox(width: _flagGap),
+        ],
+        const SizedBox(width: AppSpacing.xs),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                theme.hostLabel,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: _hostStyle,
+              ),
+              competition,
+            ],
+          ),
+        ),
+        const SizedBox(width: AppSpacing.xs),
+        stadium,
+      ],
+    );
+  }
+
+  /// The [i]th host's 3-letter code.
+  String _codeAt(int i) =>
+      (i < theme.hostCodes.length ? theme.hostCodes[i] : code(theme.hostIds[i]))
+          .toUpperCase();
 }

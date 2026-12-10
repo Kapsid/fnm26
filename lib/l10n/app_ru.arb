@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "Жеребьёвка: {competition}",
   "scheduleDrawCeremony": "Церемония жеребьёвки",
   "scheduleNoDraws": "Жеребьёвок впереди нет",
+  "scheduleFinalsOpen": "Отбор ещё не решён",
+  "scheduleFinalsQualified": "Путёвка получена",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{Вызов закрывается сегодня} one{Вызов закрывается через {count} день} few{Вызов закрывается через {count} дня} many{Вызов закрывается через {count} дней} other{Вызов закрывается через {count} дня}}",
   "hubNextWindowLabel": "{month}: {count, plural, one{ещё {count} матч} few{ещё {count} матча} many{ещё {count} матчей} other{ещё {count} матча}}",
   "careerManagerAge": "Возраст",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Нажмите, чтобы узнать подробности",
   "hubBanHowAccumulation": "получил третью жёлтую карточку ({competition})",
   "hubBanHowAccumulationPlain": "получил третью жёлтую карточку",
-  "hubBanBodyReason": "{name} {how} и дисквалифицирован на {matches, plural, one{{matches} матч} few{{matches} матча} many{{matches} матчей} other{{matches} матча}}."
+  "hubBanBodyReason": "{name} {how} и дисквалифицирован на {matches, plural, one{{matches} матч} few{{matches} матча} many{{matches} матчей} other{{matches} матча}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} сборных",
+  "msgSaCupNextBody": "{cup} пройдёт в {host} с {opener}: {members} сборных конфедерации и {guests} приглашённых гостей, {groups} группы по четыре команды, по две лучших из каждой выходят в четвертьфинал. Жеребьёвка: {draw}. Приглашены: {list}.",
+  "tourGuestTag": "ГОСТЬ",
+  "tourLegendGuests": "ГОСТЬ: приглашён из другой конфедерации",
+  "msgSaCupGuestSwapTitle": "{cup}: список гостей меняется",
+  "msgSaCupGuestSwapBody": "{out} не может принять участие: у сборной свои матчи в дни турнира. Вместо неё на {cup} приглашены: {added}.",
+  "youthSquadSortPosition": "Позиция",
+  "youthSquadSortQuality": "Качество",
+  "youthSquadTopProspectsLegend": "3 лучших таланта по оценке потенциала",
+  "youthSquadTopProspectTip": "Лучший талант, потенциал {stars}/5 (оценка скаута)"
 }

@@ -18213,6 +18213,17 @@ class AppLocalizationsTh extends AppLocalizations {
   String get scheduleNoDraws => 'ไม่มีการจับสลากที่กำลังจะมาถึง';
 
   @override
+  String get scheduleFinalsOpen => 'ยังลุ้นเข้ารอบ';
+
+  @override
+  String get scheduleFinalsQualified => 'ผ่านเข้ารอบแล้ว';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22324,5 +22335,55 @@ class AppLocalizationsTh extends AppLocalizations {
       one: '1 นัด',
     );
     return '$name $how และติดโทษแบน $_temp0';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count ชาติ';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup จัดที่ $host เริ่ม $opener: $members ชาติของสมาพันธ์และ $guests ทีมรับเชิญ แบ่งเป็น $groups กลุ่ม กลุ่มละสี่ทีม สองอันดับแรกของแต่ละกลุ่มเข้ารอบแปดทีม จับสลากวันที่ $draw ทีมรับเชิญ: $list';
+  }
+
+  @override
+  String get tourGuestTag => 'รับเชิญ';
+
+  @override
+  String get tourLegendGuests => 'รับเชิญ: ได้รับเชิญจากสมาพันธ์อื่น';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: รายชื่อทีมรับเชิญเปลี่ยน';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out เข้าร่วมไม่ได้ เพราะมีนัดของตัวเองในช่วงสัปดาห์การแข่งขัน $added ได้รับเชิญเข้าร่วม $cup แทน';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'ตำแหน่ง';
+
+  @override
+  String get youthSquadSortQuality => 'คุณภาพ';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 ดาวรุ่งสูงสุดตามศักยภาพที่ประเมิน';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'ดาวรุ่งระดับท็อป ศักยภาพ $stars/5 (การประเมินของแมวมอง)';
   }
 }

@@ -18733,6 +18733,17 @@ class AppLocalizationsPl extends AppLocalizations {
   String get scheduleNoDraws => 'Brak nadchodzących losowań';
 
   @override
+  String get scheduleFinalsOpen => 'Awans wciąż otwarty';
+
+  @override
+  String get scheduleFinalsQualified => 'Awans wywalczony';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22908,5 +22919,55 @@ class AppLocalizationsPl extends AppLocalizations {
       one: 'jeden mecz',
     );
     return '$name $how i pauzuje $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count reprezentacji';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup odbywa się w $host od $opener: $members reprezentacji konfederacji i $guests zaproszonych gości, w $groups grupach po cztery, dwie najlepsze z każdej do ćwierćfinałów. Losowanie odbędzie się $draw. Zaproszeni: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'GOŚĆ';
+
+  @override
+  String get tourLegendGuests => 'GOŚĆ: zaproszony z innej konfederacji';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: zmiana listy gości';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out nie może wystąpić, ma własne mecze w tygodniach turnieju. $added zaproszony na $cup w zastępstwie.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Pozycja';
+
+  @override
+  String get youthSquadSortQuality => 'Jakość';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 największe talenty według szacowanego potencjału';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Wielki talent, potencjał $stars/5 (ocena skauta)';
   }
 }

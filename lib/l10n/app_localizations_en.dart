@@ -18567,6 +18567,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scheduleNoDraws => 'No draws to come';
 
   @override
+  String get scheduleFinalsOpen => 'Qualification still open';
+
+  @override
+  String get scheduleFinalsQualified => 'Qualified';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22728,5 +22739,55 @@ class AppLocalizationsEn extends AppLocalizations {
       one: 'one match',
     );
     return '$name $how and is banned for $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count nations';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return 'The $cup is played in $host from $opener: the $members nations of the confederation and $guests invited guests, in $groups groups of four, the top two of each into the quarter-finals. The draw is made on $draw. Invited: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'GUEST';
+
+  @override
+  String get tourLegendGuests => 'GUEST: invited from another confederation';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: the guest list changes';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out cannot take part, with fixtures of their own in the cup’s weeks. $added invited to the $cup in their place.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Position';
+
+  @override
+  String get youthSquadSortQuality => 'Quality';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'Top 3 prospects by scouted potential';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Top prospect, potential $stars/5 (scout\'s read)';
   }
 }

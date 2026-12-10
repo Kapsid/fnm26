@@ -7,14 +7,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/config/feature_flags.dart';
-import 'package:fnm/core/theme/app_colors.dart';
-import 'package:fnm/core/theme/app_typography.dart';
-import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/squad/youth_side_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/widgets/app_segmented_tabs.dart';
 
 /// Which side's standings the Standings tab shows, per career: the senior
 /// competitions or a youth side's championship. Not auto-disposed, so the
@@ -59,9 +57,9 @@ standingsYouthLevelsProvider = FutureProvider.autoDispose
   );
 }
 
-/// Senior / U-21 (/ U-19): a compact flat segmented switch for the
-/// Standings tab. One 1px outline, mono uppercase labels, the picked
-/// segment filled in its side's own accent.
+/// Senior / U-21 (/ U-19): which side's standings the Standings tab shows,
+/// in the app's one tab control ([AppSegmentedControl]), as every other
+/// tab strip in the app is drawn.
 class StandingsTeamSwitch extends StatelessWidget {
   const StandingsTeamSwitch({
     required this.selected,
@@ -81,58 +79,16 @@ class StandingsTeamSwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final teams = [TeamLevel.senior, ...youth];
-    return Container(
+    return AppSegmentedControl(
       key: switchKey,
-      height: MediaQuery.textScalerOf(context).scale(28),
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.outlineVariant),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final (i, t) in teams.indexed) ...[
-            if (i > 0)
-              const VerticalDivider(
-                width: 1,
-                thickness: 1,
-                color: AppColors.outlineVariant,
-              ),
-            _segment(l, t),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _segment(AppLocalizations l, TeamLevel t) {
-    final active = t == selected;
-    final accent = youthAccent(t);
-    return Semantics(
-      button: true,
-      selected: active,
-      child: InkWell(
-        key: segmentKey(t),
-        onTap: active ? null : () => onSelected(t),
-        child: Container(
-          alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          color: active ? accent : Colors.transparent,
-          child: Text(
-            teamLevelLabel(l, t).capsIn(l.localeName),
-            maxLines: 1,
-            style: AppTypography.labelSmall.copyWith(
-              fontWeight: FontWeight.w700,
-              color: active
-                  ? (t == TeamLevel.senior
-                        ? AppColors.onPrimary
-                        : AppColors.onYouth)
-                  : AppColors.onSurfaceVariant,
-            ),
-          ),
-        ),
-      ),
+      tabs: [
+        for (final t in teams)
+          SegmentTab(teamLevelLabel(l, t), key: segmentKey(t)),
+      ],
+      selected: teams.indexOf(selected),
+      onSelect: (i) {
+        if (teams[i] != selected) onSelected(teams[i]);
+      },
     );
   }
 }

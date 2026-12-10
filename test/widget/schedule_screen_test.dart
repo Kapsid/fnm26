@@ -4,11 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/match_schedule.dart';
 import 'package:fnm/domain/services/press/conference.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
+import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
@@ -16,6 +18,7 @@ import 'package:fnm/features/hub/schedule_providers.dart';
 import 'package:fnm/features/hub/schedule_screen.dart';
 import 'package:fnm/features/hub/schedule_widgets.dart';
 import 'package:fnm/features/tournaments/host_draw_providers.dart';
+import 'package:fnm/features/tournaments/wc_host_theme.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 import '../helpers/seeded_save.dart';
@@ -150,9 +153,12 @@ void main() {
     });
     await pumpRoute(tester, save, _scheduleUrl);
     expect(find.byKey(ScheduleScreen.todayKey), findsNothing);
-    // Nothing is current, so the list opens on the last block, not the oldest:
-    // the closing line is in view without scrolling.
-    expect(find.text(enL.hubNoMoreFixtures), findsOneWidget);
+    // Nothing is current, so the list opens on the last month, not the
+    // oldest. The finals are not drawn yet, so the nation may still be going:
+    // that last month is the finals' placeholder, in view without scrolling,
+    // and there is no closing line to contradict it.
+    expect(find.byType(ScheduleFinalsRow), findsWidgets);
+    expect(find.text(enL.hubNoMoreFixtures), findsNothing);
   });
 
   testWidgets('a stage still to come shows no closing line', (tester) async {
@@ -165,6 +171,159 @@ void main() {
     );
     expect(find.text(enL.scheduleKnockoutPending), findsOneWidget);
     expect(find.text(enL.hubNoMoreFixtures), findsNothing);
+  });
+
+  testWidgets('a new save: both finals of the cycle are placeholders', (
+    tester,
+  ) async {
+    final save = await seedSave(tester);
+    final finals = (await tester.runAsync(
+      () => save.container.read(scheduleFinalsProvider(save.careerId).future),
+    ))!;
+    final wcYear = CareerService.worldCupYear(save.career.cyclePointer);
+    // The nation's own continental championship, then the World
+    // Championship, its place in each still open.
+    expect(finals.map((f) => f.confederation), [isNotNull, isNull]);
+    final world = finals.last;
+    expect(world.year, wcYear);
+    expect(world.from, DateTime(wcYear, 6, 11));
+    expect(world.until, DateTime(wcYear, 7, 19));
+    expect(world.hostIds, isNotEmpty);
+    expect(finals.first.year, wcYear - 2);
+    expect(finals.first.from.isBefore(world.from), isTrue);
+  });
+
+  group('a finals still to be reached', () {
+    ScheduleFinals finals({
+      bool qualified = false,
+      List<int> hosts = const [],
+    }) => (
+      confederation: null,
+      year: 2030,
+      from: DateTime(2030, 6, 11),
+      until: DateTime(2030, 7, 19),
+      qualified: qualified,
+      hostIds: hosts,
+    );
+    Nation nation(int id, String code, String name) => Nation(
+      id: id,
+      name: name,
+      code: code,
+      confederation: Confederation.europe,
+      ranking: id,
+    );
+    ScheduleData calendar(Map<int, Nation> nations) {
+      final blocks = MatchSchedule.blocks([
+        _fx(1, DateTime(2030, 3, 20), null, group: 7),
+      ], nationId: 1);
+      return (
+        nationId: 1,
+        blocks: blocks,
+        currentIndex: MatchSchedule.currentIndex(blocks),
+        nations: nations,
+        watchedDrawKinds: <String>{},
+      );
+    }
+
+    testWidgets("sits in its month, in its hosts' colours, with its dates", (
+      tester,
+    ) async {
+      final nations = {
+        11: nation(11, 'AAA', 'Alpha'),
+        12: nation(12, 'BBB', 'Bravo'),
+        13: nation(13, 'CCC', 'Charlie'),
+      };
+      await _pumpScreen(
+        tester,
+        scheduleProvider.overrideWith((ref, id) async => calendar(nations)),
+        finals: [
+          finals(hosts: const [11, 12, 13]),
+        ],
+      );
+      final row = find.byType(ScheduleFinalsRow, skipOffstage: false);
+      expect(row, findsOneWidget);
+      await tester.dragUntilVisible(
+        row,
+        find.byType(CustomScrollView),
+        const Offset(0, -200),
+      );
+      expect(find.text('JUNE 2030'), findsOneWidget);
+      expect(
+        find.descendant(of: row, matching: find.byType(WcHostBanner)),
+        findsOneWidget,
+      );
+      expect(find.text('AAA'), findsWidgets);
+      expect(find.text('11 Jun – 19 Jul'), findsOneWidget);
+      expect(find.text(enL.scheduleFinalsOpen.toUpperCase()), findsOneWidget);
+      expect(find.text(enL.hubNoMoreFixtures), findsNothing);
+    });
+
+    testWidgets('already in, hosts unknown: the row alone, named', (
+      tester,
+    ) async {
+      await _pumpScreen(
+        tester,
+        scheduleProvider.overrideWith((ref, id) async => calendar(const {})),
+        finals: [finals(qualified: true)],
+      );
+      final row = find.byType(ScheduleFinalsRow, skipOffstage: false);
+      await tester.dragUntilVisible(
+        row,
+        find.byType(CustomScrollView),
+        const Offset(0, -200),
+      );
+      expect(find.byType(WcHostBanner), findsNothing);
+      expect(find.textContaining('2030 · 11 Jun – 19 Jul'), findsOneWidget);
+      expect(
+        find.text(enL.scheduleFinalsQualified.toUpperCase()),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('not under Draws', (tester) async {
+      await _pumpScreen(
+        tester,
+        scheduleProvider.overrideWith((ref, id) async => calendar(const {})),
+        finals: [finals()],
+      );
+      await tester.tap(
+        find.byKey(ScheduleScreen.filterKey(ScheduleFilter.draws)),
+      );
+      await tester.pump();
+      expect(
+        find.byType(ScheduleFinalsRow, skipOffstage: false),
+        findsNothing,
+      );
+    });
+
+    for (final size in [const Size(320, 640), const Size(834, 1194)]) {
+      testWidgets('five hosts at ${size.width.toInt()}px and 1.3x: fits', (
+        tester,
+      ) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        final five = {
+          for (var i = 0; i < 5; i++)
+            20 + i: nation(20 + i, 'N${i}X', 'Nation number $i'),
+        };
+        await _pumpScreen(
+          tester,
+          scheduleProvider.overrideWith((ref, id) async => calendar(five)),
+          finals: [finals(hosts: five.keys.toList())],
+        );
+        final row = find.byType(ScheduleFinalsRow, skipOffstage: false);
+        await tester.dragUntilVisible(
+          row,
+          find.byType(CustomScrollView),
+          const Offset(0, -200),
+        );
+        expect(tester.takeException(), isNull);
+        expect(find.byKey(WcHostBanner.compactKey), findsOneWidget);
+      });
+    }
   });
 
   testWidgets('a schedule that failed to load ends in the empty line', (
@@ -330,7 +489,7 @@ void main() {
 Fixture _fx(
   int id,
   DateTime date,
-  String round, {
+  String? round, {
   bool played = false,
   int home = 0,
   int away = 0,
@@ -362,11 +521,16 @@ ScheduleData _data(List<Fixture> fixtures) {
   );
 }
 
-Future<void> _pumpScreen(WidgetTester tester, Override schedule) async {
+Future<void> _pumpScreen(
+  WidgetTester tester,
+  Override schedule, {
+  List<ScheduleFinals> finals = const [],
+}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         schedule,
+        scheduleFinalsProvider.overrideWith((ref, id) async => finals),
         scheduleGroupNamesProvider.overrideWith(
           (ref, id) async => const {7: 'B'},
         ),

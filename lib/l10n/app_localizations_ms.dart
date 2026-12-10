@@ -18507,6 +18507,17 @@ class AppLocalizationsMs extends AppLocalizations {
   String get scheduleNoDraws => 'Tiada cabutan akan datang';
 
   @override
+  String get scheduleFinalsOpen => 'Kelayakan masih terbuka';
+
+  @override
+  String get scheduleFinalsQualified => 'Layak';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22671,5 +22682,55 @@ class AppLocalizationsMs extends AppLocalizations {
       one: 'satu perlawanan',
     );
     return '$name $how dan digantung $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count negara';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup dimainkan di $host mulai $opener: $members negara konfederasi dan $guests tetamu jemputan, dalam $groups kumpulan berempat, dua teratas setiap kumpulan ke suku akhir. Cabutan undi pada $draw. Dijemput: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'TETAMU';
+
+  @override
+  String get tourLegendGuests => 'TETAMU: dijemput dari konfederasi lain';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: senarai tetamu berubah';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out tidak dapat menyertai kerana ada perlawanan sendiri pada minggu-minggu kejohanan. $added dijemput ke $cup sebagai ganti.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Posisi';
+
+  @override
+  String get youthSquadSortQuality => 'Kualiti';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 prospek terbaik mengikut potensi anggaran';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Prospek terbaik, potensi $stars/5 (anggaran pencari bakat)';
   }
 }

@@ -18640,6 +18640,17 @@ class AppLocalizationsEl extends AppLocalizations {
   String get scheduleNoDraws => 'Καμία επερχόμενη κλήρωση';
 
   @override
+  String get scheduleFinalsOpen => 'Η πρόκριση είναι ακόμη ανοιχτή';
+
+  @override
+  String get scheduleFinalsQualified => 'Προκρίθηκε';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22817,5 +22828,55 @@ class AppLocalizationsEl extends AppLocalizations {
       one: 'έναν αγώνα',
     );
     return 'Ο $name $how και τιμωρείται για $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count εθνικές';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return 'Το $cup διεξάγεται σε $host από $opener: οι $members εθνικές της συνομοσπονδίας και $guests προσκεκλημένες, σε $groups ομίλους των τεσσάρων, οι δύο πρώτες κάθε ομίλου στους προημιτελικούς. Η κλήρωση γίνεται στις $draw. Προσκεκλημένες: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'ΦΙΛΟΞ.';
+
+  @override
+  String get tourLegendGuests => 'ΦΙΛΟΞ.: προσκεκλημένη από άλλη συνομοσπονδία';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: αλλάζει η λίστα των προσκεκλημένων';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return 'Η $out δεν μπορεί να συμμετάσχει, με δικούς της αγώνες στις εβδομάδες του τουρνουά. Στη θέση της προσκαλείται στο $cup: $added.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Θέση';
+
+  @override
+  String get youthSquadSortQuality => 'Ποιότητα';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'Τα 3 κορυφαία ταλέντα κατά εκτιμώμενη δυναμική';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Κορυφαίο ταλέντο, δυναμική $stars/5 (εκτίμηση σκάουτ)';
   }
 }

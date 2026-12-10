@@ -18613,6 +18613,17 @@ class AppLocalizationsFi extends AppLocalizations {
   String get scheduleNoDraws => 'Ei tulevia arvontoja';
 
   @override
+  String get scheduleFinalsOpen => 'Karsinta vielä kesken';
+
+  @override
+  String get scheduleFinalsQualified => 'Paikka varmistettu';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22776,5 +22787,55 @@ class AppLocalizationsFi extends AppLocalizations {
       one: 'yhden ottelun',
     );
     return '$name $how ja on pelikiellossa $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count maata';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup pelataan maassa $host alkaen $opener: liiton $members maata ja $guests kutsuvierasta, $groups neljän joukkueen lohkossa, joista kaksi parasta etenee puolivälieriin. Arvonta on $draw. Kutsutut: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'VIERAS';
+
+  @override
+  String get tourLegendGuests => 'VIERAS: kutsuttu toisesta maanosaliitosta';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: vieraslista muuttuu';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out ei voi osallistua, sillä sillä on omia otteluita turnauksen viikoilla. $added kutsuttu turnaukseen $cup tilalle.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Pelipaikka';
+
+  @override
+  String get youthSquadSortQuality => 'Laatu';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 parasta lupausta arvioidun potentiaalin mukaan';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Huippulupaus, potentiaali $stars/5 (kykyjenetsijän arvio)';
   }
 }

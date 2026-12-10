@@ -324,9 +324,16 @@ enum MatchViewMode { pitch, timeline }
 /// database, so no schema bump.
 const String kMatchViewModePrefsKey = 'match_view_mode_v1';
 
+/// How a device that has never chosen watches a match (owner, 2026-12:
+/// "the default is the 2D pitch, 1x, classic, in shirts"): the Pitch view,
+/// drawn as [PitchViewStyle.classic] at [PitchZoom.x1] with
+/// [PitchPlayers.shirts], each of those its own store's default.
+const MatchViewMode kDefaultMatchViewMode = MatchViewMode.pitch;
+
 /// Remembers how the manager last chose to watch a match, on this device.
-/// Null until he has chosen once: the match screen then asks before
-/// kick-off.
+/// Null until he has chosen once: the match screen then plays it as
+/// [kDefaultMatchViewMode] (only a new career's first match asks before
+/// kick-off), and remembers nothing until he chooses.
 class MatchViewModeStore {
   const MatchViewModeStore();
 
@@ -518,18 +525,22 @@ pitchViewStyleProvider =
     );
 
 /// How the players are drawn on the Pitch view: as little running
-/// footballers ([figures], the default) or as shirt tokens ([shirts]).
-/// Picture only, at every zoom level, and in the immersive view only: the
-/// classic one always draws shirts, the choice kept for when Immersive is
-/// picked ([PitchViewStyle]).
+/// footballers ([figures]) or as shirt tokens ([shirts], the default:
+/// [kDefaultPitchPlayers]). Picture only, at every zoom level, and in the
+/// immersive view only: the classic one always draws shirts, the choice
+/// kept for when Immersive is picked ([PitchViewStyle]).
 enum PitchPlayers { figures, shirts }
+
+/// The players' look on a device that has never chosen one (owner, 2026-12:
+/// the default view is in shirts). A stored choice always wins.
+const PitchPlayers kDefaultPitchPlayers = PitchPlayers.shirts;
 
 /// Prefs key for [PitchPlayersStore]: per device, beside
 /// [kPitchZoomPrefsKey].
 const String kPitchPlayersPrefsKey = 'match_pitch_players_v1';
 
 /// Remembers how the manager likes the players drawn, on this device:
-/// [PitchPlayers.figures] until he chooses otherwise.
+/// [kDefaultPitchPlayers] until he chooses otherwise.
 class PitchPlayersStore {
   const PitchPlayersStore();
 
@@ -539,7 +550,7 @@ class PitchPlayersStore {
     for (final p in PitchPlayers.values) {
       if (p.name == saved) return p;
     }
-    return PitchPlayers.figures;
+    return kDefaultPitchPlayers;
   }
 
   Future<void> save(PitchPlayers players) async {

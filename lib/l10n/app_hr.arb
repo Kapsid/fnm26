@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "Ždrijeb: {competition}",
   "scheduleDrawCeremony": "Ceremonija ždrijeba",
   "scheduleNoDraws": "Nema nadolazećih ždrijebova",
+  "scheduleFinalsOpen": "Kvalifikacije još otvorene",
+  "scheduleFinalsQualified": "Kvalificirani",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{Pozivi se zatvaraju danas} one{Pozivi se zatvaraju za {count} dan} few{Pozivi se zatvaraju za {count} dana} other{Pozivi se zatvaraju za {count} dana}}",
   "hubNextWindowLabel": "{month}: {count, plural, one{još {count} utakmica} few{još {count} utakmice} other{još {count} utakmica}}",
   "careerManagerAge": "Dob",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Dodirnite za pojedinosti",
   "hubBanHowAccumulation": "dobio je treći žuti karton ({competition})",
   "hubBanHowAccumulationPlain": "dobio je treći žuti karton",
-  "hubBanBodyReason": "{name} {how} i kažnjen je na {matches, plural, one{{matches} utakmicu} few{{matches} utakmice} other{{matches} utakmica}}."
+  "hubBanBodyReason": "{name} {how} i kažnjen je na {matches, plural, one{{matches} utakmicu} few{{matches} utakmice} other{{matches} utakmica}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} reprezentacija",
+  "msgSaCupNextBody": "{cup} igra se u {host} od {opener}: {members} reprezentacija konfederacije i {guests} pozvanih gostiju, u {groups} skupine po četiri, prve dvije iz svake u četvrtfinale. Ždrijeb je {draw}. Pozvani: {list}.",
+  "tourGuestTag": "GOST",
+  "tourLegendGuests": "GOST: pozvan iz druge konfederacije",
+  "msgSaCupGuestSwapTitle": "{cup}: mijenja se popis gostiju",
+  "msgSaCupGuestSwapBody": "{out} ne može sudjelovati, ima vlastite utakmice u tjednima turnira. {added} pozvan na {cup} umjesto njega.",
+  "youthSquadSortPosition": "Pozicija",
+  "youthSquadSortQuality": "Kvaliteta",
+  "youthSquadTopProspectsLegend": "3 najveća talenta po procijenjenom potencijalu",
+  "youthSquadTopProspectTip": "Veliki talent, potencijal {stars}/5 (procjena skauta)"
 }

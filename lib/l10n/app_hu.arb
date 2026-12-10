@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "Sorsolás: {competition}",
   "scheduleDrawCeremony": "Sorsolási ceremónia",
   "scheduleNoDraws": "Nincs közelgő sorsolás",
+  "scheduleFinalsOpen": "A kijutás még nyitott",
+  "scheduleFinalsQualified": "Kijutott",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{A keretkijelölés ma zárul} =1{A keretkijelölés holnap zárul} other{A keretkijelölés {count} nap múlva zárul}}",
   "hubNextWindowLabel": "{month}: {count, plural, other{még {count} meccs}}",
   "careerManagerAge": "Életkor",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Koppints a részletekért",
   "hubBanHowAccumulation": "megkapta harmadik sárga lapját ({competition})",
   "hubBanHowAccumulationPlain": "megkapta harmadik sárga lapját",
-  "hubBanBodyReason": "{name} {how}, és {matches, plural, =1{egy meccsre} other{{matches} meccsre}} eltiltották."
+  "hubBanBodyReason": "{name} {how}, és {matches, plural, =1{egy meccsre} other{{matches} meccsre}} eltiltották.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} válogatott",
+  "msgSaCupNextBody": "A(z) {cup} helyszíne {host}, kezdete {opener}: a szövetség {members} válogatottja és {guests} meghívott vendég, {groups} négyes csoportban, csoportonként az első kettő jut a negyeddöntőbe. A sorsolás időpontja {draw}. Meghívottak: {list}.",
+  "tourGuestTag": "VENDÉG",
+  "tourLegendGuests": "VENDÉG: másik konföderációból meghívva",
+  "msgSaCupGuestSwapTitle": "{cup}: változik a vendéglista",
+  "msgSaCupGuestSwapBody": "{out} nem vehet részt, saját mérkőzései vannak a torna heteiben. Helyette {added} kap meghívást a(z) {cup} tornára.",
+  "youthSquadSortPosition": "Poszt",
+  "youthSquadSortQuality": "Minőség",
+  "youthSquadTopProspectsLegend": "A 3 legnagyobb tehetség a becsült potenciál szerint",
+  "youthSquadTopProspectTip": "Nagy tehetség, potenciál {stars}/5 (a megfigyelő becslése)"
 }

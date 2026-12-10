@@ -206,6 +206,25 @@ enum PitchCueKind {
 /// was parried for a rebound).
 typedef PitchCue = ({double t, PitchCueKind kind, int playerId});
 
+/// How a scorer celebrates a goal on the pitch: off to the corner flag,
+/// to the fans by the touchline, an aeroplane run, a knee slide, a jump
+/// where he stands, or his team-mates converging on him where he is. The
+/// stager moves the men for it and the figures act it out; both read it
+/// from [goalCelebrationOf].
+enum GoalCelebration { cornerFlag, toFans, airplane, kneeSlide, jump, huddle }
+
+/// How [scorerId] celebrates the goal that goes in at screen second [t]
+/// (its goal cue's): the same for the same goal every time it is drawn.
+GoalCelebration goalCelebrationOf(int scorerId, double t) {
+  var h =
+      (scorerId * 0x9E3779B1 + (t * 1000).round() * 0x85EBCA6B) & 0xFFFFFFFF;
+  h = ((h ^ (h >> 16)) * 0x7FEB352D) & 0xFFFFFFFF;
+  h = ((h ^ (h >> 15)) * 0x846CA68B) & 0xFFFFFFFF;
+  h ^= h >> 16;
+  const all = GoalCelebration.values;
+  return all[h % all.length];
+}
+
 /// A routine restart the picture shows (see [PitchRestart]).
 enum PitchRestartKind { throwIn, goalKick }
 

@@ -260,6 +260,9 @@ class _GroupResultsPanel extends StatelessWidget {
                     undecided: undecided.contains(
                       group.standings[i].nationId,
                     ),
+                    guest: roundGuests(view).contains(
+                      group.standings[i].nationId,
+                    ),
                     name: name,
                     code: code,
                     careerId: careerId,

@@ -223,6 +223,9 @@ extension SeasonCycle on SeasonService {
     // A cycle on the 1.1.2 rhythm draws its campaigns on its own dates (see
     // [_calendar2Draws]); one without the mark keeps today's.
     final cal2 = await isCalendar2(_comp, careerId, career.cyclePointer);
+    // The South America Cup announced, with its guests, well before its
+    // draw (see [SouthAmericaCup]).
+    await _announceSouthAmericaCup(careerId);
     if (cal2) {
       await _calendar2Draws(careerId);
       await _fileNcPlayoffSafetyNets(careerId);

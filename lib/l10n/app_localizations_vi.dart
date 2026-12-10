@@ -18384,6 +18384,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scheduleNoDraws => 'Không có lễ bốc thăm sắp tới';
 
   @override
+  String get scheduleFinalsOpen => 'Vẫn đang tranh vé dự giải';
+
+  @override
+  String get scheduleFinalsQualified => 'Đã giành vé';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22538,5 +22549,55 @@ class AppLocalizationsVi extends AppLocalizations {
       one: 'một trận',
     );
     return '$name $how và bị treo giò $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count đội tuyển';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup diễn ra tại $host từ $opener: $members đội tuyển của liên đoàn và $guests khách mời, chia thành $groups bảng bốn đội, hai đội đầu mỗi bảng vào tứ kết. Lễ bốc thăm vào $draw. Khách mời: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'KHÁCH';
+
+  @override
+  String get tourLegendGuests => 'KHÁCH: được mời từ liên đoàn châu lục khác';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: danh sách khách mời thay đổi';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out không thể tham dự vì có trận đấu riêng trong các tuần diễn ra giải. $added được mời dự $cup thay thế.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Vị trí';
+
+  @override
+  String get youthSquadSortQuality => 'Chất lượng';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 tài năng hàng đầu theo tiềm năng ước tính';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Tài năng hàng đầu, tiềm năng $stars/5 (đánh giá của tuyển trạch viên)';
   }
 }

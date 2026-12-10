@@ -187,6 +187,18 @@ class ContinentalData {
   /// Every nation the manager has led (current + past stints), for highlighting
   /// their record-holders in the leaderboards.
   final Set<int> myNationIds;
+
+  /// The finals' invited guests: the sides drawn from outside the
+  /// confederation (the South America Cup's, see [SouthAmericaCup]); none
+  /// for any other championship.
+  Set<int> get guestIds => SouthAmericaCup.guestsIn(
+    [
+      for (final g in groups)
+        for (final s in g.standings) s.nationId,
+    ],
+    (id) => nations[id]?.confederation,
+    of: confederation,
+  );
 }
 
 /// The continental knockout rounds in bracket order.

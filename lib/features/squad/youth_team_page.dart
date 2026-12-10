@@ -13,11 +13,14 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
+import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/staff_card.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/squad/youth_side_providers.dart';
+import 'package:fnm/features/squad/youth_squad_list.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -44,6 +47,9 @@ class YouthTeamPage extends ConsumerWidget {
     final squad = squads?.where((s) => s.level == level).firstOrNull;
     final formation = ref.watch(currentFormationProvider(careerId)).valueOrNull;
     final coachTier = ref.watch(youthCoachTierProvider(careerId)).valueOrNull;
+    final scout =
+        ref.watch(careerByIdProvider(careerId)).valueOrNull?.staffScout ??
+        StaffTier.none;
     if (team == null || pools == null) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -351,21 +357,16 @@ class YouthTeamPage extends ConsumerWidget {
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
             child: Text(l.youthTeamShortSquad, style: muted),
           ),
-        AppCard(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-          child: Column(
-            children: [
-              for (final p in squad?.players ?? const <Player>[])
-                _SquadRow(careerId: careerId, player: p),
-              for (final id in squad?.releasedToSenior ?? const <int>{})
-                if (byId[id] case final p?)
-                  _SquadRow(
-                    careerId: careerId,
-                    player: p,
-                    note: l.youthTeamReleasedToSenior,
-                  ),
-            ],
-          ),
+        YouthSquadList(
+          careerId: careerId,
+          level: level,
+          players: squad?.players ?? const <Player>[],
+          releasedToSenior: [
+            for (final id in squad?.releasedToSenior ?? const <int>{})
+              ?byId[id],
+          ],
+          releasedNote: l.youthTeamReleasedToSenior,
+          scout: scout,
         ),
       ],
     );
@@ -415,31 +416,4 @@ class YouthTeamPage extends ConsumerWidget {
           ),
         ),
       );
-}
-
-class _SquadRow extends StatelessWidget {
-  const _SquadRow({required this.careerId, required this.player, this.note});
-
-  final int careerId;
-  final Player player;
-  final String? note;
-
-  @override
-  Widget build(BuildContext context) => ListTile(
-    dense: true,
-    leading: SizedBox(width: 38, child: TacticalChip(player.position.label)),
-    title: Text(player.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-    subtitle: note == null
-        ? Text(AppLocalizations.of(context).youthRowAge(player.age))
-        : Text(
-            note!,
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.warning,
-            ),
-          ),
-    trailing: Text('${player.overall}', style: AppTypography.titleMedium),
-    onTap: () => context.push(
-      '${Routes.player}?careerId=$careerId&playerId=${player.id}',
-    ),
-  );
 }

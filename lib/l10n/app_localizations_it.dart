@@ -18627,6 +18627,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get scheduleNoDraws => 'Nessun sorteggio in arrivo';
 
   @override
+  String get scheduleFinalsOpen => 'Qualificazione ancora aperta';
+
+  @override
+  String get scheduleFinalsQualified => 'Qualificati';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22805,5 +22816,55 @@ class AppLocalizationsIt extends AppLocalizations {
       one: 'una partita',
     );
     return '$name $how ed è squalificato per $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count nazionali';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return 'La $cup si gioca in $host dal $opener: le $members nazionali della confederazione e $guests ospiti invitati, in $groups gironi da quattro, le prime due di ogni girone ai quarti di finale. Il sorteggio è il $draw. Invitati: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'OSPITE';
+
+  @override
+  String get tourLegendGuests => 'OSPITE: invitato da un’altra confederazione';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: cambia la lista degli ospiti';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out non può partecipare, con partite proprie nelle settimane del torneo. $added invitato alla $cup al suo posto.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Ruolo';
+
+  @override
+  String get youthSquadSortQuality => 'Qualità';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'I 3 migliori talenti per potenziale stimato';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Gran talento, potenziale $stars/5 (stima dell\'osservatore)';
   }
 }

@@ -33,6 +33,179 @@ class _Shot {
   bool afterDone = false;
   double? landedAt;
 
+  /// How hard the shot that went in was struck, 0.4 (stroked) to 1 (as
+  /// hard as a ball flies): how far it drives the net back and rolls out
+  /// of it (see [_inNet]).
+  double shotPace = 0.8;
+
+  /// The ball in the net after a goal: 0 just arrived, 1 driven into the
+  /// net, 2 dropped out of it, 3 rolled out and settled (see [_inNet]).
+  int netStage = 0;
+
+  /// Where the goal's ball struck the net, how high, and which way it was
+  /// travelling.
+  Offset2? netAt;
+  double netHeight = 0;
+  Offset2 netWay = Offset2.zero;
+
+  /// How high the keeper meets a saved shot (see [_saveSpot]).
+  double saveHeight = 0.6;
+
+  /// A save turned behind for the corner that follows: the ball out of
+  /// play, when it came to rest there, and whether it has gone back to
+  /// the corner's taker.
+  bool outBehind = false;
+  double? behindAt;
+  bool backDone = false;
+
+  /// A goal's keeper is beaten rooted when the ball goes within this of
+  /// him across (metres): no dive, a shot past him at the middle.
+  static const double rootedWithin = 0.9;
+
+  /// What the keeper does with a saved shot (not a penalty): drawn once
+  /// from the window's seed, and the ball turned behind whenever the
+  /// record's next moment is this side's corner straight after.
+  late final _SaveKind saveKind = () {
+    if (cornerNext != null) {
+      return _unit(p.c.seed, 211) < 0.45 ? _SaveKind.overBar : _SaveKind.corner;
+    }
+    return _unit(p.c.seed, 223) < 0.6 ? _SaveKind.hold : _SaveKind.parry;
+  }();
+
+  /// This side's corner, when the record's next moment is one that follows
+  /// straight on from this one (the save turned behind for it).
+  late final SetPieceMoment? cornerNext = () {
+    final n = p.c.next;
+    if (n == null || n.moments.isEmpty || n.start - p.end > 8) return null;
+    final x = n.moments.first;
+    if (x is! SetPieceMoment ||
+        x.kind != SetPieceKind.corner ||
+        x.teamNationId != p.side) {
+      return null;
+    }
+    return x;
+  }();
+
+  /// How far behind the line a ball [h] metres up can be and still be in
+  /// the net of the shallowest goal (a 1.3 m slope down from the bar), a
+  /// little less, and never more than 0.9 m.
+  static double netDepthAt(double h) =>
+      (1.3 * (1 - h / PitchDims.crossbarHeight) - 0.15).clamp(0.3, 0.9);
+
+  /// The point [extra] metres into the net (at most) on the straight path
+  /// from [b] that crosses the goal line [lane] across: short of the side
+  /// netting when it goes in at an angle near a post.
+  Offset2 intoNet(Offset2 b, double lane, double extra) {
+    final bd = p.depthOf(b);
+    final c = p.at(_goalLine, lane);
+    final span = math.max(_goalLine - bd, 0.5);
+    Offset2 at(double e) => b + (c - b) * ((span + e) / span);
+    const side = PitchDims.goalHalfWidth - 0.2;
+    var to = at(extra);
+    final over = p.latOf(to).abs() - side;
+    if (over > 0) {
+      final grow = (p.latOf(to) - lane).abs();
+      to = at(extra * math.max(0.25, 1 - over / math.max(grow, 1e-6)));
+      final l = p.latOf(to);
+      if (l.abs() > side) to = p.at(p.depthOf(to), l.clamp(-side, side));
+    }
+    return to;
+  }
+
+  /// Where a goal goes in, from the window's seed: low or high, at the
+  /// near post or the far one, through the middle or under the bar (2D,
+  /// 2026-12-09: "goals go in by the post too often"). [fin] leans it
+  /// (a placed finish low into a corner, a driven one high or under the
+  /// bar, a curled one to the far post); a header goes down more often
+  /// than not. The lane is across the goal line (metres to the attacking
+  /// side's right), the height where it crosses it.
+  ({double lane, double height}) _placement(
+    String? fin,
+    double bl,
+    double kLat,
+    double fromHeight,
+  ) {
+    final seed = p.c.seed;
+    final pick = _unit(seed, 171), a = _unit(seed, 173), b = _unit(seed, 179);
+    // The near post is the shooter's side of the goal; from the middle,
+    // the side the keeper has left open.
+    final near = bl.abs() > 1.5 ? bl.sign : (kLat >= 0 ? -1.0 : 1.0);
+    final header = fromHeight > 1;
+    final w = <_Spot, double>{
+      for (final s in _Spot.values)
+        s: switch ((fin, s)) {
+          ('placed', _Spot.lowNear || _Spot.lowFar) => 3,
+          ('placed', _Spot.midFar || _Spot.centreLow) => 1,
+          ('driven', _Spot.highNear || _Spot.underBar) => 2,
+          ('driven', _Spot.highFar || _Spot.centreLow || _Spot.midNear) => 1,
+          ('curled', _Spot.highFar) => 3,
+          ('curled', _Spot.midFar) => 2,
+          ('curled', _Spot.lowFar) => 1.5,
+          (null, _Spot.lowNear || _Spot.lowFar) when header => 2.5,
+          (null, _Spot.highNear || _Spot.highFar) when header => 0.5,
+          (null, _) => 1,
+          _ => 0.3,
+        },
+    };
+    var roll = pick * w.values.fold(0.0, (x, y) => x + y);
+    var spot = _Spot.lowFar;
+    for (final e in w.entries) {
+      roll -= e.value;
+      if (roll < 0) {
+        spot = e.key;
+        break;
+      }
+    }
+    final (lane, height) = switch (spot) {
+      _Spot.lowNear => (near * (2.2 + 1.1 * a), 0.12 + 0.3 * b),
+      _Spot.lowFar => (-near * (2.2 + 1.1 * a), 0.12 + 0.3 * b),
+      _Spot.midNear => (near * (1.5 + 1.6 * a), 0.7 + 0.6 * b),
+      _Spot.midFar => (-near * (1.5 + 1.6 * a), 0.7 + 0.6 * b),
+      _Spot.highNear => (near * (2.0 + 1.3 * a), 1.6 + 0.55 * b),
+      _Spot.highFar => (-near * (2.0 + 1.3 * a), 1.6 + 0.55 * b),
+      _Spot.centreLow => ((a * 2 - 1) * 1.0, 0.1 + 0.35 * b),
+      _Spot.underBar => ((a * 2 - 1) * 1.8, 2.02 + 0.2 * b),
+    };
+    const edge = PitchDims.goalHalfWidth - 0.3;
+    return (lane: lane.clamp(-edge, edge), height: height);
+  }
+
+  /// Where the keeper gets to a saved shot from [b], he standing at [kp]
+  /// ([kLat] across): to the side and as high as [saveKind] has it, along
+  /// a path that would have gone in (inside the posts at the line), and
+  /// within a dive's reach of him. Sets [saveHeight].
+  Offset2 _saveSpot(Offset2 b, Offset2 kp, double kLat) {
+    final seed = p.c.seed;
+    final u1 = _unit(seed, 191), u2 = _unit(seed, 193), u3 = _unit(seed, 197);
+    const edge = PitchDims.goalHalfWidth - 0.3;
+    var sign = u3 < 0.5 ? -1.0 : 1.0;
+    final cn = cornerNext;
+    if (cn != null && saveKind == _SaveKind.corner) sign = cn.left ? -1 : 1;
+    final (off, height) = switch (saveKind) {
+      // Into his body or his midriff: caught.
+      _SaveKind.hold => (
+        0.7 * u1,
+        u2 < 0.55 ? 0.25 + 0.4 * u2 : 0.9 + 0.6 * u2,
+      ),
+      _SaveKind.parry => (1.0 + 1.6 * u1, 0.2 + 1.4 * u2),
+      _SaveKind.corner => (1.6 + 1.2 * u1, 0.2 + 1.0 * u2),
+      _SaveKind.overBar => (0.3 + 1.7 * u1, 2.05 + 0.25 * u2),
+    };
+    final dk = p.depthOf(kp), bd = p.depthOf(b), bl = p.latOf(b);
+    var lat = (kLat + sign * off).clamp(-edge, edge);
+    // On target: carried on to the line, inside the posts.
+    final span = dk - bd;
+    if (span > 1.5) {
+      final k = (_goalLine - bd) / span;
+      final lane = (bl + (lat - bl) * k).clamp(-edge, edge);
+      lat = bl + (lane - bl) / k;
+    }
+    // A dive's reach (see `FigureDirector.diveReach`), no further.
+    lat = kLat + (lat - kLat).clamp(-2.9, 2.9);
+    saveHeight = height;
+    return p.at(dk, lat);
+  }
+
   /// An own goal's man (the goal event's defender, who turned it in), when
   /// this shot is one. The attacker's shot comes off him and goes in: never
   /// a clean strike straight into the net (1.1.4: "there is a shot, clear,
@@ -157,7 +330,13 @@ class _Shot {
     // An own goal goes in off its man: a beat more.
     ShotOutcome.goal || ShotOutcome.disallowed =>
       (ownGoalBy != null ? 1.55 : 1.2) + (checked ? _checkTail : 0),
-    ShotOutcome.saved => 0.2,
+    // Turned behind for the corner: over the line and fetched for it
+    // before the window closes.
+    ShotOutcome.saved =>
+      m.origin != ShotOrigin.penalty &&
+              (saveKind == _SaveKind.corner || saveKind == _SaveKind.overBar)
+          ? 1.4
+          : 0.2,
     ShotOutcome.wide => 0.7,
     ShotOutcome.woodwork => 0.8,
     ShotOutcome.blocked => 0.5,
@@ -311,79 +490,112 @@ class _Shot {
         final fin = plan is _OpenShotPlan && fromHeight <= 1 && plan.plain
             ? plan.finish
             : null;
-        var sign = kLat > 0.4
-            ? -1.0
-            : kLat < -0.4
-            ? 1.0
-            : (r.chance(0.5) ? 1.0 : -1.0);
-        if (fin == 'curled' && bl.abs() > 2) sign = bl > 0 ? -1.0 : 1.0;
-        final ul = r.nextDouble();
-        final lane =
-            sign *
-            switch (fin) {
-              'placed' => 2.5 + 0.7 * ul,
-              'driven' => 1.0 + 1.2 * ul,
-              'curled' => 2.3 + 0.8 * ul,
-              _ => 1.6 + 1.5 * ul,
-            };
-        final to = beyond(lane, 0.9);
-        final up = r.nextDouble();
+        // The draws the placement once took from the plan's stream, still
+        // taken so that everything after it is staged as before; where it
+        // goes is drawn from the window's seed (see [_placement]).
+        if (kLat.abs() <= 0.4) r.chance(0.5);
+        r.nextDouble();
+        r.nextDouble();
+        final spot = _placement(fin, bl, kLat, fromHeight);
+        final lane = spot.lane;
+        // Into the net as far as the shallowest goal lets a ball at its
+        // height (see `StadiumPainter.profileOf`).
+        final inH = spot.height * 0.8;
+        final to = intoNet(b, lane, netDepthAt(inH));
+        final u = (_goalLine - bd) / math.max(p.depthOf(to) - bd, 1e-3);
+        double h(double pk) =>
+            fromHeight * (1 - u) + inH * u + 4 * pk * u * (1 - u);
         var peak = peakOver(
           _goalLine,
-          fromHeight > 1
-              ? 0.2
-              : switch (fin) {
-                  'placed' => 0.1 * up,
-                  'driven' => 0.4 + 0.5 * up,
-                  'curled' => 0.7 + 0.6 * up,
-                  _ => up,
-                },
+          ((spot.height - fromHeight * (1 - u) - inH * u) /
+                  math.max(4 * u * (1 - u), 1e-3))
+              .clamp(0.0, 9.0),
         );
+        // Under the bar where it crosses the line.
+        while (peak > 0 && h(peak) > PitchDims.crossbarHeight - 0.2) {
+          peak *= 0.85;
+          if (peak < 0.05) peak = 0;
+        }
         final pace = switch (fin) {
           'placed' => 0.85,
           'driven' => 1.15,
           'curled' => 0.9,
           _ => 1.0,
         };
-        // Under the bar where it crosses the line.
-        final u = (_goalLine - bd) / math.max(p.depthOf(to) - bd, 1e-3);
-        double h(double pk) => fromHeight * (1 - u) + 4 * pk * u * (1 - u);
-        while (peak > 0 && h(peak) > PitchDims.crossbarHeight - 0.35) {
-          peak *= 0.8;
-          if (peak < 0.05) peak = 0;
-        }
         if (kp != null) {
-          // He goes the right way and is beaten, or the wrong way.
-          final dive = r.chance(0.5) ? lane * 0.45 : -lane * 0.5;
-          keeperTo = p.at(p.depthOf(kp), dive);
-          keeperSpeed = 6;
+          r.chance(0.5);
+          // He goes the ball's way, as far as he gets, and is beaten by
+          // its placing: never off the other way, away from it (2D,
+          // 2026-12-09: "he dives off to the side, away from the ball").
+          // One struck straight past him beats him rooted. Judged where
+          // it passes him, at his depth on its way to the line.
+          final kd = p.depthOf(kp);
+          final uk = ((kd - bd) / math.max(_goalLine - bd, 0.5)).clamp(
+            0.0,
+            1.0,
+          );
+          final off = bl + (lane - bl) * uk - kLat;
+          final go = off.abs() < rootedWithin
+              ? 0.0
+              : off.sign * math.min(off.abs() * 0.4, 1.3);
+          keeperTo = p.at(p.depthOf(kp), kLat + go);
+          keeperSpeed = off.abs() < rootedWithin ? 1 : 6;
         }
+        shotPace = (v * pace / 34).clamp(0.4, 1.0);
+        netAt = to;
+        netHeight = inH;
+        netWay = (to - b).unit;
         return KickAction(
           shot: true,
           to: to,
           arriveAt: arr(b.distanceTo(to), v * pace),
           peak: peak,
           fromHeight: fromHeight,
+          toHeight: inH,
           byPlayerId: by,
         );
       case ShotOutcome.saved:
         if (kp != null) {
-          final reach =
-              (kLat + (r.chance(0.5) ? 1 : -1) * (0.4 + 1.4 * r.nextDouble()))
-                  .clamp(
-                    -PitchDims.goalHalfWidth + 0.5,
-                    PitchDims.goalHalfWidth - 0.5,
-                  );
-          keeperTo = p.at(p.depthOf(kp), reach);
+          // The plan's draws, as before (see the goal's).
+          final aside = r.chance(0.5);
+          final far = r.nextDouble();
+          final parryRoll = r.chance(0.4);
           keeperSpeed = 8.8;
-          parry = r.chance(0.4) && p.owedSide(now) == p.side;
-          final d = b.distanceTo(kp);
+          if (m.origin == ShotOrigin.penalty) {
+            final reach = (kLat + (aside ? 1 : -1) * (0.4 + 1.4 * far)).clamp(
+              -PitchDims.goalHalfWidth + 0.5,
+              PitchDims.goalHalfWidth - 0.5,
+            );
+            keeperTo = p.at(p.depthOf(kp), reach);
+            parry = parryRoll && p.owedSide(now) == p.side;
+            final d = b.distanceTo(kp);
+            return KickAction(
+              shot: true,
+              toPlayerId: keeper,
+              arriveAt: arr(d, math.min(v, 21), atLeast: 0.42),
+              peak: peakOver(p.depthOf(kp), fromHeight > 1 ? 0.2 : 0.4),
+              fromHeight: fromHeight,
+              byPlayerId: by,
+            );
+          }
+          // Where the shot is going, on target, and where along its path
+          // he gets to it: his dive is to the ball, within his reach.
+          final save = _saveSpot(b, kp, kLat);
+          keeperTo = save;
+          parry = saveKind != _SaveKind.hold;
+          final d = b.distanceTo(save);
+          final hd = (saveHeight - fromHeight).abs();
           return KickAction(
             shot: true,
             toPlayerId: keeper,
+            leadTo: save,
             arriveAt: arr(d, math.min(v, 21), atLeast: 0.42),
-            peak: peakOver(p.depthOf(kp), fromHeight > 1 ? 0.2 : 0.4),
+            peak: peakOver(
+              p.depthOf(kp),
+              saveHeight > 1.5 || fromHeight > 1 ? 0.1 : 0.15 + 0.1 * hd,
+            ),
             fromHeight: fromHeight,
+            toHeight: saveHeight,
             byPlayerId: by,
           );
         }
@@ -542,14 +754,15 @@ class _Shot {
         ? 1.0
         : (p.latOf(b) >= 0 ? 1.0 : -1.0);
     final lane = sign * (1.2 + 1.6 * p.rng.nextDouble());
-    final bd = p.depthOf(b);
-    final c = p.at(_goalLine, lane);
-    final span = math.max(_goalLine - bd, 0.5);
-    final to = b + (c - b) * ((span + 0.9) / span);
+    final to = intoNet(b, lane, 0.9);
     final d = b.distanceTo(to);
     final quickest = d / 34;
     final latest = math.max(quickest, math.min(p.end, p.c.hardEnd) - 0.5 - t);
     final h = deflectHeight;
+    shotPace = 0.65;
+    netAt = to;
+    netHeight = 0;
+    netWay = (to - b).unit;
     return KickAction(
       shot: true,
       to: to,
@@ -571,8 +784,11 @@ class _Shot {
     switch (m.outcome) {
       case ShotOutcome.goal || ShotOutcome.disallowed:
         p.cue(t, PitchCueKind.goal, m.shooterId);
-        return null;
+        return _inNet(t, now);
       case ShotOutcome.saved:
+        if (m.origin != ShotOrigin.penalty && keeperTo != null) {
+          return _afterSave(t, now);
+        }
         if (afterDone || !parry || now.carrierId == null) {
           afterDone = true;
           return null;
@@ -650,21 +866,270 @@ class _Shot {
     }
   }
 
-  /// The scorer and his team-mates celebrating, once it is in.
+  /// The ball in the net once it has gone in, as hard as it was struck
+  /// ([shotPace]): on into the netting as the net gives (the bulge
+  /// `NetRipples` draws from the moment it strikes), down out of it as the
+  /// net springs back, and a short roll back toward the line before it
+  /// settles, all inside the net's ripple (`NetRipples.duration`) and well
+  /// behind the line and inside the posts (2D, 2026-12-09: "the ball stays
+  /// in the net as if nailed there"). Null once it lies still.
+  BallAction? _inNet(double t, ScriptState now) {
+    if (netStage >= 3) return null;
+    final at = netAt ?? now.ball;
+    final into = Offset2(p.dir.toDouble(), 0);
+    var way = netWay;
+    if (way.length < 1e-6) way = into;
+    const edge = PitchDims.goalHalfWidth - 0.25;
+    // A point [back] metres behind the line, [lat] across.
+    Offset2 inside(Offset2 q, double h) {
+      final behind = (p.depthOf(q) - _goalLine).clamp(
+        0.35,
+        netDepthAt(h) + 0.35,
+      );
+      return p.at(_goalLine + behind, p.latOf(q).clamp(-edge, edge));
+    }
+
+    final pace = shotPace;
+    final h0 = netHeight;
+    switch (netStage) {
+      case 0:
+        netStage = 1;
+        // The net gives: on a hand's breadth or two, the harder the more.
+        final to = inside(at + way * (0.12 + 0.3 * pace), h0 * 0.9);
+        netAt = to;
+        return KickAction(
+          to: to,
+          arriveAt: t + 0.1 + 0.04 * pace,
+          fromHeight: h0,
+          toHeight: h0 * 0.9,
+        );
+      case 1:
+        netStage = 2;
+        // It springs back and the ball drops out of it.
+        final h = h0 * 0.9;
+        final fall = math.sqrt(2 * h / 9.81).clamp(0.12, 0.55);
+        final to = inside(at - into * (0.15 + 0.25 * pace), 0);
+        netAt = to;
+        return KickAction(to: to, arriveAt: t + fall + 0.04, fromHeight: h);
+      default:
+        netStage = 3;
+        // A short roll back toward the line, and still.
+        final side = (_unit(p.c.seed, 263) * 2 - 1) * 0.25;
+        final to = inside(
+          at - into * (0.1 + 0.4 * pace) + Offset2(0, side * p.dir),
+          0,
+        );
+        return KickAction(
+          to: to,
+          arriveAt: t + 0.3 + 0.2 * pace,
+          peak: h0 > 0.8 ? 0.06 : 0,
+        );
+    }
+  }
+
+  /// A saved shot (not a penalty) once it is with the keeper, as
+  /// [saveKind] has it: held; parried out to a man of the side the ball
+  /// falls to (the shooter only now and then: 2D, 2026-12-09, "the ball
+  /// comes straight back to the same player"); or turned round the post
+  /// or tipped over the bar for the corner the record has next, and then
+  /// fetched for it.
+  BallAction? _afterSave(double t, ScriptState now) {
+    if (outBehind) {
+      if (backDone || now.carrierId != null) {
+        backDone = true;
+        return null;
+      }
+      behindAt ??= t;
+      if (t < behindAt! + 0.2) return null;
+      backDone = true;
+      return _backForCorner(t, now);
+    }
+    if (afterDone) return null;
+    afterDone = true;
+    final k = now.carrierId;
+    if (k == null || k != keeper || !now.keepers.contains(k)) return null;
+    final kp = now.players[k];
+    if (kp == null) return null;
+    switch (saveKind) {
+      case _SaveKind.hold:
+        return null;
+      case _SaveKind.parry:
+        return _parryOut(t, now, kp);
+      case _SaveKind.corner:
+        outBehind = true;
+        return _roundThePost(t, kp);
+      case _SaveKind.overBar:
+        outBehind = true;
+        return _overTheBar(t, kp);
+    }
+  }
+
+  /// The share of parries that fall back to the man who struck the shot.
+  static const double parryToShooter = 0.12;
+
+  /// Parried away from goal, out wide of where he went down, to the man
+  /// of the side owed the ball nearest where it drops.
+  KickAction? _parryOut(double t, ScriptState now, Offset2 kp) {
+    final seed = p.c.seed;
+    // Only when the ball is the attackers' next: one the defending side is
+    // owed he gathers and keeps, his own distribution playing it on.
+    final team = p.owedSide(now);
+    if (team != p.side) return null;
+    final back = _unit(seed, 229) < parryToShooter;
+    final kl = p.latOf(kp);
+    final sign = kl.abs() > 0.3 ? kl.sign : (_unit(seed, 233) < 0.5 ? -1 : 1);
+    final drop = p.at(
+      p.depthOf(kp) - 6 - 6 * _unit(seed, 239),
+      sign * (8 + 8 * _unit(seed, 241)),
+    );
+    final cands = p.available(now, team).where((id) {
+      if (now.keepers.contains(id)) return false;
+      if (id == m.shooterId && !back) return false;
+      return now.players[id]!.distanceTo(kp) <= 26;
+    });
+    final to = back && team == p.side && p.onPitch(now, m.shooterId)
+        ? m.shooterId
+        : p.nearest(now, cands, drop);
+    if (to == null) return null;
+    final d = now.players[to]!.distanceTo(kp);
+    return KickAction(
+      toPlayerId: to,
+      arriveAt: t + math.max(d / 14, 0.35),
+      peak: 0.7,
+      fromHeight: math.min(saveHeight, 1.6),
+    );
+  }
+
+  /// Turned round the post on the corner's side: across and behind the
+  /// line well wide of the post, never into the side netting.
+  KickAction _roundThePost(double t, Offset2 kp) {
+    final cn = cornerNext;
+    final kl = p.latOf(kp);
+    final sign = cn != null ? (cn.left ? -1.0 : 1.0) : (kl >= 0 ? 1.0 : -1.0);
+    final cross = sign * (PitchDims.goalHalfWidth + 1.4 + _unit(p.c.seed, 251));
+    final c = p.at(_goalLine, cross);
+    final span = math.max(_goalLine - p.depthOf(kp), 0.4);
+    var to = kp + (c - kp) * ((span + 1.8) / span);
+    final reach = kp.distanceTo(c) + 2;
+    if (kp.distanceTo(to) > reach) to = kp + (to - kp).unit * reach;
+    final d = kp.distanceTo(to);
+    return KickAction(
+      to: to,
+      arriveAt: t + math.max(d / 15, 0.3),
+      peak: 0.3,
+      fromHeight: math.min(saveHeight, 1.4),
+    );
+  }
+
+  /// Tipped over the bar: up and over it, clear of the roof of the net,
+  /// and down behind the goal.
+  KickAction _overTheBar(double t, Offset2 kp) {
+    final kd = p.depthOf(kp);
+    final lat = (p.latOf(kp) * 0.9 + (_unit(p.c.seed, 257) - 0.5) * 1.5).clamp(
+      -PitchDims.goalHalfWidth + 0.5,
+      PitchDims.goalHalfWidth - 0.5,
+    );
+    final to = p.at(_goalLine + 4.5 + _unit(p.c.seed, 259), lat);
+    final span = math.max(p.depthOf(to) - kd, 0.5);
+    final from = math.max<double>(saveHeight, 2);
+    // High enough over the bar at the line and over the deepest net's
+    // roof (2.6 m back).
+    double need(double back, double h) {
+      final u = ((_goalLine + back - kd) / span).clamp(0.05, 0.95);
+      return (h - from * (1 - u)) / (4 * u * (1 - u));
+    }
+
+    final peak = math.max(0.8, math.max(need(0, 2.75), need(2.8, 2.6)));
+    final d = kp.distanceTo(to);
+    return KickAction(
+      to: to,
+      arriveAt: t + math.max(d / 10, 0.5),
+      peak: peak,
+      fromHeight: from,
+    );
+  }
+
+  /// The ball turned behind goes back out to the corner's arc, rolled
+  /// there for the man taking it (a loose ball at its spot, never a pass
+  /// to a man who may be far off).
+  KickAction? _backForCorner(double t, ScriptState now) {
+    final cn = cornerNext;
+    if (cn == null) return null;
+    final spot = deadBallSpot(cn, p.dir);
+    final d = now.ball.distanceTo(spot);
+    return KickAction(to: spot, arriveAt: t + math.max(d / 11, 0.5), peak: 0.5);
+  }
+
+  /// How the scorer celebrates this goal (see [goalCelebrationOf]), once
+  /// it is in.
+  GoalCelebration? get celebration {
+    final at = landedAt;
+    return at == null ? null : goalCelebrationOf(m.shooterId, at);
+  }
+
+  /// The scorer and his team-mates celebrating, once it is in, as
+  /// [celebration] has it: off to the corner flag, to the fans by the
+  /// touchline, a knee slide or an aeroplane run, a jump where he stands,
+  /// or his team-mates piling on to him where he is.
   PlayerDrive? celebrate(int id, ScriptState now) {
     if (!goal || !struck || landedAt == null) return null;
     final s = now.players[m.shooterId];
     if (s == null) return null;
+    final style = celebration!;
+    final sign = p.latOf(s) >= 0 ? 1.0 : -1.0;
     if (id == m.shooterId) {
-      final sign = p.latOf(s) >= 0 ? 1.0 : -1.0;
-      return (target: p.at(_goalLine - 8, sign * 27), maxSpeed: 6);
+      final sd = p.depthOf(s), sl = p.latOf(s);
+      return switch (style) {
+        GoalCelebration.cornerFlag => (
+          target: p.at(_goalLine - 1.5, sign * 32.5),
+          maxSpeed: 7,
+        ),
+        GoalCelebration.toFans => (
+          target: p.at(_goalLine - 16, sign * 32.5),
+          maxSpeed: 6,
+        ),
+        GoalCelebration.airplane => (
+          target: p.at(_goalLine - 9, sign * 24),
+          maxSpeed: 6,
+        ),
+        GoalCelebration.kneeSlide => (
+          target: p.at(sd - 4, (sl + sign * 9).clamp(-30.0, 30.0)),
+          maxSpeed: 6.5,
+        ),
+        GoalCelebration.jump || GoalCelebration.huddle => (
+          target: p.at(sd - 1.5, sl),
+          maxSpeed: 1.5,
+        ),
+      };
     }
     if (now.teams[id] == p.side && !now.keepers.contains(id)) {
       final q = now.players[id]!;
-      if (q.distanceTo(s) < 30) return (target: s, maxSpeed: 5);
+      final huddle = style == GoalCelebration.huddle;
+      if (q.distanceTo(s) < (huddle ? 40 : 30)) {
+        // Onto him, a stride short (on screen they stand together, not
+        // on top of one another).
+        final gap = q.distanceTo(s);
+        final to = gap > 1.2 ? s + (q - s).unit * 0.9 : q;
+        return (target: to, maxSpeed: huddle ? 7 : 5);
+      }
     }
     return null;
   }
+}
+
+/// What a keeper does with a shot he saves (see `_Shot.saveKind`).
+enum _SaveKind { hold, parry, corner, overBar }
+
+/// Where a goal goes in (see `_Shot._placement`).
+enum _Spot {
+  lowNear,
+  lowFar,
+  midNear,
+  midFar,
+  highNear,
+  highFar,
+  centreLow,
+  underBar,
 }
 
 /// Where in [zone] a shot from it is struck, for the side attacking [dir]
@@ -888,10 +1353,14 @@ class _OpenShotPlan extends _Plan {
         !f.pass &&
         f.toId != m.shooterId) {
       shot.struck = true;
+      // Already moving in the net after going in: left to come to rest.
+      if (depthOf(f.from) > _goalLine) shot.netStage = 3;
     } else if (e.carrierId == null &&
         f == null &&
         (depthOf(e.ball) > _goalLine - 0.5)) {
       shot.struck = true;
+      // Lying in the net: it has come to rest there already.
+      shot.netStage = 3;
     } else if (e.carrierId == m.shooterId) {
       delivered = true;
     }
@@ -1679,9 +2148,7 @@ class _OpenShotPlan extends _Plan {
         !now.keepers.contains(car) &&
         strikeBy - t >= 2.2) {
       final cp = now.players[car]!;
-      if (depthOf(cp) >= 82 &&
-          latOf(cp).abs() >= 12 &&
-          intent == 'cutBack') {
+      if (depthOf(cp) >= 82 && latOf(cp).abs() >= 12 && intent == 'cutBack') {
         helper = car;
         route = _Route.cutBack;
         routeFrom = t;
@@ -1692,12 +2159,12 @@ class _OpenShotPlan extends _Plan {
           gap <= 32 &&
           clearlyOnside(now, s) &&
           (intent == 'through' ||
-            // A chance that comes to nothing, otherwise plain: slipped in
-            // as often as the side plays that way (a breakaway is no
-            // promise of a goal).
-            (intent == 'direct' &&
-                !m.outcome.inNet &&
-                _unit(c.seed, 89) < 0.5 * _style.through))) {
+              // A chance that comes to nothing, otherwise plain: slipped in
+              // as often as the side plays that way (a breakaway is no
+              // promise of a goal).
+              (intent == 'direct' &&
+                  !m.outcome.inNet &&
+                  _unit(c.seed, 89) < 0.5 * _style.through))) {
         helper = car;
         route = _Route.through;
         routeFrom = t;

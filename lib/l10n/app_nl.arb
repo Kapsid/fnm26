@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "Loting: {competition}",
   "scheduleDrawCeremony": "Lotingsceremonie",
   "scheduleNoDraws": "Geen lotingen op komst",
+  "scheduleFinalsOpen": "Kwalificatie nog open",
+  "scheduleFinalsQualified": "Gekwalificeerd",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{Selectie sluit vandaag} =1{Selectie sluit morgen} other{Selectie sluit over {count} dagen}}",
   "hubNextWindowLabel": "{month}: {count, plural, =1{nog 1 wedstrijd} other{nog {count} wedstrijden}}",
   "careerManagerAge": "Leeftijd",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Tik voor details",
   "hubBanHowAccumulation": "kreeg zijn derde gele kaart ({competition})",
   "hubBanHowAccumulationPlain": "kreeg zijn derde gele kaart",
-  "hubBanBodyReason": "{name} {how} en is geschorst voor {matches, plural, =1{één wedstrijd} other{{matches} wedstrijden}}."
+  "hubBanBodyReason": "{name} {how} en is geschorst voor {matches, plural, =1{één wedstrijd} other{{matches} wedstrijden}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} landen",
+  "msgSaCupNextBody": "De {cup} wordt vanaf {opener} in {host} gespeeld: de {members} landen van de confederatie en {guests} uitgenodigde gasten, in {groups} groepen van vier, de nummers één en twee van elke groep naar de kwartfinales. De loting is op {draw}. Uitgenodigd: {list}.",
+  "tourGuestTag": "GAST",
+  "tourLegendGuests": "GAST: uitgenodigd uit een andere confederatie",
+  "msgSaCupGuestSwapTitle": "{cup}: de gastenlijst verandert",
+  "msgSaCupGuestSwapBody": "{out} kan niet meedoen, met eigen wedstrijden in de weken van het toernooi. {added} in plaats daarvan uitgenodigd voor de {cup}.",
+  "youthSquadSortPosition": "Positie",
+  "youthSquadSortQuality": "Kwaliteit",
+  "youthSquadTopProspectsLegend": "Top 3-talenten op ingeschat potentieel",
+  "youthSquadTopProspectTip": "Toptalent, potentieel {stars}/5 (inschatting scout)"
 }

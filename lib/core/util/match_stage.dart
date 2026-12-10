@@ -245,8 +245,38 @@ abstract final class MatchStage {
   /// The one-line banner above a fixture: the competition and where in it the
   /// match falls ("WORLD CUP FINALS · QUARTER-FINAL"), or the matchday number
   /// for a qualifying campaign, which has rounds but no named stages.
-  static String label(AppLocalizations l, Fixture f, {Confederation? conf}) =>
-      _label(l, f, false, conf);
+  ///
+  /// [year], when given, is the edition's year, written after the
+  /// competition's name ("NATIONS CHAMPIONSHIP 2028 · FINAL"), never twice:
+  /// a name that already carries a year (a custom world's own) keeps only
+  /// its own (see [withYear]).
+  static String label(
+    AppLocalizations l,
+    Fixture f, {
+    Confederation? conf,
+    int? year,
+  }) => _label(l, f, false, conf, year);
+
+  /// [name] with the edition's [year] after it ("Nations Championship
+  /// 2028"): as it is when [year] is null or [name] already carries a
+  /// year of its own.
+  static String withYear(String name, int? year) {
+    if (year == null || _hasYear.hasMatch(name)) return name;
+    return '$name $year';
+  }
+
+  /// A banner ("NAME · STAGE") with the edition's [year] after its
+  /// competition, the part before the first " · ": as it is when [year] is
+  /// null or the banner already names a year anywhere (a youth edition's
+  /// "… 2027 · GROUP A").
+  static String bannerWithYear(String banner, int? year) {
+    if (year == null || _hasYear.hasMatch(banner)) return banner;
+    final cut = banner.indexOf(' · ');
+    if (cut < 0) return '$banner $year';
+    return '${banner.substring(0, cut)} $year${banner.substring(cut)}';
+  }
+
+  static final RegExp _hasYear = RegExp(r'(?<!\d)(1[89]|2\d)\d\d(?!\d)');
 
   /// [label] with the word "qualifying" written as a Q.
   ///
@@ -260,7 +290,7 @@ abstract final class MatchStage {
     AppLocalizations l,
     Fixture f, {
     Confederation? conf,
-  }) => _label(l, f, true, conf);
+  }) => _label(l, f, true, conf, null);
 
   /// The smallest way to say where a fixture belongs: a fan's abbreviation of
   /// the competition and, when there is one, the round ("WC Q" and "MD 1",
@@ -413,7 +443,9 @@ abstract final class MatchStage {
     Fixture f,
     bool compact,
     Confederation? conf,
+    int? year,
   ) {
+    String named(String head) => withYear(head, year);
     final round = f.round;
     // A friendly and a Continental Clash are one-offs: naming them twice
     // ("FRIENDLIES · FRIENDLY") reads as a bug.
@@ -421,13 +453,13 @@ abstract final class MatchStage {
       // A game of a friendly tournament names its cup and matchday.
       final cup = FriendlyTournamentLabels.of(f.competitionId);
       if (cup != null) {
-        return '${cup.capsIn(l.localeName)} · '
+        return '${named(cup.capsIn(l.localeName))} · '
             '${friendlyCupStage(l, f).capsIn(l.localeName)}';
       }
       return l.resultsStageFriendly.capsIn(l.localeName);
     }
     if (round == 'FFINAL') {
-      return l.resultsStageContinentalClash.capsIn(l.localeName);
+      return named(l.resultsStageContinentalClash.capsIn(l.localeName));
     }
     final renamed = _renamedCategory(l, round, conf);
     if (round == null || round == 'CQ') {
@@ -439,15 +471,16 @@ abstract final class MatchStage {
                             : l.resultsCategoryContinentalQualifyingShort)
                       : category(l, round, conf: conf)))
               .capsIn(l.localeName);
-      return '$head · ${l.matchStageMatchday(f.matchday).capsIn(l.localeName)}';
+      return '${named(head)} · '
+          '${l.matchStageMatchday(f.matchday).capsIn(l.localeName)}';
     }
     // A group game is just the competition: "· GROUP STAGE" adds nothing the
     // manager needs, and on the narrow cards it pushed the line over.
     if (const {'GROUP', 'CGROUP', 'NGROUP', 'NL'}.contains(round) ||
         RegionalCups.isGroupRound(round)) {
-      return category(l, round, conf: conf).capsIn(l.localeName);
+      return named(category(l, round, conf: conf).capsIn(l.localeName));
     }
-    return '${category(l, round, conf: conf).capsIn(l.localeName)} · '
+    return '${named(category(l, round, conf: conf).capsIn(l.localeName))} · '
         '${stage(l, round).capsIn(l.localeName)}';
   }
 }

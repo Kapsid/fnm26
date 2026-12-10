@@ -18533,6 +18533,17 @@ class AppLocalizationsSv extends AppLocalizations {
   String get scheduleNoDraws => 'Inga kommande lottningar';
 
   @override
+  String get scheduleFinalsOpen => 'Kvalet är fortfarande öppet';
+
+  @override
+  String get scheduleFinalsQualified => 'Kvalificerade';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22688,5 +22699,55 @@ class AppLocalizationsSv extends AppLocalizations {
       one: 'en match',
     );
     return '$name $how och är avstängd i $_temp0.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count nationer';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup spelas i $host från $opener: konfederationens $members nationer och $guests inbjudna gäster, i $groups grupper om fyra, de två bästa i varje grupp till kvartsfinal. Lottningen är $draw. Inbjudna: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'GÄST';
+
+  @override
+  String get tourLegendGuests => 'GÄST: inbjuden från en annan konfederation';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: gästlistan ändras';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out kan inte delta, med egna matcher under turneringens veckor. $added inbjuden till $cup i stället.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Position';
+
+  @override
+  String get youthSquadSortQuality => 'Kvalitet';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'Topp 3-talanger efter bedömd potential';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Topptalang, potential $stars/5 (scoutens bedömning)';
   }
 }

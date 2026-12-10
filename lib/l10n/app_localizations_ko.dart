@@ -17920,6 +17920,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scheduleNoDraws => '예정된 추첨 없음';
 
   @override
+  String get scheduleFinalsOpen => '본선 진출 미정';
+
+  @override
+  String get scheduleFinalsQualified => '본선 진출 확정';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -21960,5 +21971,54 @@ class AppLocalizationsKo extends AppLocalizations {
       one: '1경기',
     );
     return '$name은(는) $how $_temp0 출전 정지를 받았습니다.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count개국';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup은(는) $opener부터 $host에서 열립니다: 연맹 $members개국과 초청국 $guests개국이 4팀씩 $groups개 조로 나뉘며, 각 조 상위 2팀이 8강에 오릅니다. 조 추첨: $draw. 초청국: $list.';
+  }
+
+  @override
+  String get tourGuestTag => '초청';
+
+  @override
+  String get tourLegendGuests => '초청: 다른 대륙 연맹에서 초청';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: 초청국 변경';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out은(는) 대회 기간에 자체 경기가 있어 참가할 수 없습니다. 대신 $added이(가) $cup에 초청되었습니다.';
+  }
+
+  @override
+  String get youthSquadSortPosition => '포지션';
+
+  @override
+  String get youthSquadSortQuality => '능력';
+
+  @override
+  String get youthSquadTopProspectsLegend => '스카우트 평가 잠재력 기준 상위 3명 유망주';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return '최고 유망주, 잠재력 $stars/5 (스카우트 평가)';
   }
 }

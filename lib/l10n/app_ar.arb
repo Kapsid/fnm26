@@ -4618,6 +4618,9 @@
   "scheduleDrawOf": "قرعة {competition}",
   "scheduleDrawCeremony": "حفل القرعة",
   "scheduleNoDraws": "لا قرعات قادمة",
+  "scheduleFinalsOpen": "التأهل لم يُحسم بعد",
+  "scheduleFinalsQualified": "متأهل",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, zero{يُغلق الاستدعاء اليوم} one{يُغلق الاستدعاء غدًا} two{يُغلق الاستدعاء بعد يومين} few{يُغلق الاستدعاء بعد {count} أيام} many{يُغلق الاستدعاء بعد {count} يومًا} other{يُغلق الاستدعاء بعد {count} يوم}}",
   "hubNextWindowLabel": "{month}: {count, plural, zero{لا مباريات أخرى} one{مباراة أخرى واحدة} two{مباراتان أخريان} few{{count} مباريات أخرى} many{{count} مباراة أخرى} other{{count} مباراة أخرى}}",
   "careerManagerAge": "العمر",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "اضغط للتفاصيل",
   "hubBanHowAccumulation": "تلقى إنذاره الثالث ({competition})",
   "hubBanHowAccumulationPlain": "تلقى إنذاره الثالث",
-  "hubBanBodyReason": "{name} {how} وأُوقف {matches, plural, zero{{matches} مباراة} one{مباراة واحدة} two{مباراتين} few{{matches} مباريات} many{{matches} مباراة} other{{matches} مباراة}}."
+  "hubBanBodyReason": "{name} {how} وأُوقف {matches, plural, zero{{matches} مباراة} one{مباراة واحدة} two{مباراتين} few{{matches} مباريات} many{{matches} مباراة} other{{matches} مباراة}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} منتخبًا",
+  "msgSaCupNextBody": "تُقام {cup} في {host} ابتداءً من {opener}: منتخبات الاتحاد القاري الـ{members} و{guests} ضيوف مدعوين، في {groups} مجموعات من أربعة، ويتأهل الأول والثاني من كل مجموعة إلى ربع النهائي. تُجرى القرعة في {draw}. المدعوون: {list}.",
+  "tourGuestTag": "ضيف",
+  "tourLegendGuests": "ضيف: مدعو من اتحاد قاري آخر",
+  "msgSaCupGuestSwapTitle": "{cup}: تغيير في قائمة الضيوف",
+  "msgSaCupGuestSwapBody": "لا يستطيع {out} المشاركة لارتباطه بمباريات خاصة في أسابيع البطولة. دُعي {added} إلى {cup} بدلًا منه.",
+  "youthSquadSortPosition": "المركز",
+  "youthSquadSortQuality": "الجودة",
+  "youthSquadTopProspectsLegend": "أفضل 3 مواهب حسب الإمكانات المقدّرة",
+  "youthSquadTopProspectTip": "من أفضل المواهب، الإمكانات {stars}/5 (تقدير الكشاف)"
 }

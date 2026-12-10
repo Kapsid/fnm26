@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "Κλήρωση: {competition}",
   "scheduleDrawCeremony": "Τελετή κλήρωσης",
   "scheduleNoDraws": "Καμία επερχόμενη κλήρωση",
+  "scheduleFinalsOpen": "Η πρόκριση είναι ακόμη ανοιχτή",
+  "scheduleFinalsQualified": "Προκρίθηκε",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{Οι κλήσεις κλείνουν σήμερα} =1{Οι κλήσεις κλείνουν αύριο} other{Οι κλήσεις κλείνουν σε {count} ημέρες}}",
   "hubNextWindowLabel": "{month}: {count, plural, =1{ακόμη 1 αγώνας} other{ακόμη {count} αγώνες}}",
   "careerManagerAge": "Ηλικία",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Πατήστε για λεπτομέρειες",
   "hubBanHowAccumulation": "είδε την τρίτη κίτρινη κάρτα ({competition})",
   "hubBanHowAccumulationPlain": "είδε την τρίτη κίτρινη κάρτα",
-  "hubBanBodyReason": "Ο {name} {how} και τιμωρείται για {matches, plural, =1{έναν αγώνα} other{{matches} αγώνες}}."
+  "hubBanBodyReason": "Ο {name} {how} και τιμωρείται για {matches, plural, =1{έναν αγώνα} other{{matches} αγώνες}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} εθνικές",
+  "msgSaCupNextBody": "Το {cup} διεξάγεται σε {host} από {opener}: οι {members} εθνικές της συνομοσπονδίας και {guests} προσκεκλημένες, σε {groups} ομίλους των τεσσάρων, οι δύο πρώτες κάθε ομίλου στους προημιτελικούς. Η κλήρωση γίνεται στις {draw}. Προσκεκλημένες: {list}.",
+  "tourGuestTag": "ΦΙΛΟΞ.",
+  "tourLegendGuests": "ΦΙΛΟΞ.: προσκεκλημένη από άλλη συνομοσπονδία",
+  "msgSaCupGuestSwapTitle": "{cup}: αλλάζει η λίστα των προσκεκλημένων",
+  "msgSaCupGuestSwapBody": "Η {out} δεν μπορεί να συμμετάσχει, με δικούς της αγώνες στις εβδομάδες του τουρνουά. Στη θέση της προσκαλείται στο {cup}: {added}.",
+  "youthSquadSortPosition": "Θέση",
+  "youthSquadSortQuality": "Ποιότητα",
+  "youthSquadTopProspectsLegend": "Τα 3 κορυφαία ταλέντα κατά εκτιμώμενη δυναμική",
+  "youthSquadTopProspectTip": "Κορυφαίο ταλέντο, δυναμική {stars}/5 (εκτίμηση σκάουτ)"
 }

@@ -362,10 +362,13 @@ List<Override> classicMatchOverrides({
   required int Function() salt,
   required int sessionSpeed,
   String? occasion,
+  int? editionYear,
 }) => [
   // A European edition's banner (see [classicOccasionLabel]); the world's
   // fixtures name themselves.
   matchOccasionLabelProvider.overrideWithValue(occasion),
+  // The live title names the historical edition: "… 1970 · FINAL".
+  matchEditionYearProvider.overrideWithValue(editionYear),
   // The Studio's broadcast look never dresses a Classic match: its own
   // period graphics stay as they are (owner, 2026-12-06).
   broadcastBugStyleProvider.overrideWithValue(BroadcastBugStyle.modern),
@@ -519,6 +522,7 @@ class _ClassicMatchHostState extends ConsumerState<ClassicMatchHost> {
         salt: ref.read(classicMatchSaltProvider),
         sessionSpeed: ref.read(matchSpeedProvider),
         occasion: classicOccasionLabel(l, t.edition, f),
+        editionYear: t.edition.year,
       );
     });
   }

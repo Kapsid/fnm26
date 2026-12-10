@@ -18488,6 +18488,17 @@ class AppLocalizationsHu extends AppLocalizations {
   String get scheduleNoDraws => 'Nincs közelgő sorsolás';
 
   @override
+  String get scheduleFinalsOpen => 'A kijutás még nyitott';
+
+  @override
+  String get scheduleFinalsQualified => 'Kijutott';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22637,5 +22648,55 @@ class AppLocalizationsHu extends AppLocalizations {
       one: 'egy meccsre',
     );
     return '$name $how, és $_temp0 eltiltották.';
+  }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count válogatott';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return 'A(z) $cup helyszíne $host, kezdete $opener: a szövetség $members válogatottja és $guests meghívott vendég, $groups négyes csoportban, csoportonként az első kettő jut a negyeddöntőbe. A sorsolás időpontja $draw. Meghívottak: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'VENDÉG';
+
+  @override
+  String get tourLegendGuests => 'VENDÉG: másik konföderációból meghívva';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: változik a vendéglista';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out nem vehet részt, saját mérkőzései vannak a torna heteiben. Helyette $added kap meghívást a(z) $cup tornára.';
+  }
+
+  @override
+  String get youthSquadSortPosition => 'Poszt';
+
+  @override
+  String get youthSquadSortQuality => 'Minőség';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'A 3 legnagyobb tehetség a becsült potenciál szerint';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Nagy tehetség, potenciál $stars/5 (a megfigyelő becslése)';
   }
 }

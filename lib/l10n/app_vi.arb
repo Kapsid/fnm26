@@ -4640,6 +4640,9 @@
   "scheduleDrawOf": "Bốc thăm {competition}",
   "scheduleDrawCeremony": "Lễ bốc thăm",
   "scheduleNoDraws": "Không có lễ bốc thăm sắp tới",
+  "scheduleFinalsOpen": "Vẫn đang tranh vé dự giải",
+  "scheduleFinalsQualified": "Đã giành vé",
+  "scheduleDateSpan": "{from} – {until}",
   "hubCallUpClosesIn": "{count, plural, =0{Hạn triệu tập đóng hôm nay} =1{Hạn triệu tập đóng ngày mai} other{Hạn triệu tập đóng sau {count} ngày}}",
   "hubNextWindowLabel": "{month}: {count, plural, other{thêm {count} trận}}",
   "careerManagerAge": "Tuổi",
@@ -5744,5 +5747,15 @@
   "absenceTapForDetails": "Chạm để xem chi tiết",
   "hubBanHowAccumulation": "nhận thẻ vàng thứ ba ({competition})",
   "hubBanHowAccumulationPlain": "nhận thẻ vàng thứ ba",
-  "hubBanBodyReason": "{name} {how} và bị treo giò {matches, plural, =1{một trận} other{{matches} trận}}."
+  "hubBanBodyReason": "{name} {how} và bị treo giò {matches, plural, =1{một trận} other{{matches} trận}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} đội tuyển",
+  "msgSaCupNextBody": "{cup} diễn ra tại {host} từ {opener}: {members} đội tuyển của liên đoàn và {guests} khách mời, chia thành {groups} bảng bốn đội, hai đội đầu mỗi bảng vào tứ kết. Lễ bốc thăm vào {draw}. Khách mời: {list}.",
+  "tourGuestTag": "KHÁCH",
+  "tourLegendGuests": "KHÁCH: được mời từ liên đoàn châu lục khác",
+  "msgSaCupGuestSwapTitle": "{cup}: danh sách khách mời thay đổi",
+  "msgSaCupGuestSwapBody": "{out} không thể tham dự vì có trận đấu riêng trong các tuần diễn ra giải. {added} được mời dự {cup} thay thế.",
+  "youthSquadSortPosition": "Vị trí",
+  "youthSquadSortQuality": "Chất lượng",
+  "youthSquadTopProspectsLegend": "3 tài năng hàng đầu theo tiềm năng ước tính",
+  "youthSquadTopProspectTip": "Tài năng hàng đầu, tiềm năng {stars}/5 (đánh giá của tuyển trạch viên)"
 }
