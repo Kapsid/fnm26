@@ -52,6 +52,12 @@ class ClassicEditionScreen extends ConsumerStatefulWidget {
 
   /// The line naming the edition's own rules (two points, best thirds, a
   /// second group stage, the golden goal), where it has any.
+  /// The wrapped host flags of an edition with more than three hosts.
+  static const Key hostFlagsKey = Key('classicEdition.hostFlags');
+
+  /// The title under [hostFlagsKey].
+  static const Key hostTitleKey = Key('classicEdition.hostTitle');
+
   static const Key rulesKey = Key('classic.rules');
 
   /// The world chip: which database's Classic Cups edits a run starts on.
@@ -145,27 +151,49 @@ class _EditionBody extends ConsumerWidget {
       // The edition's scene, lagging a little as the page scrolls.
       ClassicSceneHeader(year: edition.year),
       const SizedBox(height: AppSpacing.md),
-      Row(
-        children: [
-          for (final h in edition.hosts)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
-              child: ClassicFlag(
-                classicCode(world, h, edition: edition),
-                width: 30,
-              ),
-            ),
-          const SizedBox(width: AppSpacing.xs),
-          Expanded(
-            child: Text(
-              classicEditionLabel(l, world, edition),
-              style: AppTypography.titleMedium.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
-            ),
+      // Up to three hosts sit beside the title; more (the pan-European
+      // edition's eleven) wrap on a line of their own above it, so the
+      // title keeps the width.
+      if (edition.hosts.length > 3) ...[
+        Wrap(
+          key: ClassicEditionScreen.hostFlagsKey,
+          spacing: AppSpacing.xs,
+          runSpacing: AppSpacing.xs,
+          children: [
+            for (final h in edition.hosts)
+              ClassicFlag(classicCode(world, h, edition: edition), width: 24),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          classicEditionLabel(l, world, edition),
+          key: ClassicEditionScreen.hostTitleKey,
+          style: AppTypography.titleMedium.copyWith(
+            fontWeight: FontWeight.w800,
           ),
-        ],
-      ),
+        ),
+      ] else
+        Row(
+          children: [
+            for (final h in edition.hosts)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
+                child: ClassicFlag(
+                  classicCode(world, h, edition: edition),
+                  width: 30,
+                ),
+              ),
+            const SizedBox(width: AppSpacing.xs),
+            Expanded(
+              child: Text(
+                classicEditionLabel(l, world, edition),
+                style: AppTypography.titleMedium.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ],
+        ),
       const SizedBox(height: AppSpacing.xs),
       Text(
         '${l.classicTeamsCount(edition.fieldSize)} · '
