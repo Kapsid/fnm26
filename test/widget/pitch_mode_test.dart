@@ -528,6 +528,64 @@ void main() {
     });
   }
 
+  // The owner's 2026-12 ask: a new career's first match is watched on the
+  // 2D pitch, classic, at 1x, in shirts, even on a device an earlier career
+  // left on Immersive, 2x and figures. Nothing on that path picks figures
+  // or Immersive.
+  testWidgets("a fresh career's first match is on the 2D pitch, classic, 1x, "
+      'in shirts', (tester) async {
+    final c = await _pump(
+      tester,
+      preview: _preview(),
+      salt: 7,
+      prefs: {
+        kMatchViewModePrefsKey: 'timeline',
+        kPitchViewStylePrefsKey: PitchViewStyle.immersive.name,
+        kPitchZoomPrefsKey: PitchZoom.x2.name,
+        kPitchPlayersPrefsKey: PitchPlayers.figures.name,
+        MatchViewModeStore.firstMatchAskKey(1): true,
+      },
+    );
+    await tester.pump();
+    // Asked, with the picture already set back to the default.
+    expect(find.byType(MatchViewChooser), findsOneWidget);
+    expect(c.read(pitchViewStyleProvider).value, PitchViewStyle.classic);
+    expect(c.read(pitchZoomProvider).value, PitchZoom.x1);
+    expect(c.read(pitchPlayersProvider).value, PitchPlayers.shirts);
+    // The 2D TV is the first option, and picking it plays that picture.
+    expect(
+      tester.getTopLeft(find.byKey(MatchViewChooser.pitchKey)).dx,
+      lessThan(tester.getTopLeft(find.byKey(MatchViewChooser.timelineKey)).dx),
+    );
+    await tester.tap(find.byKey(MatchViewChooser.pitchKey));
+    await tester.pump();
+    await tester.pump();
+    expect(_screen(tester).mode, MatchViewMode.pitch);
+    expect(find.byType(PitchMatchView), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString(kMatchViewModePrefsKey), 'pitch');
+    expect(prefs.getString(kPitchViewStylePrefsKey), 'classic');
+    expect(prefs.getString(kPitchZoomPrefsKey), 'x1');
+    expect(prefs.getString(kPitchPlayersPrefsKey), 'shirts');
+  });
+
+  // Any later match keeps what the manager chose.
+  testWidgets('a later match keeps the stored picture', (tester) async {
+    final c = await _pump(
+      tester,
+      preview: _preview(),
+      salt: 7,
+      prefs: {
+        kMatchViewModePrefsKey: 'pitch',
+        kPitchViewStylePrefsKey: PitchViewStyle.immersive.name,
+        kPitchPlayersPrefsKey: PitchPlayers.figures.name,
+      },
+    );
+    await tester.pump();
+    expect(c.read(pitchViewStyleProvider).value, PitchViewStyle.immersive);
+    expect(c.read(pitchPlayersProvider).value, PitchPlayers.figures);
+  });
+
   // Two goals in one minute: each is flashed and buzzed, on the Timeline as
   // on the 2D TV. The Timeline used to flash the first only, so the second
   // went in on the score without a buzz.

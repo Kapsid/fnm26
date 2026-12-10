@@ -580,6 +580,25 @@ pitchPlayersProvider =
       PitchPlayersNotifier.new,
     );
 
+/// Puts the Pitch view back on its defaults and remembers them: the
+/// classic picture ([PitchViewStyle.classic]) at [PitchZoom.x1], in
+/// [kDefaultPitchPlayers]. A new career's first match starts here (owner,
+/// 2026-12), so a device left on figures or Immersive by an earlier career
+/// never opens a new one that way.
+/// Each store is loaded first, so its load can never land on top.
+Future<void> startOnDefaultPitchView(WidgetRef ref) async {
+  await Future.wait([
+    ref.read(pitchViewStyleProvider.future),
+    ref.read(pitchZoomProvider.future),
+    ref.read(pitchPlayersProvider.future),
+  ]);
+  await Future.wait([
+    ref.read(pitchViewStyleProvider.notifier).choose(PitchViewStyle.classic),
+    ref.read(pitchZoomProvider.notifier).choose(PitchZoom.x1),
+    ref.read(pitchPlayersProvider.notifier).choose(kDefaultPitchPlayers),
+  ]);
+}
+
 /// The Pitch view's pacing for the match screen's speed step [index]
 /// (the 1, 2, 3 of its speed button): slow, then fast for both 2 and 3.
 ///

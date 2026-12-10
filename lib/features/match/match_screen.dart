@@ -2427,6 +2427,15 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     if (!_firstAskRead && firstAsk.hasValue) {
       _firstAskRead = true;
       _firstAsk = firstAsk.value! && !_started;
+      // A new career's first match starts on the default picture (owner,
+      // 2026-12: "the first match is in shirts, not immersive"): the 2D
+      // pitch, classic, at 1x, in shirts, whatever this device was left on
+      // by an earlier career. Kept as his choice from here.
+      if (_firstAsk) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) unawaited(startOnDefaultPitchView(ref));
+        });
+      }
     }
     final asking = !_firstAskRead || _firstAsk;
     // A match is played from the teamsheet it kicked off with. Once the preview
