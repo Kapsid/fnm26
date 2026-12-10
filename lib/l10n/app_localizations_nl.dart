@@ -22767,4 +22767,40 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return '$name $how en is geschorst voor $_temp0.';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count landen';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return 'De $cup wordt vanaf $opener in $host gespeeld: de $members landen van de confederatie en $guests uitgenodigde gasten, in $groups groepen van vier, de nummers één en twee van elke groep naar de kwartfinales. De loting is op $draw. Uitgenodigd: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'GAST';
+
+  @override
+  String get tourLegendGuests =>
+      'GAST: uitgenodigd uit een andere confederatie';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: de gastenlijst verandert';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out kan niet meedoen, met eigen wedstrijden in de weken van het toernooi. $added in plaats daarvan uitgenodigd voor de $cup.';
+  }
 }

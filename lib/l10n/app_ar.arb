@@ -5734,5 +5734,11 @@
   "absenceTapForDetails": "اضغط للتفاصيل",
   "hubBanHowAccumulation": "تلقى إنذاره الثالث ({competition})",
   "hubBanHowAccumulationPlain": "تلقى إنذاره الثالث",
-  "hubBanBodyReason": "{name} {how} وأُوقف {matches, plural, zero{{matches} مباراة} one{مباراة واحدة} two{مباراتين} few{{matches} مباريات} many{{matches} مباراة} other{{matches} مباراة}}."
+  "hubBanBodyReason": "{name} {how} وأُوقف {matches, plural, zero{{matches} مباراة} one{مباراة واحدة} two{مباراتين} few{{matches} مباريات} many{{matches} مباراة} other{{matches} مباراة}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} منتخبًا",
+  "msgSaCupNextBody": "تُقام {cup} في {host} ابتداءً من {opener}: منتخبات الاتحاد القاري الـ{members} و{guests} ضيوف مدعوين، في {groups} مجموعات من أربعة، ويتأهل الأول والثاني من كل مجموعة إلى ربع النهائي. تُجرى القرعة في {draw}. المدعوون: {list}.",
+  "tourGuestTag": "ضيف",
+  "tourLegendGuests": "ضيف: مدعو من اتحاد قاري آخر",
+  "msgSaCupGuestSwapTitle": "{cup}: تغيير في قائمة الضيوف",
+  "msgSaCupGuestSwapBody": "لا يستطيع {out} المشاركة لارتباطه بمباريات خاصة في أسابيع البطولة. دُعي {added} إلى {cup} بدلًا منه."
 }

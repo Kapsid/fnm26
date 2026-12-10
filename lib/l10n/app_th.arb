@@ -5734,5 +5734,11 @@
   "absenceTapForDetails": "แตะเพื่อดูรายละเอียด",
   "hubBanHowAccumulation": "ได้รับใบเหลืองใบที่สาม ({competition})",
   "hubBanHowAccumulationPlain": "ได้รับใบเหลืองใบที่สาม",
-  "hubBanBodyReason": "{name} {how} และติดโทษแบน {matches, plural, =1{1 นัด} other{{matches} นัด}}"
+  "hubBanBodyReason": "{name} {how} และติดโทษแบน {matches, plural, =1{1 นัด} other{{matches} นัด}}",
+  "msgSaCupNextTitle": "{cup} {year}: {count} ชาติ",
+  "msgSaCupNextBody": "{cup} จัดที่ {host} เริ่ม {opener}: {members} ชาติของสมาพันธ์และ {guests} ทีมรับเชิญ แบ่งเป็น {groups} กลุ่ม กลุ่มละสี่ทีม สองอันดับแรกของแต่ละกลุ่มเข้ารอบแปดทีม จับสลากวันที่ {draw} ทีมรับเชิญ: {list}",
+  "tourGuestTag": "รับเชิญ",
+  "tourLegendGuests": "รับเชิญ: ได้รับเชิญจากสมาพันธ์อื่น",
+  "msgSaCupGuestSwapTitle": "{cup}: รายชื่อทีมรับเชิญเปลี่ยน",
+  "msgSaCupGuestSwapBody": "{out} เข้าร่วมไม่ได้ เพราะมีนัดของตัวเองในช่วงสัปดาห์การแข่งขัน {added} ได้รับเชิญเข้าร่วม {cup} แทน"
 }

@@ -5734,5 +5734,11 @@
   "absenceTapForDetails": "Atinge pentru detalii",
   "hubBanHowAccumulation": "a primit al treilea cartonaș galben ({competition})",
   "hubBanHowAccumulationPlain": "a primit al treilea cartonaș galben",
-  "hubBanBodyReason": "{name} {how} și este suspendat {matches, plural, =1{un meci} few{{matches} meciuri} other{{matches} de meciuri}}."
+  "hubBanBodyReason": "{name} {how} și este suspendat {matches, plural, =1{un meci} few{{matches} meciuri} other{{matches} de meciuri}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} naționale",
+  "msgSaCupNextBody": "{cup} se joacă în {host} începând cu {opener}: cele {members} naționale ale confederației și {guests} invitați, în {groups} grupe de câte patru, primele două din fiecare grupă în sferturi. Tragerea la sorți are loc pe {draw}. Invitați: {list}.",
+  "tourGuestTag": "INVITAT",
+  "tourLegendGuests": "INVITAT: invitat din altă confederație",
+  "msgSaCupGuestSwapTitle": "{cup}: lista invitaților se schimbă",
+  "msgSaCupGuestSwapBody": "{out} nu poate participa, având meciuri proprii în săptămânile turneului. {added}, invitat la {cup} în locul său."
 }

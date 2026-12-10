@@ -34916,5 +34916,82 @@
         "type": "int"
       }
     }
+  },
+  "msgSaCupNextTitle": "{cup} {year}: {count} nations",
+  "@msgSaCupNextTitle": {
+    "description": "Inbox: the next South America Cup announced, title (cup name, its year, the number of teams).",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "msgSaCupNextBody": "The {cup} is played in {host} from {opener}: the {members} nations of the confederation and {guests} invited guests, in {groups} groups of four, the top two of each into the quarter-finals. The draw is made on {draw}. Invited: {list}.",
+  "@msgSaCupNextBody": {
+    "description": "Inbox: the next South America Cup announced, body: its hosts, opening day, format, draw day and invited guest nations.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      },
+      "opener": {
+        "type": "String"
+      },
+      "members": {
+        "type": "int"
+      },
+      "guests": {
+        "type": "int"
+      },
+      "groups": {
+        "type": "int"
+      },
+      "draw": {
+        "type": "String"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "tourGuestTag": "GUEST",
+  "@tourGuestTag": {
+    "description": "Short tag beside a nation invited to another confederation's championship (a guest), in tables and draws. Keep it very short."
+  },
+  "tourLegendGuests": "GUEST: invited from another confederation",
+  "@tourLegendGuests": {
+    "description": "Table legend line explaining the guest tag."
+  },
+  "msgSaCupGuestSwapTitle": "{cup}: the guest list changes",
+  "@msgSaCupGuestSwapTitle": {
+    "description": "Inbox: an invited guest of the South America Cup had to be replaced before the draw, title.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "msgSaCupGuestSwapBody": "{out} cannot take part, with fixtures of their own in the cup’s weeks. {added} invited to the {cup} in their place.",
+  "@msgSaCupGuestSwapBody": {
+    "description": "Inbox: the guest(s) who cannot take part (out), the side(s) invited instead (added), and the cup.",
+    "placeholders": {
+      "out": {
+        "type": "String"
+      },
+      "added": {
+        "type": "String"
+      },
+      "cup": {
+        "type": "String"
+      }
+    }
   }
 }

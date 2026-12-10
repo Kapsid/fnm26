@@ -22741,4 +22741,39 @@ class AppLocalizationsFi extends AppLocalizations {
     );
     return '$name $how ja on pelikiellossa $_temp0.';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count maata';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup pelataan maassa $host alkaen $opener: liiton $members maata ja $guests kutsuvierasta, $groups neljän joukkueen lohkossa, joista kaksi parasta etenee puolivälieriin. Arvonta on $draw. Kutsutut: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'VIERAS';
+
+  @override
+  String get tourLegendGuests => 'VIERAS: kutsuttu toisesta maanosaliitosta';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: vieraslista muuttuu';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out ei voi osallistua, sillä sillä on omia otteluita turnauksen viikoilla. $added kutsuttu turnaukseen $cup tilalle.';
+  }
 }

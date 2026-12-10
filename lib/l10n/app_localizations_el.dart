@@ -22782,4 +22782,39 @@ class AppLocalizationsEl extends AppLocalizations {
     );
     return 'Ο $name $how και τιμωρείται για $_temp0.';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count εθνικές';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return 'Το $cup διεξάγεται σε $host από $opener: οι $members εθνικές της συνομοσπονδίας και $guests προσκεκλημένες, σε $groups ομίλους των τεσσάρων, οι δύο πρώτες κάθε ομίλου στους προημιτελικούς. Η κλήρωση γίνεται στις $draw. Προσκεκλημένες: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'ΦΙΛΟΞ.';
+
+  @override
+  String get tourLegendGuests => 'ΦΙΛΟΞ.: προσκεκλημένη από άλλη συνομοσπονδία';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: αλλάζει η λίστα των προσκεκλημένων';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return 'Η $out δεν μπορεί να συμμετάσχει, με δικούς της αγώνες στις εβδομάδες του τουρνουά. Στη θέση της προσκαλείται στο $cup: $added.';
+  }
 }

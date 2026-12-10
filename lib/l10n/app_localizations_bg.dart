@@ -22739,4 +22739,39 @@ class AppLocalizationsBg extends AppLocalizations {
     );
     return '$name $how и е наказан за $_temp0.';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count отбора';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup се играе в $host от $opener: $members отбора от конфедерацията и $guests поканени гости, в $groups групи по четири, първите два от всяка група на четвъртфинал. Жребият е на $draw. Поканени: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'ГОСТ';
+
+  @override
+  String get tourLegendGuests => 'ГОСТ: поканен от друга конфедерация';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: промяна в списъка с гости';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out не може да участва, има свои мачове в седмиците на турнира. $added е поканен на $cup на негово място.';
+  }
 }

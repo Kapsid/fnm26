@@ -5734,5 +5734,11 @@
   "absenceTapForDetails": "Tocca per i dettagli",
   "hubBanHowAccumulation": "ha preso il terzo giallo ({competition})",
   "hubBanHowAccumulationPlain": "ha preso il terzo giallo",
-  "hubBanBodyReason": "{name} {how} ed è squalificato per {matches, plural, =1{una partita} other{{matches} partite}}."
+  "hubBanBodyReason": "{name} {how} ed è squalificato per {matches, plural, =1{una partita} other{{matches} partite}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} nazionali",
+  "msgSaCupNextBody": "La {cup} si gioca in {host} dal {opener}: le {members} nazionali della confederazione e {guests} ospiti invitati, in {groups} gironi da quattro, le prime due di ogni girone ai quarti di finale. Il sorteggio è il {draw}. Invitati: {list}.",
+  "tourGuestTag": "OSPITE",
+  "tourLegendGuests": "OSPITE: invitato da un’altra confederazione",
+  "msgSaCupGuestSwapTitle": "{cup}: cambia la lista degli ospiti",
+  "msgSaCupGuestSwapBody": "{out} non può partecipare, con partite proprie nelle settimane del torneo. {added} invitato alla {cup} al suo posto."
 }

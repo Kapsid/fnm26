@@ -5734,5 +5734,11 @@
   "absenceTapForDetails": "Tryck för detaljer",
   "hubBanHowAccumulation": "fick sitt tredje gula kort ({competition})",
   "hubBanHowAccumulationPlain": "fick sitt tredje gula kort",
-  "hubBanBodyReason": "{name} {how} och är avstängd i {matches, plural, =1{en match} other{{matches} matcher}}."
+  "hubBanBodyReason": "{name} {how} och är avstängd i {matches, plural, =1{en match} other{{matches} matcher}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} nationer",
+  "msgSaCupNextBody": "{cup} spelas i {host} från {opener}: konfederationens {members} nationer och {guests} inbjudna gäster, i {groups} grupper om fyra, de två bästa i varje grupp till kvartsfinal. Lottningen är {draw}. Inbjudna: {list}.",
+  "tourGuestTag": "GÄST",
+  "tourLegendGuests": "GÄST: inbjuden från en annan konfederation",
+  "msgSaCupGuestSwapTitle": "{cup}: gästlistan ändras",
+  "msgSaCupGuestSwapBody": "{out} kan inte delta, med egna matcher under turneringens veckor. {added} inbjuden till {cup} i stället."
 }

@@ -5734,5 +5734,11 @@
   "absenceTapForDetails": "Докоснете за подробности",
   "hubBanHowAccumulation": "получи трети жълт картон ({competition})",
   "hubBanHowAccumulationPlain": "получи трети жълт картон",
-  "hubBanBodyReason": "{name} {how} и е наказан за {matches, plural, =1{един мач} other{{matches} мача}}."
+  "hubBanBodyReason": "{name} {how} и е наказан за {matches, plural, =1{един мач} other{{matches} мача}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} отбора",
+  "msgSaCupNextBody": "{cup} се играе в {host} от {opener}: {members} отбора от конфедерацията и {guests} поканени гости, в {groups} групи по четири, първите два от всяка група на четвъртфинал. Жребият е на {draw}. Поканени: {list}.",
+  "tourGuestTag": "ГОСТ",
+  "tourLegendGuests": "ГОСТ: поканен от друга конфедерация",
+  "msgSaCupGuestSwapTitle": "{cup}: промяна в списъка с гости",
+  "msgSaCupGuestSwapBody": "{out} не може да участва, има свои мачове в седмиците на турнира. {added} е поканен на {cup} на негово място."
 }

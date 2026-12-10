@@ -5734,5 +5734,11 @@
   "absenceTapForDetails": "برای جزئیات بزنید",
   "hubBanHowAccumulation": "سومین کارت زردش را گرفت ({competition})",
   "hubBanHowAccumulationPlain": "سومین کارت زردش را گرفت",
-  "hubBanBodyReason": "{name} {how} و {matches, plural, =1{یک بازی} other{{matches} بازی}} محروم است."
+  "hubBanBodyReason": "{name} {how} و {matches, plural, =1{یک بازی} other{{matches} بازی}} محروم است.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} تیم ملی",
+  "msgSaCupNextBody": "{cup} از {opener} در {host} برگزار می‌شود: {members} تیم ملی کنفدراسیون و {guests} مهمان دعوت‌شده، در {groups} گروه چهارتایی، دو تیم اول هر گروه به یک‌چهارم نهایی می‌روند. قرعه‌کشی در {draw} است. دعوت‌شدگان: {list}.",
+  "tourGuestTag": "مهمان",
+  "tourLegendGuests": "مهمان: دعوت‌شده از کنفدراسیونی دیگر",
+  "msgSaCupGuestSwapTitle": "{cup}: فهرست مهمانان تغییر می‌کند",
+  "msgSaCupGuestSwapBody": "{out} نمی‌تواند شرکت کند، چون در هفته‌های مسابقات بازی‌های خودش را دارد. {added} به جای آن به {cup} دعوت شد."
 }

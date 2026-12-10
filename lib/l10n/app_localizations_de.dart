@@ -22822,4 +22822,40 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$name $how und ist für $_temp0 gesperrt.';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count Nationen';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return 'Der $cup wird ab dem $opener in $host gespielt: die $members Nationen des Verbands und $guests eingeladene Gäste, in $groups Vierergruppen, die ersten zwei jeder Gruppe ins Viertelfinale. Die Auslosung ist am $draw. Eingeladen: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'GAST';
+
+  @override
+  String get tourLegendGuests =>
+      'GAST: aus einem anderen Kontinentalverband eingeladen';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: Die Gästeliste ändert sich';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out kann nicht teilnehmen, mit eigenen Spielen in den Wochen des Turniers. $added an seiner Stelle zum $cup eingeladen.';
+  }
 }

@@ -24,11 +24,13 @@ import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
+import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
 import 'package:fnm/features/friendlies/friendly_cup_view.dart';
 import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
 import 'package:fnm/features/friendlies/other_friendlies_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
+import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/wc_host_berths.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
@@ -81,6 +83,27 @@ Color? roundZoneColor({
     ? AppColors.error
     : null;
 
+/// The invited guests in a round of the manager's continental finals (the
+/// South America Cup's, see [SouthAmericaCup]): tagged in its tables. Empty
+/// for any other round.
+Set<int> roundGuests(RoundResultsView view) {
+  final results = view.results;
+  final own = view.nations[view.playerNationId]?.confederation;
+  if (results == null ||
+      own == null ||
+      results.kind != CompetitionKind.continentalFinals) {
+    return const {};
+  }
+  return SouthAmericaCup.guestsIn(
+    [
+      for (final g in results.groups)
+        for (final s in g.standings) s.nationId,
+    ],
+    (id) => view.nations[id]?.confederation,
+    of: own,
+  );
+}
+
 /// The key over a round's group tables: a line for each colour they show.
 Widget roundZoneLegend(AppLocalizations l, RoundResultsView view) {
   final results = view.results;
@@ -109,17 +132,20 @@ Widget roundZoneLegend(AppLocalizations l, RoundResultsView view) {
     }
   }
   return ZoneLegend(
-    lines: zoneLegendLines(
-      l,
-      zone,
-      painted,
-      note:
-          results.groups.any(
-            (g) => g.standings.any((s) => undecided.contains(s.nationId)),
-          )
-          ? l.ncLegendMayMove
-          : null,
-    ),
+    lines: [
+      ...zoneLegendLines(
+        l,
+        zone,
+        painted,
+        note:
+            results.groups.any(
+              (g) => g.standings.any((s) => undecided.contains(s.nationId)),
+            )
+            ? l.ncLegendMayMove
+            : null,
+      ),
+      if (roundGuests(view).isNotEmpty) (null, l.tourLegendGuests),
+    ],
   );
 }
 
@@ -589,6 +615,7 @@ class RoundResultsScreen extends ConsumerWidget {
                         ? 0
                         : view.relegateCount,
                     undecided: roundUndecided(results),
+                    guestIds: roundGuests(view),
                     code: code,
                     name: name,
                     careerId: careerId,
@@ -626,10 +653,14 @@ class _GroupBlock extends StatelessWidget {
     required this.careerId,
     this.undecided = const {},
     this.directNations = const {},
+    this.guestIds = const {},
   });
 
   final int careerId;
   final RoundResultGroup group;
+
+  /// The invited guests (see [roundGuests]).
+  final Set<int> guestIds;
 
   /// Nations Cup winners and bottom sides the ladder leaves in place
   /// (unmarked).
@@ -685,6 +716,7 @@ class _GroupBlock extends StatelessWidget {
                     relegateCount > 0 &&
                     i + 1 > group.standings.length - relegateCount,
                 undecided: undecided.contains(group.standings[i].nationId),
+                guest: guestIds.contains(group.standings[i].nationId),
                 name: name,
                 code: code,
                 careerId: careerId,
@@ -830,10 +862,14 @@ class _StandingRow extends StatelessWidget {
     required this.careerId,
     this.undecided = false,
     this.directNations = const {},
+    this.guest = false,
   });
 
   final int careerId;
   final int pos;
+
+  /// An invited guest (see [roundGuests]): tagged after its name.
+  final bool guest;
   final GroupStanding standing;
   final bool isPlayer;
   final int directCount;
@@ -904,6 +940,7 @@ class _StandingRow extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (guest) const GuestTag(),
                 ],
               ),
             ),

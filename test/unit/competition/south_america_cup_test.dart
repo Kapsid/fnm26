@@ -23,6 +23,7 @@ import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/squad/training_camp_providers.dart';
 
 import '../../helpers/test_database.dart';
+import '../../story/driver.dart';
 
 /// The South America Cup of a cycle marked [SouthAmericaCup.kind]: drawn in
 /// the year it is played, after the March friendlies and before the base
@@ -389,4 +390,264 @@ void main() {
       expect(await field(), before);
     });
   });
+  group('every edition from the mark on', () {
+    test('a record of the guests reads back, and nothing else does', () {
+      final kind = SouthAmericaCup.guestsKind(3, [12, 7, 40]);
+      expect(SouthAmericaCup.parseGuests(kind, 3), [12, 7, 40]);
+      expect(SouthAmericaCup.parseGuests(kind, 2), isNull);
+      expect(SouthAmericaCup.parseGuests(SouthAmericaCup.kind, 3), isNull);
+      expect(SouthAmericaCup.parseGuests('${kind}x', 3), isNull);
+    });
+
+    /// Plays [cycles] cycles of a career managing [nationId]: each to its
+    /// South America Cup's draw, then on through a rollover. What each
+    /// cycle showed: whether it carried the mark, its tables' sizes, the
+    /// guests its announcement named, the guests drawn, and the
+    /// announcement (title and body) when there was one.
+    Future<List<_Edition>> playCycles(
+      int nationId, {
+      required bool late,
+      int cycles = 4,
+    }) async {
+      final c = storyContainer();
+      addTearDown(c.dispose);
+      final d = await StoryDriver.start(
+        c,
+        4242,
+        nationId: nationId,
+        saCupLate: late,
+      );
+      final id = d.careerId;
+      final comp = c.read(competitionRepositoryProvider);
+      final careers = c.read(careerRepositoryProvider);
+      final season = c.read(seasonServiceProvider);
+      final out = <_Edition>[];
+      for (var cycle = 0; cycle < cycles; cycle++) {
+        final wc = CareerService.worldCupYear(cycle);
+        final opened = (await careers.byId(id))!;
+        expect(opened.cyclePointer, cycle);
+        // The first step of the cycle, long before the draw.
+        expect(
+          opened.inGameDate.isBefore(SouthAmericaCup.drawDay(wc)),
+          isTrue,
+        );
+        await season.progressForTest(id);
+        final marked = await SouthAmericaCup.isOn(comp, id, cycle);
+        final announced = await SouthAmericaCup.announcedGuests(
+          comp,
+          id,
+          cycle,
+        );
+        // The announcement draws nothing: a marked cup is still to come.
+        expect(
+          await comp.hasTournament(
+            id,
+            CompetitionKind.continentalFinals,
+            confederation: sa,
+          ),
+          !marked,
+        );
+        await careers.updateInGameDate(id, DateTime(wc - 2, 4, 16));
+        await season.progressForTest(id);
+        final tables = await comp.tournamentGroupTables(
+          id,
+          CompetitionKind.continentalFinals,
+          confederation: sa,
+        );
+        final field = [
+          for (final t in tables)
+            for (final s in t.standings) s.nationId,
+        ];
+        final messages = await comp.messages(id);
+        final note = [
+          for (final m in messages)
+            if (m.title.startsWith('South America Cup ${wc - 2}')) m,
+        ];
+        final swap = [
+          for (final m in messages)
+            if (m.year == wc - 2 &&
+                m.title == 'South America Cup: the guest list changes')
+              m,
+        ];
+        final span = SouthAmericaCup.busySpan(wc);
+        out.add((
+          marked: marked,
+          sizes: [for (final t in tables) t.standings.length],
+          announced: announced,
+          drawn: SouthAmericaCup.guestsIn(field, (id) => confOf[id]),
+          message: note.isEmpty
+              ? null
+              : '${note.single.title}|${note.single.body}',
+          swap: swap.isEmpty ? null : swap.single.body,
+          busy: {
+            for (final f in await comp.fixturesBetween(
+              id,
+              span.from,
+              span.until,
+            ))
+              if (f.round != 'CGROUP') ...[f.homeNationId, f.awayNationId],
+          },
+        ));
+        // The World Championship decided, and on into the next cycle.
+        await careers.updateInGameDate(id, DateTime(wc, 8, 1));
+        await comp.createKnockout(
+          careerId: id,
+          cycle: cycle,
+          confederation: Confederation.europe,
+          kind: CompetitionKind.worldCupFinals,
+          name: 'World Championship',
+          pairings: [(26, 1)],
+          date: DateTime(wc, 7, 19),
+          firstRound: 'FINAL',
+        );
+        final fin = await comp.fixturesByRound(id, 'FINAL');
+        await comp.recordResult(
+          fixtureId: fin.last.id,
+          homeScore: 1,
+          awayScore: 0,
+        );
+        await season.startNextCycle(id);
+      }
+      return out;
+    }
+
+    void expectSixteen(_Edition e, String why) {
+      expect(e.marked, isTrue, reason: why);
+      expect(e.sizes, [4, 4, 4, 4], reason: why);
+      expect(e.announced, hasLength(6), reason: why);
+      expect(e.drawn, hasLength(6), reason: why);
+      // The draw invited the sides the inbox named, but for one a campaign
+      // drawn since has tied up in the cup's weeks: replaced, and the inbox
+      // told who by.
+      String nameOf(int id) => nations.firstWhere((n) => n.id == id).name;
+      final out = [
+        for (final g in e.announced!)
+          if (!e.drawn.contains(g)) g,
+      ];
+      final added = [
+        for (final g in e.drawn)
+          if (!e.announced!.contains(g)) g,
+      ];
+      expect(out, hasLength(added.length), reason: why);
+      expect(out.length, lessThanOrEqualTo(2), reason: why);
+      if (out.isEmpty) {
+        expect(e.swap, isNull, reason: why);
+      } else {
+        for (final g in out) {
+          expect(e.busy, contains(g), reason: '$why: ${nameOf(g)} busy');
+          expect(e.swap, contains(nameOf(g)), reason: why);
+        }
+        for (final g in added) {
+          expect(e.swap, contains(nameOf(g)), reason: why);
+        }
+      }
+      final message = e.message;
+      expect(message, isNotNull, reason: why);
+      expect(message, contains(': 16 nations'), reason: why);
+      expect(message, contains('10 nations of the confederation'));
+      expect(message, contains('6 invited guests'));
+      expect(message, contains('4 groups of four'));
+      for (final g in e.announced!) {
+        expect(
+          message,
+          contains(nations.firstWhere((n) => n.id == g).name),
+          reason: why,
+        );
+      }
+    }
+
+    for (final (name, late) in [
+      ('Brazil', true),
+      ('England', true),
+      ('Brazil', false),
+    ]) {
+      test(
+        '$name${late ? '' : ' (a save from before the mark)'}: sixteen, '
+        'announced with its guests, through every cycle and rollover',
+        () async {
+          final cycles = await playCycles(
+            nations.firstWhere((n) => n.name == name).id,
+            late: late,
+          );
+          expect(cycles, hasLength(4));
+          for (final (i, e) in cycles.indexed) {
+            if (!late && i == 0) {
+              // A save from before the mark keeps the cup it drew with its
+              // calendar: the ten, unannounced.
+              expect(e.marked, isFalse);
+              expect(e.sizes, [5, 5]);
+              expect(e.announced, isNull);
+              expect(e.drawn, isEmpty);
+              expect(e.message, isNull);
+              expect(e.swap, isNull);
+              continue;
+            }
+            expectSixteen(e, 'cycle $i');
+          }
+        },
+        timeout: const Timeout(Duration(minutes: 10)),
+      );
+    }
+
+    test("a guest tied up in the cup's weeks after the announcement is "
+        'replaced, the others kept', () async {
+      final c = storyContainer();
+      addTearDown(c.dispose);
+      final brazil = nations.firstWhere((n) => n.name == 'Brazil').id;
+      final d = await StoryDriver.start(
+        c,
+        77,
+        nationId: brazil,
+        saCupLate: true,
+      );
+      final id = d.careerId;
+      final comp = c.read(competitionRepositoryProvider);
+      final careers = c.read(careerRepositoryProvider);
+      final season = c.read(seasonServiceProvider);
+      await season.progressForTest(id);
+      final announced = (await SouthAmericaCup.announcedGuests(comp, id, 0))!;
+      expect(announced, hasLength(6));
+      // A friendly booked for the first guest in the cup's weeks.
+      final busy = announced.first;
+      final other = nations.firstWhere(
+        (n) =>
+            n.confederation == Confederation.oceania &&
+            !announced.contains(n.id),
+      );
+      await comp.saveFriendlies(
+        careerId: id,
+        nationId: busy,
+        cycle: 0,
+        friendlies: [
+          (date: DateTime(2028, 6, 10), opponentId: other.id, home: true),
+        ],
+      );
+      await careers.updateInGameDate(id, DateTime(2028, 4, 16));
+      await season.progressForTest(id);
+      final field = [
+        for (final t in await comp.tournamentGroupTables(
+          id,
+          CompetitionKind.continentalFinals,
+          confederation: sa,
+        ))
+          for (final s in t.standings) s.nationId,
+      ];
+      expect(field.toSet(), hasLength(16));
+      final drawn = SouthAmericaCup.guestsIn(field, (id) => confOf[id]);
+      expect(drawn, hasLength(6));
+      expect(drawn, isNot(contains(busy)));
+      expect(drawn.containsAll(announced.skip(1)), isTrue);
+    }, timeout: const Timeout(Duration(minutes: 5)));
+  });
 }
+
+/// What one cycle of a career showed of its South America Cup.
+typedef _Edition = ({
+  bool marked,
+  List<int> sizes,
+  List<int>? announced,
+  Set<int> drawn,
+  String? message,
+  String? swap,
+  Set<int> busy,
+});

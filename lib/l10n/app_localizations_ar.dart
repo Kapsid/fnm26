@@ -22999,4 +22999,39 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$name $how وأُوقف $_temp0.';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count منتخبًا';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return 'تُقام $cup في $host ابتداءً من $opener: منتخبات الاتحاد القاري الـ$members و$guests ضيوف مدعوين، في $groups مجموعات من أربعة، ويتأهل الأول والثاني من كل مجموعة إلى ربع النهائي. تُجرى القرعة في $draw. المدعوون: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'ضيف';
+
+  @override
+  String get tourLegendGuests => 'ضيف: مدعو من اتحاد قاري آخر';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: تغيير في قائمة الضيوف';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return 'لا يستطيع $out المشاركة لارتباطه بمباريات خاصة في أسابيع البطولة. دُعي $added إلى $cup بدلًا منه.';
+  }
 }

@@ -5734,5 +5734,11 @@
   "absenceTapForDetails": "Ketuk untuk detail",
   "hubBanHowAccumulation": "menerima kartu kuning ketiga ({competition})",
   "hubBanHowAccumulationPlain": "menerima kartu kuning ketiga",
-  "hubBanBodyReason": "{name} {how} dan diskors {matches, plural, other{{matches} laga}}."
+  "hubBanBodyReason": "{name} {how} dan diskors {matches, plural, other{{matches} laga}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} negara",
+  "msgSaCupNextBody": "{cup} dimainkan di {host} mulai {opener}: {members} negara konfederasi dan {guests} tamu undangan, dalam {groups} grup berisi empat, dua teratas tiap grup ke perempat final. Undian dilakukan pada {draw}. Diundang: {list}.",
+  "tourGuestTag": "TAMU",
+  "tourLegendGuests": "TAMU: diundang dari konfederasi lain",
+  "msgSaCupGuestSwapTitle": "{cup}: daftar tamu berubah",
+  "msgSaCupGuestSwapBody": "{out} tidak bisa ikut karena punya pertandingan sendiri pada pekan-pekan turnamen. {added} diundang ke {cup} sebagai gantinya."
 }
