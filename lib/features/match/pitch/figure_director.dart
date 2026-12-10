@@ -356,6 +356,10 @@ class FigureDirector {
   /// takes him: about a man's height and an arm.
   static const double diveReach = 3.2;
 
+  /// A goal that passes the keeper within this of him across (metres)
+  /// beats him rooted: no dive (as the stager has it, `rootedWithin`).
+  static const double rootedWithin = 0.9;
+
   /// Whether a shot's [flight] is on the frame of the goal the keeper at
   /// [keeper] guards: where it crosses his goal line (or would, carried on
   /// along its line), inside the posts and under the bar, give or take
@@ -426,10 +430,34 @@ class FigureDirector {
       if (p.fromActor != null && p.fromActor == p.toActor && !p.pass) {
         continue;
       }
-      if (kicker != null) _readKick(p, n, kicker, restBefore);
+      // A ball moving in the net, or fetched from behind the goal, is
+      // nobody's kick.
+      if (kicker != null && !_behindGoal(p.from)) {
+        _readKick(p, n, kicker, restBefore);
+      }
       final to = _idOf(p.toActor);
       if (p.pass && to != null) _readReceive(p, n, to);
     }
+  }
+
+  /// Whether [b] is behind either goal line.
+  static bool _behindGoal(Offset2 b) =>
+      b.x < -0.2 || b.x > PitchDims.length + 0.2;
+
+  /// Whether the ball phase [n], kicked by [actor] (an actor index), comes
+  /// straight off a shot he has just stopped: a save turned away.
+  bool _offASave(int n, int actor) {
+    final phases = script.ballPhases;
+    final t = phases[n].t0;
+    for (var j = n - 1; j >= 0; j--) {
+      final q = phases[j];
+      if (q is! FlightPhase || q.resting) {
+        if (t - q.t1 > 0.4) return false;
+        continue;
+      }
+      return !q.pass && q.toActor == actor && t - q.t1 < 0.3;
+    }
+    return false;
   }
 
   /// What kind of dead ball rests at [b].
@@ -532,6 +560,13 @@ class FigureDirector {
     // when he went down), never a ball rolled, thrown or struck out to an
     // opponent (2D, 2026-12-04: "the goalkeeper often passes to the
     // opponent").
+    // A save turned away at once (parried out, round the post, over the
+    // bar): his hands to it, under the dive when he went down.
+    final from = p.fromActor;
+    if (keeper && !p.pass && from != null && _offASave(n, from)) {
+      kick(FigureMotion.punch, 0.4, 0.5, prio: 4);
+      return;
+    }
     final to = _idOf(p.toActor);
     if (keeper && !p.pass && to != null && _teamOf(to) != _teamOf(kicker)) {
       kick(FigureMotion.punch, 0.4, 0.5, prio: 4);
@@ -674,6 +709,7 @@ class FigureDirector {
         (_holding[id] ??= []).add((p.t0, p.t1));
       }
     }
+    _readTakeOn(p);
     // A sharp turn with the ball: a drag-back or a Cruyff turn.
     if (p.t1 - p.t0 < 0.8) return;
     final i = p.carrier;
@@ -687,6 +723,71 @@ class FigureDirector {
         return;
       }
       last = f;
+    }
+  }
+
+  /// The take-ons the figures act out, in time order: when, the man on
+  /// the ball and the man he beats.
+  final List<({double t, int carrierId, int defenderId})> takeOns = [];
+
+  /// How near (metres) a man running with the ball goes past an opponent
+  /// for it to read as taking him on.
+  static const double takeOnReach = 2.6;
+
+  /// A man running with the ball past an opponent close by, and keeping
+  /// it: he takes him on (a step-over, a feint, a cut inside, a nutmeg
+  /// when he goes straight through), and the man beaten lunges at it. One
+  /// per run with the ball.
+  void _readTakeOn(CarryPhase p) {
+    if (p.t1 - p.t0 < 0.7) return;
+    final i = p.carrier;
+    final id = _idOf(i);
+    if (id == null || _keeperAt(id, p.t0)) return;
+    final team = script.actorList[i].teamNationId;
+    for (var t = p.t0 + 0.2; t < p.t1 - 0.35; t += 0.1) {
+      final v = velocity(i, t);
+      final speed = v.length;
+      if (speed < 3) continue;
+      final at = _at(id, t);
+      if (at == null) continue;
+      for (final o in script.actorList) {
+        if (o.teamNationId == team || _keeperAt(o.playerId, t)) continue;
+        final q = _at(o.playerId, t);
+        if (q == null) continue;
+        final rel = q - at;
+        final d = rel.length;
+        if (d > takeOnReach || d < 1e-6) continue;
+        // In front of him, or alongside: not a man he has already passed.
+        final along = (rel.x * v.x + rel.y * v.y) / speed;
+        if (along < -0.3) continue;
+        final across = (rel.x * v.y - rel.y * v.x).abs() / speed;
+        final roll = hash(id, _ms(t), 53);
+        final trick = across < 0.6 && along > 0.8 && roll < 0.3
+            ? FigureMotion.nutmeg
+            : roll < 0.45
+            ? FigureMotion.stepOver
+            : roll < 0.75
+            ? FigureMotion.bodyFeint
+            : FigureMotion.cutInside;
+        final dir = math.atan2(v.y, v.x);
+        _add(
+          id,
+          _Act(t - 0.25, t + 0.35, trick, face: dir, prio: 3, rise: 0.08),
+        );
+        _add(
+          o.playerId,
+          _Act(
+            t - 0.15,
+            t + 0.4,
+            hash(o.playerId, _ms(t), 59) < 0.6
+                ? FigureMotion.lunge
+                : FigureMotion.standingTackle,
+            prio: 3,
+          ),
+        );
+        takeOns.add((t: t, carrierId: id, defenderId: o.playerId));
+        return;
+      }
     }
   }
 
@@ -1020,15 +1121,25 @@ class FigureDirector {
       );
       // The side, and how far across he has to go: from where he stood
       // as it was struck.
-      final (side, off) = sideOf(_at(k, t0) ?? keeper, face, flight.to);
-      final h = flight.toHeight;
+      final (side, offTo) = sideOf(_at(k, t0) ?? keeper, face, flight.to);
+      // Where and when the ball passes him: at his depth on its way (a
+      // goal's flight ends in the net, behind him), else where it stops.
+      // Across his line to the shooter it is off him in proportion to how
+      // far along it is, on the same side all the way.
+      final dx = flight.to.x - flight.from.x;
+      final uK = dx.abs() < 1e-6
+          ? 1.0
+          : ((keeper.x - flight.from.x) / dx).clamp(0.0, 1.0);
+      final off = offTo * uK;
+      final meet = t0 + (arrive - t0) * uK;
+      final h = flight.heightAt(uK);
       final close = keeper.distanceTo(flight.from) < 7;
       // He goes only for a ball on target (or off the woodwork, inside
       // the frame): one going wide or over he watches go, set, at most a
       // step across. Never a dive further than a keeper reaches.
       final reach = switch (m.outcome) {
         ShotOutcome.saved || ShotOutcome.goal || ShotOutcome.disallowed => true,
-        ShotOutcome.woodwork => onFrame(flight, keeper) && off < diveReach,
+        ShotOutcome.woodwork => onFrame(flight, keeper) && offTo < diveReach,
         ShotOutcome.wide || ShotOutcome.blocked => false,
       };
       if (!reach && m.outcome == ShotOutcome.wide) {
@@ -1045,7 +1156,23 @@ class FigureDirector {
           ),
         );
       }
-      if (reach) {
+      // A goal struck at the middle, past him before he can move: beaten
+      // where he stands, set, never a dive off to one side.
+      final rooted = m.outcome.inNet && off < rootedWithin;
+      if (reach && rooted) {
+        _add(
+          k,
+          _Act(
+            t0 + 0.05,
+            meet + 0.5,
+            FigureMotion.keeperSet,
+            side: side,
+            face: face,
+            prio: 5,
+          ),
+        );
+      }
+      if (reach && !rooted) {
         final FigureMotion dive;
         if (close && h < 0.8 && m.outcome == ShotOutcome.saved) {
           dive = FigureMotion.smother;
@@ -1056,12 +1183,14 @@ class FigureDirector {
         }
         final lying =
             dive != FigureMotion.catchHigh && dive != FigureMotion.catchLow;
-        final from = arrive - (lying ? 0.42 : 0.3);
+        // Down as it reaches him: a long shot gives him time to set, a
+        // shot from close in less (never before it is struck).
+        final from = math.max(t0 + 0.04, meet - (lying ? 0.42 : 0.3));
         _add(
           k,
           _Act(
             from,
-            lying ? arrive + 1.0 : arrive + 0.45,
+            lying ? meet + 1.0 : meet + 0.45,
             dive,
             side: side,
             face: face,
@@ -1075,8 +1204,8 @@ class FigureDirector {
           _add(
             k,
             _Act(
-              arrive + 1.0,
-              arrive + 1.6,
+              meet + 1.0,
+              meet + 1.6,
               FigureMotion.getUp,
               prio: 5,
               rise: 0,
@@ -1382,22 +1511,27 @@ class FigureDirector {
       final scorer = f.players[g.scorerId];
       if (team == g.team) {
         if (id == g.scorerId) {
-          final style = (hash(id, _ms(g.t), 23) * 5).floor();
+          // As the stager moved him for it (see `goalCelebrationOf`).
+          final style = goalCelebrationOf(id, g.t);
           if (speed > 2.4) {
-            base = style.isEven
+            base = style == GoalCelebration.airplane
                 ? FigureMotion.celebRunWide
                 : FigureMotion.celebRunPoint;
             basePhase = stride;
             faceOver = math.atan2(v.y, v.x);
           } else {
             base = switch (style) {
-              0 => FigureMotion.kneeSlide,
-              1 => FigureMotion.fistPump,
-              2 => FigureMotion.airplane,
-              3 => FigureMotion.kneeSlide,
-              _ => FigureMotion.armsUp,
+              GoalCelebration.cornerFlag => FigureMotion.fistPump,
+              GoalCelebration.toFans => FigureMotion.armsUp,
+              GoalCelebration.airplane => FigureMotion.airplane,
+              GoalCelebration.kneeSlide => FigureMotion.kneeSlide,
+              GoalCelebration.jump => FigureMotion.jump,
+              GoalCelebration.huddle => FigureMotion.armsUp,
             };
-            basePhase = since * 1.3;
+            // A jump over and over where he stands; the rest as they loop.
+            basePhase = style == GoalCelebration.jump
+                ? (since * 1.3) % 1.0
+                : since * 1.3;
           }
         } else if (keeper) {
           base = FigureMotion.fistPump;
