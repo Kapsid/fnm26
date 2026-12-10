@@ -22134,6 +22134,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get classicHistoryDecider => 'Sista matchen';
 
   @override
+  String get classicHistoryStandings => 'Sluttabell';
+
+  @override
   String get classicHistoryPath => 'Match för match';
 
   @override

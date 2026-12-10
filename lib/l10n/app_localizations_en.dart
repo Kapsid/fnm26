@@ -22174,6 +22174,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classicHistoryDecider => 'Last match';
 
   @override
+  String get classicHistoryStandings => 'Final standings';
+
+  @override
   String get classicHistoryPath => 'Match by match';
 
   @override

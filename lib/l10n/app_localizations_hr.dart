@@ -22486,6 +22486,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get classicHistoryDecider => 'Zadnja utakmica';
 
   @override
+  String get classicHistoryStandings => 'Konačni poredak';
+
+  @override
   String get classicHistoryPath => 'Utakmica po utakmica';
 
   @override

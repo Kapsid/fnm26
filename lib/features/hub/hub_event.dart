@@ -25,6 +25,7 @@ import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/kickoff_keys.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
+import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/domain/services/competition/tournament_calendar.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
 import 'package:fnm/domain/services/squad/nomination.dart';
@@ -724,6 +725,34 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
   //     A non-qualifier following their continent's draw is the point, not an
   //     edge case.
   final playerConf = hub.nations[hub.career.nationId]?.confederation;
+  // 2a-s. The South America Cup's host selection (see [SouthAmericaCup]):
+  //       its manager's confederation plays no continental qualifying, so
+  //       the continental host ceremony (keyed off that campaign, step 3)
+  //       never reached him. Forced once, as soon as the edition is
+  //       announced (the cycle's first step) or, for an edition never
+  //       announced, once it is drawn — always before the draw ceremony
+  //       below. A host seen in the continental ceremony, or in a finals
+  //       draw already watched, is not shown again.
+  final saCupHostPending =
+      playerConf == SouthAmericaCup.confederation &&
+      await SouthAmericaCup.isOn(comp, careerId, cycle) &&
+      !await comp.hasWatchedDraw(careerId, cycle, southAmericaCupHostDrawKind);
+  if (saCupHostPending &&
+      !await comp.hasWatchedDraw(careerId, cycle, continentalHostDrawKind) &&
+      !await comp.hasWatchedDraw(careerId, cycle, continentalFinalsDrawKind) &&
+      (await SouthAmericaCup.announcedGuests(comp, careerId, cycle) != null ||
+          await comp.hasTournament(
+            careerId,
+            CompetitionKind.continentalFinals,
+            confederation: playerConf,
+          ))) {
+    return HubEvent(
+      kind: HubEventKind.draw,
+      label: l.hubEventWatchHostSelection,
+      icon: Icons.casino,
+      route: '${Routes.hostDraw}?careerId=$careerId&saCup=true',
+    );
+  }
   // 2a-0. Europe's play-off draw (a calendar2 cycle), read from the paths
   //       stored the day qualifying was played out: before the finals draw
   //       that names each path's winner as a placeholder.
@@ -1233,7 +1262,8 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
       seed: hub.career.rngSeed,
     ).contains(hub.career.nationId);
 
-    if (next.round == 'CQ' || playerIsContHost) {
+    // The South America Cup's host sees its own ceremony at 2a-s.
+    if (next.round == 'CQ' || (playerIsContHost && !saCupHostPending)) {
       if (!await comp.hasWatchedDraw(
         careerId,
         cycle,

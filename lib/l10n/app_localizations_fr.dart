@@ -22338,6 +22338,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classicHistoryDecider => 'Dernier match';
 
   @override
+  String get classicHistoryStandings => 'Classement final';
+
+  @override
   String get classicHistoryPath => 'Match par match';
 
   @override

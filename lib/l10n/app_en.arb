@@ -34001,6 +34001,10 @@
   "@classicHistoryDecider": {
     "description": "Classic Cups run detail: heading of the match that ended the run (the final, or the defeat that put the side out)."
   },
+  "classicHistoryStandings": "Final standings",
+  "@classicHistoryStandings": {
+    "description": "Classic Cups run detail: heading of the final table of the group the run finished in (a side out in the groups, or a final group that decided the places), shown instead of a deciding match."
+  },
   "classicHistoryPath": "Match by match",
   "@classicHistoryPath": {
     "description": "Classic Cups run detail: heading of the list of every match of the run."

@@ -21338,6 +21338,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get classicHistoryDecider => '最后一场';
 
   @override
+  String get classicHistoryStandings => '最终排名';
+
+  @override
   String get classicHistoryPath => '逐场回顾';
 
   @override

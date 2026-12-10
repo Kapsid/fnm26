@@ -22037,6 +22037,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get classicHistoryDecider => 'आख़िरी मैच';
 
   @override
+  String get classicHistoryStandings => 'अंतिम तालिका';
+
+  @override
   String get classicHistoryPath => 'मैच दर मैच';
 
   @override

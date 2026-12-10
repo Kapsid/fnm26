@@ -22048,6 +22048,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get classicHistoryDecider => 'Laga terakhir';
 
   @override
+  String get classicHistoryStandings => 'Klasemen akhir';
+
+  @override
   String get classicHistoryPath => 'Laga demi laga';
 
   @override

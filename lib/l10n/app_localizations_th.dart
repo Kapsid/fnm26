@@ -21771,6 +21771,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get classicHistoryDecider => 'นัดสุดท้าย';
 
   @override
+  String get classicHistoryStandings => 'อันดับสุดท้าย';
+
+  @override
   String get classicHistoryPath => 'ทีละนัด';
 
   @override

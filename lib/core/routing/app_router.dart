@@ -1295,7 +1295,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             ) ??
             0;
         final worldCup = state.uri.queryParameters['worldCup'] == 'true';
-        return HostDrawScreen(careerId: id, worldCup: worldCup);
+        final saCup = state.uri.queryParameters['saCup'] == 'true';
+        return HostDrawScreen(
+          careerId: id,
+          worldCup: worldCup,
+          saCup: saCup,
+        );
       },
     ),
     GoRoute(

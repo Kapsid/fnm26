@@ -7,6 +7,7 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/seed/seed_source.dart';
@@ -21,6 +22,7 @@ import 'package:fnm/features/federation/budget_setup_screen.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/squad/training_camp_providers.dart';
+import 'package:fnm/features/tournaments/host_draw_providers.dart';
 
 import '../../helpers/test_database.dart';
 import '../../story/driver.dart';
@@ -368,6 +370,111 @@ void main() {
         expect(hosts, contains(camp.hostId));
       });
     }
+
+    Future<HubEvent> nextEvent(int id) async {
+      c
+        ..invalidate(nextEventProvider(id))
+        ..invalidate(hubDataProvider(id))
+        ..invalidate(trainingCampPlanProvider(id));
+      final sub = c.listen(nextEventProvider(id).future, (_, _) {});
+      final event = await sub.read();
+      sub.close();
+      return event;
+    }
+
+    bool isSaHostDraw(HubEvent e) =>
+        e.kind == HubEventKind.draw &&
+        (e.route ?? '').startsWith(Routes.hostDraw) &&
+        (e.route ?? '').contains('saCup=true');
+
+    test('a South American manager watches the host selection once, '
+        'after the announcement and before the draw, and it names the '
+        "cup's own host", () async {
+      final id = await create('Brazil');
+      final comp = c.read(competitionRepositoryProvider);
+      final careers = c.read(careerRepositoryProvider);
+      final season = c.read(seasonServiceProvider);
+
+      // Not before the edition is announced.
+      expect(isSaHostDraw(await nextEvent(id)), isFalse);
+
+      // The announcement (the cycle's first step): the ceremony is next.
+      await season.progressForTest(id);
+      expect(await SouthAmericaCup.announcedGuests(comp, id, 0), isNotNull);
+      final event = await nextEvent(id);
+      expect(isSaHostDraw(event), isTrue, reason: event.route);
+
+      // The ceremony: the South America Cup's host, as the cup decides it.
+      final sub = c.listen(
+        hostDrawProvider((careerId: id, worldCup: false, saCup: true)).future,
+        (_, _) {},
+      );
+      final data = (await sub.read())!;
+      sub.close();
+      final world = await c.read(nationRepositoryProvider).forCareer(id);
+      final hosts = WorldCupHosts.continentalHostsFor(
+        confederation: sa,
+        cycle: 0,
+        seed: 4242,
+        nations: world,
+      );
+      expect(data.hostIds, hosts);
+      expect(data.year, 2028);
+      expect(data.watchedKind, southAmericaCupHostDrawKind);
+      expect(data.alsoWatchedKinds, [continentalHostDrawKind]);
+      for (final h in hosts) {
+        expect(data.bids.any((b) => b.contains(h)), isTrue);
+      }
+
+      // Opening the envelope marks it seen: never forced again.
+      for (final k in [data.watchedKind, ...data.alsoWatchedKinds]) {
+        await comp.markDrawWatched(id, data.cycle, k);
+      }
+      expect(isSaHostDraw(await nextEvent(id)), isFalse);
+
+      // The draw on 15 April: the field is led by that same host, and the
+      // next ceremony is the draw's, not the host's again.
+      await careers.updateInGameDate(id, DateTime(2028, 4, 15));
+      await season.progressForTest(id);
+      final tables = await comp.tournamentGroupTables(
+        id,
+        CompetitionKind.continentalFinals,
+        confederation: sa,
+      );
+      expect(tables, hasLength(4));
+      expect(
+        tables.first.standings.map((s) => s.nationId),
+        contains(hosts.first),
+      );
+      final after = await nextEvent(id);
+      expect(isSaHostDraw(after), isFalse);
+      expect(after.kind, HubEventKind.draw);
+      expect(after.route, startsWith(Routes.continentalDraw));
+    });
+
+    test('an edition never announced still shows its host before its draw '
+        'ceremony', () async {
+      final id = await create('Paraguay', seed: 77);
+      final careers = c.read(careerRepositoryProvider);
+      await careers.updateInGameDate(id, DateTime(2028, 4, 15));
+      await c.read(seasonServiceProvider).progressForTest(id);
+      expect(isSaHostDraw(await nextEvent(id)), isTrue);
+      await c
+          .read(competitionRepositoryProvider)
+          .markDrawWatched(id, 0, southAmericaCupHostDrawKind);
+      expect(isSaHostDraw(await nextEvent(id)), isFalse);
+    });
+
+    test('a manager of another confederation is never forced to it', () async {
+      final id = await create('Spain');
+      final careers = c.read(careerRepositoryProvider);
+      final season = c.read(seasonServiceProvider);
+      await season.progressForTest(id);
+      expect(isSaHostDraw(await nextEvent(id)), isFalse);
+      await careers.updateInGameDate(id, DateTime(2028, 4, 15));
+      await season.progressForTest(id);
+      expect(isSaHostDraw(await nextEvent(id)), isFalse);
+    });
 
     test('a cycle without the mark keeps the draw it made in 2026', () async {
       final id = await create('Brazil', late: false);

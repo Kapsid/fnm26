@@ -5601,6 +5601,7 @@
   "classicHistoryTopScorer": "チーム得点王",
   "classicHistoryNoScorer": "得点なし",
   "classicHistoryDecider": "最後の試合",
+  "classicHistoryStandings": "最終順位",
   "classicHistoryPath": "試合ごと",
   "classicStageWinner": "優勝",
   "classicStageThird": "3位",

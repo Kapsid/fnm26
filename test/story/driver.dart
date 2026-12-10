@@ -409,6 +409,12 @@ class StoryDriver {
     switch (e.kind) {
       case HubEventKind.draw:
         await _watch(_drawKind(uri!));
+        // The South America Cup's host ceremony is its member's continental
+        // one too (see `HostDrawData.alsoWatchedKinds`).
+        if (uri.path == Routes.hostDraw &&
+            uri.queryParameters['saCup'] == 'true') {
+          await _watch(continentalHostDrawKind);
+        }
       case HubEventKind.tournamentKickoff:
         await _watch(
           uri!.queryParameters['conf'] == null
@@ -552,7 +558,12 @@ class StoryDriver {
         wc ? worldCupQualDrawKind : continentalQualDrawKind,
       Routes.continentalDraw => continentalFinalsDrawKind,
       Routes.finalsDraw => worldCupDrawKind,
-      Routes.hostDraw => wc ? worldCupHostDrawKind : continentalHostDrawKind,
+      Routes.hostDraw =>
+        wc
+            ? worldCupHostDrawKind
+            : uri.queryParameters['saCup'] == 'true'
+            ? southAmericaCupHostDrawKind
+            : continentalHostDrawKind,
       Routes.intercontinentalPlayoff => worldCupPlayoffKind,
       Routes.nationsCupDraw => nationsCupDrawKind,
       Routes.euroPlayoffDraw => EuroPlayoffs.drawWatchedKind,

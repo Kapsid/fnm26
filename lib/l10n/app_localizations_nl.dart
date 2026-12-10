@@ -22247,6 +22247,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get classicHistoryDecider => 'Laatste wedstrijd';
 
   @override
+  String get classicHistoryStandings => 'Eindstand';
+
+  @override
   String get classicHistoryPath => 'Wedstrijd voor wedstrijd';
 
   @override

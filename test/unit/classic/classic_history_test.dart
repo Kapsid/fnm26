@@ -159,6 +159,46 @@ void main() {
     expect(e.path, hasLength(3));
     expect(e.path.every((m) => m.isGroup), isTrue);
     expect((e.won, e.drawn, e.lost), (0, 0, 3));
+    // No deciding result: the group's final table, Japan last.
+    expect(e.endedInGroup, isTrue);
+    expect(e.finalSecondStage, isFalse);
+    expect(e.finalGroup, e.path.last.group);
+    expect(e.finalTable, hasLength(4));
+    expect(e.finalPlace, 4);
+    expect(e.finalTable.last.points, 0);
+    final back = ClassicHistoryEntry.fromJson(
+      (jsonDecode(jsonEncode(e.toJson())) as Map).cast<String, Object?>(),
+    );
+    expect(
+      [for (final s in back.finalTable) (s.nationId, s.points)],
+      [for (final s in e.finalTable) (s.nationId, s.points)],
+    );
+    expect(back.finalGroup, e.finalGroup);
+  });
+
+  test('1950: the final group decides the places, its table is kept', () async {
+    final c = container();
+    addTearDown(c.dispose);
+    final brazil = id('BRA');
+    await playRun(c, 1950, brazil, (_) => (3, 0));
+    final e = (await c.read(classicStoreProvider).history()).single;
+    expect(e.stage, ClassicStage.winner);
+    expect(e.lastMatch!.round, ClassicFormat.secondGroupRound);
+    expect(e.endedInGroup, isTrue);
+    expect(e.finalSecondStage, isTrue);
+    expect(e.finalTable, hasLength(4));
+    expect(e.finalTable.first.nationId, brazil);
+    expect(e.finalPlace, 1);
+  });
+
+  test('a knockout exit keeps no table', () async {
+    final c = container();
+    addTearDown(c.dispose);
+    await playRun(c, 2018, id('MEX'), (f) => f.isGroup ? (1, 0) : (0, 2));
+    final e = (await c.read(classicStoreProvider).history()).single;
+    expect(e.endedInGroup, isFalse);
+    expect(e.finalTable, isEmpty);
+    expect(e.finalGroup, isNull);
   });
 
   test('an abandoned run files nothing', () async {

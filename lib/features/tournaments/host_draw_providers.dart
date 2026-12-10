@@ -9,6 +9,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 
@@ -16,8 +17,16 @@ import 'package:fnm/features/settings/settings_providers.dart';
 const worldCupHostDrawKind = 'wcHostDraw';
 const continentalHostDrawKind = 'contHostDraw';
 
-/// Which host draw to present: the World Cup's or the player's continental cup.
-typedef HostDrawArg = ({int careerId, bool worldCup});
+/// The South America Cup's host selection (see [SouthAmericaCup]): a
+/// CONMEBOL side plays no continental qualifying, so the continental
+/// ceremony, keyed off the qualifying campaign, never reached its manager.
+/// Shown once a cycle, around the edition's announcement and before its
+/// draw on 15 April.
+const southAmericaCupHostDrawKind = 'saCupHostDraw';
+
+/// Which host draw to present: the World Cup's, the player's continental
+/// cup's, or the South America Cup's ([saCup]).
+typedef HostDrawArg = ({int careerId, bool worldCup, bool saCup});
 
 /// Everything the host-draw ceremony needs: a shortlist of candidates to show
 /// up front, and the winner to reveal from the envelope.
@@ -30,6 +39,7 @@ class HostDrawData {
     required this.year,
     required this.cycle,
     required this.watchedKind,
+    this.alsoWatchedKinds = const [],
   });
 
   final String title;
@@ -46,6 +56,11 @@ class HostDrawData {
   final int year;
   final int cycle;
   final String watchedKind;
+
+  /// Further keys the reveal stamps: the South America Cup's ceremony is
+  /// also its member's continental host ceremony ([continentalHostDrawKind]),
+  /// which everything that hides the host until it is shown reads.
+  final List<String> alsoWatchedKinds;
 }
 
 final AutoDisposeFutureProviderFamily<HostDrawData?, HostDrawArg>
@@ -65,6 +80,7 @@ hostDrawProvider = FutureProvider.autoDispose.family<HostDrawData?, HostDrawArg>
   final String title;
   final String watchedKind;
   final int year;
+  var alsoWatched = const <String>[];
 
   if (arg.worldCup) {
     year = CareerService.worldCupYear(career.cyclePointer);
@@ -81,7 +97,9 @@ hostDrawProvider = FutureProvider.autoDispose.family<HostDrawData?, HostDrawArg>
     title = l.tourDrawWcHost;
     watchedKind = worldCupHostDrawKind;
   } else {
-    final playerConf = nations[career.nationId]?.confederation;
+    final ownConf = nations[career.nationId]?.confederation;
+    // The South America Cup's: the confederation's own, whoever watches.
+    final playerConf = arg.saCup ? SouthAmericaCup.confederation : ownConf;
     if (playerConf == null) return null;
     final cont = ContinentalCups.byConfederation[playerConf];
     if (cont == null) return null;
@@ -101,7 +119,12 @@ hostDrawProvider = FutureProvider.autoDispose.family<HostDrawData?, HostDrawArg>
     title = l.tourDrawContHost(
       continentalCupLabel(l, playerConf).capsIn(l.localeName),
     );
-    watchedKind = continentalHostDrawKind;
+    watchedKind = arg.saCup
+        ? southAmericaCupHostDrawKind
+        : continentalHostDrawKind;
+    if (arg.saCup && ownConf == playerConf) {
+      alsoWatched = const [continentalHostDrawKind];
+    }
     year = CareerService.worldCupYear(career.cyclePointer) - 2;
   }
 
@@ -115,5 +138,6 @@ hostDrawProvider = FutureProvider.autoDispose.family<HostDrawData?, HostDrawArg>
     year: year,
     cycle: career.cyclePointer,
     watchedKind: watchedKind,
+    alsoWatchedKinds: alsoWatched,
   );
 });

@@ -22083,6 +22083,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get classicHistoryDecider => 'Utolsó meccs';
 
   @override
+  String get classicHistoryStandings => 'Végső sorrend';
+
+  @override
   String get classicHistoryPath => 'Meccsről meccsre';
 
   @override

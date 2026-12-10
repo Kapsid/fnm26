@@ -22142,6 +22142,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get classicHistoryDecider => 'Sidste kamp';
 
   @override
+  String get classicHistoryStandings => 'Slutstilling';
+
+  @override
   String get classicHistoryPath => 'Kamp for kamp';
 
   @override

@@ -22178,6 +22178,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get classicHistoryDecider => 'Huling laro';
 
   @override
+  String get classicHistoryStandings => 'Huling standing';
+
+  @override
   String get classicHistoryPath => 'Laro-laro';
 
   @override

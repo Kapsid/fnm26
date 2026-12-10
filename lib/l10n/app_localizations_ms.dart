@@ -22116,6 +22116,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get classicHistoryDecider => 'Perlawanan terakhir';
 
   @override
+  String get classicHistoryStandings => 'Kedudukan akhir';
+
+  @override
   String get classicHistoryPath => 'Perlawanan demi perlawanan';
 
   @override

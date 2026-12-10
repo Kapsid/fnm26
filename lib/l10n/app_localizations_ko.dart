@@ -21412,6 +21412,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get classicHistoryDecider => '마지막 경기';
 
   @override
+  String get classicHistoryStandings => '최종 순위';
+
+  @override
   String get classicHistoryPath => '경기별';
 
   @override

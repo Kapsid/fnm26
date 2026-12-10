@@ -33880,6 +33880,12 @@ abstract class AppLocalizations {
   /// **'Last match'**
   String get classicHistoryDecider;
 
+  /// Classic Cups run detail: heading of the final table of the group the run finished in (a side out in the groups, or a final group that decided the places), shown instead of a deciding match.
+  ///
+  /// In en, this message translates to:
+  /// **'Final standings'**
+  String get classicHistoryStandings;
+
   /// Classic Cups run detail: heading of the list of every match of the run.
   ///
   /// In en, this message translates to:

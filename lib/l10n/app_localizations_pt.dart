@@ -22261,6 +22261,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get classicHistoryDecider => 'Último jogo';
 
   @override
+  String get classicHistoryStandings => 'Classificação final';
+
+  @override
   String get classicHistoryPath => 'Jogo a jogo';
 
   @override

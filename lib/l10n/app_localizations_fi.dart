@@ -22221,6 +22221,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get classicHistoryDecider => 'Viimeinen ottelu';
 
   @override
+  String get classicHistoryStandings => 'Lopputaulukko';
+
+  @override
   String get classicHistoryPath => 'Ottelu ottelulta';
 
   @override

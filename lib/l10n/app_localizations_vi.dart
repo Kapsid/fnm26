@@ -21984,6 +21984,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get classicHistoryDecider => 'Trận cuối';
 
   @override
+  String get classicHistoryStandings => 'Bảng xếp hạng cuối cùng';
+
+  @override
   String get classicHistoryPath => 'Từng trận';
 
   @override

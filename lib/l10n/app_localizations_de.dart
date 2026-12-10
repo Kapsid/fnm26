@@ -22303,6 +22303,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get classicHistoryDecider => 'Letztes Spiel';
 
   @override
+  String get classicHistoryStandings => 'Abschlusstabelle';
+
+  @override
   String get classicHistoryPath => 'Spiel für Spiel';
 
   @override

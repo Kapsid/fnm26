@@ -22047,6 +22047,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get classicHistoryDecider => 'Son maç';
 
   @override
+  String get classicHistoryStandings => 'Son sıralama';
+
+  @override
   String get classicHistoryPath => 'Maç maç';
 
   @override

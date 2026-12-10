@@ -22420,6 +22420,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get classicHistoryDecider => 'Последний матч';
 
   @override
+  String get classicHistoryStandings => 'Итоговая таблица';
+
+  @override
   String get classicHistoryPath => 'Матч за матчем';
 
   @override

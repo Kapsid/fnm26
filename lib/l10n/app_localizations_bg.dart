@@ -22220,6 +22220,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get classicHistoryDecider => 'Последен мач';
 
   @override
+  String get classicHistoryStandings => 'Крайно класиране';
+
+  @override
   String get classicHistoryPath => 'Мач по мач';
 
   @override

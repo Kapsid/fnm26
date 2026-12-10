@@ -22261,6 +22261,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get classicHistoryDecider => 'Τελευταίος αγώνας';
 
   @override
+  String get classicHistoryStandings => 'Τελική κατάταξη';
+
+  @override
   String get classicHistoryPath => 'Αγώνας προς αγώνα';
 
   @override

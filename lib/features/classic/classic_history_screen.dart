@@ -9,12 +9,14 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/bidi.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/data/classic/classic_world.dart';
 import 'package:fnm/domain/services/classic/classic_edition.dart';
 import 'package:fnm/domain/services/classic/classic_format.dart';
 import 'package:fnm/domain/services/classic/classic_history.dart';
 import 'package:fnm/domain/services/classic/classic_medals.dart';
+import 'package:fnm/features/campaign/campaign_ui.dart';
 import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_widgets.dart';
@@ -24,9 +26,16 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 /// The short tag of how far a run went ("WINNER", "QF", "GROUP").
-String classicStageTag(AppLocalizations l, ClassicStage s) => switch (s) {
+///
+/// [placed]: an edition whose final group decided the places (1950), where
+/// the runner-up played no final and is tagged by its place ("2ND").
+String classicStageTag(
+  AppLocalizations l,
+  ClassicStage s, {
+  bool placed = false,
+}) => switch (s) {
   ClassicStage.winner => l.classicStageWinner,
-  ClassicStage.runnerUp => l.matchTinyFinal,
+  ClassicStage.runnerUp => placed ? campaignPlaceText(l, 2) : l.matchTinyFinal,
   ClassicStage.third => l.classicStageThird,
   ClassicStage.fourth => l.classicStageFourth,
   ClassicStage.semiFinal => l.matchTinySemiFinal,
@@ -40,9 +49,12 @@ String classicStageTag(AppLocalizations l, ClassicStage s) => switch (s) {
 /// How far a run went, as a solid tag: gold for the title, silver for a
 /// final lost, bronze for third place, plain for the rest.
 class ClassicStageTag extends StatelessWidget {
-  const ClassicStageTag(this.stage, {super.key});
+  const ClassicStageTag(this.stage, {this.placed = false, super.key});
 
   final ClassicStage stage;
+
+  /// See [classicStageTag].
+  final bool placed;
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +72,7 @@ class ClassicStageTag extends StatelessWidget {
         borderRadius: AppRadii.smAll,
       ),
       child: Text(
-        classicStageTag(l, stage).capsIn(l.localeName),
+        classicStageTag(l, stage, placed: placed).capsIn(l.localeName),
         maxLines: 1,
         softWrap: false,
         style: AppTypography.labelSmall.copyWith(
@@ -109,9 +121,16 @@ String classicHistoryRound(
 
 /// The best finish, runs and titles of an edition's history, in one strip.
 class ClassicHistorySummaryStrip extends StatelessWidget {
-  const ClassicHistorySummaryStrip(this.entries, {super.key});
+  const ClassicHistorySummaryStrip(
+    this.entries, {
+    this.placed = false,
+    super.key,
+  });
 
   final List<ClassicHistoryEntry> entries;
+
+  /// See [classicStageTag].
+  final bool placed;
 
   @override
   Widget build(BuildContext context) {
@@ -148,7 +167,7 @@ class ClassicHistorySummaryStrip extends StatelessWidget {
               ? Text('—', style: number)
               : Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: ClassicStageTag(s.best!),
+                  child: ClassicStageTag(s.best!, placed: placed),
                 ),
         ),
         cell(l.classicHistoryRunsLabel, Text('${s.runs}', style: number)),
@@ -224,7 +243,7 @@ class ClassicHistoryRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              ClassicStageTag(e.stage),
+              ClassicStageTag(e.stage, placed: edition.hasFinalGroup),
             ],
           ),
         ),
@@ -285,7 +304,10 @@ class ClassicHistorySection extends ConsumerWidget {
           else ...[
             Padding(
               padding: const EdgeInsets.all(AppSpacing.sm),
-              child: ClassicHistorySummaryStrip(mine),
+              child: ClassicHistorySummaryStrip(
+                mine,
+                placed: edition.hasFinalGroup,
+              ),
             ),
             const Divider(height: 1, color: AppColors.outlineVariant),
             for (final e in limit == null ? mine : mine.take(limit!))
@@ -332,6 +354,9 @@ class ClassicHistoryScreen extends ConsumerStatefulWidget {
   static const Key pathKey = Key('classic.history.path');
   static const Key topScorerKey = Key('classic.history.topScorer');
   static const Key lastMatchKey = Key('classic.history.lastMatch');
+  static const Key standingsKey = Key('classic.history.standings');
+  static Key standingKey(int nationId) =>
+      Key('classic.history.standings.$nationId');
   static const Key tabletLayoutKey = Key('classic.history.tablet');
   static Key rowKey(String id) => Key('classic.history.row.$id');
 
@@ -505,7 +530,10 @@ class _HistoryList extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.all(AppSpacing.sm),
-          child: ClassicHistorySummaryStrip(entries),
+          child: ClassicHistorySummaryStrip(
+            entries,
+            placed: edition.hasFinalGroup,
+          ),
         ),
         const Divider(height: 1, color: AppColors.outlineVariant),
         for (final e in entries)
@@ -582,7 +610,10 @@ class ClassicHistoryDetail extends StatelessWidget {
             ],
           ),
         );
-    final last = e.lastMatch;
+    // A run that finished in a group has no deciding result: its placing
+    // in that group's final table is what it came to (1950's final group,
+    // or a side out in the groups).
+    final last = e.endedInGroup ? null : e.lastMatch;
     return Column(
       key: ClassicHistoryScreen.detailKey,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -622,7 +653,7 @@ class ClassicHistoryDetail extends StatelessWidget {
                         ],
                       ),
                     ),
-                    ClassicStageTag(e.stage),
+                    ClassicStageTag(e.stage, placed: edition.hasFinalGroup),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.md),
@@ -692,6 +723,10 @@ class ClassicHistoryDetail extends StatelessWidget {
             ),
           ),
         ],
+        if (e.endedInGroup && e.finalTable.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.md),
+          _FinalStandings(world: world, edition: edition, entry: e),
+        ],
         const SizedBox(height: AppSpacing.md),
         Panel(
           key: ClassicHistoryScreen.pathKey,
@@ -706,6 +741,137 @@ class ClassicHistoryDetail extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The final table of the group a run finished in, as a placing: 1st,
+/// 2nd, 3rd… with each side's games, goal difference and points, the
+/// manager's side in bold.
+class _FinalStandings extends StatelessWidget {
+  const _FinalStandings({
+    required this.world,
+    required this.edition,
+    required this.entry,
+  });
+
+  final ClassicWorld world;
+  final ClassicEdition edition;
+  final ClassicHistoryEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final e = entry;
+    final group = e.finalGroup;
+    final stage = e.finalSecondStage
+        ? edition.hasFinalGroup || group == null
+              ? classicSecondStageLabel(l, edition)
+              : '${classicSecondStageLabel(l, edition)} · '
+                    '${l.tourCupGroupName(group)}'
+        : group == null
+        ? null
+        : l.tourCupGroupName(group);
+    final small = AppTypography.labelSmall.copyWith(
+      color: AppColors.onSurfaceVariant,
+      fontSize: 10,
+    );
+    Widget cell(String text, {bool bold = false, TextStyle? style}) => SizedBox(
+      width: 36,
+      child: Text(
+        text,
+        textAlign: TextAlign.end,
+        maxLines: 1,
+        style:
+            style ??
+            AppTypography.labelMedium.copyWith(
+              fontWeight: bold ? FontWeight.w800 : FontWeight.w500,
+            ),
+      ),
+    );
+    return Panel(
+      key: ClassicHistoryScreen.standingsKey,
+      title: stage == null
+          ? l.classicHistoryStandings
+          : '${l.classicHistoryStandings} · $stage',
+      padding: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.sm,
+              vertical: AppSpacing.xs,
+            ),
+            child: Row(
+              children: [
+                const Spacer(),
+                cell(l.hubTblP, style: small),
+                cell(l.hubTblGd, style: small),
+                cell(l.hubTblPts, style: small),
+              ],
+            ),
+          ),
+          for (final (i, s) in e.finalTable.indexed)
+            Container(
+              key: ClassicHistoryScreen.standingKey(s.nationId),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm,
+                vertical: AppSpacing.sm,
+              ),
+              decoration: BoxDecoration(
+                color: s.nationId == e.nationId
+                    ? AppColors.surfaceContainerHigh
+                    : null,
+                border: const Border(
+                  top: BorderSide(color: AppColors.outlineVariant),
+                ),
+              ),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 40,
+                    child: Text(
+                      campaignPlaceText(l, i + 1),
+                      maxLines: 1,
+                      style: AppTypography.labelMedium.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: i == 0
+                            ? AppColors.primary
+                            : AppColors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                  ClassicFlag(
+                    classicCode(world, s.nationId, edition: edition),
+                    width: 22,
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      classicNationName(l, world, s.nationId, edition: edition),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.bodyMedium.copyWith(
+                        fontWeight: s.nationId == e.nationId
+                            ? FontWeight.w800
+                            : FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  cell('${s.played}'),
+                  cell(
+                    BidiRun.ltr(
+                      context,
+                      '${s.goalDifference >= 0 ? '+' : ''}${s.goalDifference}',
+                    ),
+                  ),
+                  cell('${s.points}', bold: true),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

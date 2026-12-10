@@ -22129,6 +22129,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get classicHistoryDecider => 'Siste kamp';
 
   @override
+  String get classicHistoryStandings => 'Sluttstilling';
+
+  @override
   String get classicHistoryPath => 'Kamp for kamp';
 
   @override

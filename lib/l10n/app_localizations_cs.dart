@@ -22524,6 +22524,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get classicHistoryDecider => 'Poslední zápas';
 
   @override
+  String get classicHistoryStandings => 'Konečné pořadí';
+
+  @override
   String get classicHistoryPath => 'Zápas po zápase';
 
   @override

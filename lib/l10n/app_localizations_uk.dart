@@ -22478,6 +22478,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get classicHistoryDecider => 'Останній матч';
 
   @override
+  String get classicHistoryStandings => 'Підсумкова таблиця';
+
+  @override
   String get classicHistoryPath => 'Матч за матчем';
 
   @override

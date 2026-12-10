@@ -22347,6 +22347,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get classicHistoryDecider => 'Ostatni mecz';
 
   @override
+  String get classicHistoryStandings => 'Końcowa tabela';
+
+  @override
   String get classicHistoryPath => 'Mecz po meczu';
 
   @override

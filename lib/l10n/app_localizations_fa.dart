@@ -22120,6 +22120,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get classicHistoryDecider => 'آخرین بازی';
 
   @override
+  String get classicHistoryStandings => 'رده‌بندی نهایی';
+
+  @override
   String get classicHistoryPath => 'بازی به بازی';
 
   @override

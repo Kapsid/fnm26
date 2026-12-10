@@ -22581,6 +22581,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get classicHistoryDecider => 'Ultimul meci';
 
   @override
+  String get classicHistoryStandings => 'Clasament final';
+
+  @override
   String get classicHistoryPath => 'Meci cu meci';
 
   @override

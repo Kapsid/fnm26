@@ -22250,6 +22250,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get classicHistoryDecider => 'Ultima partita';
 
   @override
+  String get classicHistoryStandings => 'Classifica finale';
+
+  @override
   String get classicHistoryPath => 'Partita per partita';
 
   @override

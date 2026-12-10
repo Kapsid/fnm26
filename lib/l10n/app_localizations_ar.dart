@@ -22463,6 +22463,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get classicHistoryDecider => 'آخر مباراة';
 
   @override
+  String get classicHistoryStandings => 'الترتيب النهائي';
+
+  @override
   String get classicHistoryPath => 'مباراة تلو الأخرى';
 
   @override

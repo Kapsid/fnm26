@@ -112,10 +112,63 @@ void main() {
     ],
   );
 
+  // 1950: the final group decided the places, no final was played. Brazil
+  // second, a point behind Uruguay; and a group exit with its table.
+  final finalGroup = ClassicHistoryEntry(
+    year: 1950,
+    nationId: id('BRA'),
+    seed: 4,
+    stage: ClassicStage.runnerUp,
+    finishedAt: DateTime(2026, 12, 5),
+    topScorer: 'Jairo Teixeira',
+    topScorerGoals: 5,
+    path: [
+      m(ClassicFormat.groupRound, 'MEX', 4, 0, group: '1'),
+      m(ClassicFormat.groupRound, 'SUI', 2, 2, group: '1'),
+      m(ClassicFormat.groupRound, 'SRB', 2, 0, group: '1'),
+      m(ClassicFormat.secondGroupRound, 'SWE', 7, 1, group: 'A'),
+      m(ClassicFormat.secondGroupRound, 'ESP', 6, 1, group: 'A'),
+      m(ClassicFormat.secondGroupRound, 'URU', 1, 2, group: 'A'),
+    ],
+    finalGroup: 'A',
+    finalSecondStage: true,
+    finalTable: [
+      ClassicHistoryStanding(
+        nationId: id('URU'),
+        played: 3,
+        goalsFor: 7,
+        goalsAgainst: 5,
+        points: 5,
+      ),
+      ClassicHistoryStanding(
+        nationId: id('BRA'),
+        played: 3,
+        goalsFor: 14,
+        goalsAgainst: 4,
+        points: 4,
+      ),
+      ClassicHistoryStanding(
+        nationId: id('SWE'),
+        played: 3,
+        goalsFor: 6,
+        goalsAgainst: 11,
+        points: 2,
+      ),
+      ClassicHistoryStanding(
+        nationId: id('ESP'),
+        played: 3,
+        goalsFor: 4,
+        goalsAgainst: 11,
+        points: 1,
+      ),
+    ],
+  );
+
   Future<SeededSave> seed(
     WidgetTester tester, {
     FormFactor formFactor = FormFactor.phone,
     bool runs = true,
+    List<ClassicHistoryEntry> extra = const [],
   }) async {
     final save = await seedSave(
       tester,
@@ -133,6 +186,9 @@ void main() {
         for (final e in [early, title, r16]) {
           await store.addHistory(e);
         }
+      }
+      for (final e in extra) {
+        await store.addHistory(e);
       }
     });
     return save;
@@ -218,6 +274,74 @@ void main() {
     await tester.tap(find.byIcon(Icons.arrow_back));
     await settle(tester);
     expect(find.byKey(ClassicHistoryScreen.rowKey(title.id)), findsOneWidget);
+  });
+
+  testWidgets('phone: a run that finished in a group shows its placing, '
+      'not a result', (tester) async {
+    final save = await seed(tester, runs: false, extra: [finalGroup]);
+    await pumpRoute(
+      tester,
+      save,
+      '${Routes.classicHistory}?year=1950&run=${finalGroup.id}',
+    );
+    clean(tester);
+    expect(find.byKey(ClassicHistoryScreen.detailKey), findsOneWidget);
+    // No deciding match: the final group's table instead, and the
+    // runner-up tagged by its place, not as a finalist.
+    expect(find.byKey(ClassicHistoryScreen.lastMatchKey), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byKey(ClassicHistoryScreen.detailKey),
+        matching: find.text('2ND'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text(enL.matchTinyFinal.toUpperCase()), findsNothing);
+    final standings = find.byKey(ClassicHistoryScreen.standingsKey);
+    await tester.scrollUntilVisible(
+      standings,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await settle(tester);
+    expect(standings, findsOneWidget);
+    expect(
+      find.descendant(
+        of: standings,
+        matching: find.text(
+          '${enL.classicHistoryStandings} · ${enL.classicFinalRound}'
+              .toUpperCase(),
+        ),
+      ),
+      findsOneWidget,
+    );
+    // The places in order: Uruguay 1st, Brazil 2nd, Sweden 3rd, Spain 4th.
+    final rows = [
+      for (final s in finalGroup.finalTable)
+        find.byKey(ClassicHistoryScreen.standingKey(s.nationId)),
+    ];
+    for (final (i, place) in ['1st', '2nd', '3rd', '4th'].indexed) {
+      expect(
+        find.descendant(of: rows[i], matching: find.text(place)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: rows[i],
+          matching: find.text('${finalGroup.finalTable[i].points}'),
+        ),
+        findsOneWidget,
+      );
+    }
+    for (var i = 1; i < rows.length; i++) {
+      expect(
+        tester.getTopLeft(rows[i]).dy,
+        greaterThan(tester.getTopLeft(rows[i - 1]).dy),
+      );
+    }
+    // The last match is only in the path, not shown as the result.
+    expect(find.text('1–2'), findsOneWidget);
+    await _shot(tester, 'history_final_group_phone');
   });
 
   testWidgets('phone: no finished run, a line saying so', (tester) async {

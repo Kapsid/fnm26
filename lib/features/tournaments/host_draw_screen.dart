@@ -25,6 +25,7 @@ class HostDrawScreen extends ConsumerStatefulWidget {
   const HostDrawScreen({
     required this.careerId,
     required this.worldCup,
+    this.saCup = false,
     super.key,
   });
 
@@ -32,6 +33,10 @@ class HostDrawScreen extends ConsumerStatefulWidget {
 
   final int careerId;
   final bool worldCup;
+
+  /// The South America Cup's host selection rather than the manager's own
+  /// continental championship's (see [southAmericaCupHostDrawKind]).
+  final bool saCup;
 
   @override
   ConsumerState<HostDrawScreen> createState() => _HostDrawScreenState();
@@ -42,9 +47,10 @@ class _HostDrawScreenState extends ConsumerState<HostDrawScreen> {
 
   Future<void> _reveal(HostDrawData data) async {
     setState(() => _revealed = true);
-    await ref
-        .read(competitionRepositoryProvider)
-        .markDrawWatched(widget.careerId, data.cycle, data.watchedKind);
+    final comp = ref.read(competitionRepositoryProvider);
+    for (final kind in [data.watchedKind, ...data.alsoWatchedKinds]) {
+      await comp.markDrawWatched(widget.careerId, data.cycle, kind);
+    }
   }
 
   void _toHub() => context.go('${Routes.hub}?careerId=${widget.careerId}');
@@ -202,7 +208,11 @@ class _HostDrawScreenState extends ConsumerState<HostDrawScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final async = ref.watch(
-      hostDrawProvider((careerId: widget.careerId, worldCup: widget.worldCup)),
+      hostDrawProvider((
+        careerId: widget.careerId,
+        worldCup: widget.worldCup,
+        saCup: widget.saCup,
+      )),
     );
 
     final landscape = useTabletLayout(context, ref);

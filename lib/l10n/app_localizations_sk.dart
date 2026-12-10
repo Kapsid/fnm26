@@ -22565,6 +22565,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get classicHistoryDecider => 'Posledný zápas';
 
   @override
+  String get classicHistoryStandings => 'Konečné poradie';
+
+  @override
   String get classicHistoryPath => 'Zápas po zápase';
 
   @override

@@ -21349,6 +21349,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get classicHistoryDecider => '最後の試合';
 
   @override
+  String get classicHistoryStandings => '最終順位';
+
+  @override
   String get classicHistoryPath => '試合ごと';
 
   @override

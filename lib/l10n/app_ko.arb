@@ -5601,6 +5601,7 @@
   "classicHistoryTopScorer": "팀 최다 득점",
   "classicHistoryNoScorer": "득점 없음",
   "classicHistoryDecider": "마지막 경기",
+  "classicHistoryStandings": "최종 순위",
   "classicHistoryPath": "경기별",
   "classicStageWinner": "우승",
   "classicStageThird": "3위",

@@ -103,6 +103,43 @@ class ClassicHistoryMatch {
   };
 }
 
+/// One row of the table a run finished in: the side, its games, goals and
+/// points, as the table stood when the group was played out.
+class ClassicHistoryStanding {
+  const ClassicHistoryStanding({
+    required this.nationId,
+    required this.played,
+    required this.goalsFor,
+    required this.goalsAgainst,
+    required this.points,
+  });
+
+  factory ClassicHistoryStanding.fromJson(Map<String, Object?> j) =>
+      ClassicHistoryStanding(
+        nationId: j['n']! as int,
+        played: (j['p'] as int?) ?? 0,
+        goalsFor: (j['f'] as int?) ?? 0,
+        goalsAgainst: (j['a'] as int?) ?? 0,
+        points: (j['pts'] as int?) ?? 0,
+      );
+
+  final int nationId;
+  final int played;
+  final int goalsFor;
+  final int goalsAgainst;
+  final int points;
+
+  int get goalDifference => goalsFor - goalsAgainst;
+
+  Map<String, Object?> toJson() => {
+    'n': nationId,
+    'p': played,
+    'f': goalsFor,
+    'a': goalsAgainst,
+    'pts': points,
+  };
+}
+
 /// One finished Classic Cup run, as its history keeps it: the nation, how
 /// far it went, the record, the top scorer and every match on the way.
 class ClassicHistoryEntry {
@@ -119,6 +156,9 @@ class ClassicHistoryEntry {
     this.topScorer,
     this.topScorerGoals = 0,
     this.worldName,
+    this.finalGroup,
+    this.finalSecondStage = false,
+    this.finalTable = const [],
   });
 
   factory ClassicHistoryEntry.fromJson(Map<String, Object?> j) =>
@@ -141,6 +181,13 @@ class ClassicHistoryEntry {
         topScorer: j['ts'] as String?,
         topScorerGoals: (j['tg'] as int?) ?? 0,
         worldName: j['w'] as String?,
+        finalGroup: j['fg'] as String?,
+        finalSecondStage: (j['f2'] as bool?) ?? false,
+        finalTable: [
+          for (final r
+              in ((j['ft'] as List?) ?? const []).cast<Map<String, Object?>>())
+            ClassicHistoryStanding.fromJson(r),
+        ],
       );
 
   final int year;
@@ -169,6 +216,27 @@ class ClassicHistoryEntry {
   /// The database the run was played on; null for the game's own world.
   final String? worldName;
 
+  /// The group the run finished in, when it finished in one ([endedInGroup]):
+  /// its letter, and whether it is of the second stage (1950's final group,
+  /// 1982's second round).
+  final String? finalGroup;
+  final bool finalSecondStage;
+
+  /// That group's final table, first place first. Empty for a run that
+  /// ended in a knockout tie, and for one filed before tables were kept.
+  final List<ClassicHistoryStanding> finalTable;
+
+  /// Whether the run's last match was a group match: it went out in the
+  /// groups, or finished in a final group that decided the places (1950).
+  /// Such a run has no deciding result, only a final placing.
+  bool get endedInGroup => lastMatch?.isGroup ?? false;
+
+  /// The run's place in [finalTable], 1-based; null when not kept.
+  int? get finalPlace {
+    final i = finalTable.indexWhere((s) => s.nationId == nationId);
+    return i < 0 ? null : i + 1;
+  }
+
   String get id => '$year:$nationId:$seed';
 
   bool get champion => stage == ClassicStage.winner;
@@ -196,6 +264,9 @@ class ClassicHistoryEntry {
     'ts': ?topScorer,
     if (topScorerGoals > 0) 'tg': topScorerGoals,
     'w': ?worldName,
+    'fg': ?finalGroup,
+    if (finalSecondStage) 'f2': true,
+    if (finalTable.isNotEmpty) 'ft': [for (final r in finalTable) r.toJson()],
   };
 }
 
@@ -254,6 +325,32 @@ abstract final class ClassicHistory {
           .firstOrNull
           ?.name;
     }
+    // A run that ended in a group keeps that group's final table: its
+    // placing is the result, there being no deciding match.
+    String? finalGroup;
+    var second = false;
+    var finalTable = const <ClassicHistoryStanding>[];
+    final last = path.isEmpty ? null : path.last;
+    if (last != null && last.isGroup) {
+      second = last.round == ClassicFormat.secondGroupRound;
+      final names = second ? t.edition.secondRoundNames : t.edition.groupNames;
+      final tables = (second ? t.secondRoundTables() : t.tables()) ?? const [];
+      for (final (i, table) in tables.indexed) {
+        if (!table.any((s) => s.nationId == me)) continue;
+        finalGroup = i < names.length ? names[i] : last.group;
+        finalTable = [
+          for (final s in table)
+            ClassicHistoryStanding(
+              nationId: s.nationId,
+              played: s.played,
+              goalsFor: s.goalsFor,
+              goalsAgainst: s.goalsAgainst,
+              points: s.points,
+            ),
+        ];
+        break;
+      }
+    }
     return ClassicHistoryEntry(
       year: run.year,
       nationId: me,
@@ -267,6 +364,9 @@ abstract final class ClassicHistory {
       topScorer: topName,
       topScorerGoals: top == null ? 0 : tally[top]!,
       worldName: run.worldName,
+      finalGroup: finalGroup ?? last?.group,
+      finalSecondStage: second,
+      finalTable: finalTable,
     );
   }
 
