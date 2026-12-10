@@ -22981,6 +22981,51 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Vor dieser $cup wird kein Nations Cup gespielt: Ihre Liga A ist die vom Spielstart, gesetzt nach der Rangliste vor dem Start. Die Besten der Liga A des Nations Cup ziehen direkt in die $cup ein. Diese Vorrunde entscheidet über die letzten $count Plätze.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation ist über den Platz in Liga A zum Start dabei, nach der Rangliste vor dem Start: kein Qualifikationsspiel zu bestreiten.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation ist über den Platz in Liga A aus dem letzten Nations Cup dabei.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation spielt diese Vorrunde: Nur die Gruppensieger kommen weiter.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation gehört nicht zu diesem Feld und hat in dieser Ausgabe keinen Platz. Die Ligaphase des Nations Cup im Herbst $year bestimmt das nächste Feld.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: So entsteht das Teilnehmerfeld';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Vor der $cup $year wird kein Nations Cup gespielt, ihr Feld ist also der Stand zum Start: Die Gastgeber und die Besten der Liga A nach der Rangliste vor dem Start sind direkt dabei, eine Vorrunde vergibt die letzten Plätze. $nation gehört zu den Besten und ist dabei, ohne ein Qualifikationsspiel. Ab dem Nations Cup im Herbst $ncYear wird jeder Platz auf dem Platz erkämpft.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Vor der $cup $year wird kein Nations Cup gespielt, ihr Feld ist also der Stand zum Start: Die Gastgeber und die Besten der Liga A nach der Rangliste vor dem Start sind direkt dabei, eine Vorrunde vergibt die letzten Plätze. $nation gehört nicht zu den Besten: Ab September spielt es die Vorrunde, und nur die Gruppensieger kommen weiter. Ab dem Nations Cup im Herbst $ncYear wird jeder Platz auf dem Platz erkämpft.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Vor der $cup $year wird kein Nations Cup gespielt, ihr Feld ist also der Stand zum Start: Die Gastgeber und die Besten der Liga A nach der Rangliste vor dem Start sind direkt dabei, eine Vorrunde vergibt die letzten Plätze. $nation ist weder bei den Besten noch in der Vorrunde und hat in dieser Ausgabe keinen Platz. Der Nations Cup im Herbst $ncYear bestimmt das Feld der nächsten $cup: Dort wird der Platz erkämpft.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'In Asien sind die ersten beiden Runden der Qualifikation zur $world zugleich Qualifikation zur $cup. Die ersten zwei jeder Gruppe der zweiten Runde sind für die $cup qualifiziert; die übrigen spielen in deren eigener letzter Runde weiter.';
   }

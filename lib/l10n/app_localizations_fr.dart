@@ -23015,6 +23015,51 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Aucune Coupe des nations n\'est jouée avant ce $cup : sa Ligue A est celle du début de partie, fixée sur le classement d\'avant le départ. Les meilleurs de la Ligue A de la Coupe des nations vont directement au $cup. Ce tour préliminaire attribue les $count dernières places.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation est qualifié sur sa place en Ligue A au départ, d\'après le classement d\'avant le départ : aucun match de qualification à jouer.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation est qualifié sur sa place en Ligue A issue de la dernière Coupe des nations.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation joue ce tour préliminaire : seuls les vainqueurs de groupe passent.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation est hors de ce plateau et n\'a pas de place dans cette édition. La phase de ligue de la Coupe des nations, à l\'automne $year, désigne la suivante.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year : comment le plateau est formé';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Aucune Coupe des nations n\'est jouée avant le $cup $year, son plateau est donc celui du départ : les hôtes et les meilleurs de la Ligue A selon le classement d\'avant le départ sont qualifiés d\'office, et un tour préliminaire attribue les dernières places. $nation fait partie des meilleurs et est qualifié, sans match de qualification à jouer. À partir de la Coupe des nations de l\'automne $ncYear, chaque place se gagne sur le terrain.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Aucune Coupe des nations n\'est jouée avant le $cup $year, son plateau est donc celui du départ : les hôtes et les meilleurs de la Ligue A selon le classement d\'avant le départ sont qualifiés d\'office, et un tour préliminaire attribue les dernières places. $nation ne fait pas partie des meilleurs : il joue le tour préliminaire dès septembre, et seuls les vainqueurs de groupe passent. À partir de la Coupe des nations de l\'automne $ncYear, chaque place se gagne sur le terrain.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Aucune Coupe des nations n\'est jouée avant le $cup $year, son plateau est donc celui du départ : les hôtes et les meilleurs de la Ligue A selon le classement d\'avant le départ sont qualifiés d\'office, et un tour préliminaire attribue les dernières places. $nation n\'est ni parmi les meilleurs ni au tour préliminaire et n\'a pas de place dans cette édition. La Coupe des nations de l\'automne $ncYear désigne le plateau du prochain $cup : c\'est là que sa place se gagne.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'En Asie, les deux premiers tours des qualifications au $world comptent aussi pour le $cup. Les deux premiers de chaque groupe du deuxième tour sont qualifiés pour le $cup ; les autres continuent dans son propre dernier tour.';
   }

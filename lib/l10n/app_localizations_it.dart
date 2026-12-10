@@ -22927,6 +22927,51 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Prima di questo $cup non si gioca nessuna Coppa delle Nazioni: la sua Lega A è quella d\'inizio partita, fissata sul ranking precedente all\'avvio. Le migliori della Lega A della Coppa delle Nazioni vanno direttamente al $cup. Questo turno preliminare assegna gli ultimi $count posti.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation è dentro grazie al posto in Lega A all\'avvio, secondo il ranking precedente: nessuna partita di qualificazione da giocare.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation è dentro grazie al posto in Lega A dell\'ultima Coppa delle Nazioni.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation gioca questo turno preliminare: passano solo le vincitrici dei gironi.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation è fuori da questo tabellone e non ha posto in questa edizione. La fase a leghe della Coppa delle Nazioni dell\'autunno $year decide la prossima.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: come si forma il tabellone';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Prima del $cup $year non si gioca nessuna Coppa delle Nazioni, quindi il tabellone è la situazione d\'inizio: i padroni di casa e le migliori della Lega A secondo il ranking precedente entrano direttamente, e un turno preliminare assegna gli ultimi posti. $nation è tra le migliori ed è dentro, senza partite di qualificazione. Dalla Coppa delle Nazioni dell\'autunno $ncYear in poi, ogni posto si conquista sul campo.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Prima del $cup $year non si gioca nessuna Coppa delle Nazioni, quindi il tabellone è la situazione d\'inizio: i padroni di casa e le migliori della Lega A secondo il ranking precedente entrano direttamente, e un turno preliminare assegna gli ultimi posti. $nation non è tra le migliori: gioca il turno preliminare da settembre, e passano solo le vincitrici dei gironi. Dalla Coppa delle Nazioni dell\'autunno $ncYear in poi, ogni posto si conquista sul campo.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Prima del $cup $year non si gioca nessuna Coppa delle Nazioni, quindi il tabellone è la situazione d\'inizio: i padroni di casa e le migliori della Lega A secondo il ranking precedente entrano direttamente, e un turno preliminare assegna gli ultimi posti. $nation non è né tra le migliori né nel turno preliminare e non ha posto in questa edizione. La Coppa delle Nazioni dell\'autunno $ncYear decide il tabellone del prossimo $cup: è lì che si conquista il posto.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'In Asia i primi due turni delle qualificazioni al $world valgono anche per il $cup. Le prime due di ogni girone del secondo turno vanno al $cup; le altre proseguono nel suo ultimo turno.';
   }

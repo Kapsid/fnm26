@@ -22810,6 +22810,51 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Ingen Nations Cup spelas före denna $cup: dess liga A är den från spelets start, satt efter rankingen från före starten. De bästa från Nations Cupens liga A går direkt till $cup. Den här inledande omgången avgör de sista $count platserna.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation är med på sin plats i liga A vid starten, enligt rankingen från före starten: ingen kvalmatch att spela.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation är med på sin plats i liga A från den senaste Nations Cupen.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation spelar den här inledande omgången: bara gruppvinnarna går vidare.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation står utanför detta fält och har ingen plats i denna upplaga. Nations Cupens ligaspel hösten $year avgör nästa.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: så sätts fältet';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Ingen Nations Cup spelas före $cup $year, så fältet är läget vid starten: värdarna och de bästa i liga A enligt rankingen från före starten går direkt in, och en inledande omgång avgör de sista platserna. $nation är bland de bästa och är med utan att spela någon kvalmatch. Från Nations Cupen hösten $ncYear vinns varje plats på planen.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Ingen Nations Cup spelas före $cup $year, så fältet är läget vid starten: värdarna och de bästa i liga A enligt rankingen från före starten går direkt in, och en inledande omgång avgör de sista platserna. $nation är inte bland de bästa: laget spelar den inledande omgången från september, och bara gruppvinnarna går vidare. Från Nations Cupen hösten $ncYear vinns varje plats på planen.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Ingen Nations Cup spelas före $cup $year, så fältet är läget vid starten: värdarna och de bästa i liga A enligt rankingen från före starten går direkt in, och en inledande omgång avgör de sista platserna. $nation är varken bland de bästa eller i den inledande omgången och har ingen plats i denna upplaga. Nations Cupen hösten $ncYear avgör fältet till nästa $cup: det är där platsen vinns.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'I Asien räknas de två första omgångarna av kvalet till $world även som kval till $cup. De två bästa i varje grupp i andra omgången går till $cup; resten spelar vidare i dess egen sista omgång.';
   }

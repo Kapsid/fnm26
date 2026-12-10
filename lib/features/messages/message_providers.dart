@@ -14,6 +14,8 @@ import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/achievements/achievements.dart';
 import 'package:fnm/domain/services/cloud/cloud_backup_policy.dart';
+import 'package:fnm/domain/services/competition/calendar2.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
@@ -191,6 +193,67 @@ class MessageService {
         0,
       ),
     ];
+
+    // North America's first edition of a save's first cycle comes before
+    // any Nations Cup, so its field is the ladder the save started with,
+    // seeded from the pre-start ranking (see `ContinentalBiennial`). Its
+    // best went straight through without a match and the manager was never
+    // told why; he hears it now, with where his side stands. A host hears
+    // of his place at the host ceremony.
+    if (conf == Confederation.northAmerica &&
+        ContinentalBiennial.naSeededAtStart(cycle) &&
+        await ContinentalBiennial.isOn(comp, careerId, cycle)) {
+      final key = 'naentry:$cycle:${career.nationId}';
+      final year = ContinentalBiennial.finalsYear(
+        Confederation.northAmerica,
+        wcYear,
+        0,
+        biennial: true,
+      );
+      if (!existing.contains(key) &&
+          !await comp.hasHonour(careerId, contComp.stored, year)) {
+        final entry = await CareerService.naFirstEditionEntry(
+          comp: comp,
+          nations: nationList,
+          careerId: careerId,
+          cycle: cycle,
+          rngSeed: career.rngSeed,
+          nationId: career.nationId,
+          rankOf: (n) => n.ranking,
+          nationsCupTiers: await _ref
+              .read(careerRepositoryProvider)
+              .nationsCupTiers(careerId),
+        );
+        final body = switch (entry) {
+          NaEntry.direct => MsgKey.msgNaEntryBodyDirect,
+          NaEntry.prelim => MsgKey.msgNaEntryBodyPrelim,
+          NaEntry.none => MsgKey.msgNaEntryBodyOut,
+          NaEntry.host || null => null,
+        };
+        if (body != null) {
+          drafts.add(
+            _Draft(
+              key,
+              'news',
+              MsgText(MsgKey.msgNaEntryTitle, [contComp, year]),
+              MsgText(body, [
+                contComp,
+                year,
+                nameOf(career.nationId),
+                Calendar2.nationsCupLeagueYear(
+                  wcYear,
+                  Confederation.northAmerica,
+                  Calendar2.firstEdition,
+                  calendar2: true,
+                ),
+              ]),
+              cycleStartYear,
+              0,
+            ),
+          );
+        }
+      }
+    }
 
     // Draws made this cycle, each dated to when it takes place.
     final drawSpecs = <(String, MsgPart, MsgPart, int)>[

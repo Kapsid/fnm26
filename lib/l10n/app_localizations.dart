@@ -34909,6 +34909,60 @@ abstract class AppLocalizations {
   /// **'This {cup}\'s field is read off the Nations Cup\'s league phase, league by league: no extra qualifying matches.'**
   String tourContQualNaLeague(String cup);
 
+  /// Continental championship detail, qualifying tab (North America, first edition of a save's first cycle): no Nations Cup is played before it, so the League A that sends its best straight in is the starting one, seeded from the pre-start ranking; a preliminary round decides the last places.
+  ///
+  /// In en, this message translates to:
+  /// **'No Nations Cup is played before this {cup}: its League A is the one the game started with, set on the pre-start ranking. The best of the Nations Cup\'s League A go straight into the {cup}. This preliminary round decides the last {count} places.'**
+  String tourContQualNaStart(int count, String cup);
+
+  /// Continental championship detail, qualifying tab (North America, first edition of a save's first cycle): the manager's nation qualified directly on its starting League A place, from the pre-start ranking, without a qualifying match.
+  ///
+  /// In en, this message translates to:
+  /// **'{nation} is in on its League A place at the start, by the pre-start ranking: no qualifying match to play.'**
+  String tourContQualNaYouDirectStart(String nation);
+
+  /// Continental championship detail, qualifying tab (North America, first edition of a later cycle): the manager's nation qualified directly on its League A place left by the last Nations Cup.
+  ///
+  /// In en, this message translates to:
+  /// **'{nation} is in on its League A place from the last Nations Cup.'**
+  String tourContQualNaYouDirect(String nation);
+
+  /// Continental championship detail, qualifying tab (North America, first edition): the manager's nation plays the preliminary round; only group winners qualify.
+  ///
+  /// In en, this message translates to:
+  /// **'{nation} plays this preliminary round: only the group winners go through.'**
+  String tourContQualNaYouPrelim(String nation);
+
+  /// Continental championship detail, qualifying tab (North America, first edition): the manager's nation is neither a direct entrant nor in the preliminary round; the Nations Cup league phase in the autumn of {year} fills the next edition.
+  ///
+  /// In en, this message translates to:
+  /// **'{nation} is outside this field and has no place in this edition. The Nations Cup\'s league phase in the autumn of {year} fills the next one.'**
+  String tourContQualNaYouOut(String nation, int year);
+
+  /// Inbox title at the start of a new career managing a North American nation: how the field of the first continental championship ({cup} {year}) is made.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup} {year}: how the field is made'**
+  String msgNaEntryTitle(String cup, int year);
+
+  /// Inbox body at the start of a new career (North America): no Nations Cup before the first championship, so its field is set on the pre-start ranking; the manager's nation qualified directly. {ncYear} is the year of the first Nations Cup.
+  ///
+  /// In en, this message translates to:
+  /// **'No Nations Cup is played before the {cup} {year}, so its field is the standing at the start: the hosts and the best of League A on the pre-start ranking go straight in, and a preliminary round decides the last places. {nation} is among the best and is in, with no qualifying match to play. From the Nations Cup of autumn {ncYear} on, every place is won on the pitch.'**
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear);
+
+  /// Inbox body at the start of a new career (North America): no Nations Cup before the first championship, so its field is set on the pre-start ranking; the manager's nation must win a preliminary group. {ncYear} is the year of the first Nations Cup.
+  ///
+  /// In en, this message translates to:
+  /// **'No Nations Cup is played before the {cup} {year}, so its field is the standing at the start: the hosts and the best of League A on the pre-start ranking go straight in, and a preliminary round decides the last places. {nation} is not among the best: it plays the preliminary round from September, and only the group winners go through. From the Nations Cup of autumn {ncYear} on, every place is won on the pitch.'**
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear);
+
+  /// Inbox body at the start of a new career (North America): no Nations Cup before the first championship, so its field is set on the pre-start ranking; the manager's nation has no place in it and earns the next one in the Nations Cup of autumn {ncYear}.
+  ///
+  /// In en, this message translates to:
+  /// **'No Nations Cup is played before the {cup} {year}, so its field is the standing at the start: the hosts and the best of League A on the pre-start ranking go straight in, and a preliminary round decides the last places. {nation} is outside both and has no place in this edition. The Nations Cup of autumn {ncYear} fills the next {cup}: that is where its place is won.'**
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear);
+
   /// Qualifying tab note (Asia): the first two rounds of world qualifying also count as continental championship qualifying. {cup} is the continental championship, {world} the world championship.
   ///
   /// In en, this message translates to:

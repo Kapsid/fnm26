@@ -22719,6 +22719,51 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Tidak ada Piala Bangsa-Bangsa sebelum $cup ini: Liga A-nya adalah liga dari awal permainan, ditetapkan menurut peringkat sebelum mulai. Tim terbaik Liga A Piala Bangsa-Bangsa langsung lolos ke $cup. Babak pendahuluan ini menentukan tempat terakhir: $count.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation lolos lewat tempatnya di Liga A saat mulai, menurut peringkat sebelum mulai: tidak ada laga kualifikasi.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation lolos lewat tempatnya di Liga A dari Piala Bangsa-Bangsa terakhir.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation memainkan babak pendahuluan ini: hanya juara grup yang lolos.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation berada di luar peserta ini dan tidak punya tempat di edisi ini. Fase liga Piala Bangsa-Bangsa pada musim gugur $year menentukan edisi berikutnya.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: cara peserta ditentukan';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Tidak ada Piala Bangsa-Bangsa sebelum $cup $year, jadi pesertanya ditentukan oleh posisi saat mulai: tuan rumah dan tim terbaik Liga A menurut peringkat sebelum mulai langsung lolos, dan babak pendahuluan menentukan tempat terakhir. $nation termasuk yang terbaik dan lolos tanpa laga kualifikasi. Mulai Piala Bangsa-Bangsa musim gugur $ncYear, setiap tempat direbut di lapangan.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Tidak ada Piala Bangsa-Bangsa sebelum $cup $year, jadi pesertanya ditentukan oleh posisi saat mulai: tuan rumah dan tim terbaik Liga A menurut peringkat sebelum mulai langsung lolos, dan babak pendahuluan menentukan tempat terakhir. $nation tidak termasuk yang terbaik: tim ini memainkan babak pendahuluan mulai September, dan hanya juara grup yang lolos. Mulai Piala Bangsa-Bangsa musim gugur $ncYear, setiap tempat direbut di lapangan.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Tidak ada Piala Bangsa-Bangsa sebelum $cup $year, jadi pesertanya ditentukan oleh posisi saat mulai: tuan rumah dan tim terbaik Liga A menurut peringkat sebelum mulai langsung lolos, dan babak pendahuluan menentukan tempat terakhir. $nation tidak termasuk yang terbaik dan tidak ada di babak pendahuluan, jadi tidak punya tempat di edisi ini. Piala Bangsa-Bangsa musim gugur $ncYear menentukan peserta $cup berikutnya: di sanalah tempat direbut.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Di Asia, dua babak pertama kualifikasi $world juga merupakan kualifikasi $cup. Dua teratas tiap grup babak kedua lolos ke $cup; sisanya berlanjut di babak terakhirnya sendiri.';
   }

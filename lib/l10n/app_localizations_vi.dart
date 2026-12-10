@@ -22660,6 +22660,51 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Không có Cúp các Quốc gia nào diễn ra trước $cup này: League A của giải là của lúc bắt đầu trò chơi, xếp theo bảng xếp hạng trước khi bắt đầu. Các đội mạnh nhất League A của Cúp các Quốc gia vào thẳng $cup. Vòng sơ loại này quyết định những suất cuối: $count.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation góp mặt nhờ vị trí ở League A lúc bắt đầu, theo bảng xếp hạng trước khi bắt đầu: không có trận vòng loại nào.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation góp mặt nhờ vị trí ở League A từ Cúp các Quốc gia gần nhất.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation đá vòng sơ loại này: chỉ các đội nhất bảng đi tiếp.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation nằm ngoài danh sách này và không có suất ở kỳ này. Giai đoạn league của Cúp các Quốc gia mùa thu $year quyết định kỳ tiếp theo.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: cách xác định các đội tham dự';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Không có Cúp các Quốc gia nào trước $cup $year, nên các đội tham dự được xác định theo vị trí lúc bắt đầu: chủ nhà và các đội mạnh nhất League A theo bảng xếp hạng trước khi bắt đầu vào thẳng, và một vòng sơ loại quyết định những suất cuối. $nation nằm trong nhóm mạnh nhất và góp mặt mà không cần đá vòng loại. Từ Cúp các Quốc gia mùa thu $ncYear, mọi suất đều phải giành trên sân.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Không có Cúp các Quốc gia nào trước $cup $year, nên các đội tham dự được xác định theo vị trí lúc bắt đầu: chủ nhà và các đội mạnh nhất League A theo bảng xếp hạng trước khi bắt đầu vào thẳng, và một vòng sơ loại quyết định những suất cuối. $nation không nằm trong nhóm mạnh nhất: đội đá vòng sơ loại từ tháng Chín, và chỉ các đội nhất bảng đi tiếp. Từ Cúp các Quốc gia mùa thu $ncYear, mọi suất đều phải giành trên sân.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Không có Cúp các Quốc gia nào trước $cup $year, nên các đội tham dự được xác định theo vị trí lúc bắt đầu: chủ nhà và các đội mạnh nhất League A theo bảng xếp hạng trước khi bắt đầu vào thẳng, và một vòng sơ loại quyết định những suất cuối. $nation không nằm trong nhóm mạnh nhất cũng không ở vòng sơ loại, nên không có suất ở kỳ này. Cúp các Quốc gia mùa thu $ncYear quyết định các đội dự $cup kỳ sau: suất được giành ở đó.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Ở châu Á, hai vòng đầu của vòng loại $world cũng là vòng loại $cup. Hai đội đầu mỗi bảng ở vòng hai giành vé dự $cup; các đội còn lại đá tiếp ở vòng cuối riêng của giải.';
   }

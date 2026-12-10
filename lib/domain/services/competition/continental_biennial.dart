@@ -18,7 +18,11 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 ///     Nations Cup ladder the cycle opens with, straight in, up to
 ///     [naDirect]; the last [naPrelimBerths] places from a preliminary round
 ///     of the next sixteen of the ladder (four groups of four, home and
-///     away, September W-4 to March W-3), the group winners through.
+///     away, September W-4 to March W-3), the group winners through. The
+///     cycle's only Nations Cup comes after it (autumn W-2), so in a
+///     save's first cycle that ladder is the one seeded from the pre-start
+///     ranking ([naSeededAtStart]): the manager is told so at career start
+///     and on the championship's qualifying tab (see [NaEntry]).
 ///   - Edition 1's field (a lighter qualifying: World Championship
 ///     qualifying fills March to November W-1): the hosts, then the Nations
 ///     Cup's league phase of the autumn W-2 read as a table, league by
@@ -133,6 +137,13 @@ abstract final class ContinentalBiennial {
     return (edition: 0, year: wcYear - 2);
   }
 
+  /// Whether North America's edition 0 of [cycle] is filled on the ladder a
+  /// save starts with: cycle 0's, seeded from the world ranking at career
+  /// start, as no Nations Cup is played before it (the cycle's only one is
+  /// the autumn of W-2, the owner's call in `Calendar2.twoEditions`). From
+  /// cycle 1 on the ladder is the one the last Nations Cup left.
+  static bool naSeededAtStart(int cycle) => cycle == 0;
+
   /// North America's edition 0: how many go straight in (hosts included).
   static const int naDirect = 12;
 
@@ -194,4 +205,21 @@ abstract final class ContinentalBiennial {
       });
     return [for (final r in sorted) r.nationId];
   }
+}
+
+/// Where a North American side stands for its confederation's first
+/// edition of a cycle (see [ContinentalBiennial]).
+enum NaEntry {
+  /// A host: in the finals by right.
+  host,
+
+  /// Straight in, on its League A place (the pre-start ranking's in cycle 0).
+  direct,
+
+  /// In the preliminary round: its group won, it is through.
+  prelim,
+
+  /// Neither: no place in this edition; the Nations Cup's league phase of
+  /// the autumn W-2 fills the next.
+  none,
 }

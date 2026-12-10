@@ -1493,6 +1493,66 @@ class CareerService {
     ].take(ContinentalBiennial.naDirect).toList();
   }
 
+  /// Where [nationId] stands for North America's edition 0 of [cycle] (see
+  /// [NaEntry]): a host; in the preliminary round, as drawn (or as it would
+  /// be drawn, before); straight in, on the ladder [nationsCupTiers] as the
+  /// finals draw reads it ([naDirectField] past the preliminary round's
+  /// sides); or nowhere. Null for a nation outside North America.
+  static Future<NaEntry?> naFirstEditionEntry({
+    required CompetitionRepository comp,
+    required List<Nation> nations,
+    required int careerId,
+    required int cycle,
+    required int rngSeed,
+    required int nationId,
+    required int Function(Nation) rankOf,
+    Map<int, int> nationsCupTiers = const {},
+  }) async {
+    final me = nations.where((n) => n.id == nationId).firstOrNull;
+    if (me?.confederation != Confederation.northAmerica) return null;
+    final hosts = WorldCupHosts.continentalHostsFor(
+      confederation: Confederation.northAmerica,
+      cycle: cycle,
+      seed: rngSeed,
+      nations: nations,
+    ).toSet();
+    if (hosts.contains(nationId)) return NaEntry.host;
+    final drawn = await comp.hasTournament(
+      careerId,
+      CompetitionKind.continentalQualifying,
+      confederation: Confederation.northAmerica,
+      edition: 0,
+    );
+    final grouped = drawn
+        ? {
+            for (final t in await comp.tournamentGroupTables(
+              careerId,
+              CompetitionKind.continentalQualifying,
+              confederation: Confederation.northAmerica,
+              edition: 0,
+            ))
+              for (final s in t.standings) s.nationId,
+          }
+        : {
+            for (final n in naPrelimField(
+              nations: nations,
+              hosts: hosts,
+              rankOf: rankOf,
+              nationsCupTiers: nationsCupTiers,
+            ))
+              n.id,
+          };
+    if (grouped.contains(nationId)) return NaEntry.prelim;
+    final direct = naDirectField(
+      nations: nations,
+      hosts: hosts,
+      rankOf: rankOf,
+      nationsCupTiers: nationsCupTiers,
+      exclude: grouped,
+    );
+    return direct.contains(nationId) ? NaEntry.direct : NaEntry.none;
+  }
+
   /// North America's edition 0 preliminary round: the sixteen of the ladder
   /// below its straight-in places.
   static List<Nation> naPrelimField({

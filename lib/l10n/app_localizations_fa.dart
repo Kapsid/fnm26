@@ -22796,6 +22796,51 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'پیش از این $cup هیچ جام ملت‌هایی برگزار نمی‌شود: لیگ A آن همان لیگ آغاز بازی است، بر پایه رده‌بندی پیش از شروع. بهترین‌های لیگ A جام ملت‌ها مستقیم به $cup می‌روند. این دور مقدماتی آخرین سهمیه‌ها را تعیین می‌کند: $count.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation با جایگاهش در لیگ A هنگام شروع، بر پایه رده‌بندی پیش از شروع، راه یافته است: هیچ بازی مقدماتی ندارد.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation با جایگاهش در لیگ A از آخرین جام ملت‌ها راه یافته است.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation این دور مقدماتی را بازی می‌کند: فقط سرگروه‌ها بالا می‌روند.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation بیرون از این جمع است و در این دوره جایی ندارد. مرحله لیگ جام ملت‌ها در پاییز $year دوره بعد را تعیین می‌کند.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: جمع شرکت‌کنندگان چگونه شکل می‌گیرد';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'پیش از $cup $year جام ملت‌ها برگزار نمی‌شود، پس جمع شرکت‌کنندگان وضعیت هنگام شروع است: میزبانان و بهترین‌های لیگ A بر پایه رده‌بندی پیش از شروع مستقیم راه می‌یابند و یک دور مقدماتی آخرین سهمیه‌ها را تعیین می‌کند. $nation در میان بهترین‌هاست و بدون هیچ بازی مقدماتی راه یافته است. از جام ملت‌های پاییز $ncYear به بعد، هر سهمیه در زمین به دست می‌آید.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'پیش از $cup $year جام ملت‌ها برگزار نمی‌شود، پس جمع شرکت‌کنندگان وضعیت هنگام شروع است: میزبانان و بهترین‌های لیگ A بر پایه رده‌بندی پیش از شروع مستقیم راه می‌یابند و یک دور مقدماتی آخرین سهمیه‌ها را تعیین می‌کند. $nation در میان بهترین‌ها نیست: از سپتامبر دور مقدماتی را بازی می‌کند و فقط سرگروه‌ها بالا می‌روند. از جام ملت‌های پاییز $ncYear به بعد، هر سهمیه در زمین به دست می‌آید.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'پیش از $cup $year جام ملت‌ها برگزار نمی‌شود، پس جمع شرکت‌کنندگان وضعیت هنگام شروع است: میزبانان و بهترین‌های لیگ A بر پایه رده‌بندی پیش از شروع مستقیم راه می‌یابند و یک دور مقدماتی آخرین سهمیه‌ها را تعیین می‌کند. $nation نه در میان بهترین‌هاست و نه در دور مقدماتی، و در این دوره جایی ندارد. جام ملت‌های پاییز $ncYear جمع $cup بعدی را تعیین می‌کند: سهمیه آنجا به دست می‌آید.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'در آسیا دو دور نخست مقدماتی $world مقدماتی $cup هم هست. دو تیم اول هر گروه دور دوم به $cup می‌روند؛ بقیه در دور پایانی خود آن ادامه می‌دهند.';
   }

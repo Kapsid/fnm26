@@ -22925,6 +22925,51 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Vóór dit $cup wordt geen Nations Cup gespeeld: de League A is die van de start van het spel, vastgesteld op de ranglijst van vóór de start. De besten uit League A van de Nations Cup gaan direct naar het $cup. Deze voorronde beslist over de laatste $count plaatsen.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation is erbij dankzij de plek in League A bij de start, volgens de ranglijst van vóór de start: geen kwalificatieduel te spelen.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation is erbij dankzij de plek in League A uit de laatste Nations Cup.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation speelt deze voorronde: alleen de groepswinnaars gaan door.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation valt buiten dit deelnemersveld en heeft geen plek in deze editie. De competitiefase van de Nations Cup in het najaar van $year bepaalt de volgende.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: zo ontstaat het deelnemersveld';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Vóór het $cup $year wordt geen Nations Cup gespeeld, dus het deelnemersveld is de stand bij de start: de gastlanden en de besten van League A volgens de ranglijst van vóór de start zijn direct geplaatst, en een voorronde beslist over de laatste plaatsen. $nation hoort bij de besten en is erbij, zonder kwalificatieduel. Vanaf de Nations Cup in het najaar van $ncYear wordt elke plek op het veld verdiend.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Vóór het $cup $year wordt geen Nations Cup gespeeld, dus het deelnemersveld is de stand bij de start: de gastlanden en de besten van League A volgens de ranglijst van vóór de start zijn direct geplaatst, en een voorronde beslist over de laatste plaatsen. $nation hoort niet bij de besten: het speelt vanaf september de voorronde, en alleen de groepswinnaars gaan door. Vanaf de Nations Cup in het najaar van $ncYear wordt elke plek op het veld verdiend.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Vóór het $cup $year wordt geen Nations Cup gespeeld, dus het deelnemersveld is de stand bij de start: de gastlanden en de besten van League A volgens de ranglijst van vóór de start zijn direct geplaatst, en een voorronde beslist over de laatste plaatsen. $nation hoort niet bij de besten en zit niet in de voorronde, dus het heeft geen plek in deze editie. De Nations Cup in het najaar van $ncYear bepaalt het veld van het volgende $cup: daar wordt de plek verdiend.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'In Azië tellen de eerste twee rondes van de kwalificatie voor het $world ook voor het $cup. De nummers één en twee van elke groep in de tweede ronde plaatsen zich voor het $cup; de rest speelt door in de eigen laatste ronde.';
   }

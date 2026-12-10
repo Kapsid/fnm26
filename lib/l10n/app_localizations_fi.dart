@@ -22898,6 +22898,51 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Ennen turnausta $cup ei pelata yhtään Kansojen cupia: sen A-liiga on pelin alun liiga, asetettu alkua edeltävän rankingin mukaan. Kansojen cupin A-liigan parhaat pääsevät suoraan turnaukseen $cup. Tämä alkukierros ratkaisee viimeiset paikat: $count.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation on mukana A-liigan paikallaan pelin alussa, alkua edeltävän rankingin mukaan: karsintaotteluita ei ole.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation on mukana A-liigan paikallaan viime Kansojen cupista.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation pelaa tämän alkukierroksen: vain lohkovoittajat pääsevät jatkoon.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation on tämän joukon ulkopuolella eikä sillä ole paikkaa tässä turnauksessa. Kansojen cupin liigavaihe syksyllä $year ratkaisee seuraavan.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: näin osallistujat määräytyvät';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Ennen turnausta $cup $year ei pelata Kansojen cupia, joten osallistujat määräytyvät alkutilanteen mukaan: isännät ja A-liigan parhaat alkua edeltävän rankingin mukaan pääsevät suoraan, ja alkukierros ratkaisee viimeiset paikat. $nation kuuluu parhaisiin ja on mukana ilman karsintaotteluita. Syksyn $ncYear Kansojen cupista alkaen jokainen paikka ratkaistaan kentällä.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Ennen turnausta $cup $year ei pelata Kansojen cupia, joten osallistujat määräytyvät alkutilanteen mukaan: isännät ja A-liigan parhaat alkua edeltävän rankingin mukaan pääsevät suoraan, ja alkukierros ratkaisee viimeiset paikat. $nation ei kuulu parhaisiin: se pelaa alkukierroksen syyskuusta alkaen, ja vain lohkovoittajat pääsevät jatkoon. Syksyn $ncYear Kansojen cupista alkaen jokainen paikka ratkaistaan kentällä.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Ennen turnausta $cup $year ei pelata Kansojen cupia, joten osallistujat määräytyvät alkutilanteen mukaan: isännät ja A-liigan parhaat alkua edeltävän rankingin mukaan pääsevät suoraan, ja alkukierros ratkaisee viimeiset paikat. $nation ei ole parhaiden joukossa eikä alkukierroksella, joten sillä ei ole paikkaa tässä turnauksessa. Syksyn $ncYear Kansojen cup ratkaisee seuraavan turnauksen $cup osallistujat: siellä paikka voitetaan.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Aasiassa karsinnan $world kaksi ensimmäistä kierrosta ovat myös karsintaa turnaukseen $cup. Toisen kierroksen lohkojen kaksi parasta pääsevät turnaukseen $cup; muut jatkavat sen omalla viimeisellä kierroksella.';
   }

@@ -23154,6 +23154,51 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'لا تُقام أي كأس أمم قبل $cup هذه: دوريها A هو دوري بداية اللعبة، المحدد وفق التصنيف السابق للانطلاق. يتأهل أفضل منتخبات الدوري A في كأس الأمم مباشرة إلى $cup. يحسم هذا الدور التمهيدي آخر المقاعد: $count.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation متأهل بمكانه في الدوري A عند الانطلاق، وفق التصنيف السابق للانطلاق: لا مباريات تأهيلية.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation متأهل بمكانه في الدوري A من آخر كأس أمم.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation يلعب هذا الدور التمهيدي: يتأهل متصدرو المجموعات فقط.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation خارج هذه التشكيلة وليس له مكان في هذه النسخة. مرحلة الدوري في كأس الأمم خريف $year تحدد النسخة التالية.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: كيف تتشكل قائمة المشاركين';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'لا تُقام كأس الأمم قبل $cup $year، لذا تُحدد قائمة المشاركين وفق الوضع عند الانطلاق: المستضيفون وأفضل منتخبات الدوري A وفق التصنيف السابق للانطلاق يتأهلون مباشرة، ويحسم دور تمهيدي المقاعد الأخيرة. $nation من بين الأفضل ومتأهل دون أي مباراة تأهيلية. بدءًا من كأس الأمم في خريف $ncYear، يُنتزع كل مقعد في الملعب.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'لا تُقام كأس الأمم قبل $cup $year، لذا تُحدد قائمة المشاركين وفق الوضع عند الانطلاق: المستضيفون وأفضل منتخبات الدوري A وفق التصنيف السابق للانطلاق يتأهلون مباشرة، ويحسم دور تمهيدي المقاعد الأخيرة. $nation ليس من بين الأفضل: يلعب الدور التمهيدي بدءًا من سبتمبر، ويتأهل متصدرو المجموعات فقط. بدءًا من كأس الأمم في خريف $ncYear، يُنتزع كل مقعد في الملعب.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'لا تُقام كأس الأمم قبل $cup $year، لذا تُحدد قائمة المشاركين وفق الوضع عند الانطلاق: المستضيفون وأفضل منتخبات الدوري A وفق التصنيف السابق للانطلاق يتأهلون مباشرة، ويحسم دور تمهيدي المقاعد الأخيرة. $nation ليس من بين الأفضل ولا في الدور التمهيدي، وليس له مكان في هذه النسخة. كأس الأمم في خريف $ncYear تحدد المشاركين في $cup التالية: هناك يُنتزع المقعد.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'في آسيا يُعد الدوران الأولان من تصفيات $world تصفيات لـ$cup أيضًا. يتأهل أول اثنين من كل مجموعة في الدور الثاني إلى $cup؛ ويواصل الباقون في دوره الأخير الخاص.';
   }

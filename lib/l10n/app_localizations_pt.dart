@@ -22937,6 +22937,51 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Não se joga nenhuma Taça das Nações antes deste $cup: a sua Liga A é a do início do jogo, fixada pelo ranking anterior ao arranque. Os melhores da Liga A da Taça das Nações entram diretamente no $cup. Esta ronda preliminar decide os últimos $count lugares.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation está dentro pelo lugar na Liga A no arranque, segundo o ranking anterior: nenhum jogo de qualificação para jogar.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation está dentro pelo lugar na Liga A da última Taça das Nações.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation joga esta ronda preliminar: só passam os vencedores dos grupos.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation fica fora deste quadro e não tem lugar nesta edição. A fase de liga da Taça das Nações do outono de $year decide a próxima.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: como se forma o quadro';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Não se joga nenhuma Taça das Nações antes do $cup $year, por isso o quadro é a situação do arranque: os anfitriões e os melhores da Liga A pelo ranking anterior entram diretamente, e uma ronda preliminar decide os últimos lugares. $nation está entre os melhores e entra, sem jogo de qualificação. A partir da Taça das Nações do outono de $ncYear, cada lugar ganha-se em campo.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Não se joga nenhuma Taça das Nações antes do $cup $year, por isso o quadro é a situação do arranque: os anfitriões e os melhores da Liga A pelo ranking anterior entram diretamente, e uma ronda preliminar decide os últimos lugares. $nation não está entre os melhores: joga a ronda preliminar a partir de setembro, e só passam os vencedores dos grupos. A partir da Taça das Nações do outono de $ncYear, cada lugar ganha-se em campo.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Não se joga nenhuma Taça das Nações antes do $cup $year, por isso o quadro é a situação do arranque: os anfitriões e os melhores da Liga A pelo ranking anterior entram diretamente, e uma ronda preliminar decide os últimos lugares. $nation não está entre os melhores nem na ronda preliminar e não tem lugar nesta edição. A Taça das Nações do outono de $ncYear decide o quadro do próximo $cup: é aí que se ganha o lugar.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Na Ásia, as duas primeiras rondas da qualificação para o $world contam também para o $cup. Os dois primeiros de cada grupo da segunda ronda seguem para o $cup; os restantes continuam na sua própria última ronda.';
   }

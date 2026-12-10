@@ -23204,6 +23204,51 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Před turnajem $cup se nehraje žádný Pohár národů: jeho liga A je ta ze začátku hry, sestavená podle žebříčku před startem. Nejlepší týmy ligy A Poháru národů postupují na $cup přímo. Tohle předkolo rozhodne o posledních místech: $count.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation je v turnaji díky místu v lize A na startu, podle žebříčku před startem: žádný kvalifikační zápas.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation je v turnaji díky místu v lize A z posledního Poháru národů.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation hraje toto předkolo: postupují jen vítězové skupin.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation stojí mimo toto pole a v tomto ročníku nemá místo. Ligová fáze Poháru národů na podzim $year rozhodne o dalším.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: jak vzniká pole účastníků';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Před turnajem $cup $year se nehraje žádný Pohár národů, takže pole účastníků odpovídá stavu na startu: pořadatelé a nejlepší z ligy A podle žebříčku před startem postupují přímo a předkolo rozhodne o posledních místech. $nation patří mezi nejlepší a je v turnaji bez kvalifikačního zápasu. Od Poháru národů na podzim $ncYear se o každé místo hraje na hřišti.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Před turnajem $cup $year se nehraje žádný Pohár národů, takže pole účastníků odpovídá stavu na startu: pořadatelé a nejlepší z ligy A podle žebříčku před startem postupují přímo a předkolo rozhodne o posledních místech. $nation mezi nejlepší nepatří: od září hraje předkolo a postupují jen vítězové skupin. Od Poháru národů na podzim $ncYear se o každé místo hraje na hřišti.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Před turnajem $cup $year se nehraje žádný Pohár národů, takže pole účastníků odpovídá stavu na startu: pořadatelé a nejlepší z ligy A podle žebříčku před startem postupují přímo a předkolo rozhodne o posledních místech. $nation není mezi nejlepšími ani v předkole, takže v tomto ročníku nemá místo. Pohár národů na podzim $ncYear rozhodne o poli dalšího turnaje $cup: tam se o místo hraje.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'V Asii jsou první dvě kola kvalifikace na $world zároveň kvalifikací na $cup. První dva z každé skupiny druhého kola postupují na $cup; ostatní hrají dál v jejím vlastním posledním kole.';
   }

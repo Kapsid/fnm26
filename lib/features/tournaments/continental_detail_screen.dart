@@ -233,14 +233,35 @@ List<Widget> _continentalTabViews(
     // North America's field is read off the Nations Cup (see
     // `ContinentalBiennial`): said over the preliminary round, or instead
     // of it.
-    final naNote = switch (data.naEdition) {
-      0 => l.tourContQualNaDirect(
+    // In a save's first cycle no Nations Cup is played before the first
+    // edition, so its field is the ladder the save started with, seeded
+    // from the pre-start ranking: said so, and where the manager's side
+    // stands on it (straight in, the preliminary round, or no place).
+    final cupLabel = competitionLabel(l, data.name);
+    final me = name(data.playerNationId);
+    final naEntryLine = switch (data.naEntry) {
+      NaEntry.direct =>
+        data.naSeededAtStart
+            ? l.tourContQualNaYouDirectStart(me)
+            : l.tourContQualNaYouDirect(me),
+      NaEntry.prelim => l.tourContQualNaYouPrelim(me),
+      NaEntry.none => l.tourContQualNaYouOut(me, data.naLeagueYear),
+      NaEntry.host || null => null,
+    };
+    final naFieldLine = switch (data.naEdition) {
+      0 when data.naSeededAtStart => l.tourContQualNaStart(
         ContinentalBiennial.naPrelimBerths,
-        competitionLabel(l, data.name),
+        cupLabel,
       ),
-      1 => l.tourContQualNaLeague(competitionLabel(l, data.name)),
+      0 => l.tourContQualNaDirect(ContinentalBiennial.naPrelimBerths, cupLabel),
+      1 => l.tourContQualNaLeague(cupLabel),
       _ => null,
     };
+    final naNote = naFieldLine == null
+        ? null
+        : naEntryLine == null
+        ? naFieldLine
+        : '$naFieldLine\n\n$naEntryLine';
     if (data.qualifyingGroups.isEmpty) {
       return TournamentSoon(
         message: !data.isPlayerRegion

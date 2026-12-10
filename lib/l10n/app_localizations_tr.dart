@@ -22724,6 +22724,51 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Bu $cup öncesinde Uluslar Kupası oynanmaz: A Ligi oyunun başındaki, başlangıç öncesi sıralamaya göre belirlenmiş ligdir. Uluslar Kupası A Ligi\'nin en iyileri doğrudan $cup turnuvasına gider. Bu ön tur son yerleri belirler: $count.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation, başlangıçtaki A Ligi yeriyle, başlangıç öncesi sıralamaya göre turnuvada: oynanacak eleme maçı yok.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation, son Uluslar Kupası\'ndan gelen A Ligi yeriyle turnuvada.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation bu ön turu oynuyor: yalnızca grup birincileri yükselir.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation bu kadronun dışında ve bu turnuvada yeri yok. $year sonbaharındaki Uluslar Kupası lig aşaması bir sonrakini belirler.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: katılımcılar nasıl belirlenir';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return '$cup $year öncesinde Uluslar Kupası oynanmaz, bu yüzden katılımcılar başlangıçtaki duruma göre belirlenir: ev sahipleri ve başlangıç öncesi sıralamaya göre A Ligi\'nin en iyileri doğrudan katılır, son yerleri bir ön tur belirler. $nation en iyiler arasında ve eleme maçı oynamadan turnuvada. $ncYear sonbaharındaki Uluslar Kupası\'ndan itibaren her yer sahada kazanılır.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return '$cup $year öncesinde Uluslar Kupası oynanmaz, bu yüzden katılımcılar başlangıçtaki duruma göre belirlenir: ev sahipleri ve başlangıç öncesi sıralamaya göre A Ligi\'nin en iyileri doğrudan katılır, son yerleri bir ön tur belirler. $nation en iyiler arasında değil: eylülden itibaren ön turu oynar ve yalnızca grup birincileri yükselir. $ncYear sonbaharındaki Uluslar Kupası\'ndan itibaren her yer sahada kazanılır.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return '$cup $year öncesinde Uluslar Kupası oynanmaz, bu yüzden katılımcılar başlangıçtaki duruma göre belirlenir: ev sahipleri ve başlangıç öncesi sıralamaya göre A Ligi\'nin en iyileri doğrudan katılır, son yerleri bir ön tur belirler. $nation ne en iyiler arasında ne de ön turda, bu yüzden bu turnuvada yeri yok. $ncYear sonbaharındaki Uluslar Kupası bir sonraki $cup katılımcılarını belirler: yer orada kazanılır.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Asya\'da $world elemelerinin ilk iki turu aynı zamanda $cup elemesidir. İkinci turdaki her grubun ilk ikisi $cup turnuvasına gider; diğerleri onun kendi son turunda devam eder.';
   }

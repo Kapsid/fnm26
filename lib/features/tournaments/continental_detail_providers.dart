@@ -83,6 +83,9 @@ class ContinentalData {
     this.afc,
     this.playerIsHost = false,
     this.naEdition,
+    this.naEntry,
+    this.naSeededAtStart = false,
+    this.naLeagueYear = 0,
   });
 
   /// North America's edition on screen when its championship is played
@@ -91,6 +94,19 @@ class ContinentalData {
   /// sides play a preliminary round, its second reads its field off the
   /// Nations Cup's league phase, so neither has qualifying for everyone.
   final int? naEdition;
+
+  /// Where the manager's side stands for North America's first edition
+  /// (see [NaEntry]), or null: another edition, or not his region.
+  final NaEntry? naEntry;
+
+  /// Whether North America's first edition is filled on the ladder the save
+  /// started with, seeded from the pre-start ranking, no Nations Cup being
+  /// played before it (see [ContinentalBiennial.naSeededAtStart]).
+  final bool naSeededAtStart;
+
+  /// The year of the cycle's North America Nations Cup league phase (the
+  /// autumn of W-2), which fills the second edition.
+  final int naLeagueYear;
 
   /// Asia's joint qualifying on the five-round shape (see [AfcQualifying]),
   /// round by round; null for any other championship or shape.
@@ -989,8 +1005,38 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
   // Only reveal the player's own groups/host once the relevant draw was watched.
   // A background region (not the player's own) has nothing to "watch", so its
   // finals count as drawn immediately.
+  // North America's edition on screen (see [ContinentalData.naEdition]),
+  // and where the manager's side stands for its first.
+  final naEdition =
+      key.confederation == Confederation.northAmerica &&
+          await ContinentalBiennial.isOn(
+            comp,
+            key.careerId,
+            career.cyclePointer,
+          )
+      ? edition.edition
+      : null;
+  final naEntry = naEdition == 0 && isPlayerRegion
+      ? await CareerService.naFirstEditionEntry(
+          comp: comp,
+          nations: nations.values.toList(),
+          careerId: key.careerId,
+          cycle: career.cyclePointer,
+          rngSeed: career.rngSeed,
+          nationId: career.nationId,
+          rankOf: (n) => n.ranking,
+          nationsCupTiers: await ref
+              .watch(careerRepositoryProvider)
+              .nationsCupTiers(key.careerId),
+        )
+      : null;
   final qualDrawWatched =
       !isPlayerRegion ||
+      // A side the preliminary round leaves out has no draw of its own to
+      // watch: the round is public to it, as a background region's is.
+      // Gated on the ceremony it waited for "groups to be drawn" through
+      // the finals.
+      (naEntry != null && naEntry != NaEntry.prelim) ||
       await comp.hasWatchedDraw(
         key.careerId,
         career.cyclePointer,
@@ -1073,15 +1119,15 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
           )
         : null,
     playerIsHost: isPlayerRegion && allHosts.contains(career.nationId),
-    naEdition:
-        key.confederation == Confederation.northAmerica &&
-            await ContinentalBiennial.isOn(
-              comp,
-              key.careerId,
-              career.cyclePointer,
-            )
-        ? edition.edition
-        : null,
+    naEdition: naEdition,
+    naEntry: naEntry,
+    naSeededAtStart: ContinentalBiennial.naSeededAtStart(career.cyclePointer),
+    naLeagueYear: Calendar2.nationsCupLeagueYear(
+      CareerService.worldCupYear(career.cyclePointer),
+      Confederation.northAmerica,
+      Calendar2.firstEdition,
+      calendar2: true,
+    ),
     playoffCourse: playoffCourse,
     playoffs: playoffsWatched ? playoffs : null,
     playoffRoute:

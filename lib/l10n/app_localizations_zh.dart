@@ -22005,6 +22005,51 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return '本届$cup之前不进行国家杯：其A级联赛沿用游戏开始时的名单，按开始前的排名确定。国家杯A级联赛的最佳球队直接进入$cup。这轮预赛决定最后$count个名额。';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation凭开始时在A级联赛中的位置晋级，依据开始前的排名：无需踢资格赛。';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation凭上届国家杯后的A级联赛位置晋级。';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation参加这轮预赛：只有小组第一晋级。';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation不在本届名单内，本届没有席位。$year年秋季国家杯的联赛阶段将决定下一届。';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year：参赛名单如何产生';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return '$cup $year之前不进行国家杯，因此参赛名单按开始时的情况产生：东道主和按开始前排名的A级联赛最佳球队直接晋级，最后的名额由预赛决定。$nation属于最佳球队之列，无需踢资格赛即可参赛。从$ncYear年秋季的国家杯起，每个名额都要在球场上赢得。';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return '$cup $year之前不进行国家杯，因此参赛名单按开始时的情况产生：东道主和按开始前排名的A级联赛最佳球队直接晋级，最后的名额由预赛决定。$nation不在最佳球队之列：从九月起参加预赛，只有小组第一晋级。从$ncYear年秋季的国家杯起，每个名额都要在球场上赢得。';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return '$cup $year之前不进行国家杯，因此参赛名单按开始时的情况产生：东道主和按开始前排名的A级联赛最佳球队直接晋级，最后的名额由预赛决定。$nation既不在最佳球队之列，也不在预赛之中，本届没有席位。$ncYear年秋季的国家杯将决定下一届$cup的参赛名单：名额要在那里赢得。';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return '在亚洲，$world预选赛的前两轮同时也是$cup预选赛。第二轮每组前两名晋级$cup；其余球队进入其自身的最后一轮。';
   }

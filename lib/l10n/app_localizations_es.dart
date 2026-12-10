@@ -22941,6 +22941,51 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'No se juega ninguna Copa de Naciones antes de este $cup: su Liga A es la del inicio de la partida, fijada por la clasificación previa al inicio. Los mejores de la Liga A de la Copa de Naciones entran directamente en el $cup. Esta ronda preliminar decide las últimas $count plazas.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation está dentro por su plaza en la Liga A al inicio, según la clasificación previa: no hay partido de clasificación que jugar.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation está dentro por su plaza en la Liga A de la última Copa de Naciones.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation juega esta ronda preliminar: solo pasan los ganadores de grupo.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation queda fuera de este cuadro y no tiene plaza en esta edición. La fase de liga de la Copa de Naciones del otoño de $year decide la siguiente.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: cómo se forma el cuadro';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'No se juega ninguna Copa de Naciones antes del $cup $year, así que su cuadro es la situación del inicio: los anfitriones y los mejores de la Liga A según la clasificación previa entran directamente, y una ronda preliminar decide las últimas plazas. $nation está entre los mejores y entra, sin partido de clasificación que jugar. Desde la Copa de Naciones del otoño de $ncYear, cada plaza se gana en el campo.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'No se juega ninguna Copa de Naciones antes del $cup $year, así que su cuadro es la situación del inicio: los anfitriones y los mejores de la Liga A según la clasificación previa entran directamente, y una ronda preliminar decide las últimas plazas. $nation no está entre los mejores: juega la ronda preliminar desde septiembre, y solo pasan los ganadores de grupo. Desde la Copa de Naciones del otoño de $ncYear, cada plaza se gana en el campo.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'No se juega ninguna Copa de Naciones antes del $cup $year, así que su cuadro es la situación del inicio: los anfitriones y los mejores de la Liga A según la clasificación previa entran directamente, y una ronda preliminar decide las últimas plazas. $nation no está ni entre los mejores ni en la ronda preliminar y no tiene plaza en esta edición. La Copa de Naciones del otoño de $ncYear decide el cuadro del próximo $cup: ahí se gana su plaza.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'En Asia, las dos primeras rondas de la clasificación para el $world cuentan también para el $cup. Los dos primeros de cada grupo de la segunda ronda se clasifican para el $cup; el resto sigue en su propia última ronda.';
   }

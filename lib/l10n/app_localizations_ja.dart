@@ -22017,6 +22017,51 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'この$cupの前にネーションズカップは行われません。リーグAはゲーム開始時のもので、開始前のランキングで決まっています。ネーションズカップ・リーグAの上位国は$cupに直接出場します。この予備予選で残り$count枠が決まります。';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nationは開始時のリーグAの順位により、開始前のランキングで出場が決まっています。予選の試合はありません。';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nationは前回のネーションズカップで得たリーグAの順位により出場が決まっています。';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nationはこの予備予選に出場します。勝ち上がるのはグループ首位のみです。';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nationはこの出場枠の外で、今大会には出場できません。$year年秋のネーションズカップのリーグフェーズが次大会を決めます。';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year：出場国の決まり方';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return '$cup $yearの前にネーションズカップは行われないため、出場国は開始時の状況で決まります。開催国と、開始前のランキングでリーグA上位の国が直接出場し、残りの枠は予備予選で決まります。$nationは上位国に入っており、予選なしで出場します。$ncYear年秋のネーションズカップからは、すべての枠をピッチで勝ち取ることになります。';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return '$cup $yearの前にネーションズカップは行われないため、出場国は開始時の状況で決まります。開催国と、開始前のランキングでリーグA上位の国が直接出場し、残りの枠は予備予選で決まります。$nationは上位国に入っていません。9月から予備予選に出場し、勝ち上がるのはグループ首位のみです。$ncYear年秋のネーションズカップからは、すべての枠をピッチで勝ち取ることになります。';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return '$cup $yearの前にネーションズカップは行われないため、出場国は開始時の状況で決まります。開催国と、開始前のランキングでリーグA上位の国が直接出場し、残りの枠は予備予選で決まります。$nationは上位国にも予備予選にも入っておらず、今大会には出場できません。$ncYear年秋のネーションズカップが次の$cupの出場国を決めます。枠はそこで勝ち取ります。';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'アジアでは$world予選の最初の2ラウンドが$cup予選も兼ねます。2次予選の各組上位2か国が$cupに出場し、残りは大会独自の最終予選に回ります。';
   }

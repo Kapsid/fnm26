@@ -23162,6 +23162,51 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Перед цим турніром $cup Кубок націй не проводиться: його Ліга A та, що була на початку гри, за рейтингом до старту. Найкращі з Ліги A Кубка націй виходять на $cup напряму. Цей попередній раунд вирішує долю останніх місць: $count.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation потрапляє на турнір за місцем у Лізі A на старті, за рейтингом до старту: відбіркових матчів немає.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation потрапляє на турнір за місцем у Лізі A за підсумками останнього Кубка націй.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation грає в цьому попередньому раунді: далі проходять лише переможці груп.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation поза цим складом і не має місця в цьому розіграші. Ліговий етап Кубка націй восени $year визначить наступний.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: як формується склад';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Перед турніром $cup $year Кубок націй не проводиться, тож склад визначає становище на старті: господарі й найкращі з Ліги A за рейтингом до старту потрапляють одразу, а останні місця розігруються в попередньому раунді. $nation серед найкращих і потрапляє на турнір без відбіркових матчів. Починаючи з Кубка націй восени $ncYear, кожне місце виборюється на полі.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Перед турніром $cup $year Кубок націй не проводиться, тож склад визначає становище на старті: господарі й найкращі з Ліги A за рейтингом до старту потрапляють одразу, а останні місця розігруються в попередньому раунді. $nation не серед найкращих: з вересня грає попередній раунд, і далі проходять лише переможці груп. Починаючи з Кубка націй восени $ncYear, кожне місце виборюється на полі.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Перед турніром $cup $year Кубок націй не проводиться, тож склад визначає становище на старті: господарі й найкращі з Ліги A за рейтингом до старту потрапляють одразу, а останні місця розігруються в попередньому раунді. $nation немає ні серед найкращих, ні в попередньому раунді, і місця в цьому розіграші немає. Кубок націй восени $ncYear визначить склад наступного турніру $cup: саме там виборюється місце.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'В Азії перші два раунди відбору на $world водночас є відбором на $cup. Перші дві команди кожної групи другого раунду виходять на $cup; решта продовжує боротьбу в його власному останньому раунді.';
   }

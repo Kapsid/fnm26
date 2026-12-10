@@ -22850,6 +22850,51 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'No Nations Cup is played before this $cup: its League A is the one the game started with, set on the pre-start ranking. The best of the Nations Cup\'s League A go straight into the $cup. This preliminary round decides the last $count places.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation is in on its League A place at the start, by the pre-start ranking: no qualifying match to play.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation is in on its League A place from the last Nations Cup.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation plays this preliminary round: only the group winners go through.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation is outside this field and has no place in this edition. The Nations Cup\'s league phase in the autumn of $year fills the next one.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: how the field is made';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'No Nations Cup is played before the $cup $year, so its field is the standing at the start: the hosts and the best of League A on the pre-start ranking go straight in, and a preliminary round decides the last places. $nation is among the best and is in, with no qualifying match to play. From the Nations Cup of autumn $ncYear on, every place is won on the pitch.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'No Nations Cup is played before the $cup $year, so its field is the standing at the start: the hosts and the best of League A on the pre-start ranking go straight in, and a preliminary round decides the last places. $nation is not among the best: it plays the preliminary round from September, and only the group winners go through. From the Nations Cup of autumn $ncYear on, every place is won on the pitch.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'No Nations Cup is played before the $cup $year, so its field is the standing at the start: the hosts and the best of League A on the pre-start ranking go straight in, and a preliminary round decides the last places. $nation is outside both and has no place in this edition. The Nations Cup of autumn $ncYear fills the next $cup: that is where its place is won.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'In Asia the first two rounds of $world qualifying are $cup qualifying too. The top two of each second-round group go through to the $cup; the rest play on in its own last round.';
   }

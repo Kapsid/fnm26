@@ -22446,6 +22446,51 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'ไม่มีเนชันส์คัพก่อน $cup ครั้งนี้ ลีก A ของรายการคือลีกตอนเริ่มเกม จัดตามอันดับโลกก่อนเริ่ม ทีมที่ดีที่สุดของลีก A ในเนชันส์คัพเข้าสู่ $cup โดยตรง รอบเบื้องต้นนี้ตัดสินโควตาสุดท้าย: $count';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation ได้สิทธิ์จากที่นั่งในลีก A ตอนเริ่ม ตามอันดับก่อนเริ่ม ไม่ต้องเล่นรอบคัดเลือก';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation ได้สิทธิ์จากที่นั่งในลีก A จากเนชันส์คัพครั้งล่าสุด';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation เล่นรอบเบื้องต้นนี้ เฉพาะแชมป์กลุ่มเท่านั้นที่ผ่าน';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation อยู่นอกรายชื่อนี้และไม่มีที่ในครั้งนี้ รอบลีกของเนชันส์คัพในฤดูใบไม้ร่วงปี $year จะตัดสินครั้งถัดไป';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: ผู้เข้าร่วมถูกกำหนดอย่างไร';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'ไม่มีเนชันส์คัพก่อน $cup $year ผู้เข้าร่วมจึงมาจากสถานะตอนเริ่ม เจ้าภาพและทีมที่ดีที่สุดของลีก A ตามอันดับก่อนเริ่มเข้ารอบโดยตรง และรอบเบื้องต้นตัดสินที่นั่งสุดท้าย $nation อยู่ในกลุ่มที่ดีที่สุดและได้สิทธิ์โดยไม่ต้องเล่นรอบคัดเลือก ตั้งแต่เนชันส์คัพฤดูใบไม้ร่วงปี $ncYear ทุกที่นั่งต้องชิงกันในสนาม';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'ไม่มีเนชันส์คัพก่อน $cup $year ผู้เข้าร่วมจึงมาจากสถานะตอนเริ่ม เจ้าภาพและทีมที่ดีที่สุดของลีก A ตามอันดับก่อนเริ่มเข้ารอบโดยตรง และรอบเบื้องต้นตัดสินที่นั่งสุดท้าย $nation ไม่ได้อยู่ในกลุ่มที่ดีที่สุด ต้องเล่นรอบเบื้องต้นตั้งแต่เดือนกันยายน และเฉพาะแชมป์กลุ่มเท่านั้นที่ผ่าน ตั้งแต่เนชันส์คัพฤดูใบไม้ร่วงปี $ncYear ทุกที่นั่งต้องชิงกันในสนาม';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'ไม่มีเนชันส์คัพก่อน $cup $year ผู้เข้าร่วมจึงมาจากสถานะตอนเริ่ม เจ้าภาพและทีมที่ดีที่สุดของลีก A ตามอันดับก่อนเริ่มเข้ารอบโดยตรง และรอบเบื้องต้นตัดสินที่นั่งสุดท้าย $nation ไม่ได้อยู่ทั้งในกลุ่มที่ดีที่สุดและรอบเบื้องต้น จึงไม่มีที่ในครั้งนี้ เนชันส์คัพฤดูใบไม้ร่วงปี $ncYear จะกำหนดผู้เข้าร่วม $cup ครั้งถัดไป ที่นั่งชิงกันที่นั่น';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'ในเอเชีย สองรอบแรกของรอบคัดเลือก $world ยังเป็นรอบคัดเลือก $cup ด้วย สองอันดับแรกของแต่ละกลุ่มในรอบสองได้ไป $cup ทีมที่เหลือเล่นต่อในรอบสุดท้ายของรายการนั้นเอง';
   }

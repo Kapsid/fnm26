@@ -23187,6 +23187,51 @@ class AppLocalizationsSr extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Pre ovog takmičenja $cup ne igra se nijedan Kup nacija: njegova Liga A je ona s početka igre, postavljena prema poretku pre starta. Najbolji iz Lige A Kupa nacija idu direktno na $cup. Ovo pretkolo odlučuje o poslednjim mestima: $count.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation je unutra zahvaljujući mestu u Ligi A na startu, prema poretku pre starta: nema kvalifikacionih utakmica.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation je unutra zahvaljujući mestu u Ligi A iz poslednjeg Kupa nacija.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation igra ovo pretkolo: prolaze samo pobednici grupa.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation je izvan ovog sastava i nema mesta u ovom izdanju. Ligaška faza Kupa nacija na jesen $year određuje sledeće.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: kako nastaje sastav';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Pre takmičenja $cup $year ne igra se Kup nacija, pa je sastav stanje na početku: domaćini i najbolji iz Lige A prema poretku pre starta ulaze direktno, a pretkolo odlučuje o poslednjim mestima. $nation je među najboljima i unutra je bez kvalifikacionih utakmica. Od Kupa nacija na jesen $ncYear svako mesto se osvaja na terenu.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Pre takmičenja $cup $year ne igra se Kup nacija, pa je sastav stanje na početku: domaćini i najbolji iz Lige A prema poretku pre starta ulaze direktno, a pretkolo odlučuje o poslednjim mestima. $nation nije među najboljima: od septembra igra pretkolo, a prolaze samo pobednici grupa. Od Kupa nacija na jesen $ncYear svako mesto se osvaja na terenu.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Pre takmičenja $cup $year ne igra se Kup nacija, pa je sastav stanje na početku: domaćini i najbolji iz Lige A prema poretku pre starta ulaze direktno, a pretkolo odlučuje o poslednjim mestima. $nation nije ni među najboljima ni u pretkolu i nema mesta u ovom izdanju. Kup nacija na jesen $ncYear određuje sastav sledećeg takmičenja $cup: tamo se osvaja mesto.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'U Aziji su prva dva kola kvalifikacija za $world ujedno i kvalifikacije za $cup. Prva dva tima svake grupe drugog kola idu na $cup; ostali igraju dalje u njegovom poslednjem kolu.';
   }

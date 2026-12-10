@@ -22080,6 +22080,51 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return '이번 $cup 전에는 네이션스컵이 열리지 않습니다. 리그 A는 게임 시작 때의 것으로, 시작 전 랭킹으로 정해졌습니다. 네이션스컵 리그 A의 상위 국가는 $cup에 바로 진출합니다. 이 예비 라운드가 남은 $count장의 티켓을 결정합니다.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation은(는) 시작 전 랭킹에 따른 시작 시점의 리그 A 자리로 진출합니다. 치를 예선 경기는 없습니다.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation은(는) 지난 네이션스컵에서 얻은 리그 A 자리로 진출합니다.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation은(는) 이 예비 라운드를 치릅니다. 조 1위만 진출합니다.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation은(는) 이 출전국 명단 밖에 있어 이번 대회에 자리가 없습니다. $year년 가을 네이션스컵 리그 단계가 다음 대회를 정합니다.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: 출전국이 정해지는 방식';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return '$cup $year 전에는 네이션스컵이 열리지 않아 출전국은 시작 시점의 상황으로 정해집니다. 개최국과 시작 전 랭킹 기준 리그 A 상위 국가가 바로 진출하고, 남은 자리는 예비 라운드가 정합니다. $nation은(는) 상위 국가에 들어 예선 없이 진출합니다. $ncYear년 가을 네이션스컵부터는 모든 자리를 경기장에서 따내야 합니다.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return '$cup $year 전에는 네이션스컵이 열리지 않아 출전국은 시작 시점의 상황으로 정해집니다. 개최국과 시작 전 랭킹 기준 리그 A 상위 국가가 바로 진출하고, 남은 자리는 예비 라운드가 정합니다. $nation은(는) 상위 국가에 들지 못했습니다. 9월부터 예비 라운드를 치르며, 조 1위만 진출합니다. $ncYear년 가을 네이션스컵부터는 모든 자리를 경기장에서 따내야 합니다.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return '$cup $year 전에는 네이션스컵이 열리지 않아 출전국은 시작 시점의 상황으로 정해집니다. 개최국과 시작 전 랭킹 기준 리그 A 상위 국가가 바로 진출하고, 남은 자리는 예비 라운드가 정합니다. $nation은(는) 상위 국가에도 예비 라운드에도 들지 못해 이번 대회에 자리가 없습니다. $ncYear년 가을 네이션스컵이 다음 $cup 출전국을 정합니다. 자리는 거기서 따냅니다.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return '아시아에서는 $world 예선의 첫 두 라운드가 $cup 예선을 겸합니다. 2차 예선 각 조 상위 두 팀이 $cup에 진출하고, 나머지는 대회 자체 최종 라운드에서 경쟁합니다.';
   }

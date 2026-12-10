@@ -23030,6 +23030,51 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Przed tym turniejem $cup nie rozgrywa się żadnego Pucharu Narodów: jego Liga A to ta z początku gry, ustalona według rankingu sprzed startu. Najlepsi z Ligi A Pucharu Narodów awansują na $cup bezpośrednio. Ta runda wstępna rozstrzyga o ostatnich miejscach: $count.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation jest w turnieju dzięki miejscu w Lidze A na starcie, według rankingu sprzed startu: bez meczów kwalifikacyjnych.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation jest w turnieju dzięki miejscu w Lidze A z ostatniego Pucharu Narodów.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation gra w tej rundzie wstępnej: awansują tylko zwycięzcy grup.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation jest poza tą stawką i nie ma miejsca w tej edycji. Faza ligowa Pucharu Narodów jesienią $year wyłoni następną.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: jak powstaje stawka';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Przed turniejem $cup $year nie rozgrywa się Pucharu Narodów, więc stawka to stan z początku gry: gospodarze i najlepsi z Ligi A według rankingu sprzed startu wchodzą bezpośrednio, a runda wstępna rozstrzyga o ostatnich miejscach. $nation jest wśród najlepszych i gra w turnieju bez meczów kwalifikacyjnych. Od Pucharu Narodów jesienią $ncYear każde miejsce zdobywa się na boisku.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Przed turniejem $cup $year nie rozgrywa się Pucharu Narodów, więc stawka to stan z początku gry: gospodarze i najlepsi z Ligi A według rankingu sprzed startu wchodzą bezpośrednio, a runda wstępna rozstrzyga o ostatnich miejscach. $nation nie jest wśród najlepszych: od września gra w rundzie wstępnej, a awansują tylko zwycięzcy grup. Od Pucharu Narodów jesienią $ncYear każde miejsce zdobywa się na boisku.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Przed turniejem $cup $year nie rozgrywa się Pucharu Narodów, więc stawka to stan z początku gry: gospodarze i najlepsi z Ligi A według rankingu sprzed startu wchodzą bezpośrednio, a runda wstępna rozstrzyga o ostatnich miejscach. $nation nie jest ani wśród najlepszych, ani w rundzie wstępnej i nie ma miejsca w tej edycji. Puchar Narodów jesienią $ncYear wyłoni stawkę następnego turnieju $cup: tam zdobywa się miejsce.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'W Azji dwie pierwsze rundy eliminacji do turnieju $world są zarazem eliminacjami do turnieju $cup. Dwie najlepsze drużyny z każdej grupy drugiej rundy awansują na $cup; reszta gra dalej w jego własnej ostatniej rundzie.';
   }

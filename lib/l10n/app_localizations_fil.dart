@@ -22856,6 +22856,51 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Walang Nations Cup na nilalaro bago ang $cup na ito: ang League A nito ay ang sa simula ng laro, batay sa ranking bago magsimula. Ang pinakamahuhusay ng League A ng Nations Cup ay diretsong pasok sa $cup. Itong preliminary round ang magpapasya sa huling mga puwesto: $count.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return 'Pasok ang $nation dahil sa puwesto nito sa League A sa simula, batay sa ranking bago magsimula: walang qualifying match na lalaruin.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return 'Pasok ang $nation dahil sa puwesto nito sa League A mula sa huling Nations Cup.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return 'Nilalaro ng $nation ang preliminary round na ito: ang mga nanalo lang sa grupo ang uusad.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return 'Wala ang $nation sa field na ito at walang puwesto sa edisyong ito. Ang league phase ng Nations Cup sa taglagas ng $year ang magpapasya sa susunod.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: paano nabubuo ang field';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Walang Nations Cup na nilalaro bago ang $cup $year, kaya ang field ay ang katayuan sa simula: diretsong pasok ang mga host at ang pinakamahuhusay ng League A batay sa ranking bago magsimula, at isang preliminary round ang magpapasya sa huling mga puwesto. Kabilang ang $nation sa pinakamahuhusay at pasok na nang walang qualifying match. Mula sa Nations Cup sa taglagas ng $ncYear, bawat puwesto ay pinanalunan sa laro.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Walang Nations Cup na nilalaro bago ang $cup $year, kaya ang field ay ang katayuan sa simula: diretsong pasok ang mga host at ang pinakamahuhusay ng League A batay sa ranking bago magsimula, at isang preliminary round ang magpapasya sa huling mga puwesto. Hindi kabilang ang $nation sa pinakamahuhusay: lalaruin nito ang preliminary round mula Setyembre, at ang mga nanalo lang sa grupo ang uusad. Mula sa Nations Cup sa taglagas ng $ncYear, bawat puwesto ay pinanalunan sa laro.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Walang Nations Cup na nilalaro bago ang $cup $year, kaya ang field ay ang katayuan sa simula: diretsong pasok ang mga host at ang pinakamahuhusay ng League A batay sa ranking bago magsimula, at isang preliminary round ang magpapasya sa huling mga puwesto. Wala ang $nation sa pinakamahuhusay o sa preliminary round, kaya walang puwesto sa edisyong ito. Ang Nations Cup sa taglagas ng $ncYear ang magpapasya sa field ng susunod na $cup: doon napapanalunan ang puwesto.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Sa Asya, ang unang dalawang round ng $world qualifying ay $cup qualifying din. Ang nangungunang dalawa sa bawat grupo ng ikalawang round ay pasok sa $cup; ang iba ay magpapatuloy sa sarili nitong huling round.';
   }

@@ -22759,6 +22759,51 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'A(z) $cup előtt nincs Nemzetek Kupája: az A ligája a játék kezdetéé, a rajt előtti ranglista szerint. A Nemzetek Kupája A ligájának legjobbjai egyenesen a(z) $cup tornára jutnak. Ez az előselejtező dönt az utolsó helyekről: $count.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation a rajtkori A ligás helye révén, a rajt előtti ranglista alapján jut be: selejtezőt nem kell játszania.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation a legutóbbi Nemzetek Kupájából hozott A ligás helye révén jut be.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation ezt az előselejtezőt játssza: csak a csoportgyőztesek jutnak tovább.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation kívül esik ezen a mezőnyön, és ebben a kiírásban nincs helye. A Nemzetek Kupája $year őszi ligaszakasza dönt a következőről.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: így áll össze a mezőny';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'A(z) $cup $year előtt nincs Nemzetek Kupája, ezért a mezőny a rajtkori állás: a rendezők és az A liga legjobbjai a rajt előtti ranglista szerint egyenesen bejutnak, az utolsó helyekről pedig előselejtező dönt. $nation a legjobbak között van, és selejtező nélkül bejut. A $ncYear őszi Nemzetek Kupájától kezdve minden helyet a pályán kell kivívni.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'A(z) $cup $year előtt nincs Nemzetek Kupája, ezért a mezőny a rajtkori állás: a rendezők és az A liga legjobbjai a rajt előtti ranglista szerint egyenesen bejutnak, az utolsó helyekről pedig előselejtező dönt. $nation nincs a legjobbak között: szeptembertől az előselejtezőt játssza, és csak a csoportgyőztesek jutnak tovább. A $ncYear őszi Nemzetek Kupájától kezdve minden helyet a pályán kell kivívni.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'A(z) $cup $year előtt nincs Nemzetek Kupája, ezért a mezőny a rajtkori állás: a rendezők és az A liga legjobbjai a rajt előtti ranglista szerint egyenesen bejutnak, az utolsó helyekről pedig előselejtező dönt. $nation sem a legjobbak között, sem az előselejtezőben nincs, így ebben a kiírásban nincs helye. A $ncYear őszi Nemzetek Kupája dönt a következő $cup mezőnyéről: ott lehet kivívni a helyet.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Ázsiában a(z) $world selejtezőjének első két köre egyben a(z) $cup selejtezője is. A második kör minden csoportjából az első kettő jut a(z) $cup tornára; a többiek annak saját utolsó körében folytatják.';
   }

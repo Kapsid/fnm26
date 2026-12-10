@@ -23263,6 +23263,51 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Înainte de acest $cup nu se joacă nicio Cupă a Națiunilor: Liga A este cea de la începutul jocului, stabilită după clasamentul dinaintea startului. Cele mai bune din Liga A a Cupei Națiunilor merg direct la $cup. Această rundă preliminară decide ultimele $count locuri.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation intră datorită locului din Liga A de la start, după clasamentul dinaintea startului: niciun meci de calificare de jucat.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation intră datorită locului din Liga A de la ultima Cupă a Națiunilor.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation joacă această rundă preliminară: trec doar câștigătoarele grupelor.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation este în afara acestui lot și nu are loc în această ediție. Faza de ligă a Cupei Națiunilor din toamna lui $year decide următoarea.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: cum se formează lotul';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Înainte de $cup $year nu se joacă nicio Cupă a Națiunilor, așa că lotul este situația de la start: gazdele și cele mai bune din Liga A după clasamentul dinaintea startului intră direct, iar o rundă preliminară decide ultimele locuri. $nation este printre cele mai bune și intră fără niciun meci de calificare. De la Cupa Națiunilor din toamna lui $ncYear, fiecare loc se câștigă pe teren.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Înainte de $cup $year nu se joacă nicio Cupă a Națiunilor, așa că lotul este situația de la start: gazdele și cele mai bune din Liga A după clasamentul dinaintea startului intră direct, iar o rundă preliminară decide ultimele locuri. $nation nu este printre cele mai bune: joacă runda preliminară din septembrie, iar trec doar câștigătoarele grupelor. De la Cupa Națiunilor din toamna lui $ncYear, fiecare loc se câștigă pe teren.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Înainte de $cup $year nu se joacă nicio Cupă a Națiunilor, așa că lotul este situația de la start: gazdele și cele mai bune din Liga A după clasamentul dinaintea startului intră direct, iar o rundă preliminară decide ultimele locuri. $nation nu este nici printre cele mai bune, nici în runda preliminară și nu are loc în această ediție. Cupa Națiunilor din toamna lui $ncYear decide lotul următorului $cup: acolo se câștigă locul.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'În Asia, primele două runde ale calificărilor pentru $world contează și pentru $cup. Primele două din fiecare grupă a rundei a doua merg la $cup; celelalte continuă în propria ei ultimă rundă.';
   }

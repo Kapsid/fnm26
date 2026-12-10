@@ -22792,6 +22792,51 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Tiada Piala Negara-Negara dimainkan sebelum $cup ini: Liga A-nya ialah liga dari awal permainan, ditetapkan mengikut ranking sebelum bermula. Pasukan terbaik Liga A Piala Negara-Negara terus layak ke $cup. Pusingan awal ini menentukan tempat terakhir: $count.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation layak melalui tempatnya dalam Liga A semasa bermula, mengikut ranking sebelum bermula: tiada perlawanan kelayakan.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation layak melalui tempatnya dalam Liga A dari Piala Negara-Negara terakhir.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation bermain dalam pusingan awal ini: hanya juara kumpulan yang mara.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation berada di luar senarai ini dan tiada tempat dalam edisi ini. Fasa liga Piala Negara-Negara pada musim luruh $year menentukan edisi seterusnya.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: cara peserta ditentukan';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Tiada Piala Negara-Negara dimainkan sebelum $cup $year, jadi pesertanya ditentukan oleh kedudukan semasa bermula: tuan rumah dan pasukan terbaik Liga A mengikut ranking sebelum bermula terus layak, dan pusingan awal menentukan tempat terakhir. $nation antara yang terbaik dan layak tanpa perlawanan kelayakan. Mulai Piala Negara-Negara musim luruh $ncYear, setiap tempat direbut di padang.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Tiada Piala Negara-Negara dimainkan sebelum $cup $year, jadi pesertanya ditentukan oleh kedudukan semasa bermula: tuan rumah dan pasukan terbaik Liga A mengikut ranking sebelum bermula terus layak, dan pusingan awal menentukan tempat terakhir. $nation bukan antara yang terbaik: pasukan ini bermain pusingan awal mulai September, dan hanya juara kumpulan yang mara. Mulai Piala Negara-Negara musim luruh $ncYear, setiap tempat direbut di padang.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Tiada Piala Negara-Negara dimainkan sebelum $cup $year, jadi pesertanya ditentukan oleh kedudukan semasa bermula: tuan rumah dan pasukan terbaik Liga A mengikut ranking sebelum bermula terus layak, dan pusingan awal menentukan tempat terakhir. $nation bukan antara yang terbaik dan tiada dalam pusingan awal, jadi tiada tempat dalam edisi ini. Piala Negara-Negara musim luruh $ncYear menentukan peserta $cup seterusnya: di situlah tempat direbut.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Di Asia, dua pusingan pertama kelayakan $world juga kelayakan $cup. Dua teratas setiap kumpulan pusingan kedua layak ke $cup; selebihnya meneruskan dalam pusingan terakhirnya sendiri.';
   }

@@ -22896,6 +22896,51 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaStart(int count, String cup) {
+    return 'Преди това $cup не се играе Купа на нациите: неговата Лига A е тази от началото на играта, подредена по класирането преди старта. Най-добрите от Лига A на Купата на нациите отиват директно на $cup. Този предварителен кръг решава последните места: $count.';
+  }
+
+  @override
+  String tourContQualNaYouDirectStart(String nation) {
+    return '$nation влиза с мястото си в Лига A при старта, по класирането преди старта: без квалификационни мачове.';
+  }
+
+  @override
+  String tourContQualNaYouDirect(String nation) {
+    return '$nation влиза с мястото си в Лига A от последната Купа на нациите.';
+  }
+
+  @override
+  String tourContQualNaYouPrelim(String nation) {
+    return '$nation играе този предварителен кръг: продължават само победителите в групите.';
+  }
+
+  @override
+  String tourContQualNaYouOut(String nation, int year) {
+    return '$nation е извън този състав и няма място в това издание. Лигата фаза на Купата на нациите през есента на $year определя следващото.';
+  }
+
+  @override
+  String msgNaEntryTitle(String cup, int year) {
+    return '$cup $year: как се определя съставът';
+  }
+
+  @override
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) {
+    return 'Преди $cup $year не се играе Купа на нациите, затова съставът е положението при старта: домакините и най-добрите от Лига A по класирането преди старта влизат директно, а предварителен кръг решава последните места. $nation е сред най-добрите и влиза без квалификационни мачове. От Купата на нациите през есента на $ncYear всяко място се печели на терена.';
+  }
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) {
+    return 'Преди $cup $year не се играе Купа на нациите, затова съставът е положението при старта: домакините и най-добрите от Лига A по класирането преди старта влизат директно, а предварителен кръг решава последните места. $nation не е сред най-добрите: от септември играе предварителния кръг, а продължават само победителите в групите. От Купата на нациите през есента на $ncYear всяко място се печели на терена.';
+  }
+
+  @override
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) {
+    return 'Преди $cup $year не се играе Купа на нациите, затова съставът е положението при старта: домакините и най-добрите от Лига A по класирането преди старта влизат директно, а предварителен кръг решава последните места. $nation не е нито сред най-добрите, нито в предварителния кръг и няма място в това издание. Купата на нациите през есента на $ncYear определя състава на следващото $cup: там се печели мястото.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'В Азия първите два кръга на квалификациите за $world са и квалификации за $cup. Първите двама от всяка група на втория кръг се класират за $cup; останалите продължават в неговия последен кръг.';
   }
