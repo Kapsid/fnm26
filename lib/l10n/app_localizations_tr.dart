@@ -22613,4 +22613,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out, turnuva haftalarında kendi maçları olduğu için katılamıyor. Yerine $cup için davet edilen: $added.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'Mevki';
+
+  @override
+  String get youthSquadSortQuality => 'Kalite';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'Tahmini potansiyele göre en iyi 3 genç';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'En iyi genç, potansiyel $stars/5 (gözlemci tahmini)';
+  }
 }

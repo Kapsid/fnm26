@@ -34746,6 +34746,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{out} cannot take part, with fixtures of their own in the cup’s weeks. {added} invited to the {cup} in their place.'**
   String msgSaCupGuestSwapBody(String out, String added, String cup);
+
+  /// Youth side squad sort toggle: by position line (GK, DEF, MID, FWD).
+  ///
+  /// In en, this message translates to:
+  /// **'Position'**
+  String get youthSquadSortPosition;
+
+  /// Youth side squad sort toggle: by overall.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality'**
+  String get youthSquadSortQuality;
+
+  /// Legend under the youth squad sort toggle: what the gold stars beside names mean.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 3 prospects by scouted potential'**
+  String get youthSquadTopProspectsLegend;
+
+  /// Tooltip on the stars beside a top prospect in the youth squad.
+  ///
+  /// In en, this message translates to:
+  /// **'Top prospect, potential {stars}/5 (scout\'s read)'**
+  String youthSquadTopProspectTip(int stars);
 }
 
 class _AppLocalizationsDelegate

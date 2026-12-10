@@ -35013,5 +35013,26 @@
         "type": "String"
       }
     }
+  },
+  "youthSquadSortPosition": "Position",
+  "@youthSquadSortPosition": {
+    "description": "Youth side squad sort toggle: by position line (GK, DEF, MID, FWD)."
+  },
+  "youthSquadSortQuality": "Quality",
+  "@youthSquadSortQuality": {
+    "description": "Youth side squad sort toggle: by overall."
+  },
+  "youthSquadTopProspectsLegend": "Top 3 prospects by scouted potential",
+  "@youthSquadTopProspectsLegend": {
+    "description": "Legend under the youth squad sort toggle: what the gold stars beside names mean."
+  },
+  "youthSquadTopProspectTip": "Top prospect, potential {stars}/5 (scout's read)",
+  "@youthSquadTopProspectTip": {
+    "description": "Tooltip on the stars beside a top prospect in the youth squad.",
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
   }
 }

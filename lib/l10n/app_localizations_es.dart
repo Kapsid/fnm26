@@ -22830,4 +22830,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out no puede participar: tiene partidos propios en las semanas del torneo. $added, invitado a la $cup en su lugar.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'Posición';
+
+  @override
+  String get youthSquadSortQuality => 'Calidad';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'Las 3 mayores promesas según el potencial estimado';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Gran promesa, potencial $stars/5 (según el ojeador)';
+  }
 }

@@ -22693,4 +22693,19 @@ class AppLocalizationsNb extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out kan ikke delta, med egne kamper i turneringens uker. $added invitert til $cup i stedet.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'Posisjon';
+
+  @override
+  String get youthSquadSortQuality => 'Kvalitet';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'Topp 3-talenter etter anslått potensial';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Topptalent, potensial $stars/5 (speiderens vurdering)';
+  }
 }

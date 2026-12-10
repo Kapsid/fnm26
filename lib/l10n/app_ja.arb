@@ -5743,5 +5743,9 @@
   "tourGuestTag": "招待",
   "tourLegendGuests": "招待：他の大陸連盟から招待",
   "msgSaCupGuestSwapTitle": "{cup}：招待国が変更",
-  "msgSaCupGuestSwapBody": "{out}は大会期間中に自国の試合があるため参加できません。代わりに{added}が{cup}に招待されました。"
+  "msgSaCupGuestSwapBody": "{out}は大会期間中に自国の試合があるため参加できません。代わりに{added}が{cup}に招待されました。",
+  "youthSquadSortPosition": "ポジション",
+  "youthSquadSortQuality": "能力",
+  "youthSquadTopProspectsLegend": "スカウト評価の潜在能力による上位3人の有望株",
+  "youthSquadTopProspectTip": "有望株、潜在能力 {stars}/5(スカウトの評価)"
 }

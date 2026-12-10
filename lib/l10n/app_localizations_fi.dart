@@ -22787,4 +22787,19 @@ class AppLocalizationsFi extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out ei voi osallistua, sillä sillä on omia otteluita turnauksen viikoilla. $added kutsuttu turnaukseen $cup tilalle.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'Pelipaikka';
+
+  @override
+  String get youthSquadSortQuality => 'Laatu';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 parasta lupausta arvioidun potentiaalin mukaan';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Huippulupaus, potentiaali $stars/5 (kykyjenetsijän arvio)';
+  }
 }

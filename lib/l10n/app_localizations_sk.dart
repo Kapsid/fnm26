@@ -23134,4 +23134,19 @@ class AppLocalizationsSk extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out sa nemôže zúčastniť, v týždňoch turnaja hrá vlastné zápasy. $added pozvaný na $cup namiesto neho.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'Pozícia';
+
+  @override
+  String get youthSquadSortQuality => 'Kvalita';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 najväčšie talenty podľa odhadu potenciálu';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Veľký talent, potenciál $stars/5 (odhad skauta)';
+  }
 }

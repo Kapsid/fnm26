@@ -22602,4 +22602,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out भाग नहीं ले सकता, टूर्नामेंट के हफ़्तों में उसके अपने मैच हैं। उसकी जगह $added को $cup में आमंत्रित किया गया।';
   }
+
+  @override
+  String get youthSquadSortPosition => 'पोज़िशन';
+
+  @override
+  String get youthSquadSortQuality => 'गुणवत्ता';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'आँकी गई क्षमता के अनुसार शीर्ष 3 प्रतिभाएँ';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'शीर्ष प्रतिभा, क्षमता $stars/5 (स्काउट का आकलन)';
+  }
 }

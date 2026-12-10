@@ -5743,5 +5743,9 @@
   "tourGuestTag": "PANAUHIN",
   "tourLegendGuests": "PANAUHIN: inimbitahan mula sa ibang kompederasyon",
   "msgSaCupGuestSwapTitle": "{cup}: nagbago ang listahan ng panauhin",
-  "msgSaCupGuestSwapBody": "Hindi makalalahok ang {out} dahil may sarili itong mga laro sa mga linggo ng torneo. Inimbitahan sa {cup} ang {added} bilang kapalit."
+  "msgSaCupGuestSwapBody": "Hindi makalalahok ang {out} dahil may sarili itong mga laro sa mga linggo ng torneo. Inimbitahan sa {cup} ang {added} bilang kapalit.",
+  "youthSquadSortPosition": "Posisyon",
+  "youthSquadSortQuality": "Kalidad",
+  "youthSquadTopProspectsLegend": "Top 3 prospect ayon sa tantiyang potensyal",
+  "youthSquadTopProspectTip": "Top prospect, potensyal {stars}/5 (tantiya ng scout)"
 }

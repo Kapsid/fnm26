@@ -21909,4 +21909,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$outは大会期間中に自国の試合があるため参加できません。代わりに$addedが$cupに招待されました。';
   }
+
+  @override
+  String get youthSquadSortPosition => 'ポジション';
+
+  @override
+  String get youthSquadSortQuality => '能力';
+
+  @override
+  String get youthSquadTopProspectsLegend => 'スカウト評価の潜在能力による上位3人の有望株';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return '有望株、潜在能力 $stars/5(スカウトの評価)';
+  }
 }

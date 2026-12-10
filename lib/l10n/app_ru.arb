@@ -5743,5 +5743,9 @@
   "tourGuestTag": "ГОСТЬ",
   "tourLegendGuests": "ГОСТЬ: приглашён из другой конфедерации",
   "msgSaCupGuestSwapTitle": "{cup}: список гостей меняется",
-  "msgSaCupGuestSwapBody": "{out} не может принять участие: у сборной свои матчи в дни турнира. Вместо неё на {cup} приглашены: {added}."
+  "msgSaCupGuestSwapBody": "{out} не может принять участие: у сборной свои матчи в дни турнира. Вместо неё на {cup} приглашены: {added}.",
+  "youthSquadSortPosition": "Позиция",
+  "youthSquadSortQuality": "Качество",
+  "youthSquadTopProspectsLegend": "3 лучших таланта по оценке потенциала",
+  "youthSquadTopProspectTip": "Лучший талант, потенциал {stars}/5 (оценка скаута)"
 }

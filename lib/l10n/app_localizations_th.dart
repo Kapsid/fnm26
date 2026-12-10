@@ -22335,4 +22335,19 @@ class AppLocalizationsTh extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out เข้าร่วมไม่ได้ เพราะมีนัดของตัวเองในช่วงสัปดาห์การแข่งขัน $added ได้รับเชิญเข้าร่วม $cup แทน';
   }
+
+  @override
+  String get youthSquadSortPosition => 'ตำแหน่ง';
+
+  @override
+  String get youthSquadSortQuality => 'คุณภาพ';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 ดาวรุ่งสูงสุดตามศักยภาพที่ประเมิน';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'ดาวรุ่งระดับท็อป ศักยภาพ $stars/5 (การประเมินของแมวมอง)';
+  }
 }

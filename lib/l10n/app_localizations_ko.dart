@@ -21972,4 +21972,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out은(는) 대회 기간에 자체 경기가 있어 참가할 수 없습니다. 대신 $added이(가) $cup에 초청되었습니다.';
   }
+
+  @override
+  String get youthSquadSortPosition => '포지션';
+
+  @override
+  String get youthSquadSortQuality => '능력';
+
+  @override
+  String get youthSquadTopProspectsLegend => '스카우트 평가 잠재력 기준 상위 3명 유망주';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return '최고 유망주, 잠재력 $stars/5 (스카우트 평가)';
+  }
 }

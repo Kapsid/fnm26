@@ -5743,5 +5743,9 @@
   "tourGuestTag": "VIERAS",
   "tourLegendGuests": "VIERAS: kutsuttu toisesta maanosaliitosta",
   "msgSaCupGuestSwapTitle": "{cup}: vieraslista muuttuu",
-  "msgSaCupGuestSwapBody": "{out} ei voi osallistua, sillä sillä on omia otteluita turnauksen viikoilla. {added} kutsuttu turnaukseen {cup} tilalle."
+  "msgSaCupGuestSwapBody": "{out} ei voi osallistua, sillä sillä on omia otteluita turnauksen viikoilla. {added} kutsuttu turnaukseen {cup} tilalle.",
+  "youthSquadSortPosition": "Pelipaikka",
+  "youthSquadSortQuality": "Laatu",
+  "youthSquadTopProspectsLegend": "3 parasta lupausta arvioidun potentiaalin mukaan",
+  "youthSquadTopProspectTip": "Huippulupaus, potentiaali {stars}/5 (kykyjenetsijän arvio)"
 }

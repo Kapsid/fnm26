@@ -5743,5 +5743,9 @@
   "tourGuestTag": "VENDÉG",
   "tourLegendGuests": "VENDÉG: másik konföderációból meghívva",
   "msgSaCupGuestSwapTitle": "{cup}: változik a vendéglista",
-  "msgSaCupGuestSwapBody": "{out} nem vehet részt, saját mérkőzései vannak a torna heteiben. Helyette {added} kap meghívást a(z) {cup} tornára."
+  "msgSaCupGuestSwapBody": "{out} nem vehet részt, saját mérkőzései vannak a torna heteiben. Helyette {added} kap meghívást a(z) {cup} tornára.",
+  "youthSquadSortPosition": "Poszt",
+  "youthSquadSortQuality": "Minőség",
+  "youthSquadTopProspectsLegend": "A 3 legnagyobb tehetség a becsült potenciál szerint",
+  "youthSquadTopProspectTip": "Nagy tehetség, potenciál {stars}/5 (a megfigyelő becslése)"
 }

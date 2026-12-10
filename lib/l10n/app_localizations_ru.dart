@@ -22993,4 +22993,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out не может принять участие: у сборной свои матчи в дни турнира. Вместо неё на $cup приглашены: $added.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'Позиция';
+
+  @override
+  String get youthSquadSortQuality => 'Качество';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 лучших таланта по оценке потенциала';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Лучший талант, потенциал $stars/5 (оценка скаута)';
+  }
 }

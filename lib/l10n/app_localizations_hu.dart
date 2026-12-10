@@ -22648,4 +22648,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out nem vehet részt, saját mérkőzései vannak a torna heteiben. Helyette $added kap meghívást a(z) $cup tornára.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'Poszt';
+
+  @override
+  String get youthSquadSortQuality => 'Minőség';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'A 3 legnagyobb tehetség a becsült potenciál szerint';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Nagy tehetség, potenciál $stars/5 (a megfigyelő becslése)';
+  }
 }

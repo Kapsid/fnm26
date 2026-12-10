@@ -22828,4 +22828,19 @@ class AppLocalizationsEl extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return 'Η $out δεν μπορεί να συμμετάσχει, με δικούς της αγώνες στις εβδομάδες του τουρνουά. Στη θέση της προσκαλείται στο $cup: $added.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'Θέση';
+
+  @override
+  String get youthSquadSortQuality => 'Ποιότητα';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'Τα 3 κορυφαία ταλέντα κατά εκτιμώμενη δυναμική';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Κορυφαίο ταλέντο, δυναμική $stars/5 (εκτίμηση σκάουτ)';
+  }
 }

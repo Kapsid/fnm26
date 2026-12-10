@@ -22699,4 +22699,19 @@ class AppLocalizationsSv extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out kan inte delta, med egna matcher under turneringens veckor. $added inbjuden till $cup i stället.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'Position';
+
+  @override
+  String get youthSquadSortQuality => 'Kvalitet';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'Topp 3-talanger efter bedömd potential';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Topptalang, potential $stars/5 (scoutens bedömning)';
+  }
 }

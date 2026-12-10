@@ -5743,5 +5743,9 @@
   "tourGuestTag": "HOSŤ",
   "tourLegendGuests": "HOSŤ: pozvaný z inej konfederácie",
   "msgSaCupGuestSwapTitle": "{cup}: zmena zoznamu hostí",
-  "msgSaCupGuestSwapBody": "{out} sa nemôže zúčastniť, v týždňoch turnaja hrá vlastné zápasy. {added} pozvaný na {cup} namiesto neho."
+  "msgSaCupGuestSwapBody": "{out} sa nemôže zúčastniť, v týždňoch turnaja hrá vlastné zápasy. {added} pozvaný na {cup} namiesto neho.",
+  "youthSquadSortPosition": "Pozícia",
+  "youthSquadSortQuality": "Kvalita",
+  "youthSquadTopProspectsLegend": "3 najväčšie talenty podľa odhadu potenciálu",
+  "youthSquadTopProspectTip": "Veľký talent, potenciál {stars}/5 (odhad skauta)"
 }

@@ -22682,4 +22682,19 @@ class AppLocalizationsMs extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out tidak dapat menyertai kerana ada perlawanan sendiri pada minggu-minggu kejohanan. $added dijemput ke $cup sebagai ganti.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'Posisi';
+
+  @override
+  String get youthSquadSortQuality => 'Kualiti';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 prospek terbaik mengikut potensi anggaran';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Prospek terbaik, potensi $stars/5 (anggaran pencari bakat)';
+  }
 }

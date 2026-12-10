@@ -5743,5 +5743,9 @@
   "tourGuestTag": "CONVIDADO",
   "tourLegendGuests": "CONVIDADO: convidado de outra confederação",
   "msgSaCupGuestSwapTitle": "{cup}: a lista de convidados muda",
-  "msgSaCupGuestSwapBody": "{out} não pode participar, com jogos próprios nas semanas do torneio. {added}, convidado para a {cup} em seu lugar."
+  "msgSaCupGuestSwapBody": "{out} não pode participar, com jogos próprios nas semanas do torneio. {added}, convidado para a {cup} em seu lugar.",
+  "youthSquadSortPosition": "Posição",
+  "youthSquadSortQuality": "Qualidade",
+  "youthSquadTopProspectsLegend": "Os 3 maiores talentos pelo potencial estimado",
+  "youthSquadTopProspectTip": "Grande talento, potencial {stars}/5 (avaliação do olheiro)"
 }

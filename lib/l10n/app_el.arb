@@ -5743,5 +5743,9 @@
   "tourGuestTag": "ΦΙΛΟΞ.",
   "tourLegendGuests": "ΦΙΛΟΞ.: προσκεκλημένη από άλλη συνομοσπονδία",
   "msgSaCupGuestSwapTitle": "{cup}: αλλάζει η λίστα των προσκεκλημένων",
-  "msgSaCupGuestSwapBody": "Η {out} δεν μπορεί να συμμετάσχει, με δικούς της αγώνες στις εβδομάδες του τουρνουά. Στη θέση της προσκαλείται στο {cup}: {added}."
+  "msgSaCupGuestSwapBody": "Η {out} δεν μπορεί να συμμετάσχει, με δικούς της αγώνες στις εβδομάδες του τουρνουά. Στη θέση της προσκαλείται στο {cup}: {added}.",
+  "youthSquadSortPosition": "Θέση",
+  "youthSquadSortQuality": "Ποιότητα",
+  "youthSquadTopProspectsLegend": "Τα 3 κορυφαία ταλέντα κατά εκτιμώμενη δυναμική",
+  "youthSquadTopProspectTip": "Κορυφαίο ταλέντο, δυναμική {stars}/5 (εκτίμηση σκάουτ)"
 }

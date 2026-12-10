@@ -23045,4 +23045,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return 'لا يستطيع $out المشاركة لارتباطه بمباريات خاصة في أسابيع البطولة. دُعي $added إلى $cup بدلًا منه.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'المركز';
+
+  @override
+  String get youthSquadSortQuality => 'الجودة';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'أفضل 3 مواهب حسب الإمكانات المقدّرة';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'من أفضل المواهب، الإمكانات $stars/5 (تقدير الكشاف)';
+  }
 }

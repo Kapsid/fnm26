@@ -22549,4 +22549,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out không thể tham dự vì có trận đấu riêng trong các tuần diễn ra giải. $added được mời dự $cup thay thế.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'Vị trí';
+
+  @override
+  String get youthSquadSortQuality => 'Chất lượng';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 tài năng hàng đầu theo tiềm năng ước tính';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Tài năng hàng đầu, tiềm năng $stars/5 (đánh giá của tuyển trạch viên)';
+  }
 }

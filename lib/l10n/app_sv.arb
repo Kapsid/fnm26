@@ -5743,5 +5743,9 @@
   "tourGuestTag": "GÄST",
   "tourLegendGuests": "GÄST: inbjuden från en annan konfederation",
   "msgSaCupGuestSwapTitle": "{cup}: gästlistan ändras",
-  "msgSaCupGuestSwapBody": "{out} kan inte delta, med egna matcher under turneringens veckor. {added} inbjuden till {cup} i stället."
+  "msgSaCupGuestSwapBody": "{out} kan inte delta, med egna matcher under turneringens veckor. {added} inbjuden till {cup} i stället.",
+  "youthSquadSortPosition": "Position",
+  "youthSquadSortQuality": "Kvalitet",
+  "youthSquadTopProspectsLegend": "Topp 3-talanger efter bedömd potential",
+  "youthSquadTopProspectTip": "Topptalang, potential {stars}/5 (scoutens bedömning)"
 }

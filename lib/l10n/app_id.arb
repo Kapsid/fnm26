@@ -5743,5 +5743,9 @@
   "tourGuestTag": "TAMU",
   "tourLegendGuests": "TAMU: diundang dari konfederasi lain",
   "msgSaCupGuestSwapTitle": "{cup}: daftar tamu berubah",
-  "msgSaCupGuestSwapBody": "{out} tidak bisa ikut karena punya pertandingan sendiri pada pekan-pekan turnamen. {added} diundang ke {cup} sebagai gantinya."
+  "msgSaCupGuestSwapBody": "{out} tidak bisa ikut karena punya pertandingan sendiri pada pekan-pekan turnamen. {added} diundang ke {cup} sebagai gantinya.",
+  "youthSquadSortPosition": "Posisi",
+  "youthSquadSortQuality": "Kualitas",
+  "youthSquadTopProspectsLegend": "3 prospek teratas menurut potensi taksiran",
+  "youthSquadTopProspectTip": "Prospek teratas, potensi {stars}/5 (taksiran pemandu bakat)"
 }

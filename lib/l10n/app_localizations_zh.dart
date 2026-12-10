@@ -21898,4 +21898,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out在赛事期间有自己的比赛，无法参赛。$added替补受邀参加$cup。';
   }
+
+  @override
+  String get youthSquadSortPosition => '位置';
+
+  @override
+  String get youthSquadSortQuality => '能力';
+
+  @override
+  String get youthSquadTopProspectsLegend => '按球探评估潜力排名前 3 的新星';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return '顶尖新星,潜力 $stars/5(球探评估)';
+  }
 }

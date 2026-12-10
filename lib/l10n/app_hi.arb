@@ -5743,5 +5743,9 @@
   "tourGuestTag": "अतिथि",
   "tourLegendGuests": "अतिथि: दूसरे परिसंघ से आमंत्रित",
   "msgSaCupGuestSwapTitle": "{cup}: मेहमानों की सूची बदली",
-  "msgSaCupGuestSwapBody": "{out} भाग नहीं ले सकता, टूर्नामेंट के हफ़्तों में उसके अपने मैच हैं। उसकी जगह {added} को {cup} में आमंत्रित किया गया।"
+  "msgSaCupGuestSwapBody": "{out} भाग नहीं ले सकता, टूर्नामेंट के हफ़्तों में उसके अपने मैच हैं। उसकी जगह {added} को {cup} में आमंत्रित किया गया।",
+  "youthSquadSortPosition": "पोज़िशन",
+  "youthSquadSortQuality": "गुणवत्ता",
+  "youthSquadTopProspectsLegend": "आँकी गई क्षमता के अनुसार शीर्ष 3 प्रतिभाएँ",
+  "youthSquadTopProspectTip": "शीर्ष प्रतिभा, क्षमता {stars}/5 (स्काउट का आकलन)"
 }

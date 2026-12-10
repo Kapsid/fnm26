@@ -22745,4 +22745,19 @@ class AppLocalizationsFil extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return 'Hindi makalalahok ang $out dahil may sarili itong mga laro sa mga linggo ng torneo. Inimbitahan sa $cup ang $added bilang kapalit.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'Posisyon';
+
+  @override
+  String get youthSquadSortQuality => 'Kalidad';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'Top 3 prospect ayon sa tantiyang potensyal';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Top prospect, potensyal $stars/5 (tantiya ng scout)';
+  }
 }

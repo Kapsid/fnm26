@@ -5743,5 +5743,9 @@
   "tourGuestTag": "受邀",
   "tourLegendGuests": "受邀：来自其他洲际联合会的邀请球队",
   "msgSaCupGuestSwapTitle": "{cup}：受邀名单变更",
-  "msgSaCupGuestSwapBody": "{out}在赛事期间有自己的比赛，无法参赛。{added}替补受邀参加{cup}。"
+  "msgSaCupGuestSwapBody": "{out}在赛事期间有自己的比赛，无法参赛。{added}替补受邀参加{cup}。",
+  "youthSquadSortPosition": "位置",
+  "youthSquadSortQuality": "能力",
+  "youthSquadTopProspectsLegend": "按球探评估潜力排名前 3 的新星",
+  "youthSquadTopProspectTip": "顶尖新星,潜力 {stars}/5(球探评估)"
 }

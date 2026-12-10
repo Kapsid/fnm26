@@ -23152,4 +23152,19 @@ class AppLocalizationsRo extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out nu poate participa, având meciuri proprii în săptămânile turneului. $added, invitat la $cup în locul său.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'Post';
+
+  @override
+  String get youthSquadSortQuality => 'Calitate';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      'Primele 3 talente după potențialul estimat';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Mare talent, potențial $stars/5 (estimarea scoutului)';
+  }
 }

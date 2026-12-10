@@ -5743,5 +5743,9 @@
   "tourGuestTag": "INVITAT",
   "tourLegendGuests": "INVITAT: invitat din altă confederație",
   "msgSaCupGuestSwapTitle": "{cup}: lista invitaților se schimbă",
-  "msgSaCupGuestSwapBody": "{out} nu poate participa, având meciuri proprii în săptămânile turneului. {added}, invitat la {cup} în locul său."
+  "msgSaCupGuestSwapBody": "{out} nu poate participa, având meciuri proprii în săptămânile turneului. {added}, invitat la {cup} în locul său.",
+  "youthSquadSortPosition": "Post",
+  "youthSquadSortQuality": "Calitate",
+  "youthSquadTopProspectsLegend": "Primele 3 talente după potențialul estimat",
+  "youthSquadTopProspectTip": "Mare talent, potențial {stars}/5 (estimarea scoutului)"
 }

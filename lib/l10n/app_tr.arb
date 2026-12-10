@@ -5743,5 +5743,9 @@
   "tourGuestTag": "DAVETLİ",
   "tourLegendGuests": "DAVETLİ: başka bir konfederasyondan davet edildi",
   "msgSaCupGuestSwapTitle": "{cup}: davetli listesi değişiyor",
-  "msgSaCupGuestSwapBody": "{out}, turnuva haftalarında kendi maçları olduğu için katılamıyor. Yerine {cup} için davet edilen: {added}."
+  "msgSaCupGuestSwapBody": "{out}, turnuva haftalarında kendi maçları olduğu için katılamıyor. Yerine {cup} için davet edilen: {added}.",
+  "youthSquadSortPosition": "Mevki",
+  "youthSquadSortQuality": "Kalite",
+  "youthSquadTopProspectsLegend": "Tahmini potansiyele göre en iyi 3 genç",
+  "youthSquadTopProspectTip": "En iyi genç, potansiyel {stars}/5 (gözlemci tahmini)"
 }

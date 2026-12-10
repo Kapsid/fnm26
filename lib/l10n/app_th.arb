@@ -5743,5 +5743,9 @@
   "tourGuestTag": "รับเชิญ",
   "tourLegendGuests": "รับเชิญ: ได้รับเชิญจากสมาพันธ์อื่น",
   "msgSaCupGuestSwapTitle": "{cup}: รายชื่อทีมรับเชิญเปลี่ยน",
-  "msgSaCupGuestSwapBody": "{out} เข้าร่วมไม่ได้ เพราะมีนัดของตัวเองในช่วงสัปดาห์การแข่งขัน {added} ได้รับเชิญเข้าร่วม {cup} แทน"
+  "msgSaCupGuestSwapBody": "{out} เข้าร่วมไม่ได้ เพราะมีนัดของตัวเองในช่วงสัปดาห์การแข่งขัน {added} ได้รับเชิญเข้าร่วม {cup} แทน",
+  "youthSquadSortPosition": "ตำแหน่ง",
+  "youthSquadSortQuality": "คุณภาพ",
+  "youthSquadTopProspectsLegend": "3 ดาวรุ่งสูงสุดตามศักยภาพที่ประเมิน",
+  "youthSquadTopProspectTip": "ดาวรุ่งระดับท็อป ศักยภาพ {stars}/5 (การประเมินของแมวมอง)"
 }

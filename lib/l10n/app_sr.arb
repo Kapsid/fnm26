@@ -5743,5 +5743,9 @@
   "tourGuestTag": "ГОСТ",
   "tourLegendGuests": "ГОСТ: позван из друге конфедерације",
   "msgSaCupGuestSwapTitle": "{cup}: мења се списак гостију",
-  "msgSaCupGuestSwapBody": "{out} не може да учествује, има своје утакмице у недељама турнира. {added} позван на {cup} уместо њега."
+  "msgSaCupGuestSwapBody": "{out} не може да учествује, има своје утакмице у недељама турнира. {added} позван на {cup} уместо њега.",
+  "youthSquadSortPosition": "Pozicija",
+  "youthSquadSortQuality": "Kvalitet",
+  "youthSquadTopProspectsLegend": "3 najveća talenta po procenjenom potencijalu",
+  "youthSquadTopProspectTip": "Veliki talenat, potencijal {stars}/5 (procena skauta)"
 }

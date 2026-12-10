@@ -23076,4 +23076,19 @@ class AppLocalizationsSr extends AppLocalizations {
   String msgSaCupGuestSwapBody(String out, String added, String cup) {
     return '$out не може да учествује, има своје утакмице у недељама турнира. $added позван на $cup уместо њега.';
   }
+
+  @override
+  String get youthSquadSortPosition => 'Pozicija';
+
+  @override
+  String get youthSquadSortQuality => 'Kvalitet';
+
+  @override
+  String get youthSquadTopProspectsLegend =>
+      '3 najveća talenta po procenjenom potencijalu';
+
+  @override
+  String youthSquadTopProspectTip(int stars) {
+    return 'Veliki talenat, potencijal $stars/5 (procena skauta)';
+  }
 }

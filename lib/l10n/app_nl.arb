@@ -5743,5 +5743,9 @@
   "tourGuestTag": "GAST",
   "tourLegendGuests": "GAST: uitgenodigd uit een andere confederatie",
   "msgSaCupGuestSwapTitle": "{cup}: de gastenlijst verandert",
-  "msgSaCupGuestSwapBody": "{out} kan niet meedoen, met eigen wedstrijden in de weken van het toernooi. {added} in plaats daarvan uitgenodigd voor de {cup}."
+  "msgSaCupGuestSwapBody": "{out} kan niet meedoen, met eigen wedstrijden in de weken van het toernooi. {added} in plaats daarvan uitgenodigd voor de {cup}.",
+  "youthSquadSortPosition": "Positie",
+  "youthSquadSortQuality": "Kwaliteit",
+  "youthSquadTopProspectsLegend": "Top 3-talenten op ingeschat potentieel",
+  "youthSquadTopProspectTip": "Toptalent, potentieel {stars}/5 (inschatting scout)"
 }

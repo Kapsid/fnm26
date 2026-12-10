@@ -5743,5 +5743,9 @@
   "tourGuestTag": "초청",
   "tourLegendGuests": "초청: 다른 대륙 연맹에서 초청",
   "msgSaCupGuestSwapTitle": "{cup}: 초청국 변경",
-  "msgSaCupGuestSwapBody": "{out}은(는) 대회 기간에 자체 경기가 있어 참가할 수 없습니다. 대신 {added}이(가) {cup}에 초청되었습니다."
+  "msgSaCupGuestSwapBody": "{out}은(는) 대회 기간에 자체 경기가 있어 참가할 수 없습니다. 대신 {added}이(가) {cup}에 초청되었습니다.",
+  "youthSquadSortPosition": "포지션",
+  "youthSquadSortQuality": "능력",
+  "youthSquadTopProspectsLegend": "스카우트 평가 잠재력 기준 상위 3명 유망주",
+  "youthSquadTopProspectTip": "최고 유망주, 잠재력 {stars}/5 (스카우트 평가)"
 }
