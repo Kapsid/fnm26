@@ -5737,5 +5737,11 @@
   "absenceTapForDetails": "Touchez pour les détails",
   "hubBanHowAccumulation": "a reçu un troisième carton jaune ({competition})",
   "hubBanHowAccumulationPlain": "a reçu un troisième carton jaune",
-  "hubBanBodyReason": "{name} {how} et est suspendu pour {matches, plural, =1{un match} other{{matches} matchs}}."
+  "hubBanBodyReason": "{name} {how} et est suspendu pour {matches, plural, =1{un match} other{{matches} matchs}}.",
+  "msgSaCupNextTitle": "{cup} {year} : {count} nations",
+  "msgSaCupNextBody": "La {cup} se joue en {host} à partir du {opener} : les {members} nations de la confédération et {guests} invités, en {groups} groupes de quatre, les deux premiers de chaque groupe en quarts de finale. Le tirage a lieu le {draw}. Invités : {list}.",
+  "tourGuestTag": "INVITÉ",
+  "tourLegendGuests": "INVITÉ : invité d’une autre confédération",
+  "msgSaCupGuestSwapTitle": "{cup} : la liste des invités change",
+  "msgSaCupGuestSwapBody": "{out} ne peut pas participer, avec ses propres matchs pendant la compétition. {added} invité à la {cup} à sa place."
 }

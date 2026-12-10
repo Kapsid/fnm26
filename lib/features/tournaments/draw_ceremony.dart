@@ -11,6 +11,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/nation_label.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
@@ -47,8 +48,13 @@ class DrawCeremony extends StatefulWidget {
     this.landscape = false,
     this.placeholders = const {},
     this.placeholderSeeds = const {},
+    this.guestIds = const {},
     super.key,
   });
+
+  /// Invited guests of another confederation's championship (the South
+  /// America Cup's, see `SouthAmericaCup`): tagged in the groups.
+  final Set<int> guestIds;
 
   /// The nations still in each placeholder's path, by its id, as their
   /// codes: the group shows the letter and their flags ("D 🏳/🏳/🏳/🏳").
@@ -310,6 +316,7 @@ class DrawCeremonyState extends State<DrawCeremony> {
       code: _code,
       name: _name,
       seeds: _seeds,
+      guestIds: widget.guestIds,
     );
   }
 
@@ -831,9 +838,11 @@ class _GroupCard extends StatelessWidget {
     required this.code,
     required this.name,
     required this.seeds,
+    this.guestIds = const {},
   });
 
   final List<String>? Function(int) seeds;
+  final Set<int> guestIds;
   final int? careerId;
   final String title;
   final int slots;
@@ -913,6 +922,7 @@ class _GroupCard extends StatelessWidget {
                 ),
               },
             ),
+            if (guestIds.contains(nationId)) const GuestTag(),
           ],
         ),
       ),

@@ -22574,4 +22574,39 @@ class AppLocalizationsId extends AppLocalizations {
     );
     return '$name $how dan diskors $_temp0.';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count negara';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup dimainkan di $host mulai $opener: $members negara konfederasi dan $guests tamu undangan, dalam $groups grup berisi empat, dua teratas tiap grup ke perempat final. Undian dilakukan pada $draw. Diundang: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'TAMU';
+
+  @override
+  String get tourLegendGuests => 'TAMU: diundang dari konfederasi lain';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: daftar tamu berubah';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out tidak bisa ikut karena punya pertandingan sendiri pada pekan-pekan turnamen. $added diundang ke $cup sebagai gantinya.';
+  }
 }

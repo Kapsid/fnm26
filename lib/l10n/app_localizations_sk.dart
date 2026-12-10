@@ -23099,4 +23099,39 @@ class AppLocalizationsSk extends AppLocalizations {
     );
     return '$name $how a má stop na $_temp0.';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count reprezentácií';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup sa hrá v $host od $opener: $members reprezentácií konfederácie a $guests pozvaných hostí, v $groups skupinách po štyroch, prví dvaja z každej do štvrťfinále. Žreb bude $draw. Pozvaní: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'HOSŤ';
+
+  @override
+  String get tourLegendGuests => 'HOSŤ: pozvaný z inej konfederácie';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: zmena zoznamu hostí';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out sa nemôže zúčastniť, v týždňoch turnaja hrá vlastné zápasy. $added pozvaný na $cup namiesto neho.';
+  }
 }

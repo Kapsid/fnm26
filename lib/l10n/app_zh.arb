@@ -5737,5 +5737,11 @@
   "absenceTapForDetails": "点击查看详情",
   "hubBanHowAccumulation": "累计第三张黄牌（{competition}）",
   "hubBanHowAccumulationPlain": "累计第三张黄牌",
-  "hubBanBodyReason": "{name}{how}，停赛{matches, plural, =1{一场} other{{matches}场}}。"
+  "hubBanBodyReason": "{name}{how}，停赛{matches, plural, =1{一场} other{{matches}场}}。",
+  "msgSaCupNextTitle": "{cup} {year}：{count}支球队",
+  "msgSaCupNextBody": "{cup}自{opener}起在{host}举行：本洲联合会{members}支球队与{guests}支受邀球队，分为{groups}个四队小组，各组前两名晋级四分之一决赛。抽签日期：{draw}。受邀球队：{list}。",
+  "tourGuestTag": "受邀",
+  "tourLegendGuests": "受邀：来自其他洲际联合会的邀请球队",
+  "msgSaCupGuestSwapTitle": "{cup}：受邀名单变更",
+  "msgSaCupGuestSwapBody": "{out}在赛事期间有自己的比赛，无法参赛。{added}替补受邀参加{cup}。"
 }

@@ -22709,4 +22709,40 @@ class AppLocalizationsFil extends AppLocalizations {
     );
     return 'Si $name $how at suspendido sa $_temp0.';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count bansa';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return 'Lalaruin ang $cup sa $host simula $opener: ang $members bansa ng kompederasyon at $guests inimbitahang panauhin, sa $groups grupo na tig-apat, ang nangungunang dalawa ng bawat grupo ay papasok sa quarter-finals. Ang draw ay sa $draw. Inimbitahan: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'PANAUHIN';
+
+  @override
+  String get tourLegendGuests =>
+      'PANAUHIN: inimbitahan mula sa ibang kompederasyon';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: nagbago ang listahan ng panauhin';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return 'Hindi makalalahok ang $out dahil may sarili itong mga laro sa mga linggo ng torneo. Inimbitahan sa $cup ang $added bilang kapalit.';
+  }
 }

@@ -5737,5 +5737,11 @@
   "absenceTapForDetails": "विवरण के लिए टैप करें",
   "hubBanHowAccumulation": "को तीसरा येलो कार्ड मिला ({competition})",
   "hubBanHowAccumulationPlain": "को तीसरा येलो कार्ड मिला",
-  "hubBanBodyReason": "{name} {how} और {matches, plural, =1{एक मैच} other{{matches} मैचों}} के लिए प्रतिबंधित है।"
+  "hubBanBodyReason": "{name} {how} और {matches, plural, =1{एक मैच} other{{matches} मैचों}} के लिए प्रतिबंधित है।",
+  "msgSaCupNextTitle": "{cup} {year}: {count} राष्ट्र",
+  "msgSaCupNextBody": "{cup} {opener} से {host} में खेला जाएगा: परिसंघ के {members} राष्ट्र और {guests} आमंत्रित मेहमान, चार-चार टीमों के {groups} समूहों में, हर समूह की शीर्ष दो टीमें क्वार्टर फ़ाइनल में। ड्रॉ {draw} को होगा। आमंत्रित: {list}।",
+  "tourGuestTag": "अतिथि",
+  "tourLegendGuests": "अतिथि: दूसरे परिसंघ से आमंत्रित",
+  "msgSaCupGuestSwapTitle": "{cup}: मेहमानों की सूची बदली",
+  "msgSaCupGuestSwapBody": "{out} भाग नहीं ले सकता, टूर्नामेंट के हफ़्तों में उसके अपने मैच हैं। उसकी जगह {added} को {cup} में आमंत्रित किया गया।"
 }

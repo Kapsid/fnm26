@@ -99,29 +99,156 @@ extension SeasonSouthAmericaCup on SeasonService {
       round: 'CGROUP',
       spaced: await _spacedFinals(careerId),
     );
+    // A guest the announcement named but a campaign drawn since has tied
+    // up in the cup's weeks (a qualifying group's June dates) is replaced
+    // in the draw; the inbox says who and by whom, so the guest list the
+    // manager was given stays the true one.
+    final announced = await SouthAmericaCup.announcedGuests(
+      _comp,
+      careerId,
+      cycle,
+    );
+    if (announced == null || announced.isEmpty) return;
+    final drawn = SouthAmericaCup.guestsIn(
+      field.ids,
+      (id) => nations[id]?.confederation,
+    );
+    final out = [
+      for (final g in announced)
+        if (!drawn.contains(g)) g,
+    ];
+    final added = [
+      for (final g in field.ids)
+        if (drawn.contains(g) && !announced.contains(g)) g,
+    ];
+    if (out.isEmpty || added.isEmpty) return;
+    String name(int id) => nations[id]?.name ?? _l.msgANation;
+    await _comp.addTextMessage(
+      l: _l,
+      careerId: careerId,
+      dedupKey: 'saCupSwap:$cycle',
+      category: 'draw',
+      title: MsgText(MsgKey.msgSaCupGuestSwapTitle, [MsgComp(cont.name)]),
+      body: MsgText(MsgKey.msgSaCupGuestSwapBody, [
+        MsgJoin([for (final g in out) name(g)], separator: ', '),
+        MsgJoin([for (final g in added) name(g)], separator: ', '),
+        MsgComp(cont.name),
+      ]),
+      year: career.inGameDate.year,
+    );
   }
 
-  /// The South America Cup's field for [career]'s cycle, in draw order, and
-  /// its group size: the members and the invited guests (see
-  /// [SouthAmericaCup.guests]), [SouthAmericaCup.size] in groups of four.
-  /// Should the world not have the sides to fill it (a custom world), the
-  /// members alone, in the old groups of five when there are ten of them.
-  /// Null when the confederation has too few sides for a cup at all.
-  Future<({List<int> ids, int perGroup})?> _southAmericaCupField({
-    required Career career,
-    required Map<int, Nation> nations,
-    required Map<int, int> rankById,
-    required List<int> hosts,
-  }) async {
+  /// Announces the South America Cup of [careerId]'s cycle (see
+  /// [SouthAmericaCup]) once, well before its draw: its invited guests are
+  /// chosen here, off the ranking the cycle opened on, and recorded
+  /// ([SouthAmericaCup.guestsKind]) so the draw on 15 April invites the
+  /// sides the inbox named; the manager hears its format, dates, hosts and
+  /// guests. Nothing for a cycle without the mark, nor once its draw day is
+  /// reached (a save that comes to it late is drawn at once, as before).
+  Future<void> _announceSouthAmericaCup(int careerId) async {
+    final career = await _careers.byId(careerId);
+    if (career == null) return;
     const conf = SouthAmericaCup.confederation;
     final cycle = career.cyclePointer;
     final wcYear = SeasonService.finalsYear(cycle);
+    if (!career.inGameDate.isBefore(SouthAmericaCup.drawDay(wcYear))) return;
+    if (!await SouthAmericaCup.isOn(_comp, careerId, cycle)) return;
+    if (await SouthAmericaCup.announcedGuests(_comp, careerId, cycle) != null) {
+      return;
+    }
+    if (await _comp.hasTournament(
+      careerId,
+      CompetitionKind.continentalFinals,
+      confederation: conf,
+    )) {
+      return;
+    }
+    final cont = ContinentalCups.byConfederation[conf];
+    if (cont == null) return;
+    final nations = await _nationsById(careerId);
+    // The ranking the cycle opened on: read, never recomputed, so the
+    // announcement moves nothing the world simulation reads.
+    final seed = await _ref
+        .read(seedRankingRepositoryProvider)
+        .forCycle(careerId, cycle);
+    final rankById = {
+      for (final n in nations.values) n.id: seed[n.id] ?? n.ranking,
+    };
+    final members = _southAmericaCupMembers(nations, rankById);
+    if (members.length < 4) return;
+    final guests = await _southAmericaCupGuests(
+      career: career,
+      nations: nations,
+      rankById: rankById,
+      memberCount: members.length,
+    );
+    await _comp.markDrawWatched(
+      careerId,
+      cycle,
+      SouthAmericaCup.guestsKind(cycle, guests),
+    );
+    final hosts = WorldCupHosts.continentalHostsFor(
+      confederation: conf,
+      cycle: cycle,
+      seed: career.rngSeed,
+      nations: nations.values.toList(),
+    );
+    // A world without the sides to fill the field (a custom world) plays
+    // the members alone, as before: nothing new to announce.
+    if (members.length + guests.length != SouthAmericaCup.size) return;
+    String name(int id) => nations[id]?.name ?? _l.msgANation;
+    final hostPart = hosts.isEmpty
+        ? _l.msgAHostNation
+        : MsgJoin([for (final h in hosts) name(h)], separator: ' & ');
+    await _comp.addTextMessage(
+      l: _l,
+      careerId: careerId,
+      dedupKey: 'saCupNext:$cycle',
+      category: 'draw',
+      title: MsgText(MsgKey.msgSaCupNextTitle, [
+        MsgComp(cont.name),
+        wcYear - 2,
+        SouthAmericaCup.size,
+      ]),
+      body: MsgText(MsgKey.msgSaCupNextBody, [
+        MsgComp(cont.name),
+        hostPart,
+        MsgDate(SouthAmericaCup.opener(wcYear)),
+        members.length,
+        guests.length,
+        SouthAmericaCup.groupCount,
+        MsgDate(SouthAmericaCup.drawDay(wcYear)),
+        MsgJoin([for (final g in guests) name(g)], separator: ', '),
+      ]),
+      year: career.inGameDate.year,
+    );
+  }
+
+  /// The confederation's members, best ranked first by [rankById].
+  List<Nation> _southAmericaCupMembers(
+    Map<int, Nation> nations,
+    Map<int, int> rankById,
+  ) {
     int rankOf(Nation n) => rankById[n.id] ?? n.ranking;
-    final members = [
+    return [
       for (final n in nations.values)
-        if (n.confederation == conf) n,
+        if (n.confederation == SouthAmericaCup.confederation) n,
     ]..sort((a, b) => rankOf(a).compareTo(rankOf(b)));
-    if (members.length < 4) return null;
+  }
+
+  /// The guests to invite to [career]'s cycle's cup (see
+  /// [SouthAmericaCup.guests]): [keep] first (the guests the announcement
+  /// named that are still free), then as many more as the field needs.
+  Future<List<int>> _southAmericaCupGuests({
+    required Career career,
+    required Map<int, Nation> nations,
+    required Map<int, int> rankById,
+    required int memberCount,
+    List<int> keep = const [],
+  }) async {
+    final cycle = career.cyclePointer;
+    final wcYear = SeasonService.finalsYear(cycle);
+    final count = SouthAmericaCup.guestCount(memberCount);
     final span = SouthAmericaCup.busySpan(wcYear);
     final busy = <int>{
       for (final f in await _comp.fixturesBetween(
@@ -130,20 +257,67 @@ extension SeasonSouthAmericaCup on SeasonService {
         span.until,
       )) ...[f.homeNationId, f.awayNationId],
     };
+    final kept = [
+      for (final id in keep)
+        if (!busy.contains(id) &&
+            id != career.nationId &&
+            nations[id] != null &&
+            nations[id]!.confederation != SouthAmericaCup.confederation)
+          id,
+    ].take(count).toList();
+    if (kept.length == count) return kept;
     final biennial = await ContinentalBiennial.isOn(_comp, career.id, cycle);
-    final guests = SouthAmericaCup.guests(
+    final more = SouthAmericaCup.guests(
       candidates: [
         for (final n in nations.values)
-          (id: n.id, confederation: n.confederation, rank: rankOf(n)),
+          (
+            id: n.id,
+            confederation: n.confederation,
+            rank: rankById[n.id] ?? n.ranking,
+          ),
       ],
       allowedConfederations: SouthAmericaCup.guestConfederations(
         wcYear,
         biennial: biennial,
       ),
       busy: busy,
-      excluded: {career.nationId},
-      count: SouthAmericaCup.guestCount(members.length),
+      excluded: {career.nationId, ...kept},
+      count: count - kept.length,
       seed: career.rngSeed ^ (cycle * 0x3C1) ^ 0x5A0C,
+    );
+    return [...kept, ...more];
+  }
+
+  /// The South America Cup's field for [career]'s cycle, in draw order, and
+  /// its group size: the members and the invited guests,
+  /// [SouthAmericaCup.size] in groups of four. The guests are the ones its
+  /// announcement named ([SouthAmericaCup.announcedGuests]), any of them
+  /// since tied up in the cup's weeks replaced from the same pool; an
+  /// edition never announced (a save that reached the draw day first)
+  /// chooses them now (see [SouthAmericaCup.guests]). Only a world without
+  /// the sides to fill it (a custom world) plays the members alone, in the
+  /// old groups of five when there are ten of them. Null when the
+  /// confederation has too few sides for a cup at all.
+  Future<({List<int> ids, int perGroup})?> _southAmericaCupField({
+    required Career career,
+    required Map<int, Nation> nations,
+    required Map<int, int> rankById,
+    required List<int> hosts,
+  }) async {
+    const conf = SouthAmericaCup.confederation;
+    final members = _southAmericaCupMembers(nations, rankById);
+    if (members.length < 4) return null;
+    final announced = await SouthAmericaCup.announcedGuests(
+      _comp,
+      career.id,
+      career.cyclePointer,
+    );
+    final guests = await _southAmericaCupGuests(
+      career: career,
+      nations: nations,
+      rankById: rankById,
+      memberCount: members.length,
+      keep: announced ?? const [],
     );
     final field = SouthAmericaCup.field(
       hosts: hosts,
@@ -153,7 +327,7 @@ extension SeasonSouthAmericaCup on SeasonService {
     if (field.length == SouthAmericaCup.size) {
       return (ids: field, perGroup: SouthAmericaCup.groupSize);
     }
-    // Short of guests: the members alone, as before.
+    // A world without the sides: the members alone, as before.
     final legacy = ContinentalCups.byConfederation[conf]!;
     final own = SouthAmericaCup.field(
       hosts: hosts,

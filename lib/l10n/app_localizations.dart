@@ -34701,6 +34701,51 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} {how} and is banned for {matches, plural, =1{one match} other{{matches} matches}}.'**
   String hubBanBodyReason(String name, String how, int matches);
+
+  /// Inbox: the next South America Cup announced, title (cup name, its year, the number of teams).
+  ///
+  /// In en, this message translates to:
+  /// **'{cup} {year}: {count} nations'**
+  String msgSaCupNextTitle(String cup, int year, int count);
+
+  /// Inbox: the next South America Cup announced, body: its hosts, opening day, format, draw day and invited guest nations.
+  ///
+  /// In en, this message translates to:
+  /// **'The {cup} is played in {host} from {opener}: the {members} nations of the confederation and {guests} invited guests, in {groups} groups of four, the top two of each into the quarter-finals. The draw is made on {draw}. Invited: {list}.'**
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  );
+
+  /// Short tag beside a nation invited to another confederation's championship (a guest), in tables and draws. Keep it very short.
+  ///
+  /// In en, this message translates to:
+  /// **'GUEST'**
+  String get tourGuestTag;
+
+  /// Table legend line explaining the guest tag.
+  ///
+  /// In en, this message translates to:
+  /// **'GUEST: invited from another confederation'**
+  String get tourLegendGuests;
+
+  /// Inbox: an invited guest of the South America Cup had to be replaced before the draw, title.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup}: the guest list changes'**
+  String msgSaCupGuestSwapTitle(String cup);
+
+  /// Inbox: the guest(s) who cannot take part (out), the side(s) invited instead (added), and the cup.
+  ///
+  /// In en, this message translates to:
+  /// **'{out} cannot take part, with fixtures of their own in the cup’s weeks. {added} invited to the {cup} in their place.'**
+  String msgSaCupGuestSwapBody(String out, String added, String cup);
 }
 
 class _AppLocalizationsDelegate

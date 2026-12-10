@@ -5737,5 +5737,11 @@
   "absenceTapForDetails": "Dodirnite za pojedinosti",
   "hubBanHowAccumulation": "dobio je treći žuti karton ({competition})",
   "hubBanHowAccumulationPlain": "dobio je treći žuti karton",
-  "hubBanBodyReason": "{name} {how} i kažnjen je na {matches, plural, one{{matches} utakmicu} few{{matches} utakmice} other{{matches} utakmica}}."
+  "hubBanBodyReason": "{name} {how} i kažnjen je na {matches, plural, one{{matches} utakmicu} few{{matches} utakmice} other{{matches} utakmica}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} reprezentacija",
+  "msgSaCupNextBody": "{cup} igra se u {host} od {opener}: {members} reprezentacija konfederacije i {guests} pozvanih gostiju, u {groups} skupine po četiri, prve dvije iz svake u četvrtfinale. Ždrijeb je {draw}. Pozvani: {list}.",
+  "tourGuestTag": "GOST",
+  "tourLegendGuests": "GOST: pozvan iz druge konfederacije",
+  "msgSaCupGuestSwapTitle": "{cup}: mijenja se popis gostiju",
+  "msgSaCupGuestSwapBody": "{out} ne može sudjelovati, ima vlastite utakmice u tjednima turnira. {added} pozvan na {cup} umjesto njega."
 }

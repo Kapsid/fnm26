@@ -5737,5 +5737,11 @@
   "absenceTapForDetails": "Klepnutím zobrazíte podrobnosti",
   "hubBanHowAccumulation": "dostal třetí žlutou kartu ({competition})",
   "hubBanHowAccumulationPlain": "dostal třetí žlutou kartu",
-  "hubBanBodyReason": "{name} {how} a má stop na {matches, plural, =1{jeden zápas} few{{matches} zápasy} other{{matches} zápasů}}."
+  "hubBanBodyReason": "{name} {how} a má stop na {matches, plural, =1{jeden zápas} few{{matches} zápasy} other{{matches} zápasů}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} reprezentací",
+  "msgSaCupNextBody": "{cup} se hraje v {host} od {opener}: {members} reprezentací konfederace a {guests} pozvaných hostů, ve {groups} skupinách po čtyřech, první dva z každé do čtvrtfinále. Los proběhne {draw}. Pozváni: {list}.",
+  "tourGuestTag": "HOST",
+  "tourLegendGuests": "HOST: pozván z jiné konfederace",
+  "msgSaCupGuestSwapTitle": "{cup}: změna seznamu hostů",
+  "msgSaCupGuestSwapBody": "{out} se nemůže zúčastnit, v týdnech turnaje hraje vlastní zápasy. {added} pozván na {cup} místo něj."
 }

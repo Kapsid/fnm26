@@ -5737,5 +5737,11 @@
   "absenceTapForDetails": "Chạm để xem chi tiết",
   "hubBanHowAccumulation": "nhận thẻ vàng thứ ba ({competition})",
   "hubBanHowAccumulationPlain": "nhận thẻ vàng thứ ba",
-  "hubBanBodyReason": "{name} {how} và bị treo giò {matches, plural, =1{một trận} other{{matches} trận}}."
+  "hubBanBodyReason": "{name} {how} và bị treo giò {matches, plural, =1{một trận} other{{matches} trận}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} đội tuyển",
+  "msgSaCupNextBody": "{cup} diễn ra tại {host} từ {opener}: {members} đội tuyển của liên đoàn và {guests} khách mời, chia thành {groups} bảng bốn đội, hai đội đầu mỗi bảng vào tứ kết. Lễ bốc thăm vào {draw}. Khách mời: {list}.",
+  "tourGuestTag": "KHÁCH",
+  "tourLegendGuests": "KHÁCH: được mời từ liên đoàn châu lục khác",
+  "msgSaCupGuestSwapTitle": "{cup}: danh sách khách mời thay đổi",
+  "msgSaCupGuestSwapBody": "{out} không thể tham dự vì có trận đấu riêng trong các tuần diễn ra giải. {added} được mời dự {cup} thay thế."
 }

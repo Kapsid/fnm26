@@ -23117,4 +23117,39 @@ class AppLocalizationsRo extends AppLocalizations {
     );
     return '$name $how și este suspendat $_temp0.';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count naționale';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup se joacă în $host începând cu $opener: cele $members naționale ale confederației și $guests invitați, în $groups grupe de câte patru, primele două din fiecare grupă în sferturi. Tragerea la sorți are loc pe $draw. Invitați: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'INVITAT';
+
+  @override
+  String get tourLegendGuests => 'INVITAT: invitat din altă confederație';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: lista invitaților se schimbă';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out nu poate participa, având meciuri proprii în săptămânile turneului. $added, invitat la $cup în locul său.';
+  }
 }

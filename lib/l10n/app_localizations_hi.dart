@@ -22567,4 +22567,39 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$name $how और $_temp0 के लिए प्रतिबंधित है।';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count राष्ट्र';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup $opener से $host में खेला जाएगा: परिसंघ के $members राष्ट्र और $guests आमंत्रित मेहमान, चार-चार टीमों के $groups समूहों में, हर समूह की शीर्ष दो टीमें क्वार्टर फ़ाइनल में। ड्रॉ $draw को होगा। आमंत्रित: $list।';
+  }
+
+  @override
+  String get tourGuestTag => 'अतिथि';
+
+  @override
+  String get tourLegendGuests => 'अतिथि: दूसरे परिसंघ से आमंत्रित';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: मेहमानों की सूची बदली';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out भाग नहीं ले सकता, टूर्नामेंट के हफ़्तों में उसके अपने मैच हैं। उसकी जगह $added को $cup में आमंत्रित किया गया।';
+  }
 }

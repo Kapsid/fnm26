@@ -5737,5 +5737,11 @@
   "absenceTapForDetails": "I-tap para sa detalye",
   "hubBanHowAccumulation": "ay nakatanggap ng ikatlong dilaw na card ({competition})",
   "hubBanHowAccumulationPlain": "ay nakatanggap ng ikatlong dilaw na card",
-  "hubBanBodyReason": "Si {name} {how} at suspendido sa {matches, plural, =1{isang laro} other{{matches} laro}}."
+  "hubBanBodyReason": "Si {name} {how} at suspendido sa {matches, plural, =1{isang laro} other{{matches} laro}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} bansa",
+  "msgSaCupNextBody": "Lalaruin ang {cup} sa {host} simula {opener}: ang {members} bansa ng kompederasyon at {guests} inimbitahang panauhin, sa {groups} grupo na tig-apat, ang nangungunang dalawa ng bawat grupo ay papasok sa quarter-finals. Ang draw ay sa {draw}. Inimbitahan: {list}.",
+  "tourGuestTag": "PANAUHIN",
+  "tourLegendGuests": "PANAUHIN: inimbitahan mula sa ibang kompederasyon",
+  "msgSaCupGuestSwapTitle": "{cup}: nagbago ang listahan ng panauhin",
+  "msgSaCupGuestSwapBody": "Hindi makalalahok ang {out} dahil may sarili itong mga laro sa mga linggo ng torneo. Inimbitahan sa {cup} ang {added} bilang kapalit."
 }

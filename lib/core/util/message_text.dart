@@ -438,6 +438,10 @@ enum MsgKey {
   msgYouthGraduatesBody,
   msgYouthDebutTitle,
   msgYouthDebutBody,
+  msgSaCupNextTitle,
+  msgSaCupNextBody,
+  msgSaCupGuestSwapTitle,
+  msgSaCupGuestSwapBody,
 }
 
 /// The words for one [MsgText], in the language of [l].
@@ -468,6 +472,19 @@ String renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.msgWcQualDrawBody => l.msgWcQualDrawBody,
     MsgKey.msgContFinalsDrawTitle => l.msgContFinalsDrawTitle(s(0)),
     MsgKey.msgContFinalsDrawBody => l.msgContFinalsDrawBody(s(0)),
+    MsgKey.msgSaCupNextTitle => l.msgSaCupNextTitle(s(0), n(1), n(2)),
+    MsgKey.msgSaCupGuestSwapTitle => l.msgSaCupGuestSwapTitle(s(0)),
+    MsgKey.msgSaCupGuestSwapBody => l.msgSaCupGuestSwapBody(s(0), s(1), s(2)),
+    MsgKey.msgSaCupNextBody => l.msgSaCupNextBody(
+      s(0),
+      s(1),
+      s(2),
+      n(3),
+      n(4),
+      n(5),
+      s(6),
+      s(7),
+    ),
     MsgKey.msgWcFinalsDrawTitle => l.msgWcFinalsDrawTitle,
     MsgKey.msgWcFinalsDrawBody => l.msgWcFinalsDrawBody(n(0)),
     MsgKey.msgQualWcTitle1 => l.msgQualWcTitle1,

@@ -5737,5 +5737,11 @@
   "absenceTapForDetails": "タップで詳細",
   "hubBanHowAccumulation": "3枚目の警告を受けた（{competition}）",
   "hubBanHowAccumulationPlain": "3枚目の警告を受けた",
-  "hubBanBodyReason": "{name}は{how}ため、{matches, plural, =1{1試合} other{{matches}試合}}の出場停止。"
+  "hubBanBodyReason": "{name}は{how}ため、{matches, plural, =1{1試合} other{{matches}試合}}の出場停止。",
+  "msgSaCupNextTitle": "{cup} {year}：{count}か国",
+  "msgSaCupNextBody": "{cup}は{opener}から{host}で開催：連盟の{members}か国と招待国{guests}か国が4チームずつ{groups}組に分かれ、各組上位2チームが準々決勝へ。抽選は{draw}。招待国：{list}。",
+  "tourGuestTag": "招待",
+  "tourLegendGuests": "招待：他の大陸連盟から招待",
+  "msgSaCupGuestSwapTitle": "{cup}：招待国が変更",
+  "msgSaCupGuestSwapBody": "{out}は大会期間中に自国の試合があるため参加できません。代わりに{added}が{cup}に招待されました。"
 }

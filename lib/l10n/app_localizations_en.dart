@@ -22704,4 +22704,39 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$name $how and is banned for $_temp0.';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count nations';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return 'The $cup is played in $host from $opener: the $members nations of the confederation and $guests invited guests, in $groups groups of four, the top two of each into the quarter-finals. The draw is made on $draw. Invited: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'GUEST';
+
+  @override
+  String get tourLegendGuests => 'GUEST: invited from another confederation';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: the guest list changes';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out cannot take part, with fixtures of their own in the cup’s weeks. $added invited to the $cup in their place.';
+  }
 }

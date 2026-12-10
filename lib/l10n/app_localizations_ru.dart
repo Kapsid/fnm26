@@ -22958,4 +22958,39 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$name $how и дисквалифицирован на $_temp0.';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count сборных';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup пройдёт в $host с $opener: $members сборных конфедерации и $guests приглашённых гостей, $groups группы по четыре команды, по две лучших из каждой выходят в четвертьфинал. Жеребьёвка: $draw. Приглашены: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'ГОСТЬ';
+
+  @override
+  String get tourLegendGuests => 'ГОСТЬ: приглашён из другой конфедерации';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: список гостей меняется';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out не может принять участие: у сборной свои матчи в дни турнира. Вместо неё на $cup приглашены: $added.';
+  }
 }

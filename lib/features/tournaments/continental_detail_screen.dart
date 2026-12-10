@@ -315,6 +315,7 @@ List<Widget> _continentalTabViews(
           thirdsQualify: copa
               ? 0
               : WorldCupFinals.bestThirdsFor(data.groups.length),
+          guestIds: data.guestIds,
           code: code,
           name: name,
           grid: grid,
@@ -731,6 +732,7 @@ class _ContFinalsGroups extends StatefulWidget {
     required this.code,
     required this.name,
     this.grid = false,
+    this.guestIds = const {},
   });
 
   final int careerId;
@@ -740,6 +742,10 @@ class _ContFinalsGroups extends StatefulWidget {
   final int directCount;
   final int? contentionPos;
   final int thirdsQualify;
+
+  /// The invited guests (see [ContinentalData.guestIds]): tagged in the
+  /// tables, with a line on them under the key.
+  final Set<int> guestIds;
   final String Function(int) code;
   final String Function(int) name;
 
@@ -822,6 +828,7 @@ class _ContFinalsGroupsState extends State<_ContFinalsGroups> {
               confederation: Confederation.europe,
             ),
             {AppColors.positive},
+            note: widget.guestIds.isEmpty ? null : l.tourLegendGuests,
           ),
         ),
         if (widget.grid) ...[
@@ -897,6 +904,7 @@ class _ContFinalsGroupsState extends State<_ContFinalsGroups> {
                       ),
                     ),
                   ),
+                  if (widget.guestIds.contains(s.nationId)) const GuestTag(),
                 ],
               ),
             ),

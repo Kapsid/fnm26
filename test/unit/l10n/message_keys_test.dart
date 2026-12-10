@@ -26,7 +26,7 @@ void main() {
   // Enough arguments for the widest string, and ints — which read as a number
   // wherever a String is expected and as themselves where a count is. The
   // words are not under test here; having any at all is.
-  const args = [7, 7, 7, 7, 7, 7];
+  const args = [7, 7, 7, 7, 7, 7, 7, 7];
 
   test('every message key is written in both languages', () {
     for (final entry in locales.entries) {

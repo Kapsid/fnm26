@@ -474,6 +474,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                         directNations: hub.groupDirectNations,
                         relegateCount: hub.groupRelegateCount,
                         undecided: hub.groupUndecided,
+                        guestIds: hub.groupGuests,
                         code: code,
                         name: name,
                         onTap: () => _openGroup(context, hub),
@@ -1068,6 +1069,7 @@ class _GroupTable extends StatelessWidget {
     required this.name,
     this.relegateCount = 0,
     this.undecided = const {},
+    this.guestIds = const {},
     this.onTap,
     this.framed = true,
   });
@@ -1098,6 +1100,10 @@ class _GroupTable extends StatelessWidget {
   /// Nations Cup winners and bottom sides that would not move if the tables
   /// ended now: unmarked, with a note in the key saying why.
   final Set<int> undecided;
+
+  /// Invited guests of the championship (see [HubData.groupGuests]):
+  /// tagged, with a line on them under the key.
+  final Set<int> guestIds;
 
   final String Function(int) code;
   final String Function(int) name;
@@ -1141,17 +1147,21 @@ class _GroupTable extends StatelessWidget {
         if (zone case final z?) ...[
           const SizedBox(height: AppSpacing.sm),
           ZoneLegend(
-            lines: zoneLegendLines(
-              l,
-              z,
-              {
-                for (var i = 0; i < group.standings.length; i++)
-                  ?_zoneColor(i + 1, group.standings[i]),
-              },
-              note: group.standings.any((s) => undecided.contains(s.nationId))
-                  ? l.ncLegendMayMove
-                  : null,
-            ),
+            lines: [
+              ...zoneLegendLines(
+                l,
+                z,
+                {
+                  for (var i = 0; i < group.standings.length; i++)
+                    ?_zoneColor(i + 1, group.standings[i]),
+                },
+                note: group.standings.any((s) => undecided.contains(s.nationId))
+                    ? l.ncLegendMayMove
+                    : null,
+              ),
+              if (group.standings.any((s) => guestIds.contains(s.nationId)))
+                (null, l.tourLegendGuests),
+            ],
           ),
         ],
       ],
@@ -1192,5 +1202,6 @@ class _GroupTable extends StatelessWidget {
     name: name,
     careerId: careerId,
     compact: true,
+    guest: guestIds.contains(s.nationId),
   );
 }

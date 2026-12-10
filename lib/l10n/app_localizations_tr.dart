@@ -22577,4 +22577,40 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$name $how ve $_temp0 ceza aldı.';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count millî takım';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup, $opener tarihinden itibaren $host ev sahipliğinde oynanır: konfederasyonun $members millî takımı ve $guests davetli konuk, dörder takımlı $groups grupta; her gruptan ilk iki takım çeyrek finale çıkar. Kura çekimi $draw tarihinde. Davetliler: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'DAVETLİ';
+
+  @override
+  String get tourLegendGuests =>
+      'DAVETLİ: başka bir konfederasyondan davet edildi';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: davetli listesi değişiyor';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out, turnuva haftalarında kendi maçları olduğu için katılamıyor. Yerine $cup için davet edilen: $added.';
+  }
 }

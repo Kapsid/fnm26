@@ -5737,5 +5737,11 @@
   "absenceTapForDetails": "눌러서 자세히 보기",
   "hubBanHowAccumulation": "세 번째 경고를 받아 ({competition})",
   "hubBanHowAccumulationPlain": "세 번째 경고를 받아",
-  "hubBanBodyReason": "{name}은(는) {how} {matches, plural, =1{1경기} other{{matches}경기}} 출전 정지를 받았습니다."
+  "hubBanBodyReason": "{name}은(는) {how} {matches, plural, =1{1경기} other{{matches}경기}} 출전 정지를 받았습니다.",
+  "msgSaCupNextTitle": "{cup} {year}: {count}개국",
+  "msgSaCupNextBody": "{cup}은(는) {opener}부터 {host}에서 열립니다: 연맹 {members}개국과 초청국 {guests}개국이 4팀씩 {groups}개 조로 나뉘며, 각 조 상위 2팀이 8강에 오릅니다. 조 추첨: {draw}. 초청국: {list}.",
+  "tourGuestTag": "초청",
+  "tourLegendGuests": "초청: 다른 대륙 연맹에서 초청",
+  "msgSaCupGuestSwapTitle": "{cup}: 초청국 변경",
+  "msgSaCupGuestSwapBody": "{out}은(는) 대회 기간에 자체 경기가 있어 참가할 수 없습니다. 대신 {added}이(가) {cup}에 초청되었습니다."
 }

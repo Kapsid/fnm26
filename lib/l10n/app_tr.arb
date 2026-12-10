@@ -5737,5 +5737,11 @@
   "absenceTapForDetails": "Ayrıntılar için dokunun",
   "hubBanHowAccumulation": "üçüncü sarı kartını gördü ({competition})",
   "hubBanHowAccumulationPlain": "üçüncü sarı kartını gördü",
-  "hubBanBodyReason": "{name} {how} ve {matches, plural, =1{bir maç} other{{matches} maç}} ceza aldı."
+  "hubBanBodyReason": "{name} {how} ve {matches, plural, =1{bir maç} other{{matches} maç}} ceza aldı.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} millî takım",
+  "msgSaCupNextBody": "{cup}, {opener} tarihinden itibaren {host} ev sahipliğinde oynanır: konfederasyonun {members} millî takımı ve {guests} davetli konuk, dörder takımlı {groups} grupta; her gruptan ilk iki takım çeyrek finale çıkar. Kura çekimi {draw} tarihinde. Davetliler: {list}.",
+  "tourGuestTag": "DAVETLİ",
+  "tourLegendGuests": "DAVETLİ: başka bir konfederasyondan davet edildi",
+  "msgSaCupGuestSwapTitle": "{cup}: davetli listesi değişiyor",
+  "msgSaCupGuestSwapBody": "{out}, turnuva haftalarında kendi maçları olduğu için katılamıyor. Yerine {cup} için davet edilen: {added}."
 }

@@ -5737,5 +5737,11 @@
   "absenceTapForDetails": "Toque para detalhes",
   "hubBanHowAccumulation": "recebeu o terceiro amarelo ({competition})",
   "hubBanHowAccumulationPlain": "recebeu o terceiro amarelo",
-  "hubBanBodyReason": "{name} {how} e está suspenso por {matches, plural, =1{um jogo} other{{matches} jogos}}."
+  "hubBanBodyReason": "{name} {how} e está suspenso por {matches, plural, =1{um jogo} other{{matches} jogos}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} seleções",
+  "msgSaCupNextBody": "A {cup} é disputada em {host} a partir de {opener}: as {members} seleções da confederação e {guests} convidados, em {groups} grupos de quatro, os dois primeiros de cada grupo para as quartas de final. O sorteio é em {draw}. Convidados: {list}.",
+  "tourGuestTag": "CONVIDADO",
+  "tourLegendGuests": "CONVIDADO: convidado de outra confederação",
+  "msgSaCupGuestSwapTitle": "{cup}: a lista de convidados muda",
+  "msgSaCupGuestSwapBody": "{out} não pode participar, com jogos próprios nas semanas do torneio. {added}, convidado para a {cup} em seu lugar."
 }

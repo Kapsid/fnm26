@@ -5737,5 +5737,11 @@
   "absenceTapForDetails": "Нажмите, чтобы узнать подробности",
   "hubBanHowAccumulation": "получил третью жёлтую карточку ({competition})",
   "hubBanHowAccumulationPlain": "получил третью жёлтую карточку",
-  "hubBanBodyReason": "{name} {how} и дисквалифицирован на {matches, plural, one{{matches} матч} few{{matches} матча} many{{matches} матчей} other{{matches} матча}}."
+  "hubBanBodyReason": "{name} {how} и дисквалифицирован на {matches, plural, one{{matches} матч} few{{matches} матча} many{{matches} матчей} other{{matches} матча}}.",
+  "msgSaCupNextTitle": "{cup} {year}: {count} сборных",
+  "msgSaCupNextBody": "{cup} пройдёт в {host} с {opener}: {members} сборных конфедерации и {guests} приглашённых гостей, {groups} группы по четыре команды, по две лучших из каждой выходят в четвертьфинал. Жеребьёвка: {draw}. Приглашены: {list}.",
+  "tourGuestTag": "ГОСТЬ",
+  "tourLegendGuests": "ГОСТЬ: приглашён из другой конфедерации",
+  "msgSaCupGuestSwapTitle": "{cup}: список гостей меняется",
+  "msgSaCupGuestSwapBody": "{out} не может принять участие: у сборной свои матчи в дни турнира. Вместо неё на {cup} приглашены: {added}."
 }

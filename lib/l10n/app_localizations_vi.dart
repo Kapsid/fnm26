@@ -22514,4 +22514,39 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$name $how và bị treo giò $_temp0.';
   }
+
+  @override
+  String msgSaCupNextTitle(String cup, int year, int count) {
+    return '$cup $year: $count đội tuyển';
+  }
+
+  @override
+  String msgSaCupNextBody(
+    String cup,
+    String host,
+    String opener,
+    int members,
+    int guests,
+    int groups,
+    String draw,
+    String list,
+  ) {
+    return '$cup diễn ra tại $host từ $opener: $members đội tuyển của liên đoàn và $guests khách mời, chia thành $groups bảng bốn đội, hai đội đầu mỗi bảng vào tứ kết. Lễ bốc thăm vào $draw. Khách mời: $list.';
+  }
+
+  @override
+  String get tourGuestTag => 'KHÁCH';
+
+  @override
+  String get tourLegendGuests => 'KHÁCH: được mời từ liên đoàn châu lục khác';
+
+  @override
+  String msgSaCupGuestSwapTitle(String cup) {
+    return '$cup: danh sách khách mời thay đổi';
+  }
+
+  @override
+  String msgSaCupGuestSwapBody(String out, String added, String cup) {
+    return '$out không thể tham dự vì có trận đấu riêng trong các tuần diễn ra giải. $added được mời dự $cup thay thế.';
+  }
 }
