@@ -22430,4 +22430,45 @@ class AppLocalizationsTh extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'ดาวรุ่งระดับท็อป ศักยภาพ $stars/5 (การประเมินของแมวมอง)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'รอบคัดเลือกของรายการครั้งนี้ยังไม่ได้จับสลาก';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'ทีมที่ดีที่สุดของลีก A ในเนชันส์คัพเข้าสู่ $cup โดยตรง รอบเบื้องต้นนี้ตัดสินโควตาสุดท้าย: $count';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'ทีมที่เข้าร่วม $cup มาจากรอบลีกของเนชันส์คัพ ทีละลีก: ไม่มีนัดคัดเลือกเพิ่มเติม';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'ในเอเชีย สองรอบแรกของรอบคัดเลือก $world ยังเป็นรอบคัดเลือก $cup ด้วย สองอันดับแรกของแต่ละกลุ่มในรอบสองได้ไป $cup ทีมที่เหลือเล่นต่อในรอบสุดท้ายของรายการนั้นเอง';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'รอบแรก · เป็นรอบคัดเลือก $other ด้วย';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'รอบสอง · เป็นรอบคัดเลือก $other ด้วย';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'กลุ่มของรอบสองจะจับสลากหลังจากเล่นรอบแรกจบ';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'รอบคัดเลือก $cup: รอบสุดท้าย';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'รอบสาม';
 }

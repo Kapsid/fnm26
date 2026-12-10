@@ -22840,4 +22840,45 @@ class AppLocalizationsFil extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Top prospect, potensyal $stars/5 (tantiya ng scout)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Hindi pa nabubunot ang qualifying ng edisyong ito.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'Ang pinakamahuhusay ng League A ng Nations Cup ay diretsong pasok sa $cup. Itong preliminary round ang magpapasya sa huling mga puwesto: $count.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Ang mga kalahok sa $cup ay mula sa league phase ng Nations Cup, liga kada liga: walang dagdag na laban sa qualifying.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'Sa Asya, ang unang dalawang round ng $world qualifying ay $cup qualifying din. Ang nangungunang dalawa sa bawat grupo ng ikalawang round ay pasok sa $cup; ang iba ay magpapatuloy sa sarili nitong huling round.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Unang round · qualifying din: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Ikalawang round · qualifying din: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Bubunutin ang mga grupo ng ikalawang round pagkatapos laruin ang unang round.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return '$cup qualifying: huling round';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Ikatlong round';
 }

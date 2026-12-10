@@ -14,6 +14,7 @@ import 'package:fnm/features/federation/budget_setup_screen.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
+import 'package:fnm/features/tournaments/host_draw_providers.dart';
 
 import '../../helpers/test_database.dart';
 
@@ -129,6 +130,19 @@ void main() {
         career.cyclePointer,
         EuroPlayoffs.drawWatchedKind,
       );
+      // This save is advanced without the hub, so it never sat through the
+      // host ceremony its qualifying opened with: the hub would offer that
+      // first (the host comes before the groups).
+      final hostFirst = await container.read(
+        nextEventProvider(career.id).future,
+      );
+      expect(hostFirst.label, 'Watch the host selection');
+      await comp.markDrawWatched(
+        career.id,
+        career.cyclePointer,
+        continentalHostDrawKind,
+      );
+      container.invalidate(nextEventProvider(career.id));
 
       // The draw is offered anyway.
       final event = await container.read(nextEventProvider(career.id).future);

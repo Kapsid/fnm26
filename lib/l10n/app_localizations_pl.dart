@@ -23014,4 +23014,45 @@ class AppLocalizationsPl extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Wielki talent, potencjał $stars/5 (ocena skauta)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Eliminacje tej edycji nie zostały jeszcze rozlosowane.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'Najlepsi z Ligi A Pucharu Narodów awansują na $cup bezpośrednio. Ta runda wstępna rozstrzyga o ostatnich miejscach: $count.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Uczestnicy turnieju $cup wyłaniani są z fazy ligowej Pucharu Narodów, liga po lidze: bez dodatkowych meczów eliminacyjnych.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'W Azji dwie pierwsze rundy eliminacji do turnieju $world są zarazem eliminacjami do turnieju $cup. Dwie najlepsze drużyny z każdej grupy drugiej rundy awansują na $cup; reszta gra dalej w jego własnej ostatniej rundzie.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Pierwsza runda · także eliminacje: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Druga runda · także eliminacje: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Grupy drugiej rundy zostaną rozlosowane po rozegraniu pierwszej rundy.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Eliminacje: $cup, ostatnia runda';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Trzecia runda';
 }

@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Posisi",
   "youthSquadSortQuality": "Kualitas",
   "youthSquadTopProspectsLegend": "3 prospek teratas menurut potensi taksiran",
-  "youthSquadTopProspectTip": "Prospek teratas, potensi {stars}/5 (taksiran pemandu bakat)"
+  "youthSquadTopProspectTip": "Prospek teratas, potensi {stars}/5 (taksiran pemandu bakat)",
+  "tourContQualNotDrawnYet": "Kualifikasi edisi ini belum diundi.",
+  "tourContQualNaDirect": "Tim terbaik Liga A Piala Bangsa-Bangsa langsung lolos ke {cup}. Babak pendahuluan ini menentukan tempat terakhir: {count}.",
+  "tourContQualNaLeague": "Peserta {cup} ditentukan dari fase liga Piala Bangsa-Bangsa, liga demi liga: tanpa laga kualifikasi tambahan.",
+  "tourAfcSharedNote": "Di Asia, dua babak pertama kualifikasi {world} juga merupakan kualifikasi {cup}. Dua teratas tiap grup babak kedua lolos ke {cup}; sisanya berlanjut di babak terakhirnya sendiri.",
+  "tourAfcFirstRoundShared": "Babak pertama · juga kualifikasi: {other}",
+  "tourAfcSecondRoundShared": "Babak kedua · juga kualifikasi: {other}",
+  "tourAfcSecondRoundSoon": "Grup babak kedua diundi setelah babak pertama dimainkan.",
+  "tourAfcOwnStage": "Kualifikasi {cup}: babak terakhir",
+  "tourAfcThirdRound": "Babak ketiga"
 }

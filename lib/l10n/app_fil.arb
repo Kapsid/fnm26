@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Posisyon",
   "youthSquadSortQuality": "Kalidad",
   "youthSquadTopProspectsLegend": "Top 3 prospect ayon sa tantiyang potensyal",
-  "youthSquadTopProspectTip": "Top prospect, potensyal {stars}/5 (tantiya ng scout)"
+  "youthSquadTopProspectTip": "Top prospect, potensyal {stars}/5 (tantiya ng scout)",
+  "tourContQualNotDrawnYet": "Hindi pa nabubunot ang qualifying ng edisyong ito.",
+  "tourContQualNaDirect": "Ang pinakamahuhusay ng League A ng Nations Cup ay diretsong pasok sa {cup}. Itong preliminary round ang magpapasya sa huling mga puwesto: {count}.",
+  "tourContQualNaLeague": "Ang mga kalahok sa {cup} ay mula sa league phase ng Nations Cup, liga kada liga: walang dagdag na laban sa qualifying.",
+  "tourAfcSharedNote": "Sa Asya, ang unang dalawang round ng {world} qualifying ay {cup} qualifying din. Ang nangungunang dalawa sa bawat grupo ng ikalawang round ay pasok sa {cup}; ang iba ay magpapatuloy sa sarili nitong huling round.",
+  "tourAfcFirstRoundShared": "Unang round · qualifying din: {other}",
+  "tourAfcSecondRoundShared": "Ikalawang round · qualifying din: {other}",
+  "tourAfcSecondRoundSoon": "Bubunutin ang mga grupo ng ikalawang round pagkatapos laruin ang unang round.",
+  "tourAfcOwnStage": "{cup} qualifying: huling round",
+  "tourAfcThirdRound": "Ikatlong round"
 }

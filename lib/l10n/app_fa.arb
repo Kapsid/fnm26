@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "پست",
   "youthSquadSortQuality": "کیفیت",
   "youthSquadTopProspectsLegend": "۳ استعداد برتر بر اساس پتانسیل برآوردشده",
-  "youthSquadTopProspectTip": "استعداد برتر، پتانسیل {stars}/5 (برآورد استعدادیاب)"
+  "youthSquadTopProspectTip": "استعداد برتر، پتانسیل {stars}/5 (برآورد استعدادیاب)",
+  "tourContQualNotDrawnYet": "مقدماتی این دوره هنوز قرعه‌کشی نشده است.",
+  "tourContQualNaDirect": "بهترین‌های لیگ A جام ملت‌ها مستقیم به {cup} می‌روند. این دور مقدماتی آخرین سهمیه‌ها را تعیین می‌کند: {count}.",
+  "tourContQualNaLeague": "شرکت‌کنندگان {cup} از مرحله لیگی جام ملت‌ها، لیگ به لیگ، تعیین می‌شوند: بدون بازی مقدماتی اضافه.",
+  "tourAfcSharedNote": "در آسیا دو دور نخست مقدماتی {world} مقدماتی {cup} هم هست. دو تیم اول هر گروه دور دوم به {cup} می‌روند؛ بقیه در دور پایانی خود آن ادامه می‌دهند.",
+  "tourAfcFirstRoundShared": "دور اول · همچنین مقدماتی: {other}",
+  "tourAfcSecondRoundShared": "دور دوم · همچنین مقدماتی: {other}",
+  "tourAfcSecondRoundSoon": "گروه‌های دور دوم پس از برگزاری دور اول قرعه‌کشی می‌شوند.",
+  "tourAfcOwnStage": "مقدماتی {cup}: دور پایانی",
+  "tourAfcThirdRound": "دور سوم"
 }

@@ -23,9 +23,12 @@ import 'package:fnm/domain/services/competition/qualification_format.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
 import 'package:fnm/features/historic/historic_honour_badge.dart';
+import 'package:fnm/features/tournaments/afc_rounds_view.dart';
 import 'package:fnm/features/tournaments/all_time_scorers_legend.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/confed_playoffs_view.dart';
+import 'package:fnm/features/tournaments/continental_detail_providers.dart'
+    show AfcEarlyRounds;
 import 'package:fnm/features/tournaments/continental_detail_screen.dart'
     show PlayoffCourseFooter;
 import 'package:fnm/features/tournaments/cup_detail_providers.dart';
@@ -208,6 +211,7 @@ List<Widget> _cupTabViews(
         allRunnersUp: data.europeAllRunnersUp,
         confedSteps: data.confedSteps,
         nationsCupRoute: data.europeNationsCupRoute,
+        afc: data.afc,
       ),
     // The intercontinental play-off — its own tab, shown as a
     // knockout bracket for the last two finals berths.
@@ -480,9 +484,20 @@ class _Qualifying extends StatefulWidget {
     this.allRunnersUp = false,
     this.confedSteps = false,
     this.nationsCupRoute = const [],
+    this.afc,
   });
 
   final int careerId;
+
+  /// Asia's first and second rounds (see `CupData.afc`), listed over its
+  /// third round's groups, or in their place before those exist.
+  final AfcEarlyRounds? afc;
+
+  /// Whether [afc] has anything to show.
+  bool get _afcShown =>
+      afc != null &&
+      (afc!.firstRound.isNotEmpty ||
+          (afc!.secondRound.isNotEmpty && afc!.secondRoundRevealed));
 
   /// Europe in the real UEFA shape (see `CupData.europeAllRunnersUp`).
   final bool allRunnersUp;
@@ -527,13 +542,15 @@ class _QualifyingState extends State<_Qualifying> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    if (widget.groups.isEmpty) {
+    if (widget.groups.isEmpty && !widget._afcShown) {
       return Center(child: Text(l.tourCupNoGroups));
     }
     final byConf = <Confederation, List<ConfederationGroupTable>>{};
     for (final g in widget.groups) {
       (byConf[g.confederation] ??= []).add(g);
     }
+    // Asia's early rounds count as its qualifying before its groups exist.
+    if (widget._afcShown) byConf.putIfAbsent(Confederation.asia, () => []);
     final regions = byConf.keys.toList()
       ..sort((a, b) => a.index.compareTo(b.index));
     // Default to the manager's own confederation the first time.
@@ -726,6 +743,51 @@ class _QualifyingState extends State<_Qualifying> {
     ];
   }
 
+  /// Asia's first round's ties and second round's groups (see
+  /// `AfcQualifying`), each said to be the continental championship's
+  /// qualifying too.
+  List<Widget> _afcRounds(AppLocalizations l) {
+    final afc = widget.afc!;
+    final cup = continentalCupLabel(l, Confederation.asia);
+    return [
+      QualifyingNoteCard(text: l.tourAfcSharedNote(cup, l.compWorldCup)),
+      if (afc.firstRound.isNotEmpty) ...[
+        QualifyingSectionHeading(text: l.tourAfcFirstRoundShared(cup)),
+        TwoLeggedTiesCard(
+          fixtures: afc.firstRound,
+          playerNationId: widget.playerNationId,
+          code: widget.code,
+          careerId: widget.careerId,
+        ),
+      ],
+      QualifyingSectionHeading(text: l.tourAfcSecondRoundShared(cup)),
+      if (afc.secondRound.isEmpty)
+        QualifyingNoteCard(text: l.tourAfcSecondRoundSoon)
+      else if (!afc.secondRoundRevealed)
+        QualifyingNoteCard(text: l.tourCupQualDrawSoon)
+      else
+        for (final g in _mineFirst([
+          for (final t in afc.secondRound)
+            (
+              confederation: Confederation.asia,
+              groupName: t.name,
+              standings: t.standings,
+            ),
+        ], widget.playerNationId)) ...[
+          // The top two of each group: the third round and the
+          // continental finals.
+          _GroupCard(
+            careerId: widget.careerId,
+            group: g,
+            playerNationId: widget.playerNationId,
+            code: widget.code,
+            name: widget.name,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+    ];
+  }
+
   Widget _list(
     List<Confederation> confs,
     Map<Confederation, List<ConfederationGroupTable>> byConf,
@@ -747,8 +809,13 @@ class _QualifyingState extends State<_Qualifying> {
               ),
             ),
           ),
-          _legend(conf, byConf, l),
-          ..._groupCards(conf, byConf),
+          if (conf == Confederation.asia && widget._afcShown) ..._afcRounds(l),
+          if (byConf[conf]!.isNotEmpty) ...[
+            if (conf == Confederation.asia && widget._afcShown)
+              QualifyingSectionHeading(text: l.tourAfcThirdRound),
+            _legend(conf, byConf, l),
+            ..._groupCards(conf, byConf),
+          ],
           // The cross-group ladder for the CONTESTED position — usually the
           // second-placed teams ranked against each other, but the group
           // WINNERS in a confederation with fewer berths than groups (Oceania
@@ -786,6 +853,7 @@ class _QualifyingState extends State<_Qualifying> {
                 ),
               );
             }
+            if (byConf[conf]!.isEmpty) return const SizedBox.shrink();
             final ladders = _contentionLadders(
               conf,
               byConf[conf]!,

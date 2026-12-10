@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Pelipaikka",
   "youthSquadSortQuality": "Laatu",
   "youthSquadTopProspectsLegend": "3 parasta lupausta arvioidun potentiaalin mukaan",
-  "youthSquadTopProspectTip": "Huippulupaus, potentiaali {stars}/5 (kykyjenetsijän arvio)"
+  "youthSquadTopProspectTip": "Huippulupaus, potentiaali {stars}/5 (kykyjenetsijän arvio)",
+  "tourContQualNotDrawnYet": "Tämän turnauksen karsintoja ei ole vielä arvottu.",
+  "tourContQualNaDirect": "Kansojen cupin A-liigan parhaat pääsevät suoraan turnaukseen {cup}. Tämä alkukierros ratkaisee viimeiset paikat: {count}.",
+  "tourContQualNaLeague": "Turnauksen {cup} joukkueet määräytyvät Kansojen cupin sarjavaiheesta, liiga kerrallaan: ei ylimääräisiä karsintaotteluita.",
+  "tourAfcSharedNote": "Aasiassa karsinnan {world} kaksi ensimmäistä kierrosta ovat myös karsintaa turnaukseen {cup}. Toisen kierroksen lohkojen kaksi parasta pääsevät turnaukseen {cup}; muut jatkavat sen omalla viimeisellä kierroksella.",
+  "tourAfcFirstRoundShared": "Ensimmäinen kierros · myös karsinta: {other}",
+  "tourAfcSecondRoundShared": "Toinen kierros · myös karsinta: {other}",
+  "tourAfcSecondRoundSoon": "Toisen kierroksen lohkot arvotaan, kun ensimmäinen kierros on pelattu.",
+  "tourAfcOwnStage": "Karsinta: {cup}, viimeinen kierros",
+  "tourAfcThirdRound": "Kolmas kierros"
 }

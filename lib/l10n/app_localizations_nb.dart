@@ -22788,4 +22788,45 @@ class AppLocalizationsNb extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Topptalent, potensial $stars/5 (speiderens vurdering)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Kvalifiseringen til denne utgaven er ikke trukket ennå.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'De beste fra Nations Cupens liga A går rett til $cup. Denne innledende runden avgjør de siste $count plassene.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Feltet til $cup hentes fra Nations Cupens ligafase, liga for liga: ingen ekstra kvalifiseringskamper.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'I Asia teller de to første rundene av kvalifiseringen til $world også som kvalifisering til $cup. De to beste i hver gruppe i andre runde går til $cup; resten spiller videre i dens egen siste runde.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Første runde · også kvalifisering: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Andre runde · også kvalifisering: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Gruppene i andre runde trekkes når første runde er spilt.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Kvalifisering til $cup: siste runde';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Tredje runde';
 }

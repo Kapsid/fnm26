@@ -556,7 +556,15 @@ class DriftCompetitionRepository implements CompetitionRepository {
     // A knockout tie → show that round's ties across the tournament, not the
     // now-finished group stage.
     final round = played.round;
-    if (round != null && _isKnockoutRound(round)) {
+    // A round played as ties rather than in groups is listed as one, named
+    // or not: Asia's first round (`AQ1L1`/`AQ1L2`, see `AfcQualifying`) has
+    // no group and no knockout suffix, so the screen after a manager's first
+    // qualifier there came up empty.
+    final tieRound =
+        round != null &&
+        (_isKnockoutRound(round) ||
+            (played.groupId == null && round != Rounds.friendly));
+    if (round != null && tieRound) {
       final comp = await (_db.select(
         _db.competitions,
       )..where((t) => t.id.equals(played.competitionId))).getSingleOrNull();

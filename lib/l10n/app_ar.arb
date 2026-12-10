@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "المركز",
   "youthSquadSortQuality": "الجودة",
   "youthSquadTopProspectsLegend": "أفضل 3 مواهب حسب الإمكانات المقدّرة",
-  "youthSquadTopProspectTip": "من أفضل المواهب، الإمكانات {stars}/5 (تقدير الكشاف)"
+  "youthSquadTopProspectTip": "من أفضل المواهب، الإمكانات {stars}/5 (تقدير الكشاف)",
+  "tourContQualNotDrawnYet": "لم تُسحب تصفيات هذه النسخة بعد.",
+  "tourContQualNaDirect": "يتأهل أفضل منتخبات الدوري A في كأس الأمم مباشرة إلى {cup}. يحسم هذا الدور التمهيدي آخر المقاعد: {count}.",
+  "tourContQualNaLeague": "يتحدد المشاركون في {cup} من مرحلة الدوري في كأس الأمم، دوريًا بعد دوري: لا مباريات تصفيات إضافية.",
+  "tourAfcSharedNote": "في آسيا يُعد الدوران الأولان من تصفيات {world} تصفيات لـ{cup} أيضًا. يتأهل أول اثنين من كل مجموعة في الدور الثاني إلى {cup}؛ ويواصل الباقون في دوره الأخير الخاص.",
+  "tourAfcFirstRoundShared": "الدور الأول · وأيضًا تصفيات: {other}",
+  "tourAfcSecondRoundShared": "الدور الثاني · وأيضًا تصفيات: {other}",
+  "tourAfcSecondRoundSoon": "تُسحب مجموعات الدور الثاني بعد انتهاء الدور الأول.",
+  "tourAfcOwnStage": "تصفيات {cup}: الدور الأخير",
+  "tourAfcThirdRound": "الدور الثالث"
 }

@@ -21990,4 +21990,43 @@ class AppLocalizationsZh extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return '顶尖新星,潜力 $stars/5(球探评估)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet => '本届赛事的预选赛尚未抽签。';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return '国家杯A级联赛的最佳球队直接进入$cup。这轮预赛决定最后$count个名额。';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return '$cup的参赛队按国家杯联赛阶段逐级确定：没有额外的预选赛。';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return '在亚洲，$world预选赛的前两轮同时也是$cup预选赛。第二轮每组前两名晋级$cup；其余球队进入其自身的最后一轮。';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return '第一轮 · 同时为$other预选赛';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return '第二轮 · 同时为$other预选赛';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon => '第二轮分组将在第一轮结束后抽签。';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return '$cup预选赛：最后一轮';
+  }
+
+  @override
+  String get tourAfcThirdRound => '第三轮';
 }

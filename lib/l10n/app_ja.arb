@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "ポジション",
   "youthSquadSortQuality": "能力",
   "youthSquadTopProspectsLegend": "スカウト評価の潜在能力による上位3人の有望株",
-  "youthSquadTopProspectTip": "有望株、潜在能力 {stars}/5(スカウトの評価)"
+  "youthSquadTopProspectTip": "有望株、潜在能力 {stars}/5(スカウトの評価)",
+  "tourContQualNotDrawnYet": "この大会の予選はまだ抽選されていません。",
+  "tourContQualNaDirect": "ネーションズカップ・リーグAの上位国は{cup}に直接出場します。この予備予選で残り{count}枠が決まります。",
+  "tourContQualNaLeague": "{cup}の出場国はネーションズカップのリーグフェーズからリーグごとに決まります。追加の予選試合はありません。",
+  "tourAfcSharedNote": "アジアでは{world}予選の最初の2ラウンドが{cup}予選も兼ねます。2次予選の各組上位2か国が{cup}に出場し、残りは大会独自の最終予選に回ります。",
+  "tourAfcFirstRoundShared": "1次予選 · {other}予選を兼ねる",
+  "tourAfcSecondRoundShared": "2次予選 · {other}予選を兼ねる",
+  "tourAfcSecondRoundSoon": "2次予選の組み分けは1次予選の終了後に抽選されます。",
+  "tourAfcOwnStage": "{cup}予選: 最終ラウンド",
+  "tourAfcThirdRound": "3次予選"
 }

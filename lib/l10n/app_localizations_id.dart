@@ -22704,4 +22704,44 @@ class AppLocalizationsId extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Prospek teratas, potensi $stars/5 (taksiran pemandu bakat)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet => 'Kualifikasi edisi ini belum diundi.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'Tim terbaik Liga A Piala Bangsa-Bangsa langsung lolos ke $cup. Babak pendahuluan ini menentukan tempat terakhir: $count.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Peserta $cup ditentukan dari fase liga Piala Bangsa-Bangsa, liga demi liga: tanpa laga kualifikasi tambahan.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'Di Asia, dua babak pertama kualifikasi $world juga merupakan kualifikasi $cup. Dua teratas tiap grup babak kedua lolos ke $cup; sisanya berlanjut di babak terakhirnya sendiri.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Babak pertama · juga kualifikasi: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Babak kedua · juga kualifikasi: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Grup babak kedua diundi setelah babak pertama dimainkan.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Kualifikasi $cup: babak terakhir';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Babak ketiga';
 }

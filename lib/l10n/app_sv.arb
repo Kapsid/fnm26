@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Position",
   "youthSquadSortQuality": "Kvalitet",
   "youthSquadTopProspectsLegend": "Topp 3-talanger efter bedömd potential",
-  "youthSquadTopProspectTip": "Topptalang, potential {stars}/5 (scoutens bedömning)"
+  "youthSquadTopProspectTip": "Topptalang, potential {stars}/5 (scoutens bedömning)",
+  "tourContQualNotDrawnYet": "Kvalet till den här upplagan är inte lottat än.",
+  "tourContQualNaDirect": "De bästa från Nations Cupens liga A går direkt till {cup}. Den här inledande omgången avgör de sista {count} platserna.",
+  "tourContQualNaLeague": "Fältet till {cup} hämtas från Nations Cupens ligaspel, liga för liga: inga extra kvalmatcher.",
+  "tourAfcSharedNote": "I Asien räknas de två första omgångarna av kvalet till {world} även som kval till {cup}. De två bästa i varje grupp i andra omgången går till {cup}; resten spelar vidare i dess egen sista omgång.",
+  "tourAfcFirstRoundShared": "Första omgången · även kval: {other}",
+  "tourAfcSecondRoundShared": "Andra omgången · även kval: {other}",
+  "tourAfcSecondRoundSoon": "Grupperna i andra omgången lottas när första omgången är spelad.",
+  "tourAfcOwnStage": "Kval till {cup}: sista omgången",
+  "tourAfcThirdRound": "Tredje omgången"
 }

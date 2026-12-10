@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Pozice",
   "youthSquadSortQuality": "Kvalita",
   "youthSquadTopProspectsLegend": "3 největší talenty podle odhadu potenciálu",
-  "youthSquadTopProspectTip": "Velký talent, potenciál {stars}/5 (odhad skauta)"
+  "youthSquadTopProspectTip": "Velký talent, potenciál {stars}/5 (odhad skauta)",
+  "tourContQualNotDrawnYet": "Kvalifikace tohoto ročníku ještě není vylosovaná.",
+  "tourContQualNaDirect": "Nejlepší týmy ligy A Poháru národů postupují na {cup} přímo. Tohle předkolo rozhodne o posledních místech: {count}.",
+  "tourContQualNaLeague": "Účastníci turnaje {cup} vzejdou z ligové fáze Poháru národů, liga po lize: žádné další kvalifikační zápasy.",
+  "tourAfcSharedNote": "V Asii jsou první dvě kola kvalifikace na {world} zároveň kvalifikací na {cup}. První dva z každé skupiny druhého kola postupují na {cup}; ostatní hrají dál v jejím vlastním posledním kole.",
+  "tourAfcFirstRoundShared": "První kolo · zároveň kvalifikace: {other}",
+  "tourAfcSecondRoundShared": "Druhé kolo · zároveň kvalifikace: {other}",
+  "tourAfcSecondRoundSoon": "Skupiny druhého kola se losují po odehrání prvního kola.",
+  "tourAfcOwnStage": "Kvalifikace: {cup}, poslední kolo",
+  "tourAfcThirdRound": "Třetí kolo"
 }

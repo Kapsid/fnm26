@@ -22002,4 +22002,43 @@ class AppLocalizationsJa extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return '有望株、潜在能力 $stars/5(スカウトの評価)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet => 'この大会の予選はまだ抽選されていません。';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'ネーションズカップ・リーグAの上位国は$cupに直接出場します。この予備予選で残り$count枠が決まります。';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return '$cupの出場国はネーションズカップのリーグフェーズからリーグごとに決まります。追加の予選試合はありません。';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'アジアでは$world予選の最初の2ラウンドが$cup予選も兼ねます。2次予選の各組上位2か国が$cupに出場し、残りは大会独自の最終予選に回ります。';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return '1次予選 · $other予選を兼ねる';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return '2次予選 · $other予選を兼ねる';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon => '2次予選の組み分けは1次予選の終了後に抽選されます。';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return '$cup予選: 最終ラウンド';
+  }
+
+  @override
+  String get tourAfcThirdRound => '3次予選';
 }

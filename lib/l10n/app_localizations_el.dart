@@ -22923,4 +22923,45 @@ class AppLocalizationsEl extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Κορυφαίο ταλέντο, δυναμική $stars/5 (εκτίμηση σκάουτ)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Τα προκριματικά αυτής της διοργάνωσης δεν έχουν κληρωθεί ακόμη.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'Οι καλύτεροι της Λίγκας A του Κυπέλλου Εθνών περνούν απευθείας στο $cup. Αυτός ο προκαταρκτικός γύρος κρίνει τις τελευταίες θέσεις: $count.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Οι συμμετέχοντες στο $cup προκύπτουν από τη φάση πρωταθλήματος του Κυπέλλου Εθνών, λίγκα προς λίγκα: χωρίς επιπλέον προκριματικούς αγώνες.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'Στην Ασία οι δύο πρώτοι γύροι των προκριματικών του $world μετρούν και για το $cup. Οι δύο πρώτοι κάθε ομίλου του δεύτερου γύρου προκρίνονται στο $cup· οι υπόλοιποι συνεχίζουν στον δικό του τελευταίο γύρο.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Πρώτος γύρος · και προκριματικά: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Δεύτερος γύρος · και προκριματικά: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Οι όμιλοι του δεύτερου γύρου κληρώνονται μόλις παιχτεί ο πρώτος γύρος.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Προκριματικά: $cup, τελευταίος γύρος';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Τρίτος γύρος';
 }

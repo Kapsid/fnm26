@@ -22697,4 +22697,45 @@ class AppLocalizationsHi extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'शीर्ष प्रतिभा, क्षमता $stars/5 (स्काउट का आकलन)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'इस संस्करण के क्वालिफ़ायर का ड्रॉ अभी नहीं हुआ है।';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'नेशंस कप की लीग A की सर्वश्रेष्ठ टीमें सीधे $cup में जाती हैं। यह प्रारंभिक दौर आख़िरी स्थान तय करता है: $count।';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return '$cup की टीमें नेशंस कप के लीग चरण से, लीग दर लीग, तय होती हैं: कोई अतिरिक्त क्वालिफ़ाइंग मैच नहीं।';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'एशिया में $world क्वालिफ़ाइंग के पहले दो दौर $cup क्वालिफ़ाइंग भी हैं। दूसरे दौर के हर समूह की शीर्ष दो टीमें $cup में जाती हैं; बाक़ी उसके अपने अंतिम दौर में खेलती हैं।';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'पहला दौर · साथ ही क्वालिफ़ाइंग: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'दूसरा दौर · साथ ही क्वालिफ़ाइंग: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'दूसरे दौर के समूहों का ड्रॉ पहला दौर खेले जाने के बाद होगा।';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return '$cup क्वालिफ़ाइंग: अंतिम दौर';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'तीसरा दौर';
 }

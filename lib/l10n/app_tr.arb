@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Mevki",
   "youthSquadSortQuality": "Kalite",
   "youthSquadTopProspectsLegend": "Tahmini potansiyele göre en iyi 3 genç",
-  "youthSquadTopProspectTip": "En iyi genç, potansiyel {stars}/5 (gözlemci tahmini)"
+  "youthSquadTopProspectTip": "En iyi genç, potansiyel {stars}/5 (gözlemci tahmini)",
+  "tourContQualNotDrawnYet": "Bu turnuvanın elemeleri henüz çekilmedi.",
+  "tourContQualNaDirect": "Uluslar Kupası A Ligi'nin en iyileri doğrudan {cup} turnuvasına gider. Bu ön tur son yerleri belirler: {count}.",
+  "tourContQualNaLeague": "{cup} katılımcıları Uluslar Kupası lig aşamasından, lig lig belirlenir: ek eleme maçı yok.",
+  "tourAfcSharedNote": "Asya'da {world} elemelerinin ilk iki turu aynı zamanda {cup} elemesidir. İkinci turdaki her grubun ilk ikisi {cup} turnuvasına gider; diğerleri onun kendi son turunda devam eder.",
+  "tourAfcFirstRoundShared": "İlk tur · aynı zamanda eleme: {other}",
+  "tourAfcSecondRoundShared": "İkinci tur · aynı zamanda eleme: {other}",
+  "tourAfcSecondRoundSoon": "İkinci turun grupları ilk tur oynandıktan sonra çekilir.",
+  "tourAfcOwnStage": "{cup} elemeleri: son tur",
+  "tourAfcThirdRound": "Üçüncü tur"
 }

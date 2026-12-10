@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Positie",
   "youthSquadSortQuality": "Kwaliteit",
   "youthSquadTopProspectsLegend": "Top 3-talenten op ingeschat potentieel",
-  "youthSquadTopProspectTip": "Toptalent, potentieel {stars}/5 (inschatting scout)"
+  "youthSquadTopProspectTip": "Toptalent, potentieel {stars}/5 (inschatting scout)",
+  "tourContQualNotDrawnYet": "De kwalificatie voor deze editie is nog niet geloot.",
+  "tourContQualNaDirect": "De besten uit League A van de Nations Cup gaan direct naar het {cup}. Deze voorronde beslist over de laatste {count} plaatsen.",
+  "tourContQualNaLeague": "Het deelnemersveld van het {cup} volgt uit de competitiefase van de Nations Cup, league per league: geen extra kwalificatiewedstrijden.",
+  "tourAfcSharedNote": "In Azië tellen de eerste twee rondes van de kwalificatie voor het {world} ook voor het {cup}. De nummers één en twee van elke groep in de tweede ronde plaatsen zich voor het {cup}; de rest speelt door in de eigen laatste ronde.",
+  "tourAfcFirstRoundShared": "Eerste ronde · telt ook voor: {other}",
+  "tourAfcSecondRoundShared": "Tweede ronde · telt ook voor: {other}",
+  "tourAfcSecondRoundSoon": "De groepen van de tweede ronde worden geloot zodra de eerste ronde is gespeeld.",
+  "tourAfcOwnStage": "Kwalificatie {cup}: laatste ronde",
+  "tourAfcThirdRound": "Derde ronde"
 }

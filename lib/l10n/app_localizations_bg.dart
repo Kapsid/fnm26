@@ -22880,4 +22880,45 @@ class AppLocalizationsBg extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Топ талант, потенциал $stars/5 (оценка на скаута)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Квалификациите за това издание още не са изтеглени.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'Най-добрите от Лига A на Купата на нациите отиват директно на $cup. Този предварителен кръг решава последните места: $count.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Участниците в $cup се определят от лигова фаза на Купата на нациите, лига по лига: без допълнителни квалификационни мачове.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'В Азия първите два кръга на квалификациите за $world са и квалификации за $cup. Първите двама от всяка група на втория кръг се класират за $cup; останалите продължават в неговия последен кръг.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Първи кръг · също квалификации: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Втори кръг · също квалификации: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Групите на втория кръг се теглят, след като се изиграе първият кръг.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Квалификации: $cup, последен кръг';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Трети кръг';
 }

@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Post",
   "youthSquadSortQuality": "Calitate",
   "youthSquadTopProspectsLegend": "Primele 3 talente după potențialul estimat",
-  "youthSquadTopProspectTip": "Mare talent, potențial {stars}/5 (estimarea scoutului)"
+  "youthSquadTopProspectTip": "Mare talent, potențial {stars}/5 (estimarea scoutului)",
+  "tourContQualNotDrawnYet": "Calificările acestei ediții nu au fost încă trase la sorți.",
+  "tourContQualNaDirect": "Cele mai bune din Liga A a Cupei Națiunilor merg direct la {cup}. Această rundă preliminară decide ultimele {count} locuri.",
+  "tourContQualNaLeague": "Participantele la {cup} rezultă din faza ligii a Cupei Națiunilor, ligă cu ligă: fără meciuri de calificare în plus.",
+  "tourAfcSharedNote": "În Asia, primele două runde ale calificărilor pentru {world} contează și pentru {cup}. Primele două din fiecare grupă a rundei a doua merg la {cup}; celelalte continuă în propria ei ultimă rundă.",
+  "tourAfcFirstRoundShared": "Prima rundă · contează și pentru: {other}",
+  "tourAfcSecondRoundShared": "A doua rundă · contează și pentru: {other}",
+  "tourAfcSecondRoundSoon": "Grupele rundei a doua se trag la sorți după ce se joacă prima rundă.",
+  "tourAfcOwnStage": "Calificări {cup}: ultima rundă",
+  "tourAfcThirdRound": "A treia rundă"
 }

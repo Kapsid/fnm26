@@ -34890,6 +34890,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Top prospect, potential {stars}/5 (scout\'s read)'**
   String youthSquadTopProspectTip(int stars);
+
+  /// Continental championship detail, qualifying tab: the manager's region's qualifying for this edition does not exist yet.
+  ///
+  /// In en, this message translates to:
+  /// **'This edition\'s qualifying has not been drawn yet.'**
+  String get tourContQualNotDrawnYet;
+
+  /// Continental championship detail, qualifying tab (North America, first edition of a cycle): the best League A sides of the Nations Cup qualify directly; a preliminary round decides the last places.
+  ///
+  /// In en, this message translates to:
+  /// **'The best of the Nations Cup\'s League A go straight into the {cup}. This preliminary round decides the last {count} places.'**
+  String tourContQualNaDirect(int count, String cup);
+
+  /// Continental championship detail, qualifying tab (North America, second edition of a cycle): the field comes from the Nations Cup league phase table, no qualifying matches.
+  ///
+  /// In en, this message translates to:
+  /// **'This {cup}\'s field is read off the Nations Cup\'s league phase, league by league: no extra qualifying matches.'**
+  String tourContQualNaLeague(String cup);
+
+  /// Qualifying tab note (Asia): the first two rounds of world qualifying also count as continental championship qualifying. {cup} is the continental championship, {world} the world championship.
+  ///
+  /// In en, this message translates to:
+  /// **'In Asia the first two rounds of {world} qualifying are {cup} qualifying too. The top two of each second-round group go through to the {cup}; the rest play on in its own last round.'**
+  String tourAfcSharedNote(String cup, String world);
+
+  /// Section heading (Asia): the first round of qualifying, which also counts for the other competition named.
+  ///
+  /// In en, this message translates to:
+  /// **'First round · also {other} qualifying'**
+  String tourAfcFirstRoundShared(String other);
+
+  /// Section heading (Asia): the second round of qualifying (groups), which also counts for the other competition named.
+  ///
+  /// In en, this message translates to:
+  /// **'Second round · also {other} qualifying'**
+  String tourAfcSecondRoundShared(String other);
+
+  /// Qualifying tab (Asia): the second round's groups do not exist yet.
+  ///
+  /// In en, this message translates to:
+  /// **'The second round\'s groups are drawn once the first round is played.'**
+  String get tourAfcSecondRoundSoon;
+
+  /// Section heading (Asia): the continental championship's own last qualifying round (a play-off round and groups).
+  ///
+  /// In en, this message translates to:
+  /// **'{cup} qualifying: last round'**
+  String tourAfcOwnStage(String cup);
+
+  /// Section heading (Asia, world qualifying tab): the third round's groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Third round'**
+  String get tourAfcThirdRound;
 }
 
 class _AppLocalizationsDelegate

@@ -23146,4 +23146,45 @@ class AppLocalizationsUk extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Найкращий талант, потенціал $stars/5 (оцінка скаута)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Відбір до цього турніру ще не розіграно.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'Найкращі з Ліги A Кубка націй виходять на $cup напряму. Цей попередній раунд вирішує долю останніх місць: $count.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Учасники турніру $cup визначаються за ліговою стадією Кубка націй, ліга за лігою: без додаткових відбіркових матчів.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'В Азії перші два раунди відбору на $world водночас є відбором на $cup. Перші дві команди кожної групи другого раунду виходять на $cup; решта продовжує боротьбу в його власному останньому раунді.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Перший раунд · також відбір: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Другий раунд · також відбір: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Групи другого раунду розігруються після першого раунду.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Відбір: $cup, останній раунд';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Третій раунд';
 }

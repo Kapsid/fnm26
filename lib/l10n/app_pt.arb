@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Posição",
   "youthSquadSortQuality": "Qualidade",
   "youthSquadTopProspectsLegend": "Os 3 maiores talentos pelo potencial estimado",
-  "youthSquadTopProspectTip": "Grande talento, potencial {stars}/5 (avaliação do olheiro)"
+  "youthSquadTopProspectTip": "Grande talento, potencial {stars}/5 (avaliação do olheiro)",
+  "tourContQualNotDrawnYet": "A qualificação desta edição ainda não foi sorteada.",
+  "tourContQualNaDirect": "Os melhores da Liga A da Taça das Nações entram diretamente no {cup}. Esta ronda preliminar decide os últimos {count} lugares.",
+  "tourContQualNaLeague": "Os participantes do {cup} saem da fase de liga da Taça das Nações, liga a liga: sem jogos de qualificação extra.",
+  "tourAfcSharedNote": "Na Ásia, as duas primeiras rondas da qualificação para o {world} contam também para o {cup}. Os dois primeiros de cada grupo da segunda ronda seguem para o {cup}; os restantes continuam na sua própria última ronda.",
+  "tourAfcFirstRoundShared": "Primeira ronda · também qualificação: {other}",
+  "tourAfcSecondRoundShared": "Segunda ronda · também qualificação: {other}",
+  "tourAfcSecondRoundSoon": "Os grupos da segunda ronda são sorteados depois de jogada a primeira ronda.",
+  "tourAfcOwnStage": "Qualificação para o {cup}: última ronda",
+  "tourAfcThirdRound": "Terceira ronda"
 }
