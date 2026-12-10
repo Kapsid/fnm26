@@ -132,23 +132,51 @@ final AutoDisposeFutureProviderFamily<SquadSetup, int> squadSetupProvider =
       return (
         captain: covered ? null : issue,
         captainName: skipper?.name,
-        // Penalties are the duty that decides matches, so a save with corner
-        // and free-kick takers and nobody on penalties still counts as unset.
-        //
-        // Unless the manager has said he is happy leaving it to the coach, and
-        // has named nobody since. The acknowledgement only holds while nothing
-        // is named: once he picks somebody, the question becomes whether THAT
-        // man can play, and an old "leave it" must not swallow the answer.
-        setPieces:
-            (takers.penalty == null &&
-                takers.corner == null &&
-                takers.freeKick == null &&
-                acceptedAuto) ||
-            (available(takers.penalty) &&
-                available(takers.corner) &&
-                available(takers.freeKick)),
+        setPieces: setPiecesCovered(
+          takers,
+          acceptedAuto: acceptedAuto,
+          available: available,
+        ),
       );
     });
+
+/// Whether [takers] leave the manager anything to do before kick-off.
+///
+/// Judged duty by duty, as the Set pieces tab shows them:
+///
+/// * A NAMED man covers his duty only if he can play ([available]): a penalty
+///   taker who is banned or dropped is not a penalty taker.
+/// * An UNNAMED duty is the coach's pick. On penalties, the duty that decides
+///   matches, that is a gap until the manager has said he is content to leave
+///   it ([acceptedAuto]). On corners and free kicks it is a gap only while the
+///   manager has named nobody at all and not said so either: once he has
+///   named his penalty taker he has plainly been through the tab, and the
+///   tab is showing him a corner and free-kick man by name.
+///
+/// This used to demand all three be named, and the acknowledgement only held
+/// while NONE was. So a manager who named his penalty taker and left corners
+/// to the coach (or saw one duty handed back to the coach when its man left
+/// the eleven) was told his takers were not set, under a tab that showed a
+/// name on every duty, and "Leave it to the coach" did nothing at all.
+bool setPiecesCovered(
+  SetPieceTakers takers, {
+  required bool acceptedAuto,
+  required bool Function(int id) available,
+}) {
+  final anyNamed =
+      takers.penalty != null ||
+      takers.corner != null ||
+      takers.freeKick != null;
+  bool duty(int? id, {required bool decisive}) {
+    if (id != null) return available(id);
+    if (acceptedAuto) return true;
+    return !decisive && anyNamed;
+  }
+
+  return duty(takers.penalty, decisive: true) &&
+      duty(takers.corner, decisive: false) &&
+      duty(takers.freeKick, decisive: false);
+}
 
 /// A strip before kick-off saying what has not been set — the armband, the
 /// set-piece takers, or both — with a tap through to the screen that sets it.

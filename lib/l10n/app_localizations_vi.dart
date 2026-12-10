@@ -18348,6 +18348,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scheduleNoDraws => 'Không có lễ bốc thăm sắp tới';
 
   @override
+  String get scheduleFinalsOpen => 'Vẫn đang tranh vé dự giải';
+
+  @override
+  String get scheduleFinalsQualified => 'Đã giành vé';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

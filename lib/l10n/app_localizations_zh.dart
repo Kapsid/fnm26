@@ -17843,6 +17843,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scheduleNoDraws => '没有即将进行的抽签';
 
   @override
+  String get scheduleFinalsOpen => '出线尚未确定';
+
+  @override
+  String get scheduleFinalsQualified => '已获参赛资格';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

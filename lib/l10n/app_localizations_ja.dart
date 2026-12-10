@@ -17838,6 +17838,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scheduleNoDraws => '予定されている抽選はありません';
 
   @override
+  String get scheduleFinalsOpen => '出場はまだ未確定';
+
+  @override
+  String get scheduleFinalsQualified => '出場決定';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

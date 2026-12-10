@@ -18647,6 +18647,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scheduleNoDraws => 'Keine anstehenden Auslosungen';
 
   @override
+  String get scheduleFinalsOpen => 'Qualifikation noch offen';
+
+  @override
+  String get scheduleFinalsQualified => 'Qualifiziert';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

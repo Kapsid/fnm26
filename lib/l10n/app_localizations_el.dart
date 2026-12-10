@@ -18604,6 +18604,17 @@ class AppLocalizationsEl extends AppLocalizations {
   String get scheduleNoDraws => 'Καμία επερχόμενη κλήρωση';
 
   @override
+  String get scheduleFinalsOpen => 'Η πρόκριση είναι ακόμη ανοιχτή';
+
+  @override
+  String get scheduleFinalsQualified => 'Προκρίθηκε';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

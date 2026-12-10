@@ -18487,6 +18487,17 @@ class AppLocalizationsFa extends AppLocalizations {
   String get scheduleNoDraws => 'قرعه‌کشی دیگری در پیش نیست';
 
   @override
+  String get scheduleFinalsOpen => 'صعود هنوز قطعی نشده';
+
+  @override
+  String get scheduleFinalsQualified => 'صعود کرده';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

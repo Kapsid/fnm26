@@ -17885,6 +17885,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scheduleNoDraws => '예정된 추첨 없음';
 
   @override
+  String get scheduleFinalsOpen => '본선 진출 미정';
+
+  @override
+  String get scheduleFinalsQualified => '본선 진출 확정';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

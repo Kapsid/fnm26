@@ -28489,6 +28489,26 @@
   "@scheduleNoDraws": {
     "description": "Schedule screen, Draws filter: shown when no draw is still to come."
   },
+  "scheduleFinalsOpen": "Qualification still open",
+  "@scheduleFinalsOpen": {
+    "description": "Calendar placeholder for a finals tournament the manager may still qualify for: his place is not yet decided."
+  },
+  "scheduleFinalsQualified": "Qualified",
+  "@scheduleFinalsQualified": {
+    "description": "Calendar placeholder for a finals tournament whose fixtures are not drawn yet, when the manager's side is already in it (host, or qualified)."
+  },
+  "scheduleDateSpan": "{from} – {until}",
+  "@scheduleDateSpan": {
+    "description": "A span of two dates, e.g. the days a tournament is played.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
   "hubCallUpClosesIn": "{count, plural, =0{Call-up closes today} =1{Call-up closes tomorrow} other{Call-up closes in {count} days}}",
   "@hubCallUpClosesIn": {
     "description": "Hub, under the upcoming fixtures: warning that the squad call-up must be named within this many days. Set in capitals.",

@@ -18584,6 +18584,17 @@ class AppLocalizationsBg extends AppLocalizations {
   String get scheduleNoDraws => 'Няма предстоящи жребии';
 
   @override
+  String get scheduleFinalsOpen => 'Класирането още не е решено';
+
+  @override
+  String get scheduleFinalsQualified => 'Класирани';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

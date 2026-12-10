@@ -18758,6 +18758,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scheduleNoDraws => 'Жеребьёвок впереди нет';
 
   @override
+  String get scheduleFinalsOpen => 'Отбор ещё не решён';
+
+  @override
+  String get scheduleFinalsQualified => 'Путёвка получена';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

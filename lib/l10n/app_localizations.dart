@@ -28045,6 +28045,24 @@ abstract class AppLocalizations {
   /// **'No draws to come'**
   String get scheduleNoDraws;
 
+  /// Calendar placeholder for a finals tournament the manager may still qualify for: his place is not yet decided.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualification still open'**
+  String get scheduleFinalsOpen;
+
+  /// Calendar placeholder for a finals tournament whose fixtures are not drawn yet, when the manager's side is already in it (host, or qualified).
+  ///
+  /// In en, this message translates to:
+  /// **'Qualified'**
+  String get scheduleFinalsQualified;
+
+  /// A span of two dates, e.g. the days a tournament is played.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {until}'**
+  String scheduleDateSpan(String from, String until);
+
   /// Hub, under the upcoming fixtures: warning that the squad call-up must be named within this many days. Set in capitals.
   ///
   /// In en, this message translates to:

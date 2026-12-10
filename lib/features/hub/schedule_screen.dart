@@ -60,6 +60,7 @@ typedef _Month = ({
   List<Fixture> fixtures,
   List<YouthCalendarEntry> youth,
   SchedulePending? pending,
+  List<ScheduleFinals> finals,
 });
 
 /// The nation's whole cycle, month by month: what has been played above,
@@ -296,7 +297,11 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     return out;
   }
 
-  List<_Month> _months(AppLocalizations l, ScheduleData data) {
+  List<_Month> _months(
+    AppLocalizations l,
+    ScheduleData data,
+    List<ScheduleFinals> finals,
+  ) {
     final showMatches = _filter != ScheduleFilter.draws && _showSenior;
     final draws = _showSenior ? _draws(l, data) : const <_Draw>[];
     final fixtures = [
@@ -318,8 +323,16 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
         fixtures: <Fixture>[],
         youth: <YouthCalendarEntry>[],
         pending: null,
+        finals: <ScheduleFinals>[],
       ),
     );
+    // A finals still to be reached sits in the month it opens, beside the
+    // matches (it is a competition, not a draw).
+    if (showMatches) {
+      for (final f in finals) {
+        at(f.from).finals.add(f);
+      }
+    }
     // A friendly is never drawn, so every draw belongs to a competition.
     for (final d in draws) {
       at(d.before.date).draws.add(d);
@@ -339,6 +352,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
         fixtures: m.fixtures,
         youth: m.youth,
         pending: pending,
+        finals: m.finals,
       );
     }
     final keys = byMonth.keys.toList()..sort();
@@ -352,7 +366,10 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     HubEvent? next,
     Map<int, String>? groups,
   ) {
-    final months = _months(l, data);
+    final finals =
+        ref.watch(scheduleFinalsProvider(careerId)).valueOrNull ??
+        const <ScheduleFinals>[];
+    final months = _months(l, data, finals);
     if (months.isEmpty) {
       return Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
@@ -476,13 +493,24 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
                 const SizedBox(height: AppSpacing.sm),
               SchedulePendingRow(pending: m.pending!),
             ],
+            for (final f in m.finals) ...[
+              if (m.fixtures.isNotEmpty ||
+                  m.youth.isNotEmpty ||
+                  m.draws.isNotEmpty ||
+                  m.pending != null ||
+                  f != m.finals.first)
+                const SizedBox(height: AppSpacing.sm),
+              ScheduleFinalsRow(finals: f, nations: data.nations),
+            ],
           ],
         ),
       );
     }
 
     final finished = _showSenior
-        ? current < 0 && data.blocks.lastOrNull?.pending == null
+        ? current < 0 &&
+              data.blocks.lastOrNull?.pending == null &&
+              finals.isEmpty
         : _youthShown.every((e) => e.match.played);
     return CustomScrollView(
       center: _centerKey,

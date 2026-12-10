@@ -18577,6 +18577,17 @@ class AppLocalizationsFi extends AppLocalizations {
   String get scheduleNoDraws => 'Ei tulevia arvontoja';
 
   @override
+  String get scheduleFinalsOpen => 'Karsinta vielä kesken';
+
+  @override
+  String get scheduleFinalsQualified => 'Paikka varmistettu';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

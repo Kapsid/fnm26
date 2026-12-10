@@ -18452,6 +18452,17 @@ class AppLocalizationsHu extends AppLocalizations {
   String get scheduleNoDraws => 'Nincs közelgő sorsolás';
 
   @override
+  String get scheduleFinalsOpen => 'A kijutás még nyitott';
+
+  @override
+  String get scheduleFinalsQualified => 'Kijutott';
+
+  @override
+  String scheduleDateSpan(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
   String hubCallUpClosesIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
