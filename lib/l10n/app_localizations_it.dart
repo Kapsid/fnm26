@@ -19978,6 +19978,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un breve resoconto dopo ogni partita giocata dall\'allenatore o dal tuo vice. Niente per una squadra che giochi tu';
 
   @override
+  String get youthHubMessagesSub =>
+      'Resoconti partita dell\'allenatore e notizie dal vivaio. Sempre visibili: una partita giovanile che ti aspetta, i tagli alla rosa dell\'allenatore e infortuni o promossi che riguardano la nazionale maggiore';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Gruppo $count / $max';
   }

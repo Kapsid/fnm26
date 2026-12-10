@@ -19992,6 +19992,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un breve informe tras cada partido que juegue el técnico o tu ayudante. Nada de un equipo que juegas tú';
 
   @override
+  String get youthHubMessagesSub =>
+      'Informes de partido del técnico y noticias de la cantera. Siempre visibles: un partido juvenil que te espera, los recortes de plantilla del técnico y lesiones o ascensos que afectan a la absoluta';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Grupo $count / $max';
   }

@@ -19874,6 +19874,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'En kort rapport efter varje match som tränaren eller din assistent spelar. Inget om ett lag du spelar själv';
 
   @override
+  String get youthHubMessagesSub =>
+      'Tränarens matchrapporter och akademinyheter. Visas alltid: en ungdomsmatch som väntar på dig, tränarens nedskärningar i truppen och skador eller uppflyttade som rör A-truppen';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Trupp $count / $max';
   }

@@ -20216,6 +20216,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Короткий звіт після кожного матчу, який проводить тренер або ваш асистент. Нічого про команду, яку ви ведете самі';
 
   @override
+  String get youthHubMessagesSub =>
+      'Звіти тренера про матчі та новини академії. Показується завжди: молодіжний матч, що чекає на вас, скорочення складу тренером, а також травми чи випускники, які стосуються основної збірної';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Резерв $count / $max';
   }

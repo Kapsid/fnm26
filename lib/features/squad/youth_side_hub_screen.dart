@@ -172,7 +172,7 @@ class _SideBody extends StatelessWidget {
       subtitle: v.edition == null
           ? null
           : [
-              youthEditionLabel(l, v.edition!),
+              youthEditionShortLabel(l, v.edition!),
               if (v.group != null) l.tourGroupNamed(v.group!),
             ].join(' · '),
       trailing: YouthRunBySwitch(
@@ -444,7 +444,7 @@ class _NextMatchCard extends ConsumerWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  youthEditionLabel(l, f.edition),
+                  youthEditionShortLabel(l, f.edition),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelSmall.copyWith(

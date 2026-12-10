@@ -19914,6 +19914,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A short report after each match the coach or your assistant plays. None for a side you play yourself';
 
   @override
+  String get youthHubMessagesSub =>
+      'Coach\'s match reports and academy news. Always shown: a youth match waiting for you, the coach\'s pool trims, and injuries or graduates that affect the senior squad';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Pool $count / $max';
   }

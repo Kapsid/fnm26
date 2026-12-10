@@ -4993,6 +4993,7 @@
   "youthSetupFollowSub": "Kết quả đội trẻ hiện trong lịch và kết quả",
   "youthSetupPopups": "Thông báo và tin nhắn",
   "youthSetupPopupsSub": "Báo cáo ngắn sau mỗi trận do HLV hoặc trợ lý của bạn chơi. Không có cho đội bạn tự chơi",
+  "youthHubMessagesSub": "Báo cáo trận của HLV và tin học viện. Luôn hiển thị: trận trẻ đang chờ bạn, việc HLV cắt giảm đội hình, và chấn thương hoặc cầu thủ được đôn lên ảnh hưởng tới đội tuyển chính",
   "youthPoolCount": "Nhóm {count} / {max}",
   "youthPoolReleaseTitle": "Loại khỏi nhóm {team}",
   "youthPoolReleaseConfirm": "Loại {count}",

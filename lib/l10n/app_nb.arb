@@ -4993,6 +4993,7 @@
   "youthSetupFollowSub": "Ungdomsresultater vises i terminlisten og resultatene",
   "youthSetupPopups": "Varsler og meldinger",
   "youthSetupPopupsSub": "En kort rapport etter hver kamp treneren eller assistenten din spiller. Ingenting om et lag du spiller selv",
+  "youthHubMessagesSub": "Trenerens kamprapporter og akademinyheter. Vises alltid: en ungdomskamp som venter på deg, trenerens kutt i troppen og skader eller opprykkede som berører A-troppen",
   "youthPoolCount": "Tropp {count} / {max}",
   "youthPoolReleaseTitle": "Slipp fra {team}-troppen",
   "youthPoolReleaseConfirm": "Slipp {count}",

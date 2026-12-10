@@ -19910,6 +19910,10 @@ class AppLocalizationsFil extends AppLocalizations {
       'Maikling ulat pagkatapos ng bawat laro ng coach o ng assistant mo. Wala para sa koponang ikaw mismo ang naglalaro';
 
   @override
+  String get youthHubMessagesSub =>
+      'Mga ulat ng coach sa laro at balita ng akademya. Laging ipinapakita: larong pang-kabataan na naghihintay sa iyo, ang pagbabawas ng coach sa pool, at mga injury o graduate na may epekto sa senior squad';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Pool $count / $max';
   }

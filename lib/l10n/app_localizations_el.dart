@@ -19990,6 +19990,10 @@ class AppLocalizationsEl extends AppLocalizations {
       'Σύντομη αναφορά μετά από κάθε αγώνα που παίζει ο προπονητής ή ο βοηθός σου. Τίποτα για ομάδα που παίζεις μόνος σου';
 
   @override
+  String get youthHubMessagesSub =>
+      'Αναφορές αγώνων του προπονητή και νέα της ακαδημίας. Εμφανίζονται πάντα: αγώνας νέων που σε περιμένει, οι περικοπές ρόστερ του προπονητή και τραυματισμοί ή προαγωγές που αφορούν την πρώτη ομάδα';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Ομάδα $count / $max';
   }

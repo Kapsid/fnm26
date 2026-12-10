@@ -48,6 +48,22 @@ String youthKindLabel(AppLocalizations l, YouthCompKind kind) => switch (kind) {
   YouthCompKind.worldU20 => l.compWorldU20,
 };
 
+/// A youth championship's short name, for a place that already shows the
+/// side's level badge and sits in its own context (owner, 2026-12: the
+/// youth qualifying headers carried far too much text): the level and the
+/// confederation are left out, so "Continental U-21 Championship (Europe)"
+/// reads "Continental Championship", the World U-20 "World Championship".
+String youthKindShortLabel(AppLocalizations l, YouthCompKind kind) =>
+    switch (kind) {
+      YouthCompKind.u21 || YouthCompKind.u19 => l.compContinentalChampionship,
+      YouthCompKind.worldU20 => l.compWorldCup,
+    };
+
+/// [youthKindShortLabel] with the edition's year: "Continental
+/// Championship 2027".
+String youthEditionShortLabel(AppLocalizations l, YouthEdition e) =>
+    '${youthKindShortLabel(l, e.kind)} ${e.year}';
+
 /// A youth stage's name.
 String youthStageLabel(AppLocalizations l, YouthMatch f) => switch (f.stage) {
   YouthStage.qualifying =>
@@ -216,8 +232,10 @@ class _SideCompetitionCard extends ConsumerWidget {
             children: [
               Expanded(
                 child: Text(
-                  '${_side(l, s.teamId)} · ${youthEditionLabel(l, s.edition!)}'
-                      .capsIn(l.localeName),
+                  [
+                    _side(l, s.teamId),
+                    youthEditionShortLabel(l, s.edition!),
+                  ].join(' · ').capsIn(l.localeName),
                   style: AppTypography.labelSmall.copyWith(
                     color: AppColors.primary,
                   ),

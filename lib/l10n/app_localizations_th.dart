@@ -19534,6 +19534,10 @@ class AppLocalizationsTh extends AppLocalizations {
       'รายงานสั้นๆ หลังทุกเกมที่โค้ชหรือผู้ช่วยของคุณคุม ไม่มีสำหรับทีมที่คุณคุมเอง';
 
   @override
+  String get youthHubMessagesSub =>
+      'รายงานเกมจากโค้ชและข่าวอะคาเดมี แสดงเสมอ: เกมเยาวชนที่รอคุณอยู่ การตัดตัวผู้เล่นของโค้ช และอาการบาดเจ็บหรือผู้เล่นที่ขึ้นชุดใหญ่ซึ่งกระทบทีมชาติชุดใหญ่';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'กลุ่มผู้เล่น $count / $max';
   }

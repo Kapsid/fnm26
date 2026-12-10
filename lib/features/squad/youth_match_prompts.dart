@@ -123,7 +123,10 @@ class YouthPendingMatchCard extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              '${youthEditionLabel(l, f.edition)} · ${youthStageLabel(l, f)}',
+              [
+                youthEditionShortLabel(l, f.edition),
+                youthStageLabel(l, f),
+              ].join(' · '),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: AppTypography.labelSmall.copyWith(
@@ -290,7 +293,7 @@ class _YouthReportSheet extends ConsumerWidget {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    youthEditionLabel(l, fixture.edition),
+                    youthEditionShortLabel(l, fixture.edition),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.labelSmall.copyWith(

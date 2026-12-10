@@ -19169,6 +19169,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get youthSetupPopupsSub => '教练或助理教练指挥的每场比赛后提供简短报告。亲自执教的队伍不发送';
 
   @override
+  String get youthHubMessagesSub =>
+      '教练的比赛报告和青训新闻。始终显示：等你处理的青年队比赛、教练的名单裁减，以及影响成年队的伤病或晋升球员';
+
+  @override
   String youthPoolCount(int count, int max) {
     return '人才库$count/$max';
   }

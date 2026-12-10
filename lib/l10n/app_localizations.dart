@@ -30223,6 +30223,12 @@ abstract class AppLocalizations {
   /// **'A short report after each match the coach or your assistant plays. None for a side you play yourself'**
   String get youthSetupPopupsSub;
 
+  /// Youth hub switch subtitle: what the youth messages switch hides (coach match reports, academy news) and what is always shown because it needs the manager or touches the senior squad.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach\'s match reports and academy news. Always shown: a youth match waiting for you, the coach\'s pool trims, and injuries or graduates that affect the senior squad'**
+  String get youthHubMessagesSub;
+
   /// Youth team card: players in the pool and its maximum.
   ///
   /// In en, this message translates to:

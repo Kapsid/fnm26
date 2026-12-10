@@ -19827,6 +19827,10 @@ class AppLocalizationsHu extends AppLocalizations {
       'Rövid jelentés minden meccs után, amelyet az edző vagy a segítőd játszik. Semmi arról a csapatról, amelyet te játszol';
 
   @override
+  String get youthHubMessagesSub =>
+      'Az edző meccsjelentései és akadémiai hírek. Mindig látható: rád váró utánpótlásmeccs, az edző keretszűkítései, valamint a felnőtt keretet érintő sérülések vagy feljebb lépők';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Keret $count / $max';
   }

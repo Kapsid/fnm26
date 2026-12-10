@@ -20036,6 +20036,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein kurzer Bericht nach jedem Spiel, das der Trainer oder dein Assistent bestreitet. Nichts zu einem Team, das du selbst spielst';
 
   @override
+  String get youthHubMessagesSub =>
+      'Spielberichte des Trainers und Akademie-News. Immer angezeigt: ein Jugendspiel, das auf dich wartet, die Kaderkürzungen des Trainers sowie Verletzungen oder Aufsteiger, die den A-Kader betreffen';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Pool $count / $max';
   }

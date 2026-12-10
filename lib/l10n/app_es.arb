@@ -4993,6 +4993,7 @@
   "youthSetupFollowSub": "Los resultados juveniles aparecen en tu calendario y resultados",
   "youthSetupPopups": "Avisos y mensajes",
   "youthSetupPopupsSub": "Un breve informe tras cada partido que juegue el técnico o tu ayudante. Nada de un equipo que juegas tú",
+  "youthHubMessagesSub": "Informes de partido del técnico y noticias de la cantera. Siempre visibles: un partido juvenil que te espera, los recortes de plantilla del técnico y lesiones o ascensos que afectan a la absoluta",
   "youthPoolCount": "Grupo {count} / {max}",
   "youthPoolReleaseTitle": "Liberar del grupo {team}",
   "youthPoolReleaseConfirm": "Liberar {count}",

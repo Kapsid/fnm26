@@ -20214,6 +20214,10 @@ class AppLocalizationsHr extends AppLocalizations {
       'Kratko izvješće nakon svake utakmice koju odigra trener ili tvoj pomoćnik. Ništa o momčadi koju igraš sam';
 
   @override
+  String get youthHubMessagesSub =>
+      'Trenerova izvješća s utakmica i vijesti iz akademije. Uvijek se prikazuje: utakmica mladih koja te čeka, trenerovi rezovi u kadru te ozljede ili promaknuti koji se tiču seniorske momčadi';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Skupina $count / $max';
   }

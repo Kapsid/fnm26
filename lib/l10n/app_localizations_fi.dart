@@ -19957,6 +19957,10 @@ class AppLocalizationsFi extends AppLocalizations {
       'Lyhyt raportti jokaisen valmentajan tai avustajasi pelaaman ottelun jälkeen. Ei mitään joukkueesta, jota pelaat itse';
 
   @override
+  String get youthHubMessagesSub =>
+      'Valmentajan otteluraportit ja akatemian uutiset. Näytetään aina: sinua odottava nuorten ottelu, valmentajan ryhmäkarsinnat sekä A-ryhmään vaikuttavat loukkaantumiset tai siirtyjät';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Ryhmä $count / $max';
   }

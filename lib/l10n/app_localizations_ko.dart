@@ -19212,6 +19212,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get youthSetupPopupsSub => '코치나 어시스턴트가 치른 경기마다 짧은 보고. 직접 치르는 팀은 제외';
 
   @override
+  String get youthHubMessagesSub =>
+      '코치의 경기 보고와 아카데미 소식. 항상 표시: 당신을 기다리는 유소년 경기, 코치의 선수단 정리, 1군 대표팀에 영향을 주는 부상이나 승격 선수';
+
+  @override
   String youthPoolCount(int count, int max) {
     return '풀 $count / $max';
   }

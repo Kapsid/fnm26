@@ -1108,15 +1108,21 @@ class MessageService {
     // out for an age-group side in the window just gone. At most one per
     // window, about half of them, and only recent windows (see
     // `youth_star_news.dart`); the pools are built only when one is due.
+    // With the youth teams in, this is youth news: it follows the manager's
+    // youth messages switch (`youthPopupsOn`, on the youth hub).
+    final youthNewsOn =
+        !_ref.read(youthTeamsEnabledProvider) ||
+        (await _ref.read(youthTeamRepositoryProvider).prefs(careerId)).popups;
     final dueWindows = [
-      for (final w in recentYouthWindows(
-        fixtures: fixtures,
-        nationId: career.nationId,
-        today: career.inGameDate,
-      ))
-        if (!youthNewsFiled(existing, w.key) &&
-            youthNewsFires(w.key, career.rngSeed))
-          w,
+      if (youthNewsOn)
+        for (final w in recentYouthWindows(
+          fixtures: fixtures,
+          nationId: career.nationId,
+          today: career.inGameDate,
+        ))
+          if (!youthNewsFiled(existing, w.key) &&
+              youthNewsFires(w.key, career.rngSeed))
+            w,
     ];
     if (dueWindows.isNotEmpty) {
       final years = agingYears;

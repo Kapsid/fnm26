@@ -19957,6 +19957,10 @@ class AppLocalizationsBg extends AppLocalizations {
       'Кратък отчет след всеки мач, воден от треньора или от помощника ви. Нищо за отбор, който играете сами';
 
   @override
+  String get youthHubMessagesSub =>
+      'Отчети на треньора след мачовете и новини от академията. Винаги се показват: младежки мач, който ви чака, съкращенията на треньора в състава и контузии или повишени, засягащи мъжкия отбор';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Група $count / $max';
   }

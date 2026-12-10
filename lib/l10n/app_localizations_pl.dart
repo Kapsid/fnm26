@@ -20080,6 +20080,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Krótki raport po każdym meczu, który rozegra trener lub twój asystent. Nic o drużynie, którą prowadzisz sam';
 
   @override
+  String get youthHubMessagesSub =>
+      'Raporty trenera po meczach i wieści z akademii. Zawsze widoczne: mecz młodzieżowy czekający na ciebie, cięcia trenera w kadrze oraz kontuzje lub absolwenci dotyczący pierwszej reprezentacji';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Pula $count / $max';
   }

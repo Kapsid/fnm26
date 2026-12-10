@@ -4993,6 +4993,7 @@
   "youthSetupFollowSub": "Keputusan remaja dipaparkan dalam jadual dan keputusan anda",
   "youthSetupPopups": "Pop timbul dan mesej",
   "youthSetupPopupsSub": "Laporan ringkas selepas setiap perlawanan yang dimainkan jurulatih atau pembantu anda. Tiada untuk pasukan yang anda mainkan sendiri",
+  "youthHubMessagesSub": "Laporan perlawanan jurulatih dan berita akademi. Sentiasa dipaparkan: perlawanan belia yang menunggu anda, pemotongan skuad oleh jurulatih, serta kecederaan atau graduan yang menjejaskan pasukan senior",
   "youthPoolCount": "Kumpulan {count} / {max}",
   "youthPoolReleaseTitle": "Lepaskan dari kumpulan {team}",
   "youthPoolReleaseConfirm": "Lepaskan {count}",

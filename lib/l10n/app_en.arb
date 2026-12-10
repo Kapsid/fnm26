@@ -30574,6 +30574,10 @@
   "@youthSetupPopupsSub": {
     "description": "Youth setup switch subtitle: youth reports come only for matches the federation's coach or the manager's assistant plays, never for a side the manager plays himself."
   },
+  "youthHubMessagesSub": "Coach's match reports and academy news. Always shown: a youth match waiting for you, the coach's pool trims, and injuries or graduates that affect the senior squad",
+  "@youthHubMessagesSub": {
+    "description": "Youth hub switch subtitle: what the youth messages switch hides (coach match reports, academy news) and what is always shown because it needs the manager or touches the senior squad."
+  },
   "youthPoolCount": "Pool {count} / {max}",
   "@youthPoolCount": {
     "description": "Youth team card: players in the pool and its maximum.",

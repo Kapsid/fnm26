@@ -19863,6 +19863,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'یک گزارش کوتاه پس از هر بازی که مربی یا دستیارتان انجام می‌دهد. برای تیمی که خودتان هدایت می‌کنید هیچ';
 
   @override
+  String get youthHubMessagesSub =>
+      'گزارش‌های مربی از بازی‌ها و اخبار آکادمی. همیشه نمایش داده می‌شود: بازی جوانانی که منتظر شماست، کاهش فهرست به دست مربی، و مصدومیت‌ها یا ارتقایافتگانی که به تیم بزرگسالان مربوط‌اند';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'فهرست $count / $max';
   }
