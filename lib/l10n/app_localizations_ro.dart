@@ -23247,4 +23247,45 @@ class AppLocalizationsRo extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Mare talent, potențial $stars/5 (estimarea scoutului)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Calificările acestei ediții nu au fost încă trase la sorți.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'Cele mai bune din Liga A a Cupei Națiunilor merg direct la $cup. Această rundă preliminară decide ultimele $count locuri.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Participantele la $cup rezultă din faza ligii a Cupei Națiunilor, ligă cu ligă: fără meciuri de calificare în plus.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'În Asia, primele două runde ale calificărilor pentru $world contează și pentru $cup. Primele două din fiecare grupă a rundei a doua merg la $cup; celelalte continuă în propria ei ultimă rundă.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Prima rundă · contează și pentru: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'A doua rundă · contează și pentru: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Grupele rundei a doua se trag la sorți după ce se joacă prima rundă.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Calificări $cup: ultima rundă';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'A treia rundă';
 }

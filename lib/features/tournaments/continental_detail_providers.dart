@@ -8,6 +8,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
@@ -79,7 +80,25 @@ class ContinentalData {
     this.playoffCourse = const [],
     this.pendingDraw,
     this.pendingLetters = const {},
+    this.afc,
+    this.playerIsHost = false,
+    this.naEdition,
   });
+
+  /// North America's edition on screen when its championship is played
+  /// twice a cycle (see [ContinentalBiennial]), else null: its first takes
+  /// the best of the Nations Cup's League A straight in and only the next
+  /// sides play a preliminary round, its second reads its field off the
+  /// Nations Cup's league phase, so neither has qualifying for everyone.
+  final int? naEdition;
+
+  /// Asia's joint qualifying on the five-round shape (see [AfcQualifying]),
+  /// round by round; null for any other championship or shape.
+  final AfcEarlyRounds? afc;
+
+  /// Whether the manager's nation hosts this edition, the one side really
+  /// seeded straight into the finals.
+  final bool playerIsHost;
 
   /// Europe's play-offs (a calendar2 cycle) once their draw is watched, or
   /// null.
@@ -582,6 +601,86 @@ continentalQualifyingDrawProvider = FutureProvider.autoDispose
       );
     });
 
+/// Asia's qualifying on the five-round shape (see [AfcQualifying]) as it
+/// stands, round by round. The first two rounds are the World
+/// Championship's and the Asian Championship's at once; the play-off round
+/// and the last groups are the championship's own.
+typedef AfcEarlyRounds = ({
+  /// The first round's ties, both legs (none for a field with no first
+  /// round).
+  List<Fixture> firstRound,
+
+  /// The second round's groups (continental qualifying, edition 0); empty
+  /// until it is drawn.
+  List<FinalsGroupTable> secondRound,
+
+  /// Whether [secondRound] may be shown: its draw has been watched (always,
+  /// for a manager of another confederation).
+  bool secondRoundRevealed,
+
+  /// The championship's own play-off round, both legs.
+  List<Fixture> playoffRound,
+
+  /// The championship's own last qualifying groups (edition 1).
+  List<FinalsGroupTable> ownGroups,
+});
+
+/// [AfcEarlyRounds] for career [careerId]'s [cycle], or null when Asia does
+/// not qualify on the five-round shape in it.
+Future<AfcEarlyRounds?> readAfcEarlyRounds(
+  CompetitionRepository comp, {
+  required int careerId,
+  required int cycle,
+  required bool managerOfAsia,
+}) async {
+  if (!await AfcQualifying.isOn(comp, careerId, cycle)) return null;
+  const asia = Confederation.asia;
+  Future<List<Fixture>> legs(String first, String second) async =>
+      [
+        ...await comp.fixturesByRound(
+          careerId,
+          first,
+          kind: CompetitionKind.continentalPlayoff,
+          confederation: asia,
+        ),
+        ...await comp.fixturesByRound(
+          careerId,
+          second,
+          kind: CompetitionKind.continentalPlayoff,
+          confederation: asia,
+        ),
+      ]..sort((a, b) {
+        final d = a.date.compareTo(b.date);
+        return d != 0 ? d : a.id.compareTo(b.id);
+      });
+  Future<List<FinalsGroupTable>> groups(int edition) async =>
+      await comp.hasTournament(
+        careerId,
+        CompetitionKind.continentalQualifying,
+        confederation: asia,
+        edition: edition,
+      )
+      ? await comp.tournamentGroupTables(
+          careerId,
+          CompetitionKind.continentalQualifying,
+          confederation: asia,
+          edition: edition,
+        )
+      : const <FinalsGroupTable>[];
+  return (
+    firstRound: await legs(AfcQualifying.r1Leg1, AfcQualifying.r1Leg2),
+    secondRound: await groups(0),
+    secondRoundRevealed:
+        !managerOfAsia ||
+        await comp.hasWatchedDraw(careerId, cycle, continentalQualDrawKind),
+    playoffRound: await legs(
+      AfcQualifying.acPlayoffLeg1,
+      AfcQualifying.acPlayoffLeg2,
+    ),
+    ownGroups: await groups(1),
+  );
+}
+
 final AutoDisposeFutureProviderFamily<ContinentalData?, ContinentalKey>
 continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, ContinentalKey>((
   ref,
@@ -676,14 +775,15 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
   // before (see `TournamentHolders`).
   // North America's and Africa's are played twice a cycle: the edition
   // under way is the first not yet decided (see `ContinentalBiennial`).
-  final editionYear = (await ContinentalBiennial.current(
+  final edition = await ContinentalBiennial.current(
     comp,
     key.careerId,
     career.cyclePointer,
     CareerService.worldCupYear(career.cyclePointer),
     key.confederation,
     config.name,
-  )).year;
+  );
+  final editionYear = edition.year;
   final holders = TournamentHolders.forEdition(
     honours: honours,
     competition: config.name,
@@ -964,6 +1064,24 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
       : const <PlayoffPath>[];
 
   return ContinentalData(
+    afc: key.confederation == Confederation.asia
+        ? await readAfcEarlyRounds(
+            comp,
+            careerId: key.careerId,
+            cycle: career.cyclePointer,
+            managerOfAsia: isPlayerRegion,
+          )
+        : null,
+    playerIsHost: isPlayerRegion && allHosts.contains(career.nationId),
+    naEdition:
+        key.confederation == Confederation.northAmerica &&
+            await ContinentalBiennial.isOn(
+              comp,
+              key.careerId,
+              career.cyclePointer,
+            )
+        ? edition.edition
+        : null,
     playoffCourse: playoffCourse,
     playoffs: playoffsWatched ? playoffs : null,
     playoffRoute:

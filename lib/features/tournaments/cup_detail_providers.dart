@@ -31,6 +31,8 @@ import 'package:fnm/features/federation/national_stadium_providers.dart'
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/tournaments/city_providers.dart';
+import 'package:fnm/features/tournaments/continental_detail_providers.dart'
+    show AfcEarlyRounds, readAfcEarlyRounds;
 import 'package:fnm/features/tournaments/euro_playoff_providers.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart';
 import 'package:fnm/features/tournaments/host_draw_providers.dart';
@@ -79,7 +81,14 @@ class CupData {
     this.playoffs,
     this.pendingDraw,
     this.pendingKeys = const {},
+    this.afc,
   });
+
+  /// Asia's first and second rounds on the five-round shape (see
+  /// `AfcQualifying`): World Championship qualifying played as the
+  /// continental championship's too, stored apart from the third round's
+  /// groups; null on any other shape.
+  final AfcEarlyRounds? afc;
 
   /// Europe's play-off paths on the calendar2 rhythm (0 in any other cycle):
   /// every group winner goes through and that many places are won in the
@@ -441,11 +450,24 @@ cupDetailProvider = FutureProvider.autoDispose.family<CupData?, int>((
     }
   }
 
-  final qualDrawWatched = await comp.hasWatchedDraw(
-    careerId,
-    career.cyclePointer,
-    worldCupQualDrawKind,
-  );
+  // Nothing of the manager's own to reveal while his confederation has no
+  // World Championship qualifying groups yet (Asia's start with rounds of
+  // their own, see `AfcQualifying`): the other confederations' groups, and
+  // his own early rounds, show. Before, an Asian manager playing those
+  // rounds read "groups to be drawn" for a year and a half.
+  final ownConf = nations[career.nationId]?.confederation;
+  final qualDrawWatched =
+      await comp.hasWatchedDraw(
+        careerId,
+        career.cyclePointer,
+        worldCupQualDrawKind,
+      ) ||
+      (ownConf != null &&
+          !await comp.hasTournament(
+            careerId,
+            CompetitionKind.worldCupQualifying,
+            confederation: ownConf,
+          ));
   final finalsDrawWatched = await comp.hasWatchedDraw(
     careerId,
     career.cyclePointer,
@@ -604,6 +626,12 @@ cupDetailProvider = FutureProvider.autoDispose.family<CupData?, int>((
     europeNationsCupCourse: nationsCupCourse,
     europeAllRunnersUp: allRunnersUp,
     confedSteps: cal2,
+    afc: await readAfcEarlyRounds(
+      comp,
+      careerId: careerId,
+      cycle: career.cyclePointer,
+      managerOfAsia: ownConf == Confederation.asia,
+    ),
     europeNationsCupRoute: ncRoute,
     europePlayoffPaths: !cal2
         ? 0

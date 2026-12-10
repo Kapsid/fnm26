@@ -22708,4 +22708,45 @@ class AppLocalizationsTr extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'En iyi genç, potansiyel $stars/5 (gözlemci tahmini)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Bu turnuvanın elemeleri henüz çekilmedi.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'Uluslar Kupası A Ligi\'nin en iyileri doğrudan $cup turnuvasına gider. Bu ön tur son yerleri belirler: $count.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return '$cup katılımcıları Uluslar Kupası lig aşamasından, lig lig belirlenir: ek eleme maçı yok.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'Asya\'da $world elemelerinin ilk iki turu aynı zamanda $cup elemesidir. İkinci turdaki her grubun ilk ikisi $cup turnuvasına gider; diğerleri onun kendi son turunda devam eder.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'İlk tur · aynı zamanda eleme: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'İkinci tur · aynı zamanda eleme: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'İkinci turun grupları ilk tur oynandıktan sonra çekilir.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return '$cup elemeleri: son tur';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Üçüncü tur';
 }

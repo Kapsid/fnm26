@@ -23229,4 +23229,45 @@ class AppLocalizationsSk extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Veľký talent, potenciál $stars/5 (odhad skauta)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Kvalifikácia tohto ročníka ešte nie je vyžrebovaná.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'Najlepšie tímy ligy A Pohára národov postupujú na $cup priamo. Toto predkolo rozhodne o posledných miestach: $count.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Účastníci turnaja $cup vzídu z ligovej fázy Pohára národov, liga po lige: žiadne ďalšie kvalifikačné zápasy.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'V Ázii sú prvé dve kolá kvalifikácie na $world zároveň kvalifikáciou na $cup. Prví dvaja z každej skupiny druhého kola postupujú na $cup; ostatní hrajú ďalej v jej vlastnom poslednom kole.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Prvé kolo · zároveň kvalifikácia: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Druhé kolo · zároveň kvalifikácia: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Skupiny druhého kola sa žrebujú po odohraní prvého kola.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Kvalifikácia: $cup, posledné kolo';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Tretie kolo';
 }

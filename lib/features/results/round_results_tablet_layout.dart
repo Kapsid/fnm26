@@ -64,7 +64,7 @@ class _RoundResultsTabletLayout extends ConsumerWidget {
     RoundResultsView? view,
     List<FriendlyResult> friendlies,
   ) {
-    if (view == null) return const SizedBox.shrink();
+    if (view == null) return LastOwnResultCard(careerId: careerId);
     final results = view.results;
     final hasContent =
         results != null &&
@@ -73,7 +73,8 @@ class _RoundResultsTabletLayout extends ConsumerWidget {
     String name(int id) => view.nations[id]?.name ?? l.hubUnknown;
     if (results == null || !hasContent) {
       // A friendly window: the other nations' friendlies, if any.
-      if (friendlies.isEmpty) return const SizedBox.shrink();
+      // With none, at least the manager's own result.
+      if (friendlies.isEmpty) return LastOwnResultCard(careerId: careerId);
       return Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
@@ -123,7 +124,7 @@ class _RoundResultsTabletLayout extends ConsumerWidget {
         ),
         Text(
           isKnockout
-              ? (results.stage ?? l.resultsKnockout).capsIn(l.localeName)
+              ? roundStageHeading(l, results).capsIn(l.localeName)
               : l.resultsMatchday(results.matchday),
           style: AppTypography.headlineMedium,
         ),

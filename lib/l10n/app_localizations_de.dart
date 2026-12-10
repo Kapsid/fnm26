@@ -22965,4 +22965,45 @@ class AppLocalizationsDe extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Top-Talent, Potenzial $stars/5 (Einschätzung des Scouts)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Die Qualifikation dieser Ausgabe ist noch nicht ausgelost.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'Die Besten der Liga A des Nations Cup ziehen direkt in die $cup ein. Diese Vorrunde entscheidet über die letzten $count Plätze.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Das Teilnehmerfeld der $cup ergibt sich aus der Ligaphase des Nations Cup, Liga für Liga: keine zusätzlichen Qualifikationsspiele.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'In Asien sind die ersten beiden Runden der Qualifikation zur $world zugleich Qualifikation zur $cup. Die ersten zwei jeder Gruppe der zweiten Runde sind für die $cup qualifiziert; die übrigen spielen in deren eigener letzter Runde weiter.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Erste Runde · auch Qualifikation zur $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Zweite Runde · auch Qualifikation zur $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Die Gruppen der zweiten Runde werden ausgelost, sobald die erste Runde gespielt ist.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Qualifikation zur $cup: letzte Runde';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Dritte Runde';
 }

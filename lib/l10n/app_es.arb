@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Posición",
   "youthSquadSortQuality": "Calidad",
   "youthSquadTopProspectsLegend": "Las 3 mayores promesas según el potencial estimado",
-  "youthSquadTopProspectTip": "Gran promesa, potencial {stars}/5 (según el ojeador)"
+  "youthSquadTopProspectTip": "Gran promesa, potencial {stars}/5 (según el ojeador)",
+  "tourContQualNotDrawnYet": "La clasificación de esta edición aún no se ha sorteado.",
+  "tourContQualNaDirect": "Los mejores de la Liga A de la Copa de Naciones entran directamente en el {cup}. Esta ronda preliminar decide las últimas {count} plazas.",
+  "tourContQualNaLeague": "El cuadro del {cup} sale de la fase de liga de la Copa de Naciones, liga por liga: sin partidos de clasificación extra.",
+  "tourAfcSharedNote": "En Asia, las dos primeras rondas de la clasificación para el {world} cuentan también para el {cup}. Los dos primeros de cada grupo de la segunda ronda se clasifican para el {cup}; el resto sigue en su propia última ronda.",
+  "tourAfcFirstRoundShared": "Primera ronda · también clasificación: {other}",
+  "tourAfcSecondRoundShared": "Segunda ronda · también clasificación: {other}",
+  "tourAfcSecondRoundSoon": "Los grupos de la segunda ronda se sortean cuando se juegue la primera ronda.",
+  "tourAfcOwnStage": "Clasificación para el {cup}: última ronda",
+  "tourAfcThirdRound": "Tercera ronda"
 }

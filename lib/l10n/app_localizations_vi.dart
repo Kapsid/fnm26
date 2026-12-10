@@ -22644,4 +22644,45 @@ class AppLocalizationsVi extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Tài năng hàng đầu, tiềm năng $stars/5 (đánh giá của tuyển trạch viên)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Vòng loại của giải lần này chưa được bốc thăm.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'Các đội mạnh nhất League A của Cúp các Quốc gia vào thẳng $cup. Vòng sơ loại này quyết định những suất cuối: $count.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Các đội dự $cup được xác định từ giai đoạn league của Cúp các Quốc gia, từng hạng đấu một: không có trận vòng loại thêm.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'Ở châu Á, hai vòng đầu của vòng loại $world cũng là vòng loại $cup. Hai đội đầu mỗi bảng ở vòng hai giành vé dự $cup; các đội còn lại đá tiếp ở vòng cuối riêng của giải.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Vòng một · đồng thời là vòng loại: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Vòng hai · đồng thời là vòng loại: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Các bảng vòng hai được bốc thăm sau khi vòng một kết thúc.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Vòng loại $cup: vòng cuối';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Vòng ba';
 }

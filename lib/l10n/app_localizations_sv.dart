@@ -22794,4 +22794,45 @@ class AppLocalizationsSv extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Topptalang, potential $stars/5 (scoutens bedömning)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Kvalet till den här upplagan är inte lottat än.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'De bästa från Nations Cupens liga A går direkt till $cup. Den här inledande omgången avgör de sista $count platserna.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Fältet till $cup hämtas från Nations Cupens ligaspel, liga för liga: inga extra kvalmatcher.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'I Asien räknas de två första omgångarna av kvalet till $world även som kval till $cup. De två bästa i varje grupp i andra omgången går till $cup; resten spelar vidare i dess egen sista omgång.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Första omgången · även kval: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Andra omgången · även kval: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Grupperna i andra omgången lottas när första omgången är spelad.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Kval till $cup: sista omgången';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Tredje omgången';
 }

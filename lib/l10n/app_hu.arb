@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Poszt",
   "youthSquadSortQuality": "Minőség",
   "youthSquadTopProspectsLegend": "A 3 legnagyobb tehetség a becsült potenciál szerint",
-  "youthSquadTopProspectTip": "Nagy tehetség, potenciál {stars}/5 (a megfigyelő becslése)"
+  "youthSquadTopProspectTip": "Nagy tehetség, potenciál {stars}/5 (a megfigyelő becslése)",
+  "tourContQualNotDrawnYet": "Ennek a kiírásnak a selejtezőjét még nem sorsolták ki.",
+  "tourContQualNaDirect": "A Nemzetek Kupája A ligájának legjobbjai egyenesen a(z) {cup} tornára jutnak. Ez az előselejtező dönt az utolsó helyekről: {count}.",
+  "tourContQualNaLeague": "A(z) {cup} mezőnye a Nemzetek Kupája ligaszakaszából adódik, ligánként: nincsenek további selejtezők.",
+  "tourAfcSharedNote": "Ázsiában a(z) {world} selejtezőjének első két köre egyben a(z) {cup} selejtezője is. A második kör minden csoportjából az első kettő jut a(z) {cup} tornára; a többiek annak saját utolsó körében folytatják.",
+  "tourAfcFirstRoundShared": "Első kör · egyben selejtező: {other}",
+  "tourAfcSecondRoundShared": "Második kör · egyben selejtező: {other}",
+  "tourAfcSecondRoundSoon": "A második kör csoportjait az első kör lejátszása után sorsolják.",
+  "tourAfcOwnStage": "Selejtező: {cup}, utolsó kör",
+  "tourAfcThirdRound": "Harmadik kör"
 }

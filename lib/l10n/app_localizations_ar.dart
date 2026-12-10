@@ -23139,4 +23139,44 @@ class AppLocalizationsAr extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'من أفضل المواهب، الإمكانات $stars/5 (تقدير الكشاف)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet => 'لم تُسحب تصفيات هذه النسخة بعد.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'يتأهل أفضل منتخبات الدوري A في كأس الأمم مباشرة إلى $cup. يحسم هذا الدور التمهيدي آخر المقاعد: $count.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'يتحدد المشاركون في $cup من مرحلة الدوري في كأس الأمم، دوريًا بعد دوري: لا مباريات تصفيات إضافية.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'في آسيا يُعد الدوران الأولان من تصفيات $world تصفيات لـ$cup أيضًا. يتأهل أول اثنين من كل مجموعة في الدور الثاني إلى $cup؛ ويواصل الباقون في دوره الأخير الخاص.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'الدور الأول · وأيضًا تصفيات: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'الدور الثاني · وأيضًا تصفيات: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'تُسحب مجموعات الدور الثاني بعد انتهاء الدور الأول.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'تصفيات $cup: الدور الأخير';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'الدور الثالث';
 }

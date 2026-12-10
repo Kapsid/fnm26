@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Vị trí",
   "youthSquadSortQuality": "Chất lượng",
   "youthSquadTopProspectsLegend": "3 tài năng hàng đầu theo tiềm năng ước tính",
-  "youthSquadTopProspectTip": "Tài năng hàng đầu, tiềm năng {stars}/5 (đánh giá của tuyển trạch viên)"
+  "youthSquadTopProspectTip": "Tài năng hàng đầu, tiềm năng {stars}/5 (đánh giá của tuyển trạch viên)",
+  "tourContQualNotDrawnYet": "Vòng loại của giải lần này chưa được bốc thăm.",
+  "tourContQualNaDirect": "Các đội mạnh nhất League A của Cúp các Quốc gia vào thẳng {cup}. Vòng sơ loại này quyết định những suất cuối: {count}.",
+  "tourContQualNaLeague": "Các đội dự {cup} được xác định từ giai đoạn league của Cúp các Quốc gia, từng hạng đấu một: không có trận vòng loại thêm.",
+  "tourAfcSharedNote": "Ở châu Á, hai vòng đầu của vòng loại {world} cũng là vòng loại {cup}. Hai đội đầu mỗi bảng ở vòng hai giành vé dự {cup}; các đội còn lại đá tiếp ở vòng cuối riêng của giải.",
+  "tourAfcFirstRoundShared": "Vòng một · đồng thời là vòng loại: {other}",
+  "tourAfcSecondRoundShared": "Vòng hai · đồng thời là vòng loại: {other}",
+  "tourAfcSecondRoundSoon": "Các bảng vòng hai được bốc thăm sau khi vòng một kết thúc.",
+  "tourAfcOwnStage": "Vòng loại {cup}: vòng cuối",
+  "tourAfcThirdRound": "Vòng ba"
 }

@@ -22065,4 +22065,43 @@ class AppLocalizationsKo extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return '최고 유망주, 잠재력 $stars/5 (스카우트 평가)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet => '이번 대회 예선은 아직 추첨되지 않았습니다.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return '네이션스컵 리그 A의 상위 국가는 $cup에 바로 진출합니다. 이 예비 라운드가 남은 $count장의 티켓을 결정합니다.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return '$cup 출전국은 네이션스컵 리그 단계에서 리그별로 정해집니다. 추가 예선 경기는 없습니다.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return '아시아에서는 $world 예선의 첫 두 라운드가 $cup 예선을 겸합니다. 2차 예선 각 조 상위 두 팀이 $cup에 진출하고, 나머지는 대회 자체 최종 라운드에서 경쟁합니다.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return '1차 예선 · $other 예선 겸함';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return '2차 예선 · $other 예선 겸함';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon => '2차 예선 조 추첨은 1차 예선이 끝난 뒤 진행됩니다.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return '$cup 예선: 최종 라운드';
+  }
+
+  @override
+  String get tourAfcThirdRound => '3차 예선';
 }

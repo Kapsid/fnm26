@@ -10,6 +10,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
+import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
@@ -472,6 +473,96 @@ roundResultsViewProvider = FutureProvider.autoDispose
       );
     });
 
+/// The manager's own last result, with the nations to name it: what the
+/// round results show when there is no round to show (a lone friendly with
+/// no other game in its window, or a round no listing knows), so the screen
+/// is never a title over nothing.
+typedef LastOwnResult = ({
+  Fixture fixture,
+  Map<int, Nation> nations,
+  int playerNationId,
+});
+
+final AutoDisposeFutureProviderFamily<LastOwnResult?, int>
+lastOwnResultProvider = FutureProvider.autoDispose.family<LastOwnResult?, int>((
+  ref,
+  careerId,
+) async {
+  final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+  if (career == null) return null;
+  final played =
+      (await ref
+              .watch(competitionRepositoryProvider)
+              .fixturesForNation(careerId, career.nationId))
+          .where((f) => f.hasResult)
+          .toList()
+        ..sort((a, b) => b.date.compareTo(a.date));
+  final last = played.firstOrNull;
+  if (last == null) return null;
+  return (
+    fixture: last,
+    playerNationId: career.nationId,
+    nations: {
+      for (final n
+          in await ref.watch(nationRepositoryProvider).forCareer(careerId))
+        n.id: n,
+    },
+  );
+});
+
+/// The heading over a round of ties: the round in the manager's language
+/// when the stored stage only repeats its code (Asia's first round, `AQ1L1`,
+/// which no English label covers), else the stored stage.
+String roundStageHeading(AppLocalizations l, RoundResults results) {
+  final round = results.knockoutFixtures.firstOrNull?.round;
+  final stage = results.stage;
+  if (round != null && (stage == null || stage == round)) {
+    final named = MatchStage.stage(l, round);
+    if (named != round) return named;
+  }
+  return stage ?? l.resultsKnockout;
+}
+
+/// The manager's own last result on its own, under the competition and the
+/// round it was played in (see [lastOwnResultProvider]).
+class LastOwnResultCard extends ConsumerWidget {
+  const LastOwnResultCard({required this.careerId, super.key});
+
+  final int careerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final own = ref.watch(lastOwnResultProvider(careerId)).valueOrNull;
+    if (own == null) return const SizedBox.shrink();
+    final f = own.fixture;
+    String code(int id) => own.nations[id]?.code ?? '??';
+    final conf = own.nations[own.playerNationId]?.confederation;
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.marginMobile),
+      children: [
+        Text(
+          MatchStage.category(l, f.round, conf: conf).capsIn(l.localeName),
+          style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
+        ),
+        Text(
+          MatchStage.stage(l, f.round).capsIn(l.localeName),
+          style: AppTypography.headlineMedium,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        AppCard(
+          child: MatchResultRow(
+            fixture: f,
+            code: code,
+            emphasiseNationId: own.playerNationId,
+            careerId: careerId,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// The Nations Cup winners and bottom sides a short boundary leaves where
 /// they are (amber, "may move"): see [NationsCup.ladderUndecided]. Empty for
 /// every other competition.
@@ -565,8 +656,9 @@ class RoundResultsScreen extends ConsumerWidget {
                 ],
               );
             }
-            // Nothing to show — the bottom Continue button carries on.
-            return const SizedBox.shrink();
+            // No round to list: at least the manager's own result, never a
+            // title over nothing.
+            return LastOwnResultCard(careerId: careerId);
           }
           String code(int id) => view.nations[id]?.code ?? '??';
           String name(int id) => view.nations[id]?.name ?? l.hubUnknown;
@@ -583,7 +675,7 @@ class RoundResultsScreen extends ConsumerWidget {
               ),
               Text(
                 isKnockout
-                    ? (results.stage ?? l.resultsKnockout).capsIn(l.localeName)
+                    ? roundStageHeading(l, results).capsIn(l.localeName)
                     : l.resultsMatchday(results.matchday),
                 style: AppTypography.headlineMedium,
               ),

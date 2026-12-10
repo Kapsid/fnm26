@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Posisi",
   "youthSquadSortQuality": "Kualiti",
   "youthSquadTopProspectsLegend": "3 prospek terbaik mengikut potensi anggaran",
-  "youthSquadTopProspectTip": "Prospek terbaik, potensi {stars}/5 (anggaran pencari bakat)"
+  "youthSquadTopProspectTip": "Prospek terbaik, potensi {stars}/5 (anggaran pencari bakat)",
+  "tourContQualNotDrawnYet": "Kelayakan edisi ini belum diundi.",
+  "tourContQualNaDirect": "Pasukan terbaik Liga A Piala Negara-Negara terus layak ke {cup}. Pusingan awal ini menentukan tempat terakhir: {count}.",
+  "tourContQualNaLeague": "Peserta {cup} ditentukan daripada fasa liga Piala Negara-Negara, liga demi liga: tiada perlawanan kelayakan tambahan.",
+  "tourAfcSharedNote": "Di Asia, dua pusingan pertama kelayakan {world} juga kelayakan {cup}. Dua teratas setiap kumpulan pusingan kedua layak ke {cup}; selebihnya meneruskan dalam pusingan terakhirnya sendiri.",
+  "tourAfcFirstRoundShared": "Pusingan pertama · juga kelayakan: {other}",
+  "tourAfcSecondRoundShared": "Pusingan kedua · juga kelayakan: {other}",
+  "tourAfcSecondRoundSoon": "Kumpulan pusingan kedua diundi selepas pusingan pertama dimainkan.",
+  "tourAfcOwnStage": "Kelayakan {cup}: pusingan terakhir",
+  "tourAfcThirdRound": "Pusingan ketiga"
 }

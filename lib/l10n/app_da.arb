@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Position",
   "youthSquadSortQuality": "Kvalitet",
   "youthSquadTopProspectsLegend": "Top 3-talenter efter vurderet potentiale",
-  "youthSquadTopProspectTip": "Toptalent, potentiale {stars}/5 (spejderens vurdering)"
+  "youthSquadTopProspectTip": "Toptalent, potentiale {stars}/5 (spejderens vurdering)",
+  "tourContQualNotDrawnYet": "Kvalifikationen til denne udgave er ikke trukket endnu.",
+  "tourContQualNaDirect": "De bedste fra Nations Cuppens Liga A går direkte til {cup}. Denne indledende runde afgør de sidste {count} pladser.",
+  "tourContQualNaLeague": "Feltet til {cup} findes ud fra Nations Cuppens ligafase, liga for liga: ingen ekstra kvalifikationskampe.",
+  "tourAfcSharedNote": "I Asien tæller de to første runder af kvalifikationen til {world} også som kvalifikation til {cup}. De to bedste i hver gruppe i anden runde går til {cup}; resten spiller videre i dens egen sidste runde.",
+  "tourAfcFirstRoundShared": "Første runde · også kvalifikation: {other}",
+  "tourAfcSecondRoundShared": "Anden runde · også kvalifikation: {other}",
+  "tourAfcSecondRoundSoon": "Grupperne i anden runde trækkes, når første runde er spillet.",
+  "tourAfcOwnStage": "Kvalifikation til {cup}: sidste runde",
+  "tourAfcThirdRound": "Tredje runde"
 }

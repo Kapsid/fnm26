@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "位置",
   "youthSquadSortQuality": "能力",
   "youthSquadTopProspectsLegend": "按球探评估潜力排名前 3 的新星",
-  "youthSquadTopProspectTip": "顶尖新星,潜力 {stars}/5(球探评估)"
+  "youthSquadTopProspectTip": "顶尖新星,潜力 {stars}/5(球探评估)",
+  "tourContQualNotDrawnYet": "本届赛事的预选赛尚未抽签。",
+  "tourContQualNaDirect": "国家杯A级联赛的最佳球队直接进入{cup}。这轮预赛决定最后{count}个名额。",
+  "tourContQualNaLeague": "{cup}的参赛队按国家杯联赛阶段逐级确定：没有额外的预选赛。",
+  "tourAfcSharedNote": "在亚洲，{world}预选赛的前两轮同时也是{cup}预选赛。第二轮每组前两名晋级{cup}；其余球队进入其自身的最后一轮。",
+  "tourAfcFirstRoundShared": "第一轮 · 同时为{other}预选赛",
+  "tourAfcSecondRoundShared": "第二轮 · 同时为{other}预选赛",
+  "tourAfcSecondRoundSoon": "第二轮分组将在第一轮结束后抽签。",
+  "tourAfcOwnStage": "{cup}预选赛：最后一轮",
+  "tourAfcThirdRound": "第三轮"
 }

@@ -23171,4 +23171,45 @@ class AppLocalizationsSr extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Veliki talenat, potencijal $stars/5 (procena skauta)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Kvalifikacije ovog izdanja još nisu izvučene.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'Najbolji iz Lige A Kupa nacija idu direktno na $cup. Ovo pretkolo odlučuje o poslednjim mestima: $count.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Učesnici turnira $cup određuju se prema ligaškoj fazi Kupa nacija, liga po liga: bez dodatnih kvalifikacionih utakmica.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'U Aziji su prva dva kola kvalifikacija za $world ujedno i kvalifikacije za $cup. Prva dva tima svake grupe drugog kola idu na $cup; ostali igraju dalje u njegovom poslednjem kolu.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Prvo kolo · ujedno kvalifikacije: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Drugo kolo · ujedno kvalifikacije: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Grupe drugog kola izvlače se kada se odigra prvo kolo.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Kvalifikacije: $cup, poslednje kolo';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Treće kolo';
 }

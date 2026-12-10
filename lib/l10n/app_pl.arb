@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Pozycja",
   "youthSquadSortQuality": "Jakość",
   "youthSquadTopProspectsLegend": "3 największe talenty według szacowanego potencjału",
-  "youthSquadTopProspectTip": "Wielki talent, potencjał {stars}/5 (ocena skauta)"
+  "youthSquadTopProspectTip": "Wielki talent, potencjał {stars}/5 (ocena skauta)",
+  "tourContQualNotDrawnYet": "Eliminacje tej edycji nie zostały jeszcze rozlosowane.",
+  "tourContQualNaDirect": "Najlepsi z Ligi A Pucharu Narodów awansują na {cup} bezpośrednio. Ta runda wstępna rozstrzyga o ostatnich miejscach: {count}.",
+  "tourContQualNaLeague": "Uczestnicy turnieju {cup} wyłaniani są z fazy ligowej Pucharu Narodów, liga po lidze: bez dodatkowych meczów eliminacyjnych.",
+  "tourAfcSharedNote": "W Azji dwie pierwsze rundy eliminacji do turnieju {world} są zarazem eliminacjami do turnieju {cup}. Dwie najlepsze drużyny z każdej grupy drugiej rundy awansują na {cup}; reszta gra dalej w jego własnej ostatniej rundzie.",
+  "tourAfcFirstRoundShared": "Pierwsza runda · także eliminacje: {other}",
+  "tourAfcSecondRoundShared": "Druga runda · także eliminacje: {other}",
+  "tourAfcSecondRoundSoon": "Grupy drugiej rundy zostaną rozlosowane po rozegraniu pierwszej rundy.",
+  "tourAfcOwnStage": "Eliminacje: {cup}, ostatnia runda",
+  "tourAfcThirdRound": "Trzecia runda"
 }

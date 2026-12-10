@@ -22921,4 +22921,45 @@ class AppLocalizationsPt extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Grande talento, potencial $stars/5 (avaliação do olheiro)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'A qualificação desta edição ainda não foi sorteada.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'Os melhores da Liga A da Taça das Nações entram diretamente no $cup. Esta ronda preliminar decide os últimos $count lugares.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Os participantes do $cup saem da fase de liga da Taça das Nações, liga a liga: sem jogos de qualificação extra.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'Na Ásia, as duas primeiras rondas da qualificação para o $world contam também para o $cup. Os dois primeiros de cada grupo da segunda ronda seguem para o $cup; os restantes continuam na sua própria última ronda.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Primeira ronda · também qualificação: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Segunda ronda · também qualificação: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Os grupos da segunda ronda são sorteados depois de jogada a primeira ronda.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Qualificação para o $cup: última ronda';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Terceira ronda';
 }

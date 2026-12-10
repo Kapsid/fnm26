@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Позиція",
   "youthSquadSortQuality": "Якість",
   "youthSquadTopProspectsLegend": "3 найкращі таланти за оцінкою потенціалу",
-  "youthSquadTopProspectTip": "Найкращий талант, потенціал {stars}/5 (оцінка скаута)"
+  "youthSquadTopProspectTip": "Найкращий талант, потенціал {stars}/5 (оцінка скаута)",
+  "tourContQualNotDrawnYet": "Відбір до цього турніру ще не розіграно.",
+  "tourContQualNaDirect": "Найкращі з Ліги A Кубка націй виходять на {cup} напряму. Цей попередній раунд вирішує долю останніх місць: {count}.",
+  "tourContQualNaLeague": "Учасники турніру {cup} визначаються за ліговою стадією Кубка націй, ліга за лігою: без додаткових відбіркових матчів.",
+  "tourAfcSharedNote": "В Азії перші два раунди відбору на {world} водночас є відбором на {cup}. Перші дві команди кожної групи другого раунду виходять на {cup}; решта продовжує боротьбу в його власному останньому раунді.",
+  "tourAfcFirstRoundShared": "Перший раунд · також відбір: {other}",
+  "tourAfcSecondRoundShared": "Другий раунд · також відбір: {other}",
+  "tourAfcSecondRoundSoon": "Групи другого раунду розігруються після першого раунду.",
+  "tourAfcOwnStage": "Відбір: {cup}, останній раунд",
+  "tourAfcThirdRound": "Третій раунд"
 }

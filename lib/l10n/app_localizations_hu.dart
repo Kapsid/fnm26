@@ -22743,4 +22743,45 @@ class AppLocalizationsHu extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Nagy tehetség, potenciál $stars/5 (a megfigyelő becslése)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Ennek a kiírásnak a selejtezőjét még nem sorsolták ki.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'A Nemzetek Kupája A ligájának legjobbjai egyenesen a(z) $cup tornára jutnak. Ez az előselejtező dönt az utolsó helyekről: $count.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'A(z) $cup mezőnye a Nemzetek Kupája ligaszakaszából adódik, ligánként: nincsenek további selejtezők.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'Ázsiában a(z) $world selejtezőjének első két köre egyben a(z) $cup selejtezője is. A második kör minden csoportjából az első kettő jut a(z) $cup tornára; a többiek annak saját utolsó körében folytatják.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Első kör · egyben selejtező: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Második kör · egyben selejtező: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'A második kör csoportjait az első kör lejátszása után sorsolják.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Selejtező: $cup, utolsó kör';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Harmadik kör';
 }

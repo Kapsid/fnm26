@@ -14,6 +14,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/cross_group.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
@@ -21,6 +22,7 @@ import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
+import 'package:fnm/features/tournaments/afc_rounds_view.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/euro_playoff_draw_screen.dart';
@@ -218,13 +220,37 @@ List<Widget> _continentalTabViews(
   );
 
   Widget qualifyingTab() {
+    // Asia's qualifying on the five-round shape, round by round: its first
+    // two rounds are World Championship qualifying too.
+    if (data.afc case final afc?) {
+      return _AfcQualifyingTab(
+        data: data,
+        afc: afc,
+        careerId: careerId,
+        grid: grid,
+      );
+    }
+    // North America's field is read off the Nations Cup (see
+    // `ContinentalBiennial`): said over the preliminary round, or instead
+    // of it.
+    final naNote = switch (data.naEdition) {
+      0 => l.tourContQualNaDirect(
+        ContinentalBiennial.naPrelimBerths,
+        competitionLabel(l, data.name),
+      ),
+      1 => l.tourContQualNaLeague(competitionLabel(l, data.name)),
+      _ => null,
+    };
     if (data.qualifyingGroups.isEmpty) {
       return TournamentSoon(
-        message: data.isPlayerRegion
+        message: !data.isPlayerRegion
+            ? l.tourContBackgroundRegion(competitionLabel(l, data.name))
+            // Only a host is really seeded straight in; anyone else's
+            // qualifying is still to be drawn, or is read off another
+            // competition.
+            : data.playerIsHost
             ? l.tourContQualSeeded
-            : l.tourContBackgroundRegion(
-                competitionLabel(l, data.name),
-              ),
+            : naNote ?? l.tourContQualNotDrawnYet,
       );
     }
     if (!data.qualDrawWatched) {
@@ -262,6 +288,7 @@ List<Widget> _continentalTabViews(
       playoffs: data.playoffs,
       euro28: data.euro28,
       hostIds: data.hostIds,
+      header: [if (naNote != null) QualifyingNoteCard(text: naNote)],
       // The contested places lead to the finals here, not to a
       // knockout round.
       contentionDestination: l.tourCupDestFinals,
@@ -437,7 +464,17 @@ class _Groups extends StatelessWidget {
     this.playoffs,
     this.euro28 = false,
     this.hostIds = const [],
+    this.header = const [],
+    this.embedded = false,
   });
+
+  /// What goes over the tables: a note on how this qualifying works, the
+  /// rounds before these groups.
+  final List<Widget> header;
+
+  /// Laid out as a column inside another list rather than as its own
+  /// scrolling list (Asia's rounds, one under another).
+  final bool embedded;
 
   final int careerId;
   final List<FinalsGroupTable> groups;
@@ -550,82 +587,90 @@ class _Groups extends StatelessWidget {
     );
 
     String hostNames() => [for (final h in hostIds) name(h)].join(', ');
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.marginMobile),
-      children: [
-        ZoneLegend(
-          lines: zoneLegendLines(
-            l,
-            zoneSpec(
-              kind: CompetitionKind.continentalQualifying,
-              confederation: Confederation.europe,
-              euro28: euro28,
-            ),
-            {
-              AppColors.positive,
-              if (playoff.isNotEmpty) AppColors.playoff,
-              if (held.isNotEmpty) AppColors.hostPlace,
-            },
-            hostNote: euro28 && hostIds.isNotEmpty
-                ? hostIds.length > Euro28.maxHostPlaces
-                      ? l.euro28LegendHostsMany(hostNames())
-                      : l.euro28LegendHosts(hostNames())
-                : null,
+    final children = <Widget>[
+      ...header,
+      ZoneLegend(
+        lines: zoneLegendLines(
+          l,
+          zoneSpec(
+            kind: CompetitionKind.continentalQualifying,
+            confederation: Confederation.europe,
+            euro28: euro28,
+          ),
+          {
+            AppColors.positive,
+            if (playoff.isNotEmpty) AppColors.playoff,
+            if (held.isNotEmpty) AppColors.hostPlace,
+          },
+          hostNote: euro28 && hostIds.isNotEmpty
+              ? hostIds.length > Euro28.maxHostPlaces
+                    ? l.euro28LegendHostsMany(hostNames())
+                    : l.euro28LegendHosts(hostNames())
+              : null,
+        ),
+      ),
+      if (grid) ...[
+        ColumnFlow(children: [for (final g in ordered) card(g)]),
+        const SizedBox(height: AppSpacing.sm),
+      ] else
+        for (final g in ordered) ...[
+          card(g),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+      if (playoffs case final p?) ...[
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          l.euroPlayoffBracketHeading,
+          style: AppTypography.labelSmall.copyWith(
+            color: AppColors.onSurfaceVariant,
           ),
         ),
-        if (grid) ...[
-          ColumnFlow(children: [for (final g in ordered) card(g)]),
-          const SizedBox(height: AppSpacing.sm),
-        ] else
-          for (final g in ordered) ...[
-            card(g),
-            const SizedBox(height: AppSpacing.sm),
-          ],
-        if (playoffs case final p?) ...[
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            l.euroPlayoffBracketHeading,
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          EuroPlayoffPaths(data: p, careerId: careerId),
-          const SizedBox(height: AppSpacing.sm),
-        ] else if (playoffCourse.isNotEmpty) ...[
-          _PlayoffCourseCard(
-            paths: playoffCourse,
+        const SizedBox(height: AppSpacing.sm),
+        EuroPlayoffPaths(data: p, careerId: careerId),
+        const SizedBox(height: AppSpacing.sm),
+      ] else if (playoffCourse.isNotEmpty) ...[
+        _PlayoffCourseCard(
+          paths: playoffCourse,
+          playerNationId: playerNationId,
+          code: code,
+          name: name,
+          euro28: euro28,
+          runnersUp: {
+            for (final t in tables)
+              if (t.length > 1) t[1].nationId,
+          },
+        ),
+        const SizedBox(height: AppSpacing.sm),
+      ],
+      if (contentionPos case final pos?)
+        if (contentionQualify > 0 && contended.length > contentionQualify)
+          BestThirdsCard(
+            thirds: contended,
+            qualifyCount: contentionQualify,
             playerNationId: playerNationId,
             code: code,
             name: name,
-            euro28: euro28,
-            runnersUp: {
-              for (final t in tables)
-                if (t.length > 1) t[1].nationId,
-            },
+            destination: contentionDestination,
+            title: contentionLadderTitle(l, pos),
+            adjustedForGroupSize: uneven,
+            careerId: careerId,
+            // The EURO 2028 shape: the runners-up the ladder leaves out
+            // go to the play-offs.
+            playoffNations: playoff,
+            playoffDestination: euro28 ? l.euro28DestPlayoffs : null,
+            heldNations: held,
           ),
-          const SizedBox(height: AppSpacing.sm),
-        ],
-        if (contentionPos case final pos?)
-          if (contentionQualify > 0 && contended.length > contentionQualify)
-            BestThirdsCard(
-              thirds: contended,
-              qualifyCount: contentionQualify,
-              playerNationId: playerNationId,
-              code: code,
-              name: name,
-              destination: contentionDestination,
-              title: contentionLadderTitle(l, pos),
-              adjustedForGroupSize: uneven,
-              careerId: careerId,
-              // The EURO 2028 shape: the runners-up the ladder leaves out
-              // go to the play-offs.
-              playoffNations: playoff,
-              playoffDestination: euro28 ? l.euro28DestPlayoffs : null,
-              heldNations: held,
-            ),
-        const SizedBox(height: AppSpacing.xl),
-      ],
+      if (!embedded) const SizedBox(height: AppSpacing.xl),
+    ];
+    if (embedded) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      );
+    }
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.marginMobile),
+      children: children,
     );
   }
 
@@ -1101,6 +1146,83 @@ class PlayoffCourseFooter extends StatelessWidget {
           fontStyle: FontStyle.italic,
         ),
       ),
+    );
+  }
+}
+
+/// Asia's qualifying on the five-round shape (see `AfcQualifying`), round
+/// by round: the first round's ties and the second round's groups, both
+/// World Championship qualifying too, then the championship's own play-off
+/// round and last groups. Each round shows once it exists; before the
+/// second round is drawn the tab says when it will be, never that the
+/// manager's nation is seeded into the finals.
+class _AfcQualifyingTab extends StatelessWidget {
+  const _AfcQualifyingTab({
+    required this.data,
+    required this.afc,
+    required this.careerId,
+    this.grid = false,
+  });
+
+  final ContinentalData data;
+  final AfcEarlyRounds afc;
+  final int careerId;
+  final bool grid;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    String code(int id) => data.nations[id]?.code ?? '??';
+    String name(int id) => data.nations[id]?.name ?? l.tourContUnknown;
+    final cup = competitionLabel(l, data.name);
+    final world = l.compWorldCup;
+    Widget groups(List<FinalsGroupTable> tables, int direct) => _Groups(
+      careerId: careerId,
+      groups: tables,
+      playerNationId: data.playerNationId,
+      directCount: direct,
+      contentionPos: null,
+      code: code,
+      name: name,
+      grid: grid,
+      embedded: true,
+    );
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.marginMobile),
+      children: [
+        if (data.playerIsHost) QualifyingNoteCard(text: l.tourContQualSeeded),
+        QualifyingNoteCard(text: l.tourAfcSharedNote(cup, world)),
+        if (afc.firstRound.isNotEmpty) ...[
+          QualifyingSectionHeading(text: l.tourAfcFirstRoundShared(world)),
+          TwoLeggedTiesCard(
+            fixtures: afc.firstRound,
+            playerNationId: data.playerNationId,
+            code: code,
+            careerId: careerId,
+          ),
+        ],
+        QualifyingSectionHeading(text: l.tourAfcSecondRoundShared(world)),
+        if (afc.secondRound.isEmpty)
+          QualifyingNoteCard(text: l.tourAfcSecondRoundSoon)
+        else if (!afc.secondRoundRevealed)
+          QualifyingNoteCard(text: l.tourContGroupsToBeDrawnQual)
+        else
+          // The top two of each group: the third round and the finals.
+          groups(afc.secondRound, 2),
+        if (afc.playoffRound.isNotEmpty || afc.ownGroups.isNotEmpty) ...[
+          QualifyingSectionHeading(text: l.tourAfcOwnStage(cup)),
+          if (afc.playoffRound.isNotEmpty)
+            TwoLeggedTiesCard(
+              fixtures: afc.playoffRound,
+              playerNationId: data.playerNationId,
+              code: code,
+              careerId: careerId,
+            ),
+          // Only the group winners go through.
+          if (afc.ownGroups.isNotEmpty) groups(afc.ownGroups, 1),
+        ],
+        const SizedBox(height: AppSpacing.xl),
+      ],
     );
   }
 }

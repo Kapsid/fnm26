@@ -35169,5 +35169,77 @@
         "type": "int"
       }
     }
+  },
+  "tourContQualNotDrawnYet": "This edition's qualifying has not been drawn yet.",
+  "@tourContQualNotDrawnYet": {
+    "description": "Continental championship detail, qualifying tab: the manager's region's qualifying for this edition does not exist yet."
+  },
+  "tourContQualNaDirect": "The best of the Nations Cup's League A go straight into the {cup}. This preliminary round decides the last {count} places.",
+  "@tourContQualNaDirect": {
+    "description": "Continental championship detail, qualifying tab (North America, first edition of a cycle): the best League A sides of the Nations Cup qualify directly; a preliminary round decides the last places.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "tourContQualNaLeague": "This {cup}'s field is read off the Nations Cup's league phase, league by league: no extra qualifying matches.",
+  "@tourContQualNaLeague": {
+    "description": "Continental championship detail, qualifying tab (North America, second edition of a cycle): the field comes from the Nations Cup league phase table, no qualifying matches.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "tourAfcSharedNote": "In Asia the first two rounds of {world} qualifying are {cup} qualifying too. The top two of each second-round group go through to the {cup}; the rest play on in its own last round.",
+  "@tourAfcSharedNote": {
+    "description": "Qualifying tab note (Asia): the first two rounds of world qualifying also count as continental championship qualifying. {cup} is the continental championship, {world} the world championship.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "world": {
+        "type": "String"
+      }
+    }
+  },
+  "tourAfcFirstRoundShared": "First round · also {other} qualifying",
+  "@tourAfcFirstRoundShared": {
+    "description": "Section heading (Asia): the first round of qualifying, which also counts for the other competition named.",
+    "placeholders": {
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "tourAfcSecondRoundShared": "Second round · also {other} qualifying",
+  "@tourAfcSecondRoundShared": {
+    "description": "Section heading (Asia): the second round of qualifying (groups), which also counts for the other competition named.",
+    "placeholders": {
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "tourAfcSecondRoundSoon": "The second round's groups are drawn once the first round is played.",
+  "@tourAfcSecondRoundSoon": {
+    "description": "Qualifying tab (Asia): the second round's groups do not exist yet."
+  },
+  "tourAfcOwnStage": "{cup} qualifying: last round",
+  "@tourAfcOwnStage": {
+    "description": "Section heading (Asia): the continental championship's own last qualifying round (a play-off round and groups).",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "tourAfcThirdRound": "Third round",
+  "@tourAfcThirdRound": {
+    "description": "Section heading (Asia, world qualifying tab): the third round's groups."
   }
 }

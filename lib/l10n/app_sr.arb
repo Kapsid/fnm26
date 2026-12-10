@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Pozicija",
   "youthSquadSortQuality": "Kvalitet",
   "youthSquadTopProspectsLegend": "3 najveća talenta po procenjenom potencijalu",
-  "youthSquadTopProspectTip": "Veliki talenat, potencijal {stars}/5 (procena skauta)"
+  "youthSquadTopProspectTip": "Veliki talenat, potencijal {stars}/5 (procena skauta)",
+  "tourContQualNotDrawnYet": "Kvalifikacije ovog izdanja još nisu izvučene.",
+  "tourContQualNaDirect": "Najbolji iz Lige A Kupa nacija idu direktno na {cup}. Ovo pretkolo odlučuje o poslednjim mestima: {count}.",
+  "tourContQualNaLeague": "Učesnici turnira {cup} određuju se prema ligaškoj fazi Kupa nacija, liga po liga: bez dodatnih kvalifikacionih utakmica.",
+  "tourAfcSharedNote": "U Aziji su prva dva kola kvalifikacija za {world} ujedno i kvalifikacije za {cup}. Prva dva tima svake grupe drugog kola idu na {cup}; ostali igraju dalje u njegovom poslednjem kolu.",
+  "tourAfcFirstRoundShared": "Prvo kolo · ujedno kvalifikacije: {other}",
+  "tourAfcSecondRoundShared": "Drugo kolo · ujedno kvalifikacije: {other}",
+  "tourAfcSecondRoundSoon": "Grupe drugog kola izvlače se kada se odigra prvo kolo.",
+  "tourAfcOwnStage": "Kvalifikacije: {cup}, poslednje kolo",
+  "tourAfcThirdRound": "Treće kolo"
 }

@@ -22780,4 +22780,45 @@ class AppLocalizationsFa extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'استعداد برتر، پتانسیل $stars/5 (برآورد استعدادیاب)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'مقدماتی این دوره هنوز قرعه‌کشی نشده است.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'بهترین‌های لیگ A جام ملت‌ها مستقیم به $cup می‌روند. این دور مقدماتی آخرین سهمیه‌ها را تعیین می‌کند: $count.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'شرکت‌کنندگان $cup از مرحله لیگی جام ملت‌ها، لیگ به لیگ، تعیین می‌شوند: بدون بازی مقدماتی اضافه.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'در آسیا دو دور نخست مقدماتی $world مقدماتی $cup هم هست. دو تیم اول هر گروه دور دوم به $cup می‌روند؛ بقیه در دور پایانی خود آن ادامه می‌دهند.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'دور اول · همچنین مقدماتی: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'دور دوم · همچنین مقدماتی: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'گروه‌های دور دوم پس از برگزاری دور اول قرعه‌کشی می‌شوند.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'مقدماتی $cup: دور پایانی';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'دور سوم';
 }

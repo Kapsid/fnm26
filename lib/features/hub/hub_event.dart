@@ -16,6 +16,7 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
+import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
@@ -788,6 +789,19 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
             confederation: playerConf,
           )) &&
       !await comp.hasWatchedDraw(careerId, cycle, continentalFinalsDrawKind)) {
+    // The host comes before the groups: a manager whose road to the finals
+    // never met the host ceremony (step 3) still sees who hosts them before
+    // the draw, rather than a summary that keeps the host hidden through the
+    // finals themselves.
+    if (!saCupHostPending &&
+        !await comp.hasWatchedDraw(careerId, cycle, continentalHostDrawKind)) {
+      return HubEvent(
+        kind: HubEventKind.draw,
+        label: l.hubEventWatchHostSelection,
+        icon: Icons.casino,
+        route: '${Routes.hostDraw}?careerId=$careerId',
+      );
+    }
     return HubEvent(
       kind: HubEventKind.draw,
       label: l.hubEventWatchFinalsDraw,
@@ -1262,8 +1276,33 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
       seed: hub.career.rngSeed,
     ).contains(hub.career.nationId);
 
+    // The championship's host is chosen as its qualifying opens, which is
+    // not always at a `CQ` game. Asia's qualifying opens with the first
+    // round its World Championship qualifying shares (see [AfcQualifying]),
+    // and a side with a bye plays nothing before the second round's groups
+    // are drawn; North America's top sides qualify through the Nations Cup
+    // and never play a `CQ` game at all. Either way the manager waited in
+    // vain for the ceremony and the summary kept the host hidden (a manager
+    // of Asia saw no host with qualifying under way). Africa's and Oceania's
+    // `CQ` opens the cycle, so they meet it there as before; Europe's
+    // opens after its Nations Cup and keeps its own moment; South America
+    // has its own ceremony (2a-s).
+    final contCampaignOpen =
+        playerConf != null &&
+        playerConf != Confederation.europe &&
+        playerConf != SouthAmericaCup.confederation &&
+        (AfcQualifying.isRound(next.round) ||
+            await comp.hasTournament(
+              careerId,
+              CompetitionKind.continentalQualifying,
+              confederation: playerConf,
+            ) ||
+            (playerConf == Confederation.asia &&
+                await AfcQualifying.isOn(comp, careerId, cycle)));
     // The South America Cup's host sees its own ceremony at 2a-s.
-    if (next.round == 'CQ' || (playerIsContHost && !saCupHostPending)) {
+    if (next.round == 'CQ' ||
+        contCampaignOpen ||
+        (playerIsContHost && !saCupHostPending)) {
       if (!await comp.hasWatchedDraw(
         careerId,
         cycle,

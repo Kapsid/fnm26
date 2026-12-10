@@ -22909,4 +22909,45 @@ class AppLocalizationsNl extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Toptalent, potentieel $stars/5 (inschatting scout)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'De kwalificatie voor deze editie is nog niet geloot.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'De besten uit League A van de Nations Cup gaan direct naar het $cup. Deze voorronde beslist over de laatste $count plaatsen.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Het deelnemersveld van het $cup volgt uit de competitiefase van de Nations Cup, league per league: geen extra kwalificatiewedstrijden.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'In Azië tellen de eerste twee rondes van de kwalificatie voor het $world ook voor het $cup. De nummers één en twee van elke groep in de tweede ronde plaatsen zich voor het $cup; de rest speelt door in de eigen laatste ronde.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Eerste ronde · telt ook voor: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Tweede ronde · telt ook voor: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'De groepen van de tweede ronde worden geloot zodra de eerste ronde is gespeeld.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Kwalificatie $cup: laatste ronde';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Derde ronde';
 }

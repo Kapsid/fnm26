@@ -22882,4 +22882,45 @@ class AppLocalizationsFi extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Huippulupaus, potentiaali $stars/5 (kykyjenetsijän arvio)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'Tämän turnauksen karsintoja ei ole vielä arvottu.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'Kansojen cupin A-liigan parhaat pääsevät suoraan turnaukseen $cup. Tämä alkukierros ratkaisee viimeiset paikat: $count.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'Turnauksen $cup joukkueet määräytyvät Kansojen cupin sarjavaiheesta, liiga kerrallaan: ei ylimääräisiä karsintaotteluita.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'Aasiassa karsinnan $world kaksi ensimmäistä kierrosta ovat myös karsintaa turnaukseen $cup. Toisen kierroksen lohkojen kaksi parasta pääsevät turnaukseen $cup; muut jatkavat sen omalla viimeisellä kierroksella.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'Ensimmäinen kierros · myös karsinta: $other';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Toinen kierros · myös karsinta: $other';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'Toisen kierroksen lohkot arvotaan, kun ensimmäinen kierros on pelattu.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return 'Karsinta: $cup, viimeinen kierros';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Kolmas kierros';
 }

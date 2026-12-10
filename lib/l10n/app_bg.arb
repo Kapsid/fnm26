@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Позиция",
   "youthSquadSortQuality": "Качество",
   "youthSquadTopProspectsLegend": "Топ 3 таланта по оценен потенциал",
-  "youthSquadTopProspectTip": "Топ талант, потенциал {stars}/5 (оценка на скаута)"
+  "youthSquadTopProspectTip": "Топ талант, потенциал {stars}/5 (оценка на скаута)",
+  "tourContQualNotDrawnYet": "Квалификациите за това издание още не са изтеглени.",
+  "tourContQualNaDirect": "Най-добрите от Лига A на Купата на нациите отиват директно на {cup}. Този предварителен кръг решава последните места: {count}.",
+  "tourContQualNaLeague": "Участниците в {cup} се определят от лигова фаза на Купата на нациите, лига по лига: без допълнителни квалификационни мачове.",
+  "tourAfcSharedNote": "В Азия първите два кръга на квалификациите за {world} са и квалификации за {cup}. Първите двама от всяка група на втория кръг се класират за {cup}; останалите продължават в неговия последен кръг.",
+  "tourAfcFirstRoundShared": "Първи кръг · също квалификации: {other}",
+  "tourAfcSecondRoundShared": "Втори кръг · също квалификации: {other}",
+  "tourAfcSecondRoundSoon": "Групите на втория кръг се теглят, след като се изиграе първият кръг.",
+  "tourAfcOwnStage": "Квалификации: {cup}, последен кръг",
+  "tourAfcThirdRound": "Трети кръг"
 }

@@ -22834,4 +22834,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String youthSquadTopProspectTip(int stars) {
     return 'Top prospect, potential $stars/5 (scout\'s read)';
   }
+
+  @override
+  String get tourContQualNotDrawnYet =>
+      'This edition\'s qualifying has not been drawn yet.';
+
+  @override
+  String tourContQualNaDirect(int count, String cup) {
+    return 'The best of the Nations Cup\'s League A go straight into the $cup. This preliminary round decides the last $count places.';
+  }
+
+  @override
+  String tourContQualNaLeague(String cup) {
+    return 'This $cup\'s field is read off the Nations Cup\'s league phase, league by league: no extra qualifying matches.';
+  }
+
+  @override
+  String tourAfcSharedNote(String cup, String world) {
+    return 'In Asia the first two rounds of $world qualifying are $cup qualifying too. The top two of each second-round group go through to the $cup; the rest play on in its own last round.';
+  }
+
+  @override
+  String tourAfcFirstRoundShared(String other) {
+    return 'First round · also $other qualifying';
+  }
+
+  @override
+  String tourAfcSecondRoundShared(String other) {
+    return 'Second round · also $other qualifying';
+  }
+
+  @override
+  String get tourAfcSecondRoundSoon =>
+      'The second round\'s groups are drawn once the first round is played.';
+
+  @override
+  String tourAfcOwnStage(String cup) {
+    return '$cup qualifying: last round';
+  }
+
+  @override
+  String get tourAfcThirdRound => 'Third round';
 }

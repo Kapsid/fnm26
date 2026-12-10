@@ -5766,5 +5766,14 @@
   "youthSquadSortPosition": "Poste",
   "youthSquadSortQuality": "Qualité",
   "youthSquadTopProspectsLegend": "Les 3 meilleurs espoirs selon le potentiel estimé",
-  "youthSquadTopProspectTip": "Grand espoir, potentiel {stars}/5 (avis du recruteur)"
+  "youthSquadTopProspectTip": "Grand espoir, potentiel {stars}/5 (avis du recruteur)",
+  "tourContQualNotDrawnYet": "Les qualifications de cette édition ne sont pas encore tirées.",
+  "tourContQualNaDirect": "Les meilleurs de la Ligue A de la Coupe des nations vont directement au {cup}. Ce tour préliminaire attribue les {count} dernières places.",
+  "tourContQualNaLeague": "Le plateau du {cup} est tiré de la phase de ligue de la Coupe des nations, ligue par ligue : aucun match de qualification en plus.",
+  "tourAfcSharedNote": "En Asie, les deux premiers tours des qualifications au {world} comptent aussi pour le {cup}. Les deux premiers de chaque groupe du deuxième tour sont qualifiés pour le {cup} ; les autres continuent dans son propre dernier tour.",
+  "tourAfcFirstRoundShared": "Premier tour · compte aussi pour : {other}",
+  "tourAfcSecondRoundShared": "Deuxième tour · compte aussi pour : {other}",
+  "tourAfcSecondRoundSoon": "Les groupes du deuxième tour sont tirés une fois le premier tour joué.",
+  "tourAfcOwnStage": "Qualifications au {cup} : dernier tour",
+  "tourAfcThirdRound": "Troisième tour"
 }
