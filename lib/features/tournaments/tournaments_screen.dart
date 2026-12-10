@@ -17,10 +17,14 @@ import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
+import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/features/friendlies/friendly_cup_view.dart';
 import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
+import 'package:fnm/features/squad/youth_competition_cards.dart';
 import 'package:fnm/features/squad/youth_competition_screen.dart';
+import 'package:fnm/features/squad/youth_side_providers.dart'
+    show youthKindOfCompetition;
 import 'package:fnm/features/tournaments/continental_clash_screen.dart';
 import 'package:fnm/features/tournaments/continental_detail_screen.dart';
 import 'package:fnm/features/tournaments/cup_detail_screen.dart';
@@ -29,6 +33,7 @@ import 'package:fnm/features/tournaments/nations_cup_screen.dart';
 import 'package:fnm/features/tournaments/regional_cup_screen.dart';
 import 'package:fnm/features/tournaments/standings_team.dart';
 import 'package:fnm/features/tournaments/tournaments_providers.dart';
+import 'package:fnm/features/tournaments/youth_standings_providers.dart';
 import 'package:fnm/features/world_pack/trophy_image.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -52,9 +57,14 @@ class _Championship {
     required this.icon,
     this.confederation,
     this.custom = false,
+    this.fullName,
   });
 
   final String name;
+
+  /// The name in full where the zone strap is not beside it (the tablet
+  /// pane's heading): a youth championship's, with its confederation.
+  final String? fullName;
 
   /// A name the manager wrote (a friendly cup's): printed as it stands,
   /// never read as a known competition's or given its trophy.
@@ -139,6 +149,9 @@ enum _PickKind {
   clash,
   regional,
   friendlyCup,
+
+  /// A youth championship: [_Pick.letter] holds its competition key.
+  youth,
 }
 
 /// One openable competition: its kind, and whose it is where that matters.
@@ -235,20 +248,9 @@ class TournamentsScreen extends ConsumerWidget {
         current: AppTab.competitions,
       ),
       body: side != null && side.team != TeamLevel.senior
-          // A youth side's championship: its groups and bracket, clear of
-          // the dock like the list below.
-          ? Builder(
-              builder: (context) => YouthCompetitionView(
-                key: ValueKey(side.team),
-                careerId: careerId,
-                level: side.team,
-                wide: false,
-                padding: AppBottomNav.padScroll(
-                  context,
-                  const EdgeInsets.all(AppSpacing.marginMobile),
-                ),
-              ),
-            )
+          // A youth side's level: every youth championship it plays, listed
+          // as the senior ones are, each opening its own page.
+          ? _youthBody(context, ref, l, side.team)
           : overviewAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (_, _) =>
@@ -350,6 +352,113 @@ class TournamentsScreen extends ConsumerWidget {
   }
 
   static const Key tabletLayoutKey = Key('tournaments.tabletLayout');
+
+  /// The youth list (a phone's), found by tests.
+  static const Key youthListKey = Key('standings.youthList');
+
+  /// The tile (a phone's) or row (a tablet's) of the youth championship
+  /// [competition] (its key: `u21:europe`, `worldU20:world`).
+  static Key youthTileKey(String competition) =>
+      Key('standings.youth.$competition');
+
+  /// A youth level's championships on a phone, as the senior list: the
+  /// heading, then yours, then the other continents', a tile each, clear
+  /// of the dock.
+  Widget _youthBody(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l,
+    TeamLevel level,
+  ) {
+    final async = ref.watch(
+      youthStandingsOverviewProvider((careerId: careerId, level: level)),
+    );
+    return async.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (_, _) => Center(child: Text(l.tourSharedCouldNotLoadTournaments)),
+      data: (o) {
+        final specs = _youthSpecs(l, careerId, o);
+        Text label(String text) => Text(
+          text,
+          style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
+        );
+        return Builder(
+          builder: (context) => ListView(
+            key: youthListKey,
+            padding: AppBottomNav.padScroll(
+              context,
+              const EdgeInsets.all(AppSpacing.marginMobile),
+            ),
+            children: [
+              label(l.tourSharedPrestigeStage),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                l.tourSharedOverview,
+                style: AppTypography.headlineLargeMobile,
+              ),
+              const SizedBox(height: AppSpacing.md),
+              label(l.tourYourCompetitions),
+              const SizedBox(height: AppSpacing.sm),
+              _tileGrid(context, [
+                for (final s in specs.mine) _specTile(context, s),
+              ]),
+              if (specs.others.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.lg),
+                label(l.tourOtherContinents),
+                const SizedBox(height: AppSpacing.sm),
+                _tileGrid(context, [
+                  for (final s in specs.others) _specTile(context, s),
+                ]),
+              ],
+              const SizedBox(height: AppSpacing.lg),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  /// A youth level's championships as specs: yours, then the others'.
+  static ({List<_Spec> mine, List<_Spec> others}) _youthSpecs(
+    AppLocalizations l,
+    int careerId,
+    YouthStandingsOverview? o,
+  ) {
+    if (o == null) return (mine: const [], others: const []);
+    return (
+      mine: [for (final e in o.mine) _youthSpec(l, careerId, o, e)],
+      others: [for (final e in o.others) _youthSpec(l, careerId, o, e)],
+    );
+  }
+
+  /// A youth championship's spec: its name without the confederation
+  /// (the strap names it, as on a senior tile), its holder, its own page.
+  static _Spec _youthSpec(
+    AppLocalizations l,
+    int careerId,
+    YouthStandingsOverview o,
+    YouthStandingsEntry e,
+  ) {
+    final conf = e.confederation;
+    final comp = '${e.kind.name}:${conf?.name ?? 'world'}';
+    final champ = e.status.championId;
+    return (
+      championship: _Championship(
+        name: youthKindLabel(l, e.kind),
+        fullName: youthCompetitionLabel(l, e.kind, conf),
+        zone: conf == null ? _zoneGlobal : (l) => _confederationZone(l, conf),
+        icon: conf == null ? Icons.emoji_events : Icons.workspace_premium,
+        confederation: conf,
+        custom: true,
+      ),
+      status: e.status,
+      championName: champ == null ? null : o.nations[champ]?.name,
+      championCode: champ == null ? null : o.nations[champ]?.code,
+      championYear: champ == null ? null : e.status.championYear,
+      route: youthCompetitionRoute(careerId, comp),
+      pick: (kind: _PickKind.youth, conf: conf, letter: comp),
+    );
+  }
 
   /// A championship's spec from the overview data: the World Championship or
   /// a continental cup.
@@ -523,17 +632,26 @@ class TournamentsScreen extends ConsumerWidget {
   /// A spec as the phone draws it: a tile opening the competition's page
   /// (a friendly cup's over the list, as the friendlies open it).
   Widget _specTile(BuildContext context, _Spec s) => _ChampionshipTile(
-    key: s.pick.kind == _PickKind.friendlyCup
-        ? friendlyCupTileKey(int.parse(s.pick.letter!))
-        : null,
+    key: switch (s.pick.kind) {
+      _PickKind.friendlyCup => friendlyCupTileKey(int.parse(s.pick.letter!)),
+      _PickKind.youth => youthTileKey(s.pick.letter!),
+      _ => null,
+    },
     championship: s.championship,
     status: s.status,
     championName: s.championName,
     championCode: s.championCode,
     championYear: s.championYear,
-    onView: s.pick.kind == _PickKind.friendlyCup
-        ? () => openFriendlyCup(context, careerId, int.parse(s.pick.letter!))
-        : () => context.go(s.route),
+    onView: switch (s.pick.kind) {
+      _PickKind.friendlyCup => () => openFriendlyCup(
+        context,
+        careerId,
+        int.parse(s.pick.letter!),
+      ),
+      // Over the list, which the youth page's back arrow returns to.
+      _PickKind.youth => () => context.push(s.route),
+      _ => () => context.go(s.route),
+    },
   );
 
   /// The tile of the friendly cup [seriesId] on the phone.

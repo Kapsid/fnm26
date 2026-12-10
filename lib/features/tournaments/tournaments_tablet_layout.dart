@@ -73,29 +73,48 @@ class _TournamentsTabletLayoutState
       ),
     );
     if (side != null && side.team != TeamLevel.senior) {
-      // A youth side's championship takes the whole panel: its groups in
-      // columns and its bracket.
+      // A youth level: every youth championship it plays listed on the
+      // left as the senior ones are, the picked one open on the right.
+      final youthAsync = ref.watch(
+        youthStandingsOverviewProvider((careerId: careerId, level: side.team)),
+      );
       return Scaffold(
         key: TournamentsScreen.tabletLayoutKey,
-        body: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: PanelBox(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
+        body: youthAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, _) =>
+              Center(child: Text(l.tourSharedCouldNotLoadTournaments)),
+          data: (o) {
+            final specs = TournamentsScreen._youthSpecs(l, careerId, o);
+            final all = [...specs.mine, ...specs.others];
+            final shown =
+                all.where((s) => s.pick == _picked).firstOrNull ??
+                all
+                    .where((s) => s.status?.phase == TournamentPhase.live)
+                    .firstOrNull ??
+                all.where((s) => s.status?.available ?? false).firstOrNull ??
+                all.firstOrNull;
+            Widget row(_Spec s) => _CompetitionListRow(
+              key: TournamentsScreen.youthTileKey(s.pick.letter!),
+              spec: s,
+              selected: s.pick == shown?.pick,
+              onTap: () => _pick(s.pick),
+            );
+            return _masterDetail(
+              list: [
                 header,
-                const Divider(height: 1, thickness: 1),
-                Expanded(
-                  child: YouthCompetitionView(
-                    key: ValueKey(side.team),
-                    careerId: careerId,
-                    level: side.team,
-                    wide: true,
-                  ),
-                ),
+                _ListLabel(l.tourYourCompetitions),
+                for (final s in specs.mine) row(s),
+                if (specs.others.isNotEmpty) ...[
+                  _ListLabel(l.tourOtherContinents),
+                  for (final s in specs.others) row(s),
+                ],
               ],
-            ),
-          ),
+              detail: shown == null
+                  ? MasterDetailPlaceholder(text: l.youthCompetitionsEmpty)
+                  : _pane(l, shown),
+            );
+          },
         ),
       );
     }
@@ -138,66 +157,72 @@ class _TournamentsTabletLayoutState
             selected: s.pick == pickedPick,
             onTap: () => _pick(s.pick),
           );
-          return Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: MasterDetail(
-              initialFraction: 0.32,
-              minFraction: 0.22,
-              maxFraction: 0.4,
-              minDetailWidth: 480,
-              master: PanelBox(
-                child: ListView(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  children: [
-                    header,
-                    _RankingListRow(
-                      key: TourKeys.worldRanking,
-                      onTap: () =>
-                          context.go('${Routes.ranking}?careerId=$careerId'),
-                    ),
-                    _ListLabel(l.tourYourCompetitions),
-                    for (final s in mine) row(s),
-                    _ListLabel(l.tourOtherContinents),
-                    for (final s in others) row(s),
-                    // Last of all: the friendly cups he has hosted, a row
-                    // each like every competition above.
-                    if (cupSpecs.isNotEmpty) ...[
-                      _ListLabel(l.standingsFriendlyCups),
-                      for (final s in cupSpecs) row(s),
-                    ],
-                  ],
-                ),
+          return _masterDetail(
+            list: [
+              header,
+              _RankingListRow(
+                key: TourKeys.worldRanking,
+                onTap: () => context.go('${Routes.ranking}?careerId=$careerId'),
               ),
-              detail: PanelBox(
-                child: shownCup != null && cupData != null
-                    ? FriendlyCupPane(
-                        key: ValueKey(cupPick(shownCup)),
-                        careerId: careerId,
-                        data: cupData,
-                        entry: shownCup,
-                      )
-                    : Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _PaneHeader(spec: shown),
-                          Expanded(
-                            child: KeyedSubtree(
-                              // Another competition is another set of tabs:
-                              // no tab index or scroll carried over from the
-                              // last.
-                              key: ValueKey(shown.pick),
-                              child: _paneBody(l, shown),
-                            ),
-                          ),
-                        ],
-                      ),
-              ),
-            ),
+              _ListLabel(l.tourYourCompetitions),
+              for (final s in mine) row(s),
+              _ListLabel(l.tourOtherContinents),
+              for (final s in others) row(s),
+              // Last of all: the friendly cups he has hosted, a row
+              // each like every competition above.
+              if (cupSpecs.isNotEmpty) ...[
+                _ListLabel(l.standingsFriendlyCups),
+                for (final s in cupSpecs) row(s),
+              ],
+            ],
+            detail: shownCup != null && cupData != null
+                ? FriendlyCupPane(
+                    key: ValueKey(cupPick(shownCup)),
+                    careerId: careerId,
+                    data: cupData,
+                    entry: shownCup,
+                  )
+                : _pane(l, shown),
           );
         },
       ),
     );
   }
+
+  /// The list on the left, [detail] on the right, each in its panel.
+  Widget _masterDetail({required List<Widget> list, required Widget detail}) =>
+      Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: MasterDetail(
+          initialFraction: 0.32,
+          minFraction: 0.22,
+          maxFraction: 0.4,
+          minDetailWidth: 480,
+          master: PanelBox(
+            child: ListView(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              children: list,
+            ),
+          ),
+          detail: PanelBox(child: detail),
+        ),
+      );
+
+  /// The picked competition: its heading over its own view.
+  Widget _pane(AppLocalizations l, _Spec shown) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _PaneHeader(spec: shown),
+      Expanded(
+        child: KeyedSubtree(
+          // Another competition is another set of tabs: no tab index or
+          // scroll carried over from the last.
+          key: ValueKey(shown.pick),
+          child: _paneBody(l, shown),
+        ),
+      ),
+    ],
+  );
 
   /// The picked competition's own view, for ITS confederation.
   Widget _paneBody(AppLocalizations l, _Spec s) {
@@ -223,6 +248,12 @@ class _TournamentsTabletLayoutState
       // Drawn by [FriendlyCupPane]; never a spec of its own.
       _PickKind.friendlyCup => MasterDetailPlaceholder(
         text: l.tourSharedComingSoon,
+      ),
+      _PickKind.youth => YouthCompetitionView(
+        careerId: careerId,
+        level: youthKindOfCompetition(s.pick.letter)?.level ?? TeamLevel.u21,
+        competition: s.pick.letter,
+        wide: true,
       ),
     };
   }
@@ -437,7 +468,11 @@ class _PaneHeader extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              competitionLabel(l, spec.championship.name).capsIn(l.localeName),
+              (spec.championship.fullName ??
+                      (spec.championship.custom
+                          ? spec.championship.name
+                          : competitionLabel(l, spec.championship.name)))
+                  .capsIn(l.localeName),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TabletText.panelTitle,

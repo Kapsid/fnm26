@@ -353,52 +353,89 @@ youthCompetitionRecordsProvider = FutureProvider.autoDispose
       final history = await ref.watch(
         youthChampionshipHistoryProvider(key.careerId).future,
       );
-      final comp = view.edition.competitionKey;
-      final honours = [
-        for (final r in history?.editions ?? const <YouthEditionRecord>[])
-          if (r.edition.competitionKey == comp) youthAsHonour(r),
-      ]..sort((a, b) => b.year.compareTo(a.year));
-      final goals = YouthEditionHistory.goalsOf(view.teamId, [
-        for (final g in view.groups) ...g.matches,
-        for (final r in view.knockout) ...r.matches,
-      ]);
-      final nationId = TeamId.nationOf(view.teamId);
-      final scorers =
-          <ScorerTally>[
-            for (final e in goals.entries)
-              (playerId: e.key, nationId: nationId, goals: e.value),
-          ]..sort((a, b) {
-            final g = b.goals.compareTo(a.goals);
-            return g != 0 ? g : a.playerId.compareTo(b.playerId);
-          });
-      final names = <int, String>{};
-      if (scorers.isNotEmpty) {
-        final career = await ref
-            .watch(careerRepositoryProvider)
-            .byId(key.careerId);
-        if (career != null) {
-          final years = CareerService.agingYears(career);
-          final players = ref.watch(playerRepositoryProvider);
-          for (final s in scorers) {
-            names[s.playerId] =
-                (await players.byId(
-                  s.playerId,
-                  agingYears: years,
-                  saveSeed: career.rngSeed,
-                  careerId: key.careerId,
-                ))?.name ??
-                '';
-          }
-        }
-      }
-      return (
-        honours: honours,
-        holders: TournamentHolders.forEdition(
-          honours: honours,
-          competition: comp,
-          editionYear: view.edition.year,
-        ),
-        scorers: scorers,
-        playerNames: names,
+      return _youthRecordsOf(
+        ref,
+        key.careerId,
+        view,
+        history?.editions ?? const <YouthEditionRecord>[],
       );
     });
+
+/// [YouthCompetitionRecords] of the edition [key]'s competition page shows
+/// (see `youthCompetitionEditionViewProvider`): any confederation's
+/// championship, so its roll is read from every finished edition, not
+/// only the ones the manager's sides played in.
+final AutoDisposeFutureProviderFamily<
+  YouthCompetitionRecords,
+  YouthCompetitionKey
+>
+youthCompetitionRecordsByKeyProvider = FutureProvider.autoDispose
+    .family<YouthCompetitionRecords, YouthCompetitionKey>((ref, key) async {
+      final view = await ref.watch(
+        youthCompetitionEditionViewProvider(key).future,
+      );
+      if (view == null) return youthNoRecords;
+      final repo = ref.watch(youthCompetitionRepositoryProvider);
+      final editions = YouthEditionHistory.build(
+        fixtures: await repo.fixtures(key.careerId),
+        honours: await repo.honours(key.careerId),
+        nationId: TeamId.nationOf(view.teamId),
+      );
+      return _youthRecordsOf(ref, key.careerId, view, editions);
+    });
+
+/// The roll of honour (of [editions], [view]'s competition's only), the
+/// holders and the scorers of [view].
+Future<YouthCompetitionRecords> _youthRecordsOf(
+  Ref ref,
+  int careerId,
+  YouthEditionView view,
+  List<YouthEditionRecord> editions,
+) async {
+  final comp = view.edition.competitionKey;
+  final honours = [
+    for (final r in editions)
+      if (r.edition.competitionKey == comp) youthAsHonour(r),
+  ]..sort((a, b) => b.year.compareTo(a.year));
+  final goals = YouthEditionHistory.goalsOf(view.teamId, [
+    for (final g in view.groups) ...g.matches,
+    for (final r in view.knockout) ...r.matches,
+  ]);
+  final nationId = TeamId.nationOf(view.teamId);
+  final scorers =
+      <ScorerTally>[
+        for (final e in goals.entries)
+          (playerId: e.key, nationId: nationId, goals: e.value),
+      ]..sort((a, b) {
+        final g = b.goals.compareTo(a.goals);
+        return g != 0 ? g : a.playerId.compareTo(b.playerId);
+      });
+  final names = <int, String>{};
+  if (scorers.isNotEmpty) {
+    final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+    if (career != null) {
+      final years = CareerService.agingYears(career);
+      final players = ref.watch(playerRepositoryProvider);
+      for (final s in scorers) {
+        names[s.playerId] =
+            (await players.byId(
+              s.playerId,
+              agingYears: years,
+              saveSeed: career.rngSeed,
+              careerId: careerId,
+            ))?.name ??
+            '';
+      }
+    }
+  }
+  return (
+    honours: honours,
+    holders: TournamentHolders.forEdition(
+      honours: honours,
+      competition: comp,
+      editionYear: view.edition.year,
+    ),
+    scorers: scorers,
+    playerNames: names,
+  );
+}

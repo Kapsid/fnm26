@@ -961,6 +961,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         level: state.uri.queryParameters[teamQueryParam] == 'u19'
             ? TeamLevel.u19
             : TeamLevel.u21,
+        competition: state.uri.queryParameters[youthCompetitionQueryParam],
       ),
     ),
     GoRoute(

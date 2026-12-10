@@ -388,60 +388,110 @@ youthEditionViewProvider = FutureProvider.autoDispose
       final fs = await repo.fixturesForTeam(key.careerId, teamId);
       final current = fs.where((f) => !f.played).firstOrNull ?? fs.lastOrNull;
       if (current == null) return null;
-      final all = await repo.fixtures(
-        key.careerId,
-        edition: current.edition,
-      );
-      final nations = {
-        for (final n
-            in await ref
-                .watch(nationRepositoryProvider)
-                .forCareer(key.careerId))
-          n.id: n,
-      };
-      final byGroup = <String, List<YouthMatch>>{};
-      final byStage = <String, List<YouthMatch>>{};
-      for (final f in all) {
-        if (f.group != null) {
-          (byGroup['${f.stage}|${f.group}'] ??= []).add(f);
-        } else {
-          (byStage[f.stage] ??= []).add(f);
-        }
-      }
-      // The finals' groups first, then qualifying; his own group first in
-      // each stage.
-      int stageRank(String s) => s == YouthStage.group ? 0 : 1;
-      final groupKeys = byGroup.keys.toList()
-        ..sort((a, b) {
-          final sa = a.split('|');
-          final sb = b.split('|');
-          final c = stageRank(sa[0]).compareTo(stageRank(sb[0]));
-          if (c != 0) return c;
-          final ma = byGroup[a]!.any((f) => f.involves(teamId)) ? 0 : 1;
-          final mb = byGroup[b]!.any((f) => f.involves(teamId)) ? 0 : 1;
-          if (ma != mb) return ma.compareTo(mb);
-          return sa[1].compareTo(sb[1]);
-        });
-      return (
-        edition: current.edition,
-        teamId: teamId,
-        nations: nations,
-        groups: [
-          for (final k in groupKeys)
-            (
-              stage: k.split('|')[0],
-              group: k.split('|')[1],
-              table: YouthCompetitions.table({
-                for (final f in byGroup[k]!) ...[f.home, f.away],
-              }, byGroup[k]!),
-              matches: byGroup[k]!,
-            ),
-        ],
-        knockout: [
-          for (final s in YouthStage.knockout)
-            if (byStage[s] case final ms?) (stage: s, matches: ms),
-        ],
-      );
+      return youthEditionViewOf(ref, key.careerId, teamId, current.edition);
+    });
+
+/// [edition]'s groups and knockout rounds as [teamId]'s side sees them
+/// (its group first in each stage).
+Future<YouthEditionView> youthEditionViewOf(
+  Ref ref,
+  int careerId,
+  int teamId,
+  YouthEdition edition,
+) async {
+  final repo = ref.watch(youthCompetitionRepositoryProvider);
+  final all = await repo.fixtures(careerId, edition: edition);
+  final nations = {
+    for (final n
+        in await ref.watch(nationRepositoryProvider).forCareer(careerId))
+      n.id: n,
+  };
+  final byGroup = <String, List<YouthMatch>>{};
+  final byStage = <String, List<YouthMatch>>{};
+  for (final f in all) {
+    if (f.group != null) {
+      (byGroup['${f.stage}|${f.group}'] ??= []).add(f);
+    } else {
+      (byStage[f.stage] ??= []).add(f);
+    }
+  }
+  // The finals' groups first, then qualifying; his own group first in
+  // each stage.
+  int stageRank(String s) => s == YouthStage.group ? 0 : 1;
+  final groupKeys = byGroup.keys.toList()
+    ..sort((a, b) {
+      final sa = a.split('|');
+      final sb = b.split('|');
+      final c = stageRank(sa[0]).compareTo(stageRank(sb[0]));
+      if (c != 0) return c;
+      final ma = byGroup[a]!.any((f) => f.involves(teamId)) ? 0 : 1;
+      final mb = byGroup[b]!.any((f) => f.involves(teamId)) ? 0 : 1;
+      if (ma != mb) return ma.compareTo(mb);
+      return sa[1].compareTo(sb[1]);
+    });
+  return (
+    edition: edition,
+    teamId: teamId,
+    nations: nations,
+    groups: [
+      for (final k in groupKeys)
+        (
+          stage: k.split('|')[0],
+          group: k.split('|')[1],
+          table: YouthCompetitions.table({
+            for (final f in byGroup[k]!) ...[f.home, f.away],
+          }, byGroup[k]!),
+          matches: byGroup[k]!,
+        ),
+    ],
+    knockout: [
+      for (final s in YouthStage.knockout)
+        if (byStage[s] case final ms?) (stage: s, matches: ms),
+    ],
+  );
+}
+
+/// One youth competition of a career, without its year: its
+/// [YouthEdition.competitionKey] (`u21:europe`, `worldU20:world`).
+typedef YouthCompetitionKey = ({int careerId, String competition});
+
+/// The edition of a competition its page opens on, of [fixtures] (that
+/// competition's): the one being played, else the latest finished, else
+/// the next one drawn. Null before any draw.
+YouthEdition? youthShownEdition(Iterable<YouthMatch> fixtures) {
+  final byEdition = <YouthEdition, List<YouthMatch>>{};
+  for (final f in fixtures) {
+    (byEdition[f.edition] ??= []).add(f);
+  }
+  if (byEdition.isEmpty) return null;
+  final editions = byEdition.keys.toList()
+    ..sort((a, b) => a.year.compareTo(b.year));
+  bool started(YouthEdition e) => byEdition[e]!.any((f) => f.played);
+  bool over(YouthEdition e) => byEdition[e]!.every((f) => f.played);
+  return editions.where((e) => started(e) && !over(e)).firstOrNull ??
+      editions.where(over).lastOrNull ??
+      editions.first;
+}
+
+/// The edition [key]'s competition page shows ([youthShownEdition]), for
+/// any confederation's championship and the World U-20: the Standings
+/// tab's youth list opens every youth competition, not only the ones the
+/// manager's sides play. Null before its first draw.
+final AutoDisposeFutureProviderFamily<YouthEditionView?, YouthCompetitionKey>
+youthCompetitionEditionViewProvider = FutureProvider.autoDispose
+    .family<YouthEditionView?, YouthCompetitionKey>((ref, key) async {
+      final career = await ref
+          .watch(careerRepositoryProvider)
+          .byId(key.careerId);
+      if (career == null) return null;
+      final repo = ref.watch(youthCompetitionRepositoryProvider);
+      final edition = youthShownEdition([
+        for (final f in await repo.fixtures(key.careerId))
+          if (f.edition.competitionKey == key.competition) f,
+      ]);
+      if (edition == null) return null;
+      final teamId = TeamId.of(career.nationId, edition.kind.level);
+      return youthEditionViewOf(ref, key.careerId, teamId, edition);
     });
 
 /// A youth match on the nation's calendar.
@@ -478,3 +528,8 @@ youthCalendarProvider = FutureProvider.autoDispose
       ]..sort((a, b) => a.match.date.compareTo(b.match.date));
       return (matches: matches, nations: hub.nations);
     });
+
+/// The kind of a competition's key ([YouthEdition.competitionKey]); null
+/// when [competition] is null or not one.
+YouthCompKind? youthKindOfCompetition(String? competition) =>
+    competition == null ? null : YouthEdition.parse('$competition:0')?.kind;

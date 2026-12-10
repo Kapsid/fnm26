@@ -32,14 +32,27 @@ import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+/// The query parameter naming the competition a [YouthCompetitionScreen]
+/// shows (its key: `u21:europe`, `worldU20:world`).
+const String youthCompetitionQueryParam = 'competition';
+
+/// The page of the youth championship [competition] (its key), whoever
+/// plays it.
+String youthCompetitionRoute(int careerId, String competition) =>
+    '${Routes.youthCompetition}?careerId=$careerId'
+    '&$youthCompetitionQueryParam=$competition';
+
 /// The youth championship a side is playing, as the senior championships'
 /// pages are: the same tabs (summary, qualifying, finals, bracket, scorers,
 /// history and records), the holders over them and the same widgets in
-/// each. Expects `?careerId=` and `&team=u21|u19`.
+/// each. Expects `?careerId=` and `&team=u21|u19`, or `&comp=` (a
+/// competition's key, `u21:europe`, `worldU20:world`) for any youth
+/// championship, whoever plays it (the Standings tab's youth list).
 class YouthCompetitionScreen extends ConsumerWidget {
   const YouthCompetitionScreen({
     required this.careerId,
     required this.level,
+    this.competition,
     super.key,
   });
 
@@ -48,13 +61,24 @@ class YouthCompetitionScreen extends ConsumerWidget {
   final int careerId;
   final TeamLevel level;
 
+  /// The competition shown, when not the one [level]'s side is playing.
+  final String? competition;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final side = level == TeamLevel.senior ? TeamLevel.u21 : level;
-    final async = ref.watch(
-      youthEditionViewProvider((careerId: careerId, level: side)),
-    );
+    final comp = competition;
+    final side =
+        youthKindOfCompetition(comp)?.level ??
+        (level == TeamLevel.senior ? TeamLevel.u21 : level);
+    final async = comp == null
+        ? ref.watch(youthEditionViewProvider((careerId: careerId, level: side)))
+        : ref.watch(
+            youthCompetitionEditionViewProvider((
+              careerId: careerId,
+              competition: comp,
+            )),
+          );
     // The edition's full name ("Kontinentální mistrovství do 21 let
     // (Evropa) 2027") does not fit a phone's app bar: it heads the summary
     // (see [YouthEditionHeader]), and the bar names the page.
@@ -91,6 +115,7 @@ class YouthCompetitionScreen extends ConsumerWidget {
           child: YouthCompetitionView(
             careerId: careerId,
             level: side,
+            competition: comp,
             wide: true,
           ),
         ),
@@ -120,7 +145,12 @@ class YouthCompetitionScreen extends ConsumerWidget {
         centerTitle: true,
         actions: [history],
       ),
-      body: YouthCompetitionView(careerId: careerId, level: side, wide: false),
+      body: YouthCompetitionView(
+        careerId: careerId,
+        level: side,
+        competition: comp,
+        wide: false,
+      ),
     );
   }
 }
@@ -140,18 +170,22 @@ enum YouthCompetitionTab {
 /// the senior championship's tab strip, or the empty line before the draw.
 /// The Standings tab shows it under its Senior / U-21 switch. [wide] lays
 /// the groups out in columns and opens the bracket as a tree (a tablet
-/// pane); [padding] is the phone lists'.
+/// pane); [padding] is the phone lists'. With [competition] (a
+/// competition's key) it shows that championship instead, whoever plays
+/// it: the edition being played, else the latest finished.
 class YouthCompetitionView extends ConsumerWidget {
   const YouthCompetitionView({
     required this.careerId,
     required this.level,
     required this.wide,
+    this.competition,
     this.padding = const EdgeInsets.all(AppSpacing.marginMobile),
     super.key,
   });
 
   final int careerId;
   final TeamLevel level;
+  final String? competition;
   final bool wide;
   final EdgeInsets padding;
 
@@ -185,11 +219,20 @@ class YouthCompetitionView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final key = (careerId: careerId, level: level);
-    final async = ref.watch(youthEditionViewProvider(key));
+    final comp = competition;
+    final byComp = comp == null
+        ? null
+        : (careerId: careerId, competition: comp);
+    final async = byComp == null
+        ? ref.watch(youthEditionViewProvider(key))
+        : ref.watch(youthCompetitionEditionViewProvider(byComp));
     // The roll of honour, holders and scorers: the groups and bracket do
     // not wait on them, and a page without them reads as before any final.
     final records =
-        ref.watch(youthCompetitionRecordsProvider(key)).valueOrNull ??
+        (byComp == null
+                ? ref.watch(youthCompetitionRecordsProvider(key))
+                : ref.watch(youthCompetitionRecordsByKeyProvider(byComp)))
+            .valueOrNull ??
         youthNoRecords;
     return async.when(
       loading: () => const Center(child: CircularProgressIndicator()),

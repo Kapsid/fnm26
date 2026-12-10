@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_theme.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/team_id.dart';
@@ -16,16 +17,21 @@ import 'package:fnm/features/squad/youth_side_providers.dart';
 import 'package:fnm/features/tournaments/standings_team.dart';
 import 'package:fnm/features/tournaments/tournaments_providers.dart';
 import 'package:fnm/features/tournaments/tournaments_screen.dart';
+import 'package:fnm/features/tournaments/youth_standings_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/app_segmented_tabs.dart';
+import 'package:go_router/go_router.dart';
 
 import '../helpers/fixtures.dart';
 
-/// The Standings tab's Senior / U-21 switch (owner, 2026-12-07: "add the
-/// U-21 standings to Standings too, with a sensible switch"): absent while
-/// no youth side has a table, the youth championship's groups behind it on
-/// a phone and a tablet, and the pick kept while the manager is elsewhere.
+/// The Standings tab's Senior / U-21 (/ U-19) switch (owner, 2026-12-07:
+/// "add the U-21 standings to Standings too, with a sensible switch"):
+/// absent while no youth side has a table, and the pick kept while the
+/// manager is elsewhere. Behind a youth side, every youth championship of
+/// its level is listed as the senior ones are (owner: "for youth
+/// competitions you don't see all competitions like seniors"), yours then
+/// the other continents', each opening its own page.
 void main() {
   final nations = {
     1: nation(id: 1, name: 'Spain'),
@@ -52,35 +58,90 @@ void main() {
   );
 
   // The record's type is spelled out so its empty lists are typed.
-  // ignore: omit_local_variable_types
-  final YouthEditionView u21View = (
-    edition: const YouthEdition(YouthCompKind.u21, Confederation.europe, 2027),
-    teamId: TeamId.of(1, TeamLevel.u21),
+  YouthEditionView viewOf(YouthEdition edition, String group) => (
+    edition: edition,
+    teamId: TeamId.of(1, edition.kind.level),
     nations: nations,
     groups: [
       (
         stage: YouthStage.qualifying,
-        group: 'A',
+        group: group,
         table: [
-          YouthStanding(TeamId.of(1, TeamLevel.u21))
+          YouthStanding(TeamId.of(1, edition.kind.level))
             ..played = 1
             ..won = 1,
-          YouthStanding(TeamId.of(2, TeamLevel.u21))
+          YouthStanding(TeamId.of(2, edition.kind.level))
             ..played = 1
             ..lost = 1,
         ],
         matches: const <YouthMatch>[],
       ),
     ],
-    knockout: const [],
+    knockout: const <({String stage, List<YouthMatch> matches})>[],
+  );
+  final u21View = viewOf(
+    const YouthEdition(YouthCompKind.u21, Confederation.europe, 2027),
+    'A',
   );
 
-  List<Override> overrides({bool youth = true}) => [
+  const live = TournamentStatus(
+    phase: TournamentPhase.live,
+    label: 'QUALIFYING',
+    championId: null,
+  );
+  const decided = TournamentStatus(
+    phase: TournamentPhase.history,
+    label: 'PAST WINNERS',
+    championId: 2,
+    championYear: 2025,
+  );
+  const drawn = TournamentStatus(
+    phase: TournamentPhase.history,
+    label: 'UPCOMING',
+    championId: null,
+  );
+  YouthStandingsOverview youthOverview(TeamLevel level) {
+    final kind = level == TeamLevel.u19 ? YouthCompKind.u19 : YouthCompKind.u21;
+    return (
+      mine: [
+        if (level == TeamLevel.u19)
+          (kind: YouthCompKind.worldU20, confederation: null, status: drawn),
+        (kind: kind, confederation: Confederation.europe, status: live),
+      ],
+      others: [
+        (
+          kind: kind,
+          confederation: Confederation.southAmerica,
+          status: decided,
+        ),
+        (kind: kind, confederation: Confederation.africa, status: drawn),
+      ],
+      nations: nations,
+    );
+  }
+
+  List<Override> overrides({bool youth = true, bool u19 = false}) => [
     tournamentsOverviewProvider.overrideWith((ref, id) async => overview),
     youthEditionViewProvider.overrideWith(
-      (ref, key) async => youth && key.level == TeamLevel.u21 ? u21View : null,
+      (ref, key) async =>
+          youth && (key.level == TeamLevel.u21 || u19) ? u21View : null,
     ),
     youthCompetitionRecordsProvider.overrideWith(
+      (ref, key) async => youthNoRecords,
+    ),
+    youthStandingsOverviewProvider.overrideWith(
+      (ref, key) async => youthOverview(key.level),
+    ),
+    // Each competition its own edition: the group is named after its
+    // confederation's first letter, so the page shown can be told.
+    youthCompetitionEditionViewProvider.overrideWith((ref, key) async {
+      final e = YouthEdition.parse('${key.competition}:2027')!;
+      return viewOf(
+        e,
+        (e.confederation?.name ?? 'world').substring(0, 1).toUpperCase(),
+      );
+    }),
+    youthCompetitionRecordsByKeyProvider.overrideWith(
       (ref, key) async => youthNoRecords,
     ),
   ];
@@ -88,17 +149,24 @@ void main() {
   Future<ProviderContainer> pump(
     WidgetTester tester, {
     bool youth = true,
+    bool u19 = false,
     bool tablet = false,
     TeamLevel? team,
     ProviderContainer? container,
   }) async {
+    // The narrowest phone at a large text size; a landscape tablet.
     tester.view.physicalSize = tablet
         ? const Size(1280, 800)
-        : const Size(390, 844);
+        : const Size(320, 640);
     tester.view.devicePixelRatio = 1;
+    if (!tablet) tester.platformDispatcher.textScaleFactorTestValue = 1.3;
     addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final c =
-        container ?? ProviderContainer(overrides: overrides(youth: youth));
+        container ??
+        ProviderContainer(
+          overrides: overrides(youth: youth, u19: u19),
+        );
     if (container == null) addTearDown(c.dispose);
     Widget screen = StandingsTeamSeed(
       careerId: 1,
@@ -106,14 +174,28 @@ void main() {
       child: const TournamentsScreen(careerId: 1),
     );
     if (tablet) screen = TabletShellScope(child: screen);
+    final router = GoRouter(
+      routes: [
+        GoRoute(path: '/', builder: (_, _) => screen),
+        GoRoute(
+          path: Routes.youthCompetition,
+          builder: (_, state) => YouthCompetitionScreen(
+            careerId: 1,
+            level: TeamLevel.u21,
+            competition: state.uri.queryParameters[youthCompetitionQueryParam],
+          ),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: c,
-        child: MaterialApp(
+        child: MaterialApp.router(
           theme: AppTheme.theme,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: screen,
+          routerConfig: router,
         ),
       ),
     );
@@ -121,7 +203,8 @@ void main() {
     return c;
   }
 
-  final groupA = find.byKey(const Key('youthCompetition.group.Q.A'));
+  Finder group(String g) => find.byKey(Key('youthCompetition.group.Q.$g'));
+  Finder tile(String comp) => find.byKey(TournamentsScreen.youthTileKey(comp));
   Finder segment(TeamLevel t) => find.byKey(StandingsTeamSwitch.segmentKey(t));
 
   for (final tablet in [false, true]) {
@@ -134,7 +217,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Senior / U-21 switches the standings ($form)', (
+    testWidgets('U-21 lists every youth championship as seniors ($form)', (
       tester,
     ) async {
       await pump(tester, tablet: tablet);
@@ -151,42 +234,119 @@ void main() {
         ),
         findsNWidgets(2),
       );
-      expect(find.text('Senior'), findsOneWidget);
-      expect(groupA, findsNothing);
+      expect(tile('u21:europe'), findsNothing);
       if (tablet) expect(find.byType(MasterDetail), findsOneWidget);
 
       await tester.tap(segment(TeamLevel.u21));
       await tester.pumpAndSettle();
-      expect(find.byType(YouthCompetitionView), findsOneWidget);
-      expect(groupA, findsOneWidget);
-      expect(find.text('Spain'), findsOneWidget);
-      expect(find.byKey(StandingsTeamSwitch.switchKey), findsOneWidget);
-      if (tablet) expect(find.byType(MasterDetail), findsNothing);
-      // The group sits under the switch.
+      expect(tester.takeException(), isNull);
+      // Every championship of the level, not only the one being played:
+      // the manager's own, then the other continents', under the senior
+      // list's headings.
+      expect(tile('u21:europe'), findsOneWidget);
+      expect(tile('u21:southAmerica'), findsOneWidget);
+      expect(tile('u21:africa'), findsOneWidget);
+      expect(find.text('YOUR COMPETITIONS'), findsOneWidget);
+      expect(find.text('OTHER CONTINENTS'), findsOneWidget);
       expect(
-        tester.getTopLeft(groupA).dy,
+        find.descendant(
+          of: tile('u21:europe'),
+          matching: find.text('Continental U-21 Championship'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: tile('u21:europe'), matching: find.text('EUROPE')),
+        findsOneWidget,
+      );
+      // A past edition's winner, as a senior row shows it.
+      expect(
+        find.descendant(
+          of: tile('u21:southAmerica'),
+          matching: find.text('France'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        tester.getTopLeft(tile('u21:europe')).dy,
         greaterThan(
           tester.getBottomLeft(find.byKey(StandingsTeamSwitch.switchKey)).dy,
         ),
       );
+      expect(
+        tester.getTopLeft(tile('u21:southAmerica')).dy,
+        greaterThan(tester.getTopLeft(tile('u21:europe')).dy),
+      );
+      if (tablet) {
+        // The one being played open beside the list.
+        expect(find.byType(MasterDetail), findsOneWidget);
+        expect(group('E'), findsOneWidget);
+      } else {
+        expect(find.byKey(TournamentsScreen.youthListKey), findsOneWidget);
+        expect(find.byType(YouthCompetitionView), findsNothing);
+      }
+
+      // Another continent's championship opens its own page.
+      await tester.tap(tile('u21:southAmerica'));
+      await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
+      expect(find.byType(YouthCompetitionView), findsOneWidget);
+      expect(group('S'), findsOneWidget);
+      expect(group('E'), findsNothing);
+      expect(
+        find.byKey(
+          YouthCompetitionView.tabKey(YouthCompetitionTab.history),
+        ),
+        findsOneWidget,
+      );
+      if (tablet) {
+        expect(
+          find.text('CONTINENTAL U-21 CHAMPIONSHIP (SOUTH AMERICA)'),
+          findsOneWidget,
+        );
+      } else {
+        expect(find.byType(YouthCompetitionScreen), findsOneWidget);
+        // Back to the list.
+        await tester.tap(find.byIcon(Icons.arrow_back));
+        await tester.pumpAndSettle();
+        expect(tile('u21:africa'), findsOneWidget);
+      }
 
       await tester.tap(segment(TeamLevel.senior));
       await tester.pumpAndSettle();
-      expect(groupA, findsNothing);
+      expect(tile('u21:europe'), findsNothing);
       expect(find.byType(YouthCompetitionView), findsNothing);
       if (tablet) expect(find.byType(MasterDetail), findsOneWidget);
+    });
+
+    testWidgets('U-19 lists the World U-20 among yours ($form)', (
+      tester,
+    ) async {
+      await pump(tester, tablet: tablet, u19: true, team: TeamLevel.u19);
+      expect(tester.takeException(), isNull);
+      expect(tile('worldU20:world'), findsOneWidget);
+      expect(tile('u19:europe'), findsOneWidget);
+      expect(tile('u19:southAmerica'), findsOneWidget);
+      expect(tile('u21:europe'), findsNothing);
+      expect(
+        tester.getTopLeft(tile('worldU20:world')).dy,
+        lessThan(tester.getTopLeft(tile('u19:europe')).dy),
+      );
+      await tester.tap(tile('worldU20:world'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(group('W'), findsOneWidget);
     });
 
     testWidgets('a youth link opens on the U-21, kept after ($form)', (
       tester,
     ) async {
       final c = await pump(tester, tablet: tablet, team: TeamLevel.u21);
-      expect(groupA, findsOneWidget);
+      expect(tile('u21:europe'), findsOneWidget);
       // Away and back: the tab opens where he left it.
       await tester.pumpWidget(const SizedBox());
       await pump(tester, tablet: tablet, container: c);
-      expect(groupA, findsOneWidget);
+      expect(tile('u21:europe'), findsOneWidget);
       expect(c.read(standingsTeamProvider(1)), TeamLevel.u21);
       await tester.pumpWidget(const SizedBox());
     });
