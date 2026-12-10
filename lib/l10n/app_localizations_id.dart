@@ -19791,6 +19791,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Laporan singkat setelah setiap laga yang dimainkan pelatih atau asisten Anda. Tidak ada untuk tim yang Anda mainkan sendiri';
 
   @override
+  String get youthHubMessagesSub =>
+      'Laporan laga dari pelatih dan kabar akademi. Selalu tampil: laga muda yang menunggu Anda, pemangkasan skuad oleh pelatih, serta cedera atau lulusan yang memengaruhi tim senior';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Kelompok $count / $max';
   }

@@ -20259,6 +20259,10 @@ class AppLocalizationsCs extends AppLocalizations {
       'Krátká zpráva po každém zápase, který odehraje trenér nebo váš asistent. Nic o týmu, který hrajete sami';
 
   @override
+  String get youthHubMessagesSub =>
+      'Zprávy trenéra po zápasech a novinky z akademie. Vždy se zobrazí: zápas mládeže, který čeká na vás, škrty trenéra v kádru a zranění či absolventi, kteří se týkají seniorského týmu';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Širší kádr $count / $max';
   }

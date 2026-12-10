@@ -302,7 +302,54 @@ class _YouthOverview extends ConsumerWidget {
         ),
         _HubHeading(l.youthCompetitionsTitle),
         YouthCompetitionsCard(careerId: careerId),
+        const SizedBox(height: AppSpacing.md),
+        YouthMessagesSwitch(careerId: careerId),
       ],
+    );
+  }
+}
+
+/// The youth hub's switch for the youth sides' messages and pop-ups
+/// (owner, 2026-12: "I want to choose whether the youth teams send me
+/// messages"), the same per-career choice as the youth setup page's
+/// (`youthPopupsOn`, off by default). Off, the hub pops up no coach's report
+/// and the inbox gets no match report and no academy story. What asks
+/// something of the manager or changes his pools is shown either way, and
+/// the switch's line says so: a youth match waiting for him, the coach's
+/// trim of a pool over its limit, a youth injury or graduates that touch
+/// the senior squad.
+class YouthMessagesSwitch extends ConsumerWidget {
+  const YouthMessagesSwitch({required this.careerId, super.key});
+
+  static const Key switchKey = Key('youthHub.messages');
+
+  final int careerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final prefs = ref.watch(youthPrefsProvider(careerId)).valueOrNull;
+    return AppCard(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      child: SwitchListTile(
+        key: switchKey,
+        value: prefs?.popups ?? false,
+        onChanged: prefs == null
+            ? null
+            : (v) async {
+                await ref
+                    .read(youthTeamRepositoryProvider)
+                    .setPrefs(careerId, popups: v);
+                ref.invalidate(youthPrefsProvider(careerId));
+              },
+        title: Text(l.youthSetupPopups),
+        subtitle: Text(
+          l.youthHubMessagesSub,
+          style: AppTypography.bodySmall.copyWith(
+            color: AppColors.onSurfaceVariant,
+          ),
+        ),
+      ),
     );
   }
 }

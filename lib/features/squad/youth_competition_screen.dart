@@ -537,7 +537,7 @@ class YouthEditionHeader extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            youthKindLabel(l, edition.kind),
+            youthKindShortLabel(l, edition.kind),
             style: AppTypography.titleMedium,
           ),
         ],

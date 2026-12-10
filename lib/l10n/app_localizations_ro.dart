@@ -20310,6 +20310,10 @@ class AppLocalizationsRo extends AppLocalizations {
       'Un scurt raport după fiecare meci jucat de antrenor sau de asistentul tău. Nimic despre o echipă pe care o joci singur';
 
   @override
+  String get youthHubMessagesSub =>
+      'Rapoartele de meci ale antrenorului și știrile academiei. Afișate mereu: un meci de tineret care te așteaptă, reducerile de lot făcute de antrenor și accidentările sau promovații care afectează naționala mare';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Lot lărgit $count / $max';
   }

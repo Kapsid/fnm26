@@ -19794,6 +19794,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Antrenörün ya da yardımcının oynattığı her maçtan sonra kısa bir rapor. Kendin oynattığın takım için yok';
 
   @override
+  String get youthHubMessagesSub =>
+      'Antrenörün maç raporları ve akademi haberleri. Her zaman gösterilir: seni bekleyen bir genç maçı, antrenörün kadro kesintileri ve A takımını etkileyen sakatlıklar ya da yükselenler';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Havuz $count / $max';
   }

@@ -19982,6 +19982,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Een kort verslag na elke wedstrijd die de coach of je assistent speelt. Niets over een team dat je zelf speelt';
 
   @override
+  String get youthHubMessagesSub =>
+      'Wedstrijdverslagen van de coach en academienieuws. Altijd zichtbaar: een jeugdwedstrijd die op je wacht, de schrappingen van de coach en blessures of doorstromers die de A-selectie raken';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Groep $count / $max';
   }

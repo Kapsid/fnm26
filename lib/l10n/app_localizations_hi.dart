@@ -19786,6 +19786,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'कोच या आपके सहायक के हर मैच के बाद छोटी रिपोर्ट। जिस टीम के मैच आप ख़ुद खेलते हैं, उसकी नहीं';
 
   @override
+  String get youthHubMessagesSub =>
+      'कोच की मैच रिपोर्ट और अकादमी की ख़बरें। हमेशा दिखेगा: आपका इंतज़ार करता युवा मैच, कोच की पूल कटौती, और सीनियर टीम पर असर डालने वाली चोटें या प्रमोट हुए खिलाड़ी';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'पूल $count / $max';
   }

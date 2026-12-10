@@ -19870,6 +19870,10 @@ class AppLocalizationsNb extends AppLocalizations {
       'En kort rapport etter hver kamp treneren eller assistenten din spiller. Ingenting om et lag du spiller selv';
 
   @override
+  String get youthHubMessagesSub =>
+      'Trenerens kamprapporter og akademinyheter. Vises alltid: en ungdomskamp som venter på deg, trenerens kutt i troppen og skader eller opprykkede som berører A-troppen';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Tropp $count / $max';
   }

@@ -19160,6 +19160,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get youthSetupPopupsSub => '監督かアシスタントが戦った試合ごとに短い報告。自分で戦うチームの分はなし';
 
   @override
+  String get youthHubMessagesSub =>
+      '監督の試合報告とアカデミーのニュース。常に表示：あなたを待つユース戦、監督による登録枠の整理、A代表に関わる負傷や昇格選手';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'プール $count / $max';
   }

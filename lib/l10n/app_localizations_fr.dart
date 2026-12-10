@@ -20072,6 +20072,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un court rapport après chaque match joué par l\'entraîneur ou ton adjoint. Rien pour une équipe que tu joues toi-même';
 
   @override
+  String get youthHubMessagesSub =>
+      'Rapports de match de l\'entraîneur et nouvelles du centre de formation. Toujours affichés : un match de jeunes qui t\'attend, les coupes de l\'entraîneur dans l\'effectif, et les blessures ou promus qui touchent l\'équipe A';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Groupe $count / $max';
   }

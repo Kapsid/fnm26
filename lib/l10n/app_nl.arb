@@ -4993,6 +4993,7 @@
   "youthSetupFollowSub": "Jeugduitslagen verschijnen in je programma en uitslagen",
   "youthSetupPopups": "Meldingen en berichten",
   "youthSetupPopupsSub": "Een kort verslag na elke wedstrijd die de coach of je assistent speelt. Niets over een team dat je zelf speelt",
+  "youthHubMessagesSub": "Wedstrijdverslagen van de coach en academienieuws. Altijd zichtbaar: een jeugdwedstrijd die op je wacht, de schrappingen van de coach en blessures of doorstromers die de A-selectie raken",
   "youthPoolCount": "Groep {count} / {max}",
   "youthPoolReleaseTitle": "Laten gaan uit de groep {team}",
   "youthPoolReleaseConfirm": "{count} laten gaan",

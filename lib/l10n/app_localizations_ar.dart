@@ -20199,6 +20199,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تقرير قصير بعد كل مباراة يلعبها المدرب أو مساعدك. لا شيء عن فريق تلعب مبارياته بنفسك';
 
   @override
+  String get youthHubMessagesSub =>
+      'تقارير المدرب عن المباريات وأخبار الأكاديمية. يظهر دائمًا: مباراة شباب تنتظرك، وتقليص المدرب للقائمة، والإصابات أو الصاعدون الذين يمسّون المنتخب الأول';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'المجموعة $count / $max';
   }

@@ -19995,6 +19995,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Um breve relatório após cada jogo do técnico ou do teu adjunto. Nada de uma equipa que jogas tu';
 
   @override
+  String get youthHubMessagesSub =>
+      'Relatórios de jogo do técnico e notícias da formação. Sempre visíveis: um jogo jovem à tua espera, os cortes do técnico no plantel e lesões ou promovidos que afetam a seleção principal';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Grupo $count / $max';
   }
