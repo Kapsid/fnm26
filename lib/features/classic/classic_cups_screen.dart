@@ -268,44 +268,28 @@ class _EditionCard extends ConsumerWidget {
 /// The championship tabs over the Classic Cups list: the World
 /// Championship's editions and the European Championship's. The choice
 /// lives in [classicSeriesProvider], so the list comes back on it.
-class ClassicSeriesTabs extends ConsumerStatefulWidget {
+class ClassicSeriesTabs extends ConsumerWidget {
   const ClassicSeriesTabs({super.key});
 
   @override
-  ConsumerState<ClassicSeriesTabs> createState() => _ClassicSeriesTabsState();
-}
-
-class _ClassicSeriesTabsState extends ConsumerState<ClassicSeriesTabs>
-    with SingleTickerProviderStateMixin {
-  late final TabController _tabs = TabController(
-    length: ClassicSeries.values.length,
-    vsync: this,
-    initialIndex: ref.read(classicSeriesProvider).index,
-  );
-
-  @override
-  void dispose() {
-    _tabs.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    ref.listen(classicSeriesProvider, (_, s) {
-      if (_tabs.index != s.index) _tabs.animateTo(s.index);
-    });
-    return TabBar(
-      controller: _tabs,
-      onTap: (i) => ref.read(classicSeriesProvider.notifier).state =
-          ClassicSeries.values[i],
-      tabs: [
-        for (final s in ClassicSeries.values)
-          Tab(
-            key: ClassicCupsScreen.seriesTabKey(s),
-            text: classicSeriesLabel(l, s),
-          ),
-      ],
+    final series = ref.watch(classicSeriesProvider);
+    // The same segmented strip as every other inner switch in the app.
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+      child: AppSegmentedControl(
+        tabs: [
+          for (final s in ClassicSeries.values)
+            SegmentTab(
+              classicSeriesLabel(l, s),
+              key: ClassicCupsScreen.seriesTabKey(s),
+            ),
+        ],
+        selected: series.index,
+        onSelect: (i) => ref.read(classicSeriesProvider.notifier).state =
+            ClassicSeries.values[i],
+      ),
     );
   }
 }
