@@ -170,6 +170,19 @@ class _Shot {
     return (lane: lane.clamp(-edge, edge), height: height);
   }
 
+  /// The depth of the keeper a goal is chipped over, or null for a goal
+  /// struck past him: only a plain chance on the ground, the keeper come
+  /// off his line toward the shooter, close enough to be lifted over, and
+  /// then only half the time (the window's seed). The one lob a
+  /// shot is drawn as (2D, 2026-12: "lobs only for a real chip, rarely").
+  double? _chips(Offset2? kp, double bd, double fromHeight, _Plan plan) {
+    if (kp == null || fromHeight > 1 || plan is! _OpenShotPlan) return null;
+    if (!plan.plain) return null;
+    final kd = p.depthOf(kp);
+    if (_goalLine - kd < 3 || kd - bd < 4 || kd - bd > 18) return null;
+    return _unit(p.c.seed, 281) < 0.5 ? kd : null;
+  }
+
   /// Where the keeper gets to a saved shot from [b], he standing at [kp]
   /// ([kLat] across): to the side and as high as [saveKind] has it, along
   /// a path that would have gone in (inside the posts at the line), and
@@ -498,25 +511,58 @@ class _Shot {
         r.nextDouble();
         final spot = _placement(fin, bl, kLat, fromHeight);
         final lane = spot.lane;
-        // Into the net as far as the shallowest goal lets a ball at its
-        // height (see `StadiumPainter.profileOf`).
-        final inH = spot.height * 0.8;
-        final to = intoNet(b, lane, netDepthAt(inH));
+        // A goal crosses the line at the spot's height on a flat or
+        // gently rising path: the strike's own lift is modest, and the
+        // rest of the height is the ball still climbing as it goes in
+        // (2D, 2026-12: "normal shots look like lobs"). It used to reach
+        // the spot by its arc alone, and with the net's roof only a hand
+        // or two behind the line, that arc peaked at up to 9 m on the way.
+        // Over a wall it rises as far as the wall asks and dips under the
+        // bar; over a keeper who has come off his line it is the one
+        // shot chipped (see [_chips]).
+        final span = math.max(_goalLine - bd, 0.5);
+        final chip = _chips(kp, bd, fromHeight, plan);
+        final lift = fromHeight > 1
+            ? 0.05
+            : (0.1 + 0.012 * span).clamp(0.1, 0.45).toDouble();
+        var endH = spot.height * 0.8;
+        var to = intoNet(b, lane, netDepthAt(endH));
+        var peak = lift;
+        for (var pass = 0; pass < 2; pass++) {
+          final reach = math.max(p.depthOf(to) - bd, 1e-3);
+          final u = ((_goalLine - bd) / reach).clamp(0.0, 1.0);
+          // As high as [h] at [depth] on its way, ending at [endH].
+          double over(double depth, double h) {
+            final w = (depth - bd) / reach;
+            if (w <= 0 || w >= 1) return 0;
+            return (h - fromHeight * (1 - w) - endH * w) / (4 * w * (1 - w));
+          }
+
+          peak = math.max(
+            lift,
+            math.max(
+              wallDepth == null ? 0.0 : over(wallDepth, 2.4),
+              chip == null ? 0.0 : over(chip, 2.7),
+            ),
+          );
+          endH =
+              ((spot.height - fromHeight * (1 - u) - 4 * peak * u * (1 - u)) /
+                      math.max(u, 1e-3))
+                  .clamp(0.05, PitchDims.crossbarHeight - 0.15)
+                  .toDouble();
+          to = intoNet(b, lane, netDepthAt(endH));
+        }
+        final inH = endH;
         final u = (_goalLine - bd) / math.max(p.depthOf(to) - bd, 1e-3);
         double h(double pk) =>
             fromHeight * (1 - u) + inH * u + 4 * pk * u * (1 - u);
-        var peak = peakOver(
-          _goalLine,
-          ((spot.height - fromHeight * (1 - u) - inH * u) /
-                  math.max(4 * u * (1 - u), 1e-3))
-              .clamp(0.0, 9.0),
-        );
         // Under the bar where it crosses the line.
         while (peak > 0 && h(peak) > PitchDims.crossbarHeight - 0.2) {
           peak *= 0.85;
           if (peak < 0.05) peak = 0;
         }
         final pace = switch (fin) {
+          _ when chip != null => 0.6,
           'placed' => 0.85,
           'driven' => 1.15,
           'curled' => 0.9,
@@ -612,10 +658,14 @@ class _Shot {
       case ShotOutcome.wide:
         final overBar = bd < 92 && r.chance(0.35);
         if (overBar) {
+          // Skied just over the bar, still near the top of its climb as
+          // it crosses the line, and down well behind the goal: never a
+          // looping lob. It once came down 6 m behind the line from 3-3.7 m
+          // at it, an arc up to 6.6 m high from 30 m out.
           final lane = (r.nextDouble() * 2 - 1) * 2.8;
-          final to = beyond(lane, 6);
+          final to = beyond(lane, 9);
           final u = (_goalLine - bd) / math.max(p.depthOf(to) - bd, 1e-3);
-          final target = 2.9 + 0.8 * r.nextDouble();
+          final target = 2.65 + 0.45 * r.nextDouble();
           final peak = ((target - fromHeight * (1 - u)) / (4 * u * (1 - u)))
               .clamp(0.0, 9.0);
           if (kp != null) {
@@ -625,7 +675,9 @@ class _Shot {
           return KickAction(
             shot: true,
             to: to,
-            arriveAt: arr(b.distanceTo(to), v),
+            // In the time it once took to land 6 m behind the line: the
+            // play after it keeps its timing.
+            arriveAt: arr(b.distanceTo(beyond(lane, 6)), v),
             peak: peak,
             fromHeight: fromHeight,
             byPlayerId: by,
@@ -707,9 +759,11 @@ class _Shot {
           shot: true,
           toPlayerId: bk,
           arriveAt: arr(d, v, atLeast: 0.12),
-          peak: fromHeight > 1 ? 0 : 0.2,
+          // A free kick is struck up into the wall as it jumps, not along
+          // the grass at its feet.
+          peak: fromHeight > 1 ? 0 : (wallDepth != null ? 0.3 : 0.2),
           fromHeight: fromHeight,
-          toHeight: math.min(fromHeight, 1.2),
+          toHeight: wallDepth != null ? 1.2 : math.min(fromHeight, 1.2),
           byPlayerId: by,
         );
     }

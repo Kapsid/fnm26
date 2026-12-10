@@ -1022,6 +1022,9 @@ class _Builder {
   /// Agents due to walk off, by agent index: when.
   final Map<int, double> leaving = {};
 
+  /// Agents a red card sends off, by agent index.
+  final Set<int> sentOff = {};
+
   /// Substitutes the events bring on, by agent index: the man each replaces
   /// (agent index, or null) and his side.
   final Map<int, (int?, int)> planned = {};
@@ -1205,8 +1208,14 @@ class _Builder {
           !_spills(activeWindow!, activePlan, t)) {
         // A man replaced still on his way off: the picture cuts, and he is
         // gone when it comes back (see [_subSpill]).
-        if (_onlySubsWalking(activeWindow!) &&
-            agents.any((a) => a.present && a.walkStart != null) &&
+        // So is a man sent off still on his way when play would go on
+        // (owner, 2026-12: "a man shown red still walking off while play
+        // has restarted"): the stoppage holds for him as long as it can
+        // (see [_departureSpill]), and what is left of his walk happens
+        // while the camera is away.
+        if ((_onlySubsWalking(activeWindow!) &&
+                    agents.any((a) => a.present && a.walkStart != null) ||
+                _sentOffWalking()) &&
             !cuts.containsKey(t) &&
             t > start + 1e-9) {
           _offAtCut();
@@ -1263,6 +1272,18 @@ class _Builder {
         }
       }
       _applyDue(t, atBreak: false);
+      // A man sent off sets off with nothing left to hold play for him
+      // (his foul's window could not run on: the next moment, an interval
+      // or a kick-off straight after it): the picture cuts, and he left
+      // while the camera was away.
+      if (activeWindow == null &&
+          _sentOffWalking() &&
+          !cuts.containsKey(t) &&
+          t > start + 1e-9) {
+        _offAtCut();
+        _record(t);
+        cuts[t] = PitchCutKind.phase;
+      }
       _processArrivals(t);
       // Windows opening.
       while (wi < windows.length && windows[wi].start <= t + 1e-9) {
@@ -1274,6 +1295,13 @@ class _Builder {
         // window end and the next moment's start are read separately). It
         // closes here, so every window hands play back with its exit.
         if (activeWindow != null) _closeWindow(t);
+        // The next moment straight after a sending off (the penalty or
+        // the free kick his foul gave): he is gone before it is taken.
+        if (_sentOffWalking() && !cuts.containsKey(t) && t > start + 1e-9) {
+          _offAtCut();
+          _record(t);
+          cuts[t] = PitchCutKind.phase;
+        }
         _openWindow(w, t, wi);
       }
       _reseed(t);
@@ -1480,6 +1508,18 @@ class _Builder {
       if (a.namedKeeper || a.vacatedSlot == sides[a.side].gkSlot) return false;
     }
     return true;
+  }
+
+  /// Whether a man sent off by a red card is on his way off and not yet
+  /// at the line.
+  bool _sentOffWalking() {
+    for (final i in sentOff) {
+      final a = agents[i];
+      if (a.present && a.walkStart != null && _toBoundary(a.pos) > 1.0) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /// Whether a man [w] sends off (a red card, an injury, a substitution),
@@ -1761,6 +1801,8 @@ class _Builder {
             final m = w.moments.isEmpty ? null : w.moments.first;
             if (m is FoulMoment && m.cardEventIndex == idx) at = w.end;
           }
+          final i = indexOf[e.playerId];
+          if (i != null) sentOff.add(i);
           _scheduleDeparture(e.playerId, at, order++);
         case MatchEventType.injury:
           for (final w in windows) {
