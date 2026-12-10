@@ -130,6 +130,24 @@ void main() {
     expect(find.byKey(ClassicEditionScreen.lockedNoteKey), findsOneWidget);
   });
 
+  testWidgets('2020: eleven hosts wrap above the title on a narrow phone', (
+    tester,
+  ) async {
+    final save = await seed(tester);
+    await pumpRoute(
+      tester,
+      save,
+      '${Routes.classicEdition}?year=2020',
+      size: const Size(320, 700),
+      textScale: 1.3,
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(ClassicEditionScreen.hostFlagsKey), findsOneWidget);
+    // The title keeps the width: one line is far wider than a letter.
+    final title = find.byKey(ClassicEditionScreen.hostTitleKey);
+    expect(tester.getSize(title).width, greaterThan(150));
+  });
+
   testWidgets("Europe's medals count Europe's editions only", (tester) async {
     final save = await seed(tester);
     await tester.runAsync(() async {
