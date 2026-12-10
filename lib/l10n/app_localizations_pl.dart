@@ -20081,7 +20081,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Raporty trenera po meczach i wieści z akademii. Zawsze widoczne: mecz młodzieżowy czekający na ciebie, cięcia trenera w kadrze oraz kontuzje lub absolwenci dotyczący pierwszej reprezentacji';
+      'Tylko raporty trenera po meczach, w skrzynce i jako wyskakujące okna. Zawsze widoczne: mecz młodzieżowy czekający na ciebie, cięcia trenera w kadrze, wieści z akademii oraz kontuzje lub absolwenci dotyczący pierwszej reprezentacji';
 
   @override
   String youthPoolCount(int count, int max) {

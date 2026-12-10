@@ -19828,7 +19828,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Az edző meccsjelentései és akadémiai hírek. Mindig látható: rád váró utánpótlásmeccs, az edző keretszűkítései, valamint a felnőtt keretet érintő sérülések vagy feljebb lépők';
+      'Csak az edző meccsjelentései, a postaládában és felugró ablakban. Mindig látható: rád váró utánpótlásmeccs, az edző keretszűkítései, akadémiai hírek, valamint a felnőtt keretet érintő sérülések vagy feljebb lépők';
 
   @override
   String youthPoolCount(int count, int max) {

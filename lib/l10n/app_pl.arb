@@ -4993,7 +4993,7 @@
   "youthSetupFollowSub": "Wyniki młodzieżówek pojawią się w terminarzu i wynikach",
   "youthSetupPopups": "Powiadomienia i wiadomości",
   "youthSetupPopupsSub": "Krótki raport po każdym meczu, który rozegra trener lub twój asystent. Nic o drużynie, którą prowadzisz sam",
-  "youthHubMessagesSub": "Raporty trenera po meczach i wieści z akademii. Zawsze widoczne: mecz młodzieżowy czekający na ciebie, cięcia trenera w kadrze oraz kontuzje lub absolwenci dotyczący pierwszej reprezentacji",
+  "youthHubMessagesSub": "Tylko raporty trenera po meczach, w skrzynce i jako wyskakujące okna. Zawsze widoczne: mecz młodzieżowy czekający na ciebie, cięcia trenera w kadrze, wieści z akademii oraz kontuzje lub absolwenci dotyczący pierwszej reprezentacji",
   "youthPoolCount": "Pula {count} / {max}",
   "youthPoolReleaseTitle": "Zwolnij z puli {team}",
   "youthPoolReleaseConfirm": "Zwolnij ({count})",

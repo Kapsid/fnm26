@@ -20215,7 +20215,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Trenerova izvješća s utakmica i vijesti iz akademije. Uvijek se prikazuje: utakmica mladih koja te čeka, trenerovi rezovi u kadru te ozljede ili promaknuti koji se tiču seniorske momčadi';
+      'Samo trenerova izvješća s utakmica, u pretincu i kao skočni prozori. Uvijek se prikazuje: utakmica mladih koja te čeka, trenerovi rezovi u kadru, vijesti iz akademije te ozljede ili promaknuti koji se tiču seniorske momčadi';
 
   @override
   String youthPoolCount(int count, int max) {

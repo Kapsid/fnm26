@@ -19979,7 +19979,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Resoconti partita dell\'allenatore e notizie dal vivaio. Sempre visibili: una partita giovanile che ti aspetta, i tagli alla rosa dell\'allenatore e infortuni o promossi che riguardano la nazionale maggiore';
+      'Solo i resoconti partita dell\'allenatore, nella posta e come pop-up. Sempre visibili: una partita giovanile che ti aspetta, i tagli alla rosa dell\'allenatore, le notizie dal vivaio e infortuni o promossi che riguardano la nazionale maggiore';
 
   @override
   String youthPoolCount(int count, int max) {

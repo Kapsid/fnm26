@@ -19795,7 +19795,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Antrenörün maç raporları ve akademi haberleri. Her zaman gösterilir: seni bekleyen bir genç maçı, antrenörün kadro kesintileri ve A takımını etkileyen sakatlıklar ya da yükselenler';
+      'Yalnızca antrenörün maç raporları, gelen kutusunda ve açılır pencerede. Her zaman gösterilir: seni bekleyen bir genç maçı, antrenörün kadro kesintileri, akademi haberleri ve A takımını etkileyen sakatlıklar ya da yükselenler';
 
   @override
   String youthPoolCount(int count, int max) {

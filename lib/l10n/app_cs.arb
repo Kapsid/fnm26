@@ -4993,7 +4993,7 @@
   "youthSetupFollowSub": "Výsledky mládeže se objeví v programu a výsledcích",
   "youthSetupPopups": "Oznámení a zprávy",
   "youthSetupPopupsSub": "Krátká zpráva po každém zápase, který odehraje trenér nebo váš asistent. Nic o týmu, který hrajete sami",
-  "youthHubMessagesSub": "Zprávy trenéra po zápasech a novinky z akademie. Vždy se zobrazí: zápas mládeže, který čeká na vás, škrty trenéra v kádru a zranění či absolventi, kteří se týkají seniorského týmu",
+  "youthHubMessagesSub": "Jen zprávy trenéra po zápasech, ve schránce i jako vyskakovací okna. Vždy se zobrazí: zápas mládeže, který čeká na vás, škrty trenéra v kádru, novinky z akademie a zranění či absolventi, kteří se týkají seniorského týmu",
   "youthPoolCount": "Širší kádr {count} / {max}",
   "youthPoolReleaseTitle": "Propustit ze širšího kádru {team}",
   "youthPoolReleaseConfirm": "Propustit ({count})",

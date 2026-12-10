@@ -30574,9 +30574,9 @@
   "@youthSetupPopupsSub": {
     "description": "Youth setup switch subtitle: youth reports come only for matches the federation's coach or the manager's assistant plays, never for a side the manager plays himself."
   },
-  "youthHubMessagesSub": "Coach's match reports and academy news. Always shown: a youth match waiting for you, the coach's pool trims, and injuries or graduates that affect the senior squad",
+  "youthHubMessagesSub": "Only the coach's match reports, in the inbox and as pop-ups. Always shown: a youth match waiting for you, the coach's pool trims, academy news, and injuries or graduates that affect the senior squad",
   "@youthHubMessagesSub": {
-    "description": "Youth hub switch subtitle: what the youth messages switch hides (coach match reports, academy news) and what is always shown because it needs the manager or touches the senior squad."
+    "description": "Youth hub switch subtitle: the youth messages switch covers only the coach's match reports (inbox and pop-up); always shown are what needs the manager, academy news, and what touches the senior squad."
   },
   "youthPoolCount": "Pool {count} / {max}",
   "@youthPoolCount": {

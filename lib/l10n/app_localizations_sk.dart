@@ -20300,7 +20300,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Správy trénera po zápasoch a novinky z akadémie. Vždy sa zobrazí: zápas mládeže, ktorý čaká na vás, škrty trénera v kádri a zranenia či absolventi, ktorí sa týkajú seniorského tímu';
+      'Len správy trénera po zápasoch, v schránke aj ako vyskakovacie okná. Vždy sa zobrazí: zápas mládeže, ktorý čaká na vás, škrty trénera v kádri, novinky z akadémie a zranenia či absolventi, ktorí sa týkajú seniorského tímu';
 
   @override
   String youthPoolCount(int count, int max) {

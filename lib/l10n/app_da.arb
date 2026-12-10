@@ -4993,7 +4993,7 @@
   "youthSetupFollowSub": "Ungdomsresultater vises i programmet og resultaterne",
   "youthSetupPopups": "Pop-ups og beskeder",
   "youthSetupPopupsSub": "En kort rapport efter hver kamp, træneren eller din assistent spiller. Intet om et hold, du selv spiller",
-  "youthHubMessagesSub": "Trænerens kamprapporter og akademinyheder. Vises altid: en ungdomskamp, der venter på dig, trænerens udtyndinger i truppen og skader eller oprykkede, der berører A-truppen",
+  "youthHubMessagesSub": "Kun trænerens kamprapporter, i indbakken og som pop-ups. Vises altid: en ungdomskamp, der venter på dig, trænerens udtyndinger i truppen, akademinyheder og skader eller oprykkede, der berører A-truppen",
   "youthPoolCount": "Trup {count} / {max}",
   "youthPoolReleaseTitle": "Afgiv fra {team}-truppen",
   "youthPoolReleaseConfirm": "Afgiv {count}",

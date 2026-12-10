@@ -4993,7 +4993,7 @@
   "youthSetupFollowSub": "ユースの結果が日程と結果に表示される",
   "youthSetupPopups": "通知とメッセージ",
   "youthSetupPopupsSub": "監督かアシスタントが戦った試合ごとに短い報告。自分で戦うチームの分はなし",
-  "youthHubMessagesSub": "監督の試合報告とアカデミーのニュース。常に表示：あなたを待つユース戦、監督による登録枠の整理、A代表に関わる負傷や昇格選手",
+  "youthHubMessagesSub": "監督の試合報告のみ（受信箱とポップアップ）。常に表示：あなたを待つユース戦、監督による登録枠の整理、アカデミーのニュース、A代表に関わる負傷や昇格選手",
   "youthPoolCount": "プール {count} / {max}",
   "youthPoolReleaseTitle": "{team}プールから外す",
   "youthPoolReleaseConfirm": "{count}人を外す",

@@ -4993,7 +4993,7 @@
   "youthSetupFollowSub": "Juniorenergebnisse erscheinen im Spielplan und in den Ergebnissen",
   "youthSetupPopups": "Hinweise und Nachrichten",
   "youthSetupPopupsSub": "Ein kurzer Bericht nach jedem Spiel, das der Trainer oder dein Assistent bestreitet. Nichts zu einem Team, das du selbst spielst",
-  "youthHubMessagesSub": "Spielberichte des Trainers und Akademie-News. Immer angezeigt: ein Jugendspiel, das auf dich wartet, die Kaderkürzungen des Trainers sowie Verletzungen oder Aufsteiger, die den A-Kader betreffen",
+  "youthHubMessagesSub": "Nur die Spielberichte des Trainers, im Posteingang und als Pop-up. Immer angezeigt: ein Jugendspiel, das auf dich wartet, die Kaderkürzungen des Trainers, Akademie-News sowie Verletzungen oder Aufsteiger, die den A-Kader betreffen",
   "youthPoolCount": "Pool {count} / {max}",
   "youthPoolReleaseTitle": "Aus dem {team}-Pool freigeben",
   "youthPoolReleaseConfirm": "{count} freigeben",

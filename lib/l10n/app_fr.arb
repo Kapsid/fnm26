@@ -4993,7 +4993,7 @@
   "youthSetupFollowSub": "Les résultats des jeunes apparaissent dans votre calendrier et vos résultats",
   "youthSetupPopups": "Fenêtres et messages",
   "youthSetupPopupsSub": "Un court rapport après chaque match joué par l'entraîneur ou ton adjoint. Rien pour une équipe que tu joues toi-même",
-  "youthHubMessagesSub": "Rapports de match de l'entraîneur et nouvelles du centre de formation. Toujours affichés : un match de jeunes qui t'attend, les coupes de l'entraîneur dans l'effectif, et les blessures ou promus qui touchent l'équipe A",
+  "youthHubMessagesSub": "Seulement les rapports de match de l'entraîneur, dans la boîte de réception et en fenêtre. Toujours affichés : un match de jeunes qui t'attend, les coupes de l'entraîneur dans l'effectif, les nouvelles du centre de formation, et les blessures ou promus qui touchent l'équipe A",
   "youthPoolCount": "Groupe {count} / {max}",
   "youthPoolReleaseTitle": "Libérer du groupe {team}",
   "youthPoolReleaseConfirm": "Libérer {count}",

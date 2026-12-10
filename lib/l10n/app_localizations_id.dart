@@ -19792,7 +19792,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Laporan laga dari pelatih dan kabar akademi. Selalu tampil: laga muda yang menunggu Anda, pemangkasan skuad oleh pelatih, serta cedera atau lulusan yang memengaruhi tim senior';
+      'Hanya laporan laga dari pelatih, di kotak masuk dan sebagai pop-up. Selalu tampil: laga muda yang menunggu Anda, pemangkasan skuad oleh pelatih, kabar akademi, serta cedera atau lulusan yang memengaruhi tim senior';
 
   @override
   String youthPoolCount(int count, int max) {

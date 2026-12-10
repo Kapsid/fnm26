@@ -19871,7 +19871,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Trenerens kamprapporter og akademinyheter. Vises alltid: en ungdomskamp som venter på deg, trenerens kutt i troppen og skader eller opprykkede som berører A-troppen';
+      'Bare trenerens kamprapporter, i innboksen og som popup. Vises alltid: en ungdomskamp som venter på deg, trenerens kutt i troppen, akademinyheter og skader eller opprykkede som berører A-troppen';
 
   @override
   String youthPoolCount(int count, int max) {

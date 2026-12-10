@@ -20037,7 +20037,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Spielberichte des Trainers und Akademie-News. Immer angezeigt: ein Jugendspiel, das auf dich wartet, die Kaderkürzungen des Trainers sowie Verletzungen oder Aufsteiger, die den A-Kader betreffen';
+      'Nur die Spielberichte des Trainers, im Posteingang und als Pop-up. Immer angezeigt: ein Jugendspiel, das auf dich wartet, die Kaderkürzungen des Trainers, Akademie-News sowie Verletzungen oder Aufsteiger, die den A-Kader betreffen';
 
   @override
   String youthPoolCount(int count, int max) {

@@ -19855,7 +19855,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Laporan perlawanan jurulatih dan berita akademi. Sentiasa dipaparkan: perlawanan belia yang menunggu anda, pemotongan skuad oleh jurulatih, serta kecederaan atau graduan yang menjejaskan pasukan senior';
+      'Hanya laporan perlawanan jurulatih, dalam peti masuk dan sebagai pop-up. Sentiasa dipaparkan: perlawanan belia yang menunggu anda, pemotongan skuad oleh jurulatih, berita akademi, serta kecederaan atau graduan yang menjejaskan pasukan senior';
 
   @override
   String youthPoolCount(int count, int max) {

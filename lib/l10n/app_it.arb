@@ -4993,7 +4993,7 @@
   "youthSetupFollowSub": "I risultati giovanili compaiono nel calendario e nei risultati",
   "youthSetupPopups": "Avvisi e messaggi",
   "youthSetupPopupsSub": "Un breve resoconto dopo ogni partita giocata dall'allenatore o dal tuo vice. Niente per una squadra che giochi tu",
-  "youthHubMessagesSub": "Resoconti partita dell'allenatore e notizie dal vivaio. Sempre visibili: una partita giovanile che ti aspetta, i tagli alla rosa dell'allenatore e infortuni o promossi che riguardano la nazionale maggiore",
+  "youthHubMessagesSub": "Solo i resoconti partita dell'allenatore, nella posta e come pop-up. Sempre visibili: una partita giovanile che ti aspetta, i tagli alla rosa dell'allenatore, le notizie dal vivaio e infortuni o promossi che riguardano la nazionale maggiore",
   "youthPoolCount": "Gruppo {count} / {max}",
   "youthPoolReleaseTitle": "Libera dal gruppo {team}",
   "youthPoolReleaseConfirm": "Libera {count}",

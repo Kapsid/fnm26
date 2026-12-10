@@ -19728,7 +19728,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Báo cáo trận của HLV và tin học viện. Luôn hiển thị: trận trẻ đang chờ bạn, việc HLV cắt giảm đội hình, và chấn thương hoặc cầu thủ được đôn lên ảnh hưởng tới đội tuyển chính';
+      'Chỉ báo cáo trận của HLV, trong hộp thư và dạng cửa sổ bật lên. Luôn hiển thị: trận trẻ đang chờ bạn, việc HLV cắt giảm đội hình, tin học viện, và chấn thương hoặc cầu thủ được đôn lên ảnh hưởng tới đội tuyển chính';
 
   @override
   String youthPoolCount(int count, int max) {

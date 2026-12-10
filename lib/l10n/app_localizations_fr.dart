@@ -20073,7 +20073,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Rapports de match de l\'entraîneur et nouvelles du centre de formation. Toujours affichés : un match de jeunes qui t\'attend, les coupes de l\'entraîneur dans l\'effectif, et les blessures ou promus qui touchent l\'équipe A';
+      'Seulement les rapports de match de l\'entraîneur, dans la boîte de réception et en fenêtre. Toujours affichés : un match de jeunes qui t\'attend, les coupes de l\'entraîneur dans l\'effectif, les nouvelles du centre de formation, et les blessures ou promus qui touchent l\'équipe A';
 
   @override
   String youthPoolCount(int count, int max) {

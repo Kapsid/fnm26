@@ -4993,7 +4993,7 @@
   "youthSetupFollowSub": "青年队赛果会出现在你的赛程和赛果中",
   "youthSetupPopups": "弹窗和消息",
   "youthSetupPopupsSub": "教练或助理教练指挥的每场比赛后提供简短报告。亲自执教的队伍不发送",
-  "youthHubMessagesSub": "教练的比赛报告和青训新闻。始终显示：等你处理的青年队比赛、教练的名单裁减，以及影响成年队的伤病或晋升球员",
+  "youthHubMessagesSub": "仅限教练的比赛报告（收件箱和弹窗）。始终显示：等你处理的青年队比赛、教练的名单裁减、青训新闻，以及影响成年队的伤病或晋升球员",
   "youthPoolCount": "人才库{count}/{max}",
   "youthPoolReleaseTitle": "从{team}人才库中放走",
   "youthPoolReleaseConfirm": "放走{count}人",
