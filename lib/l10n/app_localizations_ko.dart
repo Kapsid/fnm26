@@ -22126,7 +22126,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return '$cup의 출전국은 이전 네이션스컵, 즉 게임 시작 전에 열린 대회에서 정해집니다. 리그 A 8강 진출국(각 조 상위 2개국)과 개최국이 바로 진출합니다. 지역의 나머지 국가는 남은 $count장의 티켓을 두고 이 예선 라운드를 치릅니다.';
+    return '$cup의 출전국은 이전 네이션스컵, 즉 게임 시작 전에 열린 대회에서 정해집니다. 리그 A 8강 진출국과 개최국이 바로 진출합니다. 지역의 나머지 국가는 남은 $count장의 티켓을 두고 이 예선 라운드를 치릅니다.';
   }
 
   @override
@@ -22135,8 +22135,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return '시작 전 네이션스컵, 리그 A 최종 순위(각 조 상위 2개국이 8강 진출):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return '이전 네이션스컵($season), 리그 A 8강(8개국 모두 바로 진출):\n$ties';
   }
 
   @override

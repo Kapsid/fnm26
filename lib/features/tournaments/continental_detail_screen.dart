@@ -21,7 +21,6 @@ import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
-import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/features/tournaments/afc_rounds_view.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
@@ -234,9 +233,10 @@ List<Widget> _continentalTabViews(
     // North America's field is read off the Nations Cup (see
     // `ContinentalBiennial`): said over the qualifying round, or instead of
     // it. Its first edition takes the previous Nations Cup's League A
-    // quarter-finalists (the pre-start edition's in a save's first cycle,
-    // shown here) and the hosts straight in; the rest play the qualifying
-    // round. Where the manager's side stands is said too.
+    // quarter-finalists (in a save's first cycle the real last edition's,
+    // its quarter-final ties shown here) and the hosts straight in; the
+    // rest play the qualifying round. Where the manager's side stands is
+    // said too.
     final cupLabel = competitionLabel(l, data.name);
     final me = name(data.playerNationId);
     final prevA = data.naPrevLeagueA;
@@ -257,11 +257,11 @@ List<Widget> _continentalTabViews(
     final naFieldLine = switch (data.naEdition) {
       0 when prevA != null && data.naSeededAtStart => [
         l.tourContQualNaPrevStart(data.naQualBerths, cupLabel),
-        l.tourContQualNaPrevTable(
+        l.tourContQualNaPrevTies(
+          ContinentalBiennial.naPreStartSeason,
           [
-            for (final (i, g) in prevA.indexed)
-              '${NationsCup.leagueLetter(0)}${i + 1}: '
-                  '${g.map(name).join(', ')}',
+            for (final g in prevA)
+              if (g.length >= 2) '${name(g[0])} \u2013 ${name(g[1])}',
           ].join('\n'),
         ),
       ].join('\n\n'),

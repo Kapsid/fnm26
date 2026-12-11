@@ -23076,7 +23076,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'Skład turnieju $cup pochodzi z poprzedniego Pucharu Narodów, edycji rozegranej przed startem gry: ćwierćfinaliści Ligi A (dwie najlepsze drużyny każdej grupy) i gospodarze awansują bezpośrednio. Reszta regionu gra tę rundę kwalifikacyjną o ostatnie miejsca: $count.';
+    return 'Skład turnieju $cup pochodzi z poprzedniego Pucharu Narodów, edycji rozegranej przed startem gry: ćwierćfinaliści Ligi A i gospodarze awansują bezpośrednio. Reszta regionu gra tę rundę kwalifikacyjną o ostatnie miejsca: $count.';
   }
 
   @override
@@ -23085,8 +23085,8 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Puchar Narodów sprzed startu, końcowa tabela Ligi A (dwie najlepsze drużyny każdej grupy doszły do ćwierćfinału):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Poprzedni Puchar Narodów ($season), ćwierćfinały Ligi A (cała ósemka awansuje bezpośrednio):\n$ties';
   }
 
   @override

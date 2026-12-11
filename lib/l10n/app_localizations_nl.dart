@@ -22971,7 +22971,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'Het deelnemersveld van het $cup komt uit de vorige Nations Cup, de editie die vóór de start van het spel is gespeeld: de kwartfinalisten uit League A (de nummers één en twee van elke groep) en de gastlanden gaan direct door. De rest van de regio speelt deze kwalificatieronde om de laatste $count plaatsen.';
+    return 'Het deelnemersveld van het $cup komt uit de vorige Nations Cup, de editie die vóór de start van het spel is gespeeld: de kwartfinalisten uit League A en de gastlanden gaan direct door. De rest van de regio speelt deze kwalificatieronde om de laatste $count plaatsen.';
   }
 
   @override
@@ -22980,8 +22980,8 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Nations Cup van vóór de start, eindstand League A (de nummers één en twee van elke groep haalden de kwartfinales):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Vorige Nations Cup ($season), kwartfinales League A (alle acht gaan direct door):\n$ties';
   }
 
   @override

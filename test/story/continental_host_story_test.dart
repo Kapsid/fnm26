@@ -118,13 +118,26 @@ void main() {
 
         if (conf == Confederation.northAmerica) {
           // Its qualifying tab says how its field is made: from the
-          // pre-start Nations Cup, its League A quarter-finalists and the
-          // hosts straight in, the rest in the qualifying round.
+          // pre-start Nations Cup (the real last edition), its League A
+          // quarter-finalists and the hosts straight in, the rest in the
+          // qualifying round.
           expect(data.naEdition, 0);
           final qf = ContinentalBiennial.naQuarterFinalists(
             data.naPrevLeagueA!,
           );
           expect(qf, hasLength(8));
+          expect(
+            {
+              for (final n in all)
+                if (qf.contains(n.id)) n.code,
+            },
+            {
+              for (final (a, b) in ContinentalBiennial.naPreStartTies) ...[
+                a,
+                b,
+              ],
+            },
+          );
           expect(
             data.naEntry,
             hosts.contains(id)

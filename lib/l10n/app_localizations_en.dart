@@ -22896,7 +22896,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'The $cup\'s field comes from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists (the top two of each group) and the hosts go straight in. The rest of the region plays this qualifying round for the last $count places.';
+    return 'The $cup\'s field comes from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists and the hosts go straight in. The rest of the region plays this qualifying round for the last $count places.';
   }
 
   @override
@@ -22905,8 +22905,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Pre-start Nations Cup, League A final standings (the top two of each group reached the quarter-finals):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Previous Nations Cup ($season), League A quarter-finals (all eight sides go straight in):\n$ties';
   }
 
   @override

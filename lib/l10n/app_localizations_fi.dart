@@ -22944,7 +22944,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'Turnauksen $cup kenttä tulee edellisestä Kansojen cupista, ennen pelin alkua pelatusta painoksesta: A-liigan puolivälieräjoukkueet (kunkin lohkon kaksi parasta) ja isännät pääsevät suoraan. Muu alue pelaa tämän karsintakierroksen viimeisistä paikoista: $count.';
+    return 'Turnauksen $cup kenttä tulee edellisestä Kansojen cupista, ennen pelin alkua pelatusta painoksesta: A-liigan puolivälieräjoukkueet ja isännät pääsevät suoraan. Muu alue pelaa tämän karsintakierroksen viimeisistä paikoista: $count.';
   }
 
   @override
@@ -22953,8 +22953,8 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Alkua edeltänyt Kansojen cup, A-liigan lopputaulukko (kunkin lohkon kaksi parasta pääsivät puolivälieriin):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Edellinen Kansojen cup ($season), A-liigan puolivälierät (kaikki kahdeksan pääsevät suoraan):\n$ties';
   }
 
   @override

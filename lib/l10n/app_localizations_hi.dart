@@ -22759,7 +22759,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return '$cup की टीमें पिछले नेशंस कप से तय होती हैं, जो खेल शुरू होने से पहले खेला गया संस्करण था: लीग A के क्वार्टर-फ़ाइनलिस्ट (हर ग्रुप की शीर्ष दो टीमें) और मेज़बान सीधे जाते हैं। क्षेत्र की बाक़ी टीमें आख़िरी स्थानों के लिए यह क्वालीफ़ाइंग दौर खेलती हैं: $count।';
+    return '$cup की टीमें पिछले नेशंस कप से तय होती हैं, जो खेल शुरू होने से पहले खेला गया संस्करण था: लीग A के क्वार्टर-फ़ाइनलिस्ट और मेज़बान सीधे जाते हैं। क्षेत्र की बाक़ी टीमें आख़िरी स्थानों के लिए यह क्वालीफ़ाइंग दौर खेलती हैं: $count।';
   }
 
   @override
@@ -22768,8 +22768,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'शुरुआत से पहले का नेशंस कप, लीग A की अंतिम तालिका (हर ग्रुप की शीर्ष दो टीमें क्वार्टर-फ़ाइनल में पहुँचीं):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'पिछला नेशंस कप ($season), लीग A के क्वार्टर-फ़ाइनल (आठों टीमें सीधे जाती हैं):\n$ties';
   }
 
   @override

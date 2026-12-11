@@ -262,14 +262,13 @@ List<List<int>> africaQualifyingGroups(int seed, List<Nation> nations) {
   );
 }
 
-/// The pre-start Nations Cup's League A of cycle 0 for [seed] (see
-/// [ContinentalBiennial.naPreStartLeagueA]), as a new career stores it.
+/// The pre-start Nations Cup's League A of cycle 0 (see
+/// [ContinentalBiennial.naPreStartLeagueA]), as a new career stores it: the
+/// real last edition's quarter-finalists, the same on every seed.
 List<List<int>> naPreStartLeagueA(int seed, List<Nation> nations) =>
     CareerService.naPreStartLeagueA(
       nations: nations,
       rankOf: (n) => n.ranking,
-      rngSeed: seed,
-      cycle: 0,
     );
 
 /// North America's edition-0 straight-in sides of cycle 0 for [seed]: the
@@ -1039,25 +1038,52 @@ void main() {
 
     // North America's first championship of a cycle takes the hosts and the
     // previous Nations Cup's League A quarter-finalists straight in (in
-    // cycle 0 the pre-start edition's); the next twenty-four play a
-    // qualifying round. Texas, sixth in North America, finishes second of
-    // its pre-start group: it is straight in, drawn into no qualifying
-    // group, and so meets neither the United States nor anyone else on the
-    // way.
-    test('seed 221 puts Texas, a top seed, straight into the North America '
-        'Cup, Anguilla nowhere', () {
+    // cycle 0 the real last edition's: Mexico, the United States, Canada,
+    // Panama, Costa Rica, Honduras, Jamaica and Suriname); the next
+    // twenty-four play a qualifying round. Texas, in Anguilla's place but
+    // on its own rank, reached no real quarter-final: it plays the
+    // qualifying round, where the United States (straight in) are not.
+    test('seed 221 puts Texas into the North America Cup qualifying round, '
+        'the real quarter-finalists straight in, Anguilla nowhere', () {
       final direct = naDirect(def.rngSeed, world);
-      expect(direct, contains(216));
+      expect(direct, isNot(contains(216)));
+      final codeOf = {for (final n in world) n.id: n.code};
       expect(
-        naPrelimGroups(def.rngSeed, world).expand((g) => g),
-        isNot(contains(216)),
+        {
+          for (final id in ContinentalBiennial.naQuarterFinalists(
+            naPreStartLeagueA(def.rngSeed, world),
+          ))
+            codeOf[id],
+        },
+        {'MEX', 'HON', 'PAN', 'CRC', 'USA', 'JAM', 'CAN', 'SUR'},
       );
+      final groups = naPrelimGroups(def.rngSeed, world);
+      final mine = groups.where((g) => g.contains(216)).toList();
+      expect(mine, hasLength(1));
+      expect(mine.single, isNot(contains(99)));
+      expect(groups.expand((g) => g), isNot(contains(99)));
       expect(world.map((n) => n.id), isNot(contains(66)));
       // A swap: North America keeps its 35.
       expect(
         world.where((n) => n.confederation == Confederation.northAmerica),
         hasLength(35),
       );
+    });
+
+    // A world without one of the real quarter-finalists (a swap that took
+    // it) gives its slot to the best of the ladder not already in.
+    test('a missing real quarter-finalist falls back to the ladder', () {
+      final noUsa = [
+        for (final n in world)
+          if (n.code != 'USA') n,
+      ];
+      final leagueA = naPreStartLeagueA(def.rngSeed, noUsa);
+      final codeOf = {for (final n in noUsa) n.id: n.code};
+      // Jamaica's tie: the best side outside the real eight takes the
+      // United States' slot (Texas, on its own rank above Jamaica's).
+      expect(codeOf[leagueA[0][0]], 'JAM');
+      expect(codeOf[leagueA[0][1]], 'TEX');
+      expect(ContinentalBiennial.naQuarterFinalists(leagueA), hasLength(8));
     });
 
     test('a real Texas run stores that draw', () async {
@@ -1106,7 +1132,7 @@ void main() {
         stored.map((g) => g.join(',')).toSet(),
         rebuilt.map((g) => g.join(',')).toSet(),
       );
-      expect(stored.expand((g) => g), isNot(contains(216)));
+      expect(stored.expand((g) => g), contains(216));
     });
   });
 

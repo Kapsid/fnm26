@@ -23309,7 +23309,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'Lotul pentru $cup vine din Cupa Națiunilor precedentă, ediția jucată înainte de începutul jocului: sfertfinalistele din Liga A (primele două din fiecare grupă) și gazdele merg direct. Restul regiunii joacă această rundă de calificare pentru ultimele $count locuri.';
+    return 'Lotul pentru $cup vine din Cupa Națiunilor precedentă, ediția jucată înainte de începutul jocului: sfertfinalistele din Liga A și gazdele merg direct. Restul regiunii joacă această rundă de calificare pentru ultimele $count locuri.';
   }
 
   @override
@@ -23318,8 +23318,8 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Cupa Națiunilor dinaintea startului, clasamentul final al Ligii A (primele două din fiecare grupă au ajuns în sferturi):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Cupa Națiunilor precedentă ($season), sferturile Ligii A (toate cele opt merg direct):\n$ties';
   }
 
   @override

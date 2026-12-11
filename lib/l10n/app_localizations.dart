@@ -34963,10 +34963,10 @@ abstract class AppLocalizations {
   /// **'No Nations Cup is played before the {cup} {year}, so its field is the standing at the start: the hosts and the best of League A on the pre-start ranking go straight in, and a preliminary round decides the last places. {nation} is outside both and has no place in this edition. The Nations Cup of autumn {ncYear} fills the next {cup}: that is where its place is won.'**
   String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear);
 
-  /// Continental championship detail, qualifying tab (North America, first edition of a save's first cycle): the field comes from the previous Nations Cup, a fictional pre-start edition; its League A quarter-finalists (top two of each group) and the hosts qualify directly; the rest play this qualifying round for the last {count} places.
+  /// Continental championship detail, qualifying tab (North America, first edition of a save's first cycle): the field comes from the previous Nations Cup, the real last edition before the game began; its League A quarter-finalists and the hosts qualify directly; the rest play this qualifying round for the last {count} places.
   ///
   /// In en, this message translates to:
-  /// **'The {cup}\'s field comes from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists (the top two of each group) and the hosts go straight in. The rest of the region plays this qualifying round for the last {count} places.'**
+  /// **'The {cup}\'s field comes from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists and the hosts go straight in. The rest of the region plays this qualifying round for the last {count} places.'**
   String tourContQualNaPrevStart(int count, String cup);
 
   /// Continental championship detail, qualifying tab (North America, first edition of a later cycle): the top two of each League A group of the last Nations Cup and the hosts qualify directly; the rest play this qualifying round for the last {count} places.
@@ -34975,13 +34975,13 @@ abstract class AppLocalizations {
   /// **'The {cup}\'s field comes from the last Nations Cup: the top two of each League A group and the hosts go straight in. The rest of the region plays this qualifying round for the last {count} places.'**
   String tourContQualNaPrev(int count, String cup);
 
-  /// Continental championship detail, qualifying tab (North America, first edition of a save's first cycle): heading over the final League A group standings of the fictional pre-start Nations Cup; {groups} is one line per group, e.g. 'A1: Mexico, Panama, ...' (keep the line break before it).
+  /// Continental championship detail, qualifying tab (North America, first edition of a save's first cycle): heading over the League A quarter-final ties of the real last regional Nations Cup before the game began; {season} is its season (e.g. '2024–25'), {ties} one line per tie, e.g. 'Jamaica – United States' (keep the line break before it).
   ///
   /// In en, this message translates to:
-  /// **'Pre-start Nations Cup, League A final standings (the top two of each group reached the quarter-finals):\n{groups}'**
-  String tourContQualNaPrevTable(String groups);
+  /// **'Previous Nations Cup ({season}), League A quarter-finals (all eight sides go straight in):\n{ties}'**
+  String tourContQualNaPrevTies(String season, String ties);
 
-  /// Continental championship detail, qualifying tab (North America, first cycle): the manager's nation reached the League A quarter-finals of the fictional pre-start Nations Cup and qualifies directly.
+  /// Continental championship detail, qualifying tab (North America, first cycle): the manager's nation reached the League A quarter-finals of the pre-start Nations Cup (the real last edition before the game began) and qualifies directly.
   ///
   /// In en, this message translates to:
   /// **'{nation} reached the League A quarter-finals of the pre-start Nations Cup: straight in, no qualifying match to play.'**
@@ -34999,7 +34999,7 @@ abstract class AppLocalizations {
   /// **'{nation} plays this qualifying round for one of the last places.'**
   String tourContQualNaYouQual(String nation);
 
-  /// Inbox body at the start of a new career (North America): the first championship's field comes from the fictional pre-start Nations Cup (its League A quarter-finalists and the hosts straight in, a qualifying round for the last {count} places); the manager's nation reached those quarter-finals. {ncYear} is the year of the first Nations Cup played in the game.
+  /// Inbox body at the start of a new career (North America): the first championship's field comes from the pre-start Nations Cup (the real last edition before the game began) (its League A quarter-finalists and the hosts straight in, a qualifying round for the last {count} places); the manager's nation reached those quarter-finals. {ncYear} is the year of the first Nations Cup played in the game.
   ///
   /// In en, this message translates to:
   /// **'The {cup} {year} is filled from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists and the hosts go straight in, and the rest of the region plays a qualifying round from September to March for the last {count} places. {nation} reached those quarter-finals and is in, with no qualifying match to play. The Nations Cup of autumn {ncYear} fills the next editions.'**

@@ -23291,7 +23291,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'Pole turnaja $cup vychádza z predchádzajúceho Pohára národov, ročníka odohraného pred začiatkom hry: štvrťfinalisti ligy A (prví dvaja z každej skupiny) a usporiadatelia postupujú priamo. Zvyšok regiónu hrá toto kvalifikačné kolo o posledné miesta: $count.';
+    return 'Pole turnaja $cup vychádza z predchádzajúceho Pohára národov, ročníka odohraného pred začiatkom hry: štvrťfinalisti ligy A a usporiadatelia postupujú priamo. Zvyšok regiónu hrá toto kvalifikačné kolo o posledné miesta: $count.';
   }
 
   @override
@@ -23300,8 +23300,8 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Pohár národov pred štartom, konečné poradie ligy A (prví dvaja z každej skupiny postúpili do štvrťfinále):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Predchádzajúci Pohár národov ($season), štvrťfinále ligy A (všetkých osem postupuje priamo):\n$ties';
   }
 
   @override

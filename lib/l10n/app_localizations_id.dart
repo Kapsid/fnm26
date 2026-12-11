@@ -22765,7 +22765,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'Peserta $cup berasal dari Piala Bangsa-Bangsa sebelumnya, edisi yang dimainkan sebelum permainan dimulai: perempat finalis Liga A (dua teratas tiap grup) dan tuan rumah langsung lolos. Sisa kawasan memainkan babak kualifikasi ini untuk tempat terakhir: $count.';
+    return 'Peserta $cup berasal dari Piala Bangsa-Bangsa sebelumnya, edisi yang dimainkan sebelum permainan dimulai: perempat finalis Liga A dan tuan rumah langsung lolos. Sisa kawasan memainkan babak kualifikasi ini untuk tempat terakhir: $count.';
   }
 
   @override
@@ -22774,8 +22774,8 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Piala Bangsa-Bangsa sebelum mulai, klasemen akhir Liga A (dua teratas tiap grup mencapai perempat final):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Piala Bangsa-Bangsa sebelumnya ($season), perempat final Liga A (kedelapan tim langsung lolos):\n$ties';
   }
 
   @override

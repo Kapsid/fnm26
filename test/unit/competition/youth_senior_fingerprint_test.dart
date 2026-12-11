@@ -92,7 +92,13 @@ import '../../helpers/test_database.dart';
 /// groups of four for the rest, see `ContinentalBiennial`): more qualifying
 /// matches are played and the finals' field differs. Before it, both were
 /// 102365_2050f31efba7b008.
-const String kSeniorCycleFingerprint = '103226_56a7fee6bb2ffa71';
+///
+/// Both re-pinned again on 2026-12-11 for that first championship read off
+/// the real last edition before the save (its eight quarter-finalists, the
+/// same on every seed) rather than a pre-start edition drawn off the seed:
+/// the straight-in sides and so the qualifying round differ. Before it,
+/// both were 103226_56a7fee6bb2ffa71.
+const String kSeniorCycleFingerprint = '103223_22896dddc2a61b01';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -108,7 +114,7 @@ const String kSeniorCycleFingerprint = '103226_56a7fee6bb2ffa71';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '103226_56a7fee6bb2ffa71';
+    '103223_22896dddc2a61b01';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

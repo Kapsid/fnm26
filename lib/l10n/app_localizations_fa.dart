@@ -22842,7 +22842,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'ترکیب $cup از جام ملت‌های پیشین می‌آید، دوره‌ای که پیش از آغاز بازی برگزار شد: یک‌چهارم‌نهایی‌های لیگ A (دو تیم اول هر گروه) و میزبانان مستقیم راه می‌یابند. بقیه منطقه این دور مقدماتی را برای آخرین سهمیه‌ها بازی می‌کنند: $count.';
+    return 'ترکیب $cup از جام ملت‌های پیشین می‌آید، دوره‌ای که پیش از آغاز بازی برگزار شد: یک‌چهارم‌نهایی‌های لیگ A و میزبانان مستقیم راه می‌یابند. بقیه منطقه این دور مقدماتی را برای آخرین سهمیه‌ها بازی می‌کنند: $count.';
   }
 
   @override
@@ -22851,8 +22851,8 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'جام ملت‌های پیش از شروع، رده‌بندی نهایی لیگ A (دو تیم اول هر گروه به یک‌چهارم نهایی رسیدند):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'جام ملت‌های پیشین ($season)، یک‌چهارم نهایی لیگ A (هر هشت تیم مستقیم راه می‌یابند):\n$ties';
   }
 
   @override

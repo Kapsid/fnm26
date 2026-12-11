@@ -22805,7 +22805,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'A(z) $cup mezőnye az előző Nemzetek Kupájából jön, a játék kezdete előtt lejátszott kiírásból: az A liga negyeddöntősei (minden csoport első kettője) és a házigazdák egyenesen bejutnak. A régió többi csapata ezt a selejtezőkört játssza az utolsó helyekért: $count.';
+    return 'A $cup mezőnye az előző Nemzetek Kupájából jön, a játék kezdete előtt lejátszott kiírásból: az A liga negyeddöntősei (minden csoport első kettője) és a házigazdák egyenesen bejutnak. A régió többi csapata ezt a selejtezőkört játssza az utolsó helyekért: $count.';
   }
 
   @override
@@ -22814,8 +22814,8 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'A rajt előtti Nemzetek Kupája, az A liga végeredménye (minden csoport első kettője negyeddöntőbe jutott):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Az előző Nemzetek Kupája ($season), az A liga negyeddöntői (mind a nyolc egyenesen bejut):\n$ties';
   }
 
   @override

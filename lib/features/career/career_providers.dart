@@ -1433,8 +1433,6 @@ class CareerService {
         nations: nations,
         rankOf: rankOf,
         nationsCupTiers: nationsCupTiers,
-        rngSeed: rngSeed,
-        cycle: cycle,
       );
       await storeNaPreviousLeagueA(comp, careerId, cycle, leagueA);
     }
@@ -1503,14 +1501,13 @@ class CareerService {
   }
 
   /// The pre-start Nations Cup's League A for North America's edition 0 of
-  /// [cycle] (see [ContinentalBiennial.naPreStartLeagueA]): the ladder's
-  /// League A (seeded from the ranking before the first cup), its final
-  /// order drawn off the save's seed.
+  /// a save's first cycle (see [ContinentalBiennial.naPreStartLeagueA]):
+  /// the real last edition's quarter-finalists, a side the world lacks
+  /// replaced from the ladder (seeded from the ranking before the first
+  /// cup), the rest of League A off that ladder.
   static List<List<int>> naPreStartLeagueA({
     required List<Nation> nations,
     required int Function(Nation) rankOf,
-    required int rngSeed,
-    required int cycle,
     Map<int, int> nationsCupTiers = const {},
   }) {
     final order = naLadderOrder(
@@ -1518,9 +1515,11 @@ class CareerService {
       rankOf: rankOf,
       nationsCupTiers: nationsCupTiers,
     );
-    return ContinentalBiennial.naPreStartLeagueA([
-      for (final n in order.take(NationsCup.leagueSize)) n.id,
-    ], rngSeed ^ (cycle * 0x71));
+    return ContinentalBiennial.naPreStartLeagueA(
+      idByCode: {for (final n in order) n.code: n.id},
+      ladder: [for (final n in order) n.id],
+      leagueSize: NationsCup.leagueSize,
+    );
   }
 
   /// North America's edition 0 qualifying round: the ladder below the

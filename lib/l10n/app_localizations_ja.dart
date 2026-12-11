@@ -22063,7 +22063,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return '$cupの出場国は前回のネーションズカップ、つまりゲーム開始前に行われた大会から決まります。リーグAの準々決勝進出国(各グループ上位2か国)と開催国が直接出場します。地域の残りの国は、残り$count枠をかけてこの予選ラウンドを戦います。';
+    return '$cupの出場国は前回のネーションズカップ、つまりゲーム開始前に行われた大会から決まります。リーグAの準々決勝進出国と開催国が直接出場します。地域の残りの国は、残り$count枠をかけてこの予選ラウンドを戦います。';
   }
 
   @override
@@ -22072,8 +22072,8 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return '開始前のネーションズカップ、リーグA最終順位(各グループ上位2か国が準々決勝に進出):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return '前回のネーションズカップ($season)、リーグA準々決勝(8か国すべてが直接出場):\n$ties';
   }
 
   @override

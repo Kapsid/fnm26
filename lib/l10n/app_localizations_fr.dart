@@ -23061,7 +23061,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'Le plateau du $cup vient de la Coupe des nations précédente, l\'édition jouée avant le début de la partie : ses quarts de finalistes de Ligue A (les deux premiers de chaque groupe) et les hôtes sont qualifiés d\'office. Le reste de la région joue ce tour de qualification pour les $count dernières places.';
+    return 'Le plateau du $cup vient de la Coupe des nations précédente, l\'édition jouée avant le début de la partie : ses quarts de finalistes de Ligue A et les hôtes sont qualifiés d\'office. Le reste de la région joue ce tour de qualification pour les $count dernières places.';
   }
 
   @override
@@ -23070,8 +23070,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Coupe des nations d\'avant le départ, classement final de la Ligue A (les deux premiers de chaque groupe ont atteint les quarts de finale) :\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Coupe des nations précédente ($season), quarts de finale de la Ligue A (les huit sont qualifiés d\'office) :\n$ties';
   }
 
   @override

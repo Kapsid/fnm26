@@ -22492,7 +22492,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'ทีมใน $cup มาจากเนชันส์คัพครั้งก่อน ซึ่งเป็นรายการที่เล่นก่อนเริ่มเกม ทีมที่เข้ารอบก่อนรองชนะเลิศของลีก A (สองอันดับแรกของแต่ละกลุ่ม) และเจ้าภาพได้สิทธิ์โดยตรง ทีมที่เหลือในภูมิภาคเล่นรอบคัดเลือกนี้เพื่อโควตาสุดท้าย: $count';
+    return 'ทีมใน $cup มาจากเนชันส์คัพครั้งก่อน ซึ่งเป็นรายการที่เล่นก่อนเริ่มเกม ทีมที่เข้ารอบก่อนรองชนะเลิศของลีก A และเจ้าภาพได้สิทธิ์โดยตรง ทีมที่เหลือในภูมิภาคเล่นรอบคัดเลือกนี้เพื่อโควตาสุดท้าย: $count';
   }
 
   @override
@@ -22501,8 +22501,8 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'เนชันส์คัพก่อนเริ่ม ตารางคะแนนสุดท้ายของลีก A (สองอันดับแรกของแต่ละกลุ่มเข้ารอบก่อนรองชนะเลิศ):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'เนชันส์คัพครั้งก่อน ($season) รอบก่อนรองชนะเลิศลีก A (ทั้งแปดทีมได้สิทธิ์โดยตรง):\n$ties';
   }
 
   @override

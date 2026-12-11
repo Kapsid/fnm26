@@ -21,19 +21,21 @@ import 'driver.dart';
 ///
 /// The report: "I started as Honduras, didn't play any Nations League and
 /// I'm going straight through", and then: "the qualifying for the first
-/// championship is very weird... almost everyone advances". The first
-/// edition of a save's first cycle (June W-3) comes before the cycle's only
-/// Nations Cup (autumn W-2), so it is filled from the previous one, the
-/// pre-start edition: League A as the pre-start ranking seeds it, its final
-/// order drawn off the save's seed. Its quarter-finalists (the top two of
-/// each group) and the hosts go straight in; the next twenty-four of the
-/// ladder play a qualifying round (six groups of four, home and away,
-/// September to March) for the rest; the smallest sides are out.
+/// championship is very weird... almost everyone advances", and then: use
+/// the real last edition, not a made-up one. The first edition of a save's
+/// first cycle (June W-3) comes before the cycle's only Nations Cup (autumn
+/// W-2), so it is filled from the previous one, the real last edition
+/// before the game begins (2024-25): its League A quarter-finalists
+/// (Jamaica and the United States, Costa Rica and Panama, Honduras and
+/// Mexico, Suriname and Canada, tie by tie) and the hosts go straight in,
+/// the same on every seed; the next twenty-four of the ladder play a
+/// qualifying round (six groups of four, home and away, September to
+/// March) for the rest; the smallest sides are out.
 ///
-/// * Honduras is straight in exactly when the pre-start edition put it in
-///   the quarter-finals (it does on seed 7), plays no qualifying match, and
-///   hears so at career start; the qualifying tab says so too, lists the
-///   pre-start League A, and shows the qualifying round.
+/// * Honduras, a real quarter-finalist, is straight in on any seed, plays
+///   no qualifying match, and hears so at career start; the qualifying tab
+///   says so too, lists the real quarter-final ties, and shows the
+///   qualifying round.
 /// * A weaker side (Bermuda) plays the qualifying round: it hears so, and
 ///   plays every qualifying match it is drawn into, all before the finals.
 /// * A tiny side (Anguilla) hears it has no place in this edition and that
@@ -53,14 +55,15 @@ void main() {
     }
   }
 
-  for (final (name, entry) in const [
-    ('Honduras', NaEntry.direct),
-    ('Bermuda', NaEntry.prelim),
-    ('Anguilla', NaEntry.none),
+  for (final (name, entry, seed) in const [
+    ('Honduras', NaEntry.direct, 7),
+    ('Honduras', NaEntry.direct, 31),
+    ('Bermuda', NaEntry.prelim, 7),
+    ('Anguilla', NaEntry.none, 7),
   ]) {
     test(
-      '$name: told how the first championship is filled, and plays its way '
-      'in where it must',
+      '$name (seed $seed): told how the first championship is filled, and '
+      'plays its way in where it must',
       () async {
         final db = storyDb();
         final c = storyContainer(db);
@@ -74,7 +77,7 @@ void main() {
         );
         final d = await StoryDriver.start(
           c,
-          7,
+          seed,
           nationId: id,
           continentalBiennial: true,
           realFirstHosts: true,
@@ -122,11 +125,20 @@ void main() {
         expect(data.naEntry, entry);
         expect(data.naSeededAtStart, isTrue);
 
-        // The pre-start Nations Cup: League A in four groups of four, its
-        // quarter-finalists (the top two of each) and the hosts straight in.
+        // The pre-start Nations Cup, the real last edition: League A in
+        // four groups of four, each headed by one real quarter-final tie
+        // (straight in with the hosts), the rest of League A off the
+        // ladder.
         final prevA = data.naPrevLeagueA!;
         expect(prevA, hasLength(4));
         expect(prevA.every((g) => g.length == 4), isTrue);
+        final codeOf = {for (final n in nations) n.id: n.code};
+        expect(
+          [
+            for (final g in prevA) (codeOf[g[0]], codeOf[g[1]]),
+          ],
+          ContinentalBiennial.naPreStartTies,
+        );
         final qf = ContinentalBiennial.naQuarterFinalists(prevA);
         expect(qf, hasLength(8));
         expect(qf.contains(id), entry == NaEntry.direct);

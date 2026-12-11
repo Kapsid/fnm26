@@ -22942,7 +22942,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'Съставът на $cup идва от предишната Купа на нациите, изданието преди старта на играта: четвъртфиналистите от Лига A (първите двама от всяка група) и домакините влизат директно. Останалите от региона играят този квалификационен кръг за последните места: $count.';
+    return 'Съставът на $cup идва от предишната Купа на нациите, изданието преди старта на играта: четвъртфиналистите от Лига A и домакините влизат директно. Останалите от региона играят този квалификационен кръг за последните места: $count.';
   }
 
   @override
@@ -22951,8 +22951,8 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Купа на нациите преди старта, крайно класиране в Лига A (първите двама от всяка група стигнаха четвъртфиналите):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Предишната Купа на нациите ($season), четвъртфинали в Лига A (и осемте влизат директно):\n$ties';
   }
 
   @override

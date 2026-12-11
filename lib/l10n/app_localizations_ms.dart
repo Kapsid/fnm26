@@ -22838,7 +22838,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'Peserta $cup datang daripada Piala Negara-Negara sebelumnya, edisi yang dimainkan sebelum permainan bermula: suku akhir Liga A (dua teratas setiap kumpulan) dan tuan rumah terus layak. Selebihnya rantau ini bermain dalam pusingan kelayakan ini untuk tempat terakhir: $count.';
+    return 'Peserta $cup datang daripada Piala Negara-Negara sebelumnya, edisi yang dimainkan sebelum permainan bermula: suku akhir Liga A dan tuan rumah terus layak. Selebihnya rantau ini bermain dalam pusingan kelayakan ini untuk tempat terakhir: $count.';
   }
 
   @override
@@ -22847,8 +22847,8 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Piala Negara-Negara sebelum bermula, kedudukan akhir Liga A (dua teratas setiap kumpulan mara ke suku akhir):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Piala Negara-Negara sebelumnya ($season), suku akhir Liga A (kesemua lapan pasukan terus layak):\n$ties';
   }
 
   @override

@@ -23200,7 +23200,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'يُستمد تشكيل $cup من كأس الأمم السابقة، نسخة ما قبل انطلاق اللعبة: يتأهل مباشرة بالغو ربع نهائي الدوري A (أول اثنين في كل مجموعة) والمضيفون. يلعب باقي منتخبات المنطقة هذا الدور التأهيلي على آخر المقاعد: $count.';
+    return 'يُستمد تشكيل $cup من كأس الأمم السابقة، نسخة ما قبل انطلاق اللعبة: يتأهل مباشرة بالغو ربع نهائي الدوري A والمضيفون. يلعب باقي منتخبات المنطقة هذا الدور التأهيلي على آخر المقاعد: $count.';
   }
 
   @override
@@ -23209,8 +23209,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'كأس الأمم السابقة للانطلاق، الترتيب النهائي للدوري A (بلغ أول اثنين في كل مجموعة ربع النهائي):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'كأس الأمم السابقة ($season)، ربع نهائي الدوري A (يتأهل الثمانية جميعاً مباشرة):\n$ties';
   }
 
   @override

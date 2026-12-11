@@ -22985,7 +22985,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'Η σύνθεση του $cup προκύπτει από το προηγούμενο Κύπελλο Εθνών, τη διοργάνωση πριν από την αρχή του παιχνιδιού: οι προημιφιναλίστ της Λίγκας A (οι δύο πρώτοι κάθε ομίλου) και οι διοργανωτές περνούν απευθείας. Οι υπόλοιποι της περιοχής παίζουν αυτόν τον προκριματικό γύρο για τις τελευταίες θέσεις: $count.';
+    return 'Η σύνθεση του $cup προκύπτει από το προηγούμενο Κύπελλο Εθνών, τη διοργάνωση πριν από την αρχή του παιχνιδιού: οι προημιφιναλίστ της Λίγκας A και οι διοργανωτές περνούν απευθείας. Οι υπόλοιποι της περιοχής παίζουν αυτόν τον προκριματικό γύρο για τις τελευταίες θέσεις: $count.';
   }
 
   @override
@@ -22994,8 +22994,8 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Κύπελλο Εθνών πριν από την έναρξη, τελική βαθμολογία Λίγκας A (οι δύο πρώτοι κάθε ομίλου έφτασαν στους προημιτελικούς):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Προηγούμενο Κύπελλο Εθνών ($season), προημιτελικοί Λίγκας A (και οι οκτώ περνούν απευθείας):\n$ties';
   }
 
   @override

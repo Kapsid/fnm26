@@ -25,10 +25,10 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 ///     the best runners-up through ([naBerths]); the smallest sides below
 ///     that field have no place. In a save's first cycle no Nations Cup has
 ///     been played in the game, so the previous one is the pre-start
-///     edition ([naPreStartLeagueA]): League A as the pre-start ranking
-///     seeds it, in four groups whose final order is drawn off the save's
-///     seed. From cycle 1 on it is the League A the last cycle's Nations Cup
-///     played, kept at the rollover. Either is stored on the cycle
+///     edition ([naPreStartLeagueA]): the real last edition before the
+///     save opens, its eight quarter-finalists ([naPreStartTies]). From
+///     cycle 1 on it is the League A the last cycle's Nations Cup played,
+///     kept at the rollover. Either is stored on the cycle
 ///     ([naPrevKind]); a save drawn before that rule keeps its older field
 ///     (the hosts and the best of League A up to [naDirect], a preliminary
 ///     round of the next sixteen for the last [naPrelimBerths]).
@@ -225,31 +225,57 @@ abstract final class ContinentalBiennial {
     for (final g in leagueA) ...g.take(naThroughPerGroup),
   ];
 
-  /// The pre-start Nations Cup's League A (a fictional edition played
-  /// before the save opens): [leagueA], best ranked first, drawn into
-  /// groups of four from pots of the ranking, each group's final order the
-  /// ranking shaken by a draw off [seed] (a side may finish up to a few
-  /// places off its rank). Deterministic: the same save always reads the
-  /// same edition.
-  static List<List<int>> naPreStartLeagueA(List<int> leagueA, int seed) {
-    if (leagueA.isEmpty) return const [];
-    final groupCount = max(1, leagueA.length ~/ 4);
-    final draw = Random(seed ^ 0x5EA5011A);
-    final groups = [for (var i = 0; i < groupCount; i++) <int>[]];
-    for (var i = 0; i < leagueA.length; i += groupCount) {
-      final pot = leagueA.sublist(i, min(i + groupCount, leagueA.length))
-        ..shuffle(draw);
-      for (final (j, id) in pot.indexed) {
-        groups[j].add(id);
-      }
-    }
-    final form = Random(seed ^ 0x0F0A3D);
-    final score = <int, double>{
-      for (final (i, id) in leagueA.indexed) id: i + form.nextDouble() * 6,
+  /// The season of [naPreStartTies], as shown.
+  static const String naPreStartSeason = '2024\u201325';
+
+  /// The real last edition of the region's Nations Cup before the save
+  /// opens (2024-25): its League A quarter-final ties, by nation code, each
+  /// in the order the tie was drawn.
+  static const List<(String, String)> naPreStartTies = [
+    ('JAM', 'USA'),
+    ('CRC', 'PAN'),
+    ('HON', 'MEX'),
+    ('SUR', 'CAN'),
+  ];
+
+  /// The pre-start Nations Cup's League A: the real last edition before the
+  /// save opens, one group per quarter-final tie of [naPreStartTies], the
+  /// tie's two sides first (the quarter-finalists, straight in), then the
+  /// rest of League A as [ladder] (North America's ids, League A first)
+  /// orders it, dealt over the groups. [idByCode] gives the ids of the
+  /// world's North American members by code: a quarter-finalist the world
+  /// does not have (a campaign's swap) is replaced by the best of [ladder]
+  /// not already in. Deterministic: no draw.
+  static List<List<int>> naPreStartLeagueA({
+    required Map<String, int> idByCode,
+    required List<int> ladder,
+    required int leagueSize,
+  }) {
+    if (ladder.isEmpty) return const [];
+    final real = {
+      for (final (a, b) in naPreStartTies)
+        for (final code in [a, b])
+          if (idByCode[code] case final id?) id,
     };
-    return [
-      for (final g in groups) g..sort((a, b) => score[a]!.compareTo(score[b]!)),
+    final spare = [
+      for (final id in ladder)
+        if (!real.contains(id)) id,
     ];
+    int? slot(String code) =>
+        idByCode[code] ?? (spare.isEmpty ? null : spare.removeAt(0));
+    final groups = <List<int>>[];
+    for (final (a, b) in naPreStartTies) {
+      final first = slot(a);
+      final second = slot(b);
+      if (first == null || second == null) break;
+      groups.add([first, second]);
+    }
+    if (groups.isEmpty) return const [];
+    final rest = spare.take(max(0, leagueSize - groups.length * 2)).toList();
+    for (final (i, id) in rest.indexed) {
+      groups[i % groups.length].add(id);
+    }
+    return groups;
   }
 
   /// Africa's qualifying span for [edition].

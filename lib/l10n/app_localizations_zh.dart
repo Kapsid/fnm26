@@ -22051,7 +22051,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return '$cup的参赛名单来自上一届国家杯，即游戏开始前进行的那一届：其A级联赛八强（每组前两名）和东道主直接晋级。本地区其余球队参加这轮资格赛，争夺最后$count个名额。';
+    return '$cup的参赛名单来自上一届国家杯，即游戏开始前进行的那一届：其A级联赛八强和东道主直接晋级。本地区其余球队参加这轮资格赛，争夺最后$count个名额。';
   }
 
   @override
@@ -22060,8 +22060,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return '开始前的国家杯，A级联赛最终排名（每组前两名进入八强）：\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return '上一届国家杯（$season），A级联赛八强（八队全部直接晋级）：\n$ties';
   }
 
   @override

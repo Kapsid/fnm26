@@ -22770,7 +22770,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return '$cup kadrosu önceki Uluslar Kupası\'ndan, oyunun başlangıcından önce oynanan turnuvadan gelir: A Ligi çeyrek finalistleri (her grubun ilk ikisi) ve ev sahipleri doğrudan katılır. Bölgenin geri kalanı son yerler için bu eleme turunu oynar: $count.';
+    return '$cup kadrosu önceki Uluslar Kupası\'ndan, oyunun başlangıcından önce oynanan turnuvadan gelir: A Ligi çeyrek finalistleri ve ev sahipleri doğrudan katılır. Bölgenin geri kalanı son yerler için bu eleme turunu oynar: $count.';
   }
 
   @override
@@ -22779,8 +22779,8 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Başlangıç öncesi Uluslar Kupası, A Ligi final sıralaması (her grubun ilk ikisi çeyrek finale çıktı):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Önceki Uluslar Kupası ($season), A Ligi çeyrek finalleri (sekizi de doğrudan katılır):\n$ties';
   }
 
   @override

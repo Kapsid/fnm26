@@ -35312,9 +35312,9 @@
       }
     }
   },
-  "tourContQualNaPrevStart": "The {cup}'s field comes from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists (the top two of each group) and the hosts go straight in. The rest of the region plays this qualifying round for the last {count} places.",
+  "tourContQualNaPrevStart": "The {cup}'s field comes from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists and the hosts go straight in. The rest of the region plays this qualifying round for the last {count} places.",
   "@tourContQualNaPrevStart": {
-    "description": "Continental championship detail, qualifying tab (North America, first edition of a save's first cycle): the field comes from the previous Nations Cup, a fictional pre-start edition; its League A quarter-finalists (top two of each group) and the hosts qualify directly; the rest play this qualifying round for the last {count} places.",
+    "description": "Continental championship detail, qualifying tab (North America, first edition of a save's first cycle): the field comes from the previous Nations Cup, the real last edition before the game began; its League A quarter-finalists and the hosts qualify directly; the rest play this qualifying round for the last {count} places.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -35336,18 +35336,21 @@
       }
     }
   },
-  "tourContQualNaPrevTable": "Pre-start Nations Cup, League A final standings (the top two of each group reached the quarter-finals):\n{groups}",
-  "@tourContQualNaPrevTable": {
-    "description": "Continental championship detail, qualifying tab (North America, first edition of a save's first cycle): heading over the final League A group standings of the fictional pre-start Nations Cup; {groups} is one line per group, e.g. 'A1: Mexico, Panama, ...' (keep the line break before it).",
+  "tourContQualNaPrevTies": "Previous Nations Cup ({season}), League A quarter-finals (all eight sides go straight in):\n{ties}",
+  "@tourContQualNaPrevTies": {
+    "description": "Continental championship detail, qualifying tab (North America, first edition of a save's first cycle): heading over the League A quarter-final ties of the real last regional Nations Cup before the game began; {season} is its season (e.g. '2024–25'), {ties} one line per tie, e.g. 'Jamaica – United States' (keep the line break before it).",
     "placeholders": {
-      "groups": {
+      "season": {
+        "type": "String"
+      },
+      "ties": {
         "type": "String"
       }
     }
   },
   "tourContQualNaYouQfStart": "{nation} reached the League A quarter-finals of the pre-start Nations Cup: straight in, no qualifying match to play.",
   "@tourContQualNaYouQfStart": {
-    "description": "Continental championship detail, qualifying tab (North America, first cycle): the manager's nation reached the League A quarter-finals of the fictional pre-start Nations Cup and qualifies directly.",
+    "description": "Continental championship detail, qualifying tab (North America, first cycle): the manager's nation reached the League A quarter-finals of the pre-start Nations Cup (the real last edition before the game began) and qualifies directly.",
     "placeholders": {
       "nation": {
         "type": "String"
@@ -35374,7 +35377,7 @@
   },
   "msgNaEntryBodyQf": "The {cup} {year} is filled from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists and the hosts go straight in, and the rest of the region plays a qualifying round from September to March for the last {count} places. {nation} reached those quarter-finals and is in, with no qualifying match to play. The Nations Cup of autumn {ncYear} fills the next editions.",
   "@msgNaEntryBodyQf": {
-    "description": "Inbox body at the start of a new career (North America): the first championship's field comes from the fictional pre-start Nations Cup (its League A quarter-finalists and the hosts straight in, a qualifying round for the last {count} places); the manager's nation reached those quarter-finals. {ncYear} is the year of the first Nations Cup played in the game.",
+    "description": "Inbox body at the start of a new career (North America): the first championship's field comes from the pre-start Nations Cup (the real last edition before the game began) (its League A quarter-finalists and the hosts straight in, a qualifying round for the last {count} places); the manager's nation reached those quarter-finals. {ncYear} is the year of the first Nations Cup played in the game.",
     "placeholders": {
       "cup": {
         "type": "String"

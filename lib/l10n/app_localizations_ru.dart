@@ -23150,7 +23150,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'Состав турнира $cup берётся из предыдущего Кубка наций, розыгрыша до начала игры: четвертьфиналисты Лиги A (по двое лучших из каждой группы) и хозяева попадают напрямую. Остальные сборные региона играют этот отборочный раунд за последние места: $count.';
+    return 'Состав турнира $cup берётся из предыдущего Кубка наций, розыгрыша до начала игры: четвертьфиналисты Лиги A и хозяева попадают напрямую. Остальные сборные региона играют этот отборочный раунд за последние места: $count.';
   }
 
   @override
@@ -23159,8 +23159,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Кубок наций до старта, итоговая таблица Лиги A (по двое лучших из каждой группы вышли в четвертьфинал):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Предыдущий Кубок наций ($season), четвертьфиналы Лиги A (все восемь попадают напрямую):\n$ties';
   }
 
   @override

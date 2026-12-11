@@ -22850,7 +22850,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'Feltet til $cup kommer fra forrige Nations Cup, utgaven spilt før spillets start: kvartfinalistene fra liga A (de to beste i hver gruppe) og vertene går rett inn. Resten av regionen spiller denne kvalifiseringsrunden om de siste $count plassene.';
+    return 'Feltet til $cup kommer fra forrige Nations Cup, utgaven spilt før spillets start: kvartfinalistene fra liga A og vertene går rett inn. Resten av regionen spiller denne kvalifiseringsrunden om de siste $count plassene.';
   }
 
   @override
@@ -22859,8 +22859,8 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Nations Cup før starten, sluttstilling i liga A (de to beste i hver gruppe nådde kvartfinalene):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Forrige Nations Cup ($season), kvartfinaler i liga A (alle åtte går rett inn):\n$ties';
   }
 
   @override

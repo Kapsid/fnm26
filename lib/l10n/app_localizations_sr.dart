@@ -23233,7 +23233,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'Sastav takmičenja $cup dolazi iz prethodnog Kupa nacija, izdanja odigranog pre početka igre: četvrtfinalisti Lige A (prva dva iz svake grupe) i domaćini idu direktno. Ostatak regiona igra ovo kvalifikaciono kolo za poslednja mesta: $count.';
+    return 'Sastav takmičenja $cup dolazi iz prethodnog Kupa nacija, izdanja odigranog pre početka igre: četvrtfinalisti Lige A i domaćini idu direktno. Ostatak regiona igra ovo kvalifikaciono kolo za poslednja mesta: $count.';
   }
 
   @override
@@ -23242,8 +23242,8 @@ class AppLocalizationsSr extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Kup nacija pre starta, konačni poredak Lige A (prva dva iz svake grupe stigla su do četvrtfinala):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Prethodni Kup nacija ($season), četvrtfinale Lige A (svih osam ide direktno):\n$ties';
   }
 
   @override

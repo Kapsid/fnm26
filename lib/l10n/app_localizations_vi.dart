@@ -22706,7 +22706,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String tourContQualNaPrevStart(int count, String cup) {
-    return 'Danh sách dự $cup lấy từ Cúp các Quốc gia trước đó, kỳ diễn ra trước khi trò chơi bắt đầu: các đội vào tứ kết League A (hai đội đầu mỗi bảng) và chủ nhà vào thẳng. Phần còn lại của khu vực đá vòng loại này để giành những suất cuối: $count.';
+    return 'Danh sách dự $cup lấy từ Cúp các Quốc gia trước đó, kỳ diễn ra trước khi trò chơi bắt đầu: các đội vào tứ kết League A và chủ nhà vào thẳng. Phần còn lại của khu vực đá vòng loại này để giành những suất cuối: $count.';
   }
 
   @override
@@ -22715,8 +22715,8 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String tourContQualNaPrevTable(String groups) {
-    return 'Cúp các Quốc gia trước khi bắt đầu, bảng xếp hạng cuối cùng League A (hai đội đầu mỗi bảng vào tứ kết):\n$groups';
+  String tourContQualNaPrevTies(String season, String ties) {
+    return 'Cúp các Quốc gia trước đó ($season), tứ kết League A (cả tám đội vào thẳng):\n$ties';
   }
 
   @override
