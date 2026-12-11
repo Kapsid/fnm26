@@ -835,34 +835,133 @@ class MatchTacticsPillContent extends StatelessWidget {
       color: tone,
       shadows: SilverInk.engraved,
     );
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        if (showIcon) ...[
-          Icon(
-            tired ? Icons.battery_alert_rounded : Icons.tune,
-            size: 18,
-            color: tone,
-            shadows: SilverInk.engraved,
-          ),
-          const SizedBox(width: AppSpacing.sm),
-        ],
-        Flexible(
-          child: Text(
-            tired ? l.matchTiredCount(spent) : l.matchTacticsLabel,
-            overflow: TextOverflow.ellipsis,
-            softWrap: false,
-            style: style,
-          ),
-        ),
-        const SizedBox(width: AppSpacing.xs),
-        // Never Flexible: the count is the number the manager is actually
-        // reading, so the label gives way to it rather than the other way
-        // round.
-        Text('$subsUsed/$maxSubs', style: style),
-      ],
+    final label = tired ? l.matchTiredCount(spent) : l.matchTacticsLabel;
+    final count = '$subsUsed/$maxSubs';
+    final icon = tired ? Icons.battery_alert_rounded : Icons.tune;
+    const iconSize = 18.0;
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    double widthOf(String text) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: style),
+        textDirection: direction,
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      final w = painter.width;
+      painter.dispose();
+      return w;
+    }
+
+    Widget glyph() => Icon(
+      icon,
+      size: iconSize,
+      color: tone,
+      shadows: SilverInk.engraved,
+    );
+    Widget text(String t) =>
+        Text(t, maxLines: 1, softWrap: false, style: style);
+
+    return Semantics(
+      // Whatever the width lets the pill print, a reader hears it whole.
+      label: '$label $count',
+      excludeSemantics: true,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final countW = widthOf(count);
+          const gap = AppSpacing.xs;
+          final iconW = showIcon ? iconSize + AppSpacing.sm : 0.0;
+          // The word, whole, when there is room for it (the icon going
+          // first): a tired label that ended in an ellipsis ("ÚNA… 1/5")
+          // said neither how many were tired nor that they were.
+          final labelW = widthOf(label) + gap + countW;
+          if (labelW <= box.maxWidth) {
+            final withIcon = showIcon && iconW + labelW <= box.maxWidth;
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (withIcon) ...[
+                  glyph(),
+                  const SizedBox(width: AppSpacing.sm),
+                ],
+                text(label),
+                const SizedBox(width: gap),
+                text(count),
+              ],
+            );
+          }
+          // No room for the word: the icon says it (the battery for tired
+          // legs, amber like the pill) and, when tired, how many still
+          // follows it. The count of changes is never the thing given up.
+          final many = '×$spent';
+          final manyFits =
+              tired &&
+              iconSize + gap + widthOf(many) + gap + countW <= box.maxWidth;
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (tired && !manyFits)
+                _CountBadge(spent: spent, tone: tone, child: glyph())
+              else
+                glyph(),
+              if (manyFits) ...[const SizedBox(width: gap), text(many)],
+              const SizedBox(width: gap),
+              Flexible(
+                child: FittedBox(fit: BoxFit.scaleDown, child: text(count)),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
+}
+
+/// The tired-legs battery with how many are tired in a small amber tab on
+/// its corner: the pill's last resort on the narrowest bar.
+class _CountBadge extends StatelessWidget {
+  const _CountBadge({
+    required this.spent,
+    required this.tone,
+    required this.child,
+  });
+
+  final int spent;
+  final Color tone;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.only(end: 6),
+    child: Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        PositionedDirectional(
+          end: -7,
+          top: -5,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 2),
+            constraints: const BoxConstraints(minWidth: 11),
+            decoration: BoxDecoration(
+              color: tone,
+              borderRadius: AppRadii.smAll,
+            ),
+            child: Text(
+              '$spent',
+              textAlign: TextAlign.center,
+              textScaler: TextScaler.noScaling,
+              style: AppTypography.labelSmall.copyWith(
+                fontSize: 9,
+                height: 1.2,
+                color: AppColors.surface,
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// A frosted key on the silver bar, used across the match control bar so

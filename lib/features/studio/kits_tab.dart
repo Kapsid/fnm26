@@ -79,6 +79,10 @@ class StudioKitsTab extends ConsumerStatefulWidget {
   static Key loadSetKey(int i) => Key('studio.kits.load.$i');
   static Key deleteSetKey(int i) => Key('studio.kits.delete.$i');
 
+  /// The small kit [p] of saved set [i].
+  static Key savedKitKey(int i, KitPart p) =>
+      Key('studio.kits.saved.$i.${p.name}');
+
   @override
   ConsumerState<StudioKitsTab> createState() => _StudioKitsTabState();
 }
@@ -168,7 +172,10 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
       };
       return Container(
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-        color: AppColors.surfaceContainerLow,
+        decoration: const BoxDecoration(
+          color: AppColors.surfaceContainerLow,
+          borderRadius: AppRadii.baseAll,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -313,6 +320,7 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
                   usable: i < slots,
                   loadKey: StudioKitsTab.loadSetKey(i),
                   deleteKey: StudioKitsTab.deleteSetKey(i),
+                  kitKey: (p) => StudioKitsTab.savedKitKey(i, p),
                   onLoad: () =>
                       i < slots ? setState(() => _draft = sets[i].set) : null,
                   onDelete: () => unawaited(deleteKitSet(ref, i)),
@@ -337,19 +345,19 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
                           filled: true,
                           fillColor: AppColors.surfaceContainerLow,
                           border: const OutlineInputBorder(
-                            borderRadius: BorderRadius.zero,
+                            borderRadius: AppRadii.baseAll,
                             borderSide: BorderSide(
                               color: AppColors.outlineVariant,
                             ),
                           ),
                           enabledBorder: const OutlineInputBorder(
-                            borderRadius: BorderRadius.zero,
+                            borderRadius: AppRadii.baseAll,
                             borderSide: BorderSide(
                               color: AppColors.outlineVariant,
                             ),
                           ),
                           focusedBorder: const OutlineInputBorder(
-                            borderRadius: BorderRadius.zero,
+                            borderRadius: AppRadii.baseAll,
                             borderSide: BorderSide(
                               color: AppColors.onSurface,
                             ),
@@ -427,6 +435,7 @@ class _NoNation extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.lg),
         decoration: BoxDecoration(
           color: AppColors.surfaceContainerLow,
+          borderRadius: AppRadii.baseAll,
           border: Border.all(color: AppColors.surfaceContainerHigh),
         ),
         child: Text(
@@ -463,6 +472,7 @@ class _Preview extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerLow,
+        borderRadius: AppRadii.baseAll,
         border: Border.all(color: AppColors.surfaceContainerHigh),
       ),
       child: Row(
@@ -787,17 +797,24 @@ class _Swatch extends StatelessWidget {
       label: kitHex(colour),
       child: InkWell(
         onTap: onTap,
+        borderRadius: AppRadii.smAll,
         child: Container(
           width: 36,
           height: 36,
           padding: EdgeInsets.all(selected ? 3 : 0),
           decoration: BoxDecoration(
+            borderRadius: AppRadii.smAll,
             border: Border.all(
               width: selected ? 2 : 1,
               color: selected ? AppColors.onSurface : AppColors.outlineVariant,
             ),
           ),
-          child: ColoredBox(color: colour),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: colour,
+              borderRadius: BorderRadius.circular(selected ? 1 : 3),
+            ),
+          ),
         ),
       ),
     );
@@ -829,12 +846,15 @@ class _PatternTile extends StatelessWidget {
       label: name,
       child: InkWell(
         onTap: onTap,
+        borderRadius: AppRadii.smAll,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
               height: 52,
+              clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
+                borderRadius: AppRadii.smAll,
                 border: Border.all(
                   width: selected ? 2 : 1,
                   color: selected
@@ -842,10 +862,8 @@ class _PatternTile extends StatelessWidget {
                       : AppColors.outlineVariant,
                 ),
               ),
-              child: ClipRect(
-                child: CustomPaint(
-                  painter: _PatternSwatchPainter(pattern, design),
-                ),
+              child: CustomPaint(
+                painter: _PatternSwatchPainter(pattern, design),
               ),
             ),
             const SizedBox(height: 4),
@@ -884,7 +902,85 @@ class _PatternSwatchPainter extends CustomPainter {
       old.pattern != pattern || old.design != design;
 }
 
-/// A flat box with a monospace label: filled when picked, else outlined.
+/// A saved set's kit in small: the shirt in its base colour with the
+/// pattern, over the shorts in its detail colour.
+///
+/// A tile this small cannot take the big shirt's bands as they are: twelve
+/// stripes or eleven pinstripes in eighteen pixels (a one-pixel floor on
+/// each) blend into the detail colour, and the set read as another kit. The
+/// fine patterns are drawn here with fewer, whole-pixel bands, so the base
+/// colour stays the shirt's; the broad ones keep their shape, scaled down.
+class SavedKitPainter extends CustomPainter {
+  const SavedKitPainter(this.design);
+
+  final KitDesign design;
+
+  static const Size _ref = Size(152, 190);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final shirtH = (size.height * 0.68).roundToDouble();
+    final shirt = Rect.fromLTWH(0, 0, w, shirtH);
+    final band = Paint()..color = design.detail;
+    Rect snapped(double l, double t, double r, double b) => Rect.fromLTRB(
+      l.roundToDouble(),
+      t.roundToDouble(),
+      math.max(r.roundToDouble(), l.roundToDouble() + 1),
+      math.max(b.roundToDouble(), t.roundToDouble() + 1),
+    );
+    canvas
+      ..save()
+      ..clipRRect(
+        RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(3)),
+      )
+      ..save()
+      ..clipRect(shirt)
+      ..drawRect(shirt, Paint()..color = design.base);
+    switch (design.pattern) {
+      case KitPattern.stripes:
+        for (var i = 0; i < 3; i++) {
+          canvas.drawRect(
+            snapped(w * (i * 2 + 1) / 7, 0, w * (i * 2 + 2) / 7, shirtH),
+            band,
+          );
+        }
+      case KitPattern.pinstripes:
+        for (var i = 1; i < 3; i++) {
+          final x = (w * i / 3).roundToDouble();
+          canvas.drawRect(Rect.fromLTWH(x, 0, 1, shirtH), band);
+        }
+      case KitPattern.hoops:
+        for (var i = 0; i < 2; i++) {
+          canvas.drawRect(
+            snapped(0, shirtH * (i * 2 + 1) / 5, w, shirtH * (i * 2 + 2) / 5),
+            band,
+          );
+        }
+      case KitPattern.plain ||
+          KitPattern.sash ||
+          KitPattern.halves ||
+          KitPattern.chevron:
+        canvas.scale(w / _ref.width, shirtH / _ref.height);
+        paintBigKitPattern(
+          canvas,
+          design.pattern,
+          design.detail,
+          Offset.zero & _ref,
+        );
+    }
+    canvas
+      ..restore()
+      ..drawRect(Rect.fromLTRB(0, shirtH, w, size.height), band)
+      ..restore();
+  }
+
+  @override
+  bool shouldRepaint(SavedKitPainter old) => old.design != design;
+}
+
+/// A flat rounded box with a monospace label: filled when picked, else
+/// outlined.
 /// With [lockedBy], faded with the pack's badge beside the label.
 class _Chip extends StatelessWidget {
   const _Chip({
@@ -922,11 +1018,13 @@ class _Chip extends StatelessWidget {
         opacity: onTap == null ? 0.4 : 1,
         child: InkWell(
           onTap: onTap,
+          borderRadius: AppRadii.baseAll,
           child: Container(
             constraints: const BoxConstraints(minHeight: AppSpacing.minHitArea),
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
               color: selected ? AppColors.onSurface : null,
+              borderRadius: AppRadii.baseAll,
               border: selected
                   ? null
                   : Border.all(color: AppColors.outlineVariant),
@@ -945,7 +1043,7 @@ class _Chip extends StatelessWidget {
   }
 }
 
-/// An amber hairline box with a warning sign and one line of advice.
+/// An amber hairline rounded box with a warning sign and one line of advice.
 class _Warning extends StatelessWidget {
   const _Warning({required this.text, super.key});
 
@@ -957,6 +1055,7 @@ class _Warning extends StatelessWidget {
       margin: const EdgeInsets.only(top: AppSpacing.md),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
+        borderRadius: AppRadii.baseAll,
         border: Border.all(color: AppColors.warning),
       ),
       child: Row(
@@ -993,6 +1092,7 @@ class _SavedSetRow extends StatelessWidget {
     required this.usable,
     required this.loadKey,
     required this.deleteKey,
+    required this.kitKey,
     required this.onLoad,
     required this.onDelete,
   });
@@ -1002,6 +1102,7 @@ class _SavedSetRow extends StatelessWidget {
   final bool usable;
   final Key loadKey;
   final Key deleteKey;
+  final Key Function(KitPart part) kitKey;
   final VoidCallback onLoad;
   final VoidCallback onDelete;
 
@@ -1012,23 +1113,24 @@ class _SavedSetRow extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 6),
       child: Container(
         padding: const EdgeInsetsDirectional.only(start: 12),
-        color: AppColors.surfaceContainerLow,
+        decoration: const BoxDecoration(
+          color: AppColors.surfaceContainerLow,
+          borderRadius: AppRadii.baseAll,
+        ),
         child: Row(
           children: [
-            for (final d in [set.home, set.away, ?set.keeper]) ...[
+            for (final (part, d) in [
+              (KitPart.home, set.home),
+              (KitPart.away, set.away),
+              if (set.keeper case final keeper?) (KitPart.keeper, keeper),
+            ]) ...[
               Opacity(
                 opacity: usable ? 1 : 0.45,
                 child: SizedBox(
-                  width: 16,
-                  height: 20,
-                  child: ClipRect(
-                    child: CustomPaint(
-                      painter: _PatternSwatchPainter(
-                        d.pattern,
-                        d,
-                      ),
-                    ),
-                  ),
+                  key: kitKey(part),
+                  width: 18,
+                  height: 24,
+                  child: CustomPaint(painter: SavedKitPainter(d)),
                 ),
               ),
               const SizedBox(width: 4),
@@ -1110,12 +1212,14 @@ class _ApplyBar extends StatelessWidget {
         child: InkWell(
           key: key,
           onTap: onTap,
+          borderRadius: AppRadii.mdAll,
           child: Container(
             height: 48,
             alignment: Alignment.center,
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
             decoration: BoxDecoration(
               color: fill,
+              borderRadius: AppRadii.mdAll,
               border: border == null ? null : Border.all(color: border),
             ),
             child: Text(

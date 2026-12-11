@@ -137,6 +137,58 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
+    // The keyboard up must not cover the nationality: the name, age and
+    // nationality sit together in the middle of what the keyboard leaves.
+    if (formFactor == FormFactor.phone)
+      for (final (name, phone, scale) in [
+        ('390x844', const Size(390, 844), 1.0),
+        ('320 wide at 1.3x text', const Size(320, 640), 1.3),
+      ]) {
+        testWidgets('phone $name: the nationality stays above the keyboard', (
+          tester,
+        ) async {
+          final save = await seedSave(tester, formFactor: formFactor);
+          await pumpRoute(
+            tester,
+            save,
+            '${Routes.newGame}?nationId=${rivalNation.id}',
+            size: phone,
+            textScale: scale,
+          );
+          const keyboard = 300.0;
+          tester.view.viewInsets = const FakeViewPadding(bottom: keyboard);
+          addTearDown(tester.view.resetViewInsets);
+          await tester.pump();
+          await settle(tester);
+          final visibleBottom = phone.height - keyboard;
+          final field = find.byKey(NationalityKeys.field);
+          final rect = tester.getRect(field);
+          expect(rect.top, greaterThan(0));
+          expect(rect.bottom, lessThanOrEqualTo(visibleBottom));
+          final name = tester.getRect(find.byType(EditableText).first);
+          expect(name.top, greaterThan(0));
+          // The form is centred between the app bar and Start.
+          final area = tester.getRect(
+            find.byKey(NewGameScreen.compactFormKey),
+          );
+          final formMid = (name.top + rect.bottom) / 2;
+          expect((formMid - area.center.dy).abs(), lessThan(24));
+          // The name field kept its focus through the change of layout.
+          expect(
+            tester
+                .widget<EditableText>(find.byType(EditableText).first)
+                .focusNode
+                .hasFocus,
+            isTrue,
+          );
+          final start = tester.getRect(find.byKey(NewGameScreen.startKey));
+          expect(start.bottom, lessThanOrEqualTo(visibleBottom));
+          expect(tester.takeException(), isNull);
+          await stopPlayClock(tester, save);
+          await tester.pumpWidget(const SizedBox());
+        });
+      }
+
     testWidgets('$label: his page shows his flag and changes it', (
       tester,
     ) async {

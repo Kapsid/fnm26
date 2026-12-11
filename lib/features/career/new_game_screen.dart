@@ -39,6 +39,10 @@ class NewGameScreen extends ConsumerStatefulWidget {
   static const Key tabletLayoutKey = Key('newGame.tabletLayout');
   static const Key startKey = Key('newGame.start');
 
+  /// The phone's form alone, centred in what the keyboard leaves while it
+  /// is up.
+  static const Key compactFormKey = Key('newGame.compactForm');
+
   final int nationId;
 
   @override
@@ -62,6 +66,10 @@ class _NewGameScreenState extends ConsumerState<NewGameScreen> {
   /// Whether the save being made starts on a database: copying it and
   /// working out its starting ranking takes a moment, which is said.
   bool _creatingWorld = false;
+
+  /// The phone's name, age and nationality, moved between the full page and
+  /// the keyboard's compact one without losing the field being typed in.
+  final _formKey = GlobalKey(debugLabel: 'newGame.form');
 
   @override
   void dispose() {
@@ -110,6 +118,17 @@ class _NewGameScreenState extends ConsumerState<NewGameScreen> {
           onSubmitted: (_) => _start(),
         ),
       ),
+    ],
+  );
+
+  /// The phone's form: the name and age, and the nationality under them.
+  Widget _phoneForm(AppLocalizations l) => Column(
+    key: _formKey,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _nameAndAge(l),
+      const SizedBox(height: AppSpacing.md),
+      _nationality(),
     ],
   );
 
@@ -277,82 +296,112 @@ class _NewGameScreenState extends ConsumerState<NewGameScreen> {
               if (nation == null) {
                 return Center(child: Text(l.careerNationNotFound));
               }
+              // While the keyboard is up the nation's header, the blurb and
+              // the note step aside: what is being filled in (the name, the
+              // age and the nationality under them) sits in the middle of
+              // what the keyboard leaves, rather than the nationality being
+              // pushed under the keyboard by a header nobody is reading.
+              final keyboardUp = MediaQuery.viewInsetsOf(context).bottom > 0;
               // The details scroll (keeping the Spacer layout via
               // IntrinsicHeight); Start stays pinned under them, so it is
               // always in sight, the keyboard up or not.
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) => SingleChildScrollView(
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            minHeight: constraints.maxHeight,
-                          ),
-                          child: IntrinsicHeight(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                const SizedBox(height: AppSpacing.lg),
-                                Center(child: FlagDisc(nation.code, size: 96)),
-                                const SizedBox(height: AppSpacing.md),
-                                Center(
-                                  child: Text(
-                                    nation.name,
-                                    style: AppTypography.headlineMedium,
-                                  ),
+                  if (keyboardUp)
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) =>
+                            SingleChildScrollView(
+                              key: NewGameScreen.compactFormKey,
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  minHeight: constraints.maxHeight,
                                 ),
-                                if (NationIdentity.nicknameFor(
-                                      nation,
-                                      l.localeName,
-                                    )
-                                    case final nick?)
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [_phoneForm(l)],
+                                ),
+                              ),
+                            ),
+                      ),
+                    )
+                  else
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) => SingleChildScrollView(
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minHeight: constraints.maxHeight,
+                            ),
+                            child: IntrinsicHeight(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  const SizedBox(height: AppSpacing.lg),
+                                  Center(
+                                    child: FlagDisc(nation.code, size: 96),
+                                  ),
+                                  const SizedBox(height: AppSpacing.md),
                                   Center(
                                     child: Text(
-                                      '“$nick”',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: AppTypography.bodyMedium.copyWith(
-                                        color: AppColors.primary,
-                                        fontStyle: FontStyle.italic,
+                                      nation.name,
+                                      style: AppTypography.headlineMedium,
+                                    ),
+                                  ),
+                                  if (NationIdentity.nicknameFor(
+                                        nation,
+                                        l.localeName,
+                                      )
+                                      case final nick?)
+                                    Center(
+                                      child: Text(
+                                        '“$nick”',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: AppTypography.bodyMedium
+                                            .copyWith(
+                                              color: AppColors.primary,
+                                              fontStyle: FontStyle.italic,
+                                            ),
+                                      ),
+                                    ),
+                                  Center(
+                                    child: Text(
+                                      l.careerWorldRankNum(nation.ranking),
+                                      style: AppTypography.labelMedium.copyWith(
+                                        color: AppColors.onSurfaceVariant,
                                       ),
                                     ),
                                   ),
-                                Center(
-                                  child: Text(
-                                    l.careerWorldRankNum(nation.ranking),
-                                    style: AppTypography.labelMedium.copyWith(
+                                  const SizedBox(height: AppSpacing.xl),
+                                  _phoneForm(l),
+                                  const SizedBox(height: AppSpacing.md),
+                                  Text(
+                                    l.careerBeginsBlurb,
+                                    style: AppTypography.bodySmall.copyWith(
                                       color: AppColors.onSurfaceVariant,
                                     ),
                                   ),
-                                ),
-                                const SizedBox(height: AppSpacing.xl),
-                                _nameAndAge(l),
-                                const SizedBox(height: AppSpacing.md),
-                                _nationality(),
-                                const SizedBox(height: AppSpacing.md),
-                                Text(
-                                  l.careerBeginsBlurb,
-                                  style: AppTypography.bodySmall.copyWith(
-                                    color: AppColors.onSurfaceVariant,
-                                  ),
-                                ),
-                                const Spacer(),
-                                // What the manager is about to get for nothing, and
-                                // what the one payment is for. Said HERE, before the
-                                // save exists, rather than only at the wall four
-                                // years later: a player who finds out what is paid
-                                // for at the moment he is asked to pay reads it as a
-                                // trap, even when the free part was the whole game.
-                                const _FreeCycleNote(gapBelow: AppSpacing.md),
-                              ],
+                                  const Spacer(),
+                                  // What the manager is about to get for
+                                  // nothing, and what the one payment is
+                                  // for. Said HERE, before the save exists,
+                                  // rather than only at the wall four years
+                                  // later: a player who finds out what is
+                                  // paid for at the moment he is asked to
+                                  // pay reads it as a trap, even when the
+                                  // free part was the whole game.
+                                  const _FreeCycleNote(gapBelow: AppSpacing.md),
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
                   const SizedBox(height: AppSpacing.sm),
                   PrimaryButton(
                     key: NewGameScreen.startKey,

@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -223,6 +226,89 @@ void main() {
       await tapKey(tester, StudioKitsTab.deleteSetKey(0));
       expect(c.read(savedKitSetsProvider), hasLength(4));
     });
+  });
+
+  testWidgets('a saved set shows its own stored colours', (tester) async {
+    const pinstripes = KitDesign(
+      base: Color(0xFF14213D),
+      detail: Color(0xFFF4F1EA),
+      number: Color(0xFFF2C200),
+      pattern: KitPattern.pinstripes,
+    );
+    const stripes = KitDesign(
+      base: Color(0xFFF2C200),
+      detail: Color(0xFF0C0E10),
+      number: Color(0xFF0C0E10),
+      pattern: KitPattern.stripes,
+    );
+    const keeper = KitDesign(
+      base: Color(0xFF5B2A86),
+      detail: Color(0xFF8E9195),
+      number: Color(0xFFF4F1EA),
+    );
+    const stored = KitSet(home: pinstripes, away: stripes, keeper: keeper);
+    final c = await pumpTab(tester, packs: kits);
+    c.read(savedKitSetsProvider.notifier).state = const [
+      NamedKitSet('Night', stored),
+    ];
+    await tester.pumpAndSettle();
+
+    /// The colour most of [px]'s pixels in [rect] are.
+    Color dominant(ByteData px, int width, Rect rect) {
+      final counts = <int, int>{};
+      for (var y = rect.top.toInt(); y < rect.bottom.toInt(); y++) {
+        for (var x = rect.left.toInt(); x < rect.right.toInt(); x++) {
+          final rgba = px.getUint32((y * width + x) * 4);
+          counts[rgba] = (counts[rgba] ?? 0) + 1;
+        }
+      }
+      final top = counts.entries.reduce((a, b) => a.value >= b.value ? a : b);
+      final v = top.key;
+      return Color.fromARGB(
+        v & 0xFF,
+        (v >> 24) & 0xFF,
+        (v >> 16) & 0xFF,
+        (v >> 8) & 0xFF,
+      );
+    }
+
+    for (final (part, design) in [
+      (KitPart.home, pinstripes),
+      (KitPart.away, stripes),
+      (KitPart.keeper, keeper),
+    ]) {
+      final tile = find.byKey(StudioKitsTab.savedKitKey(0, part));
+      expect(tile, findsOneWidget);
+      final paint = tester.widget<CustomPaint>(
+        find.descendant(of: tile, matching: find.byType(CustomPaint)),
+      );
+      final painter = paint.painter! as SavedKitPainter;
+      // The stored kit, not the nation's own or the one being designed.
+      expect(painter.design, design);
+      // And it reads as that kit: the shirt mostly its base colour, the
+      // shorts its detail colour.
+      final size = tester.getSize(tile);
+      final w = size.width.round(), h = size.height.round();
+      late ByteData px;
+      await tester.runAsync(() async {
+        final rec = ui.PictureRecorder();
+        painter.paint(Canvas(rec), size);
+        final img = await rec.endRecording().toImage(w, h);
+        px = (await img.toByteData())!;
+        img.dispose();
+      });
+      expect(
+        dominant(px, w, Rect.fromLTWH(0, 0, w.toDouble(), h * 0.6)),
+        design.base,
+        reason: '${part.name} shirt',
+      );
+      expect(
+        dominant(px, w, Rect.fromLTWH(0, h * 0.75, w.toDouble(), h * 0.25)),
+        design.detail,
+        reason: '${part.name} shorts',
+      );
+    }
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a design applied under the old pack is still worn', (

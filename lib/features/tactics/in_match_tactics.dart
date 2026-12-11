@@ -927,23 +927,31 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
         // The minute, and under it the side's overall as it stands — the same
         // number the pre-match screen shows either side of the "VS". It moves
         // with every change made here, which is the point: a manager taking a
-        // tired star off should see what it costs him.
-        title: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              l.tacticsMinuteTitle(widget.minute),
-              style: AppTypography.labelMedium.copyWith(
-                color: AppColors.primary,
+        // tired star off should see what it costs him. Scaled down rather
+        // than cut when a 320 phone at large text squeezes it between the
+        // close key and Apply: "TACTI…" lost the minute, the one thing it is
+        // there to say.
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                l.tacticsMinuteTitle(widget.minute),
+                maxLines: 1,
+                style: AppTypography.labelMedium.copyWith(
+                  color: AppColors.primary,
+                ),
               ),
-            ),
-            Text(
-              '${l.teamOverall} ${squadOverall(_onPitchPlayers)}',
-              style: AppTypography.labelSmall.copyWith(
-                color: AppColors.onSurfaceVariant,
+              Text(
+                '${l.teamOverall} ${squadOverall(_onPitchPlayers)}',
+                maxLines: 1,
+                style: AppTypography.labelSmall.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         centerTitle: true,
         actions: [
