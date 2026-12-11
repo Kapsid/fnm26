@@ -22901,6 +22901,69 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'Ang field ng $cup ay mula sa nakaraang Nations Cup, ang edisyong nilaro bago magsimula ang laro: diretsong pasok ang mga quarter-finalist ng League A (ang nangungunang dalawa sa bawat grupo) at ang mga host. Nilalaro ng iba pang bahagi ng rehiyon ang qualifying round na ito para sa huling mga puwesto: $count.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'Ang field ng $cup ay mula sa huling Nations Cup: diretsong pasok ang nangungunang dalawa sa bawat grupo ng League A at ang mga host. Nilalaro ng iba pang bahagi ng rehiyon ang qualifying round na ito para sa huling mga puwesto: $count.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Nations Cup bago magsimula, huling standing ng League A (ang nangungunang dalawa sa bawat grupo ay umabot sa quarter-finals):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return 'Umabot ang $nation sa quarter-finals ng League A ng Nations Cup bago magsimula: diretsong pasok, walang qualifying match na lalaruin.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return 'Nagtapos ang $nation sa nangungunang dalawa ng grupo nito sa League A sa huling Nations Cup: diretsong pasok, walang qualifying match na lalaruin.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return 'Nilalaro ng $nation ang qualifying round na ito para sa isa sa huling mga puwesto.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Ang field ng $cup $year ay mula sa nakaraang Nations Cup, ang edisyong nilaro bago magsimula ang laro: diretsong pasok ang mga quarter-finalist ng League A at ang mga host, at nilalaro ng iba pang bahagi ng rehiyon ang qualifying round mula Setyembre hanggang Marso para sa huling mga puwesto: $count. Umabot ang $nation sa quarter-finals na iyon at pasok na, walang qualifying match na lalaruin. Ang Nations Cup ng taglagas ng $ncYear ang pupuno sa mga susunod na edisyon.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Ang field ng $cup $year ay mula sa nakaraang Nations Cup, ang edisyong nilaro bago magsimula ang laro: diretsong pasok ang mga quarter-finalist ng League A at ang mga host, at nilalaro ng iba pang bahagi ng rehiyon ang qualifying round mula Setyembre hanggang Marso para sa huling mga puwesto: $count. Hindi umabot ang $nation sa quarter-finals na iyon: lalaruin nito ang qualifying round mula Setyembre, home and away, para sa isa sa huling mga puwesto. Ang Nations Cup ng taglagas ng $ncYear ang pupuno sa mga susunod na edisyon.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Ang field ng $cup $year ay mula sa nakaraang Nations Cup, ang edisyong nilaro bago magsimula ang laro: diretsong pasok ang mga quarter-finalist ng League A at ang mga host, at nilalaro ng iba pang bahagi ng rehiyon ang qualifying round mula Setyembre hanggang Marso para sa huling mga puwesto: $count. Nasa ibaba ng field ng qualifying round ang $nation at walang puwesto sa edisyong ito. Ang Nations Cup ng taglagas ng $ncYear ang pupuno sa susunod na $cup: doon napapanalunan ang puwesto nito.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Sa Asya, ang unang dalawang round ng $world qualifying ay $cup qualifying din. Ang nangungunang dalawa sa bawat grupo ng ikalawang round ay pasok sa $cup; ang iba ay magpapatuloy sa sarili nitong huling round.';
   }

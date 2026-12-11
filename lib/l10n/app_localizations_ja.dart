@@ -22062,6 +22062,69 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return '$cupの出場国は前回のネーションズカップ、つまりゲーム開始前に行われた大会から決まります。リーグAの準々決勝進出国(各グループ上位2か国)と開催国が直接出場します。地域の残りの国は、残り$count枠をかけてこの予選ラウンドを戦います。';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return '$cupの出場国は直近のネーションズカップから決まります。リーグA各グループの上位2か国と開催国が直接出場します。地域の残りの国は、残り$count枠をかけてこの予選ラウンドを戦います。';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return '開始前のネーションズカップ、リーグA最終順位(各グループ上位2か国が準々決勝に進出):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nationは開始前のネーションズカップでリーグAの準々決勝に進みました。直接出場で、予選の試合はありません。';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nationは直近のネーションズカップでリーグAのグループ上位2位以内に入りました。直接出場で、予選の試合はありません。';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nationは残りの枠のひとつをかけてこの予選ラウンドを戦います。';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return '$cup $yearの出場国は前回のネーションズカップ、つまりゲーム開始前に行われた大会から決まります。リーグAの準々決勝進出国と開催国が直接出場し、地域の残りの国は9月から3月まで、残り$count枠をかけて予選ラウンドを戦います。$nationはその準々決勝に進んでおり、予選なしで出場が決まっています。$ncYear年秋のネーションズカップが次回以降の大会の出場国を決めます。';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return '$cup $yearの出場国は前回のネーションズカップ、つまりゲーム開始前に行われた大会から決まります。リーグAの準々決勝進出国と開催国が直接出場し、地域の残りの国は9月から3月まで、残り$count枠をかけて予選ラウンドを戦います。$nationはその準々決勝に進めませんでした。9月からホーム&アウェーの予選ラウンドで残りの枠のひとつを争います。$ncYear年秋のネーションズカップが次回以降の大会の出場国を決めます。';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return '$cup $yearの出場国は前回のネーションズカップ、つまりゲーム開始前に行われた大会から決まります。リーグAの準々決勝進出国と開催国が直接出場し、地域の残りの国は9月から3月まで、残り$count枠をかけて予選ラウンドを戦います。$nationは予選ラウンドの出場枠にも入らず、今大会への出場はありません。$ncYear年秋のネーションズカップが次の$cupの出場国を決めます。出場権はそこで勝ち取るものです。';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'アジアでは$world予選の最初の2ラウンドが$cup予選も兼ねます。2次予選の各組上位2か国が$cupに出場し、残りは大会独自の最終予選に回ります。';
   }

@@ -86,7 +86,20 @@ class ContinentalData {
     this.naEntry,
     this.naSeededAtStart = false,
     this.naLeagueYear = 0,
+    this.naPrevLeagueA,
+    this.naQualBerths = 0,
   });
+
+  /// The previous Nations Cup's League A North America's first edition is
+  /// filled from (see [CareerService.naPreviousLeagueA]), each group in
+  /// finishing order, its top two the quarter-finalists straight in; in a
+  /// save's first cycle the pre-start edition. Null for another edition, or
+  /// a save drawn under the older rule.
+  final List<List<int>>? naPrevLeagueA;
+
+  /// The places North America's first edition's qualifying round decides
+  /// (with [naPrevLeagueA]).
+  final int naQualBerths;
 
   /// North America's edition on screen when its championship is played
   /// twice a cycle (see [ContinentalBiennial]), else null: its first takes
@@ -1030,6 +1043,13 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
               .nationsCupTiers(key.careerId),
         )
       : null;
+  final naPrevLeagueA = naEdition == 0
+      ? await CareerService.naPreviousLeagueA(
+          comp,
+          key.careerId,
+          career.cyclePointer,
+        )
+      : null;
   final qualDrawWatched =
       !isPlayerRegion ||
       // A side the preliminary round leaves out has no draw of its own to
@@ -1122,6 +1142,16 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
     naEdition: naEdition,
     naEntry: naEntry,
     naSeededAtStart: ContinentalBiennial.naSeededAtStart(career.cyclePointer),
+    naPrevLeagueA: naPrevLeagueA,
+    naQualBerths: naPrevLeagueA == null
+        ? 0
+        : ContinentalBiennial.naBerths(
+            ContinentalCups.byConfederation[Confederation.northAmerica]!.size,
+            {
+              ...allHosts,
+              ...ContinentalBiennial.naQuarterFinalists(naPrevLeagueA),
+            }.length,
+          ),
     naLeagueYear: Calendar2.nationsCupLeagueYear(
       CareerService.worldCupYear(career.cyclePointer),
       Confederation.northAmerica,
@@ -1188,7 +1218,8 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
 
 /// What shapes a continental qualifying table for [confederation] this
 /// cycle, so the hub and the round results colour it as this screen does:
-/// how many hosts take berths, whether the places past the top two go to
+/// how many places are held outside it ([hosts]: the hosts', and North
+/// America's sides straight in), whether the places past the top two go to
 /// Europe's play-offs (calendar2) rather than the best runners-up, and
 /// whether Europe plays the EURO 2028 shape ([euro28], see [Euro28]: the
 /// winners and the best runners-up through, the hosts playing, [hostIds]
@@ -1212,8 +1243,23 @@ continentalQualifyingShape(
       confederation == Confederation.europe &&
       await isCalendar2(comp, careerId, cycle);
   final euro28 = cal2 && await isEuro28(comp, careerId, cycle);
+  // North America's first edition (its only qualifying round): every side
+  // straight in holds a place the round does not decide, the previous
+  // Nations Cup's quarter-finalists with the hosts (or, in a save drawn
+  // under the older rule, the best of League A).
+  var held = hostIds.length;
+  if (confederation == Confederation.northAmerica &&
+      await ContinentalBiennial.isOn(comp, careerId, cycle)) {
+    final prevA = await CareerService.naPreviousLeagueA(comp, careerId, cycle);
+    held = prevA == null
+        ? ContinentalBiennial.naDirect
+        : {
+            ...hostIds,
+            ...ContinentalBiennial.naQuarterFinalists(prevA),
+          }.length;
+  }
   return (
-    hosts: hostIds.length,
+    hosts: held,
     playoffRoute: cal2 && !euro28,
     euro28: euro28,
     hostIds: hostIds,

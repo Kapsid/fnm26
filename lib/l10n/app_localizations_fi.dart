@@ -22943,6 +22943,69 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'Turnauksen $cup kenttä tulee edellisestä Kansojen cupista, ennen pelin alkua pelatusta painoksesta: A-liigan puolivälieräjoukkueet (kunkin lohkon kaksi parasta) ja isännät pääsevät suoraan. Muu alue pelaa tämän karsintakierroksen viimeisistä paikoista: $count.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'Turnauksen $cup kenttä tulee viimeisimmästä Kansojen cupista: kunkin A-liigan lohkon kaksi parasta ja isännät pääsevät suoraan. Muu alue pelaa tämän karsintakierroksen viimeisistä paikoista: $count.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Alkua edeltänyt Kansojen cup, A-liigan lopputaulukko (kunkin lohkon kaksi parasta pääsivät puolivälieriin):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation pääsi alkua edeltäneen Kansojen cupin A-liigan puolivälieriin: suoraan mukana, ei karsintaotteluita.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation sijoittui viimeisimmässä Kansojen cupissa A-liigan lohkonsa kahden parhaan joukkoon: suoraan mukana, ei karsintaotteluita.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation pelaa tämän karsintakierroksen yhdestä viimeisistä paikoista.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Turnauksen $cup $year kenttä tulee edellisestä Kansojen cupista, ennen pelin alkua pelatusta painoksesta: A-liigan puolivälieräjoukkueet ja isännät pääsevät suoraan, ja muu alue pelaa syyskuusta maaliskuuhun karsintakierroksen viimeisistä paikoista: $count. $nation pääsi noihin puolivälieriin ja on mukana ilman karsintaotteluita. Syksyn $ncYear Kansojen cup täyttää seuraavat painokset.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Turnauksen $cup $year kenttä tulee edellisestä Kansojen cupista, ennen pelin alkua pelatusta painoksesta: A-liigan puolivälieräjoukkueet ja isännät pääsevät suoraan, ja muu alue pelaa syyskuusta maaliskuuhun karsintakierroksen viimeisistä paikoista: $count. $nation ei päässyt noihin puolivälieriin: se pelaa karsintakierroksen syyskuusta alkaen, koti- ja vierasotteluin, yhdestä viimeisistä paikoista. Syksyn $ncYear Kansojen cup täyttää seuraavat painokset.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Turnauksen $cup $year kenttä tulee edellisestä Kansojen cupista, ennen pelin alkua pelatusta painoksesta: A-liigan puolivälieräjoukkueet ja isännät pääsevät suoraan, ja muu alue pelaa syyskuusta maaliskuuhun karsintakierroksen viimeisistä paikoista: $count. $nation jää karsintakierroksen kentän ulkopuolelle eikä sillä ole paikkaa tässä painoksessa. Syksyn $ncYear Kansojen cup täyttää seuraavan turnauksen $cup: siellä paikka voitetaan.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Aasiassa karsinnan $world kaksi ensimmäistä kierrosta ovat myös karsintaa turnaukseen $cup. Toisen kierroksen lohkojen kaksi parasta pääsevät turnaukseen $cup; muut jatkavat sen omalla viimeisellä kierroksella.';
   }

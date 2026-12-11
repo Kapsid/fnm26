@@ -22764,6 +22764,69 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'Peserta $cup berasal dari Piala Bangsa-Bangsa sebelumnya, edisi yang dimainkan sebelum permainan dimulai: perempat finalis Liga A (dua teratas tiap grup) dan tuan rumah langsung lolos. Sisa kawasan memainkan babak kualifikasi ini untuk tempat terakhir: $count.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'Peserta $cup berasal dari Piala Bangsa-Bangsa terakhir: dua teratas tiap grup Liga A dan tuan rumah langsung lolos. Sisa kawasan memainkan babak kualifikasi ini untuk tempat terakhir: $count.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Piala Bangsa-Bangsa sebelum mulai, klasemen akhir Liga A (dua teratas tiap grup mencapai perempat final):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation mencapai perempat final Liga A di Piala Bangsa-Bangsa sebelum mulai: langsung lolos, tanpa laga kualifikasi.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation finis di dua teratas grupnya di Liga A pada Piala Bangsa-Bangsa terakhir: langsung lolos, tanpa laga kualifikasi.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation memainkan babak kualifikasi ini untuk salah satu tempat terakhir.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Peserta $cup $year berasal dari Piala Bangsa-Bangsa sebelumnya, edisi yang dimainkan sebelum permainan dimulai: perempat finalis Liga A dan tuan rumah langsung lolos, dan sisa kawasan memainkan babak kualifikasi dari September sampai Maret untuk tempat terakhir: $count. $nation mencapai perempat final itu dan lolos, tanpa laga kualifikasi. Piala Bangsa-Bangsa musim gugur $ncYear mengisi edisi berikutnya.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Peserta $cup $year berasal dari Piala Bangsa-Bangsa sebelumnya, edisi yang dimainkan sebelum permainan dimulai: perempat finalis Liga A dan tuan rumah langsung lolos, dan sisa kawasan memainkan babak kualifikasi dari September sampai Maret untuk tempat terakhir: $count. $nation tidak mencapai perempat final itu: tim ini memainkan babak kualifikasi mulai September, kandang dan tandang, untuk salah satu tempat terakhir. Piala Bangsa-Bangsa musim gugur $ncYear mengisi edisi berikutnya.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Peserta $cup $year berasal dari Piala Bangsa-Bangsa sebelumnya, edisi yang dimainkan sebelum permainan dimulai: perempat finalis Liga A dan tuan rumah langsung lolos, dan sisa kawasan memainkan babak kualifikasi dari September sampai Maret untuk tempat terakhir: $count. $nation berada di bawah peserta babak kualifikasi dan tidak punya tempat di edisi ini. Piala Bangsa-Bangsa musim gugur $ncYear mengisi $cup berikutnya: di sanalah tempatnya direbut.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Di Asia, dua babak pertama kualifikasi $world juga merupakan kualifikasi $cup. Dua teratas tiap grup babak kedua lolos ke $cup; sisanya berlanjut di babak terakhirnya sendiri.';
   }

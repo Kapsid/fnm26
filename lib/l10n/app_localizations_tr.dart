@@ -22769,6 +22769,69 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return '$cup kadrosu önceki Uluslar Kupası\'ndan, oyunun başlangıcından önce oynanan turnuvadan gelir: A Ligi çeyrek finalistleri (her grubun ilk ikisi) ve ev sahipleri doğrudan katılır. Bölgenin geri kalanı son yerler için bu eleme turunu oynar: $count.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return '$cup kadrosu son Uluslar Kupası\'ndan gelir: A Ligi\'nde her grubun ilk ikisi ve ev sahipleri doğrudan katılır. Bölgenin geri kalanı son yerler için bu eleme turunu oynar: $count.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Başlangıç öncesi Uluslar Kupası, A Ligi final sıralaması (her grubun ilk ikisi çeyrek finale çıktı):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation, başlangıç öncesi Uluslar Kupası\'nda A Ligi çeyrek finaline çıktı: doğrudan turnuvada, oynanacak eleme maçı yok.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation, son Uluslar Kupası\'nda A Ligi grubunu ilk iki sırada bitirdi: doğrudan turnuvada, oynanacak eleme maçı yok.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation son yerlerden biri için bu eleme turunu oynuyor.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return '$cup $year kadrosu önceki Uluslar Kupası\'ndan, oyunun başlangıcından önce oynanan turnuvadan gelir: A Ligi çeyrek finalistleri ve ev sahipleri doğrudan katılır, bölgenin geri kalanı ise eylülden marta kadar son yerler için bir eleme turu oynar: $count. $nation o çeyrek finale çıktı ve eleme maçı oynamadan turnuvada. $ncYear sonbaharındaki Uluslar Kupası sonraki turnuvaları belirler.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return '$cup $year kadrosu önceki Uluslar Kupası\'ndan, oyunun başlangıcından önce oynanan turnuvadan gelir: A Ligi çeyrek finalistleri ve ev sahipleri doğrudan katılır, bölgenin geri kalanı ise eylülden marta kadar son yerler için bir eleme turu oynar: $count. $nation o çeyrek finale çıkamadı: eylülden itibaren iç saha ve deplasmanda, son yerlerden biri için eleme turunu oynuyor. $ncYear sonbaharındaki Uluslar Kupası sonraki turnuvaları belirler.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return '$cup $year kadrosu önceki Uluslar Kupası\'ndan, oyunun başlangıcından önce oynanan turnuvadan gelir: A Ligi çeyrek finalistleri ve ev sahipleri doğrudan katılır, bölgenin geri kalanı ise eylülden marta kadar son yerler için bir eleme turu oynar: $count. $nation eleme turu kadrosunun altında kaldı ve bu turnuvada yeri yok. $ncYear sonbaharındaki Uluslar Kupası bir sonraki $cup kadrosunu belirler: yer orada kazanılır.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Asya\'da $world elemelerinin ilk iki turu aynı zamanda $cup elemesidir. İkinci turdaki her grubun ilk ikisi $cup turnuvasına gider; diğerleri onun kendi son turunda devam eder.';
   }

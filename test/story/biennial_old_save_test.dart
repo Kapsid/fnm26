@@ -17,6 +17,8 @@ import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
+import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
     show kMatchViewModePrefsKey;
@@ -136,18 +138,41 @@ void main() {
       isFalse,
     );
 
-    // North America's first edition: its preliminary round (four groups of
-    // four) drawn with the cycle; Africa's first qualifying, twelve groups.
+    // North America's first edition: filled from the Nations Cup the
+    // closing cycle played, its League A kept at the rollover. Its
+    // quarter-finalists (the top two of each group) and the hosts straight
+    // in, the next twenty-four in a qualifying round (six groups of four)
+    // drawn with the cycle; Africa's first qualifying, twelve groups.
+    final prevA = await CareerService.naPreviousLeagueA(comp, id, next);
+    expect(prevA, isNotNull);
+    final qf = ContinentalBiennial.naQuarterFinalists(prevA!);
+    expect(qf, hasLength(8));
     final na = await comp.tournamentGroupTables(
       id,
       CompetitionKind.continentalQualifying,
       confederation: Confederation.northAmerica,
       edition: 0,
     );
-    expect(na, hasLength(4));
+    expect(na, hasLength(ContinentalBiennial.naQualifyingGroups));
     for (final g in na) {
       expect(g.standings, hasLength(4));
+      expect(
+        g.standings.map((s) => s.nationId).toSet().intersection(qf.toSet()),
+        isEmpty,
+      );
     }
+    final naHosts = WorldCupHosts.continentalHostsFor(
+      confederation: Confederation.northAmerica,
+      cycle: next,
+      seed: (await c.read(careerRepositoryProvider).byId(id))!.rngSeed,
+      nations: await c.read(nationRepositoryProvider).forCareer(id),
+    );
+    // Few straight in: the quarter-finalists and the hosts, far fewer
+    // than the qualifying round holds.
+    expect(
+      {...naHosts, ...qf}.length,
+      lessThanOrEqualTo(8 + naHosts.length),
+    );
     final af = await comp.tournamentGroupTables(
       id,
       CompetitionKind.continentalQualifying,

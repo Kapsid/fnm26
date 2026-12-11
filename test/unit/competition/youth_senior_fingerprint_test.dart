@@ -85,7 +85,14 @@ import '../../helpers/test_database.dart';
 /// follows from it) can differ. Youth on, off, with coaches and reports,
 /// and with youth injuries carrying over still agree on the new value.
 /// Before it, both were 102379_62293bda660bd465.
-const String kSeniorCycleFingerprint = '102365_2050f31efba7b008';
+///
+/// Both re-pinned again on 2026-12-11 for North America's first
+/// championship of a cycle filled from the previous Nations Cup (its League
+/// A quarter-finalists and the hosts straight in, a qualifying round of six
+/// groups of four for the rest, see `ContinentalBiennial`): more qualifying
+/// matches are played and the finals' field differs. Before it, both were
+/// 102365_2050f31efba7b008.
+const String kSeniorCycleFingerprint = '103226_56a7fee6bb2ffa71';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -101,7 +108,7 @@ const String kSeniorCycleFingerprint = '102365_2050f31efba7b008';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '102365_2050f31efba7b008';
+    '103226_56a7fee6bb2ffa71';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

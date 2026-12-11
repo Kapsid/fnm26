@@ -23249,6 +23249,69 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'Pole turnaje $cup vychází z předchozího Poháru národů, ročníku odehraného před začátkem hry: čtvrtfinalisté ligy A (první dva z každé skupiny) a pořadatelé postupují přímo. Zbytek regionu hraje tohle kvalifikační kolo o poslední místa: $count.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'Pole turnaje $cup vychází z posledního Poháru národů: první dva z každé skupiny ligy A a pořadatelé postupují přímo. Zbytek regionu hraje tohle kvalifikační kolo o poslední místa: $count.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Pohár národů před startem, konečné pořadí ligy A (první dva z každé skupiny prošli do čtvrtfinále):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation došel do čtvrtfinále ligy A Poháru národů před startem: postupuje přímo, bez kvalifikačního zápasu.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation skončil v posledním Poháru národů mezi prvními dvěma ve své skupině ligy A: postupuje přímo, bez kvalifikačního zápasu.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation hraje toto kvalifikační kolo o jedno z posledních míst.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Pole turnaje $cup $year vychází z předchozího Poháru národů, ročníku odehraného před začátkem hry: čtvrtfinalisté ligy A a pořadatelé postupují přímo a zbytek regionu hraje od září do března kvalifikační kolo o poslední místa: $count. $nation do tohoto čtvrtfinále došel a je v turnaji, bez kvalifikačního zápasu. Další ročníky obsadí Pohár národů na podzim $ncYear.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Pole turnaje $cup $year vychází z předchozího Poháru národů, ročníku odehraného před začátkem hry: čtvrtfinalisté ligy A a pořadatelé postupují přímo a zbytek regionu hraje od září do března kvalifikační kolo o poslední místa: $count. $nation do tohoto čtvrtfinále nedošel: od září hraje kvalifikační kolo doma a venku o jedno z posledních míst. Další ročníky obsadí Pohár národů na podzim $ncYear.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Pole turnaje $cup $year vychází z předchozího Poháru národů, ročníku odehraného před začátkem hry: čtvrtfinalisté ligy A a pořadatelé postupují přímo a zbytek regionu hraje od září do března kvalifikační kolo o poslední místa: $count. $nation je pod polem kvalifikačního kola a v tomto ročníku nemá místo. Další turnaj $cup obsadí Pohár národů na podzim $ncYear: tam se o místo hraje.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'V Asii jsou první dvě kola kvalifikace na $world zároveň kvalifikací na $cup. První dva z každé skupiny druhého kola postupují na $cup; ostatní hrají dál v jejím vlastním posledním kole.';
   }

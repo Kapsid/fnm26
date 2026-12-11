@@ -22841,6 +22841,69 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'ترکیب $cup از جام ملت‌های پیشین می‌آید، دوره‌ای که پیش از آغاز بازی برگزار شد: یک‌چهارم‌نهایی‌های لیگ A (دو تیم اول هر گروه) و میزبانان مستقیم راه می‌یابند. بقیه منطقه این دور مقدماتی را برای آخرین سهمیه‌ها بازی می‌کنند: $count.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'ترکیب $cup از آخرین جام ملت‌ها می‌آید: دو تیم اول هر گروه لیگ A و میزبانان مستقیم راه می‌یابند. بقیه منطقه این دور مقدماتی را برای آخرین سهمیه‌ها بازی می‌کنند: $count.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'جام ملت‌های پیش از شروع، رده‌بندی نهایی لیگ A (دو تیم اول هر گروه به یک‌چهارم نهایی رسیدند):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation در جام ملت‌های پیش از شروع به یک‌چهارم نهایی لیگ A رسید: مستقیم راه یافته است، بی هیچ بازی مقدماتی.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation در آخرین جام ملت‌ها جزو دو تیم اول گروهش در لیگ A شد: مستقیم راه یافته است، بی هیچ بازی مقدماتی.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation این دور مقدماتی را برای یکی از آخرین سهمیه‌ها بازی می‌کند.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'ترکیب $cup $year از جام ملت‌های پیشین می‌آید، دوره‌ای که پیش از آغاز بازی برگزار شد: یک‌چهارم‌نهایی‌های لیگ A و میزبانان مستقیم راه می‌یابند و بقیه منطقه از سپتامبر تا مارس یک دور مقدماتی برای آخرین سهمیه‌ها بازی می‌کنند: $count. $nation به آن یک‌چهارم نهایی رسید و راه یافته است، بی هیچ بازی مقدماتی. جام ملت‌های پاییز $ncYear دوره‌های بعدی را پر می‌کند.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'ترکیب $cup $year از جام ملت‌های پیشین می‌آید، دوره‌ای که پیش از آغاز بازی برگزار شد: یک‌چهارم‌نهایی‌های لیگ A و میزبانان مستقیم راه می‌یابند و بقیه منطقه از سپتامبر تا مارس یک دور مقدماتی برای آخرین سهمیه‌ها بازی می‌کنند: $count. $nation به آن یک‌چهارم نهایی نرسید: از سپتامبر دور مقدماتی را رفت و برگشت برای یکی از آخرین سهمیه‌ها بازی می‌کند. جام ملت‌های پاییز $ncYear دوره‌های بعدی را پر می‌کند.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'ترکیب $cup $year از جام ملت‌های پیشین می‌آید، دوره‌ای که پیش از آغاز بازی برگزار شد: یک‌چهارم‌نهایی‌های لیگ A و میزبانان مستقیم راه می‌یابند و بقیه منطقه از سپتامبر تا مارس یک دور مقدماتی برای آخرین سهمیه‌ها بازی می‌کنند: $count. $nation پایین‌تر از ترکیب دور مقدماتی است و در این دوره جایی ندارد. جام ملت‌های پاییز $ncYear دوره بعدی $cup را پر می‌کند: جایگاهش آنجا به دست می‌آید.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'در آسیا دو دور نخست مقدماتی $world مقدماتی $cup هم هست. دو تیم اول هر گروه دور دوم به $cup می‌روند؛ بقیه در دور پایانی خود آن ادامه می‌دهند.';
   }

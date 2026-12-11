@@ -22863,6 +22863,69 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'Feltet til $cup kommer fra den forrige Nations Cup, udgaven spillet før spillets start: kvartfinalisterne fra Liga A (de to bedste i hver gruppe) og værterne går direkte videre. Resten af regionen spiller denne kvalifikationsrunde om de sidste $count pladser.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'Feltet til $cup kommer fra den seneste Nations Cup: de to bedste i hver gruppe i Liga A og værterne går direkte videre. Resten af regionen spiller denne kvalifikationsrunde om de sidste $count pladser.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Nations Cup før starten, slutstilling i Liga A (de to bedste i hver gruppe nåede kvartfinalerne):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation nåede kvartfinalerne i Liga A i Nations Cuppen før starten: direkte med, ingen kvalifikationskamp at spille.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation sluttede blandt de to bedste i sin gruppe i Liga A ved den seneste Nations Cup: direkte med, ingen kvalifikationskamp at spille.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation spiller denne kvalifikationsrunde om en af de sidste pladser.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Feltet til $cup $year kommer fra den forrige Nations Cup, udgaven spillet før spillets start: kvartfinalisterne fra Liga A og værterne går direkte videre, og resten af regionen spiller en kvalifikationsrunde fra september til marts om de sidste $count pladser. $nation nåede de kvartfinaler og er med uden en kvalifikationskamp at spille. Nations Cuppen i efteråret $ncYear fylder de næste udgaver.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Feltet til $cup $year kommer fra den forrige Nations Cup, udgaven spillet før spillets start: kvartfinalisterne fra Liga A og værterne går direkte videre, og resten af regionen spiller en kvalifikationsrunde fra september til marts om de sidste $count pladser. $nation nåede ikke de kvartfinaler: holdet spiller kvalifikationsrunden fra september, hjemme og ude, om en af de sidste pladser. Nations Cuppen i efteråret $ncYear fylder de næste udgaver.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Feltet til $cup $year kommer fra den forrige Nations Cup, udgaven spillet før spillets start: kvartfinalisterne fra Liga A og værterne går direkte videre, og resten af regionen spiller en kvalifikationsrunde fra september til marts om de sidste $count pladser. $nation ligger under kvalifikationsrundens felt og har ingen plads i denne udgave. Nations Cuppen i efteråret $ncYear fylder den næste $cup: det er dér, pladsen vindes.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'I Asien tæller de to første runder af kvalifikationen til $world også som kvalifikation til $cup. De to bedste i hver gruppe i anden runde går til $cup; resten spiller videre i dens egen sidste runde.';
   }

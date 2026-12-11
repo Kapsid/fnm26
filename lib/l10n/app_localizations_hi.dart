@@ -22758,6 +22758,69 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return '$cup की टीमें पिछले नेशंस कप से तय होती हैं, जो खेल शुरू होने से पहले खेला गया संस्करण था: लीग A के क्वार्टर-फ़ाइनलिस्ट (हर ग्रुप की शीर्ष दो टीमें) और मेज़बान सीधे जाते हैं। क्षेत्र की बाक़ी टीमें आख़िरी स्थानों के लिए यह क्वालीफ़ाइंग दौर खेलती हैं: $count।';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return '$cup की टीमें पिछले नेशंस कप से तय होती हैं: लीग A के हर ग्रुप की शीर्ष दो टीमें और मेज़बान सीधे जाते हैं। क्षेत्र की बाक़ी टीमें आख़िरी स्थानों के लिए यह क्वालीफ़ाइंग दौर खेलती हैं: $count।';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'शुरुआत से पहले का नेशंस कप, लीग A की अंतिम तालिका (हर ग्रुप की शीर्ष दो टीमें क्वार्टर-फ़ाइनल में पहुँचीं):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation शुरुआत से पहले के नेशंस कप में लीग A के क्वार्टर-फ़ाइनल तक पहुँचा: सीधे अंदर, कोई क्वालीफ़ाइंग मैच नहीं।';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation पिछले नेशंस कप में लीग A के अपने ग्रुप में शीर्ष दो में रहा: सीधे अंदर, कोई क्वालीफ़ाइंग मैच नहीं।';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation आख़िरी स्थानों में से एक के लिए यह क्वालीफ़ाइंग दौर खेलता है।';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return '$cup $year की टीमें पिछले नेशंस कप से तय होती हैं, जो खेल शुरू होने से पहले खेला गया संस्करण था: लीग A के क्वार्टर-फ़ाइनलिस्ट और मेज़बान सीधे जाते हैं, और क्षेत्र की बाक़ी टीमें सितंबर से मार्च तक आख़िरी स्थानों के लिए क्वालीफ़ाइंग दौर खेलती हैं: $count। $nation उन क्वार्टर-फ़ाइनल तक पहुँचा और अंदर है, कोई क्वालीफ़ाइंग मैच नहीं। $ncYear की शरद ऋतु का नेशंस कप अगले संस्करण भरता है।';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return '$cup $year की टीमें पिछले नेशंस कप से तय होती हैं, जो खेल शुरू होने से पहले खेला गया संस्करण था: लीग A के क्वार्टर-फ़ाइनलिस्ट और मेज़बान सीधे जाते हैं, और क्षेत्र की बाक़ी टीमें सितंबर से मार्च तक आख़िरी स्थानों के लिए क्वालीफ़ाइंग दौर खेलती हैं: $count। $nation उन क्वार्टर-फ़ाइनल तक नहीं पहुँचा: वह सितंबर से घर और बाहर, आख़िरी स्थानों में से एक के लिए क्वालीफ़ाइंग दौर खेलता है। $ncYear की शरद ऋतु का नेशंस कप अगले संस्करण भरता है।';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return '$cup $year की टीमें पिछले नेशंस कप से तय होती हैं, जो खेल शुरू होने से पहले खेला गया संस्करण था: लीग A के क्वार्टर-फ़ाइनलिस्ट और मेज़बान सीधे जाते हैं, और क्षेत्र की बाक़ी टीमें सितंबर से मार्च तक आख़िरी स्थानों के लिए क्वालीफ़ाइंग दौर खेलती हैं: $count। $nation क्वालीफ़ाइंग दौर की टीमों से नीचे है और इस संस्करण में उसकी कोई जगह नहीं। $ncYear की शरद ऋतु का नेशंस कप अगला $cup भरता है: वहीं उसकी जगह जीती जाती है।';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'एशिया में $world क्वालिफ़ाइंग के पहले दो दौर $cup क्वालिफ़ाइंग भी हैं। दूसरे दौर के हर समूह की शीर्ष दो टीमें $cup में जाती हैं; बाक़ी उसके अपने अंतिम दौर में खेलती हैं।';
   }

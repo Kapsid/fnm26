@@ -23212,6 +23212,69 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'Sastav natjecanja $cup dolazi iz prethodnog Kupa nacija, izdanja odigranog prije početka igre: četvrtfinalisti Lige A (prva dva iz svake skupine) i domaćini idu izravno. Ostatak regije igra ovo kvalifikacijsko kolo za posljednja mjesta: $count.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'Sastav natjecanja $cup dolazi iz posljednjeg Kupa nacija: prva dva iz svake skupine Lige A i domaćini idu izravno. Ostatak regije igra ovo kvalifikacijsko kolo za posljednja mjesta: $count.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Kup nacija prije starta, konačni poredak Lige A (prva dva iz svake skupine stigla su do četvrtfinala):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation je stigao do četvrtfinala Lige A u Kupu nacija prije starta: ide izravno, bez kvalifikacijskih utakmica.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation je u posljednjem Kupu nacija završio među prva dva u svojoj skupini Lige A: ide izravno, bez kvalifikacijskih utakmica.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation igra ovo kvalifikacijsko kolo za jedno od posljednjih mjesta.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Sastav natjecanja $cup $year dolazi iz prethodnog Kupa nacija, izdanja odigranog prije početka igre: četvrtfinalisti Lige A i domaćini idu izravno, a ostatak regije od rujna do ožujka igra kvalifikacijsko kolo za posljednja mjesta: $count. $nation je stigao do tog četvrtfinala i unutra je, bez kvalifikacijskih utakmica. Kup nacija u jesen $ncYear popunjava sljedeća izdanja.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Sastav natjecanja $cup $year dolazi iz prethodnog Kupa nacija, izdanja odigranog prije početka igre: četvrtfinalisti Lige A i domaćini idu izravno, a ostatak regije od rujna do ožujka igra kvalifikacijsko kolo za posljednja mjesta: $count. $nation nije stigao do tog četvrtfinala: od rujna igra kvalifikacijsko kolo, kod kuće i u gostima, za jedno od posljednjih mjesta. Kup nacija u jesen $ncYear popunjava sljedeća izdanja.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Sastav natjecanja $cup $year dolazi iz prethodnog Kupa nacija, izdanja odigranog prije početka igre: četvrtfinalisti Lige A i domaćini idu izravno, a ostatak regije od rujna do ožujka igra kvalifikacijsko kolo za posljednja mjesta: $count. $nation je ispod sastava kvalifikacijskog kola i nema mjesta u ovom izdanju. Kup nacija u jesen $ncYear popunjava sljedeće natjecanje $cup: ondje se osvaja mjesto.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'U Aziji su prva dva kola kvalifikacija za $world ujedno i kvalifikacije za $cup. Prve dvije momčadi svake skupine drugog kola idu na $cup; ostale igraju dalje u njegovom posljednjem kolu.';
   }

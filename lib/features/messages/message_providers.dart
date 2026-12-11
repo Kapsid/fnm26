@@ -224,12 +224,43 @@ class MessageService {
               .read(careerRepositoryProvider)
               .nationsCupTiers(careerId),
         );
-        final body = switch (entry) {
-          NaEntry.direct => MsgKey.msgNaEntryBodyDirect,
-          NaEntry.prelim => MsgKey.msgNaEntryBodyPrelim,
-          NaEntry.none => MsgKey.msgNaEntryBodyOut,
-          NaEntry.host || null => null,
-        };
+        // Filled from the pre-start Nations Cup (a save drawn under the
+        // older rule keeps the older words).
+        final prevA = await CareerService.naPreviousLeagueA(
+          comp,
+          careerId,
+          cycle,
+        );
+        final body = prevA != null
+            ? switch (entry) {
+                NaEntry.direct => MsgKey.msgNaEntryBodyQf,
+                NaEntry.prelim => MsgKey.msgNaEntryBodyQual,
+                NaEntry.none => MsgKey.msgNaEntryBodyNoPlace,
+                NaEntry.host || null => null,
+              }
+            : switch (entry) {
+                NaEntry.direct => MsgKey.msgNaEntryBodyDirect,
+                NaEntry.prelim => MsgKey.msgNaEntryBodyPrelim,
+                NaEntry.none => MsgKey.msgNaEntryBodyOut,
+                NaEntry.host || null => null,
+              };
+        final hostIds = WorldCupHosts.continentalHostsFor(
+          confederation: Confederation.northAmerica,
+          cycle: cycle,
+          seed: career.rngSeed,
+          nations: nationList,
+        );
+        final berths = prevA == null
+            ? ContinentalBiennial.naPrelimBerths
+            : ContinentalBiennial.naBerths(
+                ContinentalCups
+                    .byConfederation[Confederation.northAmerica]!
+                    .size,
+                {
+                  ...hostIds,
+                  ...ContinentalBiennial.naQuarterFinalists(prevA),
+                }.length,
+              );
         if (body != null) {
           drafts.add(
             _Draft(
@@ -246,6 +277,7 @@ class MessageService {
                   Calendar2.firstEdition,
                   calendar2: true,
                 ),
+                berths,
               ]),
               cycleStartYear,
               0,

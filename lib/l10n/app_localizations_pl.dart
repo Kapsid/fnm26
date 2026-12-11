@@ -23075,6 +23075,69 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'Skład turnieju $cup pochodzi z poprzedniego Pucharu Narodów, edycji rozegranej przed startem gry: ćwierćfinaliści Ligi A (dwie najlepsze drużyny każdej grupy) i gospodarze awansują bezpośrednio. Reszta regionu gra tę rundę kwalifikacyjną o ostatnie miejsca: $count.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'Skład turnieju $cup pochodzi z ostatniego Pucharu Narodów: dwie najlepsze drużyny każdej grupy Ligi A i gospodarze awansują bezpośrednio. Reszta regionu gra tę rundę kwalifikacyjną o ostatnie miejsca: $count.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Puchar Narodów sprzed startu, końcowa tabela Ligi A (dwie najlepsze drużyny każdej grupy doszły do ćwierćfinału):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation doszła do ćwierćfinału Ligi A w Pucharze Narodów sprzed startu: awans bezpośredni, bez meczów kwalifikacyjnych.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation skończyła w ostatnim Pucharze Narodów w pierwszej dwójce swojej grupy Ligi A: awans bezpośredni, bez meczów kwalifikacyjnych.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation gra w tej rundzie kwalifikacyjnej o jedno z ostatnich miejsc.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Skład turnieju $cup $year pochodzi z poprzedniego Pucharu Narodów, edycji rozegranej przed startem gry: ćwierćfinaliści Ligi A i gospodarze awansują bezpośrednio, a reszta regionu od września do marca gra rundę kwalifikacyjną o ostatnie miejsca: $count. $nation doszła do tego ćwierćfinału i ma awans, bez meczów kwalifikacyjnych. Puchar Narodów jesienią $ncYear obsadza kolejne edycje.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Skład turnieju $cup $year pochodzi z poprzedniego Pucharu Narodów, edycji rozegranej przed startem gry: ćwierćfinaliści Ligi A i gospodarze awansują bezpośrednio, a reszta regionu od września do marca gra rundę kwalifikacyjną o ostatnie miejsca: $count. $nation nie doszła do tego ćwierćfinału: od września gra rundę kwalifikacyjną, u siebie i na wyjeździe, o jedno z ostatnich miejsc. Puchar Narodów jesienią $ncYear obsadza kolejne edycje.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Skład turnieju $cup $year pochodzi z poprzedniego Pucharu Narodów, edycji rozegranej przed startem gry: ćwierćfinaliści Ligi A i gospodarze awansują bezpośrednio, a reszta regionu od września do marca gra rundę kwalifikacyjną o ostatnie miejsca: $count. $nation jest poniżej składu rundy kwalifikacyjnej i nie ma miejsca w tej edycji. Puchar Narodów jesienią $ncYear obsadza kolejny turniej $cup: tam wywalcza się miejsce.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'W Azji dwie pierwsze rundy eliminacji do turnieju $world są zarazem eliminacjami do turnieju $cup. Dwie najlepsze drużyny z każdej grupy drugiej rundy awansują na $cup; reszta gra dalej w jego własnej ostatniej rundzie.';
   }

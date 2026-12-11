@@ -22895,6 +22895,69 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'The $cup\'s field comes from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists (the top two of each group) and the hosts go straight in. The rest of the region plays this qualifying round for the last $count places.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'The $cup\'s field comes from the last Nations Cup: the top two of each League A group and the hosts go straight in. The rest of the region plays this qualifying round for the last $count places.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Pre-start Nations Cup, League A final standings (the top two of each group reached the quarter-finals):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation reached the League A quarter-finals of the pre-start Nations Cup: straight in, no qualifying match to play.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation finished in the top two of its League A group at the last Nations Cup: straight in, no qualifying match to play.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation plays this qualifying round for one of the last places.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'The $cup $year is filled from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists and the hosts go straight in, and the rest of the region plays a qualifying round from September to March for the last $count places. $nation reached those quarter-finals and is in, with no qualifying match to play. The Nations Cup of autumn $ncYear fills the next editions.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'The $cup $year is filled from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists and the hosts go straight in, and the rest of the region plays a qualifying round from September to March for the last $count places. $nation did not reach those quarter-finals: it plays the qualifying round from September, home and away, for one of the last places. The Nations Cup of autumn $ncYear fills the next editions.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'The $cup $year is filled from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists and the hosts go straight in, and the rest of the region plays a qualifying round from September to March for the last $count places. $nation is below the qualifying round\'s field and has no place in this edition. The Nations Cup of autumn $ncYear fills the next $cup: that is where its place is won.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'In Asia the first two rounds of $world qualifying are $cup qualifying too. The top two of each second-round group go through to the $cup; the rest play on in its own last round.';
   }

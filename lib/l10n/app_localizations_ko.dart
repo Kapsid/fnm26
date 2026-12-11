@@ -22125,6 +22125,69 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return '$cup의 출전국은 이전 네이션스컵, 즉 게임 시작 전에 열린 대회에서 정해집니다. 리그 A 8강 진출국(각 조 상위 2개국)과 개최국이 바로 진출합니다. 지역의 나머지 국가는 남은 $count장의 티켓을 두고 이 예선 라운드를 치릅니다.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return '$cup의 출전국은 직전 네이션스컵에서 정해집니다. 리그 A 각 조 상위 2개국과 개최국이 바로 진출합니다. 지역의 나머지 국가는 남은 $count장의 티켓을 두고 이 예선 라운드를 치릅니다.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return '시작 전 네이션스컵, 리그 A 최종 순위(각 조 상위 2개국이 8강 진출):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation은(는) 시작 전 네이션스컵에서 리그 A 8강에 올랐습니다. 바로 진출하며 치를 예선 경기는 없습니다.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation은(는) 직전 네이션스컵 리그 A 조별리그에서 상위 2위 안에 들었습니다. 바로 진출하며 치를 예선 경기는 없습니다.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation은(는) 남은 티켓 중 하나를 두고 이 예선 라운드를 치릅니다.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return '$cup $year의 출전국은 이전 네이션스컵, 즉 게임 시작 전에 열린 대회에서 정해집니다. 리그 A 8강 진출국과 개최국이 바로 진출하고, 지역의 나머지 국가는 9월부터 3월까지 남은 $count장의 티켓을 두고 예선 라운드를 치릅니다. $nation은(는) 그 8강에 올랐기에 예선 없이 진출합니다. $ncYear년 가을 네이션스컵이 다음 대회들의 출전국을 정합니다.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return '$cup $year의 출전국은 이전 네이션스컵, 즉 게임 시작 전에 열린 대회에서 정해집니다. 리그 A 8강 진출국과 개최국이 바로 진출하고, 지역의 나머지 국가는 9월부터 3월까지 남은 $count장의 티켓을 두고 예선 라운드를 치릅니다. $nation은(는) 그 8강에 오르지 못했습니다. 9월부터 홈 앤드 어웨이로 예선 라운드를 치러 남은 티켓 중 하나를 노립니다. $ncYear년 가을 네이션스컵이 다음 대회들의 출전국을 정합니다.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return '$cup $year의 출전국은 이전 네이션스컵, 즉 게임 시작 전에 열린 대회에서 정해집니다. 리그 A 8강 진출국과 개최국이 바로 진출하고, 지역의 나머지 국가는 9월부터 3월까지 남은 $count장의 티켓을 두고 예선 라운드를 치릅니다. $nation은(는) 예선 라운드 출전국에도 들지 못해 이번 대회에 자리가 없습니다. $ncYear년 가을 네이션스컵이 다음 $cup의 출전국을 정하며, 그곳에서 자리를 따내야 합니다.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return '아시아에서는 $world 예선의 첫 두 라운드가 $cup 예선을 겸합니다. 2차 예선 각 조 상위 두 팀이 $cup에 진출하고, 나머지는 대회 자체 최종 라운드에서 경쟁합니다.';
   }

@@ -23026,6 +23026,69 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'Das Feld der $cup kommt aus dem vorigen Nations Cup, der Ausgabe vor dem Spielstart: Die Viertelfinalisten der Liga A (die ersten zwei jeder Gruppe) und die Gastgeber sind direkt dabei. Der Rest der Region spielt diese Qualifikationsrunde um die letzten $count Plätze.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'Das Feld der $cup kommt aus dem letzten Nations Cup: Die ersten zwei jeder Gruppe der Liga A und die Gastgeber sind direkt dabei. Der Rest der Region spielt diese Qualifikationsrunde um die letzten $count Plätze.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Nations Cup vor dem Start, Abschlusstabelle der Liga A (die ersten zwei jeder Gruppe erreichten das Viertelfinale):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation erreichte im Nations Cup vor dem Start das Viertelfinale der Liga A: direkt dabei, kein Qualifikationsspiel zu bestreiten.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation wurde im letzten Nations Cup Erster oder Zweiter seiner Gruppe der Liga A: direkt dabei, kein Qualifikationsspiel zu bestreiten.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation spielt diese Qualifikationsrunde um einen der letzten Plätze.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Das Feld der $cup $year kommt aus dem vorigen Nations Cup, der Ausgabe vor dem Spielstart: Die Viertelfinalisten der Liga A und die Gastgeber sind direkt dabei, der Rest der Region spielt von September bis März eine Qualifikationsrunde um die letzten $count Plätze. $nation erreichte dieses Viertelfinale und ist dabei, ohne Qualifikationsspiel. Der Nations Cup im Herbst $ncYear füllt die nächsten Ausgaben.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Das Feld der $cup $year kommt aus dem vorigen Nations Cup, der Ausgabe vor dem Spielstart: Die Viertelfinalisten der Liga A und die Gastgeber sind direkt dabei, der Rest der Region spielt von September bis März eine Qualifikationsrunde um die letzten $count Plätze. $nation erreichte dieses Viertelfinale nicht: Ab September spielt es die Qualifikationsrunde, mit Hin- und Rückspiel, um einen der letzten Plätze. Der Nations Cup im Herbst $ncYear füllt die nächsten Ausgaben.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Das Feld der $cup $year kommt aus dem vorigen Nations Cup, der Ausgabe vor dem Spielstart: Die Viertelfinalisten der Liga A und die Gastgeber sind direkt dabei, der Rest der Region spielt von September bis März eine Qualifikationsrunde um die letzten $count Plätze. $nation steht unterhalb des Feldes der Qualifikationsrunde und hat in dieser Ausgabe keinen Platz. Der Nations Cup im Herbst $ncYear füllt die nächste $cup: Dort wird der Platz erspielt.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'In Asien sind die ersten beiden Runden der Qualifikation zur $world zugleich Qualifikation zur $cup. Die ersten zwei jeder Gruppe der zweiten Runde sind für die $cup qualifiziert; die übrigen spielen in deren eigener letzter Runde weiter.';
   }
