@@ -22705,6 +22705,69 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'Danh sách dự $cup lấy từ Cúp các Quốc gia trước đó, kỳ diễn ra trước khi trò chơi bắt đầu: các đội vào tứ kết League A (hai đội đầu mỗi bảng) và chủ nhà vào thẳng. Phần còn lại của khu vực đá vòng loại này để giành những suất cuối: $count.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'Danh sách dự $cup lấy từ Cúp các Quốc gia gần nhất: hai đội đầu mỗi bảng League A và chủ nhà vào thẳng. Phần còn lại của khu vực đá vòng loại này để giành những suất cuối: $count.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Cúp các Quốc gia trước khi bắt đầu, bảng xếp hạng cuối cùng League A (hai đội đầu mỗi bảng vào tứ kết):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation đã vào tứ kết League A ở Cúp các Quốc gia trước khi bắt đầu: vào thẳng, không có trận vòng loại nào.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation đứng trong hai đội đầu bảng League A ở Cúp các Quốc gia gần nhất: vào thẳng, không có trận vòng loại nào.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation đá vòng loại này để giành một trong những suất cuối.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Danh sách dự $cup $year lấy từ Cúp các Quốc gia trước đó, kỳ diễn ra trước khi trò chơi bắt đầu: các đội vào tứ kết League A và chủ nhà vào thẳng, còn phần còn lại của khu vực đá vòng loại từ tháng Chín đến tháng Ba để giành những suất cuối: $count. $nation đã vào tứ kết đó và có suất, không phải đá vòng loại. Cúp các Quốc gia mùa thu $ncYear sẽ quyết định các kỳ tiếp theo.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Danh sách dự $cup $year lấy từ Cúp các Quốc gia trước đó, kỳ diễn ra trước khi trò chơi bắt đầu: các đội vào tứ kết League A và chủ nhà vào thẳng, còn phần còn lại của khu vực đá vòng loại từ tháng Chín đến tháng Ba để giành những suất cuối: $count. $nation không vào được tứ kết đó: đội đá vòng loại từ tháng Chín, sân nhà và sân khách, để giành một trong những suất cuối. Cúp các Quốc gia mùa thu $ncYear sẽ quyết định các kỳ tiếp theo.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Danh sách dự $cup $year lấy từ Cúp các Quốc gia trước đó, kỳ diễn ra trước khi trò chơi bắt đầu: các đội vào tứ kết League A và chủ nhà vào thẳng, còn phần còn lại của khu vực đá vòng loại từ tháng Chín đến tháng Ba để giành những suất cuối: $count. $nation nằm dưới danh sách vòng loại và không có suất ở kỳ này. Cúp các Quốc gia mùa thu $ncYear quyết định $cup kế tiếp: suất được giành ở đó.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Ở châu Á, hai vòng đầu của vòng loại $world cũng là vòng loại $cup. Hai đội đầu mỗi bảng ở vòng hai giành vé dự $cup; các đội còn lại đá tiếp ở vòng cuối riêng của giải.';
   }

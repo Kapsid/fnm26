@@ -22837,6 +22837,69 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'Peserta $cup datang daripada Piala Negara-Negara sebelumnya, edisi yang dimainkan sebelum permainan bermula: suku akhir Liga A (dua teratas setiap kumpulan) dan tuan rumah terus layak. Selebihnya rantau ini bermain dalam pusingan kelayakan ini untuk tempat terakhir: $count.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'Peserta $cup datang daripada Piala Negara-Negara terakhir: dua teratas setiap kumpulan Liga A dan tuan rumah terus layak. Selebihnya rantau ini bermain dalam pusingan kelayakan ini untuk tempat terakhir: $count.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Piala Negara-Negara sebelum bermula, kedudukan akhir Liga A (dua teratas setiap kumpulan mara ke suku akhir):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation mara ke suku akhir Liga A dalam Piala Negara-Negara sebelum bermula: terus layak, tiada perlawanan kelayakan.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation menamatkan saingan dalam dua teratas kumpulannya di Liga A pada Piala Negara-Negara terakhir: terus layak, tiada perlawanan kelayakan.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation bermain dalam pusingan kelayakan ini untuk salah satu tempat terakhir.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Peserta $cup $year datang daripada Piala Negara-Negara sebelumnya, edisi yang dimainkan sebelum permainan bermula: pasukan suku akhir Liga A dan tuan rumah terus layak, dan selebihnya rantau ini bermain pusingan kelayakan dari September hingga Mac untuk tempat terakhir: $count. $nation mara ke suku akhir itu dan layak, tanpa perlawanan kelayakan. Piala Negara-Negara musim luruh $ncYear mengisi edisi seterusnya.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Peserta $cup $year datang daripada Piala Negara-Negara sebelumnya, edisi yang dimainkan sebelum permainan bermula: pasukan suku akhir Liga A dan tuan rumah terus layak, dan selebihnya rantau ini bermain pusingan kelayakan dari September hingga Mac untuk tempat terakhir: $count. $nation tidak mara ke suku akhir itu: pasukan ini bermain pusingan kelayakan dari September, di tempat sendiri dan di tempat lawan, untuk salah satu tempat terakhir. Piala Negara-Negara musim luruh $ncYear mengisi edisi seterusnya.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Peserta $cup $year datang daripada Piala Negara-Negara sebelumnya, edisi yang dimainkan sebelum permainan bermula: pasukan suku akhir Liga A dan tuan rumah terus layak, dan selebihnya rantau ini bermain pusingan kelayakan dari September hingga Mac untuk tempat terakhir: $count. $nation berada di bawah peserta pusingan kelayakan dan tiada tempat dalam edisi ini. Piala Negara-Negara musim luruh $ncYear mengisi $cup seterusnya: di situlah tempatnya dimenangi.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Di Asia, dua pusingan pertama kelayakan $world juga kelayakan $cup. Dua teratas setiap kumpulan pusingan kedua layak ke $cup; selebihnya meneruskan dalam pusingan terakhirnya sendiri.';
   }

@@ -22804,6 +22804,69 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'A(z) $cup mezőnye az előző Nemzetek Kupájából jön, a játék kezdete előtt lejátszott kiírásból: az A liga negyeddöntősei (minden csoport első kettője) és a házigazdák egyenesen bejutnak. A régió többi csapata ezt a selejtezőkört játssza az utolsó helyekért: $count.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'A(z) $cup mezőnye a legutóbbi Nemzetek Kupájából jön: az A liga minden csoportjának első kettője és a házigazdák egyenesen bejutnak. A régió többi csapata ezt a selejtezőkört játssza az utolsó helyekért: $count.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'A rajt előtti Nemzetek Kupája, az A liga végeredménye (minden csoport első kettője negyeddöntőbe jutott):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation bejutott a rajt előtti Nemzetek Kupája A ligájának negyeddöntőjébe: egyenesen bejut, selejtezőt nem kell játszania.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation a legutóbbi Nemzetek Kupájában az első kettő között végzett A ligás csoportjában: egyenesen bejut, selejtezőt nem kell játszania.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation ezt a selejtezőkört játssza az egyik utolsó helyért.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'A(z) $cup $year mezőnye az előző Nemzetek Kupájából jön, a játék kezdete előtt lejátszott kiírásból: az A liga negyeddöntősei és a házigazdák egyenesen bejutnak, a régió többi csapata pedig szeptembertől márciusig selejtezőkört játszik az utolsó helyekért: $count. $nation bejutott ebbe a negyeddöntőbe, így ott van, selejtező nélkül. A(z) $ncYear őszi Nemzetek Kupája tölti fel a következő kiírásokat.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'A(z) $cup $year mezőnye az előző Nemzetek Kupájából jön, a játék kezdete előtt lejátszott kiírásból: az A liga negyeddöntősei és a házigazdák egyenesen bejutnak, a régió többi csapata pedig szeptembertől márciusig selejtezőkört játszik az utolsó helyekért: $count. $nation nem jutott be ebbe a negyeddöntőbe: szeptembertől oda-visszavágós selejtezőkört játszik az egyik utolsó helyért. A(z) $ncYear őszi Nemzetek Kupája tölti fel a következő kiírásokat.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'A(z) $cup $year mezőnye az előző Nemzetek Kupájából jön, a játék kezdete előtt lejátszott kiírásból: az A liga negyeddöntősei és a házigazdák egyenesen bejutnak, a régió többi csapata pedig szeptembertől márciusig selejtezőkört játszik az utolsó helyekért: $count. $nation a selejtezőkör mezőnye alatt van, és nincs helye ebben a kiírásban. A(z) $ncYear őszi Nemzetek Kupája tölti fel a következő $cup mezőnyét: ott lehet kivívni a helyet.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Ázsiában a(z) $world selejtezőjének első két köre egyben a(z) $cup selejtezője is. A második kör minden csoportjából az első kettő jut a(z) $cup tornára; a többiek annak saját utolsó körében folytatják.';
   }

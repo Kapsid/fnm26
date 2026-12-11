@@ -22970,6 +22970,69 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'Het deelnemersveld van het $cup komt uit de vorige Nations Cup, de editie die vóór de start van het spel is gespeeld: de kwartfinalisten uit League A (de nummers één en twee van elke groep) en de gastlanden gaan direct door. De rest van de regio speelt deze kwalificatieronde om de laatste $count plaatsen.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'Het deelnemersveld van het $cup komt uit de laatste Nations Cup: de nummers één en twee van elke groep in League A en de gastlanden gaan direct door. De rest van de regio speelt deze kwalificatieronde om de laatste $count plaatsen.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Nations Cup van vóór de start, eindstand League A (de nummers één en twee van elke groep haalden de kwartfinales):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation haalde de kwartfinales van League A in de Nations Cup van vóór de start: direct erbij, geen kwalificatieduel te spelen.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation eindigde in de laatste Nations Cup bij de eerste twee van zijn groep in League A: direct erbij, geen kwalificatieduel te spelen.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation speelt deze kwalificatieronde om een van de laatste plaatsen.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Het deelnemersveld van het $cup $year komt uit de vorige Nations Cup, de editie die vóór de start van het spel is gespeeld: de kwartfinalisten uit League A en de gastlanden gaan direct door, en de rest van de regio speelt van september tot maart een kwalificatieronde om de laatste $count plaatsen. $nation haalde die kwartfinales en is erbij, zonder kwalificatieduel. De Nations Cup van het najaar van $ncYear vult de volgende edities.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Het deelnemersveld van het $cup $year komt uit de vorige Nations Cup, de editie die vóór de start van het spel is gespeeld: de kwartfinalisten uit League A en de gastlanden gaan direct door, en de rest van de regio speelt van september tot maart een kwalificatieronde om de laatste $count plaatsen. $nation haalde die kwartfinales niet: het speelt vanaf september de kwalificatieronde, thuis en uit, om een van de laatste plaatsen. De Nations Cup van het najaar van $ncYear vult de volgende edities.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Het deelnemersveld van het $cup $year komt uit de vorige Nations Cup, de editie die vóór de start van het spel is gespeeld: de kwartfinalisten uit League A en de gastlanden gaan direct door, en de rest van de regio speelt van september tot maart een kwalificatieronde om de laatste $count plaatsen. $nation valt onder het veld van de kwalificatieronde en heeft geen plaats in deze editie. De Nations Cup van het najaar van $ncYear vult het volgende $cup: daar wordt de plaats verdiend.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'In Azië tellen de eerste twee rondes van de kwalificatie voor het $world ook voor het $cup. De nummers één en twee van elke groep in de tweede ronde plaatsen zich voor het $cup; de rest speelt door in de eigen laatste ronde.';
   }

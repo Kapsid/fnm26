@@ -253,6 +253,32 @@ extension SeasonRollover on SeasonService {
       }
     }
 
+    // North America's next first championship is filled from this Nations
+    // Cup: its League A's final order is kept on the next cycle (see
+    // `ContinentalBiennial.naPrevKind`), read now while the tables are this
+    // cycle's.
+    {
+      const na = Confederation.northAmerica;
+      final leagueA = [
+        for (final t in await _comp.tournamentGroupTables(
+          careerId,
+          CompetitionKind.nationsLeague,
+          confederation: na,
+          edition: Calendar2.gradedEdition(na, calendar2: closingCal2),
+        ))
+          if (NationsCup.tierOfGroupName(t.name) == 0 && t.standings.isNotEmpty)
+            [for (final s in t.standings) s.nationId],
+      ];
+      if (leagueA.isNotEmpty) {
+        await CareerService.storeNaPreviousLeagueA(
+          _comp,
+          careerId,
+          career.cyclePointer + 1,
+          leagueA,
+        );
+      }
+    }
+
     // Where the board finished, read BEFORE anything moves: satisfaction is
     // derived from this cycle's objectives and form, and a moment from now
     // none of that will be this cycle any more. Read fresh: the rollover

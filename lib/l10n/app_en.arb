@@ -35312,6 +35312,129 @@
       }
     }
   },
+  "tourContQualNaPrevStart": "The {cup}'s field comes from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists (the top two of each group) and the hosts go straight in. The rest of the region plays this qualifying round for the last {count} places.",
+  "@tourContQualNaPrevStart": {
+    "description": "Continental championship detail, qualifying tab (North America, first edition of a save's first cycle): the field comes from the previous Nations Cup, a fictional pre-start edition; its League A quarter-finalists (top two of each group) and the hosts qualify directly; the rest play this qualifying round for the last {count} places.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "tourContQualNaPrev": "The {cup}'s field comes from the last Nations Cup: the top two of each League A group and the hosts go straight in. The rest of the region plays this qualifying round for the last {count} places.",
+  "@tourContQualNaPrev": {
+    "description": "Continental championship detail, qualifying tab (North America, first edition of a later cycle): the top two of each League A group of the last Nations Cup and the hosts qualify directly; the rest play this qualifying round for the last {count} places.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "tourContQualNaPrevTable": "Pre-start Nations Cup, League A final standings (the top two of each group reached the quarter-finals):\n{groups}",
+  "@tourContQualNaPrevTable": {
+    "description": "Continental championship detail, qualifying tab (North America, first edition of a save's first cycle): heading over the final League A group standings of the fictional pre-start Nations Cup; {groups} is one line per group, e.g. 'A1: Mexico, Panama, ...' (keep the line break before it).",
+    "placeholders": {
+      "groups": {
+        "type": "String"
+      }
+    }
+  },
+  "tourContQualNaYouQfStart": "{nation} reached the League A quarter-finals of the pre-start Nations Cup: straight in, no qualifying match to play.",
+  "@tourContQualNaYouQfStart": {
+    "description": "Continental championship detail, qualifying tab (North America, first cycle): the manager's nation reached the League A quarter-finals of the fictional pre-start Nations Cup and qualifies directly.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "tourContQualNaYouQf": "{nation} finished in the top two of its League A group at the last Nations Cup: straight in, no qualifying match to play.",
+  "@tourContQualNaYouQf": {
+    "description": "Continental championship detail, qualifying tab (North America, later cycle): the manager's nation finished in the top two of its League A group at the last Nations Cup and qualifies directly.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "tourContQualNaYouQual": "{nation} plays this qualifying round for one of the last places.",
+  "@tourContQualNaYouQual": {
+    "description": "Continental championship detail, qualifying tab (North America, first edition): the manager's nation plays the qualifying round for one of the last places.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNaEntryBodyQf": "The {cup} {year} is filled from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists and the hosts go straight in, and the rest of the region plays a qualifying round from September to March for the last {count} places. {nation} reached those quarter-finals and is in, with no qualifying match to play. The Nations Cup of autumn {ncYear} fills the next editions.",
+  "@msgNaEntryBodyQf": {
+    "description": "Inbox body at the start of a new career (North America): the first championship's field comes from the fictional pre-start Nations Cup (its League A quarter-finalists and the hosts straight in, a qualifying round for the last {count} places); the manager's nation reached those quarter-finals. {ncYear} is the year of the first Nations Cup played in the game.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "ncYear": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "msgNaEntryBodyQual": "The {cup} {year} is filled from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists and the hosts go straight in, and the rest of the region plays a qualifying round from September to March for the last {count} places. {nation} did not reach those quarter-finals: it plays the qualifying round from September, home and away, for one of the last places. The Nations Cup of autumn {ncYear} fills the next editions.",
+  "@msgNaEntryBodyQual": {
+    "description": "Inbox body at the start of a new career (North America): as msgNaEntryBodyQf, but the manager's nation plays the qualifying round (September to March, home and away).",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "ncYear": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "msgNaEntryBodyNoPlace": "The {cup} {year} is filled from the previous Nations Cup, the pre-start edition played before the game began: its League A quarter-finalists and the hosts go straight in, and the rest of the region plays a qualifying round from September to March for the last {count} places. {nation} is below the qualifying round's field and has no place in this edition. The Nations Cup of autumn {ncYear} fills the next {cup}: that is where its place is won.",
+  "@msgNaEntryBodyNoPlace": {
+    "description": "Inbox body at the start of a new career (North America): as msgNaEntryBodyQf, but the manager's nation is below the qualifying round's field and has no place in this edition.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "ncYear": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "tourAfcSharedNote": "In Asia the first two rounds of {world} qualifying are {cup} qualifying too. The top two of each second-round group go through to the {cup}; the rest play on in its own last round.",
   "@tourAfcSharedNote": {
     "description": "Qualifying tab note (Asia): the first two rounds of world qualifying also count as continental championship qualifying. {cup} is the continental championship, {world} the world championship.",

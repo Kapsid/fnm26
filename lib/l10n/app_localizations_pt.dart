@@ -22982,6 +22982,69 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'O lote do $cup vem da Taça das Nações anterior, a edição jogada antes do início do jogo: os seus quarto-finalistas da Liga A (os dois primeiros de cada grupo) e os anfitriões entram diretamente. O resto da região joga esta ronda de qualificação pelos últimos $count lugares.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'O lote do $cup vem da última Taça das Nações: os dois primeiros de cada grupo da Liga A e os anfitriões entram diretamente. O resto da região joga esta ronda de qualificação pelos últimos $count lugares.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Taça das Nações anterior ao arranque, classificação final da Liga A (os dois primeiros de cada grupo chegaram aos quartos de final):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation chegou aos quartos de final da Liga A na Taça das Nações anterior ao arranque: entra diretamente, nenhum jogo de qualificação para jogar.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation terminou entre os dois primeiros do seu grupo da Liga A na última Taça das Nações: entra diretamente, nenhum jogo de qualificação para jogar.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation joga esta ronda de qualificação por um dos últimos lugares.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'O lote do $cup $year vem da Taça das Nações anterior, a edição jogada antes do início do jogo: os seus quarto-finalistas da Liga A e os anfitriões entram diretamente, e o resto da região joga uma ronda de qualificação de setembro a março pelos últimos $count lugares. $nation chegou a esses quartos de final e está dentro, sem jogo de qualificação para jogar. A Taça das Nações do outono de $ncYear preenche as próximas edições.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'O lote do $cup $year vem da Taça das Nações anterior, a edição jogada antes do início do jogo: os seus quarto-finalistas da Liga A e os anfitriões entram diretamente, e o resto da região joga uma ronda de qualificação de setembro a março pelos últimos $count lugares. $nation não chegou a esses quartos de final: joga a ronda de qualificação a partir de setembro, em casa e fora, por um dos últimos lugares. A Taça das Nações do outono de $ncYear preenche as próximas edições.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'O lote do $cup $year vem da Taça das Nações anterior, a edição jogada antes do início do jogo: os seus quarto-finalistas da Liga A e os anfitriões entram diretamente, e o resto da região joga uma ronda de qualificação de setembro a março pelos últimos $count lugares. $nation fica abaixo do lote da ronda de qualificação e não tem lugar nesta edição. A Taça das Nações do outono de $ncYear preenche o próximo $cup: é aí que o seu lugar se ganha.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'Na Ásia, as duas primeiras rondas da qualificação para o $world contam também para o $cup. Os dois primeiros de cada grupo da segunda ronda seguem para o $cup; os restantes continuam na sua própria última ronda.';
   }

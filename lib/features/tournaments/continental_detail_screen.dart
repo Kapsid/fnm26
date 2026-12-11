@@ -21,6 +21,7 @@ import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/features/tournaments/afc_rounds_view.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
@@ -231,24 +232,40 @@ List<Widget> _continentalTabViews(
       );
     }
     // North America's field is read off the Nations Cup (see
-    // `ContinentalBiennial`): said over the preliminary round, or instead
-    // of it.
-    // In a save's first cycle no Nations Cup is played before the first
-    // edition, so its field is the ladder the save started with, seeded
-    // from the pre-start ranking: said so, and where the manager's side
-    // stands on it (straight in, the preliminary round, or no place).
+    // `ContinentalBiennial`): said over the qualifying round, or instead of
+    // it. Its first edition takes the previous Nations Cup's League A
+    // quarter-finalists (the pre-start edition's in a save's first cycle,
+    // shown here) and the hosts straight in; the rest play the qualifying
+    // round. Where the manager's side stands is said too.
     final cupLabel = competitionLabel(l, data.name);
     final me = name(data.playerNationId);
+    final prevA = data.naPrevLeagueA;
     final naEntryLine = switch (data.naEntry) {
+      NaEntry.direct when prevA != null =>
+        data.naSeededAtStart
+            ? l.tourContQualNaYouQfStart(me)
+            : l.tourContQualNaYouQf(me),
       NaEntry.direct =>
         data.naSeededAtStart
             ? l.tourContQualNaYouDirectStart(me)
             : l.tourContQualNaYouDirect(me),
+      NaEntry.prelim when prevA != null => l.tourContQualNaYouQual(me),
       NaEntry.prelim => l.tourContQualNaYouPrelim(me),
       NaEntry.none => l.tourContQualNaYouOut(me, data.naLeagueYear),
       NaEntry.host || null => null,
     };
     final naFieldLine = switch (data.naEdition) {
+      0 when prevA != null && data.naSeededAtStart => [
+        l.tourContQualNaPrevStart(data.naQualBerths, cupLabel),
+        l.tourContQualNaPrevTable(
+          [
+            for (final (i, g) in prevA.indexed)
+              '${NationsCup.leagueLetter(0)}${i + 1}: '
+                  '${g.map(name).join(', ')}',
+          ].join('\n'),
+        ),
+      ].join('\n\n'),
+      0 when prevA != null => l.tourContQualNaPrev(data.naQualBerths, cupLabel),
       0 when data.naSeededAtStart => l.tourContQualNaStart(
         ContinentalBiennial.naPrelimBerths,
         cupLabel,
@@ -295,7 +312,13 @@ List<Widget> _continentalTabViews(
         : data.playoffRoute
         ? (direct: 2, contention: null, contentionQualify: 0)
         : GroupAdvancement.continentalQualifying(
-            (size - data.hostCount).clamp(1, size),
+            // North America's first edition: only the places its qualifying
+            // round decides (the rest are straight in).
+            data.naEdition == 0
+                ? (data.naPrevLeagueA != null
+                      ? data.naQualBerths
+                      : ContinentalBiennial.naPrelimBerths)
+                : (size - data.hostCount).clamp(1, size),
             data.qualifyingGroups.length,
           );
     return _Groups(

@@ -171,26 +171,47 @@ extension SeasonBiennial on SeasonService {
           if (!qualifiers.contains(h)) h,
       ];
     } else if (edition == 0) {
-      // North America's first: the ladder's best straight in, the
-      // preliminary round's group winners for the rest.
+      // North America's first: the hosts and the previous Nations Cup's
+      // League A quarter-finalists straight in, the qualifying round's best
+      // for the rest.
       final tables = await playedQualifying();
       if (tables == null) return;
-      final prelim = Qualification.qualifiers(
-        tables.map((t) => t.standings).toList(),
-        ContinentalBiennial.naPrelimBerths,
+      final leagueA = await CareerService.naPreviousLeagueA(
+        _comp,
+        careerId,
+        cycle,
       );
-      final grouped = {
-        for (final t in tables)
-          for (final s in t.standings) s.nationId,
-      };
-      final direct = CareerService.naDirectField(
-        nations: nations.values.toList(),
-        hosts: hosts.toSet(),
-        rankOf: rankOf,
-        nationsCupTiers: await _careers.nationsCupTiers(careerId),
-        exclude: grouped,
-      );
-      field = [...direct, ...prelim];
+      if (leagueA != null) {
+        final direct = [
+          ...hosts,
+          for (final id in ContinentalBiennial.naQuarterFinalists(leagueA))
+            if (!hosts.contains(id) && nations.containsKey(id)) id,
+        ];
+        final through = Qualification.qualifiers(
+          tables.map((t) => t.standings).toList(),
+          ContinentalBiennial.naBerths(cont.size, direct.length),
+        );
+        field = [...direct, ...through];
+      } else {
+        // A save drawn under the older rule: the ladder's best straight in,
+        // the preliminary round's group winners for the rest.
+        final prelim = Qualification.qualifiers(
+          tables.map((t) => t.standings).toList(),
+          ContinentalBiennial.naPrelimBerths,
+        );
+        final grouped = {
+          for (final t in tables)
+            for (final s in t.standings) s.nationId,
+        };
+        final direct = CareerService.naDirectField(
+          nations: nations.values.toList(),
+          hosts: hosts.toSet(),
+          rankOf: rankOf,
+          nationsCupTiers: await _careers.nationsCupTiers(careerId),
+          exclude: grouped,
+        );
+        field = [...direct, ...prelim];
+      }
     } else {
       // North America's second: the Nations Cup's league phase, read as a
       // table (a lighter qualifying: no matches of its own).

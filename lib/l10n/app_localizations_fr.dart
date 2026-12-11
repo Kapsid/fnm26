@@ -23060,6 +23060,69 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'Le plateau du $cup vient de la Coupe des nations précédente, l\'édition jouée avant le début de la partie : ses quarts de finalistes de Ligue A (les deux premiers de chaque groupe) et les hôtes sont qualifiés d\'office. Le reste de la région joue ce tour de qualification pour les $count dernières places.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'Le plateau du $cup vient de la dernière Coupe des nations : les deux premiers de chaque groupe de Ligue A et les hôtes sont qualifiés d\'office. Le reste de la région joue ce tour de qualification pour les $count dernières places.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Coupe des nations d\'avant le départ, classement final de la Ligue A (les deux premiers de chaque groupe ont atteint les quarts de finale) :\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation a atteint les quarts de finale de la Ligue A de la Coupe des nations d\'avant le départ : qualifié d\'office, aucun match de qualification à jouer.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation a fini dans les deux premiers de son groupe de Ligue A à la dernière Coupe des nations : qualifié d\'office, aucun match de qualification à jouer.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation joue ce tour de qualification pour l\'une des dernières places.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Le plateau du $cup $year vient de la Coupe des nations précédente, l\'édition jouée avant le début de la partie : ses quarts de finalistes de Ligue A et les hôtes sont qualifiés d\'office, et le reste de la région joue un tour de qualification de septembre à mars pour les $count dernières places. $nation a atteint ces quarts de finale et est qualifié, sans match de qualification à jouer. La Coupe des nations de l\'automne $ncYear remplit les éditions suivantes.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Le plateau du $cup $year vient de la Coupe des nations précédente, l\'édition jouée avant le début de la partie : ses quarts de finalistes de Ligue A et les hôtes sont qualifiés d\'office, et le reste de la région joue un tour de qualification de septembre à mars pour les $count dernières places. $nation n\'a pas atteint ces quarts de finale : il joue le tour de qualification dès septembre, en aller-retour, pour l\'une des dernières places. La Coupe des nations de l\'automne $ncYear remplit les éditions suivantes.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Le plateau du $cup $year vient de la Coupe des nations précédente, l\'édition jouée avant le début de la partie : ses quarts de finalistes de Ligue A et les hôtes sont qualifiés d\'office, et le reste de la région joue un tour de qualification de septembre à mars pour les $count dernières places. $nation est sous le plateau du tour de qualification et n\'a pas de place dans cette édition. La Coupe des nations de l\'automne $ncYear remplit le prochain $cup : c\'est là que sa place se gagne.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'En Asie, les deux premiers tours des qualifications au $world comptent aussi pour le $cup. Les deux premiers de chaque groupe du deuxième tour sont qualifiés pour le $cup ; les autres continuent dans son propre dernier tour.';
   }

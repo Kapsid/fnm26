@@ -262,18 +262,35 @@ List<List<int>> africaQualifyingGroups(int seed, List<Nation> nations) {
   );
 }
 
-/// North America's edition-0 preliminary round of cycle 0 for [seed]: the
-/// sixteen of the ladder below the straight-in places, in four groups.
+/// The pre-start Nations Cup's League A of cycle 0 for [seed] (see
+/// [ContinentalBiennial.naPreStartLeagueA]), as a new career stores it.
+List<List<int>> naPreStartLeagueA(int seed, List<Nation> nations) =>
+    CareerService.naPreStartLeagueA(
+      nations: nations,
+      rankOf: (n) => n.ranking,
+      rngSeed: seed,
+      cycle: 0,
+    );
+
+/// North America's edition-0 straight-in sides of cycle 0 for [seed]: the
+/// hosts and the pre-start Nations Cup's League A quarter-finalists.
+Set<int> naDirect(int seed, List<Nation> nations) => {
+  ...naHosts(seed, nations),
+  ...ContinentalBiennial.naQuarterFinalists(naPreStartLeagueA(seed, nations)),
+};
+
+/// North America's edition-0 qualifying round of cycle 0 for [seed]: the
+/// twenty-four of the ladder below the straight-in sides, in six groups.
 List<List<int>> naPrelimGroups(int seed, List<Nation> nations) =>
     biennialQualifyingGroups(
       seed,
-      CareerService.naPrelimField(
+      CareerService.naQualifyingField(
         nations: nations,
-        hosts: naHosts(seed, nations),
+        direct: naDirect(seed, nations),
         rankOf: (n) => n.ranking,
       ),
       Confederation.northAmerica,
-      ContinentalBiennial.naPrelimBerths,
+      ContinentalBiennial.naQualifyingGroups,
       ContinentalBiennial.naPrelim(CareerService.worldCupYear(0)),
     );
 
@@ -1021,17 +1038,15 @@ void main() {
     });
 
     // North America's first championship of a cycle takes the hosts and the
-    // best of the Nations Cup ladder straight in; the sixteen below them
-    // play a preliminary round. Texas, sixth in North America, is drawn
-    // into no qualifying group: it is straight in, and so meets neither the
-    // United States nor anyone else on the way.
+    // previous Nations Cup's League A quarter-finalists straight in (in
+    // cycle 0 the pre-start edition's); the next twenty-four play a
+    // qualifying round. Texas, sixth in North America, finishes second of
+    // its pre-start group: it is straight in, drawn into no qualifying
+    // group, and so meets neither the United States nor anyone else on the
+    // way.
     test('seed 221 puts Texas, a top seed, straight into the North America '
         'Cup, Anguilla nowhere', () {
-      final direct = CareerService.naDirectField(
-        nations: world,
-        hosts: naHosts(def.rngSeed, world),
-        rankOf: (n) => n.ranking,
-      );
+      final direct = naDirect(def.rngSeed, world);
       expect(direct, contains(216));
       expect(
         naPrelimGroups(def.rngSeed, world).expand((g) => g),
@@ -1077,7 +1092,16 @@ void main() {
       final rebuilt = [
         for (final g in naPrelimGroups(def.rngSeed, world)) [...g]..sort(),
       ];
-      expect(stored, hasLength(ContinentalBiennial.naPrelimBerths));
+      expect(stored, hasLength(ContinentalBiennial.naQualifyingGroups));
+      // The pre-start Nations Cup it was drawn from is kept on the cycle.
+      expect(
+        await CareerService.naPreviousLeagueA(
+          c.read(competitionRepositoryProvider),
+          career.id,
+          0,
+        ),
+        naPreStartLeagueA(def.rngSeed, world),
+      );
       expect(
         stored.map((g) => g.join(',')).toSet(),
         rebuilt.map((g) => g.join(',')).toSet(),

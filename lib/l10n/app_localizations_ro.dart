@@ -23308,6 +23308,69 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'Lotul pentru $cup vine din Cupa Națiunilor precedentă, ediția jucată înainte de începutul jocului: sfertfinalistele din Liga A (primele două din fiecare grupă) și gazdele merg direct. Restul regiunii joacă această rundă de calificare pentru ultimele $count locuri.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'Lotul pentru $cup vine din ultima Cupă a Națiunilor: primele două din fiecare grupă a Ligii A și gazdele merg direct. Restul regiunii joacă această rundă de calificare pentru ultimele $count locuri.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'Cupa Națiunilor dinaintea startului, clasamentul final al Ligii A (primele două din fiecare grupă au ajuns în sferturi):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation a ajuns în sferturile Ligii A în Cupa Națiunilor dinaintea startului: intră direct, niciun meci de calificare de jucat.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation a terminat între primele două din grupa sa a Ligii A la ultima Cupă a Națiunilor: intră direct, niciun meci de calificare de jucat.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation joacă această rundă de calificare pentru unul dintre ultimele locuri.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Lotul pentru $cup $year vine din Cupa Națiunilor precedentă, ediția jucată înainte de începutul jocului: sfertfinalistele din Liga A și gazdele merg direct, iar restul regiunii joacă din septembrie până în martie o rundă de calificare pentru ultimele $count locuri. $nation a ajuns în acele sferturi și este calificată, fără meci de calificare. Cupa Națiunilor din toamna lui $ncYear completează edițiile următoare.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Lotul pentru $cup $year vine din Cupa Națiunilor precedentă, ediția jucată înainte de începutul jocului: sfertfinalistele din Liga A și gazdele merg direct, iar restul regiunii joacă din septembrie până în martie o rundă de calificare pentru ultimele $count locuri. $nation nu a ajuns în acele sferturi: joacă runda de calificare din septembrie, tur-retur, pentru unul dintre ultimele locuri. Cupa Națiunilor din toamna lui $ncYear completează edițiile următoare.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'Lotul pentru $cup $year vine din Cupa Națiunilor precedentă, ediția jucată înainte de începutul jocului: sfertfinalistele din Liga A și gazdele merg direct, iar restul regiunii joacă din septembrie până în martie o rundă de calificare pentru ultimele $count locuri. $nation este sub lotul rundei de calificare și nu are loc în această ediție. Cupa Națiunilor din toamna lui $ncYear completează următorul $cup: acolo se câștigă locul.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'În Asia, primele două runde ale calificărilor pentru $world contează și pentru $cup. Primele două din fiecare grupă a rundei a doua merg la $cup; celelalte continuă în propria ei ultimă rundă.';
   }

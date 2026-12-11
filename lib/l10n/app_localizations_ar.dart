@@ -23199,6 +23199,69 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaPrevStart(int count, String cup) {
+    return 'يُستمد تشكيل $cup من كأس الأمم السابقة، نسخة ما قبل انطلاق اللعبة: يتأهل مباشرة بالغو ربع نهائي الدوري A (أول اثنين في كل مجموعة) والمضيفون. يلعب باقي منتخبات المنطقة هذا الدور التأهيلي على آخر المقاعد: $count.';
+  }
+
+  @override
+  String tourContQualNaPrev(int count, String cup) {
+    return 'يُستمد تشكيل $cup من كأس الأمم الأخيرة: يتأهل مباشرة أول اثنين في كل مجموعة من الدوري A والمضيفون. يلعب باقي منتخبات المنطقة هذا الدور التأهيلي على آخر المقاعد: $count.';
+  }
+
+  @override
+  String tourContQualNaPrevTable(String groups) {
+    return 'كأس الأمم السابقة للانطلاق، الترتيب النهائي للدوري A (بلغ أول اثنين في كل مجموعة ربع النهائي):\n$groups';
+  }
+
+  @override
+  String tourContQualNaYouQfStart(String nation) {
+    return '$nation بلغ ربع نهائي الدوري A في كأس الأمم السابقة للانطلاق: متأهل مباشرة، دون مباريات تأهيلية.';
+  }
+
+  @override
+  String tourContQualNaYouQf(String nation) {
+    return '$nation أنهى ضمن أول اثنين في مجموعته بالدوري A في كأس الأمم الأخيرة: متأهل مباشرة، دون مباريات تأهيلية.';
+  }
+
+  @override
+  String tourContQualNaYouQual(String nation) {
+    return '$nation يلعب هذا الدور التأهيلي على أحد آخر المقاعد.';
+  }
+
+  @override
+  String msgNaEntryBodyQf(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'يُستمد تشكيل $cup $year من كأس الأمم السابقة، نسخة ما قبل انطلاق اللعبة: يتأهل مباشرة بالغو ربع نهائي الدوري A والمضيفون، ويلعب باقي منتخبات المنطقة دورًا تأهيليًا من سبتمبر إلى مارس على آخر المقاعد: $count. $nation بلغ ربع النهائي هذا وهو متأهل، دون مباريات تأهيلية. كأس الأمم في خريف $ncYear هي التي تملأ النسخ التالية.';
+  }
+
+  @override
+  String msgNaEntryBodyQual(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'يُستمد تشكيل $cup $year من كأس الأمم السابقة، نسخة ما قبل انطلاق اللعبة: يتأهل مباشرة بالغو ربع نهائي الدوري A والمضيفون، ويلعب باقي منتخبات المنطقة دورًا تأهيليًا من سبتمبر إلى مارس على آخر المقاعد: $count. $nation لم يبلغ ربع النهائي هذا: يلعب الدور التأهيلي ذهابًا وإيابًا بدءًا من سبتمبر على أحد آخر المقاعد. كأس الأمم في خريف $ncYear هي التي تملأ النسخ التالية.';
+  }
+
+  @override
+  String msgNaEntryBodyNoPlace(
+    String cup,
+    int year,
+    String nation,
+    int ncYear,
+    int count,
+  ) {
+    return 'يُستمد تشكيل $cup $year من كأس الأمم السابقة، نسخة ما قبل انطلاق اللعبة: يتأهل مباشرة بالغو ربع نهائي الدوري A والمضيفون، ويلعب باقي منتخبات المنطقة دورًا تأهيليًا من سبتمبر إلى مارس على آخر المقاعد: $count. $nation خارج تشكيل الدور التأهيلي ولا مكان له في هذه النسخة. كأس الأمم في خريف $ncYear تملأ $cup التالية: هناك يُكسب مكانه.';
+  }
+
+  @override
   String tourAfcSharedNote(String cup, String world) {
     return 'في آسيا يُعد الدوران الأولان من تصفيات $world تصفيات لـ$cup أيضًا. يتأهل أول اثنين من كل مجموعة في الدور الثاني إلى $cup؛ ويواصل الباقون في دوره الأخير الخاص.';
   }

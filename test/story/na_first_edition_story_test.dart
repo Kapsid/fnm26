@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
+import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/messages/message_providers.dart';
@@ -19,23 +20,26 @@ import 'driver.dart';
 /// first-cycle hosts, as New Game makes it).
 ///
 /// The report: "I started as Honduras, didn't play any Nations League and
-/// I'm going straight through." The first edition of a save's first cycle
-/// (June W-3) comes before the cycle's only Nations Cup (autumn W-2, the
-/// owner's call), so its field is the ladder the save started with, seeded
-/// from the pre-start ranking: the hosts and the best of League A straight
-/// in (twelve places), the next sixteen in a preliminary round (four groups
-/// of four, the winners through), the rest out. That is the rule; what was
-/// missing was the manager being told.
+/// I'm going straight through", and then: "the qualifying for the first
+/// championship is very weird... almost everyone advances". The first
+/// edition of a save's first cycle (June W-3) comes before the cycle's only
+/// Nations Cup (autumn W-2), so it is filled from the previous one, the
+/// pre-start edition: League A as the pre-start ranking seeds it, its final
+/// order drawn off the save's seed. Its quarter-finalists (the top two of
+/// each group) and the hosts go straight in; the next twenty-four of the
+/// ladder play a qualifying round (six groups of four, home and away,
+/// September to March) for the rest; the smallest sides are out.
 ///
-/// * A top side (Honduras) is straight in, plays no qualifying match, and
-///   hears at career start that it qualified on the pre-start standing; the
-///   qualifying tab says so too, and shows the preliminary round rather
-///   than "to be drawn".
-/// * A side of the next sixteen (Bermuda) hears that it must win a
-///   preliminary group, and its first competitive match is one, played
-///   before the finals.
-/// * A side below both (the Bahamas) hears it has no place in this edition
-///   and that the Nations Cup fills the next.
+/// * Honduras is straight in exactly when the pre-start edition put it in
+///   the quarter-finals (it does on seed 7), plays no qualifying match, and
+///   hears so at career start; the qualifying tab says so too, lists the
+///   pre-start League A, and shows the qualifying round.
+/// * A weaker side (Bermuda) plays the qualifying round: it hears so, and
+///   plays every qualifying match it is drawn into, all before the finals.
+/// * A tiny side (Anguilla) hears it has no place in this edition and that
+///   the Nations Cup fills the next.
+/// * Only the quarter-finalists and the hosts go straight in: nine of
+///   thirty-five on seed 7, twenty-four in the qualifying round, two out.
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -52,7 +56,7 @@ void main() {
   for (final (name, entry) in const [
     ('Honduras', NaEntry.direct),
     ('Bermuda', NaEntry.prelim),
-    ('Bahamas', NaEntry.none),
+    ('Anguilla', NaEntry.none),
   ]) {
     test(
       '$name: told how the first championship is filled, and plays its way '
@@ -117,11 +121,45 @@ void main() {
         expect(data.naEdition, 0);
         expect(data.naEntry, entry);
         expect(data.naSeededAtStart, isTrue);
-        expect(data.qualifyingGroups, hasLength(4));
+
+        // The pre-start Nations Cup: League A in four groups of four, its
+        // quarter-finalists (the top two of each) and the hosts straight in.
+        final prevA = data.naPrevLeagueA!;
+        expect(prevA, hasLength(4));
+        expect(prevA.every((g) => g.length == 4), isTrue);
+        final qf = ContinentalBiennial.naQuarterFinalists(prevA);
+        expect(qf, hasLength(8));
+        expect(qf.contains(id), entry == NaEntry.direct);
+        final hosts = data.hostIds.isEmpty
+            ? WorldCupHosts.continentalHostsFor(
+                confederation: Confederation.northAmerica,
+                cycle: 0,
+                seed: career.rngSeed,
+                nations: nations,
+              )
+            : data.hostIds;
+        final direct = {...hosts, ...qf};
+        expect(direct.length, lessThanOrEqualTo(8 + hosts.length));
+        expect(data.naQualBerths, 16 - direct.length);
+
+        // Six qualifying groups of four, none of them straight in; the rest
+        // of the region out.
+        expect(data.qualifyingGroups, hasLength(6));
         final grouped = {
           for (final g in data.qualifyingGroups)
             for (final s in g.standings) s.nationId,
         };
+        expect(grouped, hasLength(24));
+        expect(grouped.intersection(direct), isEmpty);
+        final members = [
+          for (final n in nations)
+            if (n.confederation == Confederation.northAmerica) n.id,
+        ];
+        final out = members.where(
+          (m) => !direct.contains(m) && !grouped.contains(m),
+        );
+        expect(direct.length + grouped.length + out.length, members.length);
+        expect(direct.length, lessThan(grouped.length));
         expect(grouped.contains(id), entry == NaEntry.prelim);
         if (entry != NaEntry.prelim) {
           // Not his draw to watch: the round is shown, not "to be drawn".
@@ -129,8 +167,6 @@ void main() {
         }
 
         if (entry == NaEntry.prelim) {
-          // His first competitive match is a preliminary group game, well
-          // before the finals.
           final finalsOpen = ContinentalBiennial.opener(
             Confederation.northAmerica,
             CareerService.worldCupYear(0),
@@ -138,22 +174,30 @@ void main() {
             6,
             biennial: true,
           );
+          // He plays every qualifying match he is drawn into (six, home
+          // and away in a group of four), all before the finals; the first
+          // competitive match is one of them.
           var steps = 0;
           while (true) {
-            if (++steps > 120) fail('no competitive match reached');
-            final played = (await comp.fixturesForNation(
+            if (++steps > 600) fail('qualifying round not played out');
+            final cq = (await comp.fixturesForNation(
               d.careerId,
               id,
-            )).where((f) => f.hasResult && f.round != Rounds.friendly);
-            if (played.isNotEmpty) {
-              expect(played.first.round, 'CQ');
-              expect(played.first.date.isBefore(finalsOpen), isTrue);
+            )).where((f) => f.round == 'CQ').toList();
+            expect(cq, hasLength(6));
+            if (cq.every((f) => f.hasResult)) {
+              expect(cq.every((f) => f.date.isBefore(finalsOpen)), isTrue);
               break;
             }
             await d.step();
           }
+          final played = (await comp.fixturesForNation(
+            d.careerId,
+            id,
+          )).where((f) => f.hasResult && f.round != Rounds.friendly);
+          expect(played.first.round, 'CQ');
         } else {
-          // Nothing to qualify through: no preliminary fixture is his.
+          // Nothing to qualify through: no qualifying fixture is his.
           expect(
             (await comp.fixturesForNation(
               d.careerId,

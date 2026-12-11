@@ -1369,10 +1369,12 @@ class CareerService {
   ///
   /// * Africa: every member but the cycle's hosts, in twelve groups of four
   ///   (a few of five), home and away, over [ContinentalBiennial.africaQualifying].
-  /// * North America, edition 0 only: the preliminary round, the sixteen
-  ///   below the [ContinentalBiennial.naDirect] best of the ladder (League
-  ///   A first, then by ranking), in four groups of four, home and away,
-  ///   over [ContinentalBiennial.naPrelim].
+  /// * North America, edition 0 only: the qualifying round, the ladder
+  ///   (League A first, then by ranking) below the hosts and the previous
+  ///   Nations Cup's League A quarter-finalists ([naPreviousLeagueA], the
+  ///   pre-start edition's stored here when none is), in
+  ///   [ContinentalBiennial.naQualifyingGroups] groups of four, home and
+  ///   away, over [ContinentalBiennial.naPrelim].
   ///
   /// North America's edition 1 has no qualifying matches (see
   /// [ContinentalBiennial]); nothing is drawn for it.
@@ -1422,13 +1424,28 @@ class CareerService {
       return;
     }
     if (confederation != Confederation.northAmerica || edition != 0) return;
-    final prelim = naPrelimField(
+    // The previous Nations Cup's League A: the last cycle's, kept at the
+    // rollover, or (in a save's first cycle, or when none was kept) the
+    // pre-start edition.
+    var leagueA = await naPreviousLeagueA(comp, careerId, cycle);
+    if (leagueA == null) {
+      leagueA = naPreStartLeagueA(
+        nations: nations,
+        rankOf: rankOf,
+        nationsCupTiers: nationsCupTiers,
+        rngSeed: rngSeed,
+        cycle: cycle,
+      );
+      await storeNaPreviousLeagueA(comp, careerId, cycle, leagueA);
+    }
+    final field = naQualifyingField(
       nations: nations,
-      hosts: hosts,
+      direct: {...hosts, ...ContinentalBiennial.naQuarterFinalists(leagueA)},
       rankOf: rankOf,
       nationsCupTiers: nationsCupTiers,
     );
-    if (prelim.length < 4) return;
+    final groups = field.length ~/ 4;
+    if (groups < 1) return;
     final span = ContinentalBiennial.naPrelim(wcYear);
     await _saveContinentalQualifying(
       comp: comp,
@@ -1436,16 +1453,93 @@ class CareerService {
       cycle: cycle,
       confederation: confederation,
       name: '${cont.name} Qualifiers',
-      field: prelim,
+      field: field.take(groups * 4).toList(),
       rngSeed: rngSeed,
       rankById: rankById,
       start: span.start,
       deadline: span.deadline,
       groupSize: 4,
-      groupCount: ContinentalBiennial.naPrelimBerths,
+      groupCount: groups,
       edition: edition,
     );
   }
+
+  /// The previous Nations Cup's League A that North America's edition 0 of
+  /// [cycle] is filled from (see [ContinentalBiennial.naPrevKind]), each
+  /// group in finishing order; null when none is stored (a save drawn under
+  /// the older rule, or before the draw).
+  static Future<List<List<int>>?> naPreviousLeagueA(
+    CompetitionRepository comp,
+    int careerId,
+    int cycle,
+  ) async {
+    final rows = await comp.watchedKindsWithPrefix(
+      ContinentalBiennial.naPrevCyclePrefix(cycle),
+    );
+    final groups = ContinentalBiennial.naPrevDecode(cycle, [
+      for (final r in rows)
+        if (r.careerId == careerId) r.kind,
+    ]);
+    return groups.isEmpty ? null : groups;
+  }
+
+  /// Stores [leagueA] (groups in finishing order) as the previous Nations
+  /// Cup's League A of [cycle] (see [naPreviousLeagueA]).
+  static Future<void> storeNaPreviousLeagueA(
+    CompetitionRepository comp,
+    int careerId,
+    int cycle,
+    List<List<int>> leagueA,
+  ) async {
+    for (final (g, group) in leagueA.indexed) {
+      for (final (p, id) in group.indexed) {
+        await comp.markDrawWatched(
+          careerId,
+          cycle,
+          ContinentalBiennial.naPrevKind(cycle, g, p, id),
+        );
+      }
+    }
+  }
+
+  /// The pre-start Nations Cup's League A for North America's edition 0 of
+  /// [cycle] (see [ContinentalBiennial.naPreStartLeagueA]): the ladder's
+  /// League A (seeded from the ranking before the first cup), its final
+  /// order drawn off the save's seed.
+  static List<List<int>> naPreStartLeagueA({
+    required List<Nation> nations,
+    required int Function(Nation) rankOf,
+    required int rngSeed,
+    required int cycle,
+    Map<int, int> nationsCupTiers = const {},
+  }) {
+    final order = naLadderOrder(
+      nations: nations,
+      rankOf: rankOf,
+      nationsCupTiers: nationsCupTiers,
+    );
+    return ContinentalBiennial.naPreStartLeagueA([
+      for (final n in order.take(NationsCup.leagueSize)) n.id,
+    ], rngSeed ^ (cycle * 0x71));
+  }
+
+  /// North America's edition 0 qualifying round: the ladder below the
+  /// [direct] sides (hosts and the previous Nations Cup's quarter-finalists),
+  /// as many as [ContinentalBiennial.naQualifyingGroups] fours hold; the
+  /// rest have no place.
+  static List<Nation> naQualifyingField({
+    required List<Nation> nations,
+    required Set<int> direct,
+    required int Function(Nation) rankOf,
+    Map<int, int> nationsCupTiers = const {},
+  }) => [
+    for (final n in naLadderOrder(
+      nations: nations,
+      rankOf: rankOf,
+      nationsCupTiers: nationsCupTiers,
+    ))
+      if (!direct.contains(n.id)) n,
+  ].take(ContinentalBiennial.naQualifyingGroups * 4).toList();
 
   /// North America's members in ladder order: League A first (the persisted
   /// Nations Cup tiers, or a ranking seed before the first cup), then by
@@ -1494,10 +1588,12 @@ class CareerService {
   }
 
   /// Where [nationId] stands for North America's edition 0 of [cycle] (see
-  /// [NaEntry]): a host; in the preliminary round, as drawn (or as it would
-  /// be drawn, before); straight in, on the ladder [nationsCupTiers] as the
-  /// finals draw reads it ([naDirectField] past the preliminary round's
-  /// sides); or nowhere. Null for a nation outside North America.
+  /// [NaEntry]): a host; straight in, a quarter-finalist of the previous
+  /// Nations Cup's League A ([naPreviousLeagueA]); in the qualifying round,
+  /// as drawn (or as it would be drawn, before); or nowhere. A save drawn
+  /// under the older rule reads its preliminary round and the ladder
+  /// [nationsCupTiers] instead ([naDirectField]). Null for a nation outside
+  /// North America.
   static Future<NaEntry?> naFirstEditionEntry({
     required CompetitionRepository comp,
     required List<Nation> nations,
@@ -1523,7 +1619,7 @@ class CareerService {
       confederation: Confederation.northAmerica,
       edition: 0,
     );
-    final grouped = drawn
+    final drawnIds = drawn
         ? {
             for (final t in await comp.tournamentGroupTables(
               careerId,
@@ -1533,15 +1629,37 @@ class CareerService {
             ))
               for (final s in t.standings) s.nationId,
           }
-        : {
-            for (final n in naPrelimField(
+        : null;
+    final leagueA = await naPreviousLeagueA(comp, careerId, cycle);
+    if (leagueA != null) {
+      // Straight in on the previous Nations Cup's quarter-finals, else in
+      // the qualifying round, else nowhere.
+      final qf = ContinentalBiennial.naQuarterFinalists(leagueA);
+      if (qf.contains(nationId)) return NaEntry.direct;
+      final field =
+          drawnIds ??
+          {
+            for (final n in naQualifyingField(
               nations: nations,
-              hosts: hosts,
+              direct: {...hosts, ...qf},
               rankOf: rankOf,
               nationsCupTiers: nationsCupTiers,
             ))
               n.id,
           };
+      return field.contains(nationId) ? NaEntry.prelim : NaEntry.none;
+    }
+    final grouped =
+        drawnIds ??
+        {
+          for (final n in naPrelimField(
+            nations: nations,
+            hosts: hosts,
+            rankOf: rankOf,
+            nationsCupTiers: nationsCupTiers,
+          ))
+            n.id,
+        };
     if (grouped.contains(nationId)) return NaEntry.prelim;
     final direct = naDirectField(
       nations: nations,
