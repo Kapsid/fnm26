@@ -59,6 +59,17 @@ void main() {
             break;
           }
         }
+        // Or at a cut before that: the cut takes him off with the camera
+        // away, and the stride sampling above found it only on the step
+        // after (a restart on the cut's instant read as play with him on).
+        for (final c in s.cuts) {
+          if (c <= at || c >= gone) continue;
+          final p = s.sample(_at(c + 1e-4)).players[id];
+          if (p == null || _toLine(p) <= _atLine) {
+            gone = c;
+            break;
+          }
+        }
         // Play back on while he is still on: a kick by anybody else, or
         // the picture out of every staged window (open play).
         String? why;

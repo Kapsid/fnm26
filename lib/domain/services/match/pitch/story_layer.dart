@@ -281,6 +281,7 @@ final class CutAction extends BallAction {
     this.possession,
     this.offside,
     this.onside = const {},
+    this.carrierId,
   });
 
   final Offset2 ballAt;
@@ -291,6 +292,10 @@ final class CutAction extends BallAction {
   final int? possession;
   final int? offside;
   final Set<int> onside;
+
+  /// For a phase cut: the man the picture cuts to on the move with the
+  /// ball at his feet, carrying it on (null: it lies where [ballAt] is).
+  final int? carrierId;
 }
 
 /// Kick (or head, or throw) the ball from wherever it is (at its carrier's
@@ -3322,6 +3327,10 @@ class _Builder {
   /// pitch, a deep line on the edge of its box, a high one near halfway.
   static const double _lineReach = 8;
 
+  /// How far goal-side of the ball a side out of possession keeps its back
+  /// line at the least (metres).
+  static const double _goalSideOfBall = 5;
+
   void _updateBackLines(int minute, Offset2 ball) {
     for (var s = 0; s < 2; s++) {
       final side = sides[s];
@@ -3336,6 +3345,12 @@ class _Builder {
         // follows the ball far out of its own half.
         line += (instr.pressing - 50) / 50 * 5;
         line = math.min(line, 21 + 0.6 * instr.pressing);
+        // And never beyond the ball: a side defending its third drops
+        // goal-side of it (owner, 2026-12: "sometimes 4 players appear
+        // alone in front of the goal"). A high line with the ball 25 m
+        // out stood 30 m out, behind the ball, and the forwards held
+        // onside by it came to the box with nobody between them and goal.
+        line = math.min(line, math.max(ballDepth - _goalSideOfBall, 10.0));
       }
       side.backLine = line.clamp(9.0, 54.0);
     }

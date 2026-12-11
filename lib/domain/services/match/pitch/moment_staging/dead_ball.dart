@@ -384,6 +384,11 @@ const double _offTheLine = 98.5;
 /// the box filled, the delivery to the man who meets it (and his shot), or
 /// headed clear.
 class _CornerPlan extends _DeadBallPlan {
+  /// Where a marker stands from the man he marks at a corner: goal-side
+  /// and ball-side, as near as two tokens may stand on screen.
+  static const double _markGoalSide = 2.4;
+  static const double _markAcross = 2.4;
+
   _CornerPlan(StagingContext c, SetPieceMoment sp, ShotMoment? s)
     : super(c, sp, s) {
     sigma = sp.left ? -1.0 : 1.0;
@@ -556,8 +561,15 @@ class _CornerPlan extends _DeadBallPlan {
         // The men on the six-yard line are the zonal three's.
         if (depthOf(marks[id]!) > 86 && depthOf(marks[id]!) < 97)
           // Goal-side and ball-side, and across from him so both shirts
-          // read on screen.
-          at(depthOf(marks[id]!) + 0.9, latOf(marks[id]!) + sigma * 2.2),
+          // read on screen. (At 0.9 m and 2.2 m the two tokens overlapped
+          // more than any place is allowed to, below: no marker ever took
+          // his man, and every one stood on the edge of the area behind
+          // the men he was to mark: owner, 2026-12, "sometimes 4 players
+          // appear alone in front of the goal".)
+          at(
+            depthOf(marks[id]!) + _markGoalSide,
+            latOf(marks[id]!) + sigma * _markAcross,
+          ),
     ];
     final spare = [
       ...markSpots,
@@ -575,7 +587,22 @@ class _CornerPlan extends _DeadBallPlan {
     final usable = spare
         .where((q) => taken.every((o) => DisplaySpacing.overlap(o, q) < 0.45))
         .toList();
-    marks.addAll(assign(e, markers, usable));
+    // The men to mark first, then the spare places: taken closest first
+    // from all of them, the markers coming back from upfield stopped on
+    // the edge of the area and left the men in it alone.
+    final onMen = assign(
+      e,
+      markers,
+      usable.where(markSpots.contains).toList(),
+    );
+    marks.addAll(onMen);
+    marks.addAll(
+      assign(
+        e,
+        markers.where((id) => !onMen.containsKey(id)).toList(),
+        usable.where((q) => !markSpots.contains(q)).toList(),
+      ),
+    );
     // Nobody of theirs within 9.15 m of the arc.
     for (final id in def) {
       final q = marks[id] ?? e.players[id]!;
@@ -860,8 +887,7 @@ class _CornerPlan extends _DeadBallPlan {
     if (id == taker) {
       if (taken) return (target: now.players[id]!, maxSpeed: 1);
       // The ball out of play off the arc: he goes and gets it.
-      if (
-          now.flight == null &&
+      if (now.flight == null &&
           now.carrierId == null &&
           !_CornerPlan._inPlay(now.ball) &&
           now.ball.distanceTo(ballSpot) > 1.5) {
@@ -1696,8 +1722,7 @@ class _ThrowPlan extends _DeadBallPlan {
     if (id == taker) {
       if (taken) return (target: now.players[id]!, maxSpeed: 1);
       // The ball out of play off the arc: he goes and gets it.
-      if (
-          now.flight == null &&
+      if (now.flight == null &&
           now.carrierId == null &&
           !_CornerPlan._inPlay(now.ball) &&
           now.ball.distanceTo(ballSpot) > 1.5) {

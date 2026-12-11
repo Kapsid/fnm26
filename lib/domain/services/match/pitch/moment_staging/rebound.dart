@@ -83,7 +83,7 @@ class _Rebound {
     if (m.keeperId == null || now.players[m.keeperId] == null) return null;
     // The time it needs: the cut, the shot, the parry, the follow-up and
     // the goal's half second before the cut to the kick-off.
-    if (math.min(p.end, c.hardEnd) - now.t < _needs) return null;
+    if (math.min(p.end, c.hardEnd) - now.t < _needsFor(goal)) return null;
     final s = m.shooterId;
     final lat = p.latOf(p.zone).clamp(-9.0, 9.0);
     final from = p.at(_goalLine - 12.5 - 4 * _unit(c.seed, 113), lat * 0.8);
@@ -130,15 +130,45 @@ class _Rebound {
   /// comes straight back to the same player").
   static const double _mateFirst = 0.8;
 
-  /// Screen seconds a rebound needs from the cut to the goal.
-  static const double _needs = 3;
+  /// Screen seconds a rebound needs from the cut to the goal: for a goal
+  /// the run in with the ball ([_runTime]), then the shot, the parry, the
+  /// follow-up and the goal.
+  static double _needsFor(bool goal) => 3 + (goal ? _runTime : 0);
 
-  /// The cut to the first shot about to be struck: its man in the box with
-  /// the ball, the scorer (when it is a team-mate's shot) onside behind
-  /// where it will drop.
+  /// Whether this rebound ends in the goal (else a chance that comes to
+  /// nothing, cut to as before).
+  bool get _goal => p.m.outcome == ShotOutcome.goal;
+
+  /// The screen seconds this rebound needs from its cut (see [_needsFor]).
+  double get needs => _needsFor(_goal);
+
+  /// The time given to run it in: a goal's only.
+  double get _runIn => _goal ? _runTime : 0;
+
+  /// How far short of where he strikes it the first man picks the ball up
+  /// at the cut, and the time he is given to run it in. The owner,
+  /// 2026-12: "a player runs, the build-up is skipped and I already see
+  /// the goal": the picture cut straight to the first shot, struck half a
+  /// second later, the goal under two seconds after the cut. Now the move
+  /// is seen: he carries it a dozen metres into the box before he strikes
+  /// it, the goal four seconds and more after the cut.
+  static const double _run = 12;
+  static const double _runTime = 2.4;
+
+  /// Where the first man picks it up at the cut ([_run] short of [from]).
+  Offset2 get approach => !_goal
+      ? from
+      : p.at(
+          math.max(p.depthOf(from) - _run, PitchDims.length / 2 + 2),
+          p.latOf(from) * 0.75,
+        );
+
+  /// The cut to the move into the first shot: its man short of the box
+  /// with the ball, the scorer (when it is a team-mate's shot) onside
+  /// ahead of him, toward where it will drop.
   CutAction cut(double t, ScriptState now) {
     cutAt = t;
-    if (own) return p.cutToPhase(now, scorer, from);
+    if (own) return p.cutToPhase(now, scorer, approach, carry: _goal);
     final lt = p.latOf(tap);
     final start = p.at(
       math.min(p.depthOf(tap) - 4, p.depthOf(from) + 2),
@@ -147,10 +177,20 @@ class _Rebound {
     return p.cutToPhase(
       now,
       first,
-      from,
+      approach,
       extra: {scorer: start},
       onside: {scorer},
+      carry: _goal,
     );
+  }
+
+  /// Whether the first man has run the ball in to where he strikes it, or
+  /// is out of time to.
+  bool _ranIn(double t, ScriptState now) {
+    if (!_goal) return true;
+    final fp = now.players[first];
+    if (fp == null || fp.distanceTo(from) < 1.6) return true;
+    return math.min(p.end, p.c.hardEnd) - t < needs - _runTime;
   }
 
   /// The ball through the rebound, or null while it waits.
@@ -158,13 +198,18 @@ class _Rebound {
     switch (stage) {
       case 0:
         final since = t - (cutAt ?? t);
+        if (now.flight != null) return null;
         if (!atFeet(first)) {
-          if (since > 1.2) done = true;
+          if (since > 1.2 + _runIn) done = true;
           return null;
         }
         if (since < 0.35) return null;
+        // Running it in (see [steer]).
+        if (!_ranIn(t, now)) return null;
         // A team-mate following up must be onside as it is struck.
-        if (!own && since < 1.0 && !p.clearlyOnside(now, scorer)) return null;
+        if (!own && since < 1.0 + _runIn && !p.clearlyOnside(now, scorer)) {
+          return null;
+        }
         final k = p.keeperOf(now, p.opp, p.m.keeperId);
         final kp = k == null ? null : now.players[k];
         if (k == null || kp == null) {
@@ -245,17 +290,35 @@ class _Rebound {
       if (stage == 1) return (target: keeperTo!, maxSpeed: 8.8);
       return (target: q, maxSpeed: 0.8);
     }
+    if (id == first && stage == 0) {
+      if (f != null && f.toId == id) return null;
+      // Carrying it in to where he strikes it.
+      if (now.carrierId == id && q.distanceTo(from) >= 1.6) {
+        return (target: from, maxSpeed: 6);
+      }
+      return (target: q, maxSpeed: 1);
+    }
     if (id == scorer) {
       if (f != null && f.toId == id) return null;
       if (stage == 0) {
-        if (own) return (target: q, maxSpeed: 1);
+        // Up with the man running it in, onside, toward where it will
+        // drop: stood where the cut put him, he had twenty metres to make
+        // up after the parry, and the keeper stood on the ball for him.
+        // A couple of strides behind the ball, so as to be clearly
+        // onside when it is struck.
+        if (_goal) {
+          final d = math.min(p.depthOf(tap), p.depthOf(now.ball) - 2.5);
+          return (
+            target: p.keepOnside(now, p.at(d, p.latOf(tap))),
+            maxSpeed: 6,
+          );
+        }
         return (target: p.keepOnside(now, q), maxSpeed: 1.5);
       }
       // Following it in.
       return (target: tap, maxSpeed: own ? 5 : 8);
     }
     if (id == first) {
-      if (stage == 0) return (target: q, maxSpeed: 1);
       return (target: p.at(p.depthOf(q) + 2, p.latOf(q)), maxSpeed: 3);
     }
     return null;

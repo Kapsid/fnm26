@@ -1,8 +1,27 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/domain/services/match/match_engine.dart';
+import 'package:fnm/domain/services/match/match_moments.dart';
+import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_pacer.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
+import 'package:fnm/features/match/pitch/pitch_playback.dart';
 
 import '../../helpers/pitch_match_lab.dart';
+
+Duration _at(double t) => Duration(microseconds: (t * 1e6).round());
+
+/// The first screen second from [from] on at which the ball is over the
+/// goal line between the posts, looking no further than [to].
+double? _ballIn(PitchScript s, double from, double to) {
+  for (var t = from; t <= to + 1e-9; t += 0.01) {
+    final b = s.sample(_at(t)).ball;
+    final over = b.x < 0 || b.x > PitchDims.length;
+    final between =
+        (b.y - PitchDims.width / 2).abs() <= PitchDims.goalHalfWidth + 0.3;
+    if (over && between) return t;
+  }
+  return null;
+}
 
 /// "A goal went in but the move that led to it was skipped": a goal reached
 /// by a phase cut (the picture jumping to the attack) moments before the
@@ -42,5 +61,100 @@ void main() {
       lessThan(0.22),
       reason: '$skipped of $goals goals came straight after a phase cut',
     );
+  });
+
+  /// The owner, 2026-12: "a player runs, the build-up gets skipped and I
+  /// already see the goal". Over 60 lab matches before the fix, 38 of 98
+  /// open-play goals reached by a phase cut were struck within a second of
+  /// it (a rebound's first shot half a second after the cut to it, the
+  /// goal under two seconds after; a move out of time cut to its scorer
+  /// on his spot, struck as the picture came back; a scorer cut onside on
+  /// the spot). Now every one is played: the man cut to carries it in, or
+  /// plays it in, before the first shot (a second and more after the cut;
+  /// the goal a second and a half and more after it, most over three).
+  /// Nor does anything tell of the goal before the ball is in:
+  /// the score (the event's reveal), the stop for it and the goal cue the
+  /// commentary, the flash and the celebration hang on.
+  test('a goal is never cut straight to its shot, nor shown before the '
+      'ball is in (100 lab matches)', () {
+    var goals = 0;
+    var afterCut = 0;
+    final cutShort = <String>[];
+    final early = <String>[];
+    for (var seed = 0; seed < 100; seed++) {
+      final speed = PitchSpeed.values[seed % 3];
+      final m = labMatch(seed);
+      final pb = PitchPlayback.build(
+        result: m.result,
+        lineups: m.lineups,
+        speed: speed,
+        seed: seed,
+      );
+      final s = pb.script;
+      for (final w in s.windows) {
+        final shot = w.moments.whereType<ShotMoment>().firstOrNull;
+        if (shot == null || !shot.outcome.inNet) continue;
+        final goal = w.cues
+            .where((c) => c.kind == PitchCueKind.goal)
+            .map((c) => c.t)
+            .firstOrNull;
+        if (goal == null) continue;
+        goals++;
+        final where = 'seed $seed (${speed.name}) ${s.minuteLabel(goal)}';
+        final firstShot =
+            w.cues
+                .where((c) => c.kind == PitchCueKind.shot)
+                .map((c) => c.t)
+                .firstOrNull ??
+            goal;
+        // The build-up: open play into the goal, never a cut to its shot.
+        if (shot.origin == ShotOrigin.openPlay) {
+          double? cut;
+          for (final t in s.cuts) {
+            if (t <= firstShot + 1e-9 && (cut == null || t > cut)) cut = t;
+          }
+          if (cut != null && s.cutKinds[cut] == PitchCutKind.phase) {
+            afterCut++;
+            if (firstShot - cut < 1.0 || goal - cut < 1.5) {
+              cutShort.add(
+                '$where: cut ${(firstShot - cut).toStringAsFixed(2)} s '
+                'before the first shot, ${(goal - cut).toStringAsFixed(2)} s '
+                'before the goal',
+              );
+            }
+          }
+        }
+        // Nothing tells of it before the ball is over the line.
+        final ballIn = _ballIn(s, firstShot, goal + 0.5) ?? goal;
+        if (goal < ballIn - 0.05) {
+          early.add(
+            '$where: goal cue ${(ballIn - goal).toStringAsFixed(2)} s '
+            'before the ball is in',
+          );
+        }
+        final i = shot.goalEventIndex;
+        if (i == null || i < 0 || i >= m.result.events.length) continue;
+        final e = m.result.events[i];
+        if (e.type != MatchEventType.goal &&
+            e.type != MatchEventType.disallowedGoal) {
+          continue;
+        }
+        if (pb.revealAt(i) < ballIn - 0.05 || pb.stopAt(i) < ballIn - 0.05) {
+          early.add(
+            '$where: shown at ${pb.revealAt(i).toStringAsFixed(2)}, '
+            'stopped at ${pb.stopAt(i).toStringAsFixed(2)}, '
+            'ball in at ${ballIn.toStringAsFixed(2)}',
+          );
+        }
+      }
+    }
+    // ignore: avoid_print
+    print(
+      'goal build-up: $goals goals, $afterCut open-play ones after a phase '
+      'cut, ${cutShort.length} cut short, ${early.length} shown early',
+    );
+    expect(goals, greaterThan(250), reason: 'the scan barely ran');
+    expect(cutShort, isEmpty, reason: cutShort.join('\n'));
+    expect(early, isEmpty, reason: early.join('\n'));
   });
 }

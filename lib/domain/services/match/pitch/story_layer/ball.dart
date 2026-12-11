@@ -270,6 +270,13 @@ extension _BallMechanics on _Builder {
     flight = null;
     restAt = k.ballAt;
     restHeight = 0;
+    // Cut to a man on the move with it: at his feet, carried on.
+    final ci = k.carrierId == null ? null : indexOf[k.carrierId];
+    if (ci != null && agents[ci].present && agents[ci].walkStart == null) {
+      carrier = ci;
+      lastTouch = ci;
+      restAt = null;
+    }
     phaseStart = t;
     _record(t);
     cuts[t] = k.kind;
