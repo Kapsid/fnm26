@@ -4983,15 +4983,23 @@ class MatchEngine {
     // counter-plan (which presses) read 0.2 of a goal instead of 0.33. A full
     // press still ends a match about 7 points of energy down on a neutral one
     // (`tactics_tradeoffs_test.dart`).
+    // When the base drain came down a sixth (2026-12-11, below) the tempo's
+    // and the press's shares went up by as much (/250 to /210, /200 to
+    // /168), so what a plan costs in legs stays what it was: the press and
+    // the plans that use it keep their price, and only the plain wear of
+    // ninety minutes is lighter.
     final workload =
-        (1 + (i.tempo - 50) / 250 + (i.pressing - 50) / 200) * shortHanded;
+        (1 + (i.tempo - 50) / 210 + (i.pressing - 50) / 168) * shortHanded;
     for (var k = 0; k < t.xi.length; k++) {
       final p = t.xi[k];
       if (t.sentOff.contains(p.id)) continue;
       final stamina = p.attributes.stamina.clamp(20, 99);
+      // 0.62 (0.12 for a keeper) until 2026-12-11; about a sixth less since
+      // (owner: "players get tired too much, lower it slightly"). Stamina,
+      // tempo, pressing, age and traits scale it as before.
       final base = p.position.category == PositionCategory.goalkeeper
-          ? 0.12
-          : 0.62;
+          ? 0.10
+          : 0.52;
       // Age: legs over 30 tire progressively faster (up to ~+30% at 37), the
       // under-24s a touch fresher — so an ageing star needs managing.
       final ageFactor = (1 + (p.age - 28) * 0.04).clamp(0.9, 1.35);

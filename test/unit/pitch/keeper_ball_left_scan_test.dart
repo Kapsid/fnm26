@@ -98,7 +98,8 @@ void main() {
           // a moment's.
           final other = s.actorList[who].teamNationId;
           if (other != team &&
-              (q is CarryPhase || (q as FlightPhase).fromActor == null ||
+              (q is CarryPhase ||
+                  (q as FlightPhase).fromActor == null ||
                   s.actorList[q.fromActor!].teamNationId != team) &&
               !_theirsNext(s, p.t0, other)) {
             taken.add('$where: to ${s.actorList[who].playerId}');

@@ -465,10 +465,13 @@ void main() {
         // games this mirror reads 2.661 a game against 2.645 before, and a
         // wider sample of pairs 2.770 against 2.774). Again at 10622
         // (-0.5%) for the 1.1.4 video referee rates: more of his checks
-        // chalk a goal off (1.8% of goals against 1.3%).
+        // chalk a goal off (1.8% of goals against 1.3%). Again at 10684
+        // (+0.6%) for lighter in-match fatigue (2026-12-11, the base drain
+        // a sixth lower): legs last longer, so the last half hour is played
+        // a touch nearer full strength at both ends.
         final n = _lab('neutral');
         final m = _mirror(n, n);
-        expect(m.total * 4000, closeTo(10622, 1e-6));
+        expect(m.total * 4000, closeTo(10684, 1e-6));
       },
     );
     // +0.092 on average (counter +0.127, highPress +0.020, possession +0.171,

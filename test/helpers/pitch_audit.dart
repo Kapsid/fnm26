@@ -953,6 +953,11 @@ class PitchAudit {
       if (p.t1 <= w.start || p.t0 >= w.end) continue;
       if (p is CarryPhase && p.carrier == fouled) hadBall = true;
       if (p is FlightPhase && p.toActor == fouled) hadBall = true;
+      // Cut to on the ball on the window's last beats and brought down at
+      // once: the ball runs loose from his feet (a kick of his, no carry).
+      if (p is FlightPhase && p.fromActor == fouled && p.t0 >= w.start) {
+        hadBall = true;
+      }
     }
     if (!hadBall) fail(w.start, 'fouled man ${m.fouledId} never on the ball');
     var close = double.infinity;

@@ -508,7 +508,10 @@ class _OffsidePlan extends _Plan {
   }
 
   /// How close the free kick's taker comes to the dead ball to take it.
-  static const double _takeFrom = 1.2;
+  /// (1.2 until 2026-12-11: a keeper come out to a ball on his area's
+  /// edge, held a stride and a half off it by the man flagged standing
+  /// over it, left it lying 3 s.)
+  static const double _takeFrom = 1.6;
 
   @override
   PlayerDrive? steer(int id, double t, ScriptState now) {

@@ -124,5 +124,7 @@ void main() {
 // making chance rate moves with the minute and after a goal; rates only, so
 // draw counts unchanged), and for the 1.1.4 video referee rates (fewer
 // checks, more of them chalking a goal off: only matches where a goal was
-// taken away moved).
-const _before = 'e2231642';
+// taken away moved), and for lighter in-match fatigue (2026-12-11: the base
+// drain a sixth lower, so every rating late in a match moves; e2231642
+// before).
+const _before = 'db32ddb2';

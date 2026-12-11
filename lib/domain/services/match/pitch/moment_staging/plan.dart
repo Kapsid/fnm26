@@ -416,8 +416,7 @@ abstract class _Plan implements StagedPlan {
         }
       }
       if (by == null) continue;
-      final score =
-          -q.distanceTo(toward) / 10 - byD / 2 - (d - 45).abs() / 15;
+      final score = -q.distanceTo(toward) / 10 - byD / 2 - (d - 45).abs() / 15;
       if (score > bestScore) {
         bestScore = score;
         best = id;
@@ -581,7 +580,8 @@ abstract class _Plan implements StagedPlan {
   /// sides lined up in their shapes around it (the story layer's own shape
   /// model). [extra] places a few named men exactly; [offside] is put
   /// beyond the line and [onside] behind it. The defending keeper is set
-  /// for the ball; men walking off are left alone.
+  /// for the ball; men walking off are left alone. With [carry], [anchor]
+  /// has it at his feet on the move, carrying it on.
   CutAction cutToPhase(
     ScriptState now,
     int anchor,
@@ -589,6 +589,7 @@ abstract class _Plan implements StagedPlan {
     Map<int, Offset2> extra = const {},
     int? offside,
     Set<int> onside = const {},
+    bool carry = false,
   }) {
     sceneCut = true;
     final toGoal = (goal - anchorAt).unit;
@@ -614,6 +615,7 @@ abstract class _Plan implements StagedPlan {
       possession: side,
       offside: offside,
       onside: onside,
+      carrierId: carry ? anchor : null,
     );
   }
 

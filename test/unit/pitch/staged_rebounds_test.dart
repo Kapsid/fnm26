@@ -228,7 +228,8 @@ void main() {
     // for the 1.1.5 pace of the match and the scorer's breather: every
     // goal-making chance rate moves with the minute and after a goal. And
     // for the 1.1.4 video referee rates: fewer checks, more of them chalking
-    // a goal off.
-    expect(h, 2089540414);
+    // a goal off. And for lighter in-match fatigue (2026-12-11, the base
+    // drain a sixth lower): every rating late in a match moves.
+    expect(h, 1862702728);
   });
 }

@@ -74,8 +74,11 @@ extension _OpenPlay on _Builder {
     final ball = _ballPoint(a);
     final depth = xToDepth(ball.x, dir);
     final lat = (ball.y - PitchDims.width / 2) * dir;
-    // In the other half, off the middle: the cross, headed clear.
-    if (depth > 60 && lat.abs() > 6 && rng.nextDouble() < _crossOdds) {
+    // In the other half, off the middle: the cross, headed clear. (From
+    // 60 m out until 2026-12-11: with the back line kept goal-side of the
+    // ball, fewer spells ended that far up, and the crosses fell from about
+    // 1.2 a match to 1.0.)
+    if (depth > 56 && lat.abs() > 6 && rng.nextDouble() < _crossOdds) {
       final d = _crossDefender(a, t, dir);
       if (d != null && _cross(t, a, d, stop)) return true;
     }

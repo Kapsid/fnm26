@@ -1534,6 +1534,35 @@ class _OpenShotPlan extends _Plan {
   bool lateCut = false;
   bool onsideCut = false;
 
+  /// Whether the picture cut to a goal's route late, out of time on the
+  /// run ([_phaseCut]): its man carries the ball a beat longer before he
+  /// plays it, so the move is seen.
+  bool lateRoute = false;
+
+  /// When the picture cut to a goal's move ([_phaseCut]), from which it is
+  /// played out: null when it did not.
+  double? goalCutAt;
+
+  /// Whether a phase cut to this chance leaves its move to be seen: a goal
+  /// from open play, its man picking the ball up short of the chance, or
+  /// a header's crosser out wide (not an own goal, nor a keeper's long
+  /// ball until it has reached the scorer: then he runs it in; a header
+  /// from one never).
+  bool get _goalRun =>
+      m.outcome.inNet &&
+      (!keeperAssist || (delivered && !m.header)) &&
+      shot.ownGoalBy == null;
+
+  /// How much earlier than the plain deadline the picture cuts to a goal
+  /// whose move has run out of time ([_phaseCut]), for the move to be
+  /// seen: the goal three seconds and more after the cut, never struck
+  /// as the picture comes back.
+  static const double _goalCutLead = 3.0;
+
+  /// How long after a cut to a goal's move the set-up man carries the
+  /// ball before he plays it in.
+  static const double _setUpCarry = 1.0;
+
   /// Whether a header's cross that came to him short has been played out
   /// wide once already, to be crossed again.
   bool recrossed = false;
@@ -1553,9 +1582,63 @@ class _OpenShotPlan extends _Plan {
   /// assister, for a goal he sets up) in the zone with it at his feet, the
   /// scorer onside ahead of him, a blocker on the shot's path.
   CutAction _phaseCut(ScriptState now) {
+    // A goal's move is seen after the cut (owner, 2026-12: "the build-up
+    // gets skipped and I already see the goal"): its man picks the ball up
+    // well short and runs it in, or plays it in, before it is struck.
+    final run = _goalRun;
+    // A ball in behind, a one-two or a cut-back the move was making: the
+    // picture cuts to it being made, as when it is cut to from the start.
+    if (run &&
+        !m.header &&
+        !delivered &&
+        helper != null &&
+        (route == _Route.through ||
+            route == _Route.oneTwo ||
+            route == _Route.cutBack)) {
+      stage = 0;
+      lateRoute = true;
+      return _routeCut(now.t, now);
+    }
+    if (run) {
+      goalCutAt = now.t;
+      // The ball he is cut to on the move has not been standing still.
+      _stillSince = now.t;
+      // Its set-up man (or crosser) plays it in again from where the cut
+      // finds him: the last ball to the scorer is still his.
+      if ((assister != null && !keeperAssist) || m.header) delivered = false;
+    }
     final holder = assister != null && !delivered ? assister! : m.shooterId;
     final setUp = holder != m.shooterId;
-    final back = setUp ? 10.0 : 2.0;
+    if (run && m.header) {
+      // A header's: to the man who crosses it, out wide short of the box
+      // with the ball, the scorer onside on the edge of it.
+      final x = assister ?? (crosser ??= _pickCrosser(now));
+      if (x != null && x != m.shooterId) {
+        final out = latOf(zone) >= 0 ? 1.0 : -1.0;
+        return cutToPhase(
+          now,
+          x,
+          at(math.max(depthOf(zone) - 16, 68), out * 24),
+          extra: _ownGoalMan(now, {
+            m.shooterId: at(depthOf(zone) - 7, latOf(zone) * 0.7),
+          }),
+          onside: {m.shooterId},
+          carry: true,
+        );
+      }
+    }
+    // Running it in on his own, a man of theirs goal-side of him: a clean
+    // run from far out is a breakaway, and those are not to be the goals'
+    // way (`attack_variety_test`).
+    if (run && !setUp && marker == null && m.outcome != ShotOutcome.blocked) {
+      final defs = available(
+        now,
+        opp,
+        except: {?shot.blocker, ?closer},
+      ).where((o) => !now.keepers.contains(o));
+      marker = nearest(now, defs, zone);
+    }
+    final back = setUp ? (run ? 17.0 : 10.0) : (run ? 12.0 : 2.0);
     final spot = setUp && keeperAssist
         // A keeper sets it up from his own area.
         ? at(14, latOf(zone) * 0.3)
@@ -1583,7 +1666,11 @@ class _OpenShotPlan extends _Plan {
       extra[mk] = _markSpot(spot);
     }
     // The scorer up toward the zone, held onside by the cut itself.
-    if (setUp) extra[m.shooterId] = at(depthOf(zone) - 1, latOf(zone));
+    // (After a cut to a goal's move he makes his run as it is carried on,
+    // and meets the ball on it.)
+    if (setUp) {
+      extra[m.shooterId] = at(depthOf(zone) - (run ? 6 : 1), latOf(zone));
+    }
     _ownGoalMan(now, extra);
     return cutToPhase(
       now,
@@ -1591,6 +1678,7 @@ class _OpenShotPlan extends _Plan {
       spot,
       extra: extra,
       onside: {if (setUp) m.shooterId},
+      carry: run,
     );
   }
 
@@ -1647,7 +1735,7 @@ class _OpenShotPlan extends _Plan {
     if (rb != null && !rb.done) {
       if (!sceneCut && !resumed) {
         if (!settledIn(t) || landing(now)) return null;
-        if (math.min(end, c.hardEnd) - t < _Rebound._needs - 0.3) {
+        if (math.min(end, c.hardEnd) - t < rb.needs - 0.3) {
           // Too late now: finished as usual.
           rb.done = true;
           rebound = null;
@@ -1666,6 +1754,11 @@ class _OpenShotPlan extends _Plan {
     // The chance being worked: until its last ball is played, only the
     // route moves the ball; out of time, it is finished plainly.
     if (helper != null && route != _Route.direct && !delivered) {
+      // After a cut to a goal's move, its man carries it on first.
+      final gc = goalCutAt;
+      if (gc != null && t < gc + _setUpCarry && t < strikeBy - 0.45) {
+        return null;
+      }
       if (t < strikeBy - 0.45 && onPitch(now, helper)) {
         return _routeBall(t, now, atFeet);
       }
@@ -1687,6 +1780,25 @@ class _OpenShotPlan extends _Plan {
     final late =
         (t >= strikeBy - 1e-9 || t + pending + flight + setUp + 0.3 >= end) &&
         settledIn(t);
+    // A goal is cut to while its move can still be played out after the
+    // cut ([_goalCutLead]).
+    // (Not while a team-mate is making it on the run, a ball in behind or
+    // a one-two on its way, nor with the last ball on its way to the
+    // scorer: that is the move itself.)
+    final making =
+        now.flight?.toId == s ||
+        (helper != null &&
+            !delivered &&
+            (route == _Route.through ||
+                route == _Route.oneTwo ||
+                route == _Route.cutBack));
+    final lead = _goalRun && !making ? _goalCutLead : 0.0;
+    final cutDue =
+        late ||
+        (lead > 0 &&
+            (t >= strikeBy - lead - 1e-9 ||
+                t + pending + flight + setUp + 0.3 + lead >= end) &&
+            settledIn(t));
     // Never a shot from far beyond where it happened: within a few strides
     // of its zone (a 40 m strike for a 30 m long shot read as a glitch).
     final inRange = toGoal <= math.max(zone.distanceTo(goal) + 6, 30);
@@ -1695,7 +1807,7 @@ class _OpenShotPlan extends _Plan {
         inRange &&
         (assister == null || delivered) &&
         (m.outcome != ShotOutcome.blocked || _blockerInPath(now));
-    if (late && !ready && !lateCut) {
+    if (cutDue && !ready && !lateCut) {
       // Out of time: the picture cuts to it about to happen.
       final assisting = assister != null && !delivered && atFeet(assister!);
       if (!assisting) {
@@ -1703,6 +1815,17 @@ class _OpenShotPlan extends _Plan {
         lateCut = true;
         return _phaseCut(now);
       }
+    }
+    // After the cut to a goal's move, the man it cut to (the set-up man,
+    // the crosser) carries it on a stride or two before he plays it in.
+    final gc = goalCutAt;
+    if (gc != null &&
+        !late &&
+        t < gc + _setUpCarry &&
+        car != null &&
+        car != s &&
+        now.teams[car] == side) {
+      return null;
     }
     if (m.outcome == ShotOutcome.blocked && shot.blocker == null) {
       // The defender nearest the shot's path closes it.
@@ -1775,10 +1898,17 @@ class _OpenShotPlan extends _Plan {
         x != null &&
         now.players[x] != null &&
         now.players[x]!.distanceTo(zone) <= _assistReach &&
-        t >= earliest;
-    if ((late || inReach) && x != null && !delivered && atFeet(x)) {
-      // Only ever to a man onside.
+        t >= earliest &&
+        (goalCutAt == null || t >= goalCutAt! + _setUpCarry);
+    // Due a goal's cut, the set-up man in reach plays it in now instead.
+    if ((late || inReach || (cutDue && lead > 0)) &&
+        x != null &&
+        !delivered &&
+        atFeet(x)) {
+      // Only ever to a man onside. A goal's scorer steps back onside while
+      // there is time, the move played out, not cut to.
       if (!onside(now, s)) {
+        if (m.outcome.inNet && !late) return null;
         if (onsideCut) return null;
         onsideCut = true;
         return holdOnside(now, s, PitchCutKind.phase);
@@ -1809,6 +1939,10 @@ class _OpenShotPlan extends _Plan {
         return a;
       }
       if (car == x) {
+        // After a cut to his cross, he carries it on a stride or two first.
+        if (goalCutAt != null && !late && t < goalCutAt! + _setUpCarry) {
+          return null;
+        }
         final a = fetch(
           s,
           t,
@@ -1861,7 +1995,7 @@ class _OpenShotPlan extends _Plan {
     if (sp != null && !lateCut && car != s && settledIn(t) && !landing(now)) {
       final reach = sp.distanceTo(now.ball) / 22 + 0.15;
       final strike = sp.distanceTo(goal) / 30;
-      if (t + reach + strike + 0.3 >= math.min(end, c.hardEnd)) {
+      if (t + reach + strike + 0.3 + lead >= math.min(end, c.hardEnd)) {
         lateCut = true;
         return _phaseCut(now);
       }
@@ -1975,8 +2109,11 @@ class _OpenShotPlan extends _Plan {
 
   /// The share of chances in the box with nobody but the keeper to beat:
   /// a goal now and then, a chance he misses or the keeper saves more
-  /// often (a one-on-one is no sure thing).
-  static const double _cleanThroughGoal = 0.12;
+  /// often (a one-on-one is no sure thing). Goals 0.12 until 2026-12-11:
+  /// with the back line goal-side of the ball (the owner's "4 players
+  /// alone in front of the goal") fewer misses read clean through, and
+  /// the goals that did outnumbered them.
+  static const double _cleanThroughGoal = 0.08;
   static const double _cleanThroughMiss = 0.45;
 
   void _pickMarker(ScriptState now) {
@@ -1994,6 +2131,12 @@ class _OpenShotPlan extends _Plan {
         ? defs
         : defs.where((o) => depthOf(now.players[o]!) > depthOf(sp) - 1.5);
     marker = nearest(now, ahead, sp ?? zone);
+    // A goal's chance with every man of theirs left behind: the nearest
+    // one gets back at him all the same, a clean run being the share
+    // above, not every pass the scorer runs onto.
+    if (marker == null && m.outcome.inNet) {
+      marker = nearest(now, defs, sp ?? zone);
+    }
   }
 
   /// Where [marker] goes: goal-side of the shooter at [from], a stride off
@@ -2342,6 +2485,7 @@ class _OpenShotPlan extends _Plan {
           _helperSpot(route),
           extra: _ownGoalMan(now, {s: at(math.max(zd - 10, 52.5), zl)}),
           onside: {s},
+          carry: lateRoute,
         );
       case _Route.oneTwo:
         return cutToPhase(
@@ -2350,6 +2494,7 @@ class _OpenShotPlan extends _Plan {
           at(math.max(zd - 11, 52.5), zl * 0.8),
           extra: _ownGoalMan(now, {h!: _helperSpot(route)}),
           onside: {h},
+          carry: lateRoute,
         );
       case _Route.cutBack:
         return cutToPhase(
@@ -2358,6 +2503,7 @@ class _OpenShotPlan extends _Plan {
           _helperSpot(route),
           extra: _ownGoalMan(now, {s: zone}),
           onside: {s},
+          carry: lateRoute,
         );
       case _Route.direct:
         return _phaseCut(now);
@@ -2372,7 +2518,7 @@ class _OpenShotPlan extends _Plan {
   ) {
     final s = m.shooterId;
     final h = helper!;
-    final since = t - (routeFrom ?? t);
+    final since = t - (routeFrom ?? t) - (lateRoute ? 0.6 : 0.0);
     KickAction to(int from, int id, double speed, {Offset2? lead}) {
       final q = lead ?? now.players[id]!;
       final d = now.ball.distanceTo(q);
@@ -2574,7 +2720,8 @@ class _OpenShotPlan extends _Plan {
           target: d < 95
               ? at(math.min(d + 4, 96), (l + out * 1.5).clamp(-31.0, 31.0))
               : at(d, l - out * 3),
-          maxSpeed: 3,
+          // Running it on after a cut to the move.
+          maxSpeed: goalCutAt != null ? 5.5 : 3,
         );
       }
       if (f != null && f.toId == id) return null;
