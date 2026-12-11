@@ -17,10 +17,11 @@
 /// three and more is the picture the owner saw. Over these 60 matches
 /// before the fix: 366 such frames (0.1 s apart), 37 with four; after it
 /// 174 and 15 (what is left: men a save or a clearance left up in the
-/// area for a second or two, as the play moves away). The bounds leave
-/// the draws some room and still sit well under the old counts. Offside
-/// moments (men caught beyond the line on purpose), set pieces and celebrations
-/// are left out.
+/// area for a second or two, as the play moves away); 192 and 0 on the
+/// lab matches as lighter in-match fatigue (2026-12-11) re-drew them.
+/// The bounds leave the draws some room and still sit well under the old
+/// counts. Offside moments (men caught beyond the line on purpose), set
+/// pieces and celebrations are left out.
 library;
 
 import 'package:flutter_test/flutter_test.dart';

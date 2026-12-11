@@ -190,6 +190,9 @@ class _Rebound {
     if (!_goal) return true;
     final fp = now.players[first];
     if (fp == null || fp.distanceTo(from) < 1.6) return true;
+    // Held off the spot (a defender goal-side stands on it): he strikes
+    // from where the run has brought him, not stand there to the deadline.
+    if (t - (cutAt ?? t) >= _runTime + 0.4) return true;
     return math.min(p.end, p.c.hardEnd) - t < needs - _runTime;
   }
 

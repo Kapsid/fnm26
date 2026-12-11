@@ -1545,10 +1545,13 @@ class _OpenShotPlan extends _Plan {
 
   /// Whether a phase cut to this chance leaves its move to be seen: a goal
   /// from open play, its man picking the ball up short of the chance, or
-  /// a header's crosser out wide (not a keeper's long ball or an own
-  /// goal).
+  /// a header's crosser out wide (not an own goal, nor a keeper's long
+  /// ball until it has reached the scorer: then he runs it in; a header
+  /// from one never).
   bool get _goalRun =>
-      m.outcome.inNet && !keeperAssist && shot.ownGoalBy == null;
+      m.outcome.inNet &&
+      (!keeperAssist || (delivered && !m.header)) &&
+      shot.ownGoalBy == null;
 
   /// How much earlier than the plain deadline the picture cuts to a goal
   /// whose move has run out of time ([_phaseCut]), for the move to be
@@ -1598,9 +1601,11 @@ class _OpenShotPlan extends _Plan {
     }
     if (run) {
       goalCutAt = now.t;
+      // The ball he is cut to on the move has not been standing still.
+      _stillSince = now.t;
       // Its set-up man (or crosser) plays it in again from where the cut
       // finds him: the last ball to the scorer is still his.
-      if (assister != null || m.header) delivered = false;
+      if ((assister != null && !keeperAssist) || m.header) delivered = false;
     }
     final holder = assister != null && !delivered ? assister! : m.shooterId;
     final setUp = holder != m.shooterId;
