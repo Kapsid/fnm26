@@ -5793,5 +5793,13 @@
   "tourAfcSecondRoundShared": "दूसरा दौर · साथ ही क्वालिफ़ाइंग: {other}",
   "tourAfcSecondRoundSoon": "दूसरे दौर के समूहों का ड्रॉ पहला दौर खेले जाने के बाद होगा।",
   "tourAfcOwnStage": "{cup} क्वालिफ़ाइंग: अंतिम दौर",
-  "tourAfcThirdRound": "तीसरा दौर"
+  "tourAfcThirdRound": "तीसरा दौर",
+  "youthFocusTitle": "अकादमी का फ़ोकस",
+  "youthFocusBalanced": "संतुलित",
+  "youthFocusGoalkeepers": "गोलकीपर",
+  "youthFocusDefenders": "डिफ़ेंडर",
+  "youthFocusMidfielders": "मिडफ़ील्डर",
+  "youthFocusForwards": "फ़ॉरवर्ड",
+  "youthFocusHint": "फ़ोकस उस समूह में थोड़े बेहतर नए खिलाड़ी और विकास देता है, बाकी में थोड़ा कम। अगले बैच से लागू।",
+  "potyTallyYouth": "युवा: मैच {apps}, गोल {goals}"
 }

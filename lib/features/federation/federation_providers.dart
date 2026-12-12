@@ -9,8 +9,10 @@ import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/match/big_game_difficulty.dart';
 import 'package:fnm/domain/services/player/growth_difficulty.dart';
 import 'package:fnm/domain/services/player/intake_standing.dart';
+import 'package:fnm/domain/services/youth/youth_focus.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/youth_hand.dart';
+import 'package:fnm/features/squad/youth_focus_providers.dart';
 
 /// The talent shift applied to the manager's nation's newgen intakes, keyed by
 /// the cycle each intake was born in. Two things feed it, and both are derived
@@ -100,7 +102,12 @@ youthBonusByCycleProvider = FutureProvider.autoDispose.family<Map<int, double>, 
     final b = bonuses[cycle];
     if (b != null) bonuses[cycle] = GrowthDifficulty.cappedIntake(b);
   }
-  return bonuses;
+  // The academy's training focus rides along under keys of its own (see
+  // [YouthFocus.withFocus]): every intake reads it where it reads the bonus.
+  return YouthFocus.withFocus(
+    bonuses,
+    await ref.watch(youthFocusChangesProvider(careerId).future),
+  );
 });
 
 /// The part of [youthBonusByCycleProvider] that the senior side EARNED, keyed

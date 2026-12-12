@@ -5793,5 +5793,13 @@
   "tourAfcSecondRoundShared": "Δεύτερος γύρος · και προκριματικά: {other}",
   "tourAfcSecondRoundSoon": "Οι όμιλοι του δεύτερου γύρου κληρώνονται μόλις παιχτεί ο πρώτος γύρος.",
   "tourAfcOwnStage": "Προκριματικά: {cup}, τελευταίος γύρος",
-  "tourAfcThirdRound": "Τρίτος γύρος"
+  "tourAfcThirdRound": "Τρίτος γύρος",
+  "youthFocusTitle": "Έμφαση ακαδημίας",
+  "youthFocusBalanced": "Ισορροπημένη",
+  "youthFocusGoalkeepers": "Τερματοφύλακες",
+  "youthFocusDefenders": "Αμυντικοί",
+  "youthFocusMidfielders": "Μέσοι",
+  "youthFocusForwards": "Επιθετικοί",
+  "youthFocusHint": "Η έμφαση φέρνει λίγο καλύτερους νέους παίκτες και εξέλιξη σε αυτή τη γραμμή, λίγο χειρότερους αλλού. Ισχύει από την επόμενη φουρνιά.",
+  "potyTallyYouth": "Νέοι: αγώνες {apps}, γκολ {goals}"
 }

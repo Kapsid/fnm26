@@ -120,6 +120,11 @@ typedef PotyPlace = ({
   double meanRating,
   int motms,
   double score,
+
+  /// The young award's: his youth championship appearances and goals of the
+  /// year (0 on the main ballot, and in a vote filed before 1.2.1).
+  int youthApps,
+  int youthGoals,
 });
 
 /// A year's whole vote: the top five, and the young award's top three.
@@ -156,6 +161,8 @@ String encodePotyVote(PotyVote vote) => [
         r.meanRating.toStringAsFixed(2),
         '${r.motms}',
         r.score.toStringAsFixed(1),
+        '${r.youthApps}',
+        '${r.youthGoals}',
       ].join('|'),
 ].join('\n');
 
@@ -189,6 +196,8 @@ PotyVote? decodePotyVote(String body) {
       meanRating: double.tryParse(f[15]) ?? 0,
       motms: int.tryParse(f[16]) ?? 0,
       score: double.tryParse(f[17]) ?? 0,
+      youthApps: f.length > 18 ? int.tryParse(f[18]) ?? 0 : 0,
+      youthGoals: f.length > 19 ? int.tryParse(f[19]) ?? 0 : 0,
     );
     (f[0] == 'young' ? young : best).add(place);
   }
@@ -196,7 +205,7 @@ PotyVote? decodePotyVote(String body) {
   // had not played all year (0 caps, 0 goals, a 0.00 mark). He is dropped
   // here, and the places behind him close up.
   List<PotyPlace> played(List<PotyPlace> places) {
-    final kept = places.where((p) => p.apps > 0).toList()
+    final kept = places.where((p) => p.apps > 0 || p.youthApps > 0).toList()
       ..sort((a, b) => a.rank.compareTo(b.rank));
     return [
       for (final (i, p) in kept.indexed)
@@ -218,6 +227,8 @@ PotyVote? decodePotyVote(String body) {
           meanRating: p.meanRating,
           motms: p.motms,
           score: p.score,
+          youthApps: p.youthApps,
+          youthGoals: p.youthGoals,
         ),
     ];
   }

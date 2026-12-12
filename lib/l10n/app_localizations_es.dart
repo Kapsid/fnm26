@@ -23074,4 +23074,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Tercera ronda';
+
+  @override
+  String get youthFocusTitle => 'Enfoque de la cantera';
+
+  @override
+  String get youthFocusBalanced => 'Equilibrado';
+
+  @override
+  String get youthFocusGoalkeepers => 'Porteros';
+
+  @override
+  String get youthFocusDefenders => 'Defensas';
+
+  @override
+  String get youthFocusMidfielders => 'Centrocampistas';
+
+  @override
+  String get youthFocusForwards => 'Delanteros';
+
+  @override
+  String get youthFocusHint =>
+      'Un enfoque da canteranos y progresión algo mejores en ese grupo, algo peores en el resto. Cuenta desde la próxima hornada.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Juveniles: partidos $apps, goles $goals';
+  }
 }

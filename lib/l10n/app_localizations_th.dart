@@ -22579,4 +22579,31 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'รอบสาม';
+
+  @override
+  String get youthFocusTitle => 'จุดเน้นของอะคาเดมี';
+
+  @override
+  String get youthFocusBalanced => 'สมดุล';
+
+  @override
+  String get youthFocusGoalkeepers => 'ผู้รักษาประตู';
+
+  @override
+  String get youthFocusDefenders => 'กองหลัง';
+
+  @override
+  String get youthFocusMidfielders => 'กองกลาง';
+
+  @override
+  String get youthFocusForwards => 'กองหน้า';
+
+  @override
+  String get youthFocusHint =>
+      'จุดเน้นให้ผู้เล่นใหม่และพัฒนาการในตำแหน่งนั้นดีขึ้นเล็กน้อย ตำแหน่งอื่นลดลงเล็กน้อย มีผลตั้งแต่รุ่นถัดไป';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'เยาวชน: นัด $apps, ประตู $goals';
+  }
 }

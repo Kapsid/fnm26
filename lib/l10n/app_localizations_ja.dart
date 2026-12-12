@@ -22149,4 +22149,30 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => '3次予選';
+
+  @override
+  String get youthFocusTitle => 'アカデミーの重点';
+
+  @override
+  String get youthFocusBalanced => 'バランス';
+
+  @override
+  String get youthFocusGoalkeepers => 'GK';
+
+  @override
+  String get youthFocusDefenders => 'DF';
+
+  @override
+  String get youthFocusMidfielders => 'MF';
+
+  @override
+  String get youthFocusForwards => 'FW';
+
+  @override
+  String get youthFocusHint => '重点を置いたポジションは新入生と成長が少し良くなり、他は少し下がる。次の入団年度から適用。';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'ユース：試合 $apps、得点 $goals';
+  }
 }

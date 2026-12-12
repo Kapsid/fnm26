@@ -303,6 +303,8 @@ class _YouthOverview extends ConsumerWidget {
         _HubHeading(l.youthCompetitionsTitle),
         YouthCompetitionsCard(careerId: careerId),
         const SizedBox(height: AppSpacing.md),
+        YouthFocusCard(careerId: careerId),
+        const SizedBox(height: AppSpacing.md),
         YouthMessagesSwitch(careerId: careerId),
       ],
     );

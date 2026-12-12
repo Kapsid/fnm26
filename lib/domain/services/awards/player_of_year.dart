@@ -36,6 +36,10 @@ class PotyEntry {
     required this.team,
     required this.honours,
     this.reputation = 0,
+    this.youth = 0,
+    this.talent = 0,
+    this.youthApps = 0,
+    this.youthGoals = 0,
   });
 
   final int playerId;
@@ -53,7 +57,17 @@ class PotyEntry {
   /// how good he is, plus a little for the friendlies he played well in.
   final double reputation;
 
-  double get total => individual + team + honours + reputation;
+  /// The young award only (see `YoungPlayerOfYear`): what his youth
+  /// championships of the year were worth, and how rare a talent he is.
+  /// Nought on the main ballot.
+  final double youth;
+  final double talent;
+
+  /// His youth championship appearances and goals of the year.
+  final int youthApps;
+  final int youthGoals;
+
+  double get total => individual + team + honours + reputation + youth + talent;
 
   PositionCategory get category => profile.position.category;
 }

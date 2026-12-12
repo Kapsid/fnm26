@@ -35484,5 +35484,45 @@
   "tourAfcThirdRound": "Third round",
   "@tourAfcThirdRound": {
     "description": "Section heading (Asia, world qualifying tab): the third round's groups."
+  },
+  "youthFocusTitle": "Academy focus",
+  "@youthFocusTitle": {
+    "description": "Youth hub: heading of the academy training focus picker (shown in capitals)."
+  },
+  "youthFocusBalanced": "Balanced",
+  "@youthFocusBalanced": {
+    "description": "Youth hub focus chip: no position group favoured (the default)."
+  },
+  "youthFocusGoalkeepers": "Goalkeepers",
+  "@youthFocusGoalkeepers": {
+    "description": "Youth hub focus chip: the academy favours goalkeepers."
+  },
+  "youthFocusDefenders": "Defenders",
+  "@youthFocusDefenders": {
+    "description": "Youth hub focus chip: the academy favours defenders."
+  },
+  "youthFocusMidfielders": "Midfielders",
+  "@youthFocusMidfielders": {
+    "description": "Youth hub focus chip: the academy favours midfielders."
+  },
+  "youthFocusForwards": "Forwards",
+  "@youthFocusForwards": {
+    "description": "Youth hub focus chip: the academy favours forwards."
+  },
+  "youthFocusHint": "A focus gives slightly better newcomers and growth in that group, slightly less elsewhere. Counts from the next intake.",
+  "@youthFocusHint": {
+    "description": "Youth hub focus picker, one line: a focus gives slightly better newcomers and development in the chosen position group and slightly worse in the others; it applies from the next yearly intake."
+  },
+  "potyTallyYouth": "Youth: matches {apps}, goals {goals}",
+  "@potyTallyYouth": {
+    "description": "Young Player of the Year list: the player's youth championship matches and goals this year.",
+    "placeholders": {
+      "apps": {
+        "type": "int"
+      },
+      "goals": {
+        "type": "int"
+      }
+    }
   }
 }

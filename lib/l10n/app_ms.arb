@@ -5793,5 +5793,13 @@
   "tourAfcSecondRoundShared": "Pusingan kedua · juga kelayakan: {other}",
   "tourAfcSecondRoundSoon": "Kumpulan pusingan kedua diundi selepas pusingan pertama dimainkan.",
   "tourAfcOwnStage": "Kelayakan {cup}: pusingan terakhir",
-  "tourAfcThirdRound": "Pusingan ketiga"
+  "tourAfcThirdRound": "Pusingan ketiga",
+  "youthFocusTitle": "Fokus akademi",
+  "youthFocusBalanced": "Seimbang",
+  "youthFocusGoalkeepers": "Penjaga gol",
+  "youthFocusDefenders": "Pertahanan",
+  "youthFocusMidfielders": "Pemain tengah",
+  "youthFocusForwards": "Penyerang",
+  "youthFocusHint": "Fokus memberi pemain baharu dan perkembangan sedikit lebih baik dalam kumpulan itu, sedikit kurang di tempat lain. Berkuat kuasa dari pengambilan seterusnya.",
+  "potyTallyYouth": "Belia: perlawanan {apps}, gol {goals}"
 }

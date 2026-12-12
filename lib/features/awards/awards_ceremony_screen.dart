@@ -1052,6 +1052,12 @@ class PotyPlaceText extends StatelessWidget {
             _RatingChip(
               l.potyRatingValue(place.meanRating.toStringAsFixed(2)),
             ),
+            // The young award counts his youth championships too.
+            if (place.youthApps > 0)
+              _Figure(
+                l.potyTallyYouth(place.youthApps, place.youthGoals),
+                style: mono,
+              ),
           ],
         ),
       ],

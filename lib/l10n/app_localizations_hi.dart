@@ -22846,4 +22846,31 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'तीसरा दौर';
+
+  @override
+  String get youthFocusTitle => 'अकादमी का फ़ोकस';
+
+  @override
+  String get youthFocusBalanced => 'संतुलित';
+
+  @override
+  String get youthFocusGoalkeepers => 'गोलकीपर';
+
+  @override
+  String get youthFocusDefenders => 'डिफ़ेंडर';
+
+  @override
+  String get youthFocusMidfielders => 'मिडफ़ील्डर';
+
+  @override
+  String get youthFocusForwards => 'फ़ॉरवर्ड';
+
+  @override
+  String get youthFocusHint =>
+      'फ़ोकस उस समूह में थोड़े बेहतर नए खिलाड़ी और विकास देता है, बाकी में थोड़ा कम। अगले बैच से लागू।';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'युवा: मैच $apps, गोल $goals';
+  }
 }

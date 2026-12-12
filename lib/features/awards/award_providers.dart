@@ -9,14 +9,21 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/achievements/achievements.dart'
     show worldCupHonourName;
 import 'package:fnm/domain/services/awards/award_year.dart';
 import 'package:fnm/domain/services/awards/player_of_year.dart';
+import 'package:fnm/domain/services/awards/young_player_of_year.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/competition/tournament_stars.dart';
+import 'package:fnm/domain/services/squad/youth_eligibility.dart';
+import 'package:fnm/domain/services/squad/youth_pools.dart';
+import 'package:fnm/domain/services/youth/youth_calendar.dart';
+import 'package:fnm/domain/services/youth/youth_competitions.dart';
+import 'package:fnm/domain/services/youth/youth_development.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
@@ -392,7 +399,9 @@ class AwardService {
       profiles,
       honours: honours,
       eligible: PlayerOfYear.young,
-      limit: 3,
+      // The senior half of the young award's field: the young vote proper
+      // ([YoungPlayerOfYear.rank]) takes it from here.
+      limit: _youngSeniorField,
       elite: elite,
       byStanding: byStanding,
     );
@@ -407,10 +416,28 @@ class AwardService {
       young = youngVote(elite);
     }
     if (best.isEmpty) return false;
+    // The young award: the senior field above, plus the boys of the youth
+    // championships decided this year, each with his youth year, voted on
+    // talent too, and never the Player of the Year himself.
+    young = await _youngVote(
+      career,
+      year,
+      senior: young,
+      exclude: best.first.playerId,
+    );
+    // One winner a year, whatever happened before: a year whose vote was
+    // interrupted after its trophies were handed out (and voted again at the
+    // next step) keeps the winners it already has.
+    final handed = await comp.playerHonoursForYear(careerId, year);
+    int? handedTo(AwardKind kind) =>
+        handed.where((h) => h.kind == kind).firstOrNull?.playerId;
+    best = _winnerFirst(best, handedTo(AwardKind.playerOfYear));
+    young = _winnerFirst(young, handedTo(AwardKind.youngPlayerOfYear));
     for (final (entry, kind) in [
       (best.first, AwardKind.playerOfYear),
       if (young.isNotEmpty) (young.first, AwardKind.youngPlayerOfYear),
     ]) {
+      if (handedTo(kind) != null) continue;
       await comp.recordPlayerHonour(
         careerId: careerId,
         playerId: entry.playerId,
@@ -732,6 +759,144 @@ class AwardService {
   /// How many of the best-ranked nations a short ballot looks through.
   static const int eliteNations = 30;
 
+  /// How many of the senior young vote stand in the young award's field.
+  static const int _youngSeniorField = 12;
+
+  /// [ballot] with [winner] moved to the top when he is on it.
+  static List<PotyEntry> _winnerFirst(List<PotyEntry> ballot, int? winner) {
+    if (winner == null) return ballot;
+    final i = ballot.indexWhere((e) => e.playerId == winner);
+    if (i <= 0) return ballot;
+    return [ballot[i], ...ballot.take(i), ...ballot.skip(i + 1)];
+  }
+
+  /// The young award's top three (see [YoungPlayerOfYear]): [senior] (the
+  /// young senior vote) joined by every boy of the youth championships
+  /// decided in [year] (U-19, U-21, World U-20), the four best sides'
+  /// squads and the manager's own, each with his youth year.
+  Future<List<PotyEntry>> _youngVote(
+    Career career,
+    int year, {
+    required List<PotyEntry> senior,
+    required int exclude,
+  }) async {
+    List<YouthMatch> fixtures;
+    try {
+      fixtures = [
+        for (final f
+            in await _ref
+                .read(youthCompetitionRepositoryProvider)
+                .fixtures(career.id))
+          if (f.edition.year == year && f.played) f,
+      ];
+    } on Object catch (e, st) {
+      AppLog.error('awards:youth $year', e, st);
+      fixtures = const [];
+    }
+    // The nations whose boys are read: the semi-finalists of every edition,
+    // and the manager's own.
+    final nations = <int>{};
+    final teams = <int>{};
+    final byEdition = <YouthEdition, List<YouthMatch>>{};
+    for (final f in fixtures) {
+      (byEdition[f.edition] ??= []).add(f);
+    }
+    for (final ms in byEdition.values) {
+      for (final MapEntry(key: team, value: finish)
+          in YoungPlayerOfYear.finishes(ms).entries) {
+        teams.add(team);
+        if (finish.index >= YouthFinish.semiFinal.index ||
+            TeamId.nationOf(team) == career.nationId) {
+          nations.add(TeamId.nationOf(team));
+        }
+      }
+    }
+    final years = YouthDevelopment.agingYearOf(potyVoteDay(year));
+    final season = YouthEligibility.seasonYear(years);
+    final profiles = <int, ({VoterProfile profile, int nationId})>{};
+    final sides = <int, List<YouthSideBoy>>{};
+    final repo = _ref.read(playerRepositoryProvider);
+    for (final nationId in nations.toList()..sort()) {
+      final own = nationId == career.nationId;
+      final pool = await repo.byNation(
+        nationId,
+        agingYears: years,
+        saveSeed: career.rngSeed,
+        careerId: career.id,
+        youthBonusByCycle: own
+            ? await _ref.read(youthBonusByCycleProvider(career.id).future)
+            : const {},
+        careerStartsByPlayer: own
+            ? await _ref.read(careerDevBonusProvider(career.id).future)
+            : const {},
+        minAge: YouthPools.minAge,
+        includeIntlRetired: true,
+      );
+      final u19 = <YouthSideBoy>[];
+      final u21 = <YouthSideBoy>[];
+      for (final p in pool) {
+        final born = season - p.age;
+        final boy = (
+          playerId: p.id,
+          cat: p.position.category,
+          overall: p.overall,
+        );
+        if (born >= YouthEligibility.cutYear(TeamLevel.u19, year)) {
+          u19.add(boy);
+        } else if (born >= YouthEligibility.cutYear(TeamLevel.u21, year)) {
+          u21.add(boy);
+        } else {
+          continue;
+        }
+        profiles[p.id] = (
+          profile: (
+            name: p.name,
+            age: p.age,
+            position: p.position,
+            overall: p.overall,
+          ),
+          nationId: nationId,
+        );
+      }
+      for (final (level, boys) in [
+        (TeamLevel.u19, u19),
+        (TeamLevel.u21, u21),
+      ]) {
+        final team = TeamId.of(nationId, level);
+        if (teams.contains(team)) sides[team] = boys;
+      }
+    }
+    final lines = YoungPlayerOfYear.lines(fixtures: fixtures, sides: sides);
+    final candidates = <YoungCandidate>[
+      for (final e in senior)
+        (
+          playerId: e.playerId,
+          nationId: e.nationId,
+          profile: e.profile,
+          line: e.line,
+          senior: e.total,
+          seniorIndividual: e.individual,
+          seniorTeam: e.team,
+          seniorHonours: e.honours,
+          youth: lines[e.playerId],
+        ),
+      for (final MapEntry(key: id, value: line) in lines.entries)
+        if (profiles[id] case final p?)
+          (
+            playerId: id,
+            nationId: p.nationId,
+            profile: p.profile,
+            line: YearLine(id, p.nationId),
+            senior: 0.0,
+            seniorIndividual: 0.0,
+            seniorTeam: 0.0,
+            seniorHonours: 0.0,
+            youth: line,
+          ),
+    ];
+    return YoungPlayerOfYear.rank(candidates, exclude: exclude);
+  }
+
   /// The year's vote as it is filed: every place resolved by id with all of
   /// the repository's inputs, because a rating is only right with all four of
   /// them (the pool the shortlist was read from has two).
@@ -777,6 +942,8 @@ class AwardService {
         meanRating: l.meanRating,
         motms: l.motms,
         score: e.total,
+        youthApps: e.youthApps,
+        youthGoals: e.youthGoals,
       );
     }
 

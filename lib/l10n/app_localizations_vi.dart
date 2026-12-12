@@ -22793,4 +22793,31 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Vòng ba';
+
+  @override
+  String get youthFocusTitle => 'Trọng tâm học viện';
+
+  @override
+  String get youthFocusBalanced => 'Cân bằng';
+
+  @override
+  String get youthFocusGoalkeepers => 'Thủ môn';
+
+  @override
+  String get youthFocusDefenders => 'Hậu vệ';
+
+  @override
+  String get youthFocusMidfielders => 'Tiền vệ';
+
+  @override
+  String get youthFocusForwards => 'Tiền đạo';
+
+  @override
+  String get youthFocusHint =>
+      'Trọng tâm giúp tân binh và sự phát triển ở nhóm đó tốt hơn một chút, các nhóm khác kém hơn một chút. Áp dụng từ lứa tuyển tiếp theo.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Trẻ: trận $apps, bàn $goals';
+  }
 }

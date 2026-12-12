@@ -5793,5 +5793,13 @@
   "tourAfcSecondRoundShared": "Другий раунд · також відбір: {other}",
   "tourAfcSecondRoundSoon": "Групи другого раунду розігруються після першого раунду.",
   "tourAfcOwnStage": "Відбір: {cup}, останній раунд",
-  "tourAfcThirdRound": "Третій раунд"
+  "tourAfcThirdRound": "Третій раунд",
+  "youthFocusTitle": "Спеціалізація академії",
+  "youthFocusBalanced": "Збалансовано",
+  "youthFocusGoalkeepers": "Воротарі",
+  "youthFocusDefenders": "Захисники",
+  "youthFocusMidfielders": "Півзахисники",
+  "youthFocusForwards": "Нападники",
+  "youthFocusHint": "Спеціалізація дає трохи кращих новачків і розвиток у цій лінії та трохи гірших в інших. Діє з наступного набору.",
+  "potyTallyYouth": "Молодь: матчі {apps}, голи {goals}"
 }

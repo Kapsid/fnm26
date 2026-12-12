@@ -5793,5 +5793,13 @@
   "tourAfcSecondRoundShared": "الدور الثاني · وأيضًا تصفيات: {other}",
   "tourAfcSecondRoundSoon": "تُسحب مجموعات الدور الثاني بعد انتهاء الدور الأول.",
   "tourAfcOwnStage": "تصفيات {cup}: الدور الأخير",
-  "tourAfcThirdRound": "الدور الثالث"
+  "tourAfcThirdRound": "الدور الثالث",
+  "youthFocusTitle": "تركيز الأكاديمية",
+  "youthFocusBalanced": "متوازن",
+  "youthFocusGoalkeepers": "حراس المرمى",
+  "youthFocusDefenders": "المدافعون",
+  "youthFocusMidfielders": "لاعبو الوسط",
+  "youthFocusForwards": "المهاجمون",
+  "youthFocusHint": "التركيز يمنح مواهب جديدة وتطورًا أفضل قليلًا في ذلك المركز، وأقل قليلًا في غيره. يسري من الدفعة القادمة.",
+  "potyTallyYouth": "الشباب: المباريات {apps}، الأهداف {goals}"
 }

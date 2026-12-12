@@ -23163,4 +23163,31 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Trzecia runda';
+
+  @override
+  String get youthFocusTitle => 'Profil akademii';
+
+  @override
+  String get youthFocusBalanced => 'Zrównoważony';
+
+  @override
+  String get youthFocusGoalkeepers => 'Bramkarze';
+
+  @override
+  String get youthFocusDefenders => 'Obrońcy';
+
+  @override
+  String get youthFocusMidfielders => 'Pomocnicy';
+
+  @override
+  String get youthFocusForwards => 'Napastnicy';
+
+  @override
+  String get youthFocusHint =>
+      'Profil daje nieco lepszych nowych zawodników i rozwój w tej formacji, nieco słabszych gdzie indziej. Działa od następnego naboru.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Młodzież: mecze $apps, gole $goals';
+  }
 }

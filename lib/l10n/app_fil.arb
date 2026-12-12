@@ -5793,5 +5793,13 @@
   "tourAfcSecondRoundShared": "Ikalawang round · qualifying din: {other}",
   "tourAfcSecondRoundSoon": "Bubunutin ang mga grupo ng ikalawang round pagkatapos laruin ang unang round.",
   "tourAfcOwnStage": "{cup} qualifying: huling round",
-  "tourAfcThirdRound": "Ikatlong round"
+  "tourAfcThirdRound": "Ikatlong round",
+  "youthFocusTitle": "Pokus ng akademya",
+  "youthFocusBalanced": "Balanse",
+  "youthFocusGoalkeepers": "Mga goalkeeper",
+  "youthFocusDefenders": "Mga defender",
+  "youthFocusMidfielders": "Mga midfielder",
+  "youthFocusForwards": "Mga forward",
+  "youthFocusHint": "Ang pokus ay nagbibigay ng bahagyang mas mahusay na bagong manlalaro at pag-unlad sa grupong iyon, bahagyang mas mababa sa iba. Simula sa susunod na batch.",
+  "potyTallyYouth": "Kabataan: laro {apps}, gol {goals}"
 }

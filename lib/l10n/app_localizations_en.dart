@@ -22983,4 +22983,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Third round';
+
+  @override
+  String get youthFocusTitle => 'Academy focus';
+
+  @override
+  String get youthFocusBalanced => 'Balanced';
+
+  @override
+  String get youthFocusGoalkeepers => 'Goalkeepers';
+
+  @override
+  String get youthFocusDefenders => 'Defenders';
+
+  @override
+  String get youthFocusMidfielders => 'Midfielders';
+
+  @override
+  String get youthFocusForwards => 'Forwards';
+
+  @override
+  String get youthFocusHint =>
+      'A focus gives slightly better newcomers and growth in that group, slightly less elsewhere. Counts from the next intake.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Youth: matches $apps, goals $goals';
+  }
 }

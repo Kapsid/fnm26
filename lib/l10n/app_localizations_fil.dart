@@ -22989,4 +22989,31 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Ikatlong round';
+
+  @override
+  String get youthFocusTitle => 'Pokus ng akademya';
+
+  @override
+  String get youthFocusBalanced => 'Balanse';
+
+  @override
+  String get youthFocusGoalkeepers => 'Mga goalkeeper';
+
+  @override
+  String get youthFocusDefenders => 'Mga defender';
+
+  @override
+  String get youthFocusMidfielders => 'Mga midfielder';
+
+  @override
+  String get youthFocusForwards => 'Mga forward';
+
+  @override
+  String get youthFocusHint =>
+      'Ang pokus ay nagbibigay ng bahagyang mas mahusay na bagong manlalaro at pag-unlad sa grupong iyon, bahagyang mas mababa sa iba. Simula sa susunod na batch.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Kabataan: laro $apps, gol $goals';
+  }
 }

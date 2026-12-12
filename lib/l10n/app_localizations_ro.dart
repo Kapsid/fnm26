@@ -23396,4 +23396,31 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'A treia rundă';
+
+  @override
+  String get youthFocusTitle => 'Profilul academiei';
+
+  @override
+  String get youthFocusBalanced => 'Echilibrat';
+
+  @override
+  String get youthFocusGoalkeepers => 'Portari';
+
+  @override
+  String get youthFocusDefenders => 'Fundași';
+
+  @override
+  String get youthFocusMidfielders => 'Mijlocași';
+
+  @override
+  String get youthFocusForwards => 'Atacanți';
+
+  @override
+  String get youthFocusHint =>
+      'Un profil aduce nou-veniți și progres puțin mai buni în acel compartiment, puțin mai slabi în rest. Se aplică de la următoarea generație.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Tineret: meciuri $apps, goluri $goals';
+  }
 }

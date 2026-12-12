@@ -5793,5 +5793,13 @@
   "tourAfcSecondRoundShared": "Vòng hai · đồng thời là vòng loại: {other}",
   "tourAfcSecondRoundSoon": "Các bảng vòng hai được bốc thăm sau khi vòng một kết thúc.",
   "tourAfcOwnStage": "Vòng loại {cup}: vòng cuối",
-  "tourAfcThirdRound": "Vòng ba"
+  "tourAfcThirdRound": "Vòng ba",
+  "youthFocusTitle": "Trọng tâm học viện",
+  "youthFocusBalanced": "Cân bằng",
+  "youthFocusGoalkeepers": "Thủ môn",
+  "youthFocusDefenders": "Hậu vệ",
+  "youthFocusMidfielders": "Tiền vệ",
+  "youthFocusForwards": "Tiền đạo",
+  "youthFocusHint": "Trọng tâm giúp tân binh và sự phát triển ở nhóm đó tốt hơn một chút, các nhóm khác kém hơn một chút. Áp dụng từ lứa tuyển tiếp theo.",
+  "potyTallyYouth": "Trẻ: trận {apps}, bàn {goals}"
 }

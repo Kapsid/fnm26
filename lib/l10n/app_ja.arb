@@ -5793,5 +5793,13 @@
   "tourAfcSecondRoundShared": "2次予選 · {other}予選を兼ねる",
   "tourAfcSecondRoundSoon": "2次予選の組み分けは1次予選の終了後に抽選されます。",
   "tourAfcOwnStage": "{cup}予選: 最終ラウンド",
-  "tourAfcThirdRound": "3次予選"
+  "tourAfcThirdRound": "3次予選",
+  "youthFocusTitle": "アカデミーの重点",
+  "youthFocusBalanced": "バランス",
+  "youthFocusGoalkeepers": "GK",
+  "youthFocusDefenders": "DF",
+  "youthFocusMidfielders": "MF",
+  "youthFocusForwards": "FW",
+  "youthFocusHint": "重点を置いたポジションは新入生と成長が少し良くなり、他は少し下がる。次の入団年度から適用。",
+  "potyTallyYouth": "ユース：試合 {apps}、得点 {goals}"
 }

@@ -22212,4 +22212,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => '3차 예선';
+
+  @override
+  String get youthFocusTitle => '아카데미 중점';
+
+  @override
+  String get youthFocusBalanced => '균형';
+
+  @override
+  String get youthFocusGoalkeepers => '골키퍼';
+
+  @override
+  String get youthFocusDefenders => '수비수';
+
+  @override
+  String get youthFocusMidfielders => '미드필더';
+
+  @override
+  String get youthFocusForwards => '공격수';
+
+  @override
+  String get youthFocusHint =>
+      '중점 포지션은 신입 선수와 성장이 조금 좋아지고 다른 포지션은 조금 낮아집니다. 다음 입단부터 적용됩니다.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return '유스: 경기 $apps, 골 $goals';
+  }
 }
