@@ -175,6 +175,7 @@ void main() {
       save,
       '${Routes.youthHub}?careerId=${save.careerId}',
     );
+    await scrollHubTo(tester, find.byKey(const Key('youthHub.form.u21')));
     expect(find.byKey(const Key('youthHub.form.u21')), findsOneWidget);
   });
 
@@ -199,3 +200,17 @@ void main() {
     expect(youthFormLetter(m(1, 1, hp: 3, ap: 4), 10002), 'W');
   });
 }
+
+/// Scrolls the youth hub's dashboard until [target] is built (the focus
+/// card under the best players pushes the side cards below the fold).
+Future<void> scrollHubTo(WidgetTester tester, Finder target) =>
+    tester.scrollUntilVisible(
+      target,
+      200,
+      scrollable: find
+          .ancestor(
+            of: find.byKey(const Key('youthHub.best')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );

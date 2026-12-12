@@ -293,6 +293,9 @@ class _YouthOverview extends ConsumerWidget {
             ],
           ),
         ),
+        // The academy's focus right under its best boys (owner, 2026-12).
+        const SizedBox(height: AppSpacing.sm),
+        YouthFocusCard(careerId: careerId),
         // 2. The way into the pyramid's age groups (its own tab).
         const SizedBox(height: AppSpacing.sm),
         AppCard(
@@ -453,8 +456,6 @@ class YouthHubSettings extends ConsumerWidget {
       key: sectionKey,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        YouthFocusCard(careerId: careerId),
-        const SizedBox(height: AppSpacing.sm),
         YouthMessagesSwitch(careerId: careerId),
         const SizedBox(height: AppSpacing.sm),
         AppCard(

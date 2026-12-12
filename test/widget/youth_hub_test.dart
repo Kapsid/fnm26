@@ -40,6 +40,8 @@ void main() {
     final save = await seedSave(tester);
     await open(tester, save, '${Routes.youthHub}?careerId=${save.careerId}');
     expect(find.text(enL.youthHubTitle), findsOneWidget);
+    // The focus card sits under the best players now; scroll to the sides.
+    await scrollHubTo(tester, find.byKey(const Key('youthHub.team.u19')));
     expect(find.byKey(const Key('youthHub.team.u21')), findsOneWidget);
     expect(find.byKey(const Key('youthHub.team.u19')), findsOneWidget);
     expect(find.text(enL.youthBadgeMine), findsNWidgets(2));
@@ -64,7 +66,8 @@ void main() {
   });
 
   Finder keyed(String prefix) => find.byWidgetPredicate(
-    (w) => w.key is ValueKey<String> &&
+    (w) =>
+        w.key is ValueKey<String> &&
         (w.key! as ValueKey<String>).value.startsWith(prefix),
   );
 
@@ -337,7 +340,22 @@ void main() {
       '${Routes.youthHub}?careerId=${save.careerId}',
       size: kTabletSize,
     );
+    await scrollHubTo(tester, find.byKey(const Key('youthHub.team.u21')));
     expect(find.byKey(const Key('youthHub.team.u21')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
+
+/// Scrolls the youth hub's dashboard until [target] is built (the focus
+/// card under the best players pushes the side cards below the fold).
+Future<void> scrollHubTo(WidgetTester tester, Finder target) =>
+    tester.scrollUntilVisible(
+      target,
+      200,
+      scrollable: find
+          .ancestor(
+            of: find.byKey(const Key('youthHub.best')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );

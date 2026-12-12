@@ -277,33 +277,35 @@ class _ProspectRow extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                // The name gets the whole line (owner, 2026-12: "don't cut
+                // the boys' names for how much they improved"); the year's
+                // gain sits on the age line under it.
+                Text(
+                  p.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.bodyMedium,
+                ),
+                const SizedBox(height: 2),
+                Wrap(
+                  spacing: AppSpacing.xs,
+                  runSpacing: 2,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    Flexible(
-                      child: Text(
-                        p.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.bodyMedium,
+                    Text(
+                      prospect.caps > 0
+                          ? l.u21AgeCaps(p.age, prospect.caps)
+                          : l.u21AgeUncapped(p.age),
+                      style: AppTypography.labelSmall.copyWith(
+                        color: AppColors.onSurfaceVariant,
                       ),
                     ),
-                    if (prospect.yearGain >= 3) ...[
-                      const SizedBox(width: AppSpacing.xs),
+                    if (prospect.yearGain >= 3)
                       _Tag(
                         label: l.u21Breakout(prospect.yearGain),
                         color: AppColors.positive,
                       ),
-                    ],
                   ],
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  prospect.caps > 0
-                      ? l.u21AgeCaps(p.age, prospect.caps)
-                      : l.u21AgeUncapped(p.age),
-                  style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.onSurfaceVariant,
-                  ),
                 ),
                 Text(
                   growthReadText(l, growth.read, certain: growth.certain),
