@@ -20,7 +20,37 @@ import 'package:fnm/shared/widgets/widgets.dart';
 typedef DrawGroup = ({String name, List<int> nationIds});
 
 /// One reveal in the running order: a nation dropping into a group from a pot.
-typedef _Step = ({int groupIndex, int nationId, int pot});
+typedef DrawStep = ({int groupIndex, int nationId, int pot});
+typedef _Step = DrawStep;
+
+/// The order a draw's balls come out in: pot by pot, and within a pot in a
+/// shuffled but deterministic order (seeded from the drawn field, so it
+/// survives rebuilds), so the groups fill unpredictably rather than A, B,
+/// C, ... Shared by every ceremony style, so each reveals the same draw in
+/// the same order.
+List<DrawStep> drawRevealOrder(List<DrawGroup> groups, int pots) {
+  var seed = 0x9E3779B9;
+  for (final g in groups) {
+    for (final id in g.nationIds) {
+      seed = ((seed ^ id) * 0x85EBCA6B) & 0x7FFFFFFF;
+    }
+  }
+  final rng = Random(seed == 0 ? 1 : seed);
+  final steps = <DrawStep>[];
+  for (var pot = 0; pot < pots; pot++) {
+    final potSteps = <DrawStep>[
+      for (var gi = 0; gi < groups.length; gi++)
+        if (pot < groups[gi].nationIds.length)
+          (groupIndex: gi, nationId: groups[gi].nationIds[pot], pot: pot),
+    ]..shuffle(rng);
+    steps.addAll(potSteps);
+  }
+  return steps;
+}
+
+/// The number of pots a draw of [groups] has: its largest group's size.
+int drawPotCount(List<DrawGroup> groups) =>
+    groups.fold<int>(0, (m, g) => max(m, g.nationIds.length));
 
 /// How much each draw action reveals — chosen by the manager.
 enum _DrawGrain {
@@ -141,35 +171,8 @@ class DrawCeremonyState extends State<DrawCeremony> {
     (m, g) => g.nationIds.length > m ? g.nationIds.length : m,
   );
 
-  List<_Step> _buildSteps() {
-    final pots = widget.potCount ?? _largestGroup();
-    // A stable seed from the drawn field, so the reveal order is deterministic
-    // (it survives rebuilds) yet isn't the tell-tale group A→B→C→… sequence.
-    var seed = 0x9E3779B9;
-    for (final g in widget.groups) {
-      for (final id in g.nationIds) {
-        seed = ((seed ^ id) * 0x85EBCA6B) & 0x7FFFFFFF;
-      }
-    }
-    final rng = Random(seed == 0 ? 1 : seed);
-    final steps = <_Step>[];
-    // One pot at a time: a random team is drawn from the pot and drops into its
-    // group, so the groups fill in an unpredictable order — as at a real draw —
-    // rather than always A, B, C, …
-    for (var pot = 0; pot < pots; pot++) {
-      final potSteps = <_Step>[
-        for (var gi = 0; gi < widget.groups.length; gi++)
-          if (pot < widget.groups[gi].nationIds.length)
-            (
-              groupIndex: gi,
-              nationId: widget.groups[gi].nationIds[pot],
-              pot: pot,
-            ),
-      ]..shuffle(rng);
-      steps.addAll(potSteps);
-    }
-    return steps;
-  }
+  List<_Step> _buildSteps() =>
+      drawRevealOrder(widget.groups, widget.potCount ?? _largestGroup());
 
   @override
   void initState() {
