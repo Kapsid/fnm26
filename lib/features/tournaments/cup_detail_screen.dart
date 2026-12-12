@@ -15,6 +15,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/cross_group.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
@@ -469,7 +470,7 @@ class _PlayoffTabState extends ConsumerState<_PlayoffTab> {
   }
 }
 
-class _Qualifying extends StatefulWidget {
+class _Qualifying extends ConsumerStatefulWidget {
   const _Qualifying({
     required this.careerId,
     required this.groups,
@@ -530,14 +531,18 @@ class _Qualifying extends StatefulWidget {
   final bool grid;
 
   @override
-  State<_Qualifying> createState() => _QualifyingState();
+  ConsumerState<_Qualifying> createState() => _QualifyingState();
 }
 
-class _QualifyingState extends State<_Qualifying> {
+class _QualifyingState extends ConsumerState<_Qualifying> {
   /// Selector value: `null` = all confederations, or a [Confederation] = one
   /// region. (The intercontinental play-off has its own tab now.)
   Object? _selection;
   bool _initialised = false;
+
+  /// Asia's round picked by hand (see [AfcRoundSelector]); the current one
+  /// until then.
+  AfcRound? _afcPicked;
 
   @override
   Widget build(BuildContext context) {
@@ -743,49 +748,221 @@ class _QualifyingState extends State<_Qualifying> {
     ];
   }
 
-  /// Asia's first round's ties and second round's groups (see
-  /// `AfcQualifying`), each said to be the continental championship's
-  /// qualifying too.
-  List<Widget> _afcRounds(AppLocalizations l) {
+  /// Asia's qualifying round by round (see `AfcQualifying`): a selector
+  /// over every round there is (the first round's ties, the second round's
+  /// groups, both the continental championship's qualifying too, the third
+  /// round's groups and the fourth and fifth rounds), opened on the current
+  /// one, and that round under it.
+  List<Widget> _afcRounds(
+    AppLocalizations l,
+    Map<Confederation, List<ConfederationGroupTable>> byConf,
+  ) {
     final afc = widget.afc!;
     final cup = continentalCupLabel(l, Confederation.asia);
-    return [
-      QualifyingNoteCard(text: l.tourAfcSharedNote(cup, l.compWorldCup)),
-      if (afc.firstRound.isNotEmpty) ...[
-        QualifyingSectionHeading(text: l.tourAfcFirstRoundShared(cup)),
-        TwoLeggedTiesCard(
-          fixtures: afc.firstRound,
-          playerNationId: widget.playerNationId,
-          code: widget.code,
-          careerId: widget.careerId,
-        ),
-      ],
-      QualifyingSectionHeading(text: l.tourAfcSecondRoundShared(cup)),
-      if (afc.secondRound.isEmpty)
-        QualifyingNoteCard(text: l.tourAfcSecondRoundSoon)
-      else if (!afc.secondRoundRevealed)
-        QualifyingNoteCard(text: l.tourCupQualDrawSoon)
-      else
-        for (final g in _mineFirst([
-          for (final t in afc.secondRound)
-            (
-              confederation: Confederation.asia,
-              groupName: t.name,
-              standings: t.standings,
-            ),
-        ], widget.playerNationId)) ...[
-          // The top two of each group: the third round and the
-          // continental finals.
+    const asia = Confederation.asia;
+    final third = byConf[asia] ?? const <ConfederationGroupTable>[];
+    final steps =
+        ref
+            .watch(confedStepFixturesProvider(widget.careerId))
+            .valueOrNull?[asia] ??
+        const <Fixture>[];
+    final options = afcWorldRounds(
+      afc,
+      third: [for (final g in third) g.standings],
+      steps: steps,
+    );
+    final shown = options.any((o) => o.round == _afcPicked)
+        ? _afcPicked!
+        : currentAfcRound(options);
+    List<Widget> cards(
+      List<ConfederationGroupTable> groups, {
+      int directCount = 2,
+      Set<int> directNations = const {},
+    }) {
+      final built = [
+        for (final g in _mineFirst(groups, widget.playerNationId))
           _GroupCard(
             careerId: widget.careerId,
             group: g,
             playerNationId: widget.playerNationId,
             code: widget.code,
             name: widget.name,
+            directCount: directCount,
+            directNations: directNations,
           ),
+      ];
+      if (widget.grid) {
+        return [
+          ColumnFlow(children: built),
           const SizedBox(height: AppSpacing.sm),
+        ];
+      }
+      return [
+        for (final c in built) ...[c, const SizedBox(height: AppSpacing.sm)],
+      ];
+    }
+
+    List<Widget> secondRound() {
+      if (afc.secondRound.isEmpty) {
+        return [QualifyingNoteCard(text: l.tourAfcSecondRoundSoon)];
+      }
+      if (!afc.secondRoundRevealed) {
+        return [QualifyingNoteCard(text: l.tourCupQualDrawSoon)];
+      }
+      final tables = [for (final t in afc.secondRound) t.standings];
+      // The top two of each group, and the best thirds of a short round:
+      // the third round and the continental finals, off the one rule the
+      // hub's dashboard and the championship's own screen read.
+      final marks = AfcQualifying.groupMarks(tables);
+      final groups = [
+        for (final t in afc.secondRound)
+          (confederation: asia, groupName: t.name, standings: t.standings),
+      ];
+      final ladder = marks.ladder.isEmpty
+          ? const <GroupStanding>[]
+          : CrossGroup.tier(tables, marks.direct);
+      return [
+        ZoneLegend(
+          lines: zoneLegendLines(l, finalsGroupZoneSpec, {AppColors.positive}),
+        ),
+        ...cards(
+          groups,
+          directCount: marks.direct,
+          directNations: marks.ladder,
+        ),
+        if (ladder.length > marks.ladder.length)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: BestThirdsCard(
+              thirds: ladder,
+              qualifyCount: marks.ladder.length,
+              playerNationId: widget.playerNationId,
+              code: widget.code,
+              name: widget.name,
+              title: contentionLadderTitle(l, marks.direct + 1),
+              destination: l.tourCupDestAfcThirdRound,
+              adjustedForGroupSize: CrossGroup.isUneven(tables),
+              careerId: widget.careerId,
+            ),
+          ),
+      ];
+    }
+
+    return [
+      QualifyingNoteCard(text: l.tourAfcSharedNote(cup, l.compWorldCup)),
+      AfcRoundSelector(
+        options: options,
+        selected: shown,
+        onSelect: (r) => setState(() => _afcPicked = r),
+      ),
+      ...switch (shown) {
+        AfcRound.first => [
+          QualifyingSectionHeading(text: l.tourAfcFirstRoundShared(cup)),
+          TwoLeggedTiesCard(
+            fixtures: afc.firstRound,
+            playerNationId: widget.playerNationId,
+            code: widget.code,
+            careerId: widget.careerId,
+          ),
         ],
+        AfcRound.third => [
+          QualifyingSectionHeading(text: l.tourAfcThirdRound),
+          _legend(asia, byConf, l),
+          ..._groupCards(asia, byConf),
+          _ladders(asia, byConf, l),
+        ],
+        AfcRound.steps => [
+          QualifyingSectionHeading(text: afcRoundLabel(l, AfcRound.steps)),
+          ConfedPlayoffSteps(
+            steps: {asia: steps},
+            code: widget.code,
+            playerNationId: widget.playerNationId,
+            careerId: widget.careerId,
+            name: widget.name,
+            headings: false,
+          ),
+        ],
+        _ => [
+          QualifyingSectionHeading(text: l.tourAfcSecondRoundShared(cup)),
+          ...secondRound(),
+        ],
+      },
     ];
+  }
+
+  // The cross-group ladder for the CONTESTED position — usually the
+  // second-placed teams ranked against each other, but the group
+  // WINNERS in a confederation with fewer berths than groups (Oceania
+  // plays two groups for one place), exactly as a real qualifying table
+  // reads.
+  Widget _ladders(
+    Confederation conf,
+    Map<Confederation, List<ConfederationGroupTable>> byConf,
+    AppLocalizations l,
+  ) {
+    // Europe's paths (calendar2) are no ladder: every runner-up
+    // painted for them is in the group cards. The Nations Cup's
+    // sides for them are listed here, with the tournament they lead
+    // to rather than in the cup's own tables.
+    if (conf == Confederation.europe &&
+        widget.europePlayoffPaths > 0 &&
+        widget.allRunnersUp) {
+      return _RealShapeUnderTables(
+        groups: byConf[conf]!,
+        paths: widget.europePlayoffPaths,
+        route: widget.nationsCupRoute,
+        playerNationId: widget.playerNationId,
+        code: widget.code,
+        name: widget.name,
+        careerId: widget.careerId,
+      );
+    }
+    if (conf == Confederation.europe && widget.europePlayoffPaths > 0) {
+      if (widget.nationsCupCourse.isEmpty) {
+        return const SizedBox.shrink();
+      }
+      return Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+        child: _NationsCupCourseCard(
+          nationIds: widget.nationsCupCourse,
+          playerNationId: widget.playerNationId,
+          code: widget.code,
+          name: widget.name,
+        ),
+      );
+    }
+    if (byConf[conf]!.isEmpty) return const SizedBox.shrink();
+    final ladders = _contentionLadders(
+      conf,
+      byConf[conf]!,
+      l,
+      hosts: widget.hostBerths[conf] ?? 0,
+      confedSteps: widget.confedSteps && conf != Confederation.europe,
+    );
+    if (ladders.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final ladder in ladders)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: BestThirdsCard(
+              thirds: ladder.teams,
+              qualifyCount: ladder.qualify,
+              playerNationId: widget.playerNationId,
+              code: widget.code,
+              name: widget.name,
+              title: ladder.title,
+              destination: ladder.destination,
+              summary: ladder.summary,
+              playoffNations: ladder.playoff,
+              playoffDestination: ladder.playoffDestination,
+              adjustedForGroupSize: ladder.uneven,
+              careerId: widget.careerId,
+            ),
+          ),
+      ],
+    );
   }
 
   Widget _list(
@@ -809,83 +986,15 @@ class _QualifyingState extends State<_Qualifying> {
               ),
             ),
           ),
-          if (conf == Confederation.asia && widget._afcShown) ..._afcRounds(l),
-          if (byConf[conf]!.isNotEmpty) ...[
-            if (conf == Confederation.asia && widget._afcShown)
-              QualifyingSectionHeading(text: l.tourAfcThirdRound),
-            _legend(conf, byConf, l),
-            ..._groupCards(conf, byConf),
+          if (conf == Confederation.asia && widget._afcShown)
+            ..._afcRounds(l, byConf)
+          else ...[
+            if (byConf[conf]!.isNotEmpty) ...[
+              _legend(conf, byConf, l),
+              ..._groupCards(conf, byConf),
+            ],
+            _ladders(conf, byConf, l),
           ],
-          // The cross-group ladder for the CONTESTED position — usually the
-          // second-placed teams ranked against each other, but the group
-          // WINNERS in a confederation with fewer berths than groups (Oceania
-          // plays two groups for one place), exactly as a real qualifying table
-          // reads.
-          () {
-            // Europe's paths (calendar2) are no ladder: every runner-up
-            // painted for them is in the group cards. The Nations Cup's
-            // sides for them are listed here, with the tournament they lead
-            // to rather than in the cup's own tables.
-            if (conf == Confederation.europe &&
-                widget.europePlayoffPaths > 0 &&
-                widget.allRunnersUp) {
-              return _RealShapeUnderTables(
-                groups: byConf[conf]!,
-                paths: widget.europePlayoffPaths,
-                route: widget.nationsCupRoute,
-                playerNationId: widget.playerNationId,
-                code: widget.code,
-                name: widget.name,
-                careerId: widget.careerId,
-              );
-            }
-            if (conf == Confederation.europe && widget.europePlayoffPaths > 0) {
-              if (widget.nationsCupCourse.isEmpty) {
-                return const SizedBox.shrink();
-              }
-              return Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                child: _NationsCupCourseCard(
-                  nationIds: widget.nationsCupCourse,
-                  playerNationId: widget.playerNationId,
-                  code: widget.code,
-                  name: widget.name,
-                ),
-              );
-            }
-            if (byConf[conf]!.isEmpty) return const SizedBox.shrink();
-            final ladders = _contentionLadders(
-              conf,
-              byConf[conf]!,
-              l,
-              hosts: widget.hostBerths[conf] ?? 0,
-              confedSteps: widget.confedSteps && conf != Confederation.europe,
-            );
-            if (ladders.isEmpty) return const SizedBox.shrink();
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final ladder in ladders)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                    child: BestThirdsCard(
-                      thirds: ladder.teams,
-                      qualifyCount: ladder.qualify,
-                      playerNationId: widget.playerNationId,
-                      code: widget.code,
-                      name: widget.name,
-                      title: ladder.title,
-                      destination: ladder.destination,
-                      summary: ladder.summary,
-                      playoffNations: ladder.playoff,
-                      playoffDestination: ladder.playoffDestination,
-                      adjustedForGroupSize: ladder.uneven,
-                      careerId: widget.careerId,
-                    ),
-                  ),
-              ],
-            );
-          }(),
         ],
         const SizedBox(height: AppSpacing.xl),
       ],

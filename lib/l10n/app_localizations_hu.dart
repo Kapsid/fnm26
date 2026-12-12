@@ -23003,4 +23003,19 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Válaszok';
+
+  @override
+  String get tourAfcRoundSecond => 'Második kör';
+
+  @override
+  String get tourAfcRoundSteps => '4–5. kör';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Pótselejtező kör';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Utolsó kör';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'a harmadik fordulóba';
 }

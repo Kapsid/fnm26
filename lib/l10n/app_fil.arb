@@ -5824,5 +5824,10 @@
   "yAgoToday": "Ngayon",
   "yAgoDays": "{count}a",
   "yAgoWeeks": "{count}l",
-  "yThreadReplies": "Mga sagot"
+  "yThreadReplies": "Mga sagot",
+  "tourAfcRoundSecond": "Ikalawang round",
+  "tourAfcRoundSteps": "Round 4–5",
+  "tourAfcRoundAcPlayoff": "Play-off round",
+  "tourAfcRoundAcGroups": "Huling round",
+  "tourCupDestAfcThirdRound": "ikatlong round"
 }

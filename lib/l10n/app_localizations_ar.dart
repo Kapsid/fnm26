@@ -23397,4 +23397,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'الردود';
+
+  @override
+  String get tourAfcRoundSecond => 'الدور الثاني';
+
+  @override
+  String get tourAfcRoundSteps => 'الدوران 4 و5';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'الدور الفاصل';
+
+  @override
+  String get tourAfcRoundAcGroups => 'الدور الأخير';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'الدور الثالث';
 }

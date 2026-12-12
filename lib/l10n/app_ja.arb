@@ -5824,5 +5824,10 @@
   "yAgoToday": "今日",
   "yAgoDays": "{count}日",
   "yAgoWeeks": "{count}週",
-  "yThreadReplies": "返信"
+  "yThreadReplies": "返信",
+  "tourAfcRoundSecond": "2次予選",
+  "tourAfcRoundSteps": "4次・5次予選",
+  "tourAfcRoundAcPlayoff": "プレーオフ",
+  "tourAfcRoundAcGroups": "最終予選",
+  "tourCupDestAfcThirdRound": "3次予選"
 }

@@ -5824,5 +5824,10 @@
   "yAgoToday": "Vandaag",
   "yAgoDays": "{count} d",
   "yAgoWeeks": "{count} w",
-  "yThreadReplies": "Reacties"
+  "yThreadReplies": "Reacties",
+  "tourAfcRoundSecond": "Tweede ronde",
+  "tourAfcRoundSteps": "Rondes 4–5",
+  "tourAfcRoundAcPlayoff": "Play-offronde",
+  "tourAfcRoundAcGroups": "Laatste ronde",
+  "tourCupDestAfcThirdRound": "de derde ronde"
 }

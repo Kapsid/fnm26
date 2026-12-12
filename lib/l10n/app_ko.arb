@@ -5824,5 +5824,10 @@
   "yAgoToday": "오늘",
   "yAgoDays": "{count}일",
   "yAgoWeeks": "{count}주",
-  "yThreadReplies": "답글"
+  "yThreadReplies": "답글",
+  "tourAfcRoundSecond": "2차 예선",
+  "tourAfcRoundSteps": "4·5차 예선",
+  "tourAfcRoundAcPlayoff": "플레이오프",
+  "tourAfcRoundAcGroups": "최종 예선",
+  "tourCupDestAfcThirdRound": "3차 예선"
 }

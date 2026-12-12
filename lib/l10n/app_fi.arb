@@ -5824,5 +5824,10 @@
   "yAgoToday": "Tänään",
   "yAgoDays": "{count} pv",
   "yAgoWeeks": "{count} vk",
-  "yThreadReplies": "Vastaukset"
+  "yThreadReplies": "Vastaukset",
+  "tourAfcRoundSecond": "Toinen kierros",
+  "tourAfcRoundSteps": "Kierrokset 4–5",
+  "tourAfcRoundAcPlayoff": "Karsintakierros",
+  "tourAfcRoundAcGroups": "Viimeinen kierros",
+  "tourCupDestAfcThirdRound": "kolmannelle kierrokselle"
 }

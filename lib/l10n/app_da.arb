@@ -5824,5 +5824,10 @@
   "yAgoToday": "I dag",
   "yAgoDays": "{count} d",
   "yAgoWeeks": "{count} u",
-  "yThreadReplies": "Svar"
+  "yThreadReplies": "Svar",
+  "tourAfcRoundSecond": "Anden runde",
+  "tourAfcRoundSteps": "Runde 4–5",
+  "tourAfcRoundAcPlayoff": "Playoff-runde",
+  "tourAfcRoundAcGroups": "Sidste runde",
+  "tourCupDestAfcThirdRound": "tredje runde"
 }

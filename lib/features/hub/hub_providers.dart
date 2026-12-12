@@ -585,6 +585,33 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
         );
       };
     }
+    // Asia's qualifying on the five-round shape: its second round and the
+    // championship's own last groups, marked off the one rule the
+    // qualifying screens read (see AfcQualifying.groupMarks). A full second
+    // round takes each group's top two and no third: the size of the Asian
+    // Championship's field is not a ladder of best thirds here.
+    if (group.kind == CompetitionKind.continentalQualifying &&
+        conf == Confederation.asia) {
+      final own = await afcOwnStageOf(
+        compRepo,
+        careerId: careerId,
+        cycle: career.cyclePointer,
+        nationIds: [for (final s in group.standings) s.nationId],
+      );
+      if (own != null) {
+        final siblings = await compRepo.siblingGroupTables(group.groupId);
+        final stored = [for (final t in siblings) t.standings];
+        groupDirect = AfcQualifying.groupMarks(stored, ownStage: own).direct;
+        groupMarksFor = (now) => (
+          direct: AfcQualifying.groupMarks(
+            CrossGroup.withGroup(stored, now),
+            ownStage: own,
+          ).ladder,
+          playoff: const <int>{},
+          undecided: const <int>{},
+        );
+      }
+    }
     // The hub's own marks: the same sums over the stored tables.
     final marks = groupMarksFor(group.standings);
     groupDirectNations = marks.direct;

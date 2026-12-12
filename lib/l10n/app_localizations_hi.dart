@@ -22957,4 +22957,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'जवाब';
+
+  @override
+  String get tourAfcRoundSecond => 'दूसरा दौर';
+
+  @override
+  String get tourAfcRoundSteps => 'दौर 4–5';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'प्ले-ऑफ़ दौर';
+
+  @override
+  String get tourAfcRoundAcGroups => 'अंतिम दौर';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'तीसरे दौर';
 }

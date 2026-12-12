@@ -5824,5 +5824,10 @@
   "yAgoToday": "Σήμερα",
   "yAgoDays": "{count} ημ.",
   "yAgoWeeks": "{count} εβδ.",
-  "yThreadReplies": "Απαντήσεις"
+  "yThreadReplies": "Απαντήσεις",
+  "tourAfcRoundSecond": "Δεύτερος γύρος",
+  "tourAfcRoundSteps": "Γύροι 4–5",
+  "tourAfcRoundAcPlayoff": "Γύρος μπαράζ",
+  "tourAfcRoundAcGroups": "Τελευταίος γύρος",
+  "tourCupDestAfcThirdRound": "στον τρίτο γύρο"
 }

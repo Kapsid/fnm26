@@ -5824,5 +5824,10 @@
   "yAgoToday": "Dziś",
   "yAgoDays": "{count} d.",
   "yAgoWeeks": "{count} tyg.",
-  "yThreadReplies": "Odpowiedzi"
+  "yThreadReplies": "Odpowiedzi",
+  "tourAfcRoundSecond": "Druga runda",
+  "tourAfcRoundSteps": "Rundy 4–5",
+  "tourAfcRoundAcPlayoff": "Runda barażowa",
+  "tourAfcRoundAcGroups": "Ostatnia runda",
+  "tourCupDestAfcThirdRound": "trzeciej rundy"
 }

@@ -23062,4 +23062,19 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Svar';
+
+  @override
+  String get tourAfcRoundSecond => 'Anden runde';
+
+  @override
+  String get tourAfcRoundSteps => 'Runde 4–5';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Playoff-runde';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Sidste runde';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'tredje runde';
 }

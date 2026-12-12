@@ -23101,4 +23101,19 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Mga sagot';
+
+  @override
+  String get tourAfcRoundSecond => 'Ikalawang round';
+
+  @override
+  String get tourAfcRoundSteps => 'Round 4–5';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Play-off round';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Huling round';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'ikatlong round';
 }

@@ -23142,4 +23142,19 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Vastaukset';
+
+  @override
+  String get tourAfcRoundSecond => 'Toinen kierros';
+
+  @override
+  String get tourAfcRoundSteps => 'Kierrokset 4–5';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Karsintakierros';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Viimeinen kierros';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'kolmannelle kierrokselle';
 }

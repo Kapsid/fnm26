@@ -22968,4 +22968,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Yanıtlar';
+
+  @override
+  String get tourAfcRoundSecond => 'İkinci tur';
+
+  @override
+  String get tourAfcRoundSteps => '4.–5. tur';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Play-off turu';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Son tur';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'üçüncü tura';
 }

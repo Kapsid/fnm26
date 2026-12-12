@@ -5824,5 +5824,10 @@
   "yAgoToday": "今天",
   "yAgoDays": "{count}天",
   "yAgoWeeks": "{count}周",
-  "yThreadReplies": "回复"
+  "yThreadReplies": "回复",
+  "tourAfcRoundSecond": "第二轮",
+  "tourAfcRoundSteps": "第四、五阶段",
+  "tourAfcRoundAcPlayoff": "附加赛轮",
+  "tourAfcRoundAcGroups": "最后一轮",
+  "tourCupDestAfcThirdRound": "第三轮"
 }

@@ -35661,5 +35661,25 @@
   "yThreadReplies": "Replies",
   "@yThreadReplies": {
     "description": "Y post page: heading above the replies to a post, shown in capitals."
+  },
+  "tourAfcRoundSecond": "Second round",
+  "@tourAfcRoundSecond": {
+    "description": "Round selector (Asia's qualifying): the second round's groups."
+  },
+  "tourAfcRoundSteps": "Rounds 4–5",
+  "@tourAfcRoundSteps": {
+    "description": "Round selector (Asia's qualifying): its fourth and fifth rounds, the confederation's own play-off steps."
+  },
+  "tourAfcRoundAcPlayoff": "Play-off round",
+  "@tourAfcRoundAcPlayoff": {
+    "description": "Round selector (Asia's qualifying): the continental championship's own two-legged play-off round."
+  },
+  "tourAfcRoundAcGroups": "Last round",
+  "@tourAfcRoundAcGroups": {
+    "description": "Round selector (Asia's qualifying): the continental championship's own last qualifying groups."
+  },
+  "tourCupDestAfcThirdRound": "the third round",
+  "@tourCupDestAfcThirdRound": {
+    "description": "Ladder destination (Asia's second round): where the best third-placed sides go, in the case 'Top {count} advance to {destination}' wants."
   }
 }

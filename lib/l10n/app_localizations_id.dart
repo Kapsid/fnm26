@@ -22963,4 +22963,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Balasan';
+
+  @override
+  String get tourAfcRoundSecond => 'Babak kedua';
+
+  @override
+  String get tourAfcRoundSteps => 'Babak 4–5';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Babak play-off';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Babak terakhir';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'babak ketiga';
 }

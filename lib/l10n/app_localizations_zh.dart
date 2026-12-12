@@ -22244,4 +22244,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get yThreadReplies => '回复';
+
+  @override
+  String get tourAfcRoundSecond => '第二轮';
+
+  @override
+  String get tourAfcRoundSteps => '第四、五阶段';
+
+  @override
+  String get tourAfcRoundAcPlayoff => '附加赛轮';
+
+  @override
+  String get tourAfcRoundAcGroups => '最后一轮';
+
+  @override
+  String get tourCupDestAfcThirdRound => '第三轮';
 }

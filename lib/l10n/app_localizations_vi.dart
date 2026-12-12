@@ -22904,4 +22904,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Trả lời';
+
+  @override
+  String get tourAfcRoundSecond => 'Vòng hai';
+
+  @override
+  String get tourAfcRoundSteps => 'Vòng bốn và năm';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Vòng play-off';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Vòng cuối';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'vòng ba';
 }

@@ -5824,5 +5824,10 @@
   "yAgoToday": "Hari ini",
   "yAgoDays": "{count} h",
   "yAgoWeeks": "{count} mg",
-  "yThreadReplies": "Balasan"
+  "yThreadReplies": "Balasan",
+  "tourAfcRoundSecond": "Babak kedua",
+  "tourAfcRoundSteps": "Babak 4–5",
+  "tourAfcRoundAcPlayoff": "Babak play-off",
+  "tourAfcRoundAcGroups": "Babak terakhir",
+  "tourCupDestAfcThirdRound": "babak ketiga"
 }

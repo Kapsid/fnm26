@@ -23348,4 +23348,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Ответы';
+
+  @override
+  String get tourAfcRoundSecond => 'Второй раунд';
+
+  @override
+  String get tourAfcRoundSteps => 'Раунды 4–5';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Раунд плей-офф';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Последний раунд';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'третий раунд';
 }
