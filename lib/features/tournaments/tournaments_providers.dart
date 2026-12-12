@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/hub/draw_reveal.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart';
 
@@ -316,9 +317,21 @@ tournamentsOverviewProvider = FutureProvider.autoDispose.family<TournamentsOverv
 
   // The player's next fixture in each competition, for "up next" on the tiles.
   final now = career.inGameDate;
+  // An opponent the balls have not picked yet is no "next match": the same
+  // watched-draw gate as the schedule, the Results feed and the hub.
+  final watched = await watchedFixtureDraws(
+    comp,
+    careerId,
+    career.cyclePointer,
+  );
   Fixture? nextWhere(bool Function(String? round) match) {
-    final upcoming = fixtures.where((f) => !f.played && match(f.round)).toList()
-      ..sort((a, b) => a.date.compareTo(b.date));
+    final upcoming =
+        fixtures
+            .where(
+              (f) => !f.played && match(f.round) && fixtureRevealed(f, watched),
+            )
+            .toList()
+          ..sort((a, b) => a.date.compareTo(b.date));
     for (final f in upcoming) {
       if (!f.date.isBefore(now)) return f;
     }
@@ -335,7 +348,20 @@ tournamentsOverviewProvider = FutureProvider.autoDispose.family<TournamentsOverv
     nextMatches[playerConf] = nextWhere((r) => r != null && r.startsWith('C'));
   }
 
-  final playerGroup = await comp.groupTableForNation(careerId, career.nationId);
+  // His group only once its draw is watched (see [groupDrawKind]).
+  final shownGroup = await comp.groupTableForNation(careerId, career.nationId);
+  final shownGroupKind = shownGroup == null
+      ? null
+      : groupDrawKind(shownGroup.kind);
+  final playerGroup =
+      shownGroupKind == null ||
+          await comp.hasWatchedDraw(
+            careerId,
+            career.cyclePointer,
+            shownGroupKind,
+          )
+      ? shownGroup
+      : null;
   final worldCupHostId = WorldCupHosts.hostFor(
     year: CareerService.worldCupYear(career.cyclePointer),
     nations: nations.values.toList(),

@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/entities/fixture.dart';
+import 'package:fnm/domain/services/competition/confed_playoffs.dart';
+import 'package:fnm/domain/services/competition/draw_news.dart';
 import 'package:fnm/features/hub/draw_reveal.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart';
@@ -34,5 +36,33 @@ void main() {
     expect(drawKindForFixture(f(round: 'CGROUP')), continentalFinalsDrawKind);
     expect(drawKindForFixture(f(round: 'NGROUP')), nationsCupDrawKind);
     expect(drawKindForFixture(f(round: 'FINAL')), worldCupDrawKind);
+  });
+
+  test(
+    'nor do the confederations\' play-off steps, which have no ceremony',
+    () {
+      for (final round in ConfedPlayoffs.rounds) {
+        expect(drawKindForFixture(f(round: round)), isNull, reason: round);
+      }
+    },
+  );
+
+  test('a draw\'s news waits on its ceremony, in its own cycle only', () {
+    // The hub's own marks.
+    expect(DrawNews.heldBy['afc2'], continentalQualDrawKind);
+    expect(DrawNews.heldBy['wcplayoff'], worldCupPlayoffKind);
+    expect(DrawNews.held('afc2:2030', wcYear: 2030, watched: {}), isTrue);
+    expect(
+      DrawNews.held(
+        'afc2:2030',
+        wcYear: 2030,
+        watched: {continentalQualDrawKind},
+      ),
+      isFalse,
+    );
+    // The cycle before's news is long since out.
+    expect(DrawNews.held('wcplayoff:2026', wcYear: 2030, watched: {}), isFalse);
+    // News of a draw with no ceremony is never held.
+    expect(DrawNews.held('afc1:2030', wcYear: 2030, watched: {}), isFalse);
   });
 }

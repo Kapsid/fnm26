@@ -14,6 +14,7 @@ import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/achievements/achievements.dart';
 import 'package:fnm/domain/services/cloud/cloud_backup_policy.dart';
+import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
@@ -172,6 +173,37 @@ class MessageService {
         ? l.msgAHostNation
         : contHosts.map(nameOf).join(' & ');
 
+    // Asia's first round is set by the ranking with the calendar, with no
+    // ceremony: its tie is news from the day it is on the schedule. Filed by
+    // the season service at its first step, the schedule named the opponent
+    // weeks before the inbox did. The season service's own key, so it is
+    // filed once whichever comes first.
+    final afc1Key = 'afc1:$wcYear';
+    _Draft? afc1Draft;
+    if (conf == Confederation.asia && !existing.contains(afc1Key)) {
+      final me = career.nationId;
+      final mine = (await comp.fixturesByRound(
+        careerId,
+        AfcQualifying.r1Leg1,
+        kind: CompetitionKind.continentalPlayoff,
+        confederation: Confederation.asia,
+      )).where((f) => f.homeNationId == me || f.awayNationId == me).firstOrNull;
+      if (mine != null) {
+        afc1Draft = _Draft(
+          afc1Key,
+          'draw',
+          MsgText(MsgKey.newsAfcFirstRoundTitle, [
+            nameOf(
+              mine.homeNationId == me ? mine.awayNationId : mine.homeNationId,
+            ),
+          ]),
+          const MsgText(MsgKey.newsAfcFirstRoundBody),
+          career.inGameDate.year,
+          0,
+        );
+      }
+    }
+
     final cycleSeed = varietySeed('cyclestart:$cycle:${career.rngSeed}');
     final drafts = <_Draft>[
       _Draft(
@@ -193,6 +225,7 @@ class MessageService {
         0,
       ),
     ];
+    if (afc1Draft != null) drafts.add(afc1Draft);
 
     // North America's first edition of a save's first cycle comes before
     // any Nations Cup, so its field is the ladder the save started with,

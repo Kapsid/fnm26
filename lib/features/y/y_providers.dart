@@ -23,6 +23,7 @@ import 'package:fnm/domain/repositories/player_repository.dart'
     show namePoolsV7Kind;
 import 'package:fnm/domain/services/achievements/board_satisfaction.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/federation/sponsors.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
@@ -50,6 +51,7 @@ import 'package:fnm/features/federation/stadiums2_providers.dart'
     show stadiumFansShift;
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/hub/hub_event.dart' show worldCupPlayoffKind;
 import 'package:fnm/features/federation/sponsor_providers.dart'
     show careerSponsorsForDisplay;
 import 'package:fnm/features/press/press_providers.dart';
@@ -744,15 +746,29 @@ Future<YTimeline> _feedOf(
 
   // The day the side was drawn into a play-off, and who it meets: noted
   // at the draw (see [PlayoffDrawNote]), since a draw's day is not stored.
-  for (final m
-      in await ref
-          .watch(competitionRepositoryProvider)
-          .watchedKindsWithPrefix(PlayoffDrawNote.prefix)) {
+  // Not before its ceremony: the draw is made a step before the hub shows
+  // it, and the feed named the opponent first.
+  final yComp = ref.watch(competitionRepositoryProvider);
+  final cycleOpened = DateTime(
+    YouthCalendar.wcYear(career.cyclePointer) - 4,
+    7,
+  );
+  for (final m in await yComp.watchedKindsWithPrefix(PlayoffDrawNote.prefix)) {
     if (m.careerId != careerId) continue;
     final note = PlayoffDrawNote.decode(m.kind);
     final opponent = note == null ? null : nameOf[note.opponentId];
     if (note == null || opponent == null) continue;
     if (note.date.isAfter(career.inGameDate)) continue;
+    if (!note.date.isBefore(cycleOpened) &&
+        !await yComp.hasWatchedDraw(
+          careerId,
+          career.cyclePointer,
+          note.competition == 'World Championship'
+              ? worldCupPlayoffKind
+              : EuroPlayoffs.drawWatchedKind,
+        )) {
+      continue;
+    }
     posts.addAll(
       YFeed.forEvent(
         template: YTemplate.playoffDrawn,
