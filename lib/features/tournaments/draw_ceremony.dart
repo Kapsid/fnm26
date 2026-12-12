@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
@@ -206,8 +207,23 @@ class DrawCeremonyState extends State<DrawCeremony> {
         t.cancel();
         return;
       }
-      setState(() => _revealed = _advanceTarget());
+      _advanceTo(_advanceTarget());
     });
+  }
+
+  /// Moves the reveal on to [target], with a firm buzz when the manager's own
+  /// nation comes out of the pot (owner, 2026-12).
+  void _advanceTo(int target, {bool auto = true}) {
+    final from = _revealed;
+    setState(() {
+      _revealed = target;
+      if (!auto) _auto = false;
+    });
+    final own = widget.highlightNationId;
+    if (own != null &&
+        _steps.skip(from).take(target - from).any((s) => s.nationId == own)) {
+      HapticFeedback.heavyImpact();
+    }
   }
 
   @override
@@ -222,10 +238,7 @@ class DrawCeremonyState extends State<DrawCeremony> {
   /// stays in control until they press play again.
   void _drawNext() {
     if (_done) return;
-    setState(() {
-      _revealed = _advanceTarget();
-      _auto = false;
-    });
+    _advanceTo(_advanceTarget(), auto: false);
     _timer?.cancel();
   }
 

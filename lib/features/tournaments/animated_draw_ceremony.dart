@@ -5,6 +5,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
@@ -269,6 +270,14 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
     _c.duration = _durationOf(step);
     _reveal(step);
     _c.forward(from: 0);
+    if (_isOwn(step)) {
+      // A firm buzz as the manager's own slip comes out (owner, 2026-12).
+      final open = _spans(step, _landed)[DrawPhase.open]!.start;
+      final ms = (open / (_fast ? _fastFactor : 1)).round();
+      Future<void>.delayed(Duration(milliseconds: ms), () {
+        if (mounted) HapticFeedback.heavyImpact();
+      });
+    }
   }
 
   void _onStatus(AnimationStatus status) {

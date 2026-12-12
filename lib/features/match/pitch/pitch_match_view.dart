@@ -703,7 +703,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
             left: left,
             origin: region.topLeft,
             light: _light,
-            gold: widget.stadium.dressing.isFinal,
+            // No gold frame in finals any more (owner, 2026-12): the
+            // goal reads the same in every match.
           )
         : ClassicGoalPainter(
             _live,
