@@ -23036,4 +23036,19 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Balasan';
+
+  @override
+  String get tourAfcRoundSecond => 'Pusingan kedua';
+
+  @override
+  String get tourAfcRoundSteps => 'Pusingan 4–5';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Pusingan play-off';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Pusingan terakhir';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'pusingan ketiga';
 }

@@ -23184,4 +23184,19 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Απαντήσεις';
+
+  @override
+  String get tourAfcRoundSecond => 'Δεύτερος γύρος';
+
+  @override
+  String get tourAfcRoundSteps => 'Γύροι 4–5';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Γύρος μπαράζ';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Τελευταίος γύρος';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'στον τρίτο γύρο';
 }

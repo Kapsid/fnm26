@@ -14,6 +14,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/cross_group.dart';
@@ -510,7 +511,14 @@ class _Groups extends StatelessWidget {
     this.hostIds = const [],
     this.header = const [],
     this.embedded = false,
+    this.ladderNations,
   });
+
+  /// The sides through on the cross-group ladder as things stand, worked out
+  /// by the caller off its competition's own rule (Asia's second round, see
+  /// `AfcQualifying.groupMarks`), in place of the best [contentionQualify]
+  /// at [contentionPos].
+  final Set<int>? ladderNations;
 
   /// What goes over the tables: a note on how this qualifying works, the
   /// rounds before these groups.
@@ -580,17 +588,19 @@ class _Groups extends StatelessWidget {
         : crossGroupTier(tables, contentionPos! - 1);
     // The contested position's sides through as things stand: green, like
     // the ladder card under the tables.
-    final ladder = euro28
-        ? GroupAdvancement.ladderNations(
-            kind: CompetitionKind.continentalQualifying,
-            confederation: Confederation.europe,
-            groupCount: tables.length,
-            continentalSize: 24,
-            groups: tables,
-            continentalEuro28: true,
-            euro28Hosts: hostIds,
-          )
-        : {for (final s in contended.take(contentionQualify)) s.nationId};
+    final ladder =
+        ladderNations ??
+        (euro28
+            ? GroupAdvancement.ladderNations(
+                kind: CompetitionKind.continentalQualifying,
+                confederation: Confederation.europe,
+                groupCount: tables.length,
+                continentalSize: 24,
+                groups: tables,
+                continentalEuro28: true,
+                euro28Hosts: hostIds,
+              )
+            : {for (final s in contended.take(contentionQualify)) s.nationId});
     final playoff = euro28
         ? GroupAdvancement.euro28PlayoffNations(tables, hosts: hostIds)
         : const <int>{};
@@ -1197,10 +1207,11 @@ class PlayoffCourseFooter extends StatelessWidget {
 /// Asia's qualifying on the five-round shape (see `AfcQualifying`), round
 /// by round: the first round's ties and the second round's groups, both
 /// World Championship qualifying too, then the championship's own play-off
-/// round and last groups. Each round shows once it exists; before the
-/// second round is drawn the tab says when it will be, never that the
-/// manager's nation is seeded into the finals.
-class _AfcQualifyingTab extends StatelessWidget {
+/// round and last groups. A selector offers every round that exists and
+/// opens on the current one (being played, or the next); before the second
+/// round is drawn its page says when it will be, never that the manager's
+/// nation is seeded into the finals.
+class _AfcQualifyingTab extends StatefulWidget {
   const _AfcQualifyingTab({
     required this.data,
     required this.afc,
@@ -1214,57 +1225,95 @@ class _AfcQualifyingTab extends StatelessWidget {
   final bool grid;
 
   @override
+  State<_AfcQualifyingTab> createState() => _AfcQualifyingTabState();
+}
+
+class _AfcQualifyingTabState extends State<_AfcQualifyingTab> {
+  /// The round picked by hand; the current one until then.
+  AfcRound? _picked;
+
+  @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final data = widget.data;
+    final afc = widget.afc;
+    final careerId = widget.careerId;
     String code(int id) => data.nations[id]?.code ?? '??';
     String name(int id) => data.nations[id]?.name ?? l.tourContUnknown;
     final cup = competitionLabel(l, data.name);
     final world = l.compWorldCup;
-    Widget groups(List<FinalsGroupTable> tables, int direct) => _Groups(
-      careerId: careerId,
-      groups: tables,
-      playerNationId: data.playerNationId,
-      directCount: direct,
-      contentionPos: null,
-      code: code,
-      name: name,
-      grid: grid,
-      embedded: true,
-    );
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.marginMobile),
-      children: [
-        if (data.playerIsHost) QualifyingNoteCard(text: l.tourContQualSeeded),
-        QualifyingNoteCard(text: l.tourAfcSharedNote(cup, world)),
-        if (afc.firstRound.isNotEmpty) ...[
-          QualifyingSectionHeading(text: l.tourAfcFirstRoundShared(world)),
-          TwoLeggedTiesCard(
-            fixtures: afc.firstRound,
-            playerNationId: data.playerNationId,
-            code: code,
-            careerId: careerId,
-          ),
-        ],
+    final options = afcQualifyingRounds(afc);
+    final shown = options.any((o) => o.round == _picked)
+        ? _picked!
+        : currentAfcRound(options);
+    Widget groups(List<FinalsGroupTable> tables, {required bool ownStage}) {
+      // The one rule the hub's dashboard reads too.
+      final marks = AfcQualifying.groupMarks([
+        for (final t in tables) t.standings,
+      ], ownStage: ownStage);
+      return _Groups(
+        careerId: careerId,
+        groups: tables,
+        playerNationId: data.playerNationId,
+        directCount: marks.direct,
+        contentionPos: marks.ladder.isEmpty ? null : marks.direct + 1,
+        contentionQualify: marks.ladder.length,
+        contentionDestination: l.tourCupDestAfcThirdRound,
+        ladderNations: marks.ladder,
+        code: code,
+        name: name,
+        grid: widget.grid,
+        embedded: true,
+      );
+    }
+
+    final body = switch (shown) {
+      AfcRound.first => [
+        QualifyingSectionHeading(text: l.tourAfcFirstRoundShared(world)),
+        TwoLeggedTiesCard(
+          fixtures: afc.firstRound,
+          playerNationId: data.playerNationId,
+          code: code,
+          careerId: careerId,
+        ),
+      ],
+      AfcRound.acPlayoff => [
+        QualifyingSectionHeading(text: l.tourAfcOwnStage(cup)),
+        TwoLeggedTiesCard(
+          fixtures: afc.playoffRound,
+          playerNationId: data.playerNationId,
+          code: code,
+          careerId: careerId,
+        ),
+      ],
+      // Only the group winners go through.
+      AfcRound.acGroups => [
+        QualifyingSectionHeading(text: l.tourAfcOwnStage(cup)),
+        groups(afc.ownGroups, ownStage: true),
+      ],
+      _ => [
         QualifyingSectionHeading(text: l.tourAfcSecondRoundShared(world)),
         if (afc.secondRound.isEmpty)
           QualifyingNoteCard(text: l.tourAfcSecondRoundSoon)
         else if (!afc.secondRoundRevealed)
           QualifyingNoteCard(text: l.tourContGroupsToBeDrawnQual)
         else
-          // The top two of each group: the third round and the finals.
-          groups(afc.secondRound, 2),
-        if (afc.playoffRound.isNotEmpty || afc.ownGroups.isNotEmpty) ...[
-          QualifyingSectionHeading(text: l.tourAfcOwnStage(cup)),
-          if (afc.playoffRound.isNotEmpty)
-            TwoLeggedTiesCard(
-              fixtures: afc.playoffRound,
-              playerNationId: data.playerNationId,
-              code: code,
-              careerId: careerId,
-            ),
-          // Only the group winners go through.
-          if (afc.ownGroups.isNotEmpty) groups(afc.ownGroups, 1),
-        ],
+          // The top two of each group (and the best thirds of a short
+          // round): the third round and the finals.
+          groups(afc.secondRound, ownStage: false),
+      ],
+    };
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.marginMobile),
+      children: [
+        if (data.playerIsHost) QualifyingNoteCard(text: l.tourContQualSeeded),
+        QualifyingNoteCard(text: l.tourAfcSharedNote(cup, world)),
+        AfcRoundSelector(
+          options: options,
+          selected: shown,
+          onSelect: (r) => setState(() => _picked = r),
+        ),
+        ...body,
         const SizedBox(height: AppSpacing.xl),
       ],
     );

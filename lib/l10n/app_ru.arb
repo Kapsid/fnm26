@@ -5824,5 +5824,10 @@
   "yAgoToday": "Сегодня",
   "yAgoDays": "{count} д",
   "yAgoWeeks": "{count} нед.",
-  "yThreadReplies": "Ответы"
+  "yThreadReplies": "Ответы",
+  "tourAfcRoundSecond": "Второй раунд",
+  "tourAfcRoundSteps": "Раунды 4–5",
+  "tourAfcRoundAcPlayoff": "Раунд плей-офф",
+  "tourAfcRoundAcGroups": "Последний раунд",
+  "tourCupDestAfcThirdRound": "третий раунд"
 }

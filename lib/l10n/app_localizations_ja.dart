@@ -22257,4 +22257,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get yThreadReplies => '返信';
+
+  @override
+  String get tourAfcRoundSecond => '2次予選';
+
+  @override
+  String get tourAfcRoundSteps => '4次・5次予選';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'プレーオフ';
+
+  @override
+  String get tourAfcRoundAcGroups => '最終予選';
+
+  @override
+  String get tourCupDestAfcThirdRound => '3次予選';
 }

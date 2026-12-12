@@ -5824,5 +5824,10 @@
   "yAgoToday": "Dnes",
   "yAgoDays": "{count} d",
   "yAgoWeeks": "{count} t",
-  "yThreadReplies": "Odpovědi"
+  "yThreadReplies": "Odpovědi",
+  "tourAfcRoundSecond": "Druhé kolo",
+  "tourAfcRoundSteps": "Kola 4–5",
+  "tourAfcRoundAcPlayoff": "Kolo baráže",
+  "tourAfcRoundAcGroups": "Poslední kolo",
+  "tourCupDestAfcThirdRound": "3. kola"
 }

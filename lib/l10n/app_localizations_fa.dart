@@ -23039,4 +23039,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'پاسخ‌ها';
+
+  @override
+  String get tourAfcRoundSecond => 'دور دوم';
+
+  @override
+  String get tourAfcRoundSteps => 'دورهای ۴ و ۵';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'دور پلی‌آف';
+
+  @override
+  String get tourAfcRoundAcGroups => 'دور آخر';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'دور سوم';
 }

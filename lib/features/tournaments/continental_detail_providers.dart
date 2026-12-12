@@ -1216,6 +1216,44 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
   );
 });
 
+/// Which of Asia's qualifying rounds on the five-round shape the table of
+/// [nationIds] (a group of Asia's continental qualifying) belongs to in
+/// career [careerId]'s [cycle]: false for the second round (edition 0), true
+/// for the Asian Championship's own last groups (edition 1), null when the
+/// cycle is not on that shape or the table is neither. The hub and the round
+/// results read the marks of such a table off [AfcQualifying.groupMarks]
+/// with it, exactly as the qualifying screens do.
+Future<bool?> afcOwnStageOf(
+  CompetitionRepository comp, {
+  required int careerId,
+  required int cycle,
+  required Iterable<int> nationIds,
+}) async {
+  if (!await AfcQualifying.isOn(comp, careerId, cycle)) return null;
+  final ids = nationIds.toSet();
+  bool holds(FinalsGroupTable t) =>
+      t.standings.length == ids.length &&
+      t.standings.every((s) => ids.contains(s.nationId));
+  for (final edition in const [1, 0]) {
+    if (!await comp.hasTournament(
+      careerId,
+      CompetitionKind.continentalQualifying,
+      confederation: Confederation.asia,
+      edition: edition,
+    )) {
+      continue;
+    }
+    final tables = await comp.tournamentGroupTables(
+      careerId,
+      CompetitionKind.continentalQualifying,
+      confederation: Confederation.asia,
+      edition: edition,
+    );
+    if (tables.any(holds)) return edition == 1;
+  }
+  return null;
+}
+
 /// What shapes a continental qualifying table for [confederation] this
 /// cycle, so the hub and the round results colour it as this screen does:
 /// how many places are held outside it ([hosts]: the hosts', and North

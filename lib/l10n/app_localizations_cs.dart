@@ -23448,4 +23448,19 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Odpovědi';
+
+  @override
+  String get tourAfcRoundSecond => 'Druhé kolo';
+
+  @override
+  String get tourAfcRoundSteps => 'Kola 4–5';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Kolo baráže';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Poslední kolo';
+
+  @override
+  String get tourCupDestAfcThirdRound => '3. kola';
 }

@@ -22689,4 +22689,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'การตอบกลับ';
+
+  @override
+  String get tourAfcRoundSecond => 'รอบสอง';
+
+  @override
+  String get tourAfcRoundSteps => 'รอบสี่และห้า';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'รอบเพลย์ออฟ';
+
+  @override
+  String get tourAfcRoundAcGroups => 'รอบสุดท้าย';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'รอบสาม';
 }

@@ -35256,6 +35256,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Replies'**
   String get yThreadReplies;
+
+  /// Round selector (Asia's qualifying): the second round's groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Second round'**
+  String get tourAfcRoundSecond;
+
+  /// Round selector (Asia's qualifying): its fourth and fifth rounds, the confederation's own play-off steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds 4–5'**
+  String get tourAfcRoundSteps;
+
+  /// Round selector (Asia's qualifying): the continental championship's own two-legged play-off round.
+  ///
+  /// In en, this message translates to:
+  /// **'Play-off round'**
+  String get tourAfcRoundAcPlayoff;
+
+  /// Round selector (Asia's qualifying): the continental championship's own last qualifying groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Last round'**
+  String get tourAfcRoundAcGroups;
+
+  /// Ladder destination (Asia's second round): where the best third-placed sides go, in the case 'Top {count} advance to {destination}' wants.
+  ///
+  /// In en, this message translates to:
+  /// **'the third round'**
+  String get tourCupDestAfcThirdRound;
 }
 
 class _AppLocalizationsDelegate

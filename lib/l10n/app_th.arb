@@ -5824,5 +5824,10 @@
   "yAgoToday": "วันนี้",
   "yAgoDays": "{count} วัน",
   "yAgoWeeks": "{count} สัปดาห์",
-  "yThreadReplies": "การตอบกลับ"
+  "yThreadReplies": "การตอบกลับ",
+  "tourAfcRoundSecond": "รอบสอง",
+  "tourAfcRoundSteps": "รอบสี่และห้า",
+  "tourAfcRoundAcPlayoff": "รอบเพลย์ออฟ",
+  "tourAfcRoundAcGroups": "รอบสุดท้าย",
+  "tourCupDestAfcThirdRound": "รอบสาม"
 }

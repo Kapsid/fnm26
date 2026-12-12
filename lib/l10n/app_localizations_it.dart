@@ -23171,4 +23171,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Risposte';
+
+  @override
+  String get tourAfcRoundSecond => 'Secondo turno';
+
+  @override
+  String get tourAfcRoundSteps => 'Turni 4–5';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Turno di spareggio';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Ultimo turno';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'il terzo turno';
 }

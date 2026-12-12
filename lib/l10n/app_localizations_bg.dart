@@ -23140,4 +23140,19 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Отговори';
+
+  @override
+  String get tourAfcRoundSecond => 'Втори кръг';
+
+  @override
+  String get tourAfcRoundSteps => 'Кръгове 4–5';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Плейофен кръг';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Последен кръг';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'третия кръг';
 }

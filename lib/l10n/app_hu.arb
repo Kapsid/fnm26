@@ -5824,5 +5824,10 @@
   "yAgoToday": "Ma",
   "yAgoDays": "{count} n",
   "yAgoWeeks": "{count} h",
-  "yThreadReplies": "Válaszok"
+  "yThreadReplies": "Válaszok",
+  "tourAfcRoundSecond": "Második kör",
+  "tourAfcRoundSteps": "4–5. kör",
+  "tourAfcRoundAcPlayoff": "Pótselejtező kör",
+  "tourAfcRoundAcGroups": "Utolsó kör",
+  "tourCupDestAfcThirdRound": "a harmadik fordulóba"
 }

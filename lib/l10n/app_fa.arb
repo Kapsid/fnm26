@@ -5824,5 +5824,10 @@
   "yAgoToday": "امروز",
   "yAgoDays": "{count} روز",
   "yAgoWeeks": "{count} هفته",
-  "yThreadReplies": "پاسخ‌ها"
+  "yThreadReplies": "پاسخ‌ها",
+  "tourAfcRoundSecond": "دور دوم",
+  "tourAfcRoundSteps": "دورهای ۴ و ۵",
+  "tourAfcRoundAcPlayoff": "دور پلی‌آف",
+  "tourAfcRoundAcGroups": "دور آخر",
+  "tourCupDestAfcThirdRound": "دور سوم"
 }

@@ -5824,5 +5824,10 @@
   "yAgoToday": "Azi",
   "yAgoDays": "{count} z",
   "yAgoWeeks": "{count} săpt.",
-  "yThreadReplies": "Răspunsuri"
+  "yThreadReplies": "Răspunsuri",
+  "tourAfcRoundSecond": "Runda a doua",
+  "tourAfcRoundSteps": "Rundele 4–5",
+  "tourAfcRoundAcPlayoff": "Runda de baraj",
+  "tourAfcRoundAcGroups": "Ultima rundă",
+  "tourCupDestAfcThirdRound": "runda a treia"
 }

@@ -13,6 +13,7 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/features/results/round_results_screen.dart';
+import 'package:fnm/features/tournaments/afc_rounds_view.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/cup_detail_providers.dart';
 
@@ -130,6 +131,10 @@ void main() {
     );
     expect(find.text(me.code), findsWidgets);
     expect(find.text(rival.code), findsWidgets);
+    // The first round is the current one; the second is a tap away.
+    expect(find.text(enL.tourAfcSecondRoundSoon), findsNothing);
+    await tester.tap(find.byKey(AfcRoundSelector.roundKey(AfcRound.second)));
+    await tester.pumpAndSettle();
     expect(find.text(enL.tourAfcSecondRoundSoon), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });

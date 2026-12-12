@@ -22321,4 +22321,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get yThreadReplies => '답글';
+
+  @override
+  String get tourAfcRoundSecond => '2차 예선';
+
+  @override
+  String get tourAfcRoundSteps => '4·5차 예선';
+
+  @override
+  String get tourAfcRoundAcPlayoff => '플레이오프';
+
+  @override
+  String get tourAfcRoundAcGroups => '최종 예선';
+
+  @override
+  String get tourCupDestAfcThirdRound => '3차 예선';
 }

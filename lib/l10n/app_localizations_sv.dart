@@ -23054,4 +23054,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Svar';
+
+  @override
+  String get tourAfcRoundSecond => 'Andra omgången';
+
+  @override
+  String get tourAfcRoundSteps => 'Omgång 4–5';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Playoffomgång';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Sista omgången';
+
+  @override
+  String get tourCupDestAfcThirdRound => 'tredje omgången';
 }

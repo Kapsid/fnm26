@@ -17,6 +17,7 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
@@ -439,6 +440,25 @@ roundResultsViewProvider = FutureProvider.autoDispose
             playoff = GroupAdvancement.euro28PlayoffNations([
               for (final g in results.groups) g.standings,
             ], hosts: contShape!.hostIds);
+          }
+        }
+        // Asia's qualifying on the five-round shape: marked off the one rule
+        // the hub and the qualifying screens read (AfcQualifying.groupMarks).
+        if (results.kind == CompetitionKind.continentalQualifying &&
+            conf == Confederation.asia &&
+            mine != null) {
+          final own = await afcOwnStageOf(
+            ref.watch(competitionRepositoryProvider),
+            careerId: careerId,
+            cycle: career.cyclePointer,
+            nationIds: [for (final s in mine.standings) s.nationId],
+          );
+          if (own != null) {
+            final m = AfcQualifying.groupMarks([
+              for (final g in results.groups) g.standings,
+            ], ownStage: own);
+            direct = m.direct;
+            directNations = m.ladder;
           }
         }
         relegate = adv.relegate;

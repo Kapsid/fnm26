@@ -5824,5 +5824,10 @@
   "yAgoToday": "Bugün",
   "yAgoDays": "{count} g",
   "yAgoWeeks": "{count} h",
-  "yThreadReplies": "Yanıtlar"
+  "yThreadReplies": "Yanıtlar",
+  "tourAfcRoundSecond": "İkinci tur",
+  "tourAfcRoundSteps": "4.–5. tur",
+  "tourAfcRoundAcPlayoff": "Play-off turu",
+  "tourAfcRoundAcGroups": "Son tur",
+  "tourCupDestAfcThirdRound": "üçüncü tura"
 }

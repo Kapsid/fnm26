@@ -5824,5 +5824,10 @@
   "yAgoToday": "Hôm nay",
   "yAgoDays": "{count} ngày",
   "yAgoWeeks": "{count} tuần",
-  "yThreadReplies": "Trả lời"
+  "yThreadReplies": "Trả lời",
+  "tourAfcRoundSecond": "Vòng hai",
+  "tourAfcRoundSteps": "Vòng bốn và năm",
+  "tourAfcRoundAcPlayoff": "Vòng play-off",
+  "tourAfcRoundAcGroups": "Vòng cuối",
+  "tourCupDestAfcThirdRound": "vòng ba"
 }

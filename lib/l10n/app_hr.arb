@@ -5824,5 +5824,10 @@
   "yAgoToday": "Danas",
   "yAgoDays": "{count} d",
   "yAgoWeeks": "{count} tj.",
-  "yThreadReplies": "Odgovori"
+  "yThreadReplies": "Odgovori",
+  "tourAfcRoundSecond": "Drugo kolo",
+  "tourAfcRoundSteps": "Kola 4–5",
+  "tourAfcRoundAcPlayoff": "Doigravanje",
+  "tourAfcRoundAcGroups": "Posljednje kolo",
+  "tourCupDestAfcThirdRound": "treće kolo"
 }

@@ -23489,4 +23489,19 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get yThreadReplies => 'Odpovede';
+
+  @override
+  String get tourAfcRoundSecond => 'Druhé kolo';
+
+  @override
+  String get tourAfcRoundSteps => 'Kolá 4–5';
+
+  @override
+  String get tourAfcRoundAcPlayoff => 'Kolo baráže';
+
+  @override
+  String get tourAfcRoundAcGroups => 'Posledné kolo';
+
+  @override
+  String get tourCupDestAfcThirdRound => '3. kola';
 }

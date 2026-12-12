@@ -205,6 +205,45 @@ abstract final class AfcQualifying {
   static List<int> r3Field(List<List<GroupStanding>> groups) =>
       Qualification.qualifiers(groups, r3Size);
 
+  /// The marks of one of Asia's qualifying tables on this shape, worked out
+  /// once for every screen that paints them (the qualifying and World
+  /// Championship screens, the hub's dashboard, the round results): the
+  /// positions [direct] through outright and the [ladder] sides through
+  /// beyond them as things stand.
+  ///
+  /// The second round ([groups] are its tables): its [r3Field] goes on, the
+  /// top two of each group and, only where the round is short of [r2Groups]
+  /// groups, the best third-placed filling its eighteen. A full round takes
+  /// no third: the second round's third- and fourth-placed play the Asian
+  /// Championship's own stage instead. [ownStage]: that stage's groups
+  /// (edition 1), every winner through and no one else.
+  static ({int direct, Set<int> ladder}) groupMarks(
+    List<List<GroupStanding>> groups, {
+    bool ownStage = false,
+  }) {
+    if (ownStage || groups.isEmpty) {
+      return (direct: groups.isEmpty ? 0 : 1, ladder: const <int>{});
+    }
+    final field = r3Field(groups).toSet();
+    // The whole positions the field covers in every group.
+    var direct = 0;
+    final deepest = groups.fold(0, (m, g) => g.length > m ? g.length : m);
+    while (direct < deepest &&
+        groups.every(
+          (g) => direct >= g.length || field.contains(g[direct].nationId),
+        )) {
+      direct++;
+    }
+    return (
+      direct: direct,
+      ladder: {
+        for (final g in groups)
+          for (var i = direct; i < g.length; i++)
+            if (field.contains(g[i].nationId)) g[i].nationId,
+      },
+    );
+  }
+
   /// The second round's third- and fourth-placed (every side below the
   /// [r3Field]).
   static List<int> r2Remainder(List<List<GroupStanding>> groups) {
