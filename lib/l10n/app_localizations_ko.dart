@@ -19216,6 +19216,12 @@ class AppLocalizationsKo extends AppLocalizations {
       '코치의 경기 보고만 해당(받은 편지함 및 팝업). 항상 표시: 당신을 기다리는 유소년 경기, 코치의 선수단 정리, 아카데미 소식, 1군 대표팀에 영향을 주는 부상이나 승격 선수';
 
   @override
+  String get youthHubBestTitle => '전 연령대 최고 선수';
+
+  @override
+  String get youthHubPyramidSub => '모든 연령대와 유망주';
+
+  @override
   String youthPoolCount(int count, int max) {
     return '풀 $count / $max';
   }

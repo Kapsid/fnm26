@@ -19831,6 +19831,12 @@ class AppLocalizationsHu extends AppLocalizations {
       'Csak az edző meccsjelentései, a postaládában és felugró ablakban. Mindig látható: rád váró utánpótlásmeccs, az edző keretszűkítései, akadémiai hírek, valamint a felnőtt keretet érintő sérülések vagy feljebb lépők';
 
   @override
+  String get youthHubBestTitle => 'A legjobb játékosok minden korosztályból';
+
+  @override
+  String get youthHubPyramidSub => 'Minden korosztály és tehetségei';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Keret $count / $max';
   }

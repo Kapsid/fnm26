@@ -20040,6 +20040,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nur die Spielberichte des Trainers, im Posteingang und als Pop-up. Immer angezeigt: ein Jugendspiel, das auf dich wartet, die Kaderkürzungen des Trainers, Akademie-News sowie Verletzungen oder Aufsteiger, die den A-Kader betreffen';
 
   @override
+  String get youthHubBestTitle => 'Die besten Spieler aller Altersklassen';
+
+  @override
+  String get youthHubPyramidSub => 'Alle Altersklassen und ihre Talente';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Pool $count / $max';
   }

@@ -20154,6 +20154,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Только отчёты тренера о матчах, во входящих и во всплывающих окнах. Показывается всегда: молодёжный матч, который ждёт вас, сокращения состава тренером, новости академии, а также травмы или выпускники, затрагивающие основную сборную';
 
   @override
+  String get youthHubBestTitle => 'Лучшие игроки всех возрастов';
+
+  @override
+  String get youthHubPyramidSub => 'Все возрастные группы и их таланты';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Резерв $count / $max';
   }

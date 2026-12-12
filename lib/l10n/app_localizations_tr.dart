@@ -19798,6 +19798,12 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yalnızca antrenörün maç raporları, gelen kutusunda ve açılır pencerede. Her zaman gösterilir: seni bekleyen bir genç maçı, antrenörün kadro kesintileri, akademi haberleri ve A takımını etkileyen sakatlıklar ya da yükselenler';
 
   @override
+  String get youthHubBestTitle => 'Tüm yaş gruplarının en iyi oyuncuları';
+
+  @override
+  String get youthHubPyramidSub => 'Tüm yaş grupları ve yetenekleri';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Havuz $count / $max';
   }

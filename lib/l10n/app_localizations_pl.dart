@@ -20084,6 +20084,12 @@ class AppLocalizationsPl extends AppLocalizations {
       'Tylko raporty trenera po meczach, w skrzynce i jako wyskakujące okna. Zawsze widoczne: mecz młodzieżowy czekający na ciebie, cięcia trenera w kadrze, wieści z akademii oraz kontuzje lub absolwenci dotyczący pierwszej reprezentacji';
 
   @override
+  String get youthHubBestTitle => 'Najlepsi zawodnicy ze wszystkich kategorii';
+
+  @override
+  String get youthHubPyramidSub => 'Wszystkie kategorie wiekowe i ich talenty';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Pula $count / $max';
   }

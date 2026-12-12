@@ -19790,6 +19790,12 @@ class AppLocalizationsHi extends AppLocalizations {
       'सिर्फ़ कोच की मैच रिपोर्ट, इनबॉक्स में और पॉप-अप के रूप में। हमेशा दिखेगा: आपका इंतज़ार करता युवा मैच, कोच की पूल कटौती, अकादमी की ख़बरें, और सीनियर टीम पर असर डालने वाली चोटें या प्रमोट हुए खिलाड़ी';
 
   @override
+  String get youthHubBestTitle => 'सभी आयु वर्गों के सर्वश्रेष्ठ खिलाड़ी';
+
+  @override
+  String get youthHubPyramidSub => 'हर आयु वर्ग और उसकी प्रतिभाएँ';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'पूल $count / $max';
   }

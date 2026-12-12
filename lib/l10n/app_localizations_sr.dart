@@ -20240,6 +20240,12 @@ class AppLocalizationsSr extends AppLocalizations {
       'Само тренерови извештаји са утакмица, у пријемном сандучету и као искачући прозори. Увек се приказује: утакмица младих која те чека, тренерови резови у кадру, вести из академије и повреде или унапређени који се тичу сениорског тима';
 
   @override
+  String get youthHubBestTitle => 'Најбољи играчи свих узраста';
+
+  @override
+  String get youthHubPyramidSub => 'Све старосне категорије и њихови таленти';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Група $count / $max';
   }

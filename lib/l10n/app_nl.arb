@@ -4994,6 +4994,8 @@
   "youthSetupPopups": "Meldingen en berichten",
   "youthSetupPopupsSub": "Een kort verslag na elke wedstrijd die de coach of je assistent speelt. Niets over een team dat je zelf speelt",
   "youthHubMessagesSub": "Alleen de wedstrijdverslagen van de coach, in de inbox en als pop-up. Altijd zichtbaar: een jeugdwedstrijd die op je wacht, de schrappingen van de coach, academienieuws en blessures of doorstromers die de A-selectie raken",
+  "youthHubBestTitle": "Beste spelers van alle leeftijden",
+  "youthHubPyramidSub": "Alle leeftijdsgroepen en hun talenten",
   "youthPoolCount": "Groep {count} / {max}",
   "youthPoolReleaseTitle": "Laten gaan uit de groep {team}",
   "youthPoolReleaseConfirm": "{count} laten gaan",

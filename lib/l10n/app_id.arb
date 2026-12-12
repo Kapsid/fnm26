@@ -4994,6 +4994,8 @@
   "youthSetupPopups": "Popup dan pesan",
   "youthSetupPopupsSub": "Laporan singkat setelah setiap laga yang dimainkan pelatih atau asisten Anda. Tidak ada untuk tim yang Anda mainkan sendiri",
   "youthHubMessagesSub": "Hanya laporan laga dari pelatih, di kotak masuk dan sebagai pop-up. Selalu tampil: laga muda yang menunggu Anda, pemangkasan skuad oleh pelatih, kabar akademi, serta cedera atau lulusan yang memengaruhi tim senior",
+  "youthHubBestTitle": "Pemain terbaik semua kelompok umur",
+  "youthHubPyramidSub": "Setiap kelompok umur dan bakat-bakatnya",
   "youthPoolCount": "Kelompok {count} / {max}",
   "youthPoolReleaseTitle": "Lepas dari kelompok {team}",
   "youthPoolReleaseConfirm": "Lepas {count}",

@@ -19878,6 +19878,12 @@ class AppLocalizationsSv extends AppLocalizations {
       'Bara tränarens matchrapporter, i inkorgen och som popup. Visas alltid: en ungdomsmatch som väntar på dig, tränarens nedskärningar i truppen, akademinyheter och skador eller uppflyttade som rör A-truppen';
 
   @override
+  String get youthHubBestTitle => 'Bästa spelarna i alla åldersklasser';
+
+  @override
+  String get youthHubPyramidSub => 'Alla åldersklasser och deras talanger';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Trupp $count / $max';
   }

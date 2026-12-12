@@ -19731,6 +19731,12 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chỉ báo cáo trận của HLV, trong hộp thư và dạng cửa sổ bật lên. Luôn hiển thị: trận trẻ đang chờ bạn, việc HLV cắt giảm đội hình, tin học viện, và chấn thương hoặc cầu thủ được đôn lên ảnh hưởng tới đội tuyển chính';
 
   @override
+  String get youthHubBestTitle => 'Cầu thủ xuất sắc nhất mọi lứa tuổi';
+
+  @override
+  String get youthHubPyramidSub => 'Mọi lứa tuổi và các tài năng trẻ';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Nhóm $count / $max';
   }

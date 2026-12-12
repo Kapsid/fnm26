@@ -19874,6 +19874,12 @@ class AppLocalizationsNb extends AppLocalizations {
       'Bare trenerens kamprapporter, i innboksen og som popup. Vises alltid: en ungdomskamp som venter på deg, trenerens kutt i troppen, akademinyheter og skader eller opprykkede som berører A-troppen';
 
   @override
+  String get youthHubBestTitle => 'De beste spillerne i alle årsklasser';
+
+  @override
+  String get youthHubPyramidSub => 'Alle årsklasser og talentene deres';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Tropp $count / $max';
   }

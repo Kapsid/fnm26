@@ -19986,6 +19986,12 @@ class AppLocalizationsNl extends AppLocalizations {
       'Alleen de wedstrijdverslagen van de coach, in de inbox en als pop-up. Altijd zichtbaar: een jeugdwedstrijd die op je wacht, de schrappingen van de coach, academienieuws en blessures of doorstromers die de A-selectie raken';
 
   @override
+  String get youthHubBestTitle => 'Beste spelers van alle leeftijden';
+
+  @override
+  String get youthHubPyramidSub => 'Alle leeftijdsgroepen en hun talenten';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Groep $count / $max';
   }

@@ -19858,6 +19858,12 @@ class AppLocalizationsMs extends AppLocalizations {
       'Hanya laporan perlawanan jurulatih, dalam peti masuk dan sebagai pop-up. Sentiasa dipaparkan: perlawanan belia yang menunggu anda, pemotongan skuad oleh jurulatih, berita akademi, serta kecederaan atau graduan yang menjejaskan pasukan senior';
 
   @override
+  String get youthHubBestTitle => 'Pemain terbaik semua peringkat umur';
+
+  @override
+  String get youthHubPyramidSub => 'Setiap peringkat umur dan bakatnya';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Kumpulan $count / $max';
   }

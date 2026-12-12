@@ -20263,6 +20263,12 @@ class AppLocalizationsCs extends AppLocalizations {
       'Jen zprávy trenéra po zápasech, ve schránce i jako vyskakovací okna. Vždy se zobrazí: zápas mládeže, který čeká na vás, škrty trenéra v kádru, novinky z akademie a zranění či absolventi, kteří se týkají seniorského týmu';
 
   @override
+  String get youthHubBestTitle => 'Nejlepší hráči napříč kategoriemi';
+
+  @override
+  String get youthHubPyramidSub => 'Všechny věkové kategorie a jejich talenty';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Širší kádr $count / $max';
   }

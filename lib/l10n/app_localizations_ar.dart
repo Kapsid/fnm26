@@ -20203,6 +20203,12 @@ class AppLocalizationsAr extends AppLocalizations {
       'تقارير المدرب عن المباريات فقط، في البريد وكنوافذ منبثقة. يظهر دائمًا: مباراة شباب تنتظرك، وتقليص المدرب للقائمة، وأخبار الأكاديمية، والإصابات أو الصاعدون الذين يمسّون المنتخب الأول';
 
   @override
+  String get youthHubBestTitle => 'أفضل اللاعبين في كل الفئات';
+
+  @override
+  String get youthHubPyramidSub => 'كل الفئات العمرية ومواهبها';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'المجموعة $count / $max';
   }

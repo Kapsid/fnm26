@@ -19994,6 +19994,13 @@ class AppLocalizationsEl extends AppLocalizations {
       'Μόνο οι αναφορές αγώνων του προπονητή, στα εισερχόμενα και ως αναδυόμενα. Εμφανίζονται πάντα: αγώνας νέων που σε περιμένει, οι περικοπές ρόστερ του προπονητή, τα νέα της ακαδημίας και τραυματισμοί ή προαγωγές που αφορούν την πρώτη ομάδα';
 
   @override
+  String get youthHubBestTitle => 'Οι καλύτεροι παίκτες όλων των ηλικιών';
+
+  @override
+  String get youthHubPyramidSub =>
+      'Όλες οι ηλικιακές κατηγορίες και τα ταλέντα τους';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Ομάδα $count / $max';
   }

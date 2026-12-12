@@ -19164,6 +19164,12 @@ class AppLocalizationsJa extends AppLocalizations {
       '監督の試合報告のみ（受信箱とポップアップ）。常に表示：あなたを待つユース戦、監督による登録枠の整理、アカデミーのニュース、A代表に関わる負傷や昇格選手';
 
   @override
+  String get youthHubBestTitle => '全年代のベストプレーヤー';
+
+  @override
+  String get youthHubPyramidSub => '全年代とその有望株';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'プール $count / $max';
   }

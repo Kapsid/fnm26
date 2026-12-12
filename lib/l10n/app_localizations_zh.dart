@@ -19173,6 +19173,12 @@ class AppLocalizationsZh extends AppLocalizations {
       '仅限教练的比赛报告（收件箱和弹窗）。始终显示：等你处理的青年队比赛、教练的名单裁减、青训新闻，以及影响成年队的伤病或晋升球员';
 
   @override
+  String get youthHubBestTitle => '各年龄段最佳球员';
+
+  @override
+  String get youthHubPyramidSub => '所有年龄段及其新秀';
+
+  @override
   String youthPoolCount(int count, int max) {
     return '人才库$count/$max';
   }

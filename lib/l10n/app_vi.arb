@@ -4994,6 +4994,8 @@
   "youthSetupPopups": "Thông báo và tin nhắn",
   "youthSetupPopupsSub": "Báo cáo ngắn sau mỗi trận do HLV hoặc trợ lý của bạn chơi. Không có cho đội bạn tự chơi",
   "youthHubMessagesSub": "Chỉ báo cáo trận của HLV, trong hộp thư và dạng cửa sổ bật lên. Luôn hiển thị: trận trẻ đang chờ bạn, việc HLV cắt giảm đội hình, tin học viện, và chấn thương hoặc cầu thủ được đôn lên ảnh hưởng tới đội tuyển chính",
+  "youthHubBestTitle": "Cầu thủ xuất sắc nhất mọi lứa tuổi",
+  "youthHubPyramidSub": "Mọi lứa tuổi và các tài năng trẻ",
   "youthPoolCount": "Nhóm {count} / {max}",
   "youthPoolReleaseTitle": "Loại khỏi nhóm {team}",
   "youthPoolReleaseConfirm": "Loại {count}",

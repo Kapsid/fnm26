@@ -4,11 +4,9 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
-import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart' show confederationLabel;
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
@@ -17,13 +15,9 @@ import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/squad/youth_competition_providers.dart';
-import 'package:fnm/features/squad/youth_senior_adapter.dart';
-import 'package:fnm/features/squad/youth_side_hub_screen.dart' show YouthTable;
-import 'package:fnm/features/squad/youth_side_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
-import 'package:go_router/go_router.dart';
 
 /// The name of a youth championship's edition: "Continental U-21
 /// Championship (Europe) 2027".
@@ -142,133 +136,6 @@ class YouthNextMatchesCard extends ConsumerWidget {
                   ? (r.match.takeOver ? null : l.youthTakeOverMatch)
                   : null,
             ),
-        ],
-      ),
-    );
-  }
-}
-
-/// The youth hub's "Competitions": each side's edition and the table of its
-/// group; the stage-1 empty line until the first draw.
-class YouthCompetitionsCard extends ConsumerWidget {
-  const YouthCompetitionsCard({required this.careerId, super.key});
-
-  final int careerId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    final view = ref.watch(youthCompetitionsViewProvider(careerId)).value;
-    final sides = [
-      for (final s in view?.sides ?? const <YouthSideCompetitions>[])
-        if (s.edition != null) s,
-    ];
-    if (view == null || sides.isEmpty) {
-      return AppCard(
-        child: Text(
-          l.youthCompetitionsEmpty,
-          style: AppTypography.bodyMedium.copyWith(
-            color: AppColors.onSurfaceVariant,
-          ),
-        ),
-      );
-    }
-    return Column(
-      key: const Key('youthHub.competitions'),
-      children: [
-        for (final s in sides)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: _SideCompetitionCard(
-              careerId: careerId,
-              side: s,
-              nations: view.nations,
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-/// One side's championship on the youth hub, drawn as the senior hub's
-/// group card: the competition over its group's table (the column heads,
-/// where each side is headed and the key), then its latest results as the
-/// tournament screens list them. Opens the edition's every table and its
-/// knockout.
-class _SideCompetitionCard extends ConsumerWidget {
-  const _SideCompetitionCard({
-    required this.careerId,
-    required this.side,
-    required this.nations,
-  });
-
-  final int careerId;
-  final YouthSideCompetitions side;
-  final Map<int, Nation> nations;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    final s = side;
-    // Where each side is headed, from the whole edition (a qualifying
-    // group's places depend on the other groups).
-    final edition = ref
-        .watch(youthEditionViewProvider((careerId: careerId, level: s.level)))
-        .valueOrNull;
-    final stage = edition == null || edition.edition != s.edition
-        ? null
-        : youthStageOf(edition, s.group, s.teamId);
-    final marks = stage == null ? null : youthMarks(edition!, stage);
-    final code = youthCodeOf(nations);
-    return AppCard(
-      onTap: () => context.push(
-        '${Routes.youthCompetition}?careerId=$careerId'
-        '&$teamQueryParam=${s.level.name}',
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  [
-                    _side(l, s.teamId),
-                    youthEditionShortLabel(l, s.edition!),
-                  ].join(' · ').capsIn(l.localeName),
-                  style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.primary,
-                  ),
-                ),
-              ),
-              const Icon(
-                Icons.chevron_right,
-                size: 18,
-                color: AppColors.onSurfaceVariant,
-              ),
-            ],
-          ),
-          if (s.group != null)
-            Text(l.hubGroupName(s.group!), style: AppTypography.labelMedium),
-          const SizedBox(height: AppSpacing.sm),
-          YouthTable(
-            table: s.table,
-            nations: nations,
-            mine: s.teamId,
-            marks: marks,
-            careerId: careerId,
-            compact: true,
-          ),
-          if (s.recent.isNotEmpty) ...[
-            const Divider(height: AppSpacing.lg),
-            for (final f in s.recent.take(3))
-              MatchResultRow(
-                fixture: youthAsFixture(f),
-                code: code,
-                careerId: careerId,
-                emphasiseNationId: TeamId.nationOf(s.teamId),
-              ),
-          ],
         ],
       ),
     );

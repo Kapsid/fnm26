@@ -295,9 +295,16 @@ void main() {
       expect(group('E'), findsNothing);
       expect(
         find.byKey(
-          YouthCompetitionView.tabKey(YouthCompetitionTab.history),
+          YouthCompetitionView.tabKey(YouthCompetitionTab.records),
         ),
         findsOneWidget,
+      );
+      // No past-championship view for youth (tester, 2026-12).
+      expect(
+        find.text(
+          lookupAppLocalizations(const Locale('en')).tourContTabHistory,
+        ),
+        findsNothing,
       );
       if (tablet) {
         expect(
