@@ -1462,6 +1462,14 @@ class _TraitRow extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final (icon, label, blurb, positive) = _describe(l, trait);
     final color = traitColor(positive: positive);
+    // A helpful trait reads as a flat silver button (owner, 2026-12): a
+    // solid silver face, dark glyph and name, a 1px darker rim. A harmful
+    // one keeps its amber outline, so the two never blur together.
+    final fill = positive ? AppColors.ySilver : color.withValues(alpha: 0.12);
+    final rim = positive
+        ? AppColors.ySilverPressed
+        : color.withValues(alpha: 0.45);
+    final ink = positive ? AppColors.surfaceContainerLowest : color;
     // The trait as a chip (its glyph and name), what it does underneath.
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -1471,14 +1479,14 @@ class _TraitRow extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.12),
+              color: fill,
               borderRadius: AppRadii.smAll,
-              border: Border.all(color: color.withValues(alpha: 0.45)),
+              border: Border.all(color: rim),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon, size: 14, color: color),
+                Icon(icon, size: 14, color: ink),
                 const SizedBox(width: AppSpacing.xs),
                 Flexible(
                   child: Text(
@@ -1486,7 +1494,7 @@ class _TraitRow extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.labelSmall.copyWith(
-                      color: color,
+                      color: ink,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -1508,11 +1516,11 @@ class _TraitRow extends StatelessWidget {
 }
 
 /// The colour a trait is drawn in, wherever it appears (the player card's
-/// chips, the squad list's glyphs, the squad legend): the theme's red for one
-/// that helps (no longer the green, at the owner's request), amber for one
+/// chips, the squad list's glyphs, the squad legend): silver for one that
+/// helps (the owner's call, 2026-12, after green and then red), amber for one
 /// that hurts.
 Color traitColor({required bool positive}) =>
-    positive ? AppColors.error : AppColors.warning;
+    positive ? AppColors.ySilver : AppColors.warning;
 
 /// A trait's icon, name, effect blurb, and whether it helps the manager.
 ///

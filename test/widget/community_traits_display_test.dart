@@ -81,7 +81,7 @@ void main() {
     final l = await AppLocalizations.delegate.load(const Locale('en'));
     Icon iconOf(PlayerTrait t) =>
         tester.widget<Icon>(find.byIcon(describeTrait(l, t).$1));
-    expect(iconOf(PlayerTrait.twelfthMan).color, AppColors.error);
+    expect(iconOf(PlayerTrait.twelfthMan).color, AppColors.ySilver);
     expect(iconOf(PlayerTrait.injuryProne).color, AppColors.warning);
     expect(find.byTooltip(l.traitTwelfthMan), findsOneWidget);
     expect(find.byTooltip(l.traitInjuryProne), findsOneWidget);
