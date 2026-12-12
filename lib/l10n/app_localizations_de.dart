@@ -457,6 +457,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsTextSizeLarger => 'Größer';
 
   @override
+  String get settingsDrawStyleTitle => 'Auslosungsstil';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Wie Auslosungen der Endrunden gezeigt werden.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animiert';
+
+  @override
+  String get settingsDrawStyleClassic => 'Klassisch';
+
+  @override
   String get matchPreviewAllMeetings => 'Alle Duelle';
 
   @override

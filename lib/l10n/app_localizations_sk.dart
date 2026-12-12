@@ -449,6 +449,19 @@ class AppLocalizationsSk extends AppLocalizations {
   String get settingsTextSizeLarger => 'Väčšia';
 
   @override
+  String get settingsDrawStyleTitle => 'Štýl žrebu';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Ako sa zobrazujú žreby záverečných turnajov.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animovaný';
+
+  @override
+  String get settingsDrawStyleClassic => 'Klasický';
+
+  @override
   String get matchPreviewAllMeetings => 'Všetky zápasy';
 
   @override

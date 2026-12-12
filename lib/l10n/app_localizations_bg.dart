@@ -449,6 +449,19 @@ class AppLocalizationsBg extends AppLocalizations {
   String get settingsTextSizeLarger => 'По-голям';
 
   @override
+  String get settingsDrawStyleTitle => 'Стил на тегленето';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Как се показват тегленията за финалните турнири.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Анимиран';
+
+  @override
+  String get settingsDrawStyleClassic => 'Класически';
+
+  @override
   String get matchPreviewAllMeetings => 'Всички срещи';
 
   @override

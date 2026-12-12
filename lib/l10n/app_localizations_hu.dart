@@ -450,6 +450,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settingsTextSizeLarger => 'Nagyobb';
 
   @override
+  String get settingsDrawStyleTitle => 'Sorsolás stílusa';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Hogyan jelenjenek meg a zárótornák sorsolásai.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animált';
+
+  @override
+  String get settingsDrawStyleClassic => 'Klasszikus';
+
+  @override
   String get matchPreviewAllMeetings => 'Összes találkozó';
 
   @override

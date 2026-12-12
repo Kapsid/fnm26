@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
@@ -6,6 +8,7 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
+import 'package:fnm/features/tournaments/animated_draw_ceremony.dart';
 import 'package:fnm/features/tournaments/continental_clash_providers.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/cup_detail_providers.dart';
@@ -19,6 +22,25 @@ import 'seeded_save.dart';
 // Fake competition data drawn with the REAL nations, for the screens a fresh
 // save has nothing to show on yet (a finals draw, a bracket, a Clash). The
 // manager's nation always heads the first group.
+
+/// Skips whichever draw ceremony is on screen to its end: the animated
+/// finals draw (its SKIP key) or the classic one (its Skip button).
+Future<void> skipDraw(WidgetTester tester) async {
+  final animated = find.byKey(AnimatedDrawCeremony.skipKey);
+  await tester.tap(
+    animated.evaluate().isNotEmpty ? animated : find.text(enL.tourSharedSkip),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+}
+
+/// "Draw complete", as either ceremony prints it (the animated one in
+/// capitals).
+Finder get drawCompleteText => find.byWidgetPredicate(
+  (w) =>
+      w is Text &&
+      w.data?.toLowerCase() == enL.tourSharedDrawComplete.toLowerCase(),
+);
 
 Map<int, Nation> get realNationsById => {for (final n in realNations) n.id: n};
 

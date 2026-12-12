@@ -451,6 +451,19 @@ class AppLocalizationsSr extends AppLocalizations {
   String get settingsTextSizeLarger => 'Већа';
 
   @override
+  String get settingsDrawStyleTitle => 'Стил жреба';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Како се приказују жребови завршних турнира.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Анимирани';
+
+  @override
+  String get settingsDrawStyleClassic => 'Класични';
+
+  @override
   String get matchPreviewAllMeetings => 'Сви сусрети';
 
   @override

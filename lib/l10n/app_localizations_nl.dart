@@ -449,6 +449,19 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsTextSizeLarger => 'Groter';
 
   @override
+  String get settingsDrawStyleTitle => 'Lotingsstijl';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Hoe lotingen voor eindtoernooien worden getoond.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Geanimeerd';
+
+  @override
+  String get settingsDrawStyleClassic => 'Klassiek';
+
+  @override
   String get matchPreviewAllMeetings => 'Alle ontmoetingen';
 
   @override

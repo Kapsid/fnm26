@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/routing/app_router.dart';
+import 'package:fnm/features/tournaments/animated_draw_ceremony.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart';
 
 import '../helpers/competition_fixtures.dart';
@@ -39,11 +40,15 @@ void main() {
     await _open(tester);
     await tester.tap(find.text('Start the draw'));
     await tester.pump();
-    await tester.tap(find.byType(GridView));
+    // The animated finals draw, frozen two balls in with the third on its
+    // slip.
     await tester.pump();
-    await tester.tap(find.byType(GridView));
+    final draw = tester.state<AnimatedDrawCeremonyState>(
+      find.byType(AnimatedDrawCeremony),
+    )..freeze(2, 0);
+    draw.freeze(2, draw.positionOf(2, DrawPhase.hold, 0.5));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump();
     await expectAppGolden('goldens/finals_draw_phone_mid.png');
     await tester.pumpWidget(const SizedBox());
   });
@@ -52,9 +57,7 @@ void main() {
     await _open(tester);
     await tester.tap(find.text('Start the draw'));
     await tester.pump();
-    await tester.tap(find.text(enL.tourSharedSkip));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
+    await skipDraw(tester);
     await expectAppGolden('goldens/finals_draw_phone_done.png');
     await tester.pumpWidget(const SizedBox());
   });

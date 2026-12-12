@@ -584,6 +584,22 @@
   "@settingsTextSizeLarger": {
     "description": "Text size option: the biggest text."
   },
+  "settingsDrawStyleTitle": "Draw style",
+  "@settingsDrawStyleTitle": {
+    "description": "Settings: title of the choice of how finals draws (group draws of a finals tournament) are presented."
+  },
+  "settingsDrawStyleBlurb": "How finals draws are shown.",
+  "@settingsDrawStyleBlurb": {
+    "description": "Settings: line under the draw style title."
+  },
+  "settingsDrawStyleAnimated": "Animated",
+  "@settingsDrawStyleAnimated": {
+    "description": "Draw style option: the animated draw, balls drawn from a bowl one by one."
+  },
+  "settingsDrawStyleClassic": "Classic",
+  "@settingsDrawStyleClassic": {
+    "description": "Draw style option: the original, plainer draw ceremony."
+  },
   "matchPreviewAllMeetings": "All meetings",
   "@matchPreviewAllMeetings": {
     "description": "Match preview: opens the list of every past meeting with this opponent. Sentence case on purpose, so it reads as something to tap rather than as a heading."

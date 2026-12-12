@@ -412,6 +412,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsTextSizeLarger => '特大';
 
   @override
+  String get settingsDrawStyleTitle => '抽選の表示';
+
+  @override
+  String get settingsDrawStyleBlurb => '本大会の抽選の見せ方。';
+
+  @override
+  String get settingsDrawStyleAnimated => 'アニメーション';
+
+  @override
+  String get settingsDrawStyleClassic => 'クラシック';
+
+  @override
   String get matchPreviewAllMeetings => '全対戦を見る';
 
   @override

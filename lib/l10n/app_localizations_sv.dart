@@ -451,6 +451,19 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settingsTextSizeLarger => 'Större';
 
   @override
+  String get settingsDrawStyleTitle => 'Lottningsstil';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Hur lottningar till slutturneringar visas.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animerad';
+
+  @override
+  String get settingsDrawStyleClassic => 'Klassisk';
+
+  @override
   String get matchPreviewAllMeetings => 'Alla möten';
 
   @override

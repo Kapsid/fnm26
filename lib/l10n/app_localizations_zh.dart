@@ -412,6 +412,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsTextSizeLarger => '特大';
 
   @override
+  String get settingsDrawStyleTitle => '抽签样式';
+
+  @override
+  String get settingsDrawStyleBlurb => '决赛阶段抽签的显示方式。';
+
+  @override
+  String get settingsDrawStyleAnimated => '动画';
+
+  @override
+  String get settingsDrawStyleClassic => '经典';
+
+  @override
   String get matchPreviewAllMeetings => '全部交锋';
 
   @override

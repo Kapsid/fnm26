@@ -67,7 +67,9 @@ class AnimatedDrawCeremony extends StatefulWidget {
   /// See [DrawCeremony.guestIds].
   final Set<int> guestIds;
 
-  static const Key landscapeKey = Key('animatedDraw.landscape');
+  /// The landscape stage: the classic ceremony's key, so a test or a screen
+  /// that looks for a tablet draw finds either style.
+  static const Key landscapeKey = DrawCeremony.landscapeKey;
   static const Key skipKey = Key('animatedDraw.skip');
   static const Key speedKey = Key('animatedDraw.speed');
   static const Key continueKey = Key('animatedDraw.continue');
@@ -751,10 +753,8 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
         Expanded(
           child: seeds != null
               ? PathSeedFlags(seeds, size: 13, highlighted: own)
-              : Text(
+              : _FitName(
                   _name(id).capsIn(lang),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelSmall.copyWith(
                     fontSize: 11,
                     letterSpacing: 0.4,
@@ -1366,6 +1366,41 @@ class _Tick extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A nation's name on one line: at [style] when it fits, else a size
+/// smaller and untracked (a long name in a narrow phone card), and only
+/// then cut short.
+class _FitName extends StatelessWidget {
+  const _FitName(this.text, {required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      final fits = painter.width <= box.maxWidth;
+      painter.dispose();
+      return Text(
+        text,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: fits
+            ? style
+            : style.copyWith(
+                fontSize: (style.fontSize ?? 11) - 2,
+                letterSpacing: 0,
+              ),
+      );
+    },
+  );
 }
 
 /// A group's letter, large, outlined in a 1px mono stroke.

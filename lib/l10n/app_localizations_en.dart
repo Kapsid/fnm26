@@ -446,6 +446,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTextSizeLarger => 'Larger';
 
   @override
+  String get settingsDrawStyleTitle => 'Draw style';
+
+  @override
+  String get settingsDrawStyleBlurb => 'How finals draws are shown.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animated';
+
+  @override
+  String get settingsDrawStyleClassic => 'Classic';
+
+  @override
   String get matchPreviewAllMeetings => 'All meetings';
 
   @override

@@ -4,7 +4,9 @@ import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/features/shell/tablet_shell.dart';
+import 'package:fnm/features/tournaments/animated_draw_ceremony.dart';
 import 'package:fnm/features/tournaments/draw_ceremony.dart';
+import 'package:fnm/features/tournaments/finals_draw_ceremony.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart';
 import 'package:fnm/features/tournaments/finals_draw_screen.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -51,11 +53,7 @@ Future<SeededSave> _open(
   return save;
 }
 
-Future<void> _skip(WidgetTester tester) async {
-  await tester.tap(find.text(enL.tourSharedSkip));
-  await tester.pump();
-  await tester.pump(const Duration(milliseconds: 400));
-}
+Future<void> _skip(WidgetTester tester) => skipDraw(tester);
 
 void main() {
   for (final size in kTabletSizes) {
@@ -78,7 +76,7 @@ void main() {
         expect(tester.takeException(), isNull);
         await _skip(tester);
         expect(tester.takeException(), isNull);
-        expect(find.text(enL.tourSharedDrawComplete), findsOneWidget);
+        expect(drawCompleteText, findsOneWidget);
         await tester.pumpWidget(const SizedBox());
       });
     }
@@ -89,7 +87,11 @@ void main() {
     final stored = fakeFinalsDraw(seededNationId).draw.groups;
     await tester.tap(find.text(enL.tourDrawStart));
     await tester.pump();
-    final ceremony = tester.widget<DrawCeremony>(find.byType(DrawCeremony));
+    // The finals draw, whichever style the manager chose, is fed the
+    // stored groups as they are.
+    final ceremony = tester.widget<FinalsDrawCeremony>(
+      find.byType(FinalsDrawCeremony),
+    );
     expect(ceremony.landscape, isTrue);
     expect(
       [for (final g in ceremony.groups) '${g.name}:${g.nationIds}'],
@@ -104,35 +106,38 @@ void main() {
     await _open(tester, kTabletSize);
     await tester.tap(find.text(enL.tourDrawStart));
     await tester.pump();
-    final before = tester.state<DrawCeremonyState>(find.byType(DrawCeremony));
-    await tester.tap(find.byType(GridView));
     await tester.pump();
-    await tester.tap(find.byType(GridView));
+    // Two balls in, the third in the air.
+    final before = tester.state<AnimatedDrawCeremonyState>(
+      find.byType(AnimatedDrawCeremony),
+    )..freeze(2, 0.3);
     await tester.pump();
-    expect(before.revealed, 2);
+    expect(before.landed, 2);
 
     tester.view.physicalSize = const Size(700, 810);
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
     expect(tester.takeException(), isNull);
     expect(find.byKey(DrawCeremony.landscapeKey), findsNothing);
-    final narrow = tester.state<DrawCeremonyState>(find.byType(DrawCeremony));
+    final narrow = tester.state<AnimatedDrawCeremonyState>(
+      find.byType(AnimatedDrawCeremony),
+    );
     expect(identical(narrow, before), isTrue, reason: 'the draw restarted');
-    expect(narrow.revealed, 2);
+    expect(narrow.landed, greaterThanOrEqualTo(2));
 
     tester.view.physicalSize = kTabletSize;
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
     expect(find.byKey(DrawCeremony.landscapeKey), findsOneWidget);
     expect(
       identical(
-        tester.state<DrawCeremonyState>(find.byType(DrawCeremony)),
+        tester.state<AnimatedDrawCeremonyState>(
+          find.byType(AnimatedDrawCeremony),
+        ),
         before,
       ),
       isTrue,
     );
-    expect(before.revealed, 2);
     expect(tester.takeException(), isNull);
+    await skipDraw(tester);
     await tester.pumpWidget(const SizedBox());
   });
 

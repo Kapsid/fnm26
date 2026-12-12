@@ -451,6 +451,19 @@ class AppLocalizationsFil extends AppLocalizations {
   String get settingsTextSizeLarger => 'Mas malaki';
 
   @override
+  String get settingsDrawStyleTitle => 'Estilo ng bunutan';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Paano ipinapakita ang mga bunutan ng finals.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animated';
+
+  @override
+  String get settingsDrawStyleClassic => 'Classic';
+
+  @override
   String get matchPreviewAllMeetings => 'Lahat ng pagkikita';
 
   @override

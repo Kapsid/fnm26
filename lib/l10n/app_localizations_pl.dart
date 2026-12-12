@@ -446,6 +446,19 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsTextSizeLarger => 'Większy';
 
   @override
+  String get settingsDrawStyleTitle => 'Styl losowania';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Jak wyświetlane są losowania turniejów finałowych.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animowany';
+
+  @override
+  String get settingsDrawStyleClassic => 'Klasyczny';
+
+  @override
   String get matchPreviewAllMeetings => 'Wszystkie spotkania';
 
   @override

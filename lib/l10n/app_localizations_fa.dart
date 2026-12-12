@@ -444,6 +444,18 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsTextSizeLarger => 'بزرگ‌تر';
 
   @override
+  String get settingsDrawStyleTitle => 'سبک قرعه‌کشی';
+
+  @override
+  String get settingsDrawStyleBlurb => 'نحوه نمایش قرعه‌کشی مسابقات نهایی.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'متحرک';
+
+  @override
+  String get settingsDrawStyleClassic => 'کلاسیک';
+
+  @override
   String get matchPreviewAllMeetings => 'همه دیدارها';
 
   @override

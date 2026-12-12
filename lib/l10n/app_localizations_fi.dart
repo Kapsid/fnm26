@@ -455,6 +455,19 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settingsTextSizeLarger => 'Suurempi';
 
   @override
+  String get settingsDrawStyleTitle => 'Arvonnan tyyli';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Miten lopputurnausten arvonnat näytetään.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animoitu';
+
+  @override
+  String get settingsDrawStyleClassic => 'Perinteinen';
+
+  @override
   String get matchPreviewAllMeetings => 'Kaikki kohtaamiset';
 
   @override
