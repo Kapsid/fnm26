@@ -10,6 +10,7 @@ import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_competition_repository.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
+import 'package:fnm/domain/services/youth/youth_real_history.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/squad/youth_side_providers.dart';
 import 'package:fnm/features/tournaments/tournaments_providers.dart';
@@ -26,8 +27,8 @@ typedef YouthStandingsEntry = ({
 
 /// The youth competitions of one side's level, as the senior list sorts
 /// its own: the manager's (the World U-20 and his confederation's
-/// championship) first, then the other continents', the ones being played
-/// first.
+/// championship) first, then every other continent's, whether or not one
+/// is being played (owner, 2026-12), the ones being played first.
 typedef YouthStandingsOverview = ({
   List<YouthStandingsEntry> mine,
   List<YouthStandingsEntry> others,
@@ -68,7 +69,12 @@ youthStandingsOverviewProvider = FutureProvider.autoDispose
         playerConfederation: nations[career.nationId]?.confederation,
         cycleStart: YouthCalendar.wcYear(career.cyclePointer) - 3,
         fixtures: await repo.fixtures(key.careerId),
-        honours: await repo.honours(key.careerId),
+        // The real past winners too: a championship not drawn yet still
+        // names its holders, as the senior list does.
+        honours: YouthRealHistory.withSaved(
+          nations.values,
+          await repo.honours(key.careerId),
+        ),
         nations: nations,
       );
     });
@@ -150,14 +156,6 @@ YouthStandingsOverview youthStandingsOverviewOf(
     status: statusOf('${kind.name}:${conf?.name ?? 'world'}'),
   );
 
-  // Only the confederations whose championship the save plays (or has
-  // played): every one that has a draw or a title, and the manager's own.
-  final played = {
-    for (final k in [...byComp.keys, ...titles.keys])
-      if (YouthEdition.parse('$k:0') case final e?
-          when e.kind == continental && e.confederation != null)
-        e.confederation!,
-  };
   final mine = <YouthStandingsEntry>[
     if (continental == YouthCompKind.u19) entry(YouthCompKind.worldU20, null),
     if (playerConfederation != null) entry(continental, playerConfederation),
@@ -170,7 +168,7 @@ YouthStandingsOverview youthStandingsOverviewOf(
   };
   final others = [
     for (final c in youthStandingsConfederations)
-      if (c != playerConfederation && played.contains(c)) entry(continental, c),
+      if (c != playerConfederation) entry(continental, c),
   ];
   // A stable sort: the senior list's order within each phase.
   final order = {for (final (i, e) in others.indexed) e: i};

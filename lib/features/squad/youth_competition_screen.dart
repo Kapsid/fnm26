@@ -87,7 +87,8 @@ class YouthCompetitionScreen extends ConsumerWidget {
         ? context.pop()
         : context.go(youthSideRoute(careerId, side));
     // Every youth championship's past editions, on this competition.
-    final kind = async.valueOrNull?.edition.kind;
+    final kind =
+        async.valueOrNull?.edition.kind ?? youthKindOfCompetition(comp);
     final history = IconButton(
       key: const Key('youthCompetition.history'),
       icon: const Icon(Icons.history),
@@ -239,7 +240,9 @@ class YouthCompetitionView extends ConsumerWidget {
     return async.when(
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (e, _) => Center(child: Text('$e')),
-      data: (v) => v == null
+      data: (v) => v == null && byComp != null
+          ? _RollOnly(competition: byComp, wide: wide)
+          : v == null
           ? Center(
               child: Padding(
                 padding: const EdgeInsets.all(AppSpacing.md),
@@ -258,6 +261,77 @@ class YouthCompetitionView extends ConsumerWidget {
               wide: wide,
               padding: padding,
             ),
+    );
+  }
+}
+
+/// A youth championship the save has not drawn yet: its records tab alone
+/// (the real past winners), as a senior championship's page before its
+/// first draw still holds its roll of honour.
+class _RollOnly extends ConsumerWidget {
+  const _RollOnly({required this.competition, required this.wide});
+
+  final YouthCompetitionKey competition;
+  final bool wide;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final roll = ref.watch(youthCompetitionRollProvider(competition));
+    return roll.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (e, _) => Center(child: Text('$e')),
+      data: (r) {
+        if (r == null || r.honours.isEmpty) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Text(
+                l.youthCompetitionsEmpty,
+                style: AppTypography.bodyMedium.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ),
+            ),
+          );
+        }
+        final code = youthCodeOf(r.nations);
+        final name = youthNameOf(r.nations);
+        final latest = r.honours.first;
+        final strip = [
+          SegmentTab(
+            l.tourContTabRecords,
+            key: YouthCompetitionView.tabKey(YouthCompetitionTab.records),
+          ),
+        ];
+        return DefaultTabController(
+          length: 1,
+          child: Column(
+            key: const Key('youthCompetition.rollOnly'),
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (wide)
+                TabletTabBar(tabs: strip)
+              else
+                AppSegmentedTabs(tabs: strip),
+              TournamentHoldersRow(
+                holders: (nationId: latest.championId, year: latest.year),
+                code: code,
+                name: name,
+              ),
+              Expanded(
+                child: TournamentStatsTab(
+                  honours: r.honours,
+                  allTimeScorers: const [],
+                  highlightNations: {r.nationId},
+                  code: code,
+                  name: name,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

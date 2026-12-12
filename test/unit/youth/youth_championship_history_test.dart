@@ -156,12 +156,15 @@ void main() {
         ],
         nationId: nation,
       );
-      expect([for (final r in records) r.edition.key], [
-        europe21.key,
-        europe19.key,
-        world20.key,
-        old19.key,
-      ]);
+      expect(
+        [for (final r in records) r.edition.key],
+        [
+          europe21.key,
+          europe19.key,
+          world20.key,
+          old19.key,
+        ],
+      );
       final r21 = records.first;
       expect((r21.championId, r21.runnerUpId), (a, other(5, TeamLevel.u21)));
       expect(r21.finalMatch?.id, fin.id);
@@ -226,7 +229,7 @@ void main() {
 
     tearDown(() => db.close());
 
-    test('the provider reads the save; empty before any final', () async {
+    test('the provider reads the save; real past winners first', () async {
       final career = await DriftCareerRepository(db).create(
         managerName: 'M',
         nationId: nation,
@@ -237,10 +240,57 @@ void main() {
         overrides: [appDatabaseProvider.overrideWithValue(db)],
       );
       addTearDown(container.dispose);
-      final empty = await container.read(
+      // Before any final, only the real past winners: the European U-21
+      // and the World U-20 among them, by the nations' youth sides.
+      final real = (await container.read(
         youthChampionshipHistoryProvider(career.id).future,
+      ))!.editions;
+      expect(real, isNotEmpty);
+      expect(
+        real.every((r) => r.edition.year < 2027 && r.myFinish == null),
+        isTrue,
       );
-      expect(empty!.editions, isEmpty);
+      final eu23 = real.singleWhere(
+        (r) =>
+            r.edition ==
+            const YouthEdition(
+              YouthCompKind.u21,
+              Confederation.europe,
+              2023,
+            ),
+      );
+      expect(eu23.championId, TeamId.of(14, TeamLevel.u21)); // England
+      expect(eu23.runnerUpId, TeamId.of(50, TeamLevel.u21)); // Spain
+      final w23 = real.singleWhere(
+        (r) =>
+            r.edition == const YouthEdition(YouthCompKind.worldU20, null, 2023),
+      );
+      expect(w23.championId, TeamId.of(64, TeamLevel.u19)); // Uruguay
+      expect(w23.runnerUpId, TeamId.of(26, TeamLevel.u19)); // Italy
+      // Every kind of the nation's confederation and the world has a past.
+      expect(real.map((r) => r.edition.competitionKey).toSet(), {
+        'u21:europe',
+        'u19:europe',
+        'worldU20:world',
+      });
+      // Back to the earliest editions the world can name: the finals
+      // with the Soviet Union or East Germany in them are left out.
+      expect(
+        real
+            .where((r) => r.edition.kind == YouthCompKind.worldU20)
+            .last
+            .edition
+            .year,
+        1981,
+      );
+      expect(
+        real
+            .where((r) => r.edition.kind == YouthCompKind.u21)
+            .last
+            .edition
+            .year,
+        1982,
+      );
 
       final youth = DriftYouthCompetitionRepository(db);
       final opp = other(2, TeamLevel.u21);
@@ -280,7 +330,11 @@ void main() {
       final view = (await container.read(
         youthChampionshipHistoryProvider(career.id).future,
       ))!;
-      final r = view.editions.single;
+      // The save's final heads the roll, the real winners after it.
+      final r = view.editions.first;
+      expect(view.editions.length, real.length + 1);
+      expect(view.editions.where((e) => e.edition.year >= 2027), [r]);
+      expect(view.editions[1].edition.year, lessThan(2027));
       expect(r.edition, europe21);
       expect(r.myFinish, YouthFinish.champions);
       expect(r.myTopScorer, (playerId: scorer, goals: 2));

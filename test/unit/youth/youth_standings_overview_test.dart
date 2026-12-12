@@ -92,14 +92,20 @@ void main() {
     expect(u21.mine.single.status.label, l.tourStatusQualifying);
     // South America's title is an older one; Africa's is drawn, not yet
     // started; neither is played now, so the senior list's order stands.
+    // Asia's, North America's and Oceania's are listed too though the save
+    // has neither drawn nor played them (owner, 2026-12).
     expect(u21.others.map((e) => e.confederation), [
       Confederation.southAmerica,
       Confederation.africa,
+      Confederation.asia,
+      Confederation.northAmerica,
+      Confederation.oceania,
     ]);
+    expect(u21.others.last.status.label, l.tourStatusComingSoon);
     expect(u21.others.first.status.championId, 3);
     expect(u21.others.first.status.label, l.tourSharedPastWinners);
-    expect(u21.others.last.status.label, l.tourStatusUpcoming);
-    expect(u21.others.last.status.available, isTrue);
+    expect(u21.others[1].status.label, l.tourStatusUpcoming);
+    expect(u21.others[1].status.available, isTrue);
 
     final u19 = youthStandingsOverviewOf(
       l,
@@ -114,6 +120,12 @@ void main() {
       (YouthCompKind.worldU20, null),
       (YouthCompKind.u19, Confederation.europe),
     ]);
-    expect(u19.others, isEmpty);
+    expect(u19.others.map((e) => e.confederation), [
+      Confederation.southAmerica,
+      Confederation.africa,
+      Confederation.asia,
+      Confederation.northAmerica,
+      Confederation.oceania,
+    ]);
   });
 }

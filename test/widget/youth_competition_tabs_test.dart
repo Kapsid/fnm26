@@ -217,6 +217,52 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a championship not drawn yet shows its real roll', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 780);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          youthCompetitionEditionViewProvider.overrideWith(
+            (ref, key) async => null,
+          ),
+          youthCompetitionRecordsByKeyProvider.overrideWith(
+            (ref, key) async => youthNoRecords,
+          ),
+          youthCompetitionRollProvider.overrideWith(
+            (ref, key) async => (
+              honours: [honour(2025, 2, 1), honour(2023, 2, 3)],
+              nations: nations,
+              nationId: 1,
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.theme,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(
+            body: YouthCompetitionView(
+              careerId: 1,
+              level: TeamLevel.u19,
+              competition: 'u19:oceania',
+              wide: false,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('youthCompetition.rollOnly')), findsOneWidget);
+    expect(find.text(enL.tourHolders), findsOneWidget);
+    expect(find.byType(TournamentStatsTab), findsOneWidget);
+    expect(find.text(enL.youthCompetitionsEmpty), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('the World U-20 has no qualifying tab', (tester) async {
     const world = YouthEdition(YouthCompKind.worldU20, null, 2027);
     // ignore: omit_local_variable_types

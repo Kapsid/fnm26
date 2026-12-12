@@ -13,6 +13,7 @@ import 'package:fnm/domain/services/competition/tournament_holders.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/domain/services/youth/youth_edition_history.dart';
+import 'package:fnm/domain/services/youth/youth_real_history.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/squad/youth_side_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
@@ -237,7 +238,8 @@ YouthEdition? youthHonourEdition(YouthHonour h) =>
 /// sides have played in): every finished edition, newest first, with the
 /// names of his sides' best scorers. Read back from the save's fixtures,
 /// titles and reports ([YouthEditionHistory]), so an older save shows every
-/// edition it has finished; null while the youth teams are off.
+/// edition it has finished, after the real past winners
+/// ([YouthRealHistory]); null while the youth teams are off.
 typedef YouthChampionshipHistoryView = ({
   int nationId,
   Map<int, Nation> nations,
@@ -262,7 +264,11 @@ youthChampionshipHistoryProvider = FutureProvider.autoDispose
       final conf = nations[career.nationId]?.confederation;
       final all = YouthEditionHistory.build(
         fixtures: await repo.fixtures(careerId),
-        honours: await repo.honours(careerId),
+        // The real past winners first, as the seniors' roll starts.
+        honours: YouthRealHistory.withSaved(
+          nations.values,
+          await repo.honours(careerId),
+        ),
         nationId: career.nationId,
       );
       final editions = [
@@ -343,8 +349,8 @@ const YouthCompetitionRecords youthNoRecords = (
 
 /// [YouthCompetitionRecords] of the edition [key]'s side is playing (see
 /// `youthEditionViewProvider`), read from the championship history the
-/// youth history page shows. A youth championship has no real-world
-/// history in the game: its roll starts with the save's first final.
+/// youth history page shows: its roll starts with the real past winners
+/// ([YouthRealHistory]), the save's finals after them.
 final AutoDisposeFutureProviderFamily<YouthCompetitionRecords, YouthSideKey>
 youthCompetitionRecordsProvider = FutureProvider.autoDispose
     .family<YouthCompetitionRecords, YouthSideKey>((ref, key) async {
@@ -376,12 +382,63 @@ youthCompetitionRecordsByKeyProvider = FutureProvider.autoDispose
       );
       if (view == null) return youthNoRecords;
       final repo = ref.watch(youthCompetitionRepositoryProvider);
+      final nations = await ref
+          .watch(nationRepositoryProvider)
+          .forCareer(key.careerId);
       final editions = YouthEditionHistory.build(
         fixtures: await repo.fixtures(key.careerId),
-        honours: await repo.honours(key.careerId),
+        honours: YouthRealHistory.withSaved(
+          nations,
+          await repo.honours(key.careerId),
+        ),
         nationId: TeamId.nationOf(view.teamId),
       );
       return _youthRecordsOf(ref, key.careerId, view, editions);
+    });
+
+/// The roll of honour of a youth championship the save has not drawn yet
+/// (the Standings tab's youth list opens every one): its real past winners
+/// and any title the save has filed, newest first, by nation.
+typedef YouthCompetitionRoll = ({
+  List<Honour> honours,
+  Map<int, Nation> nations,
+  int nationId,
+});
+
+final AutoDisposeFutureProviderFamily<
+  YouthCompetitionRoll?,
+  YouthCompetitionKey
+>
+youthCompetitionRollProvider = FutureProvider.autoDispose
+    .family<YouthCompetitionRoll?, YouthCompetitionKey>((ref, key) async {
+      final career = await ref
+          .watch(careerRepositoryProvider)
+          .byId(key.careerId);
+      if (career == null) return null;
+      final repo = ref.watch(youthCompetitionRepositoryProvider);
+      final nations = {
+        for (final n
+            in await ref
+                .watch(nationRepositoryProvider)
+                .forCareer(key.careerId))
+          n.id: n,
+      };
+      final editions = YouthEditionHistory.build(
+        fixtures: await repo.fixtures(key.careerId),
+        honours: YouthRealHistory.withSaved(
+          nations.values,
+          await repo.honours(key.careerId),
+        ),
+        nationId: career.nationId,
+      );
+      return (
+        honours: [
+          for (final r in editions)
+            if (r.edition.competitionKey == key.competition) youthAsHonour(r),
+        ]..sort((a, b) => b.year.compareTo(a.year)),
+        nations: nations,
+        nationId: career.nationId,
+      );
     });
 
 /// The roll of honour (of [editions], [view]'s competition's only), the
