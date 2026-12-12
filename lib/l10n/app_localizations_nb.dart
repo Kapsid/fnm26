@@ -22970,4 +22970,30 @@ class AppLocalizationsNb extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'Ungdom: kamper $apps, mål $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: hva disse plassene betyr';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Topp 2 i hver gruppe i Liga A: direkte til $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'De andre: kvalifiseringsgrupper etter rangering (6 grupper med 4, hjemme og borte); de minste lagene får ingen plass';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'Med i $cup $year slik det står nå';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Plasser avgjort av denne tabellen: liga, gruppeplassering, poeng. Ingen ekstra kamper';
+
+  @override
+  String get ncNaRouteHosts => 'Vertsland: med automatisk';
 }

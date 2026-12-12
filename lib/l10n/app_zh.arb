@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "中场",
   "youthFocusForwards": "前锋",
   "youthFocusHint": "设定重点后，该位置的新人和成长略好，其他位置略差。从下一批新人起生效。",
-  "potyTallyYouth": "青年赛：出场 {apps}，进球 {goals}"
+  "potyTallyYouth": "青年赛：出场 {apps}，进球 {goals}",
+  "ncNaRouteHeading": "{cup} {year}：这些名次的意义",
+  "ncNaRouteTopTwo": "A级联赛各小组前2名：直接进入{cup} {year}",
+  "ncNaRouteOthers": "其他球队：按排名参加预选赛小组（6个小组，每组4队，主客场）；最弱小的球队没有名额",
+  "ncNaRouteInNow": "按目前形势进入{cup} {year}",
+  "ncNaRouteTable": "名额由此积分表决定：联赛级别、小组名次、积分。不加赛",
+  "ncNaRouteHosts": "东道主：自动获得资格"
 }

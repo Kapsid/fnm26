@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Keskikenttäpelaajat",
   "youthFocusForwards": "Hyökkääjät",
   "youthFocusHint": "Painotus tuo hieman parempia tulokkaita ja kehitystä siihen ryhmään, muualle hieman vähemmän. Koskee seuraavaa ikäluokkaa.",
-  "potyTallyYouth": "Nuoret: ottelut {apps}, maalit {goals}"
+  "potyTallyYouth": "Nuoret: ottelut {apps}, maalit {goals}",
+  "ncNaRouteHeading": "{cup} {year}: mitä nämä sijat tarkoittavat",
+  "ncNaRouteTopTwo": "Liiga A:n lohkojen 2 parasta: suoraan {cup} {year} -turnaukseen",
+  "ncNaRouteOthers": "Muut: karsintalohkot rankingin mukaan (6 neljän joukkueen lohkoa, koti ja vieras); pienimmille joukkueille ei ole paikkaa",
+  "ncNaRouteInNow": "Mukana {cup} {year} -turnauksessa tämänhetkisen tilanteen mukaan",
+  "ncNaRouteTable": "Paikat ratkaisee tämä taulukko: liiga, lohkosijoitus, pisteet. Ei ylimääräisiä otteluita",
+  "ncNaRouteHosts": "Isännät: mukana automaattisesti"
 }

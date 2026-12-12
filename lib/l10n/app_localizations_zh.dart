@@ -22169,4 +22169,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return '青年赛：出场 $apps，进球 $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year：这些名次的意义';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'A级联赛各小组前2名：直接进入$cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers => '其他球队：按排名参加预选赛小组（6个小组，每组4队，主客场）；最弱小的球队没有名额';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return '按目前形势进入$cup $year';
+  }
+
+  @override
+  String get ncNaRouteTable => '名额由此积分表决定：联赛级别、小组名次、积分。不加赛';
+
+  @override
+  String get ncNaRouteHosts => '东道主：自动获得资格';
 }

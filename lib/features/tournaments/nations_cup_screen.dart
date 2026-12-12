@@ -20,6 +20,7 @@ import 'package:fnm/domain/services/competition/group_advancement.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
+import 'package:fnm/features/tournaments/na_championship_route.dart';
 import 'package:fnm/features/tournaments/nations_cup_providers.dart';
 import 'package:fnm/features/tournaments/tournament_history.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
@@ -258,6 +259,7 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
           code: code,
           isLowestLeague: NationsCup.tierOfGroupName(g.name) >= v.maxTier,
           undecided: undecided,
+          naRoute: v.naRoute,
         );
         return ListView(
           padding: const EdgeInsets.all(AppSpacing.marginMobile),
@@ -293,6 +295,12 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
             // other, when fewer go up than there are groups (North
             // America's League B: five winners, four places).
             ?_winnersLadder(l, v, shown, name, code),
+            // North America's: what these places mean for the next North
+            // American championship, at the bottom.
+            if (v.naRoute case final route?) ...[
+              NaChampionshipLegend(route: route, shown: shown),
+              const SizedBox(height: AppSpacing.xl),
+            ],
           ],
         );
       },
@@ -568,7 +576,12 @@ class _GroupCard extends StatelessWidget {
     required this.isLowestLeague,
     this.undecided = const {},
     this.ladder = const {},
+    this.naRoute,
   });
+
+  /// North America's: the rows marked for the next North American
+  /// championship, at the end of the row (see [NaChampionshipLegend]).
+  final NaChampionshipRoute? naRoute;
 
   final int careerId;
   final FinalsGroupTable group;
@@ -643,6 +656,12 @@ class _GroupCard extends StatelessWidget {
         color: isPlayer ? AppColors.surfaceContainerHigh : null,
         border: BorderDirectional(
           start: BorderSide(color: zone ?? Colors.transparent, width: 3),
+          end: naRoute == null
+              ? BorderSide.none
+              : BorderSide(
+                  color: naRouteMark(naRoute, s.nationId) ?? Colors.transparent,
+                  width: 3,
+                ),
         ),
       ),
       padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),

@@ -23270,4 +23270,30 @@ class AppLocalizationsRu extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'Молодёжь: матчи $apps, голы $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: что дают эти места';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Первые 2 в каждой группе Лиги A: сразу на $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Остальные: отборочные группы по рейтингу (6 групп по 4, дома и в гостях); у самых слабых сборных места нет';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'На $cup $year на данный момент';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Места определяет эта таблица: лига, место в группе, очки. Без дополнительных матчей';
+
+  @override
+  String get ncNaRouteHosts => 'Хозяева: по праву';
 }

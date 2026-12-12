@@ -23023,4 +23023,30 @@ class AppLocalizationsFil extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'Kabataan: laro $apps, gol $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: ang ibig sabihin ng mga puwestong ito';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Top 2 ng bawat grupo ng League A: diretso sa $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Ang iba: qualifying groups ayon sa ranking (6 na grupo ng 4, home at away); walang puwesto ang pinakamaliliit na koponan';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'Nasa $cup $year sa ngayon';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Puwestong pinagpapasyahan ng talaang ito: liga, puwesto sa grupo, puntos. Walang dagdag na laro';
+
+  @override
+  String get ncNaRouteHosts => 'Mga host: pasok na agad';
 }

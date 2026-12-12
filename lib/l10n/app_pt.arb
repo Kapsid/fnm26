@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Médios",
   "youthFocusForwards": "Avançados",
   "youthFocusHint": "Um foco dá reforços e evolução um pouco melhores nesse setor, um pouco piores nos outros. Conta a partir da próxima fornada.",
-  "potyTallyYouth": "Jovens: jogos {apps}, golos {goals}"
+  "potyTallyYouth": "Jovens: jogos {apps}, golos {goals}",
+  "ncNaRouteHeading": "{cup} {year}: o que valem estas posições",
+  "ncNaRouteTopTwo": "Os 2 primeiros de cada grupo da Liga A: direto para a {cup} {year}",
+  "ncNaRouteOthers": "Os restantes: grupos de qualificação por ranking (6 grupos de 4, ida e volta); as seleções mais pequenas não têm vaga",
+  "ncNaRouteInNow": "Na {cup} {year} neste momento",
+  "ncNaRouteTable": "Vagas decididas por esta tabela: liga, posição no grupo, pontos. Sem jogos extra",
+  "ncNaRouteHosts": "Anfitriões: qualificados por direito"
 }

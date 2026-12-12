@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Milieux",
   "youthFocusForwards": "Attaquants",
   "youthFocusHint": "Une priorité donne des recrues et une progression un peu meilleures à ce poste, un peu moindres ailleurs. Effet dès la prochaine promotion.",
-  "potyTallyYouth": "Jeunes : matchs {apps}, buts {goals}"
+  "potyTallyYouth": "Jeunes : matchs {apps}, buts {goals}",
+  "ncNaRouteHeading": "{cup} {year} : ce que valent ces places",
+  "ncNaRouteTopTwo": "Les 2 premiers de chaque groupe de la Ligue A : directement à la {cup} {year}",
+  "ncNaRouteOthers": "Les autres : groupes de qualification selon le classement (6 groupes de 4, aller-retour) ; les plus petites sélections n’ont pas de place",
+  "ncNaRouteInNow": "À la {cup} {year} en l’état actuel",
+  "ncNaRouteTable": "Places décidées par ce classement : ligue, rang dans le groupe, points. Aucun match en plus",
+  "ncNaRouteHosts": "Pays hôtes : qualifiés d’office"
 }

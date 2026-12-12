@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Pemain tengah",
   "youthFocusForwards": "Penyerang",
   "youthFocusHint": "Fokus memberi pemain baharu dan perkembangan sedikit lebih baik dalam kumpulan itu, sedikit kurang di tempat lain. Berkuat kuasa dari pengambilan seterusnya.",
-  "potyTallyYouth": "Belia: perlawanan {apps}, gol {goals}"
+  "potyTallyYouth": "Belia: perlawanan {apps}, gol {goals}",
+  "ncNaRouteHeading": "{cup} {year}: maksud kedudukan ini",
+  "ncNaRouteTopTwo": "2 teratas setiap kumpulan Liga A: terus ke {cup} {year}",
+  "ncNaRouteOthers": "Selebihnya: kumpulan kelayakan mengikut ranking (6 kumpulan 4 pasukan, laman sendiri dan lawan); pasukan terkecil tiada tempat",
+  "ncNaRouteInNow": "Dalam {cup} {year} setakat ini",
+  "ncNaRouteTable": "Tempat ditentukan oleh jadual ini: liga, kedudukan kumpulan, mata. Tiada perlawanan tambahan",
+  "ncNaRouteHosts": "Tuan rumah: layak secara automatik"
 }

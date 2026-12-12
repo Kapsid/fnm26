@@ -35130,6 +35130,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Youth: matches {apps}, goals {goals}'**
   String potyTallyYouth(int apps, int goals);
+
+  /// Heading of the legend under a North American Nations Cup league's tables: the North American championship ({cup}) of {year} this cup feeds.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup} {year}: what these places mean'**
+  String ncNaRouteHeading(String cup, int year);
+
+  /// North American Nations Cup legend (green stripe at the row's end): the top two of each League A group go straight into the next first North American championship ({cup} {year}).
+  ///
+  /// In en, this message translates to:
+  /// **'Top 2 of each League A group: straight into the {cup} {year}'**
+  String ncNaRouteTopTwo(String cup, int year);
+
+  /// North American Nations Cup legend, unmarked: every other side plays the qualifying groups by ranking; the smallest sides have no place.
+  ///
+  /// In en, this message translates to:
+  /// **'Others: qualifying groups by ranking (6 groups of 4, home and away); the smallest sides have no place'**
+  String get ncNaRouteOthers;
+
+  /// North American Nations Cup legend (green stripe at the row's end): in the second North American championship ({cup} {year}) as the table stands now.
+  ///
+  /// In en, this message translates to:
+  /// **'In the {cup} {year} as things stand'**
+  String ncNaRouteInNow(String cup, int year);
+
+  /// North American Nations Cup legend, unmarked: the second North American championship's places are read off this league phase table (league, group finish, points), with no extra matches.
+  ///
+  /// In en, this message translates to:
+  /// **'Places decided by this table: league, group finish, points. No extra matches'**
+  String get ncNaRouteTable;
+
+  /// North American Nations Cup legend (blue stripe at the row's end): the championship's hosts are in by right.
+  ///
+  /// In en, this message translates to:
+  /// **'Hosts: in by right'**
+  String get ncNaRouteHosts;
 }
 
 class _AppLocalizationsDelegate

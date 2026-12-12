@@ -23106,4 +23106,30 @@ class AppLocalizationsEl extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'Νέοι: αγώνες $apps, γκολ $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: τι σημαίνουν αυτές οι θέσεις';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Οι 2 πρώτοι κάθε ομίλου της Λίγκας Α: απευθείας στο $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Οι υπόλοιποι: προκριματικοί όμιλοι βάσει κατάταξης (6 όμιλοι των 4, εντός και εκτός); οι μικρότερες ομάδες δεν έχουν θέση';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'Στο $cup $year με τα τωρινά δεδομένα';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Θέσεις βάσει αυτού του πίνακα: λίγκα, θέση στον όμιλο, βαθμοί. Χωρίς επιπλέον αγώνες';
+
+  @override
+  String get ncNaRouteHosts => 'Διοργανωτές: δικαιωματικά';
 }

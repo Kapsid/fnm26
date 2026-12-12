@@ -22925,4 +22925,30 @@ class AppLocalizationsHu extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'Utánpótlás: meccsek $apps, gólok $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: mit jelentenek ezek a helyek';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Az A liga minden csoportjának első 2 helyezettje: egyenesen a $cup $year tornára';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'A többiek: selejtezőcsoportok rangsor szerint (6 négyes csoport, oda-vissza); a legkisebb csapatoknak nincs hely';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'A $cup $year tornán a jelenlegi állás szerint';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'A helyeket ez a tabella dönti el: liga, csoporthelyezés, pontok. Nincs külön mérkőzés';
+
+  @override
+  String get ncNaRouteHosts => 'Rendezők: automatikusan';
 }

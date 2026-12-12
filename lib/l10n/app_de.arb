@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Mittelfeldspieler",
   "youthFocusForwards": "Stürmer",
   "youthFocusHint": "Ein Schwerpunkt bringt in dieser Gruppe etwas bessere Neuzugänge und Entwicklung, anderswo etwas weniger. Gilt ab dem nächsten Jahrgang.",
-  "potyTallyYouth": "Jugend: Spiele {apps}, Tore {goals}"
+  "potyTallyYouth": "Jugend: Spiele {apps}, Tore {goals}",
+  "ncNaRouteHeading": "{cup} {year}: was diese Plätze bedeuten",
+  "ncNaRouteTopTwo": "Die ersten 2 jeder Gruppe der Liga A: direkt zum {cup} {year}",
+  "ncNaRouteOthers": "Die anderen: Qualifikationsgruppen nach Rangliste (6 Gruppen zu 4, Hin- und Rückspiel); die kleinsten Teams haben keinen Platz",
+  "ncNaRouteInNow": "Beim {cup} {year} nach aktuellem Stand",
+  "ncNaRouteTable": "Plätze nach dieser Tabelle: Liga, Gruppenplatz, Punkte. Keine zusätzlichen Spiele",
+  "ncNaRouteHosts": "Gastgeber: automatisch dabei"
 }

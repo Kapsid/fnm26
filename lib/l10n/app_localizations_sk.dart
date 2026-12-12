@@ -23411,4 +23411,30 @@ class AppLocalizationsSk extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'Mládež: zápasy $apps, góly $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: čo znamenajú tieto miesta';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Prvé 2 z každej skupiny Ligy A: priamo na $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Ostatní: kvalifikačné skupiny podľa rebríčka (6 skupín po 4, doma a vonku); najmenšie tímy nemajú miesto';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'Na $cup $year podľa súčasného stavu';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Miesta rozhoduje táto tabuľka: liga, poradie v skupine, body. Žiadne zápasy navyše';
+
+  @override
+  String get ncNaRouteHosts => 'Usporiadatelia: automaticky';
 }

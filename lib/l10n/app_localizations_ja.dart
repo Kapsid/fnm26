@@ -22181,4 +22181,29 @@ class AppLocalizationsJa extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'ユース：試合 $apps、得点 $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year：この順位の意味';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'リーグAの各グループ上位2チーム：$cup $yearへ直接出場';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'その他：ランキング順の予選グループ（4チーム×6グループ、ホーム＆アウェイ）。最も小さな国には出場枠なし';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return '現時点で$cup $yearに出場';
+  }
+
+  @override
+  String get ncNaRouteTable => 'この表で出場枠を決定：リーグ、グループ順位、勝ち点。追加の試合なし';
+
+  @override
+  String get ncNaRouteHosts => '開催国：自動出場';
 }

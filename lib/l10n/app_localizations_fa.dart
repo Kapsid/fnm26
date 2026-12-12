@@ -22962,4 +22962,30 @@ class AppLocalizationsFa extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'جوانان: بازی $apps، گل $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: معنای این رتبه‌ها';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'دو تیم برتر هر گروه لیگ A: مستقیم به $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'بقیه: گروه‌های مقدماتی بر اساس رنکینگ (۶ گروه ۴ تیمی، رفت و برگشت)؛ کوچک‌ترین تیم‌ها جایی ندارند';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'در $cup $year طبق وضعیت فعلی';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'جایگاه‌ها را این جدول تعیین می‌کند: لیگ، رتبه در گروه، امتیاز. بدون بازی اضافه';
+
+  @override
+  String get ncNaRouteHosts => 'میزبانان: به‌طور خودکار';
 }

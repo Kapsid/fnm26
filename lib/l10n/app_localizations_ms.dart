@@ -22958,4 +22958,30 @@ class AppLocalizationsMs extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'Belia: perlawanan $apps, gol $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: maksud kedudukan ini';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return '2 teratas setiap kumpulan Liga A: terus ke $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Selebihnya: kumpulan kelayakan mengikut ranking (6 kumpulan 4 pasukan, laman sendiri dan lawan); pasukan terkecil tiada tempat';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'Dalam $cup $year setakat ini';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Tempat ditentukan oleh jadual ini: liga, kedudukan kumpulan, mata. Tiada perlawanan tambahan';
+
+  @override
+  String get ncNaRouteHosts => 'Tuan rumah: layak secara automatik';
 }

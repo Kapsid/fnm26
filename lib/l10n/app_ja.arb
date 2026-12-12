@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "MF",
   "youthFocusForwards": "FW",
   "youthFocusHint": "重点を置いたポジションは新入生と成長が少し良くなり、他は少し下がる。次の入団年度から適用。",
-  "potyTallyYouth": "ユース：試合 {apps}、得点 {goals}"
+  "potyTallyYouth": "ユース：試合 {apps}、得点 {goals}",
+  "ncNaRouteHeading": "{cup} {year}：この順位の意味",
+  "ncNaRouteTopTwo": "リーグAの各グループ上位2チーム：{cup} {year}へ直接出場",
+  "ncNaRouteOthers": "その他：ランキング順の予選グループ（4チーム×6グループ、ホーム＆アウェイ）。最も小さな国には出場枠なし",
+  "ncNaRouteInNow": "現時点で{cup} {year}に出場",
+  "ncNaRouteTable": "この表で出場枠を決定：リーグ、グループ順位、勝ち点。追加の試合なし",
+  "ncNaRouteHosts": "開催国：自動出場"
 }

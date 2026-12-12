@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Tiền vệ",
   "youthFocusForwards": "Tiền đạo",
   "youthFocusHint": "Trọng tâm giúp tân binh và sự phát triển ở nhóm đó tốt hơn một chút, các nhóm khác kém hơn một chút. Áp dụng từ lứa tuyển tiếp theo.",
-  "potyTallyYouth": "Trẻ: trận {apps}, bàn {goals}"
+  "potyTallyYouth": "Trẻ: trận {apps}, bàn {goals}",
+  "ncNaRouteHeading": "{cup} {year}: ý nghĩa các vị trí",
+  "ncNaRouteTopTwo": "2 đội đầu mỗi bảng Hạng A: vào thẳng {cup} {year}",
+  "ncNaRouteOthers": "Các đội khác: vòng bảng loại theo xếp hạng (6 bảng 4 đội, sân nhà và sân khách); các đội nhỏ nhất không có suất",
+  "ncNaRouteInNow": "Tham dự {cup} {year} theo tình hình hiện tại",
+  "ncNaRouteTable": "Suất được quyết định bởi bảng này: hạng đấu, thứ hạng trong bảng, điểm. Không đá thêm trận nào",
+  "ncNaRouteHosts": "Chủ nhà: mặc nhiên có suất"
 }

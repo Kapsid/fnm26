@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "هافبک‌ها",
   "youthFocusForwards": "مهاجمان",
   "youthFocusHint": "تمرکز در آن گروه، تازه‌واردها و پیشرفت کمی بهتر و در بقیه کمی کمتر می‌دهد. از ورودی بعدی اعمال می‌شود.",
-  "potyTallyYouth": "جوانان: بازی {apps}، گل {goals}"
+  "potyTallyYouth": "جوانان: بازی {apps}، گل {goals}",
+  "ncNaRouteHeading": "{cup} {year}: معنای این رتبه‌ها",
+  "ncNaRouteTopTwo": "دو تیم برتر هر گروه لیگ A: مستقیم به {cup} {year}",
+  "ncNaRouteOthers": "بقیه: گروه‌های مقدماتی بر اساس رنکینگ (۶ گروه ۴ تیمی، رفت و برگشت)؛ کوچک‌ترین تیم‌ها جایی ندارند",
+  "ncNaRouteInNow": "در {cup} {year} طبق وضعیت فعلی",
+  "ncNaRouteTable": "جایگاه‌ها را این جدول تعیین می‌کند: لیگ، رتبه در گروه، امتیاز. بدون بازی اضافه",
+  "ncNaRouteHosts": "میزبانان: به‌طور خودکار"
 }

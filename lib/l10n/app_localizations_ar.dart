@@ -23320,4 +23320,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'الشباب: المباريات $apps، الأهداف $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: ماذا تعني هذه المراكز';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'أول اثنين في كل مجموعة من الدوري أ: مباشرة إلى $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'البقية: مجموعات تصفيات حسب التصنيف (6 مجموعات من 4، ذهاباً وإياباً)؛ أصغر المنتخبات بلا مكان';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'في $cup $year حتى الآن';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'المراكز يحددها هذا الجدول: الدوري، الترتيب في المجموعة، النقاط. بلا مباريات إضافية';
+
+  @override
+  String get ncNaRouteHosts => 'المستضيفون: بحكم الاستضافة';
 }

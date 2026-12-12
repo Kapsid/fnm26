@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Orta saha oyuncuları",
   "youthFocusForwards": "Forvetler",
   "youthFocusHint": "Odak, o bölgede biraz daha iyi yeni oyuncular ve gelişim, diğerlerinde biraz daha az sağlar. Bir sonraki alımdan itibaren geçerli.",
-  "potyTallyYouth": "Gençler: maç {apps}, gol {goals}"
+  "potyTallyYouth": "Gençler: maç {apps}, gol {goals}",
+  "ncNaRouteHeading": "{cup} {year}: bu sıraların anlamı",
+  "ncNaRouteTopTwo": "Lig A'daki her grubun ilk 2'si: doğrudan {cup} {year} turnuvasına",
+  "ncNaRouteOthers": "Diğerleri: sıralamaya göre eleme grupları (4'erli 6 grup, iç ve dış saha); en küçük takımlara yer yok",
+  "ncNaRouteInNow": "Şu anki duruma göre {cup} {year} turnuvasında",
+  "ncNaRouteTable": "Yerleri bu tablo belirler: lig, grup sırası, puan. Ek maç yok",
+  "ncNaRouteHosts": "Ev sahipleri: doğrudan"
 }

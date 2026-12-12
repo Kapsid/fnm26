@@ -23182,4 +23182,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'Jeunes : matchs $apps, buts $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year : ce que valent ces places';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Les 2 premiers de chaque groupe de la Ligue A : directement à la $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Les autres : groupes de qualification selon le classement (6 groupes de 4, aller-retour) ; les plus petites sélections n’ont pas de place';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'À la $cup $year en l’état actuel';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Places décidées par ce classement : ligue, rang dans le groupe, points. Aucun match en plus';
+
+  @override
+  String get ncNaRouteHosts => 'Pays hôtes : qualifiés d’office';
 }

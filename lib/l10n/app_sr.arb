@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Vezni",
   "youthFocusForwards": "Napadači",
   "youthFocusHint": "Fokus donosi malo bolje pridošlice i razvoj u toj grupi, malo slabije drugde. Važi od sledeće generacije.",
-  "potyTallyYouth": "Mladi: utakmice {apps}, golovi {goals}"
+  "potyTallyYouth": "Mladi: utakmice {apps}, golovi {goals}",
+  "ncNaRouteHeading": "{cup} {year}: шта значе ова места",
+  "ncNaRouteTopTwo": "Прве 2 из сваке групе Лиге А: директно на {cup} {year}",
+  "ncNaRouteOthers": "Остали: квалификационе групе према ранг-листи (6 група по 4, код куће и у гостима); најмање репрезентације немају место",
+  "ncNaRouteInNow": "На {cup} {year} према тренутном стању",
+  "ncNaRouteTable": "Места одређује ова табела: лига, пласман у групи, бодови. Без додатних утакмица",
+  "ncNaRouteHosts": "Домаћини: директно"
 }

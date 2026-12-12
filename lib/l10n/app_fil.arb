@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Mga midfielder",
   "youthFocusForwards": "Mga forward",
   "youthFocusHint": "Ang pokus ay nagbibigay ng bahagyang mas mahusay na bagong manlalaro at pag-unlad sa grupong iyon, bahagyang mas mababa sa iba. Simula sa susunod na batch.",
-  "potyTallyYouth": "Kabataan: laro {apps}, gol {goals}"
+  "potyTallyYouth": "Kabataan: laro {apps}, gol {goals}",
+  "ncNaRouteHeading": "{cup} {year}: ang ibig sabihin ng mga puwestong ito",
+  "ncNaRouteTopTwo": "Top 2 ng bawat grupo ng League A: diretso sa {cup} {year}",
+  "ncNaRouteOthers": "Ang iba: qualifying groups ayon sa ranking (6 na grupo ng 4, home at away); walang puwesto ang pinakamaliliit na koponan",
+  "ncNaRouteInNow": "Nasa {cup} {year} sa ngayon",
+  "ncNaRouteTable": "Puwestong pinagpapasyahan ng talaang ito: liga, puwesto sa grupo, puntos. Walang dagdag na laro",
+  "ncNaRouteHosts": "Mga host: pasok na agad"
 }

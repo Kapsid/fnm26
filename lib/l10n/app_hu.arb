@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Középpályások",
   "youthFocusForwards": "Támadók",
   "youthFocusHint": "A fókusz abban a csoportban kicsit jobb újoncokat és fejlődést ad, máshol kicsit kevesebbet. A következő évfolyamtól érvényes.",
-  "potyTallyYouth": "Utánpótlás: meccsek {apps}, gólok {goals}"
+  "potyTallyYouth": "Utánpótlás: meccsek {apps}, gólok {goals}",
+  "ncNaRouteHeading": "{cup} {year}: mit jelentenek ezek a helyek",
+  "ncNaRouteTopTwo": "Az A liga minden csoportjának első 2 helyezettje: egyenesen a {cup} {year} tornára",
+  "ncNaRouteOthers": "A többiek: selejtezőcsoportok rangsor szerint (6 négyes csoport, oda-vissza); a legkisebb csapatoknak nincs hely",
+  "ncNaRouteInNow": "A {cup} {year} tornán a jelenlegi állás szerint",
+  "ncNaRouteTable": "A helyeket ez a tabella dönti el: liga, csoporthelyezés, pontok. Nincs külön mérkőzés",
+  "ncNaRouteHosts": "Rendezők: automatikusan"
 }

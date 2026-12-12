@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Middenvelders",
   "youthFocusForwards": "Aanvallers",
   "youthFocusHint": "Een focus geeft in die linie iets betere nieuwkomers en ontwikkeling, elders iets minder. Telt vanaf de volgende lichting.",
-  "potyTallyYouth": "Jeugd: wedstrijden {apps}, goals {goals}"
+  "potyTallyYouth": "Jeugd: wedstrijden {apps}, goals {goals}",
+  "ncNaRouteHeading": "{cup} {year}: wat deze plaatsen betekenen",
+  "ncNaRouteTopTwo": "Nummers 1 en 2 van elke groep in Divisie A: rechtstreeks naar de {cup} {year}",
+  "ncNaRouteOthers": "De rest: kwalificatiegroepen op ranking (6 groepen van 4, thuis en uit); de kleinste landen hebben geen plaats",
+  "ncNaRouteInNow": "Op de {cup} {year} volgens de huidige stand",
+  "ncNaRouteTable": "Plaatsen bepaald door deze tabel: divisie, groepsplaats, punten. Geen extra wedstrijden",
+  "ncNaRouteHosts": "Gastlanden: automatisch geplaatst"
 }

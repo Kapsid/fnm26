@@ -22890,4 +22890,30 @@ class AppLocalizationsTr extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'Gençler: maç $apps, gol $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: bu sıraların anlamı';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Lig A\'daki her grubun ilk 2\'si: doğrudan $cup $year turnuvasına';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Diğerleri: sıralamaya göre eleme grupları (4\'erli 6 grup, iç ve dış saha); en küçük takımlara yer yok';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'Şu anki duruma göre $cup $year turnuvasında';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Yerleri bu tablo belirler: lig, grup sırası, puan. Ek maç yok';
+
+  @override
+  String get ncNaRouteHosts => 'Ev sahipleri: doğrudan';
 }

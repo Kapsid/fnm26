@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Mijlocași",
   "youthFocusForwards": "Atacanți",
   "youthFocusHint": "Un profil aduce nou-veniți și progres puțin mai buni în acel compartiment, puțin mai slabi în rest. Se aplică de la următoarea generație.",
-  "potyTallyYouth": "Tineret: meciuri {apps}, goluri {goals}"
+  "potyTallyYouth": "Tineret: meciuri {apps}, goluri {goals}",
+  "ncNaRouteHeading": "{cup} {year}: ce înseamnă aceste locuri",
+  "ncNaRouteTopTwo": "Primele 2 din fiecare grupă a Ligii A: direct la {cup} {year}",
+  "ncNaRouteOthers": "Celelalte: grupe de calificare după clasament (6 grupe de câte 4, tur și retur); cele mai mici echipe nu au loc",
+  "ncNaRouteInNow": "La {cup} {year} în acest moment",
+  "ncNaRouteTable": "Locuri decise de acest clasament: ligă, locul în grupă, puncte. Fără meciuri în plus",
+  "ncNaRouteHosts": "Gazde: calificate de drept"
 }

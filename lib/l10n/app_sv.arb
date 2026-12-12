@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Mittfältare",
   "youthFocusForwards": "Anfallare",
   "youthFocusHint": "Ett fokus ger något bättre nykomlingar och utveckling i den gruppen, något sämre på andra håll. Gäller från nästa årskull.",
-  "potyTallyYouth": "Ungdom: matcher {apps}, mål {goals}"
+  "potyTallyYouth": "Ungdom: matcher {apps}, mål {goals}",
+  "ncNaRouteHeading": "{cup} {year}: vad placeringarna betyder",
+  "ncNaRouteTopTwo": "Topp 2 i varje grupp i Liga A: direkt till {cup} {year}",
+  "ncNaRouteOthers": "Övriga: kvalgrupper efter ranking (6 grupper om 4, hemma och borta); de minsta lagen får ingen plats",
+  "ncNaRouteInNow": "Med i {cup} {year} som det ser ut nu",
+  "ncNaRouteTable": "Platser avgörs av denna tabell: liga, gruppplacering, poäng. Inga extra matcher",
+  "ncNaRouteHosts": "Värdländer: med automatiskt"
 }

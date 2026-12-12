@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Gelandang",
   "youthFocusForwards": "Penyerang",
   "youthFocusHint": "Fokus memberi pemain baru dan perkembangan sedikit lebih baik di kelompok itu, sedikit lebih rendah di lainnya. Berlaku mulai angkatan berikutnya.",
-  "potyTallyYouth": "Junior: laga {apps}, gol {goals}"
+  "potyTallyYouth": "Junior: laga {apps}, gol {goals}",
+  "ncNaRouteHeading": "{cup} {year}: arti posisi ini",
+  "ncNaRouteTopTwo": "2 teratas tiap grup Liga A: langsung ke {cup} {year}",
+  "ncNaRouteOthers": "Lainnya: grup kualifikasi menurut peringkat (6 grup berisi 4, kandang dan tandang); tim terkecil tidak mendapat tempat",
+  "ncNaRouteInNow": "Di {cup} {year} untuk saat ini",
+  "ncNaRouteTable": "Tempat ditentukan tabel ini: liga, posisi grup, poin. Tanpa laga tambahan",
+  "ncNaRouteHosts": "Tuan rumah: otomatis lolos"
 }

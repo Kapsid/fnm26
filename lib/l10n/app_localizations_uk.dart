@@ -23328,4 +23328,30 @@ class AppLocalizationsUk extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'Молодь: матчі $apps, голи $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: що дають ці місця';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Перші 2 у кожній групі Ліги A: одразу на $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Решта: відбіркові групи за рейтингом (6 груп по 4, вдома і на виїзді); у найслабших збірних місця немає';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'На $cup $year на цей момент';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Місця визначає ця таблиця: ліга, місце в групі, очки. Без додаткових матчів';
+
+  @override
+  String get ncNaRouteHosts => 'Господарі: за правом';
 }

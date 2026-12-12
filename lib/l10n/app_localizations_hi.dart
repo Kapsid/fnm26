@@ -22879,4 +22879,30 @@ class AppLocalizationsHi extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'युवा: मैच $apps, गोल $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: इन स्थानों का मतलब';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'लीग A के हर ग्रुप की शीर्ष 2 टीमें: सीधे $cup $year में';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'बाकी: रैंकिंग के अनुसार क्वालिफ़ाइंग ग्रुप (4-4 टीमों के 6 ग्रुप, घर और बाहर); सबसे छोटी टीमों को जगह नहीं';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'अभी की स्थिति में $cup $year में';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'स्थान यह तालिका तय करती है: लीग, ग्रुप में स्थान, अंक. कोई अतिरिक्त मैच नहीं';
+
+  @override
+  String get ncNaRouteHosts => 'मेज़बान: सीधे प्रवेश';
 }

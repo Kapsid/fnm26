@@ -23353,4 +23353,30 @@ class AppLocalizationsSr extends AppLocalizations {
   String potyTallyYouth(int apps, int goals) {
     return 'Mladi: utakmice $apps, golovi $goals';
   }
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: шта значе ова места';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Прве 2 из сваке групе Лиге А: директно на $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Остали: квалификационе групе према ранг-листи (6 група по 4, код куће и у гостима); најмање репрезентације немају место';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'На $cup $year према тренутном стању';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Места одређује ова табела: лига, пласман у групи, бодови. Без додатних утакмица';
+
+  @override
+  String get ncNaRouteHosts => 'Домаћини: директно';
 }

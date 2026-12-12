@@ -5803,5 +5803,11 @@
   "youthFocusMidfielders": "Záložníci",
   "youthFocusForwards": "Útočníci",
   "youthFocusHint": "Zameranie prinesie v tej skupine o niečo lepších nováčikov a rozvoj, inde o niečo horších. Platí od ďalšieho ročníka.",
-  "potyTallyYouth": "Mládež: zápasy {apps}, góly {goals}"
+  "potyTallyYouth": "Mládež: zápasy {apps}, góly {goals}",
+  "ncNaRouteHeading": "{cup} {year}: čo znamenajú tieto miesta",
+  "ncNaRouteTopTwo": "Prvé 2 z každej skupiny Ligy A: priamo na {cup} {year}",
+  "ncNaRouteOthers": "Ostatní: kvalifikačné skupiny podľa rebríčka (6 skupín po 4, doma a vonku); najmenšie tímy nemajú miesto",
+  "ncNaRouteInNow": "Na {cup} {year} podľa súčasného stavu",
+  "ncNaRouteTable": "Miesta rozhoduje táto tabuľka: liga, poradie v skupine, body. Žiadne zápasy navyše",
+  "ncNaRouteHosts": "Usporiadatelia: automaticky"
 }
