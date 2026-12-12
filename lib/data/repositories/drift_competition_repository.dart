@@ -13,6 +13,7 @@ import 'package:fnm/domain/services/awards/award_year.dart';
 import 'package:fnm/domain/services/awards/awards.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/cycle_finish.dart';
+import 'package:fnm/domain/services/competition/draw_news.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
@@ -24,6 +25,7 @@ import 'package:fnm/domain/services/competition/schedule_generator.dart';
 import 'package:fnm/domain/services/competition/tournament_calendar.dart';
 import 'package:fnm/domain/services/match/big_game_difficulty.dart';
 import 'package:fnm/domain/services/player/growth_difficulty.dart';
+import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_development.dart';
 
 /// Drift-backed [CompetitionRepository].
@@ -477,12 +479,19 @@ class DriftCompetitionRepository implements CompetitionRepository {
       group = groupById[nextGroup];
     }
     // 1. A live finals group the player is in wins — the active tournament is
-    //    always what the hub shows, even if a qualifier's fixture falls sooner.
+    //    what the hub shows — unless a group game of another competition is up next: a finals
+    //    drawn months ahead (Africa's January championship is drawn in the
+    //    autumn), or one the side is already out of, showed its group while
+    //    a qualifying group was being played, the qualifier's games on the
+    //    strip beside it, two competitions' groups at once.
+    bool active(int competitionId) =>
+        nextFx?.groupId == null || nextFx?.competitionId == competitionId;
     var best = 1 << 30;
     for (final m in group == null ? memberships : const <GroupMemberRow>[]) {
       final g = groupById[m.groupId];
       if (g == null || !liveComps.contains(g.competitionId)) continue;
       if (!finalsKinds.contains(kindByComp[g.competitionId])) continue;
+      if (!active(g.competitionId)) continue;
       final r = rank[g.competitionId] ?? best;
       if (r < best) {
         best = r;
@@ -3912,17 +3921,19 @@ class DriftCompetitionRepository implements CompetitionRepository {
                 (t) => OrderingTerm(expression: t.id, mode: OrderingMode.desc),
               ]))
             .get();
+    final held = await _drawNewsHeld(careerId);
     return [
       for (final r in rows)
-        (
-          id: r.id,
-          category: r.category,
-          title: r.title,
-          body: r.body,
-          spec: r.spec,
-          year: r.year,
-          read: r.read,
-        ),
+        if (!held(r.dedupKey))
+          (
+            id: r.id,
+            category: r.category,
+            title: r.title,
+            body: r.body,
+            spec: r.spec,
+            year: r.year,
+            read: r.read,
+          ),
     ];
   }
 
@@ -3931,17 +3942,39 @@ class DriftCompetitionRepository implements CompetitionRepository {
     final rows = await (_db.select(
       _db.messages,
     )..where((t) => t.careerId.equals(careerId) & t.read.equals(false))).get();
-    return rows.length;
+    final held = await _drawNewsHeld(careerId);
+    return rows.where((r) => !held(r.dedupKey)).length;
+  }
+
+  /// Whether a message (by its dedup key) is a draw's news still held behind
+  /// its ceremony (see [DrawNews]): hidden from the inbox, its count and its
+  /// popups, and never marked read unseen.
+  Future<bool Function(String dedupKey)> _drawNewsHeld(int careerId) async {
+    final cycle = await _cycle(careerId);
+    final watched = {
+      for (final r
+          in await (_db.select(_db.drawsWatched)..where(
+                (t) => t.careerId.equals(careerId) & t.cycle.equals(cycle),
+              ))
+              .get())
+        r.kind,
+    };
+    final wcYear = YouthCalendar.wcYear(cycle);
+    return (String key) => DrawNews.held(key, wcYear: wcYear, watched: watched);
   }
 
   @override
   Future<void> markMessagesRead(int careerId, {List<int>? ids}) async {
     if (ids != null && ids.isEmpty) return;
+    // "Mark all read" marks what the inbox shows: a draw's news still held
+    // behind its ceremony stays unread, to arrive when it is shown.
+    final visible = ids ?? [for (final m in await messages(careerId)) m.id];
+    if (visible.isEmpty) return;
     await (_db.update(_db.messages)..where(
           (t) =>
               t.careerId.equals(careerId) &
               t.read.equals(false) &
-              (ids == null ? const Constant(true) : t.id.isIn(ids)),
+              t.id.isIn(visible),
         ))
         .write(const MessagesCompanion(read: Value(true)));
   }

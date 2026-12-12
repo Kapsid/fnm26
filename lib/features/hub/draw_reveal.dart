@@ -8,6 +8,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
+import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
@@ -44,6 +45,12 @@ String? drawKindForFixture(Fixture f) {
   // Asia's first round and its championship's play-off round (see
   // AfcQualifying): ties set by the ranking, no ceremony; news when made.
   if (AfcQualifying.isRound(round)) return null;
+  // The confederations' own play-off steps to the World Championship
+  // (Africa's, Asia's fourth and fifth rounds, Oceania's final; see
+  // ConfedPlayoffs): set by the tables, no ceremony, news when made. They
+  // fell through to the World Championship key at the bottom and hid
+  // behind "draw to come" until the finals draw, after they were played.
+  if (ConfedPlayoffs.isRound(round)) return null;
   // Europe's play-offs (EPSF, EPFINAL): their own ceremony, the paths. They
   // would otherwise fall through to the World Championship key at the bottom.
   if (EuroPlayoffs.rounds.contains(round)) return EuroPlayoffs.drawWatchedKind;
