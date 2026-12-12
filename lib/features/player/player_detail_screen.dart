@@ -1461,7 +1461,7 @@ class _TraitRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final (icon, label, blurb, positive) = _describe(l, trait);
-    final color = positive ? AppColors.positive : AppColors.warning;
+    final color = traitColor(positive: positive);
     // The trait as a chip (its glyph and name), what it does underneath.
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -1506,6 +1506,13 @@ class _TraitRow extends StatelessWidget {
     );
   }
 }
+
+/// The colour a trait is drawn in, wherever it appears (the player card's
+/// chips, the squad list's glyphs, the squad legend): the theme's red for one
+/// that helps (no longer the green, at the owner's request), amber for one
+/// that hurts.
+Color traitColor({required bool positive}) =>
+    positive ? AppColors.error : AppColors.warning;
 
 /// A trait's icon, name, effect blurb, and whether it helps the manager.
 ///
@@ -1666,7 +1673,7 @@ class PlayerTraitGlyphs extends StatelessWidget {
                 child: Icon(
                   icon,
                   size: 13,
-                  color: positive ? AppColors.positive : AppColors.warning,
+                  color: traitColor(positive: positive),
                 ),
               ),
             );

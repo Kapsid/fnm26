@@ -9,7 +9,7 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/domain/services/squad/condition.dart';
 import 'package:fnm/features/player/player_detail_screen.dart'
-    show describeTrait;
+    show describeTrait, traitColor;
 import 'package:fnm/features/tactics/condition_mark.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
@@ -113,7 +113,7 @@ class _SquadLegendSheet extends StatelessWidget {
                 final (icon, name, blurb, good) = describeTrait(l, t);
                 return _Entry(
                   icon: icon,
-                  color: good ? AppColors.positive : AppColors.warning,
+                  color: traitColor(positive: good),
                   label: name,
                   blurb: blurb,
                 );

@@ -46,7 +46,7 @@ String tierName(AppLocalizations l, StaffTier tier) => switch (tier) {
 /// weighed against anything. Here it sits directly above the departments it
 /// competes with, and the wage bill comes off the top of what there is to
 /// spend.
-class StaffCard extends ConsumerWidget {
+class StaffCard extends ConsumerStatefulWidget {
   const StaffCard({
     required this.careerId,
     this.readOnly = false,
@@ -64,14 +64,44 @@ class StaffCard extends ConsumerWidget {
   /// carries this, read-only.
   final bool readOnly;
 
+  @override
+  ConsumerState<StaffCard> createState() => _StaffCardState();
+}
+
+class _StaffCardState extends ConsumerState<StaffCard> {
+  int get careerId => widget.careerId;
+
+  /// Picks made in the sheet whose hire has not yet come back through
+  /// [staffRoomProvider]: the role's new man, or null for "leave vacant".
+  ///
+  /// A tap used to register only once the hire had been written AND the whole
+  /// staff room re-derived (the assistant's hire also reads who is leaving and
+  /// re-stamps the youth hand first). Until then the card still named the old
+  /// man, so the pick read as missed and was tapped again. The card now shows
+  /// the pick at once and lets the database catch up behind it.
+  final Map<StaffRole, StaffCandidate?> _pending = {};
+
+  /// Hires run one after another, in the order they were picked, so a quick
+  /// second pick cannot land underneath the first.
+  Future<void> _hires = Future<void>.value();
+
+  StaffCandidate? _hiredIn(StaffRoom room, StaffRole role) =>
+      _pending.containsKey(role) ? _pending[role] : room.hired[role];
+
   Future<void> _pick(
     BuildContext context,
-    WidgetRef ref,
     StaffRole role,
     StaffRoom room,
     StaffCandidate? legend,
   ) async {
     final l = AppLocalizations.of(context);
+    final candidates = [
+      ...?room.applicants[role],
+      // Now and then a retired legend of his own nation is one of the options
+      // (see [StaffLegend]).
+      if (legend != null && legend.role == role) legend,
+    ];
+    final current = _hiredIn(room, role);
     final picked = await showAdaptiveSheet<int?>(
       context: context,
       backgroundColor: AppColors.surfaceContainerLowest,
@@ -96,12 +126,7 @@ class StaffCard extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
-              for (final c in [
-                ...?room.applicants[role],
-                // Now and then a retired legend of his own nation is one of
-                // the options (see [StaffLegend]).
-                if (legend != null && legend.role == role) legend,
-              ])
+              for (final c in candidates)
                 ListTile(
                   dense: true,
                   contentPadding: EdgeInsets.zero,
@@ -136,7 +161,7 @@ class StaffCard extends ConsumerWidget {
                       _RoleEffect(role: role, hired: c.tier),
                     ],
                   ),
-                  trailing: room.hired[role]?.id == c.id
+                  trailing: current?.id == c.id
                       ? const Icon(
                           Icons.check_circle,
                           color: AppColors.positive,
@@ -162,24 +187,39 @@ class StaffCard extends ConsumerWidget {
         ),
       ),
     );
-    if (picked == null) return;
-    // `ref` is used after the picker's await. On the budget page that holds
-    // across a resize across 1000 (which swaps the tablet and phone layouts)
-    // only because the card carries the `TourKeys.budgetStaff` GlobalKey, so
-    // its element is re-parented rather than unmounted.
-    await ref
-        .read(managerServiceProvider)
-        .hire(careerId, role, picked == -1 ? null : picked);
-    ref
-      ..invalidate(staffRoomProvider(careerId))
-      // Hiring changes the wage bill, and the wage bill is what the budget
-      // screen allocates against and what the hub reports as free.
-      ..invalidate(federationFundsProvider(careerId));
+    if (picked == null || !mounted) return;
+    final chosen = picked == -1
+        ? null
+        : candidates.where((c) => c.id == picked).firstOrNull;
+    setState(() => _pending[role] = chosen);
+    final service = ref.read(managerServiceProvider);
+    final hire = _hires = _hires.then(
+      (_) => service.hire(careerId, role, picked == -1 ? null : picked),
+    );
+    try {
+      await hire;
+    } finally {
+      if (mounted) {
+        ref
+          ..invalidate(staffRoomProvider(careerId))
+          // Hiring changes the wage bill, and the wage bill is what the budget
+          // screen allocates against and what the hub reports as free.
+          ..invalidate(federationFundsProvider(careerId));
+        // The pick stands on the card until the reloaded room says the same
+        // (or, if the hire failed, says otherwise).
+        // A later pick still in flight clears them all when it lands.
+        await ref
+            .read(staffRoomProvider(careerId).future)
+            .catchError((Object _) => null);
+        if (mounted && identical(_hires, hire)) setState(_pending.clear);
+      }
+    }
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final readOnly = widget.readOnly;
     final room = ref.watch(staffRoomProvider(careerId)).valueOrNull;
     if (room == null) return const SizedBox.shrink();
     // Only the budget setup offers anyone, so only it looks for a legend.
@@ -211,7 +251,7 @@ class StaffCard extends ConsumerWidget {
               contentPadding: EdgeInsets.zero,
               onTap: readOnly
                   ? null
-                  : () => _pick(context, ref, role, room, legend),
+                  : () => _pick(context, role, room, legend),
               title: WholeText(
                 roleName(l, role),
                 maxLines: 1,
@@ -221,7 +261,7 @@ class StaffCard extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  switch (room.hired[role]) {
+                  switch (_hiredIn(room, role)) {
                     null => Text(
                       l.staffVacant,
                       style: AppTypography.labelSmall.copyWith(
@@ -248,13 +288,13 @@ class StaffCard extends ConsumerWidget {
                       ),
                     ),
                   },
-                  _RoleEffect(role: role, hired: room.hired[role]?.tier),
+                  _RoleEffect(role: role, hired: _hiredIn(room, role)?.tier),
                 ],
               ),
               trailing: readOnly
-                  ? (room.hired[role] == null
+                  ? (_hiredIn(room, role) == null
                         ? null
-                        : FlagDisc(room.hired[role]!.country, size: 20))
+                        : FlagDisc(_hiredIn(room, role)!.country, size: 20))
                   : const Icon(
                       Icons.chevron_right_rounded,
                       size: 18,
