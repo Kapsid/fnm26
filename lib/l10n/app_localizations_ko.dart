@@ -22212,4 +22212,29 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => '3차 예선';
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: 이 순위의 의미';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return '리그 A 각 조 상위 2팀: $cup $year 직행';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      '나머지: 랭킹순 예선 조별리그(4팀씩 6개 조, 홈 앤드 어웨이), 가장 작은 팀들은 자리 없음';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return '현재 기준 $cup $year 출전';
+  }
+
+  @override
+  String get ncNaRouteTable => '이 순위표로 출전권 결정: 리그, 조 순위, 승점. 추가 경기 없음';
+
+  @override
+  String get ncNaRouteHosts => '개최국: 자동 출전';
 }

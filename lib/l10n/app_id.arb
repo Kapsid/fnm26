@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "Babak kedua · juga kualifikasi: {other}",
   "tourAfcSecondRoundSoon": "Grup babak kedua diundi setelah babak pertama dimainkan.",
   "tourAfcOwnStage": "Kualifikasi {cup}: babak terakhir",
-  "tourAfcThirdRound": "Babak ketiga"
+  "tourAfcThirdRound": "Babak ketiga",
+  "ncNaRouteHeading": "{cup} {year}: arti posisi ini",
+  "ncNaRouteTopTwo": "2 teratas tiap grup Liga A: langsung ke {cup} {year}",
+  "ncNaRouteOthers": "Lainnya: grup kualifikasi menurut peringkat (6 grup berisi 4, kandang dan tandang); tim terkecil tidak mendapat tempat",
+  "ncNaRouteInNow": "Di {cup} {year} untuk saat ini",
+  "ncNaRouteTable": "Tempat ditentukan tabel ini: liga, posisi grup, poin. Tanpa laga tambahan",
+  "ncNaRouteHosts": "Tuan rumah: otomatis lolos"
 }

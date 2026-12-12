@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "دور دوم · همچنین مقدماتی: {other}",
   "tourAfcSecondRoundSoon": "گروه‌های دور دوم پس از برگزاری دور اول قرعه‌کشی می‌شوند.",
   "tourAfcOwnStage": "مقدماتی {cup}: دور پایانی",
-  "tourAfcThirdRound": "دور سوم"
+  "tourAfcThirdRound": "دور سوم",
+  "ncNaRouteHeading": "{cup} {year}: معنای این رتبه‌ها",
+  "ncNaRouteTopTwo": "دو تیم برتر هر گروه لیگ A: مستقیم به {cup} {year}",
+  "ncNaRouteOthers": "بقیه: گروه‌های مقدماتی بر اساس رنکینگ (۶ گروه ۴ تیمی، رفت و برگشت)؛ کوچک‌ترین تیم‌ها جایی ندارند",
+  "ncNaRouteInNow": "در {cup} {year} طبق وضعیت فعلی",
+  "ncNaRouteTable": "جایگاه‌ها را این جدول تعیین می‌کند: لیگ، رتبه در گروه، امتیاز. بدون بازی اضافه",
+  "ncNaRouteHosts": "میزبانان: به‌طور خودکار"
 }

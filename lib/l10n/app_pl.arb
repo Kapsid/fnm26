@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "Druga runda · także eliminacje: {other}",
   "tourAfcSecondRoundSoon": "Grupy drugiej rundy zostaną rozlosowane po rozegraniu pierwszej rundy.",
   "tourAfcOwnStage": "Eliminacje: {cup}, ostatnia runda",
-  "tourAfcThirdRound": "Trzecia runda"
+  "tourAfcThirdRound": "Trzecia runda",
+  "ncNaRouteHeading": "{cup} {year}: co oznaczają te miejsca",
+  "ncNaRouteTopTwo": "Pierwsze 2 drużyny z każdej grupy Ligi A: bezpośrednio do {cup} {year}",
+  "ncNaRouteOthers": "Pozostali: grupy kwalifikacyjne według rankingu (6 grup po 4, mecz i rewanż); najmniejsze reprezentacje nie mają miejsca",
+  "ncNaRouteInNow": "W {cup} {year} według obecnej sytuacji",
+  "ncNaRouteTable": "Miejsca rozstrzyga ta tabela: liga, miejsce w grupie, punkty. Bez dodatkowych meczów",
+  "ncNaRouteHosts": "Gospodarze: z urzędu"
 }

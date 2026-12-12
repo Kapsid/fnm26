@@ -23029,4 +23029,30 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Трети кръг';
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: какво означават тези места';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Първите 2 от всяка група на Лига А: директно на $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Останалите: квалификационни групи по ранглиста (6 групи по 4, у дома и като гост); най-малките отбори нямат място';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'На $cup $year към момента';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Местата се решават от тази таблица: лига, място в групата, точки. Без допълнителни мачове';
+
+  @override
+  String get ncNaRouteHosts => 'Домакини: по право';
 }

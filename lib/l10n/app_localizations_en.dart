@@ -22983,4 +22983,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Third round';
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: what these places mean';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Top 2 of each League A group: straight into the $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Others: qualifying groups by ranking (6 groups of 4, home and away); the smallest sides have no place';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'In the $cup $year as things stand';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Places decided by this table: league, group finish, points. No extra matches';
+
+  @override
+  String get ncNaRouteHosts => 'Hosts: in by right';
 }

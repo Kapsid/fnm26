@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "Druhé kolo · zároveň kvalifikace: {other}",
   "tourAfcSecondRoundSoon": "Skupiny druhého kola se losují po odehrání prvního kola.",
   "tourAfcOwnStage": "Kvalifikace: {cup}, poslední kolo",
-  "tourAfcThirdRound": "Třetí kolo"
+  "tourAfcThirdRound": "Třetí kolo",
+  "ncNaRouteHeading": "{cup} {year}: co znamenají tato místa",
+  "ncNaRouteTopTwo": "První 2 z každé skupiny Ligy A: přímo na {cup} {year}",
+  "ncNaRouteOthers": "Ostatní: kvalifikační skupiny podle žebříčku (6 skupin po 4, doma a venku); nejmenší týmy nemají místo",
+  "ncNaRouteInNow": "Na {cup} {year} podle současného stavu",
+  "ncNaRouteTable": "Místa rozhoduje tato tabulka: liga, pořadí ve skupině, body. Žádné zápasy navíc",
+  "ncNaRouteHosts": "Pořadatelé: automaticky"
 }

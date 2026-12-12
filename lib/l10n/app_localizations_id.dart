@@ -22852,4 +22852,30 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Babak ketiga';
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: arti posisi ini';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return '2 teratas tiap grup Liga A: langsung ke $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Lainnya: grup kualifikasi menurut peringkat (6 grup berisi 4, kandang dan tandang); tim terkecil tidak mendapat tempat';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'Di $cup $year untuk saat ini';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Tempat ditentukan tabel ini: liga, posisi grup, poin. Tanpa laga tambahan';
+
+  @override
+  String get ncNaRouteHosts => 'Tuan rumah: otomatis lolos';
 }

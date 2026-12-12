@@ -22793,4 +22793,30 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Vòng ba';
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: ý nghĩa các vị trí';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return '2 đội đầu mỗi bảng Hạng A: vào thẳng $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Các đội khác: vòng bảng loại theo xếp hạng (6 bảng 4 đội, sân nhà và sân khách); các đội nhỏ nhất không có suất';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'Tham dự $cup $year theo tình hình hiện tại';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Suất được quyết định bởi bảng này: hạng đấu, thứ hạng trong bảng, điểm. Không đá thêm trận nào';
+
+  @override
+  String get ncNaRouteHosts => 'Chủ nhà: mặc nhiên có suất';
 }

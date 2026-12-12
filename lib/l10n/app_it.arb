@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "Secondo turno · vale anche per: {other}",
   "tourAfcSecondRoundSoon": "I gironi del secondo turno vengono sorteggiati dopo il primo turno.",
   "tourAfcOwnStage": "Qualificazioni al {cup}: ultimo turno",
-  "tourAfcThirdRound": "Terzo turno"
+  "tourAfcThirdRound": "Terzo turno",
+  "ncNaRouteHeading": "{cup} {year}: cosa valgono questi posti",
+  "ncNaRouteTopTwo": "Le prime 2 di ogni girone della Lega A: direttamente alla {cup} {year}",
+  "ncNaRouteOthers": "Le altre: gironi di qualificazione per ranking (6 gironi da 4, andata e ritorno); le nazionali più piccole non hanno posto",
+  "ncNaRouteInNow": "Alla {cup} {year} allo stato attuale",
+  "ncNaRouteTable": "Posti decisi da questa classifica: lega, posizione nel girone, punti. Nessuna partita in più",
+  "ncNaRouteHosts": "Paesi ospitanti: qualificati di diritto"
 }

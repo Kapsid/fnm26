@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "Toinen kierros · myös karsinta: {other}",
   "tourAfcSecondRoundSoon": "Toisen kierroksen lohkot arvotaan, kun ensimmäinen kierros on pelattu.",
   "tourAfcOwnStage": "Karsinta: {cup}, viimeinen kierros",
-  "tourAfcThirdRound": "Kolmas kierros"
+  "tourAfcThirdRound": "Kolmas kierros",
+  "ncNaRouteHeading": "{cup} {year}: mitä nämä sijat tarkoittavat",
+  "ncNaRouteTopTwo": "Liiga A:n lohkojen 2 parasta: suoraan {cup} {year} -turnaukseen",
+  "ncNaRouteOthers": "Muut: karsintalohkot rankingin mukaan (6 neljän joukkueen lohkoa, koti ja vieras); pienimmille joukkueille ei ole paikkaa",
+  "ncNaRouteInNow": "Mukana {cup} {year} -turnauksessa tämänhetkisen tilanteen mukaan",
+  "ncNaRouteTable": "Paikat ratkaisee tämä taulukko: liiga, lohkosijoitus, pisteet. Ei ylimääräisiä otteluita",
+  "ncNaRouteHosts": "Isännät: mukana automaattisesti"
 }

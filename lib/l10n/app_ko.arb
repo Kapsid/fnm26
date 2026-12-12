@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "2차 예선 · {other} 예선 겸함",
   "tourAfcSecondRoundSoon": "2차 예선 조 추첨은 1차 예선이 끝난 뒤 진행됩니다.",
   "tourAfcOwnStage": "{cup} 예선: 최종 라운드",
-  "tourAfcThirdRound": "3차 예선"
+  "tourAfcThirdRound": "3차 예선",
+  "ncNaRouteHeading": "{cup} {year}: 이 순위의 의미",
+  "ncNaRouteTopTwo": "리그 A 각 조 상위 2팀: {cup} {year} 직행",
+  "ncNaRouteOthers": "나머지: 랭킹순 예선 조별리그(4팀씩 6개 조, 홈 앤드 어웨이), 가장 작은 팀들은 자리 없음",
+  "ncNaRouteInNow": "현재 기준 {cup} {year} 출전",
+  "ncNaRouteTable": "이 순위표로 출전권 결정: 리그, 조 순위, 승점. 추가 경기 없음",
+  "ncNaRouteHosts": "개최국: 자동 출전"
 }

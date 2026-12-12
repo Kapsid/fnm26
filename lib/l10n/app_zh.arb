@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "第二轮 · 同时为{other}预选赛",
   "tourAfcSecondRoundSoon": "第二轮分组将在第一轮结束后抽签。",
   "tourAfcOwnStage": "{cup}预选赛：最后一轮",
-  "tourAfcThirdRound": "第三轮"
+  "tourAfcThirdRound": "第三轮",
+  "ncNaRouteHeading": "{cup} {year}：这些名次的意义",
+  "ncNaRouteTopTwo": "A级联赛各小组前2名：直接进入{cup} {year}",
+  "ncNaRouteOthers": "其他球队：按排名参加预选赛小组（6个小组，每组4队，主客场）；最弱小的球队没有名额",
+  "ncNaRouteInNow": "按目前形势进入{cup} {year}",
+  "ncNaRouteTable": "名额由此积分表决定：联赛级别、小组名次、积分。不加赛",
+  "ncNaRouteHosts": "东道主：自动获得资格"
 }

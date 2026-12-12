@@ -23396,4 +23396,30 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'A treia rundă';
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: ce înseamnă aceste locuri';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Primele 2 din fiecare grupă a Ligii A: direct la $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Celelalte: grupe de calificare după clasament (6 grupe de câte 4, tur și retur); cele mai mici echipe nu au loc';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'La $cup $year în acest moment';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Locuri decise de acest clasament: ligă, locul în grupă, puncte. Fără meciuri în plus';
+
+  @override
+  String get ncNaRouteHosts => 'Gazde: calificate de drept';
 }

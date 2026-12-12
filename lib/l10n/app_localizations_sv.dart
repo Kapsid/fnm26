@@ -22943,4 +22943,30 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Tredje omgången';
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: vad placeringarna betyder';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Topp 2 i varje grupp i Liga A: direkt till $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Övriga: kvalgrupper efter ranking (6 grupper om 4, hemma och borta); de minsta lagen får ingen plats';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'Med i $cup $year som det ser ut nu';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Platser avgörs av denna tabell: liga, gruppplacering, poäng. Inga extra matcher';
+
+  @override
+  String get ncNaRouteHosts => 'Värdländer: med automatiskt';
 }

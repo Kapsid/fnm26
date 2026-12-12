@@ -23031,4 +23031,30 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Kolmas kierros';
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: mitä nämä sijat tarkoittavat';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Liiga A:n lohkojen 2 parasta: suoraan $cup $year -turnaukseen';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Muut: karsintalohkot rankingin mukaan (6 neljän joukkueen lohkoa, koti ja vieras); pienimmille joukkueille ei ole paikkaa';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'Mukana $cup $year -turnauksessa tämänhetkisen tilanteen mukaan';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Paikat ratkaisee tämä taulukko: liiga, lohkosijoitus, pisteet. Ei ylimääräisiä otteluita';
+
+  @override
+  String get ncNaRouteHosts => 'Isännät: mukana automaattisesti';
 }

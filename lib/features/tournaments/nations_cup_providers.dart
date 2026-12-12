@@ -12,6 +12,7 @@ import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/tournaments/na_championship_route.dart';
 import 'package:fnm/features/tournaments/nations_cup_draw_providers.dart';
 
 /// Everything a Nations Cup screen shows: whose cup, its format, the manager's
@@ -45,6 +46,10 @@ typedef NationsCupData = ({
   /// The lowest league in the cup's confederation — its bottom sides have
   /// nowhere to fall, so they aren't shown as relegated.
   int maxTier,
+
+  /// North America's cup: the North American championship it feeds and the
+  /// rows marked for it (see [naChampionshipRoute]); null for the others.
+  NaChampionshipRoute? naRoute,
 });
 
 /// Which cup: `confederation`'s, or (null) the manager's own, Europe's for a
@@ -205,5 +210,16 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
     },
     nations: nations,
     maxTier: maxTier,
+    naRoute: conf == Confederation.northAmerica && groups.isNotEmpty
+        ? await naChampionshipRoute(
+            comp,
+            careerId: careerId,
+            cycle: career.cyclePointer,
+            wcYear: CareerService.worldCupYear(career.cyclePointer),
+            rngSeed: career.rngSeed,
+            nations: nations,
+            groups: groups,
+          )
+        : null,
   );
 });

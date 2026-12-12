@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "Другий раунд · також відбір: {other}",
   "tourAfcSecondRoundSoon": "Групи другого раунду розігруються після першого раунду.",
   "tourAfcOwnStage": "Відбір: {cup}, останній раунд",
-  "tourAfcThirdRound": "Третій раунд"
+  "tourAfcThirdRound": "Третій раунд",
+  "ncNaRouteHeading": "{cup} {year}: що дають ці місця",
+  "ncNaRouteTopTwo": "Перші 2 у кожній групі Ліги A: одразу на {cup} {year}",
+  "ncNaRouteOthers": "Решта: відбіркові групи за рейтингом (6 груп по 4, вдома і на виїзді); у найслабших збірних місця немає",
+  "ncNaRouteInNow": "На {cup} {year} на цей момент",
+  "ncNaRouteTable": "Місця визначає ця таблиця: ліга, місце в групі, очки. Без додаткових матчів",
+  "ncNaRouteHosts": "Господарі: за правом"
 }

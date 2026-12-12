@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "Andra omgången · även kval: {other}",
   "tourAfcSecondRoundSoon": "Grupperna i andra omgången lottas när första omgången är spelad.",
   "tourAfcOwnStage": "Kval till {cup}: sista omgången",
-  "tourAfcThirdRound": "Tredje omgången"
+  "tourAfcThirdRound": "Tredje omgången",
+  "ncNaRouteHeading": "{cup} {year}: vad placeringarna betyder",
+  "ncNaRouteTopTwo": "Topp 2 i varje grupp i Liga A: direkt till {cup} {year}",
+  "ncNaRouteOthers": "Övriga: kvalgrupper efter ranking (6 grupper om 4, hemma och borta); de minsta lagen får ingen plats",
+  "ncNaRouteInNow": "Med i {cup} {year} som det ser ut nu",
+  "ncNaRouteTable": "Platser avgörs av denna tabell: liga, gruppplacering, poäng. Inga extra matcher",
+  "ncNaRouteHosts": "Värdländer: med automatiskt"
 }

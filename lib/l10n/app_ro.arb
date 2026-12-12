@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "A doua rundă · contează și pentru: {other}",
   "tourAfcSecondRoundSoon": "Grupele rundei a doua se trag la sorți după ce se joacă prima rundă.",
   "tourAfcOwnStage": "Calificări {cup}: ultima rundă",
-  "tourAfcThirdRound": "A treia rundă"
+  "tourAfcThirdRound": "A treia rundă",
+  "ncNaRouteHeading": "{cup} {year}: ce înseamnă aceste locuri",
+  "ncNaRouteTopTwo": "Primele 2 din fiecare grupă a Ligii A: direct la {cup} {year}",
+  "ncNaRouteOthers": "Celelalte: grupe de calificare după clasament (6 grupe de câte 4, tur și retur); cele mai mici echipe nu au loc",
+  "ncNaRouteInNow": "La {cup} {year} în acest moment",
+  "ncNaRouteTable": "Locuri decise de acest clasament: ligă, locul în grupă, puncte. Fără meciuri în plus",
+  "ncNaRouteHosts": "Gazde: calificate de drept"
 }

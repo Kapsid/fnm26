@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "2次予選 · {other}予選を兼ねる",
   "tourAfcSecondRoundSoon": "2次予選の組み分けは1次予選の終了後に抽選されます。",
   "tourAfcOwnStage": "{cup}予選: 最終ラウンド",
-  "tourAfcThirdRound": "3次予選"
+  "tourAfcThirdRound": "3次予選",
+  "ncNaRouteHeading": "{cup} {year}：この順位の意味",
+  "ncNaRouteTopTwo": "リーグAの各グループ上位2チーム：{cup} {year}へ直接出場",
+  "ncNaRouteOthers": "その他：ランキング順の予選グループ（4チーム×6グループ、ホーム＆アウェイ）。最も小さな国には出場枠なし",
+  "ncNaRouteInNow": "現時点で{cup} {year}に出場",
+  "ncNaRouteTable": "この表で出場枠を決定：リーグ、グループ順位、勝ち点。追加の試合なし",
+  "ncNaRouteHosts": "開催国：自動出場"
 }

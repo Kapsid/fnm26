@@ -22579,4 +22579,30 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'รอบสาม';
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: ความหมายของอันดับเหล่านี้';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return '2 อันดับแรกของแต่ละกลุ่มในลีก A: เข้าสู่ $cup $year โดยตรง';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'ทีมอื่น: รอบคัดเลือกแบ่งกลุ่มตามอันดับโลก (6 กลุ่ม กลุ่มละ 4 ทีม เหย้าและเยือน) ทีมเล็กที่สุดไม่มีที่';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'ได้ไป $cup $year ตามสถานการณ์ตอนนี้';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'ตารางนี้ตัดสินโควตา: ลีก อันดับในกลุ่ม คะแนน ไม่มีนัดเพิ่ม';
+
+  @override
+  String get ncNaRouteHosts => 'เจ้าภาพ: ได้สิทธิ์โดยตรง';
 }

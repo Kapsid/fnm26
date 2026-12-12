@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "Drugo kolo · ujedno kvalifikacije: {other}",
   "tourAfcSecondRoundSoon": "Grupe drugog kola izvlače se kada se odigra prvo kolo.",
   "tourAfcOwnStage": "Kvalifikacije: {cup}, poslednje kolo",
-  "tourAfcThirdRound": "Treće kolo"
+  "tourAfcThirdRound": "Treće kolo",
+  "ncNaRouteHeading": "{cup} {year}: шта значе ова места",
+  "ncNaRouteTopTwo": "Прве 2 из сваке групе Лиге А: директно на {cup} {year}",
+  "ncNaRouteOthers": "Остали: квалификационе групе према ранг-листи (6 група по 4, код куће и у гостима); најмање репрезентације немају место",
+  "ncNaRouteInNow": "На {cup} {year} према тренутном стању",
+  "ncNaRouteTable": "Места одређује ова табела: лига, пласман у групи, бодови. Без додатних утакмица",
+  "ncNaRouteHosts": "Домаћини: директно"
 }

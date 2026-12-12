@@ -23337,4 +23337,30 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Třetí kolo';
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: co znamenají tato místa';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'První 2 z každé skupiny Ligy A: přímo na $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'Ostatní: kvalifikační skupiny podle žebříčku (6 skupin po 4, doma a venku); nejmenší týmy nemají místo';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'Na $cup $year podle současného stavu';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Místa rozhoduje tato tabulka: liga, pořadí ve skupině, body. Žádné zápasy navíc';
+
+  @override
+  String get ncNaRouteHosts => 'Pořadatelé: automaticky';
 }

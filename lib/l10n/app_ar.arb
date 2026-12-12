@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "الدور الثاني · وأيضًا تصفيات: {other}",
   "tourAfcSecondRoundSoon": "تُسحب مجموعات الدور الثاني بعد انتهاء الدور الأول.",
   "tourAfcOwnStage": "تصفيات {cup}: الدور الأخير",
-  "tourAfcThirdRound": "الدور الثالث"
+  "tourAfcThirdRound": "الدور الثالث",
+  "ncNaRouteHeading": "{cup} {year}: ماذا تعني هذه المراكز",
+  "ncNaRouteTopTwo": "أول اثنين في كل مجموعة من الدوري أ: مباشرة إلى {cup} {year}",
+  "ncNaRouteOthers": "البقية: مجموعات تصفيات حسب التصنيف (6 مجموعات من 4، ذهاباً وإياباً)؛ أصغر المنتخبات بلا مكان",
+  "ncNaRouteInNow": "في {cup} {year} حتى الآن",
+  "ncNaRouteTable": "المراكز يحددها هذا الجدول: الدوري، الترتيب في المجموعة، النقاط. بلا مباريات إضافية",
+  "ncNaRouteHosts": "المستضيفون: بحكم الاستضافة"
 }

@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "Második kör · egyben selejtező: {other}",
   "tourAfcSecondRoundSoon": "A második kör csoportjait az első kör lejátszása után sorsolják.",
   "tourAfcOwnStage": "Selejtező: {cup}, utolsó kör",
-  "tourAfcThirdRound": "Harmadik kör"
+  "tourAfcThirdRound": "Harmadik kör",
+  "ncNaRouteHeading": "{cup} {year}: mit jelentenek ezek a helyek",
+  "ncNaRouteTopTwo": "Az A liga minden csoportjának első 2 helyezettje: egyenesen a {cup} {year} tornára",
+  "ncNaRouteOthers": "A többiek: selejtezőcsoportok rangsor szerint (6 négyes csoport, oda-vissza); a legkisebb csapatoknak nincs hely",
+  "ncNaRouteInNow": "A {cup} {year} tornán a jelenlegi állás szerint",
+  "ncNaRouteTable": "A helyeket ez a tabella dönti el: liga, csoporthelyezés, pontok. Nincs külön mérkőzés",
+  "ncNaRouteHosts": "Rendezők: automatikusan"
 }

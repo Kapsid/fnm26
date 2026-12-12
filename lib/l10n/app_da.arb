@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "Anden runde · også kvalifikation: {other}",
   "tourAfcSecondRoundSoon": "Grupperne i anden runde trækkes, når første runde er spillet.",
   "tourAfcOwnStage": "Kvalifikation til {cup}: sidste runde",
-  "tourAfcThirdRound": "Tredje runde"
+  "tourAfcThirdRound": "Tredje runde",
+  "ncNaRouteHeading": "{cup} {year}: hvad disse pladser betyder",
+  "ncNaRouteTopTwo": "Top 2 i hver gruppe i Liga A: direkte til {cup} {year}",
+  "ncNaRouteOthers": "De øvrige: kvalifikationsgrupper efter rangliste (6 grupper med 4, ude og hjemme); de mindste hold får ingen plads",
+  "ncNaRouteInNow": "Med ved {cup} {year}, som det ser ud nu",
+  "ncNaRouteTable": "Pladser afgjort af denne tabel: liga, gruppeplacering, point. Ingen ekstra kampe",
+  "ncNaRouteHosts": "Værter: med automatisk"
 }

@@ -23058,4 +23058,30 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Derde ronde';
+
+  @override
+  String ncNaRouteHeading(String cup, int year) {
+    return '$cup $year: wat deze plaatsen betekenen';
+  }
+
+  @override
+  String ncNaRouteTopTwo(String cup, int year) {
+    return 'Nummers 1 en 2 van elke groep in Divisie A: rechtstreeks naar de $cup $year';
+  }
+
+  @override
+  String get ncNaRouteOthers =>
+      'De rest: kwalificatiegroepen op ranking (6 groepen van 4, thuis en uit); de kleinste landen hebben geen plaats';
+
+  @override
+  String ncNaRouteInNow(String cup, int year) {
+    return 'Op de $cup $year volgens de huidige stand';
+  }
+
+  @override
+  String get ncNaRouteTable =>
+      'Plaatsen bepaald door deze tabel: divisie, groepsplaats, punten. Geen extra wedstrijden';
+
+  @override
+  String get ncNaRouteHosts => 'Gastlanden: automatisch geplaatst';
 }

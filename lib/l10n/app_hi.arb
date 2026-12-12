@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "दूसरा दौर · साथ ही क्वालिफ़ाइंग: {other}",
   "tourAfcSecondRoundSoon": "दूसरे दौर के समूहों का ड्रॉ पहला दौर खेले जाने के बाद होगा।",
   "tourAfcOwnStage": "{cup} क्वालिफ़ाइंग: अंतिम दौर",
-  "tourAfcThirdRound": "तीसरा दौर"
+  "tourAfcThirdRound": "तीसरा दौर",
+  "ncNaRouteHeading": "{cup} {year}: इन स्थानों का मतलब",
+  "ncNaRouteTopTwo": "लीग A के हर ग्रुप की शीर्ष 2 टीमें: सीधे {cup} {year} में",
+  "ncNaRouteOthers": "बाकी: रैंकिंग के अनुसार क्वालिफ़ाइंग ग्रुप (4-4 टीमों के 6 ग्रुप, घर और बाहर); सबसे छोटी टीमों को जगह नहीं",
+  "ncNaRouteInNow": "अभी की स्थिति में {cup} {year} में",
+  "ncNaRouteTable": "स्थान यह तालिका तय करती है: लीग, ग्रुप में स्थान, अंक. कोई अतिरिक्त मैच नहीं",
+  "ncNaRouteHosts": "मेज़बान: सीधे प्रवेश"
 }

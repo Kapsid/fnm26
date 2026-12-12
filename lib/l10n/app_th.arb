@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "รอบสอง · เป็นรอบคัดเลือก {other} ด้วย",
   "tourAfcSecondRoundSoon": "กลุ่มของรอบสองจะจับสลากหลังจากเล่นรอบแรกจบ",
   "tourAfcOwnStage": "รอบคัดเลือก {cup}: รอบสุดท้าย",
-  "tourAfcThirdRound": "รอบสาม"
+  "tourAfcThirdRound": "รอบสาม",
+  "ncNaRouteHeading": "{cup} {year}: ความหมายของอันดับเหล่านี้",
+  "ncNaRouteTopTwo": "2 อันดับแรกของแต่ละกลุ่มในลีก A: เข้าสู่ {cup} {year} โดยตรง",
+  "ncNaRouteOthers": "ทีมอื่น: รอบคัดเลือกแบ่งกลุ่มตามอันดับโลก (6 กลุ่ม กลุ่มละ 4 ทีม เหย้าและเยือน) ทีมเล็กที่สุดไม่มีที่",
+  "ncNaRouteInNow": "ได้ไป {cup} {year} ตามสถานการณ์ตอนนี้",
+  "ncNaRouteTable": "ตารางนี้ตัดสินโควตา: ลีก อันดับในกลุ่ม คะแนน ไม่มีนัดเพิ่ม",
+  "ncNaRouteHosts": "เจ้าภาพ: ได้สิทธิ์โดยตรง"
 }

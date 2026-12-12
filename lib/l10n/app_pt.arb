@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "Segunda ronda · também qualificação: {other}",
   "tourAfcSecondRoundSoon": "Os grupos da segunda ronda são sorteados depois de jogada a primeira ronda.",
   "tourAfcOwnStage": "Qualificação para o {cup}: última ronda",
-  "tourAfcThirdRound": "Terceira ronda"
+  "tourAfcThirdRound": "Terceira ronda",
+  "ncNaRouteHeading": "{cup} {year}: o que valem estas posições",
+  "ncNaRouteTopTwo": "Os 2 primeiros de cada grupo da Liga A: direto para a {cup} {year}",
+  "ncNaRouteOthers": "Os restantes: grupos de qualificação por ranking (6 grupos de 4, ida e volta); as seleções mais pequenas não têm vaga",
+  "ncNaRouteInNow": "Na {cup} {year} neste momento",
+  "ncNaRouteTable": "Vagas decididas por esta tabela: liga, posição no grupo, pontos. Sem jogos extra",
+  "ncNaRouteHosts": "Anfitriões: qualificados por direito"
 }

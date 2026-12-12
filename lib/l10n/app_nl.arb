@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "Tweede ronde · telt ook voor: {other}",
   "tourAfcSecondRoundSoon": "De groepen van de tweede ronde worden geloot zodra de eerste ronde is gespeeld.",
   "tourAfcOwnStage": "Kwalificatie {cup}: laatste ronde",
-  "tourAfcThirdRound": "Derde ronde"
+  "tourAfcThirdRound": "Derde ronde",
+  "ncNaRouteHeading": "{cup} {year}: wat deze plaatsen betekenen",
+  "ncNaRouteTopTwo": "Nummers 1 en 2 van elke groep in Divisie A: rechtstreeks naar de {cup} {year}",
+  "ncNaRouteOthers": "De rest: kwalificatiegroepen op ranking (6 groepen van 4, thuis en uit); de kleinste landen hebben geen plaats",
+  "ncNaRouteInNow": "Op de {cup} {year} volgens de huidige stand",
+  "ncNaRouteTable": "Plaatsen bepaald door deze tabel: divisie, groepsplaats, punten. Geen extra wedstrijden",
+  "ncNaRouteHosts": "Gastlanden: automatisch geplaatst"
 }

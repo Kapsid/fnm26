@@ -5793,5 +5793,11 @@
   "tourAfcSecondRoundShared": "İkinci tur · aynı zamanda eleme: {other}",
   "tourAfcSecondRoundSoon": "İkinci turun grupları ilk tur oynandıktan sonra çekilir.",
   "tourAfcOwnStage": "{cup} elemeleri: son tur",
-  "tourAfcThirdRound": "Üçüncü tur"
+  "tourAfcThirdRound": "Üçüncü tur",
+  "ncNaRouteHeading": "{cup} {year}: bu sıraların anlamı",
+  "ncNaRouteTopTwo": "Lig A'daki her grubun ilk 2'si: doğrudan {cup} {year} turnuvasına",
+  "ncNaRouteOthers": "Diğerleri: sıralamaya göre eleme grupları (4'erli 6 grup, iç ve dış saha); en küçük takımlara yer yok",
+  "ncNaRouteInNow": "Şu anki duruma göre {cup} {year} turnuvasında",
+  "ncNaRouteTable": "Yerleri bu tablo belirler: lig, grup sırası, puan. Ek maç yok",
+  "ncNaRouteHosts": "Ev sahipleri: doğrudan"
 }
