@@ -142,6 +142,15 @@ class PitchModeController {
   bool _disposed = false;
   Duration _lastT = Duration.zero;
 
+  /// A picture told again from a point ahead of the clock (see [build]):
+  /// it takes over from the one on show once the clock reaches [_spliceAt]
+  /// (screen time of the one on show). Until it is built the clock plays
+  /// the old picture on, and holds at that point if it gets there first.
+  PitchPlayback? _next;
+  Duration? _spliceAt;
+  int _nextSpeed = -1;
+  bool _splicing = false;
+
   /// The ground and the names, made once per match by the screen.
   PitchStadium? stadium;
   Map<int, String> names = const {};
@@ -175,6 +184,16 @@ class PitchModeController {
   /// position, never back); otherwise it is told from kick-off and the
   /// clock goes to [place] (asked once it is built). Returns whether this
   /// build is the one now on show (a later call supersedes it).
+  ///
+  /// A resume with a moment under way is told from that moment's end
+  /// instead (`PitchScript.spliceAfter`, never past the minute on show:
+  /// a change of the manager's counts from the next one, so the minute is
+  /// the same in both): the old picture plays on to there, the clock
+  /// running meanwhile, and the new one takes over on the frame it
+  /// reaches it. Told from the clock's own frame, the moment was staged
+  /// again from part-way and its shot, whistle or flag shown twice, with
+  /// the clock held while it was built (owner, 2026-12: "during a
+  /// substitution the pitch replays a stuck clip").
   Future<bool> build({
     required MatchResult result,
     required MatchLineups lineups,
@@ -187,11 +206,28 @@ class PitchModeController {
     final generation = ++_generation;
     final old = _playback;
     final clock = _clock;
-    clock?.pause();
+    _next = null;
+    _spliceAt = null;
+    _splicing = false;
+    Duration? splice;
+    if (resume && old != null && clock != null) {
+      final now = clock.value;
+      final pos = old.positionAt(now);
+      final at = old.script.spliceAfter(
+        _secs(now),
+        limit: _secs(old.endOf(pos.minute, pos.added)) + 1e-6,
+      );
+      final r = Duration(microseconds: (at * 1e6).round());
+      if (r > now) splice = r;
+    }
+    if (splice == null) clock?.pause();
     final state = resume && old != null && clock != null
-        ? old.script.stateAt(clock.value)
+        ? old.script.stateAt(splice ?? clock.value)
         : null;
-    _building = true;
+    // Splicing ahead, the old picture plays on while the new one is built.
+    _building = splice == null;
+    _splicing = splice != null;
+    _spliceAt = splice;
     _failed = false;
     _fresh = state == null;
     final job = PitchBuild(
@@ -241,14 +277,28 @@ class PitchModeController {
         // play on as this one, so the failed state stands in for it.
         _failed = true;
         _playback = null;
+        _spliceAt = null;
         _builtFor = null;
         _builtSpeed = -1;
       }
     } finally {
       // Whatever happened, this build is over (a later one owns the flag).
-      if (generation == _generation) _building = false;
+      if (generation == _generation) {
+        _building = false;
+        _splicing = false;
+      }
     }
     if (_disposed || generation != _generation || pb == null) return false;
+    if (splice != null && !fromKickOff && clock != null && old != null) {
+      _builtFor = result;
+      _builtSpeed = speedStep;
+      _next = pb;
+      _nextSpeed = speedStep;
+      // Held at the splice while it was built: it takes over at once.
+      if (clock.value >= splice) _swap(clock.value);
+      return true;
+    }
+    _spliceAt = null;
     _playback = pb;
     _builtFor = result;
     _builtSpeed = speedStep;
@@ -277,7 +327,51 @@ class PitchModeController {
   }
 
   void _listen() {
-    if (!_busy && !_building) _onTick();
+    if (_busy) return;
+    final c = _clock;
+    final at = _spliceAt;
+    if (c != null && at != null && c.value >= at) {
+      if (_next != null) {
+        _swap(c.value);
+      } else if (_splicing) {
+        // The new picture is not in yet: the old one holds on the point it
+        // takes over from, never a frame of its own past it.
+        _busy = true;
+        c
+          ..pause()
+          ..seek(at);
+        _busy = false;
+        _building = true;
+        return;
+      }
+    }
+    if (!_building) _onTick();
+  }
+
+  static double _secs(Duration d) => d.inMicroseconds / 1e6;
+
+  /// The picture built ahead ([_next]) takes over at [t] of the one on
+  /// show: the clock goes on from the same match position in it.
+  void _swap(Duration t) {
+    final pb = _next;
+    final c = _clock;
+    final old = _playback;
+    final at = _spliceAt;
+    if (pb == null || c == null || old == null || at == null) return;
+    _next = null;
+    _spliceAt = null;
+    _playback = pb;
+    final m = old.pacer.matchAt(t);
+    var to = pb.pacer.screenAt(m.minute, m.stoppage, within: m.within);
+    // Exactly the frame it was told from, at the splice.
+    if (t <= at || to < pb.start) to = pb.start;
+    _busy = true;
+    c
+      ..pacer = pb.pacer
+      ..speed = pitchRateForStep(_nextSpeed)
+      ..seek(to);
+    _busy = false;
+    _lastT = pb.start;
   }
 
   /// Moves the clock to [t] without it reading as play: nothing between
@@ -285,6 +379,12 @@ class PitchModeController {
   void jump(Duration t) {
     final c = _clock;
     if (c == null) return;
+    final at = _spliceAt;
+    if (_next != null && at != null && t >= at) {
+      _swap(t);
+      _lastT = c.value;
+      return;
+    }
     _busy = true;
     c.seek(t);
     _busy = false;

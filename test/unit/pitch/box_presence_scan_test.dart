@@ -19,6 +19,17 @@
 /// 174 and 15 (what is left: men a save or a clearance left up in the
 /// area for a second or two, as the play moves away); 192 and 0 on the
 /// lab matches as lighter in-match fatigue (2026-12-11) re-drew them.
+///
+/// Still there (2026-12-12, "still sometimes several attackers magically
+/// appear alone in front of the keeper"): a side on the ball in its own
+/// third (its keeper with a save in his hands, a ball won on the edge of
+/// its box) stepped its back line straight up to its shape, out past the
+/// forwards still standing where the chance had been. Now it steps up only
+/// as the other side's men leave its area: 192 such frames -> 105, none
+/// with four. And nobody gets there by a jump: an attacker never arrives
+/// in the area faster than a man runs between two frames, but across a
+/// cut (0 before and after).
+///
 /// The bounds leave the draws some room and still sit well under the old
 /// counts. Offside moments (men caught beyond the line on purpose), set
 /// pieces and celebrations are left out.
@@ -43,13 +54,37 @@ void main() {
     var frames = 0;
     final alone = <int, int>{};
     var four = 0;
+    final jumps = <String>[];
     for (var seed = 0; seed < _seeds; seed++) {
       final speed = PitchSpeed.values[seed % 3];
       final s = labScript(labMatch(seed), speed, seed: seed);
       final team = {for (final a in s.actorList) a.playerId: a.teamNationId};
       final home = s.homeNationId;
       final total = s.pacer.total.inMicroseconds / 1e6;
+      final cuts = [...s.cuts, ...s.resets];
+      PitchFrame? prev;
       for (var t = _dt; t < total; t += _dt) {
+        // Into the area by a jump: further than a man runs in a frame,
+        // with no cut between.
+        final now = s.sample(_at(t));
+        final was = prev;
+        prev = now;
+        if (was != null &&
+            !cuts.any((c) => c > t - _dt - 1e-3 && c <= t + 1e-3)) {
+          final minute = s.pacer.matchAt(_at(t)).minute;
+          now.players.forEach((id, p) {
+            final q = was.players[id];
+            if (q == null || now.keepers.contains(id)) return;
+            final dir = attackDir(home: team[id] == home, minute: minute);
+            final gx = dir > 0 ? PitchDims.length : 0.0;
+            final inBox =
+                (p.x - gx).abs() <= PitchDims.boxDepth &&
+                (p.y - PitchDims.width / 2).abs() <= PitchDims.boxHalfWidth;
+            if (inBox && p.distanceTo(q) > 1.4) {
+              jumps.add('seed $seed, ${t.toStringAsFixed(1)} s: $id $q -> $p');
+            }
+          });
+        }
         final w = s.windowAt(t);
         if (w != null) {
           final m = w.moments.firstOrNull;
@@ -95,7 +130,8 @@ void main() {
     // ignore: avoid_print
     print('box scan: $frames frames, men alone in front of goal $alone');
     expect(frames, greaterThan(50000), reason: 'the scan barely ran');
-    expect(four, lessThanOrEqualTo(22), reason: 'alone: $alone');
-    expect(three, lessThanOrEqualTo(230), reason: 'alone: $alone');
+    expect(jumps, isEmpty, reason: jumps.take(10).join('\n'));
+    expect(four, lessThanOrEqualTo(3), reason: 'alone: $alone');
+    expect(three, lessThanOrEqualTo(125), reason: 'alone: $alone');
   });
 }

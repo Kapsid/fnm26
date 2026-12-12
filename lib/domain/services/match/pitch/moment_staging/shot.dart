@@ -715,15 +715,18 @@ class _Shot {
               PitchDims.goalHalfWidth;
           height = 0.3 + 1.6 * r.nextDouble();
         }
-        final to = p.at(_goalLine - 0.12, lane);
+        final to = _woodStrike(b, lane, bar);
         if (kp != null) {
           keeperTo = p.at(p.depthOf(kp), lane * 0.4);
           keeperSpeed = 6;
         }
+        final at = arr(b.distanceTo(to), v);
+        woodSpeed = b.distanceTo(to) / math.max(at - t, 0.05);
+        woodHeight = height;
         return KickAction(
           shot: true,
           to: to,
-          arriveAt: arr(b.distanceTo(to), v),
+          arriveAt: at,
           peak: peakOver(_goalLine, 0),
           fromHeight: fromHeight,
           toHeight: height,
@@ -878,26 +881,17 @@ class _Shot {
           peak: 0.6,
         );
       case ShotOutcome.woodwork:
-        if (now.carrierId != null || afterDone) return null;
+        if (now.carrierId != null) {
+          afterDone = true;
+          return null;
+        }
+        if (woodStage == 0) {
+          woodStage = 1;
+          return _offTheWoodwork(t, now);
+        }
+        if (afterDone) return null;
         afterDone = true;
-        final b = now.ball;
-        final out = p.at(
-          _goalLine - 7 - 5 * p.rng.nextDouble(),
-          p.latOf(b) * 0.6 + (p.rng.nextDouble() * 2 - 1) * 5,
-        );
-        final team = p.owedSide(now);
-        final to = p.nearest(now, p.available(now, team), out);
-        if (to == null) return null;
-        final d = now.players[to]!.distanceTo(b);
-        final h = p.depthOf(b) > _goalLine - 0.5
-            ? PitchDims.crossbarHeight
-            : 0.0;
-        return KickAction(
-          toPlayerId: to,
-          arriveAt: t + math.max(d / 15, 0.3),
-          peak: 1,
-          fromHeight: h > 0 ? h : 0.8,
-        );
+        return _woodLoose(t, now);
       case ShotOutcome.blocked:
         final car = now.carrierId;
         if (car == null || deflectDone) return null;
@@ -918,6 +912,199 @@ class _Shot {
           peak: 0.6,
         );
     }
+  }
+
+  /// A shot off the woodwork: how fast it arrives (m/s across the
+  /// ground), how high it strikes, the post's centre (null for the bar)
+  /// and the unit normal of the strike: from the post's centre to the
+  /// ball's as they touch, or straight back out of the goal off the bar.
+  double woodSpeed = 20;
+  double woodHeight = 1;
+  Offset2? woodPost;
+  Offset2 woodNormal = Offset2.zero;
+
+  /// The way the shot was travelling as it met the woodwork (unit).
+  Offset2 woodIn = Offset2.zero;
+
+  /// 0 on its way to the woodwork, 1 coming off it, then loose: picked
+  /// up by whoever is nearest or, out of play, fetched for the goal kick.
+  int woodStage = 0;
+
+  /// The post's radius plus the ball's: how far their centres are apart
+  /// as they touch.
+  static const double woodTouch = 0.06 + 0.11;
+
+  /// How much of the pace across the post (or the bar) the ball keeps
+  /// coming off it, and how much of the pace along it.
+  static const double woodRestitution = 0.55;
+  static const double woodGrip = 0.85;
+
+  /// Where the shot from [b] meets the woodwork: the bar [lane] across,
+  /// or the post on [lane]'s side, struck off-centre so that it comes off
+  /// at an angle (2D, 2026-12: "the ball stays stuck to the post"). A
+  /// post struck on its inside half would carry the ball on into the net:
+  /// it is struck on the half that sends it back into play or wide.
+  Offset2 _woodStrike(Offset2 b, double lane, bool bar) {
+    if (bar) {
+      woodPost = null;
+      woodNormal = p.at(0, 0) - p.at(1, 0);
+      final to = p.at(_goalLine - woodTouch, lane);
+      woodIn = (to - b).unit;
+      return to;
+    }
+    final post = p.at(_goalLine, lane);
+    woodPost = post;
+    final into = (post - b).unit;
+    woodIn = into;
+    // How far off the post's centre line the ball's comes (0 dead
+    // centre, 1 a glance), from the window's seed.
+    final glance = 0.1 + 0.5 * _unit(p.c.seed, 271);
+    final phi = math.asin(glance.clamp(0.0, 0.95));
+    Offset2 normal(double sign) {
+      final a = (into * -1).angle + sign * phi;
+      return Offset2.fromAngle(a);
+    }
+
+    // The two halves of the post: the one whose rebound does not go in.
+    final first = _unit(p.c.seed, 277) < 0.5 ? 1.0 : -1.0;
+    var n = normal(first);
+    if (_woodGoesIn(post + n * woodTouch, _reflect(into, n))) {
+      n = normal(-first);
+    }
+    woodNormal = n;
+    return post + n * woodTouch;
+  }
+
+  /// [v] off a surface of unit normal [n]: the pace across it reversed
+  /// and cut ([woodRestitution]), the pace along it a little less
+  /// ([woodGrip]).
+  static Offset2 _reflect(Offset2 v, Offset2 n) {
+    final vn = v.x * n.x + v.y * n.y;
+    if (vn >= 0) return v;
+    final along = v - n * vn;
+    return along * woodGrip - n * (vn * woodRestitution);
+  }
+
+  /// Whether a ball off the woodwork at [from] heading [way] would cross
+  /// the goal line between the posts.
+  bool _woodGoesIn(Offset2 from, Offset2 way) {
+    final dd = p.depthOf(from + way) - p.depthOf(from);
+    if (dd <= 1e-6) return false;
+    final k = (_goalLine - p.depthOf(from)) / dd;
+    final lat = p.latOf(from) + (p.latOf(from + way) - p.latOf(from)) * k;
+    return k >= -0.05 && lat.abs() < PitchDims.goalHalfWidth - 0.05;
+  }
+
+  /// The ball coming off the woodwork, from where it struck it: off the
+  /// round post at the angle it met it, or back off the bar (down off its
+  /// underside, or up and over it), slower for the knock, out over the
+  /// line or back into play, and never resting against it. A ball back in
+  /// play is met by the man nearest where it is going.
+  BallAction _offTheWoodwork(double t, ScriptState now) {
+    final b = now.ball;
+    final into = p.at(1, 0) - p.at(0, 0);
+    final post = woodPost;
+    final vIn = woodIn.length < 0.5 ? into : woodIn;
+    final speed = woodSpeed.clamp(8.0, 32.0);
+    var out = _reflect(vIn * speed, woodNormal);
+    var fromHeight = woodHeight;
+    var peak = 0.0;
+    if (post == null) {
+      final u = _unit(p.c.seed, 281);
+      if (u < 0.2) {
+        // Off the top of the bar and over: out behind the goal.
+        out = (into + Offset2(0, vIn.y * 0.5)).unit * (speed * 0.6);
+        peak = 0.6;
+      } else if (u < 0.55) {
+        // Off the underside: down, and bouncing back out off the line.
+        out = out * 0.6;
+        fromHeight = PitchDims.crossbarHeight - 0.1;
+      } else {
+        // Square on: back out, looping.
+        peak = 0.4 + 0.6 * _unit(p.c.seed, 283);
+      }
+    } else {
+      peak = 0.15 * woodHeight;
+    }
+    // Off the woodwork it is still lively; it loses its pace across the
+    // grass: how far it goes, and how long it takes.
+    final pace = math.max(out.length, 6.0);
+    var dist = (pace * pace / (2 * 4.5)).clamp(2.5, 24.0);
+    // Down before the next moment needs the ball; out over the line, a
+    // few metres on (nobody watches it roll away).
+    final next = p.c.next;
+    final within = next == null ? 2.2 : math.max(next.start - 0.3 - t, 0.25);
+    dist = math.min(dist, 0.75 * pace * within);
+    final way = out.unit;
+    final beyond = p.depthOf(b + way) - p.depthOf(b);
+    if (beyond > 0.05) {
+      dist = math.min(dist, math.max(1.0, 4 / beyond));
+    }
+    var to = b + way * dist;
+    to = Offset2(
+      to.x.clamp(-3.0, PitchDims.length + 3),
+      to.y.clamp(0.4, PitchDims.width - 0.4),
+    );
+    final time = (b.distanceTo(to) / (0.75 * pace)).clamp(0.25, 2.2);
+    final behind = p.depthOf(to) > _goalLine;
+    if (!behind) {
+      // Met by the man nearest it who gets there in time.
+      int? best;
+      var bestCost = double.infinity;
+      final owed = p.owedSide(now);
+      for (final id in now.players.keys) {
+        if (now.walking.contains(id) || p.c.departing.contains(id)) continue;
+        if (id == m.shooterId && post != null) continue;
+        final q = now.players[id]!;
+        final d = q.distanceTo(to);
+        if (now.keepers.contains(id) && d > 6) continue;
+        final cost = d - (now.teams[id] == owed ? 2.0 : 0.0);
+        if (cost < bestCost) {
+          bestCost = cost;
+          best = id;
+        }
+      }
+      if (best != null && now.players[best]!.distanceTo(to) <= 7.5 * time) {
+        afterDone = true;
+        return KickAction(
+          toPlayerId: best,
+          leadTo: to,
+          arriveAt: t + time,
+          peak: peak,
+          fromHeight: fromHeight,
+        );
+      }
+    }
+    return KickAction(
+      to: to,
+      arriveAt: t + time,
+      peak: peak,
+      fromHeight: fromHeight,
+    );
+  }
+
+  /// The ball loose after coming off the woodwork: out of play it goes
+  /// back to the keeper for the goal kick; in play the nearest man has it.
+  BallAction? _woodLoose(double t, ScriptState now) {
+    final b = now.ball;
+    if (p.depthOf(b) > _goalLine - 0.05) {
+      final k = p.keeperOf(now, p.opp, m.keeperId);
+      if (k == null) return null;
+      final d = now.players[k]!.distanceTo(b);
+      return KickAction(
+        toPlayerId: k,
+        arriveAt: t + math.max(d / 14, 0.25),
+        peak: 0.6,
+      );
+    }
+    final ids = [
+      for (final id in now.players.keys)
+        if (!now.walking.contains(id) && !p.c.departing.contains(id)) id,
+    ];
+    final to = p.nearest(now, ids, b);
+    if (to == null) return null;
+    final d = now.players[to]!.distanceTo(b);
+    return KickAction(toPlayerId: to, arriveAt: t + math.max(d / 12, 0.3));
   }
 
   /// The ball in the net once it has gone in, as hard as it was struck

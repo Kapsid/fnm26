@@ -340,6 +340,11 @@ class StagedWindow {
   late ScriptState entry;
   late ScriptState exit;
 
+  /// The screen second play was handed back from this window: its [end],
+  /// or later when its moment played on into the quiet time after it.
+  /// Null for a window the build never opened.
+  double? closedAt;
+
   /// The players this window's moments name: the only ones a stager may
   /// take out of their usual places (a keeper off his line included).
   Set<int> get actors => {
@@ -624,6 +629,40 @@ class PitchScript {
         final u = len <= 0 ? 1.0 : ((t - p.t0) / len).clamp(0.0, 1.0);
         return (Offset2.lerp(from, to, u), p.heightAt(u));
     }
+  }
+
+  /// Where a picture told again from screen second [t] (a re-simulation
+  /// after a change of the manager's, or a new speed) can take over from
+  /// this one without staging a moment from part-way through: [t] itself
+  /// when play there is quiet, else the moment under way's end (once it
+  /// has handed play back, when that is no later than [limit]). When it
+  /// ends past [limit], [t].
+  ///
+  /// A moment picked up part-way is staged again from the state it is in,
+  /// and its strike, its whistle or its flag shown again (owner, 2026-12:
+  /// "during a substitution the same clip replays"). Played on to the
+  /// point found, this picture shows it once.
+  ///
+  /// On a cut (the kick-off after a goal, as its moment ends) it is a
+  /// moment past it: the new picture starts from the kick-off shown, never
+  /// takes it again. On an interval's kick-off it is the whistle itself.
+  double spliceAfter(double t, {required double limit}) {
+    final w = windowAt(t);
+    if (w == null) return t;
+    final closed = math.max(w.end, w.closedAt ?? w.end);
+    final r = closed <= limit + 1e-6
+        ? closed
+        : w.end <= limit + 1e-6
+        ? w.end
+        : t;
+    if (r == t) return t;
+    // An interval's kick-off is the new picture's to take, with whatever
+    // the break brought.
+    if (resets.any((c) => (c - r).abs() < 1e-3)) return r;
+    for (final c in cuts) {
+      if ((c - r).abs() < 1e-3) return math.max(r, c) + 0.05;
+    }
+    return r;
   }
 
   /// The staged-moment window screen second [t] falls in, if any.

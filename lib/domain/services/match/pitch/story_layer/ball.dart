@@ -307,7 +307,16 @@ extension _BallMechanics on _Builder {
       final named = k.byPlayerId == null ? null : indexOf[k.byPlayerId];
       by = named ?? lastTouch;
     }
-    final lead = to != null ? (k.leadTo ?? _ballPoint(agents[to])) : k.to!;
+    var lead = to != null ? (k.leadTo ?? _ballPoint(agents[to])) : k.to!;
+    // Into space for a man who could never get there in time: played
+    // where he can meet it instead (a ball sent 30 m ahead of a runner in
+    // under a second was drawn ending at his feet, a 38 m/s blur).
+    if (to != null && k.leadTo != null) {
+      final me = _ballPoint(agents[to]);
+      final reach = _runMeet * math.max(k.arriveAt - t, 0.05);
+      final gap = me.distanceTo(lead);
+      if (gap > reach) lead = me + (lead - me).unit * reach;
+    }
     // A man it is played to may move a little before it lands: room under
     // the cap. (Not a shot at him, a save: struck as hard as a shot, to
     // land inside its window before the next moment's cut.)

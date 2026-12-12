@@ -51,7 +51,13 @@ typedef LabMatch = ({MatchResult result, MatchLineups lineups});
 
 /// A varied engine match: shapes, dials, strengths, subs, long throws and
 /// extra time all move with [seed].
-LabMatch labMatch(int seed) {
+LabMatch labMatch(int seed) => labMatchWith(seed);
+
+/// [labMatch] with a substitution of the manager's (home) made on the match
+/// screen from [changeAt] on, as the screen makes it: a [TacticalChange]
+/// from that minute, the match re-simulated with it. The man in home slot
+/// 6 goes off for 160. With no [changeAt], [labMatch] itself.
+LabMatch labMatchWith(int seed, {int? changeAt}) {
   final r = SeededRng(seed * 7919 + 13);
   const fs = Formation.values;
   final home = labTeam(
@@ -90,11 +96,26 @@ LabMatch labMatch(int seed) {
       Substitution(teamNationId: 2, minute: 46 + seed % 30, offId: 209, on: on),
     );
   }
+  final changes = <TacticalChange>[];
+  if (changeAt != null) {
+    final on = player(id: 160, nationId: 1, position: home.xi[6].position);
+    homeBench.add(on.id);
+    changes.add(
+      TacticalChange(
+        teamNationId: 1,
+        minute: changeAt,
+        formation: home.formation,
+        instructions: home.instructions,
+        xi: [for (var k = 0; k < 11; k++) k == 6 ? on : home.xi[k]],
+      ),
+    );
+  }
   final result = labEngine.play(
     home: home,
     away: away,
     rng: SeededRng.forFixture(0xB0A7, seed),
     subs: subs,
+    changes: changes,
     neutralVenue: true,
     bigMatch: true,
     extraTimeIfLevel: seed % 3 == 0,
@@ -107,6 +128,7 @@ LabMatch labMatch(int seed) {
       homeBench: homeBench,
       awayBench: awayBench,
       result: result,
+      changes: changes,
     ),
   );
 }
