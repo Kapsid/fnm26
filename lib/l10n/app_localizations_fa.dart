@@ -23054,4 +23054,8 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'دور سوم';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'سبز: با وضعیت فعلی، سرگروه‌ها و بهترین تیم دوم راهی نیمه‌نهایی';
 }

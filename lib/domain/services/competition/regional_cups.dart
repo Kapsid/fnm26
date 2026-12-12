@@ -8,6 +8,7 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/cross_group.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/round_robin.dart';
 
@@ -23,9 +24,9 @@ import 'package:fnm/domain/services/competition/round_robin.dart';
 /// * `hosted`: played in one host nation (rotating); otherwise the group
 ///   stage is home and away.
 /// * `twoLegged`: semi-finals and final over two legs.
-/// * `seeded`: the field's best ranked who skip the group stage and enter at
-///   the quarter-finals (the Southern African Cup's six); 0 for a cup whose
-///   groups lead straight to the semi-finals.
+/// * `groups`: how many groups the field is drawn into, each a single
+///   round-robin when the cup is hosted. Two lead to the semi-finals as
+///   A1-B2 and B1-A2; three send their winners and the best runner-up.
 /// * `midYear`: played late June to mid-July, after the June window, instead
 ///   of December.
 typedef RegionalCup = ({
@@ -36,7 +37,7 @@ typedef RegionalCup = ({
   int fieldSize,
   bool hosted,
   bool twoLegged,
-  int seeded,
+  int groups,
   bool midYear,
 });
 
@@ -71,7 +72,7 @@ abstract final class RegionalCups {
     fieldSize: 8,
     hosted: true,
     twoLegged: false,
-    seeded: 0,
+    groups: 2,
     midYear: false,
   );
 
@@ -98,15 +99,20 @@ abstract final class RegionalCups {
     fieldSize: 10,
     hosted: false,
     twoLegged: true,
-    seeded: 0,
+    groups: 2,
     midYear: false,
   );
 
-  /// The Southern African Cup: the fourteen nations of Southern Africa, in
-  /// one host nation, mid-year. The six best ranked go straight into the
-  /// quarter-finals; the other eight play two groups of four (one round),
-  /// whose winners join them. One-off quarter-finals, semi-finals and final.
+  /// The Southern African Cup: the twelve best ranked of the fourteen
+  /// nations of Southern Africa (the host always among them), in one host
+  /// nation, mid-year. Three groups of four (one round); the three winners
+  /// and the best runner-up meet in one-off semi-finals, then the final.
   /// Played the three summers of a cycle between its World Championships.
+  ///
+  /// Until release 1.1.3 it was the fourteen, the six best ranked waiting in
+  /// the quarter-finals for the winners of two groups of four: an edition a
+  /// save drew that way (two groups stored, see [isSeededLayout]) is played
+  /// out as it was drawn.
   static const RegionalCup southernAfrica = (
     index: 2,
     name: 'Southern African Cup',
@@ -127,10 +133,10 @@ abstract final class RegionalCups {
       'MRI',
       'SEY',
     ],
-    fieldSize: 14,
+    fieldSize: 12,
     hosted: true,
     twoLegged: false,
-    seeded: 6,
+    groups: 3,
     midYear: true,
   );
 
@@ -273,7 +279,8 @@ abstract final class RegionalCups {
       : [DateTime(year, 12, 2), DateTime(year, 12, 5), DateTime(year, 12, 8)];
 
   /// The knockout days: a one-off semi-final and final, or both legs of each.
-  /// [quarter] is a seeded cup's quarter-final day (null for the rest).
+  /// [quarter] is the quarter-final day of an edition drawn in the seeded
+  /// layout ([seeded]; null for the rest).
   static ({
     DateTime? quarter,
     DateTime semi,
@@ -281,12 +288,21 @@ abstract final class RegionalCups {
     DateTime fin,
     DateTime? fin2,
   })
-  knockoutDays(RegionalCup cup, int year) => cup.midYear
+  knockoutDays(RegionalCup cup, int year, {bool seeded = false}) =>
+      cup.midYear && seeded
       ? (
           quarter: DateTime(year, 7, 4),
           semi: DateTime(year, 7, 8),
           semi2: null,
           fin: DateTime(year, 7, 12),
+          fin2: null,
+        )
+      : cup.midYear
+      ? (
+          quarter: null,
+          semi: DateTime(year, 7, 4),
+          semi2: null,
+          fin: DateTime(year, 7, 8),
           fin2: null,
         )
       : cup.twoLegged
@@ -305,19 +321,27 @@ abstract final class RegionalCups {
           fin2: null,
         );
 
-  /// Every day [cup]'s edition of [year] may play on, first to last.
-  static ({DateTime first, DateTime last}) spanOf(RegionalCup cup, int year) {
-    final k = knockoutDays(cup, year);
+  /// Every day [cup]'s edition of [year] may play on, first to last ([seeded]
+  /// for an edition drawn in the seeded layout).
+  static ({DateTime first, DateTime last}) spanOf(
+    RegionalCup cup,
+    int year, {
+    bool seeded = false,
+  }) {
+    final k = knockoutDays(cup, year, seeded: seeded);
     return (first: groupDays(cup, year).first, last: k.fin2 ?? k.fin);
   }
 
   /// [cup]'s field among [nations]: the members the world has, best ranked
   /// first ([rankById] when given, else the nations' own ranking), cut to
-  /// its size.
+  /// [size] (its own field size by default). A [host] ranked out of the
+  /// field takes the last place in it: the host always plays.
   static List<int> fieldOf(
     RegionalCup cup,
     Iterable<Nation> nations, {
     Map<int, int>? rankById,
+    int? size,
+    int host = 0,
   }) {
     final members = [
       for (final n in nations)
@@ -328,21 +352,31 @@ abstract final class RegionalCups {
       final byRank = rank(a).compareTo(rank(b));
       return byRank != 0 ? byRank : a.id.compareTo(b.id);
     });
-    return [for (final n in members.take(cup.fieldSize)) n.id];
+    final field = [for (final n in members.take(size ?? cup.fieldSize)) n.id];
+    if (host != 0 &&
+        field.isNotEmpty &&
+        !field.contains(host) &&
+        members.any((n) => n.id == host)) {
+      field[field.length - 1] = host;
+    }
+    return field;
   }
 
-  /// A seeded cup's [field] (best ranked first) split into the [seeded]
-  /// sides who wait for the quarter-finals and the rest, who play the
-  /// groups. A cup without seeds plays its whole field in the groups.
-  static ({List<int> seeds, List<int> groupField}) splitField(
-    RegionalCup cup,
-    List<int> field,
-  ) {
-    final n = cup.seeded.clamp(0, field.length);
-    return (seeds: field.sublist(0, n), groupField: field.sublist(n));
-  }
+  /// The seeds of an edition of the Southern African Cup drawn in its old
+  /// layout: the six best ranked members, who sat the groups out.
+  static const int legacySeeds = 6;
 
-  /// A seeded cup's quarter-finals, in bracket order: the best seed against
+  /// Every member of the Southern African Cup in its old layout: all
+  /// fourteen, the six seeds and the eight drawn into two groups.
+  static const int legacyFieldSize = 14;
+
+  /// Whether an edition of [cup] stored with [storedGroups] groups was drawn
+  /// in the Southern African Cup's old seeded layout (two groups whose
+  /// winners join six seeds in the quarter-finals) rather than its own.
+  static bool isSeededLayout(RegionalCup cup, int storedGroups) =>
+      cup.groups == 3 && storedGroups == 2;
+
+  /// The seeded layout's quarter-finals, in bracket order: the best seed against
   /// group B's winner, the fourth against the fifth, the second against
   /// group A's winner, the third against the sixth; the first two ties'
   /// winners meet in one semi-final, the last two's in the other. The seed
@@ -395,9 +429,9 @@ abstract final class RegionalCups {
     return order[(cup.midYear ? year : year ~/ 2) % order.length];
   }
 
-  /// The draw: [field] (best ranked first) into two groups, the two best
-  /// apart and every later pair of neighbours in the ranking split between
-  /// them, each pair's order drawn from [seed]. The host, when it plays,
+  /// The draw: [field] (best ranked first) into the cup's groups, the best
+  /// apart and every later run of neighbours in the ranking split between
+  /// them, each run's order drawn from [seed]. The host, when it plays,
   /// heads group A. Each group is a single round-robin.
   static FinalsDraw draw(
     RegionalCup cup,
@@ -406,6 +440,7 @@ abstract final class RegionalCups {
     int host = 0,
   }) {
     final rng = SeededRng(seed ^ 0x2E61 ^ (cup.index * 0x5B));
+    if (cup.groups > 2) return _drawPots(cup, field, rng, host);
     // The two best of the rest head a group each (the host, when it plays,
     // heads A and the best of the rest B), then each later pair of
     // neighbours is split in a drawn order, the first into the shorter
@@ -437,6 +472,49 @@ abstract final class RegionalCups {
     return FinalsDraw(groups: [group('A', a, 1), group('B', b, 2)]);
   }
 
+  /// [draw] into three groups or more: the host (when it plays) and the best
+  /// of the rest head one each, then every later pot of as many neighbours
+  /// in the ranking is spread over them, one a group, in a drawn order.
+  static FinalsDraw _drawPots(
+    RegionalCup cup,
+    List<int> field,
+    SeededRng rng,
+    int host,
+  ) {
+    final n = cup.groups;
+    final hosting = host != 0 && field.contains(host);
+    final order = [
+      if (hosting) host,
+      for (final id in field)
+        if (!hosting || id != host) id,
+    ];
+    final groups = [for (var g = 0; g < n; g++) <int>[]];
+    for (var i = 0; i < order.length; i += n) {
+      final pot = order.sublist(i, (i + n).clamp(0, order.length));
+      // The heads keep their places; later pots are drawn.
+      final drawn = i == 0 ? pot : rng.shuffled(pot);
+      for (final (g, id) in drawn.indexed) {
+        groups[g].add(id);
+      }
+    }
+    return FinalsDraw(
+      groups: [
+        for (final (g, ids) in groups.indexed)
+          FinalsGroupDraw(
+            name: String.fromCharCode(0x41 + g),
+            nationIds: ids,
+            fixtures: [
+              for (final (md, round) in singleRoundRobin(
+                ids,
+                rng: rng.fork(g + 1),
+              ).indexed)
+                for (final (h, aw) in round) (md + 1, h, aw),
+            ],
+          ),
+      ],
+    );
+  }
+
   /// The semi-finals from the two group tables: A1 against B2 and B1
   /// against A2, the group winner at home (in the second leg, when the ties
   /// are two-legged).
@@ -444,6 +522,54 @@ abstract final class RegionalCups {
     List<GroupStanding> a,
     List<GroupStanding> b,
   ) => [(a[0].nationId, b[1].nationId), (b[0].nationId, a[1].nationId)];
+
+  /// The best runner-up of three [tables] or more (points, goal difference,
+  /// goals scored, then the lower id), or null while a table is short.
+  static GroupStanding? bestRunnerUp(List<List<GroupStanding>> tables) {
+    if (tables.any((t) => t.length < 2)) return null;
+    final second = [for (final t in tables) t[1]]
+      ..sort((x, y) {
+        final c = CrossGroup.rank(x, y);
+        return c != 0 ? c : x.nationId.compareTo(y.nationId);
+      });
+    return second.first;
+  }
+
+  /// The sides through from three [tables]: every group winner and the best
+  /// runner-up, as things stand.
+  static Set<int> throughOfThree(List<List<GroupStanding>> tables) => {
+    for (final t in tables)
+      if (t.isNotEmpty) t.first.nationId,
+    if (bestRunnerUp(tables) case final r?) r.nationId,
+  };
+
+  /// The semi-finals from three group tables: the best runner-up against the
+  /// best group winner from another group, the other two winners against
+  /// each other. Winners rank by points, goal difference, goals scored, then
+  /// group order; the better placed is at home (a neutral ground, at a hosted
+  /// cup).
+  static List<(int home, int away)> semiFinalsOfThree(
+    List<List<GroupStanding>> tables,
+  ) {
+    final runnerUp = bestRunnerUp(tables)!;
+    final from = tables.indexWhere(
+      (t) => t.any((s) => s.nationId == runnerUp.nationId),
+    );
+    final winners = [for (final (g, t) in tables.indexed) (g, t.first)]
+      ..sort((x, y) {
+        final c = CrossGroup.rank(x.$2, y.$2);
+        return c != 0 ? c : x.$1.compareTo(y.$1);
+      });
+    final opponent = winners.firstWhere((w) => w.$1 != from);
+    final others = [
+      for (final w in winners)
+        if (w != opponent) w.$2.nationId,
+    ];
+    return [
+      (opponent.$2.nationId, runnerUp.nationId),
+      (others[0], others[1]),
+    ];
+  }
 
   /// The winner of a one-off [f] (a level knockout is stored with the
   /// shootout winner one up), or null before it is played.

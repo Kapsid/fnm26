@@ -98,7 +98,16 @@ import '../../helpers/test_database.dart';
 /// same on every seed) rather than a pre-start edition drawn off the seed:
 /// the straight-in sides and so the qualifying round differ. Before it,
 /// both were 103226_56a7fee6bb2ffa71.
-const String kSeniorCycleFingerprint = '103223_22896dddc2a61b01';
+///
+/// Both re-pinned again on 2026-12-12 for the Southern African Cup's newer
+/// layout (`RegionalCups.southernAfrica`): the twelve best ranked of its
+/// fourteen members (the host always in) in three groups of four, the
+/// winners and the best runner-up in one-off semi-finals, instead of six
+/// seeds waiting in the quarter-finals for the winners of two groups. Its
+/// three summers a cycle play other matches on other days, so the ranking
+/// and every result after them can move. Before it, both were
+/// 103223_22896dddc2a61b01.
+const String kSeniorCycleFingerprint = '103374_2d4c615951be9072';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -114,7 +123,7 @@ const String kSeniorCycleFingerprint = '103223_22896dddc2a61b01';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '103223_22896dddc2a61b01';
+    '103374_2d4c615951be9072';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

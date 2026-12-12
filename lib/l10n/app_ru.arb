@@ -5829,5 +5829,6 @@
   "tourAfcRoundSteps": "Раунды 4–5",
   "tourAfcRoundAcPlayoff": "Раунд плей-офф",
   "tourAfcRoundAcGroups": "Последний раунд",
-  "tourCupDestAfcThirdRound": "третий раунд"
+  "tourCupDestAfcThirdRound": "третий раунд",
+  "regionalCupLegendBestRunnerUp": "Зелёный: на данный момент в полуфинал проходят победители групп и лучшая команда со второго места"
 }

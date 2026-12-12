@@ -23051,4 +23051,8 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'pusingan ketiga';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'Hijau: buat masa ini, juara kumpulan dan naib juara terbaik mara ke separuh akhir';
 }

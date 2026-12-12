@@ -23157,4 +23157,8 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'kolmannelle kierrokselle';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'Vihreä: tämänhetkisen tilanteen mukaan lohkovoittajat ja paras kakkonen jatkavat välieriin';
 }

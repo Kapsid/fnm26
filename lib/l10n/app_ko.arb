@@ -5829,5 +5829,6 @@
   "tourAfcRoundSteps": "4·5차 예선",
   "tourAfcRoundAcPlayoff": "플레이오프",
   "tourAfcRoundAcGroups": "최종 예선",
-  "tourCupDestAfcThirdRound": "3차 예선"
+  "tourCupDestAfcThirdRound": "3차 예선",
+  "regionalCupLegendBestRunnerUp": "초록: 현재 기준 준결승 진출 (각 조 1위와 최고의 2위)"
 }

@@ -23463,4 +23463,8 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => '3. kola';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'Zeleně: podle aktuálního stavu postupují do semifinále vítězové skupin a nejlepší druhý tým';
 }

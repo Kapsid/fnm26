@@ -35286,6 +35286,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the third round'**
   String get tourCupDestAfcThirdRound;
+
+  /// Legend line over the group tables of a regional cup played in three groups (the Southern African Cup): the green stripe marks the three group winners and the best runner-up, who reach the semi-finals.
+  ///
+  /// In en, this message translates to:
+  /// **'Green: the group winners and the best runner-up go through to the semi-finals, as things stand'**
+  String get regionalCupLegendBestRunnerUp;
 }
 
 class _AppLocalizationsDelegate

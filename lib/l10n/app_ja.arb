@@ -5829,5 +5829,6 @@
   "tourAfcRoundSteps": "4次・5次予選",
   "tourAfcRoundAcPlayoff": "プレーオフ",
   "tourAfcRoundAcGroups": "最終予選",
-  "tourCupDestAfcThirdRound": "3次予選"
+  "tourCupDestAfcThirdRound": "3次予選",
+  "regionalCupLegendBestRunnerUp": "緑：現時点で準決勝へ進出（各組1位と2位の最上位）"
 }

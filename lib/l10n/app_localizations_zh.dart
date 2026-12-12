@@ -22259,4 +22259,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => '第三轮';
+
+  @override
+  String get regionalCupLegendBestRunnerUp => '绿色：按目前情况，各小组第一和成绩最好的小组第二晋级半决赛';
 }

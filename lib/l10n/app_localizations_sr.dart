@@ -23446,4 +23446,8 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'treće kolo';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'Зелено: према тренутном стању у полуфинале пролазе победници група и најбољи другопласирани тим';
 }

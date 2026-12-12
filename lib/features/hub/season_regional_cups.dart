@@ -11,8 +11,9 @@ final regionalCupsEnabledProvider = Provider<bool>((_) => true);
 /// The regional cups (see [RegionalCups]): each edition drawn on its draw
 /// day (1 October for a December cup, 1 May for a mid-year one; later, up to
 /// [RegionalCups.latestDraw], in a save that reached the year past the day),
-/// its groups played, then its quarter-finals (a seeded cup's), semi-finals
-/// and final, and its honour filed once the final is in.
+/// its groups played, then its semi-finals and final (an old Southern African
+/// edition's quarter-finals first), and its honour filed once the final is
+/// in.
 ///
 /// Every cycle has them, an old save's included: an edition is made the day
 /// it falls due, never backdated, so a cycle under way simply meets its next
@@ -148,19 +149,24 @@ extension SeasonRegionalCups on SeasonService {
           pairings: pairings,
           date: day,
         );
-    final days = RegionalCups.knockoutDays(cup, year);
+    Future<List<FinalsGroupTable>> tablesOf() => _comp.tournamentGroupTables(
+      careerId,
+      kind,
+      confederation: conf,
+      edition: edition,
+    );
+    // An edition drawn before the Southern African Cup took its three groups
+    // (two stored) keeps the layout it was drawn in: six seeds waiting in the
+    // quarter-finals for the two group winners.
+    final seeded = RegionalCups.isSeededLayout(cup, (await tablesOf()).length);
+    final days = RegionalCups.knockoutDays(cup, year, seeded: seeded);
 
-    // A seeded cup's quarter-finals, once its groups are played out: the
-    // seeds (the field's best, who sat the groups out) against each other
-    // and the two group winners.
-    if (cup.seeded > 0 && (await round(rounds.quarter)).isEmpty) {
+    // The seeded layout's quarter-finals, once its groups are played out:
+    // the seeds (the members' best, who sat the groups out) against each
+    // other and the two group winners.
+    if (seeded && (await round(rounds.quarter)).isEmpty) {
       if (!await done(rounds.group)) return;
-      final tables = await _comp.tournamentGroupTables(
-        careerId,
-        kind,
-        confederation: conf,
-        edition: edition,
-      );
+      final tables = await tablesOf();
       if (tables.length < 2 || tables.any((t) => t.standings.isEmpty)) return;
       final grouped = {
         for (final t in tables)
@@ -174,10 +180,11 @@ extension SeasonRegionalCups on SeasonService {
           cup,
           nations.values,
           rankById: rankById.isEmpty ? null : rankById,
+          size: RegionalCups.legacyFieldSize,
         ))
           if (!grouped.contains(id)) id,
       ];
-      if (seeds.length < 6) return;
+      if (seeds.length < RegionalCups.legacySeeds) return;
       await add(
         rounds.quarter,
         RegionalCups.quarterFinals(
@@ -190,10 +197,10 @@ extension SeasonRegionalCups on SeasonService {
       return;
     }
 
-    // The semi-finals, once the groups (a seeded cup's quarter-finals) are
-    // played out.
+    // The semi-finals, once the groups (the seeded layout's quarter-finals)
+    // are played out.
     final semiCode = cup.twoLegged ? rounds.semiLeg1 : rounds.semi;
-    if ((await round(semiCode)).isEmpty && cup.seeded > 0) {
+    if ((await round(semiCode)).isEmpty && seeded) {
       final quarters = await round(rounds.quarter);
       final winners = [for (final q in quarters) RegionalCups.winnerOf(q)];
       if (winners.length != 4 || winners.any((w) => w == null)) return;
@@ -205,19 +212,17 @@ extension SeasonRegionalCups on SeasonService {
     }
     if ((await round(semiCode)).isEmpty) {
       if (!await done(rounds.group)) return;
-      final tables = await _comp.tournamentGroupTables(
-        careerId,
-        kind,
-        confederation: conf,
-        edition: edition,
-      );
+      final tables = await tablesOf();
       if (tables.length < 2 || tables.any((t) => t.standings.length < 2)) {
         return;
       }
-      final semis = RegionalCups.semiFinals(
-        tables[0].standings,
-        tables[1].standings,
-      );
+      // Three groups send their winners and the best runner-up; two their
+      // first two each.
+      final semis = tables.length > 2
+          ? RegionalCups.semiFinalsOfThree([
+              for (final t in tables) t.standings,
+            ])
+          : RegionalCups.semiFinals(tables[0].standings, tables[1].standings);
       if (cup.twoLegged) {
         // The runner-up at home first, the group winner hosting the decider.
         await add(rounds.semiLeg1, [
@@ -354,23 +359,22 @@ extension SeasonRegionalCups on SeasonService {
     final nations = await _nationsById(careerId);
     await _ensureRank(careerId);
     final rankById = _liveRankById(nations);
-    final field = RegionalCups.fieldOf(
-      cup,
-      nations.values,
-      rankById: rankById.isEmpty ? null : rankById,
-    );
-    if (field.length < cup.seeded + 4) return;
     final host = RegionalCups.hostOf(
       cup,
       year,
       career.rngSeed,
       nations.values,
     );
-    // A seeded cup's best wait for the quarter-finals; the rest are drawn.
-    final split = RegionalCups.splitField(cup, field);
+    final field = RegionalCups.fieldOf(
+      cup,
+      nations.values,
+      rankById: rankById.isEmpty ? null : rankById,
+      host: host,
+    );
+    if (field.length < cup.groups * 2) return;
     final draw = RegionalCups.draw(
       cup,
-      split.groupField,
+      field,
       seed: career.rngSeed ^ (year * 0x3B) ^ (cup.index * 0x77),
       host: host,
     );
@@ -390,24 +394,7 @@ extension SeasonRegionalCups on SeasonService {
     final mine = draw.groups
         .where((g) => g.nationIds.contains(career.nationId))
         .firstOrNull;
-    if (mine == null) {
-      // A seed hears it waits in the quarter-finals.
-      if (split.seeds.contains(career.nationId)) {
-        await _comp.addTextMessage(
-          l: _l,
-          careerId: careerId,
-          dedupKey: 'regional:draw:${cup.letter}:$year',
-          category: 'news',
-          title: MsgText(MsgKey.newsRegionalSeededTitle, [MsgComp(cup.name)]),
-          body: MsgText(MsgKey.newsRegionalSeededBody, [
-            MsgComp(cup.name),
-            nations[host]?.name ?? '',
-          ]),
-          year: year,
-        );
-      }
-      return;
-    }
+    if (mine == null) return;
     final rivals = [
       for (final id in mine.nationIds)
         if (id != career.nationId) nations[id]?.name ?? '',

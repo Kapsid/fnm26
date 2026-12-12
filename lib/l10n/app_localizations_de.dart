@@ -23240,4 +23240,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'die dritte Runde';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'Grün: nach aktuellem Stand im Halbfinale, die Gruppensieger und der beste Gruppenzweite';
 }

@@ -23199,4 +23199,8 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'στον τρίτο γύρο';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'Πράσινο: με τα σημερινά δεδομένα, οι νικητές των ομίλων και ο καλύτερος δεύτερος προκρίνονται στους ημιτελικούς';
 }

@@ -22978,4 +22978,8 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'babak ketiga';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'Hijau: untuk saat ini, juara grup dan runner-up terbaik lolos ke semifinal';
 }

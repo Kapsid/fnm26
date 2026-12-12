@@ -22272,4 +22272,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => '3次予選';
+
+  @override
+  String get regionalCupLegendBestRunnerUp => '緑：現時点で準決勝へ進出（各組1位と2位の最上位）';
 }

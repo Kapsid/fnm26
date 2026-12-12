@@ -22972,4 +22972,8 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'तीसरे दौर';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'हरा: अभी की स्थिति में ग्रुप विजेता और सबसे अच्छी उपविजेता टीम सेमीफ़ाइनल में';
 }

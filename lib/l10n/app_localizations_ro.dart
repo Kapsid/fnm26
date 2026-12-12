@@ -23523,4 +23523,8 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'runda a treia';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'Verde: deocamdată, câștigătoarele grupelor și cea mai bună ocupantă a locului doi merg în semifinale';
 }

@@ -23116,4 +23116,8 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'ikatlong round';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'Berde: sa ngayon, pasok sa semi-finals ang mga nanguna sa grupo at ang pinakamahusay na pumangalawa';
 }

@@ -5829,5 +5829,6 @@
   "tourAfcRoundSteps": "Tours 4–5",
   "tourAfcRoundAcPlayoff": "Tour de barrage",
   "tourAfcRoundAcGroups": "Dernier tour",
-  "tourCupDestAfcThirdRound": "le troisième tour"
+  "tourCupDestAfcThirdRound": "le troisième tour",
+  "regionalCupLegendBestRunnerUp": "Vert : les premiers de groupe et le meilleur deuxième, qualifiés pour les demi-finales, en l'état"
 }

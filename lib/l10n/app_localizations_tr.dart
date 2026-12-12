@@ -22983,4 +22983,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'üçüncü tura';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'Yeşil: şu anki duruma göre grup birincileri ve en iyi ikinci yarı finale çıkıyor';
 }

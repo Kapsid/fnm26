@@ -5829,5 +5829,6 @@
   "tourAfcRoundSteps": "รอบสี่และห้า",
   "tourAfcRoundAcPlayoff": "รอบเพลย์ออฟ",
   "tourAfcRoundAcGroups": "รอบสุดท้าย",
-  "tourCupDestAfcThirdRound": "รอบสาม"
+  "tourCupDestAfcThirdRound": "รอบสาม",
+  "regionalCupLegendBestRunnerUp": "เขียว: ตามสถานการณ์ตอนนี้ แชมป์กลุ่มและอันดับสองที่ดีที่สุดผ่านเข้ารอบรองชนะเลิศ"
 }

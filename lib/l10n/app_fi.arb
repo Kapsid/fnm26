@@ -5829,5 +5829,6 @@
   "tourAfcRoundSteps": "Kierrokset 4–5",
   "tourAfcRoundAcPlayoff": "Karsintakierros",
   "tourAfcRoundAcGroups": "Viimeinen kierros",
-  "tourCupDestAfcThirdRound": "kolmannelle kierrokselle"
+  "tourCupDestAfcThirdRound": "kolmannelle kierrokselle",
+  "regionalCupLegendBestRunnerUp": "Vihreä: tämänhetkisen tilanteen mukaan lohkovoittajat ja paras kakkonen jatkavat välieriin"
 }

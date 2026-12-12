@@ -24,7 +24,7 @@ import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 /// A regional cup's page (see [RegionalCups]): the cycle's latest edition,
-/// its two groups and its knockout ties, and the roll of honour back to the
+/// its groups and its knockout ties, and the roll of honour back to the
 /// first real edition.
 class RegionalCupScreen extends ConsumerWidget {
   const RegionalCupScreen({
@@ -35,7 +35,7 @@ class RegionalCupScreen extends ConsumerWidget {
 
   final int careerId;
 
-  /// The cup's letter (`G`, `A`).
+  /// The cup's letter (`G`, `A`, `S`).
   final String letter;
 
   static const Key tabletLayoutKey = Key('regionalCup.tabletLayout');
@@ -179,7 +179,8 @@ class _Body extends ConsumerWidget {
 }
 
 /// The cycle's latest edition: where it is played, its groups, then its
-/// semi-finals and final as they are drawn.
+/// knockout ties as they are drawn (quarter-finals only in an old Southern
+/// African edition, drawn with its six seeds).
 class _Edition extends StatelessWidget {
   const _Edition({
     required this.careerId,
@@ -195,6 +196,7 @@ class _Edition extends StatelessWidget {
 
   static const Key groupsKey = Key('regionalCup.groups');
   static const Key knockoutKey = Key('regionalCup.knockout');
+  static const Key legendKey = Key('regionalCup.legend');
 
   @override
   Widget build(BuildContext context) {
@@ -224,6 +226,20 @@ class _Edition extends StatelessWidget {
     final heading = AppTypography.labelMedium.copyWith(
       color: AppColors.primary,
     );
+    // Who goes through, as things stand: three groups send their winners
+    // and the best runner-up; an old seeded edition's two groups their
+    // winners alone; any other two groups their first two.
+    final tables = [for (final g in data.groups) g.standings];
+    final threeGroups = tables.length > 2;
+    final through = threeGroups
+        ? RegionalCups.throughOfThree(tables)
+        : {
+            for (final t in tables)
+              for (final s in t.take(
+                RegionalCups.isSeededLayout(cup, tables.length) ? 1 : 2,
+              ))
+                s.nationId,
+          };
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.marginMobile),
       children: [
@@ -273,12 +289,20 @@ class _Edition extends StatelessWidget {
           _GroupCard(
             careerId: careerId,
             group: g,
+            through: through,
             playerNationId: data.playerNationId,
             code: code,
             name: name,
           ),
           const SizedBox(height: AppSpacing.sm),
         ],
+        Text(
+          threeGroups ? l.regionalCupLegendBestRunnerUp : l.legendThrough,
+          key: legendKey,
+          style: AppTypography.labelSmall.copyWith(
+            color: AppColors.onSurfaceVariant,
+          ),
+        ),
         if (quarters.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(
@@ -378,11 +402,12 @@ class _Ties extends StatelessWidget {
   }
 }
 
-/// A group's table, the two going through marked green.
+/// A group's table, the sides going through ([through]) marked green.
 class _GroupCard extends StatelessWidget {
   const _GroupCard({
     required this.careerId,
     required this.group,
+    required this.through,
     required this.playerNationId,
     required this.code,
     required this.name,
@@ -390,6 +415,7 @@ class _GroupCard extends StatelessWidget {
 
   final int careerId;
   final FinalsGroupTable group;
+  final Set<int> through;
   final int playerNationId;
   final String Function(int) code;
   final String Function(int) name;
@@ -418,7 +444,7 @@ class _GroupCard extends StatelessWidget {
 
   Widget _row(int pos, GroupStanding s) {
     final isPlayer = s.nationId == playerNationId;
-    final zone = pos <= 2 ? AppColors.positive : null;
+    final zone = through.contains(s.nationId) ? AppColors.positive : null;
     final gd = s.goalDifference;
     return Container(
       decoration: BoxDecoration(

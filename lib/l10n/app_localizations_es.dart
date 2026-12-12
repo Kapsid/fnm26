@@ -23201,4 +23201,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'la tercera ronda';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'Verde: por ahora, los primeros de grupo y el mejor segundo pasan a semifinales';
 }

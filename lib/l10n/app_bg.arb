@@ -5829,5 +5829,6 @@
   "tourAfcRoundSteps": "Кръгове 4–5",
   "tourAfcRoundAcPlayoff": "Плейофен кръг",
   "tourAfcRoundAcGroups": "Последен кръг",
-  "tourCupDestAfcThirdRound": "третия кръг"
+  "tourCupDestAfcThirdRound": "третия кръг",
+  "regionalCupLegendBestRunnerUp": "Зелено: засега победителите в групите и най-добрият втори продължават на полуфиналите"
 }

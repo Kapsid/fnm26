@@ -23412,4 +23412,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'الدور الثالث';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'الأخضر: متصدرو المجموعات وأفضل صاحب مركز ثانٍ يتأهلون إلى نصف النهائي، كما هو الوضع الآن';
 }

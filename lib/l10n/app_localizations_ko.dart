@@ -22336,4 +22336,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => '3차 예선';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      '초록: 현재 기준 준결승 진출 (각 조 1위와 최고의 2위)';
 }

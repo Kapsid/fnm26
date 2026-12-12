@@ -22919,4 +22919,8 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'vòng ba';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'Xanh lá: theo hiện tại, các đội nhất bảng và đội nhì tốt nhất vào bán kết';
 }

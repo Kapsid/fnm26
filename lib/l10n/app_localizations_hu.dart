@@ -23018,4 +23018,8 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'a harmadik fordulóba';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'Zöld: a jelenlegi állás szerint a csoportgyőztesek és a legjobb második jut az elődöntőbe';
 }

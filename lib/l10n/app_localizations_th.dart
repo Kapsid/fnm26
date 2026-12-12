@@ -22704,4 +22704,8 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'รอบสาม';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'เขียว: ตามสถานการณ์ตอนนี้ แชมป์กลุ่มและอันดับสองที่ดีที่สุดผ่านเข้ารอบรองชนะเลิศ';
 }

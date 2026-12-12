@@ -23155,4 +23155,8 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get tourCupDestAfcThirdRound => 'третия кръг';
+
+  @override
+  String get regionalCupLegendBestRunnerUp =>
+      'Зелено: засега победителите в групите и най-добрият втори продължават на полуфиналите';
 }

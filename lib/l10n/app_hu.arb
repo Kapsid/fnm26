@@ -5829,5 +5829,6 @@
   "tourAfcRoundSteps": "4–5. kör",
   "tourAfcRoundAcPlayoff": "Pótselejtező kör",
   "tourAfcRoundAcGroups": "Utolsó kör",
-  "tourCupDestAfcThirdRound": "a harmadik fordulóba"
+  "tourCupDestAfcThirdRound": "a harmadik fordulóba",
+  "regionalCupLegendBestRunnerUp": "Zöld: a jelenlegi állás szerint a csoportgyőztesek és a legjobb második jut az elődöntőbe"
 }

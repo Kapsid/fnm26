@@ -35681,5 +35681,9 @@
   "tourCupDestAfcThirdRound": "the third round",
   "@tourCupDestAfcThirdRound": {
     "description": "Ladder destination (Asia's second round): where the best third-placed sides go, in the case 'Top {count} advance to {destination}' wants."
+  },
+  "regionalCupLegendBestRunnerUp": "Green: the group winners and the best runner-up go through to the semi-finals, as things stand",
+  "@regionalCupLegendBestRunnerUp": {
+    "description": "Legend line over the group tables of a regional cup played in three groups (the Southern African Cup): the green stripe marks the three group winners and the best runner-up, who reach the semi-finals."
   }
 }
