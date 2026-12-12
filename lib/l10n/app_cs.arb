@@ -4994,6 +4994,8 @@
   "youthSetupPopups": "Oznámení a zprávy",
   "youthSetupPopupsSub": "Krátká zpráva po každém zápase, který odehraje trenér nebo váš asistent. Nic o týmu, který hrajete sami",
   "youthHubMessagesSub": "Jen zprávy trenéra po zápasech, ve schránce i jako vyskakovací okna. Vždy se zobrazí: zápas mládeže, který čeká na vás, škrty trenéra v kádru, novinky z akademie a zranění či absolventi, kteří se týkají seniorského týmu",
+  "youthHubBestTitle": "Nejlepší hráči napříč kategoriemi",
+  "youthHubPyramidSub": "Všechny věkové kategorie a jejich talenty",
   "youthPoolCount": "Širší kádr {count} / {max}",
   "youthPoolReleaseTitle": "Propustit ze širšího kádru {team}",
   "youthPoolReleaseConfirm": "Propustit ({count})",

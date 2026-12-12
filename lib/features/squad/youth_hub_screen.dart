@@ -7,11 +7,10 @@ part of 'youth_screen.dart';
 /// The youth hub of 1.2.0 (behind `kYouthTeams`): the nation's two youth
 /// sides beside the pyramid it already had.
 ///
-/// Tabs: Overview (both team cards, the next
-/// matches, the prospects knocking on the senior door, the competitions),
-/// one page per side, the pyramid's levels and the manager's watchlist.
-/// Matches and competitions arrive with stage 2; until then their cards say
-/// so.
+/// Tabs: Overview (the best players of every age group, the way into the
+/// pyramid, both sides and their next matches, the youth settings; no
+/// tables), one page per side, the pyramid's levels and the manager's
+/// watchlist.
 class YouthHubScreen extends ConsumerWidget {
   const YouthHubScreen({
     required this.careerId,
@@ -163,7 +162,7 @@ class _HubHeading extends StatelessWidget {
       bottom: AppSpacing.sm,
     ),
     child: Text(
-      text,
+      text.capsIn(AppLocalizations.of(context).localeName),
       style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
     ),
   );
@@ -209,10 +208,23 @@ class YouthStars extends StatelessWidget {
   );
 }
 
+/// The youth hub's dashboard (tester, 2026-12: "first the best players,
+/// then the pyramid, then the next matches, the settings at the bottom; no
+/// tables on the hub"): a match waiting for him, the five best players of
+/// every age group together, the way into the pyramid, both sides' cards
+/// over their next matches, then the youth settings. The tables stay on
+/// each side's page and the championship pages.
 class _YouthOverview extends ConsumerWidget {
   const _YouthOverview({required this.careerId});
 
   final int careerId;
+
+  /// How many of the best players it lists.
+  static const int bestCount = 5;
+
+  static const Key bestKey = Key('youthHub.best');
+  static Key bestRowKey(int playerId) => Key('youthHub.best.$playerId');
+  static const Key pyramidLinkKey = Key('youthHub.pyramidLink');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -225,10 +237,16 @@ class _YouthOverview extends ConsumerWidget {
         ref.watch(youthTeamsProvider(careerId)).valueOrNull ??
         const <YouthTeam>[];
     final pyramid = ref.watch(youthPyramidProvider(careerId)).valueOrNull;
-    final knocking = [
-      ...?pyramid?.byLevel[YouthLevel.u21],
-      ...?pyramid?.byLevel[YouthLevel.u19],
-    ]..sort((a, b) => b.player.overall.compareTo(a.player.overall));
+    // Every age group's boys together, the best first.
+    final best =
+        [
+          for (final level in YouthLevel.values)
+            for (final p in pyramid?.byLevel[level] ?? const <Prospect>[])
+              (level: level, prospect: p),
+        ]..sort(
+          (a, b) =>
+              b.prospect.player.overall.compareTo(a.prospect.player.overall),
+        );
     final cards = [
       for (final t in teams)
         _TeamCard(
@@ -248,7 +266,77 @@ class _YouthOverview extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.marginMobile),
       children: [
-        if (cards.length == 2)
+        // A match waiting for him: take it over or let the assistant play.
+        YouthPendingMatchCard(careerId: careerId, gapBelow: AppSpacing.sm),
+        // 1. The best players, whatever their age group.
+        _HubHeading(l.youthHubBestTitle),
+        AppCard(
+          key: bestKey,
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+          child: Column(
+            children: [
+              for (final (i, b) in best.take(bestCount).indexed) ...[
+                if (i > 0)
+                  const Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: AppColors.outlineVariant,
+                  ),
+                _BestRow(
+                  key: bestRowKey(b.prospect.player.id),
+                  careerId: careerId,
+                  rank: i + 1,
+                  level: b.level,
+                  prospect: b.prospect,
+                ),
+              ],
+            ],
+          ),
+        ),
+        // 2. The way into the pyramid's age groups (its own tab).
+        const SizedBox(height: AppSpacing.sm),
+        AppCard(
+          key: pyramidLinkKey,
+          onTap: () => DefaultTabController.maybeOf(context)?.animateTo(3),
+          child: Row(
+            children: [
+              const Icon(
+                Icons.account_tree_outlined,
+                size: 20,
+                color: AppColors.primary,
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.youthTabPyramid.capsIn(l.localeName),
+                      style: AppTypography.labelMedium.copyWith(
+                        color: AppColors.primary,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l.youthHubPyramidSub,
+                      style: AppTypography.bodySmall.copyWith(
+                        color: AppColors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                DirectionalIcons.onward,
+                size: 18,
+                color: AppColors.onSurfaceVariant,
+              ),
+            ],
+          ),
+        ),
+        // 3. Both sides and their next matches.
+        _HubHeading(l.youthNextMatchesTitle),
+        if (cards.length == 2) ...[
           IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -259,51 +347,139 @@ class _YouthOverview extends ConsumerWidget {
               ],
             ),
           ),
-        // A match waiting for him: take it over or let the assistant play.
-        YouthPendingMatchCard(careerId: careerId, gapAbove: true),
-        _HubHeading(l.youthNextMatchesTitle),
+          const SizedBox(height: AppSpacing.sm),
+        ] else
+          for (final c in cards) ...[c, const SizedBox(height: AppSpacing.sm)],
         YouthNextMatchesCard(careerId: careerId),
-        _HubHeading(l.youthKnockingTitle),
-        AppCard(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-          child: Column(
-            children: [
-              for (final p in knocking.take(5))
-                ListTile(
-                  dense: true,
-                  leading: SizedBox(
-                    width: 38,
-                    child: TacticalChip(p.player.position.label),
-                  ),
-                  title: Text(
-                    p.player.name,
+        // 4. The settings, at the bottom.
+        _HubHeading(l.settingsTitle),
+        YouthHubSettings(careerId: careerId),
+        const SizedBox(height: AppSpacing.lg),
+      ],
+    );
+  }
+}
+
+/// One of the best players on the youth hub: his place, position, name,
+/// age group and rating; his card on a tap.
+class _BestRow extends StatelessWidget {
+  const _BestRow({
+    required this.careerId,
+    required this.rank,
+    required this.level,
+    required this.prospect,
+    super.key,
+  });
+
+  final int careerId;
+  final int rank;
+  final YouthLevel level;
+  final Prospect prospect;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final p = prospect.player;
+    return InkWell(
+      // In the tablet's pane beside the hub, else on his own page.
+      onTap: () => openPlayer(context, careerId: careerId, playerId: p.id),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm,
+        ),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 20,
+              child: Text(
+                '$rank',
+                style: AppTypography.labelMedium.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ),
+            ),
+            SizedBox(width: 38, child: TacticalChip(p.position.label)),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    p.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
+                    style: AppTypography.bodyMedium,
                   ),
-                  subtitle: p.yearGain > 0
-                      ? Text(
-                          l.youthYearGain(p.yearGain),
-                          style: AppTypography.labelSmall.copyWith(
-                            color: AppColors.positive,
-                          ),
-                        )
-                      : null,
-                  trailing: Text(
-                    '${p.player.overall}',
-                    style: AppTypography.titleMedium,
+                  Text(
+                    [
+                      level.label,
+                      if (prospect.yearGain > 0)
+                        l.youthYearGain(prospect.yearGain),
+                    ].join(' \u00b7 '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.labelSmall.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                    ),
                   ),
-                  onTap: () => context.push(
-                    '${Routes.player}?careerId=$careerId'
-                    '&playerId=${p.player.id}',
-                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Text('${p.overall}', style: AppTypography.titleMedium),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The youth hub's settings, at the bottom of its dashboard: the messages
+/// switch and the way to who runs each side. One card per setting, in a
+/// column, so another youth setting slots in as one more child here.
+class YouthHubSettings extends ConsumerWidget {
+  const YouthHubSettings({required this.careerId, super.key});
+
+  static const Key sectionKey = Key('youthHub.settingsSection');
+  static const Key setupLinkKey = Key('youthHub.setupLink');
+
+  final int careerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    return Column(
+      key: sectionKey,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        YouthMessagesSwitch(careerId: careerId),
+        const SizedBox(height: AppSpacing.sm),
+        AppCard(
+          key: setupLinkKey,
+          onTap: () => context.push('${Routes.youthSetup}?careerId=$careerId'),
+          child: Row(
+            children: [
+              const Icon(
+                Icons.settings_outlined,
+                size: 20,
+                color: AppColors.onSurfaceVariant,
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Text(
+                  l.youthSetupStepTitle,
+                  style: AppTypography.bodyMedium,
                 ),
+              ),
+              const Icon(
+                DirectionalIcons.onward,
+                size: 18,
+                color: AppColors.onSurfaceVariant,
+              ),
             ],
           ),
         ),
-        _HubHeading(l.youthCompetitionsTitle),
-        YouthCompetitionsCard(careerId: careerId),
-        const SizedBox(height: AppSpacing.md),
-        YouthMessagesSwitch(careerId: careerId),
       ],
     );
   }

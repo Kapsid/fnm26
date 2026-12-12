@@ -446,8 +446,14 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                     const SizedBox(height: AppSpacing.md),
                     _Upcoming(careerId: careerId),
                   ],
-                  // The youth sides' next matches and the days to them.
-                  YouthWindowHubCard(careerId: careerId, gapAbove: true),
+                  // The youth sides' next matches and the days to them: here
+                  // while he plays a youth side's matches himself, else under
+                  // the table.
+                  YouthWindowHubCard(
+                    careerId: careerId,
+                    placement: YouthWindowPlacement.top,
+                    gapAbove: true,
+                  ),
                   const SizedBox(height: AppSpacing.md),
                   // A friendly cup the side is playing is the table while it
                   // is on, as a competition's group is the rest of the time.
@@ -481,6 +487,12 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                       )
                     else
                       _GroupPlaceholder(competition: hub.group!.competition),
+                  // The youth card, when the coach or the assistant plays.
+                  YouthWindowHubCard(
+                    careerId: careerId,
+                    placement: YouthWindowPlacement.bottom,
+                    gapAbove: true,
+                  ),
                   const SizedBox(height: AppSpacing.lg),
                 ],
               ),

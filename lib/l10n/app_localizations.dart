@@ -30229,6 +30229,18 @@ abstract class AppLocalizations {
   /// **'Only the coach\'s match reports, in the inbox and as pop-ups. Always shown: a youth match waiting for you, the coach\'s pool trims, academy news, and injuries or graduates that affect the senior squad'**
   String get youthHubMessagesSub;
 
+  /// Youth hub overview heading over the five best players of every youth age group (U-13 to U-21) together.
+  ///
+  /// In en, this message translates to:
+  /// **'Best players, all ages'**
+  String get youthHubBestTitle;
+
+  /// Youth hub overview: the line under the link to the pyramid tab (every youth age group and its prospects).
+  ///
+  /// In en, this message translates to:
+  /// **'Every age group and its prospects'**
+  String get youthHubPyramidSub;
+
   /// Youth team card: players in the pool and its maximum.
   ///
   /// In en, this message translates to:

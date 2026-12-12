@@ -4994,6 +4994,8 @@
   "youthSetupPopups": "Obavijesti i poruke",
   "youthSetupPopupsSub": "Kratko izvješće nakon svake utakmice koju odigra trener ili tvoj pomoćnik. Ništa o momčadi koju igraš sam",
   "youthHubMessagesSub": "Samo trenerova izvješća s utakmica, u pretincu i kao skočni prozori. Uvijek se prikazuje: utakmica mladih koja te čeka, trenerovi rezovi u kadru, vijesti iz akademije te ozljede ili promaknuti koji se tiču seniorske momčadi",
+  "youthHubBestTitle": "Najbolji igrači svih uzrasta",
+  "youthHubPyramidSub": "Sve dobne kategorije i njihovi talenti",
   "youthPoolCount": "Skupina {count} / {max}",
   "youthPoolReleaseTitle": "Otpusti iz skupine {team}",
   "youthPoolReleaseConfirm": "Otpusti {count}",

@@ -19961,6 +19961,12 @@ class AppLocalizationsBg extends AppLocalizations {
       'Само отчетите на треньора след мачовете, във входящите и като изскачащи съобщения. Винаги се показват: младежки мач, който ви чака, съкращенията на треньора в състава, новините от академията и контузии или повишени, засягащи мъжкия отбор';
 
   @override
+  String get youthHubBestTitle => 'Най-добрите играчи от всички възрасти';
+
+  @override
+  String get youthHubPyramidSub => 'Всички възрастови групи и техните таланти';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Група $count / $max';
   }

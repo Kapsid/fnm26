@@ -19999,6 +19999,13 @@ class AppLocalizationsPt extends AppLocalizations {
       'Apenas os relatórios de jogo do técnico, na caixa de entrada e como pop-up. Sempre visíveis: um jogo jovem à tua espera, os cortes do técnico no plantel, as notícias da formação e lesões ou promovidos que afetam a seleção principal';
 
   @override
+  String get youthHubBestTitle =>
+      'Os melhores jogadores de todas as categorias';
+
+  @override
+  String get youthHubPyramidSub => 'Todas as categorias e seus talentos';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Grupo $count / $max';
   }

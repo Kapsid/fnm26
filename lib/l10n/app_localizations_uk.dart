@@ -20220,6 +20220,12 @@ class AppLocalizationsUk extends AppLocalizations {
       'Лише звіти тренера про матчі, у вхідних і у спливних вікнах. Показується завжди: молодіжний матч, що чекає на вас, скорочення складу тренером, новини академії, а також травми чи випускники, які стосуються основної збірної';
 
   @override
+  String get youthHubBestTitle => 'Найкращі гравці всіх вікових груп';
+
+  @override
+  String get youthHubPyramidSub => 'Усі вікові групи та їхні таланти';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Резерв $count / $max';
   }

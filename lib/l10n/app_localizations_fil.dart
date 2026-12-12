@@ -19914,6 +19914,13 @@ class AppLocalizationsFil extends AppLocalizations {
       'Mga ulat lang ng coach sa laro, sa inbox at bilang pop-up. Laging ipinapakita: larong pang-kabataan na naghihintay sa iyo, ang pagbabawas ng coach sa pool, balita ng akademya, at mga injury o graduate na may epekto sa senior squad';
 
   @override
+  String get youthHubBestTitle =>
+      'Pinakamahuhusay na manlalaro sa lahat ng edad';
+
+  @override
+  String get youthHubPyramidSub => 'Bawat age group at ang mga prospect nito';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Pool $count / $max';
   }

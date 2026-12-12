@@ -4994,6 +4994,8 @@
   "youthSetupPopups": "Notiser och meddelanden",
   "youthSetupPopupsSub": "En kort rapport efter varje match som tränaren eller din assistent spelar. Inget om ett lag du spelar själv",
   "youthHubMessagesSub": "Bara tränarens matchrapporter, i inkorgen och som popup. Visas alltid: en ungdomsmatch som väntar på dig, tränarens nedskärningar i truppen, akademinyheter och skador eller uppflyttade som rör A-truppen",
+  "youthHubBestTitle": "Bästa spelarna i alla åldersklasser",
+  "youthHubPyramidSub": "Alla åldersklasser och deras talanger",
   "youthPoolCount": "Trupp {count} / {max}",
   "youthPoolReleaseTitle": "Släpp från {team}-truppen",
   "youthPoolReleaseConfirm": "Släpp {count}",

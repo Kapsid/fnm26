@@ -8,6 +8,7 @@ import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
@@ -15,6 +16,8 @@ import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/features/federation/youth_teams_card.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
+import 'package:fnm/features/squad/youth_screen.dart';
+import 'package:fnm/features/squad/youth_side_hub_screen.dart' show YouthTable;
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/shared/widgets/app_segmented_tabs.dart';
 
@@ -59,6 +62,74 @@ void main() {
     await settle(tester);
     expect(find.text('U-21'), findsWidgets);
   });
+
+  Finder keyed(String prefix) => find.byWidgetPredicate(
+    (w) => w.key is ValueKey<String> &&
+        (w.key! as ValueKey<String>).value.startsWith(prefix),
+  );
+
+  // Tester, 2026-12: the best players first, then the pyramid, then the next
+  // matches, the settings at the bottom; no tables on the hub.
+  for (final tablet in [false, true]) {
+    testWidgets(
+      'the dashboard: best players, pyramid, next matches, settings '
+      '(${tablet ? 'tablet' : 'phone'})',
+      (tester) async {
+        final save = await seedSave(
+          tester,
+          formFactor: tablet ? FormFactor.tablet : FormFactor.phone,
+        );
+        await open(
+          tester,
+          save,
+          '${Routes.youthHub}?careerId=${save.careerId}',
+          size: tablet ? const Size(1366, 1800) : const Size(430, 2200),
+        );
+        expect(tester.takeException(), isNull);
+        final best = find.byKey(const Key('youthHub.best'));
+        expect(best, findsOneWidget);
+        // Five rows, the best first, from every age group together.
+        final rows = find.descendant(
+          of: best,
+          matching: keyed('youthHub.best.'),
+        );
+        expect(rows, findsNWidgets(5));
+        final pyramid = find.byKey(const Key('youthHub.pyramidLink'));
+        final next = find.byKey(const Key('youthHub.team.u21'));
+        final settings = find.byKey(YouthHubSettings.sectionKey);
+        expect(pyramid, findsOneWidget);
+        expect(settings, findsOneWidget);
+        double top(Finder f) => tester.getTopLeft(f).dy;
+        expect(top(best), lessThan(top(pyramid)));
+        expect(top(pyramid), lessThan(top(next)));
+        expect(top(next), lessThan(top(settings)));
+        // Both settings at the bottom: the messages switch and the setup.
+        expect(
+          find.descendant(
+            of: settings,
+            matching: find.byKey(YouthMessagesSwitch.switchKey),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: settings,
+            matching: find.byKey(YouthHubSettings.setupLinkKey),
+          ),
+          findsOneWidget,
+        );
+        // No tables: those stay on the sides' and championships' pages.
+        expect(find.byType(YouthTable), findsNothing);
+        expect(find.byKey(const Key('youthHub.competitions')), findsNothing);
+
+        // The link opens the pyramid's tab.
+        await tester.tap(pyramid);
+        await settle(tester);
+        expect(find.text(YouthLevel.u13.label), findsWidgets);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
 
   testWidgets('the pool screen: mark, undo, release for good', (
     tester,

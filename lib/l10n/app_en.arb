@@ -30578,6 +30578,14 @@
   "@youthHubMessagesSub": {
     "description": "Youth hub switch subtitle: the youth messages switch covers only the coach's match reports (inbox and pop-up); always shown are what needs the manager, academy news, and what touches the senior squad."
   },
+  "youthHubBestTitle": "Best players, all ages",
+  "@youthHubBestTitle": {
+    "description": "Youth hub overview heading over the five best players of every youth age group (U-13 to U-21) together."
+  },
+  "youthHubPyramidSub": "Every age group and its prospects",
+  "@youthHubPyramidSub": {
+    "description": "Youth hub overview: the line under the link to the pyramid tab (every youth age group and its prospects)."
+  },
   "youthPoolCount": "Pool {count} / {max}",
   "@youthPoolCount": {
     "description": "Youth team card: players in the pool and its maximum.",

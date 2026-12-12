@@ -4994,6 +4994,8 @@
   "youthSetupPopups": "Avisos y mensajes",
   "youthSetupPopupsSub": "Un breve informe tras cada partido que juegue el técnico o tu ayudante. Nada de un equipo que juegas tú",
   "youthHubMessagesSub": "Solo los informes de partido del técnico, en el buzón y como avisos emergentes. Siempre visibles: un partido juvenil que te espera, los recortes de plantilla del técnico, las noticias de la cantera y lesiones o ascensos que afectan a la absoluta",
+  "youthHubBestTitle": "Los mejores jugadores de todas las categorías",
+  "youthHubPyramidSub": "Todas las categorías y sus promesas",
   "youthPoolCount": "Grupo {count} / {max}",
   "youthPoolReleaseTitle": "Liberar del grupo {team}",
   "youthPoolReleaseConfirm": "Liberar {count}",

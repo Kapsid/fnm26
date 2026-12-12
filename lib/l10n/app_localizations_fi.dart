@@ -19961,6 +19961,12 @@ class AppLocalizationsFi extends AppLocalizations {
       'Vain valmentajan otteluraportit, saapuneissa ja ponnahdusikkunoina. Näytetään aina: sinua odottava nuorten ottelu, valmentajan ryhmäkarsinnat, akatemian uutiset sekä A-ryhmään vaikuttavat loukkaantumiset tai siirtyjät';
 
   @override
+  String get youthHubBestTitle => 'Parhaat pelaajat kaikista ikäluokista';
+
+  @override
+  String get youthHubPyramidSub => 'Kaikki ikäluokat ja niiden lupaukset';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Ryhmä $count / $max';
   }

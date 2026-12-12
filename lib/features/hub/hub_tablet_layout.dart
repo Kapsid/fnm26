@@ -71,9 +71,12 @@ class _HubTabletLayout extends ConsumerWidget {
                   careerId: careerId,
                   gapBelow: AppSpacing.md,
                 ),
-                // The youth sides' next matches and the days to them.
+                // The youth sides' next matches and the days to them: here
+                // while he plays a youth side's matches himself, else under
+                // the dashboard.
                 YouthWindowHubCard(
                   careerId: careerId,
+                  placement: YouthWindowPlacement.top,
                   gapBelow: AppSpacing.md,
                 ),
                 YouthReportPopup(careerId: careerId),
@@ -129,6 +132,13 @@ class _HubTabletLayout extends ConsumerWidget {
                       child: _FederationPanel(careerId: careerId),
                     ),
                   ],
+                ),
+                // The youth card under the dashboard (and its group table)
+                // when the coach or the assistant plays the youth matches.
+                YouthWindowHubCard(
+                  careerId: careerId,
+                  placement: YouthWindowPlacement.bottom,
+                  gapAbove: true,
                 ),
               ],
             ),

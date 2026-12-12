@@ -19918,6 +19918,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Only the coach\'s match reports, in the inbox and as pop-ups. Always shown: a youth match waiting for you, the coach\'s pool trims, academy news, and injuries or graduates that affect the senior squad';
 
   @override
+  String get youthHubBestTitle => 'Best players, all ages';
+
+  @override
+  String get youthHubPyramidSub => 'Every age group and its prospects';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Pool $count / $max';
   }

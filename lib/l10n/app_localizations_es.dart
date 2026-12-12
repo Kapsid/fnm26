@@ -19996,6 +19996,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Solo los informes de partido del técnico, en el buzón y como avisos emergentes. Siempre visibles: un partido juvenil que te espera, los recortes de plantilla del técnico, las noticias de la cantera y lesiones o ascensos que afectan a la absoluta';
 
   @override
+  String get youthHubBestTitle =>
+      'Los mejores jugadores de todas las categorías';
+
+  @override
+  String get youthHubPyramidSub => 'Todas las categorías y sus promesas';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Grupo $count / $max';
   }

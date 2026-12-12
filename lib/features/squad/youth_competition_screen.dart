@@ -155,14 +155,16 @@ class YouthCompetitionScreen extends ConsumerWidget {
   }
 }
 
-/// One tab of a youth championship's page.
+/// One tab of a youth championship's page. No past-winners tab (tester,
+/// 2026-12: the youth "past championship" view read oddly under
+/// Standings): the holders row and the records tab carry the roll, and the
+/// bar's history button opens every past edition.
 enum YouthCompetitionTab {
   summary,
   qualifying,
   finals,
   bracket,
   scorers,
-  history,
   records,
 }
 
@@ -293,7 +295,6 @@ class _EditionTabs extends StatelessWidget {
     YouthCompetitionTab.finals => l.tourContTabFinals,
     YouthCompetitionTab.bracket => l.tourContTabBracket,
     YouthCompetitionTab.scorers => l.tourContTabScorers,
-    YouthCompetitionTab.history => l.tourContTabHistory,
     YouthCompetitionTab.records => l.tourContTabRecords,
   };
 
@@ -489,16 +490,6 @@ class _EditionTabs extends StatelessWidget {
           emptyMessage: l.tourContNoGoalsYet,
           highlightNations: {me},
           onPlayerTap: openPlayer,
-        ),
-      ),
-      // No youth championship has a real-world past in the game: the roll
-      // starts with the save's first final, and says so until then.
-      YouthCompetitionTab.history => shared(
-        TournamentHistory(
-          honours: records.honours,
-          name: name,
-          code: code,
-          emptyMessage: l.youthChampHistoryEmpty,
         ),
       ),
       YouthCompetitionTab.records => shared(

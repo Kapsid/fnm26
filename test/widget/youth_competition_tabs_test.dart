@@ -182,17 +182,19 @@ void main() {
     });
   }
 
-  testWidgets('no past yet: the history says so, no holders', (tester) async {
+  testWidgets('no past yet: no holders, and no history tab for youth', (
+    tester,
+  ) async {
     await pump(tester);
     expect(find.byType(TournamentHoldersRow), findsOneWidget);
     expect(find.text(enL.tourHolders), findsNothing);
-    await open(tester, YouthCompetitionTab.history);
-    expect(find.byType(TournamentHistory), findsOneWidget);
-    expect(find.text(enL.youthChampHistoryEmpty), findsOneWidget);
+    // Tester, 2026-12: the youth "past championship" view is gone.
+    expect(find.text(enL.tourContTabHistory), findsNothing);
+    expect(find.byType(TournamentHistory), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a roll of honour: holders, history and records', (
+  testWidgets('a roll of honour: holders and records', (
     tester,
   ) async {
     await pump(
@@ -205,10 +207,6 @@ void main() {
       ),
     );
     expect(find.text(enL.tourHolders), findsOneWidget);
-
-    await open(tester, YouthCompetitionTab.history);
-    expect(find.text(enL.tourSharedPastWinners), findsOneWidget);
-    expect(find.text('2025'), findsOneWidget);
 
     await open(tester, YouthCompetitionTab.records);
     expect(find.byType(TournamentStatsTab), findsOneWidget);
@@ -231,7 +229,7 @@ void main() {
     );
     await pump(tester, edition: w);
     expect(tab(YouthCompetitionTab.qualifying), findsNothing);
-    expect(find.byType(AppTabSegment), findsNWidgets(6));
+    expect(find.byType(AppTabSegment), findsNWidgets(5));
     // Nothing drawn yet: the summary.
     expect(find.byKey(YouthEditionHeader.headerKey), findsOneWidget);
     expect(tester.takeException(), isNull);

@@ -20314,6 +20314,13 @@ class AppLocalizationsRo extends AppLocalizations {
       'Doar rapoartele de meci ale antrenorului, în inbox și ca ferestre pop-up. Afișate mereu: un meci de tineret care te așteaptă, reducerile de lot făcute de antrenor, știrile academiei și accidentările sau promovații care afectează naționala mare';
 
   @override
+  String get youthHubBestTitle => 'Cei mai buni jucători din toate categoriile';
+
+  @override
+  String get youthHubPyramidSub =>
+      'Toate categoriile de vârstă și talentele lor';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Lot lărgit $count / $max';
   }

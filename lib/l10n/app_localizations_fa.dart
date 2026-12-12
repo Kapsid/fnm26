@@ -19867,6 +19867,12 @@ class AppLocalizationsFa extends AppLocalizations {
       'فقط گزارش‌های مربی از بازی‌ها، در صندوق پیام و به‌صورت پنجرهٔ بازشو. همیشه نمایش داده می‌شود: بازی جوانانی که منتظر شماست، کاهش فهرست به دست مربی، اخبار آکادمی، و مصدومیت‌ها یا ارتقایافتگانی که به تیم بزرگسالان مربوط‌اند';
 
   @override
+  String get youthHubBestTitle => 'بهترین بازیکنان همه رده‌ها';
+
+  @override
+  String get youthHubPyramidSub => 'همه رده‌های سنی و استعدادهایشان';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'فهرست $count / $max';
   }

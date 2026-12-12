@@ -19538,6 +19538,12 @@ class AppLocalizationsTh extends AppLocalizations {
       'เฉพาะรายงานเกมจากโค้ช ทั้งในกล่องข้อความและป๊อปอัป แสดงเสมอ: เกมเยาวชนที่รอคุณอยู่ การตัดตัวผู้เล่นของโค้ช ข่าวอะคาเดมี และอาการบาดเจ็บหรือผู้เล่นที่ขึ้นชุดใหญ่ซึ่งกระทบทีมชาติชุดใหญ่';
 
   @override
+  String get youthHubBestTitle => 'ผู้เล่นที่ดีที่สุดทุกรุ่นอายุ';
+
+  @override
+  String get youthHubPyramidSub => 'ทุกรุ่นอายุและดาวรุ่งของแต่ละรุ่น';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'กลุ่มผู้เล่น $count / $max';
   }

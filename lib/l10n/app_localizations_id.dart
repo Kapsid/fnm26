@@ -19795,6 +19795,12 @@ class AppLocalizationsId extends AppLocalizations {
       'Hanya laporan laga dari pelatih, di kotak masuk dan sebagai pop-up. Selalu tampil: laga muda yang menunggu Anda, pemangkasan skuad oleh pelatih, kabar akademi, serta cedera atau lulusan yang memengaruhi tim senior';
 
   @override
+  String get youthHubBestTitle => 'Pemain terbaik semua kelompok umur';
+
+  @override
+  String get youthHubPyramidSub => 'Setiap kelompok umur dan bakat-bakatnya';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Kelompok $count / $max';
   }

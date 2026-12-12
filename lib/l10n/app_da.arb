@@ -4994,6 +4994,8 @@
   "youthSetupPopups": "Pop-ups og beskeder",
   "youthSetupPopupsSub": "En kort rapport efter hver kamp, træneren eller din assistent spiller. Intet om et hold, du selv spiller",
   "youthHubMessagesSub": "Kun trænerens kamprapporter, i indbakken og som pop-ups. Vises altid: en ungdomskamp, der venter på dig, trænerens udtyndinger i truppen, akademinyheder og skader eller oprykkede, der berører A-truppen",
+  "youthHubBestTitle": "Bedste spillere på tværs af årgange",
+  "youthHubPyramidSub": "Alle årgange og deres talenter",
   "youthPoolCount": "Trup {count} / {max}",
   "youthPoolReleaseTitle": "Afgiv fra {team}-truppen",
   "youthPoolReleaseConfirm": "Afgiv {count}",

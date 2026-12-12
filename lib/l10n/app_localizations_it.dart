@@ -19982,6 +19982,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Solo i resoconti partita dell\'allenatore, nella posta e come pop-up. Sempre visibili: una partita giovanile che ti aspetta, i tagli alla rosa dell\'allenatore, le notizie dal vivaio e infortuni o promossi che riguardano la nazionale maggiore';
 
   @override
+  String get youthHubBestTitle => 'I migliori giocatori di tutte le categorie';
+
+  @override
+  String get youthHubPyramidSub => 'Tutte le categorie e i loro talenti';
+
+  @override
   String youthPoolCount(int count, int max) {
     return 'Gruppo $count / $max';
   }

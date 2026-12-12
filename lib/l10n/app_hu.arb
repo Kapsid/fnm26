@@ -4994,6 +4994,8 @@
   "youthSetupPopups": "Felugró ablakok és üzenetek",
   "youthSetupPopupsSub": "Rövid jelentés minden meccs után, amelyet az edző vagy a segítőd játszik. Semmi arról a csapatról, amelyet te játszol",
   "youthHubMessagesSub": "Csak az edző meccsjelentései, a postaládában és felugró ablakban. Mindig látható: rád váró utánpótlásmeccs, az edző keretszűkítései, akadémiai hírek, valamint a felnőtt keretet érintő sérülések vagy feljebb lépők",
+  "youthHubBestTitle": "A legjobb játékosok minden korosztályból",
+  "youthHubPyramidSub": "Minden korosztály és tehetségei",
   "youthPoolCount": "Keret {count} / {max}",
   "youthPoolReleaseTitle": "Elengedés a(z) {team} keretből",
   "youthPoolReleaseConfirm": "{count} elengedése",
