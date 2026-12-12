@@ -738,6 +738,9 @@ const double _accel = 9;
 const double _turnRate = 7;
 const double _safeGap = 0.9;
 
+/// How fast a man runs on to a ball played into space for him (m/s).
+const double _runMeet = 7.5;
+
 /// How much two shirts may overlap on screen when neither has to be where
 /// he is, and how hard a man steps off one he stands on (m/s).
 const double _screenRoom = 0.05;
@@ -1358,7 +1361,11 @@ class _Builder {
         }
       }
     }
-    if (activeWindow != null) activeWindow!.exit = _state(total);
+    if (activeWindow != null) {
+      activeWindow!
+        ..exit = _state(total)
+        ..closedAt = total;
+    }
     // Anybody due off at the final whistle starts to leave there.
     leaving.forEach((i, at) {
       if (at >= total - 1e-9) departures.putIfAbsent(agents[i].id, () => at);
@@ -1396,7 +1403,9 @@ class _Builder {
   /// Closes the window in play at [t]: its exit is the state play resumes
   /// from.
   void _closeWindow(double t) {
-    activeWindow!.exit = _state(t);
+    activeWindow!
+      ..exit = _state(t)
+      ..closedAt = t;
     activeWindow = null;
     activePlan = null;
     spellEnd = t + _spellLength(possession, t);
@@ -2204,6 +2213,12 @@ class _Builder {
     );
     // A resume on a kick-off (or a cut) is exactly on it, whatever the
     // rounding of the match position.
+    // So is one on a moment's start: the moment is played from its start,
+    // not picked up a microsecond into it (and cut to, a picture the old
+    // one never showed). A kick-off on the same instant comes first.
+    for (final w in windows) {
+      if ((w.start - t0).abs() < 1e-4) t0 = w.start;
+    }
     for (final r in [...resets, ...goalRestarts.keys]) {
       if ((r - t0).abs() < 1e-4) t0 = r;
     }
@@ -3331,6 +3346,23 @@ class _Builder {
   /// line at the least (metres).
   static const double _goalSideOfBall = 5;
 
+  /// How far out (metres) a side still counts the ball as in its own
+  /// third.
+  static const double _ownThird = 35;
+
+  /// How deep in side [s]'s half (its depth, attacking [dir]) the other
+  /// side's outfield man nearest its goal stands.
+  double _deepestOpponent(int s, int dir) {
+    var deepest = double.infinity;
+    for (final a in agents) {
+      if (!a.present || a.side == s || a.walkStart != null) continue;
+      if (a.slot == sides[a.side].gkSlot) continue;
+      final d = xToDepth(a.pos.x, dir);
+      if (d < deepest) deepest = d;
+    }
+    return deepest;
+  }
+
   void _updateBackLines(int minute, Offset2 ball) {
     for (var s = 0; s < 2; s++) {
       final side = sides[s];
@@ -3351,6 +3383,18 @@ class _Builder {
         // out stood 30 m out, behind the ball, and the forwards held
         // onside by it came to the box with nobody between them and goal.
         line = math.min(line, math.max(ballDepth - _goalSideOfBall, 10.0));
+      } else if (ballDepth < _ownThird) {
+        // With the ball in its own third, it steps up only as the other
+        // side's men leave its area: never out past a man still in it (a
+        // save held, a ball won on the edge of the box). Stepping straight
+        // up to its shape, the back line ran out beyond the forwards still
+        // standing where the chance had been, and they stood alone in
+        // front of goal (owner, 2026-12: "several attackers magically
+        // appear alone in front of the keeper").
+        final deepest = _deepestOpponent(s, dir);
+        if (deepest < PitchDims.boxDepth + 4) {
+          line = math.min(line, math.max(deepest - 1, 9.0));
+        }
       }
       side.backLine = line.clamp(9.0, 54.0);
     }
@@ -3742,6 +3786,17 @@ class _Builder {
                       ? 1.0
                       : 0.85))
               .clamp(-28.0, 28.0);
+      if (depth >= 85.5) {
+        // Already as far on as he carries it: he works it in from the
+        // flank toward the box, never standing on it (a winger stood a
+        // second and a half by the byline before the goal's move).
+        final inward = lat.abs() > 12 ? lat - lat.sign * 4 : lat;
+        return (
+          Offset2(depthToX(86, dir), lateralToY(inward, dir)),
+          2.5,
+          2,
+        );
+      }
       final tgt = Offset2(
         depthToX(math.min(depth + fwd, 86), dir),
         lateralToY(latWant, dir),
@@ -3858,6 +3913,28 @@ class _Builder {
         }
       }
       if (!conflict) break;
+    }
+    // A man stopped on the step before as well, by a man he would step
+    // into who would step into him: neither ever gives way, and the two
+    // stand nose to nose (a scorer and his marker frozen for five seconds
+    // in the box, the goal's move held up waiting for him). He slides
+    // past instead, the part of his step toward anybody that close
+    // dropped: moving across, never nearer, he clashes with nobody.
+    for (var i = 0; i < n; i++) {
+      if (f[i] > 0 || present[i].vel.length > 1e-6) continue;
+      var step = prop[i] - old[i];
+      if (step.length < 1e-6) continue;
+      for (var j = 0; j < n; j++) {
+        if (j == i) continue;
+        final to = old[j] - old[i];
+        final d = to.length;
+        if (d < 1e-6 || d > _safeGap + step.length) continue;
+        final u = to * (1 / d);
+        final along = step.x * u.x + step.y * u.y;
+        if (along > 0) step = step - u * along;
+      }
+      prop[i] = old[i] + step;
+      f[i] = 1;
     }
     // The last word: anyone still clashing stands still. Each pass stops at
     // least one more man, and two men standing still never clash.

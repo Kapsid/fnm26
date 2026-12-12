@@ -562,8 +562,14 @@ class PitchAudit {
       case ShotOutcome.woodwork:
         final l = lat(shot.to, dir);
         final onLine = (toD - PitchDims.length).abs() < 0.3;
+        // Off the post: the ball's centre a ball's and a post's radius
+        // from the post's (struck off-centre, it comes off at an angle).
         final post =
-            (l.abs() - PitchDims.goalHalfWidth).abs() < 0.15 &&
+            math.sqrt(
+                  math.pow(toD - PitchDims.length, 2) +
+                      math.pow(l.abs() - PitchDims.goalHalfWidth, 2),
+                ) <
+                0.2 &&
             shot.toHeight <= PitchDims.crossbarHeight;
         final bar =
             l.abs() <= PitchDims.goalHalfWidth &&
