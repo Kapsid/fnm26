@@ -23243,4 +23243,31 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Третий раунд';
+
+  @override
+  String get youthFocusTitle => 'Специализация академии';
+
+  @override
+  String get youthFocusBalanced => 'Сбалансированно';
+
+  @override
+  String get youthFocusGoalkeepers => 'Вратари';
+
+  @override
+  String get youthFocusDefenders => 'Защитники';
+
+  @override
+  String get youthFocusMidfielders => 'Полузащитники';
+
+  @override
+  String get youthFocusForwards => 'Нападающие';
+
+  @override
+  String get youthFocusHint =>
+      'Специализация даёт чуть лучших новичков и рост в этой линии и чуть хуже в остальных. Действует со следующего набора.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Молодёжь: матчи $apps, голы $goals';
+  }
 }

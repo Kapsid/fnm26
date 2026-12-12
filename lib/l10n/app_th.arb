@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "รอบสอง · เป็นรอบคัดเลือก {other} ด้วย",
   "tourAfcSecondRoundSoon": "กลุ่มของรอบสองจะจับสลากหลังจากเล่นรอบแรกจบ",
   "tourAfcOwnStage": "รอบคัดเลือก {cup}: รอบสุดท้าย",
-  "tourAfcThirdRound": "รอบสาม"
+  "tourAfcThirdRound": "รอบสาม",
+  "youthFocusTitle": "จุดเน้นของอะคาเดมี",
+  "youthFocusBalanced": "สมดุล",
+  "youthFocusGoalkeepers": "ผู้รักษาประตู",
+  "youthFocusDefenders": "กองหลัง",
+  "youthFocusMidfielders": "กองกลาง",
+  "youthFocusForwards": "กองหน้า",
+  "youthFocusHint": "จุดเน้นให้ผู้เล่นใหม่และพัฒนาการในตำแหน่งนั้นดีขึ้นเล็กน้อย ตำแหน่งอื่นลดลงเล็กน้อย มีผลตั้งแต่รุ่นถัดไป",
+  "potyTallyYouth": "เยาวชน: นัด {apps}, ประตู {goals}"
 }

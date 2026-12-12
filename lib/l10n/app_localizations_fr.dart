@@ -23155,4 +23155,31 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Troisième tour';
+
+  @override
+  String get youthFocusTitle => 'Priorité du centre de formation';
+
+  @override
+  String get youthFocusBalanced => 'Équilibré';
+
+  @override
+  String get youthFocusGoalkeepers => 'Gardiens';
+
+  @override
+  String get youthFocusDefenders => 'Défenseurs';
+
+  @override
+  String get youthFocusMidfielders => 'Milieux';
+
+  @override
+  String get youthFocusForwards => 'Attaquants';
+
+  @override
+  String get youthFocusHint =>
+      'Une priorité donne des recrues et une progression un peu meilleures à ce poste, un peu moindres ailleurs. Effet dès la prochaine promotion.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Jeunes : matchs $apps, buts $goals';
+  }
 }

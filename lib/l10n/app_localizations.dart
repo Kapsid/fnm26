@@ -35082,6 +35082,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Third round'**
   String get tourAfcThirdRound;
+
+  /// Youth hub: heading of the academy training focus picker (shown in capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Academy focus'**
+  String get youthFocusTitle;
+
+  /// Youth hub focus chip: no position group favoured (the default).
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get youthFocusBalanced;
+
+  /// Youth hub focus chip: the academy favours goalkeepers.
+  ///
+  /// In en, this message translates to:
+  /// **'Goalkeepers'**
+  String get youthFocusGoalkeepers;
+
+  /// Youth hub focus chip: the academy favours defenders.
+  ///
+  /// In en, this message translates to:
+  /// **'Defenders'**
+  String get youthFocusDefenders;
+
+  /// Youth hub focus chip: the academy favours midfielders.
+  ///
+  /// In en, this message translates to:
+  /// **'Midfielders'**
+  String get youthFocusMidfielders;
+
+  /// Youth hub focus chip: the academy favours forwards.
+  ///
+  /// In en, this message translates to:
+  /// **'Forwards'**
+  String get youthFocusForwards;
+
+  /// Youth hub focus picker, one line: a focus gives slightly better newcomers and development in the chosen position group and slightly worse in the others; it applies from the next yearly intake.
+  ///
+  /// In en, this message translates to:
+  /// **'A focus gives slightly better newcomers and growth in that group, slightly less elsewhere. Counts from the next intake.'**
+  String get youthFocusHint;
+
+  /// Young Player of the Year list: the player's youth championship matches and goals this year.
+  ///
+  /// In en, this message translates to:
+  /// **'Youth: matches {apps}, goals {goals}'**
+  String potyTallyYouth(int apps, int goals);
 }
 
 class _AppLocalizationsDelegate

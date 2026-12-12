@@ -23301,4 +23301,31 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Третій раунд';
+
+  @override
+  String get youthFocusTitle => 'Спеціалізація академії';
+
+  @override
+  String get youthFocusBalanced => 'Збалансовано';
+
+  @override
+  String get youthFocusGoalkeepers => 'Воротарі';
+
+  @override
+  String get youthFocusDefenders => 'Захисники';
+
+  @override
+  String get youthFocusMidfielders => 'Півзахисники';
+
+  @override
+  String get youthFocusForwards => 'Нападники';
+
+  @override
+  String get youthFocusHint =>
+      'Спеціалізація дає трохи кращих новачків і розвиток у цій лінії та трохи гірших в інших. Діє з наступного набору.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Молодь: матчі $apps, голи $goals';
+  }
 }

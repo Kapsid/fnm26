@@ -31,9 +31,11 @@ import 'package:fnm/domain/services/tactics/youth_tactic_resolver.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/domain/services/youth/youth_development.dart';
+import 'package:fnm/domain/services/youth/youth_focus.dart';
 import 'package:fnm/domain/services/youth/youth_match_sim.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
+import 'package:fnm/features/squad/youth_focus_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
@@ -153,11 +155,16 @@ class YouthSeasonService {
       StaffTier.none,
     );
     final senior = await safe<_SeniorSide?>(() => _readSenior(career), null);
+    final focus = await safe<YouthFocus>(
+      () => readYouthFocus(_ref.read(competitionRepositoryProvider), career),
+      YouthFocus.balanced,
+    );
     return _Reads(
       pools: pools,
       squads: squads,
       coachTier: coachTier,
       senior: senior,
+      focus: focus,
     );
   }
 
@@ -899,6 +906,7 @@ class YouthSeasonService {
     double multiplier,
   ) async {
     if (!_ref.read(youthDevelopmentProvider) || r.lineup.isEmpty) return;
+    final focusOf = await _focusMultiplier(career);
     await _repo.addDevCredits(
       career.id,
       fixtureId: f.id,
@@ -909,12 +917,42 @@ class YouthSeasonService {
           id: (
             rating: r.ratings[id],
             credit: YouthDevelopment.creditFor(
-              multiplier: multiplier,
+              multiplier: multiplier * focusOf(id),
               rating: r.ratings[id],
             ),
           ),
       },
     );
+  }
+
+  /// The academy's training focus as a development multiplier per player
+  /// id (see [YouthFocus.devMultiplier]): one for everybody when balanced,
+  /// which is every career that never set one, so their credits are what
+  /// they always were. Read from the batch inside a catch-up (no provider
+  /// read in a transaction, see [catchUp]).
+  Future<double Function(int id)> _focusMultiplier(Career career) async {
+    try {
+      final batch = _batch;
+      final focus =
+          batch?.focus ??
+          await readYouthFocus(
+            _ref.read(competitionRepositoryProvider),
+            career,
+          );
+      if (focus == YouthFocus.balanced) return (int _) => 1.0;
+      final pools = batch != null
+          ? batch.pools
+          : await _read(youthPoolsProvider(career.id).future);
+      if (pools == null) return (int _) => 1.0;
+      final cats = {
+        for (final p in [...pools.split.u21, ...pools.split.u19])
+          p.id: p.position.category,
+      };
+      return (int id) => YouthFocus.devMultiplier(focus, cats[id]);
+    } on Object catch (e, st) {
+      AppLog.error('youth focus', e, st);
+      return (int _) => 1.0;
+    }
   }
 
   /// The youth side's own discipline (owner answer 2): its rows of
@@ -1278,12 +1316,16 @@ class _Reads {
     required this.squads,
     required this.coachTier,
     required this.senior,
+    this.focus = YouthFocus.balanced,
   });
 
   final YouthPoolsState? pools;
   final List<YouthSquad> squads;
   final StaffTier coachTier;
   final _SeniorSide? senior;
+
+  /// The academy's training focus (see [YouthFocus]).
+  final YouthFocus focus;
 
   /// A youth knock kept a man of the senior side's out during the batch:
   /// the senior screens are refreshed once it is committed.

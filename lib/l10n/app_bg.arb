@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "Втори кръг · също квалификации: {other}",
   "tourAfcSecondRoundSoon": "Групите на втория кръг се теглят, след като се изиграе първият кръг.",
   "tourAfcOwnStage": "Квалификации: {cup}, последен кръг",
-  "tourAfcThirdRound": "Трети кръг"
+  "tourAfcThirdRound": "Трети кръг",
+  "youthFocusTitle": "Фокус на академията",
+  "youthFocusBalanced": "Балансиран",
+  "youthFocusGoalkeepers": "Вратари",
+  "youthFocusDefenders": "Защитници",
+  "youthFocusMidfielders": "Халфове",
+  "youthFocusForwards": "Нападатели",
+  "youthFocusHint": "Фокусът дава малко по-добри новобранци и развитие в тази група и малко по-слаби другаде. Важи от следващия набор.",
+  "potyTallyYouth": "Младежи: мачове {apps}, голове {goals}"
 }

@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "Secondo turno · vale anche per: {other}",
   "tourAfcSecondRoundSoon": "I gironi del secondo turno vengono sorteggiati dopo il primo turno.",
   "tourAfcOwnStage": "Qualificazioni al {cup}: ultimo turno",
-  "tourAfcThirdRound": "Terzo turno"
+  "tourAfcThirdRound": "Terzo turno",
+  "youthFocusTitle": "Indirizzo del vivaio",
+  "youthFocusBalanced": "Equilibrato",
+  "youthFocusGoalkeepers": "Portieri",
+  "youthFocusDefenders": "Difensori",
+  "youthFocusMidfielders": "Centrocampisti",
+  "youthFocusForwards": "Attaccanti",
+  "youthFocusHint": "Un indirizzo dà nuovi arrivi e crescita un po' migliori in quel reparto, un po' peggiori altrove. Vale dalla prossima leva.",
+  "potyTallyYouth": "Giovanili: partite {apps}, gol {goals}"
 }

@@ -23384,4 +23384,31 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Tretie kolo';
+
+  @override
+  String get youthFocusTitle => 'Zameranie akadémie';
+
+  @override
+  String get youthFocusBalanced => 'Vyvážené';
+
+  @override
+  String get youthFocusGoalkeepers => 'Brankári';
+
+  @override
+  String get youthFocusDefenders => 'Obrancovia';
+
+  @override
+  String get youthFocusMidfielders => 'Záložníci';
+
+  @override
+  String get youthFocusForwards => 'Útočníci';
+
+  @override
+  String get youthFocusHint =>
+      'Zameranie prinesie v tej skupine o niečo lepších nováčikov a rozvoj, inde o niečo horších. Platí od ďalšieho ročníka.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Mládež: zápasy $apps, góly $goals';
+  }
 }

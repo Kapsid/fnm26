@@ -17,6 +17,7 @@ import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/domain/services/player/player_aging.dart';
 import 'package:fnm/domain/services/rating/overall_rating.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
+import 'package:fnm/domain/services/youth/youth_focus.dart';
 
 /// Keeps a nation's player pool alive across an endless run of seasons. Like
 /// [PlayerAging], this is a *pure, derived* layer — nothing is stored per save.
@@ -373,7 +374,14 @@ abstract final class PlayerLifecycle {
     final first = max(depthFrom, agingYears - (depthMaxAge - intakeAge));
     for (var year = first; year <= agingYears; year++) {
       final bonus = youthBonusByCycle[cycleOfIntake(year)] ?? 0.0;
-      for (final g in _depthIntake(seeded, nationId, year, youthBonus: bonus)) {
+      final focus = YouthFocus.forIntake(youthBonusByCycle, year);
+      for (final g in _depthIntake(
+        seeded,
+        nationId,
+        year,
+        youthBonus: bonus,
+        focus: focus,
+      )) {
         final aged = PlayerAging.agedYears(g, agingYears - year);
         if (aged.age < minAge || aged.age > depthMaxAge) continue;
         if (isReleasedBy(aged.id, aged.age)) continue;
@@ -467,7 +475,14 @@ abstract final class PlayerLifecycle {
     // before the save opened.
     for (var year = -backfillYears; year <= agingYears; year++) {
       final bonus = youthBonusByCycle[cycleOfIntake(year)] ?? 0.0;
-      for (final g in _intake(seeded, nationId, year, youthBonus: bonus)) {
+      final focus = YouthFocus.forIntake(youthBonusByCycle, year);
+      for (final g in _intake(
+        seeded,
+        nationId,
+        year,
+        youthBonus: bonus,
+        focus: focus,
+      )) {
         final aged = PlayerAging.agedYears(g, agingYears - year);
         if (aged.age < minAge) continue;
         if (isReleasedBy(aged.id, aged.age)) continue;
@@ -855,9 +870,22 @@ abstract final class PlayerLifecycle {
     }
     final nationId = rem ~/ _nationStride;
     final bonus = youthBonusByCycle[cycleOfIntake(intakeYear)] ?? 0.0;
+    final focus = YouthFocus.forIntake(youthBonusByCycle, intakeYear);
     final intake = isDepthId(id)
-        ? _depthIntake(seeded, nationId, intakeYear, youthBonus: bonus)
-        : _intake(seeded, nationId, intakeYear, youthBonus: bonus);
+        ? _depthIntake(
+            seeded,
+            nationId,
+            intakeYear,
+            youthBonus: bonus,
+            focus: focus,
+          )
+        : _intake(
+            seeded,
+            nationId,
+            intakeYear,
+            youthBonus: bonus,
+            focus: focus,
+          );
     for (final g in intake) {
       if (g.id != id) continue;
       final aged = PlayerAging.agedYears(g, agingYears - intakeYear);
@@ -909,11 +937,24 @@ abstract final class PlayerLifecycle {
       final nationId = rem ~/ _nationStride;
       final depth = isDepthId(id);
       final bonus = youthBonusByCycle[cycleOfIntake(intakeYear)] ?? 0.0;
+      final focus = YouthFocus.forIntake(youthBonusByCycle, intakeYear);
       final boys = intakes[(nationId, intakeYear, depth)] ??= {
         for (final g
             in depth
-                ? _depthIntake(seeded, nationId, intakeYear, youthBonus: bonus)
-                : _intake(seeded, nationId, intakeYear, youthBonus: bonus))
+                ? _depthIntake(
+                    seeded,
+                    nationId,
+                    intakeYear,
+                    youthBonus: bonus,
+                    focus: focus,
+                  )
+                : _intake(
+                    seeded,
+                    nationId,
+                    intakeYear,
+                    youthBonus: bonus,
+                    focus: focus,
+                  ))
           g.id: g,
       };
       final g = boys[id];
@@ -937,6 +978,7 @@ abstract final class PlayerLifecycle {
     int nationId,
     int intakeYear, {
     double youthBonus = 0,
+    YouthFocus focus = YouthFocus.balanced,
   }) {
     if (seeded.isEmpty) return const [];
     final rng = SeededRng(
@@ -971,10 +1013,14 @@ abstract final class PlayerLifecycle {
       // ids/names — is unchanged).
       // Clamped: a nation in freefall still produces footballers, and no amount
       // of academy money plus momentum makes a 16-year-old a finished article.
-      final talent = (0.56 + rng.nextDouble() * 0.38 + youthBonus).clamp(
-        0.40,
-        1.05,
-      );
+      // The academy's training focus (see [YouthFocus]) tilts the draw a
+      // little towards one position group; balanced adds exactly nothing.
+      final talent =
+          (0.56 +
+                  rng.nextDouble() * 0.38 +
+                  youthBonus +
+                  YouthFocus.talentShift(focus, pos.category))
+              .clamp(0.40, 1.05);
       // `talent` describes the player he will be at SEVENTEEN — the same
       // number the old intake used, so the senior world is unchanged. What is
       // generated here is that player minus the growing-up he has yet to do,
@@ -1009,6 +1055,7 @@ abstract final class PlayerLifecycle {
     int nationId,
     int intakeYear, {
     double youthBonus = 0,
+    YouthFocus focus = YouthFocus.balanced,
   }) {
     if (seeded.isEmpty) return const [];
     final rng = SeededRng(
@@ -1028,10 +1075,12 @@ abstract final class PlayerLifecycle {
     return [
       for (var i = 0; i < depthPerYear; i++)
         () {
-          final talent = (0.50 + rng.nextDouble() * 0.30 + youthBonus).clamp(
-            0.40,
-            1.05,
-          );
+          final talent =
+              (0.50 +
+                      rng.nextDouble() * 0.30 +
+                      youthBonus +
+                      YouthFocus.talentShift(focus, positions[i].category))
+                  .clamp(0.40, 1.05);
           return Player(
             id:
                 _idBase +

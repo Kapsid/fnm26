@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "Második kör · egyben selejtező: {other}",
   "tourAfcSecondRoundSoon": "A második kör csoportjait az első kör lejátszása után sorsolják.",
   "tourAfcOwnStage": "Selejtező: {cup}, utolsó kör",
-  "tourAfcThirdRound": "Harmadik kör"
+  "tourAfcThirdRound": "Harmadik kör",
+  "youthFocusTitle": "Akadémiai fókusz",
+  "youthFocusBalanced": "Kiegyensúlyozott",
+  "youthFocusGoalkeepers": "Kapusok",
+  "youthFocusDefenders": "Védők",
+  "youthFocusMidfielders": "Középpályások",
+  "youthFocusForwards": "Támadók",
+  "youthFocusHint": "A fókusz abban a csoportban kicsit jobb újoncokat és fejlődést ad, máshol kicsit kevesebbet. A következő évfolyamtól érvényes.",
+  "potyTallyYouth": "Utánpótlás: meccsek {apps}, gólok {goals}"
 }

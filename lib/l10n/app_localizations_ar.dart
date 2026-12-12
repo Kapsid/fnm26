@@ -23293,4 +23293,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'الدور الثالث';
+
+  @override
+  String get youthFocusTitle => 'تركيز الأكاديمية';
+
+  @override
+  String get youthFocusBalanced => 'متوازن';
+
+  @override
+  String get youthFocusGoalkeepers => 'حراس المرمى';
+
+  @override
+  String get youthFocusDefenders => 'المدافعون';
+
+  @override
+  String get youthFocusMidfielders => 'لاعبو الوسط';
+
+  @override
+  String get youthFocusForwards => 'المهاجمون';
+
+  @override
+  String get youthFocusHint =>
+      'التركيز يمنح مواهب جديدة وتطورًا أفضل قليلًا في ذلك المركز، وأقل قليلًا في غيره. يسري من الدفعة القادمة.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'الشباب: المباريات $apps، الأهداف $goals';
+  }
 }

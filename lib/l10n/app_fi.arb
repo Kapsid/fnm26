@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "Toinen kierros · myös karsinta: {other}",
   "tourAfcSecondRoundSoon": "Toisen kierroksen lohkot arvotaan, kun ensimmäinen kierros on pelattu.",
   "tourAfcOwnStage": "Karsinta: {cup}, viimeinen kierros",
-  "tourAfcThirdRound": "Kolmas kierros"
+  "tourAfcThirdRound": "Kolmas kierros",
+  "youthFocusTitle": "Akatemian painotus",
+  "youthFocusBalanced": "Tasapainoinen",
+  "youthFocusGoalkeepers": "Maalivahdit",
+  "youthFocusDefenders": "Puolustajat",
+  "youthFocusMidfielders": "Keskikenttäpelaajat",
+  "youthFocusForwards": "Hyökkääjät",
+  "youthFocusHint": "Painotus tuo hieman parempia tulokkaita ja kehitystä siihen ryhmään, muualle hieman vähemmän. Koskee seuraavaa ikäluokkaa.",
+  "potyTallyYouth": "Nuoret: ottelut {apps}, maalit {goals}"
 }

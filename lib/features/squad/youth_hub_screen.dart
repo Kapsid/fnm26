@@ -453,6 +453,8 @@ class YouthHubSettings extends ConsumerWidget {
       key: sectionKey,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        YouthFocusCard(careerId: careerId),
+        const SizedBox(height: AppSpacing.sm),
         YouthMessagesSwitch(careerId: careerId),
         const SizedBox(height: AppSpacing.sm),
         AppCard(

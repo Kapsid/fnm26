@@ -22863,4 +22863,31 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Üçüncü tur';
+
+  @override
+  String get youthFocusTitle => 'Akademi odağı';
+
+  @override
+  String get youthFocusBalanced => 'Dengeli';
+
+  @override
+  String get youthFocusGoalkeepers => 'Kaleciler';
+
+  @override
+  String get youthFocusDefenders => 'Defans oyuncuları';
+
+  @override
+  String get youthFocusMidfielders => 'Orta saha oyuncuları';
+
+  @override
+  String get youthFocusForwards => 'Forvetler';
+
+  @override
+  String get youthFocusHint =>
+      'Odak, o bölgede biraz daha iyi yeni oyuncular ve gelişim, diğerlerinde biraz daha az sağlar. Bir sonraki alımdan itibaren geçerli.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Gençler: maç $apps, gol $goals';
+  }
 }

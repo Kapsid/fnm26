@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "Deuxième tour · compte aussi pour : {other}",
   "tourAfcSecondRoundSoon": "Les groupes du deuxième tour sont tirés une fois le premier tour joué.",
   "tourAfcOwnStage": "Qualifications au {cup} : dernier tour",
-  "tourAfcThirdRound": "Troisième tour"
+  "tourAfcThirdRound": "Troisième tour",
+  "youthFocusTitle": "Priorité du centre de formation",
+  "youthFocusBalanced": "Équilibré",
+  "youthFocusGoalkeepers": "Gardiens",
+  "youthFocusDefenders": "Défenseurs",
+  "youthFocusMidfielders": "Milieux",
+  "youthFocusForwards": "Attaquants",
+  "youthFocusHint": "Une priorité donne des recrues et une progression un peu meilleures à ce poste, un peu moindres ailleurs. Effet dès la prochaine promotion.",
+  "potyTallyYouth": "Jeunes : matchs {apps}, buts {goals}"
 }

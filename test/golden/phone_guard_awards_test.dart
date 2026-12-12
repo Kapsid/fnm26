@@ -41,6 +41,8 @@ PotyPlace _place(
   meanRating: rating,
   motms: 3,
   score: 90.0 - rank * 6,
+  youthApps: 0,
+  youthGoals: 0,
 );
 
 /// The year's top-five list on a phone (the ceremony's last screen and the

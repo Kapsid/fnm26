@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "Drugo kolo · ujedno kvalifikacije: {other}",
   "tourAfcSecondRoundSoon": "Grupe drugog kola izvlače se kada se odigra prvo kolo.",
   "tourAfcOwnStage": "Kvalifikacije: {cup}, poslednje kolo",
-  "tourAfcThirdRound": "Treće kolo"
+  "tourAfcThirdRound": "Treće kolo",
+  "youthFocusTitle": "Fokus akademije",
+  "youthFocusBalanced": "Uravnoteženo",
+  "youthFocusGoalkeepers": "Golmani",
+  "youthFocusDefenders": "Odbrambeni",
+  "youthFocusMidfielders": "Vezni",
+  "youthFocusForwards": "Napadači",
+  "youthFocusHint": "Fokus donosi malo bolje pridošlice i razvoj u toj grupi, malo slabije drugde. Važi od sledeće generacije.",
+  "potyTallyYouth": "Mladi: utakmice {apps}, golovi {goals}"
 }

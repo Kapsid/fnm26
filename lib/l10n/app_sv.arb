@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "Andra omgången · även kval: {other}",
   "tourAfcSecondRoundSoon": "Grupperna i andra omgången lottas när första omgången är spelad.",
   "tourAfcOwnStage": "Kval till {cup}: sista omgången",
-  "tourAfcThirdRound": "Tredje omgången"
+  "tourAfcThirdRound": "Tredje omgången",
+  "youthFocusTitle": "Akademins fokus",
+  "youthFocusBalanced": "Balanserat",
+  "youthFocusGoalkeepers": "Målvakter",
+  "youthFocusDefenders": "Försvarare",
+  "youthFocusMidfielders": "Mittfältare",
+  "youthFocusForwards": "Anfallare",
+  "youthFocusHint": "Ett fokus ger något bättre nykomlingar och utveckling i den gruppen, något sämre på andra håll. Gäller från nästa årskull.",
+  "potyTallyYouth": "Ungdom: matcher {apps}, mål {goals}"
 }

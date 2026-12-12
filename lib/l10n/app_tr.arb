@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "İkinci tur · aynı zamanda eleme: {other}",
   "tourAfcSecondRoundSoon": "İkinci turun grupları ilk tur oynandıktan sonra çekilir.",
   "tourAfcOwnStage": "{cup} elemeleri: son tur",
-  "tourAfcThirdRound": "Üçüncü tur"
+  "tourAfcThirdRound": "Üçüncü tur",
+  "youthFocusTitle": "Akademi odağı",
+  "youthFocusBalanced": "Dengeli",
+  "youthFocusGoalkeepers": "Kaleciler",
+  "youthFocusDefenders": "Defans oyuncuları",
+  "youthFocusMidfielders": "Orta saha oyuncuları",
+  "youthFocusForwards": "Forvetler",
+  "youthFocusHint": "Odak, o bölgede biraz daha iyi yeni oyuncular ve gelişim, diğerlerinde biraz daha az sağlar. Bir sonraki alımdan itibaren geçerli.",
+  "potyTallyYouth": "Gençler: maç {apps}, gol {goals}"
 }

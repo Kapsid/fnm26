@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "Zweite Runde · auch Qualifikation zur {other}",
   "tourAfcSecondRoundSoon": "Die Gruppen der zweiten Runde werden ausgelost, sobald die erste Runde gespielt ist.",
   "tourAfcOwnStage": "Qualifikation zur {cup}: letzte Runde",
-  "tourAfcThirdRound": "Dritte Runde"
+  "tourAfcThirdRound": "Dritte Runde",
+  "youthFocusTitle": "Akademie-Schwerpunkt",
+  "youthFocusBalanced": "Ausgewogen",
+  "youthFocusGoalkeepers": "Torhüter",
+  "youthFocusDefenders": "Verteidiger",
+  "youthFocusMidfielders": "Mittelfeldspieler",
+  "youthFocusForwards": "Stürmer",
+  "youthFocusHint": "Ein Schwerpunkt bringt in dieser Gruppe etwas bessere Neuzugänge und Entwicklung, anderswo etwas weniger. Gilt ab dem nächsten Jahrgang.",
+  "potyTallyYouth": "Jugend: Spiele {apps}, Tore {goals}"
 }

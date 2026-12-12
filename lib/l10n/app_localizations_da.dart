@@ -22957,4 +22957,31 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Tredje runde';
+
+  @override
+  String get youthFocusTitle => 'Akademiets fokus';
+
+  @override
+  String get youthFocusBalanced => 'Balanceret';
+
+  @override
+  String get youthFocusGoalkeepers => 'Målmænd';
+
+  @override
+  String get youthFocusDefenders => 'Forsvarsspillere';
+
+  @override
+  String get youthFocusMidfielders => 'Midtbanespillere';
+
+  @override
+  String get youthFocusForwards => 'Angribere';
+
+  @override
+  String get youthFocusHint =>
+      'Et fokus giver lidt bedre nye talenter og udvikling i den gruppe, lidt mindre andre steder. Gælder fra næste årgang.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Ungdom: kampe $apps, mål $goals';
+  }
 }

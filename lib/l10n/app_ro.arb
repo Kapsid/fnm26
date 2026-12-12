@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "A doua rundă · contează și pentru: {other}",
   "tourAfcSecondRoundSoon": "Grupele rundei a doua se trag la sorți după ce se joacă prima rundă.",
   "tourAfcOwnStage": "Calificări {cup}: ultima rundă",
-  "tourAfcThirdRound": "A treia rundă"
+  "tourAfcThirdRound": "A treia rundă",
+  "youthFocusTitle": "Profilul academiei",
+  "youthFocusBalanced": "Echilibrat",
+  "youthFocusGoalkeepers": "Portari",
+  "youthFocusDefenders": "Fundași",
+  "youthFocusMidfielders": "Mijlocași",
+  "youthFocusForwards": "Atacanți",
+  "youthFocusHint": "Un profil aduce nou-veniți și progres puțin mai buni în acel compartiment, puțin mai slabi în rest. Se aplică de la următoarea generație.",
+  "potyTallyYouth": "Tineret: meciuri {apps}, goluri {goals}"
 }

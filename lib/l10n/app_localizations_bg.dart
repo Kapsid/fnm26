@@ -23035,4 +23035,31 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Трети кръг';
+
+  @override
+  String get youthFocusTitle => 'Фокус на академията';
+
+  @override
+  String get youthFocusBalanced => 'Балансиран';
+
+  @override
+  String get youthFocusGoalkeepers => 'Вратари';
+
+  @override
+  String get youthFocusDefenders => 'Защитници';
+
+  @override
+  String get youthFocusMidfielders => 'Халфове';
+
+  @override
+  String get youthFocusForwards => 'Нападатели';
+
+  @override
+  String get youthFocusHint =>
+      'Фокусът дава малко по-добри новобранци и развитие в тази група и малко по-слаби другаде. Важи от следващия набор.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Младежи: мачове $apps, голове $goals';
+  }
 }

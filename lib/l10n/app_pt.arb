@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "Segunda ronda · também qualificação: {other}",
   "tourAfcSecondRoundSoon": "Os grupos da segunda ronda são sorteados depois de jogada a primeira ronda.",
   "tourAfcOwnStage": "Qualificação para o {cup}: última ronda",
-  "tourAfcThirdRound": "Terceira ronda"
+  "tourAfcThirdRound": "Terceira ronda",
+  "youthFocusTitle": "Foco da formação",
+  "youthFocusBalanced": "Equilibrado",
+  "youthFocusGoalkeepers": "Guarda-redes",
+  "youthFocusDefenders": "Defesas",
+  "youthFocusMidfielders": "Médios",
+  "youthFocusForwards": "Avançados",
+  "youthFocusHint": "Um foco dá reforços e evolução um pouco melhores nesse setor, um pouco piores nos outros. Conta a partir da próxima fornada.",
+  "potyTallyYouth": "Jovens: jogos {apps}, golos {goals}"
 }

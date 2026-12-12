@@ -53,6 +53,8 @@ PotyPlace _place(
     meanRating: 7.62,
     motms: 3,
     score: 80.0 - rank,
+    youthApps: 0,
+    youthGoals: 0,
   );
 }
 

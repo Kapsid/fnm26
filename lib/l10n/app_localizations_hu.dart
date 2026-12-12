@@ -22898,4 +22898,31 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Harmadik kör';
+
+  @override
+  String get youthFocusTitle => 'Akadémiai fókusz';
+
+  @override
+  String get youthFocusBalanced => 'Kiegyensúlyozott';
+
+  @override
+  String get youthFocusGoalkeepers => 'Kapusok';
+
+  @override
+  String get youthFocusDefenders => 'Védők';
+
+  @override
+  String get youthFocusMidfielders => 'Középpályások';
+
+  @override
+  String get youthFocusForwards => 'Támadók';
+
+  @override
+  String get youthFocusHint =>
+      'A fókusz abban a csoportban kicsit jobb újoncokat és fejlődést ad, máshol kicsit kevesebbet. A következő évfolyamtól érvényes.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Utánpótlás: meccsek $apps, gólok $goals';
+  }
 }

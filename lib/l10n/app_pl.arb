@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "Druga runda · także eliminacje: {other}",
   "tourAfcSecondRoundSoon": "Grupy drugiej rundy zostaną rozlosowane po rozegraniu pierwszej rundy.",
   "tourAfcOwnStage": "Eliminacje: {cup}, ostatnia runda",
-  "tourAfcThirdRound": "Trzecia runda"
+  "tourAfcThirdRound": "Trzecia runda",
+  "youthFocusTitle": "Profil akademii",
+  "youthFocusBalanced": "Zrównoważony",
+  "youthFocusGoalkeepers": "Bramkarze",
+  "youthFocusDefenders": "Obrońcy",
+  "youthFocusMidfielders": "Pomocnicy",
+  "youthFocusForwards": "Napastnicy",
+  "youthFocusHint": "Profil daje nieco lepszych nowych zawodników i rozwój w tej formacji, nieco słabszych gdzie indziej. Działa od następnego naboru.",
+  "potyTallyYouth": "Młodzież: mecze {apps}, gole {goals}"
 }

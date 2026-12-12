@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "Druhé kolo · zároveň kvalifikace: {other}",
   "tourAfcSecondRoundSoon": "Skupiny druhého kola se losují po odehrání prvního kola.",
   "tourAfcOwnStage": "Kvalifikace: {cup}, poslední kolo",
-  "tourAfcThirdRound": "Třetí kolo"
+  "tourAfcThirdRound": "Třetí kolo",
+  "youthFocusTitle": "Zaměření akademie",
+  "youthFocusBalanced": "Vyvážené",
+  "youthFocusGoalkeepers": "Brankáři",
+  "youthFocusDefenders": "Obránci",
+  "youthFocusMidfielders": "Záložníci",
+  "youthFocusForwards": "Útočníci",
+  "youthFocusHint": "Zaměření přinese v té skupině o něco lepší nováčky a rozvoj, jinde o něco horší. Platí od příštího ročníku.",
+  "potyTallyYouth": "Mládež: zápasy {apps}, góly {goals}"
 }

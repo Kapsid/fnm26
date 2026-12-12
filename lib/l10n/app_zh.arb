@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "第二轮 · 同时为{other}预选赛",
   "tourAfcSecondRoundSoon": "第二轮分组将在第一轮结束后抽签。",
   "tourAfcOwnStage": "{cup}预选赛：最后一轮",
-  "tourAfcThirdRound": "第三轮"
+  "tourAfcThirdRound": "第三轮",
+  "youthFocusTitle": "青训重点",
+  "youthFocusBalanced": "均衡",
+  "youthFocusGoalkeepers": "门将",
+  "youthFocusDefenders": "后卫",
+  "youthFocusMidfielders": "中场",
+  "youthFocusForwards": "前锋",
+  "youthFocusHint": "设定重点后，该位置的新人和成长略好，其他位置略差。从下一批新人起生效。",
+  "potyTallyYouth": "青年赛：出场 {apps}，进球 {goals}"
 }

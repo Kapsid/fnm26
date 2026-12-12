@@ -22858,4 +22858,31 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Babak ketiga';
+
+  @override
+  String get youthFocusTitle => 'Fokus akademi';
+
+  @override
+  String get youthFocusBalanced => 'Seimbang';
+
+  @override
+  String get youthFocusGoalkeepers => 'Kiper';
+
+  @override
+  String get youthFocusDefenders => 'Bek';
+
+  @override
+  String get youthFocusMidfielders => 'Gelandang';
+
+  @override
+  String get youthFocusForwards => 'Penyerang';
+
+  @override
+  String get youthFocusHint =>
+      'Fokus memberi pemain baru dan perkembangan sedikit lebih baik di kelompok itu, sedikit lebih rendah di lainnya. Berlaku mulai angkatan berikutnya.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Junior: laga $apps, gol $goals';
+  }
 }

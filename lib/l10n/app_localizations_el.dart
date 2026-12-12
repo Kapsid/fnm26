@@ -23079,4 +23079,31 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Τρίτος γύρος';
+
+  @override
+  String get youthFocusTitle => 'Έμφαση ακαδημίας';
+
+  @override
+  String get youthFocusBalanced => 'Ισορροπημένη';
+
+  @override
+  String get youthFocusGoalkeepers => 'Τερματοφύλακες';
+
+  @override
+  String get youthFocusDefenders => 'Αμυντικοί';
+
+  @override
+  String get youthFocusMidfielders => 'Μέσοι';
+
+  @override
+  String get youthFocusForwards => 'Επιθετικοί';
+
+  @override
+  String get youthFocusHint =>
+      'Η έμφαση φέρνει λίγο καλύτερους νέους παίκτες και εξέλιξη σε αυτή τη γραμμή, λίγο χειρότερους αλλού. Ισχύει από την επόμενη φουρνιά.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Νέοι: αγώνες $apps, γκολ $goals';
+  }
 }

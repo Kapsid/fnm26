@@ -22143,4 +22143,30 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => '第三轮';
+
+  @override
+  String get youthFocusTitle => '青训重点';
+
+  @override
+  String get youthFocusBalanced => '均衡';
+
+  @override
+  String get youthFocusGoalkeepers => '门将';
+
+  @override
+  String get youthFocusDefenders => '后卫';
+
+  @override
+  String get youthFocusMidfielders => '中场';
+
+  @override
+  String get youthFocusForwards => '前锋';
+
+  @override
+  String get youthFocusHint => '设定重点后，该位置的新人和成长略好，其他位置略差。从下一批新人起生效。';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return '青年赛：出场 $apps，进球 $goals';
+  }
 }

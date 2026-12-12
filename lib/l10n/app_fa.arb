@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "دور دوم · همچنین مقدماتی: {other}",
   "tourAfcSecondRoundSoon": "گروه‌های دور دوم پس از برگزاری دور اول قرعه‌کشی می‌شوند.",
   "tourAfcOwnStage": "مقدماتی {cup}: دور پایانی",
-  "tourAfcThirdRound": "دور سوم"
+  "tourAfcThirdRound": "دور سوم",
+  "youthFocusTitle": "تمرکز آکادمی",
+  "youthFocusBalanced": "متعادل",
+  "youthFocusGoalkeepers": "دروازه‌بان‌ها",
+  "youthFocusDefenders": "مدافعان",
+  "youthFocusMidfielders": "هافبک‌ها",
+  "youthFocusForwards": "مهاجمان",
+  "youthFocusHint": "تمرکز در آن گروه، تازه‌واردها و پیشرفت کمی بهتر و در بقیه کمی کمتر می‌دهد. از ورودی بعدی اعمال می‌شود.",
+  "potyTallyYouth": "جوانان: بازی {apps}، گل {goals}"
 }

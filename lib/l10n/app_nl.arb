@@ -5795,5 +5795,13 @@
   "tourAfcSecondRoundShared": "Tweede ronde · telt ook voor: {other}",
   "tourAfcSecondRoundSoon": "De groepen van de tweede ronde worden geloot zodra de eerste ronde is gespeeld.",
   "tourAfcOwnStage": "Kwalificatie {cup}: laatste ronde",
-  "tourAfcThirdRound": "Derde ronde"
+  "tourAfcThirdRound": "Derde ronde",
+  "youthFocusTitle": "Academiefocus",
+  "youthFocusBalanced": "Evenwichtig",
+  "youthFocusGoalkeepers": "Keepers",
+  "youthFocusDefenders": "Verdedigers",
+  "youthFocusMidfielders": "Middenvelders",
+  "youthFocusForwards": "Aanvallers",
+  "youthFocusHint": "Een focus geeft in die linie iets betere nieuwkomers en ontwikkeling, elders iets minder. Telt vanaf de volgende lichting.",
+  "potyTallyYouth": "Jeugd: wedstrijden {apps}, goals {goals}"
 }

@@ -23037,4 +23037,31 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get tourAfcThirdRound => 'Kolmas kierros';
+
+  @override
+  String get youthFocusTitle => 'Akatemian painotus';
+
+  @override
+  String get youthFocusBalanced => 'Tasapainoinen';
+
+  @override
+  String get youthFocusGoalkeepers => 'Maalivahdit';
+
+  @override
+  String get youthFocusDefenders => 'Puolustajat';
+
+  @override
+  String get youthFocusMidfielders => 'Keskikenttäpelaajat';
+
+  @override
+  String get youthFocusForwards => 'Hyökkääjät';
+
+  @override
+  String get youthFocusHint =>
+      'Painotus tuo hieman parempia tulokkaita ja kehitystä siihen ryhmään, muualle hieman vähemmän. Koskee seuraavaa ikäluokkaa.';
+
+  @override
+  String potyTallyYouth(int apps, int goals) {
+    return 'Nuoret: ottelut $apps, maalit $goals';
+  }
 }
