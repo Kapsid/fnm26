@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "बाकी: रैंकिंग के अनुसार क्वालिफ़ाइंग ग्रुप (4-4 टीमों के 6 ग्रुप, घर और बाहर); सबसे छोटी टीमों को जगह नहीं",
   "ncNaRouteInNow": "अभी की स्थिति में {cup} {year} में",
   "ncNaRouteTable": "स्थान यह तालिका तय करती है: लीग, ग्रुप में स्थान, अंक. कोई अतिरिक्त मैच नहीं",
-  "ncNaRouteHosts": "मेज़बान: सीधे प्रवेश"
+  "ncNaRouteHosts": "मेज़बान: सीधे प्रवेश",
+  "yActionReply": "जवाब दें",
+  "yActionRepost": "फिर से पोस्ट करें",
+  "yActionLike": "पसंद",
+  "yYouReposted": "आपने फिर से पोस्ट किया",
+  "yAccountReposted": "{name} ने फिर से पोस्ट किया",
+  "yTagPress": "प्रेस",
+  "yFullTime": "मैच समाप्त",
+  "yAgoToday": "आज",
+  "yAgoDays": "{count} दि",
+  "yAgoWeeks": "{count} स",
+  "yThreadReplies": "जवाब"
 }

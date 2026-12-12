@@ -23010,4 +23010,43 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Værter: med automatisk';
+
+  @override
+  String get yActionReply => 'Svar';
+
+  @override
+  String get yActionRepost => 'Del igen';
+
+  @override
+  String get yActionLike => 'Synes godt om';
+
+  @override
+  String get yYouReposted => 'Du delte igen';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name delte igen';
+  }
+
+  @override
+  String get yTagPress => 'Presse';
+
+  @override
+  String get yFullTime => 'Slut';
+
+  @override
+  String get yAgoToday => 'I dag';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count d';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count u';
+  }
+
+  @override
+  String get yThreadReplies => 'Svar';
 }

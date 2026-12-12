@@ -22911,4 +22911,43 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Tuan rumah: otomatis lolos';
+
+  @override
+  String get yActionReply => 'Balas';
+
+  @override
+  String get yActionRepost => 'Bagikan ulang';
+
+  @override
+  String get yActionLike => 'Suka';
+
+  @override
+  String get yYouReposted => 'Kamu membagikan ulang';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name membagikan ulang';
+  }
+
+  @override
+  String get yTagPress => 'Pers';
+
+  @override
+  String get yFullTime => 'Selesai';
+
+  @override
+  String get yAgoToday => 'Hari ini';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count h';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count mg';
+  }
+
+  @override
+  String get yThreadReplies => 'Balasan';
 }

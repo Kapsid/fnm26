@@ -23296,4 +23296,43 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Хозяева: по праву';
+
+  @override
+  String get yActionReply => 'Ответить';
+
+  @override
+  String get yActionRepost => 'Поделиться';
+
+  @override
+  String get yActionLike => 'Нравится';
+
+  @override
+  String get yYouReposted => 'Вы поделились';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name делится';
+  }
+
+  @override
+  String get yTagPress => 'Пресса';
+
+  @override
+  String get yFullTime => 'Финал';
+
+  @override
+  String get yAgoToday => 'Сегодня';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count д';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count нед.';
+  }
+
+  @override
+  String get yThreadReplies => 'Ответы';
 }

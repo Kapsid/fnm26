@@ -23379,4 +23379,43 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Домаћини: директно';
+
+  @override
+  String get yActionReply => 'Odgovori';
+
+  @override
+  String get yActionRepost => 'Podeli dalje';
+
+  @override
+  String get yActionLike => 'Sviđa mi se';
+
+  @override
+  String get yYouReposted => 'Podelio si dalje';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name deli dalje';
+  }
+
+  @override
+  String get yTagPress => 'Mediji';
+
+  @override
+  String get yFullTime => 'Kraj';
+
+  @override
+  String get yAgoToday => 'Danas';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count d';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count ned.';
+  }
+
+  @override
+  String get yThreadReplies => 'Odgovori';
 }

@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Övriga: kvalgrupper efter ranking (6 grupper om 4, hemma och borta); de minsta lagen får ingen plats",
   "ncNaRouteInNow": "Med i {cup} {year} som det ser ut nu",
   "ncNaRouteTable": "Platser avgörs av denna tabell: liga, gruppplacering, poäng. Inga extra matcher",
-  "ncNaRouteHosts": "Värdländer: med automatiskt"
+  "ncNaRouteHosts": "Värdländer: med automatiskt",
+  "yActionReply": "Svara",
+  "yActionRepost": "Dela igen",
+  "yActionLike": "Gilla",
+  "yYouReposted": "Du delade igen",
+  "yAccountReposted": "{name} delade igen",
+  "yTagPress": "Press",
+  "yFullTime": "Slut",
+  "yAgoToday": "Idag",
+  "yAgoDays": "{count} d",
+  "yAgoWeeks": "{count} v",
+  "yThreadReplies": "Svar"
 }

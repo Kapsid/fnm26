@@ -22996,4 +22996,43 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Vertsland: med automatisk';
+
+  @override
+  String get yActionReply => 'Svar';
+
+  @override
+  String get yActionRepost => 'Del på nytt';
+
+  @override
+  String get yActionLike => 'Lik';
+
+  @override
+  String get yYouReposted => 'Du delte på nytt';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name delte på nytt';
+  }
+
+  @override
+  String get yTagPress => 'Presse';
+
+  @override
+  String get yFullTime => 'Slutt';
+
+  @override
+  String get yAgoToday => 'I dag';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count d';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count u';
+  }
+
+  @override
+  String get yThreadReplies => 'Svar';
 }

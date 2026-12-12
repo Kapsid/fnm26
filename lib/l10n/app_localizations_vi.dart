@@ -22852,4 +22852,43 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Chủ nhà: mặc nhiên có suất';
+
+  @override
+  String get yActionReply => 'Trả lời';
+
+  @override
+  String get yActionRepost => 'Đăng lại';
+
+  @override
+  String get yActionLike => 'Thích';
+
+  @override
+  String get yYouReposted => 'Bạn đã đăng lại';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name đã đăng lại';
+  }
+
+  @override
+  String get yTagPress => 'Báo chí';
+
+  @override
+  String get yFullTime => 'Hết giờ';
+
+  @override
+  String get yAgoToday => 'Hôm nay';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count ngày';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count tuần';
+  }
+
+  @override
+  String get yThreadReplies => 'Trả lời';
 }

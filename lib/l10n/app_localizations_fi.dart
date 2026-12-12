@@ -23090,4 +23090,43 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Isännät: mukana automaattisesti';
+
+  @override
+  String get yActionReply => 'Vastaa';
+
+  @override
+  String get yActionRepost => 'Jaa uudelleen';
+
+  @override
+  String get yActionLike => 'Tykkää';
+
+  @override
+  String get yYouReposted => 'Jaoit uudelleen';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name jakoi uudelleen';
+  }
+
+  @override
+  String get yTagPress => 'Media';
+
+  @override
+  String get yFullTime => 'Loppu';
+
+  @override
+  String get yAgoToday => 'Tänään';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count pv';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count vk';
+  }
+
+  @override
+  String get yThreadReplies => 'Vastaukset';
 }

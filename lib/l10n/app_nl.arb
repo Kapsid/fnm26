@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "De rest: kwalificatiegroepen op ranking (6 groepen van 4, thuis en uit); de kleinste landen hebben geen plaats",
   "ncNaRouteInNow": "Op de {cup} {year} volgens de huidige stand",
   "ncNaRouteTable": "Plaatsen bepaald door deze tabel: divisie, groepsplaats, punten. Geen extra wedstrijden",
-  "ncNaRouteHosts": "Gastlanden: automatisch geplaatst"
+  "ncNaRouteHosts": "Gastlanden: automatisch geplaatst",
+  "yActionReply": "Reageren",
+  "yActionRepost": "Delen",
+  "yActionLike": "Vind ik leuk",
+  "yYouReposted": "Je hebt gedeeld",
+  "yAccountReposted": "{name} deelde",
+  "yTagPress": "Pers",
+  "yFullTime": "Einde",
+  "yAgoToday": "Vandaag",
+  "yAgoDays": "{count} d",
+  "yAgoWeeks": "{count} w",
+  "yThreadReplies": "Reacties"
 }

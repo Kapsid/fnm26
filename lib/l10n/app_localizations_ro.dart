@@ -23456,4 +23456,43 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Gazde: calificate de drept';
+
+  @override
+  String get yActionReply => 'Răspunde';
+
+  @override
+  String get yActionRepost => 'Repostează';
+
+  @override
+  String get yActionLike => 'Îmi place';
+
+  @override
+  String get yYouReposted => 'Ai repostat';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name a repostat';
+  }
+
+  @override
+  String get yTagPress => 'Presă';
+
+  @override
+  String get yFullTime => 'Final';
+
+  @override
+  String get yAgoToday => 'Azi';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count z';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count săpt.';
+  }
+
+  @override
+  String get yThreadReplies => 'Răspunsuri';
 }

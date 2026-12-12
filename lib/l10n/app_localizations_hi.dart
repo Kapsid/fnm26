@@ -22905,4 +22905,43 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'मेज़बान: सीधे प्रवेश';
+
+  @override
+  String get yActionReply => 'जवाब दें';
+
+  @override
+  String get yActionRepost => 'फिर से पोस्ट करें';
+
+  @override
+  String get yActionLike => 'पसंद';
+
+  @override
+  String get yYouReposted => 'आपने फिर से पोस्ट किया';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name ने फिर से पोस्ट किया';
+  }
+
+  @override
+  String get yTagPress => 'प्रेस';
+
+  @override
+  String get yFullTime => 'मैच समाप्त';
+
+  @override
+  String get yAgoToday => 'आज';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count दि';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count स';
+  }
+
+  @override
+  String get yThreadReplies => 'जवाब';
 }

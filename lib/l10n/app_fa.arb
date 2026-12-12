@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "بقیه: گروه‌های مقدماتی بر اساس رنکینگ (۶ گروه ۴ تیمی، رفت و برگشت)؛ کوچک‌ترین تیم‌ها جایی ندارند",
   "ncNaRouteInNow": "در {cup} {year} طبق وضعیت فعلی",
   "ncNaRouteTable": "جایگاه‌ها را این جدول تعیین می‌کند: لیگ، رتبه در گروه، امتیاز. بدون بازی اضافه",
-  "ncNaRouteHosts": "میزبانان: به‌طور خودکار"
+  "ncNaRouteHosts": "میزبانان: به‌طور خودکار",
+  "yActionReply": "پاسخ",
+  "yActionRepost": "بازنشر",
+  "yActionLike": "پسندیدن",
+  "yYouReposted": "بازنشر کردید",
+  "yAccountReposted": "{name} بازنشر کرد",
+  "yTagPress": "مطبوعات",
+  "yFullTime": "پایان بازی",
+  "yAgoToday": "امروز",
+  "yAgoDays": "{count} روز",
+  "yAgoWeeks": "{count} هفته",
+  "yThreadReplies": "پاسخ‌ها"
 }

@@ -22988,4 +22988,43 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'میزبانان: به‌طور خودکار';
+
+  @override
+  String get yActionReply => 'پاسخ';
+
+  @override
+  String get yActionRepost => 'بازنشر';
+
+  @override
+  String get yActionLike => 'پسندیدن';
+
+  @override
+  String get yYouReposted => 'بازنشر کردید';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name بازنشر کرد';
+  }
+
+  @override
+  String get yTagPress => 'مطبوعات';
+
+  @override
+  String get yFullTime => 'پایان بازی';
+
+  @override
+  String get yAgoToday => 'امروز';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count روز';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count هفته';
+  }
+
+  @override
+  String get yThreadReplies => 'پاسخ‌ها';
 }

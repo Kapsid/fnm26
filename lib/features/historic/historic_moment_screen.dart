@@ -616,7 +616,7 @@ class _Fans extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         for (final (n, p) in posts.take(shown(moment.tier)).indexed)
-          YPostTile(post: p, topRule: n > 0),
+          YPostTile(post: p, topRule: n > 0, actions: false),
       ],
     );
   }

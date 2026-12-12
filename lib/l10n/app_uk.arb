@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Решта: відбіркові групи за рейтингом (6 груп по 4, вдома і на виїзді); у найслабших збірних місця немає",
   "ncNaRouteInNow": "На {cup} {year} на цей момент",
   "ncNaRouteTable": "Місця визначає ця таблиця: ліга, місце в групі, очки. Без додаткових матчів",
-  "ncNaRouteHosts": "Господарі: за правом"
+  "ncNaRouteHosts": "Господарі: за правом",
+  "yActionReply": "Відповісти",
+  "yActionRepost": "Поширити",
+  "yActionLike": "Подобається",
+  "yYouReposted": "Ви поширили",
+  "yAccountReposted": "{name} поширює",
+  "yTagPress": "Преса",
+  "yFullTime": "Фінал",
+  "yAgoToday": "Сьогодні",
+  "yAgoDays": "{count} д",
+  "yAgoWeeks": "{count} тиж.",
+  "yThreadReplies": "Відповіді"
 }

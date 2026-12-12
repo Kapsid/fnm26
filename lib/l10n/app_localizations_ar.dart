@@ -23346,4 +23346,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'المستضيفون: بحكم الاستضافة';
+
+  @override
+  String get yActionReply => 'رد';
+
+  @override
+  String get yActionRepost => 'إعادة نشر';
+
+  @override
+  String get yActionLike => 'إعجاب';
+
+  @override
+  String get yYouReposted => 'أعدت النشر';
+
+  @override
+  String yAccountReposted(String name) {
+    return 'أعاد $name النشر';
+  }
+
+  @override
+  String get yTagPress => 'صحافة';
+
+  @override
+  String get yFullTime => 'نهاية المباراة';
+
+  @override
+  String get yAgoToday => 'اليوم';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count ي';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count أ';
+  }
+
+  @override
+  String get yThreadReplies => 'الردود';
 }

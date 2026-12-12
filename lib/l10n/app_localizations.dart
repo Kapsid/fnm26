@@ -35166,6 +35166,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hosts: in by right'**
   String get ncNaRouteHosts;
+
+  /// Y post action row: the reply count's label (read aloud; the row shows an icon and a number).
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get yActionReply;
+
+  /// Y post action row: the repost button's label (read aloud).
+  ///
+  /// In en, this message translates to:
+  /// **'Repost'**
+  String get yActionRepost;
+
+  /// Y post action row: the like button's label (read aloud).
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get yActionLike;
+
+  /// Y feed: small header above a post the manager reposted.
+  ///
+  /// In en, this message translates to:
+  /// **'You reposted'**
+  String get yYouReposted;
+
+  /// Y feed: small header above a post another account reposted into the feed. {name} is that account's display name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} reposted'**
+  String yAccountReposted(String name);
+
+  /// Y feed: small tag beside a press or statistics desk account's name, shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Press'**
+  String get yTagPress;
+
+  /// Y feed: label on the small result card under a post (the match is over), shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Full time'**
+  String get yFullTime;
+
+  /// Y feed: when a post was written, if it is the current in-game day. Very short.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get yAgoToday;
+
+  /// Y feed: how many in-game days ago a post was written, as a very short unit (English 3d).
+  ///
+  /// In en, this message translates to:
+  /// **'{count}d'**
+  String yAgoDays(int count);
+
+  /// Y feed: how many in-game weeks ago a post was written, as a very short unit (English 2w).
+  ///
+  /// In en, this message translates to:
+  /// **'{count}w'**
+  String yAgoWeeks(int count);
+
+  /// Y post page: heading above the replies to a post, shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Replies'**
+  String get yThreadReplies;
 }
 
 class _AppLocalizationsDelegate

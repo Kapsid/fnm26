@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "De øvrige: kvalifikationsgrupper efter rangliste (6 grupper med 4, ude og hjemme); de mindste hold får ingen plads",
   "ncNaRouteInNow": "Med ved {cup} {year}, som det ser ud nu",
   "ncNaRouteTable": "Pladser afgjort af denne tabel: liga, gruppeplacering, point. Ingen ekstra kampe",
-  "ncNaRouteHosts": "Værter: med automatisk"
+  "ncNaRouteHosts": "Værter: med automatisk",
+  "yActionReply": "Svar",
+  "yActionRepost": "Del igen",
+  "yActionLike": "Synes godt om",
+  "yYouReposted": "Du delte igen",
+  "yAccountReposted": "{name} delte igen",
+  "yTagPress": "Presse",
+  "yFullTime": "Slut",
+  "yAgoToday": "I dag",
+  "yAgoDays": "{count} d",
+  "yAgoWeeks": "{count} u",
+  "yThreadReplies": "Svar"
 }

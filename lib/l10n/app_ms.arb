@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Selebihnya: kumpulan kelayakan mengikut ranking (6 kumpulan 4 pasukan, laman sendiri dan lawan); pasukan terkecil tiada tempat",
   "ncNaRouteInNow": "Dalam {cup} {year} setakat ini",
   "ncNaRouteTable": "Tempat ditentukan oleh jadual ini: liga, kedudukan kumpulan, mata. Tiada perlawanan tambahan",
-  "ncNaRouteHosts": "Tuan rumah: layak secara automatik"
+  "ncNaRouteHosts": "Tuan rumah: layak secara automatik",
+  "yActionReply": "Balas",
+  "yActionRepost": "Kongsi semula",
+  "yActionLike": "Suka",
+  "yYouReposted": "Anda berkongsi semula",
+  "yAccountReposted": "{name} berkongsi semula",
+  "yTagPress": "Akhbar",
+  "yFullTime": "Tamat",
+  "yAgoToday": "Hari ini",
+  "yAgoDays": "{count} h",
+  "yAgoWeeks": "{count} mg",
+  "yThreadReplies": "Balasan"
 }

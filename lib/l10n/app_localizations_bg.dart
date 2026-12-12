@@ -23088,4 +23088,43 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Домакини: по право';
+
+  @override
+  String get yActionReply => 'Отговор';
+
+  @override
+  String get yActionRepost => 'Споделяне';
+
+  @override
+  String get yActionLike => 'Харесване';
+
+  @override
+  String get yYouReposted => 'Сподели';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name сподели';
+  }
+
+  @override
+  String get yTagPress => 'Преса';
+
+  @override
+  String get yFullTime => 'Край';
+
+  @override
+  String get yAgoToday => 'Днес';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count д';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count седм.';
+  }
+
+  @override
+  String get yThreadReplies => 'Отговори';
 }

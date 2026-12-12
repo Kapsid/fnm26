@@ -22270,4 +22270,43 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => '개최국: 자동 출전';
+
+  @override
+  String get yActionReply => '답글';
+
+  @override
+  String get yActionRepost => '재게시';
+
+  @override
+  String get yActionLike => '좋아요';
+
+  @override
+  String get yYouReposted => '재게시했습니다';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name 님이 재게시함';
+  }
+
+  @override
+  String get yTagPress => '언론';
+
+  @override
+  String get yFullTime => '경기 종료';
+
+  @override
+  String get yAgoToday => '오늘';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count일';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count주';
+  }
+
+  @override
+  String get yThreadReplies => '답글';
 }

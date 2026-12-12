@@ -23132,4 +23132,43 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Διοργανωτές: δικαιωματικά';
+
+  @override
+  String get yActionReply => 'Απάντηση';
+
+  @override
+  String get yActionRepost => 'Αναδημοσίευση';
+
+  @override
+  String get yActionLike => 'Μου αρέσει';
+
+  @override
+  String get yYouReposted => 'Αναδημοσίευσες';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name: αναδημοσίευση';
+  }
+
+  @override
+  String get yTagPress => 'Τύπος';
+
+  @override
+  String get yFullTime => 'Τελικό';
+
+  @override
+  String get yAgoToday => 'Σήμερα';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count ημ.';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count εβδ.';
+  }
+
+  @override
+  String get yThreadReplies => 'Απαντήσεις';
 }

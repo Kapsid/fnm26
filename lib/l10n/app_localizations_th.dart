@@ -22638,4 +22638,43 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'เจ้าภาพ: ได้สิทธิ์โดยตรง';
+
+  @override
+  String get yActionReply => 'ตอบกลับ';
+
+  @override
+  String get yActionRepost => 'โพสต์ซ้ำ';
+
+  @override
+  String get yActionLike => 'ถูกใจ';
+
+  @override
+  String get yYouReposted => 'คุณโพสต์ซ้ำ';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name โพสต์ซ้ำ';
+  }
+
+  @override
+  String get yTagPress => 'สื่อ';
+
+  @override
+  String get yFullTime => 'จบเกม';
+
+  @override
+  String get yAgoToday => 'วันนี้';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count วัน';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count สัปดาห์';
+  }
+
+  @override
+  String get yThreadReplies => 'การตอบกลับ';
 }

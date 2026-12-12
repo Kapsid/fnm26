@@ -22984,4 +22984,43 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Tuan rumah: layak secara automatik';
+
+  @override
+  String get yActionReply => 'Balas';
+
+  @override
+  String get yActionRepost => 'Kongsi semula';
+
+  @override
+  String get yActionLike => 'Suka';
+
+  @override
+  String get yYouReposted => 'Anda berkongsi semula';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name berkongsi semula';
+  }
+
+  @override
+  String get yTagPress => 'Akhbar';
+
+  @override
+  String get yFullTime => 'Tamat';
+
+  @override
+  String get yAgoToday => 'Hari ini';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count h';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count mg';
+  }
+
+  @override
+  String get yThreadReplies => 'Balasan';
 }

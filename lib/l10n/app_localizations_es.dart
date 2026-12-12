@@ -23134,4 +23134,43 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Anfitriones: clasificados por derecho';
+
+  @override
+  String get yActionReply => 'Responder';
+
+  @override
+  String get yActionRepost => 'Republicar';
+
+  @override
+  String get yActionLike => 'Me gusta';
+
+  @override
+  String get yYouReposted => 'Has republicado';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name republicó';
+  }
+
+  @override
+  String get yTagPress => 'Prensa';
+
+  @override
+  String get yFullTime => 'Final';
+
+  @override
+  String get yAgoToday => 'Hoy';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count d';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count sem';
+  }
+
+  @override
+  String get yThreadReplies => 'Respuestas';
 }

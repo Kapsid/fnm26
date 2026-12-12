@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Le altre: gironi di qualificazione per ranking (6 gironi da 4, andata e ritorno); le nazionali più piccole non hanno posto",
   "ncNaRouteInNow": "Alla {cup} {year} allo stato attuale",
   "ncNaRouteTable": "Posti decisi da questa classifica: lega, posizione nel girone, punti. Nessuna partita in più",
-  "ncNaRouteHosts": "Paesi ospitanti: qualificati di diritto"
+  "ncNaRouteHosts": "Paesi ospitanti: qualificati di diritto",
+  "yActionReply": "Rispondi",
+  "yActionRepost": "Ripubblica",
+  "yActionLike": "Mi piace",
+  "yYouReposted": "Hai ripubblicato",
+  "yAccountReposted": "{name} ha ripubblicato",
+  "yTagPress": "Stampa",
+  "yFullTime": "Finale",
+  "yAgoToday": "Oggi",
+  "yAgoDays": "{count} g",
+  "yAgoWeeks": "{count} sett.",
+  "yThreadReplies": "Risposte"
 }

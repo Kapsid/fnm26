@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/services/press/y_feed.dart';
 import 'package:fnm/features/y/y_profile_sheet.dart';
 import 'package:fnm/features/y/y_screen.dart';
@@ -33,7 +34,10 @@ class YPostDetail extends StatelessWidget {
   void _openAccount(BuildContext context, YPost p) =>
       Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) => YProfileSheet(persona: YFeed.personaOf(p), all: all),
+          builder: (_) => YEngagementScope.carry(
+            context,
+            YProfileSheet(persona: YFeed.personaOf(p), all: all),
+          ),
         ),
       );
 
@@ -46,8 +50,12 @@ class YPostDetail extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.primary),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: Text(l.yTitle, style: AppTypography.titleMedium),
+        title: Text(
+          l.yTitle,
+          style: AppTypography.titleMedium.copyWith(color: AppColors.ySilver),
+        ),
         centerTitle: true,
+        bottom: yWordmarkRule,
       ),
       body: YPostThread(
         post: post,
@@ -76,6 +84,12 @@ class YPostThread extends StatelessWidget {
   /// Opens whoever wrote the post handed to it.
   final void Function(YPost post) onAccountTap;
 
+  /// The heading over the post's own replies.
+  static const Key threadKey = Key('y.thread.replies');
+
+  /// The heading over the rest of the conversation about the same event.
+  static const Key alsoKey = Key('y.thread.also');
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -84,30 +98,55 @@ class YPostThread extends StatelessWidget {
       for (final p in all)
         if (p.key != post.key && YPostDetail.eventOf(p) == event) p,
     ];
+    // What the cast says under it once it is opened: generated, never in
+    // the feed (see [YFeed.threadFor]).
+    final data = YEngagementData.maybeOf(context);
+    final thread = YFeed.threadFor(
+      post,
+      nation: data?.nation ?? '',
+      seed: data?.seed ?? 0,
+    );
+    final lang = Localizations.localeOf(context).languageCode;
+    Widget heading(String text, Key key) => Padding(
+      key: key,
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.marginMobile,
+        AppSpacing.sm,
+        AppSpacing.marginMobile,
+        AppSpacing.xs,
+      ),
+      child: Text(
+        text,
+        style: AppTypography.labelMedium.copyWith(
+          color: AppColors.onSurfaceVariant,
+        ),
+      ),
+    );
     // Edge to edge, like the feed it was opened from: the rows carry their
     // own margins now, so a page padding here would inset the conversation
     // by twice as much as the timeline behind it.
     return ListView(
       padding: EdgeInsets.zero,
       children: [
-        YPostTile(post: post, onAccountTap: () => onAccountTap(post)),
+        YPostTile(
+          post: post,
+          level: 0,
+          onAccountTap: () => onAccountTap(post),
+        ),
         if (replies.isNotEmpty) ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.marginMobile,
-              AppSpacing.sm,
-              AppSpacing.marginMobile,
-              AppSpacing.xs,
-            ),
-            child: Text(
-              l.yReplies,
-              style: AppTypography.labelMedium.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
-            ),
-          ),
+          heading(l.yReplies, alsoKey),
           for (final r in replies)
             YPostTile(post: r, onAccountTap: () => onAccountTap(r)),
+        ],
+        if (thread.isNotEmpty) ...[
+          heading(l.yThreadReplies.capsIn(lang), threadKey),
+          for (final r in thread)
+            YPostTile(
+              post: r.post,
+              level: r.depth + 1,
+              actions: false,
+              onAccountTap: () => onAccountTap(r.post),
+            ),
         ],
         const SizedBox(height: AppSpacing.xl),
       ],

@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "その他：ランキング順の予選グループ（4チーム×6グループ、ホーム＆アウェイ）。最も小さな国には出場枠なし",
   "ncNaRouteInNow": "現時点で{cup} {year}に出場",
   "ncNaRouteTable": "この表で出場枠を決定：リーグ、グループ順位、勝ち点。追加の試合なし",
-  "ncNaRouteHosts": "開催国：自動出場"
+  "ncNaRouteHosts": "開催国：自動出場",
+  "yActionReply": "返信",
+  "yActionRepost": "再投稿",
+  "yActionLike": "いいね",
+  "yYouReposted": "再投稿しました",
+  "yAccountReposted": "{name}さんが再投稿",
+  "yTagPress": "報道",
+  "yFullTime": "試合終了",
+  "yAgoToday": "今日",
+  "yAgoDays": "{count}日",
+  "yAgoWeeks": "{count}週",
+  "yThreadReplies": "返信"
 }

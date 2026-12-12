@@ -139,6 +139,19 @@ abstract final class AppColors {
   static const medalBronze = Color(0xFFCD8B62);
   static const medalPlatinum = Color(0xFF8AD9D2);
 
+  // --- Y (the fan feed) -----------------------------------------------------
+  // Y's own accent: a flat silver, no shading. The action row's icons and
+  // counts, a liked or reposted post's filled icon, the wordmark's rule and
+  // the account tags.
+  /// The Y accent: action icons and counts, the active like and repost.
+  static const ySilver = Color(0xFFC9CDD2);
+
+  /// [ySilver] pressed: the splash and highlight of a Y action.
+  static const ySilverPressed = Color(0xFFA9AEB4);
+
+  /// [ySilver] at rest, for an action the manager has not taken.
+  static const ySilverMuted = Color(0xFF8F949A);
+
   // --- Ink on a medal fill (the supporter tags) -----------------------------
   // A dark ink tinted toward each metal; every pair clears 4.5:1 by far.
   /// Text on [medalBronze].

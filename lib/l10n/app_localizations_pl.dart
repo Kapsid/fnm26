@@ -23222,4 +23222,43 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Gospodarze: z urzędu';
+
+  @override
+  String get yActionReply => 'Odpowiedz';
+
+  @override
+  String get yActionRepost => 'Udostępnij';
+
+  @override
+  String get yActionLike => 'Lubię to';
+
+  @override
+  String get yYouReposted => 'Udostępniłeś';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name udostępnia';
+  }
+
+  @override
+  String get yTagPress => 'Prasa';
+
+  @override
+  String get yFullTime => 'Koniec meczu';
+
+  @override
+  String get yAgoToday => 'Dziś';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count d.';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count tyg.';
+  }
+
+  @override
+  String get yThreadReplies => 'Odpowiedzi';
 }

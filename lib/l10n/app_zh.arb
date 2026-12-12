@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "其他球队：按排名参加预选赛小组（6个小组，每组4队，主客场）；最弱小的球队没有名额",
   "ncNaRouteInNow": "按目前形势进入{cup} {year}",
   "ncNaRouteTable": "名额由此积分表决定：联赛级别、小组名次、积分。不加赛",
-  "ncNaRouteHosts": "东道主：自动获得资格"
+  "ncNaRouteHosts": "东道主：自动获得资格",
+  "yActionReply": "回复",
+  "yActionRepost": "转发",
+  "yActionLike": "点赞",
+  "yYouReposted": "你转发了",
+  "yAccountReposted": "{name} 转发了",
+  "yTagPress": "媒体",
+  "yFullTime": "全场结束",
+  "yAgoToday": "今天",
+  "yAgoDays": "{count}天",
+  "yAgoWeeks": "{count}周",
+  "yThreadReplies": "回复"
 }

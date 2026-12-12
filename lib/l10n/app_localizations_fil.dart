@@ -23049,4 +23049,43 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Mga host: pasok na agad';
+
+  @override
+  String get yActionReply => 'Sumagot';
+
+  @override
+  String get yActionRepost => 'I-repost';
+
+  @override
+  String get yActionLike => 'Gusto';
+
+  @override
+  String get yYouReposted => 'Nag-repost ka';
+
+  @override
+  String yAccountReposted(String name) {
+    return 'Nag-repost si $name';
+  }
+
+  @override
+  String get yTagPress => 'Press';
+
+  @override
+  String get yFullTime => 'Tapos na';
+
+  @override
+  String get yAgoToday => 'Ngayon';
+
+  @override
+  String yAgoDays(int count) {
+    return '${count}a';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '${count}l';
+  }
+
+  @override
+  String get yThreadReplies => 'Mga sagot';
 }

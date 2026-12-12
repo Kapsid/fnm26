@@ -58,8 +58,12 @@ class YProfileSheet extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.primary),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: Text(l.yTitle, style: AppTypography.titleMedium),
+        title: Text(
+          l.yTitle,
+          style: AppTypography.titleMedium.copyWith(color: AppColors.ySilver),
+        ),
         centerTitle: true,
+        bottom: yWordmarkRule,
       ),
       body: YProfileView(
         persona: persona,
@@ -67,7 +71,8 @@ class YProfileSheet extends StatelessWidget {
         // The post still opens its conversation, on a page of its own.
         onPostTap: (p) => Navigator.of(context).push(
           MaterialPageRoute<void>(
-            builder: (_) => YPostDetail(post: p, all: all),
+            builder: (_) =>
+                YEngagementScope.carry(context, YPostDetail(post: p, all: all)),
           ),
         ),
       ),

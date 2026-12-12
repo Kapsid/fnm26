@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "البقية: مجموعات تصفيات حسب التصنيف (6 مجموعات من 4، ذهاباً وإياباً)؛ أصغر المنتخبات بلا مكان",
   "ncNaRouteInNow": "في {cup} {year} حتى الآن",
   "ncNaRouteTable": "المراكز يحددها هذا الجدول: الدوري، الترتيب في المجموعة، النقاط. بلا مباريات إضافية",
-  "ncNaRouteHosts": "المستضيفون: بحكم الاستضافة"
+  "ncNaRouteHosts": "المستضيفون: بحكم الاستضافة",
+  "yActionReply": "رد",
+  "yActionRepost": "إعادة نشر",
+  "yActionLike": "إعجاب",
+  "yYouReposted": "أعدت النشر",
+  "yAccountReposted": "أعاد {name} النشر",
+  "yTagPress": "صحافة",
+  "yFullTime": "نهاية المباراة",
+  "yAgoToday": "اليوم",
+  "yAgoDays": "{count} ي",
+  "yAgoWeeks": "{count} أ",
+  "yThreadReplies": "الردود"
 }

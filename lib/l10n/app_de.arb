@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Die anderen: Qualifikationsgruppen nach Rangliste (6 Gruppen zu 4, Hin- und Rückspiel); die kleinsten Teams haben keinen Platz",
   "ncNaRouteInNow": "Beim {cup} {year} nach aktuellem Stand",
   "ncNaRouteTable": "Plätze nach dieser Tabelle: Liga, Gruppenplatz, Punkte. Keine zusätzlichen Spiele",
-  "ncNaRouteHosts": "Gastgeber: automatisch dabei"
+  "ncNaRouteHosts": "Gastgeber: automatisch dabei",
+  "yActionReply": "Antworten",
+  "yActionRepost": "Teilen",
+  "yActionLike": "Gefällt mir",
+  "yYouReposted": "Du hast geteilt",
+  "yAccountReposted": "{name} hat geteilt",
+  "yTagPress": "Presse",
+  "yFullTime": "Abpfiff",
+  "yAgoToday": "Heute",
+  "yAgoDays": "{count} T.",
+  "yAgoWeeks": "{count} W.",
+  "yThreadReplies": "Antworten"
 }

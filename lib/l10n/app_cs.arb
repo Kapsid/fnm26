@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Ostatní: kvalifikační skupiny podle žebříčku (6 skupin po 4, doma a venku); nejmenší týmy nemají místo",
   "ncNaRouteInNow": "Na {cup} {year} podle současného stavu",
   "ncNaRouteTable": "Místa rozhoduje tato tabulka: liga, pořadí ve skupině, body. Žádné zápasy navíc",
-  "ncNaRouteHosts": "Pořadatelé: automaticky"
+  "ncNaRouteHosts": "Pořadatelé: automaticky",
+  "yActionReply": "Odpovědět",
+  "yActionRepost": "Sdílet dál",
+  "yActionLike": "To se mi líbí",
+  "yYouReposted": "Sdílel jsi dál",
+  "yAccountReposted": "{name} sdílí dál",
+  "yTagPress": "Média",
+  "yFullTime": "Konec zápasu",
+  "yAgoToday": "Dnes",
+  "yAgoDays": "{count} d",
+  "yAgoWeeks": "{count} t",
+  "yThreadReplies": "Odpovědi"
 }

@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "A többiek: selejtezőcsoportok rangsor szerint (6 négyes csoport, oda-vissza); a legkisebb csapatoknak nincs hely",
   "ncNaRouteInNow": "A {cup} {year} tornán a jelenlegi állás szerint",
   "ncNaRouteTable": "A helyeket ez a tabella dönti el: liga, csoporthelyezés, pontok. Nincs külön mérkőzés",
-  "ncNaRouteHosts": "Rendezők: automatikusan"
+  "ncNaRouteHosts": "Rendezők: automatikusan",
+  "yActionReply": "Válasz",
+  "yActionRepost": "Megosztás",
+  "yActionLike": "Tetszik",
+  "yYouReposted": "Megosztottad",
+  "yAccountReposted": "{name} megosztotta",
+  "yTagPress": "Sajtó",
+  "yFullTime": "Vége",
+  "yAgoToday": "Ma",
+  "yAgoDays": "{count} n",
+  "yAgoWeeks": "{count} h",
+  "yThreadReplies": "Válaszok"
 }

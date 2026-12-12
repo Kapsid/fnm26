@@ -23119,4 +23119,43 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Paesi ospitanti: qualificati di diritto';
+
+  @override
+  String get yActionReply => 'Rispondi';
+
+  @override
+  String get yActionRepost => 'Ripubblica';
+
+  @override
+  String get yActionLike => 'Mi piace';
+
+  @override
+  String get yYouReposted => 'Hai ripubblicato';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name ha ripubblicato';
+  }
+
+  @override
+  String get yTagPress => 'Stampa';
+
+  @override
+  String get yFullTime => 'Finale';
+
+  @override
+  String get yAgoToday => 'Oggi';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count g';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count sett.';
+  }
+
+  @override
+  String get yThreadReplies => 'Risposte';
 }

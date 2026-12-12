@@ -22951,4 +22951,43 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Rendezők: automatikusan';
+
+  @override
+  String get yActionReply => 'Válasz';
+
+  @override
+  String get yActionRepost => 'Megosztás';
+
+  @override
+  String get yActionLike => 'Tetszik';
+
+  @override
+  String get yYouReposted => 'Megosztottad';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name megosztotta';
+  }
+
+  @override
+  String get yTagPress => 'Sajtó';
+
+  @override
+  String get yFullTime => 'Vége';
+
+  @override
+  String get yAgoToday => 'Ma';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count n';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count h';
+  }
+
+  @override
+  String get yThreadReplies => 'Válaszok';
 }

@@ -22193,4 +22193,43 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => '东道主：自动获得资格';
+
+  @override
+  String get yActionReply => '回复';
+
+  @override
+  String get yActionRepost => '转发';
+
+  @override
+  String get yActionLike => '点赞';
+
+  @override
+  String get yYouReposted => '你转发了';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name 转发了';
+  }
+
+  @override
+  String get yTagPress => '媒体';
+
+  @override
+  String get yFullTime => '全场结束';
+
+  @override
+  String get yAgoToday => '今天';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count天';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count周';
+  }
+
+  @override
+  String get yThreadReplies => '回复';
 }

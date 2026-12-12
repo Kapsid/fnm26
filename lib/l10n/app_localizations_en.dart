@@ -23042,4 +23042,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Hosts: in by right';
+
+  @override
+  String get yActionReply => 'Reply';
+
+  @override
+  String get yActionRepost => 'Repost';
+
+  @override
+  String get yActionLike => 'Like';
+
+  @override
+  String get yYouReposted => 'You reposted';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name reposted';
+  }
+
+  @override
+  String get yTagPress => 'Press';
+
+  @override
+  String get yFullTime => 'Full time';
+
+  @override
+  String get yAgoToday => 'Today';
+
+  @override
+  String yAgoDays(int count) {
+    return '${count}d';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '${count}w';
+  }
+
+  @override
+  String get yThreadReplies => 'Replies';
 }

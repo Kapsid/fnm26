@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Pozostali: grupy kwalifikacyjne według rankingu (6 grup po 4, mecz i rewanż); najmniejsze reprezentacje nie mają miejsca",
   "ncNaRouteInNow": "W {cup} {year} według obecnej sytuacji",
   "ncNaRouteTable": "Miejsca rozstrzyga ta tabela: liga, miejsce w grupie, punkty. Bez dodatkowych meczów",
-  "ncNaRouteHosts": "Gospodarze: z urzędu"
+  "ncNaRouteHosts": "Gospodarze: z urzędu",
+  "yActionReply": "Odpowiedz",
+  "yActionRepost": "Udostępnij",
+  "yActionLike": "Lubię to",
+  "yYouReposted": "Udostępniłeś",
+  "yAccountReposted": "{name} udostępnia",
+  "yTagPress": "Prasa",
+  "yFullTime": "Koniec meczu",
+  "yAgoToday": "Dziś",
+  "yAgoDays": "{count} d.",
+  "yAgoWeeks": "{count} tyg.",
+  "yThreadReplies": "Odpowiedzi"
 }

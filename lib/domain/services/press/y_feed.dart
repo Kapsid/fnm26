@@ -3066,6 +3066,83 @@ abstract final class YFeed {
     ];
   }
 
+  /// The voices that answer a post when its thread is opened, in the order
+  /// they are dealt (see [threadFor]).
+  static const List<YVoice> threadVoices = [
+    YVoice.fan,
+    YVoice.pundit,
+    YVoice.neutral,
+    YVoice.fan,
+    YVoice.expro,
+    YVoice.meme,
+    YVoice.rival,
+  ];
+
+  /// The replies a thread shows under [head] when it is opened: three to
+  /// five answers from the cast ([threadVoices]), and some of them answered
+  /// once more, one level down. Never part of the feed itself, so they move
+  /// no count, trend or badge; worded by the head's mood like any reply (see
+  /// [repliesTo]) and drawn from its key and [seed], so the same post always
+  /// opens on the same conversation.
+  static List<({YPost post, int depth})> threadFor(
+    YPost head, {
+    required String nation,
+    required int seed,
+  }) {
+    final event = head.key.split('|').first;
+    final mood = head.template == YTemplate.reaction
+        ? (head.mood ?? YMood.shrug)
+        : moodOf(head.template);
+    final h = varietySeed('thread|${head.key}') ^ seed;
+    final count = 3 + h % 3;
+    final start = h % threadVoices.length;
+    final out = <({YPost post, int depth})>[];
+    YMood moodFor(YVoice voice, YMood m) => voice == YVoice.rival
+        ? YMood.smugness
+        : m == YMood.smugness
+        ? YMood.fury
+        : m;
+    for (var i = 0; i < count; i++) {
+      final voice = threadVoices[(start + i) % threadVoices.length];
+      final key = '$event|th$i';
+      final reply = _post(
+        voice: voice,
+        template: YTemplate.reaction,
+        args: const [],
+        date: head.date,
+        key: key,
+        nation: nation,
+        seed: seed,
+        replyTo: head.key,
+        mood: moodFor(voice, mood),
+        as: personaFor(voice, nation, seed, key),
+      );
+      if (reply.handle == head.handle) continue;
+      out.add((post: reply, depth: 0));
+      // Somebody answers the answer, now and then: the rival's gloating
+      // draws a home fan, anybody else draws the ex-pro or a fan.
+      if (varietySeed('nest|${reply.key}') % 3 != 0) continue;
+      final back = voice == YVoice.fan ? YVoice.expro : YVoice.fan;
+      final nestKey = '$event|th$i|n';
+      out.add((
+        post: _post(
+          voice: back,
+          template: YTemplate.reaction,
+          args: const [],
+          date: head.date,
+          key: nestKey,
+          nation: nation,
+          seed: seed,
+          replyTo: reply.key,
+          mood: voice == YVoice.rival ? YMood.fury : moodFor(back, mood),
+          as: personaFor(back, nation, seed, nestKey),
+        ),
+        depth: 1,
+      ));
+    }
+    return out;
+  }
+
   /// How a template reads to the room, for the replies it draws.
   static YMood moodOf(YTemplate template) => switch (template) {
     YTemplate.winUpset ||

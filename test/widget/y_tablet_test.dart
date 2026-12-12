@@ -84,6 +84,8 @@ void main() {
       final voices = tester.getRect(find.byKey(YScreen.voicesKey));
       expect(trending.left, greaterThan(timeline.right));
       expect(voices.top, greaterThan(trending.bottom));
+      // Every post in the timeline carries its replies, reposts and likes.
+      expect(_inFeed(find.byType(YActionRow)), findsWidgets);
       // The win heads trending; Ana heads the voices.
       expect(
         find.descendant(
@@ -121,6 +123,31 @@ void main() {
       'fx:1|fan',
     );
     expect(find.byKey(YScreen.trendingKey), findsNothing);
+    // The thread beside the feed answers its post, and a like there counts.
+    expect(
+      find.descendant(
+        of: find.byKey(YScreen.sideThreadKey),
+        matching: find.byKey(YPostThread.threadKey, skipOffstage: false),
+        skipOffstage: false,
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(
+      find
+          .descendant(
+            of: find.byKey(YScreen.sideThreadKey),
+            matching: find.byKey(YActionRow.likeKey),
+          )
+          .first,
+    );
+    await settle(tester);
+    expect(
+      find.descendant(
+        of: find.byKey(YScreen.sideThreadKey),
+        matching: find.byIcon(Icons.favorite),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(
       find
           .descendant(

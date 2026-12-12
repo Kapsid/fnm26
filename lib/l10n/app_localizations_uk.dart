@@ -23354,4 +23354,43 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Господарі: за правом';
+
+  @override
+  String get yActionReply => 'Відповісти';
+
+  @override
+  String get yActionRepost => 'Поширити';
+
+  @override
+  String get yActionLike => 'Подобається';
+
+  @override
+  String get yYouReposted => 'Ви поширили';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name поширює';
+  }
+
+  @override
+  String get yTagPress => 'Преса';
+
+  @override
+  String get yFullTime => 'Фінал';
+
+  @override
+  String get yAgoToday => 'Сьогодні';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count д';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count тиж.';
+  }
+
+  @override
+  String get yThreadReplies => 'Відповіді';
 }

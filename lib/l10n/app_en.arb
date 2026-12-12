@@ -35586,5 +35586,64 @@
   "ncNaRouteHosts": "Hosts: in by right",
   "@ncNaRouteHosts": {
     "description": "North American Nations Cup legend (blue stripe at the row's end): the championship's hosts are in by right."
+  },
+  "yActionReply": "Reply",
+  "@yActionReply": {
+    "description": "Y post action row: the reply count's label (read aloud; the row shows an icon and a number)."
+  },
+  "yActionRepost": "Repost",
+  "@yActionRepost": {
+    "description": "Y post action row: the repost button's label (read aloud)."
+  },
+  "yActionLike": "Like",
+  "@yActionLike": {
+    "description": "Y post action row: the like button's label (read aloud)."
+  },
+  "yYouReposted": "You reposted",
+  "@yYouReposted": {
+    "description": "Y feed: small header above a post the manager reposted."
+  },
+  "yAccountReposted": "{name} reposted",
+  "@yAccountReposted": {
+    "description": "Y feed: small header above a post another account reposted into the feed. {name} is that account's display name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "yTagPress": "Press",
+  "@yTagPress": {
+    "description": "Y feed: small tag beside a press or statistics desk account's name, shown in capitals."
+  },
+  "yFullTime": "Full time",
+  "@yFullTime": {
+    "description": "Y feed: label on the small result card under a post (the match is over), shown in capitals."
+  },
+  "yAgoToday": "Today",
+  "@yAgoToday": {
+    "description": "Y feed: when a post was written, if it is the current in-game day. Very short."
+  },
+  "yAgoDays": "{count}d",
+  "@yAgoDays": {
+    "description": "Y feed: how many in-game days ago a post was written, as a very short unit (English 3d).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yAgoWeeks": "{count}w",
+  "@yAgoWeeks": {
+    "description": "Y feed: how many in-game weeks ago a post was written, as a very short unit (English 2w).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yThreadReplies": "Replies",
+  "@yThreadReplies": {
+    "description": "Y post page: heading above the replies to a post, shown in capitals."
   }
 }

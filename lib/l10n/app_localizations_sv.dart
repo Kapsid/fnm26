@@ -23002,4 +23002,43 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Värdländer: med automatiskt';
+
+  @override
+  String get yActionReply => 'Svara';
+
+  @override
+  String get yActionRepost => 'Dela igen';
+
+  @override
+  String get yActionLike => 'Gilla';
+
+  @override
+  String get yYouReposted => 'Du delade igen';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name delade igen';
+  }
+
+  @override
+  String get yTagPress => 'Press';
+
+  @override
+  String get yFullTime => 'Slut';
+
+  @override
+  String get yAgoToday => 'Idag';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count d';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count v';
+  }
+
+  @override
+  String get yThreadReplies => 'Svar';
 }

@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Остальные: отборочные группы по рейтингу (6 групп по 4, дома и в гостях); у самых слабых сборных места нет",
   "ncNaRouteInNow": "На {cup} {year} на данный момент",
   "ncNaRouteTable": "Места определяет эта таблица: лига, место в группе, очки. Без дополнительных матчей",
-  "ncNaRouteHosts": "Хозяева: по праву"
+  "ncNaRouteHosts": "Хозяева: по праву",
+  "yActionReply": "Ответить",
+  "yActionRepost": "Поделиться",
+  "yActionLike": "Нравится",
+  "yYouReposted": "Вы поделились",
+  "yAccountReposted": "{name} делится",
+  "yTagPress": "Пресса",
+  "yFullTime": "Финал",
+  "yAgoToday": "Сегодня",
+  "yAgoDays": "{count} д",
+  "yAgoWeeks": "{count} нед.",
+  "yThreadReplies": "Ответы"
 }

@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Οι υπόλοιποι: προκριματικοί όμιλοι βάσει κατάταξης (6 όμιλοι των 4, εντός και εκτός); οι μικρότερες ομάδες δεν έχουν θέση",
   "ncNaRouteInNow": "Στο {cup} {year} με τα τωρινά δεδομένα",
   "ncNaRouteTable": "Θέσεις βάσει αυτού του πίνακα: λίγκα, θέση στον όμιλο, βαθμοί. Χωρίς επιπλέον αγώνες",
-  "ncNaRouteHosts": "Διοργανωτές: δικαιωματικά"
+  "ncNaRouteHosts": "Διοργανωτές: δικαιωματικά",
+  "yActionReply": "Απάντηση",
+  "yActionRepost": "Αναδημοσίευση",
+  "yActionLike": "Μου αρέσει",
+  "yYouReposted": "Αναδημοσίευσες",
+  "yAccountReposted": "{name}: αναδημοσίευση",
+  "yTagPress": "Τύπος",
+  "yFullTime": "Τελικό",
+  "yAgoToday": "Σήμερα",
+  "yAgoDays": "{count} ημ.",
+  "yAgoWeeks": "{count} εβδ.",
+  "yThreadReplies": "Απαντήσεις"
 }

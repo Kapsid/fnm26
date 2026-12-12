@@ -23208,4 +23208,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Pays hôtes : qualifiés d’office';
+
+  @override
+  String get yActionReply => 'Répondre';
+
+  @override
+  String get yActionRepost => 'Republier';
+
+  @override
+  String get yActionLike => 'J’aime';
+
+  @override
+  String get yYouReposted => 'Vous avez republié';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name a republié';
+  }
+
+  @override
+  String get yTagPress => 'Presse';
+
+  @override
+  String get yFullTime => 'Fin du match';
+
+  @override
+  String get yAgoToday => 'Aujourd’hui';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count j';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count sem.';
+  }
+
+  @override
+  String get yThreadReplies => 'Réponses';
 }

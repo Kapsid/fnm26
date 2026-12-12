@@ -22206,4 +22206,43 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => '開催国：自動出場';
+
+  @override
+  String get yActionReply => '返信';
+
+  @override
+  String get yActionRepost => '再投稿';
+
+  @override
+  String get yActionLike => 'いいね';
+
+  @override
+  String get yYouReposted => '再投稿しました';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$nameさんが再投稿';
+  }
+
+  @override
+  String get yTagPress => '報道';
+
+  @override
+  String get yFullTime => '試合終了';
+
+  @override
+  String get yAgoToday => '今日';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count日';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count週';
+  }
+
+  @override
+  String get yThreadReplies => '返信';
 }

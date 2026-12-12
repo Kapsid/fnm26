@@ -22916,4 +22916,43 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Ev sahipleri: doğrudan';
+
+  @override
+  String get yActionReply => 'Yanıtla';
+
+  @override
+  String get yActionRepost => 'Yeniden paylaş';
+
+  @override
+  String get yActionLike => 'Beğen';
+
+  @override
+  String get yYouReposted => 'Yeniden paylaştın';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name yeniden paylaştı';
+  }
+
+  @override
+  String get yTagPress => 'Basın';
+
+  @override
+  String get yFullTime => 'Maç sonu';
+
+  @override
+  String get yAgoToday => 'Bugün';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count g';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count h';
+  }
+
+  @override
+  String get yThreadReplies => 'Yanıtlar';
 }

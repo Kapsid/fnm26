@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Les autres : groupes de qualification selon le classement (6 groupes de 4, aller-retour) ; les plus petites sélections n’ont pas de place",
   "ncNaRouteInNow": "À la {cup} {year} en l’état actuel",
   "ncNaRouteTable": "Places décidées par ce classement : ligue, rang dans le groupe, points. Aucun match en plus",
-  "ncNaRouteHosts": "Pays hôtes : qualifiés d’office"
+  "ncNaRouteHosts": "Pays hôtes : qualifiés d’office",
+  "yActionReply": "Répondre",
+  "yActionRepost": "Republier",
+  "yActionLike": "J’aime",
+  "yYouReposted": "Vous avez republié",
+  "yAccountReposted": "{name} a republié",
+  "yTagPress": "Presse",
+  "yFullTime": "Fin du match",
+  "yAgoToday": "Aujourd’hui",
+  "yAgoDays": "{count} j",
+  "yAgoWeeks": "{count} sem.",
+  "yThreadReplies": "Réponses"
 }

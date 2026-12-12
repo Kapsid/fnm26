@@ -23396,4 +23396,43 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Pořadatelé: automaticky';
+
+  @override
+  String get yActionReply => 'Odpovědět';
+
+  @override
+  String get yActionRepost => 'Sdílet dál';
+
+  @override
+  String get yActionLike => 'To se mi líbí';
+
+  @override
+  String get yYouReposted => 'Sdílel jsi dál';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name sdílí dál';
+  }
+
+  @override
+  String get yTagPress => 'Média';
+
+  @override
+  String get yFullTime => 'Konec zápasu';
+
+  @override
+  String get yAgoToday => 'Dnes';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count d';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count t';
+  }
+
+  @override
+  String get yThreadReplies => 'Odpovědi';
 }

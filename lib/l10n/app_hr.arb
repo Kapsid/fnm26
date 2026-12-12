@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Ostali: kvalifikacijske skupine prema rang-listi (6 skupina po 4, kod kuće i u gostima); najmanje reprezentacije nemaju mjesto",
   "ncNaRouteInNow": "Na {cup} {year} prema trenutačnom stanju",
   "ncNaRouteTable": "Mjesta određuje ova tablica: liga, plasman u skupini, bodovi. Bez dodatnih utakmica",
-  "ncNaRouteHosts": "Domaćini: izravno"
+  "ncNaRouteHosts": "Domaćini: izravno",
+  "yActionReply": "Odgovori",
+  "yActionRepost": "Podijeli dalje",
+  "yActionLike": "Sviđa mi se",
+  "yYouReposted": "Podijelio si dalje",
+  "yAccountReposted": "{name} dijeli dalje",
+  "yTagPress": "Mediji",
+  "yFullTime": "Kraj",
+  "yAgoToday": "Danas",
+  "yAgoDays": "{count} d",
+  "yAgoWeeks": "{count} tj.",
+  "yThreadReplies": "Odgovori"
 }

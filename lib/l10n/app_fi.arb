@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Muut: karsintalohkot rankingin mukaan (6 neljän joukkueen lohkoa, koti ja vieras); pienimmille joukkueille ei ole paikkaa",
   "ncNaRouteInNow": "Mukana {cup} {year} -turnauksessa tämänhetkisen tilanteen mukaan",
   "ncNaRouteTable": "Paikat ratkaisee tämä taulukko: liiga, lohkosijoitus, pisteet. Ei ylimääräisiä otteluita",
-  "ncNaRouteHosts": "Isännät: mukana automaattisesti"
+  "ncNaRouteHosts": "Isännät: mukana automaattisesti",
+  "yActionReply": "Vastaa",
+  "yActionRepost": "Jaa uudelleen",
+  "yActionLike": "Tykkää",
+  "yYouReposted": "Jaoit uudelleen",
+  "yAccountReposted": "{name} jakoi uudelleen",
+  "yTagPress": "Media",
+  "yFullTime": "Loppu",
+  "yAgoToday": "Tänään",
+  "yAgoDays": "{count} pv",
+  "yAgoWeeks": "{count} vk",
+  "yThreadReplies": "Vastaukset"
 }

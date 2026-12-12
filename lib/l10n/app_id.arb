@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Lainnya: grup kualifikasi menurut peringkat (6 grup berisi 4, kandang dan tandang); tim terkecil tidak mendapat tempat",
   "ncNaRouteInNow": "Di {cup} {year} untuk saat ini",
   "ncNaRouteTable": "Tempat ditentukan tabel ini: liga, posisi grup, poin. Tanpa laga tambahan",
-  "ncNaRouteHosts": "Tuan rumah: otomatis lolos"
+  "ncNaRouteHosts": "Tuan rumah: otomatis lolos",
+  "yActionReply": "Balas",
+  "yActionRepost": "Bagikan ulang",
+  "yActionLike": "Suka",
+  "yYouReposted": "Kamu membagikan ulang",
+  "yAccountReposted": "{name} membagikan ulang",
+  "yTagPress": "Pers",
+  "yFullTime": "Selesai",
+  "yAgoToday": "Hari ini",
+  "yAgoDays": "{count} h",
+  "yAgoWeeks": "{count} mg",
+  "yThreadReplies": "Balasan"
 }

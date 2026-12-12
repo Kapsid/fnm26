@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Останалите: квалификационни групи по ранглиста (6 групи по 4, у дома и като гост); най-малките отбори нямат място",
   "ncNaRouteInNow": "На {cup} {year} към момента",
   "ncNaRouteTable": "Местата се решават от тази таблица: лига, място в групата, точки. Без допълнителни мачове",
-  "ncNaRouteHosts": "Домакини: по право"
+  "ncNaRouteHosts": "Домакини: по право",
+  "yActionReply": "Отговор",
+  "yActionRepost": "Споделяне",
+  "yActionLike": "Харесване",
+  "yYouReposted": "Сподели",
+  "yAccountReposted": "{name} сподели",
+  "yTagPress": "Преса",
+  "yFullTime": "Край",
+  "yAgoToday": "Днес",
+  "yAgoDays": "{count} д",
+  "yAgoWeeks": "{count} седм.",
+  "yThreadReplies": "Отговори"
 }

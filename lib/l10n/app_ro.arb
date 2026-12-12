@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Celelalte: grupe de calificare după clasament (6 grupe de câte 4, tur și retur); cele mai mici echipe nu au loc",
   "ncNaRouteInNow": "La {cup} {year} în acest moment",
   "ncNaRouteTable": "Locuri decise de acest clasament: ligă, locul în grupă, puncte. Fără meciuri în plus",
-  "ncNaRouteHosts": "Gazde: calificate de drept"
+  "ncNaRouteHosts": "Gazde: calificate de drept",
+  "yActionReply": "Răspunde",
+  "yActionRepost": "Repostează",
+  "yActionLike": "Îmi place",
+  "yYouReposted": "Ai repostat",
+  "yAccountReposted": "{name} a repostat",
+  "yTagPress": "Presă",
+  "yFullTime": "Final",
+  "yAgoToday": "Azi",
+  "yAgoDays": "{count} z",
+  "yAgoWeeks": "{count} săpt.",
+  "yThreadReplies": "Răspunsuri"
 }

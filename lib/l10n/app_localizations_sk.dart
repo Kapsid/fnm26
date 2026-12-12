@@ -23437,4 +23437,43 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Usporiadatelia: automaticky';
+
+  @override
+  String get yActionReply => 'Odpovedať';
+
+  @override
+  String get yActionRepost => 'Zdieľať ďalej';
+
+  @override
+  String get yActionLike => 'Páči sa mi';
+
+  @override
+  String get yYouReposted => 'Zdieľal si ďalej';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name zdieľa ďalej';
+  }
+
+  @override
+  String get yTagPress => 'Médiá';
+
+  @override
+  String get yFullTime => 'Koniec zápasu';
+
+  @override
+  String get yAgoToday => 'Dnes';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count d';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count t';
+  }
+
+  @override
+  String get yThreadReplies => 'Odpovede';
 }

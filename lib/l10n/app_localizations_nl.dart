@@ -23117,4 +23117,43 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get ncNaRouteHosts => 'Gastlanden: automatisch geplaatst';
+
+  @override
+  String get yActionReply => 'Reageren';
+
+  @override
+  String get yActionRepost => 'Delen';
+
+  @override
+  String get yActionLike => 'Vind ik leuk';
+
+  @override
+  String get yYouReposted => 'Je hebt gedeeld';
+
+  @override
+  String yAccountReposted(String name) {
+    return '$name deelde';
+  }
+
+  @override
+  String get yTagPress => 'Pers';
+
+  @override
+  String get yFullTime => 'Einde';
+
+  @override
+  String get yAgoToday => 'Vandaag';
+
+  @override
+  String yAgoDays(int count) {
+    return '$count d';
+  }
+
+  @override
+  String yAgoWeeks(int count) {
+    return '$count w';
+  }
+
+  @override
+  String get yThreadReplies => 'Reacties';
 }

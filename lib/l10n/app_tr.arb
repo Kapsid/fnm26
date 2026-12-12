@@ -5809,5 +5809,16 @@
   "ncNaRouteOthers": "Diğerleri: sıralamaya göre eleme grupları (4'erli 6 grup, iç ve dış saha); en küçük takımlara yer yok",
   "ncNaRouteInNow": "Şu anki duruma göre {cup} {year} turnuvasında",
   "ncNaRouteTable": "Yerleri bu tablo belirler: lig, grup sırası, puan. Ek maç yok",
-  "ncNaRouteHosts": "Ev sahipleri: doğrudan"
+  "ncNaRouteHosts": "Ev sahipleri: doğrudan",
+  "yActionReply": "Yanıtla",
+  "yActionRepost": "Yeniden paylaş",
+  "yActionLike": "Beğen",
+  "yYouReposted": "Yeniden paylaştın",
+  "yAccountReposted": "{name} yeniden paylaştı",
+  "yTagPress": "Basın",
+  "yFullTime": "Maç sonu",
+  "yAgoToday": "Bugün",
+  "yAgoDays": "{count} g",
+  "yAgoWeeks": "{count} h",
+  "yThreadReplies": "Yanıtlar"
 }

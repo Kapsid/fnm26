@@ -13,10 +13,13 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
+import 'package:fnm/domain/services/press/fan_mood.dart';
 import 'package:fnm/domain/services/press/persona.dart';
+import 'package:fnm/domain/services/press/y_engagement.dart';
 import 'package:fnm/domain/services/press/y_feed.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart';
+import 'package:fnm/features/y/y_engagement_providers.dart';
 import 'package:fnm/features/y/y_post_detail.dart';
 import 'package:fnm/features/y/y_profile_sheet.dart';
 import 'package:fnm/features/y/y_providers.dart';
@@ -25,7 +28,9 @@ import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
+part 'y_post_parts.dart';
 part 'y_tablet_layout.dart';
 
 /// A youth side as a youth title post stores it (`u21` or `u19`).
@@ -1017,14 +1022,29 @@ class _YScreenState extends ConsumerState<YScreen> {
       unawaited(ref.read(yReadServiceProvider).markRead(careerId));
     }
     if (TabletShellScope.isActive(context)) {
-      return _YTabletLayout(
-        feedAsync: async,
-        onBack: () => context.canPop()
-            ? context.pop()
-            : context.go('${Routes.hub}?careerId=$careerId'),
+      return YEngagementScope(
+        careerId: careerId,
+        child: _YTabletLayout(
+          feedAsync: async,
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go('${Routes.hub}?careerId=$careerId'),
+        ),
       );
     }
 
+    return YEngagementScope(
+      careerId: careerId,
+      child: _phone(context, l, async),
+    );
+  }
+
+  Widget _phone(
+    BuildContext context,
+    AppLocalizations l,
+    AsyncValue<YTimeline> async,
+  ) {
+    final careerId = widget.careerId;
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -1033,8 +1053,12 @@ class _YScreenState extends ConsumerState<YScreen> {
               ? context.pop()
               : context.go('${Routes.hub}?careerId=$careerId'),
         ),
-        title: Text(l.yTitle, style: AppTypography.titleMedium),
+        title: Text(
+          l.yTitle,
+          style: AppTypography.titleMedium.copyWith(color: AppColors.ySilver),
+        ),
         centerTitle: true,
+        bottom: yWordmarkRule,
       ),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -1085,6 +1109,17 @@ class YFeedList extends StatelessWidget {
   Widget build(BuildContext context) {
     final posts = feed.posts;
     final seam = feed.reserveFrom;
+    // Who reposted what, what quotes what and which post carries its match's
+    // card: only under a career's scope, whose cast and results they need.
+    final data = YEngagementData.maybeOf(context);
+    final decor = data == null
+        ? const <String, YDecor>{}
+        : YEngagement.decorate(
+            posts,
+            nation: data.nation,
+            seed: data.seed,
+            matches: data.results.keys.toSet(),
+          );
     // One extra row for the heading, and only when there is a reserve to head.
     // A feed short enough to fit inside the recency window draws no heading at
     // all rather than an empty one.
@@ -1099,8 +1134,19 @@ class YFeedList extends StatelessWidget {
         if (seam != null && row == seam) return const _YEarlierHeading();
         // Everything below the heading has shifted down by its row.
         final i = seam != null && row > seam ? row - 1 : row;
+        void open(YPost p) => onOpenPost != null
+            ? onOpenPost!(p)
+            : Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => YEngagementScope.carry(
+                    context,
+                    YPostDetail(post: p, all: posts),
+                  ),
+                ),
+              );
         return YPostTile(
           post: posts[i],
+          decor: decor[posts[i].key],
           // A rule ABOVE each new conversation, and none inside one: a post
           // and its replies are one thing being talked about, and a line
           // through the middle of them read as unrelated posts. The heading
@@ -1108,20 +1154,17 @@ class YFeedList extends StatelessWidget {
           topRule: i > 0 && posts[i].replyTo == null && row != (seam ?? -1) + 1,
           // A post is the start of a conversation, not a dead line of text:
           // opening it shows everyone who said something about the same match.
-          onTap: () => onOpenPost != null
-              ? onOpenPost!(posts[i])
-              : Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => YPostDetail(post: posts[i], all: posts),
-                  ),
-                ),
+          onTap: () => open(posts[i]),
           onAccountTap: () => onOpenAccount != null
               ? onOpenAccount!(posts[i])
               : Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => YProfileSheet(
-                      persona: YFeed.personaOf(posts[i]),
-                      all: posts,
+                    builder: (_) => YEngagementScope.carry(
+                      context,
+                      YProfileSheet(
+                        persona: YFeed.personaOf(posts[i]),
+                        all: posts,
+                      ),
                     ),
                   ),
                 ),
@@ -1187,11 +1230,25 @@ class YPostTile extends StatelessWidget {
     this.onTap,
     this.onAccountTap,
     this.topRule = false,
+    this.decor,
+    this.level,
+    this.actions = true,
     super.key,
   });
 
   final YPost post;
   final VoidCallback? onTap;
+
+  /// Who reposted it, what it quotes, whether its match's card hangs under
+  /// it (see [YEngagement.decorate]).
+  final YDecor? decor;
+
+  /// How far it is stepped in: 0 for a post of its own, 1 for a reply, 2 for
+  /// a reply to a reply. Null reads it off [YPost.replyTo].
+  final int? level;
+
+  /// Whether the reply, repost and like row is drawn under it.
+  final bool actions;
 
   /// Tapping the avatar or the name opens whoever wrote this, rather than
   /// what they wrote. Null leaves the account inert, which is what the
@@ -1232,7 +1289,9 @@ class YPostTile extends StatelessWidget {
   /// Whether this post answers another one, in which case it is drawn stepped
   /// in under it rather than as a story of its own — the thread has to LOOK
   /// like a thread or the replies read as unrelated non-sequiturs.
-  bool get _isReply => post.replyTo != null;
+  bool get _isReply => _level > 0;
+
+  int get _level => level ?? (post.replyTo != null ? 1 : 0);
 
   /// The avatar. Smaller for a reply, which is what puts the parent visually
   /// above its answers without indenting the text off the screen.
@@ -1244,6 +1303,19 @@ class YPostTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final data = YEngagementData.maybeOf(context);
+    final youReposted = data?.marks.reposted.contains(post.key) ?? false;
+    final by = decor?.repostedBy;
+    final match = YEngagement.matchOf(post);
+    final card = decor?.resultCard ?? false
+        ? (match == null ? null : data?.results[match])
+        : null;
+    final quoted = decor?.quoted;
+    // The desks' tag, on a post of their own: a reply's row is too narrow
+    // to spare it, and the name would give way to its initial first.
+    final desk =
+        !_isReply &&
+        (post.voice == YVoice.breaking || post.voice == YVoice.stats);
     return DecoratedBox(
       decoration: BoxDecoration(
         border: Border(
@@ -1264,16 +1336,20 @@ class YPostTile extends StatelessWidget {
             // each draw their own segment, so a thread of three is one
             // unbroken line.
             if (_isReply)
-              const PositionedDirectional(
+              PositionedDirectional(
                 top: 0,
                 bottom: 0,
-                start: AppSpacing.marginMobile + _replyIndent / 2 - 1,
+                start:
+                    AppSpacing.marginMobile +
+                    (_level - 1) * _replyIndent +
+                    _replyIndent / 2 -
+                    1,
                 width: 2,
-                child: ColoredBox(color: AppColors.outlineVariant),
+                child: const ColoredBox(color: AppColors.outlineVariant),
               ),
             Padding(
               padding: EdgeInsetsDirectional.only(
-                start: AppSpacing.marginMobile + (_isReply ? _replyIndent : 0),
+                start: AppSpacing.marginMobile + _level * _replyIndent,
                 end: AppSpacing.marginMobile,
                 top: _isReply ? 6 : AppSpacing.sm,
                 bottom: _isReply ? 6 : AppSpacing.sm,
@@ -1302,6 +1378,10 @@ class YPostTile extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        if (youReposted)
+                          YRepostHeader(l.yYouReposted)
+                        else if (by != null)
+                          YRepostHeader(l.yAccountReposted(by.displayName)),
                         // Name, handle and date on ONE line, in that order —
                         // the date sat right-aligned at the far edge before,
                         // which put a column of dates down the side of the
@@ -1346,6 +1426,10 @@ class YPostTile extends StatelessWidget {
                                           style: _nameStyle,
                                         ),
                                       ),
+                                      if (desk) ...[
+                                        const SizedBox(width: AppSpacing.xs),
+                                        YAccountTag(l.yTagPress),
+                                      ],
                                       const SizedBox(width: AppSpacing.xs),
                                       Flexible(
                                         child: WholeText(
@@ -1353,8 +1437,7 @@ class YPostTile extends StatelessWidget {
                                           maxLines: 1,
                                           style: AppTypography.labelSmall
                                               .copyWith(
-                                                color:
-                                                    AppColors.onSurfaceVariant,
+                                                color: AppColors.ySilverMuted,
                                               ),
                                         ),
                                       ),
@@ -1364,10 +1447,10 @@ class YPostTile extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              ' · ${AppDate.dayMonthShortYear(context, post.date)}',
+                              ' · ${_when(context, data)}',
                               maxLines: 1,
                               style: AppTypography.labelSmall.copyWith(
-                                color: AppColors.onSurfaceVariant,
+                                color: AppColors.ySilverMuted,
                               ),
                             ),
                           ],
@@ -1377,6 +1460,9 @@ class YPostTile extends StatelessWidget {
                           yPostBody(l, post),
                           style: AppTypography.bodyMedium,
                         ),
+                        if (quoted != null) YQuoteCard(post: quoted),
+                        if (card != null) YResultCardView(card: card),
+                        if (actions) _actionRow(data),
                       ],
                     ),
                   ),
@@ -1386,6 +1472,35 @@ class YPostTile extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The action row under [YPostTile.post], read against [data] (no toggles
+/// without one).
+extension on YPostTile {
+  /// When it was posted: how long ago under a career's scope, else its date.
+  String _when(BuildContext context, YEngagementData? data) => data == null
+      ? AppDate.dayMonthShortYear(context, post.date)
+      : yAgo(context, post.date, data.asOf);
+
+  Widget _actionRow(YEngagementData? data) {
+    final thread = YFeed.threadFor(
+      post,
+      nation: data?.nation ?? '',
+      seed: data?.seed ?? 0,
+    ).length;
+    final counts =
+        data?.countsFor(post, threadReplies: thread) ??
+        YEngagement.countsFor(post, seed: 0, threadReplies: thread);
+    return YActionRow(
+      post: post,
+      counts: counts,
+      liked: data?.marks.liked.contains(post.key) ?? false,
+      reposted: data?.marks.reposted.contains(post.key) ?? false,
+      onReply: onTap,
+      onLike: data == null ? null : () => data.onLike(post),
+      onRepost: data == null ? null : () => data.onRepost(post),
     );
   }
 }
