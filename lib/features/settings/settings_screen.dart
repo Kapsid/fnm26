@@ -192,6 +192,8 @@ class SettingsScreen extends ConsumerWidget {
           SizedBox(height: AppSpacing.md),
           MatchViewCard(),
           SizedBox(height: AppSpacing.md),
+          _DrawStyleCard(),
+          SizedBox(height: AppSpacing.md),
           _FromDeveloperCard(),
           SizedBox(height: AppSpacing.md),
           _TourCard(),
@@ -587,6 +589,70 @@ class _TextSizeCard extends ConsumerWidget {
                     label: Text(label(t)),
                     selected: current == t,
                     onSelected: (_) => setTextSize(ref, t),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// How the finals draws are shown: the animated ceremony (balls drawn from
+/// a bowl) or the classic one.
+class _DrawStyleCard extends ConsumerWidget {
+  const _DrawStyleCard();
+
+  static const Key tileKey = Key('settings-draw-style-tile');
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final current = ref.watch(drawStyleProvider);
+    String label(DrawStyle s) => switch (s) {
+      DrawStyle.animated => l.settingsDrawStyleAnimated,
+      DrawStyle.classic => l.settingsDrawStyleClassic,
+    };
+    return AppCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ListTile(
+            key: tileKey,
+            leading: const Icon(
+              Icons.sports_soccer_rounded,
+              color: AppColors.primary,
+            ),
+            title: Text(
+              l.settingsDrawStyleTitle,
+              style: AppTypography.bodyMedium,
+            ),
+            subtitle: Text(
+              l.settingsDrawStyleBlurb,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              0,
+              AppSpacing.md,
+              AppSpacing.md,
+            ),
+            child: Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              children: [
+                for (final s in DrawStyle.values)
+                  ChoiceChip(
+                    key: Key('settings-draw-style-${s.name}'),
+                    label: Text(label(s)),
+                    selected: current == s,
+                    onSelected: (_) => setDrawStyle(ref, s),
                   ),
               ],
             ),

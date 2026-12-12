@@ -13,11 +13,7 @@ import '../helpers/seeded_save.dart';
 /// hand, which pauses the autoplay) and once skipped to the end, and the
 /// continental and Nations Cup draws (fake, a fresh save has none yet) once
 /// skipped.
-Future<void> _skip(WidgetTester tester) async {
-  await tester.tap(find.text(enL.tourSharedSkip));
-  await tester.pump();
-  await tester.pump(const Duration(milliseconds: 400));
-}
+Future<void> _skip(WidgetTester tester) => skipDraw(tester);
 
 void main() {
   testWidgets('qualifying_draw_phone', (tester) async {

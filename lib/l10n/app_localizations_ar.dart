@@ -432,6 +432,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsTextSizeLarger => 'أكبر';
 
   @override
+  String get settingsDrawStyleTitle => 'نمط القرعة';
+
+  @override
+  String get settingsDrawStyleBlurb => 'طريقة عرض قرعة النهائيات.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'متحرك';
+
+  @override
+  String get settingsDrawStyleClassic => 'كلاسيكي';
+
+  @override
   String get matchPreviewAllMeetings => 'كل المواجهات';
 
   @override

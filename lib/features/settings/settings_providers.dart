@@ -22,6 +22,7 @@ const String _kSoundHapticsKey = 'settings.soundHaptics';
 
 /// Prefs key for the chosen text size (the option's name; absent = normal).
 const String _kTextSizeKey = 'settings.textSize';
+const String _kDrawStyleKey = 'settings.drawStyle';
 
 /// Prefs key for the chosen UI language ('en', 'cs', 'fr', 'it', 'pl', 'es', 'de', 'pt', 'tr', 'nl', 'id', 'el', 'sv', 'nb', 'vi', 'bg', 'da', 'fi', 'hu', 'hr', 'uk', 'fil', 'hi', 'ja', 'ko', 'ro', 'th', 'ms', 'sr', 'ru', 'ar', 'sk', 'zh', 'fa', or absent = follow device).
 const String _kLocaleKey = 'settings.locale';
@@ -76,6 +77,23 @@ final soundHapticsEnabledProvider = StateProvider<bool>((ref) => true);
 /// The manager's chosen text size (default normal), applied app-wide on top of
 /// the phone's own text scale. Persisted; loaded at startup via [loadSettings].
 final textSizeProvider = StateProvider<TextSize>((ref) => TextSize.normal);
+
+/// How a finals draw is presented: the animated bowl-and-ball ceremony, or
+/// the classic one. Qualifying draws are always classic.
+enum DrawStyle {
+  animated,
+  classic;
+
+  /// The stored [name], or [animated] for anything else.
+  static DrawStyle fromName(String? name) => values.firstWhere(
+    (s) => s.name == name,
+    orElse: () => animated,
+  );
+}
+
+/// The manager's chosen [DrawStyle] (default animated). Persisted; loaded at
+/// startup via [loadSettings].
+final drawStyleProvider = StateProvider<DrawStyle>((ref) => DrawStyle.animated);
 
 /// The world New Game starts on unless the manager changes it for one
 /// career: a world pack's uuid (a uuid survives the pack's id changing, as
@@ -193,6 +211,17 @@ Future<void> loadSettings(WidgetRef ref) async {
   if (size != null) {
     ref.read(textSizeProvider.notifier).state = TextSize.fromName(size);
   }
+  final style = prefs.getString(_kDrawStyleKey);
+  if (style != null) {
+    ref.read(drawStyleProvider.notifier).state = DrawStyle.fromName(style);
+  }
+}
+
+/// Sets and persists the draw style.
+Future<void> setDrawStyle(WidgetRef ref, DrawStyle style) async {
+  ref.read(drawStyleProvider.notifier).state = style;
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString(_kDrawStyleKey, style.name);
 }
 
 /// Sets and persists the text size.

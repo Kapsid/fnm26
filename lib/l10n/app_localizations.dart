@@ -912,6 +912,30 @@ abstract class AppLocalizations {
   /// **'Larger'**
   String get settingsTextSizeLarger;
 
+  /// Settings: title of the choice of how finals draws (group draws of a finals tournament) are presented.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw style'**
+  String get settingsDrawStyleTitle;
+
+  /// Settings: line under the draw style title.
+  ///
+  /// In en, this message translates to:
+  /// **'How finals draws are shown.'**
+  String get settingsDrawStyleBlurb;
+
+  /// Draw style option: the animated draw, balls drawn from a bowl one by one.
+  ///
+  /// In en, this message translates to:
+  /// **'Animated'**
+  String get settingsDrawStyleAnimated;
+
+  /// Draw style option: the original, plainer draw ceremony.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get settingsDrawStyleClassic;
+
   /// Match preview: opens the list of every past meeting with this opponent. Sentence case on purpose, so it reads as something to tap rather than as a heading.
   ///
   /// In en, this message translates to:

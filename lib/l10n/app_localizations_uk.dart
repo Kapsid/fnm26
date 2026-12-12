@@ -446,6 +446,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsTextSizeLarger => 'Більший';
 
   @override
+  String get settingsDrawStyleTitle => 'Стиль жеребкування';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Як показуються жеребкування фінальних турнірів.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Анімований';
+
+  @override
+  String get settingsDrawStyleClassic => 'Класичний';
+
+  @override
   String get matchPreviewAllMeetings => 'Усі зустрічі';
 
   @override

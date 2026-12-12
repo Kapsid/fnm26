@@ -457,6 +457,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsTextSizeLarger => 'Plus grande';
 
   @override
+  String get settingsDrawStyleTitle => 'Style du tirage';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Comment les tirages des phases finales sont présentés.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animé';
+
+  @override
+  String get settingsDrawStyleClassic => 'Classique';
+
+  @override
   String get matchPreviewAllMeetings => 'Toutes les confrontations';
 
   @override

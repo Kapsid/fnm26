@@ -449,6 +449,19 @@ class AppLocalizationsMs extends AppLocalizations {
   String get settingsTextSizeLarger => 'Lebih besar';
 
   @override
+  String get settingsDrawStyleTitle => 'Gaya cabutan';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Cara cabutan kejohanan akhir dipaparkan.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animasi';
+
+  @override
+  String get settingsDrawStyleClassic => 'Klasik';
+
+  @override
   String get matchPreviewAllMeetings => 'Semua pertemuan';
 
   @override

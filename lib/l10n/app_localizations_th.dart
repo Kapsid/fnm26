@@ -437,6 +437,18 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsTextSizeLarger => 'ใหญ่ขึ้น';
 
   @override
+  String get settingsDrawStyleTitle => 'รูปแบบการจับสลาก';
+
+  @override
+  String get settingsDrawStyleBlurb => 'วิธีแสดงการจับสลากรอบสุดท้าย';
+
+  @override
+  String get settingsDrawStyleAnimated => 'แบบเคลื่อนไหว';
+
+  @override
+  String get settingsDrawStyleClassic => 'แบบคลาสสิก';
+
+  @override
   String get matchPreviewAllMeetings => 'การพบกันทั้งหมด';
 
   @override

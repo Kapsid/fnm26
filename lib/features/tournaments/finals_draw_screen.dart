@@ -9,8 +9,11 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/features/tournaments/draw_ceremony.dart';
+import 'package:fnm/features/tournaments/draw_theme.dart';
+import 'package:fnm/features/tournaments/finals_draw_ceremony.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart';
 import 'package:fnm/features/tournaments/wc_playoff_draw_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -76,7 +79,11 @@ class _FinalsDrawScreenState extends ConsumerState<FinalsDrawScreen> {
             return Center(child: Text(l.tourContDrawNotReady));
           }
           if (_drawing) {
-            final ceremony = DrawCeremony(
+            final ceremony = FinalsDrawCeremony(
+              theme: DrawTheme.world(
+                title: competitionLabel(l, 'World Championship'),
+                subtitle: l.tourContFinalsDraw,
+              ),
               groups: [
                 for (final g in data.draw.groups)
                   (name: g.name, nationIds: g.nationIds),

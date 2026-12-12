@@ -460,6 +460,19 @@ class AppLocalizationsEl extends AppLocalizations {
   String get settingsTextSizeLarger => 'Μεγαλύτερο';
 
   @override
+  String get settingsDrawStyleTitle => 'Στυλ κλήρωσης';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Πώς εμφανίζονται οι κληρώσεις των τελικών τουρνουά.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Κινούμενο';
+
+  @override
+  String get settingsDrawStyleClassic => 'Κλασικό';
+
+  @override
   String get matchPreviewAllMeetings => 'Όλες οι αναμετρήσεις';
 
   @override

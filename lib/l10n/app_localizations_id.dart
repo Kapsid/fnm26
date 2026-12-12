@@ -449,6 +449,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsTextSizeLarger => 'Lebih besar';
 
   @override
+  String get settingsDrawStyleTitle => 'Gaya undian';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Cara undian turnamen final ditampilkan.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animasi';
+
+  @override
+  String get settingsDrawStyleClassic => 'Klasik';
+
+  @override
   String get matchPreviewAllMeetings => 'Semua pertemuan';
 
   @override

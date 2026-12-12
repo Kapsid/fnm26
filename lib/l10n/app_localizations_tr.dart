@@ -445,6 +445,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsTextSizeLarger => 'Daha büyük';
 
   @override
+  String get settingsDrawStyleTitle => 'Kura stili';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Final turnuvası kuralarının nasıl gösterileceği.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animasyonlu';
+
+  @override
+  String get settingsDrawStyleClassic => 'Klasik';
+
+  @override
   String get matchPreviewAllMeetings => 'Tüm karşılaşmalar';
 
   @override

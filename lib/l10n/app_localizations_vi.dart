@@ -445,6 +445,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsTextSizeLarger => 'Lớn hơn';
 
   @override
+  String get settingsDrawStyleTitle => 'Kiểu bốc thăm';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Cách hiển thị lễ bốc thăm vòng chung kết.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Hoạt ảnh';
+
+  @override
+  String get settingsDrawStyleClassic => 'Cổ điển';
+
+  @override
   String get matchPreviewAllMeetings => 'Tất cả các lần gặp';
 
   @override

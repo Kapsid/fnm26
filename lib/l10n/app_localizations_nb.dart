@@ -449,6 +449,19 @@ class AppLocalizationsNb extends AppLocalizations {
   String get settingsTextSizeLarger => 'Større';
 
   @override
+  String get settingsDrawStyleTitle => 'Trekningsstil';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Hvordan trekninger til sluttspill vises.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animert';
+
+  @override
+  String get settingsDrawStyleClassic => 'Klassisk';
+
+  @override
   String get matchPreviewAllMeetings => 'Alle møter';
 
   @override

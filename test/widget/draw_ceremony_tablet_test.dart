@@ -7,6 +7,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/features/shell/tablet_shell.dart';
 import 'package:fnm/features/shell/tablet_sidebar.dart';
+import 'package:fnm/features/tournaments/animated_draw_ceremony.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/draw_ceremony.dart';
 import 'package:fnm/features/tournaments/nations_cup_draw_providers.dart';
@@ -26,10 +27,19 @@ Future<SeededSave> _qualifying(WidgetTester tester, Size size) async {
   return save;
 }
 
-Future<void> _skip(WidgetTester tester) async {
-  await tester.tap(find.text(enL.tourSharedSkip));
-  await tester.pump();
-  await tester.pump(const Duration(milliseconds: 400));
+Future<void> _skip(WidgetTester tester) => skipDraw(tester);
+
+/// The animated finals stage: full screen, the pot counters left of the
+/// groups.
+void _isAnimatedStage(WidgetTester tester) {
+  expect(tester.takeException(), isNull);
+  expect(find.byKey(AnimatedDrawCeremony.landscapeKey), findsOneWidget);
+  expect(find.byType(FullScreenPhoneFrame), findsNothing);
+  expect(find.byType(TabletSidebar), findsNothing);
+  expect(
+    tester.getCenter(find.byKey(AnimatedDrawCeremony.potKey(0))).dx,
+    lessThan(tester.getCenter(find.byKey(AnimatedDrawCeremony.groupKey(0))).dx),
+  );
 }
 
 /// The landscape stage: full screen (no shell, no phone frame), pots left of
@@ -60,7 +70,7 @@ void main() {
       _isStage(tester);
       await _skip(tester);
       expect(tester.takeException(), isNull);
-      expect(find.text(enL.tourSharedDrawComplete), findsOneWidget);
+      expect(drawCompleteText, findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     });
 
@@ -84,7 +94,7 @@ void main() {
         '&conf=${Confederation.europe.name}',
         size: size,
       );
-      _isStage(tester);
+      _isAnimatedStage(tester);
       await _skip(tester);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());

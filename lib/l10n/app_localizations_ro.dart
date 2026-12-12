@@ -442,6 +442,19 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingsTextSizeLarger => 'Foarte mare';
 
   @override
+  String get settingsDrawStyleTitle => 'Stilul tragerii la sorți';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Cum sunt afișate tragerile la sorți ale turneelor finale.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animat';
+
+  @override
+  String get settingsDrawStyleClassic => 'Clasic';
+
+  @override
   String get matchPreviewAllMeetings => 'Toate întâlnirile';
 
   @override

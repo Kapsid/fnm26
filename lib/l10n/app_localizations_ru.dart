@@ -445,6 +445,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsTextSizeLarger => 'Крупнее';
 
   @override
+  String get settingsDrawStyleTitle => 'Стиль жеребьёвки';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Как показываются жеребьёвки финальных турниров.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Анимированный';
+
+  @override
+  String get settingsDrawStyleClassic => 'Классический';
+
+  @override
   String get matchPreviewAllMeetings => 'Все встречи';
 
   @override

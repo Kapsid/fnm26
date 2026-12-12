@@ -445,6 +445,19 @@ class AppLocalizationsDa extends AppLocalizations {
   String get settingsTextSizeLarger => 'Større';
 
   @override
+  String get settingsDrawStyleTitle => 'Lodtrækningsstil';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Sådan vises lodtrækninger til slutrunder.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animeret';
+
+  @override
+  String get settingsDrawStyleClassic => 'Klassisk';
+
+  @override
   String get matchPreviewAllMeetings => 'Alle opgør';
 
   @override

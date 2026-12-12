@@ -11,12 +11,15 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/draw_ceremony.dart';
+import 'package:fnm/features/tournaments/draw_theme.dart';
+import 'package:fnm/features/tournaments/finals_draw_ceremony.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -117,37 +120,59 @@ class _ContinentalDrawScreenState extends ConsumerState<ContinentalDrawScreen> {
             (id) => data.nations[id]?.confederation,
             of: widget.confederation,
           );
-          final drawn = DrawCeremony(
-            groups: [
-              for (final g in data.draw.groups)
-                (name: g.name, nationIds: g.nationIds),
-            ],
-            nations: data.nations,
-            highlightNationId: data.highlightId,
-            placeholders: {
-              for (final e in data.placeholderLetters.entries)
-                e.key: (
-                  letter: e.value,
-                  label: data.pathSeeds[e.value]?.length == 2
-                      ? l.euroPlayoffTieWinnerPlaceholder(e.value)
-                      : l.euroPlayoffWinnerPlaceholder(e.value),
-                ),
-            },
-            placeholderSeeds: {
-              for (final e in data.placeholderLetters.entries)
-                if (data.pathSeeds[e.value] case final seeds?)
-                  e.key: [
-                    for (final id in seeds) data.nations[id]?.code ?? '??',
-                  ],
-            },
-            careerId: widget.careerId,
-            // Derive the pot count from the actual group size, so a
-            // groups-of-five draw (Copa América) reveals all five pots rather
-            // than stopping at four.
-            onContinue: leave,
-            landscape: useTabletLayout(context, ref),
-            guestIds: guests,
-          );
+          final groups = [
+            for (final g in data.draw.groups)
+              (name: g.name, nationIds: g.nationIds),
+          ];
+          final placeholders = {
+            for (final e in data.placeholderLetters.entries)
+              e.key: (
+                letter: e.value,
+                label: data.pathSeeds[e.value]?.length == 2
+                    ? l.euroPlayoffTieWinnerPlaceholder(e.value)
+                    : l.euroPlayoffWinnerPlaceholder(e.value),
+              ),
+          };
+          final placeholderSeeds = {
+            for (final e in data.placeholderLetters.entries)
+              if (data.pathSeeds[e.value] case final seeds?)
+                e.key: [
+                  for (final id in seeds) data.nations[id]?.code ?? '??',
+                ],
+          };
+          final landscape = useTabletLayout(context, ref);
+          // Derive the pot count from the actual group size, so a
+          // groups-of-five draw (South America's) reveals all five pots rather
+          // than stopping at four. The finals draw takes the manager's
+          // chosen style; the qualifying draw is always classic.
+          final Widget drawn = widget.qualifying
+              ? DrawCeremony(
+                  groups: groups,
+                  nations: data.nations,
+                  highlightNationId: data.highlightId,
+                  placeholders: placeholders,
+                  placeholderSeeds: placeholderSeeds,
+                  careerId: widget.careerId,
+                  onContinue: leave,
+                  landscape: landscape,
+                  guestIds: guests,
+                )
+              : FinalsDrawCeremony(
+                  theme: DrawTheme.continental(
+                    confederation,
+                    title: continentalCupLabel(l, confederation),
+                    subtitle: l.tourContGroupDraw,
+                  ),
+                  groups: groups,
+                  nations: data.nations,
+                  highlightNationId: data.highlightId,
+                  placeholders: placeholders,
+                  placeholderSeeds: placeholderSeeds,
+                  careerId: widget.careerId,
+                  onContinue: leave,
+                  landscape: landscape,
+                  guestIds: guests,
+                );
           final ceremony = guests.isEmpty
               ? drawn
               : Column(

@@ -449,6 +449,19 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settingsTextSizeLarger => 'Větší';
 
   @override
+  String get settingsDrawStyleTitle => 'Styl losování';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Jak se zobrazují losování závěrečných turnajů.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animovaný';
+
+  @override
+  String get settingsDrawStyleClassic => 'Klasický';
+
+  @override
   String get matchPreviewAllMeetings => 'Všechna utkání';
 
   @override

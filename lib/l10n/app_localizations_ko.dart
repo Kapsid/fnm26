@@ -412,6 +412,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsTextSizeLarger => '더 크게';
 
   @override
+  String get settingsDrawStyleTitle => '추첨 방식';
+
+  @override
+  String get settingsDrawStyleBlurb => '본선 추첨을 보여 주는 방식.';
+
+  @override
+  String get settingsDrawStyleAnimated => '애니메이션';
+
+  @override
+  String get settingsDrawStyleClassic => '클래식';
+
+  @override
   String get matchPreviewAllMeetings => '모든 맞대결';
 
   @override

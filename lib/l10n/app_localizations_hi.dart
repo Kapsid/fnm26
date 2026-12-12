@@ -444,6 +444,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsTextSizeLarger => 'और बड़ा';
 
   @override
+  String get settingsDrawStyleTitle => 'ड्रॉ की शैली';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'फ़ाइनल टूर्नामेंट के ड्रॉ कैसे दिखाए जाएँ।';
+
+  @override
+  String get settingsDrawStyleAnimated => 'एनिमेटेड';
+
+  @override
+  String get settingsDrawStyleClassic => 'क्लासिक';
+
+  @override
   String get matchPreviewAllMeetings => 'सभी मुक़ाबले';
 
   @override

@@ -460,6 +460,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsTextSizeLarger => 'Più grande';
 
   @override
+  String get settingsDrawStyleTitle => 'Stile del sorteggio';
+
+  @override
+  String get settingsDrawStyleBlurb =>
+      'Come vengono mostrati i sorteggi delle fasi finali.';
+
+  @override
+  String get settingsDrawStyleAnimated => 'Animato';
+
+  @override
+  String get settingsDrawStyleClassic => 'Classico';
+
+  @override
   String get matchPreviewAllMeetings => 'Tutti i precedenti';
 
   @override
