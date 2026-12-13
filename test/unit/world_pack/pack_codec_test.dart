@@ -104,6 +104,20 @@ void main() {
     expect(r, isA<PackDecoded>());
   });
 
+  test('a 50-player nation round-trips; 51 is refused', () async {
+    final full = _pack(squad: _squad(PackRules.squadMax - 23));
+    expect(full.squads[1], hasLength(50));
+    expect(PackCodec.maxPlayersPerNation, 50);
+    expect(PackRules.issues(full), isEmpty);
+    final r = await PackCodec.decode(PackCodec.encode(full, const {}));
+    expect((r as PackDecoded).pack, full);
+    expect(r.pack.squads[1], hasLength(50));
+
+    final over = _pack(squad: _squad(PackRules.squadMax - 22));
+    final r2 = await PackCodec.decode(PackCodec.encode(over, const {}));
+    expect(r2, isA<PackRejected>());
+  });
+
   Future<PackRejection?> reason(Uint8List b) async {
     final r = await PackCodec.decode(b);
     return r is PackRejected ? r.reason : null;
@@ -516,7 +530,7 @@ void main() {
     test(
       'the largest legal world round-trips well under the file cap',
       () async {
-        // Every nation the game has (209, rounded up) with a 40-man squad and
+        // Every nation the game has (209, rounded up) with a 50-man squad and
         // a fixed pool of 150, every player with a long name, two traits and
         // a club; every added list at its cap; localized at its cap.
         const nations = 215;
@@ -551,9 +565,9 @@ void main() {
 
         List<PackPlayer> squad() => [
           for (var i = 0; i < 4; i++) big(PlayerPosition.gk),
-          for (var i = 0; i < 12; i++) big(PlayerPosition.cb),
-          for (var i = 0; i < 12; i++) big(PlayerPosition.cm),
-          for (var i = 0; i < 12; i++) big(PlayerPosition.st),
+          for (var i = 0; i < 16; i++) big(PlayerPosition.cb),
+          for (var i = 0; i < 15; i++) big(PlayerPosition.cm),
+          for (var i = 0; i < 15; i++) big(PlayerPosition.st),
         ];
         final squads = {for (var n = 1; n <= nations; n++) n: squad()};
         final pools = {

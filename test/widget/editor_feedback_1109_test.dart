@@ -66,7 +66,7 @@ void main() {
     });
 
     test('a full squad takes no one without a swap, and swaps with one', () {
-      final squad = testSquad(gk: 5, def: 14, mid: 14, fwd: 7);
+      final squad = testSquad(gk: 5, def: 17, mid: 18, fwd: 10);
       expect(squad, hasLength(PackRules.squadMax));
       final pool = _reserves(squad, 2);
       final pack = testPack('P', squads: {cze: squad}).copyWith(
@@ -196,7 +196,7 @@ void main() {
       tester,
     ) async {
       final c = await editorContainer(tester);
-      final squad = testSquad(gk: 5, def: 14, mid: 14, fwd: 7);
+      final squad = testSquad(gk: 5, def: 17, mid: 18, fwd: 10);
       final pool = _reserves(squad, 2);
       final id = await insertPack(
         tester,

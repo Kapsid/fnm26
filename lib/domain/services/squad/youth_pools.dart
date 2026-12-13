@@ -46,14 +46,32 @@ abstract final class YouthPools {
     final u21 = <Player>[];
     final u19 = <Player>[];
     for (final p in pool) {
-      if (p.age < minAge || released.contains(p.id)) continue;
-      if (YouthEligibility.isEligible(p, TeamLevel.u19, agingYears)) {
-        u19.add(p);
-      } else if (YouthEligibility.isEligible(p, TeamLevel.u21, agingYears)) {
-        u21.add(p);
+      if (released.contains(p.id)) continue;
+      switch (levelOfAge(p.age, agingYears)) {
+        case TeamLevel.u19:
+          u19.add(p);
+        case TeamLevel.u21:
+          u21.add(p);
+        case TeamLevel.senior || null:
+          break;
       }
     }
     return (u21: u21, u19: u19);
+  }
+
+  /// The pool a player of [age] belongs to at [agingYears], released or
+  /// not: [TeamLevel.u19], [TeamLevel.u21], [TeamLevel.senior] (too old for
+  /// both) or null (younger than [minAge]). What [split] sorts by, and what
+  /// the editor's age filter shows.
+  static TeamLevel? levelOfAge(int age, int agingYears) {
+    if (age < minAge) return null;
+    if (YouthEligibility.isEligibleAge(age, TeamLevel.u19, agingYears)) {
+      return TeamLevel.u19;
+    }
+    if (YouthEligibility.isEligibleAge(age, TeamLevel.u21, agingYears)) {
+      return TeamLevel.u21;
+    }
+    return TeamLevel.senior;
   }
 
   /// The pool of [level] in [split].
@@ -130,18 +148,22 @@ abstract final class YouthPools {
     List<Player> u21Pool,
     int agingYears, {
     Set<int> promoted = const {},
-  }) => [
-    for (final p in u21Pool)
-      if (PlayerLifecycle.isDepthId(p.id) &&
-          !PlayerLifecycle.isElderDepthId(p.id) &&
-          !promoted.contains(p.id) &&
-          YouthEligibility.birthYear(p, agingYears) <
-              YouthEligibility.currentCutYear(TeamLevel.u21, agingYears + 1))
-        p,
-  ]..sort((a, b) {
-    final c = b.overall.compareTo(a.overall);
-    return c != 0 ? c : a.id.compareTo(b.id);
-  });
+  }) =>
+      [
+        for (final p in u21Pool)
+          if (PlayerLifecycle.isDepthId(p.id) &&
+              !PlayerLifecycle.isElderDepthId(p.id) &&
+              !promoted.contains(p.id) &&
+              YouthEligibility.birthYear(p, agingYears) <
+                  YouthEligibility.currentCutYear(
+                    TeamLevel.u21,
+                    agingYears + 1,
+                  ))
+            p,
+      ]..sort((a, b) {
+        final c = b.overall.compareTo(a.overall);
+        return c != 0 ? c : a.id.compareTo(b.id);
+      });
 
   /// [pool] weakest first, as the manager's release sheet lists it: by his
   /// level now only, as the hidden potential is not the manager's to see
