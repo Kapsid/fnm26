@@ -552,18 +552,27 @@ class YouthTeamRoute extends ConsumerWidget {
         ..invalidate(youthSquadsProvider(careerId));
     }
 
-    final banner = !readOnly
-        ? null
-        : (BuildContext context) => YouthReadOnlyBanner(
-            coach: setup.hasCoach,
+    // The coach's side: why it cannot be changed, and "I'll run it
+    // myself". The manager's own side's tactics: a two-way choice between
+    // playing like the senior side and its own tactic, always offered so he
+    // can go back to the senior plan once he has picked his own (tester,
+    // 2026-12-13: no way back from "own tactic").
+    final WidgetBuilder? banner = setup.hasCoach
+        ? (context) => YouthReadOnlyBanner(
+            coach: true,
             // "I'll run it myself" here is the same choice as on the setup
             // step and the side's hub: he plays its matches, so they wait
             // for him (`YouthTeamSetup.runningBy`). A bare runBy change
             // kept the coach's `assistantPlays` on: the side read as his
             // while his assistant played every match.
-            onAction: () => setup.hasCoach
-                ? setYouthRunBy(ref, careerId, level, YouthRunBy.manager)
-                : save(setup.copyWith(tacticSource: YouthTacticSource.own)),
+            onAction: () =>
+                setYouthRunBy(ref, careerId, level, YouthRunBy.manager),
+          )
+        : callUps
+        ? null
+        : (context) => YouthTacticSourceBanner(
+            source: setup.tacticSource,
+            onChanged: (source) => save(setup.copyWith(tacticSource: source)),
           );
     return ProviderScope(
       // A fresh scope whenever who runs the side or where its tactic comes
@@ -644,6 +653,76 @@ class YouthReadOnlyBanner extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A manager-run youth side's tactic: like the senior side (read-only, it
+/// follows every change to the senior plan) or its own (kept when he goes
+/// back to the senior one, and found again when he returns to it).
+class YouthTacticSourceBanner extends StatelessWidget {
+  const YouthTacticSourceBanner({
+    required this.source,
+    required this.onChanged,
+    super.key,
+  });
+
+  static const Key bannerKey = Key('youth.tacticSourceBanner');
+  static Key segmentKey(YouthTacticSource source) =>
+      Key('youth.tacticSource.${source.name}');
+
+  final YouthTacticSource source;
+  final ValueChanged<YouthTacticSource> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    Widget label(YouthTacticSource s, String text) => Text(
+      text,
+      key: segmentKey(s),
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.center,
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.marginMobile,
+        AppSpacing.sm,
+        AppSpacing.marginMobile,
+        0,
+      ),
+      child: AppCard(
+        key: bannerKey,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm,
+        ),
+        child: SizedBox(
+          width: double.infinity,
+          child: SegmentedButton<YouthTacticSource>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(
+                value: YouthTacticSource.senior,
+                icon: const Icon(Icons.link_rounded, size: 18),
+                label: label(
+                  YouthTacticSource.senior,
+                  l.youthTacticFollowSenior,
+                ),
+              ),
+              ButtonSegment(
+                value: YouthTacticSource.own,
+                icon: const Icon(Icons.edit_rounded, size: 18),
+                label: label(YouthTacticSource.own, l.youthUseOwnTactic),
+              ),
+            ],
+            selected: {source},
+            onSelectionChanged: (picked) {
+              if (picked.first != source) onChanged(picked.first);
+            },
+          ),
         ),
       ),
     );
