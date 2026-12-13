@@ -193,7 +193,10 @@ class _Shot {
     const edge = PitchDims.goalHalfWidth - 0.3;
     var sign = u3 < 0.5 ? -1.0 : 1.0;
     final cn = cornerNext;
-    if (cn != null && saveKind == _SaveKind.corner) sign = cn.left ? -1 : 1;
+    if (cn != null &&
+        (saveKind == _SaveKind.corner || saveKind == _SaveKind.overBar)) {
+      sign = cn.left ? -1 : 1;
+    }
     final (off, height) = switch (saveKind) {
       // Into his body or his midriff: caught.
       _SaveKind.hold => (
@@ -350,7 +353,7 @@ class _Shot {
               (saveKind == _SaveKind.corner || saveKind == _SaveKind.overBar)
           ? 1.4
           : 0.2,
-    ShotOutcome.wide => 0.7,
+    ShotOutcome.wide => cornerNext != null ? 1.1 : 0.7,
     ShotOutcome.woodwork => 0.8,
     ShotOutcome.blocked => 0.5,
   };
@@ -362,6 +365,60 @@ class _Shot {
       ShotOrigin.directFreeKick => 22 + 3 * p.rng.nextDouble(),
       _ => 23 + 6 * p.rng.nextDouble(),
     };
+  }
+
+  /// Whether a wide shot goes off [blocker] (a defender, or the keeper)
+  /// and behind for the corner the record has next.
+  bool offDefender = false;
+
+  /// Who a wide shot from [b] goes off for the corner next: a defender
+  /// standing in its path toward goal, else the keeper on his line.
+  int? _offWhom(ScriptState now, Offset2 b) {
+    final g = p.goal;
+    final span = b.distanceTo(g);
+    final ahead = (g - b).unit;
+    int? best;
+    var bestAcross = 3.5;
+    for (final id in p.available(now, p.opp)) {
+      if (now.keepers.contains(id)) continue;
+      final rel = now.players[id]! - b;
+      final along = rel.x * ahead.x + rel.y * ahead.y;
+      final across = (rel.x * ahead.y - rel.y * ahead.x).abs();
+      if (along < 1.5 || along > span - 2 || across >= bestAcross) continue;
+      bestAcross = across;
+      best = id;
+    }
+    if (best != null) return best;
+    final k = p.keeperOf(now, p.opp, m.keeperId);
+    final kp = k == null ? null : now.players[k];
+    if (kp == null || p.depthOf(kp) < _goalLine - 7) return null;
+    return k;
+  }
+
+  /// The wide shot off [blocker], who has it: on behind his own goal line
+  /// on the corner's side, wide of the post (the corner's taker fetches
+  /// it).
+  BallAction? _offHimBehind(double t, ScriptState now) {
+    final car = now.carrierId;
+    if (deflectDone || car == null || car != blocker) return null;
+    deflectDone = true;
+    final cn = cornerNext!;
+    final sign = cn.left ? -1.0 : 1.0;
+    final b = now.ball;
+    final lat = math.max(
+      sign * p.latOf(b) + 1.5,
+      PitchDims.goalHalfWidth + 1.2 + 3 * _unit(p.c.seed, 263),
+    );
+    // Over the line exactly there, and on a little behind it.
+    final c = p.at(_goalLine, sign * lat);
+    final to = c + (c - b).unit * (1.5 + _unit(p.c.seed, 269));
+    final d = b.distanceTo(to);
+    return KickAction(
+      to: to,
+      arriveAt: t + math.max(d / 16, 0.3),
+      peak: 0.4,
+      fromHeight: math.min(deflectHeight, 1.2),
+    );
   }
 
   /// A defending outfielder to stand in the shot's path from [from].
@@ -656,6 +713,25 @@ class _Shot {
           byPlayerId: by,
         );
       case ShotOutcome.wide:
+        // Wide for the corner the record has next: off a defender in its
+        // path (or the keeper's fingertips) and behind, never a shot of
+        // the attackers' own rolling out for a corner.
+        final off = cornerNext == null ? null : _offWhom(now, b);
+        if (off != null) {
+          offDefender = true;
+          blocker = off;
+          deflectHeight = math.min(fromHeight, 1.1);
+          final d = b.distanceTo(now.players[off]!);
+          return KickAction(
+            shot: true,
+            toPlayerId: off,
+            arriveAt: arr(d, v, atLeast: 0.12),
+            peak: fromHeight > 1 ? 0 : 0.2,
+            fromHeight: fromHeight,
+            toHeight: math.min(fromHeight, 1.2),
+            byPlayerId: by,
+          );
+        }
         final overBar = bd < 92 && r.chance(0.35);
         if (overBar) {
           // Skied just over the bar, still near the top of its climb as
@@ -866,6 +942,7 @@ class _Shot {
           peak: 0.8,
         );
       case ShotOutcome.wide:
+        if (offDefender) return _offHimBehind(t, now);
         if (now.carrierId != null) {
           afterDone = true;
           return null;
@@ -1266,11 +1343,19 @@ class _Shot {
   /// and down behind the goal.
   KickAction _overTheBar(double t, Offset2 kp) {
     final kd = p.depthOf(kp);
-    final lat = (p.latOf(kp) * 0.9 + (_unit(p.c.seed, 257) - 0.5) * 1.5).clamp(
+    var lat = (p.latOf(kp) * 0.9 + (_unit(p.c.seed, 257) - 0.5) * 1.5).clamp(
       -PitchDims.goalHalfWidth + 0.5,
       PitchDims.goalHalfWidth - 0.5,
     );
-    final to = p.at(_goalLine + 4.5 + _unit(p.c.seed, 259), lat);
+    final cn = cornerNext;
+    var to = p.at(_goalLine + 4.5 + _unit(p.c.seed, 259), lat);
+    // Over the line on the corner's side of the goal: the corner is taken
+    // from the side it went out.
+    if (cn != null) {
+      lat = (cn.left ? -1.0 : 1.0) * math.max(lat.abs(), 0.8);
+      final c = p.at(_goalLine, lat);
+      to = c + (c - kp).unit * (4.5 + _unit(p.c.seed, 259));
+    }
     final span = math.max(p.depthOf(to) - kd, 0.5);
     final from = math.max<double>(saveHeight, 2);
     // High enough over the bar at the line and over the deepest net's
